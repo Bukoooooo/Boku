@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17191e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Spelling Trainer">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Boku | Spelling Dictionary &amp; Practice</title>
+<style>
+:root{--bg:#17191e;--panel:#22252c;--panel2:#2c3039;--text:#f4f5f8;--muted:#aeb5c2;--line:#414754;--accent:#a9c0ff;--good:#8ee0a8;--bad:#ff9c9c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,Segoe UI,sans-serif}
+body.light{--bg:#eef0f4;--panel:#fff;--panel2:#e6e9ef;--text:#20242c;--muted:#626b79;--line:#d1d6df;--accent:#315fbe;--good:#16733b;--bad:#b42318}
+header{background:var(--panel);border-bottom:1px solid var(--line);padding:22px max(18px,calc((100vw - 1000px)/2))}
+.header-inner{max-width:1000px;margin:0 auto}.brand{display:flex;align-items:center;gap:14px}.brand img{width:76px;height:76px;object-fit:contain;flex-shrink:0}.header-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.header-controls .field{min-width:0;gap:4px}.header-controls input[type=range]{width:100%;padding:0;min-height:28px}.header-controls select{width:100%;min-width:0}.header-controls label{display:block;font-size:13px;color:var(--muted)}
+h1{margin:0;font-size:clamp(25px,4vw,34px)}header p{margin:3px 0;color:var(--muted)}
+main{max-width:1000px;margin:22px auto;padding:0 16px 60px}
+button,input,select{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+button{cursor:pointer}button:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:#101a32;border-color:var(--accent);font-weight:700}
+input[type=text]{min-width:0}input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.toolbar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:15px;display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+.field{display:grid;gap:4px;flex:1;min-width:150px}label,.muted,.small{color:var(--muted)}label{font-size:13px}
+#search{width:100%}.toolbar input[type=range]{width:100%}
+.summary{color:var(--muted);font-size:13px;margin:10px 2px}
+.word-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin:12px 0}
+.word-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.word{font-size:26px;font-weight:750;letter-spacing:.2px}.word-part-prefix{cursor:pointer;color:#3988e8;text-decoration:underline;text-decoration-color:#3988e8;text-decoration-thickness:2px;text-underline-offset:4px}.word-part-suffix{cursor:pointer;color:#e05252;text-decoration:underline;text-decoration-color:#e05252;text-decoration-thickness:2px;text-underline-offset:4px}.part-legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:8px 2px 12px;padding:10px 12px;background:var(--panel2);border-radius:10px;font-size:13px;color:var(--muted)}.part-legend strong{font-size:14px}.part-legend .blue{color:#3988e8;font-weight:800}.part-legend .red{color:#e05252;font-weight:800}
+.chunks{color:var(--accent);font-size:19px;font-weight:700;margin:3px 0 12px;overflow-wrap:anywhere}
+.definition{color:var(--muted);margin:0 0 12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.answer-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.answer-row input{flex:1;min-width:180px;background:var(--bg)}
+.feedback{font-size:14px;font-weight:650;min-height:22px;margin-top:5px}.correct{color:var(--good)}.incorrect{color:var(--bad)}
+.star{font-size:19px;padding:5px 9px}.star.on{color:#f3c969;border-color:#f3c969}
+.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 8px}
+.hidden{display:none!important}.add-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:15px 0}
+.add-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.add-grid input{width:100%}
+/* Word-building classroom */
+.navtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.navtabs button.active{background:var(--accent);color:#101a32;border-color:var(--accent);font-weight:750}.lesson-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}.lesson-panel h2{margin:0 0 5px}.lesson-intro{color:var(--muted);margin:0 0 14px}.lesson-tools{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.lesson-tools input,.lesson-tools select{flex:1;min-width:180px}.morph-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:10px}.morph-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px}.morph-form{font-size:22px;font-weight:800;color:var(--accent);display:inline-flex;align-items:center;gap:8px}.morph-audio{font-size:14px;padding:5px 9px;vertical-align:middle}.morph-meaning{margin:4px 0;color:var(--text)}.morph-example{color:var(--muted);font-size:14px;margin:6px 0}.morph-note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:7px;margin-top:7px}.word-example{background:var(--panel2);border-radius:10px;padding:10px 12px;margin:12px 0}.sentence-input{width:100%;margin-top:6px;background:var(--bg)}.lesson-quiz{background:var(--panel2);border-radius:12px;padding:14px;margin-top:14px}.lesson-quiz input{width:100%;margin:8px 0}.practice-list{display:grid;gap:10px;margin-top:14px}.practice-row{display:grid;grid-template-columns:minmax(120px,1fr) minmax(180px,2fr) auto;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}.practice-base{font-size:19px;font-weight:750;overflow-wrap:anywhere}.practice-entry{display:flex;gap:7px;min-width:0}.practice-entry input{width:100%;background:var(--bg)}.practice-row .feedback{grid-column:1/-1;margin:0}.practice-row button{white-space:nowrap}.practice-row .audio-mini{padding:7px 10px}@media(max-width:560px){.practice-row{grid-template-columns:1fr}.practice-entry{width:100%}.practice-row .feedback{grid-column:auto}}.rule-list{display:grid;gap:10px}.rule{background:var(--panel2);border-radius:10px;padding:12px}.rule strong{color:var(--accent)}
+@media(max-width:560px){.word-card{padding:13px}.word{font-size:23px}.toolbar{align-items:stretch}.field{min-width:100%}}
+
+/* iPhone-first layout refinements */
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth }
+body{min-height:100svh;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select{min-height:46px;touch-action:manipulation;-webkit-appearance:none;appearance:none}
+input,select{font-size:16px!important}
+button{ -webkit-tap-highlight-color:transparent }
+header{padding-top:max(16px,env(safe-area-inset-top));position:relative}
+main{width:100%;}
+.navtabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.navtabs::-webkit-scrollbar{display:none}
+.navtabs button{flex:0 0 auto;white-space:nowrap;padding:11px 14px}
+.toolbar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toolbar .field{min-width:0}
+.toolbar #addToggle{grid-column:1/-1;width:100%}
+.word-card,.lesson-panel,.add-panel{scroll-margin-top:76px}
+.answer-row input{min-height:50px;font-size:17px!important}
+.actions button,.practice-row button{min-height:46px}
+.word-card{margin:10px 0}
+@media(max-width:600px){
+ body{font-size:16px}
+ header{padding:18px 16px 14px}
+ h1{font-size:25px}
+ header p{font-size:14px;line-height:1.4}
+ .header-controls{grid-template-columns:1fr 1fr;gap:8px;margin-top:11px;padding-top:10px}
+ main{margin:12px auto;padding:0 12px 40px}
+ .toolbar{padding:12px;grid-template-columns:1fr;gap:9px}
+ .toolbar .field{min-width:0;width:100%}
+ .toolbar #addToggle{grid-column:auto}
+ .field label{font-size:13px}
+ .navtabs{margin:0 -2px 10px;padding:7px 2px}
+ .navtabs button{font-size:14px;padding:10px 12px}
+ .word-card,.lesson-panel,.add-panel{padding:13px;border-radius:12px}
+ .word{font-size:25px;line-height:1.25}
+ .chunks{font-size:18px;line-height:1.5}
+ .word-head{gap:8px}
+ .actions{gap:7px}
+ .actions button{flex:1 1 auto}
+ .answer-row{display:grid;grid-template-columns:1fr 1fr}
+ .answer-row input{grid-column:1/-1;width:100%;min-width:0}
+ .answer-row button{width:100%}
+ .part-legend{gap:8px;font-size:12px}
+ .morph-grid{grid-template-columns:1fr}
+ .lesson-tools{display:grid;grid-template-columns:1fr}
+ .lesson-tools input,.lesson-tools select{min-width:0;width:100%}
+ .practice-row{grid-template-columns:1fr;gap:8px}
+ .practice-entry{display:grid;grid-template-columns:1fr auto}
+ .practice-row .feedback{grid-column:auto}
+ .rule{padding:13px}
+ .rule-list{gap:8px}
+ .add-grid{grid-template-columns:1fr}
+ .add-grid input{min-height:46px;width:100%}
+}
+@media(min-width:601px){.toolbar{display:flex}}
+
+</style></head>
+<body>
+<header><div class="header-inner"><div class="brand"><img src="https://raw.githubusercontent.com/Bukoooooo/English-Spelling-Trainer/main/Firefly_RemoveBackground.png" alt="Boku logo"><h1>Spelling Practice</h1></div><p>See the word, study your own chunks, listen, then type it from memory. Now with an expanded vocabulary library.</p><section class="header-controls" aria-label="Audio and display settings">
+ <div class="field"><label for="voice">Audio voice</label><select id="voice"><option value="">Default English voice</option></select></div>
+ <div class="field"><label for="speed">Audio speed · <span id="speedLabel">0.9×</span></label><input id="speed" type="range" min=".65" max="1.25" step=".05" value=".9"></div>
+ <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="light">Bright</option></select></div>
+ <div class="field"><label for="brightness">Brightness · <span id="brightLabel">100%</span></label><input id="brightness" type="range" min="65" max="125" value="100"></div>
+ </section></div></header>
+<main>
+<section class="toolbar">
+ <div class="field"><label for="search">Search words</label><input id="search" type="text" placeholder="Find a word..."></div>
+ <div class="field"><label for="filter">Filter list</label><select id="filter"><option value="all">All words</option><option value="favorites">★ Favorites</option><option value="1">Group 1 · Foundations</option><option value="2">Group 2 · Everyday</option><option value="3">Group 3 · Challenging</option><option value="4">Group 4 · Advanced</option><option value="5">Group 5 · Expert</option><option value="custom">My added words</option></select></div>
+ <button id="addToggle" class="primary">＋ Add word</button>
+</section>
+<div class="navtabs"><button id="tabWords" class="active">Vocabulary practice</button><button id="tabBuild">Prefixes & suffixes</button><button id="tabPartPractice">Suffix and prefix practice list</button><button id="tabTransform">Spelling transformations</button><button id="tabCheat">Quick cheat sheet</button></div>
+<section id="wordSection">
+<div class="summary" id="summary"></div>
+<div class="part-legend"><strong>Word-part colours:</strong><span><b class="blue">Blue</b> = prefix (beginning)</span><span><b class="red">Red</b> = suffix (ending)</span><span>Normal colour = root / remaining letters</span><span class="small">Highlights show likely patterns; check the word family because not every matching ending is a true suffix.</span></div>
+<section id="addPanel" class="add-panel hidden">
+ <h3>Add a word to your list</h3>
+ <div class="add-grid">
+  <div><label for="newWord">Word</label><input id="newWord" type="text" placeholder="e.g. extraordinary"></div>
+  <div><label for="newChunks">Your chunks, separated by |</label><input id="newChunks" type="text" placeholder="Ex|tra|or|di|nary"></div>
+  <div><label for="newRoot">Root / base word</label><input id="newRoot" type="text" placeholder="e.g. differ"></div>
+  <div><label for="newRootExample">Example using the root (optional)</label><input id="newRootExample" type="text" placeholder="e.g. I beg to differ."></div>
+  <div><label for="newDef">Definition (optional)</label><input id="newDef" type="text" placeholder="Meaning of the word"></div>
+ </div>
+ <div class="actions"><button id="saveNew" class="primary">Add to list</button><button id="cancelAdd">Cancel</button><span id="addFeedback" class="small"></span></div>
+</section>
+<div id="wordList"></div>
+</section>
+<section id="buildSection" class="hidden">
+ <div class="lesson-panel">
+  <h2>Build words from smaller parts</h2>
+  <p class="lesson-intro">A prefix changes the beginning of a word. A suffix changes its ending. Learning these patterns helps you recognise spelling families instead of memorising every word separately. Audio plays an example word so you can hear each part in natural speech.</p>
+  <div class="lesson-tools"><input id="morphSearch" type="text" placeholder="Search a prefix, suffix, meaning or example..."><select id="morphType"><option value="all">All word parts</option><option value="prefix">Prefixes</option><option value="suffix">Suffixes</option></select></div>
+  <div id="morphGrid" class="morph-grid"></div>
+ </div>
+ <div class="lesson-panel"><h2>Spelling rules worth learning</h2><p class="lesson-intro">These are useful patterns, not unbreakable laws. Always learn common exceptions with the word.</p><div id="rules" class="rule-list"></div></div>
+ <div class="lesson-panel"><h2>Quick practice</h2><p class="lesson-intro">Choose the correct spelling pattern. Read the explanation after you check.</p><div class="lesson-quiz"><div id="morphQuestion"></div><input id="morphAnswer" type="text" placeholder="Type your answer..." autocomplete="off" spellcheck="false"><div class="actions"><button id="morphCheck" class="primary">Check answer</button><button id="morphNext">Another question</button></div><div id="morphFeedback" class="feedback"></div></div></div>
+</section>
+<section id="transformSection" class="hidden">
+ <div class="lesson-panel">
+  <h2>Spelling transformations</h2>
+  <p class="lesson-intro">A separate practice area for changes that happen when you add prefixes or suffixes. Learn the pattern, compare examples, then type the new word.</p>
+  <div class="rule-list">
+   <article class="rule"><strong>1. Drop the silent E before a vowel-starting suffix</strong><div>When a word ends in a silent <b>e</b>, usually remove that e before adding a suffix beginning with a vowel, such as <b>-ing</b> or <b>-able</b>.</div><div class="morph-example"><b>Examples:</b> hope → hoping · make → making · use → usable</div><div class="morph-note">Keep the e in some words when removing it would change the sound or meaning: dye → dyeing.</div></article>
+   <article class="rule"><strong>2. Change consonant + Y to I</strong><div>If a word ends in a consonant followed by <b>y</b>, the y often changes to i before suffixes such as <b>-ness</b>, <b>-ly</b>, <b>-er</b> and <b>-es</b>.</div><div class="morph-example"><b>Examples:</b> happy → happiness · easy → easier · baby → babies · glory → glorious</div><div class="morph-note">Check the letter immediately before Y. If it is a consonant, this rule may apply.</div></article>
+   <article class="rule"><strong>3. Keep Y before -ing</strong><div>Even after a consonant, keep the y when adding <b>-ing</b>.</div><div class="morph-example"><b>Examples:</b> study → studying · cry → crying · try → trying</div><div class="morph-note">Do not change these to “studiing” or “criing”.</div></article>
+   <article class="rule"><strong>4. Vowel + Y usually keeps Y</strong><div>If a vowel comes immediately before y, the y usually stays when adding a suffix.</div><div class="morph-example"><b>Examples:</b> play → played · enjoy → enjoyment · stay → staying</div><div class="morph-note">The vowels are A, E, I, O and U. In “play”, A comes right before Y.</div></article>
+   <article class="rule"><strong>5. Double the final consonant in some short words</strong><div>In many short words with a single vowel before the final consonant, double that consonant before a vowel-starting suffix.</div><div class="morph-example"><b>Examples:</b> run → running · big → bigger · stop → stopped</div><div class="morph-note">Do not double W, X or Y. Stress and word length affect this rule.</div></article>
+   <article class="rule"><strong>6. Keep the final E before many consonant-starting suffixes</strong><div>A silent final e is usually kept before a suffix beginning with a consonant.</div><div class="morph-example"><b>Examples:</b> hope → hopeful · care → careless · use → useful</div><div class="morph-note">Compare: hope + ing → hoping, but hope + ful → hopeful.</div></article>
+  </div>
+ </div>
+ <div class="lesson-panel" id="spellingChangeWorkshop">
+  <h2>Spelling change workshop</h2>
+  <p class="lesson-intro">Learn what happens to the final letter when you add a suffix. Study one pattern, then type the new word yourself.</p>
+  <div class="rule-list">
+   <article class="rule"><strong>Rule 1: Consonant + Y → change Y to I</strong><div>When a word ends in a consonant followed by <b>y</b>, the y usually changes to <b>i</b> before a suffix such as <b>-ness</b>, <b>-ly</b>, <b>-er</b>, or <b>-es</b>.</div><div class="morph-example"><b>Examples:</b> happy → happiness · easy → easier · baby → babies · history → historical</div><div class="morph-note">Think: consonant + y, then a suitable suffix. The y changes to i.</div></article>
+   <article class="rule"><strong>Rule 2: Keep Y before -ing</strong><div>Even when a word ends in consonant + y, keep the y when adding <b>-ing</b>.</div><div class="morph-example"><b>Examples:</b> study → studying · cry → crying · try → trying</div><div class="morph-note">Do not write “studiing” or “criing”.</div></article>
+   <article class="rule"><strong>Rule 3: Vowel + Y usually keeps Y</strong><div>When a word ends in a vowel + y, the y usually stays before a suffix.</div><div class="morph-example"><b>Examples:</b> play → played · enjoy → enjoyment · stay → staying</div><div class="morph-note">Look at the letter immediately before the y. In play, the letter before y is a, a vowel.</div></article>
+  </div>
+  <div class="lesson-quiz" style="margin-top:14px">
+   <div class="tag" id="changeProgress">Question 1</div>
+   <p id="changePrompt" style="font-weight:700;margin:10px 0">Add the suffix and type the new word.</p>
+   <div class="morph-example" id="changeHint">Example: happy + ness = ?</div>
+   <input id="changeAnswer" type="text" placeholder="Type the complete word..." autocomplete="off" spellcheck="false">
+   <div class="actions"><button id="changeCheck" class="primary">Check answer</button><button id="changeNext">Next question</button><button id="changeHear">🔊 Hear the answer</button></div>
+   <div id="changeFeedback" class="feedback" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+<section id="partPracticeSection" class="hidden">
+ <div class="lesson-panel">
+  <h2>Suffix and prefix practice list</h2>
+  <p class="lesson-intro">Choose one prefix or suffix. You'll see a list of base words, then type the complete word by adding the missing word part. No multiple choice and no answer hints.</p>
+  <div class="lesson-tools">
+   <div><label for="practiceKind">Show</label><select id="practiceKind"><option value="all">All prefixes and suffixes</option><option value="prefix">Prefixes only</option><option value="suffix">Suffixes only</option></select></div>
+   <input id="practiceSearch" type="text" placeholder="Find a prefix or suffix..." aria-label="Find a prefix or suffix">
+  </div>
+  <div id="practiceCategoryGrid" class="morph-grid" aria-label="Choose a prefix or suffix"></div>
+  <div id="practiceWork" class="lesson-quiz hidden">
+   <div class="actions" style="justify-content:space-between;align-items:center"><div><div class="tag" id="partPracticeProgress">Choose a word part</div><strong id="practiceSelectedPart"></strong></div><button id="practiceBack">← All word parts</button></div>
+   <p class="lesson-intro" id="partPracticePrompt">Type the complete word for every base word below.</p>
+   <div class="small" id="partPracticeScore">Words correct: 0 · Checked: 0</div>
+   <div id="practiceWordList" class="practice-list"></div>
+  </div>
+ </div>
+</section>
+<section id="cheatSection" class="hidden">
+ <div class="lesson-panel">
+  <h2>Quick cheat sheet</h2>
+  <p class="lesson-intro">A small reference page for the basic terms used in spelling lessons. Keep this open whenever a rule mentions vowels or consonants.</p>
+  <div class="rule" style="margin-bottom:10px"><strong>10-second glance</strong><div style="font-size:19px;font-weight:800;letter-spacing:3px;color:var(--accent);margin:5px 0">A E I O U</div><div>Vowels = these 5. Consonants = the other 21 letters. Y can act as either.</div><div style="margin-top:6px"><b>Root</b> = main word · <b>Prefix</b> = beginning · <b>Suffix</b> = ending · <b>Silent E</b> = final E not pronounced.</div></div>
+  <div class="rule-list">
+   <article class="rule"><strong>Vowels · 5 letters</strong><div style="font-size:25px;font-weight:800;letter-spacing:5px;color:var(--accent);margin:5px 0">A E I O U</div><div>These are the five main vowel letters in English.</div></article>
+   <article class="rule"><strong>Consonants · the other 21 letters</strong><div style="font-size:20px;font-weight:750;letter-spacing:2px;margin:5px 0">B C D F G H J K L M N P Q R S T V W X Y Z</div><div>For basic spelling rules, treat these as consonants. <b>Y is sometimes a vowel</b> in words such as “myth” and “gym”, but it acts as a consonant in “yes” and “yellow”.</div></article>
+   <article class="rule"><strong>How to spot “consonant + Y”</strong><div>Look at the letter immediately before Y.</div><div class="morph-example"><b>Consonant + Y:</b> happy (P + Y) → happiness · glory (R + Y) → glorious</div><div class="morph-example"><b>Vowel + Y:</b> play (A + Y) → played · enjoy (O + Y) → enjoyment</div></article>
+   <article class="rule"><strong>Useful spelling words</strong><div><b>Root / base word:</b> the main word before adding a word part. Example: happy.</div><div><b>Prefix:</b> a word part added to the beginning. Example: un + happy → unhappy.</div><div><b>Suffix:</b> a word part added to the ending. Example: happy + ness → happiness.</div><div><b>Silent E:</b> an E at the end that is not pronounced. Example: hope.</div><div><b>Double consonant:</b> write the final consonant twice. Example: run → running.</div></article>
+   <article class="rule"><strong>Fast reminders</strong><div>• Drop the silent E before many vowel-starting suffixes: hope → hoping.</div><div>• Change consonant + Y to I before many suffixes: happy → happiness.</div><div>• Keep Y before -ing: study → studying.</div><div>• Keep Y after a vowel: play → playing.</div><div>• Sometimes double the final consonant: run → running.</div></article>
+  </div>
+ </div>
+</section>
+</main>
+<script>
+const starter = [
+["Beautiful",1,"Very pleasing to look at or hear.","Bea|Uti|Ful"],["Different",1,"Not the same as another thing; unlike it.","Differ|Ent"],["Because",1,"For the reason that; used to explain why.","Be|Cause"],["Definitely",1,"Without doubt; certainly.","Def|i|nite|ly"],["Separate",1,"Not joined or connected; kept apart.","Sep|a|rate"],["Necessary",1,"Needed or required; essential.","Nec|es|sary"],["Enough",1,"As much or as many as needed.","E|nough"],["Thought",1,"An idea or opinion produced by thinking.","Thought"],["Through",1,"From one side or end to the other.","Through"],["Although",1,"In spite of the fact that.","Al|though"],["Believe",1,"To accept that something is true.","Be|lieve"],["Receive",1,"To get or be given something.","Re|ceive"],["Friend",1,"A person you know and like.","Friend"],["Weird",1,"Very strange or unusual.","Weird"],["Business",1,"The activity of buying, selling, or providing services.","Busi|ness"],["People",1,"Human beings in general or a group of persons.","Peo|ple"],["Always",1,"At all times; on every occasion.","Al|ways"],["Until",1,"Up to the time when something happens.","Un|til"],["Probably",1,"Very likely, but not completely certain.","Prob|a|bly"],["Really",1,"In fact; genuinely or truly.","Real|ly"],
+["Environment",2,"The natural world or the conditions around someone or something.","En|vi|ron|ment"],["Especially",2,"More than usual; particularly.","Espec|i|ally"],["Experience",2,"Knowledge or skill gained by doing or living through something.","Ex|pe|ri|ence"],["Government",2,"The group of people who run a country or region.","Gov|ern|ment"],["Knowledge",2,"Information and understanding gained through learning.","Know|ledge"],["Language",2,"A system of words and rules used to communicate.","Lan|guage"],["Occasion",2,"A particular event or time when something happens.","Oc|ca|sion"],["Beginning",2,"The point or time at which something starts.","Be|gin|ning"],["Accidentally",2,"By chance; not intentionally.","Ac|ci|dent|al|ly"],["Immediately",2,"At once; without delay.","Im|me|di|ate|ly"],["Interesting",2,"Arousing curiosity or holding attention.","In|ter|est|ing"],["Familiar",2,"Well known or easily recognized.","Fa|mil|iar"],["Restaurant",2,"A place where people pay to eat meals.","Res|tau|rant"],["Calendar",2,"A chart or system showing days, weeks, and months.","Cal|en|dar"],["February",2,"The second month of the year.","Feb|ru|ary"],["Library",2,"A place or collection where books and other materials can be used.","Li|brar|y"],["Medicine",2,"A substance used to prevent or treat illness.","Med|i|cine"],["Tomorrow",2,"The day after today.","To|mor|row"],["Wednesday",2,"The day between Tuesday and Thursday.","Wednes|day"],["Successful",2,"Having achieved a desired aim or result.","Suc|cess|ful"],
+["Accommodate",3,"To provide space for someone or to adapt to a need.","Ac|com|mo|date"],["Privilege",3,"A special right or advantage available to some people.","Priv|i|lege"],["Conscious",3,"Awake and aware of your surroundings.","Con|scious"],["Recommend",3,"To suggest something as a good choice.","Rec|om|mend"],["Embarrassed",3,"Feeling awkward, ashamed, or self-conscious.","Em|bar|rassed"],["Guarantee",3,"A promise that something will happen or be of a certain quality.","Guar|an|tee"],["Maintenance",3,"Work done to keep something in good condition.","Main|te|nance"],["Independent",3,"Able to act or think without relying on others.","In|de|pend|ent"],["Questionnaire",3,"A set of written questions used to collect information.","Ques|tion|naire"],["Rhythm",3,"A repeated pattern of sounds, movements, or beats.","Rhythm"],["Foreign",3,"From or belonging to another country.","For|eign"],["Cemetery",3,"A place where dead people are buried.","Cem|e|ter|y"],["Mischievous",3,"Enjoying playful trouble or causing minor annoyance.","Mis|chie|vous"],["Perseverance",3,"Continued effort despite difficulty or delay.","Per|se|ver|ance"],["Exaggerate",3,"To describe something as larger or more important than it is.","Ex|ag|ger|ate"],["Occurrence",3,"An event or something that happens.","Oc|cur|rence"],["Pronunciation",3,"The way a word or language is spoken.","Pro|nun|ci|a|tion"],["Convenient",3,"Easy or suitable for a particular situation.","Con|ven|ient"],["Discipline",3,"Training that helps people follow rules or control behavior.","Dis|ci|pline"],["Sincerely",3,"In an honest, genuine, or heartfelt way.","Sin|cere|ly"],
+["Significant",4,"Important or large enough to be noticed.","Sig|nif|i|cant"],["Particular",4,"Specific; relating to one individual thing.","Par|tic|u|lar"],["Opportunity",4,"A situation that makes it possible to do something.","Op|por|tu|ni|ty"],["Extraordinary",4,"Very unusual or remarkable.","Ex|tra|or|di|nary"],["Necessary",4,"Needed or required; essential.","Nec|es|sary"],["Entrepreneur",4,"A person who starts and runs a business, often taking financial risks.","En|tre|pre|neur"],["Responsibility",4,"A duty or task that you are expected to handle.","Re|spon|si|bil|i|ty"],["Consciousness",4,"The state of being awake and aware.","Con|scious|ness"],["Achievement",4,"Something successfully completed through effort or skill.","A|chieve|ment"],["Acknowledgment",4,"Recognition that something exists, is true, or has been received.","Ac|knowl|edge|ment"],["Controversial",4,"Causing disagreement or strong public discussion.","Con|tro|ver|sial"],["Miscellaneous",4,"Made up of various different kinds of things.","Mis|cel|la|neous"],["Interpretation",4,"An explanation of the meaning of something.","In|ter|pre|ta|tion"],["Immediately",4,"At once; without delay.","Im|me|di|ate|ly"],["Unnecessary",4,"Not needed or required.","Un|nec|es|sary"],["Existence",4,"The state of being real or present.","Ex|ist|ence"],["Category",4,"A class or group of things with shared features.","Cat|e|go|ry"],["Hierarchy",4,"A system in which people or things are ranked by level or importance.","Hi|er|ar|chy"],["Perseverance",4,"Continued effort despite difficulty or delay.","Per|se|ver|ance"],["Vulnerable",4,"Easily hurt, harmed, or affected.","Vul|ner|a|ble"],
+["Idiosyncrasy",5,"A distinctive habit, feature, or way of behaving.","Id|i|o|syn|cra|sy"],["Onomatopoeia",5,"A word that imitates a sound, such as buzz or bang.","On|o|mat|o|poe|ia"],["Inconvenience",5,"Something that causes trouble or makes life less easy.","In|con|ven|ience"],["Sophisticated",5,"Highly developed, complex, or showing refined knowledge.","So|phis|ti|cat|ed"],["Unprecedented",5,"Never having happened or existed before.","Un|prec|e|dent|ed"],["Acquaintance",5,"A person you know, but usually not very well.","Ac|quain|tance"],["Conscientious",5,"Careful, responsible, and eager to do things properly.","Con|sci|en|tious"],["Irresistible",5,"Too attractive or appealing to refuse.","Ir|re|sist|i|ble"],["Entrepreneurial",5,"Related to starting or managing businesses and taking initiative.","En|tre|pre|neur|i|al"],["Incomprehensible",5,"Impossible or very difficult to understand.","In|com|pre|hen|si|ble"],["Bureaucracy",5,"A system of administration with many rules and procedures.","Bu|reau|cra|cy"],["Liaison",5,"Communication or cooperation between people or groups.","Li|ai|son"],["Subconscious",5,"The part of the mind that influences thoughts without full awareness.","Sub|con|scious"],["Annihilate",5,"To destroy something completely.","An|ni|hi|late"],["Deteriorate",5,"To become worse in quality or condition.","De|te|ri|o|rate"],["Magnificent",5,"Extremely beautiful, impressive, or grand.","Mag|nif|i|cent"],["Meticulous",5,"Very careful and precise about details.","Me|tic|u|lous"],["Simultaneously",5,"At the same time.","Si|mul|ta|ne|ous|ly"],["Exhilarating",5,"Making you feel very excited and happy.","Ex|hil|a|rat|ing"],["Indispensable",5,"Absolutely necessary; impossible to do without.","In|dis|pen|sa|ble"],
+["answer",1,"A response to a question.","An|swer"],
+["another",1,"One more; an additional one.","An|oth|er"],
+["around",1,"On every side or in a surrounding area.","A|round"],
+["asked",1,"Requested information or made a question.","Ask|ed"],
+["beautifully",1,"In a very pleasing way.","Beau|ti|ful|ly"],
+["caught",1,"Captured or stopped something.","C|aught"],
+["change",1,"To make or become different.","Chan|ge"],
+["coming",1,"Moving towards a place or person.","Com|ing"],
+["country",1,"A nation with its own government.","Coun|try"],
+["course",1,"A series of lessons or a route.","Cour|se"],
+["does",1,"Third-person form of do.","Do|es"],
+["early",1,"Happening before the usual time.","Ear|ly"],
+["every",1,"Each one in a group.","Ev|ery"],
+["family",1,"A group of related people.","Fam|i|ly"],
+["favorite",1,"Preferred above others.","Fa|vor|ite"],
+["finally",1,"At the end; after a long time.","Fi|nal|ly"],
+["friendship",1,"A relationship between friends.","Friend|ship"],
+["heard",1,"Noticed a sound with your ears.","Hear|d"],
+["hour",1,"A period of sixty minutes.","Hour"],
+["island",1,"An area of land surrounded by water.","Is|land"],
+["learn",1,"To gain knowledge or a skill.","Learn"],
+["minute",1,"A period of sixty seconds.","Min|ute"],
+["often",1,"Many times; frequently.","Of|ten"],
+["once",1,"One time; formerly.","On|ce"],
+["piece",1,"A part or portion of something.","Pie|ce"],
+["pretty",1,"Attractive or fairly; quite.","Pret|ty"],
+["quiet",1,"Making little or no noise.","Qui|et"],
+["quite",1,"To a certain degree or completely.","Qui|te"],
+["right",1,"Correct; or the opposite of left.","Right"],
+["school",1,"A place where people learn.","S|chool"],
+["something",1,"An unspecified thing.","Some|thing"],
+["sometimes",1,"On some occasions but not always.","Some|times"],
+["their",1,"Belonging to them.","The|ir"],
+["there",1,"In or at that place.","The|re"],
+["they",1,"Used to refer to more than one person.","Th|ey"],
+["thoughtful",1,"Showing care for other people.","Thought|ful"],
+["together",1,"With each other; in one place.","To|geth|er"],
+["truly",1,"In a truthful or genuine way.","Tru|ly"],
+["which",1,"Asks about or identifies one from a group.","Wh|ich"],
+["would",1,"A past form of will or a polite request.","W|ould"],
+["address",2,"The details of where someone lives or a place is located.","Ad|dress"],
+["advice",2,"A suggestion about what someone should do.","Ad|vice"],
+["affect",2,"To have an influence on something.","Af|fect"],
+["agree",2,"To have the same opinion.","A|gree"],
+["already",2,"Before now or earlier than expected.","Al|ready"],
+["amazing",2,"Causing great surprise or admiration.","A|maz|ing"],
+["amount",2,"A quantity or total.","A|mount"],
+["apartment",2,"A set of rooms used as a home.","A|part|ment"],
+["arrange",2,"To put things in a particular order.","Ar|range"],
+["attention",2,"Notice or careful consideration.","At|ten|tion"],
+["available",2,"Able to be used or obtained.","A|vail|able"],
+["balance",2,"A steady position or an amount remaining.","Bal|ance"],
+["belong",2,"To be the property of or fit in with.","Be|long"],
+["bicycle",2,"A two-wheeled vehicle powered by pedals.","Bi|cy|cle"],
+["careful",2,"Taking care to avoid mistakes or danger.","Care|ful"],
+["comfortable",2,"Giving a feeling of ease and relaxation.","Com|fort|able"],
+["complete",2,"Having all necessary parts; finished.","Com|plete"],
+["continue",2,"To keep going without stopping.","Con|tin|ue"],
+["decide",2,"To make a choice.","De|cide"],
+["describe",2,"To say what someone or something is like.","De|scribe"],
+["differentiate",2,"To recognize or show how things are different.","Dif|fer|en|ti|ate"],
+["difficult",2,"Not easy to do or understand.","Dif|fi|cult"],
+["direction",2,"The path or way in which something moves.","Di|rec|tion"],
+["education",2,"The process of teaching and learning.","Ed|u|ca|tion"],
+["exercise",2,"Physical activity or practice to improve a skill.","Ex|er|cise"],
+["favourite",2,"Preferred above all others; British spelling of favorite.","Fa|vour|ite"],
+["grammar",2,"The rules that govern how a language works.","Gram|mar"],
+["important",2,"Having great value or significance.","Im|por|tant"],
+["journey",2,"Travel from one place to another.","Jour|ney"],
+["message",2,"Information sent from one person to another.","Mes|sage"],
+["natural",2,"Existing in nature; not made by people.","Nat|ur|al"],
+["opinion",2,"A belief or view about something.","O|pin|ion"],
+["possible",2,"Able to happen or be done.","Pos|si|ble"],
+["remember",2,"To keep or bring something back to mind.","Re|mem|ber"],
+["schedule",2,"A plan showing when things will happen.","Sched|ule"],
+["sentence",2,"A set of words expressing a complete thought.","Sen|tence"],
+["special",2,"Different from or more important than usual.","Spe|cial"],
+["usually",2,"In most situations; most of the time.","U|su|al|ly"],
+["absence",3,"The state of not being present.","Ab|sence"],
+["accept",3,"To receive or agree to something.","Ac|cept"],
+["access",3,"The ability or right to enter or use something.","Ac|cess"],
+["accident",3,"An unexpected event, often causing damage.","Ac|ci|dent"],
+["across",3,"From one side to the other.","A|cross"],
+["actually",3,"In fact; really.","Ac|tu|al|ly"],
+["argument",3,"A disagreement or a reason supporting an idea.","Ar|gu|ment"],
+["businessman",3,"A man who works in or manages a business.","Busi|ness|man"],
+["colleague",3,"A person you work with.","Col|league"],
+["committee",3,"A group appointed to do a particular job.","Com|mit|tee"],
+["comparison",3,"The act of examining similarities and differences.","Com|par|i|son"],
+["competition",3,"An event in which people try to win.","Com|pe|ti|tion"],
+["congratulate",3,"To express pleasure at someone’s success.","Con|grat|u|late"],
+["deceive",3,"To make someone believe something untrue.","De|ceive"],
+["desperate",3,"Feeling that there is little hope.","Des|per|ate"],
+["disappear",3,"To stop being visible or present.","Dis|ap|pear"],
+["embarrassment",3,"A feeling of awkwardness or shame.","Em|bar|rass|ment"],
+["excellent",3,"Extremely good; of very high quality.","Ex|cel|lent"],
+["grammarian",3,"A person who studies or explains grammar.","Gram|mar|i|an"],
+["imagination",3,"The ability to form ideas or pictures in the mind.","Im|ag|i|na|tion"],
+["knowledgeable",3,"Well informed or educated about a subject.","Know|ledge|able"],
+["leisure",3,"Free time when you are not working.","Lei|sure"],
+["lightning",3,"A flash of electricity in the sky during a storm.","Light|ning"],
+["marriage",3,"The legally or formally recognized union of partners.","Mar|riage"],
+["occasionally",3,"Sometimes, but not regularly.","Oc|ca|sion|al|ly"],
+["parallel",3,"Side by side and always the same distance apart.","Par|al|lel"],
+["possess",3,"To own or have something.","Pos|sess"],
+["professional",3,"Relating to a paid occupation or skilled work.","Pro|fes|sion|al"],
+["questioning",3,"Asking questions or expressing doubt.","Ques|tion|ing"],
+["referred",3,"Directed or mentioned someone or something.","Re|ferred"],
+["relevant",3,"Closely connected to the subject.","Rel|e|vant"],
+["soldier",3,"A member of an army.","Sol|dier"],
+["strength",3,"The quality of being strong.","Strength"],
+["tomatoes",3,"Plural of tomato, a soft edible fruit.","To|ma|toes"],
+["vacuum",3,"A space with little or no matter; also a cleaning device.","Vac|u|um"],
+["writing",3,"The activity of forming words on a surface or screen.","Writ|ing"],
+["academic",4,"Relating to education, study, or scholarly work.","Ac|a|dem|ic"],
+["analyse",4,"To examine something carefully in detail.","An|a|lyse"],
+["analysis",4,"A detailed examination of something.","A|nal|y|sis"],
+["approach",4,"A way of dealing with a situation or problem.","Ap|proach"],
+["appropriate",4,"Suitable or right for a particular situation.","Ap|pro|pri|ate"],
+["assess",4,"To judge or evaluate the quality or value of something.","As|sess"],
+["assumption",4,"Something accepted as true without proof.","As|sump|tion"],
+["authority",4,"The power or right to give orders or make decisions.","Au|thor|i|ty"],
+["beneficial",4,"Producing a good or helpful effect.","Ben|e|fi|cial"],
+["capacity",4,"The ability or amount that something can contain.","Ca|pac|i|ty"],
+["circumstance",4,"A fact or condition connected with an event.","Cir|cum|stance"],
+["concept",4,"A general idea or understanding.","Con|cept"],
+["conclusion",4,"A judgment reached after considering information.","Con|clu|sion"],
+["consequence",4,"A result or effect of an action.","Con|se|quence"],
+["considerable",4,"Large in size, amount, or importance.","Con|sid|er|able"],
+["consistent",4,"Acting or happening in the same way over time.","Con|sis|tent"],
+["constitute",4,"To form or make up something.","Con|sti|tute"],
+["consume",4,"To use, eat, or drink something.","Con|sume"],
+["contribute",4,"To give or add something to a shared result.","Con|trib|ute"],
+["controversy",4,"Public disagreement about an issue.","Con|tro|ver|sy"],
+["data",4,"Facts or information used for analysis.","Da|ta"],
+["demonstrate",4,"To show clearly through evidence or example.","Dem|on|strate"],
+["distribution",4,"The way something is shared or spread.","Dis|tri|bu|tion"],
+["economic",4,"Relating to money, trade, or the economy.","Ec|o|nom|ic"],
+["emphasis",4,"Special importance or attention given to something.","Em|pha|sis"],
+["establish",4,"To set up or prove something firmly.","Es|tab|lish"],
+["evaluate",4,"To judge the value, quality, or importance of something.","E|val|u|ate"],
+["evidence",4,"Information that helps show whether something is true.","Ev|i|dence"],
+["factor",4,"One of the things that influences a result.","Fac|tor"],
+["function",4,"The purpose or activity of something.","Func|tion"],
+["identify",4,"To recognize or name someone or something.","I|den|ti|fy"],
+["impact",4,"A strong effect or influence.","Im|pact"],
+["indicate",4,"To point out or show something.","In|di|cate"],
+["individual",4,"A single person or thing.","In|di|vid|u|al"],
+["interpret",4,"To explain the meaning of something.","In|ter|pret"],
+["method",4,"A particular way of doing something.","Meth|od"],
+["occur",4,"To happen or take place.","Oc|cur"],
+["principle",4,"A basic rule, belief, or idea.","Prin|ci|ple"],
+["theory",4,"A set of ideas explaining something.","The|o|ry"],
+["ambiguous",5,"Having more than one possible meaning.","Am|big|u|ous"],
+["anomaly",5,"Something that differs from what is normal or expected.","A|nom|a|ly"],
+["articulate",5,"Able to express ideas clearly and effectively.","Ar|tic|u|late"],
+["assertive",5,"Confidently expressing opinions or needs.","As|ser|tive"],
+["coherent",5,"Logical, clear, and easy to understand.","Co|her|ent"],
+["compelling",5,"Very convincing or able to hold attention.","Com|pel|ling"],
+["comprehensive",5,"Including nearly everything; complete.","Com|pre|hen|sive"],
+["concurrent",5,"Happening at the same time.","Con|cur|rent"],
+["confidential",5,"Intended to be kept secret or private.","Con|fi|den|tial"],
+["connotation",5,"An idea or feeling suggested by a word beyond its literal meaning.","Con|no|ta|tion"],
+["correlation",5,"A connection or relationship between two things.","Cor|re|la|tion"],
+["criterion",5,"A standard used to judge or decide something.","Cri|te|ri|on"],
+["cumulative",5,"Increasing by adding more over time.","Cu|mu|la|tive"],
+["dilemma",5,"A difficult situation requiring a choice.","Di|lem|ma"],
+["diminish",5,"To become or make something smaller or less.","Di|min|ish"],
+["discrepancy",5,"A difference between things that should match.","Dis|crep|an|cy"],
+["eloquent",5,"Fluent and persuasive in speaking or writing.","El|o|quent"],
+["empirical",5,"Based on observation or experiment rather than theory alone.","Em|pir|i|cal"],
+["exacerbate",5,"To make a problem or bad situation worse.","Ex|ac|er|bate"],
+["feasible",5,"Possible and practical to do.","Fea|si|ble"],
+["fluctuate",5,"To rise and fall irregularly.","Fluc|tu|ate"],
+["hypothesis",5,"A proposed explanation that can be tested.","Hy|poth|e|sis"],
+["inevitable",5,"Certain to happen; unavoidable.","In|ev|i|ta|ble"],
+["infrastructure",5,"The basic systems and services a society needs.","In|fra|struc|ture"],
+["innovation",5,"A new idea, method, or improvement.","In|no|va|tion"],
+["integrity",5,"The quality of being honest and having strong principles.","In|teg|ri|ty"],
+["legitimate",5,"Lawful, genuine, or reasonable.","Le|git|i|mate"],
+["mitigate",5,"To make something less severe or harmful.","Mit|i|gate"],
+["paradigm",5,"A typical model or pattern of something.","Par|a|digm"],
+["pervasive",5,"Spreading widely throughout an area or group.","Per|va|sive"],
+["plausible",5,"Seeming reasonable or likely to be true.","Plau|si|ble"],
+["preliminary",5,"Happening before the main part; introductory.","Pre|lim|i|nary"],
+["profound",5,"Very great or intense; showing deep understanding.","Pro|found"],
+["proportion",5,"A part or share considered in relation to the whole.","Pro|por|tion"],
+["redundant",5,"No longer needed or useful.","Re|dun|dant"],
+["resilient",5,"Able to recover quickly from difficulty.","Re|sil|ient"],
+["rigorous",5,"Very thorough, careful, and accurate.","Rig|or|ous"],
+["substantial",5,"Large in amount, value, or importance.","Sub|stan|tial"],
+["sustainable",5,"Able to continue without exhausting resources.","Sus|tain|able"],
+["undermine",5,"To weaken something gradually or secretly.","Un|der|mine"]
+];
+const KEY='simpleSpellingList.v1';
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const favorites=new Set(saved.favorites||[]);
+const custom=saved.custom||[];
+const chunkEdits=saved.chunkEdits||{};
+const progress=saved.progress||{};
+const sentenceDrafts=saved.sentenceDrafts||{};
+const rootInfo={different:['differ','I beg to differ.'],difference:['differ','We differ on this point.'],differentiate:['differ','The two ideas differ.'],differently:['differ','People differ in their opinions.'],importance:['important','This task is important.'],important:['important','This task is important.'],appearance:['appear','The stars appear at night.'],appear:['appear','The stars appear at night.'],confidence:['confident','She feels confident.'],confident:['confident','She feels confident.'],assistance:['assist','Can you assist me?'],assistant:['assist','I assist my teacher.'],patience:['patient','The patient waited calmly.'],patient:['patient','The patient waited calmly.'],performance:['perform','They perform on stage.'],performer:['perform','They perform on stage.'],experience:['experience','I experience new things when I travel.'],experienced:['experience','I experience new things when I travel.'],guidance:['guide','The guide showed us the way.'],guideline:['guide','The guide showed us the way.'],evidence:['evident','The answer is evident.'],allowance:['allow','Please allow me to explain.'],convenience:['convenient','This time is convenient.'],convenient:['convenient','This time is convenient.'],distance:['distant','The mountains look distant.'],distant:['distance','The distance is short.'],presence:['present','She is present today.'],present:['present','I present my idea.'],significance:['significant','This change is significant.'],significant:['signify','These marks signify progress.'],finance:['finance','She works in finance.'],romance:['romance','The novel tells a romance.'],nuisance:['nuisance','The noise is a nuisance.'],entrance:['enter','Please enter the room.'],insurance:['insure','You should insure the car.'],occurrence:['occur','Mistakes occur sometimes.'],maintenance:['maintain','We maintain the garden.'],independent:['depend','You can depend on yourself.'],independence:['depend','You can depend on yourself.'],successful:['succeed','I hope you succeed.'],success:['succeed','I hope you succeed.'],unnecessary:['necessary','This step is necessary.'],responsibility:['responsible','Be responsible for your work.'],responsible:['respond','Please respond to the question.'],achievement:['achieve','I want to achieve my goal.'],acknowledgment:['acknowledge','I acknowledge your effort.'],interpretation:['interpret','How do you interpret this sentence?'],inconvenience:['convenient','This time is convenient.'],acquaintance:['acquaint','I acquaint myself with new ideas.'],unprecedented:['precedent','There is no precedent for this.'],perseverance:['persevere','You must persevere.'],pronunciation:['pronounce','Please pronounce the word clearly.'],convenient:['convenient','This time is convenient.'],existence:['exist','Do ghosts exist?'],vulnerable:['vulnerability','The child showed vulnerability.'],irresistible:['resist','I resist the temptation.'],incomprehensible:['comprehend','I comprehend the explanation.'],conscientious:['conscience','Listen to your conscience.'],consciousness:['conscious','She is conscious and alert.'],extraordinary:['ordinary','This is an ordinary day.'],immediately:['immediate','We need an immediate response.'],accidentally:['accident','That was an accident.'],interesting:['interest','I have an interest in history.'],interested:['interest','I have an interest in history.'],successful:['succeed','I hope you succeed.'],beautiful:['beauty','The beauty of the view amazed me.'],beautifully:['beauty','The beauty of the view amazed me.'],necessary:['necessary','This step is necessary.'],unnecessary:['necessary','This step is necessary.'],separate:['separate','Keep the two groups separate.'],separately:['separate','Keep the two groups separate.'],believe:['belief','I believe you.'],belief:['believe','I believe you.'],receive:['receive','I receive letters.'],friendship:['friend','My friend called me.'],friendly:['friend','My friend called me.'],business:['busy','I am busy today.'],probably:['probable','That is probable.'],really:['real','This is real.'],environment:['environ','The trees surround the house.'],government:['govern','They govern the country.'],knowledge:['know','I know the answer.'],language:['language','English is a language.'],beginning:['begin','We begin now.'],immediately:['immediate','We need an immediate response.'],familiar:['familiar','Her voice sounds familiar.'],successful:['succeed','I hope you succeed.'],indispensable:['dispense','Please dispense the medicine carefully.'],simultaneously:['simultaneous','The events were simultaneous.'],exhilarating:['exhilarate','The ride can exhilarate you.'],magnificent:['magnificence','The magnificence of the palace amazed us.'],meticulous:['meticulous','She is meticulous about details.']};
+const words=starter.map((r,i)=>{const info=rootInfo[r[0].toLowerCase()]||[r[0].toLowerCase(),''];return {id:'s'+i,word:r[0],group:r[1],definition:r[2],chunks:(chunkEdits[r[0]]||r[3]).split('|'),root:info[0],rootExample:info[1],custom:false}});
+custom.forEach((r,i)=>words.push({...r,root:r.root||r.word,rootExample:r.rootExample||'',id:'c'+i,custom:true,group:0}));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function persist(){localStorage.setItem(KEY,JSON.stringify({favorites:[...favorites],custom,chunkEdits,progress,sentenceDrafts}))}
+function wordParts(word){
+ const lower=word.toLowerCase();
+ const expand=(kind)=>morphs.filter(x=>x[0]===kind).flatMap(x=>x[1].split('/').map(v=>kind==='prefix'?v.trim().replace(/-$/,''):v.trim().replace(/^-/,''))).filter(Boolean);
+ const prefixes=[...new Set(expand('prefix'))].sort((a,b)=>b.length-a.length);
+ const suffixes=[...new Set(expand('suffix'))].sort((a,b)=>b.length-a.length);
+ const prefix=prefixes.find(p=>lower.startsWith(p)&&lower.length-p.length>=3)||'';
+ const suffix=suffixes.find(x=>lower.endsWith(x)&&lower.length-x.length-(prefix?prefix.length:0)>=2)||'';
+ return {prefix,suffix};
+}
+function highlightWord(word){
+ const {prefix,suffix}=wordParts(word);let start=0,end=word.length,html='';
+ if(prefix){html+=`<span class="word-part-prefix" data-part-audio="${esc(prefix)}" title="Click to hear this prefix">${esc(word.slice(0,prefix.length))}</span>`;start=prefix.length;}
+ if(suffix){end=word.length-suffix.length;}
+ if(end<start)end=start;
+ html+=esc(word.slice(start,end));
+ if(suffix)html+=`<span class="word-part-suffix" data-part-audio="${esc(suffix)}" title="Click to hear this suffix">${esc(word.slice(end))}</span>`;
+ return html;
+}
+const cambridgeExamples={differ:'I beg to differ with you on that point.',different:'She seems to wear something different every day.'};
+function exampleSentence(word){const examples={beautiful:'The garden looked beautiful after the rain.',different:cambridgeExamples.different,because:'I stayed inside because it was raining.',definitely:'I will definitely finish this task.',separate:'Please keep the clean clothes separate.',necessary:'It is necessary to check your work.',enough:'We have enough time to finish before dinner.',thought:'I thought about the question carefully.',through:'Sunlight came through the window.',although:'Although it was late, she kept reading.',believe:'I believe that practice makes progress.',receive:'You will receive an email tomorrow.',friend:'My friend helped me study.',weird:'That was a weird coincidence.',business:'Her family runs a small business.',people:'People learn in different ways.',always:'I always review difficult words.',until:'Wait until the lesson begins.',probably:'It will probably rain later.',really:'I really enjoyed the story.',environment:'We should protect the environment.',especially:'I especially enjoy learning new words.',experience:'The trip was a wonderful experience.',government:'The government announced a new plan.',knowledge:'Reading can increase your knowledge.',language:'English is spoken around the world.',occasion:'We met on a special occasion.',beginning:'The beginning of the book was exciting.',accidentally:'I accidentally left my keys at home.',immediately:'Please call me immediately.',interesting:'That is an interesting idea.',familiar:'Her voice sounded familiar.',restaurant:'We ate dinner at a nearby restaurant.',calendar:'I marked the date on my calendar.',february:'February is usually the shortest month.',library:'I borrowed a novel from the library.',medicine:'Take the medicine as directed by your doctor.',tomorrow:'I have an appointment tomorrow.',wednesday:'The meeting is on Wednesday.',successful:'Careful planning helped make the project successful.',accommodate:'The hotel can accommodate up to 200 guests.',privilege:'It was a privilege to meet the author.',conscious:'She was still conscious when the ambulance arrived.',recommend:'Would you recommend this book to a friend?',embarrassed:'He felt embarrassed when he forgot her name.',guarantee:'The shop offers a two-year guarantee.',maintenance:'The car needs regular maintenance.',independent:'She became financially independent after graduation.',questionnaire:'Please complete the questionnaire before the interview.',rhythm:'The drummer kept a steady rhythm.',foreign:'He enjoys learning foreign languages.',cemetery:'The old cemetery is behind the church.',mischievous:'The mischievous puppy stole a sock.',perseverance:'Her perseverance helped her finish the degree.',exaggerate:'He tends to exaggerate when telling stories.',occurrence:'Power cuts are a rare occurrence here.',pronunciation:'The pronunciation of this word is difficult.',convenient:'Online banking is convenient for busy people.',discipline:'Learning a language requires patience and discipline.',sincerely:'I sincerely hope everything goes well.',significant:'There has been a significant improvement in her writing.',particular:'Is there a particular reason you chose this one?',opportunity:'This job is a great opportunity to gain experience.',extraordinary:'The team achieved an extraordinary result.',entrepreneur:'The entrepreneur started a business from her kitchen.',responsibility:'It is your responsibility to lock the door.',consciousness:'The patient slowly regained consciousness.',achievement:'Winning the competition was a major achievement.',acknowledgment:'She sent an acknowledgment of the invitation.',controversial:'The decision was controversial among local residents.',miscellaneous:'The drawer contains miscellaneous items.',interpretation:'There are several possible interpretations of the poem.',unnecessary:'There is no need to make unnecessary changes.',existence:'Scientists are still searching for evidence of life beyond Earth.',category:'Which category does this product belong to?',hierarchy:'The company has a clear management hierarchy.',vulnerable:'Young children are particularly vulnerable to infection.',idiosyncrasy:'One of his idiosyncrasies is collecting unusual hats.',onomatopoeia:'“Buzz” is an example of onomatopoeia.',inconvenience:'We apologise for any inconvenience caused.',sophisticated:'The software uses a sophisticated system of security checks.',unprecedented:'The country experienced unprecedented levels of rainfall.',acquaintance:'I met an old acquaintance at the airport.',conscientious:'She is a conscientious student who checks every detail.',irresistible:'The smell of fresh bread was irresistible.',entrepreneurial:'She has strong entrepreneurial skills.',incomprehensible:'The instructions were incomprehensible without the diagram.',bureaucracy:'The application was delayed by unnecessary bureaucracy.',liaison:'She acts as a liaison between the two departments.',subconscious:'A sound can trigger a subconscious memory.',annihilate:'The storm threatened to annihilate the small village.',deteriorate:'The building began to deteriorate after years without repairs.',magnificent:'The palace looks magnificent at sunset.',meticulous:'He is meticulous about keeping his records accurate.',simultaneously:'The two alarms went off simultaneously.',exhilarating:'Riding the roller coaster was exhilarating.',indispensable:'A reliable dictionary is indispensable when studying a language.'};return examples[word.toLowerCase()]||''}
+function cambridgeUrl(word){return 'https://dictionary.cambridge.org/dictionary/english/'+encodeURIComponent(String(word).toLowerCase())}
+
+function voices(){if(!('speechSynthesis'in window))return;const chosen=$('voice').value;const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));$('voice').innerHTML='<option value="">Default English voice</option>'+vs.map(v=>`<option value="${esc(v.name)}">${esc(v.name)} · ${esc(v.lang)}</option>`).join('');if(vs.some(v=>v.name===chosen))$('voice').value=chosen}
+if('speechSynthesis'in window){voices();speechSynthesis.onvoiceschanged=voices}
+function speak(word){if(!('speechSynthesis'in window)){alert('Audio is not supported by this browser.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word);u.lang='en-US';u.rate=+$('speed').value;const v=speechSynthesis.getVoices().find(v=>v.name===$('voice').value);if(v)u.voice=v;speechSynthesis.speak(u)}
+function render(){
+ const q=$('search').value.trim().toLowerCase(),f=$('filter').value;
+ const list=words.filter(w=>(!q||w.word.toLowerCase().includes(q))&&(f==='all'||(f==='favorites'?favorites.has(w.id):(f==='custom'?w.custom:!w.custom&&w.group===+f))));
+ $('summary').textContent=`Showing ${list.length} of ${words.length} words · ${favorites.size} favorites`;
+ $('wordList').innerHTML=list.map(w=>`<article class="word-card" data-id="${esc(w.id)}">
+ <div class="word-head"><div class="word">${highlightWord(w.word)}</div><span class="tag">${w.custom?'Your word':'Group '+w.group}</span><button class="star ${favorites.has(w.id)?'on':''}" data-fav="${esc(w.id)}" title="Add to favorites" aria-label="Toggle favorite">${favorites.has(w.id)?'★':'☆'}</button></div>
+ <div class="chunks">${w.chunks.map(esc).join(' – ')}</div>
+ ${w.definition?`<p class="definition">${esc(w.definition)}</p>`:''}
+ <div class="word-example"><strong>Root / base word:</strong> <b>${esc(w.root||w.word)}</b><div class="morph-example">${w.rootExample?`<b>Example:</b> ${esc(w.rootExample)}`:'<span class="muted">No root example added yet. Open Cambridge to see usage examples.</span>'}</div><div class="morph-note"><a href="${cambridgeUrl(w.root||w.word)}" target="_blank" rel="noopener">Cambridge Dictionary: ${esc(w.root||w.word)}</a></div></div>
+ <div class="word-example"><strong>Example:</strong> ${exampleSentence(w.word)?esc(exampleSentence(w.word)):'<span class="muted">Open Cambridge Dictionary for real usage examples.</span>'}<div class="morph-note"><a href="${cambridgeUrl(w.word)}" target="_blank" rel="noopener">Cambridge Dictionary: ${esc(w.word)}</a></div><label for="sentence-${esc(w.id)}">Write your own sentence using <b>${esc(w.word)}</b></label><input class="sentence-input" id="sentence-${esc(w.id)}" data-sentence="${esc(w.id)}" type="text" placeholder="Write a sentence of your own..." value="${esc(sentenceDrafts[w.id]||'')}"></div>
+ <div class="actions"><button data-audio="${esc(w.id)}">🔊 Listen</button><button data-edit="${esc(w.id)}">Edit chunks</button></div>
+ <div class="answer-row"><input type="text" data-answer="${esc(w.id)}" placeholder="Type the word here..." autocomplete="off" spellcheck="false"><button class="primary" data-check="${esc(w.id)}">Check spelling</button></div>
+ <div class="feedback" data-feedback="${esc(w.id)}">${progress[w.id]||''}</div>
+ </article>`).join('')||'<p class="muted">No words match this filter.</p>';
+ $('wordList').querySelectorAll('[data-audio]').forEach(b=>b.onclick=()=>speak(words.find(w=>w.id===b.dataset.audio).word));
+ $('wordList').querySelectorAll('[data-part-audio]').forEach(part=>part.onclick=()=>speak(part.dataset.partAudio));
+ $('wordList').querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const id=b.dataset.fav;favorites.has(id)?favorites.delete(id):favorites.add(id);persist();render()});
+ $('wordList').querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>check(b.dataset.check));
+ $('wordList').querySelectorAll('[data-answer]').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')check(i.dataset.answer)}));
+ $('wordList').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editChunks(b.dataset.edit));
+ $('wordList').querySelectorAll('[data-sentence]').forEach(i=>i.addEventListener('input',()=>{sentenceDrafts[i.dataset.sentence]=i.value;persist()}));
+}
+function check(id){const w=words.find(x=>x.id===id),input=document.querySelector(`[data-answer="${CSS.escape(id)}"]`),fb=document.querySelector(`[data-feedback="${CSS.escape(id)}"]`);if(!input.value.trim()){fb.textContent='Type your answer first.';fb.className='feedback incorrect';return}if(input.value.trim().toLowerCase()===w.word.toLowerCase()){fb.textContent='✓ Correct! Well done.';fb.className='feedback correct';progress[id]='✓ Correct!'}else{fb.textContent='Not quite. Check the spelling and try again.';fb.className='feedback incorrect';progress[id]='';}persist()}
+function editChunks(id){const w=words.find(x=>x.id===id);const current=w.chunks.join('|');const answer=prompt(`Edit the chunks for "${w.word}". Separate chunks with |\\nExample: Bea|Uti|Ful`,current);if(answer===null)return;const parts=answer.split('|').map(x=>x.trim()).filter(Boolean);if(!parts.length||parts.join('').toLowerCase()!==w.word.toLowerCase()){alert('The chunks must join together to spell the word exactly.');return}if(w.custom){const item=custom.find(x=>x.word===w.word);item.chunks=parts}else{chunkEdits[w.word]=parts.join('|')}persist();location.reload()}
+$('search').oninput=render;$('filter').onchange=render;
+$('speed').oninput=()=>$('speedLabel').textContent=(+$('speed').value).toFixed(2)+'×';
+$('theme').onchange=()=>document.body.classList.toggle('light',$('theme').value==='light');
+$('brightness').oninput=()=>{$('brightLabel').textContent=$('brightness').value+'%';document.body.style.filter=`brightness(${$('brightness').value/100})`};
+$('addToggle').onclick=()=>$('addPanel').classList.toggle('hidden');$('cancelAdd').onclick=()=>$('addPanel').classList.add('hidden');
+$('saveNew').onclick=()=>{const word=$('newWord').value.trim(),chunks=$('newChunks').value.split('|').map(x=>x.trim()).filter(Boolean),definition=$('newDef').value.trim(),root=$('newRoot').value.trim()||word,rootExample=$('newRootExample').value.trim();const fb=$('addFeedback');if(!word||!chunks.length){fb.textContent='Enter a word and its chunks.';return}if(!/^[A-Za-z][A-Za-z'-]*$/.test(word)||chunks.join('').toLowerCase()!==word.toLowerCase()){fb.textContent='Check the word and make sure the chunks join to spell it exactly.';return}if(words.some(w=>w.word.toLowerCase()===word.toLowerCase())){fb.textContent='That word is already on the list.';return}custom.push({word,definition,chunks,root,rootExample,group:0});persist();location.reload()};
+
+const morphs=[
+['prefix','un-','not; the opposite of','unknown, unclear, untidy, unlock, unsafe, unusual','Often added to adjectives.'],['prefix','re-','again; back','reread, replay, refill, rebuild, reconsider, reorganize','The spelling of the base word usually stays the same.'],['prefix','pre-','before','prepay, preschool, pretest, precaution, prearrange, preselect','Think of something happening earlier.'],['prefix','dis-','not; opposite; apart','disappear, disapprove, disobey, disarm, disadvantage, disqualify','Meaning depends on the word.'],['prefix','mis-','wrongly; badly','mislead, misbehave, misjudge, misinform, misinterpret, miscalculate','The prefix means something is done incorrectly.'],['prefix','non-','not; absence of','nonfiction, nonessential, nonviolent, nonresident, nonpayment, nonverbal','Usually keeps its hyphen-free form in common words.'],['prefix','over-','too much; above','overheat, overestimate, overcharge, overwork, overuse, overconfident','Can indicate excess or position.'],['prefix','under-','too little; below','underestimate, undercook, underdeveloped, underweight, underpaid, underground','Can indicate insufficient amount or lower position.'],['prefix','pro-','forward; in favour of; before','proactive, prolong, propel, progress, promote, prologue','Often suggests movement forward or support for something.'],['prefix','post-','after','postpone, postdate, postnatal, postscript, postwar, postproduction','Means after an event or stage.'],['prefix','inter-','between; among','interact, interconnect, interdependent, intercontinental, intermission, interview','Often connects groups or things.'],['prefix','intra-','within','intracellular, intranet, intrapersonal, intrastate, intramuscular, intraregional','Do not confuse intra- (within) with inter- (between).'],['prefix','sub-','under; below; secondary','substandard, submerge, subsection, subdivide, subheading, subzero','Often keeps the spelling of the root.'],['prefix','super-','above; beyond; very','supervise, superior, supercharge, superpower, superimpose, supersensitive','Meaning varies by word.'],['prefix','trans-','across; beyond; change','transatlantic, translate, transmit, transplant, transition, translucent','Often signals movement or change.'],['prefix','anti-','against; opposed to','anticlockwise, antiwar, anti-inflammatory, antisocial, antifreeze, anti-aging','Usually joins directly to the root.'],['prefix','auto-','self; by itself','autograph, autonomy, autopilot, autosave, autoimmune, autobiography','Think of self or independent action.'],['prefix','bi-','two; twice','bilingual, bimonthly, bilateral, binoculars, bipartisan, bipedal','Be careful: biweekly can mean every two weeks or twice a week.'],['prefix','co-','together; jointly','cooperate, coordinate, coexist, cofounder, coworker, coauthor','A hyphen may be used when it improves clarity.'],['prefix','de-','reverse; remove; reduce','decompose, dehydrate, deflate, decentralize, demotivate, decode','Often indicates removal or reversal.'],['prefix','en-/em-','cause to become; put into','encourage, enlarge, enrich, empower, embody, embed','The form often adjusts to the sound or spelling of the root.'],['prefix','ex-','former; out of','exclude, exhale, export, extract, exclaim, excommunicate','Meanings differ; ex- for former is commonly hyphenated.'],['prefix','im-/in-/il-/ir-','not; opposite of','impatient, imperfect, inaccurate, incapable, illogical, irresponsible','The negative form changes to fit the following sound: im-, il-, ir-.'],['prefix','semi-','half; partly','semicircle, semicolon, semidetached, semiautomatic, semiannual, semisweet','Means partly or half.'],['prefix','multi-','many; multiple','multilingual, multicolored, multinational, multipurpose, multiplication, multistory','A useful clue for words involving many parts.'],['prefix','micro-','small','microphone, microprocessor, microclimate, microeconomics, microbe, microfiction','Often appears in science and technology.'],['prefix','tele-','distance; far away','telegraph, telecommunication, teleconference, telephoto, telemarketing, telemedicine','Often relates to communication or viewing at a distance.'],['prefix','fore-','before; in front','forewarn, foretell, foreword, forethought, foreknowledge, foreground','Can refer to anticipation or front position.'],
+['suffix','-able','can be; capable of being','adjustable, affordable, believable, manageable, noticeable, suitable, understandable, dependable','Often attaches to a complete base word: read + able.'],['suffix','-ible','can be; capable of being','accessible, audible, credible, edible, eligible, flexible, legible, reversible, sensible, terrible','There is no perfect rule to choose -able or -ible; learn word families.'],['suffix','-ance','state, quality, or action','acceptance, allowance, annoyance, distance, entrance, insurance, performance, resistance','Compare with -ence; spelling is often word-specific.'],['suffix','-ence','state, quality, or action','absence, adolescence, audience, competence, dependence, evidence, patience, preference','Learn related forms: different → difference.'],['suffix','-ant','person or thing that does; having a quality','brilliant, assistant, contestant, applicant, participant, occupant, observant','Often pairs with -ance, but not always predictably.'],['suffix','-ent','having a quality; person or thing that does','confident, convenient, different, frequent, independent, intelligent, persistent','Often pairs with -ence.'],['suffix','-ally','in a particular way; related adverb ending','accidentally, basically, emotionally, eventually, finally, generally, naturally, originally','Often formed from an adjective ending in -al + -ly: personal → personally.'],['suffix','-ly','in a particular manner; forms adverbs','badly, calmly, clearly, eagerly, gently, quietly, safely, suddenly','Not every -ly word is an adverb: friendly is an adjective.'],['suffix','-ful','full of; having','colorful, doubtful, grateful, meaningful, peaceful, powerful, successful, thoughtful','One L in -ful, even when the base ends in L.'],['suffix','-fully','in a full or complete manner','gratefully, meaningfully, peacefully, powerfully, successfully, thoughtfully, truthfully, carefully','Two Ls in -fully: -ful + -ly.'],['suffix','-less','without; lacking','fearless, harmless, homeless, powerless, restless, speechless, useless, worthless','Opposite in meaning to -ful in many word pairs.'],['suffix','-ness','state or quality','awareness, brightness, kindness, loneliness, politeness, sadness, weakness, willingness','Often added to adjectives: happy → happiness.'],['suffix','-ment','result, process, or state','amazement, arrangement, commitment, excitement, improvement, judgement, payment, treatment','Usually added to a verb.'],['suffix','-tion','act, process, or result','attention, connection, invention, invitation, location, protection, reduction, solution','Often appears in nouns related to verbs ending in -ate.'],['suffix','-sion','act, state, or result','admission, conclusion, confusion, decision, discussion, extension, permission, television','The spelling often depends on the base word; compare decide → decision.'],['suffix','-ity','state or quality','curiosity, equality, flexibility, generosity, possibility, popularity, security, similarity','Sometimes changes the base spelling: active → activity.'],['suffix','-ous','having a quality; full of','ambitious, anxious, cautious, continuous, enormous, generous, nervous, poisonous','Often forms adjectives.'],['suffix','-ious','having a quality','delicious, glorious, hilarious, mysterious, nutritious, obvious, precious, various','The i belongs to the ending; check the root spelling.'],['suffix','-ive','having a tendency or nature','attractive, competitive, decisive, expensive, imaginative, persuasive, productive, supportive','Often forms adjectives from verbs or related roots.'],['suffix','-er','person or thing that does; comparative ending','builder, driver, learner, painter, reader, singer, swimmer, writer','Can form agent nouns or compare two things.'],['suffix','-or','person or thing that does','advisor, collector, director, editor, inventor, operator, professor, translator','Some agent nouns use -or rather than -er; learn the word.'],['suffix','-ist','person associated with a field or belief','cyclist, dentist, economist, journalist, novelist, pharmacist, specialist, tourist','Often names a role or specialist.'],['suffix','-ism','belief, system, or practice','capitalism, criticism, feminism, heroism, optimism, realism, socialism, symbolism','Often forms abstract nouns.'],['suffix','-ize','to make or become','apologize, categorize, criticize, finalize, memorize, prioritize, recognize, summarize','British English also commonly uses -ise in many words.'],['suffix','-ise','to make or become','advertise, advise, compromise, exercise, improvise, supervise, revise, televise','Common British spelling variant of -ize.'],['suffix','-en','to make or become','brighten, deepen, lengthen, loosen, sharpen, shorten, strengthen, tighten','Often changes an adjective into a verb.'],['suffix','-ship','state, condition, skill, or relationship','citizenship, companionship, ownership, partnership, scholarship, sponsorship, workmanship, relationship','Often forms nouns.'],['suffix','-hood','state, period, or group','brotherhood, likelihood, motherhood, neighborhood, parenthood, priesthood, sisterhood, statehood','Often describes a stage or collective condition.'],['suffix','-ward/-wards','direction or movement','eastward, homeward, inward, onward, outward, southward, westward, afterwards','Both -ward and -wards occur; usage can vary by region.'],['suffix','-dom','state, condition, or domain','boredom, freedom, martyrdom, stardom, officialdom, kingdom, wisdom, fandom','Often forms nouns.'],['suffix','-al','related to; having the nature of','arrival, coastal, cultural, national, personal, seasonal, traditional, universal','Often forms adjectives from nouns.'],['suffix','-ary','related to; connected with','anniversary, boundary, contemporary, extraordinary, imaginary, preliminary, revolutionary, temporary','Common in adjectives and nouns; the exact role varies by word.'],['suffix','-ery','place, practice, or collection','bravery, cookery, delivery, fishery, greenery, jewellery, robbery, scenery','Often forms nouns; do not confuse it with -ary.'],['suffix','-ory','related to; serving a function','advisory, compulsory, introductory, mandatory, sensory, territory, transitory, satisfactory','Often forms adjectives, and sometimes nouns.'],['suffix','-ic','having the nature of; related to','athletic, dramatic, economic, historic, poetic, scientific, specific, volcanic','Often forms adjectives from nouns.'],['suffix','-ical','related to; characteristic of','biological, electrical, identical, mathematical, mechanical, political, theoretical, tropical','Many -ic adjectives have a related -ical form, sometimes with a difference in meaning.'],['suffix','-ology','study or branch of knowledge','archaeology, criminology, ecology, etymology, meteorology, mythology, sociology, technology','A useful Greek-derived ending meaning the study of something.'],['suffix','-graphy','writing, recording, or description','autobiography, calligraphy, cinematography, demography, oceanography, radiography, topography, typography','Often names a method or field of recording or description.'],['suffix','-phobia','fear or strong aversion','agoraphobia, arachnophobia, claustrophobia, hydrophobia, xenophobia, acrophobia, cynophobia, glossophobia','A Greek-derived ending used in terms for fears or aversions.'],['suffix','-phile','someone who loves or is attracted to','bibliophile, cinephile, francophile, technophile, audiophile, anglophile, oenophile, heliophile','A Greek-derived ending meaning a lover of something.']
+];
+// Expanded practice bank. These are complete, real words that contain the selected word part.
+const practiceExtras={
+'un-':'unhappy, unfair, uncertain, unfinished, unwilling, unkind',
+'re-':'rewrite, return, replace, recover, refresh, restore',
+'pre-':'preview, preheat, prehistoric, prepaid, precondition, prearranged',
+'dis-':'dislike, disconnect, distrust, dishonest, disorder, disloyal',
+'mis-':'misspell, misunderstand, misuse, misplace, misread, mismanage',
+'non-':'nonstop, nonsense, nonverbal, nonstick, nonessential, nonconformist',
+'over-':'overload, overlook, overreact, overtake, overconfident, overprotect',
+'under-':'understand, underline, undergo, underperform, underprepared, underfunded',
+'pro-':'proceed, produce, protect, proclaim, progress, proactive',
+'post-':'postpone, postwar, postscript, postdate, postgraduate, postproduction',
+'inter-':'international, interrupt, intersection, interaction, interrelated, interweave',
+'intra-':'intranet, intramural, intraparty, intraday, intragroup, intracity',
+'sub-':'submarine, subtitle, subtopic, submerge, subcommittee, subculture',
+'super-':'supernatural, supermarket, superhuman, superimpose, supercharge, superstructure',
+'trans-':'transport, transform, transfer, translate, transaction, transatlantic',
+'anti-':'antibiotic, antisocial, anticlimax, antiwar, antihero, antiaircraft',
+'auto-':'automatic, automobile, autocorrect, autofocus, autobiography, autocracy',
+'bi-':'bicycle, biceps, bilingual, bimonthly, bilateral, bipartisan',
+'co-':'cooperate, coexist, coauthor, coordinate, cofounder, co-worker',
+'de-':'deactivate, defrost, devalue, decompose, decode, decentralize',
+'en-/em-':'enable, enlarge, enrich, encircle, empower, embrace',
+'ex-':'extract, exclaim, exclude, expand, export, exhale',
+'im-/in-/il-/ir-':'impossible, impatient, incorrect, invisible, illegal, irregular',
+'semi-':'semicircle, semifinal, semicolon, semiconscious, semidetached, semiautomatic',
+'multi-':'multitask, multimedia, multivitamin, multistory, multilateral, multicultural',
+'micro-':'microscope, microwave, microchip, microorganism, microsecond, microplastic',
+'tele-':'telephone, telescope, telegram, television, telegraph, telephoto',
+'fore-':'forecast, forehead, forearm, foreseen, forethought, forefather',
+'-able':'readable, washable, breakable, predictable, enjoyable, dependable',
+'-ible':'visible, possible, horrible, incredible, responsible, reversible',
+'-ance':'importance, attendance, guidance, resistance, allowance, appearance',
+'-ence':'difference, confidence, existence, patience, silence, intelligence',
+'-ant':'important, distant, pleasant, relevant, constant, significant',
+'-ent':'excellent, different, patient, silent, dependent, confident',
+'-ally':'actually, completely, especially, officially, probably, seriously',
+'-ly':'quickly, slowly, honestly, loudly, easily, luckily',
+'-ful':'beautiful, useful, careful, helpful, successful, wonderful',
+'-fully':'beautifully, carefully, helpfully, wonderfully, successfully, usefully',
+'-less':'careless, endless, painless, sleepless, wireless, harmless',
+'-ness':'happiness, darkness, kindness, illness, weakness, awareness',
+'-ment':'development, agreement, movement, government, excitement, encouragement',
+'-tion':'education, information, communication, celebration, explanation, imagination',
+'-sion':'decision, television, revision, explosion, conclusion, confusion',
+'-ity':'ability, activity, reality, creativity, responsibility, identity',
+'-ous':'dangerous, famous, nervous, curious, serious, various',
+'-ious':'ambitious, anxious, obvious, precious, religious, mysterious',
+'-ive':'active, effective, creative, sensitive, expensive, impressive',
+'-er':'teacher, player, worker, speaker, cleaner, designer',
+'-or':'actor, creator, visitor, inventor, conductor, survivor',
+'-ist':'artist, scientist, pianist, dentist, activist, receptionist',
+'-ism':'tourism, journalism, realism, idealism, nationalism, modernism',
+'-ize':'organize, realize, specialize, modernize, recognize, emphasize',
+'-ise':'organise, realise, specialise, modernise, recognise, emphasise',
+'-en':'widen, soften, darken, awaken, frighten, weaken',
+'-ship':'friendship, leadership, membership, relationship, ownership, internship',
+'-hood':'childhood, adulthood, brotherhood, likelihood, neighborhood, parenthood',
+'-ward/-wards':'backward, forward, upward, downward, northward, afterwards',
+'-dom':'wisdom, freedom, boredom, stardom, kingdom, martyrdom',
+'-al':'natural, musical, accidental, personal, educational, national',
+'-ary':'ordinary, necessary, secondary, dictionary, military, imaginary',
+'-ery':'bakery, machinery, bravery, discovery, delivery, recovery',
+'-ory':'factory, history, memory, territory, laboratory, category',
+'-ic':'basic, public, traffic, dramatic, historic, athletic',
+'-ical':'logical, medical, magical, practical, electrical, historical',
+'-ology':'biology, psychology, geology, anthropology, terminology, pathology',
+'-graphy':'photography, geography, biography, choreography, bibliography, cartography',
+'-phobia':'claustrophobia, arachnophobia, acrophobia, hydrophobia, xenophobia, agoraphobia',
+'-phile':'bibliophile, audiophile, cinephile, technophile, anglophile, francophile'
+};
+for(const item of morphs){const extra=practiceExtras[item[1]]||'';if(extra){const existing=new Set(item[3].split(',').map(w=>w.trim().toLowerCase()));item[3]+=', '+extra.split(',').map(w=>w.trim()).filter(w=>w&&!existing.has(w.toLowerCase())).join(', ');}}
+const pairedPracticeParts={
+ 'able-ible':['-able','-ible'],
+ 'ance-ence':['-ance','-ence'],
+ 'ant-ent':['-ant','-ent']
+};
+const practiceState={group:null,items:[],correct:0,attempted:0,checked:new Set()};
+function practiceGroups(){
+ const used=new Set(Object.values(pairedPracticeParts).flat());
+ const groups=[];
+ for(const [key,parts] of Object.entries(pairedPracticeParts)){
+  const records=morphs.filter(x=>parts.includes(x[1]));
+  if(records.length)groups.push({id:key,label:parts.join(' vs '),kind:'suffix',records,description:'Mixed practice: type the complete word with the correct ending.'});
+ }
+ for(const x of morphs){if(used.has(x[1]))continue;groups.push({id:x[0]+'|'+x[1],label:x[1],kind:x[0],records:[x],description:x[2]});}
+ return groups;
+}
+function actualPartForWord(record,word){
+ const variants=record[1].split('/').map(v=>v.trim().replace(/^-|-$/g,''));
+ if(record[0]==='prefix')return variants.find(v=>word.toLowerCase().startsWith(v.toLowerCase())&&word.length>v.length+1)||'';
+ if(record[1]==='-ally' && word.toLowerCase().endsWith('ally'))return 'ly';
+ if(record[1]==='-fully' && word.toLowerCase().endsWith('fully'))return 'ly';
+ return variants.sort((a,b)=>b.length-a.length).find(v=>word.toLowerCase().endsWith(v.toLowerCase())&&word.length>v.length+1)||'';
+}
+function buildPracticeItems(group){
+ const out=[];
+ for(const record of group.records){
+  const list=record[3].split(',').map(w=>w.trim()).filter(w=>/^[A-Za-z'-]+$/.test(w));
+  for(const word of list){
+   const actual=actualPartForWord(record,word);if(!actual)continue;
+   let base=record[0]==='prefix'?word.slice(actual.length):word.slice(0,-actual.length);
+   if(!base)continue;
+   if(!out.some(x=>x.word.toLowerCase()===word.toLowerCase()))out.push({word,base,kind:record[0],part:record[1],actual});
+  }
+ }
+ return out;
+}
+function renderPracticeCategories(){
+ const kind=$('practiceKind').value,q=$('practiceSearch').value.trim().toLowerCase();
+ const groups=practiceGroups().filter(g=>(kind==='all'||g.kind===kind)&&(!q||(g.label+' '+g.records.map(x=>x[2]+' '+x[3]).join(' ')).toLowerCase().includes(q)));
+ $('practiceCategoryGrid').innerHTML=groups.map(g=>{const count=buildPracticeItems(g).length;return `<button type="button" class="morph-card" data-practice-group="${esc(g.id)}" style="text-align:left;cursor:pointer"><div class="morph-form">${esc(g.label)}</div><div class="tag">${g.kind==='prefix'?'Prefix':'Suffix'}</div><div class="morph-meaning">${esc(g.description)}</div><div class="morph-note">${count} practice words · Click to practise</div></button>`}).join('')||'<p class="muted">No matching word parts.</p>';
+ $('practiceCategoryGrid').querySelectorAll('[data-practice-group]').forEach(b=>b.onclick=()=>startPracticeGroup(b.dataset.practiceGroup));
+}
+function startPracticeGroup(id){
+ const group=practiceGroups().find(g=>g.id===id);if(!group)return;
+ const items=buildPracticeItems(group);if(!items.length)return;
+ practiceState.group=group;practiceState.items=items;practiceState.correct=0;practiceState.attempted=0;practiceState.checked=new Set();
+ $('practiceCategoryGrid').classList.add('hidden');$('practiceWork').classList.remove('hidden');
+ $('practiceSelectedPart').textContent=group.label;
+ $('partPracticeProgress').textContent=`${items.length} words · all on one page`;
+ $('partPracticePrompt').textContent='Type the complete word for each base word. Check each answer when you are ready.';
+ $('practiceWordList').innerHTML=items.map((item,i)=>`<article class="practice-row" data-practice-row="${i}"><div class="practice-base">${esc(item.base)}</div><div class="practice-entry"><input type="text" data-practice-answer="${i}" placeholder="Type the complete word..." autocomplete="off" spellcheck="false" aria-label="Complete word for ${esc(item.base)}"><button class="primary" data-practice-check="${i}">Check</button><button class="audio-mini" data-practice-audio="${i}" title="Hear base word" aria-label="Hear ${esc(item.base)}">🔊</button></div><div class="feedback" data-practice-feedback="${i}" aria-live="polite"></div></article>`).join('');
+ $('practiceWordList').querySelectorAll('[data-practice-check]').forEach(b=>b.onclick=()=>checkPracticeRow(+b.dataset.practiceCheck));
+ $('practiceWordList').querySelectorAll('[data-practice-audio]').forEach(b=>b.onclick=()=>speak(practiceState.items[+b.dataset.practiceAudio].base));
+ $('practiceWordList').querySelectorAll('[data-practice-answer]').forEach(input=>input.addEventListener('keydown',e=>{if(e.key==='Enter')checkPracticeRow(+input.dataset.practiceAnswer)}));
+ updatePracticeScore();
+}
+function updatePracticeScore(){
+ $('partPracticeScore').textContent=`Words correct: ${practiceState.correct} · Checked: ${practiceState.attempted} / ${practiceState.items.length}`;
+}
+function checkPracticeRow(i){
+ if(practiceState.checked.has(i))return;
+ const item=practiceState.items[i],input=$('practiceWordList').querySelector(`[data-practice-answer="${i}"]`),feedback=$('practiceWordList').querySelector(`[data-practice-feedback="${i}"]`);
+ const value=input.value.trim().toLowerCase();
+ if(!value){feedback.textContent='Type your answer first.';feedback.className='feedback incorrect';return;}
+ if(value===item.word.toLowerCase()){
+  practiceState.checked.add(i);practiceState.correct++;practiceState.attempted++;
+  input.disabled=true;
+  const button=$('practiceWordList').querySelector(`[data-practice-check="${i}"]`);button.disabled=true;
+  feedback.textContent='✓ Correct!';feedback.className='feedback correct';
+ }else{
+  feedback.textContent='Wrong. Try again.';feedback.className='feedback incorrect';
+  input.focus();input.select();
+ }
+ updatePracticeScore();
+}
+$('practiceKind').onchange=renderPracticeCategories;$('practiceSearch').oninput=renderPracticeCategories;
+$('practiceBack').onclick=()=>{$('practiceWork').classList.add('hidden');$('practiceCategoryGrid').classList.remove('hidden');practiceState.group=null;};
+renderPracticeCategories();
+const rules=[
+['Drop the final e','When adding a vowel-starting suffix, a silent final e is often dropped.','hope + ing → hoping; create + ive → creative','Keep the e in some words to protect pronunciation: dyeing, seeing.'],
+['Keep the final e before a consonant suffix','A final silent e is usually kept before a consonant-starting suffix.','hope + ful → hopeful; care + less → careless','There are exceptions and established spellings.'],
+['Change y to i','A consonant + y often changes to i before a suffix.','happy + ness → happiness; easy + er → easier','Usually keep y before -ing: studying. Also keep y after a vowel: played.'],
+['Double the final consonant','In many short stressed words, double the final consonant before a vowel-starting suffix.','run + ing → running; big + er → bigger','Stress and word length matter. Do not double every final consonant.'],
+['Do not double w, x, or y','These letters are not normally doubled at the end of a word when adding a suffix.','snow + ing → snowing; fix + ed → fixed','This is a helpful general spelling pattern.'],
+['-ful has one L; -fully has two','The suffix -ful has one L. Add -ly and the combined ending has two.','hopeful; hopefully; beautiful; beautifully','Do not write “fullful” or “beautifuly.”'],
+['-ance or -ence','Both endings can form nouns meaning a state, quality, or action.','important → importance; different → difference','There is no reliable universal sound rule. Learn the noun with its related adjective.'],
+['-able or -ible','Both can mean “capable of” or “fit to be.”','readable; washable; visible; possible','-able is more common and often attaches to a recognisable base, but there are many exceptions.'],
+['-ally often comes from -al + -ly','When an adjective ends in -al, its adverb often ends in -ally.','personal → personally; accidental → accidentally','Not all adverbs ending in -ally follow the same visible base pattern.'],
+['Plural -s and -es','Add -es after many endings such as s, sh, ch, x, and z.','box → boxes; watch → watches; dish → dishes','Some plurals are irregular: child → children, mouse → mice.'],
+['Keep word families together','Related words can reveal spelling that pronunciation alone does not make obvious.','sign → signal → signature; decide → decision','The root may change slightly. Learn the family as a group.']
+];
+function renderMorph(){const q=$('morphSearch').value.toLowerCase().trim(),t=$('morphType').value;const items=morphs.filter(x=>(t==='all'||x[0]===t)&&(!q||x.join(' ').toLowerCase().includes(q)));$('morphGrid').innerHTML=items.map((x,i)=>`<article class="morph-card"><div class="morph-form">${esc(x[1])}<button class="morph-audio" data-morph-audio="${i}" title="Hear this part in an example word">🔊 Hear in example</button></div><div class="tag">${x[0]==='prefix'?'Prefix':'Suffix'}</div><div class="morph-meaning">${esc(x[2])}</div><div class="morph-example"><b>Examples:</b> ${esc(x[3])}</div><div class="morph-note">${esc(x[4])}</div></article>`).join('')||'<p class="muted">No matching word parts.</p>'; $('morphGrid').querySelectorAll('[data-morph-audio]').forEach(b=>b.onclick=()=>{const x=items[+b.dataset.morphAudio];const example=x[3].split(',')[0].trim().split(' ')[0].replace(/[^A-Za-z'-]/g,'');speak(example)})}
+$('rules').innerHTML=rules.map(r=>`<article class="rule"><strong>${esc(r[0])}</strong><div>${esc(r[1])}</div><div class="morph-example"><b>Examples:</b> ${esc(r[2])}</div><div class="morph-note">${esc(r[3])}</div></article>`).join('');
+let qi=0;const questions=[['Which prefix means “again”?','re-','re- means again or back. Example: rewrite.'],['Which suffix means “without”?','-less','-less means lacking or without. Example: careless.'],['Complete the noun: different → differ____','ence','The noun is difference, ending in -ence.'],['Which spelling is correct?','hopefully','Hopeful + ly becomes hopefully, with two Ls in -fully.'],['Choose the correct form: happy + ness','happiness','Change consonant + y to i before -ness: happiness.'],['Which prefix means “before”?','pre-','pre- means before. Example: preview.'],['Complete the adjective: read + ____','able','Readable means able to be read.'],['Which ending forms the adverb from personal?','-ally','personal + ly becomes personally, ending in -ally.'],['Which word is spelled correctly?','running','Run doubles its final n before -ing: running.'],['Which prefix means “between”?','inter-','inter- means between or among. Example: international.']];
+function showMorphQ(){const q=questions[qi%questions.length];$('morphQuestion').textContent=q[0];$('morphAnswer').value='';$('morphFeedback').textContent='';$('morphFeedback').className='feedback'}
+$('morphCheck').onclick=()=>{const q=questions[qi%questions.length],v=$('morphAnswer').value.trim().toLowerCase();const ok=v===q[1].toLowerCase();$('morphFeedback').textContent=ok?'✓ Correct! '+q[2]:'Not quite. Correct answer: '+q[1]+'. '+q[2];$('morphFeedback').className='feedback '+(ok?'correct':'incorrect')};$('morphNext').onclick=()=>{qi++;showMorphQ()};$('morphAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')$('morphCheck').click()});showMorphQ();
+function showMainTab(which){$('wordSection').classList.toggle('hidden',which!=='words');$('buildSection').classList.toggle('hidden',which!=='build');$('partPracticeSection').classList.toggle('hidden',which!=='practice');$('transformSection').classList.toggle('hidden',which!=='transform');$('cheatSection').classList.toggle('hidden',which!=='cheat');$('tabWords').classList.toggle('active',which==='words');$('tabBuild').classList.toggle('active',which==='build');$('tabPartPractice').classList.toggle('active',which==='practice');$('tabTransform').classList.toggle('active',which==='transform');$('tabCheat').classList.toggle('active',which==='cheat');if(which==='build')renderMorph();if(which==='practice')renderPracticeCategories()}$('tabWords').onclick=()=>showMainTab('words');$('tabBuild').onclick=()=>showMainTab('build');$('tabPartPractice').onclick=()=>showMainTab('practice');$('tabTransform').onclick=()=>showMainTab('transform');$('tabCheat').onclick=()=>showMainTab('cheat');$('morphSearch').oninput=renderMorph;$('morphType').onchange=renderMorph;
+
+
+const changeQuestions=[
+ ['happy + ness','happiness','Consonant + y changes to i before -ness: happy → happiness.'],
+ ['easy + er','easier','Consonant + y changes to i before -er: easy → easier.'],
+ ['baby + es','babies','Change the final y to i, then add -es: baby → babies.'],
+ ['history + ical','historical','History ends in consonant + y. Change y to i and add -ical: historical.'],
+ ['study + ing','studying','Keep the y before -ing: studying.'],
+ ['cry + ing','crying','Keep the y before -ing: crying.'],
+ ['play + ed','played','The y follows a vowel (a), so keep it: played.'],
+ ['enjoy + ment','enjoyment','The y follows a vowel (o), so keep it: enjoyment.'],
+ ['try + es','tries','Change consonant + y to i before -es: tries.'],
+ ['stay + ing','staying','The y follows a vowel (a), and it stays before -ing: staying.']
+];
+let changeIndex=0,changeChecked=false;
+function showChangeQuestion(){const q=changeQuestions[changeIndex%changeQuestions.length];$('changeProgress').textContent=`Question ${(changeIndex%changeQuestions.length)+1} of ${changeQuestions.length}`;$('changePrompt').textContent=`Add the suffix: ${q[0]}`;$('changeHint').textContent='Type the complete new word, including the suffix.';$('changeAnswer').value='';$('changeFeedback').textContent='';$('changeFeedback').className='feedback';changeChecked=false;$('changeAnswer').focus()}
+$('changeCheck').onclick=()=>{const q=changeQuestions[changeIndex%changeQuestions.length],v=$('changeAnswer').value.trim().toLowerCase();if(!v){$('changeFeedback').textContent='Type your answer first.';$('changeFeedback').className='feedback';return}const ok=v===q[1];$('changeFeedback').textContent=ok?'✓ Correct! '+q[2]:'Not quite. The correct spelling is '+q[1]+'. '+q[2];$('changeFeedback').className='feedback '+(ok?'correct':'incorrect');changeChecked=true};
+$('changeNext').onclick=()=>{changeIndex++;showChangeQuestion()};$('changeHear').onclick=()=>speak(changeQuestions[changeIndex%changeQuestions.length][1]);$('changeAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')$('changeCheck').click()});showChangeQuestion();
+
+$('theme').value='dark';
+render();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Offline setup unavailable:', err)));
+}
+</script>
+</body></html>

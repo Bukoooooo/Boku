@@ -2,61 +2,87 @@
 
 ## Purpose
 
-Generate a separate, reproducible, reviewable candidate database of English derivational word families. The generator never edits the app, live vocabulary, metadata, or curated family data.
+Generate a separate, reproducible, reviewable candidate database of English derivational relationships, then cross-check candidate words against lexical resources. The pipeline never edits the app, live vocabulary, metadata, or curated family data.
 
-## Primary source
+## Primary morphology source
 
 - MorphyNet English derivational file: `eng/eng.derivational.v1.tsv`
 - Upstream: https://github.com/kbatsuren/MorphyNet
+- Pinned source commit: `378144f64df58c78db5245af19d16a511ccecf3a`
 - Upstream-reported English derivational instances: 225,131
 - License: CC BY-SA 3.0
 - Citation: Khuyagbaatar Batsuren, Gábor Bella, and Fausto Giunchiglia (2021), “MorphyNet: a Large Multilingual Database of Derivational and Inflectional Morphology,” SIGMORPHON 2021.
-- The English-specific TSV has six columns: source word, target word, source POS, target POS, morpheme, relation type. Language is encoded by the `eng/` directory.
+- The English-specific TSV has six columns: source word, target word, source POS, target POS, morpheme, relation type.
 
-Only the derivational file is used. Inflectional paradigms such as *walks*, *walked*, and *walking* must remain separate and must not be mixed into derivational families. Derivational examples include *walker* and *walkable*.
+Only the derivational file is used. Inflectional paradigms such as *walks*, *walked*, and *walking* must remain separate. The source labels a relationship as derivational, but suffixes such as `-ed`, `-ing`, `-s`, and `-est` are still flagged for manual inspection where they may represent inflection or comparison.
+
+## Lexical cross-check resources
+
+### English Speller Database (ESDB, formerly SCOWL)
+
+- American English word list: `en_US.txt`
+- Source repository: https://github.com/en-wl/wordlist-diff
+- Pinned commit: `fb126c0b3666c73ee6e2e76a0302c3725cca0ac7`
+- The pipeline uses the lowercase entries only, avoiding capitalized proper names and acronyms as evidence for ordinary lowercase headwords.
+- License and notice: the pinned repository's `Copyright` file is downloaded with each run. The notice permits use and distribution of a plain ESDB word list when the notice is preserved.
+
+### Princeton WordNet 3.0
+
+- Official database archive: https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz
+- The validator reads the four lexical index files: `index.noun`, `index.verb`, `index.adj`, and `index.adv`.
+- License: Princeton WordNet 3.0 license. Preserve the copyright notice and disclaimer in copies and documentation.
+- WordNet provides lemma and part-of-speech evidence, not a guarantee that a candidate is useful for Boku.
+
+**Important provenance limitation:** ESDB/SCOWL and WordNet are not fully independent sources. ESDB documentation notes that WordNet was one of the sources used for initial POS assignment. A match in both is therefore stronger cross-reference coverage, but not fully independent corroboration. Neither source match proves a word's intended sense, frequency, learner value, or morphological family membership.
 
 ## Requirements
 
-Python 3.9 or newer. No third-party packages.
+Python 3.9 or newer. No third-party Python packages.
 
-## Download source
+## Run the generator
 
-From the repository root:
+```sh
+python scripts/generate_word_families.py \
+  --source data/sources/morphynet-eng-derivational-v1.tsv \
+  --vocabulary vocabulary.json \
+  --families word-families.json \
+  --metadata word-metadata.json \
+  --out build/word-family-candidates.json \
+  --report build/word-family-audit.md
+```
 
-    mkdir -p data/sources build
-    curl -L "https://raw.githubusercontent.com/kbatsuren/MorphyNet/main/eng/eng.derivational.v1.tsv" -o data/sources/morphynet-eng-derivational-v1.tsv
+## Run lexical cross-check
 
-Record the downloaded file's SHA-256 when freezing a source snapshot. The generated candidate JSON records the exact source-file SHA-256 so a run can be traced to its input.
+Download the pinned ESDB `en_US.txt` word list and Princeton WordNet 3.0 database, extract the WordNet archive, then run:
 
-## Run
+```sh
+python scripts/validate_word_family_candidates.py \
+  --candidates build/word-family-candidates.json \
+  --scowl data/sources/esdb-en_US.txt \
+  --wordnet-dir data/wordnet/WordNet-3.0/dict \
+  --out build/word-family-validation.json \
+  --report build/word-family-validation.md
+```
 
-    python scripts/generate_word_families.py \
-      --source data/sources/morphynet-eng-derivational-v1.tsv \
-      --vocabulary vocabulary.json \
-      --families word-families.json \
-      --metadata word-metadata.json \
-      --out build/word-family-candidates.json \
-      --report build/word-family-audit.md
+The validator reads the four WordNet index files and the ESDB/SCOWL lowercase headword list. It records SHA-256 hashes for every input used.
 
-Optional lexical cross-check: pass `--verify-wordlist path/to/wordlist.txt` for a plain-text file with one normalized English headword per line. This is a secondary check, not a substitute for editorial review.
+## Validation behavior and safeguards
 
-## Output and quality controls
+- Each candidate word records whether it appears in Boku, ESDB/SCOWL, and WordNet, plus available POS evidence.
+- Word status is categorized as existing Boku entry, present in both external lists, present in one external list, or not found in either.
+- Each directed MorphyNet relationship is retained and flagged if either endpoint lacks external lexical support, WordNet POS conflicts with the source annotation, or a suffix may be inflectional/comparative.
+- A source-list match is lexical attestation only. It does not provide a definition, sense, pronunciation, frequency ranking, or learner-level judgment.
+- Connected components remain exploratory source groupings. The validator explicitly marks them as not importable families because transitive closure can join unrelated roots through shared affixes and compounds.
+- No candidate is automatically approved or imported.
+- The generator and validator do not modify `vocabulary.json`, `word-metadata.json`, `word-families.json`, `index.html`, service-worker files, or `main`.
 
-- Candidate JSON includes connected components, directed relationships, source POS, target POS, morphemes, source-row provenance, Boku membership, and available Boku POS metadata.
-- Identical source relationships are deduplicated. Every original TSV row number is retained in `source_rows`.
-- Audit Markdown reports counts, rejected rows, and review reasons.
-- Individual review flags identify forms missing from Boku, forms not found in an optional external wordlist, and words with multiple POS assignments.
-- Group review flags identify unusually large connected components and components containing multiple Boku vocabulary bases.
-- Existing curated family membership is retained as a distinct `curated_seed` relationship.
-- New words absent from Boku are candidates, not approved dictionary entries.
-- Relationships come from the source dataset, not spelling similarity. Connected components are a convenient family candidate view, but transitive links can over-merge distinct roots; inspect the directed relationships and review flags.
-- The script does not generate definitions, syllables, pronunciations, or learner chunks.
-- Generated data is not wired into the app. Import is a separate phase after review.
+## Tests
 
-## License note
+```sh
+python -m unittest discover -s tests -v
+python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py
+```
 
-MorphyNet is CC BY-SA 3.0. Adapted relationship data must preserve attribution and comply with share-alike terms. Keep it clearly separated from Boku data under other terms until combined-dataset licensing is reviewed.
+## Licensing and attribution
 
-## Test
-
-    python -m unittest discover -s tests -v
+Keep MorphyNet-derived relationship data under its CC BY-SA 3.0 obligations and preserve attribution. Preserve the ESDB/SCOWL Copyright notice and Princeton WordNet 3.0 copyright notice and license. Do not combine or redistribute a merged dataset until the applicable terms have been reviewed for the combined use.

@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 329)
+        self.assertEqual(len(records), 335)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -492,6 +492,32 @@ def test_sixteenth_batch_preserves_official_si_hecto_and_yocto(self):
         self.assertIn("10^-24", by_id["prefix:yocto"]["rationale"])
         source = self.data["shared_sources"][by_id["prefix:hecto"]["source_ids"][0]]
         self.assertIn("NIST", source["name"])
+
+
+    def test_seventeenth_batch_preserves_six_scientific_and_anatomical_forms(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "prefix:actino": "radiation_and_radiated_structure_combining_form",
+            "prefix:karyo": "cell_nucleus_combining_form",
+            "prefix:retino": "retina_related_medical_combining_form",
+            "prefix:tubulo": "tubule_microtubule_scientific_combining_form",
+            "prefix:vestibulo": "vestibular_anatomical_combining_form",
+            "prefix:vasculo": "blood_vessel_vascular_combining_form",
+        }
+        for affix_id, reviewed_class in expected.items():
+            record = by_id[affix_id]
+            self.assertEqual(record["reviewed_class"], reviewed_class)
+            self.assertEqual(record["confidence"], "high")
+            self.assertTrue(record["source_ids"])
+            self.assertEqual(record["edge_review_status"], "pending")
+            self.assertFalse(record["edge_approved"])
+            self.assertFalse(record["production_approved"])
+        self.assertIn("ray", by_id["prefix:actino"]["rationale"])
+        self.assertIn("nucleus", by_id["prefix:karyo"]["rationale"])
+        self.assertIn("retina", by_id["prefix:retino"]["rationale"])
+        self.assertIn("microtubule", by_id["prefix:tubulo"]["rationale"])
+        self.assertIn("vestibule", by_id["prefix:vestibulo"]["rationale"])
+        self.assertIn("blood vessel", by_id["prefix:vasculo"]["rationale"])
 
 if __name__ == "__main__":
     unittest.main()

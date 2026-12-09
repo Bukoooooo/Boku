@@ -1060,6 +1060,11 @@
       "name": "Taber's Medical Dictionary, -phagia/-phagy suffix",
       "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/743669/0/_phagia__phagy",
       "supports": "Defines -phagy and -phagia as suffixes meaning eating, ingestion, or devouring."
+    },
+    {
+      "name": "Taber's Medical Dictionary, -geny suffix",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/735915/0/_geny",
+      "supports": "Defines -geny as a suffix meaning generation, origin, or production."
     }
   ],
   "records": [
@@ -6612,6 +6617,28 @@
       ],
       "source_ids": [
         253
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:geny",
+      "morpheme": "geny",
+      "classification": "generation_origin_production_noun_suffix",
+      "confidence": "high",
+      "rationale": "A Greek-derived noun-forming suffix meaning generation, origin, or production. It forms abstract nouns in scientific vocabulary such as anthropogeny, biogeny, embryogeny, and phylogeny. Keep the sense of origin/formation distinct from -gen, which appears in agent/producer or substance-related formations.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "human→anthropogeny",
+        "life→biogeny",
+        "embryo→embryogeny"
+      ],
+      "source_ids": [
+        254
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

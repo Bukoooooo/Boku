@@ -71,7 +71,7 @@ class LinguabaseContentSafetyAuditTests(unittest.TestCase):
             self.assertEqual(rows[1]["scores_labels_match_status"],
                              "duplicate_source_rows_needs_review")
             self.assertEqual(rows[1]["scores_labels_source_row_count"], "2")
-            self.assertEqual(rows[1]["content_rating_values"], "G|PG" if False else "PG|R")
+            self.assertEqual(rows[1]["content_rating_values"], "PG|R")
             self.assertEqual(rows[1]["content_rating_review_bucket"],
                              "conflicting_duplicate_ratings")
             self.assertEqual(len(json.loads(rows[1]["scores_labels_records_json"])), 2)

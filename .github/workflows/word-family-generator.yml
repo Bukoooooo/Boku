@@ -43,6 +43,9 @@ jobs:
           curl --fail --location --retry 3 \
             "https://huggingface.co/datasets/linguabase/linguabase/resolve/5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e/vocabulary/vocabulary.full.tsv.gz?download=true" \
             --output data/sources/linguabase/vocabulary.full.tsv.gz
+          curl --fail --location --retry 3 \
+            "https://huggingface.co/datasets/linguabase/linguabase/resolve/5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e/scores_labels/scores_labels.full.tsv.gz?download=true" \
+            --output data/sources/linguabase/scores_labels.full.tsv.gz
           tar -xzf data/sources/WNdb-3.0.tar.gz -C data/wordnet
           WORDNET_DIR="$(dirname "$(find data/wordnet -type f -name index.noun -print -quit)")"
           test -f "$WORDNET_DIR/index.verb"
@@ -52,7 +55,8 @@ jobs:
           sha256sum data/sources/morphynet-eng-derivational-v1.tsv \
             data/sources/esdb-en_US.txt data/sources/WNdb-3.0.tar.gz \
             data/sources/linguabase/word_families.core.tsv.gz \
-            data/sources/linguabase/vocabulary.full.tsv.gz \\\n            data/sources/linguabase/scores_labels.full.tsv.gz | tee build/linguabase-source-sha256.txt
+            data/sources/linguabase/vocabulary.full.tsv.gz \
+            data/sources/linguabase/scores_labels.full.tsv.gz | tee build/linguabase-source-sha256.txt
       - name: Run tests
         run: python -m unittest discover -s tests -v
       - name: Check Python syntax
@@ -324,6 +328,9 @@ jobs:
             build/linguabase-family-membership-priority-queue.tsv.gz
             build/linguabase-family-membership-priority-queue.json
             build/linguabase-family-membership-priority-queue.md
+            build/linguabase-vocabulary-safety-review.tsv.gz
+            build/linguabase-vocabulary-safety-review.json
+            build/linguabase-vocabulary-safety-review.md
             build/linguabase-source-sha256.txt
             build/linguabase-vocabulary-candidates.tsv.gz
             build/linguabase-vocabulary-audit.json

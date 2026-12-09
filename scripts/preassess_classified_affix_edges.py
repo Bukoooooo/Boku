@@ -524,6 +524,20 @@ SUFFIX_FOURTH_BATCH_RULES = {
         ("verb", "noun"): ("needs_sense_review", "medium", "The -age suffix can form action, process, result, collective, or place nouns. Verify which sense applies and whether the verb is the immediate base."),
         ("noun", "noun"): ("needs_sense_review", "medium", "The -age suffix has multiple noun-forming senses including collective, place, and result. Verify the target meaning and source base."),
         ("adjective", "noun"): ("needs_sense_review", "low", "The -age ending is multisense and may be lexicalized. Confirm the specific derivational relation."),
+    },    "suffix:an": {
+        ("noun", "adjective"): ("needs_sense_review", "medium", "The -an suffix commonly forms origin, association, or characteristic adjectives from place, proper, ideological, or field names. Verify the target sense, name status, and immediate base."),
+        ("noun", "noun"): ("needs_sense_review", "low", "The -an suffix can form inhabitant, adherent, or specialist nouns. Confirm the intended lexical sense and direct derivation; distinguish the separately annotated -ian label."),
+    },
+    "suffix:ie": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -ie ending can form familiar/diminutive nouns, but many personal-name forms require shortening or clipping and other words ending in -ie are unrelated. Verify the actual base and sense."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some colloquial -ie nouns derive from adjectives, but the ending has several familiarizing and lexicalized uses. Verify the target sense and immediate base."),
+        ("verb", "noun"): ("needs_sense_review", "low", "Some colloquial -ie nouns are associated with verbs, but clipping and lexicalization are common. Confirm the direct source-target relationship."),
+    },
+    "suffix:s": {
+        ("verb", "verb"): ("likely_inflectional_or_non_derivational", "medium", "The -s ending on a verb commonly marks third-person singular present tense, an inflectional form rather than a new lexeme. Check for an exceptional lexicalized target."),
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -s ending on nouns is commonly plural inflection, but some lexicalized nouns and familiarity formations also end in -s. Verify the target's lexical status and sense."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some lexicalized nouns such as names of fields may end in -s without being ordinary plural forms. Verify the target sense; do not assume a productive derivational suffix."),
+        ("adjective", "adverb"): ("needs_sense_review", "low", "A small number of lexicalized adverbs end in -s. Confirm the target's lexical meaning and whether the ending is derivational or fossilized."),
     },
 }
 

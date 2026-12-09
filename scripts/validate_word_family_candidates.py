@@ -115,7 +115,7 @@ def main():
     parser.add_argument("--scowl", required=True, type=Path,
                         help="Plain lowercase headword list, one word per line")
     parser.add_argument("--wordnet-dir", required=True, type=Path,
-                        help="Directory containing index.noun/index.verb/index.adj/index.adv")
+                        help="Directory containing WordNet index.* and data.* files for all four POS categories")
     parser.add_argument("--out", type=Path, default=Path("build/word-family-validation.json"))
     parser.add_argument("--report", type=Path, default=Path("build/word-family-validation.md"))
     args = parser.parse_args()

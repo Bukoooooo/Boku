@@ -317,3 +317,15 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - JSON and Markdown inventory outputs are now included in the workflow artifact.
 - Latest combining-form triage remains 313 likely candidates and 6 sense-review cases out of 319; all human decisions remain pending and zero edges are approved.
 - Latest pipeline commits: inventory script `503b49183287f1633c402f58a1a28964157f96fd`, tests `1448f47e81ced852527ccb30ade03a5405cb29f9`, workflow `41ab3b84fb586853e752dd561a51250edf563e49`, documentation `f248db0e76bf7b198fea33cb0a677a9dcd52a785`.
+
+
+## Affix inventory classification overlay validated
+
+- The complete MorphyNet affix inventory contains 1,762 distinct labels: 1,240 prefix labels and 522 suffix labels, covering 129,521 derivational edge records.
+- The generated inventory now overlays 62 form-level classifications: 28 initial combining-form prefixes, 3 final combining forms, and 31 high-frequency suffix labels.
+- 1,700 affix labels remain unclassified and pending future research.
+- The suffix review distinguishes derivational suffixes from inflectional/mixed endings such as `-ed`, `-est`, `-eth`, and the multiple functions of `-er` and `-ing`.
+- All form classifications remain separate from individual edge approval. No source graph edges or production vocabulary are modified.
+- The affix inventory generation with both overlays passed CI in run `48293066753`.
+- The new generic clean classified-affix edge queue is now being generated, excluding the 319-edge combining-form queue to prevent duplicate review entries.
+- Current combining-form edge triage remains 313 likely candidates and 6 held for sense review; all 319 human decisions remain pending and zero edges are approved.

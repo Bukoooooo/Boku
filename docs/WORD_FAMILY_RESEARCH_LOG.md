@@ -105,3 +105,18 @@
 
 - Corrected full CI run: https://github.com/Bukoooooo/Boku/actions/runs/48274114746.
 - Latest artifact ID: `16268217882`. Verified that it contains the 7,549-edge morpheme-classification review, candidate JSON, third-party notices, prefix review, cluster review, multiple-parent review, and WordNet sense reports.
+
+
+## 2026-12-09: Explicit family-boundary review and learner graph projection
+
+- Added `scripts/build_family_boundary_review.py`, a deterministic diagnostic queue builder using the existing exploratory cluster, anchor, articulation/bridge, and cross-cluster edge records.
+- The queue covers all 6,027 clusters, all 146 split source components, and all 202 cross-cluster relationships. It preserves cluster/member/edge IDs, source rows, POS, affix annotations, and validation warnings.
+- Triage priority is only a review-order aid. It does not accept, reject, merge, or split any lexical relationship or family.
+- Added the empty human decision ledger `data/research/family_boundary_decisions.json`. It requires explicit family membership, one or more anchors, and individually accepted edge IDs. No automatic decisions are seeded.
+- Added `scripts/build_word_family_trees.py`. It compiles only explicitly approved families, validates nodes and edge endpoints, excludes inflectional edges, blocks cycles, and preserves multiple incoming derivational paths.
+- The initial learner-facing projection correctly contains zero families because no human-approved boundary decisions exist yet.
+- Added tests for diagnostic-only queue behavior, empty-ledger safety, multi-parent preservation, and cycle blocking.
+- Added both generators and their outputs to the research-only GitHub Actions workflow and artifact.
+- Local validation: all three new unit tests passed; both new scripts passed Python bytecode compilation; both generators ran against the latest 138,401-node / 129,735-edge graph artifact. The review queue reports 6,027 clusters, 146 split source components, 202 cross-cluster edges, 1,449 clusters with anchor-separating bridges, and 423 with multi-parent anchor bridges.
+- No production application data, app code, offline assets, or `main` branch were modified.
+- Next: run the full repository test suite and CI workflow, then improve the learner graph schema and review experience based on the generated outputs.

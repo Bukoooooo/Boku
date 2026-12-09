@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 171)
+        self.assertEqual(len(records), 201)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -23,6 +23,16 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
             self.assertFalse(record["edge_approved"])
             self.assertFalse(record["production_approved"])
 
+
+    def test_fifth_medical_and_scientific_batch_preserves_specialized_forms(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        self.assertEqual(by_id["prefix:kilo"]["reviewed_class"], "quantitative_measure_prefix")
+        self.assertEqual(by_id["prefix:geno"]["reviewed_class"], "multisense_biological_combining_form")
+        self.assertEqual(by_id["prefix:video"]["reviewed_class"], "clipped_media_compound_element")
+        self.assertEqual(by_id["prefix:haemo"]["reviewed_class"], "blood_combining_form_variant")
+        self.assertEqual(by_id["prefix:nephro"]["reviewed_class"], "medical_combining_form")
+        self.assertEqual(by_id["prefix:sur"]["reviewed_class"], "historical_loan_prefix")
+        self.assertEqual(by_id["prefix:muco"]["reviewed_class"], "medical_combining_form")
 
     def test_geographic_and_free_compound_elements_are_not_forced_into_prefixation(self):
         by_id = {record["affix_id"]: record for record in self.data["records"]}

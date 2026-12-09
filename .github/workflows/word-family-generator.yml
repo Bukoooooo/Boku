@@ -96,6 +96,19 @@ jobs:
             --reviewed-combining-form-report build/word-family-reviewed-combining-form-edge-review.md \
             --sense-review-report build/word-family-multiple-parent-sense-review.md \
             --prefix-sense-review-report build/word-family-prefix-sense-review.md
+      - name: Generate prioritized family-boundary review queues
+        run: |
+          python scripts/build_family_boundary_review.py \
+            --graph build/word-family-directed-graph.json \
+            --out-json build/word-family-boundary-review.json \
+            --report build/word-family-boundary-review.md
+      - name: Compile explicitly approved learner-facing word-family graph
+        run: |
+          python scripts/build_word_family_trees.py \
+            --graph build/word-family-directed-graph.json \
+            --ledger data/research/family_boundary_decisions.json \
+            --out build/word-family-trees.json \
+            --report build/word-family-trees.md
       - name: Generate clean combining-form edge sense-review queue
         run: |
           python scripts/review_combining_form_edges.py \

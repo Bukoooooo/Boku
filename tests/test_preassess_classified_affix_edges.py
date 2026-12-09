@@ -29,6 +29,22 @@ class PreassessClassifiedAffixEdgesTests(unittest.TestCase):
 
 
 
+
+    def test_eleventh_suffix_batch_routes_surface_and_compound_patterns_to_review(self):
+        cases = [
+            ("suffix:t", "keep", "verb", "kept", "verb", "likely_inflectional_or_non_derivational"),
+            ("suffix:n", "know", "verb", "known", "verb", "likely_inflectional_or_non_derivational"),
+            ("suffix:ar", "circle", "noun", "circular", "adjective", "needs_sense_review"),
+            ("suffix:on", "electric", "adjective", "electron", "noun", "needs_sense_review"),
+            ("suffix:et", "baron", "noun", "baronet", "noun", "needs_sense_review"),
+            ("suffix:ton", "Castle", "noun", "Castleton", "noun", "needs_sense_review"),
+            ("suffix:speak", "news", "noun", "Newspeak", "noun", "needs_sense_review"),
+            ("suffix:kind", "human", "noun", "humankind", "noun", "needs_sense_review"),
+        ]
+        for i, (affix, source, source_pos, target, target_pos, expected) in enumerate(cases, 120):
+            result = make_assessment(edge(str(i), affix, source, source_pos, target, target_pos))
+            self.assertEqual(result["preliminary_assessment"], expected, affix)
+
     def test_ninth_suffix_batch_requires_historical_or_layered_review(self):
         cases = [
             ("suffix:kin", "lamb", "noun", "lambkin", "noun"),

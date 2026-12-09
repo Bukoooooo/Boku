@@ -17,6 +17,15 @@ class WordFamilyCandidateIndexTests(unittest.TestCase):
                 {"node_id": "orphan#noun", "lemma": "orphan", "normalized_lemma": "orphan", "pos": "noun", "boku_status": "source_attested_not_in_boku", "lexical_evidence": {}},
                 {"node_id": "base#unknown", "lemma": "base", "normalized_lemma": "base", "pos": "unknown", "candidate_pos": ["noun", "verb"], "placeholder": True, "placeholder_reason": "ambiguous_pos", "boku_status": "in_boku_vocabulary", "lexical_evidence": {"validation_status": "existing_boku_entry"}},
                 {"node_id": "generic#unknown", "lemma": None, "normalized_lemma": None, "pos": "unknown", "placeholder": True, "placeholder_reason": "generic_prefix_source", "boku_status": "not_a_lexical_item", "lexical_evidence": {}},
+            ],
+            "edges": [
+                {"edge_id": "e1", "source_node_id": "base#noun", "target_node_id": "shared#noun",
+                 "relation_kind": "derivation", "morpheme_type": "suffix", "morpheme": "ed",
+                 "source_evidence": {"dataset": "MorphyNet", "source_rows": [12]},
+                 "validation": {"status": "review_required", "review_reasons": ["needs_review"]}},
+                {"edge_id": "e2", "source_node_id": "base#verb", "target_node_id": "shared#noun",
+                 "relation_kind": "derivation", "morpheme_type": "suffix", "morpheme": "ed",
+                 "source_evidence": {}, "validation": {"status": "review_required", "review_reasons": []}},
             ]
         }
         atlas = {
@@ -42,7 +51,9 @@ class WordFamilyCandidateIndexTests(unittest.TestCase):
         edge = out["candidate_edge_index"]["e1"]
         self.assertEqual(edge["source"]["lemma"], "base")
         self.assertEqual(edge["target"]["lemma"], "shared")
-        self.assertEqual(edge["source_evidence"], {})
+        self.assertEqual(edge["source_evidence"]["dataset"], "MorphyNet")
+        self.assertEqual(edge["source_evidence"]["source_rows"], [12])
+        self.assertEqual(edge["validation"]["review_reasons"], ["needs_review"])
         self.assertFalse(edge["approved"])
         self.assertEqual(out["stats"]["approved_candidate_edges"], 0)
 

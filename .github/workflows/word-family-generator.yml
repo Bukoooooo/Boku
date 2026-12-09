@@ -82,7 +82,8 @@ jobs:
             --cluster-review-report build/word-family-cluster-review.md \
             --combining-form-candidates data/research/combining_forms_candidates.json \
             --combining-form-report build/word-family-combining-form-review.md \
-            --sense-review-report build/word-family-multiple-parent-sense-review.md
+            --sense-review-report build/word-family-multiple-parent-sense-review.md \
+            --prefix-sense-review-report build/word-family-prefix-sense-review.md
       - uses: actions/upload-artifact@v4
         with:
           name: boku-word-family-research
@@ -99,6 +100,7 @@ jobs:
             build/word-family-multiple-parent-review.md
             build/word-family-cluster-review.md
             build/word-family-multiple-parent-sense-review.md
+            build/word-family-prefix-sense-review.md
             data/sources/esdb-Copyright.txt
             data/sources/WordNet-LICENSE.txt
           retention-days: 30

@@ -471,7 +471,7 @@ def main():
     parent_lines = [
         "# Multiple-parent relationship review", "",
         "Multiple incoming edges are retained as separate source evidence.",
-        "Several parents may represent legitimate alternative derivations, alternate segmentations, or duplicate source records.",
+        "Different parents may represent legitimate alternative derivations; multiple edges from one parent may represent alternate affix analyses or repeated source evidence.",
         "This report is a review aid, not a rejection or approval list.", "",
         "**Nodes with exactly two incoming edges:** %s" % sum(item["incoming_edge_count"] == 2 for item in multiple_parent_details),
         "**Nodes with three or more incoming edges:** %s" % sum(item["incoming_edge_count"] >= 3 for item in multiple_parent_details),

@@ -91,6 +91,19 @@ The family-word mismatch is an important expansion task. A family relationship s
 - Important limitation: connected components are not final word families. They can over-merge through compounds and shared affixes. The validator explicitly marks every component as non-importable.
 - Safety: all outputs remain review artifacts. No production vocabulary, metadata, family data, app code, or `main` changes.
 
+## Exploratory graph partition audit v1 checkpoint
+
+- Script: `scripts/audit_word_family_graph.py`
+- Test: `tests/test_audit_word_family_graph.py`
+- CI workflow now runs generation, lexical validation, and graph partitioning in sequence.
+- Successful full run: https://github.com/Bukoooooo/Boku/actions/runs/48260082827
+- Artifact: `boku-word-family-research`, artifact ID `16262417384`.
+- The diagnostic partition quarantines only 272 prefix edges flagged by the morphology-shape sanity check. Every such edge remains in the output as a cross-cluster review link; no source relationship is deleted.
+- Results: 5,841 original components become 6,061 exploratory clusters; 177 source components split. 136 clusters remain larger than 100 words and 1,780 contain multiple Boku base candidates.
+- The 698-word component splits into 17 clusters. Its largest groups include sex/sexual, fix, diverse, hold, strip, sweat, dollar, and main-related clusters.
+- These clusters are still candidates, not approved word families. The partition rule is deliberately narrow and warning-driven; spelling similarity is not used to create relationships.
+- Safety: all changes and artifacts remain on the research branch. `main`, app code, vocabulary, metadata, curated family data, and offline assets are untouched.
+
 ## Next planned phase
 
-Build a relationship-aware family-structure stage. It must preserve directed MorphyNet edges, avoid treating transitive connected components as true families, identify bridge/hub relationships that join unrelated roots, and allow a word to remain a candidate in more than one reviewed family when evidence supports it. Then inspect high-risk examples and document source gaps before considering any production import.
+Review the 177 split components and the 272 quarantined edges, especially cases where spelling changes or compounds may make the warning a false positive. Then design the actual family-tree representation around directed derivational paths, with explicit handling for multiple roots and shared derived forms. Keep all uncertain links visible for review rather than silently deleting or merging them.

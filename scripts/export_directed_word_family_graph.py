@@ -51,6 +51,11 @@ def make_edge(edge, source_member, target_member, component_index,
         "type": edge.get("type"), "morpheme": edge.get("morpheme", ""),
         "source_rows": rows, "evidence": edge.get("evidence", ""),
     }
+    is_curated_seed = edge.get("type") == "curated_seed"
+    source_name = edge.get("evidence", "unknown") if is_curated_seed else source_manifest.get("name")
+    source_url = None if is_curated_seed else source_manifest.get("url")
+    source_license = None if is_curated_seed else source_manifest.get("license")
+    source_hash = None if is_curated_seed else source_manifest.get("sha256")
     return {
         "edge_id": stable_id("edge", identity),
         "source_node_id": node_id(source_word, source_pos),
@@ -64,10 +69,10 @@ def make_edge(edge, source_member, target_member, component_index,
         "morpheme": edge.get("morpheme", ""),
         "source_evidence": {
             "dataset": edge.get("evidence", "unknown"),
-            "source_name": source_manifest.get("name"),
-            "source_url": source_manifest.get("url"),
-            "license": source_manifest.get("license"),
-            "source_sha256": source_manifest.get("sha256"),
+            "source_name": source_name,
+            "source_url": source_url,
+            "license": source_license,
+            "source_sha256": source_hash,
             "source_rows": rows,
         },
         "validation": edge.get("validation", {

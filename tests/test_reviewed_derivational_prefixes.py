@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 305)
+        self.assertEqual(len(records), 313)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -409,3 +409,26 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_thirteenth_batch_preserves_specialized_anatomical_and_scientific_forms(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "prefix:apico": "anatomical_phonetic_apical_combining_form",
+            "prefix:cervico": "neck_cervix_anatomical_combining_form",
+            "prefix:labio": "labial_anatomical_phonetic_combining_form",
+            "prefix:leuko": "white_medical_biological_combining_form",
+            "prefix:occipito": "occipital_anatomical_combining_form",
+            "prefix:ovo": "egg_ovum_biological_combining_form",
+            "prefix:physico": "physical_physics_compounding_form",
+            "prefix:supero": "anatomical_superior_position_combining_form",
+        }
+        for affix_id, reviewed_class in expected.items():
+            self.assertEqual(by_id[affix_id]["reviewed_class"], reviewed_class)
+            self.assertTrue(by_id[affix_id]["rationale"])
+            self.assertTrue(by_id[affix_id]["source_ids"])
+            self.assertEqual(by_id[affix_id]["edge_review_status"], "pending")
+            self.assertFalse(by_id[affix_id]["edge_approved"])
+            self.assertFalse(by_id[affix_id]["production_approved"])
+        self.assertIn("leuco-", by_id["prefix:leuko"]["rationale"])
+        self.assertIn("physio-", by_id["prefix:physico"]["rationale"])
+        self.assertIn("super-", by_id["prefix:supero"]["rationale"])

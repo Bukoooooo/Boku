@@ -1,4 +1,5 @@
 name: Word-family generator and validator
+# Reviewed combining-form overlay v2: report formatting regression coverage
 
 on:
   push:

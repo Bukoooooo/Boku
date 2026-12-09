@@ -18,9 +18,11 @@ class PosEvidenceAuditTests(unittest.TestCase):
             out=json.loads((tmp/"o.json").read_text())
             self.assertEqual(out["stats"]["nodes_flagged"],1)
             self.assertEqual(out["node_review_queue"][0]["audit_reasons"],["assigned_pos_not_in_wordnet_pos","multiple_morphynet_pos_assignments"])
+            self.assertEqual(out["node_review_queue"][0]["review_priority_score"],10)
             self.assertEqual(out["stats"]["edges_flagged"],1)
             self.assertEqual(out["edge_review_queue"][0]["source_evidence"]["source_rows"],[42])
-            self.assertFalse(out["policy"]["no_node_or_edge_is_approved_or_rejected"] is False)
+            self.assertEqual(out["edge_review_queue"][0]["review_priority_score"],9)
+            self.assertTrue(out["policy"]["no_node_or_edge_is_approved_or_rejected"])
             self.assertIn("possible_inflectional_or_comparative_suffix_needs_review",(tmp/"r.md").read_text())
 
 if __name__=="__main__": unittest.main()

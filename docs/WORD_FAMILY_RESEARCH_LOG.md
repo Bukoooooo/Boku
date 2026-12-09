@@ -198,3 +198,11 @@
 - Edge validation currently flags 5,143 relationships for edge POS evidence, 53,278 for endpoint POS evidence review, and 4,961 for potentially inflectional/comparative suffix review. These warning categories overlap.
 - The possible inflection-sensitive suffix warnings include 1,809 -ing edges, 1,392 -ed edges, 1,422 -est edges, 327 -s edges, and 11 -es edges. They remain review candidates; no automatic conversion or removal occurs.
 - The new audit preserves edge IDs and complete source provenance and is integrated into the research workflow artifact only.
+
+
+## 2026-12-09: POS and inflection review queues prioritized
+
+- Added deterministic review-order scores to the full-graph POS/inflection audit.
+- Priority combines the type of evidence warning, whether a node is already in Boku's vocabulary, endpoint Boku status, and graph degree. It does not change candidate status or make linguistic decisions.
+- Reports now show high-priority Boku anchor nodes and edges touching existing Boku vocabulary first, while the JSON retains the complete review queues and source provenance.
+- Added tests for score calculation, ordering inputs, and the invariant that all records remain unapproved.

@@ -770,11 +770,50 @@ SUFFIX_FIFTH_BATCH_RULES = {
 }
 
 
+# Twelfth suffix batch: classical endings, technical formations, and compounds.
+SUFFIX_SIXTH_BATCH_RULES = {
+    "suffix:ia": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The classical -ia ending occurs in place, disease, flower, and abstract nouns, but also marks certain inherited plurals. Verify whether the target is a newly formed noun, a proper name, or a plural form; spelling alone does not establish derivation."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some -ia nouns may be related to adjectival bases, but classical and lexicalized formations are common. Confirm the target sense and immediate base."),
+        ("verb", "noun"): ("needs_sense_review", "low", "Some -ia nouns may be historically or semantically related to verbs. Verify the classical formation and do not infer a direct modern derivation from the ending."),
+    },
+    "suffix:ide": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The technical -ide suffix forms names of binary and other chemical compounds. Verify the exact chemical constituents and whether the source is the relevant element/combining form; keep unrelated noun-to-noun matches pending."),
+    },
+    "suffix:ridden": {
+        ("noun", "adjective"): ("needs_sense_review", "medium", "Ridden is an independent participial adjective used as a second element in compounds meaning full of, burdened by, or afflicted with the first element. It is not a bound suffix. Verify the compound meaning and distinguish lexicalized forms such as bedridden."),
+    },
+    "suffix:burger": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -burger element was extracted from hamburger and forms food-name compounds. Verify that the first element names a garnish or substitute ingredient and that the target is a food item; it is also an independent noun."),
+        ("verb", "noun"): ("needs_sense_review", "low", "Some -burger formations have verbal or clipped first elements. Confirm the food-name compound and lexical status."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some -burger formations have adjectival first elements. Confirm the food-name compound and lexical status."),
+    },
+    "suffix:atory": {
+        ("verb", "adjective"): ("needs_sense_review", "medium", "The learned -atory adjective ending is often historical/nonproductive and may correspond to a noun in -ation through affix replacement rather than a freely productive suffix. Verify the Latinate stem and immediate lexical relation."),
+        ("noun", "adjective"): ("needs_sense_review", "low", "Some -atory adjectives use bound or nominal stems. Check whether the adjective is related through affix replacement to a noun in -ation."),
+        ("noun", "noun"): ("needs_sense_review", "low", "Some -atory-labelled records may reflect lexicalized or nominal formations. Verify the target's part of speech and morphological structure."),
+    },
+    "suffix:genic": {
+        ("noun", "adjective"): ("needs_sense_review", "medium", "The layered -genic element (-gen + -ic) forms technical adjectives meaning producing/causing, produced/caused by, gene-related, or suitable for a medium. Verify which sense applies and whether the base is immediate."),
+        ("adjective", "adjective"): ("needs_sense_review", "low", "Some -genic adjectives are built on adjectival or bound technical bases. Confirm the generation, gene-related, or suitability sense."),
+        ("verb", "adjective"): ("needs_sense_review", "low", "Some -genic formations may be associated with verbal bases, but the element is layered and technical. Verify the immediate stem and intended sense."),
+    },
+    "suffix:phobic": {
+        ("noun", "adjective"): ("needs_sense_review", "medium", "The -phobic element forms adjectives associated with fear, hatred, aversion, or scientific repulsion. It may be analysed as -phobe + -ic and must be distinguished from -phobia and -phobe. Verify the immediate base and sense."),
+        ("adjective", "adjective"): ("needs_sense_review", "low", "Some -phobic formations use adjectival or technical bases. Confirm the fear/aversion or scientific repulsion sense and whether an intermediate -phobe form is involved."),
+    },
+    "suffix:holic": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The informal -holic libfix is a variant of -aholic, extracted from alcoholic. Verify the intended obsession/dependence sense, spelling variant, register, and lexical status; many formations are nonce or clipped."),
+        ("verb", "noun"): ("needs_sense_review", "low", "Some -holic coinages use verbal or clipped bases. Confirm the informal obsession sense and lexical status."),
+    },
+}
+
+
 def make_assessment(edge):
     affix_id = edge.get("affix_id")
     source_pos = edge.get("source", {}).get("pos")
     target_pos = edge.get("target", {}).get("pos")
-    rule = (RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SECOND_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FOURTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FIFTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)))
+    rule = (RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SECOND_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FOURTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FIFTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SIXTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)))
     if rule:
         status, confidence, rationale = rule
     else:

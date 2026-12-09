@@ -1,4 +1,4 @@
-name: Word-family generator
+name: Word-family generator and validator
 
 on:
   push:
@@ -10,24 +10,38 @@ permissions:
   contents: read
 
 jobs:
-  build-candidates:
+  build-and-validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Download MorphyNet English derivational source
+      - name: Download pinned lexical sources
         run: |
-          mkdir -p data/sources build
+          mkdir -p data/sources data/wordnet build
           curl --fail --location --retry 3 \
-            "https://raw.githubusercontent.com/kbatsuren/MorphyNet/main/eng/eng.derivational.v1.tsv" \
+            "https://raw.githubusercontent.com/kbatsuren/MorphyNet/378144f64df58c78db5245af19d16a511ccecf3a/eng/eng.derivational.v1.tsv" \
             --output data/sources/morphynet-eng-derivational-v1.tsv
-          sha256sum data/sources/morphynet-eng-derivational-v1.tsv
-      - name: Run generator tests
+          curl --fail --location --retry 3 \
+            "https://raw.githubusercontent.com/en-wl/wordlist-diff/fb126c0b3666c73ee6e2e76a0302c3725cca0ac7/en_US.txt" \
+            --output data/sources/esdb-en_US.txt
+          curl --fail --location --retry 3 \
+            "https://raw.githubusercontent.com/en-wl/wordlist-diff/fb126c0b3666c73ee6e2e76a0302c3725cca0ac7/Copyright" \
+            --output data/sources/esdb-Copyright.txt
+          curl --fail --location --retry 3 \
+            "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz" \
+            --output data/sources/WNdb-3.0.tar.gz
+          tar -xzf data/sources/WNdb-3.0.tar.gz -C data/wordnet
+          WORDNET_DIR="$(find data/wordnet -type f -name index.noun -printf '%h\\n' | head -n 1)"
+          test -n "$WORDNET_DIR"
+          echo "WORDNET_DIR=$WORDNET_DIR" >> "$GITHUB_ENV"
+          sha256sum data/sources/morphynet-eng-derivational-v1.tsv \
+            data/sources/esdb-en_US.txt data/sources/WNdb-3.0.tar.gz
+      - name: Run tests
         run: python -m unittest discover -s tests -v
-      - name: Check generator syntax
-        run: python -m py_compile scripts/generate_word_families.py
+      - name: Check Python syntax
+        run: python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py
       - name: Generate candidate families
         run: |
           python scripts/generate_word_families.py \
@@ -37,10 +51,21 @@ jobs:
             --metadata word-metadata.json \
             --out build/word-family-candidates.json \
             --report build/word-family-audit.md
+      - name: Cross-check lexical candidates
+        run: |
+          python scripts/validate_word_family_candidates.py \
+            --candidates build/word-family-candidates.json \
+            --scowl data/sources/esdb-en_US.txt \
+            --wordnet-dir "$WORDNET_DIR" \
+            --out build/word-family-validation.json \
+            --report build/word-family-validation.md
       - uses: actions/upload-artifact@v4
         with:
-          name: boku-word-family-candidates
+          name: boku-word-family-research
           path: |
             build/word-family-candidates.json
             build/word-family-audit.md
+            build/word-family-validation.json
+            build/word-family-validation.md
+            data/sources/esdb-Copyright.txt
           retention-days: 30

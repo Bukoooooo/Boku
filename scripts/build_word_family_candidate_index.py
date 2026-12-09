@@ -139,10 +139,12 @@ def build(graph, atlas):
         lemma_index[lemma] = sorted(lemma_index[lemma])
 
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "generated_by": "scripts/build_word_family_candidate_index.py",
         "policy": {
             "lookup_index_not_an_approved_family_database": True,
+            "candidate_edge_index_preserves_source_provenance_and_validation": True,
+            "missing_edge_records_are_explicitly_reported": True,
             "part_of_speech_is_preserved_in_node_ids": True,
             "shared_memberships_are_not_collapsed": True,
             "uncovered_cycle_or_directionality_nodes_remain_searchable": True,

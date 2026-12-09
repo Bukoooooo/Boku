@@ -23,3 +23,15 @@
 - 70 previously quarantined edges are now retained in graph connectivity because their source base occurs within the target. All 202 remaining quarantined edges are preserved as cross-cluster review links; none are deleted.
 - No production files or the `main` branch were modified.
 - Next: review the 202 remaining links and define a directed, evidence-preserving morphology graph. Connected components must remain an organizational aid, not the definition of a word family.
+
+
+## 2026-12-09: Directed graph schema design
+
+- Added `docs/DIRECTED_WORD_FAMILY_SCHEMA.md` as a research-only proposed data model.
+- Chose a directed evidence-preserving graph rather than a flat connected-component family list.
+- Nodes are lexical items keyed by normalized lemma + POS so identical spellings with different grammatical roles are not collapsed.
+- Edges preserve source/target direction, POS, affix, dataset/version, source row, validation warnings, and review status.
+- Family boundaries are explicit reviewed records, separate from exploratory connected components.
+- Multiple parents and alternate derivational paths are allowed. Cycles are detected and reviewed, not silently deleted.
+- The `necessary` / `necessity` example remains deliberately unresolved across two exploratory clusters: MorphyNet supplies `necessary -> necessarily`, `necessary -> unnecessary`, `unnecessary -> unnecessarily`, and `necessity -> necessitate`, but no direct edge connecting `necessary` with `necessity`.
+- Next: implement a deterministic review-only graph exporter and test multi-POS nodes, multiple incoming edges, cycle detection, missing endpoints, and source provenance.

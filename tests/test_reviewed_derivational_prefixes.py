@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 327)
+        self.assertEqual(len(records), 329)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -407,9 +407,6 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
         self.assertIn("muscle", by_id["prefix:musculo"]["rationale"])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
     def test_thirteenth_batch_preserves_specialized_anatomical_and_scientific_forms(self):
         by_id = {record["affix_id"]: record for record in self.data["records"]}
         expected = {
@@ -476,3 +473,25 @@ if __name__ == "__main__":
         self.assertIn("duodec-", by_id["prefix:duo"]["rationale"])
         self.assertIn("chemical nomenclature", by_id["prefix:bis"]["rationale"])
         self.assertIn("10^-21", by_id["prefix:zepto"]["rationale"])
+
+if __name__ == "__main__":
+    unittest.main()
+
+    def test_sixteenth_batch_preserves_official_si_hecto_and_yocto(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "prefix:hecto": "SI_multiple_prefix_10_to_2",
+            "prefix:yocto": "SI_submultiple_prefix_10_to_minus_24",
+        }
+        for affix_id, reviewed_class in expected.items():
+            record = by_id[affix_id]
+            self.assertEqual(record["reviewed_class"], reviewed_class)
+            self.assertEqual(record["confidence"], "high")
+            self.assertTrue(record["source_ids"])
+            self.assertEqual(record["edge_review_status"], "pending")
+            self.assertFalse(record["edge_approved"])
+            self.assertFalse(record["production_approved"])
+        self.assertIn("10^2", by_id["prefix:hecto"]["rationale"])
+        self.assertIn("10^-24", by_id["prefix:yocto"]["rationale"])
+        source = self.data["shared_sources"][by_id["prefix:hecto"]["source_ids"][0]]
+        self.assertIn("NIST", source["name"])

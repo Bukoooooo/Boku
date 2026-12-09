@@ -54,11 +54,13 @@ class CompactWordFamilyIndexTests(unittest.TestCase):
                 }
             },
             "boku_anchors_without_neighborhood": [],
+            "ambiguous_pos_boku_placeholder_node_ids": ["root#unknown"],
             "uncovered_source_node_ids": [],
         }
         out = compact(index)
         self.assertEqual(out["lemma_index"]["root"], ["root#noun", "root#verb"])
         self.assertEqual(out["shared_nodes"][0]["node_id"], "shared#noun")
+        self.assertEqual(out["ambiguous_pos_boku_placeholder_node_ids"], ["root#unknown"])
         self.assertEqual(out["nodes"][0][out["node_fields"].index("pos")], "noun")
         edge = out["edges"][0]
         values = dict(zip(out["edge_fields"], edge))
@@ -73,6 +75,7 @@ class CompactWordFamilyIndexTests(unittest.TestCase):
         self.assertEqual(values["approved"], False)
         self.assertFalse(values["approved"])
         integrity = validate_compact(out)
+        self.assertEqual(out["schema_version"], 3)
         self.assertEqual(integrity["status"], "passed")
         self.assertEqual(integrity["edge_references_resolved"], 1)
         raw = json.dumps(out, separators=(",", ":")).encode("utf-8")

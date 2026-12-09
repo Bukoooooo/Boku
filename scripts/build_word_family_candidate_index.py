@@ -164,6 +164,7 @@ def build(graph, atlas):
                 for item in node_index.values()
             ),
             "boku_anchors_without_neighborhoods": len(boku_anchors_without_neighborhood),
+            "ambiguous_pos_boku_placeholders": len(ambiguous_pos_boku_placeholders),
             "source_candidates_with_neighborhoods": sum(
                 item["boku_status"] == "source_attested_not_in_boku" and bool(item["candidate_neighborhood_ids"])
                 for item in node_index.values()

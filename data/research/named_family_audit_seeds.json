@@ -171,6 +171,83 @@
         "denationalize",
         "denationalization"
       ]
+    },
+    {
+      "family_id": "happy",
+      "display_name": "happy",
+      "expected_lemmas": [
+        "happy",
+        "happily",
+        "happiness",
+        "unhappy",
+        "unhappily",
+        "unhappiness"
+      ]
+    },
+    {
+      "family_id": "possible",
+      "display_name": "possible",
+      "expected_lemmas": [
+        "possible",
+        "possibly",
+        "possibility",
+        "impossible",
+        "impossibly",
+        "impossibility",
+        "possibleness",
+        "impossibleness"
+      ]
+    },
+    {
+      "family_id": "value",
+      "display_name": "value",
+      "expected_lemmas": [
+        "value",
+        "valuable",
+        "valuably",
+        "valuation",
+        "evaluate",
+        "evaluation",
+        "evaluator",
+        "invaluable",
+        "devalue",
+        "devaluation",
+        "overvalue",
+        "undervalue",
+        "valueless"
+      ]
+    },
+    {
+      "family_id": "employ",
+      "display_name": "employ",
+      "expected_lemmas": [
+        "employ",
+        "employment",
+        "employer",
+        "employee",
+        "employable",
+        "unemployable",
+        "unemployment",
+        "employability",
+        "reemployment",
+        "unemployed"
+      ]
+    },
+    {
+      "family_id": "decide",
+      "display_name": "decide",
+      "expected_lemmas": [
+        "decide",
+        "decision",
+        "decisive",
+        "decisively",
+        "decisiveness",
+        "indecisive",
+        "indecisively",
+        "indecisiveness",
+        "undecided",
+        "decisional"
+      ]
     }
   ]
 }

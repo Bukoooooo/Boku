@@ -188,4 +188,6 @@ Each neighborhood follows only directed, within-cluster source edges from one ex
 
 The same output includes **source-root candidate neighborhoods** for non-Boku source-attested candidate nodes that have no incoming within-cluster edge in the current source snapshot. This is only a graph-based starting-point heuristic, not a claim about historical or etymological roots. It allows the review atlas to cover source-only candidate clusters and branches that are not reachable from an existing Boku vocabulary anchor. The output preserves POS-specific node identity, candidate edge IDs, lexical evidence, and validation warnings.
 
+The generator also measures how many source-attested nodes are covered by the union of Boku-anchor and source-root neighborhoods. Any remaining nodes are emitted in an explicit uncovered-node queue with their local incoming/outgoing edge IDs. This preserves cycle-only or otherwise directionally unreachable candidate nodes for review instead of silently omitting them.
+
 These are compact research views over the source graph, not newly inferred morphological relationships. The generator does not create edges from spelling similarity, does not accept family membership, and does not alter the family decision ledger or production vocabulary. Every neighborhood remains pending human review.

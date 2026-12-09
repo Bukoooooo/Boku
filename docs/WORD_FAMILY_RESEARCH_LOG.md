@@ -151,3 +151,13 @@
 - Corrected anchor-group reporting to preserve exact POS-specific node IDs and added a separate count of separated anchor nodes alongside distinct lemmas.
 - Added a regression test where the same spelling appears as both noun and adjective on different sides of a bridge.
 - No family decisions or relationships were approved, rejected, or rewritten by this diagnostic correction.
+
+
+## 2026-12-09: POS-aware bridge diagnostics verified
+
+- Full workflow run #574 succeeded: https://github.com/Bukoooooo/Boku/actions/runs/48320195087.
+- Artifact ID: `16294646144`.
+- Verified that anchor groups now preserve POS-specific node IDs. For example, the `act` cluster distinguishes `act#noun` from `act#verb`, and the boundary report no longer conflates same-spelling anchors across parts of speech.
+- The updated graph reports 1,466 clusters with anchor-separating bridge hints and 427 with multi-parent anchor bridges. These counts differ from the earlier lemma-collapsed view because POS-specific anchor nodes are now retained.
+- Structural balance analysis shows 1,430 of the 1,466 clusters have a maximum anchor-balance score of 1; only 36 have a score of 2 or 3. This suggests that raw articulation-point counts alone are a weak priority signal.
+- Updated boundary queue scoring to prioritize stronger anchor-balanced splits and multi-parent balanced bridges rather than rewarding only the number of bridge nodes. This remains triage-only.

@@ -16,9 +16,18 @@ def main():
     clusters=[]
     for c in g.get('exploratory_clusters',[]):
         reasons=c.get('review_reasons',[]); d=details.get(c['cluster_id'],{})
+        bridge_details=d.get('anchor_separating_bridge_nodes',[])
+        max_balance=max((x.get('anchor_balance_score',0) for x in bridge_details),default=0)
+        balanced_count=sum(x.get('anchor_balance_score',0)>=2 for x in bridge_details)
+        multi_parent_balanced_count=sum(
+            x.get('anchor_balance_score',0)>=2 and x.get('distinct_parent_count',0)>1
+            for x in bridge_details
+        )
         score=sum(TRIAGE.get(r,1) for r in reasons)
-        score += min(3,len(d.get('anchor_separating_bridge_nodes',[]))//25)
-        score += min(2,len(d.get('multi_parent_anchor_bridge_nodes',[]))//10)
+        # Balance of separated POS-specific anchors is a stronger review hint than raw bridge count.
+        score += min(6,2*max_balance)
+        score += min(2,balanced_count//3)
+        score += min(2,multi_parent_balanced_count)
         clusters.append({'cluster_id':c['cluster_id'],'source_component_index':c['source_component_index'],
           'source_cluster_index':c.get('source_cluster_index'),'member_count':c.get('member_count',len(c.get('member_node_ids',[]))),
           'edge_count':len(c.get('edge_ids',[])),'anchor_node_ids':c.get('anchor_node_ids',[]),
@@ -26,7 +35,9 @@ def main():
           'edge_ids':c.get('edge_ids',[]),'review_reasons':reasons,
           'potential_bridge_node_ids':[x.get('node_id') for x in d.get('potential_bridge_nodes',[])],
           'anchor_separating_bridge_node_ids':[x.get('node_id') for x in d.get('anchor_separating_bridge_nodes',[])],
-          'anchor_separating_bridge_details':d.get('anchor_separating_bridge_nodes',[]),
+          'anchor_separating_bridge_details':bridge_details,
+          'max_anchor_balance_score':max_balance,'balanced_anchor_bridge_count':balanced_count,
+          'multi_parent_balanced_anchor_bridge_count':multi_parent_balanced_count,
           'multi_parent_anchor_bridge_node_ids':[x.get('node_id') for x in d.get('multi_parent_anchor_bridge_nodes',[])],
           'multi_parent_anchor_bridge_details':d.get('multi_parent_anchor_bridge_nodes',[]),
           'triage_priority_score':score,'triage_only':True,'boundary_status':'needs_human_review','approved':False})
@@ -49,9 +60,9 @@ def main():
     a.out_json.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     lines=['# Word-family boundary review queue','','Diagnostic prioritization only. No heuristic is proof of a family boundary. No edge or family is approved or rejected.','','## Summary','']
     lines += [f"- **{k.replace('_',' ')}:** {v:,}" for k,v in out['stats'].items()]
-    lines += ['', '## Highest-priority clusters','', '| Cluster | Members | Edges | Anchors | Bridge hints | Reasons |','|---|---:|---:|---:|---:|---|']
+    lines += ['', '## Highest-priority clusters','', '| Cluster | Members | Edges | Anchors | Max balance | Balanced bridges | Bridge hints | Reasons |','|---|---:|---:|---:|---:|---:|---:|---|']
     for c in clusters[:250]:
-        lines.append(f"| `{c['cluster_id']}` | {c['member_count']} | {c['edge_count']} | {', '.join(c['anchor_lemmas']) or 'none'} | {len(c['anchor_separating_bridge_node_ids'])} | {', '.join(c['review_reasons']) or 'structural review'} |")
+        lines.append(f"| `{c['cluster_id']}` | {c['member_count']} | {c['edge_count']} | {', '.join(c['anchor_lemmas']) or 'none'} | {c['max_anchor_balance_score']} | {c['balanced_anchor_bridge_count']} | {len(c['anchor_separating_bridge_node_ids'])} | {', '.join(c['review_reasons']) or 'structural review'} |")
     lines += ['', '## Anchor-separating bridge samples','', '| Cluster | Bridge node | Incoming parents | Separated components | Anchor groups after removal |','|---|---|---:|---:|---|']
     for c in clusters[:250]:
         for bridge in c['anchor_separating_bridge_details'][:2]:

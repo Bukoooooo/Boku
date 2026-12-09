@@ -103,3 +103,11 @@ Ten additional high-frequency prefix labels have been classified:
 Evidence is recorded per form from Collins English Dictionary, Dictionary.com, and APA Dictionary of Psychology. The records preserve documented variants and polysemy rather than treating all initial strings as one meaning.
 
 These are form-level classifications only. They do not approve or validate the individual MorphyNet edges using these labels. The source graph and production vocabulary remain unchanged, and every matching edge remains pending.
+
+## Seventh pass: fantasy mer- prefix
+
+The label `mer-` is classified as a fantasy/folklore prefix associated with mermaids, mermen, and other mer-creatures. It appears in formations such as *merboy*, *merchild*, *merfolk*, *merperson*, and *merbeast*. The analysis treats it as a reanalysed sea-related element from *mermaid/merman*, not as a general synonym for 'sea' in every context.
+
+Crucially, this label is kept separate from homonymous Greek elements `mer-`/`mero-` meaning 'part' or 'partial' and the Greek element meaning 'thigh'. Those technical forms are not the fantasy prefix reviewed here. Evidence: Merriam-Webster's *Dictionary of Prefixes, Suffixes, and Combining Forms*, [mer-](https://www.spellingbee.com/sites/default/files/inline-files/Merriam-Webster%27s%20Dictionary%20of%20Prefixes%2C%20Suffixes%20and%20Combining%20Forms.pdf#page=34), and the [American Heritage Dictionary](https://ahdictionary.com/word/search.html?q=mer).
+
+The 41 source edge records carrying this label remain individually unapproved and require review of the sea-creature/fantasy sense. This is a form-level classification only; it does not create family membership or alter production vocabulary.

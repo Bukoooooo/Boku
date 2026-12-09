@@ -75,7 +75,7 @@ def build_queue(args):
             stats["source_membership_rows"] - stats["unique_undirected_pairs"]
         )
 
-        with gzip.open(args.input, "rt", encoding="utf-8", newline="") as source, \\
+        with gzip.open(args.input, "rt", encoding="utf-8", newline="") as source, \
              gzip.open(args.output, "wt", encoding="utf-8", newline="") as target:
             reader = csv.DictReader(source, delimiter="\t")
             fields = list(reader.fieldnames) + [

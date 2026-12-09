@@ -22,7 +22,7 @@ This matters for the current `magnetologic` bridge: MorphyNet records `logic -> 
 - The project documents 4,066 curated morphemes, assembled from `colingoldberg/morphemes`, `WithEnglishWeCan/generated-english-roots-list`, and its own native-stem additions. It retains upstream MIT notices in `THIRD_PARTY_NOTICES.md`.
 - The schema currently labels entries as `prefix`, `root`, or `suffix`; it does **not** explicitly identify combining forms. Some entries have incomplete or empty meanings and etymologies.
 
-This is a useful candidate inventory, not an authoritative classification. The 31 selected records are copied into `data/research/combining_forms_candidates.json` with their original source positions, meanings, examples, and source attribution. Their proposed classes are explicitly marked unreviewed.
+This is a useful candidate inventory, not an authoritative classification. The 31 selected records are copied into `data/research/combining_forms_candidates.json` with their original source positions, meanings, examples, and source attribution. Their proposed classes are explicitly marked unreviewed. The required MIT notices for LexiRoot and its two upstream sources are preserved in `data/research/COMBINING_FORM_THIRD_PARTY_NOTICES.md`.
 
 ### Colin Goldberg's Morphemes dataset
 

@@ -50,6 +50,25 @@ class FamilyBoundaryProposalTests(unittest.TestCase):
         self.assertEqual(out["proposals"][0]["triage"]["label"], "possible_inflectional_noise")
         self.assertTrue(out["policy"]["derivation_kept_separate_from_inflection"])
 
+    def test_placeholder_endpoint_is_unresolved_not_a_lexical_node(self):
+        graph = self.graph()
+        graph["nodes"][0]["placeholder"] = True
+        graph["nodes"][0]["boku_status"] = "not_a_lexical_item"
+        out = build(graph, {"cross_cluster_edges": [{"edge_id": "edge-1"}]})
+        proposal = out["proposals"][0]
+        self.assertFalse(proposal["source"]["present"])
+        self.assertTrue(proposal["source"]["placeholder"])
+        self.assertEqual(proposal["triage"]["label"], "unresolved_endpoint_review")
+
+    def test_spelling_distance_never_proves_false_friend(self):
+        graph = self.graph()
+        graph["edges"][0]["surface_form_triage"] = {
+            "category": "prefix_present_but_stem_far", "edit_distance_from_source_base": 5
+        }
+        out = build(graph, {"cross_cluster_edges": [{"edge_id": "edge-1"}]})
+        self.assertEqual(out["proposals"][0]["triage"]["label"], "surface_remainder_mismatch_review")
+        self.assertTrue(out["policy"]["no_false_friend_conclusions_from_spelling_distance"])
+
 
 if __name__ == "__main__":
     unittest.main()

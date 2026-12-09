@@ -3,6 +3,7 @@ import gzip
 import json
 import tempfile
 import unittest
+from types import SimpleNamespace
 from pathlib import Path
 
 from scripts.build_linguabase_family_membership_priority_queue import build_queue, pair_key, priority_for
@@ -91,13 +92,8 @@ class FamilyMembershipPriorityQueueTests(unittest.TestCase):
                 writer.writeheader()
                 writer.writerows(rows)
 
-            class Args:
-                input = source
-                output = output
-                summary = summary
-                report = report
-
-            build_queue(Args())
+            args = SimpleNamespace(input=source, output=output, summary=summary, report=report)
+            build_queue(args)
             with gzip.open(output, "rt", encoding="utf-8", newline="") as stream:
                 result = list(csv.DictReader(stream, delimiter="\t"))
             self.assertEqual(len(result), 3)

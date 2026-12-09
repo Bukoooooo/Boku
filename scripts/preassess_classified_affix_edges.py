@@ -156,7 +156,7 @@ RULES = {
 
 PREFIX_RULES = {
     "prefix:non": {
-        ("noun", "noun"): "The negative non- prefix commonly forms nouns expressing absence or non-participation.",
+        ("noun", "noun"): "The non- prefix expresses negation or absence and commonly forms nouns denoting non-participation.",
         ("adjective", "adjective"): "The negative non- prefix commonly forms adjectives expressing absence or negation.",
     },
     "prefix:un": {

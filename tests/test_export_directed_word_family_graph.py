@@ -85,7 +85,7 @@ class DirectedGraphExportTest(unittest.TestCase):
 
             incoming = result["nodes_with_multiple_incoming_edges"]
             self.assertIn("beta#noun", incoming)
-            self.assertGreaterEqual(result["stats"]["cycle_back_edges"], 1)
+            self.assertGreaterEqual(result["stats"]["cycle_edges"], 1)
 
             exported = {edge["source_evidence"]["source_rows"][0]: edge for edge in result["edges"]}
             self.assertEqual(exported[10]["source_node_id"], "alpha#noun")

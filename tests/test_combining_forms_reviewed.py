@@ -16,18 +16,24 @@ class ReviewedCombiningFormInventoryTest(unittest.TestCase):
         self.assertTrue(data["policy"]["creates_no_word_family_edges"])
         self.assertTrue(data["policy"]["candidate_inventory_remains_unchanged"])
 
-    def test_twenty_five_morpheme_senses_have_dictionary_evidence(self):
+    def test_all_candidate_forms_have_classification_evidence(self):
         data = json.loads(REVIEWED.read_text(encoding="utf-8"))
         records = {item["form"]: item for item in data["records"]}
-        self.assertEqual(set(records), {"micro", "bio", "photo", "neuro", "auto", "electro", "geo", "macro", "mono", "poly", "thermo", "hydro", "psycho", "phono", "chrono", "magneto", "astro", "morpho", "aero", "cyto", "tele", "radio", "theo", "ferro", "ferri"})
+        self.assertEqual(set(records), {"micro", "bio", "photo", "neuro", "auto", "electro", "geo", "macro", "mono", "poly", "thermo", "hydro", "psycho", "phono", "chrono", "magneto", "astro", "morpho", "aero", "cyto", "tele", "radio", "theo", "ferro", "ferri", "chemo", "crypto", "zoo", "gen", "logy", "ology"})
         for record in records.values():
             self.assertEqual(record["review_status"], "reviewed_morpheme_class_only")
             self.assertTrue(record["sources"])
             self.assertTrue(record["senses"])
-            self.assertGreater(record["matched_morphynet_prefix_edges"], 0)
+            if record["position"] == ["initial"]:
+                self.assertGreater(record["matched_morphynet_prefix_edges"], 0)
+            else:
+                self.assertEqual(record["matched_morphynet_prefix_edges"], 0)
             self.assertTrue(all(item["url"].startswith("https://") for item in record["sources"]))
         self.assertEqual(records["auto"]["reviewed_class"], "sense_specific_combining_form")
         self.assertEqual(records["photo"]["matched_morphynet_prefix_edges"], 626)
+        self.assertEqual(records["gen"]["reviewed_class"], "final_combining_form")
+        self.assertEqual(records["logy"]["position"], ["final"])
+        self.assertEqual(records["ology"]["reviewed_class"], "final_combining_form_variant")
 
     def test_candidate_inventory_remains_unreviewed(self):
         candidates = json.loads(CANDIDATES.read_text(encoding="utf-8"))

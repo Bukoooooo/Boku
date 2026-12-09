@@ -11,7 +11,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
 
     def test_expected_high_frequency_suffix_inventory_is_present(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 188)
+        self.assertEqual(len(records), 195)
         ids = {record["affix_id"] for record in records}
         for suffix in (
             "ly", "ness", "er", "able", "less", "like", "ing", "y",
@@ -464,6 +464,32 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
         self.assertIn("universe", by_id["suffix:verse"]["rationale"])
         self.assertIn("allomorphic", by_id["suffix:ition"]["rationale"])
         self.assertIn("not an independent productive suffix", by_id["suffix:ce"]["rationale"])
+
+
+    def test_eighteenth_batch_keeps_homonyms_and_allomorphs_separate(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "suffix:nik": "person_associated_with_state_belief_or_quality_noun_suffix",
+            "suffix:tron": "multisense_instrument_and_electron_derived_combining_form",
+            "suffix:one": "heterogeneous_chemical_suffix_and_free_compound_element",
+            "suffix:ancy": "abstract_state_or_quality_noun_suffix",
+            "suffix:ard": "person_characterized_by_action_or_quality_noun_suffix",
+            "suffix:ier": "multisense_person_and_trade_noun_suffix_variant",
+            "suffix:ey": "orthographic_variant_of_adjectival_y_and_heterogeneous_noun_ending",
+        }
+        for key, classification in expected.items():
+            self.assertEqual(by_id[key]["classification"], classification)
+            self.assertTrue(by_id[key]["source_ids"])
+            self.assertEqual(by_id[key]["edge_review_status"], "pending")
+            self.assertFalse(by_id[key]["edge_approved"])
+            self.assertFalse(by_id[key]["production_approved"])
+        self.assertIn("derogatory", by_id["suffix:nik"]["rationale"])
+        self.assertIn("two related histories", by_id["suffix:tron"]["rationale"])
+        self.assertIn("free compound element", by_id["suffix:one"]["rationale"])
+        self.assertIn("state or quality", by_id["suffix:ancy"]["rationale"])
+        self.assertIn("pejorative", by_id["suffix:ard"]["rationale"])
+        self.assertIn("not one uniformly productive suffix", by_id["suffix:ier"]["rationale"])
+        self.assertIn("orthographic realization", by_id["suffix:ey"]["rationale"])
 
 
 if __name__ == "__main__":

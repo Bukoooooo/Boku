@@ -509,6 +509,10 @@ def main():
             ],
             "potential_bridge_node_count": len(bridge_nodes),
             "anchor_separating_bridge_nodes": anchor_separating_bridges,
+            "multi_parent_anchor_bridge_nodes": [
+                bridge for bridge in anchor_separating_bridges
+                if bridge["distinct_parent_count"] > 1
+            ],
             "potential_bridge_nodes": [
                 {"node_id": node, "degree": degree[node],
                  "is_anchor": node in cluster["anchor_node_ids"]}
@@ -536,6 +540,8 @@ def main():
         "potential_bridge_nodes_in_reviewed_clusters": sum(len(item["potential_bridge_nodes"]) for item in cluster_review_details),
         "clusters_with_anchor_separating_bridges": sum(bool(item["anchor_separating_bridge_nodes"]) for item in cluster_review_details),
         "anchor_separating_bridge_nodes": sum(len(item["anchor_separating_bridge_nodes"]) for item in cluster_review_details),
+        "clusters_with_multi_parent_anchor_bridges": sum(bool(item["multi_parent_anchor_bridge_nodes"]) for item in cluster_review_details),
+        "multi_parent_anchor_bridge_nodes": sum(len(item["multi_parent_anchor_bridge_nodes"]) for item in cluster_review_details),
         "nodes_with_multiple_incoming_edges": len(multiple_parent_nodes),
         "nodes_with_three_or_more_incoming_edges": sum(item["incoming_edge_count"] >= 3 for item in multiple_parent_details),
         "nodes_with_multiple_edges_from_same_parent": sum(item["multiple_edges_from_same_parent"] > 0 for item in multiple_parent_details),
@@ -703,6 +709,19 @@ def main():
                     " / ".join("[" + ", ".join(group) + "]"
                                for group in node["separated_anchor_groups"])
                 ) for node in separating_preview)
+            ))
+        if item["multi_parent_anchor_bridge_nodes"]:
+            multi_parent_preview = sorted(
+                item["multi_parent_anchor_bridge_nodes"],
+                key=lambda node: (-node["anchor_balance_score"],
+                                  -node["distinct_parent_count"],
+                                  -node["incoming_edge_count"], node["node_id"])
+            )[:10]
+            cluster_lines.append("- **Multi-parent bridges separating Boku anchors:** %s total; examples: %s" % (
+                len(item["multi_parent_anchor_bridge_nodes"]),
+                "; ".join("`%s` (%s parents, balance %s)" % (
+                    node["node_id"], node["distinct_parent_count"], node["anchor_balance_score"]
+                ) for node in multi_parent_preview)
             ))
         if item["potential_bridge_nodes"]:
             bridge_preview = sorted(

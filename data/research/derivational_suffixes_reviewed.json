@@ -842,6 +842,22 @@
     {
       "name": "Cambridge Dictionary, compound nouns and compound elements",
       "url": "https://dictionary.cambridge.org/grammar/british-grammar/compound-words"
+    },
+    {
+      "name": "Collins English Dictionary, -cide suffix and combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/cide"
+    },
+    {
+      "name": "Hamans, Recognition as a factor in lexical change: reanalysis of -icide",
+      "url": "https://edition.fi/ufy/catalog/download/1039/1039/3863?inline=1#page=5"
+    },
+    {
+      "name": "Mattiello, Paradigmatic morphology: splinters, combining forms, and secreted affixes",
+      "url": "https://www.researchgate.net/publication/326325965_Paradigmatic_morphology_splinters_combining_forms_and_secreted_affixes"
+    },
+    {
+      "name": "Cambridge Dictionary, libfix in morphology",
+      "url": "https://dictionary.cambridge.org/dictionary/english/libfix"
     }
   ],
   "records": [
@@ -2849,6 +2865,31 @@
       ],
       "source_ids": [
         25
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:icide",
+      "morpheme": "icide",
+      "classification": "reanalysed_or_allomorphic_variant_of_cide_with_linking_i",
+      "confidence": "medium",
+      "rationale": "The ending -icide is often analysed as an alternative form or reanalysis of -cide with a linking i (adulticide, animalicide, insecticide). Hamans documents a historical sequence in which speakers reanalyse the final segment as -icide even where the older form is -cide or -ticide. Preserve the source label, but do not assume it is a separate productive suffix in every target; inspect the base and historical segmentation edge by edge.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "adulticide",
+        "animalicide",
+        "insecticide",
+        "herbicide",
+        "fungicide"
+      ],
+      "source_ids": [
+        208,
+        209
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -5012,6 +5053,31 @@
       "source_ids": [
         116,
         117
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:sploitation",
+      "morpheme": "sploitation",
+      "classification": "exploitation_blend_splinter_and_libfix_candidate",
+      "confidence": "medium",
+      "rationale": "The final sequence -sploitation is associated with blends built on exploitation, especially blaxploitation and sexploitation, and later analogical formations. Morphological research treats blaxploitation and sexploitation as blends/splinters rather than ordinary suffixation; a recurring fragment may become a libfix in later coinages. Preserve the source form but review each target for blend structure, intended sense, register, and potentially racialized or pejorative context. Do not treat it as a regular suffix.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "blaxploitation",
+        "sexploitation",
+        "gamesploitation",
+        "gaysploitation",
+        "docsploitation"
+      ],
+      "source_ids": [
+        210,
+        211
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

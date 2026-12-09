@@ -315,6 +315,8 @@ def main():
                         default=Path("build/word-family-cluster-review.md"))
     parser.add_argument("--sense-review-report", type=Path,
                         default=Path("build/word-family-multiple-parent-sense-review.md"))
+    parser.add_argument("--prefix-sense-review-report", type=Path,
+                        default=Path("build/word-family-prefix-sense-review.md"))
     parser.add_argument("--combining-form-candidates", type=Path,
                         default=Path("data/research/combining_forms_candidates.json"))
     parser.add_argument("--combining-form-report", type=Path,
@@ -633,6 +635,7 @@ def main():
     args.cluster_review_report.parent.mkdir(parents=True, exist_ok=True)
     args.combining_form_report.parent.mkdir(parents=True, exist_ok=True)
     args.sense_review_report.parent.mkdir(parents=True, exist_ok=True)
+    args.prefix_sense_review_report.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     lines = [
@@ -685,6 +688,84 @@ def main():
             )
         review_lines.append("")
     args.prefix_review_report.write_text("\n".join(review_lines) + "\n", encoding="utf-8")
+
+
+    # Pair all quarantined prefix edges with available WordNet sense evidence.
+    # Glosses are context only; they never automatically approve or reject an edge.
+    prefix_cross_edges = [
+        edge for edge in edges
+        if edge["partition_status"] == "cross_cluster_review"
+    ]
+    prefix_sense_lines = [
+        "# Cross-cluster prefix sense review", "",
+        "This report pairs every quarantined prefix edge with available WordNet sense evidence.",
+        "WordNet glosses are sense context only. They do not prove or disprove derivation.",
+        "Missing glosses are not evidence that a word or relationship is invalid.",
+        "Surface-form triage is string-based only. No edge is approved or rejected here.", "",
+        "**Quarantined edges:** %s" % len(prefix_cross_edges),
+        "**Edges with source WordNet glosses:** %s" % sum(
+            bool(nodes.get(edge["source_node_id"], {}).get("lexical_evidence", {}).get("wordnet_senses"))
+            for edge in prefix_cross_edges
+        ),
+        "**Edges with target WordNet glosses:** %s" % sum(
+            bool(nodes.get(edge["target_node_id"], {}).get("lexical_evidence", {}).get("wordnet_senses"))
+            for edge in prefix_cross_edges
+        ),
+        "**Review status:** all edges remain pending human review.", "",
+        "## Edge-by-edge sense evidence", "",
+    ]
+
+    def append_prefix_node_senses(lines, node_id_value, label):
+        node = nodes.get(node_id_value, {})
+        senses = node.get("lexical_evidence", {}).get("wordnet_senses", [])
+        lines.append("**%s: `%s` (%s)**" % (
+            label, node.get("lemma") or node.get("display_lemma") or node_id_value,
+            node.get("pos") or "unresolved POS"
+        ))
+        if not senses:
+            lines.append("- WordNet glosses: none available.")
+            return
+        for sense in senses:
+            lines.append("- **%s** [%s]: %s" % (
+                sense.get("pos", "unknown"),
+                sense.get("synset_offset", "offset unavailable"),
+                sense.get("gloss", "")
+            ))
+            if sense.get("lemmas"):
+                lines.append("  - Synset lemmas: " + ", ".join(
+                    "`%s`" % lemma for lemma in sense["lemmas"]
+                ))
+
+    for edge in sorted(prefix_cross_edges, key=lambda item: (
+        item["source_lemma"], item["target_lemma"],
+        item["source_evidence"]["source_rows"]
+    )):
+        triage = edge.get("surface_form_triage", {})
+        rows = ", ".join(str(row) for row in edge["source_evidence"]["source_rows"]) or "not supplied"
+        warnings = ", ".join(edge.get("validation", {}).get("review_reasons", [])) or "none recorded"
+        prefix_sense_lines.extend([
+            "### `%s#%s -> %s#%s`" % (
+                edge["source_lemma"], edge["source_pos"],
+                edge["target_lemma"], edge["target_pos"]
+            ),
+            "- **MorphyNet analysis:** %s `%s`; source row(s): %s." % (
+                edge["morpheme_type"], edge["morpheme"], rows
+            ),
+            "- **Surface triage:** %s; edit distance: %s. This is not proof." % (
+                triage.get("category", "unclassified"),
+                triage.get("edit_distance_from_source_base", "n/a")
+            ),
+            "- **Validation warnings:** %s." % warnings,
+            "- **Human decision:** pending. Do not import or delete based on this report alone.",
+        ])
+        append_prefix_node_senses(prefix_sense_lines, edge["source_node_id"], "Source")
+        append_prefix_node_senses(prefix_sense_lines, edge["target_node_id"], "Target")
+        prefix_sense_lines.append("")
+    args.prefix_sense_review_report.write_text(
+        "
+".join(prefix_sense_lines) + "
+", encoding="utf-8"
+    )
 
     parent_lines = [
         "# Multiple-parent relationship review", "",

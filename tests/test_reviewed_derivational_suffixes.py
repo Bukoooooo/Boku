@@ -23,7 +23,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
             "ese", "ette", "scape", "worthy", "esque", "ance", "ine",
             "ant", "wards", "ence", "ible", "ory", "ster", "ase", "th",
             "itis", "ome", "ess", "some", "ise", "wise", "en", "ite",
-            "dom", "ling", "ical", "let", "man", "ous", "age", "an", "ie", "s", "wide", "free", "wear", "gate", "most", "in", "le", "o", "son", "woman", "ville", "work", "land", "side", "fest", "fy", "tion", "eer", "ics", "ative", "arian", "iform", "osis", "kin", "ium", "iferous", "ferous", "phile", "ure", "athon", "core", "ual", "ably", "fold", "craft", "omics", "aholic", "t", "n", "ar", "on", "et", "ton", "speak", "kind", "ia", "ide", "ridden", "burger", "atory", "genic", "phobic", "holic", "bound", "ologist", "bot", "centric", "emia", "oma", "ious", "icity", "phobe", "ana", "ty", "yl", "aceous", "person", "off", "ass", "tard",
+            "dom", "ling", "ical", "let", "man", "ous", "age", "an", "ie", "s", "wide", "free", "wear", "gate", "most", "in", "le", "o", "son", "woman", "ville", "work", "land", "side", "fest", "fy", "tion", "eer", "ics", "ative", "arian", "iform", "osis", "kin", "ium", "iferous", "ferous", "phile", "ure", "athon", "core", "ual", "ably", "fold", "craft", "omics", "aholic", "t", "n", "ar", "on", "et", "ton", "speak", "kind", "ia", "ide", "ridden", "burger", "atory", "genic", "phobic", "holic", "ent", "atic", "itude", "fication", "metry", "scope", "genesis", "mania", "pathy", "ocracy", "ose", "ule", "bound", "ologist", "bot", "centric", "emia", "oma", "ious", "icity", "phobe", "ana", "ty", "yl", "aceous", "person", "off", "ass", "tard",
         ):
             self.assertIn("suffix:" + suffix, ids)
 
@@ -298,6 +298,34 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
         self.assertEqual(by_id["suffix:ass"]["illustrative_examples"], [])
         self.assertEqual(by_id["suffix:tard"]["illustrative_examples"], [])
 
+
+
+    def test_fourteenth_batch_preserves_learned_suffixes_and_combining_forms(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "suffix:ent": "multisense_adjective_and_agent_noun_suffix",
+            "suffix:atic": "learned_multisense_adjective_suffix",
+            "suffix:itude": "abstract_quality_and_state_noun_suffix",
+            "suffix:fication": "layered_fy_plus_ation_process_noun_sequence",
+            "suffix:metry": "technical_measurement_noun_combining_form",
+            "suffix:scope": "instrument_for_viewing_noun_combining_form",
+            "suffix:genesis": "origin_or_formation_noun_combining_form",
+            "suffix:mania": "obsessive_preoccupation_noun_forming_combining_element",
+            "suffix:pathy": "multisense_feeling_disease_noun_combining_form",
+            "suffix:ocracy": "government_or_rule_system_noun_combining_form",
+            "suffix:ose": "multisense_adjective_and_chemical_nomenclature_suffix",
+            "suffix:ule": "diminutive_or_part_noun_suffix",
+        }
+        for key, classification in expected.items():
+            self.assertEqual(by_id[key]["classification"], classification)
+            self.assertTrue(by_id[key]["source_ids"])
+            self.assertEqual(by_id[key]["edge_review_status"], "pending")
+            self.assertFalse(by_id[key]["edge_approved"])
+            self.assertFalse(by_id[key]["production_approved"])
+        self.assertIn("two distinct", by_id["suffix:ent"]["rationale"])
+        self.assertIn("layered", by_id["suffix:fication"]["rationale"])
+        self.assertIn("combining form", by_id["suffix:scope"]["rationale"])
+        self.assertIn("distinct uses", by_id["suffix:ose"]["rationale"])
 
 
 if __name__ == "__main__":

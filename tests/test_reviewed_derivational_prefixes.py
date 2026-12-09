@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 111)
+        self.assertEqual(len(records), 136)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -23,6 +23,16 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
             self.assertFalse(record["edge_approved"])
             self.assertFalse(record["production_approved"])
 
+
+    def test_third_prefix_batch_separates_allomorphs_and_free_compound_elements(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        self.assertEqual(by_id["prefix:im"]["reviewed_class"], "negative_prefix_allomorph")
+        self.assertEqual(by_id["prefix:il"]["reviewed_class"], "negative_prefix_allomorph")
+        self.assertEqual(by_id["prefix:ir"]["reviewed_class"], "negative_prefix_allomorph")
+        self.assertEqual(by_id["prefix:after"]["reviewed_class"], "free_temporal_compound_element")
+        self.assertEqual(by_id["prefix:hexa"]["reviewed_class"], "quantitative_combining_form")
+        self.assertEqual(by_id["prefix:gastro"]["reviewed_class"], "medical_combining_form")
+        self.assertEqual(by_id["prefix:dys"]["reviewed_class"], "medical_evaluative_combining_form")
 
     def test_medical_and_scientific_combining_forms_keep_senses_distinct(self):
         by_id = {record["affix_id"]: record for record in self.data["records"]}

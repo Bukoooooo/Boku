@@ -11,7 +11,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
 
     def test_expected_high_frequency_suffix_inventory_is_present(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 74)
+        self.assertEqual(len(records), 76)
         ids = {record["affix_id"] for record in records}
         for suffix in (
             "ly", "ness", "er", "able", "less", "like", "ing", "y",
@@ -23,7 +23,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
             "ese", "ette", "scape", "worthy", "esque", "ance", "ine",
             "ant", "wards", "ence", "ible", "ory", "ster", "ase", "th",
             "itis", "ome", "ess", "some", "ise", "wise", "en", "ite",
-            "dom", "ling", "ical", "let", "man",
+            "dom", "ling", "ical", "let", "man", "ous", "age",
         ):
             self.assertIn("suffix:" + suffix, ids)
 
@@ -54,6 +54,16 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
         self.assertIn("not a bound derivational suffix", by_id["suffix:man"]["rationale"])
         self.assertIn("chromosome", by_id["suffix:some"]["rationale"])
         self.assertIn("past-participle", by_id["suffix:en"]["rationale"])
+
+
+    def test_fourth_batch_keeps_ous_and_age_multisense(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        self.assertEqual(by_id["suffix:ous"]["classification"], "multisense_adjective_forming_suffix")
+        self.assertIn("lower of two possible valence states", by_id["suffix:ous"]["rationale"])
+        self.assertEqual(by_id["suffix:age"]["classification"], "multisense_nominal_suffix")
+        self.assertIn("place or location", by_id["suffix:age"]["rationale"])
+        self.assertFalse(by_id["suffix:ous"]["edge_approved"])
+        self.assertFalse(by_id["suffix:age"]["edge_approved"])
 
     def test_every_classification_has_evidence_and_no_edge_approval(self):
         self.assertTrue(self.data["shared_sources"])

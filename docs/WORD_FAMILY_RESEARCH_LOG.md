@@ -93,10 +93,10 @@
 
 ## 2026-12-09: Combining-form candidate inventory and edge matching
 
-- Added `data/research/combining_forms_candidates.json`, a 31-record research-only subset of LexiRoot's MIT-licensed morpheme inventory.
+- Added `data/research/combining_forms_candidates.json`, a 31-record research-only subset of LexiRoot's MIT-licensed morpheme inventory. The records include initial/final combining-form candidates, ambiguous prefix candidates, a bound-root candidate, and a free/clipped-base candidate.
 - Preserved the LexiRoot source blob SHA and original positions/meanings/examples. Added `data/research/COMBINING_FORM_THIRD_PARTY_NOTICES.md` with LexiRoot and upstream MIT notices.
 - Added `docs/COMBINING_FORM_RESEARCH.md`, documenting the distinction between ordinary affixes, bound roots, combining forms, and neoclassical compounds, plus license and source-quality limitations.
-- Extended the directed graph exporter to annotate prefix-labelled edges whose morpheme matches a candidate form. The original MorphyNet `type` and `morpheme` remain unchanged; candidate labels are unreviewed and do not approve edges.
+- Extended the directed graph exporter to annotate prefix-labelled edges whose morpheme matches a candidate form. The original MorphyNet `type` and `morpheme` remain unchanged; candidate labels are unreviewed and do not approve edges. Report terminology was clarified to 'morpheme-classification candidates' because not every inventory entry is a combining form.
 - Initial match: 7,549 prefix edge records across 28 of the 31 candidate forms. Highest counts include `micro` (1,192), `bio` (919), `photo` (626), `neuro` (516), and `auto` (506).
 - The match report is a triage queue, not 7,549 accepted relationships. The inventory itself does not create word-family edges.
 - A first CI run passed tests and generated the report, but the artifact path was missing. The workflow was corrected to include the report, candidate JSON, and third-party notices in the artifact; the rerun is in progress.

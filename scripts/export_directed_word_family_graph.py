@@ -184,10 +184,13 @@ def main():
             component_cluster_ids.append(cluster_id)
             member_by_word = {norm(m.get("word")): m for m in cluster.get("members", [])}
             member_node_ids = []
+            cluster_node_ids_by_lemma = defaultdict(list)
             for member in cluster.get("members", []):
                 lemma = member.get("word", "")
                 for pos in member_pos_values(member):
-                    member_node_ids.append(add_node(nodes, member, lemma, pos, component_index, cluster_id))
+                    key = add_node(nodes, member, lemma, pos, component_index, cluster_id)
+                    member_node_ids.append(key)
+                    cluster_node_ids_by_lemma[norm(lemma)].append(key)
             cluster_edge_ids = []
             for edge in cluster.get("relationships", []):
                 source_word, target_word = norm(edge.get("source")), norm(edge.get("target"))
@@ -211,9 +214,7 @@ def main():
                 cluster_edge_ids.append(record["edge_id"])
             anchors = []
             for anchor in cluster.get("base_candidates", []):
-                matches = [key for key, value in nodes.items()
-                           if value["lemma"] == norm(anchor) and cluster_id in value["exploratory_cluster_ids"]]
-                anchors.extend(matches)
+                anchors.extend(cluster_node_ids_by_lemma.get(norm(anchor), []))
             clusters.append({
                 "cluster_id": cluster_id,
                 "source_component_index": component_index,

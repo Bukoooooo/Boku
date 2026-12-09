@@ -694,17 +694,17 @@
     },
     {
       "edge_id": "edge:e37ec77955d2af8a44a7",
-      "preliminary_assessment": "needs_sense_review",
-      "assessment_confidence": "low",
-      "assessment_rationale": "Biogenetic is attested in biological and evolutionary contexts, but its precise sense can mean relating to biogenesis, biological origin, or genetic processes. More targeted dictionary evidence is needed to establish the intended relation to the broad adjective genetic.",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Biogenetic means pertaining to the origin or production of living organisms. Specialist dictionary records give the formation as bio- + genetic, and historical scientific lexicography records the biogenetic sense in relation to the origin and evolution of life. The bio- life sense and the source adjective genetic are both supported.",
       "assessment_sources": [
         {
-          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
-          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+          "name": "WatkinsX Dictionary, biogenetic: from bio- + genetic",
+          "url": "https://dictionary.watkinsx.com/word/biogenetic"
         },
         {
-          "name": "Specialist or dictionary evidence for target term",
-          "url": "https://www.collinsdictionary.com/dictionary/english/bio"
+          "name": "Classics in the History of Psychology, Baldwin's Dictionary (1901), biogenetic entry",
+          "url": "https://www.yorku.ca/pclassic/Baldwin/Dictionary/defs/B1defs.htm"
         }
       ],
       "human_review_status": "pending",
@@ -7876,17 +7876,21 @@
       "form": "radio",
       "source": "micrometer",
       "target": "radiomicrometer",
-      "preliminary_assessment": "needs_sense_review",
-      "assessment_confidence": "medium",
-      "assessment_rationale": "Radiomicrometer is a specialized instrument term; its radio- element may refer to radiation or radiant energy. The precise technical sense and lexical status require specialist verification.",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Radiomicrometer is an instrument for measuring small amounts of radiant energy. Collins and Dictionary.com explicitly analyze it as radio- + micrometer and define radio- in the radiant-energy/radiation sense. Historical scientific-instrument references confirm the instrument and its function.",
       "assessment_sources": [
         {
-          "name": "NASA technical terminology and thesaurus",
-          "url": "https://sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf"
+          "name": "Collins English Dictionary, radiomicrometer: radio- + micrometer",
+          "url": "https://www.collinsdictionary.com/us/dictionary/english/radiomicrometer"
         },
         {
-          "name": "Collins English Dictionary",
-          "url": "https://www.collinsdictionary.com/"
+          "name": "Dictionary.com, radiomicrometer: radio- + micrometer",
+          "url": "https://www.dictionary.com/browse/radiomicrometer"
+        },
+        {
+          "name": "Science Museum Group, Prof C.V. Boys' radiomicrometer",
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co2581/prof-c-v-boys-radiomicrometer"
         }
       ],
       "human_review_status": "pending",
@@ -8032,17 +8036,21 @@
       "form": "radio",
       "source": "thorium",
       "target": "radiothorium",
-      "preliminary_assessment": "needs_sense_review",
-      "assessment_confidence": "medium",
-      "assessment_rationale": "Radiothorium is a historical name for a radioactive thorium isotope/product in the thorium decay series. The radio- element refers to radioactivity, but the term is historical and specialist; human confirmation is needed.",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Radiothorium is the historical name for thorium-228, a radioactive decay product of thorium. Collins gives the formation as radio- + thorium, and the term is documented in historical chemical dictionaries. This is a valid historical technical compound even though it is now obsolete.",
       "assessment_sources": [
         {
-          "name": "Encyclopaedia Britannica",
-          "url": "https://www.britannica.com/"
+          "name": "Collins English Dictionary, radiothorium: radio- + thorium",
+          "url": "https://www.collinsdictionary.com/dictionary/english/radiothorium"
         },
         {
-          "name": "NASA technical terminology and thesaurus",
-          "url": "https://sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf"
+          "name": "Dictionary.com, radiothorium",
+          "url": "https://www.dictionary.com/browse/radiothorium"
+        },
+        {
+          "name": "Historic Dictionary, radiothorium, historical dictionary entries",
+          "url": "https://historicdictionary.com/word/radiothorium"
         }
       ],
       "human_review_status": "pending",
@@ -8110,17 +8118,21 @@
       "form": "tele",
       "source": "photography",
       "target": "telephotography",
-      "preliminary_assessment": "needs_sense_review",
-      "assessment_confidence": "medium",
-      "assessment_rationale": "Telephotography is photography or image transmission over a distance, or photography using a telephoto lens depending on sense. The sense is ambiguous and should be checked before confirming the distance-related tele- analysis.",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Telephotography is explicitly analyzed as tele- + photography by Collins and Dictionary.com. Its recorded senses include photographing distant objects and, historically, transmitting photographs over a distance. Although the word has more than one technical sense, both support the distance-related tele- element.",
       "assessment_sources": [
         {
-          "name": "Oxford Advanced Learner's Dictionary",
-          "url": "https://www.oxfordlearnersdictionaries.com/"
+          "name": "Collins English Dictionary, telephotography: tele- + photography",
+          "url": "https://www.collinsdictionary.com/dictionary/english/telephotography"
         },
         {
-          "name": "Collins English Dictionary",
-          "url": "https://www.collinsdictionary.com/"
+          "name": "Dictionary.com, telephotography: tele- + photography",
+          "url": "https://www.dictionary.com/browse/telephotography"
+        },
+        {
+          "name": "Nature, Use of the Word 'Telephotography' (1907)",
+          "url": "https://www.nature.com/articles/076546b0"
         }
       ],
       "human_review_status": "pending",

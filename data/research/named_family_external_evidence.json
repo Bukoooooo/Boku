@@ -431,6 +431,161 @@
           "claim": "The entry traces decision and decisive to Latin decisionem and decisivus from decidere, and indecisive to in- + decisive."
         }
       ]
+    },
+    {
+      "family_id": "move",
+      "etymological_base": "Latin movere (move, set in motion), through Old French/Anglo-French",
+      "interpretation": "Move derives from Latin movere through Old French/Anglo-French. Movement is move + -ment; movable is a borrowing through Old French movable, later reinforced as move + -able; immovable adds im- to movable. Remove is a separate borrowing from Latin removere (re- + movere), and removal/removable derive through remove. These paths share the historical Latin base but are not all direct English derivations from move.",
+      "review_recommendation": "Represent move and its transparent English suffixal derivatives separately from the historical remove/removal branch. Preserve the re- and im- prefix paths and do not flatten the whole set into move-to-everything edges.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: move",
+          "url": "https://www.etymonline.com/word/move",
+          "claim": "Move derives through Old French/Anglo-French from Latin movere."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: movable",
+          "url": "https://www.etymonline.com/word/movable",
+          "claim": "Movable derives through Old French movable from moveir, related to move."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: remove",
+          "url": "https://www.etymonline.com/word/remove",
+          "claim": "Remove derives from Latin removere, re- + movere; removable and removal branch from remove."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: immovable",
+          "url": "https://www.etymonline.com/word/immovable",
+          "claim": "Immovable is im- + movable."
+        }
+      ]
+    },
+    {
+      "family_id": "form",
+      "etymological_base": "Latin forma (shape, figure, form)",
+      "interpretation": "Form entered through Old French and Latin forma. Formal derives from Latin formalis from forma; formation has its own Latin noun history; transform derives from Latin transformare; information derives from Latin informare (in- + forma). Modern English branches include formalize/formalization, reform/reformation, conformity, and informative/misinformation. The shared historical base does not imply direct modern English edges between every member.",
+      "review_recommendation": "Use form as a shared historical root with separate English prefix and suffix branches. Preserve the distinct borrowing histories of formation and information and do not flatten transform, reform, and conform into one direct derivation chain.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: form",
+          "url": "https://www.etymonline.com/word/form",
+          "claim": "Form derives from Latin forma through Old French."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: formal",
+          "url": "https://www.etymonline.com/word/formal",
+          "claim": "Formal derives from Latin formalis, from forma."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: transform",
+          "url": "https://www.etymonline.com/word/transform",
+          "claim": "Transform derives from Latin transformare, from trans- + formare."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: information",
+          "url": "https://www.etymonline.com/word/information",
+          "claim": "Information derives from Latin informatio/informare, formed from in- + forma."
+        }
+      ]
+    },
+    {
+      "family_id": "use",
+      "etymological_base": "Latin uti (make use of, employ), through Old French user/usage",
+      "interpretation": "Use entered through Old French user from Latin uti. Useful is use + -ful; useless is use + -less; user is use + -er; usage came through Old French usage; usable entered through Old French and was later re-formed from use + -able. Misuse, reuse, and disuse are distinct prefixal branches; reusability is reusable + -ity.",
+      "review_recommendation": "Use use as the modern English anchor for transparent derivatives, while preserving the older French/Latin borrowing history of usage and usable. Keep the mis-, re-, and dis- branches separate and do not treat every form as a direct suffixation of use.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: use",
+          "url": "https://www.etymonline.com/word/use",
+          "claim": "Use derives through Old French user from Latin uti."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: usable",
+          "url": "https://www.etymonline.com/word/usable",
+          "claim": "Usable entered through Old French and was later re-formed from use + -able."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: useful",
+          "url": "https://www.etymonline.com/word/useful",
+          "claim": "Useful is formed from use + -ful."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: misuse",
+          "url": "https://www.etymonline.com/word/misuse",
+          "claim": "Misuse is formed from mis- + use."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: reuse",
+          "url": "https://www.etymonline.com/word/reuse",
+          "claim": "Reuse is formed from re- + use."
+        }
+      ]
+    },
+    {
+      "family_id": "care",
+      "etymological_base": "Old English caru/cearu (sorrow, anxiety, concern), from Proto-Germanic *karō",
+      "interpretation": "Care is inherited from Old English caru/cearu. Careful is care + -ful; carefully is careful + -ly; careless is care + -less; carelessness is careless + -ness; caring and carer have their own English suffixal formations. The older meanings of care included sorrow and anxiety, while the modern senses include attention and concern.",
+      "review_recommendation": "Use care as the modern English anchor and preserve the separate -ful, -less, -ly, -ness, and -er branches. Do not collapse carefulness and carelessness into a single direct edge from care.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: care",
+          "url": "https://www.etymonline.com/word/care",
+          "claim": "Care derives from Old English caru/cearu, from Proto-Germanic *karō."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: careful",
+          "url": "https://www.etymonline.com/word/careful",
+          "claim": "Careful is formed from care + -ful."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: careless",
+          "url": "https://www.etymonline.com/word/careless",
+          "claim": "Careless is formed from care + -less."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: carefully",
+          "url": "https://www.etymonline.com/word/carefully",
+          "claim": "Carefully is formed from careful + -ly."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: carelessness",
+          "url": "https://www.etymonline.com/word/carelessness",
+          "claim": "Carelessness derives from careless + -ness."
+        }
+      ]
+    },
+    {
+      "family_id": "help",
+      "etymological_base": "Old English helpan (help, support, benefit), from Proto-Germanic *helpanan",
+      "interpretation": "Help is inherited from Old English helpan. Helpful is help + -ful; helpless is help + -less; helper is an agent noun from help; unhelpful adds un- to helpful; helpfulness and helplessness add -ness to the respective adjectives. These are transparent English branches from the same native base.",
+      "review_recommendation": "Use help as a modern English anchor and preserve the distinct -ful, -less, -er, un-, and -ness branches. Avoid creating direct edges from help to every longer member when an intermediate English form is documented.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: help",
+          "url": "https://www.etymonline.com/word/help",
+          "claim": "Help derives from Old English helpan, from Proto-Germanic *helpanan."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: helpful",
+          "url": "https://www.etymonline.com/word/helpful",
+          "claim": "Helpful is formed from help + -ful; unhelpful adds un-."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: helpless",
+          "url": "https://www.etymonline.com/word/helpless",
+          "claim": "Helpless is formed from help + -less."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: helper",
+          "url": "https://www.etymonline.com/word/helper",
+          "claim": "Helper is an agent noun from help."
+        }
+      ]
     }
   ]
 }

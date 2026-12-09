@@ -51,3 +51,8 @@ This is not human review. Every generated entry keeps `human_decision: pending`,
 ## First compiled triage snapshot
 
 The generated classified-affix queue contains 6,799 edge records. The first automated triage snapshot records 5,392 likely derivational formation candidates, 991 sense-review cases, 412 pending cases, and 4 likely inflectional/non-derivational comparative-`-er` cases. All 6,799 human decisions remain pending and the compiled ledger reports zero edge approvals. This snapshot is generated from the queue and the committed manual override ledger; it is not a human-approved family dataset.
+
+
+## Expanded classified-affix ledger snapshot
+
+After adding the 31 ordinary-prefix classifications, the clean queue and generated ledger now contain 8,857 edges across 59 prefix and 34 suffix/final-combining-form labels. The conservative triage counts are 6,759 likely candidates, 1,201 sense-review cases, 893 pending, and 4 likely inflectional/non-derivational cases. All human decisions remain pending and the compiled ledger reports zero edge approvals. Prefix `in-` remains deliberately routed to sense review because of its negative and locative homonymous senses.

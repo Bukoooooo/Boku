@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "status": "curated_research_classifications",
+  "policy": {
+    "production_approved": false,
+    "creates_no_word_family_edges": true,
+    "changes_no_morphynet_source_types": true,
+    "classifications_are_morpheme_sense_specific": true,
+    "candidate_inventory_remains_unchanged": true
+  },
+  "methodology": {
+    "classification_unit": "morpheme sense, not bare spelling alone",
+    "evidence_rule": "A dictionary identifying a form as a combining form supports the form's class and meaning, but does not validate every MorphyNet edge using it.",
+    "edge_rule": "Each source edge still requires independent lexical, semantic, POS, and morphological review."
+  },
+  "records": [
+    {
+      "form": "micro",
+      "display_form": "micro-",
+      "reviewed_class": "combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "small; on a small scale",
+          "origin": "Greek mikros",
+          "examples": [
+            "microchip",
+            "microorganism"
+          ]
+        },
+        {
+          "meaning": "one millionth in measurement units",
+          "origin": "modern scientific use",
+          "examples": [
+            "microlitre",
+            "microgram"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 1192,
+      "caveats": [
+        "The same spelling can also occur as a free clipping in other contexts; do not infer a combining-form analysis from string position alone.",
+        "The 1,192 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro",
+          "supports": "Explicitly labels micro- a combining form; records small-scale and one-millionth senses and Greek origin."
+        }
+      ]
+    },
+    {
+      "form": "bio",
+      "display_form": "bio-",
+      "reviewed_class": "combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "relating to living things or human life",
+          "origin": "Greek bios",
+          "examples": [
+            "biodegradable",
+            "biography"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 919,
+      "caveats": [
+        "The older human-life sense and the extended modern scientific organic-life sense should remain distinguishable in definitions.",
+        "The 919 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio",
+          "supports": "Explicitly labels bio- a combining form and records life-related meaning and Greek origin."
+        },
+        {
+          "name": "MedlinePlus, Appendix A",
+          "url": "https://medlineplus.gov/appendixa.html",
+          "supports": "Lists bio- as a medical word element meaning life."
+        }
+      ]
+    },
+    {
+      "form": "photo",
+      "display_form": "photo-",
+      "reviewed_class": "combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "relating to light",
+          "origin": "Greek phos, phot-",
+          "examples": [
+            "photosynthesis"
+          ]
+        },
+        {
+          "meaning": "relating to photography",
+          "origin": "clipped form of photography",
+          "examples": [
+            "photogenic"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 626,
+      "caveats": [
+        "Two distinct senses and histories must not be collapsed: classical light-related photo- and the modern photography-related clipped form.",
+        "The 626 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/photo_2",
+          "supports": "Explicitly labels photo- a combining form and distinguishes Greek light-related sense from photography abbreviation."
+        }
+      ]
+    },
+    {
+      "form": "neuro",
+      "display_form": "neuro-",
+      "reviewed_class": "combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "connected with nerves or the nervous system",
+          "origin": "Greek neuron",
+          "examples": [
+            "neuroscience",
+            "neurosurgeon",
+            "neurology"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 516,
+      "caveats": [
+        "The related form neur- occurs before vowel-initial elements in some formations; retain allomorphy as a separate property rather than a string-match assumption.",
+        "The 516 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/neuro",
+          "supports": "Explicitly labels neuro- a combining form and records nerve-related meaning and Greek origin."
+        },
+        {
+          "name": "Dictionary.com, neuro-",
+          "url": "https://www.dictionary.com/browse/neuro",
+          "supports": "Records the related allomorph neur- before vowel-initial elements."
+        }
+      ]
+    },
+    {
+      "form": "auto",
+      "display_form": "auto-",
+      "reviewed_class": "sense_specific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "of or by yourself",
+          "origin": "Greek autos",
+          "examples": [
+            "autobiography"
+          ]
+        },
+        {
+          "meaning": "by itself without a person operating it",
+          "origin": "Greek autos",
+          "examples": [
+            "automatic"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 506,
+      "caveats": [
+        "Oxford also lists a car-related sense; distinguish that modern clipped use of auto (automobile) from the Greek self-forming element.",
+        "The source inventory's example authentic is not evidence for auto- meaning self and should be treated as a likely false-positive example.",
+        "The 506 matched edges remain unreviewed individually; automatic-looking spelling alone is not enough to validate them."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/auto_2",
+          "supports": "Explicitly labels auto- a combining form and gives self/by-yourself and automatic senses, with Greek autos origin."
+        }
+      ]
+    }
+  ]
+}

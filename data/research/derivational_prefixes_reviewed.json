@@ -646,6 +646,38 @@
     {
       "name": "Collins English Dictionary, yester-",
       "url": "https://www.collinsdictionary.com/dictionary/english/yester"
+    },
+    {
+      "name": "Chambers's Twentieth Century Dictionary, at- prefix",
+      "url": "https://en.wikisource.org/wiki/Chambers%27s_Twentieth_Century_Dictionary_1908/Prefixes_and_Suffixes"
+    },
+    {
+      "name": "Middle English Dictionary, at- prefix",
+      "url": "https://multidict.net/dicts/CDME/dict1.html"
+    },
+    {
+      "name": "Texas State University, English prefixes, with-",
+      "url": "https://gato-docs.its.txst.edu/jcr%3Aa6ae7f67-3cf5-484a-aa2d-2d981a8bd292/Prefixes.pdf#page=1"
+    },
+    {
+      "name": "Cambridge Dictionary, great- prefix",
+      "url": "https://dictionary.cambridge.org/us/dictionary/english/great"
+    },
+    {
+      "name": "Webster's Revised Unabridged Dictionary, basi-",
+      "url": "https://www.studylight.org/dictionaries/eng/web/b/basi.html"
+    },
+    {
+      "name": "Merriam-Webster Dictionary of Prefixes, Suffixes, and Combining Forms, basi-/baso-",
+      "url": "https://fliphtml5.com/aoqhe/sbgh/A_Dictionary_Of_Prefixes_Suffixes_and_Combining_Forms/9/"
+    },
+    {
+      "name": "DentalCare, Dental Terminology, disto-",
+      "url": "https://assets.ctfassets.net/u2qv1tdtdbbu/5EoIOkvXOrI825fgpKh3Uu/e22eef42279461c7618241b53eca120e/ce21.pdf#page=10"
+    },
+    {
+      "name": "Oxford Dictionary of Dentistry, disto-",
+      "url": "https://studylib.net/doc/28387583/a-dictionary-of-dentistry--oxford-paperback-reference----"
     }
   ],
   "records": [
@@ -7757,6 +7789,155 @@
       ],
       "source_ids": [
         158
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:at",
+      "form": "at",
+      "display_form": "at-",
+      "reviewed_class": "homonymous_old_english_and_latin_assimilated_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "The source label at- covers more than one historical formation. Old English æt- had senses including at/near, toward/to, away/off, and against; a separate Latin ad- assimilated allomorph appears before t in learned and inherited words such as attend, attempt, attest, and attract. Some source records are archaic or nonce formations, and others may be false segmentations. Keep the Old English prefix and Latin assimilated allomorph distinct, and verify each edge rather than treating all initial at- sequences as one productive prefix.",
+      "pos_patterns": [
+        "adjective→adverb",
+        "noun→verb",
+        "verb→verb"
+      ],
+      "illustrative_examples": [
+        "attend",
+        "attempt",
+        "attest",
+        "attract",
+        "atwite"
+      ],
+      "source_ids": [
+        159,
+        160
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:with",
+      "form": "with",
+      "display_form": "with-",
+      "reviewed_class": "historical_english_prefix_away_back_against",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Old English with- had senses including away/from, back, and against/opposite. It survives in lexicalized verbs such as withdraw, withhold, and withstand, but is no longer freely productive in ordinary Modern English. Do not confuse this historical prefix with the independent preposition/adverb with meaning together or in company. MorphyNet also contains nonce or questionable formations, so each edge requires individual review.",
+      "pos_patterns": [
+        "noun→noun",
+        "noun→verb",
+        "verb→verb"
+      ],
+      "illustrative_examples": [
+        "withdraw",
+        "withhold",
+        "withstand",
+        "withstand",
+        "withsay"
+      ],
+      "source_ids": [
+        161
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:great",
+      "form": "great",
+      "display_form": "great-",
+      "reviewed_class": "free_family_generation_compound_modifier",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Great- is an independent adjective used as a free first element in kinship compounds to indicate one generation older than the named relative (great-grandmother, great-aunt, great-grandchild). It is not a bound prefix. Verify that the target expresses the family-generation relation and distinguish ordinary adjective compounds or intensifying uses of great.",
+      "pos_patterns": [
+        "adjective→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "great-grandmother",
+        "great-aunt",
+        "great-grandchild",
+        "great-grandfather",
+        "great-grandnephew"
+      ],
+      "source_ids": [
+        162
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:basi",
+      "form": "basi",
+      "display_form": "basi-",
+      "reviewed_class": "anatomical_botanical_base_position_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Basi- is a technical combining form, especially in anatomical and botanical vocabulary, indicating the base or a position at or near the base, or something forming a base (basicranial, basifixed, basipetal, basitemporal). It is related to Latin basis and has the variant baso- in some technical formations. Verify the base-position meaning and distinguish it from unrelated initial sequences or the chemical-base sense where relevant.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "adverb→adverb",
+        "noun→adjective",
+        "noun→noun",
+        "verb→adjective"
+      ],
+      "illustrative_examples": [
+        "basicranial",
+        "basifixed",
+        "basipetal",
+        "basitemporal",
+        "basibranchial"
+      ],
+      "source_ids": [
+        163,
+        164
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:disto",
+      "form": "disto",
+      "display_form": "disto-",
+      "reviewed_class": "dental_directional_distal_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Disto- is a restricted dental/anatomical combining form signifying distal, meaning away from the midline or reference point. It is used in directional descriptors such as distobuccal, distolingual, disto-occlusal, and distoincisal. It is not a general-purpose prefix; verify that each target expresses the relevant anatomical/dental direction and preserve the technical context.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "adverb→adverb",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "distobuccal",
+        "distolingual",
+        "disto-occlusal",
+        "distoincisal",
+        "distocervical"
+      ],
+      "source_ids": [
+        165,
+        166
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

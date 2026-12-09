@@ -7270,17 +7270,17 @@
       "form": "hydro",
       "source": "oxide",
       "target": "hydroxide",
-      "preliminary_assessment": "needs_sense_review",
-      "assessment_confidence": "medium",
-      "assessment_rationale": "Hydroxide is a chemical compound containing the hydroxyl group. Its spelling and historical chemical formation are not a straightforward modern hydro- + oxide combination; do not accept the surface segmentation without specialist confirmation.",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Dictionary etymologies explicitly analyze hydroxide as hydro- + oxide (also written hydr- + oxide). Collins gives the origin as hydro- + oxide, and Etymonline records the same formation. The target is a chemical compound containing the hydroxyl group. This is a supported chemical combining-form formation, not a merely similar spelling.",
       "assessment_sources": [
         {
-          "name": "Collins English Dictionary",
-          "url": "https://www.collinsdictionary.com/"
+          "name": "Collins English Dictionary, hydroxide: origin hydro- + oxide",
+          "url": "https://www.collinsdictionary.com/dictionary/english/hydroxide"
         },
         {
-          "name": "Encyclopaedia Britannica",
-          "url": "https://www.britannica.com/"
+          "name": "Etymonline, hydroxide etymology",
+          "url": "https://www.etymonline.com/word/hydroxide"
         }
       ],
       "human_review_status": "pending",
@@ -8232,17 +8232,17 @@
       "form": "astro",
       "source": "dome",
       "target": "astrodome",
-      "preliminary_assessment": "needs_sense_review",
-      "assessment_confidence": "medium",
-      "assessment_rationale": "Astrodome is a lexicalized proper-name-like/common-noun formation strongly associated with a domed stadium, rather than transparently a dome relating to stars or outer space. The astro- sense and possible naming history need checking before treating this as a productive space-related combining-form edge.",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Merriam-Webster and Collins explicitly give the etymology astro- + dome and define the primary technical sense as a transparent dome used for celestial or navigational observations from an aircraft. Collins also records a secondary sports-stadium sense, which caused the earlier ambiguity. The technical astro- + dome analysis is well supported.",
       "assessment_sources": [
         {
-          "name": "Oxford Advanced Learner's Dictionary",
-          "url": "https://www.oxfordlearnersdictionaries.com/"
+          "name": "Merriam-Webster, astrodome: etymology astro- + dome",
+          "url": "https://www.merriam-webster.com/dictionary/astrodome"
         },
         {
-          "name": "Collins English Dictionary",
-          "url": "https://www.collinsdictionary.com/"
+          "name": "Collins English Dictionary, astrodome: origin astro- + dome",
+          "url": "https://www.collinsdictionary.com/dictionary/english/astrodome"
         }
       ],
       "human_review_status": "pending",
@@ -8258,17 +8258,13 @@
       "form": "cyto",
       "source": "membrane",
       "target": "cytomembrane",
-      "preliminary_assessment": "needs_sense_review",
-      "assessment_confidence": "low",
-      "assessment_rationale": "The intended sense appears to be a cell membrane, making cyto- semantically plausible. However, cytomembrane is rare and its lexical status and exact relationship to membrane need specialist confirmation; retain pending rather than infer validity from transparent parts alone.",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Collins defines cytomembrane as a membrane around a cell and explicitly gives the word origin as cyto- + membrane. This directly supports both the intended cell-related sense and the exact source-to-target formation.",
       "assessment_sources": [
         {
-          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
-          "url": "https://medlineplus.gov/appendixa.html"
-        },
-        {
-          "name": "Collins English Dictionary",
-          "url": "https://www.collinsdictionary.com/"
+          "name": "Collins English Dictionary, cytomembrane: origin cyto- + membrane",
+          "url": "https://www.collinsdictionary.com/dictionary/english/cytomembrane"
         }
       ],
       "human_review_status": "pending",

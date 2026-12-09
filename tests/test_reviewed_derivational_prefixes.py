@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 162)
+        self.assertEqual(len(records), 171)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -24,10 +24,20 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
             self.assertFalse(record["production_approved"])
 
 
+    def test_geographic_and_free_compound_elements_are_not_forced_into_prefixation(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        self.assertEqual(by_id["prefix:Euro"]["reviewed_class"], "european_geographic_combining_form")
+        self.assertEqual(by_id["prefix:Afro"]["reviewed_class"], "african_cultural_combining_form")
+        self.assertEqual(by_id["prefix:ad"]["reviewed_class"], "directional_multisense_prefix")
+        self.assertEqual(by_id["prefix:grand"]["reviewed_class"], "free_kinship_compound_element")
+        self.assertEqual(by_id["prefix:step"]["reviewed_class"], "free_kinship_compound_element")
+        self.assertEqual(by_id["prefix:were"]["reviewed_class"], "historical_male_compound_element")
+        self.assertEqual(by_id["prefix:to"]["reviewed_class"], "free_prepositional_compound_element")
+
     def test_fourth_scientific_prefix_batch_preserves_homonyms_and_si_values(self):
         by_id = {record["affix_id"]: record for record in self.data["records"]}
         self.assertEqual(by_id["prefix:pedo"]["reviewed_class"], "homonymous_medical_combining_form")
-        self.assertEqual(by_id["prefix:an"]["reviewed_class"], "negative_prefix_allomorph")
+        self.assertEqual(by_id["prefix:an"]["reviewed_class"], "homonymous_multisense_allomorph")
         self.assertEqual(by_id["prefix:pico"]["reviewed_class"], "quantitative_measure_prefix")
         self.assertEqual(by_id["prefix:giga"]["reviewed_class"], "quantitative_measure_prefix")
         self.assertEqual(by_id["prefix:hepta"]["reviewed_class"], "quantitative_combining_form")

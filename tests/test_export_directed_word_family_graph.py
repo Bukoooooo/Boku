@@ -62,6 +62,20 @@ class DirectedGraphExportTest(unittest.TestCase):
                 "validation": {"status": "review_required", "review_reasons": ["prefix_relation_base_not_found_in_target"]},
                 "connectivity_excluded": True, "partition_reason": "prefix_relation_base_not_found_in_target",
             }
+            generic_prefix_one = {
+                "source": "prefix", "target": "petrodollar", "source_pos": "noun", "target_pos": "noun",
+                "morpheme": "petro", "type": "prefix", "source_rows": [101],
+                "evidence": "MorphyNet English derivational morphology v1",
+                "validation": {"status": "review_required", "review_reasons": ["prefix_relation_base_not_found_in_target"]},
+                "connectivity_excluded": True, "partition_reason": "prefix_relation_base_not_found_in_target",
+            }
+            generic_prefix_two = {
+                "source": "prefix", "target": "unisex", "source_pos": "noun", "target_pos": "adjective",
+                "morpheme": "uni", "type": "prefix", "source_rows": [102],
+                "evidence": "MorphyNet English derivational morphology v1",
+                "validation": {"status": "review_required", "review_reasons": ["prefix_relation_base_not_found_in_target"]},
+                "connectivity_excluded": True, "partition_reason": "prefix_relation_base_not_found_in_target",
+            }
             audit = {"groups": [{
                 "source_component_index": 4, "source_base_candidates": ["alpha"],
                 "clusters": [{
@@ -69,7 +83,7 @@ class DirectedGraphExportTest(unittest.TestCase):
                     "review_reasons": ["multiple_boku_base_candidates_need_review"],
                     "members": members, "relationships": edges,
                 }],
-                "quarantined_cross_cluster_edges": [cross_edge, spelling_exception],
+                "quarantined_cross_cluster_edges": [cross_edge, spelling_exception, generic_prefix_one, generic_prefix_two],
             }]}
             source = root / "audit.json"
             source.write_text(json.dumps(audit), encoding="utf-8")
@@ -121,6 +135,12 @@ class DirectedGraphExportTest(unittest.TestCase):
                              "MorphyNet English derivational morphology v1")
             self.assertTrue(exported[99]["connectivity_excluded"])
             self.assertEqual(exported[99]["partition_status"], "cross_cluster_review")
+            self.assertNotIn("prefix#noun", nodes)
+            self.assertNotEqual(exported[101]["source_node_id"], exported[102]["source_node_id"])
+            self.assertTrue(nodes[exported[101]["source_node_id"]]["generic_placeholder"])
+            self.assertTrue(nodes[exported[102]["source_node_id"]]["generic_placeholder"])
+            self.assertEqual(result["stats"]["isolated_generic_source_placeholders"], 2)
+            self.assertTrue(result["policy"]["generic_placeholder_sources_are_isolated"])
             self.assertEqual(exported[100]["surface_form_triage"]["category"],
                              "prefix_plus_near_base_edit_2")
             curated = next(edge for edge in result["edges"] if edge["morpheme_type"] == "curated_seed")

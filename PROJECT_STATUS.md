@@ -63,6 +63,18 @@ The family-word mismatch is an important expansion task. A family relationship s
 - After changing offline assets, update and test the service-worker cache version.
 - Maintain a dated research log so interrupted work can resume without repeating research.
 
+## Word-family generator v1 checkpoint
+
+- Generator: `scripts/generate_word_families.py`
+- Tests: `tests/test_word_family_generator.py`
+- Pipeline documentation: `docs/WORD_FAMILY_PIPELINE.md`
+- CI workflow: `.github/workflows/word-family-generator.yml`
+- Primary source: MorphyNet English derivational TSV, kept separate from inflectional data.
+- Outputs: review-only candidate JSON and Markdown audit report uploaded as a GitHub Actions artifact.
+- Generator behavior: deduplicates identical relationships while preserving source-row provenance; retains directed edges, POS, morphemes, source evidence, and SHA-256; flags missing lexical verification, POS ambiguity, oversized components, and multiple Boku bases.
+- Safety: existing vocabulary, metadata, curated families, `index.html`, and `main` are not modified by the generator.
+- Latest full CI run at this checkpoint: successful (tests, syntax check, full MorphyNet candidate generation, and artifact upload).
+
 ## Next planned phase
 
-Audit the existing word-family data and identify reliable, license-compatible lexical resources for broad English derivational families. Then design a reproducible expansion and validation pipeline before importing large batches. Prioritize accuracy, traceable sources, and consistent links over raw word count.
+Inspect the generated candidate artifact and its audit counts. Review the highest-risk components and lexical candidates against independent dictionary evidence before approving any import. Keep the candidate database separate from production files until the review and combined-dataset licensing decision are complete.

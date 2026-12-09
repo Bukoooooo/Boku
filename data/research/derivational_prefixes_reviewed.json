@@ -278,6 +278,50 @@
     {
       "name": "Taber's Medical Dictionary, osmo-",
       "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/733045/all/osmo___2_"
+    },
+    {
+      "name": "Merriam-Webster, Dictionary of Prefixes, Suffixes and Combining Forms",
+      "url": "https://www.merriam-webster.com/dictionary"
+    },
+    {
+      "name": "Merriam-Webster, im-/il-/ir- negative prefix allomorphs",
+      "url": "https://www.merriam-webster.com/dictionary/in-"
+    },
+    {
+      "name": "Oxford Guide to English Grammar, prefix meanings and allomorphy",
+      "url": "https://www.seaproti.org/wp-content/uploads/2025/09/Oxford-Guide-to-English-Grammar.pdf#page=376"
+    },
+    {
+      "name": "Cambridge Dictionary, dys- prefix",
+      "url": "https://dictionary.cambridge.org/dictionary/english/dys"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, circum- prefix",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/circum"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, contra- prefix",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/contra"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, hexa- combining form",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/hexa"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, arch- prefix",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/arch"
+    },
+    {
+      "name": "Cambridge Dictionary, Euro- combining form",
+      "url": "https://dictionary.cambridge.org/dictionary/english/euro"
+    },
+    {
+      "name": "Cambridge Dictionary, en- prefix",
+      "url": "https://dictionary.cambridge.org/dictionary/english/en"
+    },
+    {
+      "name": "Oxford Guide to English Grammar, compound elements and prefix-like particles",
+      "url": "https://www.seaproti.org/wp-content/uploads/2025/09/Oxford-Guide-to-English-Grammar.pdf#page=376"
     }
   ],
   "records": [
@@ -3230,6 +3274,657 @@
         63,
         45,
         46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:e",
+      "form": "e",
+      "display_form": "e-",
+      "reviewed_class": "clipped_electronic_compound_element",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "A clipped initial element for electronic or internet-based forms (e-mail, e-commerce). It is an abbreviation/combining element, not a fully productive bound prefix; keep the clipping sense distinct from unrelated words beginning with e.",
+      "pos_patterns": [
+        "noun→noun",
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "mail→e-mail",
+        "commerce→e-commerce"
+      ],
+      "source_ids": [
+        67,
+        69
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:en",
+      "form": "en",
+      "display_form": "en-",
+      "reviewed_class": "multisense_causative_and_locative_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Can mean cause to become/provide with, or put into/on; em- is an allomorph before some labial consonants. Do not merge these senses.",
+      "pos_patterns": [
+        "noun→verb",
+        "adjective→verb"
+      ],
+      "illustrative_examples": [
+        "large→enlarge",
+        "power→empower"
+      ],
+      "source_ids": [
+        76,
+        69,
+        67
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:up",
+      "form": "up",
+      "display_form": "up-",
+      "reviewed_class": "particle_like_directional_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means upward, higher, or to a greater/complete degree in formations such as upgrade and uplift. Many uses overlap with verb-particle compounds, so check segmentation.",
+      "pos_patterns": [
+        "verb→verb",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "grade→upgrade",
+        "lift→uplift"
+      ],
+      "source_ids": [
+        77,
+        69
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:cross",
+      "form": "cross",
+      "display_form": "cross-",
+      "reviewed_class": "compound_element_and_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means across, intersecting, or involving more than one group/domain. Frequently forms compounds; not every initial cross string is a bound prefix.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "country→cross-country",
+        "reference→cross-reference"
+      ],
+      "source_ids": [
+        77,
+        69
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:for",
+      "form": "for",
+      "display_form": "for-",
+      "reviewed_class": "historical_multisense_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "An old Germanic prefix surviving in lexicalized verbs with senses such as away/from, against, or completely. It is not freely productive in modern English.",
+      "pos_patterns": [
+        "verb→verb"
+      ],
+      "illustrative_examples": [
+        "go→forgo",
+        "bid→forbid"
+      ],
+      "source_ids": [
+        69,
+        77
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:after",
+      "form": "after",
+      "display_form": "after-",
+      "reviewed_class": "free_temporal_compound_element",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "A free adverb/preposition meaning later than or subsequent to, used as the first element in compounds such as afterlife and aftershock. Not a bound prefix.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "life→afterlife",
+        "shock→aftershock"
+      ],
+      "source_ids": [
+        69,
+        77
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:down",
+      "form": "down",
+      "display_form": "down-",
+      "reviewed_class": "particle_like_directional_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means downward, lower, or reduce/decrease in formations such as downgrade and downsize. Many cases are verb-particle compounds rather than bound prefixation.",
+      "pos_patterns": [
+        "verb→verb",
+        "noun→verb"
+      ],
+      "illustrative_examples": [
+        "grade→downgrade",
+        "size→downsize"
+      ],
+      "source_ids": [
+        77,
+        69
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:im",
+      "form": "im",
+      "display_form": "im-",
+      "reviewed_class": "negative_prefix_allomorph",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Allomorph of negative in- before certain labial consonants (especially b, m, p); means not or without. Keep distinct from independent im- sequences and from locative in-.",
+      "pos_patterns": [
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "possible→impossible",
+        "mature→immature"
+      ],
+      "source_ids": [
+        68,
+        69
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:il",
+      "form": "il",
+      "display_form": "il-",
+      "reviewed_class": "negative_prefix_allomorph",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Allomorph of negative in- before l; means not or without. Keep separate from unrelated word-initial il strings.",
+      "pos_patterns": [
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "legal→illegal",
+        "literate→illiterate"
+      ],
+      "source_ids": [
+        68,
+        69
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:ir",
+      "form": "ir",
+      "display_form": "ir-",
+      "reviewed_class": "negative_prefix_allomorph",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Allomorph of negative in- before r; means not or without. Keep separate from unrelated word-initial ir strings.",
+      "pos_patterns": [
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "regular→irregular",
+        "responsible→irresponsible"
+      ],
+      "source_ids": [
+        68,
+        69
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:circum",
+      "form": "circum",
+      "display_form": "circum-",
+      "reviewed_class": "locative_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means around or surrounding; common in learned and technical formations.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "navigate→circumnavigate",
+        "polar→circumpolar"
+      ],
+      "source_ids": [
+        71,
+        69
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:con",
+      "form": "con",
+      "display_form": "con-",
+      "reviewed_class": "relational_prefix_allomorph",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Latin con- means with or together and has assimilated variants com-, col-, cor-. Not every initial con string is a prefix; confirm the Latin relational sense.",
+      "pos_patterns": [
+        "verb→verb",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "operate→cooperate",
+        "join→conjoin"
+      ],
+      "source_ids": [
+        69,
+        67
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:hexa",
+      "form": "hexa",
+      "display_form": "hexa-",
+      "reviewed_class": "quantitative_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means six; Greek numerical combining form used in technical and geometric vocabulary.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "gon→hexagon",
+        "meter→hexameter"
+      ],
+      "source_ids": [
+        73,
+        69
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:half",
+      "form": "half",
+      "display_form": "half-",
+      "reviewed_class": "free_quantitative_compound_element",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "The free word half is used as the first element in compounds (half-life, half-time). Treat as compounding, not a bound prefix.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "life→half-life",
+        "time→half-time"
+      ],
+      "source_ids": [
+        77,
+        69
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:dys",
+      "form": "dys",
+      "display_form": "dys-",
+      "reviewed_class": "medical_evaluative_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means difficult, abnormal, defective, or impaired in medical and technical formations.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "function→dysfunction",
+        "tonic→dystonic"
+      ],
+      "source_ids": [
+        70,
+        69,
+        67
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:arch",
+      "form": "arch",
+      "display_form": "arch-",
+      "reviewed_class": "multisense_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Can mean chief/principal or extreme, and in some words relates to ancient/primitive. Distinguish the senses and lexicalized formations.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "enemy→archenemy",
+        "conservative→archconservative"
+      ],
+      "source_ids": [
+        74,
+        69
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:by",
+      "form": "by",
+      "display_form": "by-",
+      "reviewed_class": "free_relational_compound_element",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "The free preposition/adverb by occurs as a first element in compounds such as by-product and bystander. Not a bound prefix.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "product→by-product",
+        "stander→bystander"
+      ],
+      "source_ids": [
+        77,
+        69
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:contra",
+      "form": "contra",
+      "display_form": "contra-",
+      "reviewed_class": "oppositional_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means against, opposite, or in contrast to; common in learned and technical words.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective",
+        "verb→verb"
+      ],
+      "illustrative_examples": [
+        "indicate→contraindicate",
+        "lateral→contralateral"
+      ],
+      "source_ids": [
+        72,
+        69
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:ex",
+      "form": "ex",
+      "display_form": "ex-",
+      "reviewed_class": "multisense_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Two major senses: former (ex-president) and out of/from (extract, exhale). These senses should not be conflated.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→verb",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "president→ex-president",
+        "hale→exhale"
+      ],
+      "source_ids": [
+        67,
+        69
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:per",
+      "form": "per",
+      "display_form": "per-",
+      "reviewed_class": "technical_multisense_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Can mean through, throughout, or by/for each in technical and learned formations. The intended sense is domain-specific.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "cutaneous→percutaneous",
+        "capita→per capita"
+      ],
+      "source_ids": [
+        67,
+        69
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:off",
+      "form": "off",
+      "display_form": "off-",
+      "reviewed_class": "particle_like_directional_compound_element",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "The free particle off forms compounds and phrasal verbs expressing separation, removal, or discontinuation. Often better analyzed as a particle/compound element than a bound prefix.",
+      "pos_patterns": [
+        "verb→verb",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "load→offload",
+        "shoot→offshoot"
+      ],
+      "source_ids": [
+        77,
+        69
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:back",
+      "form": "back",
+      "display_form": "back-",
+      "reviewed_class": "free_directional_compound_element",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "The free adverb/adjective back is used in compounds and verb-particle formations expressing return or backward direction; not a bound prefix in every case.",
+      "pos_patterns": [
+        "verb→verb",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "slide→backslide",
+        "ground→background"
+      ],
+      "source_ids": [
+        77,
+        69
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:gastro",
+      "form": "gastro",
+      "display_form": "gastro-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to the stomach; common in anatomy, gastroenterology, and digestive-system terminology.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "enterology→gastroenterology",
+        "intestinal→gastrointestinal"
+      ],
+      "source_ids": [
+        67,
+        68,
+        69
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:angio",
+      "form": "angio",
+      "display_form": "angio-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to a vessel, especially a blood or lymph vessel; common in medical and biological terminology.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "gram→angiogram",
+        "genesis→angiogenesis"
+      ],
+      "source_ids": [
+        67,
+        68,
+        69
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:demi",
+      "form": "demi",
+      "display_form": "demi-",
+      "reviewed_class": "quantitative_and_degree_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means half, partly, or an intermediate/reduced degree; some uses are lexicalized and should be reviewed individually.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "god→demigod",
+        "official→demi-official"
+      ],
+      "source_ids": [
+        69,
+        77
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

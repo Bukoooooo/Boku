@@ -895,6 +895,36 @@
       "name": "NIST Guide for the Use of the International System of Units, Chapter 4: SI prefixes",
       "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes",
       "supports": "Lists hecto as 10^2 and yocto as 10^-24 among the official SI decimal prefixes."
+    },
+    {
+      "name": "Collins English Dictionary, actino- combining form",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/actino",
+      "supports": "Defines actino- as ray/beam and relates it to radiation and ray-like structures."
+    },
+    {
+      "name": "Collins English Dictionary, karyo- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/karyo",
+      "supports": "Defines karyo- as a combining form indicating the nucleus of a cell."
+    },
+    {
+      "name": "Oxford Dictionary of Nursing, retin- (retino-) prefix entry",
+      "url": "https://students.apexcollegeofnursingsciences.com/wp-content/uploads/2024/09/Oxford_Dictionary_of_Nursing.pdf",
+      "supports": "Entry identifies retin- (retino-) as a prefix denoting the retina."
+    },
+    {
+      "name": "Wiktionary, tubulo- English combining form",
+      "url": "https://en.wiktionary.org/wiki/tubulo-",
+      "supports": "Identifies tubulo- as an international scientific combining form meaning tubule or microtubule."
+    },
+    {
+      "name": "Wiktionary, vestibulo- English anatomical prefix",
+      "url": "https://en.wiktionary.org/wiki/vestibulo-",
+      "supports": "Defines vestibulo- in anatomy as of or pertaining to the vestibule and lists derived terms."
+    },
+    {
+      "name": "Wiktionary, Medical prefixes, suffixes, and combining forms appendix",
+      "url": "https://en.wiktionary.org/wiki/Appendix:Medical_prefixes,_suffixes,_and_combining_forms",
+      "supports": "Lists vasculo- with the meaning blood vessel."
     }
   ],
   "records": [
@@ -9735,6 +9765,165 @@
       ],
       "source_ids": [
         220
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:actino",
+      "form": "actino",
+      "display_form": "actino-",
+      "reviewed_class": "radiation_and_radiated_structure_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Greek actino- is a combining form meaning ray or beam. Dictionary evidence gives radiation in physical science and ray-like or radial structures in biology. Preserve the scientific and biological senses; do not treat visual string matches as proof of derivation.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "bacillus→actinobacillus",
+        "biology→actinobiology",
+        "therapy→actinotherapy"
+      ],
+      "source_ids": [
+        221
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:karyo",
+      "form": "karyo",
+      "display_form": "karyo-",
+      "reviewed_class": "cell_nucleus_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Greek karyon means nut or kernel; karyo- is a scientific combining form for the nucleus of a cell. Preserve the cell-nucleus sense separately from any literal kernel sense where context requires.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "genesis→karyogenesis",
+        "kinesis→karyokinesis",
+        "lymph→karyolymph"
+      ],
+      "source_ids": [
+        222
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:retino",
+      "form": "retino",
+      "display_form": "retino-",
+      "reviewed_class": "retina_related_medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "The nursing dictionary identifies retin- (retino-) as a prefix denoting the retina. The MorphyNet examples are retina-related formations such as retinoblastoma, retinocerebral, retinocortical, and retinovascular. Keep retinol-related uses distinct when the context is retinoid chemistry.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "blastoma→retinoblastoma",
+        "cerebral→retinocerebral",
+        "vascular→retinovascular"
+      ],
+      "source_ids": [
+        223
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:tubulo",
+      "form": "tubulo",
+      "display_form": "tubulo-",
+      "reviewed_class": "tubule_microtubule_scientific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Tubulo- is an international scientific combining form meaning tubule or microtubule, related to Latin tubulus. Preserve this narrow anatomical/cellular sense rather than treating every word beginning with tubulo- as a generic tube formation.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "alveolar→tubuloalveolar",
+        "epithelial→tubuloepithelial",
+        "dynamics→tubulodynamics"
+      ],
+      "source_ids": [
+        224
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:vestibulo",
+      "form": "vestibulo",
+      "display_form": "vestibulo-",
+      "reviewed_class": "vestibular_anatomical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Vestibulo- is an anatomical combining form meaning of or pertaining to a vestibule. Preserve the anatomical sense and distinguish it from the free noun vestibule; the MorphyNet examples include vestibuloacoustic, vestibulocerebellar, and vestibulospinal.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "adverb→adverb",
+        "noun→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "acoustic→vestibuloacoustic",
+        "cerebellar→vestibulocerebellar",
+        "spinal→vestibulospinal"
+      ],
+      "source_ids": [
+        225
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:vasculo",
+      "form": "vasculo",
+      "display_form": "vasculo-",
+      "reviewed_class": "blood_vessel_vascular_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Vasculo- is a medical combining form meaning blood vessel. The source lists it alongside vascular and other medical word parts; MorphyNet examples include vasculocentric, vasculometabolic, vasculoprotection, and vasculotoxicity.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "centric→vasculocentric",
+        "metabolic→vasculometabolic",
+        "protection→vasculoprotection"
+      ],
+      "source_ids": [
+        226
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

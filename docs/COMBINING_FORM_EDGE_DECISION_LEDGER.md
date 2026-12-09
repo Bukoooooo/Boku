@@ -14,7 +14,7 @@ Production approval is always false in this pipeline. A reviewed edge cannot ent
 
 ## Current first pass
 
-The ledger now records preliminary assessments for 80 of the 135 edges in the clean queue:
+The ledger now records preliminary assessments for all 135 edges in the clean queue:
 
 ### `auto-` batch: 16 edges
 
@@ -48,11 +48,20 @@ The measurement-prefix uses (`microgram`, `microvolt`, `microradian`, and `micro
 
 The held-back `blastoma -> neuroblastoma` edge is a useful example of why a valid-looking prefix match is not enough: specialist medical terminology analyzes `neuroblastoma` as `neuroblast + -oma`, with `neuroblast` itself formed using `neuro-`. The source-target pair is therefore layered and does not represent the immediate derivation. Several other adjective and agent forms may also be layered through an intermediate neuro- word plus a suffix; these are retained as candidates with that uncertainty documented.
 
+### `photo-` batch: 23 edges
+
+- All 23 have a preliminary `likely_valid_combining_form_compound` assessment.
+- All 23 remain pending human review and have no edge approval.
+- The assessment distinguishes Oxford's two senses: Greek-derived `photo-` meaning connected with light, and the clipped photography-related form.
+- Light-related examples include `photocathode`, `photocell`, `photochemistry`, `photoconductivity`, `photoelectron`, `photosensitivity`, `photosynthesis`, and `phototherapy`.
+- Photography-related examples include `photoengrave`, `photojournalism`, `photomechanical`, and `photorealistic`.
+- Potentially layered forms such as `photoengraver`, `photoengraving`, and `photojournalist` are retained as preliminary family candidates, with the possibility that they pass through an intermediate photo-word plus a suffix. No direct-derivation claim is treated as settled.
+
 ### Combined ledger status
 
-- 112 edges have preliminary evidence assessments.
-- 23 edges have no individual assessment yet and default to pending.
-- Preliminary assessments currently comprise 104 `likely_valid_combining_form_compound`, 8 `needs_sense_review`, and 23 pending.
+- All 135 edges have preliminary evidence assessments.
+- Preliminary assessments comprise 127 `likely_valid_combining_form_compound` and 8 `needs_sense_review`.
+- No edge remains without an individual preliminary assessment.
 - All 135 human decisions remain pending.
 - Zero edges are approved, and production approval remains impossible in this research workflow.
 

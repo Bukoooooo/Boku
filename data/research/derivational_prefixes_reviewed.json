@@ -486,6 +486,14 @@
     {
       "name": "Collins English Dictionary, medio-",
       "url": "https://www.collinsdictionary.com/dictionary/english/medio"
+    },
+    {
+      "name": "Merriam-Webster Dictionary of Prefixes, Suffixes, and Combining Forms, mer-",
+      "url": "https://www.spellingbee.com/sites/default/files/inline-files/Merriam-Webster%27s%20Dictionary%20of%20Prefixes%2C%20Suffixes%20and%20Combining%20Forms.pdf#page=34"
+    },
+    {
+      "name": "American Heritage Dictionary, mer- prefix",
+      "url": "https://ahdictionary.com/word/search.html?q=mer"
     }
   ],
   "records": [
@@ -6612,6 +6620,35 @@
       "source_ids": [
         9,
         60
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:mer",
+      "form": "mer",
+      "display_form": "mer-",
+      "reviewed_class": "fantasy_mermaid_associated_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A modern fantasy prefix/combining element associated with mermaids, mermen, and other mer-creatures. It continues the historical sea-related first element in mermaid/merman and has been reanalysed in formations such as merboy, merchild, merfolk, merperson, and merbeast. Keep this sense separate from homonymous Greek mer-/mero- meaning part or partial (e.g. meralgia) and the Greek mer- element meaning thigh. The MorphyNet examples in this label belong to the fantasy sea-creature sense, not those Greek technical forms.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "baby→merbaby",
+        "boy→merboy",
+        "child→merchild",
+        "folk→merfolk",
+        "person→merperson"
+      ],
+      "source_ids": [
+        119,
+        120
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

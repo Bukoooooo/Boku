@@ -11,7 +11,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
 
     def test_expected_high_frequency_suffix_inventory_is_present(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 79)
+        self.assertEqual(len(records), 84)
         ids = {record["affix_id"] for record in records}
         for suffix in (
             "ly", "ness", "er", "able", "less", "like", "ing", "y",
@@ -23,7 +23,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
             "ese", "ette", "scape", "worthy", "esque", "ance", "ine",
             "ant", "wards", "ence", "ible", "ory", "ster", "ase", "th",
             "itis", "ome", "ess", "some", "ise", "wise", "en", "ite",
-            "dom", "ling", "ical", "let", "man", "ous", "age", "an", "ie", "s",
+            "dom", "ling", "ical", "let", "man", "ous", "age", "an", "ie", "s", "wide", "free", "wear", "gate", "most",
         ):
             self.assertIn("suffix:" + suffix, ids)
 
@@ -77,6 +77,20 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
         for key in ("suffix:an", "suffix:ie", "suffix:s"):
             self.assertFalse(by_id[key]["edge_approved"])
             self.assertFalse(by_id[key]["production_approved"])
+
+
+    def test_sixth_batch_distinguishes_suffixes_and_suffixoids(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        self.assertEqual(by_id["suffix:wide"]["classification"], "adjectival_and_adverbial_suffix")
+        self.assertIn("throughout the whole", by_id["suffix:wide"]["rationale"])
+        self.assertEqual(by_id["suffix:free"]["classification"], "adjectival_suffix_or_free_compound_element")
+        self.assertIn("no-charge sense", by_id["suffix:free"]["rationale"])
+        self.assertEqual(by_id["suffix:wear"]["classification"], "productive_compound_forming_suffixoid")
+        self.assertIn("affixoid/semi-affix", by_id["suffix:wear"]["rationale"])
+        self.assertEqual(by_id["suffix:gate"]["classification"], "productive_scandal_naming_suffix")
+        self.assertIn("Watergate", by_id["suffix:gate"]["rationale"])
+        self.assertEqual(by_id["suffix:most"]["classification"], "spatial_superlative_suffix")
+        self.assertIn("Old English -mest", by_id["suffix:most"]["rationale"])
 
     def test_every_classification_has_evidence_and_no_edge_approval(self):
         self.assertTrue(self.data["shared_sources"])

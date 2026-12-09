@@ -61,7 +61,44 @@ The inventory is deliberately divided into candidate classes rather than labelli
 
 These are review buckets, not final linguistic decisions. A form can behave differently across words and registers. For example, `auto-` may be analysed as a prefix in one formation and as a combining element in another. The inventory preserves the LexiRoot source annotations without rewriting them.
 
-## 4. Proposed Boku relationship categories
+## 4. Initial MorphyNet edge matches
+
+The first comparison matched **7,549 prefix-labelled MorphyNet edge records across 28 of the 31 candidate forms**. These are candidate matches only. The original MorphyNet `prefix` type and morpheme strings remain unchanged; no edge is approved or reclassified.
+
+| Candidate form | Candidate class | Matched edge records |
+|---|---|---:|
+| `micro` | Ambiguous prefix / combining form | 1,192 |
+| `bio` | Initial combining-form candidate | 919 |
+| `photo` | Initial combining-form candidate | 626 |
+| `neuro` | Initial combining-form candidate | 516 |
+| `auto` | Ambiguous prefix / combining form | 506 |
+| `mono` | Ambiguous prefix / combining form | 413 |
+| `poly` | Ambiguous prefix / combining form | 354 |
+| `macro` | Ambiguous prefix / combining form | 343 |
+| `electro` | Initial combining-form candidate | 316 |
+| `tele` | Ambiguous prefix / combining form | 293 |
+| `geo` | Initial combining-form candidate | 266 |
+| `radio` | Ambiguous prefix / combining form | 265 |
+| `thermo` | Initial combining-form candidate | 232 |
+| `hydro` | Initial combining-form candidate | 209 |
+| `psycho` | Initial combining-form candidate | 180 |
+| `chemo` | Initial combining-form candidate | 150 |
+| `cyto` | Initial combining-form candidate | 142 |
+| `magneto` | Initial combining-form candidate | 113 |
+| `aero` | Initial combining-form candidate | 102 |
+| `astro` | Initial combining-form candidate | 75 |
+| `morpho` | Initial combining-form candidate | 63 |
+| `zoo` | Free / clipped-base candidate | 62 |
+| `crypto` | Initial combining-form candidate | 62 |
+| `chrono` | Initial combining-form candidate | 62 |
+| `ferro` | Initial combining-form candidate | 40 |
+| `phono` | Initial combining-form candidate | 26 |
+| `theo` | Initial combining-form candidate | 14 |
+| `ferri` | Initial combining-form candidate | 8 |
+
+The high counts for forms such as `micro`, `bio`, and `photo` show why this needs a separate classification layer: these elements occur productively across many technical words. They should not all be treated as ordinary prefixes or as proof that every resulting word belongs to one free-base word family. The 7,549 matches are a review queue, not 7,549 approved family relationships.
+
+## 5. Proposed Boku relationship categories
 
 The directed graph should eventually distinguish:
 
@@ -75,7 +112,7 @@ The directed graph should eventually distinguish:
 
 The original MorphyNet `type` and `morpheme` fields must always remain intact. Any Boku reclassification belongs in separate fields with its own source, confidence, and review status.
 
-## 5. Family-tree display policy
+## 6. Family-tree display policy
 
 - Keep the core derivational family separate from a list of related compounds / combining-form formations.
 - A compound-like derived word may have multiple parents and may be referenced from more than one family.
@@ -83,7 +120,7 @@ The original MorphyNet `type` and `morpheme` fields must always remain intact. A
 - Show the combining form and its meaning as a separate morphological component when supported.
 - Keep specialist, rare, or uncertain compounds searchable, but do not present them as ordinary everyday derivatives by default.
 
-## 6. Next implementation step
+## 7. Next implementation step
 
 1. Review each of the 31 candidate morphemes against a linguistic source and source examples.
 2. Add a curated classification field: `ordinary_prefix`, `combining_form`, `bound_root`, `free_or_clipped_base`, `suffix_or_final_form`, or `unresolved`.

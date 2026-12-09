@@ -678,9 +678,9 @@ def main():
         if item["anchor_separating_bridge_nodes"]:
             separating_preview = sorted(
                 item["anchor_separating_bridge_nodes"],
-                key=lambda node: (-node["degree"], node["node_id"])
+                key=lambda node: (node["is_anchor"], node["degree"], node["node_id"])
             )[:5]
-            cluster_lines.append("- **Bridge nodes separating Boku anchors:** %s total; showing up to 5: %s" % (
+            cluster_lines.append("- **Bridge nodes separating Boku anchors:** %s total; showing up to 5 lower-degree/non-anchor connectors first: %s" % (
                 len(item["anchor_separating_bridge_nodes"]),
                 "; ".join("`%s` separates %s" % (
                     node["node_id"], " / ".join("[" + ", ".join(group) + "]"

@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 293)
+        self.assertEqual(len(records), 305)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -369,6 +369,42 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
         self.assertIn("few", by_id["prefix:pauci"]["rationale"])
         self.assertIn("British spelling", by_id["prefix:sulpho"]["rationale"])
         self.assertIn("German-derived", by_id["prefix:uber"]["rationale"])
+
+
+    def test_twelfth_geographic_historical_and_technical_combining_form_batch(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "prefix:regio": "regional_position_and_regioselectivity_chemical_combining_form",
+            "prefix:Anglo": "English_or_England_proper_name_combining_form",
+            "prefix:afore": "before_or_earlier_native_combining_form",
+            "prefix:nether": "lower_or_below_free_compound_element",
+            "prefix:acro": "height_top_tip_and_body_extremity_combining_form",
+            "prefix:athero": "fatty_substance_or_arterial_plaque_medical_combining_form",
+            "prefix:caudo": "tail_or_tail_end_anatomical_combining_form",
+            "prefix:gero": "modern_clipped_old_age_and_aging_combining_form",
+            "prefix:ichthyo": "fish_and_fish_related_combining_form",
+            "prefix:yotta": "SI_prefix_factor_of_ten_to_the_twenty_fourth",
+            "prefix:necro": "death_corpse_and_dead_tissue_combining_form",
+            "prefix:musculo": "muscle_anatomical_combining_form",
+        }
+        for key, classification in expected.items():
+            self.assertEqual(by_id[key]["reviewed_class"], classification)
+            self.assertTrue(by_id[key]["source_ids"])
+            self.assertEqual(by_id[key]["edge_review_status"], "pending")
+            self.assertFalse(by_id[key]["edge_approved"])
+            self.assertFalse(by_id[key]["production_approved"])
+        self.assertIn("regioselectivity", by_id["prefix:regio"]["rationale"])
+        self.assertIn("England", by_id["prefix:Anglo"]["rationale"])
+        self.assertIn("before", by_id["prefix:afore"]["rationale"])
+        self.assertIn("not a bound prefix", by_id["prefix:nether"]["rationale"])
+        self.assertIn("extremity", by_id["prefix:acro"]["rationale"])
+        self.assertIn("plaque", by_id["prefix:athero"]["rationale"])
+        self.assertIn("tail", by_id["prefix:caudo"]["rationale"])
+        self.assertIn("clipped", by_id["prefix:gero"]["rationale"])
+        self.assertIn("ichthy-", by_id["prefix:ichthyo"]["rationale"])
+        self.assertIn("10^24", by_id["prefix:yotta"]["rationale"])
+        self.assertIn("necr-", by_id["prefix:necro"]["rationale"])
+        self.assertIn("muscle", by_id["prefix:musculo"]["rationale"])
 
 
 if __name__ == "__main__":

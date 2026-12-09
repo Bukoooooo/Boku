@@ -39,3 +39,20 @@ The first clean queue contains 6,799 edges across 31 suffix/final-combining-form
 - 4 flagged as likely inflectional/non-derivational, all from the adjective-to-adjective `-er` comparative pattern.
 
 All 6,799 human decisions remain pending. Zero edges are approved. These are automated preliminary classifications based on reviewed affix functions and POS transitions, not manual validation of every target meaning or derivational path. The source rows and lexical evidence remain available for the next human review stage.
+
+
+## Expanded queue after common-prefix classifications
+
+The affix inventory now has 93 form-level classifications across 59 prefix labels and 34 suffix labels. The clean classified-affix queue has expanded to 8,857 edge records:
+
+- 6,799 suffix/final-combining-form edges.
+- 2,058 ordinary-prefix edges.
+
+Updated conservative automated triage:
+
+- 6,759 likely derivational formation candidates.
+- 1,201 sense-review cases.
+- 893 pending because no conservative POS/function rule matched.
+- 4 likely inflectional/non-derivational comparative-`-er` cases.
+
+Within the 2,058 prefix edges specifically, 1,367 are likely candidates, 210 need sense review, and 481 remain pending. All 8,857 human decisions remain pending and zero edges are approved. The queue and triage passed CI in run `48295466555`.

@@ -2,7 +2,7 @@
 """Summarize shared descendants and reachability between Boku anchor neighborhoods."""
 import argparse
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 from itertools import combinations
 from pathlib import Path
 
@@ -26,13 +26,27 @@ def build(graph, atlas):
         left_reaches_right = right in left_record.get("reachable_other_boku_anchor_node_ids", [])
         right_reaches_left = left in right_record.get("reachable_other_boku_anchor_node_ids", [])
         examples = []
-        for node_id in sorted(member_ids)[:50]:
+        validation_counts = Counter()
+        review_reason_counts = Counter()
+        scowl_attested_count = 0
+        wordnet_supported_count = 0
+        for node_id in sorted(member_ids):
             node = nodes.get(node_id, {})
-            examples.append({
-                "node_id": node_id,
-                "lemma": node.get("lemma"),
-                "pos": node.get("pos"),
-            })
+            lexical = node.get("lexical_evidence", {})
+            validation_counts[lexical.get("validation_status") or "unknown"] += 1
+            review_reason_counts.update(lexical.get("review_reasons", []))
+            scowl_attested_count += bool(lexical.get("scowl_attested"))
+            wordnet_supported_count += bool(lexical.get("wordnet_pos"))
+            if len(examples) < 50:
+                examples.append({
+                    "node_id": node_id,
+                    "lemma": node.get("lemma"),
+                    "pos": node.get("pos"),
+                    "validation_status": lexical.get("validation_status"),
+                    "scowl_attested": lexical.get("scowl_attested"),
+                    "wordnet_pos": lexical.get("wordnet_pos", []),
+                    "review_reasons": lexical.get("review_reasons", []),
+                })
         pairs.append({
             "cluster_id": cluster_id,
             "source_component_index": left_record.get("source_component_index"),
@@ -43,6 +57,10 @@ def build(graph, atlas):
             "right_anchor_lemma": right_record.get("anchor_lemma"),
             "right_anchor_pos": right_record.get("anchor_pos"),
             "shared_candidate_member_count": len(member_ids),
+            "shared_member_validation_status_counts": dict(sorted(validation_counts.items())),
+            "shared_member_review_reason_counts": dict(sorted(review_reason_counts.items())),
+            "shared_member_scowl_attested_count": scowl_attested_count,
+            "shared_member_wordnet_supported_count": wordnet_supported_count,
             "shared_candidate_member_examples": examples,
             "left_reaches_right_anchor": left_reaches_right,
             "right_reaches_left_anchor": right_reaches_left,
@@ -123,14 +141,17 @@ def main():
     ]
     lines.extend(f"- {key.replace('_', ' ')}: **{value:,}**" for key, value in result["stats"].items())
     lines += ["", "## Largest overlapping anchor pairs", "",
-              "| Cluster | Left anchor | Right anchor | Shared members | Left reaches right | Right reaches left | Examples |",
-              "|---|---|---|---:|---|---|---|"]
+              "| Cluster | Left anchor | Right anchor | Shared | Both-source support | No external support | SCOWL | WordNet | Direction | Examples |",
+              "|---|---|---|---:|---:|---:|---:|---:|---|---|"]
     for item in result["anchor_pair_overlaps"][:500]:
         examples = ", ".join(f"{x['lemma']}#{x['pos']}" for x in item["shared_candidate_member_examples"][:8])
-        lines.append("| {} | {}#{} | {}#{} | {} | {} | {} | {} |".format(
+        validation = item["shared_member_validation_status_counts"]
+        lines.append("| {} | {}#{} | {}#{} | {} | {} | {} | {} | {} | {} / {} | {} |".format(
             item["cluster_id"], item["left_anchor_lemma"], item["left_anchor_pos"],
             item["right_anchor_lemma"], item["right_anchor_pos"],
-            item["shared_candidate_member_count"], item["left_reaches_right_anchor"],
+            item["shared_candidate_member_count"], validation.get("supported_by_both_sources", 0),
+            validation.get("no_external_source_match", 0), item["shared_member_scowl_attested_count"],
+            item["shared_member_wordnet_supported_count"], item["left_reaches_right_anchor"],
             item["right_reaches_left_anchor"], examples))
     lines += ["", "## Multi-anchor clusters", "",
               "| Cluster | Anchors | Overlap pairs | Shared member examples count |", "|---|---:|---:|---:|"]

@@ -279,3 +279,23 @@ Twelve additional initial elements have been classified:
 Evidence: Collins [Anglo-](https://www.collinsdictionary.com/dictionary/english/anglo), [afore-](https://www.collinsdictionary.com/dictionary/english/afore), [acro-](https://www.collinsdictionary.com/dictionary/english/acro), [ichthyo-](https://www.collinsdictionary.com/dictionary/english/ichthyo), [geronto-](https://www.collinsdictionary.com/dictionary/english/geronto), [necro-](https://www.collinsdictionary.com/dictionary/english/necro), and [musculo-](https://www.collinsdictionary.com/dictionary/english/musculo); Pearson's [medical terminology reference for athero-](https://www.pearson.de/media/muster/ext/9781292053066.pdf#page=8); the [Dictionary of Word Roots and Combining Forms](https://www.penguinprof.com/uploads/8/4/3/1/8431323/dictionary_of_word_roots_and_combining_forms.pdf#page=138) for caudo-; BIPM's [official SI prefix table](https://www.bipm.org/en/measurement-units/si-prefixes) for yotta; Collins [nether](https://www.collinsdictionary.com/dictionary/english/nether); and the [IUPAC Gold Book](https://goldbook.iupac.org/terms/view/R05243) for regioselectivity.
 
 The twelve labels account for 164 MorphyNet source edge records. This is a workload count, not validation. The nether- element is a free adjective in compounds, and regio- remains specialized and sense-dependent.
+
+
+## Thirteenth pass: anatomical, biological, and scientific combining forms
+
+Eight additional initial forms have been classified:
+
+| Form | Main sense | Important distinction |
+|---|---|---|
+| apico- | apex, tip, apical region | Specialized anatomical and phonetic senses; not one unrestricted meaning. |
+| cervico- | neck/cervix | Anatomical combining form; cervic- occurs before a vowel. |
+| labio- | lip, or lip plus another articulatory/anatomical part | Includes phonetic and anatomical compounds; labi- is a variant. |
+| leuko- | white, white blood cell | Keep leuco- and leuk- as documented variants and verify the medical/biological sense. |
+| occipito- | occiput/back of head | Narrowly anatomical; historical lexicographic evidence. |
+| ovo- | egg/ovum | Variant of ovi-; biological formations must carry the egg/ovum sense. |
+| physico- | physical, physics, physical and | Keep separate from physio- and physiological senses. |
+| supero- | situated above | Specialized anatomical/zoological position form; not the general intensifier super-. |
+
+Evidence: Collins [apico-](https://www.collinsdictionary.com/dictionary/english/apico), [cervico-](https://www.collinsdictionary.com/dictionary/english/cervico), [labio-](https://www.collinsdictionary.com/dictionary/english/labio), [ovo-/ovi-](https://www.collinsdictionary.com/dictionary/english/ovi), and [physico-](https://www.collinsdictionary.com/dictionary/english/physico); Merriam-Webster's *Dictionary of Prefixes, Suffixes, and Combining Forms* for [apic-/apico-](https://www.spellingbee.com/sites/default/files/inline-files/Merriam-Webster%27s%20Dictionary%20of%20Prefixes%2C%20Suffixes%20and%20Combining%20Forms.pdf#page=11) and [supero-](https://www.spellingbee.com/sites/default/files/inline-files/Merriam-Webster%27s%20Dictionary%20of%20Prefixes%2C%20Suffixes%20and%20Combining%20Forms.pdf#page=55); Dictionary.com [leuko-](https://www.dictionary.com/browse/leuko); and the Oxford lexical archive's [occipito-](https://classic.net.bible.org/lexicon.php?word=occipito-).
+
+The eight labels account for 100 MorphyNet source edge records in the full inventory. This is a source-workload count, not a count of validated formations. All individual edges remain pending human review; no automatic positive edge rules, source-graph changes, or production approvals are introduced by this form-level pass.

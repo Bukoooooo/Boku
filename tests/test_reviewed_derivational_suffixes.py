@@ -11,7 +11,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
 
     def test_expected_high_frequency_suffix_inventory_is_present(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 63)
+        self.assertEqual(len(records), 74)
         ids = {record["affix_id"] for record in records}
         for suffix in (
             "ly", "ness", "er", "able", "less", "like", "ing", "y",
@@ -22,7 +22,8 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
             "oid", "ary", "head", "ware", "isation", "ry", "cy", "ial",
             "ese", "ette", "scape", "worthy", "esque", "ance", "ine",
             "ant", "wards", "ence", "ible", "ory", "ster", "ase", "th",
-            "itis", "ome",
+            "itis", "ome", "ess", "some", "ise", "wise", "en", "ite",
+            "dom", "ling", "ical", "let", "man",
         ):
             self.assertIn("suffix:" + suffix, ids)
 
@@ -36,6 +37,20 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
         self.assertEqual(by_id["suffix:ware"]["classification"], "multisense_suffix_or_compound_element")
         self.assertEqual(by_id["suffix:ification"]["classification"], "layered_nominal_suffix")
         self.assertEqual(by_id["suffix:ward"]["classification"], "directional_suffix")
+
+
+    def test_third_batch_keeps_multisense_and_compound_elements_distinct(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        self.assertEqual(by_id["suffix:ess"]["classification"], "gendered_person_noun_suffix")
+        self.assertEqual(by_id["suffix:some"]["classification"], "multisense_derivational_suffix")
+        self.assertEqual(by_id["suffix:ise"]["classification"], "multisense_suffix_and_spelling_variant")
+        self.assertEqual(by_id["suffix:en"]["classification"], "multisense_derivational_and_inflectional_suffix")
+        self.assertEqual(by_id["suffix:ite"]["classification"], "highly_multisense_noun_and_adjective_suffix")
+        self.assertEqual(by_id["suffix:ical"]["classification"], "variant_and_layered_adjective_suffix")
+        self.assertEqual(by_id["suffix:man"]["classification"], "free_compound_element")
+        self.assertIn("not a bound derivational suffix", by_id["suffix:man"]["rationale"])
+        self.assertIn("chromosome", by_id["suffix:some"]["rationale"])
+        self.assertIn("past-participle", by_id["suffix:en"]["rationale"])
 
     def test_every_classification_has_evidence_and_no_edge_approval(self):
         self.assertTrue(self.data["shared_sources"])

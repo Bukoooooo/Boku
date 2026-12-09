@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 267)
+        self.assertEqual(len(records), 272)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -278,6 +278,30 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
         self.assertIn("virus", by_id["prefix:viro"]["rationale"])
         self.assertIn("visuospatial", by_id["prefix:visuo"]["rationale"])
         self.assertIn("unproductive", by_id["prefix:yester"]["rationale"])
+
+
+
+    def test_ninth_prefix_batch_distinguishes_historical_and_free_compound_elements(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "prefix:at": "homonymous_old_english_and_latin_assimilated_prefix",
+            "prefix:with": "historical_english_prefix_away_back_against",
+            "prefix:great": "free_family_generation_compound_modifier",
+            "prefix:basi": "anatomical_botanical_base_position_combining_form",
+            "prefix:disto": "dental_directional_distal_combining_form",
+        }
+        for key, classification in expected.items():
+            record = by_id[key]
+            self.assertEqual(record["reviewed_class"], classification)
+            self.assertTrue(record["source_ids"])
+            self.assertEqual(record["edge_review_status"], "pending")
+            self.assertFalse(record["edge_approved"])
+            self.assertFalse(record["production_approved"])
+        self.assertIn("assimilated", by_id["prefix:at"]["rationale"])
+        self.assertIn("preposition", by_id["prefix:with"]["rationale"])
+        self.assertIn("not a bound prefix", by_id["prefix:great"]["rationale"])
+        self.assertIn("at or near the base", by_id["prefix:basi"]["rationale"])
+        self.assertIn("distal", by_id["prefix:disto"]["rationale"])
 
 
 

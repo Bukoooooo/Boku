@@ -13,7 +13,9 @@ class AnchorNeighborhoodOverlapTests(unittest.TestCase):
             "nodes": [
                 {"node_id": "a#noun", "lemma": "a", "pos": "noun"},
                 {"node_id": "b#noun", "lemma": "b", "pos": "noun"},
-                {"node_id": "shared#noun", "lemma": "shared", "pos": "noun"},
+                {"node_id": "shared#noun", "lemma": "shared", "pos": "noun",
+                 "lexical_evidence": {"validation_status": "supported_by_both_sources", "scowl_attested": True,
+                                      "wordnet_pos": ["noun"], "review_reasons": ["pos_review"]}},
             ]
         }
         atlas = {
@@ -32,6 +34,10 @@ class AnchorNeighborhoodOverlapTests(unittest.TestCase):
         out = build(graph, atlas)
         pair = out["anchor_pair_overlaps"][0]
         self.assertEqual(pair["shared_candidate_member_count"], 1)
+        self.assertEqual(pair["shared_member_validation_status_counts"]["supported_by_both_sources"], 1)
+        self.assertEqual(pair["shared_member_review_reason_counts"]["pos_review"], 1)
+        self.assertEqual(pair["shared_member_scowl_attested_count"], 1)
+        self.assertEqual(pair["shared_member_wordnet_supported_count"], 1)
         self.assertTrue(pair["left_reaches_right_anchor"])
         self.assertFalse(pair["right_reaches_left_anchor"])
         self.assertFalse(pair["mutually_reachable_anchors"])

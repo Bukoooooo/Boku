@@ -762,9 +762,7 @@ def main():
         append_prefix_node_senses(prefix_sense_lines, edge["target_node_id"], "Target")
         prefix_sense_lines.append("")
     args.prefix_sense_review_report.write_text(
-        "
-".join(prefix_sense_lines) + "
-", encoding="utf-8"
+        "\n".join(prefix_sense_lines) + "\n", encoding="utf-8"
     )
 
     parent_lines = [

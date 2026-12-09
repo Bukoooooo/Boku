@@ -809,11 +809,50 @@ SUFFIX_SIXTH_BATCH_RULES = {
 }
 
 
+# Thirteenth suffix batch: free compounds, technical forms, and layered sequences.
+SUFFIX_SEVENTH_BATCH_RULES = {
+    "suffix:bound": {
+        ("noun", "adjective"): ("needs_sense_review", "medium", "Bound is an independent adjective/participle used in compounds for direction, restriction, or being prevented by a condition. It is not a bound suffix. Verify the exact compound sense and distinguish homebound/bedbound uses from eastbound/college-bound direction readings."),
+    },
+    "suffix:ologist": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -ologist element names an expert in a subject of study and is related to -ology/-logy plus -ist. Verify that the target is a person noun and identify whether the immediate base is a field name or a learned combining-form construction; nonce formations are possible."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some -ologist coinages may use adjectival or clipped bases. Verify that the target names a specialist and that the intended subject is clear."),
+        ("verb", "noun"): ("needs_sense_review", "low", "Some -ologist coinages may use verbal or clipped bases. Verify the specialist meaning and lexical status."),
+    },
+    "suffix:bot": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The modern -bot combining form is extracted from robot and commonly denotes an automated software program or agent. Verify the computing/robot sense, base, and lexical status; some forms are nonce coinages."),
+        ("verb", "noun"): ("needs_sense_review", "low", "Some -bot formations use verbal bases. Verify that the target names an automated program/agent or robot-like entity, not merely a word ending in bot."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some -bot formations use adjectival or clipped bases. Confirm the modern combining-form sense and lexical status."),
+    },
+    "suffix:centric": {
+        ("noun", "adjective"): ("needs_sense_review", "medium", "The -centric combining form forms adjectives meaning centered on or focused around the named thing, or having a specified center. Verify the target's center/focus sense and whether the source is the immediate base."),
+        ("adjective", "adjective"): ("needs_sense_review", "low", "Some -centric formations use adjectival or learned bases. Confirm the intended center/focus meaning."),
+    },
+    "suffix:emia": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The medical -emia suffix denotes a blood condition and may have -hemia/-aemia/-haemia variants. Verify that the target is a clinical blood-condition term and that the source identifies the relevant substance, cell, or feature."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some -emia formations may use adjectival or bound technical bases. Verify the blood-condition meaning and immediate base."),
+    },
+    "suffix:oma": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The medical -oma suffix denotes a tumor. Verify that the target is a tumor/neoplasm term and that the source identifies the relevant tissue, cell, or structure; not every word ending in -oma has this analysis."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some -oma targets may be formed from adjectival or bound medical bases. Confirm the tumor sense and immediate base."),
+    },
+    "suffix:ious": {
+        ("noun", "adjective"): ("needs_sense_review", "medium", "The -ious ending is an adjective-forming variant/allomorph related to -ous, often with Latin stem material or an intermediate noun in -ion/-ity. Verify the exact stem, semantic relation, and whether the source is immediate."),
+        ("verb", "adjective"): ("needs_sense_review", "low", "Some -ious adjectives have verbal or historical bases. Confirm the suffixal analysis and stem changes rather than infer a direct relation from the ending."),
+        ("adjective", "adjective"): ("needs_sense_review", "low", "Some -ious forms have lexicalized or allomorphic adjective bases. Verify the intended meaning and immediate derivational path."),
+    },
+    "suffix:icity": {
+        ("adjective", "noun"): ("needs_sense_review", "medium", "The -icity sequence usually replaces adjective-final -ic to form an abstract noun, and is analysed as -ic + -ity. Verify the immediate adjective base and state/quality meaning."),
+        ("noun", "noun"): ("needs_sense_review", "low", "Some -icity targets may be based on a noun only through an intermediate adjective in -ic. Identify that adjective and verify the abstract-quality meaning."),
+    },
+}
+
+
 def make_assessment(edge):
     affix_id = edge.get("affix_id")
     source_pos = edge.get("source", {}).get("pos")
     target_pos = edge.get("target", {}).get("pos")
-    rule = (RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SECOND_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FOURTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FIFTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SIXTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)))
+    rule = (RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SECOND_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FOURTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FIFTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SIXTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SEVENTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)))
     if rule:
         status, confidence, rationale = rule
     else:

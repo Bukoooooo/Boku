@@ -170,7 +170,10 @@ def main():
         "# Evidence-linked family-boundary proposals", "",
         "All rows are pending human review. Labels are triage hints, not linguistic conclusions. No edge is approved or rejected.", "",
         "## Summary", "", f"- Proposals: **{result['stats']['proposals']:,}**",
-        f"- Split source components represented: **{result['stats']['split_source_components']:,}**",
+        f"- Split source components: **{result['stats']['split_source_components']:,}**",
+        f"- Split components covered by proposals: **{result['stats']['split_components_covered']:,}**",
+        f"- Split components without proposals: **{result['stats']['split_components_without_proposals']:,}**",
+        f"- Proposals with complete source provenance: **{result['stats']['proposals_with_complete_provenance']:,} / {result['stats']['proposals']:,}**",
         f"- Pending: **{result['stats']['pending_proposals']:,}**", "",
         "## Triage labels", "", "| Label | Count |", "|---|---:|",
     ]

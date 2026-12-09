@@ -205,6 +205,178 @@
           "supports": "Explicitly labels auto- a combining form and gives self/by-yourself and automatic senses, with Greek autos origin."
         }
       ]
+    },
+    {
+      "form": "electro",
+      "display_form": "electro-",
+      "reviewed_class": "combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "connected with or relating to electricity; electric or electrically",
+          "origin": "electric/electricity; ultimately Greek elektron",
+          "examples": [
+            "electromagnetism",
+            "electrocardiogram",
+            "electrolysis"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 316,
+      "caveats": [
+        "Oxford supports the broad electricity-related combining-form sense; specialist and historical formations may use narrower senses such as electrolytic or electron-related.",
+        "The 316 matched edges remain unreviewed individually.",
+        "The standalone noun electro can be a clipping and must not be conflated with the combining form."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, electro-",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/electro",
+          "supports": "Explicitly labels electro- a combining form connected with electricity."
+        },
+        {
+          "name": "Collins English Dictionary, electro-",
+          "url": "https://www.collinsdictionary.com/us/dictionary/english/electro",
+          "supports": "Corroborates electric/electricity senses and records specialist electrochemical and electron-related extensions."
+        }
+      ]
+    },
+    {
+      "form": "geo",
+      "display_form": "geo-",
+      "reviewed_class": "combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "of or relating to the earth",
+          "origin": "Greek ge, geō ‘earth’",
+          "examples": [
+            "geochemical",
+            "geoscience",
+            "geography"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 266,
+      "caveats": [
+        "The earth-related sense is supported; do not treat every word beginning geo as a productive direct derivation from an arbitrary base.",
+        "The 266 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, geo-",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/geo",
+          "supports": "Explicitly labels geo- a combining form meaning of the earth and gives Greek origin."
+        }
+      ]
+    },
+    {
+      "form": "macro",
+      "display_form": "macro-",
+      "reviewed_class": "combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "large; on a large scale",
+          "origin": "Greek makros ‘long, large’",
+          "examples": [
+            "macroeconomics",
+            "macrocosm",
+            "macrobiotic"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 343,
+      "caveats": [
+        "Macro also occurs as a standalone clipping, especially in computing, so lexical identity and sense must be checked before assigning a combining-form analysis.",
+        "The 343 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, macro-",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/macro_2",
+          "supports": "Explicitly labels macro- a combining form meaning large or on a large scale, from Greek makros."
+        }
+      ]
+    },
+    {
+      "form": "mono",
+      "display_form": "mono-",
+      "reviewed_class": "combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "one; single; alone",
+          "origin": "Greek monos ‘alone’",
+          "examples": [
+            "monorail",
+            "monogamy",
+            "monologue"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 413,
+      "caveats": [
+        "Oxford records the related combining-form variant mon- before some vowel-initial elements; preserve the form/allomorph distinction rather than forcing every case under mono-.",
+        "Mono also has modern clipping uses, which must be separated from the classical one/single sense.",
+        "The 413 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, mono-",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/mono_3",
+          "supports": "Explicitly labels mono- a combining form meaning one or single, and records Greek monos origin and mon- variant."
+        }
+      ]
+    },
+    {
+      "form": "poly",
+      "display_form": "poly-",
+      "reviewed_class": "combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "many",
+          "origin": "Greek polus ‘much’, polloi ‘many’",
+          "examples": [
+            "polygamy",
+            "polyphonic",
+            "polygon"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 354,
+      "caveats": [
+        "The many-related Greek combining-form sense must be distinguished from modern standalone clippings such as poly in informal contexts.",
+        "The 354 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, poly-",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/poly_2",
+          "supports": "Explicitly labels poly- a combining form meaning many and records Greek origin."
+        }
+      ]
     }
   ]
 }

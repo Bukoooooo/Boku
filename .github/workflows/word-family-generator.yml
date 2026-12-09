@@ -64,6 +64,13 @@ jobs:
             --wordnet-dir "$WORDNET_DIR" \
             --out build/word-family-validation.json \
             --report build/word-family-validation.md
+      - name: Audit and partition exploratory family graphs
+        run: |
+          python scripts/audit_word_family_graph.py \
+            --candidates build/word-family-candidates.json \
+            --validation build/word-family-validation.json \
+            --out build/word-family-graph-audit.json \
+            --report build/word-family-graph-audit.md
       - uses: actions/upload-artifact@v4
         with:
           name: boku-word-family-research
@@ -72,6 +79,8 @@ jobs:
             build/word-family-audit.md
             build/word-family-validation.json
             build/word-family-validation.md
+            build/word-family-graph-audit.json
+            build/word-family-graph-audit.md
             data/sources/esdb-Copyright.txt
             data/sources/WordNet-LICENSE.txt
           retention-days: 30

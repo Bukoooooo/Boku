@@ -136,3 +136,22 @@ Evidence: Oxford Advanced Learner's Dictionary [`-an`](https://www.oxfordlearner
 The current MorphyNet inventory contains 254 source edge records labelled `-an`, 335 labelled `-ie`, and 327 labelled `-s`. These are annotation counts, not verified derivations. The automated triage rules are intentionally conservative: `-an` and `-ie` routes go to sense review, while verb-to-verb `-s` is flagged as likely inflectional and other supported POS patterns require sense review. No positive automatic edge rule is added for these three forms.
 
 All source relationships remain subject to individual human review. No edge is approved and no production vocabulary or family data is modified.
+
+
+## Sixth batch: geographic, clothing, scandal, and spatial suffixes
+
+Five further high-frequency forms have been classified:
+
+| Form | Classification | Main sense / caution |
+|---|---|---|
+| `-wide` | Adjectival/adverbial suffix | Throughout the whole of a specified area, organization, or thing. |
+| `-free` | Adjectival suffix / free compound element | Without or free from the base; a separate no-charge sense occurs in forms such as `rent-free`. |
+| `-wear` | Productive compound-forming suffixoid | Forms clothing-category nouns from noun, verb, and adjective bases. Scholarly analysis notes the boundary between compound, affix, and affixoid is debated. |
+| `-gate` | Productive scandal-naming suffix | A modern suffix reanalyzed from `Watergate`, used to name scandals or controversies. Many formations are nonce or ephemeral. |
+| `-most` | Spatial superlative suffix | Furthest in a specified direction or position; historical `-mest`, not the independent word `most` or regular `-est`. |
+
+Evidence: Oxford Advanced Learner's Dictionary [`-wide`](https://www.oxfordlearnersdictionaries.com/definition/english/wide_1) and [`-most`](https://www.oxfordlearnersdictionaries.com/definition/english/most_2); Cambridge Dictionary [`-free`](https://dictionary.cambridge.org/dictionary/english/free); Dana Cohen (2020), “Activewear and other vaguer y: A morphological perspective on aggregate-mass,” in *Mass and Count in Linguistics, Philosophy, and Cognitive Science*, pp. 37–58; Cambridge Dictionary blog [“Words of Watergate: Part 2”](https://dictionaryblog.cambridge.org/2013/01/28/words-of-watergate-part-2/) and Etymonline [`-gate`](https://www.etymonline.com/word/-gate).
+
+The MorphyNet inventory contains 106 source records labelled `-wide`, 93 labelled `-free`, 99 labelled `-wear`, 82 labelled `-gate`, and 73 labelled `-most`. These 453 records are annotation counts, not verified relationships. The automated triage rules send all supported POS patterns to sense review. In particular, the -wear boundary between compounding and suffixation, the two senses of -free, scandal semantics for -gate, and spatial superlative semantics for -most must be checked edge by edge.
+
+All edge decisions remain pending. No source graph or production data is modified.

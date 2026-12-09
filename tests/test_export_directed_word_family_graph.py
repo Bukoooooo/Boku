@@ -185,6 +185,9 @@ class DirectedGraphExportTest(unittest.TestCase):
             self.assertTrue(combining_form_report.exists())
             self.assertTrue(reviewed_combining_form_report.exists())
             self.assertIn("Matched edge records:** 0", reviewed_combining_form_report.read_text(encoding="utf-8"))
+            reviewed_text = reviewed_combining_form_report.read_text(encoding="utf-8")
+            self.assertIn("\n", reviewed_text)
+            self.assertNotIn("\\n", reviewed_text)
             self.assertIn("magneto", combining_form_report.read_text(encoding="utf-8"))
             cluster_details = result["cluster_review_details"][0]
             self.assertIn("beta#noun", {

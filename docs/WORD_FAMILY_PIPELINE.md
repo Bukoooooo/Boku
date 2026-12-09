@@ -172,3 +172,18 @@ The proposal JSON preserves the directed edge, both endpoint profiles, POS annot
 The report also groups proposals into source-component dossiers. The component coverage metrics make it possible to verify that every split source component has a corresponding review dossier, and provenance metrics report whether each proposal has dataset, URL, license, and source-row information. Placeholder endpoints are explicitly marked as unresolved non-lexical nodes.
 
 All proposals and component dossiers remain pending. The generator does not alter the family-boundary decision ledger, approve or reject edges, merge exploratory clusters, or change learner-facing vocabulary. Derivational relationships remain distinct from inflectional warnings. Human review and explicit decisions are required before a relationship can appear in a learner-facing family tree.
+
+## Anchor-centred candidate neighborhoods
+
+To make the large graph easier to review without treating connected components as approved families, the workflow builds a directed neighborhood for every POS-specific Boku vocabulary anchor:
+
+```sh
+python scripts/build_anchor_candidate_neighborhoods.py \
+  --graph build/word-family-directed-graph.json \
+  --out-json build/word-family-anchor-neighborhoods.json \
+  --report build/word-family-anchor-neighborhoods.md
+```
+
+Each neighborhood follows only directed, within-cluster source edges from one existing Boku anchor. Quarantined cross-cluster edges and unresolved non-lexical placeholder endpoints are excluded. Other Boku anchors reachable from the starting anchor are recorded explicitly, and derived nodes reachable from multiple anchors are listed as shared candidate members rather than being forced into one family. Edge validation warnings, including possible inflectional noise, remain attached to the neighborhood for review.
+
+These are compact research views over the source graph, not newly inferred morphological relationships. The generator does not create edges from spelling similarity, does not accept family membership, and does not alter the family decision ledger or production vocabulary. Every neighborhood remains pending human review.

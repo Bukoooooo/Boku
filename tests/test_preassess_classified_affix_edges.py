@@ -28,6 +28,24 @@ class PreassessClassifiedAffixEdgesTests(unittest.TestCase):
 
 
 
+
+    def test_ninth_suffix_batch_requires_historical_or_layered_review(self):
+        cases = [
+            ("suffix:kin", "lamb", "noun", "lambkin", "noun"),
+            ("suffix:ium", "ammonia", "noun", "ammonium", "noun"),
+            ("suffix:iferous", "gold", "noun", "auriferous", "adjective"),
+            ("suffix:ferous", "conifer", "noun", "coniferous", "adjective"),
+            ("suffix:phile", "book", "noun", "bibliophile", "noun"),
+            ("suffix:ure", "close", "verb", "closure", "noun"),
+            ("suffix:athon", "walk", "verb", "walkathon", "noun"),
+            ("suffix:core", "cottage", "noun", "cottagecore", "noun"),
+            ("suffix:ual", "text", "noun", "textual", "adjective"),
+            ("suffix:ably", "accept", "verb", "acceptably", "adverb"),
+        ]
+        for i, (affix, source, source_pos, target, target_pos) in enumerate(cases, 90):
+            result = make_assessment(edge(str(i), affix, source, source_pos, target, target_pos))
+            self.assertEqual(result["preliminary_assessment"], "needs_sense_review", affix)
+
     def test_six_final_combining_form_rules_require_sense_review(self):
         cases = [
             ("suffix:phobia", "agora", "noun", "agoraphobia", "noun"),

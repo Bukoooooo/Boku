@@ -46,6 +46,12 @@ class CrossSourceValidationTest(unittest.TestCase):
                 (wn / name).write_text("", encoding="utf-8")
             (wn / "index.noun").write_text("walker n 1 0 1 0 00000000\n", encoding="utf-8")
             (wn / "index.verb").write_text("walk v 1 0 1 0 00000000\n", encoding="utf-8")
+            for name in ("data.noun", "data.verb", "data.adj", "data.adv"):
+                (wn / name).write_text("", encoding="utf-8")
+            (wn / "data.noun").write_text(
+                "00000001 03 n 02 walker 0 pedestrian 0 001 @ 00000002 n 0000 | a person who walks\n",
+                encoding="utf-8"
+            )
             subprocess.run([
                 sys.executable, str(SCRIPT), "--candidates", str(root / "candidates.json"),
                 "--scowl", str(root / "scowl.txt"), "--wordnet-dir", str(wn),
@@ -57,6 +63,9 @@ class CrossSourceValidationTest(unittest.TestCase):
             self.assertEqual(members["walk"]["validation_status"], "existing_boku_entry")
             self.assertEqual(members["walker"]["validation_status"], "supported_by_both_sources")
             self.assertEqual(members["walked"]["validation_status"], "no_external_source_match")
+            self.assertEqual(members["walker"]["wordnet_senses"][0]["gloss"], "a person who walks")
+            self.assertEqual(members["walker"]["wordnet_senses"][0]["lemmas"], ["pedestrian", "walker"])
+            self.assertTrue(result["policy"]["wordnet_glosses_are_sense_evidence_not_family_proof"])
             self.assertFalse(group["component_is_importable_family"])
             edges = {item["target"]: item for item in group["relationships"]}
             self.assertIn("endpoint_pos_evidence_needs_review",

@@ -75,3 +75,17 @@
 - Latest successful CI run: https://github.com/Bukoooooo/Boku/actions/runs/48268260769.
 - Latest artifact ID: `16265809278`.
 - Next: review large clusters and multiple Boku anchors to define explicit family boundaries without collapsing legitimate alternate derivations.
+
+
+## 2026-12-09: Anchor-separating and multi-parent bridge review
+
+- Added articulation-point analysis to the directed graph export. It examines the undirected connectivity view only as a structural review aid.
+- Added anchor-separating bridge analysis: remove a bridge node, inspect the remaining connected components, and record which Boku anchor lemmas fall on each side.
+- Added a balance score for how many anchor lemmas are separated across the resulting components.
+- Added a dedicated multi-parent bridge list for nodes that both separate Boku anchors and have multiple incoming source parents.
+- Latest successful full CI run: https://github.com/Bukoooooo/Boku/actions/runs/48271639625.
+- Latest artifact ID: `16266039870`.
+- Current structural review counts: 1,788 reviewed clusters contain articulation nodes; 15,608 potential bridge-node occurrences; 1,449 clusters contain anchor-separating bridges; 10,924 anchor-separating bridge-node occurrences; 423 clusters contain multi-parent anchor bridges (653 bridge-node occurrences).
+- Case study: `cluster:2293:0` combines magnetic/electromagnetic and logic/logical anchors. `magnetologic#adjective` has two incoming paths, from `logic#adjective` via `magneto-` and from `magnetology#noun` via `-ic`. This is a candidate shared derivative / combining-form bridge, not permission to merge both entire families.
+- Added `docs/WORD_FAMILY_BRIDGE_CASE_STUDY.md` with source rows and data-model implications.
+- Next: research a source-backed inventory of English combining forms and compound-forming elements, then classify prefix-labelled edges without rewriting original source annotations.

@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 242)
+        self.assertEqual(len(records), 251)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -191,6 +191,36 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
         self.assertIn("spectroscopy", by_id["prefix:spectro"]["rationale"])
         self.assertIn("sulfur", by_id["prefix:sulfo"]["rationale"])
         self.assertIn("cosm-", by_id["prefix:cosmo"]["rationale"])
+
+
+    def test_eighth_scientific_and_modern_combining_form_batch_preserves_polysemy(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "prefix:chondro": "multisense_cartilage_and_granular_medical_combining_form",
+            "prefix:hydroxy": "chemical_hydroxyl_group_combining_form",
+            "prefix:hypno": "multisense_sleep_and_hypnosis_combining_form",
+            "prefix:heli": "multisense_helio_variant_and_helicopter_clipping_combining_form",
+            "prefix:copro": "multisense_fecal_and_obscene_medical_combining_form",
+            "prefix:amphi": "multisense_both_sides_around_and_two_combining_form",
+            "prefix:veno": "vein_anatomical_combining_form",
+            "prefix:anarcho": "anarchism_related_compound_forming_combining_element",
+            "prefix:robo": "robot_and_automation_combining_form",
+        }
+        for key, classification in expected.items():
+            self.assertEqual(by_id[key]["reviewed_class"], classification)
+            self.assertTrue(by_id[key]["source_ids"])
+            self.assertEqual(by_id[key]["edge_review_status"], "pending")
+            self.assertFalse(by_id[key]["edge_approved"])
+            self.assertFalse(by_id[key]["production_approved"])
+        self.assertIn("chondr-", by_id["prefix:chondro"]["rationale"])
+        self.assertIn("hydrox-", by_id["prefix:hydroxy"]["rationale"])
+        self.assertIn("hypn-", by_id["prefix:hypno"]["rationale"])
+        self.assertIn("helicopter", by_id["prefix:heli"]["rationale"])
+        self.assertIn("copr-", by_id["prefix:copro"]["rationale"])
+        self.assertIn("ambi-", by_id["prefix:amphi"]["rationale"])
+        self.assertIn("Latin-derived", by_id["prefix:veno"]["rationale"])
+        self.assertIn("not a general negative prefix", by_id["prefix:anarcho"]["rationale"])
+        self.assertIn("robot", by_id["prefix:robo"]["rationale"])
 
 
 if __name__ == "__main__":

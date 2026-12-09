@@ -1,17 +1,19 @@
-# Boku Spelling Trainer
+# Boku Spelling Dictionary and Practice Tool
 
-This is the complete GitHub Pages upload package for Boku.
+## Vocabulary data
 
-## Upload
-1. Extract this ZIP.
-2. In the GitHub repository, upload the contents of this folder to the repository root (not the folder itself).
-3. Keep the existing `Firefly_RemoveBackground.png` file in the repository. The page loads that logo from the repository's raw GitHub URL.
-4. Commit the upload to the `main` branch.
+Boku's vocabulary index preserves the existing hand-curated entries and adds common English headwords with dictionary definitions. New words receive editable visual chunks when loaded; chunk boundaries are generated as a starting point and can be changed by the learner.
 
-The package includes `index.html`, the PWA manifest, service worker, app icons, and this README.
+Data sources:
+- Word-frequency ordering: [Google Books Ngram English data](https://books.google.com/ngrams), redistributed in [david47k/top-english-wordlists](https://github.com/david47k/top-english-wordlists). The word-list compilation is licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- Dictionary definitions: [Simple English Dictionary](https://github.com/nightblade9/simple-english-dictionary), whose repository identifies its data files as repackaged from [tusharlock10/Dictionary](https://github.com/tusharlock10/Dictionary).
 
-## Vocabulary data attribution
+The vocabulary file is bundled locally as `vocabulary.json` so the dictionary works offline. Boku filters duplicate words already present in its starter vocabulary.
 
-The expanded vocabulary dataset includes 5,000 entries sourced from Open English WordNet. Open English WordNet is licensed under the Creative Commons Attribution 4.0 International license (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/.
+## App files
 
-Boku filters duplicate entries against its existing word list and generates editable visual spelling chunks for newly added words.
+- `index.html`: application
+- `vocabulary.json`: offline vocabulary data
+- `sw.js`: service worker and offline cache
+- `manifest.webmanifest`: installable app metadata
+- `Bokupng.png`: Boku logo

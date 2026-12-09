@@ -86,7 +86,7 @@ class ReviewCombiningFormEdgesTests(unittest.TestCase):
         report = render_report(collect_records(self.graph), self.graph["stats"])
         self.assertIn("does not prove", report)
         self.assertIn("Human review: pending; edge approved: false", report)
-        self.assertIn("Mor\-phyNet", report.replace("MorphyNet", "Mor\-phyNet") if False else report)
+        self.assertIn("MorphyNet source row(s)", report)
 
     def test_missing_endpoint_is_not_silently_ignored(self):
         graph = dict(self.graph)

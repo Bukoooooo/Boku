@@ -890,6 +890,11 @@
     {
       "name": "Collins English Dictionary, politico- combining form",
       "url": "https://www.collinsdictionary.com/dictionary/english/politico"
+    },
+    {
+      "name": "NIST Guide for the Use of the International System of Units, Chapter 4: SI prefixes",
+      "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes",
+      "supports": "Lists hecto as 10^2 and yocto as 10^-24 among the official SI decimal prefixes."
     }
   ],
   "records": [
@@ -9676,6 +9681,60 @@
       ],
       "source_ids": [
         171
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:hecto",
+      "form": "hecto",
+      "display_form": "hecto-",
+      "reviewed_class": "SI_multiple_prefix_10_to_2",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "The official SI prefix hecto- denotes a factor of 10^2 (one hundred) and has symbol h. Restrict this classification to SI measurement formations; it is not a general intensifier. The MorphyNet examples include hectogram, hectometer/hectometre, hectosecond, and other unit formations.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "adjective→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "gram→hectogram",
+        "meter→hectometer",
+        "second→hectosecond"
+      ],
+      "source_ids": [
+        220
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:yocto",
+      "form": "yocto",
+      "display_form": "yocto-",
+      "reviewed_class": "SI_submultiple_prefix_10_to_minus_24",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "The official SI prefix yocto- denotes a factor of 10^-24 and has symbol y. Restrict this classification to SI measurement formations; it is not a general synonym for tiny, and SI powers of ten must not be confused with binary powers. The MorphyNet examples include yoctogram, yoctometer/yoctometre, yoctosecond, and other unit formations.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "adjective→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "gram→yoctogram",
+        "meter→yoctometer",
+        "second→yoctosecond"
+      ],
+      "source_ids": [
+        220
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

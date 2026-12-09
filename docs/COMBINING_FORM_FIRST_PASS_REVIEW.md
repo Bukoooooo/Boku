@@ -40,6 +40,19 @@ Oxford identifies `auto-` as a combining form in the senses “of or by yourself
 
 The LexiRoot candidate's example `authentic` is not evidence for the self-related `auto-` element and should be treated as a likely false-positive example. More generally, a source example list is a candidate list, not proof that each word contains the listed morpheme.
 
+## Lexical-validation snapshot for the 3,759 matched edges
+
+| Form | Matched edges | No edge-level warning | Endpoint lacks external lexical support | POS evidence needs review | Edge POS unsupported by WordNet |
+|---|---:|---:|---:|---:|---:|
+| `micro-` | 1,192 | 26 | 1,143 | 412 | 37 |
+| `bio-` | 919 | 38 | 867 | 239 | 24 |
+| `photo-` | 626 | 23 | 596 | 139 | 25 |
+| `neuro-` | 516 | 32 | 481 | 79 | 16 |
+| `auto-` | 506 | 16 | 476 | 157 | 17 |
+| **Total** | **3,759** | **135** | **3,563** | **1,026** | **119** |
+
+Warning categories overlap, so their counts must not be added together. Only 135 of the 3,759 records have no edge-level warning in this snapshot. Even those are not automatically genuine: lexical attestation and POS compatibility do not prove the exact morphological path. The high number of endpoints lacking external lexical support means the practical next step is endpoint attestation and targeted review of established words, not bulk family import.
+
 ## What these classifications do and do not establish
 
 - The five morpheme senses have a dictionary-supported combining-form classification.

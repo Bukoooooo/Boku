@@ -1,3 +1,4 @@
+import copy
 import gzip
 import json
 import sys
@@ -6,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_compact_word_family_index import compact
+from build_compact_word_family_index import compact, validate_compact
 
 
 class CompactWordFamilyIndexTests(unittest.TestCase):
@@ -66,8 +67,30 @@ class CompactWordFamilyIndexTests(unittest.TestCase):
         self.assertEqual(values["human_decision"], "pending")
         self.assertEqual(values["approved"], False)
         self.assertFalse(values["approved"])
+        integrity = validate_compact(out)
+        self.assertEqual(integrity["status"], "passed")
+        self.assertEqual(integrity["edge_references_resolved"], 1)
         raw = json.dumps(out, separators=(",", ":")).encode("utf-8")
         self.assertEqual(json.loads(gzip.decompress(gzip.compress(raw))), out)
+
+    def test_compact_validation_rejects_missing_edge_references(self):
+        index = {
+            "node_index": {},
+            "lemma_index": {},
+            "multi_pos_lemmas": {},
+            "neighborhoods": {
+                "n": {"neighborhood_id": "n", "neighborhood_type": "boku_anchor", "start_node_id": "root#noun",
+                      "cluster_id": "cluster:1:0", "candidate_member_count": 0, "candidate_edge_ids": ["missing"],
+                      "reachable_other_boku_anchor_node_ids": [], "review_reason_counts": {},
+                      "human_decision": "pending", "approved": False}
+            },
+            "candidate_edge_index": {},
+            "boku_anchors_without_neighborhood": [],
+            "uncovered_source_node_ids": [],
+        }
+        compact_index = compact(index)
+        with self.assertRaisesRegex(ValueError, "references do not match"):
+            validate_compact(compact_index)
 
 
 if __name__ == "__main__":

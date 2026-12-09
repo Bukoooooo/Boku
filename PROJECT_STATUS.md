@@ -190,3 +190,10 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - Extended the directed graph exporter with a separate overlay for the five reviewed morpheme senses. Matching edges receive form-level classification metadata only; each edge explicitly remains `unreviewed` and `edge_approved: false`.
 - Added `build/word-family-reviewed-combining-form-edge-review.md` to CI output. It lists all matched edges and preserves source row IDs and validation warnings, alongside dictionary source URLs and morpheme-level evidence.
 - No MorphyNet edge is automatically reclassified, approved, rejected, or removed.
+
+
+- New edge-level overlay passed full CI: https://github.com/Bukoooooo/Boku/actions/runs/48275939787 (run 176). Tests, syntax checks, candidate generation, lexical validation, graph audit, directed export, and artifact upload all succeeded.
+- Verified final artifact ID `16269401926`. Its `build/word-family-reviewed-combining-form-edge-review.md` contains 3,759 matching edges across the five reviewed forms, with actual Markdown line breaks and all edge decisions pending.
+- Added a regression test that rejects literal escaped newline sequences in the generated report.
+- The validation snapshot shows only 135/3,759 matching edges without edge-level warnings; 3,563 have at least one endpoint lacking external lexical support. Warning categories overlap. This reinforces that form-level review is not edge approval.
+- Latest compare against `main`: research branch ahead by 185 commits, behind by 0. No production app, vocabulary, metadata, curated production families, offline assets, or `main` files have been changed.

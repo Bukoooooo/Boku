@@ -315,10 +315,22 @@ def main():
                         default=Path("build/word-family-cluster-review.md"))
     parser.add_argument("--sense-review-report", type=Path,
                         default=Path("build/word-family-multiple-parent-sense-review.md"))
+    parser.add_argument("--combining-form-candidates", type=Path,
+                        default=Path("data/research/combining_forms_candidates.json"))
+    parser.add_argument("--combining-form-report", type=Path,
+                        default=Path("build/word-family-combining-form-review.md"))
     args = parser.parse_args()
 
     audit = json.loads(args.graph_audit.read_text(encoding="utf-8"))
     source_manifest = audit.get("source", {})
+    combining_inventory = json.loads(
+        args.combining_form_candidates.read_text(encoding="utf-8")
+    )
+    combining_inventory_source = combining_inventory.get("source", {})
+    combining_candidates = {
+        normalize_morpheme(record["form"]): record
+        for record in combining_inventory.get("records", [])
+    }
     nodes, edges, clusters, components = {}, [], [], []
     edge_ids = set()
     stats = Counter()

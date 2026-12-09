@@ -6614,6 +6614,1618 @@
       "human_notes": "",
       "edge_approved": false,
       "production_approved": false
+    },
+    {
+      "edge_id": "edge:5d64e7607c79fd779614",
+      "form": "aero",
+      "source": "generator",
+      "target": "aerogenerator",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "An aerogenerator is a generator driven by wind. The air-related aero- element is compatible with generator, although the term is specialized and its precise lexical status should be checked.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:bb02aba6fd894d57b4bc",
+      "form": "aero",
+      "source": "sol",
+      "target": "aerosol",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Aerosol is historically formed from aero- and sol (solution), referring to particles dispersed in air. The source element sol is retained in the target; this is a well-established technical compound.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:ef5ab74ad8bd17d17914",
+      "form": "chemo",
+      "source": "immunology",
+      "target": "chemoimmunology",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Chemoimmunology concerns chemical aspects or agents in immunological processes. The chemical chemo- sense is compatible with immunology, though specialist usage and direct derivational direction merit human confirmation.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:fa99d8080e930a283315",
+      "form": "chemo",
+      "source": "receptive",
+      "target": "chemoreceptive",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Chemoreceptive means responsive to chemical stimuli. The chemical chemo- element specializes receptive to chemical stimuli.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:7abbe1b28224536da2f7",
+      "form": "chemo",
+      "source": "surgery",
+      "target": "chemosurgery",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Chemosurgery is a surgical technique involving chemical agents, notably chemical destruction/removal of tissue. The chemical chemo- sense combines with surgery.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:87aa0681a431973ea5f4",
+      "form": "cyto",
+      "source": "architectural",
+      "target": "cytoarchitectural",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Cytoarchitectural means relating to the cellular architecture of tissue. The cell-related cyto- element transparently specializes architectural.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:4507677fc05e78983b71",
+      "form": "cyto",
+      "source": "genetical",
+      "target": "cytogenetical",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Cytogenetical is a variant adjective relating to cytogenetics, the study of chromosomes and cellular heredity. This is a transparent cell-related formation, potentially layered through cytogenetics.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:a641c5c7588e73e8954c",
+      "form": "cyto",
+      "source": "geneticist",
+      "target": "cytogeneticist",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A cytogeneticist specializes in cytogenetics. The target may be layered through cytogenetics plus -ist rather than a direct cyto- addition to geneticist.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:3a9d7f1df9fcdaaaedc1",
+      "form": "cyto",
+      "source": "kinesis",
+      "target": "cytokinesis",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Cytokinesis is the division of a cell's cytoplasm during cell division. Cyto- 'cell' combines with kinesis 'movement/process'.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:4a5570114b74444d21df",
+      "form": "cyto",
+      "source": "kinetic",
+      "target": "cytokinetic",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Cytokinetic means relating to cytokinesis or cell movement/division. The form may be layered through cytokinesis; retain as a plausible family relationship pending direction review.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:ce392d9635372203e422",
+      "form": "electro",
+      "source": "deposition",
+      "target": "electrodeposition",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Electrodeposition is deposition of a material by electrochemical action, commonly using electric current. Electro- adds the electrical process/domain to deposition.",
+      "assessment_sources": [
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:7c2392f6f54e9d5d351c",
+      "form": "electro",
+      "source": "magnetics",
+      "target": "electromagnetics",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Electromagnetics is the study of electromagnetic fields and phenomena. The electrical electro- element is compatible with magnetics, though the target's technical lexical structure warrants human review.",
+      "assessment_sources": [
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:7901efc33e0d0ea7eda9",
+      "form": "electro",
+      "source": "negativity",
+      "target": "electronegativity",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Electronegativity is an atom's tendency to attract bonding electrons. The electro- element contributes the electrical/electron-related sense; this is an established technical formation.",
+      "assessment_sources": [
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:e8f9d907b1ae85247ae3",
+      "form": "electro",
+      "source": "statics",
+      "target": "electrostatics",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Electrostatics is the study of electric charges at rest. Electro- combines transparently with statics.",
+      "assessment_sources": [
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:d0e4b9a16cca89050907",
+      "form": "electro",
+      "source": "surgery",
+      "target": "electrosurgery",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Electrosurgery uses high-frequency electrical current to cut or coagulate tissue. Electro- combines with surgery to specify the energy/method.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:09df4ecc76710d800611",
+      "form": "electro",
+      "source": "therapist",
+      "target": "electrotherapist",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "An electrotherapist provides treatment using electrical methods. This is a plausible agent noun related to electrotherapy and may be layered through electrotherapy.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:b553ccc69d176f909da8",
+      "form": "electro",
+      "source": "weak",
+      "target": "electroweak",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Electroweak describes the unified electroweak interaction in particle physics. This is a recognized technical compound combining electro- and weak; confirm source base interpretation in human review.",
+      "assessment_sources": [
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:310c7ff0b831526d0e87",
+      "form": "ferri",
+      "source": "magnetism",
+      "target": "ferrimagnetism",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Ferrimagnetism is a form of magnetic ordering in which opposing magnetic moments are unequal. Ferri- is a specialized iron-related combining element; the technical formation is plausible but should be checked against the ferri-/ferro- distinction.",
+      "assessment_sources": [
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:59309e688e46528b7905",
+      "form": "geo",
+      "source": "graphics",
+      "target": "geographics",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Geographics concerns geographical features or spatial information. Geo- 'earth/land' is compatible with graphics, but the target's status and immediate derivation require confirmation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:9b0cba0532ca9c63e1a6",
+      "form": "geo",
+      "source": "morphologic",
+      "target": "geomorphologic",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Geomorphologic means relating to geomorphology, the study of landforms. The target is a plausible adjective derived from geomorphology, so the direct geo- relation may be layered.",
+      "assessment_sources": [
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:8b01e9260adf04c0ef0c",
+      "form": "geo",
+      "source": "morphological",
+      "target": "geomorphological",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Geomorphological means relating to geomorphology and landforms. This may be formed through geomorphology plus -ical rather than directly from morphological; preserve as a layered candidate.",
+      "assessment_sources": [
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:3c166d49332c006284f5",
+      "form": "geo",
+      "source": "physicist",
+      "target": "geophysicist",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A geophysicist specializes in geophysics. The target may be layered through geophysics plus -ist, rather than a direct geo- addition to physicist.",
+      "assessment_sources": [
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        },
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:fdded43a3960c508753e",
+      "form": "geo",
+      "source": "strategic",
+      "target": "geostrategic",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Geostrategic means relating to the strategic importance of geographical location. Geo- combines with strategic.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:bf023aac760748ffedae",
+      "form": "geo",
+      "source": "strategy",
+      "target": "geostrategy",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Geostrategy concerns the influence of geographical factors on political or military strategy. Geo- combines with strategy.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:967368268d6bf6c43c72",
+      "form": "geo",
+      "source": "thermic",
+      "target": "geothermic",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Geothermic means relating to heat from the Earth. Geo- combines with thermic to specify terrestrial heat.",
+      "assessment_sources": [
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:6f03d5db971257afa68e",
+      "form": "hydro",
+      "source": "oxide",
+      "target": "hydroxide",
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Hydroxide is a chemical compound containing the hydroxyl group. Its spelling and historical chemical formation are not a straightforward modern hydro- + oxide combination; do not accept the surface segmentation without specialist confirmation.",
+      "assessment_sources": [
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:76fcb1ac41ad6485912b",
+      "form": "mono",
+      "source": "clinic",
+      "target": "monoclinic",
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Monoclinic is a crystallographic system characterized by a single inclined axis/angle relationship. Mono- is not simply 'one clinic'; the technical meaning requires a crystallography-specific morphological analysis.",
+      "assessment_sources": [
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:46c1de3f3550b9b66166",
+      "form": "mono",
+      "source": "typic",
+      "target": "monotypic",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Monotypic means consisting of or represented by a single type. Mono- 'one/single' combines transparently with typic.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:f8fa044d0bf5e9a82ded",
+      "form": "poly",
+      "source": "arteritis",
+      "target": "polyarteritis",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Polyarteritis is inflammation affecting multiple arteries. Poly- 'many' is compatible with the multiple-artery meaning, though the exact medical term structure should be checked.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:7bfeaa8394d39a9ae270",
+      "form": "poly",
+      "source": "clinic",
+      "target": "polyclinic",
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A polyclinic is a clinic providing a wide range of medical services or specialties. The meaning is not transparently 'many clinics'; the historical and lexical structure needs human sense review.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:f720a6221656e2e17fae",
+      "form": "poly",
+      "source": "gene",
+      "target": "polygene",
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A polygene is a gene system or group of genes contributing to a quantitative trait, depending on technical usage. Poly- 'many' is plausible, but the specialized genetics sense needs confirmation.",
+      "assessment_sources": [
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:bd27d2c2223fa8532741",
+      "form": "poly",
+      "source": "semantic",
+      "target": "polysemantic",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Polysemantic means having multiple meanings. Poly- 'many' combines transparently with semantic.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:42df1c2fcff4df735f04",
+      "form": "poly",
+      "source": "tonal",
+      "target": "polytonal",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Polytonal means using multiple tonalities or keys. Poly- combines with tonal.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:2ef44cb44f2662aeb5e0",
+      "form": "poly",
+      "source": "tonality",
+      "target": "polytonality",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Polytonality is the use of two or more tonalities simultaneously. Poly- combines with tonality.",
+      "assessment_sources": [
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:0e885ef6921422f1ca08",
+      "form": "psycho",
+      "source": "analytic",
+      "target": "psychoanalytic",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Psychoanalytic means relating to psychoanalysis. The word is transparently related to analysis, though a layered route through psychoanalysis plus -ic is likely.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:2265a829bf0c1ec6ef2a",
+      "form": "psycho",
+      "source": "analytical",
+      "target": "psychoanalytical",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Psychoanalytical is a variant adjective relating to psychoanalysis. Likely layered through psychoanalysis plus -ical, not necessarily direct psycho- + analytical.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:703168293be16098c7ce",
+      "form": "psycho",
+      "source": "genetic",
+      "target": "psychogenetic",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Psychogenetic means relating to psychological origins or development. Psycho- contributes the mind-related sense; specialist meaning should be confirmed.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:bf990664c911a1550c29",
+      "form": "psycho",
+      "source": "kinesis",
+      "target": "psychokinesis",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Psychokinesis is the purported influence of mind over physical objects. Psycho- 'mind' combines with kinesis; this records the word's meaning, not the truth of the claimed phenomenon.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:79d5719d167723f082a3",
+      "form": "psycho",
+      "source": "neurotic",
+      "target": "psychoneurotic",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Psychoneurotic relates to both psychological and neurological factors or to neurosis. Psycho- contributes the mind-related domain; check whether the term is layered or a direct compound.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:53b7c4971f46b3c469e5",
+      "form": "psycho",
+      "source": "pathologic",
+      "target": "psychopathologic",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Psychopathologic means relating to psychopathology. The target may be derived from psychopathology plus -ic rather than directly from pathologic; preserve the candidate as a likely layered relationship.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:cd53c078ec5e90778a95",
+      "form": "psycho",
+      "source": "pathological",
+      "target": "psychopathological",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Psychopathological means relating to psychopathology. Likely layered through psychopathology; the immediate source-target relation should be checked.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:d0fc37f96f2fd1b07ecd",
+      "form": "psycho",
+      "source": "physicist",
+      "target": "psychophysicist",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A psychophysicist studies relationships between physical stimuli and psychological experience. The target is a specialist agent noun and may be layered through psychophysics plus -ist.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:de37d3b447ed59ab176c",
+      "form": "psycho",
+      "source": "sexuality",
+      "target": "psychosexuality",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Psychosexuality concerns psychological aspects of sexuality. Psycho- specializes sexuality to mental and emotional processes.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:6f7bf08cf490eceb8e9b",
+      "form": "psycho",
+      "source": "surgery",
+      "target": "psychosurgery",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Psychosurgery refers to surgical treatment intended to affect mental or behavioral conditions. Psycho- adds the psychological domain to surgery.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:dd0c53136e757d47ef5b",
+      "form": "psycho",
+      "source": "therapeutics",
+      "target": "psychotherapeutics",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Psychotherapeutics concerns therapeutic methods for mental or emotional disorders. The target may be layered through psychotherapy plus -ics; retain pending human confirmation.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:381bbec87dc6b516b092",
+      "form": "psycho",
+      "source": "therapist",
+      "target": "psychotherapist",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A psychotherapist provides psychotherapy. The target is likely layered through psychotherapy plus -ist rather than a direct psycho- addition to therapist.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:093a46217a740ee9ef5d",
+      "form": "radio",
+      "source": "biologist",
+      "target": "radiobiologist",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A radiobiologist studies the effects of radiation on living organisms. Radio- here denotes radiation, and the target may be layered through radiobiology plus -ist.",
+      "assessment_sources": [
+        {
+          "name": "NASA technical terminology and thesaurus",
+          "url": "https://sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:05f4ac1d7684c1a5ed63",
+      "form": "radio",
+      "source": "chlorine",
+      "target": "radiochlorine",
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Radiochlorine is a radioactive isotope/form of chlorine used as a tracer. The radiation-related radio- sense is plausible, but this specialized term needs a domain source and human confirmation.",
+      "assessment_sources": [
+        {
+          "name": "NASA technical terminology and thesaurus",
+          "url": "https://sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:f57a99db75fefc73b841",
+      "form": "radio",
+      "source": "micrometer",
+      "target": "radiomicrometer",
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Radiomicrometer is a specialized instrument term; its radio- element may refer to radiation or radiant energy. The precise technical sense and lexical status require specialist verification.",
+      "assessment_sources": [
+        {
+          "name": "NASA technical terminology and thesaurus",
+          "url": "https://sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:acc2f176984061581aae",
+      "form": "radio",
+      "source": "pharmaceutical",
+      "target": "radiopharmaceutical",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A radiopharmaceutical is a pharmaceutical containing a radionuclide and used for diagnosis or therapy. Radio- denotes radioactivity/radiation; the target is a transparent technical compound.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:a388d037399426b3c5a8",
+      "form": "radio",
+      "source": "surgery",
+      "target": "radiosurgery",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Radiosurgery uses focused radiation to treat lesions. Radio- denotes radiation, combining with surgery to name the treatment method.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:df1182b126312a499a3f",
+      "form": "radio",
+      "source": "telephonic",
+      "target": "radiotelephonic",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Radiotelephonic means relating to transmission of speech by radio. Radio- in the radio-wave sense combines with telephonic.",
+      "assessment_sources": [
+        {
+          "name": "NASA technical terminology and thesaurus",
+          "url": "https://sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:77aed3b68d288ad5ee06",
+      "form": "radio",
+      "source": "telephony",
+      "target": "radiotelephony",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Radiotelephony is the transmission of speech by radio. Radio- in the radio-wave sense combines with telephony.",
+      "assessment_sources": [
+        {
+          "name": "NASA technical terminology and thesaurus",
+          "url": "https://sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:e6810768e53b7ff20123",
+      "form": "radio",
+      "source": "therapist",
+      "target": "radiotherapist",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A radiotherapist provides radiotherapy. The target is likely layered through radiotherapy plus -ist, rather than a direct radio- addition to therapist.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:a7ed2de9e0a9e159f449",
+      "form": "radio",
+      "source": "thorium",
+      "target": "radiothorium",
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Radiothorium is a historical name for a radioactive thorium isotope/product in the thorium decay series. The radio- element refers to radioactivity, but the term is historical and specialist; human confirmation is needed.",
+      "assessment_sources": [
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        },
+        {
+          "name": "NASA technical terminology and thesaurus",
+          "url": "https://sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:d33685e1a2080a111da9",
+      "form": "tele",
+      "source": "commerce",
+      "target": "telecommerce",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Telecommerce refers to commerce conducted remotely through telecommunications. Tele- 'at a distance' is compatible, but the term may be rare or dated; check lexical status.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:5187f6f2b12224d48384",
+      "form": "tele",
+      "source": "marketer",
+      "target": "telemarketer",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A telemarketer markets or sells goods and services by telephone. The term may be layered through telemarketing plus -er, not direct tele- + marketer.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:9729ffa388a603bdb8bf",
+      "form": "tele",
+      "source": "photography",
+      "target": "telephotography",
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Telephotography is photography or image transmission over a distance, or photography using a telephoto lens depending on sense. The sense is ambiguous and should be checked before confirming the distance-related tele- analysis.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:d2d43a8414d8737663a",
+      "form": "tele",
+      "source": "text",
+      "target": "teletext",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Teletext is an information service transmitting text and graphics to television receivers. Tele- relates to telecommunications/television; the direct relation to text is plausible but the precise sense needs confirmation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:8e010229dc89065c2859",
+      "form": "theo",
+      "source": "terrorism",
+      "target": "theoterrorism",
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Theoterrorism denotes terrorism motivated or justified by religious belief. Theo- 'God/deity' is semantically compatible with terrorism, but this rare specialist formation requires independent lexical verification.",
+      "assessment_sources": [
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        },
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:442a12e0d82dc1fd29da",
+      "form": "thermo",
+      "source": "electrical",
+      "target": "thermoelectrical",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Thermoelectrical means relating to electricity generated or affected by heat. Thermo- 'heat' combines with electrical.",
+      "assessment_sources": [
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:47916c4d04231903ec3d",
+      "form": "thermo",
+      "source": "junction",
+      "target": "thermojunction",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A thermojunction is a junction used in temperature measurement or thermoelectric applications. Thermo- is compatible with the heat/temperature domain, but the specialized term should be checked.",
+      "assessment_sources": [
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
     }
   ]
 }

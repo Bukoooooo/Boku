@@ -194,3 +194,19 @@ Five additional prefix labels have been classified with sense-specific cautions:
 Evidence: Collins [perma-](https://www.collinsdictionary.com/dictionary/english/perma); Oxford [ur-](https://www.oxfordlearnersdictionaries.com/definition/english/ur) and Collins [ur-](https://www.collinsdictionary.com/us/dictionary/english/ur); the American Heritage Dictionary [viro-/vir-](https://www.ahdictionary.com/word/search.html?id=V5123800); Wiktionary [visuo-](https://en.wiktionary.org/wiki/visuo-) and APA Dictionary of Psychology [visuospatial sketchpad](https://dictionary.apa.org/visuospatial-sketchpad); Collins [yester-](https://www.collinsdictionary.com/dictionary/english/yester).
 
 The MorphyNet inventory contains 24 source records labelled perma-, 24 ur-, 17 viro-, 18 visuo-, and 23 yester-, for 106 source annotations. These are not verified family relationships. All supported POS patterns remain in human sense review. The Germanic/Greek homonyms under ur- remain distinct. No edge or production approvals are created.
+
+## Ninth pass: historical, family-compound, and technical prefixes
+
+Five additional labels have been classified with explicit structural distinctions:
+
+| Form | Classification | Main sense / caution |
+|---|---|---|
+| at- | Homonymous Old English prefix and assimilated Latin allomorph | Old English æt- could mean at/near, toward/to, away/off, or against; separate Latin ad- assimilates to at- before t (attend, attempt, attest). Many source edges are obsolete or questionable. |
+| with- | Historical English prefix | Old English with- had senses including away/from, back, and against/opposite. It survives in lexicalized forms such as withdraw, withhold, and withstand. Not the same as the free preposition with. |
+| great- | Free family-generation compound modifier | Used before kinship terms to indicate one generation older (great-grandmother, great-aunt). It is an independent adjective, not a bound prefix. |
+| basi- | Anatomical/botanical base-position combining form | Indicates the base or a position at/near the base (basicranial, basifixed, basipetal). Variant baso- also occurs. |
+| disto- | Dental/anatomical distal combining form | Means distal, away from the midline/reference point (distobuccal, distolingual, disto-occlusal). Restricted technical use. |
+
+Evidence: Chambers's [at-](https://en.wikisource.org/wiki/Chambers%27s_Twentieth_Century_Dictionary_1908/Prefixes_and_Suffixes) and the [Middle English Dictionary](https://multidict.net/dicts/CDME/dict1.html); Texas State University [English prefixes, with-](https://gato-docs.its.txst.edu/jcr%3Aa6ae7f67-3cf5-484a-aa2d-2d981a8bd292/Prefixes.pdf#page=1); Cambridge [great-](https://dictionary.cambridge.org/us/dictionary/english/great); Webster's [basi-](https://www.studylight.org/dictionaries/eng/web/b/basi.html) and Merriam-Webster's *Dictionary of Prefixes, Suffixes, and Combining Forms*, [basi-/baso-](https://fliphtml5.com/aoqhe/sbgh/A_Dictionary_Of_Prefixes_Suffixes_and_Combining_Forms/9/); DentalCare [dental terminology, disto-](https://assets.ctfassets.net/u2qv1tdtdbbu/5EoIOkvXOrI825fgpKh3Uu/e22eef42279461c7618241b53eca120e/ce21.pdf#page=10) and the *Oxford Dictionary of Dentistry* [disto-](https://studylib.net/doc/28387583/a-dictionary-of-dentistry--oxford-paperback-reference----...).
+
+The MorphyNet inventory contains 20 source records labelled at-, 18 with-, 18 great-, 19 basi-, and 17 disto-, for 92 source annotations. These are not verified family relationships. All supported POS patterns remain in human sense review. The free compound element great-, historical with-, and homonymous at- senses are not treated as freely productive prefixes. No edge or production approvals are created.

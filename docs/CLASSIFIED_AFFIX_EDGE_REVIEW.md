@@ -96,3 +96,10 @@ The current conservative triage snapshot is 7,184 likely derivational candidates
 The latest overlay contains 281 reviewed affix labels: 199 prefix labels and 82 suffix labels. The clean classified-affix queue now contains 10,644 edges (7,974 suffix/final-combining-form and 2,670 prefix/initial-combining-form edges).
 
 Current automated triage: 7,184 likely derivational candidates, 1,847 sense-review cases, 1,608 pending, and 5 likely inflectional/non-derivational. The new geographic, historical, and free-compound-element labels are deliberately left pending where no conservative edge rule exists. All human decisions remain pending; zero edges approved. CI passed in run `48300010321`.
+
+
+## Sixth suffix and fifth prefix batch validated
+
+The reviewed inventory now covers 316 labels: 229 prefix labels and 87 suffix labels. The clean classified-affix queue contains 10,693 edges, with 7,987 suffix/final-combining-form edges and 2,706 prefix/initial-combining-form edges.
+
+Automated triage currently reports 7,184 likely derivational candidates, 1,924 sense-review cases, 1,580 pending, and 5 likely inflectional/non-derivational. The new `-an`, `-ie`, `-s`, `-wide`, `-free`, `-wear`, `-gate`, and `-most` suffix classifications are distinguished by function, including inflectional and compound-forming patterns. All human decisions remain pending; zero edges are approved. CI passed in run `48300743092`.

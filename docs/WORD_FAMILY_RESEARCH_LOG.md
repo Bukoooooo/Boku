@@ -35,3 +35,20 @@
 - Multiple parents and alternate derivational paths are allowed. Cycles are detected and reviewed, not silently deleted.
 - The `necessary` / `necessity` example remains deliberately unresolved across two exploratory clusters: MorphyNet supplies `necessary -> necessarily`, `necessary -> unnecessary`, `unnecessary -> unnecessarily`, and `necessity -> necessitate`, but no direct edge connecting `necessary` with `necessity`.
 - Next: implement a deterministic review-only graph exporter and test multi-POS nodes, multiple incoming edges, cycle detection, missing endpoints, and source provenance.
+
+
+## 2026-12-09: Directed graph exporter v1
+
+- Added `scripts/export_directed_word_family_graph.py` and `tests/test_export_directed_word_family_graph.py`.
+- Added the exporter to the CI workflow and research artifact.
+- Export uses POS-specific node IDs (`lemma#pos`), directed edges, stable IDs, original source rows, validation evidence, pinned source hash/license metadata, exploratory cluster membership, and preserved cross-cluster links.
+- Ambiguous POS endpoints remain explicit `unknown` placeholder nodes with candidate POS values rather than being silently assigned to one POS.
+- Curated Boku seed relationships retain their own attribution and are not incorrectly assigned MorphyNet's license or source hash.
+- Multiple incoming edges are retained and counted; cycle edges are reported rather than removed.
+- Added string-only surface triage to the 202 quarantined prefix edges. Counts: 16 generic placeholder sources, 35 near-base edit-distance-1, 43 near-base edit-distance-2, 96 distant stems, and 12 with no obvious surface alignment. These labels only prioritize review and are not morphological proof.
+- Successful full CI run: https://github.com/Bukoooooo/Boku/actions/runs/48266164256.
+- Artifact ID: `16265955171`.
+- Export counts: 138,385 nodes, 129,735 directed relationships, 6,027 exploratory clusters, 3,240 nodes with multiple incoming edges, six cycle edges, 163 unresolved-POS placeholders, and 202 cross-cluster review edges.
+- Preliminary review of the three reciprocal loops is documented in `docs/WORD_FAMILY_CYCLE_REVIEW.md`.
+- No production data or `main` changes.
+- Next: manually review the 202 cross-cluster links and prioritize multiple-parent nodes before defining explicit family-boundary records.

@@ -225,3 +225,20 @@ Evidence: Oxford [`-kin`](https://classic.net.bible.org/lexicon.php?word=-kin) a
 The MorphyNet inventory contains 46 source records labelled `-kin`, 45 `-ium`, 41 `-iferous`, 39 `-ferous`, 39 `-phile`, 39 `-ure`, 36 `-athon`, 31 `-core`, 32 `-ual`, and 38 `-ably`. These 386 records are annotation counts, not verified relationships. All supported POS patterns are routed to sense review. No positive automatic edge rule is added, especially for historical homonyms, technical coinages, modern libfixes, and layered morphology.
 
 All human edge decisions remain pending. No production vocabulary or family graph is changed by form classification.
+
+## Tenth batch: numerical, technical, and compound-forming elements
+
+Four further labels have been classified, with their morphological boundaries kept explicit:
+
+| Form | Classification | Main sense / caution |
+|---|---|---|
+| -fold | Numerical multiplicative adjective/adverb suffix | Combines with numbers or quantity expressions to mean having the stated number of parts or multiplied by that number. Confirm that each base is numerical; the independent noun/verb fold is unrelated in many matches. |
+| -craft | Free compound-forming second element | Means skill, trade, or activity in compounds such as woodcraft, witchcraft, and spacecraft. Older grammars list it as a suffix, but this review treats it as a free compound element, not a bound suffix. |
+| -omics | Technical layered field-forming suffix | Names the study/analysis of large sets of entities or data, especially in biology. Taber's analyses it as -ome + -ics; preserve the layered technical structure. |
+| -aholic | Humorous addiction-forming libfix | Extracted from alcoholic; forms informal or facetious nouns for strong attachment/obsession. Variant -oholic; clipping and nonce formations are common. |
+
+Evidence: Oxford [-fold](https://www.oxfordlearnersdictionaries.com/definition/english/fold_2), Collins [-fold](https://www.collinsdictionary.com/dictionary/english/fold), and the University of Edinburgh's [Key to Lexels and Grammels](https://www.ling.ed.ac.uk/ihd-archive/ihdvk/TagKeySufGrNum.html); The Alberta Public School Speller (1908), [word-building and -craft](https://www.gutenberg.org/cache/epub/48877/pg48877-images.html); Taber's Medical Dictionary, [-omics](https://www.tabers.com/tabersonline/view/Tabers-Dictionary/748842/all/_omics); Cambridge [-aholic](https://dictionary.cambridge.org/dictionary/english/aholic) and Oxford [-aholic](https://www.oxfordlearnersdictionaries.com/us/definition/english/aholic).
+
+The MorphyNet inventory contains 30 source records labelled -fold, 59 -craft, 30 -omics, and 40 -aholic, for 159 source annotations. These counts are not verified relationships. All supported POS patterns are routed to individual sense review; none receives automatic edge approval. The -craft records are explicitly treated as compounds, and -omics as a layered technical element.
+
+All human decisions remain pending. No production vocabulary or family graph is changed by this form-level classification.

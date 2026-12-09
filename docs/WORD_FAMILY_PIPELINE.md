@@ -235,3 +235,44 @@ python scripts/build_compact_word_family_index.py \
 ```
 
 The compact schema publishes field-order arrays for nodes, neighborhoods, and edges. Repeated source dataset/license/URL/checksum metadata is normalized into a source registry, while each edge retains its own source-row IDs, POS-specific endpoints, relationship, lexical validation, review warnings, and pending decision state. The verbose JSON remains available for audits; the compact and gzip outputs are distribution formats, not alternate approval sources.
+
+## Browser lookup pattern for the offline app
+
+The compact gzip artifact can be loaded locally by a modern browser using the built-in gzip decompressor. Keep the file packaged with the app so no network service is required after installation:
+
+```js
+async function loadCandidateFamilyIndex(gzipUrl) {
+  const response = await fetch(gzipUrl);
+  if (!response.ok) throw new Error("Could not load the word-family index");
+  if (typeof DecompressionStream === "undefined") {
+    throw new Error("This browser needs the uncompressed compact JSON file");
+  }
+  const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
+  return await new Response(stream).json();
+}
+
+function createFamilyLookup(index) {
+  const nodeField = Object.fromEntries(index.node_fields.map((name, i) => [name, i]));
+  const neighborhoodField = Object.fromEntries(index.neighborhood_fields.map((name, i) => [name, i]));
+  const edgeField = Object.fromEntries(index.edge_fields.map((name, i) => [name, i]));
+
+  const nodes = new Map(index.nodes.map(row => [row[nodeField.node_id], row]));
+  const neighborhoods = new Map(index.neighborhoods.map(row => [row[neighborhoodField.neighborhood_id], row]));
+  const edges = new Map(index.edges.map(row => [row[edgeField.edge_id], row]));
+
+  function findWord(spelling) {
+    const ids = index.lemma_index[spelling.trim().toLowerCase()] || [];
+    return ids.map(id => nodes.get(id)).filter(Boolean);
+  }
+
+  function getCandidateNeighborhoods(nodeRow) {
+    return (nodeRow[nodeField.candidate_neighborhood_ids] || [])
+      .map(id => neighborhoods.get(id)).filter(Boolean);
+  }
+
+  return { findWord, getCandidateNeighborhoods, nodes, neighborhoods, edges,
+           nodeField, neighborhoodField, edgeField };
+}
+```
+
+A spelling lookup may return multiple POS-specific nodes. Preserve those as separate results. A neighborhood may contain shared descendants and multiple parent paths, so render it as a directed graph rather than forcing every node into a single-parent tree. These outputs are still pending research candidates: do not expose them as approved learner-facing families until explicit decisions have been reviewed and compiled.

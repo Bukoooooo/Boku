@@ -3657,6 +3657,1002 @@
       "human_notes": "",
       "edge_approved": false,
       "production_approved": false
+    },
+    {
+      "edge_id": "edge:b84aa797c25f45a6df11",
+      "form": "aero",
+      "source": "dynamics",
+      "target": "aerodynamics",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "The target names the branch concerned with motion in air or gases. The air-related aero- element combines transparently with dynamics; this is a strong semantic compound, while the exact derivational direction remains for human review.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:6acfb3f64e645f41697f",
+      "form": "aero",
+      "source": "mechanics",
+      "target": "aeromechanics",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "The target denotes mechanics applied to aircraft or aerodynamic systems. The air/aircraft sense of aero- is compatible with the source base mechanics.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:b98b792af16990469c01",
+      "form": "astro",
+      "source": "biology",
+      "target": "astrobiology",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Astrobiology is the study of life in the universe and beyond Earth. The star/space sense of astro- combines transparently with biology.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "UNESCO/IUBS/EUBIOS Bioethics Dictionary",
+          "url": "https://eubios.info/biodict.htm"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:0bbeffbe1ff509587d89",
+      "form": "astro",
+      "source": "dynamics",
+      "target": "astrodynamics",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Astrodynamics applies dynamics to the motion of spacecraft and other bodies in space. The space-related astro- element is compatible with dynamics.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:b004515ddfd6aee5ffc9",
+      "form": "astro",
+      "source": "navigation",
+      "target": "astronavigation",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Astronavigation is navigation using celestial bodies or in space contexts. The astro- element adds a celestial/space domain to navigation.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:601cbf04f6c90e01bb38",
+      "form": "astro",
+      "source": "physical",
+      "target": "astrophysical",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Astrophysical means relating to astrophysics, the physical properties and processes of celestial bodies and space. The target is a transparent astro- formation on physical.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "UNESCO/IUBS/EUBIOS Bioethics Dictionary",
+          "url": "https://eubios.info/biodict.htm"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:75f0cc5ebbeccfdcfb5e",
+      "form": "astro",
+      "source": "physicist",
+      "target": "astrophysicist",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "An astrophysicist is a physicist who studies astrophysics. The target is a transparent domain-specialized formation on physicist.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "UNESCO/IUBS/EUBIOS Bioethics Dictionary",
+          "url": "https://eubios.info/biodict.htm"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:6b3c4c4415ed90f010d6",
+      "form": "astro",
+      "source": "physics",
+      "target": "astrophysics",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Astrophysics applies physical principles to celestial objects and the universe. This is a transparent astro- plus physics compound.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "UNESCO/IUBS/EUBIOS Bioethics Dictionary",
+          "url": "https://eubios.info/biodict.htm"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:7592520f1b94444c1ff",
+      "form": "bio",
+      "source": "chemistry",
+      "target": "biochemistry",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Biochemistry is the chemistry of living organisms and biological processes. The life-related bio- element combines transparently with chemistry.",
+      "assessment_sources": [
+        {
+          "name": "NASA Thesaurus, Volume 1, biological and technical terminology",
+          "url": "https://sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf"
+        },
+        {
+          "name": "Health Canada, Biotechnology glossary",
+          "url": "https://www.canada.ca/en/health-canada/services/science-research/emerging-technology/biotechnology/about-biotechnology/glossary-biotechnology.html"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:0893d0dca366e26ee1c6",
+      "form": "chemo",
+      "source": "receptor",
+      "target": "chemoreceptor",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A chemoreceptor detects chemical stimuli. The chemistry-related chemo- element combines transparently with receptor.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "FAO, Glossary of biotechnology and genetic engineering",
+          "url": "https://www.fao.org/4/X3910E/X3910E05.htm"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:5c803e240e47c81dc453",
+      "form": "chemo",
+      "source": "synthesis",
+      "target": "chemosynthesis",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Chemosynthesis is synthesis driven by chemical energy rather than light. The chemical-process sense of chemo- is compatible with synthesis.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "FAO, Glossary of biotechnology and genetic engineering",
+          "url": "https://www.fao.org/4/X3910E/X3910E05.htm"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:c7ed6c28ead017d6cea7",
+      "form": "chemo",
+      "source": "therapy",
+      "target": "chemotherapy",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Chemotherapy is treatment using chemical agents, especially drugs. The target is a transparent chemo- formation on therapy.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:9bfe2c48bd96f8dfa259",
+      "form": "crypto",
+      "source": "analysis",
+      "target": "cryptanalysis",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Cryptanalysis is the analysis of codes and ciphers to recover concealed information. The hidden/secret sense of crypto- combines transparently with analysis.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:e6c79af5f72a310e24e6",
+      "form": "crypto",
+      "source": "analyst",
+      "target": "cryptanalyst",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A cryptanalyst performs cryptanalysis. The target is the corresponding agent noun built on analyst with crypto-.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:6bca42e10b8ba9bf650d",
+      "form": "crypto",
+      "source": "currency",
+      "target": "cryptocurrency",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Cryptocurrency is a digital currency secured by cryptographic techniques. The crypto- element here relates to cryptography, not simply hidden currency; semantically compatible but the immediate formation is technical and layered.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:698fb4473041b2f1b0e6",
+      "form": "cyto",
+      "source": "architecture",
+      "target": "cytoarchitecture",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Cytoarchitecture describes the cellular structure or arrangement of tissue. The cell-related cyto- element combines transparently with architecture.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:5fa04691dcc4ad44f911",
+      "form": "cyto",
+      "source": "genetic",
+      "target": "cytogenetic",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Cytogenetic means relating to the chromosomes and genetic processes of cells. The cell-related cyto- element specializes genetic.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:040b34152f14f6c75c93",
+      "form": "cyto",
+      "source": "genetics",
+      "target": "cytogenetics",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Cytogenetics studies the relationship between cellular structures, especially chromosomes, and heredity. The target specializes genetics to cellular structures.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:9d3ed7ece19a2c00153e",
+      "form": "cyto",
+      "source": "plasm",
+      "target": "cytoplasm",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Cytoplasm is the material within a cell outside the nucleus. The target transparently combines cyto- 'cell' with plasm.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:c55eab8db725bdd13eec",
+      "form": "cyto",
+      "source": "skeleton",
+      "target": "cytoskeleton",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "The cytoskeleton is the structural framework of a cell. The target combines cyto- 'cell' with skeleton.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:0510ded82f1938593055",
+      "form": "cyto",
+      "source": "sol",
+      "target": "cytosol",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Cytosol is the fluid component of the cytoplasm within cells. The cell-related cyto- element is compatible with sol in this technical formation.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:e08681996ffc8f96c566",
+      "form": "cyto",
+      "source": "toxic",
+      "target": "cytotoxic",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Cytotoxic means toxic to cells. This is a transparent cell-related cyto- formation on toxic.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:585f7146367be5c6839b",
+      "form": "cyto",
+      "source": "toxicity",
+      "target": "cytotoxicity",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Cytotoxicity is the quality or degree of being toxic to cells. The target specializes toxicity to cells.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:e8f56e32b6ba6126fb6a",
+      "form": "electro",
+      "source": "chemistry",
+      "target": "electrochemistry",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Electrochemistry studies chemical processes involving electrical energy and electron transfer. The electricity-related electro- element combines with chemistry.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:0e1a371f851fc7dbfe7f",
+      "form": "electro",
+      "source": "dynamics",
+      "target": "electrodynamics",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Electrodynamics concerns electrical and magnetic forces and their effects on moving charges. The electrical sense of electro- specializes dynamics.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:7db58012ba50712c1f9a",
+      "form": "electro",
+      "source": "magnet",
+      "target": "electromagnet",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "An electromagnet is a magnet produced by electric current. This is a clear electro- plus magnet compound.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:254d6ec3684e699358e3",
+      "form": "electro",
+      "source": "magnetic",
+      "target": "electromagnetic",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Electromagnetic means involving both electric and magnetic fields. The target is a transparent electro- formation on magnetic.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:274d1a22516801953bde",
+      "form": "electro",
+      "source": "magnetism",
+      "target": "electromagnetism",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Electromagnetism concerns the interaction of electric and magnetic fields. The target combines the electric domain with magnetism.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:077adb814da9d4df8ff3",
+      "form": "electro",
+      "source": "mechanical",
+      "target": "electromechanical",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Electromechanical means involving both electrical and mechanical processes or devices. The target transparently combines electro- with mechanical.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:bfe10554abc92b1ed0d4",
+      "form": "electro",
+      "source": "scope",
+      "target": "electroscope",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "An electroscope is an instrument for detecting electric charge. The target is a recognized electro- compound with scope as its instrument-forming element.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:02fc142703cfbbd45193",
+      "form": "electro",
+      "source": "therapy",
+      "target": "electrotherapy",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Electrotherapy is treatment using electrical energy or electrical stimulation. The electrical sense of electro- combines transparently with therapy.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:903944bff96f30d84547",
+      "form": "ferri",
+      "source": "cyanide",
+      "target": "ferricyanide",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Ferricyanide is a coordination ion/compound containing iron in the ferric oxidation state and cyanide ligands. The ferri- element is chemically compatible with cyanide, though the specialized compound analysis merits human confirmation.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:6d846f39a89bd122f63c",
+      "form": "ferro",
+      "source": "cyanide",
+      "target": "ferrocyanide",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Ferrocyanide is a coordination ion/compound containing iron in the ferrous oxidation state and cyanide ligands. The ferro- element is chemically compatible with cyanide.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:023e12a466ebcf913a3f",
+      "form": "ferro",
+      "source": "magnetic",
+      "target": "ferromagnetic",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Ferromagnetic describes materials exhibiting ferromagnetism. The iron-related ferro- element forms a technical compound with magnetic.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:30161a4c32d38a102202",
+      "form": "ferro",
+      "source": "magnetism",
+      "target": "ferromagnetism",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Ferromagnetism is a form of magnetism associated with spontaneous alignment of magnetic moments. The iron-related ferro- element specializes magnetism.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:8656d8d75a16aee017a8",
+      "form": "geo",
+      "source": "chemistry",
+      "target": "geochemistry",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Geochemistry studies the chemical composition and processes of Earth. The earth-related geo- element combines transparently with chemistry.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:23ea7006d12dffa26da1",
+      "form": "geo",
+      "source": "magnetic",
+      "target": "geomagnetic",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Geomagnetic means relating to Earth's magnetic field. The target specializes magnetic to Earth.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:5cc4255115f4ae44c906",
+      "form": "geo",
+      "source": "magnetism",
+      "target": "geomagnetism",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Geomagnetism is the study or phenomenon of Earth's magnetic field. The target combines geo- with magnetism.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:0f041dae77ae4342ac32",
+      "form": "geo",
+      "source": "morphology",
+      "target": "geomorphology",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Geomorphology studies the forms and evolution of Earth's surface features. The target combines geo- with morphology.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:ee339cf235aadf010a5a",
+      "form": "geo",
+      "source": "physical",
+      "target": "geophysical",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Geophysical means relating to the physical properties and processes of Earth. The target is a transparent geo- formation on physical.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:897b75cab712ea85cce0",
+      "form": "geo",
+      "source": "physics",
+      "target": "geophysics",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Geophysics applies physical principles to Earth and its environment. The target combines geo- with physics.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:48269716785bf7a7ebc9",
+      "form": "geo",
+      "source": "political",
+      "target": "geopolitical",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Geopolitical means relating to the influence of geography on politics or international relations. The geo- element is compatible with political.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:dafcbf55478d7ebecb8a",
+      "form": "geo",
+      "source": "stationary",
+      "target": "geostationary",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Geostationary describes an orbit in which a satellite appears stationary relative to Earth. The target combines geo- (Earth) with stationary.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:23a7c0599bf7813a2191",
+      "form": "geo",
+      "source": "synchronous",
+      "target": "geosynchronous",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Geosynchronous describes an orbit synchronized with Earth's rotation. The target combines geo- with synchronous.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
     }
   ]
 }

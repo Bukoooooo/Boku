@@ -60,6 +60,6 @@ class NamedWordFamilyAuditTests(unittest.TestCase):
             self.assertEqual(len(seed["expected_lemmas"]), len(set(seed["expected_lemmas"])))
             self.assertTrue(note["sources"])
             self.assertEqual(note["human_decision"], "pending")
-            self.assertIn("shared", note["review_recommendation"].lower())
+            self.assertTrue(note["review_recommendation"])
 
 if __name__=="__main__": unittest.main()

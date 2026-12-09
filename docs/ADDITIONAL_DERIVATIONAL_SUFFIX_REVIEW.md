@@ -455,3 +455,21 @@ Seven further labels have been classified, with historical and technical senses 
 Evidence: Collins entries for [-nik](https://www.collinsdictionary.com/dictionary/english/nik), [-tron](https://www.collinsdictionary.com/dictionary/english/tron), [-ard](https://www.collinsdictionary.com/dictionary/english/ard), and [-ier](https://www.collinsdictionary.com/dictionary/english/ier); Oxford's [-ancy](https://www.oxfordlearnersdictionaries.com/definition/english/ancy); IUPAC's [ketone nomenclature](https://iupac.qmul.ac.uk/BlueBook/P6.html); Cambridge's [Guide to English Usage](https://content.fimsschools.com/ebooks/English%2001/The%20Cambridge%20Guide%20to%20English%20Usage.pdf#page=599) and research on [English suffix spelling](https://linguistics.stonybrook.edu/faculty/mark.aronoff/files/Self-organization%20in%20the%20spelling%20of%20English%20suffixes.pdf#page=21).
 
 The seven labels account for 105 MorphyNet source edge records. This is a workload count, not validation. No edge approvals or positive automatic rules were added.
+
+
+## Nineteenth batch: technical suffixes, libfixes, and free compounds
+
+Six additional labels have been classified:
+
+| Form | Classification | Main sense / caution |
+|---|---|---|
+| -lysis | Technical noun combining form | Loosening, decomposition, dissolving, breakdown; medical relief/reduction sense also occurs. |
+| -ac | Limited Greek adjective suffix variant of -ic | Used with Greek stems ending in -i; a separate pharmacological drug-name use is documented. |
+| -and | Technical patient/operand noun ending | Small specialist set such as analysand, maximand, integrand; not a general agent suffix. |
+| -gasm | Orgasm-derived expressive libfix | Informal formations for an intensely pleasurable experience; register-sensitive. |
+| -sicle | Popsicle/icicle-derived informal suffix | Playful cold/frozen thing formations; limited productivity. |
+| -water | Free compound second element | Water from a specified source, state, or use; not a bound suffix. |
+
+Evidence: Collins [-lysis](https://www.collinsdictionary.com/dictionary/english/lysis) and Taber's [-ac](https://www.tabers.com/tabersonline/view/Tabers-Dictionary/763340/0/_ac); Wiktionary's [patient/operand -and formations](https://en.wiktionary.org/wiki/Category:English_terms_suffixed_with_-and_(patients)); Lablypedia's [libfix inventory](https://lably.in/encyclopedia/libfix) and Cambridge's [definition of libfix](https://dictionary.cambridge.org/dictionary/english/libfix); Wiktionary's [-sicle](https://en.wiktionary.org/wiki/-sicle); and Cambridge's [compound-word guidance](https://dictionary.cambridge.org/grammar/british-grammar/compound-words).
+
+The six labels account for 83 MorphyNet source edge records. This is a workload count, not validation. In particular, -water is a free compound element, and -gasm/-sicle are modern expressive libfixes. All edge decisions remain pending.

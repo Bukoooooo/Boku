@@ -47,7 +47,7 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests -v
       - name: Check Python syntax
-        run: python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py scripts/audit_word_family_graph.py scripts/export_directed_word_family_graph.py scripts/review_combining_form_edges.py scripts/review_combining_form_decisions.py scripts/build_affix_inventory.py scripts/review_classified_affix_edges.py
+        run: python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py scripts/audit_word_family_graph.py scripts/export_directed_word_family_graph.py scripts/review_combining_form_edges.py scripts/review_combining_form_decisions.py scripts/build_affix_inventory.py scripts/review_classified_affix_edges.py scripts/review_classified_affix_decisions.py
       - name: Generate candidate families
         run: |
           python scripts/generate_word_families.py \
@@ -116,6 +116,13 @@ jobs:
             --exclude-queue build/word-family-clean-combining-form-edge-review.json \
             --out-json build/word-family-clean-classified-affix-edge-review.json \
             --report build/word-family-clean-classified-affix-edge-review.md
+      - name: Validate and compile classified-affix edge decisions
+        run: |
+          python scripts/review_classified_affix_decisions.py \
+            --queue build/word-family-clean-classified-affix-edge-review.json \
+            --ledger data/research/classified_affix_edge_decisions.json \
+            --out build/word-family-classified-affix-decisions.json \
+            --report build/word-family-classified-affix-decisions.md
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -126,6 +133,9 @@ jobs:
             build/word-family-affix-inventory.md
             build/word-family-clean-classified-affix-edge-review.json
             build/word-family-clean-classified-affix-edge-review.md
+            build/word-family-classified-affix-decisions.json
+            build/word-family-classified-affix-decisions.md
+            data/research/classified_affix_edge_decisions.json
             build/word-family-audit.md
             build/word-family-validation.json
             build/word-family-validation.md

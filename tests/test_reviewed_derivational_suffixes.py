@@ -643,7 +643,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
             self.assertFalse(record["production_approved"])
         self.assertIn("fear", by_id["suffix:phobe"]["rationale"])
         self.assertIn("fear", by_id["suffix:phobia"]["rationale"])
-        self.assertIn("resemblance", by_id["suffix:oid"]["rationale"])
+        self.assertIn("resembling", by_id["suffix:oid"]["rationale"])
         self.assertIn("production", by_id["suffix:genic"]["rationale"])
         self.assertIn("turned toward", by_id["suffix:tropic"]["rationale"])
         self.assertIn("eating", by_id["suffix:vorous"]["rationale"])

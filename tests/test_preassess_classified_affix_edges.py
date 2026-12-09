@@ -23,6 +23,17 @@ class PreassessClassifiedAffixEdgesTests(unittest.TestCase):
         unknown = make_assessment(edge("3", "suffix:ness", "kind", "noun", "kindness", "noun"))
         self.assertEqual(unknown["preliminary_assessment"], "pending")
 
+
+    def test_prefix_rules_are_conservative_and_in_requires_sense_review(self):
+        non = make_assessment(edge("4", "prefix:non", "payment", "noun", "nonpayment", "noun"))
+        self.assertEqual(non["preliminary_assessment"], "likely_valid_derivational_formation")
+        self.assertIn("negation", non["assessment_rationale"])
+        in_prefix = make_assessment(edge("5", "prefix:in", "secure", "adjective", "insecure", "adjective"))
+        self.assertEqual(in_prefix["preliminary_assessment"], "needs_sense_review")
+        self.assertIn("homonymous", in_prefix["assessment_rationale"])
+        unsupported = make_assessment(edge("6", "prefix:re", "form", "noun", "reform", "noun"))
+        self.assertEqual(unsupported["preliminary_assessment"], "pending")
+
     def test_manual_entries_override_generated_triage(self):
         queue = {"edges": [
             edge("1", "suffix:ness", "kind", "adjective", "kindness", "noun"),

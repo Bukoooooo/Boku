@@ -31,8 +31,9 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
         self.assertEqual(by_id["suffix:ase"]["classification"], "technical_enzyme_suffix")
         self.assertEqual(by_id["suffix:ome"]["classification"], "technical_complete_set_suffix")
         self.assertEqual(by_id["suffix:itis"]["classification"], "medical_suffix")
-        self.assertEqual(by_id["suffix:proof"]["classification"], "free_compound_element_not_bound_suffix")
-        self.assertEqual(by_id["suffix:head"]["classification"], "free_compound_element_not_bound_suffix")
+        self.assertEqual(by_id["suffix:proof"]["classification"], "protective_suffix")
+        self.assertEqual(by_id["suffix:head"]["classification"], "historical_derivational_suffix")
+        self.assertEqual(by_id["suffix:ware"]["classification"], "multisense_suffix_or_compound_element")
         self.assertEqual(by_id["suffix:ification"]["classification"], "layered_nominal_suffix")
         self.assertEqual(by_id["suffix:ward"]["classification"], "directional_suffix")
 

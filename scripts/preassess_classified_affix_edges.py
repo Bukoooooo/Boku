@@ -981,11 +981,37 @@ SUFFIX_NINTH_BATCH_RULES = {
 }
 
 
+# Seventeenth suffix batch: chemical/linguistic endings, loan forms, and inflection.
+SUFFIX_TENTH_BATCH_RULES = {
+    "suffix:ane": {
+        ("noun","noun"):("needs_sense_review","medium","Chemical -ane names saturated hydrocarbons in systematic nomenclature. Verify the molecular structure and chemical naming operation; keep unrelated -ane endings out."),
+    },
+    "suffix:eme": {
+        ("noun","noun"):("needs_sense_review","medium","The linguistic combining form -eme names a minimal unit in a linguistic system (phoneme, morpheme, grapheme). Verify that the target denotes a linguistic unit and that the source is the relevant linguistic concept."),
+    },
+    "suffix:iana": {
+        ("noun","noun"):("needs_sense_review","medium","-iana is a variant of the collection suffix -ana, naming items/facts associated with a person, place, or period. Verify the association and collective meaning."),
+    },
+    "suffix:ista": {
+        ("noun","noun"):("needs_sense_review","medium","Loan suffix -ista forms person nouns for practitioners, followers, enthusiasts, or members of a style/group. Verify the base, social meaning, and whether the target is established or a nonce coinage."),
+        ("adjective","noun"):("needs_sense_review","low","Some -ista person nouns use adjectival bases. Verify the person/follower meaning and lexical status."),
+    },
+    "suffix:n't": {
+        ("verb","verb"):("likely_inflectional_or_non_derivational","high","-n't is a negative auxiliary contraction/clitic, not a derivational suffix forming a new lexical word family. Preserve the source annotation for grammatical analysis but do not treat it as a derivational family edge."),
+    },
+    "suffix:sies": {
+        ("noun","noun"):("needs_sense_review","medium","The -sies label groups heterogeneous playful, plural-like, and nonce forms rather than one coherent derivational suffix. Verify each item; many may be inflectional or lexicalized."),
+        ("adjective","noun"):("needs_sense_review","low","Some -sies forms may be playful nominalizations or nonce formations. Verify each item and do not assume a stable suffix."),
+        ("verb","noun"):("needs_sense_review","low","Some -sies forms may be playful/inflectional formations. Verify the individual word and its lexical status."),
+    },
+}
+
+
 def make_assessment(edge):
     affix_id = edge.get("affix_id")
     source_pos = edge.get("source", {}).get("pos")
     target_pos = edge.get("target", {}).get("pos")
-    rule = (RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SECOND_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_FOURTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FOURTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FIFTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SIXTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SEVENTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_EIGHTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_NINTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)))
+    rule = (RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SECOND_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_FOURTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FOURTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FIFTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SIXTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SEVENTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_EIGHTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_NINTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_TENTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)))
     if rule:
         status, confidence, rationale = rule
     else:

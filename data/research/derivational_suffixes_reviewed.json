@@ -78,6 +78,50 @@
     {
       "name": "Oxford Research Archive, DeCesaris paper on -ware as a compound-forming element",
       "url": "https://ora.ox.ac.uk/objects/uuid%3A91c3ae56-91c8-4344-8590-73fd3239dd0b/files/m61f282238e4291a1ed627c38be43b6db#page=6"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, -ess suffix",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/ess"
+    },
+    {
+      "name": "Collins English Dictionary, -some suffix",
+      "url": "https://www.collinsdictionary.com/dictionary/english/some"
+    },
+    {
+      "name": "Collins English Dictionary, -ise suffix",
+      "url": "https://www.collinsdictionary.com/dictionary/english/ise"
+    },
+    {
+      "name": "American Heritage Dictionary, -wise suffix",
+      "url": "https://ahdictionary.com/word/search.html?q=-WISE"
+    },
+    {
+      "name": "Collins English Dictionary, -en suffix",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/en"
+    },
+    {
+      "name": "Collins English Dictionary, -ite suffix",
+      "url": "https://www.collinsdictionary.com/dictionary/english/ite"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, -dom suffix",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/dom_2"
+    },
+    {
+      "name": "Collins English Dictionary, -ling suffix",
+      "url": "https://www.collinsdictionary.com/dictionary/english/ling"
+    },
+    {
+      "name": "Collins English Dictionary, -ical suffix",
+      "url": "https://www.collinsdictionary.com/dictionary/english/ical"
+    },
+    {
+      "name": "Collins English Dictionary, -let suffix",
+      "url": "https://www.collinsdictionary.com/dictionary/english/let"
+    },
+    {
+      "name": "Oxford Guide to English Grammar, suffixes -man/-woman",
+      "url": "https://www.seaproti.org/wp-content/uploads/2025/09/Oxford-Guide-to-English-Grammar.pdf#page=378"
     }
   ],
   "records": [
@@ -1543,6 +1587,246 @@
       "source_ids": [
         9,
         13
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ess",
+      "morpheme": "ess",
+      "classification": "gendered_person_noun_suffix",
+      "confidence": "medium",
+      "rationale": "Forms nouns denoting female persons or animals (for example, lioness and actress). This is an established but restricted suffix; in many occupational names gender-neutral forms are now preferred, and some -ess formations are dated or marked. Do not assume every ending in -ess is this suffix.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "lion→lioness",
+        "actor→actress"
+      ],
+      "source_ids": [
+        17
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:some",
+      "morpheme": "some",
+      "classification": "multisense_derivational_suffix",
+      "confidence": "medium",
+      "rationale": "The native suffix forms adjectives meaning characterized by or tending to (tiresome, awesome), and can form collective nouns with numerals (threesome). Keep both English suffix senses distinct from Greek combining-form -some meaning body, as in chromosome; that is a separate morpheme analysis.",
+      "pos_patterns": [
+        "noun→adjective",
+        "adjective→adjective",
+        "numeral→noun"
+      ],
+      "illustrative_examples": [
+        "tire→tiresome",
+        "three→threesome"
+      ],
+      "source_ids": [
+        18
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ise",
+      "morpheme": "ise",
+      "classification": "multisense_suffix_and_spelling_variant",
+      "confidence": "medium",
+      "rationale": "Often a British spelling variant of verb-forming -ize, but -ise also occurs as a distinct French-derived noun suffix in loanwords such as franchise and merchandise. Some words ending in -ise contain no separable suffix at all (for example, advise and revise). Keep spelling variation, the noun-forming sense, and accidental final strings separate.",
+      "pos_patterns": [
+        "noun→verb",
+        "adjective→verb",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "organ→organise",
+        "franchise→franchise"
+      ],
+      "source_ids": [
+        19
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:wise",
+      "morpheme": "wise",
+      "classification": "adverb_forming_multisense_suffix",
+      "confidence": "high",
+      "rationale": "Forms adverbs expressing manner, direction, or position (clockwise, edgewise), and also a later 'with reference to' sense (saleswise, taxwise). The latter is often informal or stylistically marked. Verify the source base and intended sense for each edge.",
+      "pos_patterns": [
+        "noun→adverb",
+        "adjective→adverb"
+      ],
+      "illustrative_examples": [
+        "clock→clockwise",
+        "edge→edgewise"
+      ],
+      "source_ids": [
+        20
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:en",
+      "morpheme": "en",
+      "classification": "multisense_derivational_and_inflectional_suffix",
+      "confidence": "medium",
+      "rationale": "Several distinct endings share this spelling: verb-forming -en (harden, heighten), adjective-forming -en denoting source or material (golden, ashen), past-participle -en (taken), and a plural ending in a few nouns (children, oxen). Only the first two are ordinary derivational patterns; the others must not be merged into the same family rule.",
+      "pos_patterns": [
+        "adjective→verb",
+        "noun→verb",
+        "noun→adjective",
+        "verb→adjective",
+        "verb→verb",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "hard→harden",
+        "gold→golden"
+      ],
+      "source_ids": [
+        21
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ite",
+      "morpheme": "ite",
+      "classification": "highly_multisense_noun_and_adjective_suffix",
+      "confidence": "medium",
+      "rationale": "A highly polysemous ending forming nouns for inhabitants or adherents, minerals and fossils, chemical salts, products, and biological body divisions; it also appears in some adjectives and verbs. Individual source-target edges require sense-specific evidence. Do not infer a single meaning from the final letters.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun",
+        "noun→adjective",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "Israel→Israelite",
+        "nitrous→nitrite"
+      ],
+      "source_ids": [
+        22
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:dom",
+      "morpheme": "dom",
+      "classification": "noun_forming_status_domain_suffix",
+      "confidence": "high",
+      "rationale": "Forms nouns denoting a state or condition, a rank or territory, or a group/collective (freedom, kingdom, officialdom). The source base may be a noun or adjective; the precise sense must be checked rather than assuming every final -dom sequence is morphological.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "free→freedom",
+        "king→kingdom"
+      ],
+      "source_ids": [
+        23
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ling",
+      "morpheme": "ling",
+      "classification": "multisense_noun_and_adverb_suffix",
+      "confidence": "medium",
+      "rationale": "Forms nouns for young or small beings/things (duckling), and nouns for people or things associated with a group or activity, sometimes derogatory (underling, hireling). A separate adverbial -ling expresses manner, state, position, or direction (darkling). These functions must not be collapsed.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun",
+        "verb→noun",
+        "adjective→adverb"
+      ],
+      "illustrative_examples": [
+        "duck→duckling",
+        "dark→darkling"
+      ],
+      "source_ids": [
+        24
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ical",
+      "morpheme": "ical",
+      "classification": "variant_and_layered_adjective_suffix",
+      "confidence": "medium",
+      "rationale": "Often a variant of -ic, but can also be analyzed as -ic + -al and may form adjectives with meanings distinct from corresponding -ic forms (historical/historic, economical/economic). Check whether the source adjective or noun is the immediate base; do not treat every -ical ending as a single simple suffix.",
+      "pos_patterns": [
+        "noun→adjective",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "history→historical",
+        "economy→economical"
+      ],
+      "source_ids": [
+        25
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:let",
+      "morpheme": "let",
+      "classification": "diminutive_noun_suffix",
+      "confidence": "high",
+      "rationale": "Forms nouns denoting something small (booklet, piglet, starlet). Some formations name an article worn on the body part specified by the base (anklet, wristlet). Distinguish this suffix from unrelated words ending in the letters let.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "book→booklet",
+        "pig→piglet"
+      ],
+      "source_ids": [
+        26
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:man",
+      "morpheme": "man",
+      "classification": "free_compound_element",
+      "confidence": "high",
+      "rationale": "In forms such as postman, spokesman, and businessman, man is a free lexical second element in a compound, not a bound derivational suffix. It traditionally marks a male person or a person/role generically; contemporary usage often prefers gender-neutral alternatives such as police officer, spokesperson, or chairperson. Preserve these as compound relationships rather than suffixation.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "post→postman",
+        "business→businessman"
+      ],
+      "source_ids": [
+        27
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

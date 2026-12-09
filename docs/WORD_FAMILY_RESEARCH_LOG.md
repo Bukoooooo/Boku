@@ -168,3 +168,13 @@
 - The first CI attempt after changing the priority formula failed one synthetic review-queue test because its bridge fixture omitted the new `anchor_balance_score` field.
 - The production graph exporter already supplies this field. The failure was confined to the test fixture; no graph data or approval state was changed.
 - Added the missing fixture value and will rerun the full workflow before accepting the scoring change.
+
+
+## 2026-12-09: Balanced bridge prioritization and evidence-linked case studies
+
+- Full workflow run #576 succeeded: https://github.com/Bukoooooo/Boku/actions/runs/48320994470.
+- Artifact ID: `16293863608`.
+- The corrected priority ranking now places clusters with stronger balanced POS-specific anchor separation above clusters whose many articulation points only isolate single anchors.
+- The top structural review candidates include `cluster:2293:0` (electromagnetic / logic / magnetic), `cluster:778:0` (chemical forms), `cluster:4460:0` (produce / product / reproduction), `cluster:1474:0` (concept / conceive), and `cluster:1878:0` (generate / degeneration).
+- Added `scripts/build_word_family_boundary_case_studies.py` to package the strongest balanced bridge cases with their POS-specific anchor groups and incident source edges, including source rows and validation warnings.
+- Local artifact test emitted 36 case studies, 161 bridge cases, and 1,047 incident source-edge records. No relationships or family boundaries were approved, rejected, or rewritten.

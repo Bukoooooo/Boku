@@ -78,6 +78,8 @@ class DirectedGraphExportTest(unittest.TestCase):
             self.assertTrue(nodes["ghost#verb"]["placeholder"])
             self.assertIn("alpha#unknown", nodes)
             self.assertTrue(nodes["alpha#unknown"]["placeholder"])
+            self.assertEqual(nodes["alpha#unknown"]["candidate_pos"], ["adjective", "noun"])
+            self.assertEqual(nodes["alpha#unknown"]["placeholder_reason"], "ambiguous_pos")
             self.assertIn(
                 "edge_endpoint_pos_unresolved",
                 {warning["type"] for warning in result["integrity_warnings"]},

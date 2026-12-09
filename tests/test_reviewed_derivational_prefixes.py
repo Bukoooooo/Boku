@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 62)
+        self.assertEqual(len(records), 71)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -32,6 +32,30 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
         self.assertEqual(by_id["prefix:a"]["reviewed_class"], "homonymous_multisense_prefix")
         self.assertEqual(by_id["prefix:palaeo"]["reviewed_class"], "temporal_combining_form_variant")
         self.assertIn("initial", by_id["prefix:multi"]["position"])
+
+
+    def test_third_batch_scientific_and_numerical_forms(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "prefix:tetra": "quantitative_numerical_prefix",
+            "prefix:phyto": "botanical_combining_form",
+            "prefix:cardio": "medical_combining_form",
+            "prefix:myo": "medical_combining_form",
+            "prefix:phospho": "biochemical_combining_form",
+            "prefix:allo": "multisense_scientific_combining_form",
+            "prefix:meso": "locative_scientific_combining_form",
+            "prefix:xeno": "relational_scientific_combining_form",
+            "prefix:exo": "locative_scientific_combining_form",
+        }
+        for affix_id, reviewed_class in expected.items():
+            self.assertEqual(by_id[affix_id]["reviewed_class"], reviewed_class)
+            self.assertTrue(by_id[affix_id]["rationale"])
+            self.assertTrue(by_id[affix_id]["source_ids"])
+        self.assertIn("phyt-", by_id["prefix:phyto"]["rationale"])
+        self.assertIn("my-", by_id["prefix:myo"]["rationale"])
+        self.assertIn("phosph-", by_id["prefix:phospho"]["rationale"])
+        self.assertIn("all-", by_id["prefix:allo"]["rationale"])
+        self.assertIn("xen-", by_id["prefix:xeno"]["rationale"])
 
     def test_multisense_and_allomorphic_forms_remain_explicit(self):
         by_id = {record["affix_id"]: record for record in self.data["records"]}

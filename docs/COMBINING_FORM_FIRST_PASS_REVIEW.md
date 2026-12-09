@@ -1,6 +1,6 @@
 # First-pass reviewed combining-form classifications
 
-**Status:** fifteen morpheme senses reviewed for lexical class only. No MorphyNet edge is approved, reclassified, connected, or removed. The source candidate inventory remains unchanged.
+**Status:** twenty morpheme senses reviewed for lexical class only. No MorphyNet edge is approved, reclassified, connected, or removed. The source candidate inventory remains unchanged.
 
 ## Why this is a separate layer
 
@@ -8,7 +8,7 @@ Oxford defines a combining form as a form that combines with another word or ano
 
 The reviewed records are stored in `data/research/combining_forms_reviewed.json`. The original 31-record LexiRoot candidate inventory remains untouched and marked unreviewed. These classifications apply to morpheme senses, not every appearance of a letter sequence.
 
-## First fifteen classifications
+## First twenty classifications
 
 | Form | Reviewed class | Meaning(s) | MorphyNet prefix-labelled matches |
 |---|---|---|---:|
@@ -27,6 +27,11 @@ The reviewed records are stored in `data/research/combining_forms_reviewed.json`
 | `psycho-` | Initial combining form | mind | 180 |
 | `phono-` | Initial combining form | sound; voice | 26 |
 | `chrono-` | Initial combining form | time | 62 |
+| `magneto-` | Initial combining form | magnetism | 113 |
+| `astro-` | Initial combining form | stars; outer space | 75 |
+| `morpho-` | Initial combining form | form; shape; structure | 63 |
+| `aero-` | Initial combining form | air; aircraft | 102 |
+| `cyto-` | Initial combining form | cell; cells | 142 |
 
 ### `micro-`
 
@@ -109,6 +114,28 @@ Oxford identifies `phono-` as a combining form connected with sound or sounds, f
 
 Oxford identifies `chrono-` as a combining form relating to time, from Greek `khronos`. The form occurs in words such as chronological, chronology, and chronometer.
 
+## Additional five classifications
+
+### `magneto-`
+
+A Collins entry reproduced by Dictionary.com identifies `magneto-` as a combining form indicating magnetism or magnetic properties. This candidate needs especially strict edge review: the source example list includes lookalikes such as `magnesium` and `manganese`, which are not evidence for this morpheme. The standalone noun `magneto` is a separate clipped word.
+
+### `astro-`
+
+Oxford identifies `astro-` as a combining form relating to stars or outer space, from Greek `astron`. Collins also records a specialist star-shaped structure sense. Those meanings should remain sense-aware.
+
+### `morpho-`
+
+Merriam-Webster's Dictionary of Prefixes, Suffixes, and Combining Forms lists `morph-` or `morpho-` as a combining form meaning form, shape, or structure, from Greek `morphē`. Positional variants such as `-morph` are not interchangeable in every formation.
+
+### `aero-`
+
+Oxford identifies `aero-` as a combining form relating to air or aircraft, from Greek `aēr`. Air/atmosphere and aviation senses should be distinguishable.
+
+### `cyto-`
+
+The APA Dictionary of Psychology identifies `cyto-` as a combining form meaning cells. This is a technical biological/medical element, and its individual words still need lexical and POS checks.
+
 ## What these classifications do and do not establish
 
 - The five morpheme senses have a dictionary-supported combining-form classification.
@@ -138,5 +165,10 @@ Oxford identifies `chrono-` as a combining form relating to time, from Greek `kh
 - Oxford, [psycho-](https://www.oxfordlearnersdictionaries.com/definition/english/psycho_4).
 - Oxford, [phono-](https://www.oxfordlearnersdictionaries.com/definition/english/phono); Collins, [phono-](https://www.collinsdictionary.com/dictionary/english/phono).
 - Oxford, [chrono-](https://www.oxfordlearnersdictionaries.com/definition/english/chrono).
+- Dictionary.com, [magneto-](https://www.dictionary.com/browse/magneto), reproducing Collins.
+- Oxford, [astro-](https://www.oxfordlearnersdictionaries.com/definition/english/astro); Collins, [astro-](https://www.collinsdictionary.com/dictionary/english/astro).
+- Merriam-Webster, [Dictionary of Prefixes, Suffixes, and Combining Forms](https://www.spellingbee.com/sites/default/files/inline-files/Merriam-Webster%27s%20Dictionary%20of%20Prefixes%2C%20Suffixes%20and%20Combining%20Forms.pdf), entry `morph-` / `morpho-`.
+- Oxford, [aero-](https://www.oxfordlearnersdictionaries.com/definition/english/aero); Collins, [aero-](https://www.dictionary.com/browse/aero).
+- APA Dictionary of Psychology, [cyto-](https://dictionary.apa.org/cyto-).
 
 The source URLs support the classification and meaning notes above. They do not independently validate the MorphyNet edges that use these elements.

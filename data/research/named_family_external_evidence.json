@@ -721,6 +721,150 @@
           "claim": "Manageability is manageable + -ity."
         }
       ]
+    },
+    {
+      "family_id": "play",
+      "etymological_base": "Old English plega/plæga and plegan (quick motion, recreation, exercise, activity)",
+      "interpretation": "Play is inherited from Old English plega/plegan. Player is an agent noun from play; playful is play + -ful; playfully is playful + -ly; playfulness is playful + -ness; replay is re- + play. Playmate is a compound, not a suffixal derivative, and should remain a separate relation type.",
+      "review_recommendation": "Use play as the native English anchor and preserve the -er, -ful, -ly, and -ness branches. Keep replay as a prefixal branch and playmate as a compound rather than flattening every form into direct derivations.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: play",
+          "url": "https://www.etymonline.com/word/play",
+          "claim": "Play derives from Old English plega/plæga and plegan."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: playful",
+          "url": "https://www.etymonline.com/word/playful",
+          "claim": "Playful is play + -ful; playfully and playfulness branch from playful."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: replay",
+          "url": "https://www.etymonline.com/word/replay",
+          "claim": "Replay is formed from re- + play."
+        }
+      ]
+    },
+    {
+      "family_id": "work",
+      "etymological_base": "Old English weorc (work, deed) and wyrcan/wircan (work, make, perform), from Proto-Germanic",
+      "interpretation": "Work is inherited from Old English weorc and wyrcan/wircan. Worker is an agent noun from work; workable is work + -able; workability is workable + -ity; workman is work + man; workwoman is a parallel compound; overwork and underwork are prefixal/particle formations; workaholic is a later blend modeled on alcoholic.",
+      "review_recommendation": "Use work as the native English anchor, but preserve suffixal, prefixal, compound, and blend relations separately. Workman/workwoman and workaholic should not be treated as ordinary derivational suffix edges.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: work",
+          "url": "https://www.etymonline.com/word/work",
+          "claim": "Work derives from Old English weorc and wyrcan/wircan, from Proto-Germanic."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: workable",
+          "url": "https://www.etymonline.com/word/workable",
+          "claim": "Workable is work + -able; workability derives from workable + -ity."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: workman",
+          "url": "https://www.etymonline.com/word/workman",
+          "claim": "Workman is work + man, attested in Old English."
+        }
+      ]
+    },
+    {
+      "family_id": "run",
+      "etymological_base": "Old English rinnan/irnan and ærnan/ear(n)an, related Germanic verbs for running and moving",
+      "interpretation": "Run is a merger of two related Old English verbs, one intransitive and one transitive. Runner is an agent noun; running is a participial/verbal-noun formation; rerun is re- + run; outrun is out- + run; overrun and underrun add their respective particles/prefixes. Preserve the irregular verb forms and do not treat them as separate lemmas.",
+      "review_recommendation": "Use run as the lexical anchor, keep runner and running as separate morphological relations, and preserve re-, out-, over-, and under- branches. Treat past-tense and participial forms as inflectional unless independently lexicalized.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: run",
+          "url": "https://www.etymonline.com/word/run",
+          "claim": "Run is a merger of two related Old English verbs, rinnan/irnan and ærnan/ear(n)an."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: rerun",
+          "url": "https://www.etymonline.com/word/rerun",
+          "claim": "Rerun is re- + run."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: outrun",
+          "url": "https://www.etymonline.com/word/outrun",
+          "claim": "Outrun is out- + run."
+        }
+      ]
+    },
+    {
+      "family_id": "read",
+      "etymological_base": "Old English rædan/gerædan (advise, counsel, interpret, read), from Proto-Germanic *redan",
+      "interpretation": "Read is inherited from Old English rædan/gerædan, originally with senses including advise, counsel, and interpret. Reader is an agent noun; readable is read + -able; readability is readable + -ity; unreadable adds un- to readable; misread and reread add mis- and re- to read. Reading is both a verbal noun and a lexical noun.",
+      "review_recommendation": "Use read as the native anchor but distinguish its irregular inflectional forms from lexicalized derivatives. Preserve the agent, adjective, abstract noun, and prefixal branches, and treat reading as a noun/gerund with POS-sensitive relations.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: read",
+          "url": "https://www.etymonline.com/word/read",
+          "claim": "Read derives from Old English rædan/gerædan, with meanings including advise, counsel, interpret, and read."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: readable",
+          "url": "https://www.etymonline.com/word/readable",
+          "claim": "Readable is read + -able."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: unreadable",
+          "url": "https://www.etymonline.com/word/unreadable",
+          "claim": "Unreadable is un- + readable."
+        }
+      ]
+    },
+    {
+      "family_id": "write",
+      "etymological_base": "Old English writan (score, outline, write), from Proto-Germanic *writanan",
+      "interpretation": "Write is inherited from Old English writan. Writer is an agent noun; writing is a verbal noun/participle; writable is write + -able; rewrite is re- + write; underwrite is under- + write; unwritten adds un- to the participial adjective. Preserve inflectional written separately from lexical derivations.",
+      "review_recommendation": "Use write as the native anchor, with distinct -er, -ing, and -able branches and separate prefixal formations. Do not confuse written with a derivational form; it is an irregular participle that may be lexicalized in adjective use.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: write",
+          "url": "https://www.etymonline.com/word/write",
+          "claim": "Write derives from Old English writan."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: writer",
+          "url": "https://www.etymonline.com/word/writer",
+          "claim": "Writer is an agent noun from write."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: rewrite",
+          "url": "https://www.etymonline.com/word/rewrite",
+          "claim": "Rewrite is re- + write."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: underwrite",
+          "url": "https://www.etymonline.com/word/underwrite",
+          "claim": "Underwrite is under- + write."
+        }
+      ]
+    },
+    {
+      "family_id": "learn",
+      "etymological_base": "Old English leornian (get knowledge, study, read), from Proto-Germanic *lisnojanan",
+      "interpretation": "Learn is inherited from Old English leornian. Learner is an agent noun; learning is a verbal noun/participle; learned is an irregular participial adjective; unlearn is un- + learn; relearn is re- + learn; learnable is learn + -able. Preserve the irregular past forms and the older sense of study/read.",
+      "review_recommendation": "Use learn as the native anchor and preserve agent, participial, adjective, and prefixal branches. Treat learned as a participial adjective and keep learnedness distinct from the inflectional past tense.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: learn",
+          "url": "https://www.etymonline.com/word/learn",
+          "claim": "Learn derives from Old English leornian, from Proto-Germanic *lisnojanan."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: unlearn",
+          "url": "https://www.etymonline.com/word/unlearn",
+          "claim": "Unlearn is un- + learn."
+        }
+      ]
     }
   ]
 }

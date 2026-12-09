@@ -56,7 +56,7 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests -v
       - name: Check Python syntax
-        run: python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py scripts/audit_word_family_graph.py scripts/export_directed_word_family_graph.py scripts/review_combining_form_edges.py scripts/review_combining_form_decisions.py scripts/build_affix_inventory.py scripts/review_classified_affix_edges.py scripts/review_classified_affix_decisions.py scripts/preassess_classified_affix_edges.py scripts/build_family_boundary_review.py scripts/build_word_family_boundary_case_studies.py scripts/build_word_family_trees.py scripts/audit_named_word_families.py scripts/build_family_boundary_proposals.py scripts/build_anchor_candidate_neighborhoods.py scripts/build_word_family_candidate_index.py scripts/audit_unclassified_affix_surface_alignment.py scripts/audit_named_family_anchor_edge_cuts.py scripts/audit_quarantined_edge_alternate_paths.py scripts/audit_linguabase_word_families.py scripts/audit_linguabase_vocabulary.py scripts/build_linguabase_vocabulary_priority_queue.py
+        run: python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py scripts/audit_word_family_graph.py scripts/export_directed_word_family_graph.py scripts/review_combining_form_edges.py scripts/review_combining_form_decisions.py scripts/build_affix_inventory.py scripts/review_classified_affix_edges.py scripts/review_classified_affix_decisions.py scripts/preassess_classified_affix_edges.py scripts/build_family_boundary_review.py scripts/build_word_family_boundary_case_studies.py scripts/build_word_family_trees.py scripts/audit_named_word_families.py scripts/build_family_boundary_proposals.py scripts/build_anchor_candidate_neighborhoods.py scripts/build_word_family_candidate_index.py scripts/audit_unclassified_affix_surface_alignment.py scripts/audit_named_family_anchor_edge_cuts.py scripts/audit_quarantined_edge_alternate_paths.py scripts/audit_linguabase_word_families.py scripts/audit_linguabase_vocabulary.py scripts/build_linguabase_vocabulary_priority_queue.py scripts/build_linguabase_family_membership_priority_queue.py
       - name: Generate candidate families
         run: |
           python scripts/generate_word_families.py \
@@ -138,6 +138,13 @@ jobs:
             --output build/linguabase-vocabulary-priority-queue.tsv.gz \
             --summary build/linguabase-vocabulary-priority-queue.json \
             --report build/linguabase-vocabulary-priority-queue.md
+      - name: Build evidence-tiered Linguabase family membership review queue
+        run: |
+          python scripts/build_linguabase_family_membership_priority_queue.py \
+            --input build/linguabase-family-memberships.tsv.gz \
+            --output build/linguabase-family-membership-priority-queue.tsv.gz \
+            --summary build/linguabase-family-membership-priority-queue.json \
+            --report build/linguabase-family-membership-priority-queue.md
       - name: Generate prioritized family-boundary review queues
         run: |
           python scripts/build_family_boundary_review.py \
@@ -306,6 +313,9 @@ jobs:
             build/linguabase-family-memberships.tsv.gz
             build/linguabase-family-audit.json
             build/linguabase-family-audit.md
+            build/linguabase-family-membership-priority-queue.tsv.gz
+            build/linguabase-family-membership-priority-queue.json
+            build/linguabase-family-membership-priority-queue.md
             build/linguabase-source-sha256.txt
             build/linguabase-vocabulary-candidates.tsv.gz
             build/linguabase-vocabulary-audit.json

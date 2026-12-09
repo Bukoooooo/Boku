@@ -12,6 +12,9 @@ from pathlib import Path
 
 POS_FILES = {"noun": "index.noun", "verb": "index.verb",
              "adjective": "index.adj", "adverb": "index.adv"}
+DATA_FILES = {"noun": "data.noun", "verb": "data.verb",
+              "adjective": "data.adj", "adverb": "data.adv"}
+WORDNET_SENSE_LIMIT = 8
 WORD_RE = re.compile(r"^[a-z]+(?:[-'][a-z]+)*$")
 POSSIBLE_INFLECTIONAL_SUFFIXES = {"s", "es", "ed", "ing", "est"}
 
@@ -52,6 +55,52 @@ def read_wordnet(directory):
     return entries
 
 
+def read_wordnet_senses(directory, limit=WORDNET_SENSE_LIMIT):
+    """Read WordNet synset glosses as sense evidence, not family proof."""
+    entries = {}
+    for pos, filename in DATA_FILES.items():
+        path = directory / filename
+        if not path.exists():
+            raise FileNotFoundError("Missing WordNet data file: %s" % path)
+        with path.open(encoding="utf-8", errors="replace") as stream:
+            for line in stream:
+                if not line or not line[0].isdigit() or "|" not in line:
+                    continue
+                record, gloss = line.split("|", 1)
+                fields = record.split()
+                if len(fields) < 4:
+                    continue
+                try:
+                    word_count = int(fields[3], 16)
+                except ValueError:
+                    continue
+                word_start = 4
+                word_end = word_start + (word_count * 2)
+                if len(fields) < word_end:
+                    continue
+                lemmas = sorted({
+                    norm(fields[word_start + (index * 2)])
+                    for index in range(word_count)
+                    if WORD_RE.fullmatch(norm(fields[word_start + (index * 2)]))
+                })
+                if not lemmas:
+                    continue
+                sense = {
+                    "synset_offset": fields[0],
+                    "pos": pos,
+                    "lemmas": lemmas,
+                    "gloss": gloss.strip(),
+                }
+                for lemma in lemmas:
+                    senses = entries.setdefault(lemma, [])
+                    if len(senses) < limit and not any(
+                        item["synset_offset"] == sense["synset_offset"] and item["pos"] == pos
+                        for item in senses
+                    ):
+                        senses.append(sense)
+    return entries
+
+
 def sha256(path):
     digest = hashlib.sha256()
     with path.open("rb") as stream:
@@ -74,6 +123,7 @@ def main():
     candidates = json.loads(args.candidates.read_text(encoding="utf-8"))
     scowl = read_scowl(args.scowl)
     wordnet = read_wordnet(args.wordnet_dir)
+    wordnet_senses = read_wordnet_senses(args.wordnet_dir)
     groups, word_counts, edge_counts, reason_counts = [], Counter(), Counter(), Counter()
     seen_words, edge_total = set(), 0
 
@@ -104,6 +154,7 @@ def main():
             record = {
                 "word": word, "boku_status": member.get("status"),
                 "scowl_attested": scowl_hit, "wordnet_pos": wn_pos,
+                "wordnet_senses": wordnet_senses.get(word, []),
                 "morphynet_pos": morphynet_pos, "validation_status": status,
                 "review_required": bool(reasons) or status != "existing_boku_entry",
                 "review_reasons": reasons,
@@ -192,6 +243,8 @@ def main():
             "scowl_wordlist_sha256": sha256(args.scowl),
             "wordnet_index_sha256": {pos: sha256(args.wordnet_dir / filename)
                                      for pos, filename in POS_FILES.items()},
+            "wordnet_data_sha256": {pos: sha256(args.wordnet_dir / filename)
+                                    for pos, filename in DATA_FILES.items()},
         },
         "stats": stats, "groups": groups,
     }

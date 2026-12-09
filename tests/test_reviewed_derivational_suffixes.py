@@ -18,6 +18,11 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
             "ist", "ism", "eth", "ity", "est", "ed", "al", "ize",
             "ic", "ally", "ish", "ation", "ful", "ability", "ization",
             "ship", "ment", "ion", "ian", "or", "ive", "ee", "hood",
+            "ate", "ward", "proof", "istic", "ify", "ery", "ification",
+            "oid", "ary", "head", "ware", "isation", "ry", "cy", "ial",
+            "ese", "ette", "scape", "worthy", "esque", "ance", "ine",
+            "ant", "wards", "ence", "ible", "ory", "ster", "ase", "th",
+            "itis", "ome",
         ):
             self.assertIn("suffix:" + suffix, ids)
 

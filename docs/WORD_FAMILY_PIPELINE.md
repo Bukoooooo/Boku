@@ -59,7 +59,7 @@ Download the pinned ESDB `en_US.txt` word list and Princeton WordNet 3.0 databas
 python scripts/validate_word_family_candidates.py \
   --candidates build/word-family-candidates.json \
   --scowl data/sources/esdb-en_US.txt \
-  --wordnet-dir data/wordnet/WordNet-3.0/dict \
+  --wordnet-dir "$(dirname "$(find data/wordnet -type f -name index.noun -print -quit)")" \
   --out build/word-family-validation.json \
   --report build/word-family-validation.md
 ```

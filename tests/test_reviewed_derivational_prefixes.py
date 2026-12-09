@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 136)
+        self.assertEqual(len(records), 162)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -23,6 +23,15 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
             self.assertFalse(record["edge_approved"])
             self.assertFalse(record["production_approved"])
 
+
+    def test_fourth_scientific_prefix_batch_preserves_homonyms_and_si_values(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        self.assertEqual(by_id["prefix:pedo"]["reviewed_class"], "homonymous_medical_combining_form")
+        self.assertEqual(by_id["prefix:an"]["reviewed_class"], "negative_prefix_allomorph")
+        self.assertEqual(by_id["prefix:pico"]["reviewed_class"], "quantitative_measure_prefix")
+        self.assertEqual(by_id["prefix:giga"]["reviewed_class"], "quantitative_measure_prefix")
+        self.assertEqual(by_id["prefix:hepta"]["reviewed_class"], "quantitative_combining_form")
+        self.assertEqual(by_id["prefix:ecto"]["reviewed_class"], "locative_combining_form")
 
     def test_third_prefix_batch_separates_allomorphs_and_free_compound_elements(self):
         by_id = {record["affix_id"]: record for record in self.data["records"]}

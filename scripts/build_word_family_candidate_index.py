@@ -126,6 +126,7 @@ def build(graph, atlas):
             "relationship": {
                 key: edge.get(key) for key in (
                     "relation_kind", "morpheme_type", "morpheme", "source_pos", "target_pos",
+                    "source_pos_original", "target_pos_original",
                     "source_pos_resolution", "target_pos_resolution", "partition_status",
                     "partition_reason", "source_component_index", "source_cluster_index", "target_cluster_index")
             },

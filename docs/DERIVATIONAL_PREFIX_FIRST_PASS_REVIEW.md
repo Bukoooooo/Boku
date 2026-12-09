@@ -111,3 +111,26 @@ The label `mer-` is classified as a fantasy/folklore prefix associated with merm
 Crucially, this label is kept separate from homonymous Greek elements `mer-`/`mero-` meaning 'part' or 'partial' and the Greek element meaning 'thigh'. Those technical forms are not the fantasy prefix reviewed here. Evidence: Merriam-Webster's *Dictionary of Prefixes, Suffixes, and Combining Forms*, [mer-](https://www.spellingbee.com/sites/default/files/inline-files/Merriam-Webster%27s%20Dictionary%20of%20Prefixes%2C%20Suffixes%20and%20Combining%20Forms.pdf#page=34), and the [American Heritage Dictionary](https://ahdictionary.com/word/search.html?q=mer).
 
 The 41 source edge records carrying this label remain individually unapproved and require review of the sea-creature/fantasy sense. This is a form-level classification only; it does not create family membership or alter production vocabulary.
+
+
+
+## Seventh pass: scientific and technical combining forms
+
+Ten additional initial combining forms have been classified from the MorphyNet inventory:
+
+| Form | Main sense | Important distinction |
+|---|---|---|
+| adeno- | gland/glandular | Variant aden- before a vowel. |
+| audio- | hearing, sound, sound reproduction | Distinguish the bound combining form from standalone audio. |
+| carbo- | carbon and carbon-containing compounds | Variant carb- before a vowel; standalone carbo is also a clipping of carbohydrate. |
+| cyano- | dark blue; cyanogen/cyanide chemistry | Keep colour and chemical senses separate; variant cyan-. |
+| gluco- | glucose and derivatives | Related to glyco-; preserve the exact source form and chemical context. |
+| pneumo- | lung, air, respiration, pneumonia | Several related forms/allomorphs; meanings are not interchangeable. |
+| thrombo- | blood clot, coagulation, thrombin | Variant thromb- especially before a vowel. |
+| spectro- | spectrum/spectroscopic methods | Technical spectrum sense, not a general viewing prefix. |
+| sulfo- | sulfur/sulfo group, sulfonic/sulfonyl chemistry | Related to sulf-/sulph- spelling and positional variants. |
+| cosmo- | world/universe; modern space-related senses | Variant cosm- before a vowel; distinguish general cosmos from space travel. |
+
+Evidence is recorded per form from Collins English Dictionary. The source entries explicitly identify these as combining forms and document the stated variants or technical senses. The Collins definition of [combining form](https://www.collinsdictionary.com/dictionary/english/combining-form) is also used to keep these bound classical/technical elements distinct from ordinary free-word prefixation.
+
+The ten labels account for 160 MorphyNet source edge records in the current inventory. This count is only a workload signal. Form-level classification does not validate any individual edge, and no edges have been approved, rejected, or reconnected.

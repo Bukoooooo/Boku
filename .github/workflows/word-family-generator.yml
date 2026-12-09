@@ -47,7 +47,7 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests -v
       - name: Check Python syntax
-        run: python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py scripts/audit_word_family_graph.py scripts/export_directed_word_family_graph.py scripts/review_combining_form_edges.py scripts/review_combining_form_decisions.py scripts/build_affix_inventory.py
+        run: python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py scripts/audit_word_family_graph.py scripts/export_directed_word_family_graph.py scripts/review_combining_form_edges.py scripts/review_combining_form_decisions.py scripts/build_affix_inventory.py scripts/review_classified_affix_edges.py
       - name: Generate candidate families
         run: |
           python scripts/generate_word_families.py \
@@ -108,6 +108,14 @@ jobs:
             --ledger data/research/combining_form_edge_decisions.json \
             --out build/word-family-combining-form-decisions.json \
             --report build/word-family-combining-form-decisions.md
+      - name: Generate classified-affix edge review queue
+        run: |
+          python scripts/review_classified_affix_edges.py \
+            --graph build/word-family-directed-graph.json \
+            --inventory build/word-family-affix-inventory.json \
+            --exclude-queue build/word-family-clean-combining-form-edge-review.json \
+            --out-json build/word-family-clean-classified-affix-edge-review.json \
+            --report build/word-family-clean-classified-affix-edge-review.md
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -116,6 +124,8 @@ jobs:
             build/word-family-candidates.json
             build/word-family-affix-inventory.json
             build/word-family-affix-inventory.md
+            build/word-family-clean-classified-affix-edge-review.json
+            build/word-family-clean-classified-affix-edge-review.md
             build/word-family-audit.md
             build/word-family-validation.json
             build/word-family-validation.md

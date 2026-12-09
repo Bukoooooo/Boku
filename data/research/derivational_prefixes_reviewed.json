@@ -678,6 +678,46 @@
     {
       "name": "Oxford Dictionary of Dentistry, disto-",
       "url": "https://studylib.net/doc/28387583/a-dictionary-of-dentistry--oxford-paperback-reference----"
+    },
+    {
+      "name": "Collins English Dictionary, idio- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/idio"
+    },
+    {
+      "name": "Collins English Dictionary, iatro- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/iatro"
+    },
+    {
+      "name": "Collins English Dictionary, iodo- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/iodo"
+    },
+    {
+      "name": "Collins English Dictionary, twi- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/twi"
+    },
+    {
+      "name": "BIPM, official SI prefixes including exa, peta, and zetta",
+      "url": "https://www.bipm.org/en/measurement-units/si-prefixes"
+    },
+    {
+      "name": "Collins English Dictionary, leuco- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/leuco"
+    },
+    {
+      "name": "Collins English Dictionary, rhizo- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/rhizo"
+    },
+    {
+      "name": "Collins English Dictionary, sclero- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/sclero"
+    },
+    {
+      "name": "Collins English Dictionary, nona- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/nona"
+    },
+    {
+      "name": "Collins English Dictionary, toxico- combining form",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/toxico"
     }
   ],
   "records": [
@@ -1350,6 +1390,36 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:at",
+      "form": "at",
+      "display_form": "at-",
+      "reviewed_class": "homonymous_old_english_and_latin_assimilated_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "The source label at- covers more than one historical formation. Old English æt- had senses including at/near, toward/to, away/off, and against; a separate Latin ad- assimilated allomorph appears before t in learned and inherited words such as attend, attempt, attest, and attract. Some source records are archaic or nonce formations, and others may be false segmentations. Keep the Old English prefix and Latin assimilated allomorph distinct, and verify each edge rather than treating all initial at- sequences as one productive prefix.",
+      "pos_patterns": [
+        "adjective→adverb",
+        "noun→verb",
+        "verb→verb"
+      ],
+      "illustrative_examples": [
+        "attend",
+        "attempt",
+        "attest",
+        "attract",
+        "atwite"
+      ],
+      "source_ids": [
+        159,
+        160
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:atto",
       "form": "atto",
       "display_form": "atto-",
@@ -1450,6 +1520,38 @@
       "source_ids": [
         46,
         105
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:basi",
+      "form": "basi",
+      "display_form": "basi-",
+      "reviewed_class": "anatomical_botanical_base_position_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Basi- is a technical combining form, especially in anatomical and botanical vocabulary, indicating the base or a position at or near the base, or something forming a base (basicranial, basifixed, basipetal, basitemporal). It is related to Latin basis and has the variant baso- in some technical formations. Verify the base-position meaning and distinguish it from unrelated initial sequences or the chemical-base sense where relevant.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "adverb→adverb",
+        "noun→adjective",
+        "noun→noun",
+        "verb→adjective"
+      ],
+      "illustrative_examples": [
+        "basicranial",
+        "basifixed",
+        "basipetal",
+        "basitemporal",
+        "basibranchial"
+      ],
+      "source_ids": [
+        163,
+        164
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -2492,6 +2594,36 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:disto",
+      "form": "disto",
+      "display_form": "disto-",
+      "reviewed_class": "dental_directional_distal_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Disto- is a restricted dental/anatomical combining form signifying distal, meaning away from the midline or reference point. It is used in directional descriptors such as distobuccal, distolingual, disto-occlusal, and distoincisal. It is not a general-purpose prefix; verify that each target expresses the relevant anatomical/dental direction and preserve the technical context.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "adverb→adverb",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "distobuccal",
+        "distolingual",
+        "disto-occlusal",
+        "distoincisal",
+        "distocervical"
+      ],
+      "source_ids": [
+        165,
+        166
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:dorso",
       "form": "dorso",
       "display_form": "dorso-",
@@ -2998,6 +3130,33 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:exa",
+      "form": "exa",
+      "display_form": "exa-",
+      "reviewed_class": "SI_prefix_factor_of_ten_to_the_eighteenth",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "The official SI prefix exa- denotes a factor of 10^18 and has symbol E (exabyte, exaflop, exameter). BIPM lists it as a decimal multiple prefix. Preserve the exact factor and unit context; it is not a general intensifier or a binary-power prefix.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "exabyte",
+        "exaflop",
+        "exameter",
+        "exagram"
+      ],
+      "source_ids": [
+        171
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:exo",
       "form": "exo",
       "display_form": "exo-",
@@ -3387,6 +3546,34 @@
       "source_ids": [
         96,
         77
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:great",
+      "form": "great",
+      "display_form": "great-",
+      "reviewed_class": "free_family_generation_compound_modifier",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Great- is an independent adjective used as a free first element in kinship compounds to indicate one generation older than the named relative (great-grandmother, great-aunt, great-grandchild). It is not a bound prefix. Verify that the target expresses the family-generation relation and distinguish ordinary adjective compounds or intensifying uses of great.",
+      "pos_patterns": [
+        "adjective→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "great-grandmother",
+        "great-aunt",
+        "great-grandchild",
+        "great-grandfather",
+        "great-grandnephew"
+      ],
+      "source_ids": [
+        162
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -3977,6 +4164,33 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:iatro",
+      "form": "iatro",
+      "display_form": "iatro-",
+      "reviewed_class": "medicine_healer_and_medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A Greek-derived combining form meaning healer, medicine, healing, or medical/medicinal (iatrogenic, iatrochemistry). Collins records the physician/healer and medicine senses. Preserve the medical sense and distinguish it from unrelated names or surface sequences.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "iatrogenic",
+        "iatrochemistry",
+        "iatromathematics",
+        "iatroepidemic"
+      ],
+      "source_ids": [
+        168
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:ichno",
       "form": "ichno",
       "display_form": "ichno-",
@@ -3998,6 +4212,33 @@
       ],
       "source_ids": [
         143
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:idio",
+      "form": "idio",
+      "display_form": "idio-",
+      "reviewed_class": "individual_personal_or_peculiar_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Means one's own, personal, peculiar, separate, or distinct, from Greek idios. Collins documents both 'pertaining to an individual person or thing' and 'proper to one' senses (idiolect, idiomorphic). Keep the personal/individual and unusual/peculiar readings separate where relevant; do not confuse it with unrelated words beginning in idio.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "idiolect",
+        "idiomorphic",
+        "idiobiology",
+        "idiochromatic"
+      ],
+      "source_ids": [
+        167
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -4189,6 +4430,33 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:iodo",
+      "form": "iodo",
+      "display_form": "iodo-",
+      "reviewed_class": "iodine_chemical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Indicates iodine or an iodine compound in chemical names; iod- is a documented form before a vowel (iodoform, iodometry, iodobenzoate). This is a chemical combining form and should be applied only where the target contains or relates to iodine, not merely because it begins with iodo.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "iodoform",
+        "iodometry",
+        "iodobenzene",
+        "iodoacetate"
+      ],
+      "source_ids": [
+        169
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:ir",
       "form": "ir",
       "display_form": "ir-",
@@ -4312,6 +4580,33 @@
       "source_ids": [
         105,
         43
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:leuco",
+      "form": "leuco",
+      "display_form": "leuco-",
+      "reviewed_class": "multisense_white_and_white_blood_cell_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Means white, weakly coloured, or colourless, and in medical/biological compounds can refer to white blood cells (leucocyte, leucoplast, leukaemia). Related forms include leuko-, and before a vowel leuc-/leuk-. Preserve spelling variants and the colour versus leukocyte-related senses.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "leucocyte",
+        "leucoplast",
+        "leucorrhoea",
+        "leucoderivative"
+      ],
+      "source_ids": [
+        172
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -5032,6 +5327,33 @@
         0,
         1,
         2
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:nona",
+      "form": "nona",
+      "display_form": "nona-",
+      "reviewed_class": "nine_numerical_combining_form_with_non_homograph_warning",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "The Latin-derived combining form nona- means nine, with non- before a vowel (nonagon). However, MorphyNet's surface label overlaps with negative non- before vowel-initial bases, as in nonatomic; those are not nine-formations. Keep the numerical sense distinct from the negative prefix and require edge-by-edge semantic verification.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "nonagon",
+        "nonacalcium",
+        "nonacarbonate",
+        "nonahydrate"
+      ],
+      "source_ids": [
+        175
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -5835,6 +6157,65 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:perma",
+      "form": "perma",
+      "display_form": "perma-",
+      "reviewed_class": "clipped_permanent_fixed_state_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "An informal clipped combining form from permanent, used to indicate a fixed or lasting state (perma-tan, perma-grin) and extended in modern coinages such as permaban, permadeath, and permafree. It is best treated as a clipped/libfix-like prefix rather than a classical bound morpheme. Many forms are playful, technical, or nonce; verify that the target expresses permanence/fixed state and distinguish it from unrelated words beginning with the same letters.",
+      "pos_patterns": [
+        "noun→noun",
+        "noun→verb",
+        "adjective→adjective",
+        "verb→adjective",
+        "verb→noun",
+        "verb→verb"
+      ],
+      "illustrative_examples": [
+        "perma-tan",
+        "perma-grin",
+        "permaban",
+        "permadeath",
+        "permafree"
+      ],
+      "source_ids": [
+        152
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:peta",
+      "form": "peta",
+      "display_form": "peta-",
+      "reviewed_class": "SI_prefix_factor_of_ten_to_the_fifteenth",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "The official SI prefix peta- denotes a factor of 10^15 and has symbol P (petabyte, petaflop, petameter). BIPM lists it as a decimal multiple prefix. Preserve the exact factor and unit context; do not confuse it with penta- meaning five.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "petabyte",
+        "petaflop",
+        "petameter",
+        "petagram"
+      ],
+      "source_ids": [
+        171
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:petro",
       "form": "petro",
       "display_form": "petro-",
@@ -6476,6 +6857,33 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:rhizo",
+      "form": "rhizo",
+      "display_form": "rhizo-",
+      "reviewed_class": "root_botanical_and_biological_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A Greek-derived combining form meaning root, especially in botanical, fungal, and biological terminology (rhizopod, rhizomorphous, rhizobacterium). Rhiz- is a documented variant before a vowel. Keep the root/underground plant structure sense distinct from words that only share the spelling.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "rhizopod",
+        "rhizomorphous",
+        "rhizobacterium",
+        "rhizocompetent"
+      ],
+      "source_ids": [
+        173
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:ribo",
       "form": "ribo",
       "display_form": "ribo-",
@@ -6524,6 +6932,34 @@
       ],
       "source_ids": [
         140
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:sclero",
+      "form": "sclero",
+      "display_form": "sclero-",
+      "reviewed_class": "multisense_hardness_and_sclera_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Has two distinct technical senses: hardness (sclerosis, sclerometer) and the sclera of the eye (scleritis, sclerotomy). Scler- is a documented variant before a vowel. Keep the hardness and eye-anatomy senses separate and verify the target's medical/scientific meaning.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective",
+        "adverb→adverb"
+      ],
+      "illustrative_examples": [
+        "sclerosis",
+        "sclerometer",
+        "scleritis",
+        "sclerotomy"
+      ],
+      "source_ids": [
+        174
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -7220,6 +7656,33 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:toxico",
+      "form": "toxico",
+      "display_form": "toxico-",
+      "reviewed_class": "poison_toxicity_and_poisoning_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Indicates poison, toxicity, or poisoning in technical compounds (toxicogenic, toxicochemistry, toxicogenomics). Collins records toxico- and tox- as related forms; toxo- is another variant. Preserve the chemical/medical poison sense and keep toxico- distinct from other toxic- and toxo- annotations when their positions differ.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "toxicogenic",
+        "toxicochemistry",
+        "toxicogenomics",
+        "toxicoinfection"
+      ],
+      "source_ids": [
+        176
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:trans",
       "form": "trans",
       "display_form": "trans-",
@@ -7297,6 +7760,33 @@
       "source_ids": [
         112,
         105
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:twi",
+      "form": "twi",
+      "display_form": "twi-",
+      "reviewed_class": "two_or_twice_native_numerical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A native English combining form meaning two or twice (twibill, twifold). It is historically related to Old English twi- and Germanic forms. Preserve it as a distinct native numerical element, not a Greek/Latin scientific prefix, and verify that the target actually means twofold or twice.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "twibill",
+        "twifold",
+        "twifaced",
+        "twiforked"
+      ],
+      "source_ids": [
+        170
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -7430,6 +7920,34 @@
       "source_ids": [
         77,
         69
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:ur",
+      "form": "ur",
+      "display_form": "ur-",
+      "reviewed_class": "multisense_germanic_original_and_greek_urinary_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "This label combines two homonymous elements that must remain separate. Germanic ur- means earliest, original, primitive, or prototypical (urtext, ur-language, ur-civilization). A separate Greek ur-/uro- combining form refers to urine or the urinary tract (urinalysis, urology); Collins lists ur- as a variant of uro- in those senses. The MorphyNet records include both primal/original compounds and urinary technical forms. Review each edge for the correct sense and do not merge the two morphemes.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "urtext",
+        "ur-language",
+        "ur-civilization",
+        "ur-analysis"
+      ],
+      "source_ids": [
+        153,
+        154
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -7596,115 +8114,6 @@
       "production_approved": false
     },
     {
-      "affix_id": "prefix:were",
-      "form": "were",
-      "display_form": "were-",
-      "reviewed_class": "historical_male_compound_element",
-      "position": [
-        "initial"
-      ],
-      "confidence": "medium",
-      "rationale": "Old English wer means man or male and survives in a small number of compounds, especially werewolf. It is not a productive modern prefix.",
-      "pos_patterns": [
-        "noun→noun"
-      ],
-      "illustrative_examples": [
-        "wolf→werewolf"
-      ],
-      "source_ids": [
-        98,
-        7
-      ],
-      "edge_review_status": "pending",
-      "edge_approved": false,
-      "production_approved": false
-    },
-    {
-      "affix_id": "prefix:xeno",
-      "form": "xeno",
-      "display_form": "xeno-",
-      "reviewed_class": "relational_scientific_combining_form",
-      "position": [
-        "initial"
-      ],
-      "confidence": "high",
-      "rationale": "Combining form meaning foreign, strange, alien, or guest, from Greek xenos. Collins records xen- before a vowel. Distinguish the foreign/strange sense from any unrelated lexical resemblance.",
-      "pos_patterns": [
-        "noun→noun",
-        "adjective→adjective"
-      ],
-      "illustrative_examples": [
-        "gamy→xenogamy",
-        "lith→xenolith"
-      ],
-      "source_ids": [
-        29
-      ],
-      "edge_review_status": "pending",
-      "edge_approved": false,
-      "production_approved": false
-    },
-    {
-      "affix_id": "prefix:perma",
-      "form": "perma",
-      "display_form": "perma-",
-      "reviewed_class": "clipped_permanent_fixed_state_prefix",
-      "position": [
-        "initial"
-      ],
-      "confidence": "high",
-      "rationale": "An informal clipped combining form from permanent, used to indicate a fixed or lasting state (perma-tan, perma-grin) and extended in modern coinages such as permaban, permadeath, and permafree. It is best treated as a clipped/libfix-like prefix rather than a classical bound morpheme. Many forms are playful, technical, or nonce; verify that the target expresses permanence/fixed state and distinguish it from unrelated words beginning with the same letters.",
-      "pos_patterns": [
-        "noun→noun",
-        "noun→verb",
-        "adjective→adjective",
-        "verb→adjective",
-        "verb→noun",
-        "verb→verb"
-      ],
-      "illustrative_examples": [
-        "perma-tan",
-        "perma-grin",
-        "permaban",
-        "permadeath",
-        "permafree"
-      ],
-      "source_ids": [
-        152
-      ],
-      "edge_review_status": "pending",
-      "edge_approved": false,
-      "production_approved": false
-    },
-    {
-      "affix_id": "prefix:ur",
-      "form": "ur",
-      "display_form": "ur-",
-      "reviewed_class": "multisense_germanic_original_and_greek_urinary_prefix",
-      "position": [
-        "initial"
-      ],
-      "confidence": "high",
-      "rationale": "This label combines two homonymous elements that must remain separate. Germanic ur- means earliest, original, primitive, or prototypical (urtext, ur-language, ur-civilization). A separate Greek ur-/uro- combining form refers to urine or the urinary tract (urinalysis, urology); Collins lists ur- as a variant of uro- in those senses. The MorphyNet records include both primal/original compounds and urinary technical forms. Review each edge for the correct sense and do not merge the two morphemes.",
-      "pos_patterns": [
-        "noun→noun",
-        "adjective→adjective"
-      ],
-      "illustrative_examples": [
-        "urtext",
-        "ur-language",
-        "ur-civilization",
-        "ur-analysis"
-      ],
-      "source_ids": [
-        153,
-        154
-      ],
-      "edge_review_status": "pending",
-      "edge_approved": false,
-      "production_approved": false
-    },
-    {
       "affix_id": "prefix:viro",
       "form": "viro",
       "display_form": "viro-",
@@ -7765,60 +8174,24 @@
       "production_approved": false
     },
     {
-      "affix_id": "prefix:yester",
-      "form": "yester",
-      "display_form": "yester-",
-      "reviewed_class": "archaic_previous_period_time_combining_form",
+      "affix_id": "prefix:were",
+      "form": "were",
+      "display_form": "were-",
+      "reviewed_class": "historical_male_compound_element",
       "position": [
         "initial"
       ],
-      "confidence": "high",
-      "rationale": "An archaic/literary combining form meaning of yesterday or of the period immediately preceding the present, including the day before today or the previous corresponding period (yestereve, yesternight, yesterweek, yesteryear). Collins identifies it as a prefix/combining form and notes that it is now largely unproductive. Review each target's temporal meaning and distinguish lexicalized historical forms from playful nonce formations.",
+      "confidence": "medium",
+      "rationale": "Old English wer means man or male and survives in a small number of compounds, especially werewolf. It is not a productive modern prefix.",
       "pos_patterns": [
-        "noun→adverb",
-        "noun→noun",
-        "adjective→noun",
-        "verb→noun"
+        "noun→noun"
       ],
       "illustrative_examples": [
-        "yestereve",
-        "yesternight",
-        "yesterweek",
-        "yesteryear",
-        "yestermorning"
+        "wolf→werewolf"
       ],
       "source_ids": [
-        158
-      ],
-      "edge_review_status": "pending",
-      "edge_approved": false,
-      "production_approved": false
-    },
-    {
-      "affix_id": "prefix:at",
-      "form": "at",
-      "display_form": "at-",
-      "reviewed_class": "homonymous_old_english_and_latin_assimilated_prefix",
-      "position": [
-        "initial"
-      ],
-      "confidence": "high",
-      "rationale": "The source label at- covers more than one historical formation. Old English æt- had senses including at/near, toward/to, away/off, and against; a separate Latin ad- assimilated allomorph appears before t in learned and inherited words such as attend, attempt, attest, and attract. Some source records are archaic or nonce formations, and others may be false segmentations. Keep the Old English prefix and Latin assimilated allomorph distinct, and verify each edge rather than treating all initial at- sequences as one productive prefix.",
-      "pos_patterns": [
-        "adjective→adverb",
-        "noun→verb",
-        "verb→verb"
-      ],
-      "illustrative_examples": [
-        "attend",
-        "attempt",
-        "attest",
-        "attract",
-        "atwite"
-      ],
-      "source_ids": [
-        159,
-        160
+        98,
+        7
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -7854,90 +8227,82 @@
       "production_approved": false
     },
     {
-      "affix_id": "prefix:great",
-      "form": "great",
-      "display_form": "great-",
-      "reviewed_class": "free_family_generation_compound_modifier",
+      "affix_id": "prefix:xeno",
+      "form": "xeno",
+      "display_form": "xeno-",
+      "reviewed_class": "relational_scientific_combining_form",
       "position": [
         "initial"
       ],
       "confidence": "high",
-      "rationale": "Great- is an independent adjective used as a free first element in kinship compounds to indicate one generation older than the named relative (great-grandmother, great-aunt, great-grandchild). It is not a bound prefix. Verify that the target expresses the family-generation relation and distinguish ordinary adjective compounds or intensifying uses of great.",
+      "rationale": "Combining form meaning foreign, strange, alien, or guest, from Greek xenos. Collins records xen- before a vowel. Distinguish the foreign/strange sense from any unrelated lexical resemblance.",
       "pos_patterns": [
-        "adjective→noun",
-        "noun→noun"
-      ],
-      "illustrative_examples": [
-        "great-grandmother",
-        "great-aunt",
-        "great-grandchild",
-        "great-grandfather",
-        "great-grandnephew"
-      ],
-      "source_ids": [
-        162
-      ],
-      "edge_review_status": "pending",
-      "edge_approved": false,
-      "production_approved": false
-    },
-    {
-      "affix_id": "prefix:basi",
-      "form": "basi",
-      "display_form": "basi-",
-      "reviewed_class": "anatomical_botanical_base_position_combining_form",
-      "position": [
-        "initial"
-      ],
-      "confidence": "high",
-      "rationale": "Basi- is a technical combining form, especially in anatomical and botanical vocabulary, indicating the base or a position at or near the base, or something forming a base (basicranial, basifixed, basipetal, basitemporal). It is related to Latin basis and has the variant baso- in some technical formations. Verify the base-position meaning and distinguish it from unrelated initial sequences or the chemical-base sense where relevant.",
-      "pos_patterns": [
-        "adjective→adjective",
-        "adverb→adverb",
-        "noun→adjective",
         "noun→noun",
-        "verb→adjective"
+        "adjective→adjective"
       ],
       "illustrative_examples": [
-        "basicranial",
-        "basifixed",
-        "basipetal",
-        "basitemporal",
-        "basibranchial"
+        "gamy→xenogamy",
+        "lith→xenolith"
       ],
       "source_ids": [
-        163,
-        164
+        29
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
       "production_approved": false
     },
     {
-      "affix_id": "prefix:disto",
-      "form": "disto",
-      "display_form": "disto-",
-      "reviewed_class": "dental_directional_distal_combining_form",
+      "affix_id": "prefix:yester",
+      "form": "yester",
+      "display_form": "yester-",
+      "reviewed_class": "archaic_previous_period_time_combining_form",
       "position": [
         "initial"
       ],
       "confidence": "high",
-      "rationale": "Disto- is a restricted dental/anatomical combining form signifying distal, meaning away from the midline or reference point. It is used in directional descriptors such as distobuccal, distolingual, disto-occlusal, and distoincisal. It is not a general-purpose prefix; verify that each target expresses the relevant anatomical/dental direction and preserve the technical context.",
+      "rationale": "An archaic/literary combining form meaning of yesterday or of the period immediately preceding the present, including the day before today or the previous corresponding period (yestereve, yesternight, yesterweek, yesteryear). Collins identifies it as a prefix/combining form and notes that it is now largely unproductive. Review each target's temporal meaning and distinguish lexicalized historical forms from playful nonce formations.",
       "pos_patterns": [
-        "adjective→adjective",
-        "adverb→adverb",
-        "noun→noun"
+        "noun→adverb",
+        "noun→noun",
+        "adjective→noun",
+        "verb→noun"
       ],
       "illustrative_examples": [
-        "distobuccal",
-        "distolingual",
-        "disto-occlusal",
-        "distoincisal",
-        "distocervical"
+        "yestereve",
+        "yesternight",
+        "yesterweek",
+        "yesteryear",
+        "yestermorning"
       ],
       "source_ids": [
-        165,
-        166
+        158
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:zetta",
+      "form": "zetta",
+      "display_form": "zetta-",
+      "reviewed_class": "SI_prefix_factor_of_ten_to_the_twenty_first",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "The official SI prefix zetta- denotes a factor of 10^21 and has symbol Z (zettabyte, zettameter, zettagram). BIPM lists it as a decimal multiple prefix. Preserve the exact factor and unit context; do not confuse it with zeta- in Greek-letter names.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "zettabyte",
+        "zettameter",
+        "zettagram",
+        "zettaflop"
+      ],
+      "source_ids": [
+        171
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

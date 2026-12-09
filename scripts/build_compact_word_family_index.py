@@ -118,6 +118,72 @@ def compact(index):
     }
 
 
+def validate_compact(compact_index):
+    node_fields = compact_index["node_fields"]
+    neighborhood_fields = compact_index["neighborhood_fields"]
+    edge_fields = compact_index["edge_fields"]
+    if any(len(row) != len(node_fields) for row in compact_index["nodes"]):
+        raise ValueError("Node row length does not match node_fields")
+    if any(len(row) != len(neighborhood_fields) for row in compact_index["neighborhoods"]):
+        raise ValueError("Neighborhood row length does not match neighborhood_fields")
+    if any(len(row) != len(edge_fields) for row in compact_index["edges"]):
+        raise ValueError("Edge row length does not match edge_fields")
+
+    node_ids = [row[node_fields.index("node_id")] for row in compact_index["nodes"]]
+    neighborhood_ids = [row[neighborhood_fields.index("neighborhood_id")] for row in compact_index["neighborhoods"]]
+    edge_ids = [row[edge_fields.index("edge_id")] for row in compact_index["edges"]]
+    if len(node_ids) != len(set(node_ids)):
+        raise ValueError("Duplicate node IDs in compact index")
+    if len(neighborhood_ids) != len(set(neighborhood_ids)):
+        raise ValueError("Duplicate neighborhood IDs in compact index")
+    if len(edge_ids) != len(set(edge_ids)):
+        raise ValueError("Duplicate edge IDs in compact index")
+
+    node_id_set = set(node_ids)
+    neighborhood_id_set = set(neighborhood_ids)
+    edge_id_set = set(edge_ids)
+    if any(node_id not in node_id_set for ids in compact_index["lemma_index"].values() for node_id in ids):
+        raise ValueError("Lemma index references a missing node")
+    node_neighborhoods_idx = node_fields.index("candidate_neighborhood_ids")
+    if any(neighborhood_id not in neighborhood_id_set for row in compact_index["nodes"]
+           for neighborhood_id in (row[node_neighborhoods_idx] or [])):
+        raise ValueError("Node index references a missing neighborhood")
+
+    neighborhood_edges_idx = neighborhood_fields.index("candidate_edge_ids")
+    referenced_edges = {
+        edge_id for row in compact_index["neighborhoods"]
+        for edge_id in (row[neighborhood_edges_idx] or [])
+    }
+    if referenced_edges != edge_id_set:
+        raise ValueError("Neighborhood and candidate-edge index references do not match")
+
+    source_ref_idx = edge_fields.index("source_registry_id")
+    approved_idx = edge_fields.index("approved")
+    decision_idx = edge_fields.index("human_decision")
+    for row in compact_index["edges"]:
+        source_ref = row[source_ref_idx]
+        if source_ref is not None and not 0 <= source_ref < len(compact_index["source_registry"]):
+            raise ValueError("Edge references a missing source registry record")
+        if row[approved_idx] or row[decision_idx] != "pending":
+            raise ValueError("Compact candidate edge is not pending and unapproved")
+    neighborhood_approved_idx = neighborhood_fields.index("approved")
+    neighborhood_decision_idx = neighborhood_fields.index("human_decision")
+    for row in compact_index["neighborhoods"]:
+        if row[neighborhood_approved_idx] or row[neighborhood_decision_idx] != "pending":
+            raise ValueError("Compact candidate neighborhood is not pending and unapproved")
+
+    return {
+        "status": "passed",
+        "node_rows": len(node_ids),
+        "neighborhood_rows": len(neighborhood_ids),
+        "edge_rows": len(edge_ids),
+        "edge_references_resolved": len(referenced_edges),
+        "source_registry_references_valid": True,
+        "all_decisions_pending": True,
+        "all_records_unapproved": True,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True)
@@ -126,6 +192,7 @@ def main():
     parser.add_argument("--report", type=Path, default=Path("build/word-family-candidate-index.compact.md"))
     args = parser.parse_args()
     compact_index = compact(json.loads(args.input.read_text(encoding="utf-8")))
+    compact_index["integrity_validation"] = validate_compact(compact_index)
     raw = json.dumps(compact_index, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     compressed = gzip.compress(raw, compresslevel=9, mtime=0)
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
@@ -141,6 +208,12 @@ def main():
         f"- Compact JSON: **{len(raw):,} bytes**",
         f"- Gzip JSON: **{len(compressed):,} bytes**",
         f"- Gzip size reduction: **{ratio:.1f}%**", "",
+        "## Integrity validation", "",
+        "- Status: **passed**",
+        "- All neighborhood edge references resolve to indexed edges.",
+        "- All node neighborhood references resolve.",
+        "- Source registry references are valid.",
+        "- All decisions remain pending and unapproved.", "",
         "## Records", "",
         f"- Nodes: **{len(compact_index['nodes']):,}**",
         f"- Lemmas: **{len(compact_index['lemma_index']):,}**",

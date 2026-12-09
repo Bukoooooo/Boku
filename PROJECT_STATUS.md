@@ -269,3 +269,12 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - Latest review documentation commit: `cfcc1554fdf744e5b0169869b54bafda52ca3e4f`.
 - All changes remain isolated on `research/word-family-expansion-2026-12-09`; `main` and the production app remain untouched.
 
+
+
+## Targeted dictionary verification update
+
+- Follow-up dictionary checks resolved three initial sense-review flags: hydroxide (hydro- + oxide), astrodome (astro- + dome), and cytomembrane (cyto- + membrane).
+- Current preliminary counts across all 319 clean queue edges: 302 likely candidates and 17 requiring further sense review.
+- Human decisions remain pending for all 319. Zero edges approved; production approval false.
+- The three updates are backed by direct dictionary etymologies and definitions. They do not alter source graph edges or source rows.
+- Latest assessment update: `05923a47bb519b6b69499bc6c4756193f3dfa2bc`; documentation update: `b4de4aad64369db4560032d43e6650cf386836d7`.

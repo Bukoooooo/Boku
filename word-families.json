@@ -1,6 +1,26 @@
 {
-  "version": 1,
+  "version": 2,
   "groups": [
+    {
+      "base": "separate",
+      "words": [
+        "separate",
+        "separates",
+        "separated",
+        "separating",
+        "separately",
+        "separation",
+        "separations",
+        "separateness",
+        "separable",
+        "separability",
+        "inseparable",
+        "inseparably",
+        "separatism",
+        "separatist",
+        "separator"
+      ]
+    },
     {
       "base": "entrepreneur",
       "words": [

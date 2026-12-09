@@ -734,6 +734,39 @@ SUFFIX_FIFTH_BATCH_RULES = {
         ("verb", "noun"): ("needs_sense_review", "low", "Some -aholic coinages use verbal or clipped bases. Verify the intended humorous obsession sense and lexical status."),
         ("adjective", "noun"): ("needs_sense_review", "low", "Some -aholic coinages use adjectival bases. Verify the humorous obsession sense, base shape, and lexical status."),
     },
+    "suffix:t": {
+        ("verb", "verb"): ("likely_inflectional_or_non_derivational", "medium", "The final -t can represent an irregular past/past-participle form or the /-t/ allomorph of past-tense inflection. Other matches may be unrelated endings or false segmentations; inspect the exact form."),
+        ("noun", "adjective"): ("needs_sense_review", "low", "The final -t is not a coherent derivational suffix. Verify the complete morphological analysis and do not infer a relation from spelling."),
+        ("verb", "noun"): ("needs_sense_review", "low", "Some apparent final -t formations are historical or Latinate; verify the full stem and suffix rather than accepting a surface split."),
+    },
+    "suffix:n": {
+        ("verb", "verb"): ("likely_inflectional_or_non_derivational", "medium", "The final -n can represent an irregular past participle (taken, known, been), but many other -n endings are unrelated or part of a different suffix. Verify the exact inflection."),
+        ("noun", "adjective"): ("needs_sense_review", "low", "Final -n is highly heterogeneous and may be part of another suffix such as -an, -en, or -ian. Inspect the full ending and source."),
+        ("noun", "noun"): ("needs_sense_review", "low", "Final -n is not a general noun-forming suffix. Verify whether the relation is a separate suffix, historical formation, or unrelated ending."),
+    },
+    "suffix:ar": {
+        ("noun", "adjective"): ("needs_sense_review", "medium", "The -ar suffix can form adjectives meaning connected with or similar to the base, but some forms overlap with -al/-ular and have stem changes. Verify the intended relation."),
+        ("noun", "noun"): ("needs_sense_review", "low", "The -ar suffix can form person nouns such as beggar. Confirm the target's agent/person sense and immediate base."),
+    },
+    "suffix:on": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The scientific -on suffix forms names of particles, quanta, and other minimal units. Verify the technical sense and exact source element."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some scientific -on nouns derive from adjectival stems. Confirm the technical sense and stem formation."),
+    },
+    "suffix:et": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The historical -et suffix can be diminutive, but many words ending in -et are lexicalized or unrelated. Verify the diminutive or rank sense and immediate base."),
+    },
+    "suffix:ton": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -ton ending is primarily an Old English place-name element meaning settlement/farmstead. Verify the target is a historical toponym and not an ordinary lexical derivative."),
+    },
+    "suffix:speak": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -speak element forms compounds naming a group's or situation's language/jargon/style. Verify the intended register and compound base."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some -speak compounds use adjectival first elements. Confirm the target's style/jargon meaning and compound structure."),
+    },
+    "suffix:kind": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The free noun kind forms category/type compounds and newer identity/community labels. Verify the intended sense and context; it is not a bound suffix."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some -kind compounds use adjectival descriptors. Confirm the category/community sense and compound structure."),
+    },
+
 }
 
 

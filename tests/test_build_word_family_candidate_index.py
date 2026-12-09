@@ -15,6 +15,8 @@ class WordFamilyCandidateIndexTests(unittest.TestCase):
                 {"node_id": "base#verb", "lemma": "base", "normalized_lemma": "base", "pos": "verb", "boku_status": "in_boku_vocabulary", "lexical_evidence": {}},
                 {"node_id": "shared#noun", "lemma": "shared", "normalized_lemma": "shared", "pos": "noun", "boku_status": "source_attested_not_in_boku", "lexical_evidence": {"validation_status": "supported_by_both_sources"}},
                 {"node_id": "orphan#noun", "lemma": "orphan", "normalized_lemma": "orphan", "pos": "noun", "boku_status": "source_attested_not_in_boku", "lexical_evidence": {}},
+                {"node_id": "base#unknown", "lemma": "base", "normalized_lemma": "base", "pos": "unknown", "candidate_pos": ["noun", "verb"], "placeholder": True, "placeholder_reason": "ambiguous_pos", "boku_status": "in_boku_vocabulary", "lexical_evidence": {"validation_status": "existing_boku_entry"}},
+                {"node_id": "generic#unknown", "lemma": None, "normalized_lemma": None, "pos": "unknown", "placeholder": True, "placeholder_reason": "generic_prefix_source", "boku_status": "not_a_lexical_item", "lexical_evidence": {}},
             ]
         }
         atlas = {
@@ -26,8 +28,12 @@ class WordFamilyCandidateIndexTests(unittest.TestCase):
             "uncovered_source_nodes": [{"node_id": "orphan#noun"}],
         }
         out = build(graph, atlas)
-        self.assertEqual(out["lemma_index"]["base"], ["base#noun", "base#verb"])
+        self.assertEqual(out["lemma_index"]["base"], ["base#noun", "base#unknown", "base#verb"])
         self.assertEqual(out["stats"]["lemmas_with_multiple_pos_nodes"], 1)
+        self.assertEqual(out["stats"]["boku_anchors_without_neighborhoods"], 1)
+        self.assertEqual(out["node_index"]["base#unknown"]["candidate_pos"], ["noun", "verb"])
+        self.assertIn("ambiguous_pos_unresolved", out["node_index"]["base#unknown"]["roles"])
+        self.assertNotIn("generic#unknown", out["node_index"])
         self.assertEqual(len(out["node_index"]["shared#noun"]["candidate_neighborhood_ids"]), 2)
         self.assertIn("uncovered_cycle_or_directionality_candidate", out["node_index"]["orphan#noun"]["roles"])
         self.assertEqual(out["stats"]["approved_neighborhoods"], 0)

@@ -890,6 +890,81 @@
     {
       "name": "Wiktionary, English -ino suffix and its physics sense",
       "url": "https://en.wiktionary.org/wiki/-ino"
+    },
+    {
+      "name": "National Library of Medicine, Lexical Tools derivational suffix list",
+      "url": "https://lhncbc.nlm.nih.gov/LSG/Projects/lvg/current/docs/designDoc/UDF/derivations/suffixList.html",
+      "supports": "Lists -ality as a noun-forming suffix denoting a property, aspect, behaviour, or condition."
+    },
+    {
+      "name": "Wiktionary, -ality suffix entry",
+      "url": "https://en.wiktionary.org/wiki/-ality",
+      "supports": "Defines -ality as forming nouns denoting a quality or condition, chiefly from adjectives ending in -al."
+    },
+    {
+      "name": "Missouri Botanical Garden, A Grammatical Dictionary of Botanical Latin, -aster entry",
+      "url": "https://www.mobot.org/mobot/latindict/keyDetail.aspx?keyWord=-aster",
+      "supports": "Defines -aster as a suffix forming diminutive, poor/incomplete, or pejorative nouns."
+    },
+    {
+      "name": "World Wide Words, Criticaster",
+      "url": "https://www.worldwidewords.org/ww-cri4.html",
+      "supports": "Explains the suffix -aster as inferior or inadequate qualities and gives poetaster and criticaster."
+    },
+    {
+      "name": "Collins English Dictionary, -ician suffix",
+      "url": "https://www.collinsdictionary.com/dictionary/english/ician",
+      "supports": "Defines -ician as a suffix indicating a person skilled or involved in a subject or activity."
+    },
+    {
+      "name": "Collins English Dictionary, -manship combining form",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/manship",
+      "supports": "Defines -manship as talent or skill in connection with an activity and notes free use in nonce words."
+    },
+    {
+      "name": "Collins English Dictionary, -arium suffix",
+      "url": "https://www.dictionary.com/browse/arium",
+      "supports": "Defines -arium as a suffix denoting a location or receptacle, with limited English productivity."
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, -cracy combining form",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/cracy",
+      "supports": "Defines -cracy in nouns as the government or rule of something."
+    },
+    {
+      "name": "Collins English Dictionary, -cracy combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/cracy",
+      "supports": "Defines -cracy as indicating a type of government or rule."
+    },
+    {
+      "name": "Cambridge Dictionary, -ency suffix",
+      "url": "https://dictionary.cambridge.org/dictionary/english/ency",
+      "supports": "Defines -ency as forming nouns showing a state or quality."
+    },
+    {
+      "name": "Collins English Dictionary, -ence and -ency suffix",
+      "url": "https://www.collinsdictionary.com/dictionary/english/ence",
+      "supports": "Defines -ence/-ency as noun-forming suffixes indicating action, state, condition, or quality."
+    },
+    {
+      "name": "Taber's Medical Dictionary, -genous suffix",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/744558/0/_genous",
+      "supports": "Defines -genous as producing, yielding, arising from, or produced by."
+    },
+    {
+      "name": "American Heritage Dictionary, -genous suffix",
+      "url": "https://www.ahdictionary.com/word/search.html?q=-GENOUS",
+      "supports": "Defines -genous as producing/generating or produced by a specified manner."
+    },
+    {
+      "name": "Dictionary.com, -metric combining form",
+      "url": "https://www.dictionary.com/browse/metric?q=-metric",
+      "supports": "Defines -metric as a combining form meaning of or relating to measurement and forming adjectives corresponding to -meter/-metry nouns."
+    },
+    {
+      "name": "Wiktionary, -metric suffix",
+      "url": "https://en.wiktionary.org/wiki/-metric",
+      "supports": "Defines -metric as forming adjectives corresponding to nouns in -meter or relating to measurement."
     }
   ],
   "records": [
@@ -5849,6 +5924,212 @@
       ],
       "source_ids": [
         145
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ality",
+      "morpheme": "ality",
+      "classification": "derivational_suffix",
+      "confidence": "high",
+      "rationale": "Forms abstract nouns denoting a quality, state, or condition, chiefly from adjectives ending in -al; it is often analyzed as -al + -ity. Keep this analysis distinct from the general -ity suffix and inspect source edges for whether the full -ality sequence is the relevant unit.",
+      "pos_patterns": [
+        "adjective→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "common→commonality",
+        "dimension→dimensionality",
+        "extrinsic→extrinsicality"
+      ],
+      "source_ids": [
+        220,
+        221
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:aster",
+      "morpheme": "aster",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "A rare noun suffix of Latin origin used for diminutive, pejorative, inferior, or incomplete resemblance, especially for a person regarded as a poor or pretentious imitation of the base. Examples include poetaster, criticaster, grammaticaster, and astrologaster. Preserve its narrow evaluative sense; do not treat every word ending in the letters aster as suffixed.",
+      "pos_patterns": [
+        "adjective→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "critic→criticaster",
+        "poet→poetaster",
+        "astrology→astrologaster"
+      ],
+      "source_ids": [
+        222,
+        223
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ician",
+      "morpheme": "ician",
+      "classification": "derivational_suffix",
+      "confidence": "high",
+      "rationale": "Forms personal nouns for a person engaged in, skilled in, or specializing in a subject or activity, often an occupation. Examples include beautician, logician, dietician, and geometrician. Some formations involve stem changes or alternate suffixes, so preserve edge-level review.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "beauty→beautician",
+        "logic→logician",
+        "geometry→geometrician"
+      ],
+      "source_ids": [
+        224
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:manship",
+      "morpheme": "manship",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "A combining form or suffix meaning skill, talent, or ability in connection with an activity, sometimes used freely in nonce formations. Examples include brinkmanship, axemanship, boatmanship, and gunmanship. Because many formations are playful or context-specific, keep lexical validity and meaning under separate review.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "brink→brinkmanship",
+        "axe→axemanship",
+        "boat→boatmanship"
+      ],
+      "source_ids": [
+        225
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:arium",
+      "morpheme": "arium",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "A Latin-derived noun suffix commonly denoting a place, receptacle, or device associated with something. It has limited productivity in English, especially in formations for artificial environments or collections. Examples include planetarium, insectarium, oceanarium, and dolphinarium; distinguish it from unrelated word endings such as -ium.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→noun",
+        "unknown→noun"
+      ],
+      "illustrative_examples": [
+        "planet→planetarium",
+        "insect→insectarium",
+        "ocean→oceanarium"
+      ],
+      "source_ids": [
+        226
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:cracy",
+      "morpheme": "cracy",
+      "classification": "derivational_suffix",
+      "confidence": "high",
+      "rationale": "A Greek-derived combining form used as a noun-forming suffix to denote a type of government, rule, or governing system. It occurs in established formations such as bureaucracy and meritocracy and in newer or humorous formations such as idiocracy and moronocracy. Review the semantics and lexical status of each edge separately.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "bureau→bureaucracy",
+        "merit→meritocracy",
+        "idiot→idiocracy"
+      ],
+      "source_ids": [
+        227,
+        228
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ency",
+      "morpheme": "ency",
+      "classification": "derivational_suffix",
+      "confidence": "high",
+      "rationale": "Forms abstract nouns denoting a state, condition, or quality, commonly from adjectives ending in -ent; it is related to -ence and -ancy. Examples include tendency, constituency, absorbency, and residency. Preserve the allomorphic relationship but do not merge distinct spellings or infer direct derivation for irregular pairs such as deficit/deficiency.",
+      "pos_patterns": [
+        "adjective→noun",
+        "noun→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "tend→tendency",
+        "constituent→constituency",
+        "absorb→absorbency"
+      ],
+      "source_ids": [
+        229,
+        230
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:genous",
+      "morpheme": "genous",
+      "classification": "derivational_suffix",
+      "confidence": "high",
+      "rationale": "An adjective-forming suffix meaning producing, yielding, arising from, or produced by. It is commonly analyzed as -gen + -ous and attaches to bases in -gen or related scientific stems. Examples include alkaligenous, carbonigenous, cataractogenous, and skeletogenous.",
+      "pos_patterns": [
+        "noun→adjective",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "alkali→alkaligenous",
+        "carbon→carbonigenous",
+        "cataract→cataractogenous"
+      ],
+      "source_ids": [
+        231,
+        232
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:metric",
+      "morpheme": "metric",
+      "classification": "derivational_suffix",
+      "confidence": "high",
+      "rationale": "Forms adjectives corresponding to nouns in -meter and means of or relating to measurement. It is common in scientific and technical vocabulary, as in volumetric, ratiometric, acidimetric, and absorptiometric. Keep technical formations distinct from the independent adjective metric and review each base-to-derived relation.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→adjective",
+        "verb→adjective"
+      ],
+      "illustrative_examples": [
+        "volume→volumetric",
+        "ratio→ratiometric",
+        "acid→acidimetric"
+      ],
+      "source_ids": [
+        233,
+        234
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

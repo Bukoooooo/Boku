@@ -52,3 +52,14 @@
 - Preliminary review of the three reciprocal loops is documented in `docs/WORD_FAMILY_CYCLE_REVIEW.md`.
 - No production data or `main` changes.
 - Next: manually review the 202 cross-cluster links and prioritize multiple-parent nodes before defining explicit family-boundary records.
+
+
+## 2026-12-09: Categorized prefix review queue
+
+- Added a separate `build/word-family-prefix-review.md` artifact containing every cross-cluster edge, grouped by a non-authoritative surface-form triage label.
+- Each row includes source and target lemmas/POS, affix, MorphyNet source row, original component and cluster IDs, edit-distance hint, and validation warnings.
+- Latest successful CI run with the review report: https://github.com/Bukoooooo/Boku/actions/runs/48266778308.
+- Latest artifact ID: `16266545521`.
+- Triage counts remain: 16 generic placeholder sources, 35 near-base edit-distance-1 candidates, 43 near-base edit-distance-2 candidates, 96 distant stems, and 12 with no obvious surface alignment.
+- These labels are intended only to order manual review. They do not approve, reject, or rewrite any source relationship.
+- No production files or `main` changes.

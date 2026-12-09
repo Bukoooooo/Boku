@@ -349,19 +349,19 @@ def main():
     incoming = Counter({node: len(records) for node, records in incoming_edges.items()})
     multiple_parent_nodes = sorted(node for node, count in incoming.items() if count > 1)
     multiple_parent_details = []
-    duplicate_parent_edge_records = 0
+    multiple_edges_from_same_parent = 0
     for node in multiple_parent_nodes:
         records = sorted(incoming_edges[node], key=lambda edge: (
             edge["source_node_id"], edge["morpheme_type"], edge["morpheme"],
             edge["source_evidence"]["source_rows"]
         ))
         distinct_parents = len({edge["source_node_id"] for edge in records})
-        duplicate_parent_edge_records += len(records) - distinct_parents
+        multiple_edges_from_same_parent += len(records) - distinct_parents
         multiple_parent_details.append({
             "node_id": node,
             "incoming_edge_count": len(records),
             "distinct_parent_count": distinct_parents,
-            "duplicate_parent_edge_records": len(records) - distinct_parents,
+            "multiple_edges_from_same_parent": len(records) - distinct_parents,
             "incoming_edge_ids": [edge["edge_id"] for edge in records],
         })
     multiple_parent_details.sort(key=lambda item: (-item["incoming_edge_count"], item["node_id"]))
@@ -378,8 +378,8 @@ def main():
         "cross_cluster_review_edges": sum(e["partition_status"] == "cross_cluster_review" for e in edges),
         "nodes_with_multiple_incoming_edges": len(multiple_parent_nodes),
         "nodes_with_three_or_more_incoming_edges": sum(item["incoming_edge_count"] >= 3 for item in multiple_parent_details),
-        "nodes_with_duplicate_parent_edge_records": sum(item["duplicate_parent_edge_records"] > 0 for item in multiple_parent_details),
-        "duplicate_parent_edge_records": duplicate_parent_edge_records,
+        "nodes_with_multiple_edges_from_same_parent": sum(item["multiple_edges_from_same_parent"] > 0 for item in multiple_parent_details),
+        "multiple_edges_from_same_parent": multiple_edges_from_same_parent,
         "cycle_edges": len(cycle_edge_ids),
         "placeholder_nodes": sum(n["placeholder"] for n in nodes.values()),
         "integrity_warnings": len(integrity_warnings),
@@ -475,7 +475,7 @@ def main():
         "This report is a review aid, not a rejection or approval list.", "",
         "**Nodes with exactly two incoming edges:** %s" % sum(item["incoming_edge_count"] == 2 for item in multiple_parent_details),
         "**Nodes with three or more incoming edges:** %s" % sum(item["incoming_edge_count"] >= 3 for item in multiple_parent_details),
-        "**Duplicate incoming edge records from the same parent:** %s" % duplicate_parent_edge_records,
+        "**Additional incoming edge records from a parent already represented:** %s" % multiple_edges_from_same_parent,
         "", "## Nodes with three or more incoming edges", "",
     ]
     edge_by_id = {edge["edge_id"]: edge for edge in edges}

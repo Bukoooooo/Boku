@@ -152,6 +152,20 @@ class PreassessClassifiedAffixEdgesTests(unittest.TestCase):
         unsupported = make_assessment(edge("6", "prefix:re", "form", "noun", "reform", "noun"))
         self.assertEqual(unsupported["preliminary_assessment"], "pending")
 
+
+    def test_tenth_suffix_batch_routes_multiplicative_and_compound_elements_to_review(self):
+        fold = make_assessment(edge("27", "suffix:fold", "eight", "noun", "eightfold", "adjective"))
+        self.assertEqual(fold["preliminary_assessment"], "needs_sense_review")
+        craft = make_assessment(edge("28", "suffix:craft", "space", "noun", "spacecraft", "noun"))
+        self.assertEqual(craft["preliminary_assessment"], "needs_sense_review")
+        self.assertIn("free compound-forming second element", craft["assessment_rationale"])
+        omics = make_assessment(edge("29", "suffix:omics", "gene", "noun", "genomics", "noun"))
+        self.assertEqual(omics["preliminary_assessment"], "needs_sense_review")
+        aholic = make_assessment(edge("30", "suffix:aholic", "chocolate", "noun", "chocaholic", "noun"))
+        self.assertEqual(aholic["preliminary_assessment"], "needs_sense_review")
+        for result in (fold, craft, omics, aholic):
+            self.assertNotEqual(result["preliminary_assessment"], "likely_valid_derivational_formation")
+
     def test_manual_entries_override_generated_triage(self):
         queue = {"edges": [
             edge("1", "suffix:ness", "kind", "adjective", "kindness", "noun"),

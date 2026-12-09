@@ -1015,6 +1015,41 @@
       "name": "Wiktionary, viscero- English combining form",
       "url": "https://en.wiktionary.org/wiki/viscero-",
       "supports": "Defines viscero- as viscera and lists derived anatomical terms."
+    },
+    {
+      "name": "American Heritage Dictionary, com-/col-/con-/cor- prefix entry",
+      "url": "https://ahdictionary.com/word/search.html?id=C5517400",
+      "supports": "Defines com- and related assimilated forms as together, with, joint, or jointly."
+    },
+    {
+      "name": "Cambridge Dictionary, com- prefix",
+      "url": "https://dictionary.cambridge.org/dictionary/english/com",
+      "supports": "Defines com- as together or with."
+    },
+    {
+      "name": "Collins English Dictionary, vice- prefix",
+      "url": "https://www.collinsdictionary.com/dictionary/english/vice",
+      "supports": "Defines vice- as one who acts in the place of another, subordinate, or deputy."
+    },
+    {
+      "name": "World English Historical Dictionary, vice- entry",
+      "url": "https://www.wehd.com/100/Vice-.html",
+      "supports": "Traces vice- to Latin vice, in place of, and documents its use before titles."
+    },
+    {
+      "name": "Cambridge Introduction to Sanskrit, eka- entry",
+      "url": "https://sanskrit.com.ua/wp-content/uploads/2022/02/A._M._Ruppel_The_Cambridge_Introduction_to_Sanskz-lib.org_.pdf#page=430",
+      "supports": "Lists Sanskrit eka- as one, single, or only."
+    },
+    {
+      "name": "Wiktionary, ac- English prefix",
+      "url": "https://en.wiktionary.org/wiki/ac-",
+      "supports": "Identifies ac- as an assimilated form of ad- before c, k, and q, with the sense to or toward."
+    },
+    {
+      "name": "NETBible, Oxford and Webster prefix entry for ad-",
+      "url": "https://classic.net.bible.org/lexicon.php/xml/lexicon.php?word=ad-",
+      "supports": "Describes the assimilated forms of ad-, including ac-, and gives examples such as accord."
     }
   ],
   "records": [
@@ -10389,6 +10424,114 @@
       "source_ids": [
         243,
         244
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:com",
+      "form": "com",
+      "display_form": "com-",
+      "reviewed_class": "together_with_assimilated_latin_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Com- is a Latin-derived prefix meaning with, together, or jointly. It is an assimilated form in a family with co-, col-, con-, and cor-; com- commonly occurs before b, m, and p. Preserve the allomorphic family and inspect each source edge because rare or opaque formations may not be transparent to learners.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→noun",
+        "noun→verb",
+        "verb→verb"
+      ],
+      "illustrative_examples": [
+        "mingle→commingle",
+        "mix→commix",
+        "presence→compresence"
+      ],
+      "source_ids": [
+        245,
+        246
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:vice",
+      "form": "vice",
+      "display_form": "vice-",
+      "reviewed_class": "deputy_in_place_of_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Vice- is a Latin-derived prefix meaning in place of another person, subordinate, or deputy, especially before titles and offices. Keep the title/deputy sense distinct from the free noun vice meaning a fault or immoral habit.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "captain→vice-captain",
+        "chancellor→vice-chancellor",
+        "president→vice-president"
+      ],
+      "source_ids": [
+        247,
+        248
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:eka",
+      "form": "eka",
+      "display_form": "eka-",
+      "reviewed_class": "Sanskrit_one_technical_numeric_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Eka- is Sanskrit for one or single. In English it appears mainly in technical systematic element-naming formations such as ekaboron and ekasilicon, where it names an element one place below a known element in the historical naming scheme. Treat this as a specialized scientific naming element, not a broadly productive everyday prefix.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "aluminium→ekaluminium",
+        "boron→ekaboron",
+        "silicon→ekasilicon"
+      ],
+      "source_ids": [
+        249
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:ac",
+      "form": "ac",
+      "display_form": "ac-",
+      "reviewed_class": "ad_assimilated_form_before_c_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Ac- can represent the assimilated form of Latin ad- before c, k, or q, with a sense such as to or toward. The MorphyNet label groups forms including accompany, accredit, acclimate, and acknowledge; some surface matches may have different histories, so preserve the allomorph proposal but require edge-level etymological review.",
+      "pos_patterns": [
+        "noun→verb",
+        "verb→verb"
+      ],
+      "illustrative_examples": [
+        "company→accompany",
+        "credit→accredit",
+        "knowledge→acknowledge"
+      ],
+      "source_ids": [
+        250,
+        251
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

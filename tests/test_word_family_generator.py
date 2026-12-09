@@ -13,10 +13,10 @@ class GeneratorSmokeTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             (root / "source.tsv").write_text(
-                "eng\tnecessity\tnecessary\tN\tJ\tary\tsuffix\n"
-                "eng\tnecessary\tnecessarily\tJ\tR\tly\tsuffix\n"
-                "eng\twalk\twalked\tV\tV\ted\tsuffix\n"
-                "fra\tbonjour\tbonjours\tN\tN\ts\tsuffix\n",
+                "necessity\tnecessary\tN\tJ\tary\tsuffix\n"
+                "necessary\tnecessarily\tJ\tR\tly\tsuffix\n"
+                "walk\twalked\tV\tV\ted\tsuffix\n"
+                "",
                 encoding="utf-8",
             )
             (root / "vocabulary.json").write_text(

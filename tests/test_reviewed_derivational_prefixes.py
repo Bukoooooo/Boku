@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 321)
+        self.assertEqual(len(records), 327)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -455,3 +455,24 @@ if __name__ == "__main__":
         self.assertIn("deuterium", by_id["prefix:deutero"]["rationale"])
         self.assertIn("penta-", by_id["prefix:quinque"]["rationale"])
         self.assertIn("dermato-", by_id["prefix:dermo"]["rationale"])
+
+    def test_fifteenth_batch_preserves_numerical_chemical_and_compound_senses(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "prefix:bis": "chemical_multiplicative_two_combining_form",
+            "prefix:chemico": "chemical_and_scientific_combining_form",
+            "prefix:duo": "quantitative_two_combining_form",
+            "prefix:medico": "medical_and_combining_form",
+            "prefix:politico": "political_and_combining_form",
+            "prefix:zepto": "SI_submultiple_prefix_10_to_minus_21",
+        }
+        for affix_id, reviewed_class in expected.items():
+            self.assertEqual(by_id[affix_id]["reviewed_class"], reviewed_class)
+            self.assertTrue(by_id[affix_id]["rationale"])
+            self.assertTrue(by_id[affix_id]["source_ids"])
+            self.assertEqual(by_id[affix_id]["edge_review_status"], "pending")
+            self.assertFalse(by_id[affix_id]["edge_approved"])
+            self.assertFalse(by_id[affix_id]["production_approved"])
+        self.assertIn("duodec-", by_id["prefix:duo"]["rationale"])
+        self.assertIn("chemical nomenclature", by_id["prefix:bis"]["rationale"])
+        self.assertIn("10^-21", by_id["prefix:zepto"]["rationale"])

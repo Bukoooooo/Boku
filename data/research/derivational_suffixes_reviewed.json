@@ -592,10 +592,6 @@
       "url": "https://www.etymonline.com/word/-ty"
     },
     {
-      "name": "Taber's Medical Dictionary, -yl",
-      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/745331/all/_yl"
-    },
-    {
       "name": "IUPAC Blue Book, radical suffix -yl",
       "url": "https://iupac.qmul.ac.uk/BlueBook/P7.html"
     },
@@ -4064,8 +4060,7 @@
         "hydroxyl"
       ],
       "source_ids": [
-        145,
-        146
+        145
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -4089,7 +4084,7 @@
         "albuminaceous"
       ],
       "source_ids": [
-        147
+        146
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -4113,7 +4108,7 @@
         "one-person"
       ],
       "source_ids": [
-        148
+        147
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -4137,7 +4132,7 @@
         "brush-off"
       ],
       "source_ids": [
-        149
+        148
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -4156,9 +4151,9 @@
       ],
       "illustrative_examples": [],
       "source_ids": [
+        149,
         150,
-        151,
-        152
+        151
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -4176,8 +4171,8 @@
       ],
       "illustrative_examples": [],
       "source_ids": [
-        153,
-        154
+        152,
+        153
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

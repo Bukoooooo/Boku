@@ -94,16 +94,17 @@ The family-word mismatch is an important expansion task. A family relationship s
 ## Exploratory graph partition audit v1 checkpoint
 
 - Script: `scripts/audit_word_family_graph.py`
-- Test: `tests/test_audit_word_family_graph.py`
-- CI workflow now runs generation, lexical validation, and graph partitioning in sequence.
-- Successful full run: https://github.com/Bukoooooo/Boku/actions/runs/48260082827
-- Artifact: `boku-word-family-research`, artifact ID `16262417384`.
-- The diagnostic partition quarantines only 272 prefix edges flagged by the morphology-shape sanity check. Every such edge remains in the output as a cross-cluster review link; no source relationship is deleted.
-- Results: 5,841 original components become 6,061 exploratory clusters; 177 source components split. 136 clusters remain larger than 100 words and 1,780 contain multiple Boku base candidates.
-- The 698-word component splits into 17 clusters. Its largest groups include sex/sexual, fix, diverse, hold, strip, sweat, dollar, and main-related clusters.
-- These clusters are still candidates, not approved word families. The partition rule is deliberately narrow and warning-driven; spelling similarity is not used to create relationships.
+- Tests: `tests/test_audit_word_family_graph.py` and `tests/test_validate_word_family_candidates.py`
+- CI workflow runs generation, lexical validation, and graph partitioning in sequence.
+- Corrected full CI run: https://github.com/Bukoooooo/Boku/actions/runs/48263277305 (successful).
+- Latest artifact: `boku-word-family-research`, artifact ID `16264011056`.
+- Review found that the original prefix sanity check incorrectly required the base to be the final characters of a derived word. This wrongly quarantined valid-looking forms such as `account -> unaccountable`, where the base remains inside the prefixed-and-suffixed target.
+- Corrected the check to ask whether the base appears anywhere in the target. This restored 70 relationships to graph connectivity while keeping all source evidence and review warnings.
+- Updated results: 5,841 source components become 6,027 exploratory clusters; 146 source components split; 202 prefix edges remain quarantined as cross-cluster review links. 136 clusters remain larger than 100 words and 1,779 contain multiple Boku base candidates.
+- The 202 quarantined links include 16 edges whose source is the generic placeholder `prefix`, plus other forms whose bases are not present as contiguous strings in the target. These may include legitimate spelling changes or allomorphs, so none are deleted or declared false.
+- All clusters remain unapproved. The partition is a diagnostic aid, not the final family-tree model.
 - Safety: all changes and artifacts remain on the research branch. `main`, app code, vocabulary, metadata, curated family data, and offline assets are untouched.
 
 ## Next planned phase
 
-Review the 177 split components and the 272 quarantined edges, especially cases where spelling changes or compounds may make the warning a false positive. Then design the actual family-tree representation around directed derivational paths, with explicit handling for multiple roots and shared derived forms. Keep all uncertain links visible for review rather than silently deleting or merging them.
+Review the remaining 202 cross-cluster links, prioritizing generic placeholder edges, spelling alternations, and possible multi-step derivations. In parallel, design a directed morphology graph that preserves each source-to-target relation, POS, affix, source row, and review status. The learner-facing family tree should show supported paths rather than treating every connected component as one flat family.

@@ -570,6 +570,66 @@
     {
       "name": "Oxford Advanced Learner's Dictionary, bot",
       "url": "https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/bot"
+    },
+    {
+      "name": "Collins English Dictionary, -phobe",
+      "url": "https://www.collinsdictionary.com/us/english-language-learning/phobe"
+    },
+    {
+      "name": "Cambridge Dictionary, -phobe",
+      "url": "https://dictionary.cambridge.org/dictionary/english/phobe"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, -ana",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/ana"
+    },
+    {
+      "name": "Collins English Dictionary, -ty",
+      "url": "https://www.collinsdictionary.com/dictionary/english/ty"
+    },
+    {
+      "name": "Etymonline, -ty",
+      "url": "https://www.etymonline.com/word/-ty"
+    },
+    {
+      "name": "Taber's Medical Dictionary, -yl",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/745331/all/_yl"
+    },
+    {
+      "name": "IUPAC Blue Book, radical suffix -yl",
+      "url": "https://iupac.qmul.ac.uk/BlueBook/P7.html"
+    },
+    {
+      "name": "Collins English Dictionary, -aceous",
+      "url": "https://www.collinsdictionary.com/dictionary/english/aceous"
+    },
+    {
+      "name": "Collins English Dictionary, -person",
+      "url": "https://www.collinsdictionary.com/dictionary/english/person"
+    },
+    {
+      "name": "Cambridge Dictionary, -off",
+      "url": "https://dictionary.cambridge.org/dictionary/english/off"
+    },
+    {
+      "name": "Collins English Dictionary, -ass",
+      "url": "https://www.collinsdictionary.com/dictionary/english/ass"
+    },
+    {
+      "name": "Siddiqi (2011), The English intensifier ass",
+      "url": "https://www.ledonline.it/snippets/allegati/snippets23006.pdf"
+    },
+    {
+      "name": "Sánchez Fajardo (2022), Pejorative Suffixes and Combining Forms in English",
+      "url": "https://doi.org/10.1075/slcs.222"
+    },
+    {
+      "name": "Zwicky (2010), Libfixes",
+      "url": "https://arnoldzwicky.org/2010/01/23/libfixes/"
+    },
+    {
+      "name": "Berry (2022), Neologasming: Topics in Modern English Word Formation",
+      "url": "https://ling.yale.edu/media/225/download?inline="
     }
   ],
   "records": [
@@ -3905,6 +3965,219 @@
       ],
       "source_ids": [
         138
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:phobe",
+      "morpheme": "phobe",
+      "classification": "person_noun_combining_form_corresponding_to_phobia",
+      "confidence": "high",
+      "rationale": "-phobe is a person/thing-forming combining element used for nouns corresponding to words in -phobia. It denotes someone or something with a strong or irrational fear, hatred, or aversion to the named person or thing (xenophobe, Anglophobe, technophobe). It is related to -phobia and -phobic but has a distinct noun-forming function. Verify the target's referent and distinguish literal fear from broader political or social hostility.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "xenophobe",
+        "Anglophobe",
+        "technophobe",
+        "homophobe",
+        "commitment-phobe"
+      ],
+      "source_ids": [
+        140,
+        141
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ana",
+      "morpheme": "ana",
+      "classification": "collection_and_memorabilia_noun_suffix",
+      "confidence": "high",
+      "rationale": "-ana forms collective nouns for objects, facts, stories, sayings, or memorabilia associated with a named person, place, period, or field (Americana, Canadiana, Victoriana). The variant -iana is especially common after bases in -ian. The resulting nouns are often collective or pluralia tantum; some formations are learned, literary, or collectible-domain coinages. Confirm the association and do not mistake unrelated proper names or inherited words for transparent suffixation.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "Americana",
+        "Canadiana",
+        "Victoriana",
+        "Shakespeareana",
+        "breweriana"
+      ],
+      "source_ids": [
+        142
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ty",
+      "morpheme": "ty",
+      "classification": "homonymous_abstract_quality_and_tens_suffixes",
+      "confidence": "high",
+      "rationale": "Two historically unrelated suffixes share the spelling -ty. One is the Old English numerical ending -tig, denoting multiples of ten (twenty, thirty, sixty). The other is the Latin/Old French noun-forming suffix -té/-tas, denoting state, condition, or quality (cruelty, safety, certainty). Keep these senses separate and verify whether a target is a numeral or an abstract noun; do not treat every final -ty as the same morpheme.",
+      "pos_patterns": [
+        "numeral→noun",
+        "adjective→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "twenty",
+        "thirty",
+        "sixty",
+        "cruelty",
+        "safety",
+        "certainty"
+      ],
+      "source_ids": [
+        143,
+        144
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:yl",
+      "morpheme": "yl",
+      "classification": "chemical_radical_naming_suffix",
+      "confidence": "high",
+      "rationale": "In systematic chemical nomenclature, -yl forms names of monovalent radicals derived formally by removal of one hydrogen atom from a parent hydride, and is also used in names of substituent groups. This is a technical chemical suffix, not a general English noun-forming ending. Verify the parent hydride, valence, and chemical naming operation for each source-target pair; some source records may reflect historical or non-systematic names.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "methyl",
+        "ethyl",
+        "propyl",
+        "phenyl",
+        "hydroxyl"
+      ],
+      "source_ids": [
+        145,
+        146
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:aceous",
+      "morpheme": "aceous",
+      "classification": "learned_adjective_forming_suffix",
+      "confidence": "high",
+      "rationale": "-aceous forms learned adjectives meaning relating to, belonging to, having the nature of, resembling, or made of the named substance or group. It is especially common in scientific and botanical/taxonomic vocabulary (herbaceous, rosaceous, cretaceous). Do not confuse it with -acious: in words such as audacious and capacious, the -ac- belongs to the stem and -ious is the suffix. Verify the base and the specific relational or resemblance sense.",
+      "pos_patterns": [
+        "noun→adjective",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "herbaceous",
+        "rosaceous",
+        "cretaceous",
+        "silicaceous",
+        "albuminaceous"
+      ],
+      "source_ids": [
+        147
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:person",
+      "morpheme": "person",
+      "classification": "gender_neutral_role_and_number_compound_element",
+      "confidence": "high",
+      "rationale": "-person is a combining form used in two main patterns: after numerals to form adjectives indicating how many people are involved or accommodated (two-person, one-person), and after nouns to form role/group nouns for a person in a job or category (chairperson, salesperson, businessperson). In role nouns it can provide a gender-neutral alternative to -man/-woman, though a simpler neutral word may sometimes be preferable. Treat it as a free compound-forming element, not a bound suffix in every construction.",
+      "pos_patterns": [
+        "noun→noun",
+        "numeral→adjective"
+      ],
+      "illustrative_examples": [
+        "chairperson",
+        "salesperson",
+        "businessperson",
+        "two-person",
+        "one-person"
+      ],
+      "source_ids": [
+        148
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:off",
+      "morpheme": "off",
+      "classification": "particle_derived_compound_noun_element",
+      "confidence": "high",
+      "rationale": "The particle off occurs as a final element in several noun-forming patterns. One clear pattern forms event nouns for competitions or contests (bake-off, dance-off). Other nouns such as drop-off, takeoff, and brush-off are lexicalized formations from phrasal verbs or particle constructions. It is not a single unrestricted suffix: verify which pattern applies, whether the source is a verb-particle construction, and the target's lexicalized meaning.",
+      "pos_patterns": [
+        "verb→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "bake-off",
+        "dance-off",
+        "drop-off",
+        "takeoff",
+        "brush-off"
+      ],
+      "source_ids": [
+        149
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ass",
+      "morpheme": "ass",
+      "classification": "vulgar_colloquial_intensifying_and_nominalizing_morpheme",
+      "confidence": "high",
+      "rationale": "In colloquial US English, -ass is a vulgar or mildly vulgar intensifying element, especially in attributive adjective phrases, and it can also form nouns referring to people characterized by the base adjective. Linguistic analyses debate whether particular uses are a suffix, combining form, clitic, or part of a construction; its distribution is syntactically restricted and its history is associated with African American English. Preserve the vulgar register and pragmatic force. Do not present it as a neutral or generally appropriate learner-facing suffix, and review every target's syntax and meaning.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "adjective→noun",
+        "noun→adjective"
+      ],
+      "illustrative_examples": [],
+      "source_ids": [
+        150,
+        151,
+        152
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:tard",
+      "morpheme": "tard",
+      "classification": "highly_derogatory_ableist_libfix",
+      "confidence": "medium",
+      "rationale": "-tard is a libfix abstracted from the slur retard and used in derogatory coinages aimed at people, groups, or positions portrayed as stupid or foolish. Its formations are often political, jocular, or nonce insults, but the element carries an ableist and highly offensive history. This record is for morphological documentation only: do not treat it as a neutral productive pattern, do not supply learner-facing examples, and do not promote its use. Individual source edges require specialist review and may be excluded from learner-facing vocabulary.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [],
+      "source_ids": [
+        153,
+        154
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

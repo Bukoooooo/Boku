@@ -1039,7 +1039,7 @@ def main():
             )
         reviewed_lines.append("")
     args.reviewed_combining_form_report.write_text(
-        "\\n".join(reviewed_lines) + "\\n", encoding="utf-8"
+        "\n".join(reviewed_lines) + "\n", encoding="utf-8"
     )
 
 

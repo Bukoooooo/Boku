@@ -97,6 +97,7 @@ class DirectedGraphExportTest(unittest.TestCase):
             sense_review_report = root / "sense-review.md"
             prefix_sense_review_report = root / "prefix-sense-review.md"
             combining_form_report = root / "combining-form-review.md"
+            reviewed_combining_form_report = root / "reviewed-combining-form-review.md"
             candidate_inventory = Path(__file__).resolve().parents[1] / "data" / "research" / "combining_forms_candidates.json"
             subprocess.run([
                 sys.executable, str(SCRIPT), "--graph-audit", str(source),
@@ -108,6 +109,7 @@ class DirectedGraphExportTest(unittest.TestCase):
                 "--prefix-sense-review-report", str(prefix_sense_review_report),
                 "--combining-form-candidates", str(candidate_inventory),
                 "--combining-form-report", str(combining_form_report),
+                "--reviewed-combining-form-report", str(reviewed_combining_form_report),
             ], check=True, capture_output=True, text=True)
 
             result = json.loads(output.read_text(encoding="utf-8"))
@@ -181,6 +183,8 @@ class DirectedGraphExportTest(unittest.TestCase):
             self.assertIn("a sample definition", sense_review_report.read_text(encoding="utf-8"))
             self.assertEqual(result["stats"]["clusters_with_multiple_boku_anchors"], 1)
             self.assertTrue(combining_form_report.exists())
+            self.assertTrue(reviewed_combining_form_report.exists())
+            self.assertIn("Matched edge records:** 0", reviewed_combining_form_report.read_text(encoding="utf-8"))
             self.assertIn("magneto", combining_form_report.read_text(encoding="utf-8"))
             cluster_details = result["cluster_review_details"][0]
             self.assertIn("beta#noun", {

@@ -32,6 +32,13 @@ class WordFamilyCandidateIndexTests(unittest.TestCase):
         self.assertIn("uncovered_cycle_or_directionality_candidate", out["node_index"]["orphan#noun"]["roles"])
         self.assertEqual(out["stats"]["approved_neighborhoods"], 0)
         self.assertTrue(all(not item["approved"] for item in out["neighborhoods"].values()))
+        self.assertEqual(out["stats"]["candidate_edges_indexed"], 2)
+        edge = out["candidate_edge_index"]["e1"]
+        self.assertEqual(edge["source"]["lemma"], "base")
+        self.assertEqual(edge["target"]["lemma"], "shared")
+        self.assertEqual(edge["source_evidence"], {})
+        self.assertFalse(edge["approved"])
+        self.assertEqual(out["stats"]["approved_candidate_edges"], 0)
 
 
 if __name__ == "__main__":

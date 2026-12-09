@@ -143,3 +143,14 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - Added `docs/WORD_FAMILY_SENSE_REVIEW.md` with preliminary human-review notes. Strong sense-mismatch candidates include `earl -> earless` (British peer title versus an adjective meaning lacking external ears) and `ionization -> unionization` (chemical ions versus labor unions). These remain proposed review decisions, not automatic deletions.
 - Other reviewed examples show why multiple parents must remain flexible: `unacceptably` and `unemployment` can have layered or alternate paths; `unjustly` may be better represented as a parallel/antonymic formation rather than a direct parent from `justly`.
 - Safety: all new code, reports, and notes remain on the research branch. No production vocabulary, metadata, family data, app code, offline assets, or `main` changes.
+
+
+## Quarantined prefix sense-review checkpoint
+
+- Extended `scripts/export_directed_word_family_graph.py` to produce `build/word-family-prefix-sense-review.md` for every quarantined cross-cluster prefix edge.
+- Each edge is paired with available WordNet glosses for both source and target, MorphyNet POS and affix annotations, source row provenance, surface-form triage, and validation warnings.
+- Missing WordNet glosses are explicitly treated as missing evidence, not proof that a word or relationship is invalid.
+- Every human decision remains pending. This report does not approve, reject, reconnect, or delete any edge.
+- Added regression coverage in `tests/test_export_directed_word_family_graph.py` and added the report to the research workflow artifact.
+- The work remains confined to `research/word-family-expansion-2026-12-09`; no production data, app code, offline assets, or `main` changes.
+- Next: use the report to manually triage the 202 edges, prioritizing the 16 generic placeholder sources and high-confidence semantic mismatches, then record evidence-backed decisions separately from raw source records.

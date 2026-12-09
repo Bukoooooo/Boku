@@ -330,3 +330,28 @@ The MorphyNet inventory contains 24 source records labelled -phobe, 25 -ana, 26 
 Two other high-frequency surface labels remain deliberately unclassified: -ce appears in records whose actual morphology is usually -ance/-ence with stem alternation, not a suffix -ce; -sies appears in playful or plural-like forms and needs a separate inflection/nonce-word analysis. Neither is promoted to a derivational suffix based on its spelling alone.
 
 All human edge decisions remain pending. No production vocabulary or family graph is changed by form classification.
+
+
+
+## Fourteenth batch: learned suffixes and technical combining forms
+
+Twelve additional labels have been classified. This batch distinguishes ordinary learned suffixes from technical final combining forms and layered formations:
+
+| Form | Classification | Main sense / caution |
+|---|---|---|
+| -ent | Multisense adjective and agent-noun suffix | Adjectival formations and learned agent/instrument nouns are separate functions. |
+| -atic | Learned multisense adjective suffix | Relating to or characterized by the base; often learned and potentially overlapping with longer formations. |
+| -itude | Abstract quality/state noun suffix | State, condition, quality, or degree; often Latinate with stem changes. |
+| -fication | Layered -fy + -ation sequence | Usually nominalizes a corresponding -fy verb; source-to-target paths that skip the verb need review. |
+| -metry | Technical measurement combining form | Measurement or method/field of measuring; related to -meter. |
+| -scope | Instrument combining form | Device for viewing, observing, or examining. |
+| -genesis | Origin/formation combining form | Process or origin of formation/production. |
+| -mania | Preoccupation noun-forming element | Ranges from clinical compulsion to informal or humorous enthusiasm. |
+| -pathy | Multisense feeling/disease combining form | Feeling/relationship, disease/disorder, or therapeutic system; sense-specific. |
+| -ocracy | Government/rule combining form | System of government or power held by a specified class/group. |
+| -ose | Multisense suffix | Adjectival 'full of/characterized by' sense and technical sugar nomenclature are distinct. |
+| -ule | Diminutive/part noun suffix | Small unit, structure, or part; segmentation is often historical or technical. |
+
+Evidence: the U.S. National Library of Medicine [Lexical Tools suffix list](https://lhncbc.nlm.nih.gov/LSG/Projects/lvg/current/docs/designDoc/UDF/derivations/suffixList.html); Prćić (2019), [A bare-bones inferential dictionary of English lexical suffixes](https://lexikos.journals.ac.za/pub/article/download/1527/919/0); the University of Liverpool repository's [OED suffix inventory](https://livrepository.liverpool.ac.uk/3192220/1/18603506.pdf#page=199); and Project Gutenberg's historical [New Word-Analysis](https://www.gutenberg.org/cache/epub/19346/pg19346-images.html). The NLM inventory directly documents -ent, -itude, -metry, -mania, -ocracy, -ose, and -scope; the academic suffix inventories support learned adjectival and nominal forms, while the historical source supports the diminutive/part-forming -ule analysis.
+
+The 12 labels account for 230 MorphyNet source edge records in the current full inventory. This is a prioritization count, not a validation count. Every edge remains pending individual review, and no automatic positive triage rules or production approvals were added.

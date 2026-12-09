@@ -372,3 +372,17 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - All 8,857 human decisions remain pending; zero edges approved; production approval false.
 - Workflow run `48295466555` completed successfully with prefix overlay, preassessment, and generic decision-ledger compilation.
 - All changes remain on the research branch. `main` and the live app remain untouched.
+
+
+## Scientific and numerical prefix inventory expansion
+
+- Added nine high-frequency prefix labels to the reviewed prefix overlay: tetra-, phyto-, cardio-, myo-, phospho-, allo-, meso-, xeno-, and exo-.
+- These labels account for 942 source edge records in the full MorphyNet affix inventory. This is an inventory count, not a count of accepted or clean derivations.
+- Their form-level classifications preserve relevant distinctions and allomorphs: phyt-, my-, phosph-, all-, and xen-; the specialized biochemical use of phospho-; and the clipped standalone noun cardio versus the heart-related combining form.
+- Added per-form source citations from Collins, Oxford, the Language Portal of Canada, MedlinePlus, and IUPAC. Added regression tests and updated the prefix review documentation.
+- Reviewed prefix inventory now contains 71 labels. The complete affix inventory is expected to contain 102 classified labels after regeneration; 1,660 labels will remain unclassified.
+- No individual edge has been approved by this form-level update. Human decisions remain pending, and production approval remains false.
+- Data commit: `31556e169639bb87eba0f0a961b38591fa590e11`; test commit: `784e88eb6a414a1736652c813390f9503739c515`; documentation commit: `567c6fc53d0a015dbcabaa7ddcc17f96ae316343`.
+- CI validation is required before treating the expanded overlay and regenerated queue as verified.
+- All work remains on `research/word-family-expansion-2026-12-09`. Do not merge to `main` or modify production app data without explicit permission.
+

@@ -1,0 +1,904 @@
+{
+  "schema_version": 1,
+  "generated_by": "manual first-pass derivational prefix sense review",
+  "policy": {
+    "form_classification_only": true,
+    "edge_decisions_created": false,
+    "source_graph_changed": false,
+    "all_edge_approvals_pending": true,
+    "production_approved": false,
+    "classification_is_sense_specific": true
+  },
+  "source_note": "High-frequency prefix labels selected from the MorphyNet candidate inventory by edge count, excluding labels already covered by the combining-form review. Frequency is a prioritization signal only.",
+  "shared_sources": [
+    {
+      "name": "Cambridge Dictionary, Grammar: Prefixes",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/prefixes"
+    },
+    {
+      "name": "Oxford Guide to English Grammar, Prefixes",
+      "url": "https://www.seaproti.org/wp-content/uploads/2025/09/Oxford-Guide-to-English-Grammar.pdf#page=376"
+    },
+    {
+      "name": "ELT Concourse, Word Formation: Prefixes in English",
+      "url": "https://www.eltconcourse.com/training/inservice/lexicogrammar/wordformation.html"
+    },
+    {
+      "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+      "url": "https://medlineplus.gov/appendixa.html"
+    }
+  ],
+  "records": [
+    {
+      "affix_id": "prefix:non",
+      "form": "non",
+      "display_form": "non-",
+      "reviewed_class": "negative_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Expresses negation, absence, or lack of the base meaning; often forms adjectives and nouns without changing the basic category.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "payment→nonpayment",
+        "smoker→nonsmoker"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:un",
+      "form": "un",
+      "display_form": "un-",
+      "reviewed_class": "multisense_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Two major senses: negation/opposite with adjectives and reversal/removal of an action with verbs. Keep the two functions distinct.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "verb→verb"
+      ],
+      "illustrative_examples": [
+        "happy→unhappy",
+        "tie→untie"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:re",
+      "form": "re",
+      "display_form": "re-",
+      "reviewed_class": "multisense_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Usually means again or back; distinguish repeated action from return/back senses and from lexicalized words where re- is not productive.",
+      "pos_patterns": [
+        "verb→verb",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "write→rewrite",
+        "enter→re-enter"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:anti",
+      "form": "anti",
+      "display_form": "anti-",
+      "reviewed_class": "oppositional_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means against, opposed to, or preventing; commonly forms adjectives and nouns.",
+      "pos_patterns": [
+        "noun→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "war→antiwar",
+        "government→anti-government"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:pre",
+      "form": "pre",
+      "display_form": "pre-",
+      "reviewed_class": "temporal_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means before, earlier than, or in advance of the base event or period.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "war→prewar",
+        "history→prehistory"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:over",
+      "form": "over",
+      "display_form": "over-",
+      "reviewed_class": "multisense_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Can mean too much/excessively, above, or surpassing; verb and adjective formations must be sense-checked.",
+      "pos_patterns": [
+        "verb→verb",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "cook→overcook",
+        "confident→overconfident"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:sub",
+      "form": "sub",
+      "display_form": "sub-",
+      "reviewed_class": "locative_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means under, below, subordinate, or a subdivision of the base; technical senses vary by domain.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "marine→submarine",
+        "standard→substandard"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:super",
+      "form": "super",
+      "display_form": "super-",
+      "reviewed_class": "locative_degree_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means above, over, beyond, or exceptionally; distinguish spatial and degree senses.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "structure→superstructure",
+        "human→superhuman"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:inter",
+      "form": "inter",
+      "display_form": "inter-",
+      "reviewed_class": "relational_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means between, among, or mutually; commonly forms relational adjectives and verbs.",
+      "pos_patterns": [
+        "noun→noun",
+        "noun→adjective",
+        "verb→verb"
+      ],
+      "illustrative_examples": [
+        "national→international",
+        "act→interact"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:de",
+      "form": "de",
+      "display_form": "de-",
+      "reviewed_class": "multisense_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Can mean reverse/remove, reduce, or move down/from; the precise sense depends on the base and lexical history.",
+      "pos_patterns": [
+        "verb→verb",
+        "noun→verb"
+      ],
+      "illustrative_examples": [
+        "classify→declassify",
+        "contaminate→decontaminate"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:in",
+      "form": "in",
+      "display_form": "in-",
+      "reviewed_class": "homonymous_and_allomorphic_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Two distinct senses: negative/not, and locative in/into/within. The negative prefix has allomorphs il-, im-, and ir- before particular consonants; do not collapse the locative sense with negation.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "verb→verb"
+      ],
+      "illustrative_examples": [
+        "secure→insecure",
+        "put→input"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:mis",
+      "form": "mis",
+      "display_form": "mis-",
+      "reviewed_class": "manner_evaluative_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means wrongly, badly, or incorrectly; often forms verbs and nouns.",
+      "pos_patterns": [
+        "verb→verb",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "lead→mislead",
+        "use→misuse"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:co",
+      "form": "co",
+      "display_form": "co-",
+      "reviewed_class": "relational_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means together, jointly, or in partnership; often forms nouns, verbs, and adjectives.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→verb"
+      ],
+      "illustrative_examples": [
+        "author→coauthor",
+        "operate→cooperate"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:under",
+      "form": "under",
+      "display_form": "under-",
+      "reviewed_class": "multisense_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means beneath/below, insufficiently, or less than required; distinguish spatial and degree senses.",
+      "pos_patterns": [
+        "verb→verb",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "estimate→underestimate",
+        "cook→undercook"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:post",
+      "form": "post",
+      "display_form": "post-",
+      "reviewed_class": "temporal_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means after or subsequent to a time, event, or period.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "war→postwar",
+        "election→post-election"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:semi",
+      "form": "semi",
+      "display_form": "semi-",
+      "reviewed_class": "degree_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means half, partly, or to some extent; do not assume literal mathematical half in every lexicalized word.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "circle→semicircle",
+        "conscious→semiconscious"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:pseudo",
+      "form": "pseudo",
+      "display_form": "pseudo-",
+      "reviewed_class": "evaluative_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means false, pretended, or apparently but not genuinely the thing named by the base.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "science→pseudoscience",
+        "intellectual→pseudointellectual"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:out",
+      "form": "out",
+      "display_form": "out-",
+      "reviewed_class": "multisense_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Can mean surpass/exceed, perform better than, or be outside; distinguish verbal comparative uses from locative compounds.",
+      "pos_patterns": [
+        "verb→verb",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "run→outrun",
+        "perform→outperform"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:dis",
+      "form": "dis",
+      "display_form": "dis-",
+      "reviewed_class": "multisense_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Can express negation/opposition, reversal, removal, or separation; do not assign one gloss to every word.",
+      "pos_patterns": [
+        "verb→verb",
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "agree→disagree",
+        "qualify→disqualify"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:counter",
+      "form": "counter",
+      "display_form": "counter-",
+      "reviewed_class": "oppositional_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means against, in opposition to, or in response to; commonly forms nouns, verbs, and adjectives.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→verb"
+      ],
+      "illustrative_examples": [
+        "attack→counterattack",
+        "productive→counterproductive"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:intra",
+      "form": "intra",
+      "display_form": "intra-",
+      "reviewed_class": "locative_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means within or inside a group, body, or system; common in technical and learned formations.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "cellular→intracellular",
+        "network→intranet"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:trans",
+      "form": "trans",
+      "display_form": "trans-",
+      "reviewed_class": "locative_and_change_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means across or through; in some formations it also indicates transfer or change from one state/place to another.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→verb",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "atlantic→transatlantic",
+        "form→transform"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:meta",
+      "form": "meta",
+      "display_form": "meta-",
+      "reviewed_class": "multisense_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Can mean beyond, at a higher level, or about itself; preserve the distinct technical and self-referential senses.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "physics→metaphysics",
+        "language→metalanguage"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:pro",
+      "form": "pro",
+      "display_form": "pro-",
+      "reviewed_class": "attitudinal_and_directional_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Can mean in favour of/supporting, forward, or in place of; sense depends strongly on the base.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "democracy→prodemo​cracy",
+        "active→proactive"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:ultra",
+      "form": "ultra",
+      "display_form": "ultra-",
+      "reviewed_class": "degree_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means beyond, extremely, or exceeding the usual limit; often forms adjectives and nouns.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "compact→ultracompact",
+        "violet→ultraviolet"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:extra",
+      "form": "extra",
+      "display_form": "extra-",
+      "reviewed_class": "locative_degree_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means outside/beyond, or more than usual; distinguish the locative and degree senses.",
+      "pos_patterns": [
+        "noun→adjective",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "terrestrial→extraterrestrial",
+        "ordinary→extraordinary"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:mega",
+      "form": "mega",
+      "display_form": "mega-",
+      "reviewed_class": "degree_and_measure_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means very large or great; in measurement contexts it denotes a factor of one million. Keep general size and SI measurement senses separate.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "byte→megabyte",
+        "deal→mega-deal"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:mini",
+      "form": "mini",
+      "display_form": "mini-",
+      "reviewed_class": "degree_size_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means small, miniature, or reduced in scale; can form nouns and adjectives.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "bus→minibus",
+        "skirt→miniskirt"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:hyper",
+      "form": "hyper",
+      "display_form": "hyper-",
+      "reviewed_class": "degree_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means above, beyond, or excessive; common in medical and general formations.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "active→hyperactive",
+        "tension→hypertension"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:hypo",
+      "form": "hypo",
+      "display_form": "hypo-",
+      "reviewed_class": "degree_locative_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means under, below, or deficient; common in technical and medical formations.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "thermia→hypothermia",
+        "dermic→hypodermic"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:neo",
+      "form": "neo",
+      "display_form": "neo-",
+      "reviewed_class": "temporal_degree_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means new, recent, or revived; common in learned and cultural formations.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "classicism→neoclassicism",
+        "liberal→neoliberal"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    }
+  ]
+}

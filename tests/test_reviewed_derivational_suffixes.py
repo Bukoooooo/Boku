@@ -11,7 +11,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
 
     def test_expected_high_frequency_suffix_inventory_is_present(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 203)
+        self.assertEqual(len(records), 207)
         ids = {record["affix_id"] for record in records}
         for suffix in (
             "ly", "ness", "er", "able", "less", "like", "ing", "y",
@@ -536,3 +536,23 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_twenty_first_batch_preserves_multisense_and_borrowed_suffixes(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "suffix:ino": "multisense_physics_and_diminutive_suffix",
+            "suffix:ji": "South_Asian_honorific_suffix",
+            "suffix:licious": "expressive_blend_splinter_and_emergent_suffix",
+            "suffix:vore": "final_eater_consumption_combining_form",
+        }
+        for affix_id, classification in expected.items():
+            self.assertEqual(by_id[affix_id]["classification"], classification)
+            self.assertTrue(by_id[affix_id]["rationale"])
+            self.assertTrue(by_id[affix_id]["source_ids"])
+            self.assertEqual(by_id[affix_id]["edge_review_status"], "pending")
+            self.assertFalse(by_id[affix_id]["edge_approved"])
+            self.assertFalse(by_id[affix_id]["production_approved"])
+        self.assertIn("supersymmetric", by_id["suffix:ino"]["rationale"])
+        self.assertIn("honorific", by_id["suffix:ji"]["rationale"])
+        self.assertIn("splinter", by_id["suffix:licious"]["rationale"])
+        self.assertIn("consumes", by_id["suffix:vore"]["rationale"])

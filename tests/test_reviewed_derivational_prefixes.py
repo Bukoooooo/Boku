@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 340)
+        self.assertEqual(len(records), 345)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -542,6 +542,31 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
         self.assertIn("ketone", by_id["prefix:keto"]["rationale"])
         self.assertIn("lysis", by_id["prefix:lyso"]["rationale"])
         self.assertIn("cheek", by_id["prefix:bucco"]["rationale"])
+
+
+    def test_nineteenth_batch_preserves_five_spatial_and_technical_prefixes(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "prefix:infero": ("inferior_anatomical_direction_prefix", "high"),
+            "prefix:acousto": ("sound_scientific_combining_form", "high"),
+            "prefix:visco": ("viscosity_related_scientific_combining_form", "high"),
+            "prefix:roto": ("rotary_action_technical_combining_form", "medium"),
+            "prefix:quad": ("four_element_technical_prefix", "medium"),
+        }
+        for affix_id, (reviewed_class, confidence) in expected.items():
+            record = by_id[affix_id]
+            self.assertEqual(record["reviewed_class"], reviewed_class)
+            self.assertEqual(record["confidence"], confidence)
+            self.assertTrue(record["source_ids"])
+            self.assertEqual(record["edge_review_status"], "pending")
+            self.assertFalse(record["edge_approved"])
+            self.assertFalse(record["production_approved"])
+        self.assertIn("inferior", by_id["prefix:infero"]["rationale"])
+        self.assertIn("sound", by_id["prefix:acousto"]["rationale"])
+        self.assertIn("viscosity", by_id["prefix:visco"]["rationale"])
+        self.assertIn("rotary", by_id["prefix:roto"]["rationale"])
+        self.assertIn("four elements", by_id["prefix:quad"]["rationale"])
+        self.assertIn("clipped free form", by_id["prefix:quad"]["rationale"])
 
 if __name__ == "__main__":
     unittest.main()

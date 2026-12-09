@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 313)
+        self.assertEqual(len(records), 320)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -432,3 +432,26 @@ if __name__ == "__main__":
         self.assertIn("leuco-", by_id["prefix:leuko"]["rationale"])
         self.assertIn("physio-", by_id["prefix:physico"]["rationale"])
         self.assertIn("super-", by_id["prefix:supero"]["rationale"])
+
+    def test_fourteenth_batch_preserves_scientific_numerical_and_medical_forms(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "prefix:boro": "boron_chemical_combining_form",
+            "prefix:dermo": "skin_anatomical_combining_form_variant",
+            "prefix:deutero": "second_and_deuterium_scientific_combining_form",
+            "prefix:dodeca": "quantitative_twelve_combining_form",
+            "prefix:feto": "fetal_medical_combining_form",
+            "prefix:lexico": "lexical_words_and_lexicon_combining_form",
+            "prefix:quinque": "quantitative_five_latin_combining_form",
+            "prefix:spatio": "spatial_space_combining_form",
+        }
+        for affix_id, reviewed_class in expected.items():
+            self.assertEqual(by_id[affix_id]["reviewed_class"], reviewed_class)
+            self.assertTrue(by_id[affix_id]["rationale"])
+            self.assertTrue(by_id[affix_id]["source_ids"])
+            self.assertEqual(by_id[affix_id]["edge_review_status"], "pending")
+            self.assertFalse(by_id[affix_id]["edge_approved"])
+            self.assertFalse(by_id[affix_id]["production_approved"])
+        self.assertIn("deuterium", by_id["prefix:deutero"]["rationale"])
+        self.assertIn("penta-", by_id["prefix:quinque"]["rationale"])
+        self.assertIn("dermato-", by_id["prefix:dermo"]["rationale"])

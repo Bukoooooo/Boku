@@ -4653,6 +4653,1982 @@
       "human_notes": "",
       "edge_approved": false,
       "production_approved": false
+    },
+    {
+      "edge_id": "edge:bf2445734cd57012eb87",
+      "form": "hydro",
+      "source": "carbon",
+      "target": "hydrocarbon",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Hydrocarbon names a compound made of hydrogen and carbon. This uses the chemistry-related hydrogen sense of hydro-, not the ordinary water sense; the reviewed inventory explicitly separates these senses.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:56997a4492a51be368b4",
+      "form": "hydro",
+      "source": "chloride",
+      "target": "hydrochloride",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Hydrochloride is a salt formed by reaction with hydrochloric acid. The target is a recognized chemical formation using the hydrogen-related hydro- element; retain for human confirmation of the exact morphological segmentation.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:b493843dbb1ef1d40c43",
+      "form": "hydro",
+      "source": "dynamics",
+      "target": "hydrodynamics",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Hydrodynamics is the study of fluids in motion. The water/fluid sense of hydro- combines transparently with dynamics.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:eba4569f8b248e924890",
+      "form": "hydro",
+      "source": "electricity",
+      "target": "hydroelectricity",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Hydroelectricity is electricity generated using moving or falling water. The water-related hydro- element combines transparently with electricity.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:150b1ff65df94724fd2e",
+      "form": "hydro",
+      "source": "fluorocarbon",
+      "target": "hydrofluorocarbon",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A hydrofluorocarbon is a fluorocarbon containing hydrogen. This uses the chemistry-related hydrogen sense of hydro-, not the water sense.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:abad88be9eeefc40f123",
+      "form": "hydro",
+      "source": "kinetic",
+      "target": "hydrokinetic",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Hydrokinetic means relating to the motion of fluids, especially water. The water/fluid sense of hydro- specializes kinetic.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:747e84460bb19c85176b",
+      "form": "hydro",
+      "source": "kinetics",
+      "target": "hydrokinetics",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Hydrokinetics concerns the motion and forces of fluids. The target is a transparent water/fluid specialization of kinetics.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:bab11bb7ddfb4c20d399",
+      "form": "hydro",
+      "source": "statics",
+      "target": "hydrostatics",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Hydrostatics is the study of fluids at rest and the pressures they exert. The water/fluid sense of hydro- combines with statics.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:dee7f2058135a113a2d4",
+      "form": "hydro",
+      "source": "therapy",
+      "target": "hydrotherapy",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Hydrotherapy is treatment using water. This is a transparent water-related hydro- formation on therapy.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:d172668be90209f96a0d",
+      "form": "macro",
+      "source": "economic",
+      "target": "macroeconomic",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Macroeconomic concerns the economy as a whole or large-scale economic factors. The large-scale sense of macro- combines transparently with economic.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:eecb3665c1795514928b",
+      "form": "macro",
+      "source": "economics",
+      "target": "macroeconomics",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Macroeconomics studies economy-wide systems and aggregates. The target is a transparent large-scale specialization of economics.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:f7f81da71ff281e8f4fd",
+      "form": "macro",
+      "source": "economist",
+      "target": "macroeconomist",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A macroeconomist specializes in macroeconomics. The target is a plausible macro- formation on economist, though a layered route through macroeconomics plus -ist is also possible.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:ffdecb4991faf6b6546b",
+      "form": "macro",
+      "source": "evolution",
+      "target": "macroevolution",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Macroevolution concerns large-scale evolutionary patterns and changes. The target transparently applies macro- to evolution.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:dfd4e761d1c79c45245b",
+      "form": "macro",
+      "source": "molecular",
+      "target": "macromolecular",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Macromolecular means relating to very large molecules. The large-scale sense of macro- combines transparently with molecular.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:8d6665d6664076e79104",
+      "form": "macro",
+      "source": "molecule",
+      "target": "macromolecule",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A macromolecule is a very large molecule, often a polymer. This is a clear macro- plus molecule formation.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:cc884767fe1c0a317802",
+      "form": "magneto",
+      "source": "hydrodynamics",
+      "target": "magnetohydrodynamics",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Magnetohydrodynamics studies the behavior of electrically conducting fluids in magnetic fields. Magneto- adds the magnetic domain to hydrodynamics; the compound is technical and the exact layering should be checked by a specialist reviewer.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:16abf118003acd6fa085",
+      "form": "mono",
+      "source": "atomic",
+      "target": "monoatomic",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Monoatomic means consisting of single atoms rather than molecules. The one/single sense of mono- combines transparently with atomic.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:98751c5d78c09480065b",
+      "form": "mono",
+      "source": "chromatic",
+      "target": "monochromatic",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Monochromatic means consisting of or using one color or wavelength. The one/single sense of mono- combines transparently with chromatic.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:c680be8e3b52180ca228",
+      "form": "mono",
+      "source": "clonal",
+      "target": "monoclonal",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Monoclonal describes cells or antibodies derived from a single clone. The one/single sense of mono- is compatible with clonal.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:2d0614f4f641c1d89249",
+      "form": "mono",
+      "source": "hydrate",
+      "target": "monohydrate",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A monohydrate contains one molecule of water of crystallization per formula unit. The one/single sense of mono- combines with hydrate.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:63451b786c3fc54ab9f5",
+      "form": "mono",
+      "source": "lingual",
+      "target": "monolingual",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Monolingual means using or knowing one language. The one/single sense of mono- combines transparently with lingual.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:fecf070590d2ddd73b92",
+      "form": "mono",
+      "source": "mania",
+      "target": "monomania",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Monomania is an excessive or pathological preoccupation with one subject or idea. The one/single sense of mono- is compatible with mania.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:c831f7806f1dd4d1b294",
+      "form": "mono",
+      "source": "maniacal",
+      "target": "monomaniacal",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Monomaniacal describes someone or something characterized by monomania. This may be layered through monomania plus -ical rather than a direct mono- addition to maniacal; retain as a likely family candidate but require human review of the route.",
+      "assessment_sources": [
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        },
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:93180e8d61c552c1f1e3",
+      "form": "mono",
+      "source": "nuclear",
+      "target": "mononuclear",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Mononuclear means having one nucleus or relating to cells with one nucleus. The one/single sense of mono- combines transparently with nuclear.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:a48d29e27adc9908021c",
+      "form": "mono",
+      "source": "nucleate",
+      "target": "mononucleate",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Mononucleate means having a single nucleus. The one/single sense of mono- combines with nucleate.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:e02d2485a4f3ba7a89ce",
+      "form": "mono",
+      "source": "oxide",
+      "target": "monoxide",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Monoxide is an oxide containing one oxygen atom per molecule. The one sense of mono- combines with oxide.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:b02589efc989da2cbb73",
+      "form": "mono",
+      "source": "unsaturated",
+      "target": "monounsaturated",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Monounsaturated describes a compound with one point of unsaturation, especially a fatty acid with one double bond. The one/single sense of mono- specializes unsaturated.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:d76f9af88eb4b076eded",
+      "form": "morpho",
+      "source": "physiology",
+      "target": "morphophysiology",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Morphophysiology studies the relationship between form/structure and physiological function. Morpho- is a form/structure combining element and the target is a transparent compound with physiology.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:aab1766633dc26826f97",
+      "form": "poly",
+      "source": "amide",
+      "target": "polyamide",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A polyamide is a polymer containing repeating amide linkages. The many/multiple sense of poly- combines with amide.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:0bf9833ac9cd13177942",
+      "form": "poly",
+      "source": "atomic",
+      "target": "polyatomic",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Polyatomic means consisting of multiple atoms. The many/multiple sense of poly- combines transparently with atomic.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:1ac3a73681dbe8b925e5",
+      "form": "poly",
+      "source": "chromatic",
+      "target": "polychromatic",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Polychromatic means consisting of or displaying multiple colors or wavelengths. The many sense of poly- combines with chromatic.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:487a700cb6eddf50a0d0",
+      "form": "poly",
+      "source": "crystalline",
+      "target": "polycrystalline",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Polycrystalline describes a material composed of many crystals or crystallites. The many sense of poly- combines with crystalline.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:2713484e9137393f10f2",
+      "form": "poly",
+      "source": "ester",
+      "target": "polyester",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Polyester is a polymer whose repeating units contain ester linkages. The many sense of poly- combines with ester.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:f92143e2398318524884",
+      "form": "poly",
+      "source": "ethylene",
+      "target": "polyethylene",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Polyethylene is a polymer made from ethylene monomers. The many sense of poly- combines with ethylene.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:5bd83780dfa4158217ab",
+      "form": "poly",
+      "source": "peptide",
+      "target": "polypeptide",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A polypeptide is a chain of many amino acids linked by peptide bonds. The many sense of poly- combines with peptide.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:32f65c88024d4cf9b583",
+      "form": "poly",
+      "source": "phosphate",
+      "target": "polyphosphate",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A polyphosphate contains multiple linked phosphate units. The many sense of poly- combines with phosphate.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:3c1bff8f6de20c7e2590",
+      "form": "poly",
+      "source": "unsaturated",
+      "target": "polyunsaturated",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Polyunsaturated describes a fatty acid or compound with multiple double bonds. The many sense of poly- combines with unsaturated.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:d00bf43371655faee691",
+      "form": "poly",
+      "source": "valence",
+      "target": "polyvalence",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Polyvalence means having multiple valences or capacities for combination. The many sense of poly- is compatible with valence; technical definition and usage should be checked by human review.",
+      "assessment_sources": [
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        },
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:be7a78cddf58bebda78a",
+      "form": "poly",
+      "source": "valency",
+      "target": "polyvalency",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Polyvalency means having multiple valencies or binding capacities. The many sense of poly- is compatible with valency; retain the spelling variant as a separate source record.",
+      "assessment_sources": [
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        },
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:66bf8da4e5ab95622b5d",
+      "form": "psycho",
+      "source": "analysis",
+      "target": "psychoanalysis",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Psychoanalysis is a method and theory concerned with unconscious mental processes. Psycho- adds the mind-related domain to analysis.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/"
+        },
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:8faa95f92472ea88c0db",
+      "form": "psycho",
+      "source": "analyst",
+      "target": "psychoanalyst",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A psychoanalyst practices psychoanalysis. The target is a transparent psycho- formation on analyst.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/"
+        },
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:38b14a0e79bf712f9420",
+      "form": "psycho",
+      "source": "analyze",
+      "target": "psychoanalyze",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "To psychoanalyze is to analyze someone or something using psychoanalytic methods. The target is a transparent psycho- formation on analyze.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/"
+        },
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:e85eec2beb4d1c4cc333",
+      "form": "psycho",
+      "source": "drama",
+      "target": "psychodrama",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Psychodrama is a form of psychotherapy using dramatic enactment. Psycho- adds the psychological domain to drama.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:e060e3909e1200b53487",
+      "form": "psycho",
+      "source": "dynamics",
+      "target": "psychodynamics",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Psychodynamics concerns the interacting mental or emotional forces and processes in a person. Psycho- combines with dynamics.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:216f2fb7a46c8496880d",
+      "form": "psycho",
+      "source": "linguistic",
+      "target": "psycholinguistic",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Psycholinguistic means relating to the psychological processes involved in language. Psycho- specializes linguistic.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:c603c884d1eb85fba233",
+      "form": "psycho",
+      "source": "linguistics",
+      "target": "psycholinguistics",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Psycholinguistics studies the psychological processes involved in language acquisition and use. Psycho- specializes linguistics.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:8df6af446bb3fb62a9cb",
+      "form": "psycho",
+      "source": "pathology",
+      "target": "psychopathology",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Psychopathology is the study or manifestation of mental disorders. Psycho- specializes pathology to mental processes and disorders.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:179db179eabdfc8070b9",
+      "form": "psycho",
+      "source": "physics",
+      "target": "psychophysics",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Psychophysics studies relationships between physical stimuli and psychological sensations or perceptions. Psycho- combines with physics in a recognized technical compound.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:8de0bf1363c267d329ea",
+      "form": "psycho",
+      "source": "physiology",
+      "target": "psychophysiology",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Psychophysiology studies relationships between psychological processes and physiological functions. Psycho- specializes physiology.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:39b308c91b9461328434",
+      "form": "psycho",
+      "source": "sexual",
+      "target": "psychosexual",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Psychosexual means relating to psychological aspects of sexuality or sexual development. Psycho- specializes sexual.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:5003a4c4ff9807a547ff",
+      "form": "psycho",
+      "source": "therapy",
+      "target": "psychotherapy",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Psychotherapy is treatment of mental or emotional disorders through psychological methods. Psycho- combines transparently with therapy.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology",
+          "url": "https://dictionary.apa.org/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:0ef99db960fe3059bcae",
+      "form": "radio",
+      "source": "activity",
+      "target": "radioactivity",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Radioactivity is the spontaneous emission of radiation from unstable atomic nuclei. This is the radiation-related technical sense of radio-, not the clipped broadcast noun.",
+      "assessment_sources": [
+        {
+          "name": "NASA Thesaurus, Volume 1",
+          "url": "https://sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:933be4e7753aa15869a6",
+      "form": "radio",
+      "source": "biology",
+      "target": "radiobiology",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Radiobiology studies the effects of radiation on living organisms. The radiation-related radio- sense combines with biology.",
+      "assessment_sources": [
+        {
+          "name": "NASA Thesaurus, Volume 1",
+          "url": "https://sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:09a75d191843ee5d796a",
+      "form": "radio",
+      "source": "carbon",
+      "target": "radiocarbon",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Radiocarbon is the radioactive isotope carbon-14. The radiation/radioactivity-related sense of radio- combines with carbon.",
+      "assessment_sources": [
+        {
+          "name": "NASA Thesaurus, Volume 1",
+          "url": "https://sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:078b085e181a5be0a497",
+      "form": "radio",
+      "source": "chemistry",
+      "target": "radiochemistry",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Radiochemistry studies radioactive substances and chemical processes involving radionuclides. The radiation-related radio- sense specializes chemistry.",
+      "assessment_sources": [
+        {
+          "name": "NASA Thesaurus, Volume 1",
+          "url": "https://sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:12073a6b2ed0c0e57a56",
+      "form": "radio",
+      "source": "communication",
+      "target": "radiocommunication",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Radiocommunication is communication by radio waves. The radio-wave sense of radio- combines with communication.",
+      "assessment_sources": [
+        {
+          "name": "NASA Thesaurus, Volume 1",
+          "url": "https://sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf"
+        },
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:597d2a0c219e32b02dfd",
+      "form": "radio",
+      "source": "immunoassay",
+      "target": "radioimmunoassay",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Radioimmunoassay is an immunoassay using radioactive labels or tracers. The radiation-related radio- sense specializes immunoassay.",
+      "assessment_sources": [
+        {
+          "name": "NASA Thesaurus, Volume 1",
+          "url": "https://sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf"
+        },
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:2e64c7aadae5c538dc63",
+      "form": "radio",
+      "source": "location",
+      "target": "radiolocation",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Radiolocation determines the location of objects using radio waves or radio signals. The radio-wave sense combines with location.",
+      "assessment_sources": [
+        {
+          "name": "NASA Thesaurus, Volume 1",
+          "url": "https://sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf"
+        },
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:53722dd174d90565214d",
+      "form": "radio",
+      "source": "protection",
+      "target": "radioprotection",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Radioprotection concerns protection against ionizing radiation. The radiation-related radio- sense specializes protection.",
+      "assessment_sources": [
+        {
+          "name": "NASA Thesaurus, Volume 1",
+          "url": "https://sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:12433ce69c0c35e789a8",
+      "form": "radio",
+      "source": "sensitivity",
+      "target": "radiosensitivity",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Radiosensitivity is sensitivity to radiation. The radiation-related radio- sense combines with sensitivity.",
+      "assessment_sources": [
+        {
+          "name": "NASA Thesaurus, Volume 1",
+          "url": "https://sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:4c574f83a601c0dddff7",
+      "form": "radio",
+      "source": "therapy",
+      "target": "radiotherapy",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Radiotherapy is treatment using ionizing radiation. The radiation-related radio- sense combines with therapy.",
+      "assessment_sources": [
+        {
+          "name": "NASA Thesaurus, Volume 1",
+          "url": "https://sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf"
+        },
+        {
+          "name": "Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:65d728028f3e1f3be38d",
+      "form": "tele",
+      "source": "communicate",
+      "target": "telecommunicate",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Telecommunicate means to communicate over a distance, especially by electronic means. The distance-related tele- sense combines with communicate.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:8d085b3e03b938b8a576",
+      "form": "tele",
+      "source": "communication",
+      "target": "telecommunication",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Telecommunication is communication over a distance by electronic or electrical means. The distance-related tele- sense combines with communication.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:10090c38022ccfe475c0",
+      "form": "tele",
+      "source": "conference",
+      "target": "teleconference",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A teleconference is a conference conducted among participants in different locations using telecommunications. Tele- adds the distance element to conference.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:7881b2f08962195cc64d",
+      "form": "tele",
+      "source": "kinesis",
+      "target": "telekinesis",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Telekinesis refers to purported movement of objects at a distance by mental power. The distance-related tele- sense combines with kinesis; the paranormal claim in the definition is not an endorsement of its reality.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:b2e5357ffb79509952b8",
+      "form": "tele",
+      "source": "kinetic",
+      "target": "telekinetic",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Telekinetic means relating to telekinesis. The target is a plausible adjective formed on the telekinesis base, potentially layered rather than a direct tele- + kinetic construction.",
+      "assessment_sources": [
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        },
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:63881d06d457689d77a0",
+      "form": "tele",
+      "source": "printer",
+      "target": "teleprinter",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A teleprinter transmits and receives typed messages over a communications link. Tele- adds the distance/remote communication sense to printer.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:7dcc9f9ebe0ae96ac49f",
+      "form": "tele",
+      "source": "worker",
+      "target": "teleworker",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A teleworker performs work remotely, usually using telecommunications. The distance/remote sense of tele- combines with worker.",
+      "assessment_sources": [
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        },
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:c4fe478d5dd28b6e5204",
+      "form": "thermo",
+      "source": "chemistry",
+      "target": "thermochemistry",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Thermochemistry studies heat changes accompanying chemical reactions and physical transformations. Thermo- adds the heat domain to chemistry.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:37507f0811b11d0fffb8",
+      "form": "thermo",
+      "source": "dynamics",
+      "target": "thermodynamics",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Thermodynamics studies heat, work, temperature, and energy. Thermo- combines transparently with dynamics.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Ingo Plag, Word-Formation in English, section on combining forms",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/english%20books/Ingo%20Plag-Word-Formation%20in%20English%20%28Cambridge%20Textbooks%20in%20Linguistics%29%20%282003%29.pdf#page=172"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:48c26e0839300fabc14b",
+      "form": "thermo",
+      "source": "electricity",
+      "target": "thermoelectricity",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Thermoelectricity concerns electrical effects produced by temperature differences or heat-related electrical phenomena. Thermo- specializes electricity.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:2c674df0f42a37b14e58",
+      "form": "thermo",
+      "source": "nuclear",
+      "target": "thermonuclear",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Thermonuclear means involving nuclear reactions at very high temperatures. Thermo- adds the heat/temperature domain to nuclear.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:a694fce694a5a32c0d46",
+      "form": "thermo",
+      "source": "receptor",
+      "target": "thermoreceptor",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A thermoreceptor detects temperature or heat. Thermo- combines transparently with receptor.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:96df1c2f2eeb561b1dd2",
+      "form": "thermo",
+      "source": "regulator",
+      "target": "thermoregulator",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A thermoregulator is a mechanism or device that regulates temperature. Thermo- adds the heat/temperature domain to regulator.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:e7e8e4718fe31fd92842",
+      "form": "thermo",
+      "source": "therapy",
+      "target": "thermotherapy",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Thermotherapy is treatment using heat. Thermo- combines transparently with therapy.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:24ae72daf8f9e2ec4f33",
+      "form": "zoo",
+      "source": "keeper",
+      "target": "zookeeper",
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "The target is ordinarily a keeper employed at a zoo, where zoo is the clipped noun for zoological garden. That is distinct from the animal-related combining-form sense of zoo-/zo-. Do not count this as evidence for the reviewed animal combining-form sense; retain for a human decision about a separate clipping/compound analysis.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
     }
   ]
 }

@@ -11,7 +11,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
 
     def test_expected_high_frequency_suffix_inventory_is_present(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 149)
+        self.assertEqual(len(records), 161)
         ids = {record["affix_id"] for record in records}
         for suffix in (
             "ly", "ness", "er", "able", "less", "like", "ing", "y",
@@ -326,6 +326,34 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
         self.assertIn("layered", by_id["suffix:fication"]["rationale"])
         self.assertIn("combining form", by_id["suffix:scope"]["rationale"])
         self.assertIn("distinct uses", by_id["suffix:ose"]["rationale"])
+
+
+    def test_fifteenth_batch_preserves_learned_and_technical_suffixes(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "suffix:ent": "multisense_adjective_and_agent_noun_suffix",
+            "suffix:atic": "learned_multisense_adjective_suffix",
+            "suffix:itude": "abstract_quality_and_state_noun_suffix",
+            "suffix:fication": "layered_fy_plus_ation_process_noun_sequence",
+            "suffix:metry": "technical_measurement_noun_combining_form",
+            "suffix:scope": "instrument_for_viewing_noun_combining_form",
+            "suffix:genesis": "origin_or_formation_noun_combining_form",
+            "suffix:mania": "obsessive_preoccupation_noun_forming_combining_element",
+            "suffix:pathy": "multisense_feeling_disease_noun_combining_form",
+            "suffix:ocracy": "government_or_rule_system_noun_combining_form",
+            "suffix:ose": "multisense_adjective_and_chemical_nomenclature_suffix",
+            "suffix:ule": "diminutive_or_part_noun_suffix",
+        }
+        for key, classification in expected.items():
+            self.assertEqual(by_id[key]["classification"], classification)
+            self.assertTrue(by_id[key]["source_ids"])
+            self.assertEqual(by_id[key]["edge_review_status"], "pending")
+            self.assertFalse(by_id[key]["edge_approved"])
+            self.assertFalse(by_id[key]["production_approved"])
+        self.assertIn("intermediate -fy verb", by_id["suffix:fication"]["rationale"])
+        self.assertIn("clinical", by_id["suffix:mania"]["rationale"])
+        self.assertIn("sugar", by_id["suffix:ose"]["rationale"])
+
 
 
 if __name__ == "__main__":

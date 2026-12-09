@@ -41,6 +41,7 @@ class AnchorCandidateNeighborhoodTests(unittest.TestCase):
                     "member_count": 2, "member_node_ids": ["cyclea#noun", "cycleb#noun"],
                 },
             ],
+            "cycle_edge_ids": ["cycle-a-b", "cycle-b-a"],
             "edges": [
                 edge("e1", "base#noun", "derived#noun"),
                 edge("e2", "base#verb", "shared#noun", reasons=["possible_inflection_or_comparative_suffix"]),
@@ -92,6 +93,8 @@ class AnchorCandidateNeighborhoodTests(unittest.TestCase):
         self.assertEqual(set(uncovered), {"cyclea#noun", "cycleb#noun"})
         self.assertEqual(uncovered["cyclea#noun"]["incoming_within_cluster_edge_ids"], ["cycle-b-a"])
         self.assertEqual(uncovered["cyclea#noun"]["outgoing_within_cluster_edge_ids"], ["cycle-a-b"])
+        self.assertEqual(uncovered["cyclea#noun"]["cycle_edge_ids"], ["cycle-a-b", "cycle-b-a"])
+        self.assertTrue(uncovered["cyclea#noun"]["cycle_candidate"])
         self.assertEqual(out["stats"]["source_nodes_not_covered_by_anchor_or_root_neighborhoods"], 2)
         self.assertEqual(out["stats"]["source_nodes_covered_by_anchor_or_root_neighborhoods"], 4)
 

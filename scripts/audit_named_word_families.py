@@ -34,8 +34,8 @@ def main():
     seed_data=json.loads(a.seeds.read_text(encoding="utf-8"))
     evidence_data=json.loads(a.external_evidence.read_text(encoding="utf-8")) if a.external_evidence else {"evidence_notes": []}
     evidence_by_family={x["family_id"]:x for x in evidence_data.get("evidence_notes",[])}
-    edge_by_id={e["edge_id"]:e for e in edges}
     nodes=graph.get("nodes",[]); edges=graph.get("edges",[])
+    edge_by_id={e["edge_id"]:e for e in edges}
     by_lemma=defaultdict(list); by_id={n["node_id"]:n for n in nodes}
     for n in nodes: by_lemma[n.get("lemma","")].append(n)
     clusters={c["cluster_id"]:c for c in graph.get("exploratory_clusters",[])}

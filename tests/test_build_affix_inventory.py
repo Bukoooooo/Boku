@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.build_affix_inventory import build_inventory
+from scripts.build_affix_inventory import build_inventory, render_report
 
 
 class AffixInventoryTests(unittest.TestCase):
@@ -116,6 +116,10 @@ class AffixInventoryTests(unittest.TestCase):
         self.assertEqual(by_id["suffix:gen"]["classification"], "final_combining_form")
         self.assertEqual(by_id["suffix:gen"]["classification_senses"][0]["meaning"], "that which produces")
         self.assertFalse(by_id["prefix:astro"]["production_approved"])
+        self.assertEqual(sum(item["classification"] is not None for item in records), 2)
+        report = render_report(records, {"classified_affix_labels": 2, "unclassified_affix_labels": 1}, "abc")
+        self.assertIn("Form-level classifications are not edge approvals", report)
+        self.assertIn("Unclassified labels remain pending classification", report)
 
     def test_empty_morpheme_is_not_an_inventory_item(self):
         candidates = {"groups": [{"relationships": [

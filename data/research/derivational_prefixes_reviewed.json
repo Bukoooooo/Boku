@@ -182,6 +182,102 @@
     {
       "name": "Collins English Dictionary, stereo- combining form",
       "url": "https://www.collinsdictionary.com/dictionary/english/stereo"
+    },
+    {
+      "name": "Merck Manual, Understanding Medical Terms",
+      "url": "https://www.merckmanuals.com/home/resourcespages/medical-terms"
+    },
+    {
+      "name": "Biotext, Common Medical Prefixes and Suffixes quick guide",
+      "url": "https://contentmanual.com.au/sites/default/files/documents/2024-10/BCM-QuickGuides-Medicalprefixes-10%2830Oct24%29.pdf"
+    },
+    {
+      "name": "CUNY, Medical Terminology for Healthcare Professions: Prefixes",
+      "url": "https://cuny.manifoldapp.org/read/medical-terminology-for-healthcare-professions-775ba2f9-96ff-4b32-89eb-4baada40cbee/section/eb8bfffd-87e4-4125-8fda-7121220116ff"
+    },
+    {
+      "name": "Iacobini & Giuliani (2010), A multidimensional approach to neoclassical combining forms",
+      "url": "https://www.academia.edu/14117138/Iacobini_Claudio_Giuliani_Alessandro_2010_A_multidimensional_approach_to_neoclassical_combining_forms_Italian_Journal_of_Linguistics_22_pp_287_316"
+    },
+    {
+      "name": "Collins English Dictionary, sero-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/sero"
+    },
+    {
+      "name": "Dictionary.com, eigen-",
+      "url": "https://www.dictionary.com/browse/eigen"
+    },
+    {
+      "name": "Cambridge Dictionary, techno-",
+      "url": "https://dictionary.cambridge.org/dictionary/english/techno"
+    },
+    {
+      "name": "Collins English Dictionary, agro-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/agro"
+    },
+    {
+      "name": "Collins English Dictionary, mechano-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/mechano"
+    },
+    {
+      "name": "Collins English Dictionary, metallo-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/metallo"
+    },
+    {
+      "name": "Collins English Dictionary, fluoro-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/fluoro"
+    },
+    {
+      "name": "Collins English Dictionary, cyclo-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/cyclo"
+    },
+    {
+      "name": "Dictionary.com, gyro-",
+      "url": "https://www.dictionary.com/browse/gyro"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, quadri-",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/quadri"
+    },
+    {
+      "name": "Cambridge Dictionary, omni-",
+      "url": "https://dictionary.cambridge.org/dictionary/english/omni"
+    },
+    {
+      "name": "Etymonline, pluri-",
+      "url": "https://www.etymonline.com/word/pluri-"
+    },
+    {
+      "name": "Dictionary.com, thio-",
+      "url": "https://www.dictionary.com/browse/thio"
+    },
+    {
+      "name": "NIST, Metric (SI) Prefixes",
+      "url": "https://www.nist.gov/pml/owm/metric-si-prefixes"
+    },
+    {
+      "name": "Collins English Dictionary, dorso-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/dorso"
+    },
+    {
+      "name": "Collins English Dictionary, normo-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/normo"
+    },
+    {
+      "name": "Dictionary.com, andro-",
+      "url": "https://www.dictionary.com/browse/andro"
+    },
+    {
+      "name": "Collins English Dictionary, oxy-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/oxy"
+    },
+    {
+      "name": "Collins English Dictionary, holo-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/holo"
+    },
+    {
+      "name": "Taber's Medical Dictionary, osmo-",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/733045/all/osmo___2_"
     }
   ],
   "records": [
@@ -2342,6 +2438,798 @@
       ],
       "source_ids": [
         42
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:sero",
+      "form": "sero",
+      "display_form": "sero-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to serum, especially in serology and serum-based medical terminology.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "logy→serology",
+        "therapy→serotherapy"
+      ],
+      "source_ids": [
+        47,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:eigen",
+      "form": "eigen",
+      "display_form": "eigen-",
+      "reviewed_class": "technical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means characteristic, proper, or one's own in mathematical and scientific terms; from German eigen.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "value→eigenvalue",
+        "vector→eigenvector"
+      ],
+      "source_ids": [
+        48,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:techno",
+      "form": "techno",
+      "display_form": "techno-",
+      "reviewed_class": "technology_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to technology, technical systems, machines, or technological methods. Cambridge identifies it as a prefix meaning relating to or involving technology.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "phile→technophile",
+        "economic→technoeconomic"
+      ],
+      "source_ids": [
+        49,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:agro",
+      "form": "agro",
+      "display_form": "agro-",
+      "reviewed_class": "agricultural_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to fields, soil, crop production, or agriculture; distinguish it from the Latin-derived agri- variant.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "chemical→agrochemical",
+        "forestry→agroforestry"
+      ],
+      "source_ids": [
+        50,
+        44,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:histo",
+      "form": "histo",
+      "display_form": "histo-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to tissue; common in histology, histopathology, and tissue-based medical terminology.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "logy→histology",
+        "pathology→histopathology"
+      ],
+      "source_ids": [
+        43,
+        44,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:mechano",
+      "form": "mechano",
+      "display_form": "mechano-",
+      "reviewed_class": "mechanical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Represents machine, mechanical action, or mechanical stimulation in scientific compounds.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "receptor→mechanoreceptor",
+        "transduction→mechanotransduction"
+      ],
+      "source_ids": [
+        51,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:pharmaco",
+      "form": "pharmaco",
+      "display_form": "pharmaco-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to drugs, medicines, or pharmacological action.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "logy→pharmacology",
+        "kinetics→pharmacokinetics"
+      ],
+      "source_ids": [
+        43,
+        44,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:vaso",
+      "form": "vaso",
+      "display_form": "vaso-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to a vessel, especially a blood vessel; common in vascular physiology and medicine.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "constriction→vasoconstriction",
+        "dilation→vasodilation"
+      ],
+      "source_ids": [
+        43,
+        44,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:lipo",
+      "form": "lipo",
+      "display_form": "lipo-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to fat, fatty tissue, or lipids. Distinguish general lipid senses from anatomical uses.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "suction→liposuction",
+        "protein→lipoprotein"
+      ],
+      "source_ids": [
+        43,
+        44,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:gyro",
+      "form": "gyro",
+      "display_form": "gyro-",
+      "reviewed_class": "technical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means ring, circle, spiral, or rotating/gyrating motion; common in mechanical and physics terms.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "scope→gyroscope",
+        "magnetic→gyromagnetic"
+      ],
+      "source_ids": [
+        55,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:patho",
+      "form": "patho",
+      "display_form": "patho-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to disease, suffering, or pathological conditions; common in medical and scientific compounds.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "logy→pathology",
+        "physiology→pathophysiology"
+      ],
+      "source_ids": [
+        43,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:metallo",
+      "form": "metallo",
+      "display_form": "metallo-",
+      "reviewed_class": "chemical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Denotes metal or a metal-containing relation; variants include metall- before vowels.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "graphy→metallography",
+        "oid→metalloid"
+      ],
+      "source_ids": [
+        52,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:pyro",
+      "form": "pyro",
+      "display_form": "pyro-",
+      "reviewed_class": "temperature_and_fire_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to fire, heat, or fever; the intended sense depends on the technical domain.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "technic→pyrotechnic",
+        "genic→pyrogenic"
+      ],
+      "source_ids": [
+        43,
+        45,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:fluoro",
+      "form": "fluoro",
+      "display_form": "fluoro-",
+      "reviewed_class": "chemical_multisense_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Two distinct technical senses: presence of fluorine/fluoride, and fluorescence. Keep them separate during edge review.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "carbon→fluorocarbon",
+        "scope→fluoroscopy"
+      ],
+      "source_ids": [
+        53,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:osmo",
+      "form": "osmo",
+      "display_form": "osmo-",
+      "reviewed_class": "technical_multisense_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Primarily denotes osmosis in terms such as osmoregulation and osmometer; older technical sources also record odor/smell and osmium-related analyses for related osm- forms.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "regulation→osmoregulation",
+        "meter→osmometer"
+      ],
+      "source_ids": [
+        66,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:cyclo",
+      "form": "cyclo",
+      "display_form": "cyclo-",
+      "reviewed_class": "technical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Indicates a circle, ring, wheel, or cyclic compound; distinguish the combining form from the independent noun cyclo (a cycle-rickshaw).",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "hexane→cyclohexane",
+        "tron→cyclotron"
+      ],
+      "source_ids": [
+        54,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:onco",
+      "form": "onco",
+      "display_form": "onco-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to tumors or tumor formation; common in oncology and cancer terminology.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "logy→oncology",
+        "gene→oncogene"
+      ],
+      "source_ids": [
+        43,
+        44,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:oxy",
+      "form": "oxy",
+      "display_form": "oxy-",
+      "reviewed_class": "chemical_multisense_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Distinct senses include oxygen/oxygen-containing and Greek sharp, acute, or acid. The correct sense depends on the target word.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "hemoglobin→oxyhemoglobin",
+        "tone→oxytone"
+      ],
+      "source_ids": [
+        64,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:holo",
+      "form": "holo",
+      "display_form": "holo-",
+      "reviewed_class": "whole_complete_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means whole, entire, or complete; Greek holos. Keep separate from the independent noun holo as shorthand for hologram.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "graph→holograph",
+        "type→holotype"
+      ],
+      "source_ids": [
+        65,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:quadri",
+      "form": "quadri",
+      "display_form": "quadri-",
+      "reviewed_class": "quantitative_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means four or having four; Latin-derived, with variants quadr-, quadra-, and quadru- in particular environments.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "lateral→quadrilateral",
+        "plet→quadruplet"
+      ],
+      "source_ids": [
+        56,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:normo",
+      "form": "normo",
+      "display_form": "normo-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means normal or close to the norm, especially in medical and biological terminology.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "cyte→normocyte",
+        "tension→normotension"
+      ],
+      "source_ids": [
+        62,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:hepato",
+      "form": "hepato",
+      "display_form": "hepato-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to the liver; common in anatomy, pathology, and medical terminology.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "logy→hepatology",
+        "itis→hepatitis"
+      ],
+      "source_ids": [
+        43,
+        44,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:omni",
+      "form": "omni",
+      "display_form": "omni-",
+      "reviewed_class": "quantitative_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means all, everywhere, or involving everything; Latin-derived.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "present→omnipresent",
+        "scient→omniscient"
+      ],
+      "source_ids": [
+        57,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:pluri",
+      "form": "pluri",
+      "display_form": "pluri-",
+      "reviewed_class": "quantitative_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means more than one, several, or many; Latin-derived and related in meaning to multi- and poly-.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "lingual→plurilingual",
+        "cellular→pluricellular"
+      ],
+      "source_ids": [
+        58,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:thio",
+      "form": "thio",
+      "display_form": "thio-",
+      "reviewed_class": "chemical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Indicates sulfur, especially replacement of oxygen by sulfur in chemical nomenclature; variant thi- occurs before vowels.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "urea→thiourea",
+        "sulfate→thiosulfate"
+      ],
+      "source_ids": [
+        59,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:milli",
+      "form": "milli",
+      "display_form": "milli-",
+      "reviewed_class": "quantitative_measure_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "SI prefix meaning one thousandth (10⁻³). Keep the exact metric sense separate from non-SI words beginning with milli.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "gram→milligram",
+        "second→millisecond"
+      ],
+      "source_ids": [
+        60,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:hemo",
+      "form": "hemo",
+      "display_form": "hemo-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to blood; variants include hem-, hema-, hemat-, and hemato-. Distinguish spelling variants from separate roots.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "globin→hemoglobin",
+        "logy→hematology"
+      ],
+      "source_ids": [
+        43,
+        44,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:dorso",
+      "form": "dorso",
+      "display_form": "dorso-",
+      "reviewed_class": "anatomical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to the dorsum or dorsal/back region; variants include dorsi- and dors-.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "ventral→dorsoventral",
+        "lateral→dorsolateral"
+      ],
+      "source_ids": [
+        61,
+        44,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:adipo",
+      "form": "adipo",
+      "display_form": "adipo-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to fat or fatty tissue; common in anatomy and cell biology.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "cyte→adipocyte",
+        "ose→adipose"
+      ],
+      "source_ids": [
+        43,
+        44,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:andro",
+      "form": "andro",
+      "display_form": "andro-",
+      "reviewed_class": "biological_multisense_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means male or masculine; in botany it can also refer to stamens or anthers. Preserve these distinct senses.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "gen→androgen",
+        "gynous→androgynous"
+      ],
+      "source_ids": [
+        63,
+        45,
+        46
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

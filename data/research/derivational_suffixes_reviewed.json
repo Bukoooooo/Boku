@@ -786,6 +786,38 @@
     {
       "name": "NSW Department of Education, suggested morpheme sequence for -ance/-ence",
       "url": "https://education.nsw.gov.au/content/dam/main-education/en/home/teaching-and-learning/curriculum/literacy-and-numeracy/professional-learning/myplfile/morphemes-suggested-sequence.pdf#page=15"
+    },
+    {
+      "name": "Collins English Dictionary, -nik suffix",
+      "url": "https://www.collinsdictionary.com/dictionary/english/nik"
+    },
+    {
+      "name": "Collins English Dictionary, -tron combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/tron"
+    },
+    {
+      "name": "IUPAC Blue Book, ketone suffix -one",
+      "url": "https://iupac.qmul.ac.uk/BlueBook/P6.html"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, -ancy suffix",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/ancy"
+    },
+    {
+      "name": "Collins English Dictionary, -ard suffix",
+      "url": "https://www.collinsdictionary.com/dictionary/english/ard"
+    },
+    {
+      "name": "Collins English Dictionary, -ier suffix",
+      "url": "https://www.collinsdictionary.com/dictionary/english/ier"
+    },
+    {
+      "name": "Cambridge Guide to English Usage, -y/-ey spelling and suffix forms",
+      "url": "https://content.fimsschools.com/ebooks/English%2001/The%20Cambridge%20Guide%20to%20English%20Usage.pdf#page=599"
+    },
+    {
+      "name": "Aronoff et al., Self-organization in the spelling of English suffixes",
+      "url": "https://linguistics.stonybrook.edu/faculty/mark.aronoff/files/Self-organization%20in%20the%20spelling%20of%20English%20suffixes.pdf#page=21"
     }
   ],
   "records": [
@@ -1083,6 +1115,31 @@
       "production_approved": false
     },
     {
+      "affix_id": "suffix:ancy",
+      "morpheme": "ancy",
+      "classification": "abstract_state_or_quality_noun_suffix",
+      "confidence": "high",
+      "rationale": "Oxford defines -ancy as a noun suffix denoting a state or quality (expectancy). It is related to -ance/-ency and often occurs with stems ending in -ant or verbs/adjectives with stem alternation. Verify the immediate base and the state/quality meaning; do not assume every sequence -ancy is productive or distinct from -ance/-ency.",
+      "pos_patterns": [
+        "verb→noun",
+        "adjective→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "expectancy",
+        "hesitancy",
+        "vacancy",
+        "consultancy",
+        "accountancy"
+      ],
+      "source_ids": [
+        197
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "suffix:ane",
       "morpheme": "ane",
       "classification": "chemical_saturated_hydrocarbon_nomenclature_suffix",
@@ -1146,6 +1203,31 @@
       ],
       "source_ids": [
         108
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ard",
+      "morpheme": "ard",
+      "classification": "person_characterized_by_action_or_quality_noun_suffix",
+      "confidence": "high",
+      "rationale": "The suffix -ard forms nouns for a person who performs an activity, often excessively, or is characterized by a quality; modern uses are frequently pejorative (drunkard, dullard, sluggard). It has a complex history involving Old French and Germanic name elements, and many words ending in -ard are lexicalized or unrelated (Bernard, bastard). Review register and segmentation for every edge.",
+      "pos_patterns": [
+        "adjective→noun",
+        "verb→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "drunkard",
+        "dullard",
+        "sluggard",
+        "braggart",
+        "wizard"
+      ],
+      "source_ids": [
+        198
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -2174,6 +2256,33 @@
       "production_approved": false
     },
     {
+      "affix_id": "suffix:ey",
+      "morpheme": "ey",
+      "classification": "orthographic_variant_of_adjectival_y_and_heterogeneous_noun_ending",
+      "confidence": "medium",
+      "rationale": "Final -ey sometimes represents the adjectival suffix -y where spelling retains or inserts e (clayey, gooey, phoney), but many nouns ending in -ey are not suffixal (fogey, donkey, trolley, whisky). Cambridge usage guidance and spelling research document this mixed distribution. Treat -ey as an orthographic realization of -y only when the base and adjective meaning support it; otherwise it is merely a surface ending.",
+      "pos_patterns": [
+        "noun→adjective",
+        "adjective→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "clayey",
+        "gooey",
+        "phoney",
+        "cagey",
+        "fogey",
+        "donkey"
+      ],
+      "source_ids": [
+        200,
+        201
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "suffix:ferous",
       "morpheme": "ferous",
       "classification": "adjectival_bearing_combining_form",
@@ -2743,6 +2852,31 @@
       "source_ids": [
         36,
         37
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ier",
+      "morpheme": "ier",
+      "classification": "multisense_person_and_trade_noun_suffix_variant",
+      "confidence": "high",
+      "rationale": "The ending -ier has several histories: a variant of -er in trade/person nouns (collier, clothier, furrier), a variant of -eer in some loanwords (brigadier), and French/Latin-derived agent or occupation forms (financier, bombardier, hotelier). It is not one uniformly productive suffix. Distinguish the different allomorphs, stress patterns, and loanword histories; many final -ier words are lexicalized.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "clothier",
+        "furrier",
+        "glazier",
+        "financier",
+        "brigadier",
+        "hotelier"
+      ],
+      "source_ids": [
+        199
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -3825,6 +3959,30 @@
       "production_approved": false
     },
     {
+      "affix_id": "suffix:nik",
+      "morpheme": "nik",
+      "classification": "person_associated_with_state_belief_or_quality_noun_suffix",
+      "confidence": "high",
+      "rationale": "The suffix -nik forms nouns for a person associated with a specified state, belief, quality, activity, or cause (beatnik, refusenik, peacenik, filmnik). It entered English through Russian and Yiddish and may be informal, humorous, or derogatory, especially in political/cultural labels. Review register and the target's actual sense; it is not a neutral synonym of -er in every context.",
+      "pos_patterns": [
+        "adjective→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "beatnik",
+        "refusenik",
+        "peacenik",
+        "filmnik",
+        "no-goodnik"
+      ],
+      "source_ids": [
+        194
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "suffix:o",
       "morpheme": "o",
       "classification": "colloquial_and_clipping_suffix",
@@ -4060,6 +4218,31 @@
         109,
         110,
         111
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:one",
+      "morpheme": "one",
+      "classification": "heterogeneous_chemical_suffix_and_free_compound_element",
+      "confidence": "high",
+      "rationale": "The surface ending -one is highly heterogeneous. In systematic organic nomenclature, -one is the suffix for a ketone carbonyl group (propanone, cyclohexanone); in words such as anyone/everyone, one is a free compound element; and other forms (positron, hormone, alarmone) have distinct lexical or technical histories. Preserve these separate analyses and do not treat every final -one as one productive suffix.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "propanone",
+        "cyclohexanone",
+        "anyone",
+        "everyone",
+        "positron"
+      ],
+      "source_ids": [
+        196
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -4849,6 +5032,31 @@
       "source_ids": [
         114,
         115
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:tron",
+      "morpheme": "tron",
+      "classification": "multisense_instrument_and_electron_derived_combining_form",
+      "confidence": "high",
+      "rationale": "Final -tron has two related histories/senses: an instrumental suffix from Greek used in names of devices (magnetron, synchrotron), and a modern combining form extracted from electron, used for electron tubes, particle accelerators, experimental apparatus, and some subatomic particles (positron). Keep the two analyses distinct and do not assume every target is an instrument.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "magnetron",
+        "synchrotron",
+        "cyclotron",
+        "positron",
+        "biotron"
+      ],
+      "source_ids": [
+        195
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

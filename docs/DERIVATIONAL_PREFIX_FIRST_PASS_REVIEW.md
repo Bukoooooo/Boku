@@ -210,3 +210,27 @@ Five additional labels have been classified with explicit structural distinction
 Evidence: Chambers's [at-](https://en.wikisource.org/wiki/Chambers%27s_Twentieth_Century_Dictionary_1908/Prefixes_and_Suffixes) and the [Middle English Dictionary](https://multidict.net/dicts/CDME/dict1.html); Texas State University [English prefixes, with-](https://gato-docs.its.txst.edu/jcr%3Aa6ae7f67-3cf5-484a-aa2d-2d981a8bd292/Prefixes.pdf#page=1); Cambridge [great-](https://dictionary.cambridge.org/us/dictionary/english/great); Webster's [basi-](https://www.studylight.org/dictionaries/eng/web/b/basi.html) and Merriam-Webster's *Dictionary of Prefixes, Suffixes, and Combining Forms*, [basi-/baso-](https://fliphtml5.com/aoqhe/sbgh/A_Dictionary_Of_Prefixes_Suffixes_and_Combining_Forms/9/); DentalCare [dental terminology, disto-](https://assets.ctfassets.net/u2qv1tdtdbbu/5EoIOkvXOrI825fgpKh3Uu/e22eef42279461c7618241b53eca120e/ce21.pdf#page=10) and the *Oxford Dictionary of Dentistry* [disto-](https://studylib.net/doc/28387583/a-dictionary-of-dentistry--oxford-paperback-reference----...).
 
 The MorphyNet inventory contains 20 source records labelled at-, 18 with-, 18 great-, 19 basi-, and 17 disto-, for 92 source annotations. These are not verified family relationships. All supported POS patterns remain in human sense review. The free compound element great-, historical with-, and homonymous at- senses are not treated as freely productive prefixes. No edge or production approvals are created.
+
+
+## Tenth pass: numerical, medical, chemical, and biological combining forms
+
+Twelve additional initial combining forms have been classified:
+
+| Form | Main sense | Important distinction |
+|---|---|---|
+| idio- | one's own, personal, peculiar, distinct | Personal/individual sense and unusual/peculiar sense. |
+| iatro- | healer, medicine, medical | Greek-derived medical combining form. |
+| iodo- | iodine/iodine compounds | Variant iod- before a vowel. |
+| twi- | two/twice | Native English numerical element, not Greek/Latin. |
+| exa- | SI factor 10^18 | Official decimal multiple prefix, symbol E. |
+| peta- | SI factor 10^15 | Official decimal multiple prefix, symbol P. |
+| zetta- | SI factor 10^21 | Official decimal multiple prefix, symbol Z. |
+| leuco- | white/colourless; white blood cell | Related leuko-, leuc-, and leuk- variants. |
+| rhizo- | root | Variant rhiz- before a vowel. |
+| sclero- | hard; sclera | Two distinct technical senses; variant scler-. |
+| nona- | nine | Variant non- before a vowel; must be distinguished from negative non-. |
+| toxico- | poison/toxicity/poisoning | Related tox-, toxic-, and toxo- forms; preserve source position. |
+
+Evidence: Collins entries for [idio-](https://www.collinsdictionary.com/dictionary/english/idio), [iatro-](https://www.collinsdictionary.com/dictionary/english/iatro), [iodo-](https://www.collinsdictionary.com/dictionary/english/iodo), [twi-](https://www.collinsdictionary.com/dictionary/english/twi), [leuco-](https://www.collinsdictionary.com/dictionary/english/leuco), [rhizo-](https://www.collinsdictionary.com/dictionary/english/rhizo), [sclero-](https://www.collinsdictionary.com/dictionary/english/sclero), [nona-](https://www.collinsdictionary.com/dictionary/english/nona), and [toxico-](https://www.collinsdictionary.com/us/dictionary/english/toxico); the [BIPM SI prefix list](https://www.bipm.org/en/measurement-units/si-prefixes) documents exa, peta, and zetta with their exact factors and symbols.
+
+The twelve labels account for 175 MorphyNet source edge records. This is a workload count, not validation. In particular, nona- requires careful separation from negative non-, and the SI prefixes retain their exact powers of ten.

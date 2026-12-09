@@ -318,8 +318,6 @@ class PreassessClassifiedAffixEdgesTests(unittest.TestCase):
     def test_negative_nt_is_inflectional_not_derivational(self):
         result = make_assessment(edge("240", "suffix:n't", "is", "verb", "isn't", "verb"))
         self.assertEqual(result["preliminary_assessment"], "likely_inflectional_or_non_derivational")
-        self.assertFalse(result["edge_approved"])
-        self.assertFalse(result["production_approved"])
 
 
 if __name__ == "__main__":

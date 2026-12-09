@@ -466,3 +466,19 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - Artifact SHA-256: `e4384910bb3afe2bf496eba74a13e912902b639c7ede5f3bf4d27f2672bb2630`.
 - Workflow: https://github.com/Bukoooooo/Boku/actions/runs/48297349009
 - Artifact expires 2027-01-08. All changes remain isolated on `research/word-family-expansion-2026-12-09`.
+
+
+## Verified latest affix expansion milestone (supersedes earlier projected counts)
+
+- Full workflow run `48298768391` (run #356) completed successfully on 2026-12-09. All 35 workflow steps passed, including the full test suite, syntax checks, pinned source downloads, candidate generation, lexical validation, graph audit/export, both review queues, and both decision-ledger compilers.
+- Artifact ID: `16282620458`; SHA-256: `247bde15b0b96240bb7f8fe46b18e83aa1552ea5bdec4d4a35d0c6c1ef0022b8`.
+- The source inventory remains 1,762 exact MorphyNet affix labels across 129,521 English derivational edge records: 1,240 prefix labels and 522 suffix labels.
+- Verified form-level classifications: 243 labels classified and 1,519 unclassified. The current build counts 164 prefix-labelled and 79 suffix-labelled inventory records. These include ordinary affixes and combining-form overlays; the total of 243 is the authoritative unique inventory count.
+- Since the 216-label checkpoint, the reviewed set gained 25 additional prefix classifications and the two suffix classifications `-ous` and `-age`. The latter are multisense and intentionally have no automatic positive edge-triage rule.
+- Clean classified-affix queue: 10,518 edge records. The separate clean combining-form queue remains 319 edge records. Together these contain 10,837 non-overlapping records.
+- Classified-affix preliminary triage: 7,153 likely derivational formation candidates, 1,694 needing sense review, 1,666 pending, and 5 likely inflectional/non-derivational. All 10,518 human decisions remain pending; zero edge approvals and zero production approvals.
+- Combining-form preliminary triage: 313 likely candidates and 6 needing sense review. All 319 human decisions remain pending; zero edge approvals and zero production approvals.
+- The classified-affix queue excludes 104,748 records requiring separate edge validation and 319 records already in the separate combining-form queue. The remaining unclassified inventory labels stay pending.
+- Research branch comparison: 367 commits ahead of `main`, 0 behind. No merge to `main`, no production vocabulary edits, and no live-app changes.
+- Workflow: https://github.com/Bukoooooo/Boku/actions/runs/48298768391
+- Artifact expires 2027-01-08. Research remains isolated on `research/word-family-expansion-2026-12-09`.

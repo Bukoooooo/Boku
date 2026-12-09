@@ -16,9 +16,11 @@ def node_record(n):
     return {
         "node_id":n["node_id"],"lemma":n.get("lemma"),"pos":n.get("pos"),
         "boku_status":n.get("boku_status"),"placeholder":n.get("placeholder",False),
-        "wordnet_pos":lex.get("wordnet_pos",[]),"morphynet_pos":lex.get("morphynet_pos",[]),
+        "scowl_attested":lex.get("scowl_attested"),"wordnet_pos":lex.get("wordnet_pos",[]),
+        "morphynet_pos":lex.get("morphynet_pos",[]),"wordnet_sense_count":len(lex.get("wordnet_senses",[])),
         "validation_status":lex.get("validation_status"),"review_required":lex.get("review_required"),
         "review_reasons":lex.get("review_reasons",[]),"exploratory_cluster_ids":n.get("exploratory_cluster_ids",[]),
+        "source_component_indices":n.get("source_component_indices",[]),
     }
 
 def main():
@@ -39,6 +41,20 @@ def main():
     by_lemma=defaultdict(list); by_id={n["node_id"]:n for n in nodes}
     for n in nodes: by_lemma[n.get("lemma","")].append(n)
     clusters={c["cluster_id"]:c for c in graph.get("exploratory_clusters",[])}
+    def summarize_nodes(member_node_ids):
+        profiles=[node_record(by_id[nid]) for nid in member_node_ids if nid in by_id]
+        validation=Counter(x.get("validation_status") or "missing" for x in profiles)
+        pos_flags=Counter(reason for x in profiles for reason in x.get("review_reasons",[]))
+        return profiles,dict(sorted(validation.items())),dict(sorted(pos_flags.items()))
+    def summarize_edges(records):
+        statuses=Counter((e.get("validation") or {}).get("status","missing") for e in records)
+        reasons=Counter(r for e in records for r in (e.get("validation") or {}).get("review_reasons",[]))
+        relations=Counter(e.get("relation_kind","unknown") for e in records)
+        morphemes=Counter("{}:{}".format(e.get("morpheme_type","unknown"),e.get("morpheme","")) for e in records)
+        return {"validation_status_counts":dict(sorted(statuses.items())),
+                "review_reason_counts":dict(sorted(reasons.items())),
+                "relation_kind_counts":dict(sorted(relations.items())),
+                "morpheme_counts":dict(sorted(morphemes.items()))}
     families=[]
     for seed in seed_data.get("families",[]):
         expected=list(dict.fromkeys(seed.get("expected_lemmas",[])))
@@ -55,8 +71,14 @@ def main():
                     ids.append(cid); selected_cluster_ids.add(cid)
             lemma_clusters[lemma]=sorted(set(ids))
         cluster_groups=[]
+        cluster_member_profiles=[]
         for cid in sorted(selected_cluster_ids):
             c=clusters.get(cid,{})
+            cluster_member_ids=sorted(c.get("member_node_ids",[]))
+            member_profiles,node_validation_counts,node_review_reason_counts=summarize_nodes(cluster_member_ids)
+            cluster_edges=[edge_by_id[eid] for eid in c.get("edge_ids",[]) if eid in edge_by_id]
+            edge_summary=summarize_edges(cluster_edges)
+            cluster_member_profiles.extend(member_profiles)
             cluster_groups.append({
                 "cluster_id":cid,
                 "expected_lemmas_in_cluster":[lemma for lemma in found if cid in lemma_clusters.get(lemma,[])],
@@ -64,6 +86,9 @@ def main():
                 "anchor_node_ids":c.get("anchor_node_ids",[]),
                 "review_reasons":c.get("review_reasons",[]),
                 "boundary_status":c.get("boundary_status","unknown"),
+                "member_validation_status_counts":node_validation_counts,
+                "member_review_reason_counts":node_review_reason_counts,
+                "edge_validation_summary":edge_summary,
             })
         member_ids=set()
         for cid in selected_cluster_ids:
@@ -93,6 +118,7 @@ def main():
             "lemma_cluster_membership":lemma_clusters,"cluster_groups":cluster_groups,
             "selected_cluster_ids":sorted(selected_cluster_ids),
             "expected_form_node_profiles":[node_record(n) for lemma in found for n in by_lemma[lemma]],
+            "cluster_member_node_profiles":cluster_member_profiles,
             "expected_form_pos_variants":pos_multiplicity,
             "expected_form_edge_records":[edge_record(e) for e in expected_edges],
             "exploratory_cluster_edge_records":[edge_record(e) for e in shown_family_edges],
@@ -116,7 +142,7 @@ def main():
         "boundary_edge_records_emitted":sum(len(f["boundary_edge_records"]) for f in families),
         "families_with_external_evidence_notes":sum(bool(f["external_evidence_note"]) for f in families),
     }
-    out={"schema_version":1,"generated_by":"scripts/audit_named_word_families.py",
+    out={"schema_version":2,"generated_by":"scripts/audit_named_word_families.py",
          "policy":{"diagnostic_only":True,"seed_forms_are_not_approved_family_membership":True,
          "cluster_connectivity_is_not_linguistic_proof":True,"spelling_similarity_does_not_create_edges":True,
          "missing_expected_form_is_a_coverage_flag_not_a_rejection":True,

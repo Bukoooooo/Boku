@@ -124,6 +124,8 @@ class DirectedGraphExportTest(unittest.TestCase):
             curated = next(edge for edge in result["edges"] if edge["morpheme_type"] == "curated_seed")
             self.assertEqual(curated["source_evidence"]["source_name"], "Boku curated family seed")
             self.assertIsNone(curated["source_evidence"]["source_sha256"])
+            self.assertEqual(curated["source_pos_original"], "unknown")
+            self.assertEqual(curated["source_pos_resolution"], "ambiguous_member_pos")
             self.assertFalse(result["policy"]["automatic_family_approval"])
             self.assertTrue(report.exists())
             self.assertTrue(review_report.exists())

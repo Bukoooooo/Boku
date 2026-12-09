@@ -802,6 +802,42 @@
     {
       "name": "IUPAC Gold Book, regioselectivity",
       "url": "https://goldbook.iupac.org/terms/view/R05243"
+    },
+    {
+      "name": "Collins English Dictionary, apico- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/apico"
+    },
+    {
+      "name": "Merriam-Webster, Dictionary of Prefixes, Suffixes, and Combining Forms, apic-/apico-",
+      "url": "https://www.spellingbee.com/sites/default/files/inline-files/Merriam-Webster%27s%20Dictionary%20of%20Prefixes%2C%20Suffixes%20and%20Combining%20Forms.pdf#page=11"
+    },
+    {
+      "name": "Collins English Dictionary, ovo-/ovi- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/ovi"
+    },
+    {
+      "name": "Collins English Dictionary, physico- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/physico"
+    },
+    {
+      "name": "Merriam-Webster, Dictionary of Prefixes, Suffixes, and Combining Forms, supero-",
+      "url": "https://www.spellingbee.com/sites/default/files/inline-files/Merriam-Webster%27s%20Dictionary%20of%20Prefixes%2C%20Suffixes%20and%20Combining%20Forms.pdf#page=55"
+    },
+    {
+      "name": "Collins English Dictionary, cervico- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/cervico"
+    },
+    {
+      "name": "Collins English Dictionary, labio- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/labio"
+    },
+    {
+      "name": "Dictionary.com, leuko- combining form",
+      "url": "https://www.dictionary.com/browse/leuko"
+    },
+    {
+      "name": "Oxford Dictionary, occipito- combining form (lexical archive)",
+      "url": "https://classic.net.bible.org/lexicon.php?word=occipito-"
     }
   ],
   "records": [
@@ -1451,6 +1487,36 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:apico",
+      "form": "apico",
+      "display_form": "apico-",
+      "reviewed_class": "anatomical_phonetic_apical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A learned combining form based on apex/apical, used for tip- or apex-related structures and relations. In specialized anatomical language it appears in compounds such as apicocardiac and apicolateral; in phonetics it occurs in terms such as apicodental and apicoalveolar. The source label can cover different technical subdomains, so an edge must be checked against the specific target sense and should not be accepted merely because it begins with apico.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "adverb→adverb",
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "apicodental",
+        "apicoalveolar",
+        "apicocardiac",
+        "apicolateral",
+        "apicomedial"
+      ],
+      "source_ids": [
+        198,
+        199
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:apo",
       "form": "apo",
       "display_form": "apo-",
@@ -2067,6 +2133,34 @@
         44,
         45,
         105
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:cervico",
+      "form": "cervico",
+      "display_form": "cervico-",
+      "reviewed_class": "neck_cervix_anatomical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A Latin-derived anatomical combining form referring to the cervix or neck. Collins records cervico- and the shortened form cervic- before a vowel. The source can denote the neck/cervical region, so compounds should be checked for anatomical meaning rather than accepted from spelling alone.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "cervicocranial",
+        "cervicodorsal",
+        "cervicofacial",
+        "cervicouterine",
+        "cervicitis"
+      ],
+      "source_ids": [
+        203
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -4890,6 +4984,34 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:labio",
+      "form": "labio",
+      "display_form": "labio-",
+      "reviewed_class": "labial_anatomical_phonetic_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A Latin-derived combining form referring to the lip or to a relation between the lips and another organ or articulatory place. Collins records labi- as a form used before a vowel. In this inventory it appears in anatomical and phonetic compounds such as labiodental and labiolingual; confirm the relevant lip-related sense for each edge.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "adverb→adverb"
+      ],
+      "illustrative_examples": [
+        "labiodental",
+        "labiolingual",
+        "labioalveolar",
+        "labiocervical",
+        "labiodistal"
+      ],
+      "source_ids": [
+        204
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:latero",
       "form": "latero",
       "display_form": "latero-",
@@ -4937,6 +5059,35 @@
       ],
       "source_ids": [
         172
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:leuko",
+      "form": "leuko",
+      "display_form": "leuko-",
+      "reviewed_class": "white_medical_biological_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A Greek-derived combining form meaning white or relating to white blood cells. Dictionary.com and Collins record leuko- and the spelling variant leuco-; leuk- is used before a vowel. Keep these spelling variants distinct from unrelated words beginning with the same letters, and verify whether a target refers to whiteness, leukocytes, or a related medical/biological concept.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→noun",
+        "verb→adjective"
+      ],
+      "illustrative_examples": [
+        "leukocyte",
+        "leukopoiesis",
+        "leukodepletion",
+        "leukotoxicity",
+        "leukofiltration"
+      ],
+      "source_ids": [
+        205
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -5881,6 +6032,33 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:occipito",
+      "form": "occipito",
+      "display_form": "occipito-",
+      "reviewed_class": "occipital_anatomical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "An anatomical combining form referring to the occiput, the back or posterior part of the head/skull, or to a relation or position near the occiput. Historical Oxford/Webster lexicographic entries record compounds such as occipito-axial and occipito-mastoid. The meaning is narrowly anatomical and must not be generalized to arbitrary compounds.",
+      "pos_patterns": [
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "occipitoaxial",
+        "occipitocervical",
+        "occipitofrontal",
+        "occipitoposterior",
+        "occipitotemporal"
+      ],
+      "source_ids": [
+        206
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:octa",
       "form": "octa",
       "display_form": "octa-",
@@ -6326,6 +6504,35 @@
         0,
         1,
         2
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:ovo",
+      "form": "ovo",
+      "display_form": "ovo-",
+      "reviewed_class": "egg_ovum_biological_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A Latin-derived combining form meaning egg or ovum. Collins identifies ovo- as a variant of ovi-, and records formations such as oviform and ovotestis. In the MorphyNet examples it also combines with biological and biochemical terms; check that the target carries an egg/ovum-related meaning rather than assuming every ovo-initial word belongs to this family.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "adjective→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "oviform",
+        "ovotestis",
+        "ovoprotection",
+        "ovoplasma",
+        "ovoperoxidase"
+      ],
+      "source_ids": [
+        200
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -6838,6 +7045,34 @@
       "source_ids": [
         86,
         46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:physico",
+      "form": "physico",
+      "display_form": "physico-",
+      "reviewed_class": "physical_physics_compounding_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A combining form associated with physical phenomena, natural causes, or physics, including the sense physical and. Collins and Merriam-Webster record this learned form in formations such as physicochemical and physicomathematical. It is not interchangeable with physio-, which has distinct physiological/body-related senses; each target should be checked for physical/physics meaning.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "physicochemical",
+        "physicomathematics",
+        "physicomechanical",
+        "physicomedical",
+        "physicotheological"
+      ],
+      "source_ids": [
+        201
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -7936,6 +8171,35 @@
         1,
         2,
         3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:supero",
+      "form": "supero",
+      "display_form": "supero-",
+      "reviewed_class": "anatomical_superior_position_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A specialized anatomical and zoological combining form meaning situated above or on the upper side, from Latin superus. Merriam-Webster records forms such as superoanterior and superomedial. Keep it distinct from the much broader prefix super-, which can mean excessive, superior, or exceptionally large; validate each edge as a positional anatomical formation.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "adjective→adverb",
+        "adverb→adverb"
+      ],
+      "illustrative_examples": [
+        "superoanterior",
+        "superodorsal",
+        "superolateral",
+        "superomedial",
+        "superoposterior"
+      ],
+      "source_ids": [
+        202
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

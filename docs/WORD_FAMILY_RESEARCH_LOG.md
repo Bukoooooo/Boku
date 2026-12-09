@@ -99,5 +99,9 @@
 - Extended the directed graph exporter to annotate prefix-labelled edges whose morpheme matches a candidate form. The original MorphyNet `type` and `morpheme` remain unchanged; candidate labels are unreviewed and do not approve edges. Report terminology was clarified to 'morpheme-classification candidates' because not every inventory entry is a combining form.
 - Initial match: 7,549 prefix edge records across 28 of the 31 candidate forms. Highest counts include `micro` (1,192), `bio` (919), `photo` (626), `neuro` (516), and `auto` (506).
 - The match report is a triage queue, not 7,549 accepted relationships. The inventory itself does not create word-family edges.
-- A first CI run passed tests and generated the report, but the artifact path was missing. The workflow was corrected to include the report, candidate JSON, and third-party notices in the artifact; the rerun is in progress.
+- A first CI run passed tests and generated the report, but the artifact path was missing. The workflow was corrected to include the report, candidate JSON, and third-party notices in the artifact. The corrected run passed.
 - Next: review the matched candidate forms and distinguish ordinary prefixes from combining forms on a per-morpheme basis. Do not apply a bulk reclassification.
+
+
+- Corrected full CI run: https://github.com/Bukoooooo/Boku/actions/runs/48274114746.
+- Latest artifact ID: `16268217882`. Verified that it contains the 7,549-edge morpheme-classification review, candidate JSON, third-party notices, prefix review, cluster review, multiple-parent review, and WordNet sense reports.

@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 71)
+        self.assertEqual(len(records), 81)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -33,6 +33,30 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
         self.assertEqual(by_id["prefix:palaeo"]["reviewed_class"], "temporal_combining_form_variant")
         self.assertIn("initial", by_id["prefix:multi"]["position"])
 
+
+
+    def test_fourth_batch_preserves_numerical_and_scientific_senses(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "prefix:tri": "quantitative_numerical_prefix",
+            "prefix:oligo": "quantitative_scientific_combining_form",
+            "prefix:penta": "quantitative_numerical_combining_form",
+            "prefix:epi": "multisense_locative_temporal_prefix",
+            "prefix:mal": "negative_evaluative_prefix",
+            "prefix:ortho": "multisense_scientific_combining_form",
+            "prefix:osteo": "medical_combining_form",
+            "prefix:glyco": "biochemical_combining_form",
+            "prefix:organo": "multisense_scientific_combining_form",
+            "prefix:stereo": "scientific_spatial_combining_form",
+        }
+        for affix_id, reviewed_class in expected.items():
+            self.assertEqual(by_id[affix_id]["reviewed_class"], reviewed_class)
+            self.assertTrue(by_id[affix_id]["rationale"])
+            self.assertTrue(by_id[affix_id]["source_ids"])
+        self.assertIn("ep-", by_id["prefix:epi"]["rationale"])
+        self.assertIn("glyc-", by_id["prefix:glyco"]["rationale"])
+        self.assertIn("stere-", by_id["prefix:stereo"]["rationale"])
+        self.assertIn("not simply interchangeable", by_id["prefix:organo"]["rationale"])
 
     def test_third_batch_scientific_and_numerical_forms(self):
         by_id = {record["affix_id"]: record for record in self.data["records"]}

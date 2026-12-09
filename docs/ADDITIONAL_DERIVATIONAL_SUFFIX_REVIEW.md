@@ -119,3 +119,20 @@ Evidence: Oxford Advanced Learner's Dictionary entries for [`-ous`](https://www.
 The MorphyNet inventory contains 271 source edge records labelled `-ous` and 261 labelled `-age`. These are source-record counts only, not counts of verified formations. The classifications deliberately do not add automatic positive edge-triage rules: each edge must still establish the target sense, source meaning, and immediate derivational base. In particular, chemistry-specific `-ous` formations and lexicalized or location/measure `-age` formations need individual review.
 
 All associated edge decisions remain pending. No edge or production data is approved or changed by this form-level update.
+
+
+## Fifth batch: nationality, familiar diminutive, and inflection-sensitive endings
+
+Three high-frequency labels have been classified, with deliberately different safeguards:
+
+| Form | Classification | Main sense / caution |
+|---|---|---|
+| `-an` | Multisense noun/adjective suffix | Origin, association, or characteristic (including inhabitants and adherents); also specialist/person nouns. Keep the separately annotated `-ian` label distinct and review proper-name bases. |
+| `-ie` | Multisense hypocoristic/diminutive suffix | Familiar, affectionate, jocular, or diminutive nouns and names; some colloquial person/thing nouns. Variants `-y` and `-ey` overlap. Name shortening and clipping often occur before suffixation. |
+| `-s` | Mixed inflectional and lexicalized ending | Primarily plural noun and third-person singular present verb inflection. Possessive `-'s` is a separate clitic-like construction. Limited lexicalized/familiarity uses exist, so individual words must be checked. |
+
+Evidence: Oxford Advanced Learner's Dictionary [`-an`](https://www.oxfordlearnersdictionaries.com/definition/english/an_2), Cambridge Grammar Today's [nationality and language forms](https://dictionary.cambridge.org/grammar/british-grammar/nationalities-languages-countries-and-regions), and the World English Historical Dictionary [`-an`](https://www.wehd.com/3/-an.html); the Dictionary of the Scots Language [`-ie`](https://www.dsl.ac.uk/entry/snd/ie) and the scholarly article [*On the Diminutive in English*](https://litere.uvt.ro/publicatii/BAS/pdf/no/bas_2011_articles/27%20321-332.pdf); Cambridge Grammar Today's [verb forms](https://dictionary.cambridge.org/grammar/british-grammar/verbs-forms), [possessives](https://dictionary.cambridge.org/grammar/british-grammar/possessives), and *The Cambridge Guide to English Usage* discussion of `-s`.
+
+The current MorphyNet inventory contains 254 source edge records labelled `-an`, 335 labelled `-ie`, and 327 labelled `-s`. These are annotation counts, not verified derivations. The automated triage rules are intentionally conservative: `-an` and `-ie` routes go to sense review, while verb-to-verb `-s` is flagged as likely inflectional and other supported POS patterns require sense review. No positive automatic edge rule is added for these three forms.
+
+All source relationships remain subject to individual human review. No edge is approved and no production vocabulary or family data is modified.

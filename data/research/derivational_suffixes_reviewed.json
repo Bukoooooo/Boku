@@ -1813,7 +1813,7 @@
       "morpheme": "fication",
       "classification": "layered_fy_plus_ation_process_noun_sequence",
       "confidence": "high",
-      "rationale": "The ending -fication commonly represents a layered nominalization built from a -fy verb plus -ation (clarify→clarification, classify→classification). It is not best treated as one freely attachable suffix to any noun or adjective. The immediate morphological base is often the corresponding verb, and source edges that skip that verb require review.",
+      "rationale": "The ending -fication commonly represents a layered nominalization built from a -fy verb plus -ation (clarify→clarification, classify→classification). It is not best treated as one freely attachable suffix to any noun or adjective. The intermediate -fy verb is usually the immediate morphological base, and source edges that skip that verb require review.",
       "pos_patterns": [
         "verb→noun",
         "noun→noun",

@@ -17,7 +17,9 @@
       "colingoldberg/morphemes",
       "WithEnglishWeCan/generated-english-roots-list"
     ],
-    "note": "LexiRoot states that its curated morpheme file is derived from two MIT-licensed datasets and retains their notices in THIRD_PARTY_NOTICES.md."
+    "note": "LexiRoot states that its curated morpheme file is derived from two MIT-licensed datasets and retains their notices in THIRD_PARTY_NOTICES.md.",
+    "third_party_notices": "data/research/COMBINING_FORM_THIRD_PARTY_NOTICES.md",
+    "attribution": "Preserve LexiRoot, Colin Goldberg, and WithEnglishWeCan MIT notices; see third_party_notices."
   },
   "classification_basis": {
     "initial_combining_form_candidate": "Potential initial Greek/Latin combining element; not yet confirmed.",

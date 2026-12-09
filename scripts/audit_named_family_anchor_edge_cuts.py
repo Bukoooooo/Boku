@@ -109,9 +109,13 @@ def main():
     nodes = {n["node_id"]: n for n in graph.get("nodes", [])}
     clusters = {c["cluster_id"]: c for c in graph.get("exploratory_clusters", [])}
     node_clusters = defaultdict(set)
-    for cluster in clusters.values():
-        for node_id in cluster.get("member_node_ids", []):
-            node_clusters[node_id].add(cluster["cluster_id"])
+    for node_id, node in nodes.items():
+        for cluster_id in node.get("exploratory_cluster_ids", []):
+            node_clusters[node_id].add(cluster_id)
+    cluster_node_ids = defaultdict(set)
+    for node_id, cluster_ids in node_clusters.items():
+        for cluster_id in cluster_ids:
+            cluster_node_ids[cluster_id].add(node_id)
     edges_by_cluster = defaultdict(list)
     excluded_statuses = {
         "cross_cluster_review", "intra_cluster_quarantined_review",
@@ -129,12 +133,14 @@ def main():
     pair_count = 0
     disconnected_pairs = 0
     truncated_pairs = False
+    named_cluster_ids = set()
     for family in seeds.get("families", []):
         expected = set(family.get("expected_lemmas", []))
         selected_clusters = set()
         for node_id, node in nodes.items():
             if node.get("lemma") in expected and node_clusters.get(node_id):
                 selected_clusters.update(node_clusters[node_id])
+        named_cluster_ids.update(selected_clusters)
         for cluster_id in sorted(selected_clusters):
             cluster = clusters[cluster_id]
             anchors = [nid for nid in cluster.get("anchor_node_ids", [])
@@ -149,7 +155,7 @@ def main():
                         truncated_pairs = True
                         break
                     pair_count += 1
-                    result = edge_cut_for_pair(set(cluster.get("member_node_ids", [])),
+                    result = edge_cut_for_pair(cluster_node_ids[cluster_id],
                                                cluster_edges, source_id, target_id,
                                                limit=max(1, args.max_cut_size + 1))
                     if result.get("cut_complete") and result.get("edge_connectivity", 0) == 0:
@@ -173,7 +179,11 @@ def main():
                             "source_pos": nodes[source_id].get("pos"),
                             "target_pos": nodes[target_id].get("pos"),
                             "edge_connectivity": result["edge_connectivity"],
-                            "cut_edges": result["cut_edges"],
+                            "cut_edges": [{
+                                **cut_edge,
+                                "source_placeholder": bool(nodes.get(cut_edge.get("source_node_id"), {}).get("placeholder", False)),
+                                "target_placeholder": bool(nodes.get(cut_edge.get("target_node_id"), {}).get("placeholder", False)),
+                            } for cut_edge in result["cut_edges"]],
                             "human_decision": "pending", "approved": False,
                         })
                 if truncated_pairs:
@@ -193,6 +203,11 @@ def main():
         "one_edge_cuts": sum(c["edge_connectivity"] == 1 for c in cases),
         "two_edge_cuts": sum(c["edge_connectivity"] == 2 for c in cases),
         "three_edge_cuts": sum(c["edge_connectivity"] == 3 for c in cases),
+        "cases_with_placeholder_cut_endpoints": sum(any(e.get("source_placeholder") or e.get("target_placeholder") for e in c["cut_edges"]) for c in cases),
+        "unique_placeholder_nodes_in_named_family_clusters": len({
+            nid for nid, cluster_ids in node_clusters.items()
+            if nodes[nid].get("placeholder") and cluster_ids & named_cluster_ids
+        }),
         "pair_scan_truncated": truncated_pairs,
         "max_cut_size": args.max_cut_size,
     }
@@ -240,6 +255,8 @@ def main():
                 edge.get("source_pos", ""), edge.get("target_pos", ""), edge.get("relation_kind", ""),
                 edge.get("morpheme", ""), ev.get("dataset", ""), ", ".join(map(str, ev.get("source_rows", []))),
                 ev.get("license", ""), ", ".join(val.get("review_reasons", []))))
+            if edge.get("source_placeholder") or edge.get("target_placeholder"):
+                lines.append("  - **Placeholder endpoint warning:** this structural cut touches an unresolved POS/lexical placeholder; it is not a validated lexical bridge.")
     args.report.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

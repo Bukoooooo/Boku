@@ -29,6 +29,11 @@ class CompactWordFamilyIndexTests(unittest.TestCase):
                                           "start_node_id": "root#noun", "cluster_id": "cluster:1:0",
                                           "candidate_member_count": 1, "candidate_edge_ids": ["e1"],
                                           "reachable_other_boku_anchor_node_ids": [], "review_reason_counts": {},
+                                          "human_decision": "pending", "approved": False},
+                "boku_anchor:root#verb": {"neighborhood_id": "boku_anchor:root#verb", "neighborhood_type": "boku_anchor",
+                                          "start_node_id": "root#verb", "cluster_id": "cluster:1:0",
+                                          "candidate_member_count": 0, "candidate_edge_ids": [],
+                                          "reachable_other_boku_anchor_node_ids": [], "review_reason_counts": {},
                                           "human_decision": "pending", "approved": False}
             },
             "candidate_edge_index": {

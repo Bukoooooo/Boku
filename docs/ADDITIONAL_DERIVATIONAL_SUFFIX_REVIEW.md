@@ -327,7 +327,7 @@ Evidence: Collins [-phobe](https://www.collinsdictionary.com/us/english-language
 
 The MorphyNet inventory contains 24 source records labelled -phobe, 25 -ana, 26 -ty, 26 -yl, 23 -aceous, 23 -person, 22 -off, 32 -ass, and 34 -tard, for 235 source annotations. These counts are not verified relationships. All supported POS patterns are routed to human sense review. The -ty homonyms remain separate; -person and -off are compound/particle elements; -ass and -tard are marked for register and sensitivity, with no learner-facing examples. No edge or production approvals are created.
 
-Two other high-frequency surface labels remain deliberately unclassified: -ce appears in records whose actual morphology is usually -ance/-ence with stem alternation, not a suffix -ce; -sies appears in playful or plural-like forms and needs a separate inflection/nonce-word analysis. Neither is promoted to a derivational suffix based on its spelling alone.
+-ce remains unclassified because its records usually reflect -ance/-ence with stem alternation, not a suffix -ce. -sies has since been examined as a heterogeneous playful surface ending: some forms use a nonce -sies element, while others contain a lexicalized base plus ordinary plural marking. It is not treated as one stable productive derivational suffix.
 
 All human edge decisions remain pending. No production vocabulary or family graph is changed by form classification.
 
@@ -396,3 +396,20 @@ Six further labels have been classified, including a technical chemical suffix, 
 Evidence: University of Illinois [IUPAC nomenclature rules](https://www.chem.uiuc.edu/GenChemReferences/nomenclature_rules.html); the U.S. National Library of Medicine [suffix list](https://lhncbc.nlm.nih.gov/LSG/Projects/lvg/current/docs/designDoc/UDF/derivations/suffixList.html); Oxford's [-ista](https://www.oxfordlearnersdictionaries.com/definition/english/ista) and [-iana](https://www.oxfordlearnersdictionaries.com/definition/english/iana); and the *Cambridge Grammar of the English Language* on [negative -n't](https://content.fimsschools.com/academy.fims.org.pk/The%20Cambridge%20Grammar%20of%20the%20English%20Language.pdf#page=1620), with Cambridge Dictionary's [usage guidance](https://dictionary.cambridge.org/grammar/british-grammar/not_2).
 
 The six labels account for 88 MorphyNet source edge records. This is a workload count, not validation. The -n't label is inflectional; -sies is not treated as one productive morpheme. All individual edge decisions remain pending and no positive edge rules or production approvals are created.
+
+## Eighteenth batch: chemical, linguistic, loan, and inflectional endings
+
+Six further labels have been examined:
+
+| Form | Classification | Main sense / caution |
+|---|---|---|
+| -ane | Chemical saturated-hydrocarbon suffix | Names alkanes in systematic organic nomenclature (methane, ethane, propane). Technical chemical naming only. |
+| -eme | Linguistic-unit combining form | Names a minimal unit in a linguistic system (phoneme, morpheme, grapheme, lexeme). Not a general noun suffix. |
+| -iana | Variant of collection suffix -ana | Collective nouns for items or facts associated with a person, place, period, or field. Preserve as a spelling/formation variant of -ana. |
+| -ista | Person/follower/enthusiast noun suffix | Often borrowed from Spanish/Italian; names practitioners, followers, or enthusiasts (barista, fashionista). Register and lexical status vary. |
+| -n't | Negative auxiliary contraction/clitic | Grammatical contraction in forms such as isn't and can't, not a derivational suffix and not a lexical word-family edge. |
+| -sies | Heterogeneous playful surface ending | Includes childish or informal formations such as backsies, funsies, and elevensies. These do not establish one stable derivational operation; assess each word separately. |
+
+Evidence: University of Illinois [IUPAC organic nomenclature rules for -ane](https://www.chem.uiuc.edu/GenChemReferences/nomenclature_rules.html); U.S. National Library of Medicine [Lexical Tools suffix list, -eme](https://lhncbc.nlm.nih.gov/LSG/Projects/lvg/current/docs/designDoc/UDF/derivations/suffixList.html); Oxford [-ista](https://www.oxfordlearnersdictionaries.com/definition/english/ista) and [-iana](https://www.oxfordlearnersdictionaries.com/definition/english/iana); The Cambridge Grammar of the English Language, [negative auxiliary -n't](https://content.fimsschools.com/academy.fims.org.pk/The%20Cambridge%20Grammar%20of%20the%20English%20Language.pdf#page=1620), and Cambridge [not/n’t](https://dictionary.cambridge.org/grammar/british-grammar/not_2); Wiktionary entries for [backsie](https://en.wiktionary.org/wiki/backsie), [funsies](https://en.wiktionary.org/wiki/funsies), and [elevensies](https://en.wiktionary.org/wiki/elevensies).
+
+The MorphyNet inventory contains source records for all six labels, but the -n't records are grammatical rather than derivational and are triaged as non-derivational. The -sies records remain heterogeneous and require individual review. No edge or production approvals are created.

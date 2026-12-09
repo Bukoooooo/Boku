@@ -386,6 +386,38 @@
     {
       "name": "Collins English Dictionary, ecto-",
       "url": "https://www.collinsdictionary.com/dictionary/english/ecto"
+    },
+    {
+      "name": "Cambridge Dictionary, Afro- combining form",
+      "url": "https://dictionary.cambridge.org/dictionary/english/afro"
+    },
+    {
+      "name": "Etymonline, ad- prefix and assimilated forms",
+      "url": "https://www.etymonline.com/word/ad-"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, grand- element",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/grand"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, step- element",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/step"
+    },
+    {
+      "name": "Merriam-Webster, werewolf and historical were- element",
+      "url": "https://www.merriam-webster.com/dictionary/werewolf"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, forth",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/forth"
+    },
+    {
+      "name": "Cambridge Dictionary, on",
+      "url": "https://dictionary.cambridge.org/dictionary/english/on"
+    },
+    {
+      "name": "Cambridge Dictionary, to",
+      "url": "https://dictionary.cambridge.org/dictionary/english/to"
     }
   ],
   "records": [
@@ -4025,12 +4057,12 @@
       "affix_id": "prefix:an",
       "form": "an",
       "display_form": "an-",
-      "reviewed_class": "negative_prefix_allomorph",
+      "reviewed_class": "homonymous_multisense_allomorph",
       "position": [
         "initial"
       ],
       "confidence": "medium",
-      "rationale": "Greek privative allomorph of a-, used before vowels and some vowel-initial bases to mean not or without. Keep distinct from the English indefinite article an.",
+      "rationale": "Two distinct sources/senses must be kept apart: Greek privative an- means not/without before vowel-initial bases; Latin ad- also assimilates to an- before n, with the sense to/toward/addition. Do not treat every initial an- as the same prefix.",
       "pos_patterns": [
         "adjective→adjective",
         "noun→noun"
@@ -4040,9 +4072,10 @@
         "aerobic→anaerobic"
       ],
       "source_ids": [
-        79,
+        95,
         2,
-        21
+        21,
+        94
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -4678,6 +4711,239 @@
         93,
         43,
         45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:Euro",
+      "form": "Euro",
+      "display_form": "Euro-",
+      "reviewed_class": "european_geographic_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to Europe or European identity, institutions, or cultural/geographic matters. It is a modern clipped combining element, not the currency unit in every word.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "zone→Eurozone",
+        "centric→Eurocentric"
+      ],
+      "source_ids": [
+        75,
+        94
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:Afro",
+      "form": "Afro",
+      "display_form": "Afro-",
+      "reviewed_class": "african_cultural_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to Africa or African identity/culture, especially in compounds naming cultural, historical, or social relations.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "Caribbean→Afro-Caribbean",
+        "centric→Afrocentric"
+      ],
+      "source_ids": [
+        94,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:ad",
+      "form": "ad",
+      "display_form": "ad-",
+      "reviewed_class": "directional_multisense_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Latin ad- means to, toward, near, addition, adherence, increase, or intensification. It assimilates before many consonants to forms such as ac-, af-, ag-, al-, an-, ap-, ar-, as-, and at-. The an- form is homonymous with Greek privative an-.",
+      "pos_patterns": [
+        "verb→verb",
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "here→adhere",
+        "fect→affect"
+      ],
+      "source_ids": [
+        95,
+        1,
+        2
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:grand",
+      "form": "grand",
+      "display_form": "grand-",
+      "reviewed_class": "free_kinship_compound_element",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "A free adjective/noun element meaning one generation removed in kinship terms (grandparent) or large/high in rank. Treat family compounds as compounds, not bound prefixation.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "parent→grandparent",
+        "child→grandchild"
+      ],
+      "source_ids": [
+        96,
+        77
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:step",
+      "form": "step",
+      "display_form": "step-",
+      "reviewed_class": "free_kinship_compound_element",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "A free compound element marking a family relationship created by remarriage, as in stepmother and stepsibling. Not a bound prefix.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "mother→stepmother",
+        "brother→stepbrother"
+      ],
+      "source_ids": [
+        97,
+        77
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:were",
+      "form": "were",
+      "display_form": "were-",
+      "reviewed_class": "historical_male_compound_element",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Old English wer means man or male and survives in a small number of compounds, especially werewolf. It is not a productive modern prefix.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "wolf→werewolf"
+      ],
+      "source_ids": [
+        98,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:forth",
+      "form": "forth",
+      "display_form": "forth-",
+      "reviewed_class": "free_adverbial_compound_element",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "A free adverb meaning forward, onward, or outward, occurring in lexicalized compounds such as forthwith. Not a bound prefix.",
+      "pos_patterns": [
+        "adverb→adverb",
+        "verb→verb"
+      ],
+      "illustrative_examples": [
+        "with→forthwith"
+      ],
+      "source_ids": [
+        99,
+        77
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:on",
+      "form": "on",
+      "display_form": "on-",
+      "reviewed_class": "free_particle_compound_element",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "A free adverb/preposition expressing position, continuation, or activation, used in compounds and particle constructions. Not a bound prefix in every initial-on form.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→verb",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "board→onboard",
+        "going→ongoing"
+      ],
+      "source_ids": [
+        100,
+        77
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:to",
+      "form": "to",
+      "display_form": "to-",
+      "reviewed_class": "free_prepositional_compound_element",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "A free preposition expressing direction, destination, or relation. Initial-to compounds should be analyzed as compounds or phrases, not bound prefixation.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "day→today",
+        "gether→together"
+      ],
+      "source_ids": [
+        101,
+        77
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

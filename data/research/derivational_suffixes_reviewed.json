@@ -406,6 +406,34 @@
     {
       "name": "The Oxford Guide to English Usage, -able and -ly",
       "url": "https://scritub.com/limba/engleza/grammar/The-Oxford-Guide-to-English-Us17217653.php"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, -fold",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/fold_2"
+    },
+    {
+      "name": "Collins English Dictionary, -fold",
+      "url": "https://www.collinsdictionary.com/dictionary/english/fold"
+    },
+    {
+      "name": "University of Edinburgh, Key to Lexels and Grammels, -fold",
+      "url": "https://www.ling.ed.ac.uk/ihd-archive/ihdvk/TagKeySufGrNum.html"
+    },
+    {
+      "name": "The Alberta Public School Speller (1908), English suffixes, -craft",
+      "url": "https://www.gutenberg.org/cache/epub/48877/pg48877-images.html"
+    },
+    {
+      "name": "Taber's Medical Dictionary, -omics",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/748842/all/_omics"
+    },
+    {
+      "name": "Cambridge Dictionary, -aholic",
+      "url": "https://dictionary.cambridge.org/dictionary/english/aholic"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, -aholic",
+      "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/aholic"
     }
   ],
   "records": [
@@ -3050,6 +3078,111 @@
       "source_ids": [
         97,
         98
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:fold",
+      "morpheme": "fold",
+      "classification": "numeric_multiplicative_adjective_and_adverb_suffix",
+      "confidence": "high",
+      "rationale": "The native English suffix -fold combines primarily with numbers or quantity expressions to form adjectives and adverbs meaning having the stated number of parts or multiplied by that number (twofold, tenfold, hundredfold). The source inventory includes number-based formations and both adjective/adverb targets. Do not confuse this suffix with the independent verb/noun fold. Human review must confirm that each source is a numerical or quantity expression and that the target has the multiplicative sense.",
+      "pos_patterns": [
+        "numeral→adjective",
+        "numeral→adverb",
+        "noun→adjective",
+        "noun→adverb",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "twofold",
+        "threefold",
+        "tenfold",
+        "hundredfold",
+        "manifold"
+      ],
+      "source_ids": [
+        101,
+        102,
+        103
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:craft",
+      "morpheme": "craft",
+      "classification": "free_compound_forming_second_element",
+      "confidence": "high",
+      "rationale": "Craft is an independent noun meaning skill, trade, or an activity, and it also occurs as the second element in compounds such as woodcraft, witchcraft, spacecraft, and bookcraft. Although older school grammars list -craft among suffixes, the modern analysis should preserve its status as a free compound-forming element rather than assume a bound suffix. MorphyNet's label is retained as source metadata only. Every edge requires review of whether the target is a genuine compound and whether the first element is semantically appropriate.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "woodcraft",
+        "witchcraft",
+        "spacecraft",
+        "bookcraft",
+        "fieldcraft"
+      ],
+      "source_ids": [
+        104
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:omics",
+      "morpheme": "omics",
+      "classification": "technical_layered_field_forming_suffix",
+      "confidence": "high",
+      "rationale": "The technical element -omics forms nouns naming the study or analysis of large, often biological, sets of data or entities (genomics, proteomics, metabolomics, foodomics). Taber's analyses it as -ome + -ics, so it is a layered technical suffix/combining element rather than an ordinary general-purpose suffix. The inventory includes compounds and technical coinages, and some bases may be clipped or bound. Confirm the scientific field sense and immediate base for each edge.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "genomics",
+        "proteomics",
+        "metabolomics",
+        "foodomics",
+        "culturomics"
+      ],
+      "source_ids": [
+        105
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:aholic",
+      "morpheme": "aholic",
+      "classification": "humorous_addiction_forming_libfix",
+      "confidence": "high",
+      "rationale": "The element -aholic (variant -oholic) is extracted from alcoholic and forms informal, often humorous or facetious nouns for a person strongly attached to or unable to stop doing/using the named thing (workaholic, shopaholic, chocaholic). It is a productive libfix/combining element, not a neutral person suffix. Some formations clip or alter the base (chocaholic, buffaholic), and some are nonce or nonstandard. Preserve tone and lexical-status cautions; every source-target edge requires individual review.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "workaholic",
+        "shopaholic",
+        "chocaholic",
+        "foodaholic",
+        "spendaholic"
+      ],
+      "source_ids": [
+        106,
+        107
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

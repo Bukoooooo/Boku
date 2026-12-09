@@ -1706,17 +1706,17 @@
     },
     {
       "edge_id": "edge:7ac1c1d5401452453b77",
-      "preliminary_assessment": "needs_sense_review",
-      "assessment_confidence": "low",
-      "assessment_rationale": "Same issue as the US spelling: mathematically interpretable but nonstandard and redundant relative to nanometre. Keep pending lexical-attestation review rather than accepting from spelling alone.",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "The historical technical term micromillimetre is documented in Nature in 1888 and was used by biologists for one-thousandth of a millimetre, though contemporary writers debated the preferred unit name and later conventions favor micrometre/micron. The formation is a genuine nested micro- + millimetre construction, but it should be labelled historical/nonstandard rather than presented as a current standard SI unit.",
       "assessment_sources": [
         {
-          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
-          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+          "name": "Nature, The Micromillimetre (1888)",
+          "url": "https://www.nature.com/articles/037388a0"
         },
         {
-          "name": "Target-term dictionary or specialist evidence",
-          "url": "https://www.nist.gov/pml/owm/metric-si/si-units"
+          "name": "Nature, Micromillimetres and Micromicrons (1914)",
+          "url": "https://www.nature.com/articles/094034a0"
         }
       ],
       "human_review_status": "pending",
@@ -2038,17 +2038,21 @@
       "source_rows": [
         28520
       ],
-      "preliminary_assessment": "needs_sense_review",
-      "assessment_confidence": "low",
-      "assessment_rationale": "The target is not straightforwardly neuro- + blastoma. Specialist medical terminology explicitly parses neuroblastoma as neuroblast + -oma, and neuroblast itself as neuro- + -blast. This is a layered formation with a different immediate base; do not accept the source-to-target edge as direct prefixation without human review.",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Although neuroblastoma can be described morphologically as a tumor of neuroblasts and the neuroblast constituent itself contains neuro-, major dictionaries explicitly record the word origin as neuro- + blastoma. The MorphyNet source-to-target edge is therefore a defensible direct prefix analysis, while the layered neuroblast + -oma analysis remains a useful alternative morphological account.",
       "assessment_sources": [
         {
-          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
-          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+          "name": "Collins English Dictionary, neuroblastoma: origin neuro- + blastoma",
+          "url": "https://www.collinsdictionary.com/dictionary/english/neuroblastoma"
         },
         {
-          "name": "Target-specific dictionary or specialist reference",
-          "url": "https://fadavispt.mhmedical.com/content.aspx?bookid=3587&sectionid=299242201"
+          "name": "Dictionary.com, neuroblastoma: origin neuro- + blastoma",
+          "url": "https://www.dictionary.com/browse/neuroblastoma"
+        },
+        {
+          "name": "IUPAC Gold Book, neuroblastoma definition",
+          "url": "https://goldbook.iupac.org/terms/view/11007"
         }
       ],
       "human_review_status": "pending",

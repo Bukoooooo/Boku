@@ -116,3 +116,19 @@ Boku's UI may render connected forms as a family tree or network, but should not
 ## Current decision
 
 MorphyNet is confirmed as a viable primary candidate source for directed derivational edges: its English TSV contains 225,131 rows with source/target words, POS, morpheme, and prefix/suffix type. A targeted pilot found useful relations and also questionable/technical/archaic forms, so automated filtering and review are mandatory. See MORPHYNET_PILOT_AUDIT.md. CatVar is a promising complementary source, pending terms review. BAWF V2 is now identified as a newer project site and a recent peer-reviewed paper describes a roughly 378,000-word resource; the exact dataset license version and redistribution conditions still need confirmation. No external dataset has been copied into Boku's app data files.
+
+## 2026-12-09: Large-scale candidate-family atlas and lookup index
+
+The MorphyNet-backed directed graph now feeds a full review-only candidate-family atlas. It does not treat connected components as approved families and does not change Boku's app data.
+
+- 14,155 POS-specific Boku anchor neighborhoods; 10,312 have at least one reachable descendant.
+- 1,904 source-root candidate neighborhoods for non-Boku source-attested nodes with zero incoming within-cluster edges in this source snapshot. This is a starting-point heuristic, not a historical-root conclusion.
+- 124,065 of 124,067 non-Boku source-attested nodes are reached by the union of Boku-anchor and source-root neighborhoods. The remaining two nodes, thinner#noun and thinning#noun, are isolated in a cycle/directionality review queue with known cycle edge IDs and warnings.
+- 163 ambiguous-POS Boku anchors are preserved in the search index with candidate POS alternatives and no guessed family assignment.
+- 3,803 clusters contain multiple Boku anchors. The overlap audit identifies 3,425 anchor pairs sharing descendants, with directional reachability preserved. Shared descendants are not used to merge clusters.
+- The POS-preserving lookup index covers 138,385 lexical/ambiguous-POS records and 131,682 unique lemmas. Its edge index contains 129,157 directed candidate edges, all resolving to graph edges with source provenance.
+- The compact array format is 135,694,573 bytes; gzip is 13,207,134 bytes, a 90.3% reduction. Automated integrity validation confirms complete node, neighborhood, edge, and source-registry references. All decisions remain pending and unapproved.
+
+Latest successful workflow: https://github.com/Bukoooooo/Boku/actions/runs/48413541604
+Artifact ID: 16339332747 (expires 2027-01-08).
+Research branch: research/word-family-expansion-2026-12-09, 703 commits ahead of main and 0 behind. No production application paths changed.

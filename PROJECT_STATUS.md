@@ -360,3 +360,15 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - Source references are assigned per prefix rather than assuming every reference supports every label.
 - The affix inventory builder now overlays ordinary prefixes, specialized combining forms, and derivational suffixes as separate form classifications. Individual source edges remain pending.
 - CI is regenerating the complete inventory with the new prefix overlay and validating the latest source attribution and tests.
+
+
+## Common-prefix overlay and expanded edge queue validated
+
+- The affix inventory now classifies 93 labels: 59 prefix labels and 34 suffix labels. This includes 31 ordinary prefixes, 31 specialized combining-form records (initial and final), and 31 high-frequency suffix records.
+- 1,669 of the 1,762 affix labels remain unclassified and pending future review.
+- The clean classified-affix edge queue expanded to 8,857 records: 6,799 suffix/final-combining-form edges and 2,058 ordinary-prefix edges.
+- Conservative automated triage now reports 6,759 likely derivational formation candidates, 1,201 sense-review cases, 893 pending, and 4 likely inflectional/non-derivational cases.
+- Prefix-only triage: 1,367 likely candidates, 210 sense-review cases, 481 pending.
+- All 8,857 human decisions remain pending; zero edges approved; production approval false.
+- Workflow run `48295466555` completed successfully with prefix overlay, preassessment, and generic decision-ledger compilation.
+- All changes remain on the research branch. `main` and the live app remain untouched.

@@ -11,7 +11,8 @@ class DecisionLedgerTests(unittest.TestCase):
             "source_rows": [42],
         }]}
         self.entry = {
-            "edge_id": "edge:1",
+            "edge_id": "edge:1", "form": "auto",
+            "source": "biography", "target": "autobiography", "source_rows": [42],
             "preliminary_assessment": "likely_valid_combining_form_compound",
             "assessment_confidence": "medium",
             "assessment_rationale": "Gloss evidence supports self-biography.",
@@ -30,6 +31,11 @@ class DecisionLedgerTests(unittest.TestCase):
 
     def test_rejects_provenance_mismatch(self):
         self.entry["source_rows"] = [43]
+        with self.assertRaises(ValueError):
+            validate_and_compile(self.queue, self.ledger)
+
+    def test_rejects_source_or_target_identity_mismatch(self):
+        self.entry["source"] = "biographic"
         with self.assertRaises(ValueError):
             validate_and_compile(self.queue, self.ledger)
 

@@ -155,3 +155,26 @@ Nine additional initial combining forms have been classified:
 Evidence is recorded per form from Collins English Dictionary. The entries document the stated meanings and allomorphs; heli- has separate sun-related and helicopter-related analyses, and chondro- has both cartilage and grain senses. The homonymous uro- form remains separately classified.
 
 The nine labels account for 153 MorphyNet source edge records. This is a workload count, not validation. Every edge remains individually pending and no production word-family links are created by these classifications.
+
+
+## Ninth pass: medical, scientific, numerical, and anatomical combining forms
+
+Eleven further initial combining forms have been classified:
+
+| Form | Main sense | Important distinction |
+|---|---|---|
+| dermato- | skin/hide | Variants derma-, derm-, dermat-, and dermo-. |
+| sesqui- | one and a half; chemical 2:3 ratio | Keep general numerical and chemical senses separate. |
+| ichno- | track, footprint, trace | Variant ichn- before a vowel; especially trace-fossil terminology. |
+| reno- | kidney/kidneys | Latin-derived; Collins records reno- as a variant of reni-. |
+| octo- | eight | Variants octa- and oct- before a vowel. |
+| agri- | agriculture/farming | Extracted from agriculture; related to, but distinct from, agro-. |
+| atto- | SI factor 10^-18 | Exact measurement prefix with symbol a; not a general smallness marker. |
+| oro- | mountain; mouth/oral | Two etymologically distinct combining-form senses; do not confuse with Spanish oro 'gold'. |
+| proteo- | protein | Variant prote- before a vowel; biochemical sense. |
+| vibro- | vibration | Mechanical/physical combining form. |
+| temporo- | temple/temporal region | Anatomical sense from Latin tempor- 'temple', not time-related temporal. |
+
+Evidence is recorded per form from Collins English Dictionary, with NIST's official [SI prefix table](https://www.nist.gov/pml/owm/metric-si-prefixes) supporting atto-. Collins documents the allomorphs and polysemous senses noted above.
+
+The 11 labels account for 182 MorphyNet source edge records. This is a workload count, not validation. Every individual edge remains pending and no production family links are created by these classifications.

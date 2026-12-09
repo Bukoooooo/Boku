@@ -47,7 +47,7 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests -v
       - name: Check Python syntax
-        run: python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py scripts/audit_word_family_graph.py scripts/export_directed_word_family_graph.py scripts/review_combining_form_edges.py scripts/review_combining_form_decisions.py scripts/build_affix_inventory.py scripts/review_classified_affix_edges.py scripts/review_classified_affix_decisions.py scripts/preassess_classified_affix_edges.py scripts/build_family_boundary_review.py scripts/build_word_family_boundary_case_studies.py scripts/build_word_family_trees.py scripts/audit_named_word_families.py scripts/build_family_boundary_proposals.py
+        run: python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py scripts/audit_word_family_graph.py scripts/export_directed_word_family_graph.py scripts/review_combining_form_edges.py scripts/review_combining_form_decisions.py scripts/build_affix_inventory.py scripts/review_classified_affix_edges.py scripts/review_classified_affix_decisions.py scripts/preassess_classified_affix_edges.py scripts/build_family_boundary_review.py scripts/build_word_family_boundary_case_studies.py scripts/build_word_family_trees.py scripts/audit_named_word_families.py scripts/build_family_boundary_proposals.py scripts/build_anchor_candidate_neighborhoods.py
       - name: Generate candidate families
         run: |
           python scripts/generate_word_families.py \
@@ -122,6 +122,12 @@ jobs:
             --boundary-review build/word-family-boundary-review.json \
             --out-json build/word-family-boundary-proposals.json \
             --report build/word-family-boundary-proposals.md
+      - name: Build Boku anchor-centred candidate neighborhoods
+        run: |
+          python scripts/build_anchor_candidate_neighborhoods.py \
+            --graph build/word-family-directed-graph.json \
+            --out-json build/word-family-anchor-neighborhoods.json \
+            --report build/word-family-anchor-neighborhoods.md
       - name: Audit named word-family coverage and cluster boundaries
         run: |
           python scripts/audit_named_word_families.py \
@@ -196,6 +202,8 @@ jobs:
             build/word-family-boundary-review.md
             build/word-family-boundary-proposals.json
             build/word-family-boundary-proposals.md
+            build/word-family-anchor-neighborhoods.json
+            build/word-family-anchor-neighborhoods.md
             build/word-family-boundary-case-studies.json
             build/word-family-boundary-case-studies.md
             build/word-family-pos-evidence-review.json

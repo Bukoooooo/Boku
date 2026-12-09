@@ -81,3 +81,25 @@ The review preserves documented allomorphs where relevant: `phyt-`, `my-`, `phos
 Evidence includes Collins English Dictionary, Oxford Advanced Learner's Dictionary, the Language Portal of Canada, MedlinePlus, and the IUPAC Compendium of Chemical Terminology. Each reviewed label has its own source references in the machine-readable inventory.
 
 This remains form-level classification only. It does not establish that every MorphyNet edge using one of these labels is a valid direct derivation. The 942 matching source edges remain individually unapproved and require edge-level review.
+
+
+## Fourth pass: numerical and scientific prefix labels
+
+Ten additional high-frequency prefix labels have been classified:
+
+| Form | Main sense | Important distinction |
+|---|---|---|
+| `tri-` | three; threefold | Also occurs with a periodic 'every three' sense. |
+| `oligo-` | few; little | Scientific/biological use; variant `olig-` before a vowel. |
+| `penta-` | five | Also denotes five atoms or groups in chemistry; variant `pent-`. |
+| `epi-` | on/upon/above; additional; after; near | Multisense Greek prefix; `ep-` and `eph-` variants occur. |
+| `mal-` | bad/badly; wrong/wrongly; ill; defective | Negative/evaluative, not related to the word *male*. |
+| `ortho-` | straight/upright; perpendicular; correct | Specialized chemistry senses are kept distinct; variant `orth-`. |
+| `osteo-` | bone/bones | Medical combining form; variant `oste-`. |
+| `glyco-` | sugar/glucose and derivatives | Biochemical use; variant `glyc-`, distinct from related `gluco-`. |
+| `organo-` | organ(s); organic groups/compounds | Biological, medical, and chemistry senses must not be collapsed. |
+| `stereo-` | solid/hard; three-dimensional | Scientific combining form; variant `stere-`, distinct from clipped noun *stereo*. |
+
+Evidence is recorded per form from Collins English Dictionary, Dictionary.com, and APA Dictionary of Psychology. The records preserve documented variants and polysemy rather than treating all initial strings as one meaning.
+
+These are form-level classifications only. They do not approve or validate the individual MorphyNet edges using these labels. The source graph and production vocabulary remain unchanged, and every matching edge remains pending.

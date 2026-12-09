@@ -15,6 +15,7 @@ class WordFamilyCandidateIndexTests(unittest.TestCase):
                 {"node_id": "base#verb", "lemma": "base", "normalized_lemma": "base", "pos": "verb", "boku_status": "in_boku_vocabulary", "lexical_evidence": {}},
                 {"node_id": "shared#noun", "lemma": "shared", "normalized_lemma": "shared", "pos": "noun", "boku_status": "source_attested_not_in_boku", "lexical_evidence": {"validation_status": "supported_by_both_sources"}},
                 {"node_id": "orphan#noun", "lemma": "orphan", "normalized_lemma": "orphan", "pos": "noun", "boku_status": "source_attested_not_in_boku", "lexical_evidence": {}},
+                {"node_id": "isolated#noun", "lemma": "isolated", "normalized_lemma": "isolated", "pos": "noun", "boku_status": "in_boku_vocabulary", "lexical_evidence": {}},
                 {"node_id": "base#unknown", "lemma": "base", "normalized_lemma": "base", "pos": "unknown", "candidate_pos": ["noun", "verb"], "placeholder": True, "placeholder_reason": "ambiguous_pos", "boku_status": "in_boku_vocabulary", "lexical_evidence": {"validation_status": "existing_boku_entry"}},
                 {"node_id": "generic#unknown", "lemma": None, "normalized_lemma": None, "pos": "unknown", "placeholder": True, "placeholder_reason": "generic_prefix_source", "boku_status": "not_a_lexical_item", "lexical_evidence": {}},
             ],
@@ -41,7 +42,9 @@ class WordFamilyCandidateIndexTests(unittest.TestCase):
         out = build(graph, atlas)
         self.assertEqual(out["lemma_index"]["base"], ["base#noun", "base#unknown", "base#verb"])
         self.assertEqual(out["stats"]["lemmas_with_multiple_pos_nodes"], 1)
-        self.assertEqual(out["stats"]["boku_anchors_without_neighborhoods"], 0)
+        self.assertEqual(out["stats"]["boku_anchors_without_neighborhoods"], 1)
+        self.assertEqual(out["boku_anchors_without_neighborhood"], ["isolated#noun"])
+        self.assertIn("boku_anchor_without_neighborhood", out["node_index"]["isolated#noun"]["roles"])
         self.assertEqual(out["stats"]["ambiguous_pos_boku_placeholders"], 1)
         self.assertEqual(out["ambiguous_pos_boku_placeholder_node_ids"], ["base#unknown"])
         self.assertEqual(out["node_index"]["base#unknown"]["candidate_pos"], ["noun", "verb"])

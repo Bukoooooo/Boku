@@ -428,3 +428,15 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - CI must regenerate and validate the latest queue before the projected totals are considered confirmed.
 - Research branch only; `main` and the production app remain untouched.
 
+
+
+## Latest affix inventory and queue milestone
+
+- The full affix inventory still contains 1,762 exact MorphyNet prefix/suffix labels across 129,521 derivational edge records.
+- 186 labels now have first-pass form classifications: 109 prefix labels and 77 suffix labels. 1,576 labels remain unclassified.
+- The reviewed classifications include 81 common/scientific prefix records, 31 specialized combining-form records (28 initial, 3 final), and 74 suffix/compound-element records.
+- The clean classified-affix edge queue now contains 10,205 records: 7,787 suffix/final-combining-form edges and 2,418 prefix/initial-combining-form edges.
+- Automated preliminary triage: 7,153 likely derivational formation candidates; 1,694 sense-review cases; 1,353 pending; 5 likely inflectional/non-derivational.
+- All 10,205 human decisions remain pending. Zero edges approved. Production approval remains false.
+- Latest full workflow run `48297349009` completed successfully, including affix inventory overlays, queue generation, conservative preassessment, and ledger compilation.
+- This work remains isolated on the research branch. `main` and the live app remain untouched.

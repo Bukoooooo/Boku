@@ -508,3 +508,14 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - The latest validated full workflow is run `48299328858`.
 - The latest reviewed prefix additions include additional numerical, medical, anatomical, chemical, and technical forms; their form classifications do not automatically validate individual edges.
 - Research branch only; production app and `main` remain untouched.
+
+
+## Latest geographic and compound-element review milestone
+
+- The affix inventory now has 281 reviewed labels: 199 prefix and 82 suffix labels. 1,481 of 1,762 labels remain unclassified.
+- The clean classified-affix queue contains 10,644 edge records: 7,974 suffix/final-combining-form and 2,670 prefix/initial-combining-form edges.
+- Automated preliminary triage: 7,184 likely derivational candidates, 1,847 sense-review cases, 1,608 pending, and 5 likely inflectional/non-derivational.
+- All 10,644 human decisions remain pending; zero edges approved; production approval false.
+- The latest workflow run `48300010321` completed successfully.
+- New labels include Euro-, Afro-, ad-, and several free or historical compound elements. These are kept distinct from bound derivational prefixes.
+- All work remains on the research branch. The production app and `main` remain untouched.

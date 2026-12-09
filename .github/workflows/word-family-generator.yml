@@ -164,6 +164,11 @@ jobs:
             build/word-family-graph-audit.md
             build/word-family-directed-graph.json
             build/word-family-directed-graph.md
+            build/word-family-boundary-review.json
+            build/word-family-boundary-review.md
+            build/word-family-trees.json
+            build/word-family-trees.md
+            data/research/family_boundary_decisions.json
             build/word-family-prefix-review.md
             build/word-family-multiple-parent-review.md
             build/word-family-cluster-review.md

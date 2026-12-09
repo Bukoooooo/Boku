@@ -120,3 +120,13 @@
 - Local validation: all three new unit tests passed; both new scripts passed Python bytecode compilation; both generators ran against the latest 138,401-node / 129,735-edge graph artifact. The review queue reports 6,027 clusters, 146 split source components, 202 cross-cluster edges, 1,449 clusters with anchor-separating bridges, and 423 with multi-parent anchor bridges.
 - No production application data, app code, offline assets, or `main` branch were modified.
 - Next: run the full repository test suite and CI workflow, then improve the learner graph schema and review experience based on the generated outputs.
+
+
+## 2026-12-09: Boundary pipeline CI verification and artifact manifest correction
+
+- Full research workflow run #571 succeeded: https://github.com/Bukoooooo/Boku/actions/runs/48318190411.
+- The repository test suite, syntax checks, full source download/validation pipeline, boundary queue generator, learner graph compiler, and existing affix review steps all completed successfully.
+- Artifact ID: `16293166378`.
+- Post-run inspection caught a packaging omission: the workflow generated the boundary queue and learner graph successfully, but the upload-artifact path list did not yet include those five new outputs/ledger. The next workflow patch adds them explicitly so downloadable artifacts contain the new review work.
+- The learner graph compiler is being hardened to emit complete lexical node records and use iterative cycle detection, avoiding recursion-depth failure for large reviewed families.
+- `main` and production application files remain untouched.

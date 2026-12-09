@@ -6,21 +6,21 @@ from pathlib import Path
 
 INFLECTION={'inflection','inflectional','plural','past_tense','present_participle','comparative','superlative'}
 def cycle_path(nodes,edges):
+    """Iterative DFS avoids recursion limits on unusually large reviewed families."""
     adj=defaultdict(list)
     for e in edges: adj[e['source_node_id']].append(e['target_node_id'])
-    state={}; stack=[]
-    def visit(n):
-        state[n]=1; stack.append(n)
-        for nxt in adj[n]:
-            if state.get(nxt)==1: return stack[stack.index(nxt):]+[nxt]
+    state={}
+    for root in nodes:
+        if state.get(root,0): continue
+        state[root]=1; path=[root]; positions={root:0}; stack=[(root,iter(adj[root]))]
+        while stack:
+            node,children=stack[-1]
+            try: nxt=next(children)
+            except StopIteration:
+                stack.pop(); state[node]=2; positions.pop(node,None); path.pop(); continue
+            if state.get(nxt,0)==1: return path[positions[nxt]:]+[nxt]
             if state.get(nxt,0)==0:
-                found=visit(nxt)
-                if found:return found
-        stack.pop();state[n]=2;return None
-    for n in nodes:
-        if state.get(n,0)==0:
-            found=visit(n)
-            if found:return found
+                state[nxt]=1; positions[nxt]=len(path); path.append(nxt); stack.append((nxt,iter(adj[nxt])))
     return None
 
 def main():
@@ -33,9 +33,11 @@ def main():
         if f.get('boundary_status')!='approved' or f.get('approved') is not True: continue
         errors=[]; mids=set(f.get('member_node_ids',[])); anchors=f.get('anchor_node_ids',[]); accepted=f.get('accepted_edge_ids',[])
         if not fid: errors.append('missing_family_id')
+        if not f.get('display_name'): errors.append('missing_display_name')
         if not mids: errors.append('empty_member_node_ids')
         if any(x not in nodes for x in mids): errors.append('unknown_member_node_id')
-        if not anchors or any(x not in mids for x in anchors): errors.append('anchor_missing_or_outside_family')
+        if not anchors or any(x not in mids or x not in nodes for x in anchors): errors.append('anchor_missing_or_outside_family')
+        if len(accepted)!=len(set(accepted)): errors.append('duplicate_accepted_edge_id')
         selected=[]
         for eid in accepted:
             e=edges.get(eid)
@@ -55,7 +57,7 @@ def main():
         indegree=defaultdict(int);outgoing=defaultdict(list)
         for e in selected: indegree[e['target_node_id']]+=1;outgoing[e['source_node_id']].append(e['edge_id'])
         families.append({'family_id':fid,'display_name':f['display_name'],'anchor_node_ids':anchors,
-          'member_node_ids':sorted(mids),'accepted_edges':selected,
+          'member_node_ids':sorted(mids),'members':[nodes[n] for n in sorted(mids)],'accepted_edges':selected,
           'alternate_parent_node_ids':sorted(n for n,c in indegree.items() if c>1),
           'outgoing_edge_ids_by_node':dict(outgoing),'source_component_ids':f.get('source_component_ids',[]),
           'boundary_notes':f.get('boundary_notes',''),'graph_semantics':'directed_acyclic_graph','approved':True})

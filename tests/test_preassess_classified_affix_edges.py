@@ -182,6 +182,23 @@ class PreassessClassifiedAffixEdgesTests(unittest.TestCase):
         for result in (fold, craft, omics, aholic):
             self.assertNotEqual(result["preliminary_assessment"], "likely_valid_derivational_formation")
 
+
+    def test_twelfth_suffix_batch_keeps_classical_and_compound_edges_in_review(self):
+        cases = [
+            ("suffix:ia", "academy", "noun", "academia", "noun"),
+            ("suffix:ide", "bromine", "noun", "bromide", "noun"),
+            ("suffix:ridden", "crime", "noun", "crime-ridden", "adjective"),
+            ("suffix:burger", "cheese", "noun", "cheeseburger", "noun"),
+            ("suffix:atory", "accuse", "verb", "accusatory", "adjective"),
+            ("suffix:genic", "acid", "adjective", "acidogenic", "adjective"),
+            ("suffix:phobic", "cancer", "noun", "cancerphobic", "adjective"),
+            ("suffix:holic", "chocolate", "noun", "chocoholic", "noun"),
+        ]
+        for i, (affix, source, source_pos, target, target_pos) in enumerate(cases, 140):
+            result = make_assessment(edge(str(i), affix, source, source_pos, target, target_pos))
+            self.assertEqual(result["preliminary_assessment"], "needs_sense_review", affix)
+            self.assertNotEqual(result["preliminary_assessment"], "likely_valid_derivational_formation")
+
     def test_manual_entries_override_generated_triage(self):
         queue = {"edges": [
             edge("1", "suffix:ness", "kind", "adjective", "kindness", "noun"),

@@ -282,6 +282,54 @@
     {
       "name": "Oxford Advanced Learner's Dictionary, land noun",
       "url": "https://www.oxfordlearnersdictionaries.com/definition/english/land_1"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, -fy suffix",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/fy"
+    },
+    {
+      "name": "Collins English Dictionary, -tion suffix",
+      "url": "https://www.collinsdictionary.com/dictionary/english/tion"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, -eer suffix",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/eer"
+    },
+    {
+      "name": "Cambridge Dictionary, -ics suffix",
+      "url": "https://dictionary.cambridge.org/dictionary/english/ics"
+    },
+    {
+      "name": "Stahlke, Cheng, and Sung (2007), English nominalizations in /-s/",
+      "url": "https://www.tandfonline.com/doi/pdf/10.1080/00437956.2007.11432573"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, -ative suffix",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/ative"
+    },
+    {
+      "name": "Collins English Dictionary, -ative suffix",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/ative"
+    },
+    {
+      "name": "Collins English Dictionary, -arian suffix",
+      "url": "https://www.collinsdictionary.com/dictionary/english/arian"
+    },
+    {
+      "name": "Collins English Dictionary, -form combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/form"
+    },
+    {
+      "name": "Etymonline, -form word-forming element",
+      "url": "https://www.etymonline.com/word/-form"
+    },
+    {
+      "name": "Taber's Medical Dictionary, -osis suffix",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/736397/0/_osis"
+    },
+    {
+      "name": "Collins English Dictionary, -osis suffix",
+      "url": "https://www.collinsdictionary.com/dictionary/english/osis"
     }
   ],
   "records": [
@@ -2485,6 +2533,196 @@
         64,
         65,
         66
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:fy",
+      "morpheme": "fy",
+      "classification": "verb_forming_causative_and_inchoative_suffix",
+      "confidence": "high",
+      "rationale": "Forms verbs meaning to make, cause to become, or become (purify, falsify, solidify, classify). It attaches to nouns and adjectives, often with spelling or stem changes. The related ending -ify is separately annotated in the inventory; keep -fy and -ify distinct and do not infer the suffix in every word ending in the letters fy.",
+      "pos_patterns": [
+        "noun→verb",
+        "adjective→verb"
+      ],
+      "illustrative_examples": [
+        "pure→purify",
+        "false→falsify",
+        "solid→solidify",
+        "class→classify"
+      ],
+      "source_ids": [
+        68
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:tion",
+      "morpheme": "tion",
+      "classification": "multisense_abstract_noun_forming_suffix",
+      "confidence": "high",
+      "rationale": "Forms nouns denoting an action, process, state, condition, or result, usually from verbs or related stems (election, prohibition, completion, relation). Many formations are Latinate and involve stem allomorphy or historical bases not identical to modern English verbs. Keep -tion distinct from the separately labelled -ation, -sion, and -ion; do not assume a mechanically transparent base.",
+      "pos_patterns": [
+        "verb→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "elect→election",
+        "prohibit→prohibition",
+        "complete→completion",
+        "relate→relation"
+      ],
+      "source_ids": [
+        69
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:eer",
+      "morpheme": "eer",
+      "classification": "agent_and_association_noun_suffix",
+      "confidence": "high",
+      "rationale": "Forms nouns for a person connected with, concerned with, or doing an activity (auctioneer, mountaineer, engineer). It can also occur in verbs, often with a disapproving sense (profiteer, commandeer); some verbs are back-formations from nouns in -eering. The suffix is productive but restricted, and many formations are pejorative or lexicalized.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→verb"
+      ],
+      "illustrative_examples": [
+        "auction→auctioneer",
+        "mountain→mountaineer",
+        "profit→profiteer",
+        "command→commandeer"
+      ],
+      "source_ids": [
+        70
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ics",
+      "morpheme": "ics",
+      "classification": "field_activity_and_quality_noun_suffix",
+      "confidence": "high",
+      "rationale": "Forms nouns denoting a field of knowledge or study, science, art, practice, activity, or set of properties (economics, physics, ethics, acoustics, linguistics, gymnastics). Field names usually take singular agreement, while other senses can be plural. Many forms derive from adjectives in -ic or -ical; this -ics suffix is not ordinary plural -s and the immediate base may be -ic or -ical rather than the supplied source lemma.",
+      "pos_patterns": [
+        "adjective→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "acoustic→acoustics",
+        "economic→economics",
+        "linguistic→linguistics",
+        "gymnastic→gymnastics"
+      ],
+      "source_ids": [
+        71,
+        72
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ative",
+      "morpheme": "ative",
+      "classification": "multisense_tendency_and_relation_adjective_suffix",
+      "confidence": "high",
+      "rationale": "Forms adjectives meaning doing or tending to do something, or being of, relating to, or serving a function (talkative, illustrative, informative, authoritative). Historically and synchronically it often reflects -ate plus -ive, but it has also become independently productive with other stems. Preserve layered morphology and verify the base; do not treat every -ative ending as a single transparent suffix.",
+      "pos_patterns": [
+        "verb→adjective",
+        "noun→adjective",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "talk→talkative",
+        "illustrate→illustrative",
+        "inform→informative",
+        "authority→authoritative"
+      ],
+      "source_ids": [
+        73,
+        74
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:arian",
+      "morpheme": "arian",
+      "classification": "person_and_adherent_noun_adjective_suffix",
+      "confidence": "high",
+      "rationale": "Forms nouns and adjectives denoting a person who believes in, practises, advocates, or is associated with the base (vegetarian, humanitarian, disciplinarian, millenarian). Historically it is often analysed as -ary plus -an, and it can be layered on an -ary base. Keep this structure distinct from -an and -ary alone; confirm the semantic role and immediate base.",
+      "pos_patterns": [
+        "noun→noun",
+        "noun→adjective",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "vegetary→vegetarian (layered/rare base analysis)",
+        "humanity→humanitarian",
+        "discipline→disciplinarian",
+        "millennium→millenarian"
+      ],
+      "source_ids": [
+        75
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:iform",
+      "morpheme": "iform",
+      "classification": "adjectival_shape_combining_form",
+      "confidence": "high",
+      "rationale": "An adjectival combining form, normally analysed as -i- plus -form, meaning having the form or shape of, resembling, or having a specified number of forms (cruciform, cuneiform, vermiform, multiform). It is a classical combining form rather than an unrestricted native suffix. Distinguish the -i-form pattern from independent English form compounds and unrelated final strings.",
+      "pos_patterns": [
+        "noun→adjective",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "crux→cruciform",
+        "cuneus→cuneiform",
+        "vermis→vermiform",
+        "multi→multiform"
+      ],
+      "source_ids": [
+        76,
+        77
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:osis",
+      "morpheme": "osis",
+      "classification": "medical_and_general_process_condition_noun_suffix",
+      "confidence": "high",
+      "rationale": "Forms nouns denoting a process, state, condition, formation, or increase, especially but not exclusively a pathological condition (metamorphosis, hypnosis, fibrosis, tuberculosis, leukocytosis). It is Greek in origin and common in medical/scientific terminology. Meanings range from normal processes to disease states; do not infer pathology or a direct base solely from the ending.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "metamorph→metamorphosis",
+        "hypnotize→hypnosis (historical/stem change)",
+        "fibrous→fibrosis (not a direct modern base)",
+        "leukocyte→leukocytosis"
+      ],
+      "source_ids": [
+        78,
+        79
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

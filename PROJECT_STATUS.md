@@ -107,4 +107,4 @@ The family-word mismatch is an important expansion task. A family relationship s
 
 ## Next planned phase
 
-Review the remaining 202 cross-cluster links, prioritizing generic placeholder edges, spelling alternations, and possible multi-step derivations. In parallel, design a directed morphology graph that preserves each source-to-target relation, POS, affix, source row, and review status. The learner-facing family tree should show supported paths rather than treating every connected component as one flat family.
+Review the remaining 202 cross-cluster links, prioritizing generic placeholder edges, spelling alternations, and possible multi-step derivations. The proposed directed graph model is documented in `docs/DIRECTED_WORD_FAMILY_SCHEMA.md`. Next, implement a review-only graph exporter that preserves source-to-target relations, POS, affixes, source rows, and validation status, then add tests for multiple parents, multiple POS, cycles, and provenance. The learner-facing family tree should show supported paths rather than treating every connected component as one flat family.

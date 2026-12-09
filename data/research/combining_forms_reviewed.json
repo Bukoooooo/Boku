@@ -562,6 +562,182 @@
           "supports": "Explicitly labels chrono- a combining form relating to time and gives Greek origin."
         }
       ]
+    },
+    {
+      "form": "magneto",
+      "display_form": "magneto-",
+      "reviewed_class": "combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "indicating magnetism or magnetic properties",
+          "origin": "Greek magnēs ‘lodestone’ via magnet- forms",
+          "examples": [
+            "magnetosphere",
+            "magnetobiology",
+            "magnetometer"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 113,
+      "caveats": [
+        "Dictionary.com reproduces a Collins combining-form entry; the LexiRoot examples include several false or unrelated string matches such as magnesium and manganese, so every individual edge needs extra scrutiny.",
+        "The standalone noun magneto, meaning a magnetoelectric generator, is a clipped lexical item and is not the same as the combining form.",
+        "The 113 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "Dictionary.com, magneto-",
+          "url": "https://www.dictionary.com/browse/magneto",
+          "supports": "Reproduces Collins entry identifying magneto- as a combining form indicating magnetism or magnetic properties, with magnetosphere example."
+        }
+      ]
+    },
+    {
+      "form": "astro",
+      "display_form": "astro-",
+      "reviewed_class": "combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "relating to the stars or outer space",
+          "origin": "Greek astron ‘star’",
+          "examples": [
+            "astronaut",
+            "astrophysics",
+            "astrobiology"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 75,
+      "caveats": [
+        "Astro- has scientific senses connected with stars/outer space; in specialist biology it may denote a star-shaped cell or structure, so do not force all uses into one narrow gloss.",
+        "The 75 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, astro-",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/astro",
+          "supports": "Explicitly identifies astro- as a combining form relating to stars or outer space and gives Greek origin."
+        },
+        {
+          "name": "Collins English Dictionary, astro-",
+          "url": "https://www.collinsdictionary.com/dictionary/english/astro",
+          "supports": "Corroborates star/heavenly-body and outer-space senses, with a specialist star-shaped structure sense."
+        }
+      ]
+    },
+    {
+      "form": "morpho",
+      "display_form": "morpho-",
+      "reviewed_class": "combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "form; shape; structure",
+          "origin": "Greek morphē ‘form, shape’",
+          "examples": [
+            "morphology",
+            "morphogenesis",
+            "morphodifferentiation"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 63,
+      "caveats": [
+        "Related forms morph- and -morph occur in other positions and constructions; preserve positional variants rather than treating all morph strings as identical.",
+        "The 63 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "Merriam-Webster's Dictionary of Prefixes, Suffixes, and Combining Forms, morph-/morpho-",
+          "url": "https://www.spellingbee.com/sites/default/files/inline-files/Merriam-Webster%27s%20Dictionary%20of%20Prefixes%2C%20Suffixes%20and%20Combining%20Forms.pdf",
+          "supports": "Lists morph- or morpho- as a combining form meaning form, shape, or structure, from Greek morphē."
+        }
+      ]
+    },
+    {
+      "form": "aero",
+      "display_form": "aero-",
+      "reviewed_class": "combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "relating to air or aircraft",
+          "origin": "Greek aēr ‘air’",
+          "examples": [
+            "aerodynamic",
+            "aerospace",
+            "aeronautics"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 102,
+      "caveats": [
+        "Air/atmosphere and aircraft-related uses should be retained as related but distinguishable senses.",
+        "The 102 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, aero-",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/aero",
+          "supports": "Explicitly identifies aero- as a combining form relating to air or aircraft and gives Greek origin."
+        },
+        {
+          "name": "Collins English Dictionary, aero-",
+          "url": "https://www.dictionary.com/browse/aero",
+          "supports": "Reproduces Collins entries for air/atmosphere/gas and aircraft senses."
+        }
+      ]
+    },
+    {
+      "form": "cyto",
+      "display_form": "cyto-",
+      "reviewed_class": "combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "cell; cells",
+          "origin": "Greek kytos ‘container, cell’",
+          "examples": [
+            "cytology",
+            "cytoplasm",
+            "cytogenetics"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 142,
+      "caveats": [
+        "This is a technical biological/medical combining form. Individual source/target senses and POS still require validation.",
+        "The 142 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "APA Dictionary of Psychology, cyto-",
+          "url": "https://dictionary.apa.org/cyto-",
+          "supports": "Explicitly defines cyto- as a combining form meaning cells."
+        }
+      ]
     }
   ]
 }

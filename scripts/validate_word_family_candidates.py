@@ -237,6 +237,7 @@ def main():
             "lexical_attestation_is_not_a_definition_or_sense_check": True,
             "scowl_and_wordnet_are_not_fully_independent": True,
             "esdb_has_partially_overlapping_provenance_with_wordnet": True,
+            "wordnet_glosses_are_sense_evidence_not_family_proof": True,
         },
         "sources": {
             "morphynet_candidate_sha256": sha256(args.candidates),

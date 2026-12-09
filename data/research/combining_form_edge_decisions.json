@@ -388,6 +388,880 @@
       "human_notes": "",
       "edge_approved": false,
       "production_approved": false
+    },
+    {
+      "edge_id": "edge:2aff51956e1226980271",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Biocatalyst is a biochemical catalyst, typically an enzyme. The target is a transparent bio- + catalyst formation; the specialist glossary directly defines the target.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.fao.org/4/x3910e/X3910E05.htm"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:c411198112ae5a6c4496",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Biocatalytic describes a process or action involving a biocatalyst. The target preserves the catalytic adjective while specifying biological catalysis; direct dictionary attestation of the target is thinner than for biocatalyst, so retain as a candidate.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.fao.org/4/x3910e/X3910E05.htm"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:7592520f1b944bc4c1ff",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Biochemistry is the chemistry of living organisms and their processes. The source chemistry is transparently retained as the second element.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.eubios.info/biodict.htm"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:fb69ce3d5613c15e4b18",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Bioclimatic concerns relationships between climate and living organisms. The adjective combines bio- with climatic and is directly attested in specialist ecological vocabulary.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:50888c52f20796d562e0",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Bioclimatology is the study of climate effects on living organisms; the FAO thesaurus explicitly places it under climatology, supporting the source-to-target relationship.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.fao.org/fishery/docs/Reserved/ASFA/ASFA_Reference_Series_Guidelines/ASFA-Thesaurus_ASFIS_6_Printed_version/ASFA_Thesaurus_18042008_FINALforprintingcopy_Francoise.pdf"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:8ccef34b093127c2107e",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Biodefense concerns protection against biological threats. The target retains defense as its head and narrows the domain to biological agents; specialist medical dictionary evidence supports the compound.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://fadavispt.mhmedical.com/content.aspx?bookid=3587&sectionid=299216469"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:38beecd7decdd2479da2",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Biodegradable means capable of being broken down through biological processes. The FAO glossary defines the related biodegradation process and explicitly connects biodegradable materials to it.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.fao.org/4/X3910E/X3910E05.htm"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:9b528bfde32208f48ed8",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Biodegrade means to be broken down by microorganisms. FAO defines the process directly, supporting bio- plus degrade as a transparent technical compound.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.fao.org/4/Y2775E/y2775e07.htm"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:fc95d12a55d30938324d",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Biodiesel is diesel fuel derived from biological sources. The target is a conventional bio- compound, although the semantic relation is source-of-fuel rather than a simple biological subtype of diesel.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.fao.org/4/X3910E/X3910E05.htm"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:5933f22c41c1ac2aa8a0",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Biodiversity denotes biological diversity, including variation within and among species and ecosystems. The source diversity is preserved in a well-established bio- compound.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.fao.org/4/Y2775E/y2775e07.htm"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:5f6e345bafa1e3147dd0",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Bioelectricity concerns electrical phenomena generated by or occurring in living organisms. The target retains electricity as its head with a biological-domain modifier; specialist scientific thesaurus evidence lists the term.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:76f316d5fe2779fa065a",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Bioethics is the study of ethical questions arising in life sciences, medicine, and human conduct. The target transparently combines bio- with ethics.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7121926/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:1e6c5e6535aba0febfd9",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Biofeedback is feedback about physiological activity or biological processes. NASA's thesaurus defines the term and groups it with feedback-related concepts.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:8b44a9227622dbe40b00",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Biogenesis refers to the origin or production of living organisms or life. The Greek life-related combining form is clear, though genesis has a broader source sense; this is a plausible technical compound rather than proof of simple prefixation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.collinsdictionary.com/dictionary/english/bio"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:e37ec77955d2af8a44a7",
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "low",
+      "assessment_rationale": "Biogenetic is attested in biological and evolutionary contexts, but its precise sense can mean relating to biogenesis, biological origin, or genetic processes. More targeted dictionary evidence is needed to establish the intended relation to the broad adjective genetic.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.collinsdictionary.com/dictionary/english/bio"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:cff0ec525e52aabe5171",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Biogeographic concerns the geographical distribution of living organisms. It is a transparent bio- + geographic formation, with specialist use in biology and ecology.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7121926/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:52e7e87b6f8f2b2da581",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Biogeographical is the British/variant adjectival form corresponding to biogeographic. The relationship to geographical is transparent and preserves the adjective's grammatical category.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7121926/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:0c84088cb84da1a64335",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Biogeography is the study of the geographical distribution of living organisms. This is a clear bio- compound built on geography.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.eubios.info/biodict.htm"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:4665499eefd28b1f4042",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "A biomarker is a measurable biological characteristic or feature indicating a biological process or condition. The target is a transparent biological marker compound.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/biosignature"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:dd0349689ec36337afd2",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Biomechanical relates mechanical principles to living organisms or their movement. The target retains mechanical as the head and specifies the biological domain.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://hsseworld.com/wp-content/uploads/2020/09/Dictionary-of-Occupational-and-Environmental-Safety-and-Health.pdf"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:4cec87ebdc74c3c97431",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Biophysical relates physical principles or methods to biological systems. The target is a transparent bio- + physical compound.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/biophysics"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:eb4f3109e4264d7198b8",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A biophysicist is a scientist working in biophysics. The target can be understood as bio- + physicist, though a layered route through biophysics plus -ist is also plausible; retain the edge without asserting it is the sole immediate derivation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/biophysics"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:94051572203fd45fc474",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Biophysics applies the laws and methods of physics to biological questions. Cambridge gives this definition directly, supporting the source-to-target compound relationship.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/biophysics"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:a359630257e6be635f29",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Biopiracy concerns the unauthorized appropriation or commercialization of biological resources or associated traditional knowledge. FAO defines the term in its biotechnology glossary.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.fao.org/4/y2775e/y2775e07.htm"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:6f9ae0b161abbf3cb6dc",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "A bioreactor is a vessel in which cells, cell extracts, or enzymes carry out a biological reaction. FAO directly defines the target, supporting bio- + reactor.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.fao.org/4/y2775e/y2775e07.htm"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:cd096aa1a50c6280d737",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Biorhythm is a regular pattern of physical processes in an organism. Cambridge directly defines the target, supporting bio- + rhythm.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://dictionary.cambridge.org/dictionary/english/biorhythm"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:f8398fc5c919a57e5296",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Biosafety concerns preventing harm to human health and the environment from biological materials, organisms, or related research. FAO defines the target directly.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.fao.org/4/y2775e/y2775e07.htm"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:31564c0205879eebaa0f",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Bioscience refers to scientific disciplines concerned with living things. Cambridge defines it as areas of scientific study relating to living things, making the bio- + science formation clear.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/bioscience"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:6a2c851a457e4066fd67",
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "low",
+      "assessment_rationale": "Bioscope has historical and regional senses connected with early motion-picture equipment or cinema. Its formation may involve bio- 'life' plus scope 'viewing', but the target's specific lexicalized sense and immediate relation to scope need etymological confirmation; do not accept it solely from spelling.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.collinsdictionary.com/dictionary/english/bio"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:d68e1a80ce154bf2a903",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "A biosensor uses a biologically related component to detect or measure a substance. FAO directly defines the target, supporting bio- + sensor.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.fao.org/4/y2775e/y2775e07.htm"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:e2664150530e3afce728",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Biostatistics applies statistical methods to biological and medical data. The compound is transparent, though a dedicated specialist dictionary definition should be retained as supporting evidence before any human approval.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/biostatistics"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:6adb7e1f0f1042b62790",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Biosynthesis is the production of chemical compounds by living organisms or biological systems. This is a transparent bio- + synthesis technical compound.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.collinsdictionary.com/dictionary/english/bio"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:41b8b9db7888267f7999",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Biosystematic is the adjective derived from biosystematics. It shares the bio- element and systematic base, but the likely immediate route is biosystematics plus -ic rather than direct prefixation of systematic; keep the edge as a possible layered relationship.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.collinsdictionary.com/dictionary/english/biosystematics"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:4ee4ea002cb153f51c1d",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Biosystematics studies variation and evolution in populations of organisms in relation to taxonomy. Collins directly defines the target and its derived adjective, supporting bio- + systematics.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.collinsdictionary.com/dictionary/english/biosystematics"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:7e7fe416736129ca3cf6",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Biotechnology applies biological systems or processes to practical and industrial purposes. FAO's biotechnology glossary provides extensive definitions and examples of biological processes used in technology.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.fao.org/4/x3910e/X3910E05.htm"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:d51507da35ca981c2a73",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Bioterrorism is terrorism involving biological agents or biological warfare. The target is a transparent bio- + terrorism compound; this lexical assessment does not require or provide operational details.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7121926/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:2274b7102dc6668369c2",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Bioterrorist refers to a person involved in bioterrorism. The target is transparently formed from bio- + terrorist, but the edge has weaker independent lexical support than bioterrorism itself; retain pending further dictionary confirmation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7121926/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:c77e6754eadda628f84b",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "A bioweapon is a weapon used in biological warfare. The target retains weapon as its head and narrows it to the biological domain.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7121926/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
     }
   ]
 }

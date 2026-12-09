@@ -56,7 +56,7 @@ def main():
             cluster_groups.append({
                 "cluster_id":cid,
                 "expected_lemmas_in_cluster":[lemma for lemma in found if cid in lemma_clusters.get(lemma,[])],
-                "member_count":c.get("member_count",0),"edge_count":c.get("edge_count",0),
+                "member_count":c.get("member_count",0),"edge_count":len(c.get("edge_ids",[])),
                 "anchor_node_ids":c.get("anchor_node_ids",[]),
                 "review_reasons":c.get("review_reasons",[]),
                 "boundary_status":c.get("boundary_status","unknown"),

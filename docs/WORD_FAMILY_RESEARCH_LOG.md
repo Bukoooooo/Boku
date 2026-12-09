@@ -231,3 +231,13 @@
 - Added a named-family audit for separate, necessary, beauty, act, and produce. It reports missing expected forms, multiple exploratory clusters, POS variants, and source-backed relationships without creating or approving edges.
 - Initial inspection shows the necessary/necessarily/unnecessary group in cluster 3995, while necessity/necessitate/necessitous/necessitously are in cluster 3996. This is a high-value manual boundary case, not an automatic instruction to merge.
 - No production data or main-branch files are modified.
+
+
+## 2026-12-09: Named-family audit results and report correction
+
+- Full workflow run #584 succeeded: https://github.com/Bukoooooo/Boku/actions/runs/48329076215.
+- The five named-family audits found all 40 expected lemmas in the graph. No expected form was missing.
+- Four tested families are represented within one exploratory cluster each: separate (76 members), beauty (35), act (565), and produce (137).
+- The necessary test family is split across cluster 3995 (necessary / necessarily / unnecessary branch) and cluster 3996 (necessity / necessitate / necessitous branch). The graph has source-backed relationships inside both branches but no connecting relationship between the branches. This remains a manual review candidate.
+- The first generated report displayed zero edges in its cluster summary because the graph schema stores edge IDs rather than an edge_count field on exploratory cluster records. The JSON edge extraction and total family edge counts were correct; corrected the display to count the cluster's edge_ids and added a regression assertion.
+- All 40 forms and all relationships remain exploratory and unapproved.

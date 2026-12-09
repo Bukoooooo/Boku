@@ -15,8 +15,8 @@ class NamedWordFamilyAuditTests(unittest.TestCase):
                 {"edge_id":"edge-1","source_node_id":"necessary#adjective","target_node_id":"necessarily#adverb","source_lemma":"necessary","target_lemma":"necessarily","morpheme":"ly","source_evidence":{"dataset":"MorphyNet","source_rows":[1]},"validation":{"review_reasons":[]},"partition_status":"connected","approved":False},
             ],
             "exploratory_clusters":[
-                {"cluster_id":"cluster-a","member_node_ids":["necessary#adjective"],"member_count":1,"edge_count":1,"anchor_node_ids":["necessary#adjective"],"review_reasons":[],"boundary_status":"exploratory"},
-                {"cluster_id":"cluster-b","member_node_ids":["necessity#noun"],"member_count":1,"edge_count":0,"anchor_node_ids":["necessity#noun"],"review_reasons":[],"boundary_status":"exploratory"},
+                {"cluster_id":"cluster-a","member_node_ids":["necessary#adjective","necessarily#adverb"],"member_count":2,"edge_ids":["edge-1"],"anchor_node_ids":["necessary#adjective"],"review_reasons":[],"boundary_status":"exploratory"},
+                {"cluster_id":"cluster-b","member_node_ids":["necessity#noun"],"member_count":1,"edge_ids":[],"anchor_node_ids":["necessity#noun"],"review_reasons":[],"boundary_status":"exploratory"},
             ],
         }
         seeds={"families":[{"family_id":"necessary","display_name":"necessary","expected_lemmas":["necessary","necessarily","necessity","necessitate"]}]}
@@ -26,7 +26,7 @@ class NamedWordFamilyAuditTests(unittest.TestCase):
             out=json.loads((tmp/"o.json").read_text()); f=out["families"][0]
             self.assertEqual(f["expected_lemmas_missing"],["necessarily","necessitate"])
             self.assertIn("expected_forms_span_multiple_exploratory_clusters",f["review_flags"])
-            self.assertFalse(f["approved"])
+            self.assertEqual(f["cluster_groups"][0]["edge_count"],1)\n            self.assertFalse(f["approved"])
             self.assertEqual(f["expected_form_edge_records"][0]["source_evidence"]["source_rows"],[1])
             self.assertIn("cluster-a",(tmp/"r.md").read_text())
 

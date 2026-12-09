@@ -18,6 +18,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
             self.assertIn("initial", record["position"])
             self.assertTrue(record["rationale"])
             self.assertTrue(record["source_ids"])
+            self.assertTrue(all(0 <= source_id < len(self.data["shared_sources"]) for source_id in record["source_ids"]))
             self.assertEqual(record["edge_review_status"], "pending")
             self.assertFalse(record["edge_approved"])
             self.assertFalse(record["production_approved"])

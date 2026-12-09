@@ -566,6 +566,10 @@
     {
       "name": "Collins English Dictionary, -icity",
       "url": "https://www.collinsdictionary.com/dictionary/english/icity"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, bot",
+      "url": "https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/bot"
     }
   ],
   "records": [
@@ -3779,7 +3783,7 @@
       ],
       "source_ids": [
         133,
-        134
+        139
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -3803,7 +3807,7 @@
         "polycentric"
       ],
       "source_ids": [
-        135
+        134
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -3827,7 +3831,7 @@
         "leukemia"
       ],
       "source_ids": [
-        136
+        135
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 31)
+        self.assertEqual(len(records), 62)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -22,6 +22,16 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
             self.assertEqual(record["edge_review_status"], "pending")
             self.assertFalse(record["edge_approved"])
             self.assertFalse(record["production_approved"])
+
+
+    def test_second_batch_preserves_combining_form_and_historical_distinctions(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        self.assertEqual(by_id["prefix:immuno"]["reviewed_class"], "medical_combining_form")
+        self.assertEqual(by_id["prefix:cyber"]["reviewed_class"], "modern_combining_form")
+        self.assertEqual(by_id["prefix:be"]["reviewed_class"], "historical_multisense_prefix")
+        self.assertEqual(by_id["prefix:a"]["reviewed_class"], "homonymous_multisense_prefix")
+        self.assertEqual(by_id["prefix:palaeo"]["reviewed_class"], "temporal_combining_form_variant")
+        self.assertIn("initial", by_id["prefix:multi"]["position"])
 
     def test_multisense_and_allomorphic_forms_remain_explicit(self):
         by_id = {record["affix_id"]: record for record in self.data["records"]}

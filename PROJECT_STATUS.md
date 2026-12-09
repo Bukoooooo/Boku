@@ -805,3 +805,17 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - Research branch comparison: 703 commits ahead of main, 0 behind. No application paths changed. No production app, vocabulary, metadata, curated family data, or offline assets were modified; no merge to main was performed.
 - Workflow: https://github.com/Bukoooooo/Boku/actions/runs/48413541604
 - All work remains isolated on research/word-family-expansion-2026-12-09.
+
+
+## 2026-12-10 checkpoint: evidence-linked index and expanded morphology review
+
+- Latest successful workflow: [#727](https://github.com/Bukoooooo/Boku/actions/runs/48418471275), artifact ID `16342040919`.
+- The research inventory now contains **1,762 distinct affix labels**: **622 classified** and **1,140 still unclassified**. The classified prefix, suffix, and combining-form ledgers contain 353, 235, and 37 records respectively; three labels overlap across ledgers.
+- The surface-alignment audit covers **129,521 source edge records**. **3,531** remain attached to unclassified labels. Exact boundary alignment is a triage signal only, not proof of derivation. The audit reports zero inventory/source count mismatches.
+- Newly documented prefix groups include SI prefixes, scientific/anatomical combining forms, technical numeric forms, assimilated Latin forms, and title/role prefixes. Newly documented suffix groups include medical, chemical, linguistic, descriptive, and blend-splinter forms. All new records retain source references and remain pending edge review.
+- Candidate lookup index v3 contains **138,385 POS-tagged nodes**, **131,682 distinct lemmas**, **16,059 anchor neighborhoods**, and **129,157 indexed directed edges**. Source provenance is present for every indexed edge. It separately reports 140 ambiguous-POS Boku placeholder nodes and zero genuine Boku anchors missing neighborhoods.
+- The compact index is **135,689,348 bytes** as JSON and **13,204,275 bytes** as gzip, a **90.3% reduction**. It preserves full edge validation, source registry references, shared memberships, and pending decisions.
+- Family-boundary proposals remain diagnostic only. No edge or family has been approved by this work, and no learner-facing vocabulary was changed.
+- The research branch remains isolated from `main`; no application/runtime paths were changed.
+
+Next work continues with evidence-backed review of the remaining high-signal affix labels, then source-row-level edge review and family-boundary decisions. Ambiguous or unsupported forms stay pending rather than being discarded or auto-approved.

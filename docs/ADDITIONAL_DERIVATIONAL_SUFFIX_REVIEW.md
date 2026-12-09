@@ -80,3 +80,26 @@ Eleven additional labels have now been classified from the high-frequency Morphy
 Evidence includes Oxford Advanced Learner's Dictionary, Collins English Dictionary, American Heritage Dictionary, and Cambridge grammar resources. The per-label references are stored in `derivational_suffixes_reviewed.json`.
 
 The classifications are form-level only. In particular, the `-en`, `-ite`, `-some`, and `-ise` labels are too polysemous for a spelling-only rule. The `-man` label is explicitly marked as a free compound element, not derivational suffixation. All associated edge records remain unapproved and require individual review.
+
+
+## Additional reviewed suffix and compound-element forms in the inventory
+
+The current reviewed suffix inventory also contains 11 additional forms with their own source-specific classifications:
+
+| Form | Classification | Caution |
+|---|---|---|
+| `-ess` | Gendered person-noun suffix | Restricted and increasingly marked; do not assume every -ess ending is morphological. |
+| `-some` | Multisense derivational suffix | Native adjective/noun-forming senses; distinguish Greek combining-form -some meaning body. |
+| `-ise` | Multisense suffix/spelling variant | Often British -ize variant, but also occurs in distinct loanword nouns and accidental endings. |
+| `-wise` | Adverb-forming multisense suffix | Manner/direction and informal 'with reference to' senses. |
+| `-en` | Mixed derivational/inflectional suffix | Verb-forming, material adjective, past participle, and limited plural functions must be separated. |
+| `-ite` | Highly multisense noun/adjective suffix | Inhabitants/adherents, minerals, chemical salts, products, and other learned formations. |
+| `-dom` | Noun-forming status/domain suffix | State, rank, territory, or collective. |
+| `-ling` | Multisense noun/adverb suffix | Diminutive/young being, associated person, and separate adverbial senses. |
+| `-ical` | Variant/layered adjective suffix | Often related to -ic or -ic + -al; contrasts such as historic/historical need immediate-base review. |
+| `-let` | Diminutive noun suffix | Small object or being; also body-part article formations. |
+| `-man` | Free compound element | A lexical second element in compounds, not a bound suffix; gender and contemporary usage require care. |
+
+Evidence for these records is individually linked in the source map in `data/research/derivational_suffixes_reviewed.json`, including Oxford Learner's Dictionaries, Collins, the American Heritage Dictionary, and the Oxford Guide to English Grammar.
+
+The reviewed suffix inventory now contains 74 unique labels in total. The first 31 common forms, the second batch of 32, and these 11 additional forms remain form-level classifications only; all corresponding edges still require individual review.

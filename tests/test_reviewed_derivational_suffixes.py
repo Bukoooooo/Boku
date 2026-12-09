@@ -11,7 +11,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
 
     def test_expected_high_frequency_suffix_inventory_is_present(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 84)
+        self.assertEqual(len(records), 94)
         ids = {record["affix_id"] for record in records}
         for suffix in (
             "ly", "ness", "er", "able", "less", "like", "ing", "y",
@@ -23,7 +23,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
             "ese", "ette", "scape", "worthy", "esque", "ance", "ine",
             "ant", "wards", "ence", "ible", "ory", "ster", "ase", "th",
             "itis", "ome", "ess", "some", "ise", "wise", "en", "ite",
-            "dom", "ling", "ical", "let", "man", "ous", "age", "an", "ie", "s", "wide", "free", "wear", "gate", "most",
+            "dom", "ling", "ical", "let", "man", "ous", "age", "an", "ie", "s", "wide", "free", "wear", "gate", "most", "in", "le", "o", "son", "woman", "ville", "work", "land", "side", "fest",
         ):
             self.assertIn("suffix:" + suffix, ids)
 
@@ -91,6 +91,28 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
         self.assertIn("Watergate", by_id["suffix:gate"]["rationale"])
         self.assertEqual(by_id["suffix:most"]["classification"], "spatial_superlative_suffix")
         self.assertIn("Old English -mest", by_id["suffix:most"]["rationale"])
+
+
+    def test_seventh_batch_preserves_technical_historical_and_compound_forms(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        self.assertEqual(by_id["suffix:in"]["classification"], "technical_chemical_noun_forming_suffix")
+        self.assertIn("proteins, enzymes", by_id["suffix:in"]["rationale"])
+        self.assertEqual(by_id["suffix:le"]["classification"], "historical_homonymous_multisense_suffixes")
+        self.assertIn("several historical suffixes", by_id["suffix:le"]["rationale"])
+        self.assertEqual(by_id["suffix:o"]["classification"], "colloquial_and_clipping_suffix")
+        self.assertIn("clipping or shortening", by_id["suffix:o"]["rationale"])
+        self.assertEqual(by_id["suffix:son"]["classification"], "patronymic_matronymic_surname_suffix")
+        self.assertIn("hereditary surnames", by_id["suffix:son"]["rationale"])
+        self.assertEqual(by_id["suffix:woman"]["classification"], "gendered_free_compound_and_combining_element")
+        self.assertIn("gender-neutral", by_id["suffix:woman"]["rationale"])
+        self.assertEqual(by_id["suffix:ville"]["classification"], "toponymic_and_informal_locative_suffixoid")
+        self.assertEqual(by_id["suffix:work"]["classification"], "free_compound_element")
+        self.assertEqual(by_id["suffix:land"]["classification"], "free_geographic_compound_element")
+        self.assertEqual(by_id["suffix:side"]["classification"], "locative_compound_forming_suffixoid")
+        self.assertEqual(by_id["suffix:fest"]["classification"], "event_forming_combining_form")
+        for key in ("suffix:in", "suffix:le", "suffix:o", "suffix:son", "suffix:woman", "suffix:ville", "suffix:work", "suffix:land", "suffix:side", "suffix:fest"):
+            self.assertFalse(by_id[key]["edge_approved"])
+            self.assertFalse(by_id[key]["production_approved"])
 
     def test_every_classification_has_evidence_and_no_edge_approval(self):
         self.assertTrue(self.data["shared_sources"])

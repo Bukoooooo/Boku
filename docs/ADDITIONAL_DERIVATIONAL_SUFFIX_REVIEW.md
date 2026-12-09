@@ -285,3 +285,24 @@ Evidence: Etymonline [-ia](https://www.etymonline.com/word/-ia) and Oxford Engli
 The MorphyNet inventory contains 41 source records labelled -ia, 39 -ide, 36 -ridden, 35 -burger, 30 -atory, 29 -genic, 29 -phobic, and 26 -holic, for 265 source annotations. These counts are not verified relationships. All supported POS patterns are routed to individual sense review. The -ridden records are treated as compounds, -atory as a historical/affix-replacement pattern, -genic as a layered technical element, and -holic as a variant of -aholic. No edge or production approvals are created.
 
 All human edge decisions remain pending. No production vocabulary or family graph is changed by form classification.
+
+## Thirteenth batch: compounds, technical forms, and layered sequences
+
+Eight additional labels have been classified, preserving the difference between free compound elements, combining forms, and suffix sequences:
+
+| Form | Classification | Main sense / caution |
+|---|---|---|
+| -bound | Multisense free compound-forming adjective element | Direction toward a place, restriction, or prevention by a condition (eastbound, college-bound, fogbound, homebound). It is an independent adjective/participle, not a bound suffix. |
+| -ologist | Subject-expert combining form | Names an expert in a subject of study (biologist, geologist). Related to -ology/-logy plus -ist; nonce and humorous formations occur. |
+| -bot | Modern secreted combining form | Extracted from robot; commonly denotes an automated program/software agent (chatbot, knowbot, newsbot). Distinguish from independent bot. |
+| -centric | Center/focus adjective-forming combining form | Having a specified center or focused around the named thing (geocentric, egocentric, Afrocentric). |
+| -emia | Medical blood-condition suffix | Names a blood condition; variants include -hemia and non-US -aemia/-haemia. |
+| -oma | Medical tumor suffix | Names a tumor/neoplasm; verify the clinical meaning and do not classify every word ending in -oma this way. |
+| -ious | Adjective-forming variant/allomorph related to -ous | Often characterized by/full of; may involve Latin stem material or correspond to nouns in -ion/-ity. |
+| -icity | Layered -ic + -ity abstract-noun sequence | Replaces adjective-final -ic to form a noun naming a state, quality, or behaviour (authentic/authenticity, eccentric/eccentricity). |
+
+Evidence: Oxford [bound](https://www.oxfordlearnersdictionaries.com/us/definition/english/bound_1) and [-ologist](https://www.oxfordlearnersdictionaries.com/definition/english/ologist); Mattiello (2023), [The Development of ESP Lexicon Through New Combining Forms](https://ccsenet.org/journal/index.php/ijel/article/view/0/49767), and Oxford [bot](https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/bot); Collins [-centric](https://www.collinsdictionary.com/dictionary/english/centric); Taber's [-emia/-hemia](https://www.tabers.com/tabersonline/view/Tabers-Dictionary/754039/0/_emia__hemia) and [-oma](https://www.tabers.com/tabersonline/view/Tabers-Dictionary/732009/all/_oma); Collins [-ious](https://www.collinsdictionary.com/dictionary/english/ious) and [-icity](https://www.collinsdictionary.com/dictionary/english/icity).
+
+The MorphyNet inventory contains 27 source records labelled -bound, 26 -ologist, 25 -bot, 24 -centric, 24 -emia, 25 -oma, 25 -ious, and 25 -icity, for 201 source annotations. These counts are not verified relationships. All supported POS patterns are routed to individual sense review. The -bound records are treated as compounds; -ologist and -bot as combining forms; -emia and -oma as technical medical suffixes; -ious as an allomorphic variant of -ous; and -icity as a layered -ic + -ity sequence. No edge or production approvals are created.
+
+All human edge decisions remain pending. No production vocabulary or family graph is changed by form classification.

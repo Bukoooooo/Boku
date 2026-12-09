@@ -16,13 +16,13 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,Segoe UI,sans-serif}
 body.light{--bg:#eef0f4;--panel:#fff;--panel2:#e6e9ef;--text:#20242c;--muted:#626b79;--line:#d1d6df;--accent:#315fbe;--good:#16733b;--bad:#b42318}
 header{background:var(--panel);border-bottom:1px solid var(--line);padding:22px max(18px,calc((100vw - 1000px)/2))}
-.header-inner{max-width:1000px;margin:0 auto}.brand{display:flex;align-items:center;gap:14px}.brand img{width:76px;height:76px;object-fit:contain;flex-shrink:0}.settings-toggle{display:block;margin:10px 0 0 auto;padding:7px 12px;font-size:14px}.header-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.header-controls .field{min-width:0;gap:4px}.header-controls input[type=range]{width:100%;padding:0;min-height:28px}.header-controls select{width:100%;min-width:0}.header-controls label{display:block;font-size:13px;color:var(--muted)}
+.header-inner{max-width:1000px;margin:0 auto}.brand{display:flex;align-items:center;gap:14px}.brand img{width:76px;height:76px;object-fit:contain;flex-shrink:0}.settings-toggle{display:block;margin:10px 0 0 auto;padding:7px 12px;font-size:14px}.header-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.header-controls .field{min-width:0;gap:4px}.header-controls input[type=range]{width:100%;padding:0;min-height:28px}.header-controls select{width:100%;min-width:0}.header-controls label{display:block;font-size:13px;color:var(--muted)}
 h1{margin:0;font-size:clamp(25px,4vw,34px)}header p{margin:3px 0;color:var(--muted)}
 main{max-width:1000px;margin:22px auto;padding:0 16px 60px}
 button,input,select{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
 button{cursor:pointer}button:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:#101a32;border-color:var(--accent);font-weight:700}
 input[type=text]{min-width:0}input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.toolbar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:15px;display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+.toolbar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:15px;display:flex;gap:12px;align-items:end;flex-wrap:wrap}.toolbar.separated{display:grid;grid-template-columns:1fr 1fr;background:transparent;border:0;padding:0;gap:12px}.toolbar.separated .field{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}.toolbar.separated #addToggle{grid-column:1/-1;justify-self:end;min-width:150px}
 .field{display:grid;gap:4px;flex:1;min-width:150px}label,.muted,.small{color:var(--muted)}label{font-size:13px}
 #search{width:100%}.toolbar input[type=range]{width:100%}
 .summary{color:var(--muted);font-size:13px;margin:10px 2px}
@@ -68,7 +68,7 @@ main{width:100%;}
  header p{font-size:14px;line-height:1.4}
  .header-controls{grid-template-columns:1fr 1fr;gap:8px;margin-top:11px;padding-top:10px}
  main{margin:12px auto;padding:0 12px 40px}
- .toolbar{padding:12px;grid-template-columns:1fr;gap:9px}
+ .toolbar{padding:12px;grid-template-columns:1fr;gap:9px}.toolbar.separated{grid-template-columns:1fr;padding:0}.toolbar.separated #addToggle{grid-column:auto;justify-self:stretch}
  .toolbar .field{min-width:0;width:100%}
  .toolbar #addToggle{grid-column:auto}
  .field label{font-size:13px}
@@ -107,9 +107,10 @@ main{width:100%;}
  <div class="field"><label for="voice">Audio voice</label><select id="voice"><option value="">Default English voice</option></select></div>
  <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="light">Bright</option></select></div>
  <div class="field"><label for="brightness">Brightness · <span id="brightLabel">100%</span></label><input id="brightness" type="range" min="65" max="125" value="100"></div>
+ <div class="field"><label for="searchLayout">Search and filter layout</label><select id="searchLayout"><option value="separated">Separate</option><option value="combined">Together</option></select></div>
  </section></div></header>
 <main>
-<section class="toolbar">
+<section class="toolbar separated" id="wordToolbar">
  <div class="field"><label for="filter">Filter list</label><select id="filter"><option value="all">All words</option><option value="favorites">★ Favorites</option><option value="1">Group 1 · Foundations</option><option value="2">Group 2 · Everyday</option><option value="3">Group 3 · Challenging</option><option value="4">Group 4 · Advanced</option><option value="5">Group 5 · Expert</option><option value="custom">My added words</option></select></div>
  <div class="field"><label for="search">Search words</label><input id="search" type="text" placeholder="Find a word..."></div>
  <button id="addToggle" class="primary">＋ Add word</button>
@@ -2488,6 +2489,7 @@ function check(id){const w=words.find(x=>x.id===id),input=document.querySelector
 function editChunks(id){const w=words.find(x=>x.id===id);const current=w.chunks.join('|');const answer=prompt(`Edit the chunks for "${w.word}". Separate chunks with |\\nExample: Bea|Uti|Ful`,current);if(answer===null)return;const parts=answer.split('|').map(x=>x.trim()).filter(Boolean);if(!parts.length||parts.join('').toLowerCase()!==w.word.toLowerCase()){alert('The chunks must join together to spell the word exactly.');return}if(w.custom){const item=custom.find(x=>x.word===w.word);item.chunks=parts}else{chunkEdits[w.word]=parts.join('|')}persist();location.reload()}
 $('search').oninput=()=>{currentPage=0;render()};$('filter').onchange=()=>{currentPage=0;render()};
 $('settingsToggle').onclick=()=>{const panel=$('headerControls'),opening=panel.classList.contains('hidden');panel.classList.toggle('hidden',!opening);$('settingsToggle').setAttribute('aria-expanded',String(opening));};
+const searchLayout=$('searchLayout'),wordToolbar=$('wordToolbar');let savedSearchLayout='separated';try{savedSearchLayout=localStorage.getItem('bokuSearchLayout')||'separated'}catch(e){}if(!['separated','combined'].includes(savedSearchLayout))savedSearchLayout='separated';searchLayout.value=savedSearchLayout;wordToolbar.classList.toggle('separated',savedSearchLayout==='separated');searchLayout.onchange=()=>{const separated=searchLayout.value==='separated';wordToolbar.classList.toggle('separated',separated);try{localStorage.setItem('bokuSearchLayout',searchLayout.value)}catch(e){}};
 $('theme').onchange=()=>document.body.classList.toggle('light',$('theme').value==='light');
 $('brightness').oninput=()=>{$('brightLabel').textContent=$('brightness').value+'%';document.body.style.filter=`brightness(${$('brightness').value/100})`};
 $('addToggle').onclick=()=>$('addPanel').classList.toggle('hidden');$('cancelAdd').onclick=()=>$('addPanel').classList.add('hidden');

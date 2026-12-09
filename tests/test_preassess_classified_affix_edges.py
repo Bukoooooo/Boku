@@ -235,6 +235,27 @@ class PreassessClassifiedAffixEdgesTests(unittest.TestCase):
             self.assertEqual(result["preliminary_assessment"], "needs_sense_review", affix)
             self.assertNotEqual(result["preliminary_assessment"], "likely_valid_derivational_formation")
 
+
+    def test_fifteenth_learned_suffix_batch_remains_sense_review(self):
+        cases = [
+            ("suffix:ent", "absorb", "verb", "absorbent", "adjective"),
+            ("suffix:atic", "drama", "noun", "dramatic", "adjective"),
+            ("suffix:itude", "apt", "adjective", "aptitude", "noun"),
+            ("suffix:fication", "clarify", "verb", "clarification", "noun"),
+            ("suffix:metry", "symmetric", "adjective", "symmetry", "noun"),
+            ("suffix:scope", "tele", "noun", "telescope", "noun"),
+            ("suffix:genesis", "pathogen", "noun", "pathogenesis", "noun"),
+            ("suffix:mania", "book", "noun", "bookmania", "noun"),
+            ("suffix:pathy", "sympathetic", "adjective", "sympathy", "noun"),
+            ("suffix:ocracy", "plutocrat", "noun", "plutocracy", "noun"),
+            ("suffix:ose", "globe", "noun", "globose", "adjective"),
+            ("suffix:ule", "glob", "noun", "globule", "noun"),
+        ]
+        for i, (affix, source, source_pos, target, target_pos) in enumerate(cases, 220):
+            result = make_assessment(edge(str(i), affix, source, source_pos, target, target_pos))
+            self.assertEqual(result["preliminary_assessment"], "needs_sense_review", affix)
+            self.assertNotEqual(result["preliminary_assessment"], "likely_valid_derivational_formation")
+
     def test_manual_entries_override_generated_triage(self):
         queue = {"edges": [
             edge("1", "suffix:ness", "kind", "adjective", "kindness", "noun"),

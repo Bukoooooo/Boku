@@ -103,7 +103,7 @@ main{width:100%;}
  .pagination{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 28px;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.pagination button{min-width:112px}.pagination button:disabled{opacity:.4;cursor:not-allowed}#pageInfo{min-width:110px;text-align:center}
 </style></head>
 <body>
-<header><div class="header-inner"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p><button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="headerControls">⚙ Settings</button><section id="headerControls" class="header-controls hidden" aria-label="Audio and display settings">
+<header><div class="header-inner"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p><button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="headerControls">⚙ Settings</button><section id="headerControls" class="header-controls hidden" aria-label="Audio and display settings">
  <div class="field"><label for="voice">Audio voice</label><select id="voice"><option value="">Default English voice</option></select></div>
  <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="light">Bright</option></select></div>
  <div class="field"><label for="brightness">Brightness · <span id="brightLabel">100%</span></label><input id="brightness" type="range" min="65" max="125" value="100"></div>
@@ -113,7 +113,7 @@ main{width:100%;}
  <div class="field"><label for="filter">Filter list</label><select id="filter"><option value="all">All words</option><option value="favorites">★ Favorites</option><option value="1">Group 1 · Foundations</option><option value="2">Group 2 · Everyday</option><option value="3">Group 3 · Challenging</option><option value="4">Group 4 · Advanced</option><option value="5">Group 5 · Expert</option><option value="custom">My added words</option></select></div>
  <div class="field"><label for="search">Search words</label><input id="search" type="text" placeholder="Find a word..."></div>
 </section>
-<div class="navtabs"><div class="navtabs-main"><button id="tabWords" class="active">Vocabulary practice</button><button id="tabBuild">Prefixes & suffixes</button><button id="tabPartPractice">Suffix and prefix practice list</button><button id="tabTransform">Spelling transformations</button><button id="addToggle" class="primary" type="button">＋ Add word</button></div><button id="tabCheat">Spelling rules and explanations</button></div>
+<div class="navtabs"><div class="navtabs-main"><button id="tabWords" class="active">Vocabulary Practice</button><button id="tabBuild">Prefixes & Suffixes</button><button id="tabPartPractice">Suffix and Prefix Practice List</button><button id="tabTransform">Spelling Transformations</button><button id="addToggle" type="button">＋ Add Word</button></div><button id="tabCheat">Spelling Rules and Explanations</button></div>
 <section id="wordSection">
 <div class="summary" id="summary"></div>
  <nav id="wordPagination" class="pagination" aria-label="Vocabulary pages">
@@ -147,7 +147,7 @@ main{width:100%;}
 </section>
 <section id="transformSection" class="hidden">
  <div class="lesson-panel">
-  <h2>Spelling transformations</h2>
+  <h2>Spelling Transformations</h2>
   <p class="lesson-intro">A separate practice area for changes that happen when you add prefixes or suffixes. Learn the pattern, compare examples, then type the new word.</p>
   <div class="rule-list">
    <article class="rule"><strong>1. Drop the silent E before a vowel-starting suffix</strong><div>When a word ends in a silent <b>e</b>, usually remove that e before adding a suffix beginning with a vowel, such as <b>-ing</b> or <b>-able</b>.</div><div class="morph-example"><b>Examples:</b> hope → hoping · make → making · use → usable</div><div class="morph-note">Keep the e in some words when removing it would change the sound or meaning: dye → dyeing.</div></article>
@@ -178,7 +178,7 @@ main{width:100%;}
 </section>
 <section id="partPracticeSection" class="hidden">
  <div class="lesson-panel">
-  <h2>Suffix and prefix practice list</h2>
+  <h2>Suffix and Prefix Practice List</h2>
   <p class="lesson-intro">Choose one prefix or suffix. You'll see a list of base words, then type the complete word by adding the missing word part. No multiple choice and no answer hints.</p>
   <div class="lesson-tools">
    <div><label for="practiceKind">Show</label><select id="practiceKind"><option value="all">All prefixes and suffixes</option><option value="prefix">Prefixes only</option><option value="suffix">Suffixes only</option></select></div>
@@ -195,7 +195,7 @@ main{width:100%;}
 </section>
 <section id="cheatSection" class="hidden">
  <div class="lesson-panel">
-  <h2>Spelling rules and explanations</h2>
+  <h2>Spelling Rules and Explanations</h2>
   <p class="lesson-intro">A small reference page for the basic terms used in spelling lessons. Keep this open whenever a rule mentions vowels or consonants.</p>
   <article class="rule" style="margin-bottom:10px"><strong>Word-part colours</strong><div><b class="blue">Blue</b> highlights a <b class="blue">prefix</b>, the word part added to the beginning. Example: <span class="blue">un</span> + happy → unhappy.</div><div><b class="red">Red</b> highlights a <b class="red">suffix</b>, the word part added to the ending. Example: happy + <span class="red">ness</span> → happiness.</div><div>Normal colour shows the root or remaining letters.</div><div class="small">Highlights show likely patterns. Check the word family because not every matching ending is a true suffix.</div></article>
   <div class="rule" style="margin-bottom:10px"><strong>10-second glance</strong><div style="font-size:19px;font-weight:800;letter-spacing:3px;color:var(--accent);margin:5px 0">A E I O U</div><div>Vowels = these 5. Consonants = the other 21 letters. Y can act as either.</div><div style="margin-top:6px"><b>Root</b> = main word · <b>Prefix</b> = beginning · <b>Suffix</b> = ending · <b>Silent E</b> = final E not pronounced.</div></div>

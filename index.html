@@ -51,9 +51,9 @@ input,select{font-size:16px!important}
 button{ -webkit-tap-highlight-color:transparent }
 header{padding-top:max(16px,env(safe-area-inset-top));position:relative}
 main{width:100%;}
-.navtabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0;overflow:visible;flex-wrap:wrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}#tabCheat{flex:0 0 auto;margin-left:auto;white-space:normal;max-width:100%;text-align:center}
+.navtabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0 12px;display:flex;flex-direction:column;align-items:center;gap:10px;overflow:visible;scrollbar-width:none;-webkit-overflow-scrolling:touch}#tabCheat{align-self:center;white-space:normal;max-width:100%;text-align:center;padding:10px 20px;font-weight:750;border-radius:12px}.navtabs-main{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;width:100%}
 .navtabs::-webkit-scrollbar{display:none}
-.navtabs button{flex:0 0 auto;white-space:nowrap;padding:11px 14px}
+.navtabs button{flex:0 1 auto;white-space:normal;text-align:center;padding:10px 14px;line-height:1.25}
 .toolbar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .toolbar .field{min-width:0}
 .toolbar #addToggle{grid-column:1/-1;width:100%}
@@ -72,8 +72,10 @@ main{width:100%;}
  .toolbar .field{min-width:0;width:100%}
  .toolbar #addToggle{grid-column:auto}
  .field label{font-size:13px}
- .navtabs{margin:0 -2px 10px;padding:7px 2px;flex-wrap:wrap;overflow:visible}
- .navtabs button{font-size:14px;padding:10px 12px}
+ .navtabs{margin:0 -2px 10px;padding:8px 2px 10px;gap:9px;align-items:center;overflow:visible}
+ .navtabs-main{justify-content:center;gap:7px}
+ .navtabs button{font-size:14px;padding:10px 12px;max-width:100%}
+ #tabCheat{width:auto;max-width:100%;padding:10px 18px}
  .word-card,.lesson-panel,.add-panel{padding:13px;border-radius:12px}
  .word{font-size:25px;line-height:1.25}
  .chunks{font-size:18px;line-height:1.5}
@@ -113,7 +115,7 @@ main{width:100%;}
  <div class="field"><label for="search">Search words</label><input id="search" type="text" placeholder="Find a word..."></div>
  <button id="addToggle" class="primary">＋ Add word</button>
 </section>
-<div class="navtabs"><button id="tabWords" class="active">Vocabulary practice</button><button id="tabBuild">Prefixes & suffixes</button><button id="tabPartPractice">Suffix and prefix practice list</button><button id="tabTransform">Spelling transformations</button><button id="tabCheat">Spelling rules and explanations</button></div>
+<div class="navtabs"><button id="tabCheat">Spelling rules and explanations</button><div class="navtabs-main"><button id="tabWords" class="active">Vocabulary practice</button><button id="tabBuild">Prefixes & suffixes</button><button id="tabPartPractice">Suffix and prefix practice list</button><button id="tabTransform">Spelling transformations</button></div></div>
 <section id="wordSection">
 <div class="summary" id="summary"></div>
  <nav id="wordPagination" class="pagination" aria-label="Vocabulary pages">

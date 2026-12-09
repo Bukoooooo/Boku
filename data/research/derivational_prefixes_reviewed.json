@@ -322,6 +322,70 @@
     {
       "name": "Oxford Guide to English Grammar, compound elements and prefix-like particles",
       "url": "https://www.seaproti.org/wp-content/uploads/2025/09/Oxford-Guide-to-English-Grammar.pdf#page=376"
+    },
+    {
+      "name": "Collins English Dictionary, infra-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/infra"
+    },
+    {
+      "name": "Dictionary.com, an- negative prefix",
+      "url": "https://www.dictionary.com/browse/an-"
+    },
+    {
+      "name": "Collins English Dictionary, piezo-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/piezo"
+    },
+    {
+      "name": "Collins English Dictionary, myco-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/myco"
+    },
+    {
+      "name": "Collins English Dictionary, nitro-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/nitro"
+    },
+    {
+      "name": "Collins English Dictionary, opto-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/opto"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, hepta-",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/hepta"
+    },
+    {
+      "name": "Collins English Dictionary, halo-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/halo"
+    },
+    {
+      "name": "Collins English Dictionary, phylo-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/phylo"
+    },
+    {
+      "name": "Collins English Dictionary, chloro-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/chloro"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, ante-",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/ante"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, cis-",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/cis"
+    },
+    {
+      "name": "Dictionary.com, pedo-",
+      "url": "https://www.dictionary.com/browse/pedo"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, enantio-",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/enantio"
+    },
+    {
+      "name": "Dictionary.com, ab- prefix",
+      "url": "https://www.dictionary.com/browse/ab-"
+    },
+    {
+      "name": "Collins English Dictionary, ecto-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/ecto"
     }
   ],
   "records": [
@@ -3925,6 +3989,695 @@
       "source_ids": [
         69,
         77
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:infra",
+      "form": "infra",
+      "display_form": "infra-",
+      "reviewed_class": "locative_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means below, beneath, or less than the normal level; common in technical and scientific formations.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "structure→infrastructure",
+        "red→infrared"
+      ],
+      "source_ids": [
+        78,
+        3,
+        2
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:an",
+      "form": "an",
+      "display_form": "an-",
+      "reviewed_class": "negative_prefix_allomorph",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Greek privative allomorph of a-, used before vowels and some vowel-initial bases to mean not or without. Keep distinct from the English indefinite article an.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "hydrous→anhydrous",
+        "aerobic→anaerobic"
+      ],
+      "source_ids": [
+        79,
+        2,
+        21
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:piezo",
+      "form": "piezo",
+      "display_form": "piezo-",
+      "reviewed_class": "physical_science_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to pressure, compression, or mechanical stress; used in piezoelectric and related technical vocabulary.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "electric→piezoelectric",
+        "meter→piezometer"
+      ],
+      "source_ids": [
+        80,
+        81
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:myco",
+      "form": "myco",
+      "display_form": "myco-",
+      "reviewed_class": "biological_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to fungi or fungal organisms; common in mycology and biological terminology.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "logy→mycology",
+        "toxin→mycotoxin"
+      ],
+      "source_ids": [
+        81,
+        43,
+        44
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:nitro",
+      "form": "nitro",
+      "display_form": "nitro-",
+      "reviewed_class": "chemical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to nitrogen or a nitro group in chemical compounds; distinguish the chemical sense from unrelated initial strings.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "benzene→nitrobenzene",
+        "glycerin→nitroglycerin"
+      ],
+      "source_ids": [
+        82,
+        43
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:opto",
+      "form": "opto",
+      "display_form": "opto-",
+      "reviewed_class": "optical_science_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to optics, vision, or optical instruments and systems.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "electronics→optoelectronics",
+        "mechanics→optomechanics"
+      ],
+      "source_ids": [
+        83,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:hepta",
+      "form": "hepta",
+      "display_form": "hepta-",
+      "reviewed_class": "quantitative_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means seven; Greek numerical combining form used in technical and scientific terms.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "gon→heptagon",
+        "syllable→heptasyllabic"
+      ],
+      "source_ids": [
+        84,
+        2,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:halo",
+      "form": "halo",
+      "display_form": "halo-",
+      "reviewed_class": "chemical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to salt or halogens; the precise sense depends on chemistry and biology context.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "gen→halogen",
+        "phyte→halophyte"
+      ],
+      "source_ids": [
+        85,
+        43
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:phylo",
+      "form": "phylo",
+      "display_form": "phylo-",
+      "reviewed_class": "biological_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to tribe, race, lineage, or evolutionary relationships among organisms.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "geny→phylogeny",
+        "genetic→phylogenetic"
+      ],
+      "source_ids": [
+        86,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:chloro",
+      "form": "chloro",
+      "display_form": "chloro-",
+      "reviewed_class": "chemical_multisense_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Can indicate green coloration or chlorine/chloride chemistry. Preserve these distinct senses.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "phyll→chlorophyll",
+        "fluorocarbon→chlorofluorocarbon"
+      ],
+      "source_ids": [
+        87,
+        43
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:postero",
+      "form": "postero",
+      "display_form": "postero-",
+      "reviewed_class": "anatomical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means posterior or toward the back; used in anatomical orientation and clinical terminology.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "lateral→posterolateral",
+        "anterior→posteroanterior"
+      ],
+      "source_ids": [
+        43,
+        44,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:octa",
+      "form": "octa",
+      "display_form": "octa-",
+      "reviewed_class": "quantitative_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means eight; Greek numerical combining form with variants oct-, octo-, and octa- depending on formation.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "gon→octagon",
+        "hedral→octahedral"
+      ],
+      "source_ids": [
+        46,
+        2
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:pedo",
+      "form": "pedo",
+      "display_form": "pedo-",
+      "reviewed_class": "homonymous_medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Two distinct roots are recorded: child (Greek pais/paid-) and foot (Greek pous/pod-). Do not merge paedo-/pedo- child terms with podiatric/foot terms.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "iatry→pediatry",
+        "meter→pedometer"
+      ],
+      "source_ids": [
+        90,
+        43,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:ante",
+      "form": "ante",
+      "display_form": "ante-",
+      "reviewed_class": "temporal_locative_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means before, in front of, or preceding; distinguish it from anti- meaning against.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "date→antedate",
+        "chamber→antechamber"
+      ],
+      "source_ids": [
+        88,
+        2
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:antero",
+      "form": "antero",
+      "display_form": "antero-",
+      "reviewed_class": "anatomical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means anterior or toward the front; used in anatomical orientation.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "posterior→anteroposterior",
+        "lateral→anterolateral"
+      ],
+      "source_ids": [
+        43,
+        44,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:deca",
+      "form": "deca",
+      "display_form": "deca-",
+      "reviewed_class": "quantitative_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means ten; Greek numerical combining form used in scientific and geometric terminology.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "gon→decagon",
+        "meter→decameter"
+      ],
+      "source_ids": [
+        46,
+        2
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:cis",
+      "form": "cis",
+      "display_form": "cis-",
+      "reviewed_class": "locative_relational_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means on this side of or on the same side as; commonly contrasts with trans- in geography, chemistry, and biology.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "Atlantic→cisatlantic",
+        "isomer→cis-isomer"
+      ],
+      "source_ids": [
+        89,
+        2
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:enantio",
+      "form": "enantio",
+      "display_form": "enantio-",
+      "reviewed_class": "relational_science_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means opposite or mirror-image; common in chemistry and stereochemistry.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "mer→enantiomer",
+        "morph→enantiomorphic"
+      ],
+      "source_ids": [
+        91,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:lympho",
+      "form": "lympho",
+      "display_form": "lympho-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to lymph, lymphatic tissue, or the lymphatic system.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "cyte→lymphocyte",
+        "logy→lymphology"
+      ],
+      "source_ids": [
+        43,
+        44,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:pico",
+      "form": "pico",
+      "display_form": "pico-",
+      "reviewed_class": "quantitative_measure_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "SI prefix meaning one trillionth (10⁻¹²). Preserve the exact metric factor and distinguish it from non-SI initial strings.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "second→picosecond",
+        "farad→picofarad"
+      ],
+      "source_ids": [
+        60,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:uro",
+      "form": "uro",
+      "display_form": "uro-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to urine or the urinary tract; common in urology and clinical terminology.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "logy→urology",
+        "dynamic→urodynamic"
+      ],
+      "source_ids": [
+        43,
+        44,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:em",
+      "form": "em",
+      "display_form": "em-",
+      "reviewed_class": "causative_prefix_allomorph",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Allomorph of en- used before some labial consonants, especially in forms such as empower and embody. Distinguish it from unrelated word-initial em strings.",
+      "pos_patterns": [
+        "noun→verb",
+        "adjective→verb"
+      ],
+      "illustrative_examples": [
+        "power→empower",
+        "body→embody"
+      ],
+      "source_ids": [
+        87,
+        2,
+        1
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:giga",
+      "form": "giga",
+      "display_form": "giga-",
+      "reviewed_class": "quantitative_measure_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "SI prefix meaning one billion (10⁹); also used informally to mean extremely large.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "byte→gigabyte",
+        "hertz→gigahertz"
+      ],
+      "source_ids": [
+        60,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:ventro",
+      "form": "ventro",
+      "display_form": "ventro-",
+      "reviewed_class": "anatomical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to the belly or ventral/front surface; used in anatomical orientation.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "lateral→ventrolateral",
+        "medial→ventromedial"
+      ],
+      "source_ids": [
+        43,
+        44,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:ab",
+      "form": "ab",
+      "display_form": "ab-",
+      "reviewed_class": "locative_directional_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means away from, off, or from; a Latin prefix found in learned and historical formations. Do not confuse with the abbreviation AB.",
+      "pos_patterns": [
+        "verb→verb",
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "duct→abduct",
+        "normal→abnormal"
+      ],
+      "source_ids": [
+        92,
+        2
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:ecto",
+      "form": "ecto",
+      "display_form": "ecto-",
+      "reviewed_class": "locative_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means outside, outer, or external; common in medical and biological compounds.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "derm→ectoderm",
+        "parasite→ectoparasite"
+      ],
+      "source_ids": [
+        93,
+        43,
+        45
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

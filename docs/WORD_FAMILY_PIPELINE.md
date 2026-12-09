@@ -119,3 +119,10 @@ python -m py_compile scripts/generate_word_families.py scripts/validate_word_fam
 ## Licensing and attribution
 
 Keep MorphyNet-derived relationship data under its CC BY-SA 3.0 obligations and preserve attribution. Preserve the ESDB/SCOWL Copyright notice and Princeton WordNet 3.0 copyright notice and license. Do not combine or redistribute a merged dataset until the applicable terms have been reviewed for the combined use.
+
+
+## First curated combining-form classifications
+
+The initial candidate inventory remains unchanged and fully unreviewed. A separate file, `data/research/combining_forms_reviewed.json`, now records dictionary-supported lexical classifications for five morpheme senses: `micro-`, `bio-`, `photo-`, `neuro-`, and `auto-`. The review is sense-specific, records source URLs and caveats, and does not approve any MorphyNet edge. The separate research note is `docs/COMBINING_FORM_FIRST_PASS_REVIEW.md`.
+
+These five forms match 3,759 prefix-labelled MorphyNet edge records in the current snapshot (micro 1,192; bio 919; photo 626; neuro 516; auto 506). This is a classification-priority queue only. Every matched edge still needs independent word, POS, sense, and morphological review. In particular, `photo-` has distinct light-related and photography-related senses, while `auto-` must distinguish the Greek self-forming element from clipped car-related `auto`.

@@ -818,6 +818,30 @@
     {
       "name": "Aronoff et al., Self-organization in the spelling of English suffixes",
       "url": "https://linguistics.stonybrook.edu/faculty/mark.aronoff/files/Self-organization%20in%20the%20spelling%20of%20English%20suffixes.pdf#page=21"
+    },
+    {
+      "name": "Collins English Dictionary, -lysis combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/lysis"
+    },
+    {
+      "name": "Taber's Medical Dictionary, -ac suffix",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/763340/0/_ac"
+    },
+    {
+      "name": "Wiktionary, English -and patient noun suffix",
+      "url": "https://en.wiktionary.org/wiki/Category:English_terms_suffixed_with_-and_(patients)"
+    },
+    {
+      "name": "Lablypedia, -gasm as a libfix from orgasm",
+      "url": "https://lably.in/encyclopedia/libfix"
+    },
+    {
+      "name": "Wiktionary, English -sicle suffix",
+      "url": "https://en.wiktionary.org/wiki/-sicle"
+    },
+    {
+      "name": "Cambridge Dictionary, compound nouns and compound elements",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/compound-words"
     }
   ],
   "records": [
@@ -888,6 +912,30 @@
       "source_ids": [
         97,
         98
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ac",
+      "morpheme": "ac",
+      "classification": "limited_greek_adjective_suffix_variant_of_ic",
+      "confidence": "high",
+      "rationale": "Taber's defines -ac as a variant of -ic used with Greek nouns whose stems end in -i (cardiac from cardi-, maniac from mani-), and separately as a pharmacological ending for certain anti-inflammatory drugs derived from acetic acid. Keep these technical uses distinct; many words ending in -ac have the fuller underlying sequence -iac, and the ending is not freely attachable to any base.",
+      "pos_patterns": [
+        "noun→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "cardiac",
+        "maniac",
+        "paranoiac",
+        "amnesiac",
+        "diclofenac"
+      ],
+      "source_ids": [
+        204
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -1134,6 +1182,31 @@
       ],
       "source_ids": [
         197
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:and",
+      "morpheme": "and",
+      "classification": "technical_patient_or_operand_noun_ending",
+      "confidence": "medium",
+      "rationale": "The learned ending -and occurs in a small technical class of nouns for a patient, operand, or entity acted upon in an operation or analysis (analysand, maximand, minimand, integrand, summand). It also occurs in specialist terms such as doctorand and cavitand with different technical meanings. It is not a general agent suffix and should be reviewed word by word; source-to-target relations may be technical, lexicalized, or incorrectly segmented.",
+      "pos_patterns": [
+        "verb→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "analysand",
+        "maximand",
+        "minimand",
+        "integrand",
+        "summand",
+        "doctorand"
+      ],
+      "source_ids": [
+        205
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -2457,6 +2530,28 @@
       "production_approved": false
     },
     {
+      "affix_id": "suffix:gasm",
+      "morpheme": "gasm",
+      "classification": "orgasm_derived_expressive_libfix",
+      "confidence": "medium",
+      "rationale": "The element -gasm is a modern libfix extracted from orgasm and used informally to denote an intense pleasurable experience associated with the first element (foodgasm, cargasm, nerdgasm). It is expressive, humorous, and register-sensitive rather than an ordinary inherited suffix. Verify that the target has this metaphorical pleasure sense and preserve context.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "foodgasm",
+        "cargasm",
+        "shoegasm",
+        "nerdgasm"
+      ],
+      "source_ids": [
+        206
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "suffix:gate",
       "morpheme": "gate",
       "classification": "productive_scandal_naming_suffix",
@@ -3716,6 +3811,31 @@
       "production_approved": false
     },
     {
+      "affix_id": "suffix:lysis",
+      "morpheme": "lysis",
+      "classification": "loosening_decomposition_and_breakdown_noun_combining_form",
+      "confidence": "high",
+      "rationale": "Final -lysis is a Greek-derived noun-forming combining form meaning loosening, decomposition, dissolving, or breakdown; in medicine it can also denote reduction or relief (electrolysis, proteolysis, adhesiolysis). It is a technical final element, not a general suffix for arbitrary nouns. Preserve the distinction between the process of breakdown and medical symptom reduction, and verify the target's technical sense.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "electrolysis",
+        "proteolysis",
+        "adhesiolysis",
+        "glycogenolysis",
+        "paralysis"
+      ],
+      "source_ids": [
+        202,
+        203
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "suffix:man",
       "morpheme": "man",
       "classification": "free_compound_element",
@@ -4754,6 +4874,28 @@
       "production_approved": false
     },
     {
+      "affix_id": "suffix:sicle",
+      "morpheme": "sicle",
+      "classification": "popsicle_or_icicle_derived_informal_cold_thing_suffix",
+      "confidence": "medium",
+      "rationale": "The informal noun-forming suffix -sicle is extracted from icicle or popsicle and combines with a noun to denote something cold or frozen (catsicle, frogsicle, fruitsicle, beersicle). It is a playful libfix/splinter with limited productivity, not a general diminutive suffix. Review each coined target for the intended frozen/cold sense and register.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "catsicle",
+        "frogsicle",
+        "fruitsicle",
+        "beersicle"
+      ],
+      "source_ids": [
+        207
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "suffix:side",
       "morpheme": "side",
       "classification": "locative_compound_forming_suffixoid",
@@ -5300,6 +5442,30 @@
       "source_ids": [
         16,
         6
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:water",
+      "morpheme": "water",
+      "classification": "free_compound_second_element_water_noun",
+      "confidence": "high",
+      "rationale": "Water is a free English noun used as the second element in compound nouns for water from a particular source, in a particular state, or used for a particular purpose (rainwater, seawater, saltwater, meltwater, stormwater). It is not a bound suffix. Preserve the compound structure and confirm that the target denotes a kind or source of water.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "rainwater",
+        "seawater",
+        "saltwater",
+        "meltwater",
+        "stormwater"
+      ],
+      "source_ids": [
+        208
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

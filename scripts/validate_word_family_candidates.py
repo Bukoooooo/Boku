@@ -126,6 +126,11 @@ def main():
                 reasons.append("endpoint_lacks_external_lexical_support")
             if edge.get("type") == "suffix" and norm(edge.get("morpheme", "")) in POSSIBLE_INFLECTIONAL_SUFFIXES:
                 reasons.append("possible_inflectional_or_comparative_suffix_needs_review")
+            if edge.get("type") == "prefix":
+                base_form = source.replace("-", "")
+                derived_form = target.replace("-", "")
+                if base_form and not derived_form.endswith(base_form):
+                    reasons.append("prefix_relation_base_not_found_at_target_end")
             if edge.get("type") == "curated_seed":
                 reasons.append("curated_seed_requires_manual_review")
             for endpoint in (source_member, target_member):

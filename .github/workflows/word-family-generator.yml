@@ -142,6 +142,13 @@ jobs:
             --neighborhoods build/word-family-anchor-neighborhoods.json \
             --out-json build/word-family-candidate-index.json \
             --report build/word-family-candidate-index.md
+      - name: Build compact compressed candidate family index
+        run: |
+          python scripts/build_compact_word_family_index.py \
+            --input build/word-family-candidate-index.json \
+            --out-json build/word-family-candidate-index.compact.json \
+            --out-gzip build/word-family-candidate-index.compact.json.gz \
+            --report build/word-family-candidate-index.compact.md
       - name: Audit named word-family coverage and cluster boundaries
         run: |
           python scripts/audit_named_word_families.py \
@@ -222,6 +229,9 @@ jobs:
             build/word-family-anchor-neighborhoods.md
             build/word-family-candidate-index.json
             build/word-family-candidate-index.md
+            build/word-family-candidate-index.compact.json
+            build/word-family-candidate-index.compact.json.gz
+            build/word-family-candidate-index.compact.md
             build/word-family-boundary-case-studies.json
             build/word-family-boundary-case-studies.md
             build/word-family-pos-evidence-review.json

@@ -1,6 +1,6 @@
 # First-pass reviewed combining-form classifications
 
-**Status:** twenty morpheme senses reviewed for lexical class only. No MorphyNet edge is approved, reclassified, connected, or removed. The source candidate inventory remains unchanged.
+**Status:** twenty-five morpheme senses reviewed for lexical class only. No MorphyNet edge is approved, reclassified, connected, or removed. The source candidate inventory remains unchanged.
 
 ## Why this is a separate layer
 
@@ -8,7 +8,7 @@ Oxford defines a combining form as a form that combines with another word or ano
 
 The reviewed records are stored in `data/research/combining_forms_reviewed.json`. The original 31-record LexiRoot candidate inventory remains untouched and marked unreviewed. These classifications apply to morpheme senses, not every appearance of a letter sequence.
 
-## First twenty classifications
+## First twenty-five classifications
 
 | Form | Reviewed class | Meaning(s) | MorphyNet prefix-labelled matches |
 |---|---|---|---:|
@@ -32,6 +32,11 @@ The reviewed records are stored in `data/research/combining_forms_reviewed.json`
 | `morpho-` | Initial combining form | form; shape; structure | 63 |
 | `aero-` | Initial combining form | air; aircraft | 102 |
 | `cyto-` | Initial combining form | cell; cells | 142 |
+| `tele-` | Sense-specific combining form | distance; television; telephone | 293 |
+| `radio-` | Sense-specific combining form | radio waves; broadcasting; radiation | 265 |
+| `theo-` | Initial combining form | God; a god | 14 |
+| `ferro-` | Technical combining form | iron; ferrous compounds | 40 |
+| `ferri-` | Technical combining form | iron; ferric compounds | 8 |
 
 ### `micro-`
 
@@ -136,6 +141,28 @@ Oxford identifies `aero-` as a combining form relating to air or aircraft, from 
 
 The APA Dictionary of Psychology identifies `cyto-` as a combining form meaning cells. This is a technical biological/medical element, and its individual words still need lexical and POS checks.
 
+## Additional five classifications
+
+### `tele-`
+
+Oxford identifies `tele-` as a combining form with a classical distance sense, plus modern television and telephone senses. It explicitly treats the latter two as abbreviations, so these should not be collapsed into the original Greek distance element. APA corroborates the distinction.
+
+### `radio-`
+
+Oxford identifies `radio-` as a combining form connected with radio waves/broadcasting and radioactivity. Dictionary.com records related radiation and ray-related technical senses. The standalone noun and verb `radio` are free lexical items, not automatically combining-form uses.
+
+### `theo-` / `the-`
+
+Oxford identifies `theo-` as a combining form connected with God or a god, from Greek `theos`. Collins records `the-` as a related form before vowels. Proper names and opaque formations must not be accepted through string matching alone.
+
+### `ferro-`
+
+Oxford's chemical combining-form entry identifies `ferro-` with iron, especially ferrous compounds and iron-containing alloys, from Latin `ferrum`. This is a technical element.
+
+### `ferri-` / `ferr-`
+
+Dictionary.com identifies `ferri-` as a combining form for iron/ferric and records `ferr-` before vowels. It distinguishes ferri- from ferro-, which commonly denotes ferrous rather than ferric compounds. Keep the oxidation-state distinction explicit.
+
 ## What these classifications do and do not establish
 
 - The five morpheme senses have a dictionary-supported combining-form classification.
@@ -170,5 +197,10 @@ The APA Dictionary of Psychology identifies `cyto-` as a combining form meaning 
 - Merriam-Webster, [Dictionary of Prefixes, Suffixes, and Combining Forms](https://www.spellingbee.com/sites/default/files/inline-files/Merriam-Webster%27s%20Dictionary%20of%20Prefixes%2C%20Suffixes%20and%20Combining%20Forms.pdf), entry `morph-` / `morpho-`.
 - Oxford, [aero-](https://www.oxfordlearnersdictionaries.com/definition/english/aero); Collins, [aero-](https://www.dictionary.com/browse/aero).
 - APA Dictionary of Psychology, [cyto-](https://dictionary.apa.org/cyto-).
+- Oxford, [tele-](https://www.oxfordlearnersdictionaries.com/definition/english/tele); APA Dictionary, [tele-](https://dictionary.apa.org/tele-).
+- Oxford, [radio-](https://www.oxfordlearnersdictionaries.com/us/definition/english/radio_3); Dictionary.com, [radio-](https://www.dictionary.com/browse/radio).
+- Oxford, [theo-](https://www.oxfordlearnersdictionaries.com/us/definition/english/theo_2); Collins, [theo-](https://www.collinsdictionary.com/dictionary/english/theo).
+- Oxford combining-form entries, [ferro-](https://classic.net.bible.org/lexicon.php?word=ferro-) and [ferri-](https://classic.net.bible.org/lexicon.php?word=ferri-).
+- Dictionary.com, [ferri-](https://www.dictionary.com/browse/ferri).
 
 The source URLs support the classification and meaning notes above. They do not independently validate the MorphyNet edges that use these elements.

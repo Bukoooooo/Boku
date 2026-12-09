@@ -121,6 +121,30 @@ class AffixInventoryTests(unittest.TestCase):
         self.assertIn("Form-level classifications are not edge approvals", report)
         self.assertIn("Unclassified labels remain pending classification", report)
 
+
+    def test_reviewed_ordinary_prefix_overlay_is_applied(self):
+        candidates = {"groups": [{"relationships": [
+            {"source": "payment", "target": "nonpayment", "source_pos": "noun",
+             "target_pos": "noun", "morpheme": "non", "type": "prefix",
+             "source_rows": [30]},
+        ]}]}
+        reviewed = {
+            "shared_sources": [{"name": "Cambridge", "url": "https://example.org/prefixes"}],
+            "records": [{
+                "affix_id": "prefix:non",
+                "reviewed_class": "negative_prefix",
+                "confidence": "high",
+                "rationale": "Expresses negation.",
+                "source_ids": [0],
+            }],
+        }
+        records, stats = build_inventory(candidates, reviewed_prefixes=reviewed)
+        self.assertEqual(records[0]["classification"], "negative_prefix")
+        self.assertEqual(records[0]["classification_sources"][0]["name"], "Cambridge")
+        self.assertEqual(stats["classified_affix_labels"], 1)
+        self.assertEqual(stats["unclassified_affix_labels"], 0)
+        self.assertFalse(records[0]["production_approved"])
+
     def test_empty_morpheme_is_not_an_inventory_item(self):
         candidates = {"groups": [{"relationships": [
             {"source": "x", "target": "y", "morpheme": "", "type": "prefix",

@@ -299,3 +299,23 @@ Eight additional initial forms have been classified:
 Evidence: Collins [apico-](https://www.collinsdictionary.com/dictionary/english/apico), [cervico-](https://www.collinsdictionary.com/dictionary/english/cervico), [labio-](https://www.collinsdictionary.com/dictionary/english/labio), [ovo-/ovi-](https://www.collinsdictionary.com/dictionary/english/ovi), and [physico-](https://www.collinsdictionary.com/dictionary/english/physico); Merriam-Webster's *Dictionary of Prefixes, Suffixes, and Combining Forms* for [apic-/apico-](https://www.spellingbee.com/sites/default/files/inline-files/Merriam-Webster%27s%20Dictionary%20of%20Prefixes%2C%20Suffixes%20and%20Combining%20Forms.pdf#page=11) and [supero-](https://www.spellingbee.com/sites/default/files/inline-files/Merriam-Webster%27s%20Dictionary%20of%20Prefixes%2C%20Suffixes%20and%20Combining%20Forms.pdf#page=55); Dictionary.com [leuko-](https://www.dictionary.com/browse/leuko); and the Oxford lexical archive's [occipito-](https://classic.net.bible.org/lexicon.php?word=occipito-).
 
 The eight labels account for 100 MorphyNet source edge records in the full inventory. This is a source-workload count, not a count of validated formations. All individual edges remain pending human review; no automatic positive edge rules, source-graph changes, or production approvals are introduced by this form-level pass.
+
+
+## Fourteenth pass: numerical, chemical, medical, and linguistic forms
+
+Eight further initial forms have been classified:
+
+| Form | Main sense | Important distinction |
+|---|---|---|
+| boro- | Boron in chemical compounds | Shortened bor- may occur before a vowel; restrict to chemical nomenclature. |
+| dermo- | Skin/dermal | Variant related to dermato-; not freely interchangeable with derm-, derma-, or dermato- in every word. |
+| deutero- | Second/secondary; deuterium in chemistry | Preserve ordinal and isotope-specific senses separately. |
+| dodeca- | Twelve | Shortened dodec- before a vowel; precise numerical meaning. |
+| feto- | Fetus/fetal | Variants feti-, foeto-, and foeti- are documented. |
+| lexico- | Words, lexicon, lexical and | Linguistic/lexicographic formations, not an unrestricted prefix. |
+| quinque- | Five, fivefold, or multiple of five | Latin numerical form; distinguish Greek penta-. |
+| spatio- | Space; spatial and | Technical spatial form from Latin spatium. |
+
+Evidence: Collins [boro-](https://www.collinsdictionary.com/dictionary/english/boro), [dermo-](https://www.collinsdictionary.com/dictionary/english/dermo), [deutero-](https://www.collinsdictionary.com/dictionary/english/deutero), [dodeca-](https://www.collinsdictionary.com/dictionary/english/dodeca), and [quinque-](https://www.collinsdictionary.com/dictionary/english/quinque); Merriam-Webster's *Dictionary of Prefixes, Suffixes, and Combining Forms* for [feto-/feti-](https://www.spellingbee.com/sites/default/files/inline-files/Merriam-Webster%27s%20Dictionary%20of%20Prefixes%2C%20Suffixes%20and%20Combining%20Forms.pdf#page=24) and [spatio-](https://cdn.gotoknow.org/assets/media/files/000/065/549/original_Webster-Dict_of_Prefix-Suffix.pdf#page=52); and Etymonline's [lexico-](https://www.etymonline.com/word/lexico-) entry.
+
+These eight labels account for 89 MorphyNet source edge records. This is a workload count, not a count of verified derivations. Numerical and technical combining forms are not ordinary productive prefixes in every context. All edge decisions remain pending, and no automatic approvals or production changes are introduced.

@@ -436,3 +436,22 @@ Eleven labels have been classified, including true derivational suffixes, techni
 Evidence: Collins entries for [-cide](https://www.collinsdictionary.com/dictionary/english/cide), [-phone](https://www.collinsdictionary.com/us/dictionary/english/phone), [-plex](https://www.collinsdictionary.com/us/dictionary/english/plex), and [mate](https://www.collinsdictionary.com/dictionary/english/mate); Oxford's [-ator](https://www.oxfordlearnersdictionaries.com/definition/english/ator); IUPAC [alcohol nomenclature](https://publications.iupac.org/pac/pdf/1965/pdf/1101x0001.pdf#page=82); historical [toponymic -burg](https://en.wiktionary.org/wiki/-burg); Fowler's [discussion of -ess/-ress](https://alexandriaesl.pbworks.com/f/The%2BNew%2BFowler%27s%2BModern%2BEnglish%2BUsage.pdf#page=289); modern [-verse](https://en.wiktionary.org/wiki/-verse); Bauer and Nation (1993) on [-ition as a co-allomorph of -ion](https://www.lextutor.ca/morpho/fam_affix/bauer_nation_1993.pdf#page=26); and the NLM [suffix list](https://lhncbc.nlm.nih.gov/LSG/Projects/lvg/current/docs/designDoc/UDF/derivations/suffixList.html) plus NSW [morpheme sequence](https://education.nsw.gov.au/content/dam/main-education/en/home/teaching-and-learning/curriculum/literacy-and-numeracy/professional-learning/myplfile/morphemes-suggested-sequence.pdf#page=15) for -ance/-ence.
 
 The 11 labels account for 218 MorphyNet source edge records. This is a workload count, not validation. No positive edge-triage rules or human approvals were created by this form-level pass.
+
+
+## Eighteenth batch: agent, technical, and orthographic endings
+
+Seven further labels have been classified, with historical and technical senses kept distinct:
+
+| Form | Classification | Main sense / caution |
+|---|---|---|
+| -nik | Person-associated noun suffix | Person associated with a state, belief, quality, or cause; often informal or derogatory. |
+| -tron | Instrument/electron-derived combining form | Instrument or apparatus, and separately electron-derived particle names. |
+| -one | Heterogeneous chemical suffix/free compound element | Chemical ketone suffix, free element in anyone/everyone, and unrelated lexicalized endings. |
+| -ancy | Abstract state/quality noun suffix | State or quality; related to -ance/-ency and often involving stem alternation. |
+| -ard | Person-characterizing noun suffix | Often excessive, critical, or pejorative; many words are lexicalized. |
+| -ier | Multisense person/trade suffix variant | Variant of -er/-eer and French/Latin-derived occupational/person nouns. |
+| -ey | Orthographic variant of adjectival -y | Sometimes represents -y in adjectives; many nouns ending in -ey are not suffixal. |
+
+Evidence: Collins entries for [-nik](https://www.collinsdictionary.com/dictionary/english/nik), [-tron](https://www.collinsdictionary.com/dictionary/english/tron), [-ard](https://www.collinsdictionary.com/dictionary/english/ard), and [-ier](https://www.collinsdictionary.com/dictionary/english/ier); Oxford's [-ancy](https://www.oxfordlearnersdictionaries.com/definition/english/ancy); IUPAC's [ketone nomenclature](https://iupac.qmul.ac.uk/BlueBook/P6.html); Cambridge's [Guide to English Usage](https://content.fimsschools.com/ebooks/English%2001/The%20Cambridge%20Guide%20to%20English%20Usage.pdf#page=599) and research on [English suffix spelling](https://linguistics.stonybrook.edu/faculty/mark.aronoff/files/Self-organization%20in%20the%20spelling%20of%20English%20suffixes.pdf#page=21).
+
+The seven labels account for 105 MorphyNet source edge records. This is a workload count, not validation. No edge approvals or positive automatic rules were added.

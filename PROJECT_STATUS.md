@@ -340,3 +340,13 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - Added a conservative POS-aware preassessment engine. It uses reviewed affix meaning plus expected source/target POS transitions, routes ambiguous or layered cases to sense review, and leaves unsupported patterns pending.
 - Manual ledger entries override generated preassessment. Every generated human decision remains pending; no edge is approved and production approval remains false.
 - The new preassessment and compilation workflow is running in CI. Previous queue generation passed CI in run `48293713494`.
+
+
+## First classified-affix edge triage results
+
+- Clean classified-affix queue: 6,799 edges across 31 suffix/final-combining-form labels.
+- Automated preliminary triage: 5,392 likely derivational formation candidates; 991 sense-review cases; 412 pending; 4 likely inflectional/non-derivational comparative-`-er` cases.
+- All 6,799 human decisions remain pending. Zero edges approved. Production approval false.
+- The 4 comparative-`-er` flags are intentionally separate from derivational approval. The 991 sense-review cases include layered or multisense formations; 412 unmatched patterns were left pending.
+- Workflow run `48293961799` completed successfully, including queue generation, automated preassessment, and generic ledger compilation.
+- The generated preassessment is not manual validation and does not modify source graph edges.

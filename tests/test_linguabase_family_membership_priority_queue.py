@@ -86,8 +86,8 @@ class FamilyMembershipPriorityQueueTests(unittest.TestCase):
                     "present_only_as_quarantined_morphynet_edge"),
             ]
             with gzip.open(source, "wt", encoding="utf-8", newline="") as stream:
-                writer = csv.DictWriter(stream, fieldnames=FIELDS, delimiter="\\t",
-                                        lineterminator="\\n")
+                writer = csv.DictWriter(stream, fieldnames=FIELDS, delimiter="\t",
+                                        lineterminator="\n")
                 writer.writeheader()
                 writer.writerows(rows)
 
@@ -99,7 +99,7 @@ class FamilyMembershipPriorityQueueTests(unittest.TestCase):
 
             build_queue(Args())
             with gzip.open(output, "rt", encoding="utf-8", newline="") as stream:
-                result = list(csv.DictReader(stream, delimiter="\\t"))
+                result = list(csv.DictReader(stream, delimiter="\t"))
             self.assertEqual(len(result), 3)
             self.assertEqual([item["source_row_id"] for item in result], ["1", "2", "3"])
             self.assertEqual(result[0]["undirected_pair_membership_count"], "2")

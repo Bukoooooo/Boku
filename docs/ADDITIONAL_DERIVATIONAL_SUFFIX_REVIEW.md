@@ -264,3 +264,24 @@ Evidence: Halle and Marantz (1993), [“Pieces of Inflection”](https://web.mit
 The MorphyNet inventory contains 78 source records labelled `-t`, 70 `-n`, 69 `-ar`, 64 `-on`, 59 `-et`, 46 `-ton`, 45 `-speak`, and 44 `-kind`. These 475 records are source annotations, not verified relationships. The `-t` and `-n` buckets are heterogeneous surface endings, and the place-name and free compound elements are not bound suffixes. All supported POS patterns are routed to sense review or inflectional review; no positive automatic edge rule is added.
 
 All human decisions remain pending. No production vocabulary or family graph is changed by this classification.
+
+## Twelfth batch: classical, technical, and compound-forming elements
+
+Eight additional labels have been classified, with inherited endings, technical morphology, and compound elements kept distinct:
+
+| Form | Classification | Main sense / caution |
+|---|---|---|
+| -ia | Classical noun-forming and plural ending | Appears in place names, disease/flower names, and abstract nouns; also marks certain inherited Latin/Greek plurals. Not every final -ia is derivational. |
+| -ide | Technical chemical compound suffix | Names binary and other classes of chemical compounds/elements. Verify the actual chemical relationship and source stem. |
+| -ridden | Participial compound second element | Independent participial adjective used in compounds meaning full of, burdened by, or afflicted with something unpleasant. Not a bound suffix. |
+| -burger | Food-name combining form | Extracted from hamburger and used in food compounds such as cheeseburger and baconburger; also became an independent noun. |
+| -atory | Historical adjective suffix / affix-replacement pattern | Learned adjectives on Latinate bases, often corresponding to nouns in -ation. Probably no longer productive; affix replacement may be the better analysis. |
+| -genic | Layered generation/suitability adjective element | Analysed as -gen + -ic; means producing/causing, produced/caused by, gene-related, or suitable for a medium. |
+| -phobic | -phobe + -ic adjective-forming element | Fear/hatred/aversion or scientific repulsion/avoidance. Distinguish from -phobia and -phobe. |
+| -holic | Variant addiction-forming libfix | Variant of -aholic, extracted from alcoholic; informal and often humorous, with clipped and nonce formations. |
+
+Evidence: Etymonline [-ia](https://www.etymonline.com/word/-ia) and Oxford English Vocabulary [-ia](https://slovar-vocab.com/english/oxford-vocab/ia-6695221.html); Collins [-ide](https://www.collinsdictionary.com/dictionary/english/ide) and Taber's [-ide/-id](https://www.tabers.com/tabersonline/view/Tabers-Dictionary/742950/all/_ide___id); Oxford [ridden](https://www.oxfordlearnersdictionaries.com/us/definition/english/ridden_1); Collins [-burger](https://www.collinsdictionary.com/dictionary/english/burger) and Soudek (1971), [The Development and Use of the Morpheme Burger in American English](https://www.degruyterbrill.com/document/doi/10.1515/ling.1971.9.68.61/html); The Cambridge Grammar of the English Language, [-ory/-atory](https://content.fimsschools.com/academy.fims.org.pk/The%20Cambridge%20Grammar%20of%20the%20English%20Language.pdf#page=1722); Collins [-genic](https://www.collinsdictionary.com/dictionary/english/genic) and Taber's [-genic](https://www.tabers.com/tabersonline/view/Tabers-Dictionary/741887/all/_genic); Collins [-phobic](https://www.collinsdictionary.com/dictionary/english/phobic) and [-holic](https://www.collinsdictionary.com/us/dictionary/english/holic).
+
+The MorphyNet inventory contains 41 source records labelled -ia, 39 -ide, 36 -ridden, 35 -burger, 30 -atory, 29 -genic, 29 -phobic, and 26 -holic, for 265 source annotations. These counts are not verified relationships. All supported POS patterns are routed to individual sense review. The -ridden records are treated as compounds, -atory as a historical/affix-replacement pattern, -genic as a layered technical element, and -holic as a variant of -aholic. No edge or production approvals are created.
+
+All human edge decisions remain pending. No production vocabulary or family graph is changed by form classification.

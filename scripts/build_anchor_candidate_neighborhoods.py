@@ -150,22 +150,35 @@ def build(graph):
     }
     uncovered_ids = source_node_ids - anchor_covered_ids - root_covered_ids
     uncovered_source_nodes = []
+    known_cycle_edge_ids = set(graph.get("cycle_edge_ids", []))
     for node_id in uncovered_ids:
         node = nodes[node_id]
         cluster_ids = sorted(node_cluster_ids.get(node_id, node.get("exploratory_cluster_ids", [])))
         incoming_ids, outgoing_ids = [], []
+        incident_edges = []
         for cluster_id in cluster_ids:
             for edge in edges_by_cluster.get(cluster_id, []):
                 if edge.get("target_node_id") == node_id:
                     incoming_ids.append(edge["edge_id"])
+                    incident_edges.append(edge)
                 if edge.get("source_node_id") == node_id:
                     outgoing_ids.append(edge["edge_id"])
+                    incident_edges.append(edge)
+        incident_edge_ids = {edge["edge_id"] for edge in incident_edges}
+        local_cycle_ids = sorted(incident_edge_ids & known_cycle_edge_ids)
+        edge_review_reasons = Counter(
+            reason for edge in incident_edges
+            for reason in edge.get("validation", {}).get("review_reasons", [])
+        )
         lexical = node.get("lexical_evidence", {})
         uncovered_source_nodes.append({
             "node_id": node_id, "lemma": node.get("lemma"), "pos": node.get("pos"),
             "cluster_ids": cluster_ids,
             "incoming_within_cluster_edge_ids": sorted(set(incoming_ids)),
             "outgoing_within_cluster_edge_ids": sorted(set(outgoing_ids)),
+            "cycle_edge_ids": local_cycle_ids,
+            "cycle_candidate": bool(local_cycle_ids),
+            "edge_review_reason_counts": dict(sorted(edge_review_reasons.items())),
             "validation_status": lexical.get("validation_status"),
             "review_reasons": lexical.get("review_reasons", []),
             "human_decision": "pending",
@@ -261,12 +274,13 @@ def main():
             ", ".join(item["review_reason_counts"].keys()) or "none"))
     lines += ["", "## Source nodes not reached from any Boku anchor or source-root candidate", "",
               "These source-attested candidate nodes are not reachable from the current directed neighborhoods. They are preserved with their local edge IDs for cycle and directionality review; they are not silently discarded.", "",
-              "| Node | POS | Clusters | Incoming edges | Outgoing edges | Validation |",
-              "|---|---|---|---:|---:|---|"]
+              "| Node | POS | Clusters | Incoming | Outgoing | Cycle edges | Edge warnings | Validation |",
+              "|---|---|---|---:|---:|---:|---|---|"]
     for item in result["uncovered_source_nodes"]:
         lines.append("| {} | {} | {} | {} | {} | {} |".format(
             item["lemma"], item["pos"], ", ".join(item["cluster_ids"]),
             len(item["incoming_within_cluster_edge_ids"]), len(item["outgoing_within_cluster_edge_ids"]),
+            len(item["cycle_edge_ids"]), ", ".join(item["edge_review_reason_counts"].keys()) or "none",
             item["validation_status"] or "unknown"))
     lines += ["", "## Shared candidate members", "",
               "These lexical nodes are reachable from more than one Boku anchor within the same exploratory cluster. This is an overlap signal, not proof that the anchors belong to one family.", "",

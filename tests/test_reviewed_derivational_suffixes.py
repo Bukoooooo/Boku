@@ -11,7 +11,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
 
     def test_expected_high_frequency_suffix_inventory_is_present(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 171)
+        self.assertEqual(len(records), 177)
         ids = {record["affix_id"] for record in records}
         for suffix in (
             "ly", "ness", "er", "able", "less", "like", "ing", "y",
@@ -23,7 +23,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
             "ese", "ette", "scape", "worthy", "esque", "ance", "ine",
             "ant", "wards", "ence", "ible", "ory", "ster", "ase", "th",
             "itis", "ome", "ess", "some", "ise", "wise", "en", "ite",
-            "dom", "ling", "ical", "let", "man", "ous", "age", "an", "ie", "s", "wide", "free", "wear", "gate", "most", "in", "le", "o", "son", "woman", "ville", "work", "land", "side", "fest", "fy", "tion", "eer", "ics", "ative", "arian", "iform", "osis", "kin", "ium", "iferous", "ferous", "phile", "ure", "athon", "core", "ual", "ably", "fold", "craft", "omics", "aholic", "t", "n", "ar", "on", "et", "ton", "speak", "kind", "ia", "ide", "ridden", "burger", "atory", "genic", "phobic", "holic", "ent", "atic", "itude", "fication", "metry", "scope", "genesis", "mania", "pathy", "ocracy", "ose", "ule", "bound", "ologist", "bot", "centric", "emia", "oma", "ious", "icity", "phobe", "ana", "ty", "yl", "aceous", "person", "off", "ass", "tard",
+            "dom", "ling", "ical", "let", "man", "ous", "age", "an", "ie", "s", "wide", "free", "wear", "gate", "most", "in", "le", "o", "son", "woman", "ville", "work", "land", "side", "fest", "fy", "tion", "eer", "ics", "ative", "arian", "iform", "osis", "kin", "ium", "iferous", "ferous", "phile", "ure", "athon", "core", "ual", "ably", "fold", "craft", "omics", "aholic", "t", "n", "ar", "on", "et", "ton", "speak", "kind", "ia", "ide", "ridden", "burger", "atory", "genic", "phobic", "holic", "ent", "atic", "itude", "fication", "metry", "scope", "genesis", "mania", "pathy", "ocracy", "ose", "ule", "bound", "ologist", "bot", "centric", "emia", "oma", "ious", "icity", "phobe", "ana", "ty", "yl", "aceous", "person", "off", "ass", "tard", "ane", "eme", "iana", "ista", "n't", "sies",
         ):
             self.assertIn("suffix:" + suffix, ids)
 
@@ -405,6 +405,31 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
         self.assertIn("collection", by_id["suffix:iana"]["rationale"])
         self.assertIn("not derivational", by_id["suffix:n't"]["rationale"])
         self.assertIn("not a productive suffix", by_id["suffix:sies"]["rationale"])
+
+
+    def test_seventeenth_batch_distinguishes_chemical_linguistic_and_loan_suffixes(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "suffix:ane": "chemical_saturated_hydrocarbon_nomenclature_suffix",
+            "suffix:eme": "linguistic_unit_noun_combining_form",
+            "suffix:iana": "collection_associated_with_person_place_or_period_noun_suffix",
+            "suffix:ista": "person_follower_or_enthusiast_noun_suffix",
+            "suffix:n't": "negative_auxiliary_inflectional_suffix",
+            "suffix:sies": "heterogeneous_playful_surface_ending_not_single_suffix",
+        }
+        for key, classification in expected.items():
+            self.assertEqual(by_id[key]["classification"], classification)
+            self.assertTrue(by_id[key]["source_ids"])
+            self.assertEqual(by_id[key]["edge_review_status"], "pending")
+            self.assertFalse(by_id[key]["edge_approved"])
+            self.assertFalse(by_id[key]["production_approved"])
+        self.assertIn("saturated hydrocarbons", by_id["suffix:ane"]["rationale"])
+        self.assertIn("linguistic", by_id["suffix:eme"]["rationale"])
+        self.assertIn("variant of -ana", by_id["suffix:iana"]["rationale"])
+        self.assertIn("Spanish and Italian", by_id["suffix:ista"]["rationale"])
+        self.assertIn("contraction", by_id["suffix:n't"]["rationale"])
+        self.assertIn("not one coherent", by_id["suffix:sies"]["rationale"])
+
 
 
 if __name__ == "__main__":

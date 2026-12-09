@@ -789,3 +789,19 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - Research branch comparison: 568 commits ahead of `main`, 0 behind. No production application, vocabulary, metadata, curated family data, or offline assets were changed; no merge to `main` was performed.
 - Workflow: https://github.com/Bukoooooo/Boku/actions/runs/48314635538
 - Artifact expires 2027-01-08. All work remains isolated on `research/word-family-expansion-2026-12-09`.
+
+## Verified large-scale candidate-family atlas and lookup milestone
+
+- Full workflow run 48413541604 (run #687) completed successfully on 2026-12-09. The workflow includes the graph audit/export, boundary proposals, anchor neighborhoods, anchor-overlap audit, POS-preserving lookup index, compact/gzip output, and existing family/affix review pipelines.
+- Artifact ID: 16339332747; SHA-256: f94119eff815208b6b36412e68712cf70d2c44e0212cb2523a6ddd62f3073b32; expires 2027-01-08.
+- The graph still contains 138,401 POS-specific nodes and 129,735 directed source relationships. The candidate lookup indexes 138,385 lexical/ambiguous-POS records across 131,682 unique lemmas, preserving 5,755 lemmas with multiple POS-specific nodes.
+- Anchor atlas: 14,155 existing-Boku anchor neighborhoods, of which 10,312 have descendants; 1,904 non-Boku source-root candidate neighborhoods; 16,059 total neighborhoods, all pending.
+- The 1,904 source-root candidates include 1,044 supported by both lexical cross-check sources, 367 supported by one source, and 493 without external lexical support. Zero-incoming-edge selection is only a graph-snapshot heuristic, not an etymological root claim.
+- Candidate coverage: 124,065 of 124,067 non-Boku source-attested nodes are reached from a Boku anchor or source-root candidate. The remaining two nodes, thinner#noun and thinning#noun, are preserved in an uncovered cycle/directionality queue with their known cycle edge IDs and review warnings.
+- The overlap audit covers 3,803 multi-anchor clusters and 3,425 anchor pairs sharing descendants; it records 32,150 pairwise shared-descendant memberships and directional reachability. It does not merge clusters or approve families.
+- The POS-preserving candidate index contains 129,157 directed candidate edges. All 129,157 resolve to graph edges and retain source provenance; zero edge or family approvals.
+- Compact index: 135,694,573 bytes JSON and 13,207,134 bytes gzip (90.3% reduction). Automated integrity validation passed: all node/neighborhood/edge references resolve, source-registry references are valid, and all decisions remain pending/unapproved.
+- 163 ambiguous-POS Boku anchors remain searchable in the index but have no assigned family neighborhood. POS was not guessed.
+- Research branch comparison: 703 commits ahead of main, 0 behind. No application paths changed. No production app, vocabulary, metadata, curated family data, or offline assets were modified; no merge to main was performed.
+- Workflow: https://github.com/Bukoooooo/Boku/actions/runs/48413541604
+- All work remains isolated on research/word-family-expansion-2026-12-09.

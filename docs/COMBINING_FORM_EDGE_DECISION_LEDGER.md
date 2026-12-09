@@ -40,11 +40,19 @@ The preliminary assessments use Oxford's general definition of `bio-` plus targe
 
 The measurement-prefix uses (`microgram`, `microvolt`, `microradian`, and `microgauss`) are distinguished from the small-scale uses. `micromillimeter` and `micromillimetre` are mathematically interpretable nested-prefix constructions, but are not the conventional unit names at that scale; they remain unresolved pending lexical-attestation review. Several agent/person and adjective forms may be layered through an intermediate `micro-` word plus a suffix, and the notes preserve that uncertainty.
 
+### `neuro-` batch: 32 edges
+
+- 31 are marked `likely_valid_combining_form_compound` as preliminary research priorities.
+- 1 is marked `needs_sense_review`: `blastoma -> neuroblastoma`.
+- All 32 remain pending human review and have no edge approval.
+
+The held-back `blastoma -> neuroblastoma` edge is a useful example of why a valid-looking prefix match is not enough: specialist medical terminology analyzes `neuroblastoma` as `neuroblast + -oma`, with `neuroblast` itself formed using `neuro-`. The source-target pair is therefore layered and does not represent the immediate derivation. Several other adjective and agent forms may also be layered through an intermediate neuro- word plus a suffix; these are retained as candidates with that uncertainty documented.
+
 ### Combined ledger status
 
-- 80 edges have preliminary evidence assessments.
-- 55 edges have no individual assessment yet and default to pending.
-- Preliminary assessments currently comprise 73 `likely_valid_combining_form_compound`, 7 `needs_sense_review`, and 55 pending.
+- 112 edges have preliminary evidence assessments.
+- 23 edges have no individual assessment yet and default to pending.
+- Preliminary assessments currently comprise 104 `likely_valid_combining_form_compound`, 8 `needs_sense_review`, and 23 pending.
 - All 135 human decisions remain pending.
 - Zero edges are approved, and production approval remains impossible in this research workflow.
 
@@ -68,7 +76,7 @@ The workflow validates `data/research/combining_form_edge_decisions.json` agains
 - `build/word-family-combining-form-decisions.json`
 - `build/word-family-combining-form-decisions.md`
 
-Edges without a specific ledger entry default to pending. This means the remaining 55 edges stay visible without requiring placeholder records. If a source edge changes or disappears, a stale ledger ID fails validation instead of being silently discarded.
+Edges without a specific ledger entry default to pending. This means the remaining 23 edges stay visible without requiring placeholder records. If a source edge changes or disappears, a stale ledger ID fails validation instead of being silently discarded.
 
 ## Evidence limitations
 

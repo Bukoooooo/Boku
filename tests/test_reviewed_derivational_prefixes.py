@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 284)
+        self.assertEqual(len(records), 293)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -339,6 +339,36 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
         self.assertIn("sclera", by_id["prefix:sclero"]["rationale"])
         self.assertIn("negative non-", by_id["prefix:nona"]["rationale"])
         self.assertIn("toxo-", by_id["prefix:toxico"]["rationale"])
+
+
+    def test_eleventh_scientific_and_modern_combining_form_batch_preserves_senses(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "prefix:gravi": "weight_heaviness_and_gravity_combining_form",
+            "prefix:glio": "glia_glial_cells_and_glue_combining_form",
+            "prefix:mesio": "dental_direction_toward_midline_combining_form",
+            "prefix:proximo": "anatomical_near_or_proximal_combining_form",
+            "prefix:tribo": "friction_mechanical_and_physical_combining_form",
+            "prefix:mito": "multisense_thread_mitosis_and_mitochondria_combining_form",
+            "prefix:pauci": "few_or_small_number_latin_combining_form",
+            "prefix:sulpho": "british_orthographic_variant_of_sulfo_sulfur_combining_form",
+            "prefix:uber": "informal_german_derived_extreme_degree_combining_form",
+        }
+        for key, classification in expected.items():
+            self.assertEqual(by_id[key]["reviewed_class"], classification)
+            self.assertTrue(by_id[key]["source_ids"])
+            self.assertEqual(by_id[key]["edge_review_status"], "pending")
+            self.assertFalse(by_id[key]["edge_approved"])
+            self.assertFalse(by_id[key]["production_approved"])
+        self.assertIn("Latin-derived", by_id["prefix:gravi"]["rationale"])
+        self.assertIn("gli-", by_id["prefix:glio"]["rationale"])
+        self.assertIn("dental nomenclature", by_id["prefix:mesio"]["rationale"])
+        self.assertIn("next month", by_id["prefix:proximo"]["rationale"])
+        self.assertIn("friction", by_id["prefix:tribo"]["rationale"])
+        self.assertIn("mitochondria", by_id["prefix:mito"]["rationale"])
+        self.assertIn("few", by_id["prefix:pauci"]["rationale"])
+        self.assertIn("British spelling", by_id["prefix:sulpho"]["rationale"])
+        self.assertIn("German-derived", by_id["prefix:uber"]["rationale"])
 
 
 if __name__ == "__main__":

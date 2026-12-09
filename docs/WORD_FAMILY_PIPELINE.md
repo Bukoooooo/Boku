@@ -70,7 +70,7 @@ The validator reads the four WordNet index files and the ESDB/SCOWL lowercase he
 
 - Each candidate word records whether it appears in Boku, ESDB/SCOWL, and WordNet, plus available POS evidence.
 - Word status is categorized as existing Boku entry, present in both external lists, present in one external list, or not found in either.
-- Each directed MorphyNet relationship is retained and flagged if either endpoint lacks external lexical support, WordNet POS conflicts with the source annotation, or a suffix may be inflectional/comparative.
+- Each directed MorphyNet relationship is retained and flagged if either endpoint lacks external lexical support, endpoint POS evidence is ambiguous, WordNet POS conflicts with the source annotation, a suffix may be inflectional/comparative, or a curated seed needs manual confirmation.
 - A source-list match is lexical attestation only. It does not provide a definition, sense, pronunciation, frequency ranking, or learner-level judgment.
 - Connected components remain exploratory source groupings. The validator explicitly marks them as not importable families because transitive closure can join unrelated roots through shared affixes and compounds.
 - No candidate is automatically approved or imported.

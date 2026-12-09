@@ -76,3 +76,8 @@ The current form overlay covers 269 labels (190 prefix, 79 suffix), leaving 1,49
 ## 10,644-edge compilation snapshot
 
 The inventory now covers 281 labels (199 prefix, 82 suffix), leaving 1,481 unclassified. The clean queue and generated ledger contain 10,644 edges. Preliminary statuses: 7,184 likely derivational candidates, 1,847 sense review, 1,608 pending, and 5 likely inflectional/non-derivational. All human decisions remain pending; no edge is approved.
+
+
+## 10,693-edge ledger snapshot
+
+The current inventory contains 316 reviewed labels (229 prefix, 87 suffix), leaving 1,446 unclassified. The generated queue and compiled ledger contain 10,693 edges. Preliminary statuses: 7,184 likely candidates, 1,924 sense review, 1,580 pending, and 5 likely inflectional/non-derivational. All human decisions remain pending; no edge is approved.

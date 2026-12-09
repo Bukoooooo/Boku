@@ -11,7 +11,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
 
     def test_expected_high_frequency_suffix_inventory_is_present(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 232)
+        self.assertEqual(len(records), 234)
         ids = {record["affix_id"] for record in records}
         for suffix in (
             "ly", "ness", "er", "able", "less", "like", "ing", "y",
@@ -668,6 +668,24 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
         self.assertIn("blend splinter", by_id["suffix:preneur"]["rationale"])
         self.assertIn("entrepreneur", by_id["suffix:preneur"]["rationale"])
         self.assertIn("name or word", by_id["suffix:onym"]["rationale"])
+
+
+    def test_twenty_seventh_batch_distinguishes_eater_from_eating_practice(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "suffix:phage": ("eater_or_consuming_cell_person_noun_suffix", "high"),
+            "suffix:phagy": ("eating_ingestion_practice_noun_suffix", "high"),
+        }
+        for affix_id, (classification, confidence) in expected.items():
+            record = by_id[affix_id]
+            self.assertEqual(record["classification"], classification)
+            self.assertEqual(record["confidence"], confidence)
+            self.assertTrue(record["source_ids"])
+            self.assertEqual(record["edge_review_status"], "pending")
+            self.assertFalse(record["edge_approved"])
+            self.assertFalse(record["production_approved"])
+        self.assertIn("one that eats", by_id["suffix:phage"]["rationale"])
+        self.assertIn("eating, ingestion", by_id["suffix:phagy"]["rationale"])
 
 if __name__ == "__main__":
     unittest.main()

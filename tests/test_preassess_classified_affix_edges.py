@@ -24,6 +24,16 @@ class PreassessClassifiedAffixEdgesTests(unittest.TestCase):
         self.assertEqual(unknown["preliminary_assessment"], "pending")
 
 
+    def test_fourth_prefix_and_suffix_batch_rules(self):
+        im = make_assessment(edge("14", "prefix:im", "possible", "adjective", "impossible", "adjective"))
+        self.assertEqual(im["preliminary_assessment"], "likely_valid_derivational_formation")
+        gastro = make_assessment(edge("15", "prefix:gastro", "intestinal", "adjective", "gastrointestinal", "adjective"))
+        self.assertEqual(gastro["preliminary_assessment"], "needs_sense_review")
+        ous = make_assessment(edge("16", "suffix:ous", "danger", "noun", "dangerous", "adjective"))
+        self.assertEqual(ous["preliminary_assessment"], "needs_sense_review")
+        age = make_assessment(edge("17", "suffix:age", "use", "verb", "usage", "noun"))
+        self.assertEqual(age["preliminary_assessment"], "needs_sense_review")
+
     def test_third_suffix_batch_distinguishes_compound_and_inflectional_patterns(self):
         wise = make_assessment(edge("10", "suffix:wise", "clock", "noun", "clockwise", "adverb"))
         self.assertEqual(wise["preliminary_assessment"], "likely_valid_derivational_formation")

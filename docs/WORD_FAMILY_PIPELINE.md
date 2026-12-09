@@ -291,3 +291,9 @@ The learner-facing projection is generated only from the explicit human decision
 The compiler emits only families whose boundary is explicitly approved and only edge IDs individually accepted in the ledger. Every member must be reachable from at least one declared anchor through accepted directed edges. Placeholder members, unknown nodes, missing accepted edges, inflection-only edges, and cycles block the family rather than being silently repaired. Multiple incoming paths remain visible.
 
 A shared_etymological_base family may have multiple English anchors, but it must include the historical form, language, and cited source evidence. The shared root does not create a synthetic edge between those anchors. For example, necessary and necessity can be reviewed as separate English branches under Latin necesse, without inventing a direct necessary -> necessity derivation. The current decision ledger is empty, so the expected output is zero approved learner-facing families. This is intentional.
+
+## Anchor overlap audit
+
+The workflow also reports pairs of existing Boku anchors that share candidate descendants within the same exploratory cluster. It records how many members overlap, example shared nodes, and whether directed reachability runs from one anchor to the other or in both directions. This helps prioritize clusters where several Boku words may be connected through broad or ambiguous paths.
+
+Overlap is not proof that two anchors form one family. The audit does not merge or split clusters, create relationships, or approve any family. Pair and cluster summaries remain pending review.

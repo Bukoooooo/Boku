@@ -1045,6 +1045,21 @@
       "name": "Collins English Dictionary, -onym combining form",
       "url": "https://www.collinsdictionary.com/dictionary/english/onym",
       "supports": "Defines -onym as a combining form indicating a name or word and traces it to Greek onoma."
+    },
+    {
+      "name": "Taber's Medical Dictionary, -phage suffix",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/763527/0/_phage",
+      "supports": "Defines -phage as one that eats, especially a cell such as a bacteriophage."
+    },
+    {
+      "name": "American Heritage Dictionary, -phage suffix",
+      "url": "https://ahdictionary.com/word/search.html?q=-PHAGE",
+      "supports": "Defines -phage as one that eats or ingests."
+    },
+    {
+      "name": "Taber's Medical Dictionary, -phagia/-phagy suffix",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/743669/0/_phagia__phagy",
+      "supports": "Defines -phagy and -phagia as suffixes meaning eating, ingestion, or devouring."
     }
   ],
   "records": [
@@ -6558,6 +6573,45 @@
       ],
       "source_ids": [
         250
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:phage",
+      "morpheme": "phage",
+      "classification": "eater_or_consuming_cell_person_noun_suffix",
+      "confidence": "high",
+      "rationale": "A Greek-derived noun-forming suffix meaning one that eats or consumes, especially a cell or organism that consumes another cell or organism. Preserve the agent/consumer sense, distinct from -phagy (the act or practice of eating) and -phagia (ingestion).",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "bacteria→bacteriophage"
+      ],
+      "source_ids": [
+        251,
+        252
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:phagy",
+      "morpheme": "phagy",
+      "classification": "eating_ingestion_practice_noun_suffix",
+      "confidence": "high",
+      "rationale": "A Greek-derived noun-forming suffix meaning eating, ingestion, or devouring, often naming a practice or feeding behaviour. Keep it distinct from -phage, which denotes the eater/consumer, and -phobia/-philia, which express fear or affinity.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "arsenic→arsenicophagy"
+      ],
+      "source_ids": [
+        253
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

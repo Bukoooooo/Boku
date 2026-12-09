@@ -662,6 +662,51 @@ SUFFIX_FOURTH_BATCH_RULES = {
         ("noun", "noun"): ("needs_sense_review", "medium", "The final combining form -graphy denotes an art/science, image-production method, or writing/recording process. Verify the target sense and linking vowel/first combining element."),
     },
 
+    "suffix:kin": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -kin diminutive is historical and limited; the same spelling also appears as a free element meaning kind/community in forms such as otherkin. Verify which analysis applies."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some recent or colloquial -kin formations use adjectival bases. Confirm diminutive meaning and distinguish the free element kin."),
+    },
+    "suffix:ium": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -ium ending forms technical Latinized nouns including elements, ions, and biological structures. Verify the scientific naming pattern and immediate base."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some -ium formations use adjectival or classical stems. Confirm the technical sense and base structure."),
+    },
+    "suffix:iferous": {
+        ("noun", "adjective"): ("needs_sense_review", "medium", "The -iferous combining form means bearing or having, often with a linking -i-. Verify the classical base and the intended bearing/containing sense."),
+        ("adjective", "adjective"): ("needs_sense_review", "low", "Some -iferous forms use adjectival or bound stems. Confirm the exact combining-form analysis."),
+    },
+    "suffix:ferous": {
+        ("noun", "adjective"): ("needs_sense_review", "medium", "The -ferous combining form means bearing, producing, or yielding and often appears as -iferous. Keep source labels distinct and verify the base."),
+        ("verb", "adjective"): ("needs_sense_review", "low", "Some -ferous formations may be interpreted from verbal stems. Confirm the classical root and semantic sense."),
+    },
+    "suffix:phile": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -phile combining form denotes a person or thing with strong liking, enthusiasm, or affinity. Verify the intended first element and distinguish -phil/-ophile variants."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some -phile nouns use adjectival or bound bases. Confirm the affinity sense and immediate component."),
+    },
+    "suffix:ure": {
+        ("verb", "noun"): ("needs_sense_review", "medium", "The -ure suffix forms action, process, result, state, or function nouns, but many forms are inherited/lexicalized and may not have a direct modern verb base."),
+        ("noun", "noun"): ("needs_sense_review", "low", "Some -ure nouns are based on nominal or historical stems. Verify the target sense and immediate source."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some -ure nouns use adjectival or bound stems. Confirm the historical and semantic relationship."),
+    },
+    "suffix:athon": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -athon element names a prolonged event or activity and may be a suffix or a libfix released from marathon. Verify the event sense and base."),
+        ("verb", "noun"): ("needs_sense_review", "medium", "The -athon element often attaches to an activity verb to name a prolonged event. Confirm the event meaning and whether clipping/blending is involved."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some -athon formations use adjectival bases. Verify the event sense and the status of the first element."),
+    },
+    "suffix:core": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The modern -core element names a music genre, style, subculture, or aesthetic. Verify the contemporary cultural sense and distinguish the free noun core."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some -core labels use adjectival bases for styles or aesthetics. Confirm the target's contemporary cultural meaning."),
+        ("verb", "noun"): ("needs_sense_review", "low", "Some -core coinages use verbal bases. Verify the genre/style meaning and lexical status."),
+    },
+    "suffix:ual": {
+        ("noun", "adjective"): ("needs_sense_review", "medium", "The surface ending -ual often reflects historical Latin -ualis or -u- plus -al, not an independent productive suffix. Verify the etymological base and modern relationship."),
+        ("adjective", "adjective"): ("needs_sense_review", "low", "Some -ual adjectives are historical or allomorphic forms. Confirm whether the actual suffix is -al or a learned -ual formation."),
+        ("verb", "adjective"): ("needs_sense_review", "low", "Some -ual forms may be related to verbs only through historical stems. Verify the immediate base rather than relying on surface spelling."),
+    },
+    "suffix:ably": {
+        ("verb", "adverb"): ("needs_sense_review", "medium", "The ending -ably normally represents adjective -able plus adverb -ly. Check for the intermediate adjective (e.g. acceptable before acceptably); the verb is often not the immediate base."),
+        ("noun", "adverb"): ("needs_sense_review", "low", "The -ably ending normally represents layered -able plus -ly and may require a changed or bound stem. Identify the intermediate adjective and verify the relation."),
+    },
+
 }
 
 

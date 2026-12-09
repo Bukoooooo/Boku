@@ -378,3 +378,21 @@ Evidence: Merriam-Webster's *Dictionary of Prefixes, Suffixes, and Combining For
 The MorphyNet inventory contains 26 source records labelled -ean, 22 -rix, 22 -uria, 21 -mobile, 20 -cast, 20 -ene, 20 -ergic, 20 -tastic, 19 -long, and 18 -ade, for 208 source annotations. These are source-edge counts, not verified relationships. All supported POS transitions remain in human sense review. The -rix label is documented as a stem-replacement residue; -mobile and -cast as extracted splinters; -long as a free compound element; and -ene as multiple homonymous senses. No edge or production approvals are created.
 
 All human edge decisions remain pending. No production vocabulary or family graph is changed by form classification.
+
+
+## Sixteenth batch: technical, expressive, and inflectional endings
+
+Six further labels have been classified, including a technical chemical suffix, a linguistic-unit combining form, a modern person-forming suffix, a collection suffix, and two endings that must not be mistaken for ordinary derivation:
+
+| Form | Classification | Main sense / caution |
+|---|---|---|
+| -ane | Chemical nomenclature suffix | Saturated hydrocarbon parent names; not a general English noun suffix. |
+| -eme | Linguistic-unit combining form | Names a minimal unit in a linguistic system (phoneme, morpheme, lexeme). |
+| -ista | Person/follower noun suffix | Supporter, follower, practitioner, or enthusiast; informal and sometimes disapproving. |
+| -iana | Collection noun suffix | Collection of objects, facts, or stories associated with a person/place/period. |
+| -n't | Negative auxiliary inflection | Inflectional negative suffix on finite auxiliaries, not derivational word formation. |
+| -sies | Heterogeneous playful surface ending | Nonce, informal, and lexicalized formations; no single productive suffix is assumed. |
+
+Evidence: University of Illinois [IUPAC nomenclature rules](https://www.chem.uiuc.edu/GenChemReferences/nomenclature_rules.html); the U.S. National Library of Medicine [suffix list](https://lhncbc.nlm.nih.gov/LSG/Projects/lvg/current/docs/designDoc/UDF/derivations/suffixList.html); Oxford's [-ista](https://www.oxfordlearnersdictionaries.com/definition/english/ista) and [-iana](https://www.oxfordlearnersdictionaries.com/definition/english/iana); and the *Cambridge Grammar of the English Language* on [negative -n't](https://content.fimsschools.com/academy.fims.org.pk/The%20Cambridge%20Grammar%20of%20the%20English%20Language.pdf#page=1620), with Cambridge Dictionary's [usage guidance](https://dictionary.cambridge.org/grammar/british-grammar/not_2).
+
+The six labels account for 88 MorphyNet source edge records. This is a workload count, not validation. The -n't label is inflectional; -sies is not treated as one productive morpheme. All individual edge decisions remain pending and no positive edge rules or production approvals are created.

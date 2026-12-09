@@ -109,6 +109,12 @@ jobs:
             --review build/word-family-boundary-review.json \
             --out-json build/word-family-boundary-case-studies.json \
             --report build/word-family-boundary-case-studies.md
+      - name: Audit full-graph POS and inflection evidence
+        run: |
+          python scripts/audit_word_family_pos_evidence.py \
+            --graph build/word-family-directed-graph.json \
+            --out-json build/word-family-pos-evidence-review.json \
+            --report build/word-family-pos-evidence-review.md
       - name: Compile explicitly approved learner-facing word-family graph
         run: |
           python scripts/build_word_family_trees.py \
@@ -175,6 +181,8 @@ jobs:
             build/word-family-boundary-review.md
             build/word-family-boundary-case-studies.json
             build/word-family-boundary-case-studies.md
+            build/word-family-pos-evidence-review.json
+            build/word-family-pos-evidence-review.md
             build/word-family-trees.json
             build/word-family-trees.md
             data/research/family_boundary_decisions.json

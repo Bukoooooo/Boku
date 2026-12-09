@@ -188,3 +188,13 @@
 - The prior artifact contains 195 anchor-node appearances across 36 cases. An initial audit found 16 POS assignments not represented in the associated WordNet POS evidence, including logic#adjective and chemically#adjective. These need source-level inspection, not automatic deletion.
 - Added same-lemma/multiple-POS anchor reporting to distinguish POS ambiguity from lexical family boundaries.
 - No relationship, family membership, or approval state is changed by this diagnostic extension.
+
+
+## 2026-12-09: Full-graph POS and inflection evidence audit added
+
+- Added a full-graph audit that keeps POS annotation review separate from family-boundary decisions.
+- The preceding graph artifact contains 138,401 lexical nodes and 129,735 directed relationships.
+- Initial whole-graph inspection found 2,762 node/POS assignments not represented in available WordNet POS evidence, 12,458 nodes with multiple MorphyNet POS assignments, and 163 unknown-POS nodes with MorphyNet POS evidence. These categories overlap and are not automatic errors.
+- Edge validation currently flags 5,143 relationships for edge POS evidence, 53,278 for endpoint POS evidence review, and 4,961 for potentially inflectional/comparative suffix review. These warning categories overlap.
+- The possible inflection-sensitive suffix warnings include 1,809 -ing edges, 1,392 -ed edges, 1,422 -est edges, 327 -s edges, and 11 -es edges. They remain review candidates; no automatic conversion or removal occurs.
+- The new audit preserves edge IDs and complete source provenance and is integrated into the research workflow artifact only.

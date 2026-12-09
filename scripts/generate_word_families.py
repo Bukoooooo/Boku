@@ -58,14 +58,12 @@ def parse_source(path):
         for line_no, row in enumerate(csv.reader(f, delimiter="\t"), 1):
             if not row or all(not c.strip() for c in row):
                 continue
-            if len(row) < 7:
+            if len(row) < 6:
                 rejected["too_few_columns"] += 1
                 continue
-            lang, source, target, src_pos, tgt_pos, morpheme, rel_type = [c.strip() for c in row[:7]]
-            if lang.lower() in {"language", "lang"} and source.lower() in {"source word", "source"}:
-                continue
-            if lang.lower() not in {"eng", "en"}:
-                rejected["not_english"] += 1
+            # The English-specific file has six columns; language is encoded by its directory.
+            source, target, src_pos, tgt_pos, morpheme, rel_type = [c.strip() for c in row[:6]]
+            if source.lower() in {"source word", "source"}:
                 continue
             source, target = norm(source), norm(target)
             if not WORD_RE.fullmatch(source) or not WORD_RE.fullmatch(target):

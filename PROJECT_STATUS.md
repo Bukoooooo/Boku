@@ -415,3 +415,16 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - CI must regenerate the inventory and edge queue before the updated counts are treated as validated.
 - All work remains on `research/word-family-expansion-2026-12-09`; `main` and the live app remain untouched.
 
+
+
+## Fourth prefix classification batch in progress
+
+- Added ten further high-frequency numerical/scientific prefixes: `tri-`, `oligo-`, `penta-`, `epi-`, `mal-`, `ortho-`, `osteo-`, `glyco-`, `organo-`, and `stereo-`.
+- These labels account for 1,066 source edge records in the full MorphyNet inventory, not 1,066 verified derivations.
+- The review preserves numerical and technical senses, plus documented allomorphs: `olig-`, `pent-`, `ep-`/`eph-`, `orth-`, `oste-`, `glyc-`, and `stere-`. It separates the different scientific senses of `ortho-` and `organo-`, and the scientific `stereo-` form from the clipped noun *stereo*.
+- Reviewed prefix inventory now contains 81 labels; reviewed suffix inventory contains 74 labels. Expected classified inventory after regeneration: 186 labels total, with 1,576 of the 1,762 labels still unclassified.
+- Added source references, regression coverage, and documentation. Data commit: `f79bc63e48fcf5ae891f473f2da2a90ed3b4efa7`; test commit: `74728f218e3b6c36ecf09cbcd3d8c2d7bec8b084`; documentation commit: `d029aecb91291377c63ad5100dff913de7735667`.
+- Form-level classifications do not approve individual edges. All edge decisions remain pending and production approval remains false.
+- CI must regenerate and validate the latest queue before the projected totals are considered confirmed.
+- Research branch only; `main` and the production app remain untouched.
+

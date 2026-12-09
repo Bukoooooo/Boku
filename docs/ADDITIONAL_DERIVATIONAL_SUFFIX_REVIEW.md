@@ -473,3 +473,17 @@ Six additional labels have been classified:
 Evidence: Collins [-lysis](https://www.collinsdictionary.com/dictionary/english/lysis) and Taber's [-ac](https://www.tabers.com/tabersonline/view/Tabers-Dictionary/763340/0/_ac); Wiktionary's [patient/operand -and formations](https://en.wiktionary.org/wiki/Category:English_terms_suffixed_with_-and_(patients)); Lablypedia's [libfix inventory](https://lably.in/encyclopedia/libfix) and Cambridge's [definition of libfix](https://dictionary.cambridge.org/dictionary/english/libfix); Wiktionary's [-sicle](https://en.wiktionary.org/wiki/-sicle); and Cambridge's [compound-word guidance](https://dictionary.cambridge.org/grammar/british-grammar/compound-words).
 
 The six labels account for 83 MorphyNet source edge records. This is a workload count, not validation. In particular, -water is a free compound element, and -gasm/-sicle are modern expressive libfixes. All edge decisions remain pending.
+
+
+## Twentieth batch: reanalysed suffixes and blend splinters
+
+Two further labels have been classified conservatively:
+
+| Form | Classification | Main sense / caution |
+|---|---|---|
+| -icide | Reanalysed/allomorphic variant of -cide | Some formations include a linking i; scholarly work documents reanalysis, so this is not assumed to be a separate productive suffix in every word. |
+| -sploitation | Exploitation blend splinter/libfix candidate | Arises in blend families such as blaxploitation/sexploitation; later forms need individual analysis and register/context review. |
+
+Evidence: Collins [-cide](https://www.collinsdictionary.com/dictionary/english/cide); Hamans, [Recognition as a factor in lexical change](https://edition.fi/ufy/catalog/download/1039/1039/3863?inline=1#page=5), which discusses reanalysis of -icide; Mattiello, [Paradigmatic morphology: splinters, combining forms, and secreted affixes](https://www.researchgate.net/publication/326325965_Paradigmatic_morphology_splinters_combining_forms_and_secreted_affixes), which analyses blaxploitation/sexploitation as blends; and Cambridge's [definition of libfix](https://dictionary.cambridge.org/dictionary/english/libfix).
+
+The two labels account for 33 MorphyNet source edge records. This is a workload count, not validation. No edge approvals or automatic positive rules were added.

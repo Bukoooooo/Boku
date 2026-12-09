@@ -11,7 +11,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
 
     def test_expected_high_frequency_suffix_inventory_is_present(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 76)
+        self.assertEqual(len(records), 79)
         ids = {record["affix_id"] for record in records}
         for suffix in (
             "ly", "ness", "er", "able", "less", "like", "ing", "y",
@@ -23,7 +23,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
             "ese", "ette", "scape", "worthy", "esque", "ance", "ine",
             "ant", "wards", "ence", "ible", "ory", "ster", "ase", "th",
             "itis", "ome", "ess", "some", "ise", "wise", "en", "ite",
-            "dom", "ling", "ical", "let", "man", "ous", "age",
+            "dom", "ling", "ical", "let", "man", "ous", "age", "an", "ie", "s",
         ):
             self.assertIn("suffix:" + suffix, ids)
 
@@ -64,6 +64,19 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
         self.assertIn("place or location", by_id["suffix:age"]["rationale"])
         self.assertFalse(by_id["suffix:ous"]["edge_approved"])
         self.assertFalse(by_id["suffix:age"]["edge_approved"])
+
+
+    def test_fifth_batch_keeps_an_ie_and_s_morphology_distinct(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        self.assertEqual(by_id["suffix:an"]["classification"], "multisense_noun_and_adjective_suffix")
+        self.assertIn("origin, association", by_id["suffix:an"]["rationale"])
+        self.assertEqual(by_id["suffix:ie"]["classification"], "multisense_hypocoristic_and_diminutive_suffix")
+        self.assertIn("shortening or clipping", by_id["suffix:ie"]["rationale"])
+        self.assertEqual(by_id["suffix:s"]["classification"], "mixed_inflectional_and_lexicalized_s_ending")
+        self.assertIn("third-person singular", by_id["suffix:s"]["rationale"])
+        for key in ("suffix:an", "suffix:ie", "suffix:s"):
+            self.assertFalse(by_id[key]["edge_approved"])
+            self.assertFalse(by_id[key]["production_approved"])
 
     def test_every_classification_has_evidence_and_no_edge_approval(self):
         self.assertTrue(self.data["shared_sources"])

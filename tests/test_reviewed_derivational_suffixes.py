@@ -11,7 +11,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
 
     def test_expected_high_frequency_suffix_inventory_is_present(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 201)
+        self.assertEqual(len(records), 203)
         ids = {record["affix_id"] for record in records}
         for suffix in (
             "ly", "ness", "er", "able", "less", "like", "ing", "y",
@@ -514,6 +514,24 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
         self.assertIn("libfix", by_id["suffix:gasm"]["rationale"])
         self.assertIn("libfix", by_id["suffix:sicle"]["rationale"])
         self.assertIn("not a bound suffix", by_id["suffix:water"]["rationale"])
+
+
+    def test_twentieth_batch_preserves_reanalysis_and_blend_splinter_cautions(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "suffix:icide": "reanalysed_or_allomorphic_variant_of_cide_with_linking_i",
+            "suffix:sploitation": "exploitation_blend_splinter_and_libfix_candidate",
+        }
+        for key, classification in expected.items():
+            self.assertEqual(by_id[key]["classification"], classification)
+            self.assertTrue(by_id[key]["source_ids"])
+            self.assertEqual(by_id[key]["edge_review_status"], "pending")
+            self.assertFalse(by_id[key]["edge_approved"])
+            self.assertFalse(by_id[key]["production_approved"])
+        self.assertIn("separate productive suffix", by_id["suffix:icide"]["rationale"])
+        self.assertIn("reanalysis", by_id["suffix:icide"]["rationale"])
+        self.assertIn("blends", by_id["suffix:sploitation"]["rationale"])
+        self.assertIn("not a regular suffix", by_id["suffix:sploitation"]["rationale"])
 
 
 if __name__ == "__main__":

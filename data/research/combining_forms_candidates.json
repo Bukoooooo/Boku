@@ -1,0 +1,1284 @@
+{
+  "schema_version": 1,
+  "status": "research_candidates_only",
+  "policy": {
+    "approved": false,
+    "creates_no_word_family_edges": true,
+    "source_positions_are_preserved": true,
+    "candidate_classifications_require_manual_review": true
+  },
+  "source": {
+    "repository": "tcyeee/lexiroot",
+    "repository_url": "https://github.com/tcyeee/lexiroot",
+    "file": "data/sources/morphemes.json",
+    "git_blob_sha": "d92561d0ea2780da72c6eda7654a73c1c161dec2",
+    "license": "MIT",
+    "upstream_sources": [
+      "colingoldberg/morphemes",
+      "WithEnglishWeCan/generated-english-roots-list"
+    ],
+    "note": "LexiRoot states that its curated morpheme file is derived from two MIT-licensed datasets and retains their notices in THIRD_PARTY_NOTICES.md."
+  },
+  "classification_basis": {
+    "initial_combining_form_candidate": "Potential initial Greek/Latin combining element; not yet confirmed.",
+    "ambiguous_prefix_or_combining_form": "Could function as an affix, combining form, or clipped/free base depending on word and analysis.",
+    "final_combining_form_candidate": "Potential final combining element; must be distinguished from an ordinary derivational suffix.",
+    "bound_root_candidate": "Potential bound lexical root, not automatically a combining form.",
+    "free_or_clipped_base_candidate": "May be a free or clipped base in compounds rather than a bound combining form."
+  },
+  "records": [
+    {
+      "form": "magneto",
+      "source_positions": [
+        "prefix"
+      ],
+      "source_meanings": [
+        ""
+      ],
+      "source_examples": [
+        "bioelectromagnetism",
+        "biomagnetism",
+        "diamagnetic",
+        "diamagnetism",
+        "electromagnet",
+        "geomagnetic",
+        "magnesium",
+        "magnet",
+        "magnetic",
+        "magnetism",
+        "magnetite",
+        "magnetize",
+        "magnetobiology",
+        "magnetologist",
+        "magnetometer",
+        "magnetosome",
+        "manganese",
+        "paramagnetic",
+        "paramagnetism"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "initial_combining_form_candidate",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "electro",
+      "source_positions": [
+        "prefix"
+      ],
+      "source_meanings": [
+        "electric",
+        "electricity"
+      ],
+      "source_examples": [
+        "electric",
+        "electricity",
+        "electrolysis",
+        "electrolyte",
+        "electromagnetic",
+        "electron",
+        "electronic",
+        "polyelectrolyte"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "initial_combining_form_candidate",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "bio",
+      "source_positions": [
+        "prefix",
+        "root"
+      ],
+      "source_meanings": [
+        "life"
+      ],
+      "source_examples": [
+        "abiogenesis",
+        "abiotic",
+        "aerobiology",
+        "anhydrobiosis",
+        "anoxybiosis",
+        "antibiotic",
+        "astrobiology",
+        "autobiography",
+        "biocentrism",
+        "biochron",
+        "biocoenosis",
+        "biogenesis",
+        "biographic",
+        "biography",
+        "biologism",
+        "biologist",
+        "biology",
+        "biome",
+        "biometric",
+        "biomorph",
+        "biomorphism",
+        "biophilia",
+        "biophysicist",
+        "biophysics",
+        "biopoiesis",
+        "biopolymer",
+        "biopsy",
+        "biorhythm",
+        "biosemiotic",
+        "biosphere",
+        "biostasis",
+        "biosynthesis",
+        "biota",
+        "biotic",
+        "biotin",
+        "biotope",
+        "biotype",
+        "biozone",
+        "chemobiosis",
+        "cryobiosis",
+        "cryptobiosis",
+        "ectosymbiosis",
+        "endosymbiont",
+        "endosymbiosis",
+        "enterobiasis",
+        "exobiology",
+        "macrobiotic",
+        "microbiology",
+        "osmobiosis",
+        "probiotic",
+        "symbiogenesis",
+        "symbiology",
+        "symbiont",
+        "symbiosis",
+        "symbiotic"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "initial_combining_form_candidate",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "neuro",
+      "source_positions": [
+        "prefix"
+      ],
+      "source_meanings": [
+        "nerve",
+        "sinew"
+      ],
+      "source_examples": [
+        "aponeurosis",
+        "endoneurium",
+        "epineurium",
+        "neural",
+        "neurapraxia",
+        "neurasthenia",
+        "neurectomy",
+        "neuritis",
+        "neuroblast",
+        "neuroblastoma",
+        "neurocranium",
+        "neurocyte",
+        "neuroendocrine",
+        "neuroendocrinology",
+        "neurologic",
+        "neurologist",
+        "neurology",
+        "neuromorphology",
+        "neuron",
+        "neurone",
+        "neuropathic",
+        "neuropathology",
+        "neuropathy",
+        "neuroplastic",
+        "neurosis",
+        "neurosurgeon",
+        "neurosurgery",
+        "neurotic",
+        "neuroticism",
+        "perineurium",
+        "polyneuropathy"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "initial_combining_form_candidate",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "photo",
+      "source_positions": [
+        "prefix"
+      ],
+      "source_meanings": [
+        "light"
+      ],
+      "source_examples": [
+        "cataphote",
+        "phosphor",
+        "phosphorus",
+        "photic",
+        "photo",
+        "photoelectric",
+        "photogenic",
+        "photograph",
+        "photosynthesis",
+        "phototaxis",
+        "phototherapy",
+        "phototroph",
+        "telephoto"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "initial_combining_form_candidate",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "thermo",
+      "source_positions": [
+        "prefix"
+      ],
+      "source_meanings": [
+        "heat",
+        "warm"
+      ],
+      "source_examples": [
+        "thermal",
+        "athermancy",
+        "diathermancy",
+        "ectotherm",
+        "endotherm",
+        "endothermic",
+        "exothermic",
+        "geothermic",
+        "homeothermy",
+        "hyperthermia",
+        "hypothermia",
+        "isotherm",
+        "poikilotherm",
+        "thermobaric",
+        "thermochromism",
+        "thermodynamic",
+        "thermolysis",
+        "thermometer",
+        "thermophilic",
+        "thermophobia",
+        "thermoplastic",
+        "thermoplegia",
+        "thermos",
+        "thermosphere",
+        "thermostat",
+        "thermostatic"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "initial_combining_form_candidate",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "hydro",
+      "source_positions": [
+        "prefix"
+      ],
+      "source_meanings": [
+        "water",
+        "liquid"
+      ],
+      "source_examples": [
+        "clepsydra",
+        "dehydrate",
+        "hydathode",
+        "hydatid",
+        "hydatidosis",
+        "hydra",
+        "hydrant",
+        "hydrate",
+        "hydraulic",
+        "hydraulics",
+        "hydrochloric",
+        "hydrodynamics",
+        "hydroelectric",
+        "hydrogen",
+        "hydrologist",
+        "hydrology",
+        "hydrolysis",
+        "hydromancy",
+        "hydrophile",
+        "hydrophilic",
+        "hydrophily",
+        "hydrophobia",
+        "hydrophobic",
+        "hydroponic",
+        "hydrosphere",
+        "hydrostat",
+        "hydrostatic",
+        "hydrothermic",
+        "hydrous",
+        "hydrozoa",
+        "polyhydric"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "initial_combining_form_candidate",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "geo",
+      "source_positions": [
+        "prefix",
+        "root"
+      ],
+      "source_meanings": [
+        "earth"
+      ],
+      "source_examples": [
+        "apogee",
+        "biogeography",
+        "epigeous",
+        "Gaia",
+        "geocentric",
+        "geocentrism",
+        "geode",
+        "geodesy",
+        "geodetic",
+        "geography",
+        "geoid",
+        "geology",
+        "geomancy",
+        "geometry",
+        "geomorphology",
+        "geophysicist",
+        "geophysics",
+        "georgic",
+        "Georgics",
+        "geosphere",
+        "geostatic",
+        "geostrophic",
+        "geosynchronous",
+        "geosyncline",
+        "hypogeous",
+        "hypogeum",
+        "Pangea",
+        "perigee"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "initial_combining_form_candidate",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "psycho",
+      "source_positions": [
+        "prefix"
+      ],
+      "source_meanings": [
+        "mind",
+        "spirit"
+      ],
+      "source_examples": [
+        "hylopsychism",
+        "panpsychism",
+        "psyche",
+        "psychiatry",
+        "psychic",
+        "psychoanalysis",
+        "psychologist",
+        "psychology",
+        "psychopathic",
+        "psychopathy",
+        "psychopomp",
+        "psychosis",
+        "psychotherapy",
+        "psychotic",
+        "psychoticism"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "initial_combining_form_candidate",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "phono",
+      "source_positions": [
+        "prefix"
+      ],
+      "source_meanings": [
+        "sound"
+      ],
+      "source_examples": [
+        "acrophonic",
+        "acrophony",
+        "allophone",
+        "antiphon",
+        "antiphony",
+        "aphonia",
+        "aphonic",
+        "apophony",
+        "archiphoneme",
+        "cacophony",
+        "diaphony",
+        "diplophonia",
+        "dysphonia",
+        "euphonic",
+        "euphonious",
+        "euphonize",
+        "euphony",
+        "heterophonic",
+        "heterophony",
+        "homophone",
+        "homophonous",
+        "homophony",
+        "hypophonesis",
+        "ideophone",
+        "idiophone",
+        "isophone",
+        "logophonetic",
+        "megaphone",
+        "microphone",
+        "misophonia",
+        "monophonic",
+        "monophony",
+        "morphophonology",
+        "phonaesthesia",
+        "phonaesthetics",
+        "phone",
+        "phonemic",
+        "phonesthemic",
+        "phonetic",
+        "phonetics",
+        "phonics",
+        "phonogram",
+        "phonograph",
+        "phonology",
+        "phonophobia",
+        "phonosemantics",
+        "phonotactics",
+        "polyphonic",
+        "polyphony",
+        "stereophonic",
+        "symphonic",
+        "symphony",
+        "telephonic",
+        "telephony"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "initial_combining_form_candidate",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "chemo",
+      "source_positions": [
+        "prefix"
+      ],
+      "source_meanings": [
+        "pour out",
+        "mix"
+      ],
+      "source_examples": [
+        "chemistry",
+        "chemist",
+        "alchemy",
+        "alchemist"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "initial_combining_form_candidate",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "crypto",
+      "source_positions": [
+        "prefix"
+      ],
+      "source_meanings": [
+        "hide",
+        "hidden",
+        "secret"
+      ],
+      "source_examples": [
+        "apocrypha",
+        "apocryphal",
+        "archaeocryptography",
+        "crypt",
+        "cryptanalysis",
+        "crypteia",
+        "cryptic",
+        "cryptobiosis",
+        "cryptobiotic",
+        "cryptochrome",
+        "cryptogam",
+        "cryptogenic",
+        "cryptography",
+        "cryptology",
+        "cryptomonad",
+        "cryptophyte",
+        "cryptosystem",
+        "grot",
+        "grotesque",
+        "grotto"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "initial_combining_form_candidate",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "astro",
+      "source_positions": [
+        "prefix"
+      ],
+      "source_meanings": [
+        "star",
+        "star-shaped"
+      ],
+      "source_examples": [
+        "aster",
+        "asterisk",
+        "asteroid",
+        "astrology",
+        "astronomy",
+        "astronaut",
+        "diasterism",
+        "geaster",
+        "monaster",
+        "disaster",
+        "astrobiology",
+        "astrobleme",
+        "astrocyte",
+        "astrocytic",
+        "astrodome",
+        "astrodynamics",
+        "astrogate",
+        "astrogator",
+        "astroglia",
+        "astrolabe",
+        "astrolatry",
+        "astrologer",
+        "astrological",
+        "astrology",
+        "astrometry"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "initial_combining_form_candidate",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "chrono",
+      "source_positions": [
+        "prefix"
+      ],
+      "source_meanings": [
+        "time"
+      ],
+      "source_examples": [
+        "anachronism",
+        "asynchronous",
+        "biochronology",
+        "chronaxie",
+        "chronic",
+        "chronicle",
+        "chronogram",
+        "chronograph",
+        "chronology",
+        "chronometer",
+        "chronometry",
+        "chronophobia",
+        "chronophotography",
+        "chronostasis",
+        "geochronology",
+        "heterochrony",
+        "hydrochronometer",
+        "isochron",
+        "protochronism",
+        "synchronic",
+        "synchronism",
+        "synchronize",
+        "synchronous",
+        "tautochrone",
+        "allochronic",
+        "anachronic",
+        "diachronic"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "initial_combining_form_candidate",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "morpho",
+      "source_positions": [
+        "prefix",
+        "root"
+      ],
+      "source_meanings": [
+        "form",
+        "shape"
+      ],
+      "source_examples": [
+        "actinomorphic",
+        "allelomorphic",
+        "allomorphic",
+        "amorphous",
+        "anamorphic",
+        "anthropomorphic",
+        "dimorphic",
+        "dysmorphic",
+        "ectomorphic",
+        "enantiomorphic",
+        "endomorphic",
+        "endorphins",
+        "epimorphic",
+        "gynandromorphic",
+        "hemimetamorphic",
+        "hemimorphic",
+        "holomorphic",
+        "isomorphous",
+        "metamorphosis"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "initial_combining_form_candidate",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "theo",
+      "source_positions": [
+        "prefix",
+        "root"
+      ],
+      "source_meanings": [
+        "God",
+        "god"
+      ],
+      "source_examples": [
+        "Pantheon",
+        "Thea",
+        "Theodore",
+        "Timothy",
+        "atheism",
+        "atheistic",
+        "ditheism",
+        "enthusiasm",
+        "monotheism",
+        "polytheism",
+        "theobromine",
+        "theocracy",
+        "theodicy",
+        "theogony",
+        "theology",
+        "theophobia",
+        "tritheism"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "initial_combining_form_candidate",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "aero",
+      "source_positions": [
+        "prefix",
+        "root"
+      ],
+      "source_meanings": [
+        "air",
+        "atmosphere"
+      ],
+      "source_examples": [
+        "aerobic",
+        "aerodynamic",
+        "aeronautics",
+        "aeroplane",
+        "aerorrhachia",
+        "aerosol",
+        "aerotitis"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "initial_combining_form_candidate",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "ferro",
+      "source_positions": [
+        "prefix"
+      ],
+      "source_meanings": [
+        "iron"
+      ],
+      "source_examples": [
+        "ferric",
+        "ferricyanide",
+        "ferrimagnetism",
+        "ferrite",
+        "ferrous",
+        "ferrocerium",
+        "ferrocyanic",
+        "ferrocyanide",
+        "ferromagnetic"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "initial_combining_form_candidate",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "ferri",
+      "source_positions": [
+        "prefix"
+      ],
+      "source_meanings": [
+        "iron"
+      ],
+      "source_examples": [
+        "ferric",
+        "ferricyanide",
+        "ferrimagnetism",
+        "ferrite",
+        "ferrous",
+        "ferrocerium",
+        "ferrocyanic",
+        "ferrocyanide",
+        "ferromagnetic"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "initial_combining_form_candidate",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "cyto",
+      "source_positions": [
+        "prefix"
+      ],
+      "source_meanings": [
+        "cell"
+      ],
+      "source_examples": [
+        "astrocyte",
+        "cnidocyte",
+        "cytapheresis",
+        "cytaster",
+        "cytokine",
+        "cytokinesis",
+        "cytokinin",
+        "cytology",
+        "cytoplasm",
+        "cytostasis",
+        "cytostatic",
+        "exocytosis",
+        "gonocyte",
+        "hypercytosis",
+        "leukocyte",
+        "leukocytosis",
+        "monocyte",
+        "monocytopoiesis",
+        "pancytopenia",
+        "phagocytosis",
+        "polycythaemia",
+        "polycythemia",
+        "syncytium",
+        "cytogenesis",
+        "cytogenetic",
+        "cytogenetical",
+        "cytogeneticist",
+        "cytogenetics",
+        "cytokine",
+        "cytokinesis",
+        "cytokinin",
+        "cytologic"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "initial_combining_form_candidate",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "micro",
+      "source_positions": [
+        "prefix",
+        "root"
+      ],
+      "source_meanings": [
+        "small"
+      ],
+      "source_examples": [
+        "microbe",
+        "microcosm",
+        "microeconomics",
+        "micrometer",
+        "microphone",
+        "microscope",
+        "microscopic"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "ambiguous_prefix_or_combining_form",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "macro",
+      "source_positions": [
+        "prefix",
+        "root"
+      ],
+      "source_meanings": [
+        "great",
+        "large"
+      ],
+      "source_examples": [
+        "amphimacer",
+        "macrencephaly",
+        "macrobiotic",
+        "macrocosm",
+        "macroeconomics",
+        "macron",
+        "macrophage"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "ambiguous_prefix_or_combining_form",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "tele",
+      "source_positions": [
+        "prefix",
+        "root"
+      ],
+      "source_meanings": [
+        "complete",
+        "distance",
+        "end",
+        "far",
+        "final phase",
+        "terminus"
+      ],
+      "source_examples": [
+        "telecommunication",
+        "telegraph",
+        "teleology",
+        "telephone",
+        "telesis"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "ambiguous_prefix_or_combining_form",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "auto",
+      "source_positions": [
+        "prefix",
+        "root"
+      ],
+      "source_meanings": [
+        "directed from within",
+        "same",
+        "self"
+      ],
+      "source_examples": [
+        "autarchism",
+        "autarchy",
+        "autarky",
+        "authentic",
+        "autism",
+        "autistic",
+        "autocracy",
+        "autograph",
+        "automatic",
+        "automaton",
+        "autonomy"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "ambiguous_prefix_or_combining_form",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "poly",
+      "source_positions": [
+        "prefix",
+        "root"
+      ],
+      "source_meanings": [
+        "many"
+      ],
+      "source_examples": [
+        "hoi polloi",
+        "pollakanth",
+        "polyadic",
+        "polyandry",
+        "polygamy",
+        "polygon",
+        "polyphase",
+        "polysaccharide",
+        "polytheistic"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "ambiguous_prefix_or_combining_form",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "mono",
+      "source_positions": [
+        "prefix",
+        "root"
+      ],
+      "source_meanings": [
+        "alone",
+        "one",
+        "single"
+      ],
+      "source_examples": [
+        "monochromat",
+        "monologue",
+        "monotheism"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "ambiguous_prefix_or_combining_form",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "radio",
+      "source_positions": [
+        "prefix"
+      ],
+      "source_meanings": [
+        "beam",
+        "spoke",
+        "radiation",
+        "ray",
+        "shine"
+      ],
+      "source_examples": [
+        "radiance",
+        "radiation",
+        "radioactive",
+        "radiant",
+        "irradiate",
+        "radioactivity"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "ambiguous_prefix_or_combining_form",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "logy",
+      "source_positions": [
+        "root",
+        "suffix"
+      ],
+      "source_meanings": [
+        "word",
+        "reason",
+        "speech",
+        "thought",
+        "study",
+        "science",
+        "theory"
+      ],
+      "source_examples": [
+        "analogy",
+        "anthology",
+        "apology",
+        "biology",
+        "dialogue",
+        "doxology",
+        "ecology",
+        "epilogue",
+        "etymology",
+        "eulogy",
+        "geology",
+        "ideologue",
+        "logarithm",
+        "logic",
+        "logogram",
+        "logopaedics",
+        "logophile",
+        "logotherapy",
+        "meteorology",
+        "monologue",
+        "morphological",
+        "neologism",
+        "neurology",
+        "philology",
+        "prologue",
+        "psychology",
+        "tautology",
+        "terminology",
+        "theology",
+        "toxicology",
+        "trilogy",
+        "zoology"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "final_combining_form_candidate",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "ology",
+      "source_positions": [
+        "suffix"
+      ],
+      "source_meanings": [
+        "reason",
+        "science",
+        "science of",
+        "speech",
+        "study",
+        "study of",
+        "theory",
+        "theory of",
+        "thought",
+        "word"
+      ],
+      "source_examples": [
+        "analogy",
+        "anthology",
+        "anthropology",
+        "apology",
+        "biology",
+        "climatology",
+        "dialogue",
+        "doxology",
+        "ecology",
+        "epilogue",
+        "etymology",
+        "eulogy",
+        "geology",
+        "ideologue",
+        "logarithm",
+        "logic",
+        "logogram",
+        "logopaedics",
+        "logophile",
+        "logotherapy",
+        "meteorology",
+        "monologue",
+        "morphological",
+        "neologism",
+        "neurology",
+        "pathology",
+        "philology",
+        "prologue",
+        "psychology",
+        "tautology",
+        "terminology",
+        "theology",
+        "toxicology",
+        "trilogy",
+        "zoology"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "final_combining_form_candidate",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "gen",
+      "source_positions": [
+        "root",
+        "suffix"
+      ],
+      "source_meanings": [
+        "beget",
+        "birth",
+        "formation",
+        "kind",
+        "origin",
+        "produce",
+        "production",
+        "race"
+      ],
+      "source_examples": [
+        "Eugene",
+        "allergen",
+        "anagenesis",
+        "antigen",
+        "autogenesis",
+        "autogenous",
+        "biogenesis",
+        "collagen",
+        "congenial",
+        "cryogen",
+        "cyanogen",
+        "dysgenic",
+        "endogen",
+        "endogenous",
+        "endogeny",
+        "engender",
+        "epigene",
+        "epigenesis",
+        "epigenetics",
+        "epigone",
+        "erogenous",
+        "estrogen",
+        "eugenic",
+        "eugenics",
+        "exogenous",
+        "gametogenesis",
+        "gender",
+        "gene",
+        "genealogy",
+        "generate",
+        "generation",
+        "genesis",
+        "genetic",
+        "genial",
+        "genital",
+        "genitive",
+        "genius",
+        "genocide",
+        "genotype",
+        "genteel",
+        "gentle",
+        "genuine",
+        "genus",
+        "gonad",
+        "heterogeneous",
+        "homogeneous",
+        "homogenesis",
+        "homogenetic",
+        "homogeny",
+        "hydrogen",
+        "hypogene",
+        "hypogenesis",
+        "hypogenic",
+        "hypogenous",
+        "indigenous",
+        "ingenious",
+        "ingenuous",
+        "lysigeny",
+        "lysogeny",
+        "monogenic",
+        "ontogeny",
+        "oogenesis",
+        "orogeny",
+        "paragenesis",
+        "pathogen",
+        "polygenous",
+        "primogenitor",
+        "progenesis",
+        "progeny",
+        "pseudogene",
+        "spermatogenesis"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "bound_root_candidate",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    },
+    {
+      "form": "zoo",
+      "source_positions": [
+        "root"
+      ],
+      "source_meanings": [
+        "animal",
+        "living being"
+      ],
+      "source_examples": [
+        "anthrozoology",
+        "azoic",
+        "azotemia",
+        "cryptozoology",
+        "ectozoon",
+        "entozoon",
+        "epizoon",
+        "Eumetazoa",
+        "Mesozoic",
+        "Metazoa",
+        "protozoa",
+        "zoanthropy",
+        "zodiac",
+        "zoic",
+        "zoo",
+        "zoochore",
+        "zoogamete",
+        "zoogeography",
+        "zooid/zoöid",
+        "zoologic",
+        "zoology",
+        "zoomorphism",
+        "zoon",
+        "zoonosis",
+        "zoophagy",
+        "zoopoetics",
+        "zoospore",
+        "zootoxin",
+        "zooxanthella"
+      ],
+      "source_origin": null,
+      "source_etymology": null,
+      "candidate_class": "free_or_clipped_base_candidate",
+      "review_status": "unreviewed",
+      "confidence": null,
+      "review_note": "Candidate classification only. Source positions do not explicitly distinguish combining forms."
+    }
+  ]
+}

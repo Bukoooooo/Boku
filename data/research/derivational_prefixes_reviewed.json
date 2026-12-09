@@ -925,6 +925,31 @@
       "name": "Wiktionary, Medical prefixes, suffixes, and combining forms appendix",
       "url": "https://en.wiktionary.org/wiki/Appendix:Medical_prefixes,_suffixes,_and_combining_forms",
       "supports": "Lists vasculo- with the meaning blood vessel."
+    },
+    {
+      "name": "Collins English Dictionary, dextro- combining form",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/dextro",
+      "supports": "Defines dextro- as toward or on the right-hand side and, in chemistry, dextrorotatory."
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, biblio- combining form",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/biblio",
+      "supports": "Defines biblio- as connected with books and traces it to Greek biblion."
+    },
+    {
+      "name": "Collins English Dictionary, keto- chemical combining form",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/keto",
+      "supports": "Defines keto- as a combining form for ketone(s), with ket- before a vowel."
+    },
+    {
+      "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+      "url": "https://medlineplus.gov/appendixa.html",
+      "supports": "Lists lyso- with lys- and -lysis among word parts meaning break down, destruction, or dissolving."
+    },
+    {
+      "name": "Collins English Dictionary, bucco- combining form",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/bucco",
+      "supports": "Defines bucco- as a combining form meaning cheek or mouth."
     }
   ],
   "records": [
@@ -9924,6 +9949,136 @@
       ],
       "source_ids": [
         226
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:dextro",
+      "form": "dextro",
+      "display_form": "dextro-",
+      "reviewed_class": "rightward_and_dextrorotatory_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Dextro- is a combining form meaning on or toward the right; in chemistry it can indicate a dextrorotatory compound. Keep the spatial and optical/chemical senses distinct. The MorphyNet examples include dextroelevation, dextroposition, dextroglucose, and dextrorotation.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "elevation→dextroelevation",
+        "position→dextroposition",
+        "glucose→dextroglucose"
+      ],
+      "source_ids": [
+        227
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:biblio",
+      "form": "biblio",
+      "display_form": "biblio-",
+      "reviewed_class": "book_and_bible_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Biblio- is a Greek-derived combining form connected with books; some formations specifically refer to the Bible. Keep the book sense primary and the Bible sense separate where the target word supports it.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "drama→bibliodrama",
+        "film→bibliofilm",
+        "therapy→bibliotherapy"
+      ],
+      "source_ids": [
+        228
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:keto",
+      "form": "keto",
+      "display_form": "keto-",
+      "reviewed_class": "ketone_chemical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Keto- is a chemical combining form representing a ketone or ketone group; before a vowel, ket- may occur. Restrict this classification to chemical formations and do not conflate it with the unrelated modern diet shorthand keto.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "adjective→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "acid→ketoacid",
+        "alcohol→ketoalcohol",
+        "ester→ketoester"
+      ],
+      "source_ids": [
+        229
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:lyso",
+      "form": "lyso",
+      "display_form": "lyso-",
+      "reviewed_class": "dissolution_and_lysis_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Lyso- is a combining form indicating dissolving, loosening, or lysis; it is also described as a variant of lys-. Preserve the biochemical dissolution sense and distinguish it from unrelated surface matches.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "enzyme→lysozyme",
+        "lipid→lysolipid",
+        "phospholipid→lysophospholipid"
+      ],
+      "source_ids": [
+        230
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:bucco",
+      "form": "bucco",
+      "display_form": "bucco-",
+      "reviewed_class": "cheek_and_oral_anatomical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Bucco- is an anatomical and dental combining form meaning cheek and, in some uses, mouth or oral. Preserve the cheek sense as primary and the broader oral sense as contextual; bucc- occurs as a related form before vowels.",
+      "pos_patterns": [
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "apical→buccoapical",
+        "axial→buccoaxial",
+        "lingual→buccolingual"
+      ],
+      "source_ids": [
+        231
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

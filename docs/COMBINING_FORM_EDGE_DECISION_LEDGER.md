@@ -14,16 +14,32 @@ Production approval is always false in this pipeline. A reviewed edge cannot ent
 
 ## Current first pass
 
-The ledger records preliminary assessments for the 16 `auto-` edges in the clean 135-edge queue:
+The ledger now records preliminary assessments for 54 of the 135 edges in the clean queue:
 
-- 14 are marked `likely_valid_combining_form_compound` as a research priority.
-- 2 are marked `needs_sense_review`: `genetic -> autogenetic` and `semantic -> autosemantic`.
-- All 16 still have `human_review_status: pending` and `human_decision: pending`.
-- Zero edges are approved.
+### `auto-` batch: 16 edges
 
-These preliminary labels are not claims that all 14 relationships have been independently confirmed by a specialist dictionary. They indicate that the target senses and the self-related combining-form sense appear compatible enough to prioritize. The two flagged cases need a more exact account of the semantic path and immediate base.
+- 13 are marked `likely_valid_combining_form_compound`.
+- 3 are marked `needs_sense_review`: `genetic -> autogenetic`, `semantic -> autosemantic`, and `fluorescence -> autofluorescence`.
+- All 16 remain pending human review and have no edge approval.
 
-The two spellings `auto-suggestion` and `autosuggestion` are retained as separate source edge records, not collapsed.
+The two spellings `auto-suggestion` and `autosuggestion` remain separate source edge records. Automatic/by-itself uses such as `autoinjector` are distinguished from the self-related sense of `auto-`.
+
+### `bio-` batch: 38 edges
+
+- 36 are marked `likely_valid_combining_form_compound` as preliminary research priorities.
+- 2 are marked `needs_sense_review`: `genetic -> biogenetic` and `scope -> bioscope`.
+- All 38 remain pending human review and have no edge approval.
+
+The preliminary assessments use Oxford's general definition of `bio-` plus target-specific dictionary, scientific, and specialist glossary evidence where located. Some edges may represent layered derivation rather than direct prefixation, including `physicist -> biophysicist` and `systematic -> biosystematic`. Those possibilities are explicitly noted rather than treated as settled morphology.
+
+### Combined ledger status
+
+- 54 edges have preliminary evidence assessments.
+- 81 edges have no individual assessment yet and default to pending.
+- All 135 human decisions remain pending.
+- Zero edges are approved, and production approval remains impossible in this research workflow.
+
+Preliminary labels are triage judgements, not final human decisions or proof that every relationship is a direct derivation.
 
 ## Human decision values
 

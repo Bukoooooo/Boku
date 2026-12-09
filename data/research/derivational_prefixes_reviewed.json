@@ -950,6 +950,46 @@
       "name": "Collins English Dictionary, bucco- combining form",
       "url": "https://www.collinsdictionary.com/us/dictionary/english/bucco",
       "supports": "Defines bucco- as a combining form meaning cheek or mouth."
+    },
+    {
+      "name": "Wiktionary, infero- English anatomical prefix",
+      "url": "https://en.wiktionary.org/wiki/infero-",
+      "supports": "Defines infero- as an anatomical prefix meaning inferior and lists derived terms."
+    },
+    {
+      "name": "The A to Z of Anatomical, Histological and Medical Terms, infero- entry",
+      "url": "https://alameed.edu.iq/DocumentPdf/Library/eBook/5905.pdf#page=106",
+      "supports": "Defines infero- as low or lower and explains the anatomical directional term inferior."
+    },
+    {
+      "name": "Wiktionary, acousto- English scientific prefix",
+      "url": "https://en.wiktionary.org/wiki/acousto-",
+      "supports": "Defines acousto- as sound and lists technical derived terms."
+    },
+    {
+      "name": "Wiktionary, Appendix: English prefixes M-Z, visco- entry",
+      "url": "https://en.wiktionary.org/wiki/Appendix:English_prefixes/M-Z",
+      "supports": "Lists visco- with the meaning viscous."
+    },
+    {
+      "name": "Webster's Dictionary of Prefixes, Suffixes, and Combining Forms, roto- entry",
+      "url": "https://www.spellingbee.com/sites/default/files/inline-files/Merriam-Webster%27s%20Dictionary%20of%20Prefixes%2C%20Suffixes%20and%20Combining%20Forms.pdf#page=49",
+      "supports": "Defines roto- as a combining form meaning rotary."
+    },
+    {
+      "name": "Oxford University Press, RotoRake Trade Mark (1968)",
+      "url": "https://academic.oup.com/rpc/article-pdf/85/2/36/4523053/85-2-36.pdf",
+      "supports": "Discusses the established technical use of roto- as a combining form of rotary."
+    },
+    {
+      "name": "Wiktionary, Appendix: English prefixes M-Z, quad- entry",
+      "url": "https://en.wiktionary.org/wiki/Appendix:English_prefixes/M-Z",
+      "supports": "Lists quad- as involving four elements."
+    },
+    {
+      "name": "Florida Department of Education, English Language Arts standards glossary table",
+      "url": "https://www.fldoe.org/core/fileparse.php/19975/urlt/5-5.pdf#page=205",
+      "supports": "Lists quad- as a prefix meaning four."
     }
   ],
   "records": [
@@ -10079,6 +10119,145 @@
       ],
       "source_ids": [
         231
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:infero",
+      "form": "infero",
+      "display_form": "infero-",
+      "reviewed_class": "inferior_anatomical_direction_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Infero- is an anatomical prefix meaning inferior, lower, or farther down on the body. Keep this directional anatomical sense distinct from infra- and from non-anatomical uses of infer-.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "adverb→adverb"
+      ],
+      "illustrative_examples": [
+        "anterior→inferoanterior",
+        "lateral→inferolateral",
+        "medial→inferomedial"
+      ],
+      "source_ids": [
+        232,
+        233
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:acousto",
+      "form": "acousto",
+      "display_form": "acousto-",
+      "reviewed_class": "sound_scientific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Acousto- is a scientific combining form meaning sound, used in acoustic and sound-related technical formations. Preserve this narrow scientific sense; do not treat any similar initial string as an affix.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "elastic→acoustoelastic",
+        "electric→acoustoelectric",
+        "magnetic→acoustomagnetic"
+      ],
+      "source_ids": [
+        234
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:visco",
+      "form": "visco",
+      "display_form": "visco-",
+      "reviewed_class": "viscosity_related_scientific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Visco- denotes viscous or viscosity-related properties in scientific and technical compounds. Keep it distinct from the free adjective viscous and require the intended rheological/material-property sense in each edge review.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "adverb→adverb",
+        "noun→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "elastic→viscoelastic",
+        "elasticity→viscoelasticity",
+        "plastic→viscoplastic"
+      ],
+      "source_ids": [
+        235
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:roto",
+      "form": "roto",
+      "display_form": "roto-",
+      "reviewed_class": "rotary_action_technical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Roto- is attested as a technical combining form meaning rotary, with usage in mechanical and technical compounds. The reference history notes that the form was less widely established in general dictionaries than many classical prefixes, so restrict this classification to transparent rotary-action formations and retain edge-level review.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→noun",
+        "verb→adjective"
+      ],
+      "illustrative_examples": [
+        "diffusion→rotodiffusion",
+        "dynamic→rotodynamic",
+        "molding→rotomolded"
+      ],
+      "source_ids": [
+        236,
+        237
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:quad",
+      "form": "quad",
+      "display_form": "quad-",
+      "reviewed_class": "four_element_technical_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Quad- can function as a technical quantitative prefix involving four elements, especially in modern technical compounds such as quadcore, quadbit, quadtone, and quadtree. Because quad is also a clipped free form (for example, quadrangle or quadriceps), apply this classification only where the target clearly expresses four elements; do not generalize it to every word beginning with quad.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "adverb→adverb",
+        "noun→adjective",
+        "noun→noun",
+        "unknown→adjective"
+      ],
+      "illustrative_examples": [
+        "bit→quadbit",
+        "core→quadcore",
+        "tree→quadtree"
+      ],
+      "source_ids": [
+        238,
+        239
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

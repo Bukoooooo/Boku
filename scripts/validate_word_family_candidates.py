@@ -126,6 +126,16 @@ def main():
                 reasons.append("endpoint_lacks_external_lexical_support")
             if edge.get("type") == "suffix" and norm(edge.get("morpheme", "")) in POSSIBLE_INFLECTIONAL_SUFFIXES:
                 reasons.append("possible_inflectional_or_comparative_suffix_needs_review")
+            if edge.get("type") == "curated_seed":
+                reasons.append("curated_seed_requires_manual_review")
+            for endpoint in (source_member, target_member):
+                endpoint_reasons = set(endpoint.get("review_reasons", []))
+                if endpoint_reasons.intersection({
+                    "morphynet_multiple_pos_assignments",
+                    "morphynet_wordnet_pos_disagreement",
+                }):
+                    reasons.append("endpoint_pos_evidence_needs_review")
+                    break
             for endpoint, expected in ((source_member, edge.get("source_pos", "unknown")),
                                        (target_member, edge.get("target_pos", "unknown"))):
                 if expected != "unknown" and endpoint.get("wordnet_pos") and expected not in endpoint["wordnet_pos"]:

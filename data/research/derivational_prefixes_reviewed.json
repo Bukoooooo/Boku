@@ -574,6 +574,50 @@
     {
       "name": "Collins English Dictionary, robo- combining form",
       "url": "https://www.collinsdictionary.com/dictionary/english/robo"
+    },
+    {
+      "name": "Collins English Dictionary, dermato- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/dermato"
+    },
+    {
+      "name": "Collins English Dictionary, sesqui- combining form",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/sesqui"
+    },
+    {
+      "name": "Collins English Dictionary, ichno- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/ichno"
+    },
+    {
+      "name": "Collins English Dictionary, reni-/reno- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/reni"
+    },
+    {
+      "name": "Collins English Dictionary, octo- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/octo"
+    },
+    {
+      "name": "Collins English Dictionary, agri- combining form",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/agri"
+    },
+    {
+      "name": "NIST, SI metric prefixes: atto",
+      "url": "https://www.nist.gov/pml/owm/metric-si-prefixes"
+    },
+    {
+      "name": "Collins English Dictionary, oro- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/oro"
+    },
+    {
+      "name": "Collins English Dictionary, proteo- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/proteo"
+    },
+    {
+      "name": "Collins English Dictionary, vibro- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/vibro"
+    },
+    {
+      "name": "Collins English Dictionary, temporo- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/temporo"
     }
   ],
   "records": [
@@ -761,6 +805,33 @@
       "source_ids": [
         69,
         77
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:agri",
+      "form": "agri",
+      "display_form": "agri-",
+      "reviewed_class": "agriculture_and_farming_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A combining form extracted from agriculture, meaning agriculture or farming, especially in technology, business, and industry (agribusiness, agrichemical, agritech). Collins identifies agro- as a related form, but agri- and agro- have distinct histories and distributions. Preserve the exact source form and linking vowel.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "agribusiness",
+        "agrichemical",
+        "agritech",
+        "agri-food"
+      ],
+      "source_ids": [
+        146
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -1213,6 +1284,33 @@
       "source_ids": [
         108,
         104
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:atto",
+      "form": "atto",
+      "display_form": "atto-",
+      "reviewed_class": "SI_prefix_factor_of_ten_to_the_minus_eighteen",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "The SI prefix atto- denotes a factor of 10^-18 and has symbol a (attosecond, attometer, attogram). NIST lists it among the official SI prefixes. It is a measurement prefix with a precise numerical value, not a general smallness intensifier; preserve the exact factor and unit context.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "attosecond",
+        "attometer",
+        "attogram",
+        "attonewton"
+      ],
+      "source_ids": [
+        147
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -2220,6 +2318,33 @@
       "source_ids": [
         46,
         105
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:dermato",
+      "form": "dermato",
+      "display_form": "dermato-",
+      "reviewed_class": "skin_medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Indicates skin or hide, from Greek derma; related forms include derma-, derm-, dermat-, and dermo-. Collins documents dermat- before a vowel and also lists derm- and derma-. Preserve the allomorphs and keep this medical/anatomical combining form distinct from unrelated words beginning with derm.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "dermatology",
+        "dermatome",
+        "dermatitis",
+        "dermatofibroma"
+      ],
+      "source_ids": [
+        141
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -3792,6 +3917,33 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:ichno",
+      "form": "ichno",
+      "display_form": "ichno-",
+      "reviewed_class": "trace_track_and_footprint_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Indicates a track, footprint, trace, or fossil trace, from Greek ichnos; ichn- is a documented form before a vowel. It is especially common in paleontology and ichnology (ichnofossil, ichnofabric, ichnofauna). Verify that the target refers to traces/tracks rather than relying on the initial string alone.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "ichnology",
+        "ichnofossil",
+        "ichnofabric",
+        "ichnofauna"
+      ],
+      "source_ids": [
+        143
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:il",
       "form": "il",
       "display_form": "il-",
@@ -4905,6 +5057,33 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:octo",
+      "form": "octo",
+      "display_form": "octo-",
+      "reviewed_class": "eight_numerical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Means eight, from Latin octo and Greek okto; variants include octa- and oct- before a vowel. It forms numerical and technical compounds (octagon, octosyllabic, octopus, octocellular). Keep it distinct from other number elements and check whether the target actually denotes eight units.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "octagon",
+        "octosyllabic",
+        "octopus",
+        "octocellular"
+      ],
+      "source_ids": [
+        145
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:oculo",
       "form": "oculo",
       "display_form": "oculo-",
@@ -5111,6 +5290,33 @@
       ],
       "source_ids": [
         41
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:oro",
+      "form": "oro",
+      "display_form": "oro-",
+      "reviewed_class": "multisense_mountain_and_mouth_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Collins documents two distinct combining-form senses: mountain, from Greek oros (orogeny, orography), and mouth/oral, from Latin os/oris (oropharynx, oromaxillary). Preserve the two etymologies and meanings separately. Do not confuse either bound form with Spanish oro, the free noun meaning gold.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "orogeny",
+        "orography",
+        "oropharynx",
+        "oromaxillary"
+      ],
+      "source_ids": [
+        148
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -5970,6 +6176,34 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:proteo",
+      "form": "proteo",
+      "display_form": "proteo-",
+      "reviewed_class": "protein_biochemical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Indicates protein or protein-related material in biochemical compounds (proteoclastic, proteolipid, proteogenomic); prote- is a documented form before a vowel. Keep the protein sense distinct from Greek Proteus-derived words and confirm the target is biochemical.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective",
+        "adverb→adverb"
+      ],
+      "illustrative_examples": [
+        "proteoclastic",
+        "proteolipid",
+        "proteogenomics",
+        "proteobacterial"
+      ],
+      "source_ids": [
+        149
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:proto",
       "form": "proto",
       "display_form": "proto-",
@@ -6122,6 +6356,33 @@
         0,
         1,
         2
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:reno",
+      "form": "reno",
+      "display_form": "reno-",
+      "reviewed_class": "kidney_anatomical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A Latin-derived combining form meaning kidney/kidneys; Collins lists reno- as a variant of reni- and ren- before a vowel. Preserve the source's reno- form and distinguish it from the proper name Reno and unrelated words. The relevant target sense must be anatomical or renal.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "renocardiac",
+        "renogastric",
+        "renointestinal",
+        "renoprotectant"
+      ],
+      "source_ids": [
+        144
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -6307,6 +6568,33 @@
       "source_ids": [
         47,
         46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:sesqui",
+      "form": "sesqui",
+      "display_form": "sesqui-",
+      "reviewed_class": "one_and_a_half_and_chemical_ratio_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Means one and a half; in chemistry it can indicate a ratio of two atoms/groups of one kind to three of another (sesquicentennial, sesquicarbonate, sesquioxide). It is a Latin-derived combining form. Keep the general numerical sense distinct from the technical chemical ratio sense.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "sesquicentennial",
+        "sesquicarbonate",
+        "sesquioxide",
+        "sesquilinear"
+      ],
+      "source_ids": [
+        142
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -6681,6 +6969,34 @@
       "source_ids": [
         49,
         46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:temporo",
+      "form": "temporo",
+      "display_form": "temporo-",
+      "reviewed_class": "temple_anatomical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "In anatomical compounds, temporo- represents the temple or temporal region (temporomandibular, temporobasal, temporofrontal). It is derived from Latin tempor- meaning temple and is distinct from temporal meaning time-related, despite the similar spelling. Keep anatomical and chronological meanings separate.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective",
+        "adverb→adverb"
+      ],
+      "illustrative_examples": [
+        "temporomandibular",
+        "temporobasal",
+        "temporofrontal",
+        "temporolateral"
+      ],
+      "source_ids": [
+        151
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -7161,6 +7477,33 @@
         43,
         44,
         45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:vibro",
+      "form": "vibro",
+      "display_form": "vibro-",
+      "reviewed_class": "vibration_mechanical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A Latin-derived combining form meaning vibration, used in technical and mechanical compounds (vibrometer, vibroacoustic, vibrocompaction). It denotes vibration or vibration-based processes, not a general synonym of movement. Verify the mechanical/physical sense of each target.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "vibrometer",
+        "vibroacoustic",
+        "vibrocompaction",
+        "vibrodiffusion"
+      ],
+      "source_ids": [
+        150
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

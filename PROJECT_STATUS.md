@@ -386,3 +386,18 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - CI validation is required before treating the expanded overlay and regenerated queue as verified.
 - All work remains on `research/word-family-expansion-2026-12-09`. Do not merge to `main` or modify production app data without explicit permission.
 
+
+
+## Expanded affix classification and edge-queue checkpoint
+
+- The reviewed prefix inventory now contains 71 labels. The reviewed suffix inventory now contains 63 labels, including a second batch of 32 suffixes and suffix-like compound elements.
+- The latest successful generated inventory classifies 165 of 1,762 distinct MorphyNet affix labels; 1,597 remain unclassified. The inventory covers 129,521 source derivational edge records.
+- The second suffix batch explicitly separates bound suffixes from free compound elements such as `-proof`, `-head`, `-ware`, `-scape`, and `-worthy`. It also flags layered formations such as `-istic`, `-ification`, and `-isation`, and distinguishes inflectional or mixed forms.
+- The clean classified-affix edge queue now contains 9,850 exact edge records. It excludes the separate 319-edge combining-form queue and 96,079 edges requiring separate edge validation.
+- Automated preliminary triage: 6,759 likely derivational formation candidates; 1,201 sense-review cases; 1,886 pending; 4 likely inflectional/non-derivational cases.
+- All 9,850 human decisions remain pending. Zero edges are approved; production approval remains false.
+- The latest full workflow passed in run `48296535512`: https://github.com/Bukoooooo/Boku/actions/runs/48296535512. Artifact ID: `16278769871`.
+- Updated regression coverage for 71 prefix records and 63 suffix records. The test-count mismatch caused by the second suffix batch was corrected before the successful workflow run.
+- The nine-form scientific/numerical prefix batch remains form-level only; its 942 inventory edges are not assumed to be 942 clean or valid relationships.
+- All changes remain on `research/word-family-expansion-2026-12-09`. No changes to `main`, the live app, or production vocabulary/family files.
+

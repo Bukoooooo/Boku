@@ -103,6 +103,8 @@ jobs:
             build/word-family-prefix-sense-review.md
             build/word-family-combining-form-review.md
             data/research/combining_forms_candidates.json
+            data/research/combining_forms_reviewed.json
+            docs/COMBINING_FORM_FIRST_PASS_REVIEW.md
             data/research/COMBINING_FORM_THIRD_PARTY_NOTICES.md
             data/sources/esdb-Copyright.txt
             data/sources/WordNet-LICENSE.txt

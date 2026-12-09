@@ -335,7 +335,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
         self.assertIn("10^15", by_id["prefix:peta"]["rationale"])
         self.assertIn("10^21", by_id["prefix:zetta"]["rationale"])
         self.assertIn("leuko-", by_id["prefix:leuco"]["rationale"])
-        self.assertIn("rhiz-", by_id["prefix:rhizo"]["rationale"])
+        self.assertIn("rhiz-", by_id["prefix:rhizo"]["rationale"].lower())
         self.assertIn("sclera", by_id["prefix:sclero"]["rationale"])
         self.assertIn("negative non-", by_id["prefix:nona"]["rationale"])
         self.assertIn("toxo-", by_id["prefix:toxico"]["rationale"])

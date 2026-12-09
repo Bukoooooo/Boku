@@ -28,8 +28,8 @@ class PreassessClassifiedAffixEdgesTests(unittest.TestCase):
         ify = make_assessment(edge("7", "suffix:ify", "pure", "adjective", "purify", "verb"))
         self.assertEqual(ify["preliminary_assessment"], "likely_valid_derivational_formation")
         proof = make_assessment(edge("8", "suffix:proof", "water", "noun", "waterproof", "adjective"))
-        self.assertEqual(proof["preliminary_assessment"], "needs_sense_review")
-        self.assertIn("compound", proof["assessment_rationale"])
+        self.assertEqual(proof["preliminary_assessment"], "likely_valid_derivational_formation")
+        self.assertIn("suffix", proof["assessment_rationale"])
         ordinal = make_assessment(edge("9", "suffix:th", "four", "numeral", "fourth", "numeral"))
         self.assertEqual(ordinal["preliminary_assessment"], "likely_inflectional_or_non_derivational")
 

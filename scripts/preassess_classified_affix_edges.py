@@ -1007,11 +1007,45 @@ SUFFIX_TENTH_BATCH_RULES = {
 }
 
 
+# Eighth prefix batch: clipped, historical, and scientific combining forms.
+PREFIX_FIFTH_BATCH_RULES = {
+    "prefix:perma": {
+        ("noun","noun"):("needs_sense_review","medium","Clipped perma- comes from permanent and signals a fixed/lasting state. Verify the permanence sense; many formations are playful, commercial, or nonce."),
+        ("noun","verb"):("needs_sense_review","low","Some perma- formations may be used as verbs. Verify the fixed-state meaning and conversion path."),
+        ("adjective","adjective"):("needs_sense_review","low","Verify the permanence/fixed-state sense and the clipped base."),
+        ("verb","adjective"):("needs_sense_review","low","Verify the target adjective's fixed-state meaning and whether the source is immediate."),
+        ("verb","noun"):("needs_sense_review","low","Verify the clipped permanent meaning and lexical status."),
+        ("verb","verb"):("needs_sense_review","low","Verify the fixed-state sense and whether the target is a nonce verb."),
+    },
+    "prefix:ur": {
+        ("noun","noun"):("needs_sense_review","medium","Germanic ur- means earliest/original/primitive, while homonymous Greek ur-/uro- refers to urine or the urinary tract. Verify which sense applies; do not merge them."),
+        ("adjective","adjective"):("needs_sense_review","low","Verify the primal/original or urinary technical sense and distinguish the homonymous elements."),
+    },
+    "prefix:viro": {
+        ("noun","noun"):("needs_sense_review","medium","Viro- is a scientific combining form related to virus. Verify that the target is genuinely virus-related and distinguish it from other vir-/viral formations."),
+        ("adjective","adjective"):("needs_sense_review","low","Verify the biomedical virus-related sense and the immediate base."),
+        ("adverb","adverb"):("needs_sense_review","low","Verify the technical virus-related sense and whether the target is a lexicalized adverb."),
+    },
+    "prefix:visuo": {
+        ("adjective","adjective"):("needs_sense_review","medium","Visuo- means vision/sight and is a technical combining form derived from visual. Verify the visual/perceptual sense and the specialized target."),
+        ("noun","adjective"):("needs_sense_review","low","Verify the vision/sight relation and whether the target is an established technical adjective."),
+        ("noun","noun"):("needs_sense_review","low","Verify the specialized visual-construction or perception sense."),
+        ("verb","adjective"):("needs_sense_review","low","Verify the visual/perceptual sense and immediate base."),
+    },
+    "prefix:yester": {
+        ("noun","adverb"):("needs_sense_review","medium","Yester- is an archaic/literary combining form for the preceding day or previous corresponding period. Verify the temporal meaning and whether the form is lexicalized."),
+        ("noun","noun"):("needs_sense_review","medium","Verify the previous-period meaning and distinguish established historical compounds from nonce formations."),
+        ("adjective","noun"):("needs_sense_review","low","Verify the archaic temporal sense and immediate base."),
+        ("verb","noun"):("needs_sense_review","low","Verify the temporal meaning and lexical status; yester- is now largely unproductive."),
+    },
+}
+
+
 def make_assessment(edge):
     affix_id = edge.get("affix_id")
     source_pos = edge.get("source", {}).get("pos")
     target_pos = edge.get("target", {}).get("pos")
-    rule = (RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SECOND_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_FOURTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FOURTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FIFTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SIXTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SEVENTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_EIGHTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_NINTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_TENTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)))
+    rule = (RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SECOND_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_FOURTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_FIFTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FOURTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FIFTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SIXTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SEVENTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_EIGHTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_NINTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_TENTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)))
     if rule:
         status, confidence, rationale = rule
     else:

@@ -135,6 +135,20 @@ The exporter now reads `data/research/combining_forms_reviewed.json` separately 
 The new `build/word-family-reviewed-combining-form-edge-review.md` report lists every matching edge, source row, validation warning, and the classification evidence. This is an edge-level review queue, not an approval list. The original MorphyNet relation type and morpheme fields remain unchanged.
 
 
+## Exact surface-alignment audit for affix labels
+
+The workflow audits every MorphyNet prefix/suffix label against all of its source edges:
+
+```sh
+python scripts/audit_unclassified_affix_surface_alignment.py \
+  --candidates build/word-family-candidates.json \
+  --inventory build/word-family-affix-inventory.json \
+  --out-json build/word-family-affix-surface-alignment.json \
+  --report build/word-family-affix-surface-alignment.md
+```
+
+The audit distinguishes exact concatenation, hyphenated attachment, case-only variants, boundary matches whose remainder differs, and cases with no exact boundary match. It retains source-row IDs and representative examples, reports inventory/source count mismatches, and gives unclassified labels a sortable evidence profile. It does not infer spelling-change rules, classify affixes, or approve edges. An exact string match is not proof of derivation: inflection, homography, semantic mismatch, and source annotation errors still require separate review.
+
 ## Build the complete derivational affix inventory
 
 The workflow also runs:

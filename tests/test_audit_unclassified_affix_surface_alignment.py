@@ -22,7 +22,7 @@ class AffixSurfaceAlignmentTests(unittest.TestCase):
         self.assertEqual(classify_surface(suffix, {"source": "atom", "target": "atomic"}), "exact_attachment")
         candidates = {"groups": [{"relationships": [
             {"type": "suffix", "morpheme": "ic", "source": "atom", "target": "atomic", "source_rows": [4], "source_pos": "noun", "target_pos": "adjective"},
-            {"type": "suffix", "morpheme": "ic", "source": "atom", "target": "atomic-like", "source_rows": [5]},
+            {"type": "suffix", "morpheme": "ic", "source": "atom", "target": "atomagic", "source_rows": [5]},
         ]}]}
         inventory = {"affixes": [{"affix_id": "suffix:ic", "affix_type": "suffix", "morpheme": "ic",
                                   "edge_count": 2, "classification": None, "human_review_status": "pending"}]}

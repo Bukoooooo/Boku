@@ -30,7 +30,7 @@ class DirectedGraphExportTest(unittest.TestCase):
                  "morpheme": "a", "type": "suffix", "source_rows": [10],
                  "evidence": "MorphyNet English derivational morphology v1",
                  "validation": {"status": "candidate", "review_reasons": []}},
-                {"source": "gamma", "target": "beta", "source_pos": "noun", "target_pos": "noun",
+                {"source": "gamma", "target": "alpha", "source_pos": "noun", "target_pos": "noun",
                  "morpheme": "magneto", "type": "prefix", "source_rows": [11],
                  "evidence": "MorphyNet English derivational morphology v1",
                  "validation": {"status": "candidate", "review_reasons": []}},

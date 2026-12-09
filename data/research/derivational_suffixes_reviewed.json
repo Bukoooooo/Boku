@@ -534,6 +534,38 @@
     {
       "name": "Collins English Dictionary, -holic",
       "url": "https://www.collinsdictionary.com/us/dictionary/english/holic"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, bound adjective in compounds",
+      "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bound_1"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, -ologist combining form",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/ologist"
+    },
+    {
+      "name": "Mattiello (2023), The Development of ESP Lexicon Through New Combining Forms",
+      "url": "https://ccsenet.org/journal/index.php/ijel/article/view/0/49767"
+    },
+    {
+      "name": "Collins English Dictionary, -centric",
+      "url": "https://www.collinsdictionary.com/dictionary/english/centric"
+    },
+    {
+      "name": "Taber's Medical Dictionary, -emia/-hemia",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/754039/0/_emia__hemia"
+    },
+    {
+      "name": "Taber's Medical Dictionary, -oma",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/732009/all/_oma"
+    },
+    {
+      "name": "Collins English Dictionary, -ious",
+      "url": "https://www.collinsdictionary.com/dictionary/english/ious"
+    },
+    {
+      "name": "Collins English Dictionary, -icity",
+      "url": "https://www.collinsdictionary.com/dictionary/english/icity"
     }
   ],
   "records": [
@@ -3674,6 +3706,201 @@
       ],
       "source_ids": [
         130
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:bound",
+      "morpheme": "bound",
+      "classification": "multisense_free_compound_forming_adjectival_element",
+      "confidence": "high",
+      "rationale": "Bound is an independent adjective/participle used as a second element in compounds with several related senses: travelling or directed toward a place (eastbound, college-bound), prevented from moving or functioning by a condition (fogbound, strike-bound), and restricted or confined (homebound, housebound, bedbound). Oxford explicitly describes these uses as occurring in compounds. It is not a bound suffix. Review each target's sense and distinguish the direction, restriction, and fastening/obligation readings.",
+      "pos_patterns": [
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "eastbound",
+        "college-bound",
+        "fogbound",
+        "homebound",
+        "bedbound"
+      ],
+      "source_ids": [
+        131
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ologist",
+      "morpheme": "ologist",
+      "classification": "layered_subject_expert_combining_form",
+      "confidence": "high",
+      "rationale": "-ologist forms person nouns for an expert or specialist in a subject of study (biologist, geologist, psychologist). It is a layered combining form related to -ology/-logy plus -ist, rather than a simple suffix that can be attached indiscriminately to any noun. The MorphyNet examples include nonce and humorous coinages as well as established terms. Verify that each target genuinely names a specialist and identify whether the immediate base is a field name in -ology or a combining-form construction.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "biologist",
+        "geologist",
+        "psychologist",
+        "sociologist",
+        "etymologist"
+      ],
+      "source_ids": [
+        132
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:bot",
+      "morpheme": "bot",
+      "classification": "modern_secreted_automated_program_combining_form",
+      "confidence": "high",
+      "rationale": "The final element -bot is a modern combining form extracted from robot. In computing it commonly denotes an automated program or software agent (chatbot, knowbot, newsbot), and it can also evoke a robot-like device or agent. Recent morphology research treats it as a secreted combining form and documents productive technical coinages. Distinguish this bound word-forming element from the independent noun bot, which is itself a clipping of robot and also has other computing senses. Review each target's referent and lexical status.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "chatbot",
+        "knowbot",
+        "newsbot",
+        "spambot",
+        "cancelbot"
+      ],
+      "source_ids": [
+        133,
+        134
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:centric",
+      "morpheme": "centric",
+      "classification": "center_and_focus_adjective_forming_combining_form",
+      "confidence": "high",
+      "rationale": "-centric forms adjectives meaning having a center of a specified kind or number, or having the named thing as the center or focus (geocentric, heliocentric, egocentric, Afrocentric). Collins treats it as a suffix/combining form. It is related to center/centr- and -ic, and many forms are learned or technical. Verify whether the target expresses a center/focus relation and whether the source is the immediate base.",
+      "pos_patterns": [
+        "noun→adjective",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "geocentric",
+        "heliocentric",
+        "egocentric",
+        "Afrocentric",
+        "polycentric"
+      ],
+      "source_ids": [
+        135
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:emia",
+      "morpheme": "emia",
+      "classification": "medical_blood_condition_noun_suffix",
+      "confidence": "high",
+      "rationale": "The medical suffix -emia denotes a blood condition and is built from Greek haima, blood, plus -ia. Related spelling variants include -hemia, and -aemia/-haemia are used outside US English. It occurs in technical disease/condition names and should not be treated as a general noun-forming ending. Verify the medical sense and whether the first element identifies a substance, cell, organism, or other clinically relevant feature.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "anemia",
+        "bacteremia",
+        "glycemia",
+        "hyperglycemia",
+        "leukemia"
+      ],
+      "source_ids": [
+        136
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:oma",
+      "morpheme": "oma",
+      "classification": "medical_tumor_noun_suffix",
+      "confidence": "high",
+      "rationale": "The medical suffix -oma denotes a tumor and comes from Greek -ōma. It forms names of neoplasms and related pathological growths (glioma, lymphoma, melanoma, carcinoma). The spelling alone is not enough: many inherited or unrelated words end in -oma, and not every -oma target has the same clinical meaning. Verify that the target is a tumor term and confirm the relevant tissue or cell base.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "glioma",
+        "lymphoma",
+        "melanoma",
+        "carcinoma",
+        "fibroma"
+      ],
+      "source_ids": [
+        136
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ious",
+      "morpheme": "ious",
+      "classification": "adjective_forming_allomorph_or_variant_of_ous",
+      "confidence": "high",
+      "rationale": "-ious is an adjective-forming variant/allomorph related to -ous, commonly meaning characterized by or full of. Its history may involve Latin -iōsus, a thematic/stem -i- plus -ous, or learned stem formations; it often corresponds to nouns in -ion or -ity (ambitious/ambition, religious/religion). Some bases show stem changes or are not independent modern English words. Keep -ious distinct as a source label while linking its sense to -ous, and review the immediate base and target meaning.",
+      "pos_patterns": [
+        "noun→adjective",
+        "verb→adjective",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "ambitious",
+        "religious",
+        "suspicious",
+        "bilious",
+        "censorious"
+      ],
+      "source_ids": [
+        137
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:icity",
+      "morpheme": "icity",
+      "classification": "layered_ic_plus_ity_abstract_noun_sequence",
+      "confidence": "high",
+      "rationale": "-icity forms abstract nouns denoting the state, quality, or behaviour described by an adjective ending in -ic, typically replacing the final -ic with -icity (authentic/authenticity, eccentric/eccentricity). It is best represented as a layered -ic + -ity sequence rather than an unrelated indivisible suffix. Many source words in the inventory are nouns or bound stems, so identify the intermediate adjective and verify that the target expresses its quality or state.",
+      "pos_patterns": [
+        "adjective→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "authenticity",
+        "eccentricity",
+        "electricity",
+        "publicity",
+        "historicity"
+      ],
+      "source_ids": [
+        138
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

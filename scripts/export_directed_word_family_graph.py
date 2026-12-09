@@ -207,6 +207,39 @@ def ensure_placeholder(nodes, lemma, pos, component_index, cluster_id, member=No
     return key
 
 
+def find_articulation_points(node_ids, edges):
+    """Find structural bridge nodes in the undirected view of one cluster."""
+    adjacency = {node: set() for node in node_ids}
+    for edge in edges:
+        source, target = edge["source_node_id"], edge["target_node_id"]
+        if source in adjacency and target in adjacency and source != target:
+            adjacency[source].add(target)
+            adjacency[target].add(source)
+    discovery, low, articulation = {}, {}, set()
+    clock = [0]
+
+    def visit(node, parent=None):
+        clock[0] += 1
+        discovery[node] = low[node] = clock[0]
+        children = 0
+        for neighbor in adjacency[node]:
+            if neighbor not in discovery:
+                children += 1
+                visit(neighbor, node)
+                low[node] = min(low[node], low[neighbor])
+                if parent is None and children > 1:
+                    articulation.add(node)
+                if parent is not None and low[neighbor] >= discovery[node]:
+                    articulation.add(node)
+            elif neighbor != parent:
+                low[node] = min(low[node], discovery[neighbor])
+
+    for node in adjacency:
+        if node not in discovery:
+            visit(node)
+    return sorted(articulation)
+
+
 def detect_cycle_edges(nodes, edges):
     adjacency = defaultdict(list)
     for edge in edges:
@@ -377,10 +410,11 @@ def main():
         if cluster["member_count"] <= 100 and len(cluster["anchor_lemmas"]) <= 1:
             continue
         degree = Counter()
-        for edge_id in cluster["edge_ids"]:
-            edge = edge_by_id[edge_id]
+        cluster_edges = [edge_by_id[edge_id] for edge_id in cluster["edge_ids"]]
+        for edge in cluster_edges:
             degree[edge["source_node_id"]] += 1
             degree[edge["target_node_id"]] += 1
+        bridge_nodes = find_articulation_points(cluster["member_node_ids"], cluster_edges)
         cluster_review_details.append({
             "cluster_id": cluster["cluster_id"],
             "source_component_index": cluster["source_component_index"],
@@ -392,6 +426,11 @@ def main():
             "high_degree_nodes": [
                 {"node_id": node, "degree": count}
                 for node, count in degree.most_common(10) if count >= 5
+            ],
+            "potential_bridge_nodes": [
+                {"node_id": node, "degree": degree[node],
+                 "is_anchor": node in cluster["anchor_node_ids"]}
+                for node in bridge_nodes
             ],
         })
     cluster_review_details.sort(key=lambda item: (
@@ -411,6 +450,8 @@ def main():
         "large_exploratory_clusters": len(large_clusters),
         "clusters_with_multiple_boku_anchors": len(multiple_anchor_clusters),
         "clusters_needing_boundary_review": len(cluster_review_details),
+        "reviewed_clusters_with_potential_bridge_nodes": sum(bool(item["potential_bridge_nodes"]) for item in cluster_review_details),
+        "potential_bridge_nodes_in_reviewed_clusters": sum(len(item["potential_bridge_nodes"]) for item in cluster_review_details),
         "nodes_with_multiple_incoming_edges": len(multiple_parent_nodes),
         "nodes_with_three_or_more_incoming_edges": sum(item["incoming_edge_count"] >= 3 for item in multiple_parent_details),
         "nodes_with_multiple_edges_from_same_parent": sum(item["multiple_edges_from_same_parent"] > 0 for item in multiple_parent_details),
@@ -560,6 +601,13 @@ def main():
             cluster_lines.append("- **High-degree nodes:** %s" % (
                 ", ".join("`%s` (%s)" % (node["node_id"], node["degree"])
                           for node in item["high_degree_nodes"])
+            ))
+        if item["potential_bridge_nodes"]:
+            cluster_lines.append("- **Potential bridge nodes:** %s" % (
+                ", ".join("`%s` (degree %s%s)" % (
+                    node["node_id"], node["degree"],
+                    ", anchor" if node["is_anchor"] else ""
+                ) for node in item["potential_bridge_nodes"])
             ))
         cluster_lines.append("- **Source component:** %s; cluster index: %s" % (
             item["source_component_index"], item["source_cluster_index"]

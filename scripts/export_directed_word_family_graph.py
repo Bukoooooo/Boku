@@ -427,6 +427,7 @@ def main():
                 {"node_id": node, "degree": count}
                 for node, count in degree.most_common(10) if count >= 5
             ],
+            "potential_bridge_node_count": len(bridge_nodes),
             "potential_bridge_nodes": [
                 {"node_id": node, "degree": degree[node],
                  "is_anchor": node in cluster["anchor_node_ids"]}
@@ -603,11 +604,16 @@ def main():
                           for node in item["high_degree_nodes"])
             ))
         if item["potential_bridge_nodes"]:
-            cluster_lines.append("- **Potential bridge nodes:** %s" % (
+            bridge_preview = sorted(
+                item["potential_bridge_nodes"],
+                key=lambda node: (-node["degree"], node["node_id"])
+            )[:12]
+            cluster_lines.append("- **Potential bridge nodes:** %s total; showing up to 12 highest-degree: %s" % (
+                item["potential_bridge_node_count"],
                 ", ".join("`%s` (degree %s%s)" % (
                     node["node_id"], node["degree"],
                     ", anchor" if node["is_anchor"] else ""
-                ) for node in item["potential_bridge_nodes"])
+                ) for node in bridge_preview)
             ))
         cluster_lines.append("- **Source component:** %s; cluster index: %s" % (
             item["source_component_index"], item["source_cluster_index"]

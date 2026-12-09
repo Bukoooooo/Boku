@@ -25,6 +25,24 @@ class PreassessClassifiedAffixEdgesTests(unittest.TestCase):
 
 
 
+
+    def test_seventh_suffix_batch_routes_all_supported_patterns_to_review(self):
+        cases = [
+            ("suffix:in", "adrenal", "adjective", "adrenalin", "noun"),
+            ("suffix:le", "crack", "verb", "crackle", "verb"),
+            ("suffix:o", "cheap", "adjective", "cheapo", "noun"),
+            ("suffix:son", "Adam", "noun", "Adamson", "noun"),
+            ("suffix:woman", "chair", "noun", "chairwoman", "noun"),
+            ("suffix:ville", "panic", "noun", "panicville", "noun"),
+            ("suffix:work", "bead", "noun", "beadwork", "noun"),
+            ("suffix:land", "grass", "noun", "grassland", "noun"),
+            ("suffix:side", "river", "noun", "riverside", "noun"),
+            ("suffix:fest", "talk", "noun", "talkfest", "noun"),
+        ]
+        for i, (affix, source, source_pos, target, target_pos) in enumerate(cases, 30):
+            result = make_assessment(edge(str(i), affix, source, source_pos, target, target_pos))
+            self.assertEqual(result["preliminary_assessment"], "needs_sense_review", affix)
+
     def test_sixth_suffix_batch_routes_semantic_patterns_to_review(self):
         wide = make_assessment(edge("22", "suffix:wide", "Europe", "noun", "Europe-wide", "adjective"))
         self.assertEqual(wide["preliminary_assessment"], "needs_sense_review")

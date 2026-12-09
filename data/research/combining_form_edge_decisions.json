@@ -203,13 +203,17 @@
     },
     {
       "edge_id": "edge:06a4ff0deaeddc77f8cc",
-      "preliminary_assessment": "needs_sense_review",
-      "assessment_confidence": "low",
-      "assessment_rationale": "The apparent meaning may involve fluorescence originating within the sample or material itself, but this pass did not locate a sufficiently authoritative, directly relevant definition to verify the precise sense and immediate-base relationship. Keep pending until a specialist source is found.",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Autofluorescence means self-induced or intrinsic fluorescence. The specialist biomedical literature defines it as native fluorescence produced by intrinsic substances, and dictionary references analyze it as auto- + fluorescence. The source fluorescence is retained transparently.",
       "assessment_sources": [
         {
-          "name": "Princeton WordNet 3.0",
-          "url": "https://wordnet.princeton.edu/"
+          "name": "The Big Dictionary, autofluorescence: self-induced fluorescence; origin auto- + fluorescence",
+          "url": "https://bigdict.org/define/a/autofluorescence"
+        },
+        {
+          "name": "Autofluorescence Spectroscopy and Imaging: A Tool for Biomedical Research and Diagnosis, PubMed Central",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4289852/"
         }
       ],
       "human_review_status": "pending",
@@ -222,17 +226,17 @@
     },
     {
       "edge_id": "edge:c925c9f62e7bd4130bde",
-      "preliminary_assessment": "needs_sense_review",
-      "assessment_confidence": "low",
-      "assessment_rationale": "The target gloss is compatible with a possible auto- sense, but the precise semantic path and immediate-base analysis need a more specific dictionary check.",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Autogenetic means self-producing or self-generated. Etymonline explicitly analyzes it as auto- + genetic, and Dictionary.com gives the same formation and definition. The self-related auto- sense is directly supported.",
       "assessment_sources": [
         {
-          "name": "APA Dictionary of Psychology, auto- combining form",
-          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+          "name": "Etymonline, autogenetic: auto- + genetic",
+          "url": "https://www.etymonline.com/word/autogenetic"
         },
         {
-          "name": "Princeton WordNet 3.0",
-          "url": "https://wordnet.princeton.edu/"
+          "name": "Dictionary.com, autogenetic: self-generated; auto- + genetic",
+          "url": "https://www.dictionary.com/browse/autogenetic"
         }
       ],
       "human_review_status": "pending",
@@ -314,17 +318,17 @@
     },
     {
       "edge_id": "edge:2aacccdd94295999a55f",
-      "preliminary_assessment": "needs_sense_review",
-      "assessment_confidence": "low",
-      "assessment_rationale": "The target gloss is compatible with a possible auto- sense, but the precise semantic path and immediate-base analysis need a more specific dictionary check.",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Autosemantic is a linguistic term for a word or element with meaning independent of context. Linguistics references analyze the form through Greek auto- 'self' and semantic/sema 'meaning'. The target's lexical structure and source semantic are compatible, though the exact source-to-target path should remain open to human review.",
       "assessment_sources": [
         {
-          "name": "APA Dictionary of Psychology, auto- combining form",
-          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+          "name": "Routledge Dictionary of Language and Linguistics, autosemantic word",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/linguistics/Routledge%20Dictionary%20of%20Language%20and%20Linguistics.pdf#page=143"
         },
         {
-          "name": "Princeton WordNet 3.0",
-          "url": "https://wordnet.princeton.edu/"
+          "name": "Wiktionary, autosemantic: auto- + semantic",
+          "url": "https://en.wiktionary.org/wiki/autosemantic"
         }
       ],
       "human_review_status": "pending",
@@ -7374,17 +7378,21 @@
       "form": "poly",
       "source": "clinic",
       "target": "polyclinic",
-      "preliminary_assessment": "needs_sense_review",
-      "assessment_confidence": "medium",
-      "assessment_rationale": "A polyclinic is a clinic providing a wide range of medical services or specialties. The meaning is not transparently 'many clinics'; the historical and lexical structure needs human sense review.",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Polyclinic denotes a clinic or hospital treating a wide variety of diseases. Etymonline traces it to poly- 'many' + clinic; Collins and historical Webster's also give this analysis. Some sources note a historical respelling from policlinic, so the poly- interpretation is an established reanalysis rather than a transparent original spelling history.",
       "assessment_sources": [
         {
-          "name": "Oxford Advanced Learner's Dictionary",
-          "url": "https://www.oxfordlearnersdictionaries.com/"
+          "name": "Etymonline, polyclinic: poly- + clinic",
+          "url": "https://www.etymonline.com/word/polyclinic"
         },
         {
-          "name": "Collins English Dictionary",
-          "url": "https://www.collinsdictionary.com/"
+          "name": "Collins English Dictionary, polyclinic: poly- + clinic",
+          "url": "https://www.collinsdictionary.com/dictionary/english/polyclinic"
+        },
+        {
+          "name": "Webster's Revised Unabridged Dictionary, 1913, via Historic Dictionary",
+          "url": "https://historicdictionary.com/word/polyclinic"
         }
       ],
       "human_review_status": "pending",

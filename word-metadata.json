@@ -67195,5 +67195,90 @@
       "adverb"
     ],
     "syllablesEstimated": true
+  },
+  "separates": {
+    "syllables": 3,
+    "pos": [
+      "verb"
+    ],
+    "syllablesEstimated": true
+  },
+  "separating": {
+    "syllables": 4,
+    "pos": [
+      "verb"
+    ],
+    "syllablesEstimated": true
+  },
+  "separately": {
+    "syllables": 4,
+    "pos": [
+      "adverb"
+    ],
+    "syllablesEstimated": true
+  },
+  "separations": {
+    "syllables": 4,
+    "pos": [
+      "noun"
+    ],
+    "syllablesEstimated": true
+  },
+  "separateness": {
+    "syllables": 4,
+    "pos": [
+      "noun"
+    ],
+    "syllablesEstimated": true
+  },
+  "separable": {
+    "syllables": 4,
+    "pos": [
+      "adjective"
+    ],
+    "syllablesEstimated": true
+  },
+  "separability": {
+    "syllables": 6,
+    "pos": [
+      "noun"
+    ],
+    "syllablesEstimated": true
+  },
+  "inseparable": {
+    "syllables": 5,
+    "pos": [
+      "adjective"
+    ],
+    "syllablesEstimated": true
+  },
+  "inseparably": {
+    "syllables": 5,
+    "pos": [
+      "adverb"
+    ],
+    "syllablesEstimated": true
+  },
+  "separatism": {
+    "syllables": 4,
+    "pos": [
+      "noun"
+    ],
+    "syllablesEstimated": true
+  },
+  "separatist": {
+    "syllables": 4,
+    "pos": [
+      "noun",
+      "adjective"
+    ],
+    "syllablesEstimated": true
+  },
+  "separator": {
+    "syllables": 4,
+    "pos": [
+      "noun"
+    ],
+    "syllablesEstimated": true
   }
 }

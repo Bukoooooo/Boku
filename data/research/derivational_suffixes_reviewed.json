@@ -726,6 +726,18 @@
     {
       "name": "Cambridge Dictionary, spelling and use of n’t",
       "url": "https://dictionary.cambridge.org/grammar/british-grammar/not_2"
+    },
+    {
+      "name": "Wiktionary, backsie (plural backsies)",
+      "url": "https://en.wiktionary.org/wiki/backsie"
+    },
+    {
+      "name": "Wiktionary, funsies",
+      "url": "https://en.wiktionary.org/wiki/funsies"
+    },
+    {
+      "name": "Wiktionary, elevensies",
+      "url": "https://en.wiktionary.org/wiki/elevensies"
     }
   ],
   "records": [
@@ -4321,8 +4333,9 @@
         "onesies"
       ],
       "source_ids": [
-        13,
-        178
+        179,
+        180,
+        181
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

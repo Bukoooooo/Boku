@@ -39,6 +39,10 @@ class DirectedGraphExportTest(unittest.TestCase):
                  "morpheme": "ness", "type": "suffix", "source_rows": [13],
                  "evidence": "MorphyNet English derivational morphology v1",
                  "validation": {"status": "candidate", "review_reasons": []}},
+                {"source": "delta", "target": "beta", "source_pos": "noun", "target_pos": "noun",
+                 "morpheme": "er", "type": "suffix", "source_rows": [14],
+                 "evidence": "MorphyNet English derivational morphology v1",
+                 "validation": {"status": "candidate", "review_reasons": []}},
                 {"source": "alpha", "target": "delta", "source_pos": "unknown", "target_pos": "noun",
                  "morpheme": "", "type": "curated_seed", "source_rows": [],
                  "evidence": "Boku curated family seed",
@@ -72,10 +76,12 @@ class DirectedGraphExportTest(unittest.TestCase):
             output = root / "graph.json"
             report = root / "report.md"
             review_report = root / "prefix-review.md"
+            multiple_parent_report = root / "multiple-parent-review.md"
             subprocess.run([
                 sys.executable, str(SCRIPT), "--graph-audit", str(source),
                 "--out", str(output), "--report", str(report),
                 "--prefix-review-report", str(review_report),
+                "--multiple-parent-report", str(multiple_parent_report),
             ], check=True, capture_output=True, text=True)
 
             result = json.loads(output.read_text(encoding="utf-8"))
@@ -97,6 +103,10 @@ class DirectedGraphExportTest(unittest.TestCase):
             incoming = result["nodes_with_multiple_incoming_edges"]
             self.assertIn("beta#noun", incoming)
             self.assertGreaterEqual(result["stats"]["cycle_edges"], 1)
+            details = {item["node_id"]: item for item in result["multiple_parent_details"]}
+            self.assertEqual(details["beta#noun"]["incoming_edge_count"], 3)
+            self.assertEqual(details["beta#noun"]["distinct_parent_count"], 3)
+            self.assertEqual(result["stats"]["nodes_with_three_or_more_incoming_edges"], 1)
 
             exported = {
                 row: edge
@@ -118,6 +128,8 @@ class DirectedGraphExportTest(unittest.TestCase):
             self.assertTrue(report.exists())
             self.assertTrue(review_report.exists())
             self.assertIn("accelerate#verb -> decelerate#verb", review_report.read_text(encoding="utf-8"))
+            self.assertTrue(multiple_parent_report.exists())
+            self.assertIn("beta#noun", multiple_parent_report.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

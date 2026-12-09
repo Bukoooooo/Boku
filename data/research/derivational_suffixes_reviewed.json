@@ -965,6 +965,56 @@
       "name": "Wiktionary, -metric suffix",
       "url": "https://en.wiktionary.org/wiki/-metric",
       "supports": "Defines -metric as forming adjectives corresponding to nouns in -meter or relating to measurement."
+    },
+    {
+      "name": "Collins English Dictionary, -cidal suffix",
+      "url": "https://www.collinsdictionary.com/dictionary/english/cidal",
+      "supports": "Defines -cidal as an adjective-forming suffix meaning of a killer or killing, or that can kill."
+    },
+    {
+      "name": "Taber's Medical Dictionary, -tomy suffix",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/746968/0/_tomy",
+      "supports": "Defines -tomy as a suffix meaning cutting or incision."
+    },
+    {
+      "name": "Taber's Medical Dictionary, -plasty suffix",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/733599/0/_plasty",
+      "supports": "Defines -plasty as a suffix meaning surgical repair."
+    },
+    {
+      "name": "Taber's Medical Dictionary, -emia/-hemia suffix entry",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/754039/0/_emia__hemia",
+      "supports": "Defines -emia/-hemia as blood-condition suffixes and notes -aemia/-haemia as variants used outside the U.S."
+    },
+    {
+      "name": "Taber's Medical Dictionary, -philia suffix",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/736061/0/_philia",
+      "supports": "Defines -philia as love for, tendency toward, or excessive appetite/craving for."
+    },
+    {
+      "name": "Taber's Medical Dictionary, -philic suffix",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/730375/0/_philic",
+      "supports": "Defines -philic as an adjectival suffix for nouns ending in -phile."
+    },
+    {
+      "name": "Dictionary.com, -crat combining form",
+      "url": "https://www.dictionary.com/browse/crat",
+      "supports": "Defines -crat as a ruler, member of a ruling body, or advocate of a form of rule."
+    },
+    {
+      "name": "Collins English Dictionary, -archy combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/archy",
+      "supports": "Defines -archy as a noun-forming combining form meaning government or rule."
+    },
+    {
+      "name": "Taber's Medical Dictionary, -lytic suffix",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/769370/0/_lytic",
+      "supports": "Defines -lytic as an adjective suffix meaning lysis."
+    },
+    {
+      "name": "Collins English Dictionary, -eous suffix",
+      "url": "https://www.collinsdictionary.com/dictionary/english/eous",
+      "supports": "Defines -eous as an adjective-forming suffix meaning relating to or having the nature of, and as a variant of -ous."
     }
   ],
   "records": [
@@ -6130,6 +6180,222 @@
       "source_ids": [
         233,
         234
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:cidal",
+      "morpheme": "cidal",
+      "classification": "derivational_suffix",
+      "confidence": "high",
+      "rationale": "Forms adjectives meaning of or relating to killing, or capable of killing; it is analyzed as -cide + -al and corresponds to nouns ending in -cide. Preserve the killing sense and review unusual or humorous formations individually.",
+      "pos_patterns": [
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "bacterium→bactericidal",
+        "cancer→cancericidal",
+        "germ→germicidal"
+      ],
+      "source_ids": [
+        235
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:tomy",
+      "morpheme": "tomy",
+      "classification": "derivational_suffix",
+      "confidence": "high",
+      "rationale": "A medical noun-forming suffix meaning cutting or incision, from Greek -tomos. It names an incision or surgical cutting procedure; preserve it as a medical combining/suffix element and review each base relation, including unusual formations, individually.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "aorta→aortotomy",
+        "axon→axotomy",
+        "colon→colotomy"
+      ],
+      "source_ids": [
+        236
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:plasty",
+      "morpheme": "plasty",
+      "classification": "derivational_suffix",
+      "confidence": "high",
+      "rationale": "A medical noun-forming suffix meaning surgical repair or reconstruction, from Greek plastos, molded. Examples include aortoplasty, mosaicplasty, and rotationplasty. Keep this surgical sense distinct from the free noun plasticity and review each edge.",
+      "pos_patterns": [
+        "adjective→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "aorta→aortoplasty",
+        "mosaic→mosaicplasty",
+        "rotation→rotationplasty"
+      ],
+      "source_ids": [
+        237
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:aemia",
+      "morpheme": "aemia",
+      "classification": "derivational_suffix",
+      "confidence": "high",
+      "rationale": "A medical noun-forming suffix denoting a condition of the blood. It is the British spelling variant of U.S. -emia (and related -haemia); preserve spelling variants rather than merging their surface forms. Examples include acetonaemia, acidaemia, and hypoxaemia.",
+      "pos_patterns": [
+        "adjective→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "acetone→acetonaemia",
+        "acid→acidaemia",
+        "insulin→insulinaemia"
+      ],
+      "source_ids": [
+        238
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:philia",
+      "morpheme": "philia",
+      "classification": "derivational_suffix",
+      "confidence": "high",
+      "rationale": "A Greek-derived noun suffix meaning love for, tendency toward, affinity, or an excessive appetite or craving for. The sense ranges by domain; preserve context and avoid assigning a clinical or pathological interpretation unless the target word and source warrant it.",
+      "pos_patterns": [
+        "adjective→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "asia→asiaphilia",
+        "chaos→chaophilia",
+        "video→videophilia"
+      ],
+      "source_ids": [
+        239
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:philic",
+      "morpheme": "philic",
+      "classification": "derivational_suffix",
+      "confidence": "high",
+      "rationale": "An adjectival suffix formed from nouns ending in -phile, as in acidophile→acidophilic. Preserve the relationship to -phile and the adjective-forming function; do not treat every final string -philic as a direct attachment to the unmodified base.",
+      "pos_patterns": [
+        "noun→adjective",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "acid→acidophilic",
+        "lipid→lipidophilic",
+        "neutral→neutralophilic"
+      ],
+      "source_ids": [
+        240
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:crat",
+      "morpheme": "crat",
+      "classification": "derivational_suffix",
+      "confidence": "high",
+      "rationale": "A Greek-derived combining form used as a noun-forming suffix for a ruler, member of a ruling body, or advocate of a particular form of rule. It is related to -cracy; preserve the person/agent sense separately from the government/system sense.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "bureau→bureaucrat",
+        "media→mediacrat",
+        "security→securocrat"
+      ],
+      "source_ids": [
+        241
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:archy",
+      "morpheme": "archy",
+      "classification": "derivational_suffix",
+      "confidence": "high",
+      "rationale": "A Greek-derived noun-forming combining form meaning rule, rulership, or a system of government. It is related to -arch (ruler) and -cracy but has its own established formations. MorphyNet examples include holarchy, minarchy, and partyarchy; several may be novel or playful, so keep edge decisions pending.",
+      "pos_patterns": [
+        "adjective→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "exile→exilarchy",
+        "holon→holarchy",
+        "party→partyarchy"
+      ],
+      "source_ids": [
+        242
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:lytic",
+      "morpheme": "lytic",
+      "classification": "derivational_suffix",
+      "confidence": "high",
+      "rationale": "An adjective-forming suffix corresponding to nouns ending in -lysis and relating to lysis, loosening, dissolution, or destruction. Examples include collagenolytic, elastinolytic, and tumorolytic. Keep the technical biochemical sense and inspect the source relation for each edge.",
+      "pos_patterns": [
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "collagen→collagenolytic",
+        "elastin→elastinolytic",
+        "tumor→tumorolytic"
+      ],
+      "source_ids": [
+        243
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:eous",
+      "morpheme": "eous",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "An adjectival suffix meaning composed of, resembling, or having the nature of the base; it is related to Latin -eus and often to -ous. Its history includes several analogical formations and older spelling developments, so use the sense only where the word's morphology supports it.",
+      "pos_patterns": [
+        "noun→adjective",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "gas→gaseous",
+        "collagen→collageneous",
+        "sulfur→sulfureous"
+      ],
+      "source_ids": [
+        244
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

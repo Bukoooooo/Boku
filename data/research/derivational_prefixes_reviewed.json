@@ -418,6 +418,74 @@
     {
       "name": "Cambridge Dictionary, to",
       "url": "https://dictionary.cambridge.org/dictionary/english/to"
+    },
+    {
+      "name": "Cambridge Dictionary, petro- combining form",
+      "url": "https://dictionary.cambridge.org/dictionary/english/petro"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, video- element",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/video"
+    },
+    {
+      "name": "Wiktionary, Appendix: English prefixes and combining forms",
+      "url": "https://en.wiktionary.org/wiki/Appendix:English_prefixes"
+    },
+    {
+      "name": "J Latin Grammar, roots and combining forms",
+      "url": "https://jfly.uni-koeln.de/html/manuals/pdf/J_Latin_Grammer.pdf#page=7"
+    },
+    {
+      "name": "Cambridge Dictionary, juxta-",
+      "url": "https://dictionary.cambridge.org/dictionary/english/juxta"
+    },
+    {
+      "name": "CUNY, Medical Terminology for Healthcare Professions",
+      "url": "https://cuny.manifoldapp.org/read/medical-terminology-for-healthcare-professions-775ba2f9-96ff-4b32-89eb-4baada40cbee/section/eb8bfffd-87e4-4125-8fda-7121220116ff"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, archaeo-",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/archaeo"
+    },
+    {
+      "name": "Cambridge Dictionary, eu- prefix",
+      "url": "https://dictionary.cambridge.org/dictionary/english/eu"
+    },
+    {
+      "name": "Collins English Dictionary, physio-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/physio"
+    },
+    {
+      "name": "Collins English Dictionary, narco-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/narco"
+    },
+    {
+      "name": "Cambridge Dictionary, turbo-",
+      "url": "https://dictionary.cambridge.org/dictionary/english/turbo"
+    },
+    {
+      "name": "Collins English Dictionary, chromo-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/chromo"
+    },
+    {
+      "name": "Cambridge Dictionary, haplo-",
+      "url": "https://dictionary.cambridge.org/dictionary/english/haplo"
+    },
+    {
+      "name": "Wiktionary, sur- prefix",
+      "url": "https://en.wiktionary.org/wiki/sur-"
+    },
+    {
+      "name": "Collins English Dictionary, cortico-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/cortico"
+    },
+    {
+      "name": "Collins English Dictionary, elasto-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/elasto"
+    },
+    {
+      "name": "Collins English Dictionary, medio-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/medio"
     }
   ],
   "records": [
@@ -4944,6 +5012,806 @@
       "source_ids": [
         101,
         77
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:kilo",
+      "form": "kilo",
+      "display_form": "kilo-",
+      "reviewed_class": "quantitative_measure_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "SI prefix meaning one thousand (10³). Keep the exact metric factor separate from informal uses such as kilo- meaning a kilogram.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "gram→kilogram",
+        "meter→kilometer"
+      ],
+      "source_ids": [
+        60,
+        104
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:fibro",
+      "form": "fibro",
+      "display_form": "fibro-",
+      "reviewed_class": "medical_scientific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to fiber or fibrous tissue; used in medical and biological terminology.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "blast→fibroblast",
+        "sis→fibrosis"
+      ],
+      "source_ids": [
+        3,
+        43,
+        44
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:entero",
+      "form": "entero",
+      "display_form": "entero-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to the intestine or intestinal tract; common in medical and anatomical terms.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "itis→enteritis",
+        "logy→enterology"
+      ],
+      "source_ids": [
+        3,
+        43,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:cerebro",
+      "form": "cerebro",
+      "display_form": "cerebro-",
+      "reviewed_class": "anatomical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to the brain or cerebrum; distinguish from cerebello- relating to the cerebellum.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "spinal→cerebrospinal",
+        "vascular→cerebrovascular"
+      ],
+      "source_ids": [
+        44,
+        45,
+        105
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:muco",
+      "form": "muco",
+      "display_form": "muco-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to mucus or mucous tissue; common in medical and biological formations.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "ciliary→mucociliary",
+        "polysaccharide→mucopolysaccharide"
+      ],
+      "source_ids": [
+        43,
+        44,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:petro",
+      "form": "petro",
+      "display_form": "petro-",
+      "reviewed_class": "geological_and_industrial_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to rock, stone, or petroleum; context determines whether the target is geological or petroleum-related.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "graphy→petrography",
+        "chemical→petrochemical"
+      ],
+      "source_ids": [
+        102,
+        104
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:video",
+      "form": "video",
+      "display_form": "video-",
+      "reviewed_class": "clipped_media_compound_element",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Modern clipped element relating to video recording or audiovisual media. It is a clipping/compound element, not the Latin root meaning 'I see' in every target.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "conference→videoconference",
+        "tape→videotape"
+      ],
+      "source_ids": [
+        103,
+        104
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:geno",
+      "form": "geno",
+      "display_form": "geno-",
+      "reviewed_class": "multisense_biological_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Two major senses: genes/genetics, and birth/origin/lineage. Keep genetic and genealogical senses distinct.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "type→genotype",
+        "cide→genocide"
+      ],
+      "source_ids": [
+        104,
+        105,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:juxta",
+      "form": "juxta",
+      "display_form": "juxta-",
+      "reviewed_class": "locative_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means near, beside, or next to; used in learned and medical formations.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "position→juxtaposition",
+        "articular→juxta-articular"
+      ],
+      "source_ids": [
+        106,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:nucleo",
+      "form": "nucleo",
+      "display_form": "nucleo-",
+      "reviewed_class": "biological_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to a nucleus, especially a cell nucleus; common in cell biology and chemistry.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "protein→nucleoprotein",
+        "plasm→nucleoplasm"
+      ],
+      "source_ids": [
+        3,
+        45,
+        104
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:oto",
+      "form": "oto",
+      "display_form": "oto-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to the ear or hearing; common in otology and medical terminology.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "logy→otology",
+        "rhino→otorhinolaryngology"
+      ],
+      "source_ids": [
+        45,
+        43,
+        44
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:archaeo",
+      "form": "archaeo",
+      "display_form": "archaeo-",
+      "reviewed_class": "temporal_scientific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means ancient or relating to antiquity, especially in archaeology, geology, and biology.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "logy→archaeology",
+        "bacterium→archaeobacterium"
+      ],
+      "source_ids": [
+        108,
+        104
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:eu",
+      "form": "eu",
+      "display_form": "eu-",
+      "reviewed_class": "evaluative_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means good, well, normal, or favorable; common in scientific and learned formations.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "phoria→euphoria",
+        "ploid→euploid"
+      ],
+      "source_ids": [
+        109,
+        3,
+        104
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:physio",
+      "form": "physio",
+      "display_form": "physio-",
+      "reviewed_class": "scientific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to nature, physical function, or physiology; used in medical and scientific compounds.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "logy→physiology",
+        "chemical→physiochemical"
+      ],
+      "source_ids": [
+        110,
+        3,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:latero",
+      "form": "latero",
+      "display_form": "latero-",
+      "reviewed_class": "anatomical_locative_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means side or lateral; used in anatomical orientation and technical terms.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "flexion→lateroflexion",
+        "medial→lateromedial"
+      ],
+      "source_ids": [
+        105,
+        43
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:narco",
+      "form": "narco",
+      "display_form": "narco-",
+      "reviewed_class": "medical_multisense_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to sleep, stupor, narcotics, or drugs; distinguish sleep-related and drug-related senses.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "lepsy→narcolepsy",
+        "tic→narcotic"
+      ],
+      "source_ids": [
+        111,
+        43,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:syn",
+      "form": "syn",
+      "display_form": "syn-",
+      "reviewed_class": "relational_prefix_allomorph",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means together or with; syn- has assimilated form sym- before some labial consonants. Keep separate from unrelated word-initial syn strings.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→verb",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "thesis→synthesis",
+        "pathy→sympathy"
+      ],
+      "source_ids": [
+        3,
+        104,
+        105
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:turbo",
+      "form": "turbo",
+      "display_form": "turbo-",
+      "reviewed_class": "technical_and_clipped_combining_element",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to spinning/whirling and, in modern use, increased speed or power. Distinguish the technical turbine sense from colloquial intensifier uses.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "charger→turbocharger",
+        "prop→turboprop"
+      ],
+      "source_ids": [
+        112,
+        105
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:chromo",
+      "form": "chromo",
+      "display_form": "chromo-",
+      "reviewed_class": "color_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to color; common in biology, chemistry, and optics.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "some→chromosome",
+        "graphy→chromography"
+      ],
+      "source_ids": [
+        113,
+        3,
+        104
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:haplo",
+      "form": "haplo",
+      "display_form": "haplo-",
+      "reviewed_class": "quantitative_biological_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means single or simple, especially in genetics and cell biology (haploid, haplotype).",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "loid→haploid",
+        "type→haplotype"
+      ],
+      "source_ids": [
+        114,
+        3,
+        105
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:sur",
+      "form": "sur",
+      "display_form": "sur-",
+      "reviewed_class": "historical_loan_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "A French/Latin-derived prefix meaning over, above, or on top of; restricted and lexicalized in modern English. Do not treat every initial sur string as prefixal.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "name→surname",
+        "charge→surcharge"
+      ],
+      "source_ids": [
+        115,
+        104
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:cortico",
+      "form": "cortico",
+      "display_form": "cortico-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to a cortex, especially the cerebral cortex or adrenal cortex; medical sense depends on the organ.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "steroid→corticosteroid",
+        "spinal→corticospinal"
+      ],
+      "source_ids": [
+        116,
+        43,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:dia",
+      "form": "dia",
+      "display_form": "dia-",
+      "reviewed_class": "locative_and_process_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Can mean through, across, or between; technical meanings vary by discipline.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "meter→diameter",
+        "gnosis→diagnosis"
+      ],
+      "source_ids": [
+        3,
+        104
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:elasto",
+      "form": "elasto",
+      "display_form": "elasto-",
+      "reviewed_class": "physical_science_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to elasticity or elastic properties in materials and mechanics.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "mer→elastomer",
+        "dynamics→elastodynamics"
+      ],
+      "source_ids": [
+        117,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:haemo",
+      "form": "haemo",
+      "display_form": "haemo-",
+      "reviewed_class": "blood_combining_form_variant",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "British spelling variant of hemo-, relating to blood. Keep spelling variants distinct in source records but connect their reviewed sense.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "globin→haemoglobin",
+        "lysis→haemolysis"
+      ],
+      "source_ids": [
+        3,
+        43,
+        44
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:medio",
+      "form": "medio",
+      "display_form": "medio-",
+      "reviewed_class": "locative_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means middle or central; used in anatomical and spatial terminology.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "lateral→mediolateral",
+        "sagittal→mediosagittal"
+      ],
+      "source_ids": [
+        118,
+        105
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:nephro",
+      "form": "nephro",
+      "display_form": "nephro-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to the kidney; common in nephrology and renal terminology.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "logy→nephrology",
+        "toxic→nephrotoxic"
+      ],
+      "source_ids": [
+        3,
+        43,
+        44
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:somato",
+      "form": "somato",
+      "display_form": "somato-",
+      "reviewed_class": "body_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to the body or bodily form; used in biology, medicine, and psychology.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "type→somatotype",
+        "tropic→somatotropic"
+      ],
+      "source_ids": [
+        3,
+        105,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:cephalo",
+      "form": "cephalo",
+      "display_form": "cephalo-",
+      "reviewed_class": "anatomical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to the head; common in anatomical and medical terms.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "metric→cephalometric",
+        "hematoma→cephalohematoma"
+      ],
+      "source_ids": [
+        3,
+        43,
+        44
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:litho",
+      "form": "litho",
+      "display_form": "litho-",
+      "reviewed_class": "geological_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to stone or rock; common in geology, printing, and medical terminology.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "graphy→lithography",
+        "sphere→lithosphere"
+      ],
+      "source_ids": [
+        3,
+        105,
+        104
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

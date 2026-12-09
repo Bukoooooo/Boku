@@ -108,19 +108,27 @@ def build_inventory(candidates, reviewed_suffixes=None, reviewed_combining_forms
 
     if reviewed_combining_forms:
         for overlay in reviewed_combining_forms.get("records", []):
-            affix_id = "prefix:" + str(overlay.get("form", "")).strip()
-            record = next((item for item in records if item["affix_id"] == affix_id), None)
-            if record is None:
-                continue
-            record["classification"] = overlay.get("reviewed_class")
-            record["classification_confidence"] = overlay.get("confidence")
-            record["classification_rationale"] = " ".join(
-                [sense.get("meaning", "") for sense in overlay.get("senses", [])] +
-                overlay.get("caveats", [])
-            ).strip()
-            record["classification_sources"] = overlay.get("sources", [])
-            record["classification_source"] = "data/research/combining_forms_reviewed.json"
-            record["classification_senses"] = overlay.get("senses", [])
+            form = str(overlay.get("form", "")).strip()
+            positions = overlay.get("position", [])
+            affix_types = set()
+            if "initial" in positions:
+                affix_types.add("prefix")
+            if "final" in positions:
+                affix_types.add("suffix")
+            for affix_type in affix_types:
+                affix_id = affix_type + ":" + form
+                record = next((item for item in records if item["affix_id"] == affix_id), None)
+                if record is None:
+                    continue
+                record["classification"] = overlay.get("reviewed_class")
+                record["classification_confidence"] = overlay.get("confidence")
+                record["classification_rationale"] = " ".join(
+                    [sense.get("meaning", "") for sense in overlay.get("senses", [])] +
+                    overlay.get("caveats", [])
+                ).strip()
+                record["classification_sources"] = overlay.get("sources", [])
+                record["classification_source"] = "data/research/combining_forms_reviewed.json"
+                record["classification_senses"] = overlay.get("senses", [])
 
     stats = {
         "unique_affix_labels": len(records),

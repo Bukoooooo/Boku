@@ -102,6 +102,13 @@ def build(graph, boundary):
             "human_decision": "pending", "approved": False,
         })
     counts = Counter(p["triage"]["label"] for p in proposals)
+    split_component_ids = {c.get("source_component_index") for c in boundary.get("split_source_components", [])}
+    proposal_component_ids = {p["partition"].get("source_component_index") for p in proposals}
+    provenance_complete = sum(
+        bool(p["provenance"].get("dataset") and p["provenance"].get("source_url")
+             and p["provenance"].get("license") and p["provenance"].get("source_rows"))
+        for p in proposals
+    )
     return {
         "schema_version": 2, "generated_by": "scripts/build_family_boundary_proposals.py",
         "policy": {
@@ -113,7 +120,7 @@ def build(graph, boundary):
         },
         "stats": {
             "proposals": len(proposals),
-            "split_source_components": len(boundary.get("split_source_components", [])),
+            "split_source_components": len(split_component_ids),\n            "split_components_covered": len(split_component_ids & proposal_component_ids),\n            "split_components_without_proposals": len(split_component_ids - proposal_component_ids),\n            "components_with_proposals": len(proposal_component_ids),\n            "proposals_with_complete_provenance": provenance_complete,\n            "proposals_missing_provenance_fields": len(proposals) - provenance_complete,
             "triage_label_counts": dict(sorted(counts.items())),
             "approved_proposals": sum(p["approved"] for p in proposals),
             "pending_proposals": sum(p["human_decision"] == "pending" for p in proposals),

@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Audit Linguabase vocabulary as a review-only Boku lexical expansion source."""
+import argparse
+import csv
+import gzip
+import hashlib
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+
+
+def sha256_file(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def load_graph(path):
+    graph = json.loads(path.read_text(encoding="utf-8"))
+    boku_words = set()
+    morphynet_pos = defaultdict(set)
+    for node in graph.get("nodes", []):
+        if node.get("placeholder"):
+            continue
+        lemma = (node.get("lemma") or "").casefold()
+        if not lemma:
+            continue
+        if node.get("boku_status") == "in_boku_vocabulary":
+            boku_words.add(lemma)
+        pos = node.get("pos")
+        if pos and node.get("boku_status") != "not_a_lexical_item":
+            morphynet_pos[lemma].add(pos)
+    return boku_words, morphynet_pos
+
+
+def audit(args):
+    boku_words, morphynet_pos = load_graph(args.graph)
+    stats = Counter()
+    seen = set()
+    fields = [
+        "source_dataset", "source_revision", "source_tier", "source_row_number", "source_row_id",
+        "word", "familiarity_score", "familiarity_rank", "in_core", "core_rank", "is_mwe",
+        "n_chars", "n_words", "in_boku_vocabulary", "in_morphynet_graph", "morphynet_pos",
+        "candidate_type", "content_safety_status", "review_status", "human_decision", "approved"
+    ]
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with gzip.open(args.vocabulary, "rt", encoding="utf-8", newline="") as source, \
+         gzip.open(args.output, "wt", encoding="utf-8", newline="") as target:
+        reader = csv.DictReader(source, delimiter="\t")
+        required = {"word", "familiarity_score", "familiarity_rank", "in_core", "core_rank", "is_mwe", "n_chars", "n_words"}
+        if not required.issubset(reader.fieldnames or []):
+            raise ValueError(f"Vocabulary file is missing columns: {sorted(required - set(reader.fieldnames or []))}")
+        writer = csv.DictWriter(target, fieldnames=fields, delimiter="\t", lineterminator="\n")
+        writer.writeheader()
+        for row_number, row in enumerate(reader, start=2):
+            word = row.get("word", "")
+            if not word:
+                stats["rows_missing_word"] += 1
+                continue
+            key = word.casefold()
+            stats["rows"] += 1
+            if key in seen:
+                stats["duplicate_casefolded_word_rows"] += 1
+            seen.add(key)
+            in_core = row.get("in_core", "").lower() == "true"
+            is_mwe = row.get("is_mwe", "").lower() == "true" or " " in word
+            in_boku = key in boku_words
+            pos = sorted(morphynet_pos.get(key, set()))
+            in_morphynet = bool(pos)
+            stats["core_rows"] += int(in_core)
+            stats["multiword_rows"] += int(is_mwe)
+            stats["single_word_rows"] += int(not is_mwe)
+            stats["in_boku_rows"] += int(in_boku)
+            stats["not_in_boku_rows"] += int(not in_boku)
+            stats["with_morphynet_pos_rows"] += int(in_morphynet)
+            stats["without_morphynet_pos_rows"] += int(not in_morphynet)
+            stats["single_word_not_in_boku_rows"] += int(not is_mwe and not in_boku)
+            stats["single_word_core_not_in_boku_rows"] += int(not is_mwe and in_core and not in_boku)
+            stats["single_word_not_in_boku_with_morphynet_pos_rows"] += int(not is_mwe and not in_boku and in_morphynet)
+            stats["single_word_not_in_boku_without_morphynet_pos_rows"] += int(not is_mwe and not in_boku and not in_morphynet)
+            writer.writerow({
+                "source_dataset": "Linguabase",
+                "source_revision": args.source_revision,
+                "source_tier": "full",
+                "source_row_number": row_number,
+                "source_row_id": f"Linguabase:v1.1:full-vocabulary:{row_number}",
+                "word": word,
+                "familiarity_score": row.get("familiarity_score", ""),
+                "familiarity_rank": row.get("familiarity_rank", ""),
+                "in_core": str(in_core).lower(),
+                "core_rank": row.get("core_rank", ""),
+                "is_mwe": str(is_mwe).lower(),
+                "n_chars": row.get("n_chars", ""),
+                "n_words": row.get("n_words", ""),
+                "in_boku_vocabulary": str(in_boku).lower(),
+                "in_morphynet_graph": str(in_morphynet).lower(),
+                "morphynet_pos": "|".join(pos),
+                "candidate_type": "existing_boku_entry" if in_boku else ("multiword_expression" if is_mwe else "single_word_candidate"),
+                "content_safety_status": "not_assessed_scores_labels_not_imported",
+                "review_status": "existing_entry" if in_boku else "pending_lexical_review",
+                "human_decision": "not_applicable_existing_entry" if in_boku else "pending",
+                "approved": "false",
+            })
+
+    stats["unique_casefolded_words"] = len(seen)
+    stats["boku_lemma_count"] = len(boku_words)
+    stats["morphynet_lemma_count"] = len(morphynet_pos)
+    stats["human_approvals"] = 0
+    stats["production_approvals"] = 0
+    summary = {
+        "schema_version": 1,
+        "generated_by": "scripts/audit_linguabase_vocabulary.py",
+        "source": {
+            "dataset": "Linguabase", "version": "1.1", "revision": args.source_revision,
+            "tier": "full", "license": "CC0-1.0",
+        },
+        "policy": {
+            "review_only": True,
+            "no_pos_inferred": True,
+            "no_vocabulary_entry_approved": True,
+            "content_safety_not_assessed": True,
+        },
+        "input_sha256": {
+            "vocabulary_sha256": sha256_file(args.vocabulary),
+            "graph_sha256": sha256_file(args.graph),
+        },
+        "stats": dict(stats),
+    }
+    args.summary.parent.mkdir(parents=True, exist_ok=True)
+    args.summary.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    lines = ["# Linguabase vocabulary coverage audit", "",
+             "This is a review-only lexical coverage inventory. It does not add words to Boku or infer POS.",
+             "Content safety is not assessed in this pass; the source's scores_labels table must be joined before any learner-facing use.", "",
+             f"- Dataset revision: `{args.source_revision}`", "- Tier: full vocabulary", "- License: CC0 1.0", "- Human approvals: 0", "- Production approvals: 0", "",
+             "## Summary", ""]
+    lines.extend(f"- **{key.replace('_', ' ')}:** {value:,}" for key, value in sorted(stats.items()))
+    lines += ["", "## Interpretation", "",
+              "- Keep multi-word expressions separate from single-word vocabulary candidates.",
+              "- Familiarity rank is a prioritization signal, not a correctness or frequency guarantee.",
+              "- MorphyNet POS overlap is evidence for review, not a complete POS assignment.",
+              "- No new word is approved or added to the production vocabulary by this audit."]
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+    args.report.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--vocabulary", type=Path, required=True)
+    parser.add_argument("--graph", type=Path, required=True)
+    parser.add_argument("--source-revision", required=True)
+    parser.add_argument("--output", type=Path, default=Path("build/linguabase-vocabulary-candidates.tsv.gz"))
+    parser.add_argument("--summary", type=Path, default=Path("build/linguabase-vocabulary-audit.json"))
+    parser.add_argument("--report", type=Path, default=Path("build/linguabase-vocabulary-audit.md"))
+    args = parser.parse_args()
+    audit(args)
+
+
+if __name__ == "__main__":
+    main()

@@ -61,6 +61,11 @@ class NamedWordFamilyAuditTests(unittest.TestCase):
             "use": 17,
             "care": 10,
             "help": 11,
+            "govern": 9,
+            "organize": 10,
+            "communicate": 9,
+            "develop": 10,
+            "manage": 11,
         }
         self.assertTrue(set(expected).issubset(by_family))
         for family_id, expected_count in expected.items():

@@ -147,3 +147,6 @@ python scripts/build_affix_inventory.py \
 ```
 
 This groups every distinct MorphyNet prefix and suffix label separately and records its edge count, source-row IDs, POS transitions, and representative source-target examples. It does not decide whether a label is a productive affix, combining form, bound root, clipping, compound element, spelling variant, or bad analysis. Every label is unclassified and pending review. Frequency is used only to prioritize work; it is not validity evidence. The JSON and Markdown outputs are uploaded as workflow artifacts. The inventory does not change the directed graph, edge decisions, production vocabulary, or application.
+
+
+The inventory builder accepts `--reviewed-suffixes data/research/derivational_suffixes_reviewed.json`. This overlays the 31 first-pass suffix classifications onto matching inventory records, including the source references and sense-specific cautions. Unreviewed labels remain null/unclassified. This overlay is a form-level description only: all edge decisions remain pending.

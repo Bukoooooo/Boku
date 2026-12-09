@@ -64,7 +64,8 @@ jobs:
             --out-json build/word-family-affix-inventory.json \
             --report build/word-family-affix-inventory.md \
             --reviewed-suffixes data/research/derivational_suffixes_reviewed.json \
-            --reviewed-combining-forms data/research/combining_forms_reviewed.json
+            --reviewed-combining-forms data/research/combining_forms_reviewed.json \
+            --reviewed-prefixes data/research/derivational_prefixes_reviewed.json
       - name: Cross-check lexical candidates
         run: |
           python scripts/validate_word_family_candidates.py \
@@ -166,6 +167,7 @@ jobs:
             data/research/combining_forms_candidates.json
             data/research/combining_forms_reviewed.json
             data/research/derivational_suffixes_reviewed.json
+            data/research/derivational_prefixes_reviewed.json
             docs/COMBINING_FORM_FIRST_PASS_REVIEW.md
             data/research/COMBINING_FORM_THIRD_PARTY_NOTICES.md
             data/sources/esdb-Copyright.txt

@@ -15,7 +15,7 @@ class CrossSourceValidationTest(unittest.TestCase):
             candidates = {"groups": [{
                 "base_candidates": ["walk"],
                 "members": [
-                    {"word": "walk", "status": "in_boku_vocabulary", "pos": ["verb"]},
+                    {"word": "walk", "status": "in_boku_vocabulary", "pos": ["noun", "verb"]},
                     {"word": "walker", "status": "source_attested_not_in_boku", "pos": ["noun"]},
                     {"word": "walked", "status": "source_attested_not_in_boku", "pos": ["verb"]},
                 ],
@@ -47,6 +47,8 @@ class CrossSourceValidationTest(unittest.TestCase):
             self.assertEqual(members["walked"]["validation_status"], "no_external_source_match")
             self.assertFalse(group["component_is_importable_family"])
             edges = {item["target"]: item for item in group["relationships"]}
+            self.assertIn("endpoint_pos_evidence_needs_review",
+                          edges["walker"]["review_reasons"])
             self.assertIn("possible_inflectional_or_comparative_suffix_needs_review",
                           edges["walked"]["review_reasons"])
             self.assertFalse(result["policy"]["automatic_import_approved"])

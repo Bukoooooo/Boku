@@ -210,3 +210,16 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - Full workflow passed: tests, syntax checks, candidate generation, lexical validation, graph audit, directed graph export, clean-edge review generation, and artifact upload.
 - Added docs/COMBINING_FORM_EDGE_SENSE_REVIEW.md to describe the selection policy and next manual-review stage.
 - Current branch comparison: 191 commits ahead of main, 0 behind. Changes remain limited to research scripts, tests, workflow, data, and documentation. No production app, vocabulary, metadata, curated production families, offline assets, or main files have been modified.
+
+
+## Combining-form edge decision ledger checkpoint
+
+- Added data/research/combining_form_edge_decisions.json as a separate research-only decision layer.
+- Added scripts/review_combining_form_decisions.py and tests/test_review_combining_form_decisions.py.
+- The compiler validates edge IDs and any supplied source/target/POS/row identity fields against the generated clean-edge queue. It rejects stale IDs, changed provenance, invalid decisions, approval without completed review metadata, and any production-approval flag.
+- Edges without a specific ledger entry default to pending. The current 135-edge queue therefore remains complete even though only the first 16 auto- edges have preliminary assessments.
+- First auto- assessment: 14 likely-valid combining-form candidates and 2 needing sense review (genetic -> autogenetic, semantic -> autosemantic). All 16 still have human review pending, zero edge approvals, and zero production approvals.
+- Both auto-suggestion and autosuggestion remain separate source edge records.
+- Added docs/COMBINING_FORM_EDGE_DECISION_LEDGER.md.
+- CI now validates and publishes build/word-family-combining-form-decisions.json and .md after generating the clean combining-form edge queue.
+- This layer does not modify the MorphyNet source graph, reviewed combining-form inventory, production vocabulary, production family data, app, offline assets, or main.

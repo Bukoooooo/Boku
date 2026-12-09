@@ -179,3 +179,25 @@ Evidence: Taber's Medical Dictionary [`-in`](https://www.tabers.com/tabersonline
 The MorphyNet inventory contains 125 source records labelled `-in`, 110 `-le`, 106 `-o`, 103 `-son`, 100 `-woman`, 94 `-ville`, 93 `-work`, 89 `-land`, 89 `-side`, and 76 `-fest`. These 985 source records are annotation counts, not verified relationships. The automated triage rules send supported POS patterns to sense review; no positive automatic edge rule is added. Free compound elements, historical homonyms, clippings, proper names, and specialist terminology require individual inspection.
 
 All edge decisions remain pending. No production vocabulary, family graph, or live application data is modified.
+
+
+## Eighth batch: common verb, noun, and specialist suffixes
+
+Eight further forms have been classified:
+
+| Form | Classification | Main sense / caution |
+|---|---|---|
+| `-fy` | Causative/inchoative verb suffix | Make, cause to become, or become. Keep separately labelled `-ify` distinct and preserve stem changes. |
+| `-tion` | Abstract noun-forming suffix | Action, process, state, condition, or result. Distinguish `-tion` from `-ation`, `-sion`, and `-ion`; stems may be Latinate or altered. |
+| `-eer` | Agent/association suffix | A person connected with or doing an activity; also occurs in some often-disapproving verbs and back-formations. |
+| `-ics` | Field/activity/quality noun suffix | Names fields, sciences, arts, practices, activities, and properties. Field names usually take singular agreement; other senses may be plural. |
+| `-ative` | Tendency/relation adjective suffix | Doing or tending to do, or of/relating to/serving a function. Often layered `-ate + -ive`. |
+| `-arian` | Person/adherent noun and adjective suffix | Belief, practice, advocacy, or association; often layered `-ary + -an`. |
+| `-iform` | Adjectival shape combining form | Normally `-i- + -form`, meaning shaped like, resembling, or having a specified number of forms. |
+| `-osis` | Process/condition noun suffix | Process, state, condition, formation, or increase; common in medical/scientific terms but not limited to disease. |
+
+Evidence: Oxford [`-fy`](https://www.oxfordlearnersdictionaries.com/definition/english/fy), Collins [`-tion`](https://www.collinsdictionary.com/dictionary/english/tion), Oxford [`-eer`](https://www.oxfordlearnersdictionaries.com/definition/english/eer), Cambridge [`-ics`](https://dictionary.cambridge.org/dictionary/english/ics) and Stahlke, Cheng, and Sung (2007), [“English nominalizations in /-s/”](https://www.tandfonline.com/doi/pdf/10.1080/00437956.2007.11432573); Oxford [`-ative`](https://www.oxfordlearnersdictionaries.com/definition/english/ative) and Collins [`-ative`](https://www.collinsdictionary.com/us/dictionary/english/ative); Collins [`-arian`](https://www.collinsdictionary.com/dictionary/english/arian); Collins [`-form`](https://www.collinsdictionary.com/dictionary/english/form) and Etymonline [`-form`](https://www.etymonline.com/word/-form); Taber's [`-osis`](https://www.tabers.com/tabersonline/view/Tabers-Dictionary/736397/0/_osis) and Collins [`-osis`](https://www.collinsdictionary.com/dictionary/english/osis).
+
+The MorphyNet inventory contains 60 source records labelled `-fy`, 60 `-tion`, 54 `-eer`, 54 `-ics`, 53 `-ative`, 52 `-arian`, 51 `-iform`, and 42 `-osis`. These 426 records are source annotations, not verified relationships. All supported POS patterns are routed to sense review rather than positive automatic triage because of stem alternations, layered morphology, semantic variation, and specialized terminology.
+
+All human decisions remain pending. No edge approval or production approval is granted by this form-level classification.

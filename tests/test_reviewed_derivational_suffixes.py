@@ -290,7 +290,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
             self.assertEqual(by_id[key]["edge_review_status"], "pending")
             self.assertFalse(by_id[key]["edge_approved"])
             self.assertFalse(by_id[key]["production_approved"])
-        self.assertIn("two historically unrelated suffixes", by_id["suffix:ty"]["rationale"])
+        self.assertIn("two historically unrelated suffixes", by_id["suffix:ty"]["rationale"].lower())
         self.assertIn("monovalent radicals", by_id["suffix:yl"]["rationale"])
         self.assertIn("not a bound suffix", by_id["suffix:person"]["rationale"])
         self.assertIn("vulgar", by_id["suffix:ass"]["rationale"])

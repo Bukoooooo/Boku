@@ -101,6 +101,9 @@ jobs:
             build/word-family-cluster-review.md
             build/word-family-multiple-parent-sense-review.md
             build/word-family-prefix-sense-review.md
+            build/word-family-combining-form-review.md
+            data/research/combining_forms_candidates.json
+            data/research/COMBINING_FORM_THIRD_PARTY_NOTICES.md
             data/sources/esdb-Copyright.txt
             data/sources/WordNet-LICENSE.txt
           retention-days: 30

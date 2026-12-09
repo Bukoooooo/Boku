@@ -15,6 +15,8 @@ class AnchorCandidateNeighborhoodTests(unittest.TestCase):
             {"node_id": "derived#noun", "lemma": "derived", "pos": "noun", "boku_status": "source_attested_not_in_boku", "placeholder": False},
             {"node_id": "shared#noun", "lemma": "shared", "pos": "noun", "boku_status": "source_attested_not_in_boku", "placeholder": False},
             {"node_id": "placeholder#unknown", "lemma": None, "pos": "unknown", "boku_status": "not_a_lexical_item", "placeholder": True},
+            {"node_id": "newroot#noun", "lemma": "newroot", "pos": "noun", "boku_status": "source_attested_not_in_boku", "placeholder": False},
+            {"node_id": "newchild#noun", "lemma": "newchild", "pos": "noun", "boku_status": "source_attested_not_in_boku", "placeholder": False},
         ]
         def edge(eid, source, target, source_cluster=0, target_cluster=0, status="within_cluster", reasons=None):
             return {"edge_id": eid, "source_node_id": source, "target_node_id": target,
@@ -23,15 +25,24 @@ class AnchorCandidateNeighborhoodTests(unittest.TestCase):
                     "validation": {"review_reasons": reasons or []}}
         return {
             "nodes": nodes,
-            "exploratory_clusters": [{
-                "cluster_id": "cluster:1:0", "source_component_index": 1,
-                "member_count": 4, "member_node_ids": [n["node_id"] for n in nodes if n["node_id"] != "placeholder#unknown"],
-            }],
+            "exploratory_clusters": [
+                {
+                    "cluster_id": "cluster:1:0", "source_component_index": 1,
+                    "member_count": 4, "member_node_ids": [n["node_id"] for n in nodes if n["node_id"] not in {"placeholder#unknown", "newroot#noun", "newchild#noun"}],
+                },
+                {
+                    "cluster_id": "cluster:2:0", "source_component_index": 2,
+                    "member_count": 2, "member_node_ids": ["newroot#noun", "newchild#noun"],
+                },
+            ],
             "edges": [
                 edge("e1", "base#noun", "derived#noun"),
                 edge("e2", "base#verb", "shared#noun", reasons=["possible_inflection_or_comparative_suffix"]),
                 edge("e3", "derived#noun", "shared#noun"),
                 edge("cross", "base#noun", "placeholder#unknown", status="cross_cluster_review", target_cluster=1),
+                {"edge_id": "new-root-edge", "source_node_id": "newroot#noun", "target_node_id": "newchild#noun",
+                 "source_component_index": 2, "source_cluster_index": 0, "target_cluster_index": 0,
+                 "partition_status": "within_cluster", "validation": {"review_reasons": []}},
             ],
         }
 
@@ -52,6 +63,16 @@ class AnchorCandidateNeighborhoodTests(unittest.TestCase):
         all_nodes = {node for item in out["anchor_neighborhoods"] for node in item["reachable_node_ids"]}
         self.assertNotIn("cross", all_edges)
         self.assertNotIn("placeholder#unknown", all_nodes)
+
+    def test_non_boku_source_roots_cover_clusters_without_boku_anchors(self):
+        out = build(self.graph())
+        roots = {item["source_root_candidate_node_id"]: item for item in out["source_root_neighborhoods"]}
+        self.assertIn("newroot#noun", roots)
+        self.assertEqual(roots["newroot#noun"]["candidate_member_node_ids"], ["newchild#noun"])
+        self.assertEqual(out["stats"]["clusters_without_boku_anchors"], 1)
+        self.assertEqual(out["stats"]["source_root_candidates_in_clusters_without_boku_anchors"], 1)
+        self.assertEqual(roots["newroot#noun"]["selection_basis"], "zero_incoming_within_cluster_edges_in_this_source_snapshot")
+        self.assertFalse(roots["newroot#noun"]["approved"])
 
 
 if __name__ == "__main__":

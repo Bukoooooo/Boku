@@ -98,10 +98,11 @@ After the graph audit:
 python scripts/export_directed_word_family_graph.py \
   --graph-audit build/word-family-graph-audit.json \
   --out build/word-family-directed-graph.json \
-  --report build/word-family-directed-graph.md
+  --report build/word-family-directed-graph.md \
+  --prefix-review-report build/word-family-prefix-review.md
 ```
 
-The exporter creates POS-specific lexical nodes and directed source-to-target edges. It preserves source rows, source dataset metadata, validation results, and cross-cluster review links. It reports nodes with multiple incoming edges, cycle edges, unresolved POS placeholders, and integrity warnings. Cross-cluster prefix links receive a string-based triage label (exact/near base, distant stem, generic placeholder, or no obvious alignment); these labels are only for review prioritization and are not lexical or morphological proof. It does not approve family boundaries. The resulting graph is a research artifact, not the production family schema.
+The exporter creates POS-specific lexical nodes and directed source-to-target edges. It preserves source rows, source dataset metadata, validation results, and cross-cluster review links. It reports nodes with multiple incoming edges, cycle edges, unresolved POS placeholders, and integrity warnings. Cross-cluster prefix links receive a string-based triage label (exact/near base, distant stem, generic placeholder, or no obvious alignment); these labels are only for review prioritization and are not lexical or morphological proof. The separate `build/word-family-prefix-review.md` report lists every quarantined edge with its source row, POS, cluster IDs, and validation warnings. The exporter does not approve family boundaries. The resulting graph is a research artifact, not the production family schema.
 
 ## Tests
 

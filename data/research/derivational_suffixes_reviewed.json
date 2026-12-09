@@ -278,6 +278,10 @@
     {
       "name": "Mattiello, An Introduction to English Slang, -fest combining form",
       "url": "https://arpi.unipi.it/retrieve/e0d6c926-ccc9-fcf8-e053-d805fe0aa794/An%20Introduction%20to%20English%20Slang_2008.pdf#page=122"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, land noun",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/land_1"
     }
   ],
   "records": [
@@ -2427,7 +2431,7 @@
       ],
       "source_ids": [
         62,
-        63
+        67
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

@@ -81,7 +81,7 @@ jobs:
             --multiple-parent-report build/word-family-multiple-parent-review.md \
             --cluster-review-report build/word-family-cluster-review.md \
             --combining-form-candidates data/research/combining_forms_candidates.json \
-            --combining-form-report build/word-family-combining-form-review.md \
+            --combining-form-report build/word-family-combining-form-review.md \\\n            --reviewed-combining-form-inventory data/research/combining_forms_reviewed.json \\\n            --reviewed-combining-form-report build/word-family-reviewed-combining-form-edge-review.md \
             --sense-review-report build/word-family-multiple-parent-sense-review.md \
             --prefix-sense-review-report build/word-family-prefix-sense-review.md
       - uses: actions/upload-artifact@v4
@@ -102,6 +102,7 @@ jobs:
             build/word-family-multiple-parent-sense-review.md
             build/word-family-prefix-sense-review.md
             build/word-family-combining-form-review.md
+            build/word-family-reviewed-combining-form-edge-review.md
             data/research/combining_forms_candidates.json
             data/research/combining_forms_reviewed.json
             docs/COMBINING_FORM_FIRST_PASS_REVIEW.md

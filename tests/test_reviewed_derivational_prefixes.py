@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 349)
+        self.assertEqual(len(records), 353)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -590,6 +590,28 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
         self.assertIn("penthouse", by_id["prefix:pent"]["rationale"])
         self.assertIn("rostrum", by_id["prefix:rostro"]["rationale"])
         self.assertIn("viscera", by_id["prefix:viscero"]["rationale"])
+
+
+    def test_twenty_first_batch_preserves_four_assimilated_and_technical_prefixes(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "prefix:com": ("together_with_assimilated_latin_prefix", "high"),
+            "prefix:vice": ("deputy_in_place_of_prefix", "high"),
+            "prefix:eka": ("Sanskrit_one_technical_numeric_prefix", "medium"),
+            "prefix:ac": ("ad_assimilated_form_before_c_prefix", "medium"),
+        }
+        for affix_id, (reviewed_class, confidence) in expected.items():
+            record = by_id[affix_id]
+            self.assertEqual(record["reviewed_class"], reviewed_class)
+            self.assertEqual(record["confidence"], confidence)
+            self.assertTrue(record["source_ids"])
+            self.assertEqual(record["edge_review_status"], "pending")
+            self.assertFalse(record["edge_approved"])
+            self.assertFalse(record["production_approved"])
+        self.assertIn("together", by_id["prefix:com"]["rationale"])
+        self.assertIn("deputy", by_id["prefix:vice"]["rationale"])
+        self.assertIn("Sanskrit", by_id["prefix:eka"]["rationale"])
+        self.assertIn("assimilated", by_id["prefix:ac"]["rationale"])
 
 if __name__ == "__main__":
     unittest.main()

@@ -26,7 +26,8 @@ class NamedWordFamilyAuditTests(unittest.TestCase):
             out=json.loads((tmp/"o.json").read_text()); f=out["families"][0]
             self.assertEqual(f["expected_lemmas_missing"],["necessarily","necessitate"])
             self.assertIn("expected_forms_span_multiple_exploratory_clusters",f["review_flags"])
-            self.assertEqual(f["cluster_groups"][0]["edge_count"],1)\n            self.assertFalse(f["approved"])
+            self.assertEqual(f["cluster_groups"][0]["edge_count"],1)
+            self.assertFalse(f["approved"])
             self.assertEqual(f["expected_form_edge_records"][0]["source_evidence"]["source_rows"],[1])
             self.assertIn("cluster-a",(tmp/"r.md").read_text())
 

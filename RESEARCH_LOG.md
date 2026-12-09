@@ -54,7 +54,7 @@ CatVar may add derivational variants and family links not covered by MorphyNet. 
 
 ### 3. BAWF British and American Word Families Project (large candidate, pending license clarification)
 
-Project: https://cgg-projects.github.io/BAWF_V1/
+Project: https://cgg-projects.github.io/BAWF_V2/ (newer site; V1 remains documented in the associated 2026 paper).
 The site describes curated and full word-family datasets, compound data, roots, affixes, frequency and familiarity measures, and downloadable compressed CSV files. It describes the project as open/Creative Commons, but the inspected landing page does not identify a precise Creative Commons license version or provide enough detail to establish redistribution conditions.
 
 The site also warns that AI-informed morphology may contain errors. Treat it as a candidate for discovery, comparison, and validation, not an unquestioned gold standard. Obtain the exact license and inspect the dataset documentation before copying any data into Boku.
@@ -106,13 +106,13 @@ Boku's UI may render connected forms as a family tree or network, but should not
 
 ## Next actions
 
-- [ ] Inspect MorphyNet's English derivational and inflectional files and exact format.
+- [x] Inspect MorphyNet's English derivational file and exact format. The TSV has six columns and 225,131 English derivational rows; see MORPHYNET_PILOT_AUDIT.md.
 - [ ] Inspect CatVar's data and OSL-1.1 terms.
 - [ ] Resolve BAWF's exact dataset license and download metadata.
-- [ ] Build a small test extraction for several known families (including separate, necessity, necessary, necessitate, and unnecessary).
+- [x] Build and inspect a targeted pilot slice touching separate, necessity, necessary, necessitate, unnecessary, and beauty family forms; see MORPHYNET_PILOT_AUDIT.md.
 - [ ] Compare precision and coverage across sources before choosing an import strategy.
 - [ ] Design a reproducible script and a provenance manifest before producing a large JSON update.
 
 ## Current decision
 
-MorphyNet is the leading candidate for the first derivational relation import because it explicitly provides directed derivational relations and POS/morpheme information under a stated CC BY-SA 3.0 license. CatVar is a promising complementary source, pending terms review. BAWF is a large discovery source but remains on hold until its exact license is confirmed. No external dataset has been copied into Boku yet.
+MorphyNet is confirmed as a viable primary candidate source for directed derivational edges: its English TSV contains 225,131 rows with source/target words, POS, morpheme, and prefix/suffix type. A targeted pilot found useful relations and also questionable/technical/archaic forms, so automated filtering and review are mandatory. See MORPHYNET_PILOT_AUDIT.md. CatVar is a promising complementary source, pending terms review. BAWF V2 is now identified as a newer project site and a recent peer-reviewed paper describes a roughly 378,000-word resource; the exact dataset license version and redistribution conditions still need confirmation. No external dataset has been copied into Boku's app data files.

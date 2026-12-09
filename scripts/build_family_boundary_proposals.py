@@ -193,6 +193,14 @@ def main():
             proposal["triage"]["label"], source_label, provenance.get("license", "not recorded"),
             ", ".join(map(str, provenance.get("source_rows", []))),
             ", ".join(validation.get("review_reasons", []))))
+    lines += ["", "## Split-component dossiers", "",
+              "| Component | Clusters | Candidate bases | Cross-cluster proposals | Decision |",
+              "|---:|---:|---|---:|---|"]
+    for dossier in result["component_dossiers"]:
+        lines.append("| {} | {} | {} | {} | {} |".format(
+            dossier["source_component_index"], len(dossier["cluster_ids"]),
+            ", ".join(dossier["source_base_candidates"]) or "unresolved",
+            dossier["proposal_count"], dossier["human_decision"]))
     args.report.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

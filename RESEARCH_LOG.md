@@ -132,3 +132,14 @@ The MorphyNet-backed directed graph now feeds a full review-only candidate-famil
 Latest successful workflow: https://github.com/Bukoooooo/Boku/actions/runs/48413541604
 Artifact ID: 16339332747 (expires 2027-01-08).
 Research branch: research/word-family-expansion-2026-12-09, 703 commits ahead of main and 0 behind. No production application paths changed.
+
+
+## 2026-12-10: evidence-linked candidate index and morphology review
+
+Workflow #727 completed successfully. The inventory reports 1,762 distinct affix labels, with 622 classified and 1,140 unclassified. The surface-alignment audit covers 129,521 source edge records, of which 3,531 remain attached to unclassified labels; source and inventory counts reconcile with zero mismatches.
+
+Candidate lookup index v3 exports 138,385 POS-tagged nodes, 131,682 distinct lemmas, 16,059 anchor neighborhoods, and 129,157 directed edge records. All indexed edges retain source provenance. The audit now separates 140 ambiguous-POS placeholder nodes from true Boku anchors; zero genuine anchors are missing neighborhoods.
+
+The compact browser/offline representation preserves the complete edge-validation payload, source registry, shared-node memberships, and human-decision state. Its JSON representation is 135,689,348 bytes and gzip is 13,204,275 bytes (90.3% reduction). This is a research artifact only, not a production app update.
+
+Newly reviewed affix records remain pending at the edge level. No edge/family approvals or production vocabulary changes were made. Research branch only; main remains untouched.

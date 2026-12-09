@@ -638,6 +638,70 @@
     {
       "name": "Project Gutenberg, New Word-Analysis: Classified review of Latin suffixes",
       "url": "https://www.gutenberg.org/cache/epub/19346/pg19346-images.html"
+    },
+    {
+      "name": "Merriam-Webster Dictionary of Prefixes, Suffixes, and Combining Forms, -an/-ian/-ean",
+      "url": "https://www.spellingbee.com/sites/default/files/inline-files/Merriam-Webster%27s%20Dictionary%20of%20Prefixes%2C%20Suffixes%20and%20Combining%20Forms.pdf"
+    },
+    {
+      "name": "Collins English Dictionary, -trix",
+      "url": "https://www.collinsdictionary.com/dictionary/english/trix"
+    },
+    {
+      "name": "Taber's Medical Dictionary, -uria",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/746278/all/_uria"
+    },
+    {
+      "name": "Collins English Dictionary, -mobile",
+      "url": "https://www.collinsdictionary.com/dictionary/english/mobile"
+    },
+    {
+      "name": "Norde and Sippach (2019), Nerdalicious scientainment: A network analysis of English libfixes",
+      "url": "https://doi.org/10.3366/word.2019.0153"
+    },
+    {
+      "name": "Cambridge Dictionary, podcast",
+      "url": "https://dictionary.cambridge.org/dictionary/english/podcast"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, webcast",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/webcast"
+    },
+    {
+      "name": "IUPAC Blue Book, suffix -ene",
+      "url": "https://iupac.qmul.ac.uk/BlueBook/P3.html"
+    },
+    {
+      "name": "OpenStax Organic Chemistry, alkene nomenclature",
+      "url": "https://openstax.org/books/organic-chemistry/pages/7-3-alkenes"
+    },
+    {
+      "name": "Collins English Dictionary, -ergic",
+      "url": "https://www.collinsdictionary.com/dictionary/english/ergic"
+    },
+    {
+      "name": "American Heritage Dictionary, -ergic",
+      "url": "https://ahdictionary.com/word/search.html?q=-ERGIC"
+    },
+    {
+      "name": "Domínguez González (2025), -tastic as an English libfix",
+      "url": "https://dspace.hnpu.edu.ua/server/api/core/bitstreams/d454b4b6-c877-465f-8630-085f9721b534/content#page=62"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, week-long",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/week-long"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, lifelong",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/lifelong"
+    },
+    {
+      "name": "ELT Concourse, compound adjectives and -long",
+      "url": "https://www.eltconcourse.com/training/inservice/lexicology/compounds.html"
+    },
+    {
+      "name": "Collins English Dictionary, -ade",
+      "url": "https://www.collinsdictionary.com/dictionary/english/ade"
     }
   ],
   "records": [
@@ -4471,6 +4535,263 @@
       ],
       "source_ids": [
         145
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ean",
+      "morpheme": "ean",
+      "classification": "orthographic_allomorph_of_an_ian_geographical_and_relational_suffix",
+      "confidence": "high",
+      "rationale": "-ean is a spelling/allomorphic variant within the broader adjective-forming endings -an/-ian/-ean. It forms adjectives meaning belonging to, originating in, characteristic of, or resembling a named place/person/group, often with stem changes (Argentinean, Burkean, Caesarean, Mediterranean). Some targets may instead be nouns or lexicalized forms, and some apparent -ean endings are actually -an or -ian with the final base letter retained. Treat the MorphyNet label as an orthographic family, not proof that every edge has the same suffix boundary.",
+      "pos_patterns": [
+        "noun→adjective",
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "Argentinean",
+        "Burkean",
+        "Caesarean",
+        "Mediterranean",
+        "Shakespearean"
+      ],
+      "source_ids": [
+        157
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:rix",
+      "morpheme": "rix",
+      "classification": "stem_replacement_residue_of_feminine_agent_suffix_trix",
+      "confidence": "high",
+      "rationale": "The source label -rix is best treated as a stem-replacement residue of the learned Latin feminine agent ending -trix, corresponding to masculine/neutral agent nouns in -tor (aviator/aviatrix, executor/executrix, dominator/dominatrix). In these pairs, the change is not simply a productive suffix -rix added to an unchanged base: the -tor/-trix ending is replaced as a whole, often with stem changes. The pattern is historical, restricted, and often dated or marked; generic -tor forms are commonly used regardless of gender. Preserve the source label but do not teach -rix as a freely attachable suffix.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "aviatrix",
+        "executrix",
+        "dominatrix",
+        "curatrix",
+        "administratrix"
+      ],
+      "source_ids": [
+        158
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:uria",
+      "morpheme": "uria",
+      "classification": "medical_urine_presence_or_condition_suffix",
+      "confidence": "high",
+      "rationale": "The medical suffix -uria denotes a condition of the urine or the presence/excretion of a specified substance or cell in urine (albuminuria, bacteriuria, glycosuria, hematuria, anuria). It is a technical medical ending and is not a general-purpose noun suffix. Verify the clinical meaning and whether the first element names the substance, organism, or condition; some coined or nonstandard formations require specialist review.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "albuminuria",
+        "bacteriuria",
+        "glycosuria",
+        "hematuria",
+        "anuria"
+      ],
+      "source_ids": [
+        159
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:mobile",
+      "morpheme": "mobile",
+      "classification": "automobile_extracted_vehicle_or_service_combining_form",
+      "confidence": "high",
+      "rationale": "-mobile is a combining form extracted from automobile and used in names for mobile vehicles or service units associated with the first element (snowmobile, bloodmobile, bookmobile, jazzmobile). It is a splinter/combining form, not an ordinary suffix, and many formations are playful, commercial, or nonce coinages. Distinguish the source word mobile as an independent adjective/noun and review each target's vehicle or mobile-service meaning and lexical status.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun",
+        "verb→noun",
+        "noun→verb"
+      ],
+      "illustrative_examples": [
+        "snowmobile",
+        "bloodmobile",
+        "bookmobile",
+        "jazzmobile",
+        "Batmobile"
+      ],
+      "source_ids": [
+        160
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:cast",
+      "morpheme": "cast",
+      "classification": "broadcast_extracted_media_transmission_splinter",
+      "confidence": "high",
+      "rationale": "The final element -cast is a splinter abstracted from broadcast and used in newer words for transmitting or distributing programmes, information, or data (podcast, webcast, telecast, datacast, newscast). It can form both nouns and verbs and is better analysed as a clipped combining form/libfix than as a regular suffix. The base may be a noun, adjective, verb, or clipped form; verify the transmission sense and distinguish ordinary compounds containing the independent verb cast.",
+      "pos_patterns": [
+        "noun→noun",
+        "noun→verb",
+        "adjective→noun",
+        "adjective→verb",
+        "verb→noun",
+        "verb→verb"
+      ],
+      "illustrative_examples": [
+        "podcast",
+        "webcast",
+        "telecast",
+        "datacast",
+        "newscast"
+      ],
+      "source_ids": [
+        161,
+        162,
+        163
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ene",
+      "morpheme": "ene",
+      "classification": "multisense_chemical_and_demonymic_ending",
+      "confidence": "high",
+      "rationale": "The ending -ene has distinct homonymous uses. In systematic organic chemistry it names alkenes and indicates a carbon-carbon double bond (ethene, propene, butene). Separately, it appears in demonymic/relational adjectives such as Cairene and in other learned chemical names that do not all share the alkene analysis. Keep the chemical and geographical/lexical senses separate. Verify the nomenclature and immediate base for every edge; spelling alone is insufficient.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun",
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "ethene",
+        "propene",
+        "butene",
+        "Cairene",
+        "Nazarene"
+      ],
+      "source_ids": [
+        164,
+        165
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ergic",
+      "morpheme": "ergic",
+      "classification": "technical_activated_sensitive_releasing_combining_form",
+      "confidence": "high",
+      "rationale": "-ergic is a technical combining form meaning activated by, sensitive to, releasing, or resembling the effect produced by the named substance or phenomenon (cholinergic, adrenergic, dopaminergic). The form appears to have developed on the model of adrenergic and cholinergic and is rooted in Greek ergon 'work' plus -ic. It is restricted to scientific/medical vocabulary; verify the physiological or biochemical relation and avoid treating it as a general adjective suffix.",
+      "pos_patterns": [
+        "noun→adjective",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "cholinergic",
+        "adrenergic",
+        "dopaminergic",
+        "purinergic",
+        "histaminergic"
+      ],
+      "source_ids": [
+        166,
+        167
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:tastic",
+      "morpheme": "tastic",
+      "classification": "playful_evaluative_libfix_from_fantastic",
+      "confidence": "high",
+      "rationale": "-tastic is a playful libfix extracted from fantastic and used to form informal adjectives that present the base as exceptionally good, enjoyable, or characteristic of something; it can also be sarcastic or deliberately negative (cheesetastic, camptastic, funktastic, craptastic). It is productive in creative coinages but not a neutral general-purpose suffix. Verify tone, base type, and whether the target is established or nonce.",
+      "pos_patterns": [
+        "noun→adjective",
+        "adjective→adjective",
+        "verb→adjective"
+      ],
+      "illustrative_examples": [
+        "cheesetastic",
+        "camptastic",
+        "funktastic",
+        "craptastic",
+        "awesometastic"
+      ],
+      "source_ids": [
+        161,
+        168
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:long",
+      "morpheme": "long",
+      "classification": "duration_and_direction_free_compound_second_element",
+      "confidence": "high",
+      "rationale": "Long is an independent adjective used as a second element in compound adjectives meaning lasting for the whole period named by the first element (weeklong, daylong, yearlong, lifelong). It is not a bound suffix. A separate set of lexicalized forms such as headlong and sidelong expresses direction or manner rather than duration; keep these senses distinct and verify the compound structure and target part of speech.",
+      "pos_patterns": [
+        "noun→adjective",
+        "noun→adverb",
+        "verb→adjective"
+      ],
+      "illustrative_examples": [
+        "weeklong",
+        "daylong",
+        "yearlong",
+        "lifelong",
+        "decade-long"
+      ],
+      "source_ids": [
+        169,
+        170,
+        171
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ade",
+      "morpheme": "ade",
+      "classification": "multisense_action_result_agent_beverage_noun_suffix",
+      "confidence": "high",
+      "rationale": "-ade forms nouns with several related but distinct senses: an action or process, its result/product, a group or participant, and a drink or preparation made from the named ingredient (blockade, cannonade, lemonade, cherryade). Many forms are lexicalized or learned, and some are not transparently compositional. Review the target sense and immediate base rather than applying a single meaning to every -ade word.",
+      "pos_patterns": [
+        "noun→noun",
+        "noun→verb"
+      ],
+      "illustrative_examples": [
+        "blockade",
+        "cannonade",
+        "lemonade",
+        "cherryade",
+        "limeade"
+      ],
+      "source_ids": [
+        172
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

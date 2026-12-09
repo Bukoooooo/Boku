@@ -519,3 +519,14 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - The latest workflow run `48300010321` completed successfully.
 - New labels include Euro-, Afro-, ad-, and several free or historical compound elements. These are kept distinct from bound derivational prefixes.
 - All work remains on the research branch. The production app and `main` remain untouched.
+
+
+## Sixth suffix / fifth prefix research milestone
+
+- The reviewed affix inventory now contains 316 labels: 229 prefix labels and 87 suffix labels. 1,446 of 1,762 labels remain unclassified.
+- The clean classified-affix queue now contains 10,693 records: 7,987 suffix/final-combining-form and 2,706 prefix/initial-combining-form edges.
+- Automated triage: 7,184 likely derivational candidates; 1,924 sense-review cases; 1,580 pending; 5 likely inflectional/non-derivational.
+- All 10,693 human decisions remain pending. Zero edges approved. Production approval false.
+- The latest full workflow run `48300743092` completed successfully.
+- Newly reviewed suffixes include -an, -ie, -s, -wide, -free, -wear, -gate, and -most, preserving the differences among derivation, inflection, clipping, and compound-forming elements.
+- Research branch only. `main` and the live app remain untouched.

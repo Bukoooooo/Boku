@@ -524,7 +524,28 @@ SUFFIX_FOURTH_BATCH_RULES = {
         ("verb", "noun"): ("needs_sense_review", "medium", "The -age suffix can form action, process, result, collective, or place nouns. Verify which sense applies and whether the verb is the immediate base."),
         ("noun", "noun"): ("needs_sense_review", "medium", "The -age suffix has multiple noun-forming senses including collective, place, and result. Verify the target meaning and source base."),
         ("adjective", "noun"): ("needs_sense_review", "low", "The -age ending is multisense and may be lexicalized. Confirm the specific derivational relation."),
-    },    "suffix:an": {
+    },
+    "suffix:wide": {
+        ("noun", "adjective"): ("needs_sense_review", "medium", "The -wide suffix means throughout the whole of a specified area or thing. Verify the target's geographic/organizational scope and direct base."),
+        ("noun", "adverb"): ("needs_sense_review", "low", "The -wide ending can form adverbs with a whole-area meaning, but verify the target's function and lexical status."),
+    },
+    "suffix:free": {
+        ("noun", "adjective"): ("needs_sense_review", "medium", "The -free suffix has at least two senses: without/free from the base, and without charge. Verify the intended sense and target meaning."),
+    },
+    "suffix:wear": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -wear pattern forms clothing-category nouns, but its status as compound, suffix, or suffixoid is debated. Verify the clothing sense and immediate base."),
+        ("verb", "noun"): ("needs_sense_review", "medium", "The -wear pattern can form clothing-category nouns from verbal bases. Confirm the intended clothing sense and direct derivation."),
+        ("adjective", "noun"): ("needs_sense_review", "medium", "The -wear pattern can form clothing-category nouns from adjectival bases. Confirm the intended clothing sense and direct derivation."),
+    },
+    "suffix:gate": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The modern -gate suffix names a scandal or controversy. Verify that the target is a scandal name based on the source, not an ordinary compound ending in the noun gate."),
+    },
+    "suffix:most": {
+        ("adjective", "adjective"): ("needs_sense_review", "medium", "The -most suffix forms specialized spatial/directional superlatives. Verify the target's superlative sense and base; distinguish from ordinary most and -est."),
+        ("noun", "adjective"): ("needs_sense_review", "low", "Some -most forms use nominal or directional bases. Confirm the target's spatial superlative meaning and immediate base."),
+        ("adverb", "adjective"): ("needs_sense_review", "low", "Some -most forms use adverbial directional bases. Verify the target's spatial superlative meaning and direct source."),
+    },
+    "suffix:an": {
         ("noun", "adjective"): ("needs_sense_review", "medium", "The -an suffix commonly forms origin, association, or characteristic adjectives from place, proper, ideological, or field names. Verify the target sense, name status, and immediate base."),
         ("noun", "noun"): ("needs_sense_review", "low", "The -an suffix can form inhabitant, adherent, or specialist nouns. Confirm the intended lexical sense and direct derivation; distinguish the separately annotated -ian label."),
     },

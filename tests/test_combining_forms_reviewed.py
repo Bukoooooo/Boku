@@ -16,10 +16,10 @@ class ReviewedCombiningFormInventoryTest(unittest.TestCase):
         self.assertTrue(data["policy"]["creates_no_word_family_edges"])
         self.assertTrue(data["policy"]["candidate_inventory_remains_unchanged"])
 
-    def test_five_morpheme_senses_have_dictionary_evidence(self):
+    def test_ten_morpheme_senses_have_dictionary_evidence(self):
         data = json.loads(REVIEWED.read_text(encoding="utf-8"))
         records = {item["form"]: item for item in data["records"]}
-        self.assertEqual(set(records), {"micro", "bio", "photo", "neuro", "auto"})
+        self.assertEqual(set(records), {"micro", "bio", "photo", "neuro", "auto", "electro", "geo", "macro", "mono", "poly"})
         for record in records.values():
             self.assertEqual(record["review_status"], "reviewed_morpheme_class_only")
             self.assertTrue(record["sources"])

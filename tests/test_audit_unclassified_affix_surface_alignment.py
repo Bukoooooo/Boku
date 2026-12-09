@@ -13,7 +13,7 @@ class AffixSurfaceAlignmentTests(unittest.TestCase):
         self.assertEqual(classify_surface(prefix, {"source": "american", "target": "Afroamerican"}), "exact_attachment")
         self.assertEqual(classify_surface(prefix, {"source": "american", "target": "Afro-american"}), "hyphenated_attachment")
         self.assertEqual(classify_surface(prefix, {"source": "american", "target": "afroAmerican"}), "casefold_attachment")
-        self.assertEqual(classify_surface(prefix, {"source": "american", "target": "Afroargentine"}), "exact_attachment")
+        self.assertEqual(classify_surface(prefix, {"source": "argentine", "target": "Afroargentine"}), "exact_attachment")
         self.assertEqual(classify_surface(prefix, {"source": "american", "target": "Afrodescendant"}), "boundary_match_remainder_differs")
         self.assertEqual(classify_surface(prefix, {"source": "american", "target": "African-American"}), "no_exact_boundary_match")
 

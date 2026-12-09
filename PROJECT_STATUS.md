@@ -329,3 +329,14 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - The affix inventory generation with both overlays passed CI in run `48293066753`.
 - The new generic clean classified-affix edge queue is now being generated, excluding the 319-edge combining-form queue to prevent duplicate review entries.
 - Current combining-form edge triage remains 313 likely candidates and 6 held for sense review; all 319 human decisions remain pending and zero edges are approved.
+
+
+## Classified-affix edge queue and triage
+
+- The first generated clean classified-affix queue contains 6,799 edge records across the 31 reviewed suffix/final-combining-form labels.
+- The queue excludes the 319-edge clean combining-form queue, preventing duplicate edge IDs.
+- It preserves each edge's exact source rows, source/target lemmas and POS, endpoint lexical evidence, affix classification, and classification sources.
+- Added a separate generic classified-affix decision ledger and validator. Missing manual decisions default to pending; stale IDs, identity mismatches, and invalid approvals fail validation.
+- Added a conservative POS-aware preassessment engine. It uses reviewed affix meaning plus expected source/target POS transitions, routes ambiguous or layered cases to sense review, and leaves unsupported patterns pending.
+- Manual ledger entries override generated preassessment. Every generated human decision remains pending; no edge is approved and production approval remains false.
+- The new preassessment and compilation workflow is running in CI. Previous queue generation passed CI in run `48293713494`.

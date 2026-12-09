@@ -115,8 +115,8 @@ main{width:100%;}
  <div class="field"><label for="search">Search words</label><input id="search" type="text" placeholder="Find a word..."></div>
  <button id="addToggle" class="primary">＋ Add word</button>
 </section>
-<div class="navtabs"><button id="tabCheat">Spelling rules and explanations</button><div class="navtabs-main"><button id="tabWords" class="active">Vocabulary practice</button><button id="tabBuild">Prefixes & suffixes</button><button id="tabPartPractice">Suffix and prefix practice list</button><button id="tabTransform">Spelling transformations</button></div></div>
-<section id="wordSection">
+<div class="navtabs"><button id="tabCheat" class="active">Spelling rules and explanations</button><div class="navtabs-main"><button id="tabWords">Vocabulary practice</button><button id="tabBuild">Prefixes & suffixes</button><button id="tabPartPractice">Suffix and prefix practice list</button><button id="tabTransform">Spelling transformations</button></div></div>
+<section id="wordSection" class="hidden">
 <div class="summary" id="summary"></div>
  <nav id="wordPagination" class="pagination" aria-label="Vocabulary pages">
   <button id="prevPage" type="button">← Previous</button>
@@ -195,7 +195,7 @@ main{width:100%;}
   </div>
  </div>
 </section>
-<section id="cheatSection" class="hidden">
+<section id="cheatSection">
  <div class="lesson-panel">
   <h2>Spelling rules and explanations</h2>
   <p class="lesson-intro">A small reference page for the basic terms used in spelling lessons. Keep this open whenever a rule mentions vowels or consonants.</p>

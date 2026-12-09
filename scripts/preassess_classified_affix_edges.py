@@ -399,11 +399,66 @@ SUFFIX_SECOND_BATCH_RULES = {
 }
 
 
+SUFFIX_THIRD_BATCH_RULES = {
+    "suffix:ess": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -ess suffix historically forms female person/animal nouns, but its use is restricted and often marked. Verify that the target is genuinely formed from the source and not simply ends in -ess."),
+    },
+    "suffix:some": {
+        ("noun", "adjective"): ("likely_valid_derivational_formation", "medium", "The native -some suffix can form adjectives meaning characterized by or tending to the noun base. Distinguish this from Greek combining-form -some meaning body."),
+        ("adjective", "adjective"): ("needs_sense_review", "low", "The -some ending may be lexicalized or may reflect the native adjective-forming suffix; verify the source meaning."),
+        ("numeral", "noun"): ("needs_sense_review", "medium", "The -some suffix can form collective nouns with numerals, such as threesome. Verify the target sense."),
+    },
+    "suffix:ise": {
+        ("noun", "verb"): ("likely_valid_derivational_formation", "medium", "The -ise ending commonly represents the British spelling of verb-forming -ize; check the specific word's etymology and spelling convention."),
+        ("adjective", "verb"): ("likely_valid_derivational_formation", "medium", "The -ise ending commonly represents the British spelling of verb-forming -ize; check the specific word's etymology and spelling convention."),
+        ("noun", "noun"): ("needs_sense_review", "low", "Some -ise words contain a distinct historical noun-forming element or no separable suffix. Verify the lexical structure."),
+    },
+    "suffix:wise": {
+        ("noun", "adverb"): ("likely_valid_derivational_formation", "medium", "The -wise suffix forms adverbs expressing manner, direction, or position; a later informal 'with reference to' sense also exists."),
+        ("adjective", "adverb"): ("likely_valid_derivational_formation", "medium", "The -wise suffix can form adverbs expressing manner or relation; verify the intended sense."),
+    },
+    "suffix:en": {
+        ("adjective", "verb"): ("likely_valid_derivational_formation", "medium", "The causative -en suffix can form verbs meaning make or become the adjective base."),
+        ("noun", "verb"): ("likely_valid_derivational_formation", "medium", "The causative -en suffix can form verbs meaning provide with or make into the noun base."),
+        ("noun", "adjective"): ("needs_sense_review", "medium", "The -en ending can form material adjectives (golden, ashen), but other -en forms are participial or inflectional. Verify the target sense."),
+        ("verb", "verb"): ("likely_inflectional_or_non_derivational", "low", "Some -en forms are past participles rather than derivational verbs; verify whether this is an inflectional form."),
+    },
+    "suffix:ite": {
+        ("noun", "noun"): ("needs_sense_review", "low", "The -ite suffix has many senses including adherent/person, mineral, chemical product, and other learned formations. Verify the target's specific sense."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "The -ite ending is highly multisense; confirm whether the target is derived from this adjective."),
+        ("noun", "adjective"): ("needs_sense_review", "low", "Some -ite formations are adjectival or relational; verify the specific lexical analysis."),
+        ("verb", "noun"): ("needs_sense_review", "low", "The -ite ending has specialized senses; do not infer a derivation without lexical evidence."),
+    },
+    "suffix:dom": {
+        ("noun", "noun"): ("likely_valid_derivational_formation", "medium", "The -dom suffix forms nouns denoting state, rank, territory, office, or collective status."),
+        ("adjective", "noun"): ("likely_valid_derivational_formation", "medium", "The -dom suffix can form abstract nouns denoting a state or quality from adjectives."),
+    },
+    "suffix:ling": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -ling suffix has diminutive/young-being and associated-person senses; verify the target meaning."),
+        ("adjective", "noun"): ("needs_sense_review", "medium", "The -ling suffix may form a person/thing noun or a lexicalized diminutive; verify the source relation."),
+        ("verb", "noun"): ("needs_sense_review", "medium", "The -ling suffix can form agent/participant nouns, but the specific target sense needs review."),
+        ("adjective", "adverb"): ("needs_sense_review", "low", "The adverbial -ling sense is rare and historical; confirm the intended formation."),
+    },
+    "suffix:ical": {
+        ("noun", "adjective"): ("needs_sense_review", "medium", "The -ical ending may be a variant of -ic or a layered -ic + -al formation. Confirm the immediate base."),
+        ("adjective", "adjective"): ("needs_sense_review", "medium", "The -ical ending can be layered and may differ semantically from the corresponding -ic form. Verify the immediate base."),
+    },
+    "suffix:let": {
+        ("noun", "noun"): ("likely_valid_derivational_formation", "medium", "The diminutive -let suffix forms nouns for smaller objects or beings, with some specialized article/body-part uses."),
+    },
+    "suffix:man": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "Man is a free lexical second element in compounds, not a bound suffix. Check compound structure and whether the target is a lexicalized gendered role."),
+        ("adjective", "noun"): ("needs_sense_review", "medium", "Man is a free lexical compound element; verify the target compound and contemporary lexical sense."),
+        ("verb", "noun"): ("needs_sense_review", "medium", "Man is a free lexical compound element; verify the target compound and immediate base."),
+    },
+}
+
+
 def make_assessment(edge):
     affix_id = edge.get("affix_id")
     source_pos = edge.get("source", {}).get("pos")
     target_pos = edge.get("target", {}).get("pos")
-    rule = RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SECOND_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos))
+    rule = (RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SECOND_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)))
     if rule:
         status, confidence, rationale = rule
     else:

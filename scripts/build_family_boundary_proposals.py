@@ -109,6 +109,25 @@ def build(graph, boundary):
              and p["provenance"].get("license") and p["provenance"].get("source_rows"))
         for p in proposals
     )
+    proposals_by_component = {}
+    for proposal in proposals:
+        component_id = proposal["partition"].get("source_component_index")
+        proposals_by_component.setdefault(component_id, []).append(proposal["proposal_id"])
+    component_dossiers = []
+    for component in boundary.get("split_source_components", []):
+        component_id = component.get("source_component_index")
+        proposal_ids = sorted(proposals_by_component.get(component_id, []))
+        component_dossiers.append({
+            "source_component_index": component_id,
+            "source_base_candidates": component.get("source_base_candidates", []),
+            "cluster_ids": component.get("cluster_ids", []),
+            "cross_cluster_edge_ids": component.get("cross_cluster_edge_ids", []),
+            "proposal_ids": proposal_ids,
+            "proposal_count": len(proposal_ids),
+            "human_decision": "pending",
+            "approved": False,
+        })
+    component_dossiers.sort(key=lambda item: (-item["proposal_count"], item["source_component_index"]))
     return {
         "schema_version": 2, "generated_by": "scripts/build_family_boundary_proposals.py",
         "policy": {
@@ -130,7 +149,7 @@ def build(graph, boundary):
             "approved_proposals": sum(p["approved"] for p in proposals),
             "pending_proposals": sum(p["human_decision"] == "pending" for p in proposals),
         },
-        "proposals": proposals,
+        "proposals": proposals,\n        "component_dossiers": component_dossiers,
     }
 
 

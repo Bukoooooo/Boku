@@ -49,7 +49,9 @@ def build(graph, atlas):
     lemma_index = defaultdict(list)
     pos_counts_by_lemma = defaultdict(set)
     for node_id, node in nodes.items():
-        if node.get("placeholder") or node.get("boku_status") == "not_a_lexical_item":
+        if node.get("boku_status") == "not_a_lexical_item":
+            continue
+        if node.get("placeholder") and node.get("placeholder_reason") != "ambiguous_pos":
             continue
         lexical = node.get("lexical_evidence", {})
         candidate_ids = sorted(memberships.get(node_id, set()))
@@ -58,12 +60,17 @@ def build(graph, atlas):
             node_roles.append("uncovered_cycle_or_directionality_candidate")
         if node.get("boku_status") == "in_boku_vocabulary" and not candidate_ids:
             node_roles.append("boku_anchor_without_neighborhood")
+        if node.get("placeholder_reason") == "ambiguous_pos":
+            node_roles.append("ambiguous_pos_unresolved")
             boku_anchors_without_neighborhood.append(node_id)
         profile = {
             "node_id": node_id,
             "lemma": node.get("lemma"),
             "normalized_lemma": node.get("normalized_lemma", node.get("lemma")),
             "pos": node.get("pos"),
+            "candidate_pos": node.get("candidate_pos", []),
+            "placeholder": node.get("placeholder", False),
+            "placeholder_reason": node.get("placeholder_reason"),
             "boku_status": node.get("boku_status"),
             "lexical_validation_status": lexical.get("validation_status"),
             "scowl_attested": lexical.get("scowl_attested"),

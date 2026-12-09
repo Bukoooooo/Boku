@@ -223,3 +223,18 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - Added docs/COMBINING_FORM_EDGE_DECISION_LEDGER.md.
 - CI now validates and publishes build/word-family-combining-form-decisions.json and .md after generating the clean combining-form edge queue.
 - This layer does not modify the MorphyNet source graph, reviewed combining-form inventory, production vocabulary, production family data, app, offline assets, or main.
+
+
+## Combining-form edge review expansion checkpoint
+
+- Clean edge queue: 319 exact MorphyNet edge records across 26 initial combining-form labels (the full reviewed inventory has 31 forms, including final forms that are not in the prefix-only queue).
+- Individual preliminary assessments recorded in `data/research/combining_form_edge_decisions.json`: 179.
+- Preliminary results: 171 `likely_valid_combining_form_compound`, 8 `needs_sense_review`, and 140 queue records still pending individual assessment.
+- The latest batch added 44 assessments across aero-, astro-, bio-, chemo-, crypto-, cyto-, electro-, ferri-, ferro-, and geo-.
+- All 179 human decisions remain pending. Zero edges are approved. `production_approved` remains false for every entry.
+- Assessment evidence includes Ingo Plag's combining-form analysis, NASA technical terminology, Health Canada and FAO biotechnology glossaries, MedlinePlus word-part references, and specialist sources.
+- Important limitation: preliminary semantic plausibility does not prove immediate derivational direction. Layered derivation and specialist compounds must be assessed individually.
+- Latest commit at checkpoint: `2de3e8a5dbdbc4eaf0509f401a2c337a3c0b6376` (decision ledger), followed by documentation commit `c2cfabc44047a476efd9c5aac1b6bc7b624e9892`.
+- CI run triggered by the ledger commit: https://github.com/Bukoooooo/Boku/actions/runs/48289813358. Verify its final result and generated artifact before treating the checkpoint as validated.
+- All work remains isolated on `research/word-family-expansion-2026-12-09`. Do not merge into `main` or modify production app data without explicit permission.
+

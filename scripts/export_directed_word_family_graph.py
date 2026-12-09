@@ -23,6 +23,10 @@ def stable_id(prefix, payload):
     return "%s:%s" % (prefix, hashlib.sha256(encoded.encode("utf-8")).hexdigest()[:20])
 
 
+def normalize_morpheme(value):
+    return norm(value).strip("-").split("#", 1)[0].replace("-", "")
+
+
 def edit_distance(left, right):
     previous = list(range(len(right) + 1))
     for i, char_left in enumerate(left, 1):
@@ -433,6 +437,25 @@ def main():
             "approved": False,
         })
 
+    combining_form_edge_candidates = []
+    for edge in edges:
+        if edge["morpheme_type"] != "prefix":
+            continue
+        form = normalize_morpheme(edge.get("morpheme", ""))
+        candidate = combining_candidates.get(form)
+        if candidate:
+            edge["morpheme_classification_candidate"] = {
+                "form": candidate["form"],
+                "candidate_class": candidate["candidate_class"],
+                "review_status": candidate["review_status"],
+                "source_meanings": candidate.get("source_meanings", []),
+                "source_examples": candidate.get("source_examples", []),
+                "inventory_blob_sha": combining_inventory_source.get("git_blob_sha"),
+                "inventory_license": combining_inventory_source.get("license"),
+                "approved": False,
+            }
+            combining_form_edge_candidates.append(edge)
+
     incoming_edges = defaultdict(list)
     for edge in edges:
         incoming_edges[edge["target_node_id"]].append(edge)
@@ -538,6 +561,11 @@ def main():
         "large_exploratory_clusters": len(large_clusters),
         "clusters_with_multiple_boku_anchors": len(multiple_anchor_clusters),
         "clusters_needing_boundary_review": len(cluster_review_details),
+        "prefix_edges_matching_combining_form_candidates": len(combining_form_edge_candidates),
+        "distinct_combining_form_candidates_matched": len({
+            edge["morpheme_classification_candidate"]["form"]
+            for edge in combining_form_edge_candidates
+        }),
         "reviewed_clusters_with_potential_bridge_nodes": sum(bool(item["potential_bridge_nodes"]) for item in cluster_review_details),
         "potential_bridge_nodes_in_reviewed_clusters": sum(len(item["potential_bridge_nodes"]) for item in cluster_review_details),
         "clusters_with_anchor_separating_bridges": sum(bool(item["anchor_separating_bridge_nodes"]) for item in cluster_review_details),
@@ -579,6 +607,10 @@ def main():
         "nodes_with_multiple_incoming_edges": multiple_parent_nodes,
         "multiple_parent_details": multiple_parent_details,
         "cluster_review_details": cluster_review_details,
+        "combining_form_edge_candidate_ids": [
+            edge["edge_id"] for edge in combining_form_edge_candidates
+        ],
+        "combining_form_inventory_source": combining_inventory_source,
         "cycle_edge_ids": cycle_edge_ids,
         "integrity_warnings": integrity_warnings,
     }
@@ -587,6 +619,7 @@ def main():
     args.prefix_review_report.parent.mkdir(parents=True, exist_ok=True)
     args.multiple_parent_report.parent.mkdir(parents=True, exist_ok=True)
     args.cluster_review_report.parent.mkdir(parents=True, exist_ok=True)
+    args.combining_form_report.parent.mkdir(parents=True, exist_ok=True)
     args.sense_review_report.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -798,6 +831,45 @@ def main():
         ))
         cluster_lines.append("")
     args.cluster_review_report.write_text("\n".join(cluster_lines) + "\n", encoding="utf-8")
+
+    combining_lines = [
+        "# Combining-form candidate edge review", "",
+        "These are prefix-labelled source edges whose morpheme matches an unreviewed candidate in the separate combining-form inventory.",
+        "The original MorphyNet edge type and morpheme are unchanged. No edge is reclassified or approved.",
+        "Candidate classes come from a research-only inventory and require individual review.", "",
+        "**Matched prefix edges:** %s" % len(combining_form_edge_candidates),
+        "**Distinct candidate forms matched:** %s" % len({
+            edge["morpheme_classification_candidate"]["form"]
+            for edge in combining_form_edge_candidates
+        }),
+        "**Inventory license:** %s" % combining_inventory_source.get("license", "not supplied"),
+        "**Inventory blob SHA:** %s" % combining_inventory_source.get("git_blob_sha", "not supplied"),
+        "",
+    ]
+    by_candidate_form = defaultdict(list)
+    for edge in combining_form_edge_candidates:
+        by_candidate_form[edge["morpheme_classification_candidate"]["form"]].append(edge)
+    for form in sorted(by_candidate_form):
+        candidate = by_candidate_form[form][0]["morpheme_classification_candidate"]
+        combining_lines.extend([
+            "## `%s` (%s)" % (form, candidate["candidate_class"]),
+            "- **Source meanings:** %s" % (", ".join(candidate["source_meanings"]) or "none supplied"),
+            "- **Source examples:** %s" % (", ".join(candidate["source_examples"][:20]) or "none supplied"),
+        ])
+        for edge in sorted(by_candidate_form[form], key=lambda item: (
+            item["source_lemma"], item["target_lemma"], item["source_evidence"]["source_rows"]
+        )):
+            rows = ",".join(str(row) for row in edge["source_evidence"]["source_rows"]) or "not supplied"
+            reasons = ", ".join(edge.get("validation", {}).get("review_reasons", [])) or "no edge-level warning"
+            combining_lines.append(
+                "- `%s#%s -> %s#%s`; original source relation: `%s` / `%s`; "
+                "row(s) %s; validation: %s."
+                % (edge["source_lemma"], edge["source_pos_original"],
+                   edge["target_lemma"], edge["target_pos_original"],
+                   edge["morpheme_type"], edge["morpheme"], rows, reasons)
+            )
+        combining_lines.append("")
+    args.combining_form_report.write_text("\n".join(combining_lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -94,6 +94,10 @@
     {
       "name": "Merriam-Webster, mid- prefix",
       "url": "https://www.merriam-webster.com/dictionary/mid-"
+    },
+    {
+      "name": "Florida Institute for the Professional Development of Adult Educators, Common Prefixes handout",
+      "url": "https://www.floridaipdae.org/dfiles/resources/webinars/032217/IPDAE_Webinar_032217_Handout_VocabularyWorkbook.pdf#page=4"
     }
   ],
   "records": [
@@ -1139,7 +1143,6 @@
         "sufficient→self-sufficient"
       ],
       "source_ids": [
-        2,
         7
       ],
       "edge_review_status": "pending",
@@ -1757,7 +1760,7 @@
       "source_ids": [
         2,
         6,
-        19,
+        21,
         7
       ],
       "edge_review_status": "pending",

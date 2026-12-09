@@ -56,3 +56,8 @@ The generated classified-affix queue contains 6,799 edge records. The first auto
 ## Expanded classified-affix ledger snapshot
 
 After adding the 31 ordinary-prefix classifications, the clean queue and generated ledger now contain 8,857 edges across 59 prefix and 34 suffix/final-combining-form labels. The conservative triage counts are 6,759 likely candidates, 1,201 sense-review cases, 893 pending, and 4 likely inflectional/non-derivational cases. All human decisions remain pending and the compiled ledger reports zero edge approvals. Prefix `in-` remains deliberately routed to sense review because of its negative and locative homonymous senses.
+
+
+## Latest 10,205-edge compilation snapshot
+
+The inventory overlay now covers 186 form labels (109 prefix, 77 suffix) and leaves 1,576 labels unclassified. The clean classified-affix queue and compiled ledger contain 10,205 edges. Automated preliminary assessments: 7,153 likely derivational candidates, 1,694 sense review, 1,353 pending, and 5 likely inflectional/non-derivational. All human decisions remain pending and zero edges are approved.

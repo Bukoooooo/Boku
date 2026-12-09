@@ -82,6 +82,31 @@ class AffixInventoryTests(unittest.TestCase):
         self.assertEqual(record["human_review_status"], "pending")
         self.assertFalse(record["production_approved"])
 
+
+    def test_reviewed_combining_form_overlay_is_applied_to_prefix_only(self):
+        candidates = {"groups": [{"relationships": [
+            {"source": "biology", "target": "astrobiology", "source_pos": "noun",
+             "target_pos": "noun", "morpheme": "astro", "type": "prefix",
+             "source_rows": [20]},
+            {"source": "biology", "target": "biologyist", "source_pos": "noun",
+             "target_pos": "noun", "morpheme": "astro", "type": "suffix",
+             "source_rows": [21]},
+        ]}]}
+        reviewed = {"records": [{
+            "form": "astro",
+            "reviewed_class": "combining_form",
+            "confidence": "high",
+            "senses": [{"meaning": "stars or outer space"}],
+            "caveats": ["The matching edges remain individually unreviewed."],
+            "sources": [{"name": "Dictionary", "url": "https://example.org"}],
+        }]}
+        records, _ = build_inventory(candidates, reviewed_combining_forms=reviewed)
+        by_id = {record["affix_id"]: record for record in records}
+        self.assertEqual(by_id["prefix:astro"]["classification"], "combining_form")
+        self.assertEqual(by_id["suffix:astro"]["classification"], None)
+        self.assertEqual(by_id["prefix:astro"]["classification_senses"][0]["meaning"], "stars or outer space")
+        self.assertFalse(by_id["prefix:astro"]["production_approved"])
+
     def test_empty_morpheme_is_not_an_inventory_item(self):
         candidates = {"groups": [{"relationships": [
             {"source": "x", "target": "y", "morpheme": "", "type": "prefix",

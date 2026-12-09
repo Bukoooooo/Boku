@@ -154,3 +154,6 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - Added regression coverage in `tests/test_export_directed_word_family_graph.py` and added the report to the research workflow artifact.
 - The work remains confined to `research/word-family-expansion-2026-12-09`; no production data, app code, offline assets, or `main` changes.
 - Next: use the report to manually triage the 202 edges, prioritizing the 16 generic placeholder sources and high-confidence semantic mismatches, then record evidence-backed decisions separately from raw source records.
+
+- Added `docs/WORD_FAMILY_PREFIX_SENSE_REVIEW.md` with first-pass human classifications for representative cases, including likely false links, semantic opposites/parallel formations, layered derivation, and a plausible spelling-changing technical relationship.
+- The notes explicitly separate semantic relatedness from direct derivational parentage and preserve all source edges for audit.

@@ -1,0 +1,118 @@
+# Boku Word-Family Expansion Research Log
+
+Research branch: `research/word-family-expansion-2026-12-09`
+Research started: 2026-12-09
+Status: source evaluation; no external dataset imported.
+
+## Goal
+
+Expand Boku's word-family browser from a small curated set into a broad, traceable English derivational-family resource. Preserve the distinction between:
+- inflection (e.g. walk, walks, walked, walking),
+- derivation (e.g. necessity, necessarily, necessitate, unnecessary),
+- compounds,
+- shared spelling that is not a genuine morphological relationship,
+- etymological roots (Latin/Greek/etc.) versus modern English base words.
+
+The user wants extensive coverage, but accuracy and family links matter more than maximizing raw row count.
+
+## Existing Boku baseline
+
+At the checkpoint baseline, Boku had:
+- 9,614 unique vocabulary entries.
+- 40 word-family groups containing 254 unique forms.
+- 66 family forms not present in the vocabulary.
+- POS and syllable metadata already bundled separately.
+
+The existing files are:
+- `vocabulary.json`
+- `word-families.json`
+- `word-metadata.json`
+- `index.html`
+- `sw.js`
+
+Do not replace the existing vocabulary or user-edited chunks wholesale. New family data should be reconciled against the existing files.
+
+## Candidate source evaluation
+
+### 1. MorphyNet (primary candidate for derivational links)
+
+Project: https://github.com/kbatsuren/MorphyNet
+Paper: https://aclanthology.org/2021.sigmorphon-1.5/
+License stated by project: CC BY-SA 3.0.
+Source data: Wiktionary-derived resources.
+
+The project documents derivational records as directed source-word -> target-word relations, with source POS, target POS, morpheme, and relation type (prefix/suffix). It separately contains inflectional paradigms. Its published statistics list English derivational data as 67,412 words and 225,131 forms; these are source-project statistics, not a promise of that many unique Boku family members. This is the strongest first candidate for building directed family trees. Need inspect the actual English files, field format, duplicate handling, and quality before import.
+
+Attribution and share-alike obligations must be preserved if MorphyNet-derived data is redistributed. Keep a source-level provenance field or sidecar manifest for imported relations.
+
+### 2. CatVar via Universal Derivations (valuable secondary candidate)
+
+Project: https://ufal.mff.cuni.cz/universal-derivations
+UDer 1.1 reports the English CatVar resource at 82,675 lexemes, 24,628 relations, and 58,047 families. The listed license is OSL-1.1.
+
+CatVar may add derivational variants and family links not covered by MorphyNet. Before use, inspect the actual CatVar license text, data fields, relation semantics, and redistribution compatibility. Do not assume OSL-1.1 is equivalent to a Creative Commons license.
+
+### 3. BAWF British and American Word Families Project (large candidate, pending license clarification)
+
+Project: https://cgg-projects.github.io/BAWF_V1/
+The site describes curated and full word-family datasets, compound data, roots, affixes, frequency and familiarity measures, and downloadable compressed CSV files. It describes the project as open/Creative Commons, but the inspected landing page does not identify a precise Creative Commons license version or provide enough detail to establish redistribution conditions.
+
+The site also warns that AI-informed morphology may contain errors. Treat it as a candidate for discovery, comparison, and validation, not an unquestioned gold standard. Obtain the exact license and inspect the dataset documentation before copying any data into Boku.
+
+### 4. Open English WordNet (supporting lexical validation, not a family generator)
+
+Project: https://github.com/globalwordnet/english-wordnet
+Useful for lexical entries, senses, and semantic relations. WordNet synsets and semantic links are not equivalent to derivational word-family relationships. Use as a validation/enrichment source only where its license and data model fit.
+
+### 5. UniMorph (supporting inflection, not the main derivational source)
+
+Project: https://unimorph.github.io/
+UniMorph provides lemma-to-inflected-form paradigms and standardized grammatical features. It can help distinguish inflected forms from derived lexemes, but it should not be treated as a comprehensive derivational-family database. Verify the English dataset's own license and exact coverage before use.
+
+### 6. MorphoLex-EN (do not import into the app without a separate rights review)
+
+The reviewed derivative resource explicitly excludes analyses originating only from MorphoLex-EN because of its non-commercial license. Boku's current goal is a personal offline tool, but avoid adding restrictive data until the user explicitly approves the implications and the original terms are checked.
+
+## Proposed data model
+
+Do not flatten all relationships into one undifferentiated family list. Preserve directed edges where the source provides them.
+
+Suggested normalized relation record:
+- `source_word`
+- `target_word`
+- `relation_type` (derivation, inflection, compound, variant, etc.)
+- `morpheme`
+- `morpheme_type` (prefix/suffix/infix/other, when supplied)
+- `source_pos`
+- `target_pos`
+- `source_dataset`
+- `source_record_id` (when available)
+- `confidence` or `review_status`
+
+Boku's UI may render connected forms as a family tree or network, but should not imply that every member derives directly from the displayed base if the source only establishes a chain of relations.
+
+## Validation rules before import
+
+1. Normalize case and Unicode consistently; preserve display spelling.
+2. Deduplicate identical directed relations while retaining all provenance.
+3. Distinguish inflection from derivation.
+4. Do not connect words merely because they share letters or a common ending.
+5. Check that each candidate target is a plausible English lexical item; flag proper nouns, abbreviations, archaic/rare forms, and spelling variants.
+6. Preserve source POS and target POS. Do not invent POS labels.
+7. Do not merge homographs or unrelated senses into a family without evidence.
+8. Compare source relationships against the existing Boku vocabulary and family groups.
+9. Keep family forms that are valid but absent from `vocabulary.json` in a review queue; do not silently create incomplete dictionary entries.
+10. Validate JSON, referential integrity, family connectivity, offline cache coverage, and app performance before merging.
+
+## Next actions
+
+- [ ] Inspect MorphyNet's English derivational and inflectional files and exact format.
+- [ ] Inspect CatVar's data and OSL-1.1 terms.
+- [ ] Resolve BAWF's exact dataset license and download metadata.
+- [ ] Build a small test extraction for several known families (including separate, necessity, necessary, necessitate, and unnecessary).
+- [ ] Compare precision and coverage across sources before choosing an import strategy.
+- [ ] Design a reproducible script and a provenance manifest before producing a large JSON update.
+
+## Current decision
+
+MorphyNet is the leading candidate for the first derivational relation import because it explicitly provides directed derivational relations and POS/morpheme information under a stated CC BY-SA 3.0 license. CatVar is a promising complementary source, pending terms review. BAWF is a large discovery source but remains on hold until its exact license is confirmed. No external dataset has been copied into Boku yet.

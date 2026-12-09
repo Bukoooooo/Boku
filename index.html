@@ -116,6 +116,11 @@ main{width:100%;}
 <div class="navtabs"><button id="tabWords" class="active">Vocabulary practice</button><button id="tabBuild">Prefixes & suffixes</button><button id="tabPartPractice">Suffix and prefix practice list</button><button id="tabTransform">Spelling transformations</button><button id="tabCheat">Quick cheat sheet</button></div>
 <section id="wordSection">
 <div class="summary" id="summary"></div>
+ <nav id="wordPagination" class="pagination" aria-label="Vocabulary pages">
+  <button id="prevPage" type="button">← Previous</button>
+  <span id="pageInfo" class="small" aria-live="polite"></span>
+  <button id="nextPage" type="button">Next →</button>
+ </nav>
 <div class="part-legend"><strong>Word-part colours:</strong><span><b class="blue">Blue</b> = prefix (beginning)</span><span><b class="red">Red</b> = suffix (ending)</span><span>Normal colour = root / remaining letters</span><span class="small">Highlights show likely patterns; check the word family because not every matching ending is a true suffix.</span></div>
 <section id="addPanel" class="add-panel hidden">
  <h3>Add a word to your list</h3>
@@ -129,11 +134,6 @@ main{width:100%;}
  <div class="actions"><button id="saveNew" class="primary">Add to list</button><button id="cancelAdd">Cancel</button><span id="addFeedback" class="small"></span></div>
 </section>
 <div id="wordList"></div>
- <nav id="wordPagination" class="pagination" aria-label="Vocabulary pages">
-  <button id="prevPage" type="button">← Previous</button>
-  <span id="pageInfo" class="small" aria-live="polite"></span>
-  <button id="nextPage" type="button">Next →</button>
- </nav>
 </section>
 <section id="buildSection" class="hidden">
  <div class="lesson-panel">
@@ -2472,7 +2472,6 @@ function render(){
  $('pageInfo').textContent=`Page ${currentPage+1} of ${pageCount}`;
  $('prevPage').disabled=currentPage===0;
  $('nextPage').disabled=currentPage>=pageCount-1;
- $('wordPagination').classList.toggle('hidden',list.length<=WORDS_PER_PAGE);
  $('wordList').querySelectorAll('[data-audio]').forEach(b=>b.onclick=()=>speak(words.find(w=>w.id===b.dataset.audio).word));
  $('wordList').querySelectorAll('[data-part-audio]').forEach(part=>part.onclick=()=>speak(part.dataset.partAudio));
  $('wordList').querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const id=b.dataset.fav;favorites.has(id)?favorites.delete(id):favorites.add(id);persist();render()});

@@ -11,7 +11,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
 
     def test_expected_high_frequency_suffix_inventory_is_present(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 140)
+        self.assertEqual(len(records), 149)
         ids = {record["affix_id"] for record in records}
         for suffix in (
             "ly", "ness", "er", "able", "less", "like", "ing", "y",
@@ -23,7 +23,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
             "ese", "ette", "scape", "worthy", "esque", "ance", "ine",
             "ant", "wards", "ence", "ible", "ory", "ster", "ase", "th",
             "itis", "ome", "ess", "some", "ise", "wise", "en", "ite",
-            "dom", "ling", "ical", "let", "man", "ous", "age", "an", "ie", "s", "wide", "free", "wear", "gate", "most", "in", "le", "o", "son", "woman", "ville", "work", "land", "side", "fest", "fy", "tion", "eer", "ics", "ative", "arian", "iform", "osis", "kin", "ium", "iferous", "ferous", "phile", "ure", "athon", "core", "ual", "ably", "fold", "craft", "omics", "aholic", "t", "n", "ar", "on", "et", "ton", "speak", "kind", "ia", "ide", "ridden", "burger", "atory", "genic", "phobic", "holic", "bound", "ologist", "bot", "centric", "emia", "oma", "ious", "icity",
+            "dom", "ling", "ical", "let", "man", "ous", "age", "an", "ie", "s", "wide", "free", "wear", "gate", "most", "in", "le", "o", "son", "woman", "ville", "work", "land", "side", "fest", "fy", "tion", "eer", "ics", "ative", "arian", "iform", "osis", "kin", "ium", "iferous", "ferous", "phile", "ure", "athon", "core", "ual", "ably", "fold", "craft", "omics", "aholic", "t", "n", "ar", "on", "et", "ton", "speak", "kind", "ia", "ide", "ridden", "burger", "atory", "genic", "phobic", "holic", "bound", "ologist", "bot", "centric", "emia", "oma", "ious", "icity", "phobe", "ana", "ty", "yl", "aceous", "person", "off", "ass", "tard",
         ):
             self.assertIn("suffix:" + suffix, ids)
 
@@ -268,6 +268,35 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
         self.assertIn("blood condition", by_id["suffix:emia"]["rationale"])
         self.assertIn("tumor", by_id["suffix:oma"]["rationale"])
         self.assertIn("-ic + -ity", by_id["suffix:icity"]["rationale"])
+
+
+
+    def test_fourteenth_batch_preserves_specialized_and_sensitive_suffix_labels(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "suffix:phobe": "person_noun_combining_form_corresponding_to_phobia",
+            "suffix:ana": "collection_and_memorabilia_noun_suffix",
+            "suffix:ty": "homonymous_abstract_quality_and_tens_suffixes",
+            "suffix:yl": "chemical_radical_naming_suffix",
+            "suffix:aceous": "learned_adjective_forming_suffix",
+            "suffix:person": "gender_neutral_role_and_number_compound_element",
+            "suffix:off": "particle_derived_compound_noun_element",
+            "suffix:ass": "vulgar_colloquial_intensifying_and_nominalizing_morpheme",
+            "suffix:tard": "highly_derogatory_ableist_libfix",
+        }
+        for key, classification in expected.items():
+            self.assertEqual(by_id[key]["classification"], classification)
+            self.assertTrue(by_id[key]["source_ids"])
+            self.assertEqual(by_id[key]["edge_review_status"], "pending")
+            self.assertFalse(by_id[key]["edge_approved"])
+            self.assertFalse(by_id[key]["production_approved"])
+        self.assertIn("two historically unrelated suffixes", by_id["suffix:ty"]["rationale"])
+        self.assertIn("monovalent radicals", by_id["suffix:yl"]["rationale"])
+        self.assertIn("not a bound suffix", by_id["suffix:person"]["rationale"])
+        self.assertIn("vulgar", by_id["suffix:ass"]["rationale"])
+        self.assertIn("ableist", by_id["suffix:tard"]["rationale"])
+        self.assertEqual(by_id["suffix:ass"]["illustrative_examples"], [])
+        self.assertEqual(by_id["suffix:tard"]["illustrative_examples"], [])
 
 
 

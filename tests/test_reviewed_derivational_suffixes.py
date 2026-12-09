@@ -531,7 +531,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
         self.assertIn("separate productive suffix", by_id["suffix:icide"]["rationale"])
         self.assertIn("reanalysis", by_id["suffix:icide"]["rationale"])
         self.assertIn("blends", by_id["suffix:sploitation"]["rationale"])
-        self.assertIn("not a regular suffix", by_id["suffix:sploitation"]["rationale"])
+        self.assertIn("as a regular suffix", by_id["suffix:sploitation"]["rationale"])
 
 
 if __name__ == "__main__":

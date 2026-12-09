@@ -137,6 +137,38 @@ def build(graph):
                 "approved": False,
             })
 
+    anchor_covered_ids = set(anchor_memberships)
+    anchor_covered_ids.update(item["anchor_node_id"] for item in anchor_records)
+    root_covered_ids = set(root_memberships)
+    root_covered_ids.update(item["source_root_candidate_node_id"] for item in source_root_records)
+    source_node_ids = {
+        node_id for node_id, node in nodes.items()
+        if node.get("boku_status") == "source_attested_not_in_boku" and not node.get("placeholder")
+    }
+    uncovered_ids = source_node_ids - anchor_covered_ids - root_covered_ids
+    uncovered_source_nodes = []
+    for node_id in uncovered_ids:
+        node = nodes[node_id]
+        cluster_ids = node.get("exploratory_cluster_ids", [])
+        incoming_ids, outgoing_ids = [], []
+        for cluster_id in cluster_ids:
+            for edge in edges_by_cluster.get(cluster_id, []):
+                if edge.get("target_node_id") == node_id:
+                    incoming_ids.append(edge["edge_id"])
+                if edge.get("source_node_id") == node_id:
+                    outgoing_ids.append(edge["edge_id"])
+        lexical = node.get("lexical_evidence", {})
+        uncovered_source_nodes.append({
+            "node_id": node_id, "lemma": node.get("lemma"), "pos": node.get("pos"),
+            "cluster_ids": cluster_ids,
+            "incoming_within_cluster_edge_ids": sorted(set(incoming_ids)),
+            "outgoing_within_cluster_edge_ids": sorted(set(outgoing_ids)),
+            "validation_status": lexical.get("validation_status"),
+            "review_reasons": lexical.get("review_reasons", []),
+            "human_decision": "pending",
+        })
+    uncovered_source_nodes.sort(key=lambda item: (item["lemma"] or "", item["pos"] or "", item["node_id"]))
+
     shared = [
         {"node_id": node_id, "lemma": nodes[node_id].get("lemma"), "pos": nodes[node_id].get("pos"),
          "boku_status": nodes[node_id].get("boku_status"), "reachable_from_anchor_node_ids": sorted(set(anchor_ids))}
@@ -175,14 +207,14 @@ def build(graph):
             ),
             "clusters_without_source_root_candidates": clusters_without_source_roots,
             "candidate_member_memberships_from_source_roots": sum(len(item["candidate_member_node_ids"]) for item in source_root_records),
-            "unique_candidate_members_from_source_roots": len(root_memberships),
+            "unique_candidate_members_from_source_roots": len(root_memberships),\n            "source_nodes_covered_by_anchor_or_root_neighborhoods": len(source_node_ids & (anchor_covered_ids | root_covered_ids)),\n            "source_nodes_not_covered_by_anchor_or_root_neighborhoods": len(uncovered_source_nodes),
             "candidate_edge_memberships_from_source_roots": sum(len(item["candidate_edge_ids"]) for item in source_root_records),
             "approved_neighborhoods": 0,
             "pending_neighborhoods": len(anchor_records) + len(source_root_records),
         },
         "anchor_neighborhoods": anchor_records,
         "source_root_neighborhoods": source_root_records,
-        "shared_candidate_members": shared,
+        "shared_candidate_members": shared,\n        "uncovered_source_nodes": uncovered_source_nodes,
     }
 
 
@@ -221,6 +253,15 @@ def main():
             len(item["candidate_member_node_ids"]), len(item["candidate_edge_ids"]),
             ", ".join(item["reachable_other_boku_anchor_node_ids"]) or "none",
             ", ".join(item["review_reason_counts"].keys()) or "none"))
+    lines += ["", "## Source nodes not reached from any Boku anchor or source-root candidate", "",
+              "These source-attested candidate nodes are not reachable from the current directed neighborhoods. They are preserved with their local edge IDs for cycle and directionality review; they are not silently discarded.", "",
+              "| Node | POS | Clusters | Incoming edges | Outgoing edges | Validation |",
+              "|---|---|---|---:|---:|---|"]
+    for item in result["uncovered_source_nodes"]:
+        lines.append("| {} | {} | {} | {} | {} | {} |".format(
+            item["lemma"], item["pos"], ", ".join(item["cluster_ids"]),
+            len(item["incoming_within_cluster_edge_ids"]), len(item["outgoing_within_cluster_edge_ids"]),
+            item["validation_status"] or "unknown"))
     lines += ["", "## Shared candidate members", "",
               "These lexical nodes are reachable from more than one Boku anchor within the same exploratory cluster. This is an overlap signal, not proof that the anchors belong to one family.", "",
               "| Member | POS | Reachable from anchors |", "|---|---|---|"]

@@ -92,3 +92,28 @@ Edges without a specific ledger entry default to pending. This means the remaini
 The generated queue supplies source and target POS, Boku membership, SCOWL attestation, WordNet POS and glosses, and MorphyNet source rows. WordNet glosses support sense comparison but do not establish derivational history. The reviewed `auto-` combining-form classification supplies morpheme-level evidence, not edge-level approval.
 
 This ledger is deliberately separate from the raw MorphyNet graph, the curated combining-form inventory, and all production app data.
+
+
+## Expanded first-pass batch: 2026-12-09
+
+A second evidence-based preliminary batch adds 44 edge-specific assessments from the remaining clean queue. The entries cover `aero-`, `astro-`, `bio-`, `chemo-`, `crypto-`, `cyto-`, `electro-`, `ferri-`, `ferro-`, and `geo-`. The assessment uses technical glossaries and specialist references where available, alongside the general linguistic distinction between combining forms and ordinary affixes.
+
+The expanded ledger now contains 179 individually assessed edge records:
+
+- 171 are marked `likely_valid_combining_form_compound`.
+- 8 remain marked `needs_sense_review` from the earlier batch.
+- 140 of the 319 clean queue records still default to pending because they have not yet received an individual preliminary assessment.
+- All 179 recorded human decisions remain pending.
+- Zero edges are approved, and production approval remains false.
+
+This batch is still triage, not final approval. A plausible semantic compound does not by itself prove that the MorphyNet source-target pair is the immediate derivational route. Human review must still distinguish direct formation from layered derivation, technical specialization, and merely related terms. Source rows remain preserved in the generated queue; the ledger is keyed by the exact edge IDs and the CI validator rejects stale IDs.
+
+The newly assessed items deliberately do not include uncertain or non-transparent cases such as the stadium sense of `astrodome`, possible clipped or coined formations, or ambiguous technical compounds without adequate evidence. These remain pending rather than being forced into a positive or negative decision.
+
+The expanded batch draws on:
+- Ingo Plag's treatment of initial and final combining forms and their combinatorial behavior.
+- NASA's technical thesaurus for biological and scientific terminology.
+- Health Canada's biotechnology glossary and the FAO biotechnology glossary.
+- MedlinePlus word-part references for medical combining forms.
+- Specialist terminology sources for the biological and astro- domains.
+

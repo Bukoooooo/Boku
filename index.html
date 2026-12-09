@@ -2401,6 +2401,45 @@ function cambridgeUrl(word){return 'https://dictionary.cambridge.org/dictionary/
 function voices(){if(!('speechSynthesis'in window))return;const chosen=$('voice').value;const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));$('voice').innerHTML='<option value="">Default English voice</option>'+vs.map(v=>`<option value="${esc(v.name)}">${esc(v.name)} · ${esc(v.lang)}</option>`).join('');if(vs.some(v=>v.name===chosen))$('voice').value=chosen}
 if('speechSynthesis'in window){voices();speechSynthesis.onvoiceschanged=voices}
 function speak(word){if(!('speechSynthesis'in window)){alert('Audio is not supported by this browser.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word);u.lang='en-US';u.rate=+$('speed').value;const v=speechSynthesis.getVoices().find(v=>v.name===$('voice').value);if(v)u.voice=v;speechSynthesis.speak(u)}
+function autoVisualChunks(word){
+ const {prefix,suffix}=wordParts(word);
+ let stem=word.toLowerCase().slice(prefix.length,suffix?word.length-suffix.length:undefined);
+ const chunks=[];
+ if(prefix)chunks.push(prefix);
+ while(stem.length>3){
+  const size=stem.length===4||stem.length===5||stem.length===7?2:3;
+  chunks.push(stem.slice(0,size));
+  stem=stem.slice(size);
+ }
+ if(stem)chunks.push(stem);
+ if(suffix)chunks.push(suffix);
+ return chunks.length?chunks:[word];
+}
+async function loadVocabulary(){
+ try{
+  const response=await fetch('./vocabulary.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('Vocabulary file could not be loaded');
+  const entries=await response.json();
+  const known=new Set(words.map(w=>w.word.toLowerCase()));
+  let added=0;
+  entries.forEach((entry,index)=>{
+   if(!Array.isArray(entry)||!entry[0])return;
+   const word=String(entry[0]).trim();
+   const key=word.toLowerCase();
+   if(!/^[a-z][a-z'-]*$/i.test(word)||known.has(key))return;
+   known.add(key);
+   const group=Math.min(5,Math.max(1,Number(entry[1])||5));
+   words.push({
+    id:'v'+index,word,group,definition:String(entry[2]||''),
+    chunks:(chunkEdits[word]||autoVisualChunks(word).join('|')).split('|'),
+    root:String(entry[3]||word),rootExample:'',custom:false
+   });
+   added++;
+  });
+  render();
+  console.info('Boku vocabulary loaded:',added,'new words from',entries.length,'source entries.');
+ }catch(error){console.warn('Boku vocabulary expansion unavailable:',error)}
+}
 function render(){
  const q=$('search').value.trim().toLowerCase(),f=$('filter').value;
  const list=words.filter(w=>(!q||w.word.toLowerCase().includes(q))&&(f==='all'||(f==='favorites'?favorites.has(w.id):(f==='custom'?w.custom:!w.custom&&w.group===+f))));
@@ -2626,6 +2665,7 @@ $('changeNext').onclick=()=>{changeIndex++;showChangeQuestion()};$('changeHear')
 
 $('theme').value='dark';
 render();
+loadVocabulary();
 </script>
 <script>
 if ('serviceWorker' in navigator) {

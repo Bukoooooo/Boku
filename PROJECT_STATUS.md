@@ -530,3 +530,18 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - The latest full workflow run `48300743092` completed successfully.
 - Newly reviewed suffixes include -an, -ie, -s, -wide, -free, -wear, -gate, and -most, preserving the differences among derivation, inflection, clipping, and compound-forming elements.
 - Research branch only. `main` and the live app remain untouched.
+
+
+## Verified 356-label research milestone
+
+- Full workflow run `48301766177` (run #399) completed successfully on 2026-12-09. All 35 workflow steps passed, including source validation, graph audit/export, edge queues, tests, and decision-ledger compilation.
+- Artifact ID: `16284621280`; SHA-256: `9043ae2fa8c272b5cb983bdf117966e415573b4a547e36fa4b8c11d9db86debe`.
+- The inventory contains 1,762 MorphyNet affix labels and 129,521 source derivational edge records. Verified form-level classifications now cover 356 labels; 1,406 remain unclassified.
+- Clean classified-affix edge queue: 10,782 exact edge records. The separate clean combining-form queue remains 319 records. Combined non-overlapping human-review workload: 11,101 edge records.
+- Classified-affix preliminary triage: 7,184 likely derivational candidates, 1,991 requiring sense review, 1,602 pending, and 5 likely inflectional/non-derivational. All 10,782 human decisions remain pending; zero edge approvals and zero production approvals.
+- Combining-form queue: 313 preliminary likely candidates and 6 needing sense review. All 319 human decisions remain pending; zero edge approvals and zero production approvals.
+- The latest 10-form suffix/compound-element batch (`-in`, `-le`, `-o`, `-son`, `-woman`, `-ville`, `-work`, `-land`, `-side`, `-fest`) accounts for 985 source edge records; 72 entered the clean queue and all 72 were routed to sense review or remained pending. None were automatically approved. The free-compound, surname, historical, and combining-form distinctions are preserved.
+- The classified-affix queue excludes 104,748 records requiring separate edge validation and 319 records in the separate combining-form queue. Unclassified labels remain outside the clean review queue.
+- Research branch comparison: 407 commits ahead of `main`, 0 behind. No production app or vocabulary changes and no merge to `main`.
+- Workflow: https://github.com/Bukoooooo/Boku/actions/runs/48301766177
+- Artifact expires 2027-01-08. Research remains isolated on `research/word-family-expansion-2026-12-09`.

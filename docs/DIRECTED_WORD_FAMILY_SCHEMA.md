@@ -61,7 +61,9 @@ Suggested edge fields:
 | `relation_kind` | Derivation, compounding, conversion, allomorph, or other reviewed relation |
 | `morpheme_type` | Prefix, suffix, infix, compound, or unknown |
 | `morpheme` | Exact source annotation, e.g. `un`, `ly`, `ation` |
-| `source_pos` / `target_pos` | Original POS labels, retained even if they differ from node POS |
+| `source_pos` / `target_pos` | POS used to resolve the endpoint node |
+| `source_pos_original` / `target_pos_original` | Exact normalized source annotations, including `unknown` |
+| `source_pos_resolution` / `target_pos_resolution` | Whether POS came from the source annotation, a single-POS fallback, or remains ambiguous |
 | `source_evidence` | Dataset, version/commit, source row or record ID, license |
 | `validation` | Lexical support, POS agreement, shape warnings, and review notes |
 | `review_status` | Candidate, accepted, rejected, or disputed |

@@ -11,7 +11,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
 
     def test_expected_high_frequency_suffix_inventory_is_present(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 116)
+        self.assertEqual(len(records), 124)
         ids = {record["affix_id"] for record in records}
         for suffix in (
             "ly", "ness", "er", "able", "less", "like", "ing", "y",
@@ -23,7 +23,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
             "ese", "ette", "scape", "worthy", "esque", "ance", "ine",
             "ant", "wards", "ence", "ible", "ory", "ster", "ase", "th",
             "itis", "ome", "ess", "some", "ise", "wise", "en", "ite",
-            "dom", "ling", "ical", "let", "man", "ous", "age", "an", "ie", "s", "wide", "free", "wear", "gate", "most", "in", "le", "o", "son", "woman", "ville", "work", "land", "side", "fest", "fy", "tion", "eer", "ics", "ative", "arian", "iform", "osis", "kin", "ium", "iferous", "ferous", "phile", "ure", "athon", "core", "ual", "ably", "fold", "craft", "omics", "aholic",
+            "dom", "ling", "ical", "let", "man", "ous", "age", "an", "ie", "s", "wide", "free", "wear", "gate", "most", "in", "le", "o", "son", "woman", "ville", "work", "land", "side", "fest", "fy", "tion", "eer", "ics", "ative", "arian", "iform", "osis", "kin", "ium", "iferous", "ferous", "phile", "ure", "athon", "core", "ual", "ably", "fold", "craft", "omics", "aholic", "t", "n", "ar", "on", "et", "ton", "speak", "kind",
         ):
             self.assertIn("suffix:" + suffix, ids)
 
@@ -152,6 +152,26 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
             self.assertFalse(by_id[key]["edge_approved"])
             self.assertFalse(by_id[key]["production_approved"])
         self.assertIn("otherkin", by_id["suffix:kin"]["rationale"])
+
+
+    def test_eleventh_batch_distinguishes_inflectional_endings_and_place_compounds(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "suffix:t": "heterogeneous_surface_ending_with_inflectional_t_allomorphs",
+            "suffix:n": "heterogeneous_surface_ending_with_inflectional_n_allomorphs",
+            "suffix:ar": "multisense_agent_and_relation_suffix",
+            "suffix:on": "technical_particle_and_minimal_unit_suffix",
+            "suffix:et": "historical_diminutive_noun_suffix",
+            "suffix:ton": "historical_toponymic_settlement_element",
+            "suffix:speak": "modern_compound_forming_combining_element",
+            "suffix:kind": "free_category_compound_element",
+        }
+        for key, classification in expected.items():
+            self.assertEqual(by_id[key]["classification"], classification)
+            self.assertFalse(by_id[key]["edge_approved"])
+            self.assertFalse(by_id[key]["production_approved"])
+        self.assertIn("not one coherent", by_id["suffix:t"]["rationale"])
+        self.assertIn("not one general", by_id["suffix:n"]["rationale"])
 
     def test_every_classification_has_evidence_and_no_edge_approval(self):
         self.assertTrue(self.data["shared_sources"])

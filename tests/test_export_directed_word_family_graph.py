@@ -16,7 +16,9 @@ class DirectedGraphExportTest(unittest.TestCase):
                 {"word": "alpha", "pos": ["noun", "adjective"], "status": "in_boku_vocabulary",
                  "lexical_validation": {"wordnet_pos": ["noun", "adjective"]}},
                 {"word": "beta", "pos": ["noun"], "status": "source_attested_not_in_boku",
-                 "lexical_validation": {"wordnet_pos": ["noun"]}},
+                 "lexical_validation": {"wordnet_pos": ["noun"],
+                                        "wordnet_senses": [{"pos": "noun", "gloss": "a sample definition",
+                                                            "lemmas": ["beta"]}]}},
                 {"word": "gamma", "pos": ["noun"], "status": "source_attested_not_in_boku",
                  "lexical_validation": {"wordnet_pos": ["noun"]}},
                 {"word": "delta", "pos": ["noun"], "status": "source_attested_not_in_boku",
@@ -92,12 +94,14 @@ class DirectedGraphExportTest(unittest.TestCase):
             review_report = root / "prefix-review.md"
             multiple_parent_report = root / "multiple-parent-review.md"
             cluster_review_report = root / "cluster-review.md"
+            sense_review_report = root / "sense-review.md"
             subprocess.run([
                 sys.executable, str(SCRIPT), "--graph-audit", str(source),
                 "--out", str(output), "--report", str(report),
                 "--prefix-review-report", str(review_report),
                 "--multiple-parent-report", str(multiple_parent_report),
                 "--cluster-review-report", str(cluster_review_report),
+                "--sense-review-report", str(sense_review_report),
             ], check=True, capture_output=True, text=True)
 
             result = json.loads(output.read_text(encoding="utf-8"))
@@ -156,6 +160,8 @@ class DirectedGraphExportTest(unittest.TestCase):
             self.assertIn("beta#noun", multiple_parent_report.read_text(encoding="utf-8"))
             self.assertTrue(cluster_review_report.exists())
             self.assertIn("`alpha`, `gamma`", cluster_review_report.read_text(encoding="utf-8"))
+            self.assertTrue(sense_review_report.exists())
+            self.assertIn("a sample definition", sense_review_report.read_text(encoding="utf-8"))
             self.assertEqual(result["stats"]["clusters_with_multiple_boku_anchors"], 1)
             cluster_details = result["cluster_review_details"][0]
             self.assertIn("beta#noun", {

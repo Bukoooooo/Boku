@@ -21,6 +21,8 @@ class WordFamilyCandidateIndexTests(unittest.TestCase):
             "edges": [
                 {"edge_id": "e1", "source_node_id": "base#noun", "target_node_id": "shared#noun",
                  "relation_kind": "derivation", "morpheme_type": "suffix", "morpheme": "ed",
+                 "source_pos": "noun", "target_pos": "noun", "source_pos_original": "noun", "target_pos_original": "noun",
+                 "source_pos_resolution": "source_annotation", "target_pos_resolution": "source_annotation",
                  "source_evidence": {"dataset": "MorphyNet", "source_rows": [12]},
                  "validation": {"status": "review_required", "review_reasons": ["needs_review"]}},
                 {"edge_id": "e2", "source_node_id": "base#verb", "target_node_id": "shared#noun",
@@ -54,6 +56,9 @@ class WordFamilyCandidateIndexTests(unittest.TestCase):
         self.assertEqual(edge["target"]["lemma"], "shared")
         self.assertEqual(edge["source_evidence"]["dataset"], "MorphyNet")
         self.assertEqual(edge["source_evidence"]["source_rows"], [12])
+        self.assertEqual(edge["relationship"]["source_pos"], "noun")
+        self.assertEqual(edge["relationship"]["source_pos_original"], "noun")
+        self.assertEqual(edge["relationship"]["source_pos_resolution"], "source_annotation")
         self.assertEqual(edge["validation"]["review_reasons"], ["needs_review"])
         self.assertFalse(edge["approved"])
         self.assertEqual(out["stats"]["approved_candidate_edges"], 0)

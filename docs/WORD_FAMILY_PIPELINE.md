@@ -9,7 +9,7 @@ Generate a separate, reviewable candidate database of English derivational word 
 - Upstream-reported English derivational instances: 225,131
 - License: CC BY-SA 3.0
 - Citation: Khuyagbaatar Batsuren, Gábor Bella, and Fausto Giunchiglia (2021), “MorphyNet: a Large Multilingual Database of Derivational and Inflectional Morphology,” SIGMORPHON 2021.
-- Columns: language, source word, target word, source POS, target POS, morpheme, relation type.
+- The English-specific TSV has six columns: source word, target word, source POS, target POS, morpheme, relation type. Language is encoded by the eng/ directory.
 
 Only the derivational file is used. Inflectional paradigms must not be mixed into derivational families.
 

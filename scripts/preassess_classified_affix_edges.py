@@ -710,11 +710,38 @@ SUFFIX_FOURTH_BATCH_RULES = {
 }
 
 
+# Tenth suffix batch: multiplicative, technical, and free compound elements.
+SUFFIX_FIFTH_BATCH_RULES = {
+    "suffix:fold": {
+        ("noun", "adjective"): ("needs_sense_review", "medium", "The -fold suffix forms multiplicative adjectives from numerical or quantity expressions. Confirm that the source is being used numerically and that the target means the stated number of times/parts; ordinary noun-to-adjective spelling matches are insufficient."),
+        ("noun", "adverb"): ("needs_sense_review", "medium", "The -fold suffix can form multiplicative adverbs from numerical or quantity expressions. Verify the numerical sense and the target's adverbial use."),
+        ("numeral", "adjective"): ("needs_sense_review", "medium", "The -fold suffix forms multiplicative adjectives from numerals. Confirm the exact numerical reading and target sense."),
+        ("numeral", "adverb"): ("needs_sense_review", "medium", "The -fold suffix forms multiplicative adverbs from numerals. Confirm the exact numerical reading and target sense."),
+        ("adjective", "adjective"): ("needs_sense_review", "low", "Some -fold formations use quantity adjectives such as manyfold. Verify that the source expresses quantity and the target has the multiplicative sense."),
+    },
+    "suffix:craft": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The source label -craft is treated as a free compound-forming second element meaning skill, trade, or activity, not automatically as a bound suffix. Verify the compound meaning and immediate base."),
+        ("verb", "noun"): ("needs_sense_review", "low", "Some -craft compounds may use verbal bases. Verify the compound meaning and do not assume suffixation from the ending alone."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some -craft formations may use adjectival first elements. Confirm the compound structure and intended sense."),
+    },
+    "suffix:omics": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The technical -omics element denotes a field studying or analysing a large set of entities/data and is layered from -ome + -ics. Verify the scientific field sense, the source concept, and the immediate base."),
+        ("verb", "noun"): ("needs_sense_review", "low", "Some technical -omics formations use verbal or clipped bases. Verify the intended scientific field and the immediate base."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some technical -omics formations use adjectival or clipped bases. Verify the field meaning and immediate base."),
+    },
+    "suffix:aholic": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The humorous -aholic libfix forms informal nouns for an obsession or strong attachment. Verify the intended base, tone, clipping, and whether the target is an established lexical item or nonce formation."),
+        ("verb", "noun"): ("needs_sense_review", "low", "Some -aholic coinages use verbal or clipped bases. Verify the intended humorous obsession sense and lexical status."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some -aholic coinages use adjectival bases. Verify the humorous obsession sense, base shape, and lexical status."),
+    },
+}
+
+
 def make_assessment(edge):
     affix_id = edge.get("affix_id")
     source_pos = edge.get("source", {}).get("pos")
     target_pos = edge.get("target", {}).get("pos")
-    rule = (RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SECOND_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FOURTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)))
+    rule = (RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SECOND_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FOURTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FIFTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)))
     if rule:
         status, confidence, rationale = rule
     else:

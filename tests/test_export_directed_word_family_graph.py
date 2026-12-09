@@ -184,7 +184,7 @@ class DirectedGraphExportTest(unittest.TestCase):
             self.assertEqual(result["stats"]["clusters_with_multiple_boku_anchors"], 1)
             self.assertTrue(combining_form_report.exists())
             self.assertTrue(reviewed_combining_form_report.exists())
-            self.assertIn("Matched edge records:** 0", reviewed_combining_form_report.read_text(encoding="utf-8"))
+            self.assertIn("Matched edge records:** 1", reviewed_combining_form_report.read_text(encoding="utf-8"))
             reviewed_text = reviewed_combining_form_report.read_text(encoding="utf-8")
             self.assertIn("\n", reviewed_text)
             self.assertNotIn("\\n", reviewed_text)

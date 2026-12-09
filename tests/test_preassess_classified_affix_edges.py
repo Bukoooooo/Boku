@@ -24,6 +24,16 @@ class PreassessClassifiedAffixEdgesTests(unittest.TestCase):
         self.assertEqual(unknown["preliminary_assessment"], "pending")
 
 
+    def test_third_suffix_batch_distinguishes_compound_and_inflectional_patterns(self):
+        wise = make_assessment(edge("10", "suffix:wise", "clock", "noun", "clockwise", "adverb"))
+        self.assertEqual(wise["preliminary_assessment"], "likely_valid_derivational_formation")
+        man = make_assessment(edge("11", "suffix:man", "post", "noun", "postman", "noun"))
+        self.assertEqual(man["preliminary_assessment"], "needs_sense_review")
+        en = make_assessment(edge("12", "suffix:en", "take", "verb", "taken", "verb"))
+        self.assertEqual(en["preliminary_assessment"], "likely_inflectional_or_non_derivational")
+        dom = make_assessment(edge("13", "suffix:dom", "free", "adjective", "freedom", "noun"))
+        self.assertEqual(dom["preliminary_assessment"], "likely_valid_derivational_formation")
+
     def test_second_suffix_batch_uses_layering_and_compound_cautions(self):
         ify = make_assessment(edge("7", "suffix:ify", "pure", "adjective", "purify", "verb"))
         self.assertEqual(ify["preliminary_assessment"], "likely_valid_derivational_formation")

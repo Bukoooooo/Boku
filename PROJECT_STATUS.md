@@ -253,3 +253,19 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - CI validation is required for the latest commit before calling this batch validated.
 - Research branch only. `main` and the production app remain untouched.
 
+
+
+## Clean combining-form edge queue: first-pass triage complete
+
+- All 319 records in the clean combining-form edge queue now have individual preliminary assessments.
+- 299 are classified as likely combining-form compound candidates.
+- 20 are held for sense review.
+- No record remains pending preliminary assessment in this queue.
+- All 319 human decisions remain pending. Zero edges are approved. Production approval remains false.
+- The ledger contains 319 unique edge IDs. CI previously caught a duplicate biochemistry ID; the duplicate was consolidated while retaining the combined source evidence.
+- The clean queue itself and the MorphyNet source graph were not changed by these ledger assessments.
+- The next research stage is deeper validation of the 299 likely candidates and the 20 sense-review cases, followed by the broader non-combining-form derivational edge review.
+- Latest ledger commit: `1f897bdb02f742df6d2cda6cedaac403be5d495c`.
+- Latest review documentation commit: `cfcc1554fdf744e5b0169869b54bafda52ca3e4f`.
+- All changes remain isolated on `research/word-family-expansion-2026-12-09`; `main` and the production app remain untouched.
+

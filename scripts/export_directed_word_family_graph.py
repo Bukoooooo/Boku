@@ -1,0 +1,301 @@
+#!/usr/bin/env python3
+"""Export the exploratory audit into a directed, provenance-preserving graph.
+
+The export is review-only. It does not approve families or edit Boku production data.
+"""
+import argparse
+import hashlib
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+
+
+def norm(value):
+    return str(value or "").strip().lower().replace("_", " ")
+
+
+def node_id(lemma, pos):
+    return "%s#%s" % (norm(lemma), norm(pos) or "unknown")
+
+
+def stable_id(prefix, payload):
+    encoded = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return "%s:%s" % (prefix, hashlib.sha256(encoded.encode("utf-8")).hexdigest()[:20])
+
+
+def member_pos_values(member):
+    values = member.get("pos") or []
+    if not values:
+        values = member.get("lexical_validation", {}).get("morphynet_pos", [])
+    return sorted({norm(value) for value in values if norm(value)}) or ["unknown"]
+
+
+def resolve_edge_pos(edge_value, member):
+    value = norm(edge_value)
+    if value and value != "unknown":
+        return value
+    positions = member_pos_values(member)
+    return positions[0] if len(positions) == 1 else "unknown"
+
+
+def make_edge(edge, source_member, target_member, component_index,
+              cluster_index, partition_status):
+    source_pos = resolve_edge_pos(edge.get("source_pos"), source_member)
+    target_pos = resolve_edge_pos(edge.get("target_pos"), target_member)
+    source_word = norm(edge.get("source"))
+    target_word = norm(edge.get("target"))
+    rows = sorted(set(edge.get("source_rows", [])))
+    identity = {
+        "source": source_word, "target": target_word,
+        "source_pos": source_pos, "target_pos": target_pos,
+        "type": edge.get("type"), "morpheme": edge.get("morpheme", ""),
+        "source_rows": rows, "evidence": edge.get("evidence", ""),
+    }
+    return {
+        "edge_id": stable_id("edge", identity),
+        "source_node_id": node_id(source_word, source_pos),
+        "target_node_id": node_id(target_word, target_pos),
+        "source_lemma": source_word,
+        "target_lemma": target_word,
+        "source_pos": source_pos,
+        "target_pos": target_pos,
+        "relation_kind": "derivation" if edge.get("type") in {"prefix", "suffix"} else edge.get("type", "unknown"),
+        "morpheme_type": edge.get("type", "unknown"),
+        "morpheme": edge.get("morpheme", ""),
+        "source_evidence": {
+            "dataset": edge.get("evidence", "unknown"),
+            "source_rows": rows,
+        },
+        "validation": edge.get("validation", {
+            "status": edge.get("validation_status", "not_available"),
+            "review_required": edge.get("review_required", True),
+            "review_reasons": edge.get("review_reasons", []),
+        }),
+        "partition_status": partition_status,
+        "partition_reason": edge.get("partition_reason"),
+        "connectivity_excluded": bool(edge.get("connectivity_excluded", False)),
+        "source_component_index": component_index,
+        "source_cluster_index": cluster_index,
+        "review_status": "candidate",
+        "approved": False,
+    }
+
+
+def add_node(nodes, member, lemma, pos, component_index, cluster_id):
+    key = node_id(lemma, pos)
+    lexical = member.get("lexical_validation", {})
+    record = nodes.get(key)
+    if record is None:
+        record = {
+            "node_id": key,
+            "lemma": norm(lemma),
+            "display_lemma": member.get("word", lemma),
+            "normalized_lemma": norm(lemma),
+            "pos": pos,
+            "boku_status": member.get("status", member.get("boku_status", "unknown")),
+            "lexical_evidence": lexical,
+            "review_status": "candidate",
+            "sense_status": "unchecked",
+            "exploratory_cluster_ids": [],
+            "source_component_indices": [],
+            "placeholder": False,
+        }
+        nodes[key] = record
+    if cluster_id and cluster_id not in record["exploratory_cluster_ids"]:
+        record["exploratory_cluster_ids"].append(cluster_id)
+    if component_index not in record["source_component_indices"]:
+        record["source_component_indices"].append(component_index)
+    return key
+
+
+def ensure_placeholder(nodes, lemma, pos, component_index, cluster_id):
+    key = node_id(lemma, pos)
+    if key not in nodes:
+        nodes[key] = {
+            "node_id": key, "lemma": norm(lemma), "display_lemma": lemma,
+            "normalized_lemma": norm(lemma), "pos": pos,
+            "boku_status": "missing_from_member_list", "lexical_evidence": {},
+            "review_status": "needs_review", "sense_status": "unchecked",
+            "exploratory_cluster_ids": [cluster_id] if cluster_id else [],
+            "source_component_indices": [component_index],
+            "placeholder": True,
+        }
+    return key
+
+
+def detect_cycle_back_edges(nodes, edges):
+    adjacency = defaultdict(list)
+    for edge in edges:
+        if edge["source_node_id"] in nodes and edge["target_node_id"] in nodes:
+            adjacency[edge["source_node_id"]].append(edge)
+    color, parent, cycle_edges = {}, {}, set()
+    for start in nodes:
+        if color.get(start, 0):
+            continue
+        color[start] = 1
+        stack = [(start, iter(adjacency.get(start, [])))]
+        while stack:
+            current, iterator = stack[-1]
+            try:
+                edge = next(iterator)
+            except StopIteration:
+                color[current] = 2
+                stack.pop()
+                continue
+            target = edge["target_node_id"]
+            state = color.get(target, 0)
+            if state == 0:
+                parent[target] = (current, edge["edge_id"])
+                color[target] = 1
+                stack.append((target, iter(adjacency.get(target, []))))
+            elif state == 1:
+                cycle_edges.add(edge["edge_id"])
+                cursor = current
+                while cursor != target and cursor in parent:
+                    cursor, parent_edge = parent[cursor]
+                    cycle_edges.add(parent_edge)
+    return sorted(cycle_edges)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--graph-audit", required=True, type=Path)
+    parser.add_argument("--out", type=Path, default=Path("build/word-family-directed-graph.json"))
+    parser.add_argument("--report", type=Path, default=Path("build/word-family-directed-graph.md"))
+    args = parser.parse_args()
+
+    audit = json.loads(args.graph_audit.read_text(encoding="utf-8"))
+    nodes, edges, clusters, components = {}, [], [], []
+    edge_ids = set()
+    stats = Counter()
+    integrity_warnings = []
+
+    for group in audit.get("groups", []):
+        component_index = group.get("source_component_index", -1)
+        component_cluster_ids = []
+        for cluster in group.get("clusters", []):
+            cluster_index = cluster.get("cluster_index", -1)
+            cluster_id = "cluster:%s:%s" % (component_index, cluster_index)
+            component_cluster_ids.append(cluster_id)
+            member_by_word = {norm(m.get("word")): m for m in cluster.get("members", [])}
+            member_node_ids = []
+            for member in cluster.get("members", []):
+                lemma = member.get("word", "")
+                for pos in member_pos_values(member):
+                    member_node_ids.append(add_node(nodes, member, lemma, pos, component_index, cluster_id))
+            cluster_edge_ids = []
+            for edge in cluster.get("relationships", []):
+                source_word, target_word = norm(edge.get("source")), norm(edge.get("target"))
+                source_member = member_by_word.get(source_word, {})
+                target_member = member_by_word.get(target_word, {})
+                record = make_edge(edge, source_member, target_member, component_index,
+                                   cluster_index, "connected")
+                for endpoint, lemma, pos in (
+                    ("source_node_id", source_word, record["source_pos"]),
+                    ("target_node_id", target_word, record["target_pos"]),
+                ):
+                    if record[endpoint] not in nodes:
+                        ensure_placeholder(nodes, lemma, pos, component_index, cluster_id)
+                        integrity_warnings.append({
+                            "type": "edge_endpoint_missing_from_cluster_members",
+                            "edge_id": record["edge_id"], "node_id": record[endpoint],
+                        })
+                if record["edge_id"] not in edge_ids:
+                    edges.append(record)
+                    edge_ids.add(record["edge_id"])
+                cluster_edge_ids.append(record["edge_id"])
+            anchors = []
+            for anchor in cluster.get("base_candidates", []):
+                matches = [key for key, value in nodes.items()
+                           if value["lemma"] == norm(anchor) and cluster_id in value["exploratory_cluster_ids"]]
+                anchors.extend(matches)
+            clusters.append({
+                "cluster_id": cluster_id,
+                "source_component_index": component_index,
+                "source_cluster_index": cluster_index,
+                "anchor_node_ids": sorted(set(anchors)),
+                "member_node_ids": sorted(set(member_node_ids)),
+                "edge_ids": sorted(set(cluster_edge_ids)),
+                "member_count": cluster.get("member_count", len(member_node_ids)),
+                "review_reasons": cluster.get("review_reasons", []),
+                "boundary_status": "exploratory",
+                "approved": False,
+            })
+        cross_edge_ids = []
+        for edge in group.get("quarantined_cross_cluster_edges", []):
+            source_word, target_word = norm(edge.get("source")), norm(edge.get("target"))
+            source_pos = norm(edge.get("source_pos")) or "unknown"
+            target_pos = norm(edge.get("target_pos")) or "unknown"
+            record = make_edge(edge, {}, {}, component_index, None, "cross_cluster_review")
+            # Quarantined edges may not belong to a retained cluster; keep explicit placeholders.
+            ensure_placeholder(nodes, source_word, record["source_pos"], component_index, None)
+            ensure_placeholder(nodes, target_word, record["target_pos"], component_index, None)
+            if record["edge_id"] not in edge_ids:
+                edges.append(record)
+                edge_ids.add(record["edge_id"])
+            cross_edge_ids.append(record["edge_id"])
+        components.append({
+            "source_component_index": component_index,
+            "source_base_candidates": group.get("source_base_candidates", []),
+            "cluster_ids": component_cluster_ids,
+            "cross_cluster_edge_ids": cross_edge_ids,
+            "boundary_status": "exploratory",
+            "approved": False,
+        })
+
+    incoming = Counter(edge["target_node_id"] for edge in edges)
+    multiple_parent_nodes = sorted(node for node, count in incoming.items() if count > 1)
+    cycle_edge_ids = detect_cycle_back_edges(nodes, edges)
+    stats.update({
+        "nodes": len(nodes),
+        "directed_relationships": len(edges),
+        "exploratory_clusters": len(clusters),
+        "source_components": len(components),
+        "cross_cluster_review_edges": sum(e["partition_status"] == "cross_cluster_review" for e in edges),
+        "nodes_with_multiple_incoming_edges": len(multiple_parent_nodes),
+        "cycle_back_edges": len(cycle_edge_ids),
+        "placeholder_nodes": sum(n["placeholder"] for n in nodes.values()),
+        "integrity_warnings": len(integrity_warnings),
+    })
+
+    result = {
+        "schema_version": 1,
+        "generated_by": "scripts/export_directed_word_family_graph.py",
+        "policy": {
+            "review_only": True,
+            "automatic_family_approval": False,
+            "connected_components_define_families": False,
+            "multiple_incoming_edges_allowed": True,
+            "cycles_are_reviewed_not_silently_removed": True,
+            "source_relationships_are_preserved": True,
+        },
+        "stats": dict(stats),
+        "nodes": sorted(nodes.values(), key=lambda item: item["node_id"]),
+        "edges": sorted(edges, key=lambda item: item["edge_id"]),
+        "exploratory_clusters": clusters,
+        "source_components": components,
+        "nodes_with_multiple_incoming_edges": multiple_parent_nodes,
+        "cycle_back_edge_ids": cycle_edge_ids,
+        "integrity_warnings": integrity_warnings,
+    }
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    lines = [
+        "# Directed word-family graph export", "",
+        "Review-only graph. No family is approved and no production data is modified.", "",
+        "## Model", "",
+        "- Nodes are lexical items keyed by normalized lemma + POS.",
+        "- Edges preserve directed source-to-target morphology and provenance.",
+        "- Exploratory clusters are retained as groupings, not approved family boundaries.",
+        "- Multiple incoming edges are allowed; cycle edges and missing endpoints are reported for review.",
+        "", "## Counts", "",
+    ]
+    lines.extend("- **%s:** %s" % (key.replace("_", " "), format(value, ","))
+                 for key, value in sorted(stats.items()))
+    args.report.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

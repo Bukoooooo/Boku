@@ -141,6 +141,9 @@ class DirectedGraphExportTest(unittest.TestCase):
             self.assertIn("beta#noun", {
                 node["node_id"] for node in cluster_details["potential_bridge_nodes"]
             })
+            self.assertIn("beta#noun", {
+                node["node_id"] for node in cluster_details["anchor_separating_bridge_nodes"]
+            })
 
 
 if __name__ == "__main__":

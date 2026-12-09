@@ -561,3 +561,18 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - Research branch comparison: 424 commits ahead of `main`, 0 behind. No production app or vocabulary changes and no merge to `main`.
 - Workflow: https://github.com/Bukoooooo/Boku/actions/runs/48303143170
 - Artifact expires 2027-01-08. All research remains isolated on `research/word-family-expansion-2026-12-09`.
+
+## Verified 392-label affix milestone
+
+- Full workflow run `48304060567` (run #422) completed successfully on 2026-12-09. All workflow stages passed, including tests, source validation, graph audit/export, both review queues, and decision-ledger compilation.
+- Artifact ID: `16282999269`; SHA-256: `5e6d755b167f421f05a44cb0ca7a73f682d6effa9e0cd77b143ddf25ed6389a7`.
+- The full MorphyNet inventory contains 1,762 labels and 129,521 source derivational edge records. Verified form-level classifications now cover 392 labels: 259 prefix labels and 133 suffix/final-element labels. 1,370 labels remain unclassified.
+- Clean classified-affix review queue: 11,031 exact edge records. Separate combining-form queue: 319 records. Combined non-overlapping human-review workload: 11,350.
+- Classified-affix preliminary triage: 7,184 likely derivational candidates, 2,228 requiring sense review, 1,611 pending, and 8 likely inflectional/non-derivational. All 11,031 human decisions remain pending; zero edge approvals and zero production approvals.
+- Combining-form queue remains 313 preliminary likely candidates and 6 needing sense review. All 319 human decisions remain pending; zero edge approvals and zero production approvals.
+- The latest twelve-form suffix batch (`-fold`, `-craft`, `-omics`, `-aholic`, `-t`, `-n`, `-ar`, `-on`, `-et`, `-ton`, `-speak`, `-kind`) accounts for 628 source edge records. Sixty-seven entered the clean classified-affix queue; all were routed to sense review, left pending, or classified as likely inflectional/non-derivational. No edges were automatically approved. The batch preserves numerical suffixation, layered technical morphology, libfixes, historical/inflectional endings, and free compound elements.
+- Graph audit: 5,841 source components partitioned into 6,027 exploratory clusters; 146 components split and 202 suspicious prefix edges quarantined for review. These are diagnostic partitions, not final approved families.
+- The classified-affix queue excludes 110,996 records requiring separate edge validation and 319 records already in the combining-form queue. Unclassified labels remain outside the clean queue.
+- No production application, vocabulary, metadata, or curated family data was changed. No merge to `main`; all work remains isolated on `research/word-family-expansion-2026-12-09`.
+- Workflow: https://github.com/Bukoooooo/Boku/actions/runs/48304060567
+- Artifact expires 2027-01-08.

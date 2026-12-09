@@ -14,7 +14,7 @@ Production approval is always false in this pipeline. A reviewed edge cannot ent
 
 ## Current first pass
 
-The ledger now records preliminary assessments for 54 of the 135 edges in the clean queue:
+The ledger now records preliminary assessments for 80 of the 135 edges in the clean queue:
 
 ### `auto-` batch: 16 edges
 
@@ -32,10 +32,19 @@ The two spellings `auto-suggestion` and `autosuggestion` remain separate source 
 
 The preliminary assessments use Oxford's general definition of `bio-` plus target-specific dictionary, scientific, and specialist glossary evidence where located. Some edges may represent layered derivation rather than direct prefixation, including `physicist -> biophysicist` and `systematic -> biosystematic`. Those possibilities are explicitly noted rather than treated as settled morphology.
 
+### `micro-` batch: 26 edges
+
+- 24 are marked `likely_valid_combining_form_compound` as preliminary research priorities.
+- 2 are marked `needs_sense_review`: `millimeter -> micromillimeter` and `millimetre -> micromillimetre`.
+- All 26 remain pending human review and have no edge approval.
+
+The measurement-prefix uses (`microgram`, `microvolt`, `microradian`, and `microgauss`) are distinguished from the small-scale uses. `micromillimeter` and `micromillimetre` are mathematically interpretable nested-prefix constructions, but are not the conventional unit names at that scale; they remain unresolved pending lexical-attestation review. Several agent/person and adjective forms may be layered through an intermediate `micro-` word plus a suffix, and the notes preserve that uncertainty.
+
 ### Combined ledger status
 
-- 54 edges have preliminary evidence assessments.
-- 81 edges have no individual assessment yet and default to pending.
+- 80 edges have preliminary evidence assessments.
+- 55 edges have no individual assessment yet and default to pending.
+- Preliminary assessments currently comprise 73 `likely_valid_combining_form_compound`, 7 `needs_sense_review`, and 55 pending.
 - All 135 human decisions remain pending.
 - Zero edges are approved, and production approval remains impossible in this research workflow.
 
@@ -59,7 +68,7 @@ The workflow validates `data/research/combining_form_edge_decisions.json` agains
 - `build/word-family-combining-form-decisions.json`
 - `build/word-family-combining-form-decisions.md`
 
-Edges without a specific ledger entry default to pending. This means the remaining 119 edges stay visible without requiring placeholder records. If a source edge changes or disappears, a stale ledger ID fails validation instead of being silently discarded.
+Edges without a specific ledger entry default to pending. This means the remaining 55 edges stay visible without requiring placeholder records. If a source edge changes or disappears, a stale ledger ID fails validation instead of being silently discarded.
 
 ## Evidence limitations
 

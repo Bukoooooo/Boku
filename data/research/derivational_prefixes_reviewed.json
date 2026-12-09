@@ -98,6 +98,42 @@
     {
       "name": "Florida Institute for the Professional Development of Adult Educators, Common Prefixes handout",
       "url": "https://www.floridaipdae.org/dfiles/resources/webinars/032217/IPDAE_Webinar_032217_Handout_VocabularyWorkbook.pdf#page=4"
+    },
+    {
+      "name": "Collins English Dictionary, phyto- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/phyto"
+    },
+    {
+      "name": "Language Portal of Canada, phyto-",
+      "url": "https://our-languages.canada.ca/en/writing-tips-plus/phyto-"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, cardio- combining form",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/cardio_2"
+    },
+    {
+      "name": "Collins English Dictionary, myo- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/myo"
+    },
+    {
+      "name": "IUPAC Compendium of Chemical Terminology, phospho",
+      "url": "https://goldbook.iupac.org/terms/view/P04557"
+    },
+    {
+      "name": "Collins English Dictionary, phospho- combining form",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/phospho"
+    },
+    {
+      "name": "Collins English Dictionary, allo- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/allo"
+    },
+    {
+      "name": "Collins English Dictionary, xeno- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/xeno"
+    },
+    {
+      "name": "Collins English Dictionary, exo- combining form",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/exo"
     }
   ],
   "records": [
@@ -1762,6 +1798,237 @@
         6,
         21,
         7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:tetra",
+      "form": "tetra",
+      "display_form": "tetra-",
+      "reviewed_class": "quantitative_numerical_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Greek-derived numerical combining prefix meaning four. It occurs in technical and learned formations such as tetra- compounds. The number sense is well established, but each source-target edge still requires its own lexical and segmentation review.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective",
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "acetate→tetraacetate",
+        "acid→tetraacid"
+      ],
+      "source_ids": [
+        3,
+        2
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:phyto",
+      "form": "phyto",
+      "display_form": "phyto-",
+      "reviewed_class": "botanical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Combining form meaning plant, vegetation, or plant-derived. Collins records the variant phyt- before a vowel. This is a specialized botanical and scientific form, not a general-purpose English prefix.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "plankton→phytoplankton",
+        "genesis→phytogenesis"
+      ],
+      "source_ids": [
+        22,
+        23
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:cardio",
+      "form": "cardio",
+      "display_form": "cardio-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Combining form meaning relating to the heart, from Greek kardia. Oxford documents the combining form in nouns, adjectives, and adverbs. Keep it distinct from the clipped standalone noun cardio meaning aerobic exercise.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective",
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "gram→cardiogram",
+        "vascular→cardiovascular"
+      ],
+      "source_ids": [
+        24
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:myo",
+      "form": "myo",
+      "display_form": "myo-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Combining form meaning muscle, especially in medical and anatomical terminology. Collins records my- as a variant before a vowel. Preserve that allomorphy rather than requiring literal myo- in every target.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "cardium→myocardium",
+        "logy→myology"
+      ],
+      "source_ids": [
+        25
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:phospho",
+      "form": "phospho",
+      "display_form": "phospho-",
+      "reviewed_class": "biochemical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Specialized biochemical combining form referring to phosphorus, phosphoric acid, or phosphate-containing groups. Collins records phosph- as a variant before a vowel. IUPAC defines phospho- in biochemical nomenclature for a phosphate-derived group; do not conflate it with phosphoro- or treat every spelling match as this morpheme.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "protein→phosphoprotein",
+        "creatine→phosphocreatine"
+      ],
+      "source_ids": [
+        26,
+        27
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:allo",
+      "form": "allo",
+      "display_form": "allo-",
+      "reviewed_class": "multisense_scientific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Combining form from Greek allos meaning other or different. Collins and Dictionary.com record variation/difference senses and a specialized chemical isomer sense; all- occurs before a vowel. These senses must remain distinct in edge review.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "morph→allomorph",
+        "phone→allophone"
+      ],
+      "source_ids": [
+        28
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:meso",
+      "form": "meso",
+      "display_form": "meso-",
+      "reviewed_class": "locative_scientific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Combining form meaning middle or median, used in scientific and medical terms for a middle layer, region, or position. MedlinePlus lists meso- as middle; specialist usage should be checked against the target's domain-specific meaning.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "derm→mesoderm",
+        "anterior→mesoanterior"
+      ],
+      "source_ids": [
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:xeno",
+      "form": "xeno",
+      "display_form": "xeno-",
+      "reviewed_class": "relational_scientific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Combining form meaning foreign, strange, alien, or guest, from Greek xenos. Collins records xen- before a vowel. Distinguish the foreign/strange sense from any unrelated lexical resemblance.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "gamy→xenogamy",
+        "lith→xenolith"
+      ],
+      "source_ids": [
+        29
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:exo",
+      "form": "exo",
+      "display_form": "exo-",
+      "reviewed_class": "locative_scientific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Combining form meaning outside, outer, external, or beyond, from Greek exō. Collins records it in technical formations such as exocentric and exobiology. Keep it distinct from free ex- and extra- forms.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "biology→exobiology",
+        "thermal→exothermal"
+      ],
+      "source_ids": [
+        30
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

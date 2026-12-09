@@ -34,7 +34,7 @@ class GraphPartitionAuditTest(unittest.TestCase):
                     {"source": "prefix", "target": "petrodollar", "source_pos": "noun", "target_pos": "noun",
                      "morpheme": "petro", "type": "prefix", "source_rows": [2],
                      "validation_status": "review_required",
-                     "review_reasons": ["prefix_relation_base_not_found_at_target_end"]},
+                     "review_reasons": ["prefix_relation_base_not_found_in_target"]},
                 ],
             }]}
             (root / "candidates.json").write_text(json.dumps(candidates), encoding="utf-8")

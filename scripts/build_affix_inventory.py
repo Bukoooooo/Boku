@@ -137,6 +137,8 @@ def build_inventory(candidates, reviewed_suffixes=None, reviewed_combining_forms
         "edge_records": edge_count,
         "prefix_edge_records": sum(r["edge_count"] for r in records if r["affix_type"] == "prefix"),
         "suffix_edge_records": sum(r["edge_count"] for r in records if r["affix_type"] == "suffix"),
+        "classified_affix_labels": sum(r["classification"] is not None for r in records),
+        "unclassified_affix_labels": sum(r["classification"] is None for r in records),
     }
     return records, stats
 
@@ -170,7 +172,7 @@ def render_report(records, stats, source_sha):
         "",
         "## Classification safeguards",
         "",
-        "- Every label remains unclassified and pending human review.",
+        "- Form-level classifications are not edge approvals; every matching source edge remains pending individual review.\n- Unclassified labels remain pending classification.",
         "- Frequency is a workload-prioritization signal, not proof of affix validity or productivity.",
         "- MorphyNet labels may represent productive affixes, combining forms, bound roots, compound elements, clippings, spelling variants, or questionable analyses.",
         "- Prefix and suffix labels are kept separate even when their strings match.",

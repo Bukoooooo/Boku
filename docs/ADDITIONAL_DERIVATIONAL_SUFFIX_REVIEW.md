@@ -57,3 +57,26 @@ This batch adds 32 high-frequency suffix labels or suffix-like second elements. 
 - `-th` separates abstract noun derivation from ordinal inflection.
 - Technical suffixes such as `-ase`, `-itis`, and `-ome` remain domain-specific.
 - All matching source edges remain pending individual review. No source edge is added, deleted, or approved.
+
+
+## Third batch: high-frequency suffix senses and compound elements
+
+Eleven additional labels have now been classified from the high-frequency MorphyNet inventory:
+
+| Form | Classification | Main sense / caution |
+|---|---|---|
+| `-ess` | Gendered person-noun suffix | Female person/animal forms; many occupational pairs are now dated or avoided in favor of gender-neutral terms. |
+| `-some` | Multisense suffix | Adjectives meaning characterized by/tending to; collective nouns with numerals. Keep separate from Greek combining form `-some` meaning body. |
+| `-ise` | Multisense suffix / spelling variant | Often a British spelling variant of verb-forming `-ize`, but also a distinct noun suffix in some French loanwords; some words ending in -ise have no separable suffix. |
+| `-wise` | Adverb-forming suffix | Manner, direction, position, and informal "with reference to" use. |
+| `-en` | Derivational and inflectional homonyms | Verb-forming, material/source adjectives, past participles, and a few plural forms must be separated. |
+| `-ite` | Highly multisense suffix | Inhabitants/adherents, minerals/fossils, salts, products, biological divisions, and some adjectives. |
+| `-dom` | Noun-forming suffix | State/condition, rank/territory, or collective group. |
+| `-ling` | Multisense noun/adverb suffix | Diminutive/young, associated person or thing (sometimes pejorative), and a separate adverbial sense. |
+| `-ical` | Variant/layered adjective suffix | Often a variant of `-ic` or a combination of `-ic + -al`; meanings can differ. |
+| `-let` | Diminutive noun suffix | Small item; some specialized body-worn item formations. |
+| `-man` | Free compound element | Independent second element in compounds, not a bound suffix. Gender-marked role names need modern usage review. |
+
+Evidence includes Oxford Advanced Learner's Dictionary, Collins English Dictionary, American Heritage Dictionary, and Cambridge grammar resources. The per-label references are stored in `derivational_suffixes_reviewed.json`.
+
+The classifications are form-level only. In particular, the `-en`, `-ite`, `-some`, and `-ise` labels are too polysemous for a spelling-only rule. The `-man` label is explicitly marked as a free compound element, not derivational suffixation. All associated edge records remain unapproved and require individual review.

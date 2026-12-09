@@ -297,3 +297,12 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - All 319 human decisions remain pending; zero edges approved; production approval remains false.
 - Research remains isolated on the dedicated branch.
 - Latest assessment update: `1894bd7bb019311d432eb01a3072700a3a29e365`; documentation update: `2acce4d97fecc11f90ba4d95eb34d8b88758efc5`.
+
+
+## Fourth targeted review checkpoint
+
+- Current preliminary counts for the 319 clean combining-form queue edges: 313 likely candidates and 6 still requiring sense review.
+- Evidence-backed updates include neuroblastoma, historical micromillimetre, and the rare coined term theoterrorism.
+- The six remaining cases are deliberately held for sense/source analysis rather than being auto-approved.
+- All 319 human decisions remain pending; zero edge approvals; production approval remains false.
+- Latest assessment update: `db110c2c40eeddee65f98206b5fafc9315a21fed`; documentation update: `fa2ad7ca2ce2db7aed2206419876cc09bf169adf`.

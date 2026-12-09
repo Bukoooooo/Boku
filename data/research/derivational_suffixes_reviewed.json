@@ -30,6 +30,42 @@
     {
       "name": "Athabasca University, Word forms",
       "url": "https://www.athabascau.ca/write-site/english-grammar-handbook/concise-esl-support/word-forms.html"
+    },
+    {
+      "name": "ELT Concourse, Word Formation: suffixes and semantic functions",
+      "url": "https://www.eltconcourse.com/training/inservice/lexicogrammar/wordformation.html"
+    },
+    {
+      "name": "Cambridge Dictionary, Grammar: common suffixes",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/suffixes"
+    },
+    {
+      "name": "NCBI Bookshelf, Common Medical Suffixes",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK607453/"
+    },
+    {
+      "name": "Taber's Medical Dictionary, -ase",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/753204/all/_ase"
+    },
+    {
+      "name": "Taber's Medical Dictionary, -ome",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/763666/all/_ome"
+    },
+    {
+      "name": "The Cambridge Grammar of the English Language, evaluative morphology and -ette",
+      "url": "https://content.fimsschools.com/academy.fims.org.pk/The%20Cambridge%20Grammar%20of%20the%20English%20Language.pdf#page=1687"
+    },
+    {
+      "name": "Chambers's Twentieth Century Dictionary (1908), Prefixes and Suffixes",
+      "url": "https://en.wikisource.org/wiki/Chambers%27s_Twentieth_Century_Dictionary_1908/Prefixes_and_Suffixes"
+    },
+    {
+      "name": "Lund University, Academic Writing in English: spelling of -ary and -ery, -able and -ible",
+      "url": "https://www.awelu.lu.se/language/spelling/english-spelling-rules/"
+    },
+    {
+      "name": "National Library of Medicine, Lexical Tools suffix list",
+      "url": "https://lhncbc.nlm.nih.gov/LSG/Projects/lvg/current/docs/designDoc/UDF/derivations/suffixList.html"
     }
   ],
   "records": [
@@ -788,6 +824,711 @@
         2,
         3,
         4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ate",
+      "morpheme": "ate",
+      "classification": "multisense_derivational_suffix_or_bound_form",
+      "confidence": "medium",
+      "rationale": "Forms verbs with causative meanings and also adjectives/nouns in learned formations. Some verb formations use bound stems, so not every -ate ending is a transparent suffix on an independent base.",
+      "pos_patterns": [
+        "noun→verb",
+        "adjective→verb",
+        "verb→adjective"
+      ],
+      "illustrative_examples": [
+        "valid→validate",
+        "humid→humidate"
+      ],
+      "source_ids": [
+        5,
+        6
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ward",
+      "morpheme": "ward",
+      "classification": "directional_suffix",
+      "confidence": "medium",
+      "rationale": "Forms adverbs and adjectives expressing direction, orientation, or movement toward a place or state.",
+      "pos_patterns": [
+        "noun→adverb",
+        "adjective→adverb"
+      ],
+      "illustrative_examples": [
+        "home→homeward",
+        "heaven→heavenward"
+      ],
+      "source_ids": [
+        5,
+        6,
+        11
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:proof",
+      "morpheme": "proof",
+      "classification": "free_compound_element_not_bound_suffix",
+      "confidence": "medium",
+      "rationale": "In compounds such as waterproof and foolproof, proof is a free lexical element meaning resistant to or protected against. Treat source-to-target links as compounding, not ordinary suffixation.",
+      "pos_patterns": [
+        "noun→adjective",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "water→waterproof",
+        "fool→foolproof"
+      ],
+      "source_ids": [
+        6
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:istic",
+      "morpheme": "istic",
+      "classification": "layered_adjectival_suffix",
+      "confidence": "medium",
+      "rationale": "Often represents a layered formation involving -ist/-ism plus -ic, as in artistic or nationalistic. Verify the immediate base rather than assuming a single indivisible suffix.",
+      "pos_patterns": [
+        "noun→adjective",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "art→artistic",
+        "nation→nationalistic"
+      ],
+      "source_ids": [
+        5,
+        6
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ify",
+      "morpheme": "ify",
+      "classification": "causative_verb_suffix",
+      "confidence": "medium",
+      "rationale": "Forms verbs meaning make, cause to become, or render in the state named by the base. Some formations involve stem changes.",
+      "pos_patterns": [
+        "adjective→verb",
+        "noun→verb"
+      ],
+      "illustrative_examples": [
+        "beauty→beautify",
+        "pure→purify"
+      ],
+      "source_ids": [
+        5,
+        6
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ery",
+      "morpheme": "ery",
+      "classification": "derivational_noun_suffix",
+      "confidence": "medium",
+      "rationale": "Forms nouns denoting a place, activity, practice, collection, or occupation; senses are varied and sometimes lexicalized.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "bake→bakery",
+        "slave→slavery"
+      ],
+      "source_ids": [
+        5,
+        6,
+        11
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ification",
+      "morpheme": "ification",
+      "classification": "layered_nominal_suffix",
+      "confidence": "medium",
+      "rationale": "Usually forms action/process/result nouns from -ify verbs, structurally -ify + -ation. Check whether the source is the -ify verb as immediate base.",
+      "pos_patterns": [
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "classify→classification",
+        "identify→identification"
+      ],
+      "source_ids": [
+        5,
+        6
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:oid",
+      "morpheme": "oid",
+      "classification": "similative_suffix",
+      "confidence": "medium",
+      "rationale": "Means resembling, shaped like, or having the appearance of the base; can form adjectives and nouns.",
+      "pos_patterns": [
+        "noun→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "humanoid",
+        "asteroid"
+      ],
+      "source_ids": [
+        6,
+        11
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ary",
+      "morpheme": "ary",
+      "classification": "multisense_derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Forms adjectives meaning relating to or connected with a base, and nouns denoting people, places, or functions. Do not confuse with -ery.",
+      "pos_patterns": [
+        "noun→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "planet→planetary",
+        "mission→missionary"
+      ],
+      "source_ids": [
+        5,
+        6,
+        11,
+        12
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:head",
+      "morpheme": "head",
+      "classification": "free_compound_element_not_bound_suffix",
+      "confidence": "medium",
+      "rationale": "In words such as Godhead and letterhead, head is a lexical noun used as the second element of a compound. It is not a bound derivational suffix.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "God→Godhead",
+        "letter→letterhead"
+      ],
+      "source_ids": [
+        6,
+        11
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ware",
+      "morpheme": "ware",
+      "classification": "free_compound_element_not_bound_suffix",
+      "confidence": "medium",
+      "rationale": "In compounds such as hardware, cookware, and software, ware is a free lexical element referring to goods or products. Treat these as compounds, not bound suffixation.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "cook→cookware",
+        "soft→software"
+      ],
+      "source_ids": [
+        6
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:isation",
+      "morpheme": "isation",
+      "classification": "spelling_variant_layered_nominal_suffix",
+      "confidence": "medium",
+      "rationale": "British spelling variant of -ization, usually forming process/result nouns from -ize verbs. Keep it as a distinct source label but link its reviewed sense to -ization.",
+      "pos_patterns": [
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "organize→organisation",
+        "industrialize→industrialisation"
+      ],
+      "source_ids": [
+        5,
+        6
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ry",
+      "morpheme": "ry",
+      "classification": "derivational_noun_suffix",
+      "confidence": "medium",
+      "rationale": "Forms nouns denoting a state, practice, occupation, collective, or place; overlaps historically and semantically with -ery.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "rob→robbery",
+        "minister→ministry"
+      ],
+      "source_ids": [
+        5,
+        6,
+        11
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:cy",
+      "morpheme": "cy",
+      "classification": "derivational_noun_suffix",
+      "confidence": "medium",
+      "rationale": "Forms abstract nouns denoting a state, condition, quality, or office; related forms include -acy and -ency.",
+      "pos_patterns": [
+        "adjective→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "private→privacy",
+        "accurate→accuracy"
+      ],
+      "source_ids": [
+        5,
+        6,
+        11
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ial",
+      "morpheme": "ial",
+      "classification": "adjectival_suffix_variant",
+      "confidence": "medium",
+      "rationale": "Forms adjectives meaning relating to or characterized by the base; often involves stem changes and overlaps with -al.",
+      "pos_patterns": [
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "territory→territorial",
+        "finance→financial"
+      ],
+      "source_ids": [
+        5,
+        6,
+        11
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ese",
+      "morpheme": "ese",
+      "classification": "nationality_and_language_suffix",
+      "confidence": "medium",
+      "rationale": "Forms adjectives and nouns for nationality, language, or cultural association.",
+      "pos_patterns": [
+        "noun→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "Japan→Japanese",
+        "China→Chinese"
+      ],
+      "source_ids": [
+        6,
+        11
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ette",
+      "morpheme": "ette",
+      "classification": "evaluative_diminutive_suffix",
+      "confidence": "medium",
+      "rationale": "Can mark small size, imitation, or historically feminine forms. Meaning is lexicalized in many words; do not assume every target means simply 'small'.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "kitchen→kitchenette",
+        "statue→statuette"
+      ],
+      "source_ids": [
+        10,
+        11
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:scape",
+      "morpheme": "scape",
+      "classification": "compound_element",
+      "confidence": "medium",
+      "rationale": "Occurs as a second element in formations such as landscape and seascape, meaning a view, scene, or type of environment. Treat many edges as compounding/combining-element analysis rather than a bound suffix.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "sea→seascape",
+        "land→landscape"
+      ],
+      "source_ids": [
+        6
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:worthy",
+      "morpheme": "worthy",
+      "classification": "free_compound_element_not_bound_suffix",
+      "confidence": "medium",
+      "rationale": "In compounds such as trustworthy and praiseworthy, worthy is an independent adjective meaning deserving of. Treat source-target relations as compounding, not bound suffixation.",
+      "pos_patterns": [
+        "noun→adjective",
+        "verb→adjective"
+      ],
+      "illustrative_examples": [
+        "trust→trustworthy",
+        "praise→praiseworthy"
+      ],
+      "source_ids": [
+        6
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:esque",
+      "morpheme": "esque",
+      "classification": "similative_suffix",
+      "confidence": "medium",
+      "rationale": "Forms adjectives meaning in the style or manner of, or resembling the base.",
+      "pos_patterns": [
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "picture→picturesque",
+        "burlesque"
+      ],
+      "source_ids": [
+        6,
+        11
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ance",
+      "morpheme": "ance",
+      "classification": "abstract_noun_suffix",
+      "confidence": "medium",
+      "rationale": "Forms nouns denoting an action, process, state, or result, often from verbs; stem changes and -ance/-ence alternations occur.",
+      "pos_patterns": [
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "rely→reliance",
+        "assist→assistance"
+      ],
+      "source_ids": [
+        5,
+        6,
+        11
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ine",
+      "morpheme": "ine",
+      "classification": "multisense_suffix",
+      "confidence": "medium",
+      "rationale": "A highly ambiguous ending used in chemical, biological, adjective, and noun formations. The form alone is insufficient; each source-target edge requires sense and segmentation review.",
+      "pos_patterns": [
+        "noun→noun",
+        "noun→adjective",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "chlorine",
+        "feminine",
+        "crystalline"
+      ],
+      "source_ids": [
+        6,
+        11
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ant",
+      "morpheme": "ant",
+      "classification": "multisense_participial_and_agent_suffix",
+      "confidence": "medium",
+      "rationale": "Can form adjectives or nouns denoting a person/thing performing an action, but many forms are participial or learned formations. Distinguish derivation from participle/inflection.",
+      "pos_patterns": [
+        "verb→adjective",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "serve→servant",
+        "hesitate→hesitant"
+      ],
+      "source_ids": [
+        5,
+        6,
+        11
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:wards",
+      "morpheme": "wards",
+      "classification": "directional_adverbial_variant",
+      "confidence": "medium",
+      "rationale": "Adverbial direction ending related to -ward, commonly with final -s in words such as upwards and homewards. The -s is not an ordinary derivational suffix added independently.",
+      "pos_patterns": [
+        "noun→adverb",
+        "adjective→adverb"
+      ],
+      "illustrative_examples": [
+        "up→upwards",
+        "home→homewards"
+      ],
+      "source_ids": [
+        5,
+        6,
+        11
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ence",
+      "morpheme": "ence",
+      "classification": "abstract_noun_suffix",
+      "confidence": "medium",
+      "rationale": "Forms nouns denoting an action, state, quality, or result, often from verbs or adjectives; alternates with -ance in many lexical families.",
+      "pos_patterns": [
+        "verb→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "exist→existence",
+        "depend→dependence"
+      ],
+      "source_ids": [
+        5,
+        6,
+        11
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ible",
+      "morpheme": "ible",
+      "classification": "adjectival_suffix",
+      "confidence": "medium",
+      "rationale": "Forms adjectives meaning capable of, fit for, or able to be; often involves Latin-derived stems and spelling changes.",
+      "pos_patterns": [
+        "verb→adjective"
+      ],
+      "illustrative_examples": [
+        "access→accessible",
+        "reverse→reversible"
+      ],
+      "source_ids": [
+        5,
+        6,
+        12
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ory",
+      "morpheme": "ory",
+      "classification": "multisense_derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Forms adjectives meaning relating to or serving a function, and nouns denoting a place or thing associated with an activity.",
+      "pos_patterns": [
+        "verb→adjective",
+        "noun→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "explain→explanatory",
+        "territory"
+      ],
+      "source_ids": [
+        5,
+        6,
+        11
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ster",
+      "morpheme": "ster",
+      "classification": "agentive_and_evaluative_suffix",
+      "confidence": "medium",
+      "rationale": "Forms nouns for a person associated with an activity or role, sometimes with informal or pejorative force.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "gang→gangster",
+        "trick→trickster"
+      ],
+      "source_ids": [
+        6,
+        11
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ase",
+      "morpheme": "ase",
+      "classification": "technical_enzyme_suffix",
+      "confidence": "medium",
+      "rationale": "A technical suffix used in chemistry and biology to name enzymes, often added to the name of the substance on which the enzyme acts.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "lipid→lipase",
+        "oxidize→oxidase"
+      ],
+      "source_ids": [
+        8,
+        6
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:th",
+      "morpheme": "th",
+      "classification": "mixed_derivational_and_inflectional_suffix",
+      "confidence": "medium",
+      "rationale": "Forms abstract nouns denoting state/quality (warmth, length) and also marks ordinal numerals (fourth). Keep the nominal derivation distinct from ordinal inflection.",
+      "pos_patterns": [
+        "adjective→noun",
+        "numeral→numeral"
+      ],
+      "illustrative_examples": [
+        "warm→warmth",
+        "four→fourth"
+      ],
+      "source_ids": [
+        5,
+        6,
+        11
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:itis",
+      "morpheme": "itis",
+      "classification": "medical_suffix",
+      "confidence": "medium",
+      "rationale": "Means inflammation of the organ or tissue named by the base; a medical suffix, not a general-purpose English derivational ending.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "hepat→hepatitis",
+        "tonsil→tonsillitis"
+      ],
+      "source_ids": [
+        7,
+        13
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ome",
+      "morpheme": "ome",
+      "classification": "technical_complete_set_suffix",
+      "confidence": "medium",
+      "rationale": "Means a complete set or totality, especially in biological terminology (genome, proteome). Treat as a technical suffix with domain-specific use.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "gene→genome",
+        "protein→proteome"
+      ],
+      "source_ids": [
+        9,
+        13
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

@@ -22,6 +22,7 @@ class CompactWordFamilyIndexTests(unittest.TestCase):
             },
             "lemma_index": {"root": ["root#noun", "root#verb"]},
             "multi_pos_lemmas": {"root": ["root#noun", "root#verb"]},
+            "shared_nodes": [{"node_id": "shared#noun", "lemma": "shared", "pos": "noun", "candidate_neighborhood_ids": ["boku_anchor:root#noun", "boku_anchor:root#verb"]}],
             "neighborhoods": {
                 "boku_anchor:root#noun": {"neighborhood_id": "boku_anchor:root#noun", "neighborhood_type": "boku_anchor",
                                           "start_node_id": "root#noun", "cluster_id": "cluster:1:0",
@@ -51,6 +52,7 @@ class CompactWordFamilyIndexTests(unittest.TestCase):
         }
         out = compact(index)
         self.assertEqual(out["lemma_index"]["root"], ["root#noun", "root#verb"])
+        self.assertEqual(out["shared_nodes"][0]["node_id"], "shared#noun")
         self.assertEqual(out["nodes"][0][out["node_fields"].index("pos")], "noun")
         edge = out["edges"][0]
         values = dict(zip(out["edge_fields"], edge))

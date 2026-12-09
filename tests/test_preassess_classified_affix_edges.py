@@ -24,6 +24,16 @@ class PreassessClassifiedAffixEdgesTests(unittest.TestCase):
         self.assertEqual(unknown["preliminary_assessment"], "pending")
 
 
+    def test_fifth_suffix_batch_avoids_automatic_positive_edges(self):
+        an = make_assessment(edge("18", "suffix:an", "Africa", "noun", "African", "adjective"))
+        self.assertEqual(an["preliminary_assessment"], "needs_sense_review")
+        ie = make_assessment(edge("19", "suffix:ie", "aunt", "noun", "auntie", "noun"))
+        self.assertEqual(ie["preliminary_assessment"], "needs_sense_review")
+        plural = make_assessment(edge("20", "suffix:s", "book", "noun", "books", "noun"))
+        self.assertEqual(plural["preliminary_assessment"], "needs_sense_review")
+        present = make_assessment(edge("21", "suffix:s", "work", "verb", "works", "verb"))
+        self.assertEqual(present["preliminary_assessment"], "likely_inflectional_or_non_derivational")
+
     def test_fourth_prefix_and_suffix_batch_rules(self):
         im = make_assessment(edge("14", "prefix:im", "possible", "adjective", "impossible", "adjective"))
         self.assertEqual(im["preliminary_assessment"], "likely_valid_derivational_formation")

@@ -11,7 +11,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
 
     def test_expected_high_frequency_suffix_inventory_is_present(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 207)
+        self.assertEqual(len(records), 216)
         ids = {record["affix_id"] for record in records}
         for suffix in (
             "ly", "ness", "er", "able", "less", "like", "ing", "y",
@@ -534,7 +534,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
         self.assertIn("as a regular suffix", by_id["suffix:sploitation"]["rationale"])
 
 
-def test_twenty_first_batch_preserves_multisense_and_borrowed_suffixes(self):
+    def test_twenty_first_batch_preserves_multisense_and_borrowed_suffixes(self):
         by_id = {record["affix_id"]: record for record in self.data["records"]}
         expected = {
             "suffix:ino": "multisense_physics_and_diminutive_suffix",
@@ -553,6 +553,38 @@ def test_twenty_first_batch_preserves_multisense_and_borrowed_suffixes(self):
         self.assertIn("honorific", by_id["suffix:ji"]["rationale"])
         self.assertIn("splinter", by_id["suffix:licious"]["rationale"])
         self.assertIn("consumes", by_id["suffix:vore"]["rationale"])
+
+
+    def test_twenty_second_batch_preserves_nine_lexical_and_scientific_suffixes(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "suffix:ality": "high",
+            "suffix:aster": "medium",
+            "suffix:ician": "high",
+            "suffix:manship": "medium",
+            "suffix:arium": "medium",
+            "suffix:cracy": "high",
+            "suffix:ency": "high",
+            "suffix:genous": "high",
+            "suffix:metric": "high",
+        }
+        for affix_id, confidence in expected.items():
+            record = by_id[affix_id]
+            self.assertEqual(record["classification"], "derivational_suffix")
+            self.assertEqual(record["confidence"], confidence)
+            self.assertTrue(record["source_ids"])
+            self.assertEqual(record["edge_review_status"], "pending")
+            self.assertFalse(record["edge_approved"])
+            self.assertFalse(record["production_approved"])
+        self.assertIn("quality", by_id["suffix:ality"]["rationale"])
+        self.assertIn("pejorative", by_id["suffix:aster"]["rationale"])
+        self.assertIn("specializing", by_id["suffix:ician"]["rationale"])
+        self.assertIn("skill", by_id["suffix:manship"]["rationale"])
+        self.assertIn("place", by_id["suffix:arium"]["rationale"])
+        self.assertIn("government", by_id["suffix:cracy"]["rationale"])
+        self.assertIn("state", by_id["suffix:ency"]["rationale"])
+        self.assertIn("yielding", by_id["suffix:genous"]["rationale"])
+        self.assertIn("measurement", by_id["suffix:metric"]["rationale"])
 
 if __name__ == "__main__":
     unittest.main()

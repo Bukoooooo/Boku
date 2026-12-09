@@ -1015,6 +1015,26 @@
       "name": "Collins English Dictionary, -eous suffix",
       "url": "https://www.collinsdictionary.com/dictionary/english/eous",
       "supports": "Defines -eous as an adjective-forming suffix meaning relating to or having the nature of, and as a variant of -ous."
+    },
+    {
+      "name": "Taber's Medical Dictionary, -phobia suffix",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/741660/0/_phobia",
+      "supports": "Defines -phobia as a suffix meaning fear or aversion."
+    },
+    {
+      "name": "Taber's Medical Dictionary, -tropic suffix",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/729430/0/_tropic",
+      "supports": "Defines -tropic as turned to or attracted to and distinguishes it from -trophic."
+    },
+    {
+      "name": "Collins English Dictionary, -vorous combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/vorous",
+      "supports": "Defines -vorous as feeding on or devouring and traces it to Latin -vorus."
+    },
+    {
+      "name": "Collins English Dictionary, -escent suffix",
+      "url": "https://www.collinsdictionary.com/dictionary/english/escent",
+      "supports": "Defines -escent as forming adjectives meaning beginning to be, do, or show, or in the process of becoming."
     }
   ],
   "records": [
@@ -6396,6 +6416,93 @@
       ],
       "source_ids": [
         244
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:phobia",
+      "morpheme": "phobia",
+      "classification": "derivational_suffix",
+      "confidence": "high",
+      "rationale": "Forms nouns denoting fear or aversion toward the base concept. The meaning ranges from clinical terminology to ordinary, rhetorical, and playful coinages; do not infer a diagnosis or pathological state from the suffix alone.",
+      "pos_patterns": [
+        "adjective→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "ace→acephobia",
+        "cancer→cancerphobia",
+        "intersex→intersexphobia"
+      ],
+      "source_ids": [
+        245
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:tropic",
+      "morpheme": "tropic",
+      "classification": "derivational_suffix",
+      "confidence": "high",
+      "rationale": "Forms adjectives meaning turned toward, attracted to, or acting upon the base concept, especially in scientific and medical terminology. Keep this suffix distinct from -trophic, which relates to nourishment or growth; the source dictionary explicitly warns that the two are often confused.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "acid→acidotropic",
+        "embryo→embryotropic",
+        "tumor→tumoritropic"
+      ],
+      "source_ids": [
+        246
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:vorous",
+      "morpheme": "vorous",
+      "classification": "derivational_suffix",
+      "confidence": "high",
+      "rationale": "Forms adjectives meaning eating, feeding on, or devouring the thing named by the base. It is derived from Latin -vorus and appears in biological and ecological vocabulary; preserve the dietary/feeding sense and distinguish it from the related noun-forming -vore.",
+      "pos_patterns": [
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "banana→bananivorous",
+        "coral→corallivorous",
+        "fungi→fungivorous"
+      ],
+      "source_ids": [
+        247
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:escent",
+      "morpheme": "escent",
+      "classification": "derivational_suffix",
+      "confidence": "high",
+      "rationale": "Forms adjectives expressing the beginning of an action or process, becoming, or starting to show a property; it often corresponds to verbs in -esce and nouns in -escence. Examples include alkalescent, pearlescent, and vaporescent.",
+      "pos_patterns": [
+        "noun→adjective",
+        "verb→adjective"
+      ],
+      "illustrative_examples": [
+        "alkali→alkalescent",
+        "pearl→pearlescent",
+        "vapor→vaporescent"
+      ],
+      "source_ids": [
+        248
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

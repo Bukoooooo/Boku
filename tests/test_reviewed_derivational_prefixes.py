@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 335)
+        self.assertEqual(len(records), 340)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -518,6 +518,30 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
         self.assertIn("microtubule", by_id["prefix:tubulo"]["rationale"])
         self.assertIn("vestibule", by_id["prefix:vestibulo"]["rationale"])
         self.assertIn("blood vessel", by_id["prefix:vasculo"]["rationale"])
+
+
+    def test_eighteenth_batch_preserves_five_chemical_spatial_and_lexical_forms(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "prefix:dextro": "rightward_and_dextrorotatory_combining_form",
+            "prefix:biblio": "book_and_bible_combining_form",
+            "prefix:keto": "ketone_chemical_combining_form",
+            "prefix:lyso": "dissolution_and_lysis_combining_form",
+            "prefix:bucco": "cheek_and_oral_anatomical_combining_form",
+        }
+        for affix_id, reviewed_class in expected.items():
+            record = by_id[affix_id]
+            self.assertEqual(record["reviewed_class"], reviewed_class)
+            self.assertEqual(record["confidence"], "high")
+            self.assertTrue(record["source_ids"])
+            self.assertEqual(record["edge_review_status"], "pending")
+            self.assertFalse(record["edge_approved"])
+            self.assertFalse(record["production_approved"])
+        self.assertIn("right", by_id["prefix:dextro"]["rationale"])
+        self.assertIn("books", by_id["prefix:biblio"]["rationale"])
+        self.assertIn("ketone", by_id["prefix:keto"]["rationale"])
+        self.assertIn("lysis", by_id["prefix:lyso"]["rationale"])
+        self.assertIn("cheek", by_id["prefix:bucco"]["rationale"])
 
 if __name__ == "__main__":
     unittest.main()

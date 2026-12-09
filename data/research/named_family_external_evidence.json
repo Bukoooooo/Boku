@@ -586,6 +586,141 @@
           "claim": "Helper is an agent noun from help."
         }
       ]
+    },
+    {
+      "family_id": "govern",
+      "etymological_base": "Latin gubernare (direct, rule, guide), from Greek kybernan (steer or pilot)",
+      "interpretation": "Govern entered through Old French governer from Latin gubernare, originally a nautical term for steering or piloting, from Greek kybernan. Government and governance have separate medieval French/Latin noun histories; governor is an agent/title branch; governable is govern + -able; ungovernable adds un- to governable.",
+      "review_recommendation": "Use govern as the central modern English anchor, but preserve the historical borrowing paths for government, governance, and governor. Keep the -able and un- branches separate and avoid flattening all members into direct edges from govern.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: govern",
+          "url": "https://www.etymonline.com/word/govern",
+          "claim": "Govern derives from Old French governer and Latin gubernare, ultimately Greek kybernan, to steer or pilot."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: government",
+          "url": "https://www.etymonline.com/word/government",
+          "claim": "Government derives from Old French governement, from governer."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: governance",
+          "url": "https://www.etymonline.com/word/governance",
+          "claim": "Governance derives from Old French governance, from governer."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: governable",
+          "url": "https://www.etymonline.com/word/governable",
+          "claim": "Governable is formed from govern + -able; ungovernable adds un-."
+        }
+      ]
+    },
+    {
+      "family_id": "organize",
+      "etymological_base": "Latin organum (instrument, organ), through Medieval Latin organizare and Old French organiser",
+      "interpretation": "Organize entered through Old French organiser and Medieval Latin organizare, from Latin organum. Organization is a borrowing from Medieval Latin organizationem; organizer is an agent noun from organize; reorganize adds re- to organize; organizational derives from organization + -al. Preserve the older borrowing branch and the later transparent English derivatives.",
+      "review_recommendation": "Use organize as the modern English anchor for transparent derivatives such as organizer and reorganize, but preserve organization as a historical Latin borrowing branch. Keep the suffixal -al branch and prefixal re-/dis- branches distinct.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: organize",
+          "url": "https://www.etymonline.com/word/organize",
+          "claim": "Organize derives from Old French organiser and Medieval Latin organizare, from Latin organum."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: organization",
+          "url": "https://www.etymonline.com/word/organization",
+          "claim": "Organization derives from Medieval Latin organizationem, from organizare."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: organizer",
+          "url": "https://www.etymonline.com/word/organizer",
+          "claim": "Organizer is an agent noun from organize."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: reorganize",
+          "url": "https://www.etymonline.com/word/reorganize",
+          "claim": "Reorganize is re- + organize."
+        }
+      ]
+    },
+    {
+      "family_id": "communicate",
+      "etymological_base": "Latin communicare (share, make common), related to communis (common)",
+      "interpretation": "Communicate derives from Latin communicare, literally make common, related to communis. Communication is a borrowing from Latin communicationem; communicator is a Latin agent noun; communicative derives through French from the Latin past-participle stem. Telecommunication adds tele- to communication; miscommunication adds mis-.",
+      "review_recommendation": "Use communicate as the verbal anchor while retaining communication as a historical borrowing and communicator as a Latin agent-noun branch. Preserve the prefixes tele- and mis- and the adjective-forming -ive path; do not infer a flat set of direct edges.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: communication",
+          "url": "https://www.etymonline.com/word/communication",
+          "claim": "Communication derives from Old French and Latin communicationem, from communicare."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: communicator",
+          "url": "https://www.etymonline.com/word/communicator",
+          "claim": "Communicator is an agent noun from Latin communicare."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: communicative",
+          "url": "https://www.etymonline.com/word/communicative",
+          "claim": "Communicative derives from French communicatif and the Latin past-participle stem of communicare."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: telecommunication",
+          "url": "https://www.etymonline.com/word/telecommunication",
+          "claim": "Telecommunication is tele- + communication."
+        }
+      ]
+    },
+    {
+      "family_id": "develop",
+      "etymological_base": "Old French desveloper/desvoleper (unwrap, unfurl, unveil), from des- + voloper (wrap up; origin uncertain)",
+      "interpretation": "Develop entered from French développer, replacing earlier English disvelop, from Old French desveloper/desvoleper, des- (undo) + voloper (wrap up), whose deeper origin is uncertain. Development is develop + -ment; developer is an agent noun from develop; developmental is development + -al; redevelop adds re- and undeveloped adds un-.",
+      "review_recommendation": "Use develop as the modern English anchor for transparent English derivatives, but do not invent a Latin root or claim that the uncertain voloper element is securely related to another English family. Preserve the documented English prefix/suffix branches.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: develop",
+          "url": "https://www.etymonline.com/word/develop",
+          "claim": "Develop derives from French développer and Old French desveloper, des- + voloper, whose origin is uncertain."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: development",
+          "url": "https://www.etymonline.com/word/development",
+          "claim": "Development is develop + -ment."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: developmental",
+          "url": "https://www.etymonline.com/word/developmental",
+          "claim": "Developmental is development + -al."
+        }
+      ]
+    },
+    {
+      "family_id": "manage",
+      "etymological_base": "Italian maneggiare (handle, touch), from mano (hand), ultimately Latin manus",
+      "interpretation": "Manage entered through French manège and Italian maneggiare, from mano (hand), ultimately Latin manus. Management is manage + -ment; manager is an agent noun from manage; manageable is manage + -able; manageability is manageable + -ity; mismanage and mismanagement add mis- to the respective bases.",
+      "review_recommendation": "Use manage as the modern English anchor and preserve the distinct -ment, -er, -able, and -ity branches. Keep mismanage/mismanagement as prefixal branches and retain the historical hand/handling origin as context, not as a direct English edge.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: manage",
+          "url": "https://www.etymonline.com/word/manage",
+          "claim": "Manage derives from Italian maneggiare, to handle or touch, from mano, hand, ultimately Latin manus."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: manageable",
+          "url": "https://www.etymonline.com/word/manageable",
+          "claim": "Manageable is manage + -able."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: manageability",
+          "url": "https://www.etymonline.com/word/manageability",
+          "claim": "Manageability is manageable + -ity."
+        }
+      ]
     }
   ]
 }

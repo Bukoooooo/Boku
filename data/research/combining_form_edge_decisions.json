@@ -2451,7 +2451,7 @@
       "production_approved": false
     },
     {
-      "edge_id": "edge:d7774c8c07c0caa2133",
+      "edge_id": "edge:d7774c8c07c0caa2133c",
       "form": "neuro",
       "source": "physiology",
       "target": "neurophysiology",
@@ -2843,6 +2843,811 @@
         {
           "name": "Target-specific dictionary or specialist reference",
           "url": "https://dictionary.cambridge.org/us/topics/animal-anatomy/the-brain-and-nervous-system/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:0baf72152fbd27e0aff8",
+      "form": "photo",
+      "source": "cathode",
+      "target": "photocathode",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        16723
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "A photocathode is a cathode that emits electrons when illuminated. This is a transparent light-related photo- compound, not a photography abbreviation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, photo- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/photo_2"
+        },
+        {
+          "name": "NASA Thesaurus, photochemical and photoelectric terminology",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf#page=728"
+        },
+        {
+          "name": "NASA Thesaurus, photoelectric and photoconductive terminology",
+          "url": "https://ntrs.nasa.gov/api/citations/20000026924/downloads/thesvol1a.pdf#page=728"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:0f2c70c08eac1a620621",
+      "form": "photo",
+      "source": "cell",
+      "target": "photocell",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        16724
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "A photocell is also called a photoelectric cell and responds to light. The light-related sense of photo- is explicit.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, photo- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/photo_2"
+        },
+        {
+          "name": "NASA Thesaurus, photochemical and photoelectric terminology",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf#page=728"
+        },
+        {
+          "name": "NASA Thesaurus, photoelectric and photoconductive terminology",
+          "url": "https://ntrs.nasa.gov/api/citations/20000026924/downloads/thesvol1a.pdf#page=728"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:59275bb7a8e6344f111d",
+      "form": "photo",
+      "source": "chemistry",
+      "target": "photochemistry",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        16736
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Photochemistry studies chemical changes or reactions caused by light. This is a direct light-related photo- formation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, photo- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/photo_2"
+        },
+        {
+          "name": "NASA Thesaurus, photochemical and photoelectric terminology",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf#page=728"
+        },
+        {
+          "name": "NASA Thesaurus, photoelectric and photoconductive terminology",
+          "url": "https://ntrs.nasa.gov/api/citations/20000026924/downloads/thesvol1a.pdf#page=728"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:c17e8208d33fdca69bb8",
+      "form": "photo",
+      "source": "conduction",
+      "target": "photoconduction",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        16770
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Photoconduction is electrical conduction affected or produced by illumination. The target's technical meaning is explicitly light-related.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, photo- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/photo_2"
+        },
+        {
+          "name": "NASA Thesaurus, photochemical and photoelectric terminology",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf#page=728"
+        },
+        {
+          "name": "NASA Thesaurus, photoelectric and photoconductive terminology",
+          "url": "https://ntrs.nasa.gov/api/citations/20000026924/downloads/thesvol1a.pdf#page=728"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:de51a23abdfbdeebc648",
+      "form": "photo",
+      "source": "conductive",
+      "target": "photoconductive",
+      "source_pos": "adjective",
+      "target_pos": "adjective",
+      "source_rows": [
+        16771
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Photoconductive describes a material whose electrical conductivity changes under illumination. The adjective is an established light-related formation; its lexical relation may be mediated by photoconduction or photoconductivity.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, photo- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/photo_2"
+        },
+        {
+          "name": "NASA Thesaurus, photochemical and photoelectric terminology",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf#page=728"
+        },
+        {
+          "name": "NASA Thesaurus, photoelectric and photoconductive terminology",
+          "url": "https://ntrs.nasa.gov/api/citations/20000026924/downloads/thesvol1a.pdf#page=728"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:431c7c11705bda1c2127",
+      "form": "photo",
+      "source": "conductivity",
+      "target": "photoconductivity",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        16772
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Photoconductivity is the electrical conductivity of a substance as affected by light or other radiation. This is a clear light-related formation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, photo- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/photo_2"
+        },
+        {
+          "name": "NASA Thesaurus, photochemical and photoelectric terminology",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf#page=728"
+        },
+        {
+          "name": "NASA Thesaurus, photoelectric and photoconductive terminology",
+          "url": "https://ntrs.nasa.gov/api/citations/20000026924/downloads/thesvol1a.pdf#page=728"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:f22c342478b20b6361bb",
+      "form": "photo",
+      "source": "electrical",
+      "target": "photoelectrical",
+      "source_pos": "adjective",
+      "target_pos": "adjective",
+      "source_rows": [
+        36690
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Photoelectrical is a recognized adjective relating to photoelectricity or effects controlled by light. It is a light-related technical use; retain the spelling variant and possible relation to photoelectric as a lexicalized alternative.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, photo- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/photo_2"
+        },
+        {
+          "name": "NASA Thesaurus, photochemical and photoelectric terminology",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf#page=728"
+        },
+        {
+          "name": "NASA Thesaurus, photoelectric and photoconductive terminology",
+          "url": "https://ntrs.nasa.gov/api/citations/20000026924/downloads/thesvol1a.pdf#page=728"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:6991aa3004ae11926470",
+      "form": "photo",
+      "source": "electricity",
+      "target": "photoelectricity",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        19803
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Photoelectricity refers to electrical effects or electricity produced or controlled by light. The light-related combining-form sense is explicit.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, photo- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/photo_2"
+        },
+        {
+          "name": "NASA Thesaurus, photochemical and photoelectric terminology",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf#page=728"
+        },
+        {
+          "name": "NASA Thesaurus, photoelectric and photoconductive terminology",
+          "url": "https://ntrs.nasa.gov/api/citations/20000026924/downloads/thesvol1a.pdf#page=728"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:1a69b367822ab3316fa5",
+      "form": "photo",
+      "source": "electron",
+      "target": "photoelectron",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        16804
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "A photoelectron is an electron emitted from matter through interaction with photons. This is a direct light-related technical formation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, photo- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/photo_2"
+        },
+        {
+          "name": "NASA Thesaurus, photochemical and photoelectric terminology",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf#page=728"
+        },
+        {
+          "name": "NASA Thesaurus, photoelectric and photoconductive terminology",
+          "url": "https://ntrs.nasa.gov/api/citations/20000026924/downloads/thesvol1a.pdf#page=728"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:31edc690973987ecb015",
+      "form": "photo",
+      "source": "emission",
+      "target": "photoemission",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        14490
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Photoemission denotes emission induced by light, commonly the release of electrons after photon absorption. This is a clear light-related formation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, photo- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/photo_2"
+        },
+        {
+          "name": "NASA Thesaurus, photochemical and photoelectric terminology",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf#page=728"
+        },
+        {
+          "name": "NASA Thesaurus, photoelectric and photoconductive terminology",
+          "url": "https://ntrs.nasa.gov/api/citations/20000026924/downloads/thesvol1a.pdf#page=728"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:b5741f46305c01f1f921",
+      "form": "photo",
+      "source": "engrave",
+      "target": "photoengrave",
+      "source_pos": "verb",
+      "target_pos": "verb",
+      "source_rows": [
+        16812
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Photoengrave means to engrave by a photomechanical or photographic process. Here photo- is related to photography or photographic reproduction, not simply a generic light effect.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, photo- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/photo_2"
+        },
+        {
+          "name": "U.S. Department of Justice, Photographic Glossary",
+          "url": "https://www.ojp.gov/pdffiles1/Digitization/31566NCJRS.pdf#page=21"
+        },
+        {
+          "name": "NASA Thesaurus, photoengraving and photographic terminology",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf#page=728"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:61467f7614ba0aab797a",
+      "form": "photo",
+      "source": "engraver",
+      "target": "photoengraver",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        19804
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A photoengraver is a person or device associated with photoengraving. The target is established, but the immediate formation may be photoengrave plus -er rather than direct addition of photo- to engraver.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, photo- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/photo_2"
+        },
+        {
+          "name": "U.S. Department of Justice, Photographic Glossary",
+          "url": "https://www.ojp.gov/pdffiles1/Digitization/31566NCJRS.pdf#page=21"
+        },
+        {
+          "name": "NASA Thesaurus, photoengraving and photographic terminology",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf#page=728"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:4bb42c7031daa520f6cb",
+      "form": "photo",
+      "source": "engraving",
+      "target": "photoengraving",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        16814
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Photoengraving is an established photomechanical printing process. It is likely layered from photoengrave plus -ing or related to engraving through a photographic process; retain as a family candidate without asserting the immediate derivation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, photo- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/photo_2"
+        },
+        {
+          "name": "U.S. Department of Justice, Photographic Glossary",
+          "url": "https://www.ojp.gov/pdffiles1/Digitization/31566NCJRS.pdf#page=21"
+        },
+        {
+          "name": "NASA Thesaurus, photoengraving and photographic terminology",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf#page=728"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:b7cc7f590d2cab73b8e5",
+      "form": "photo",
+      "source": "journalism",
+      "target": "photojournalism",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        16865
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Photojournalism is journalism that uses photographs to report or tell stories. This is a transparent formation using the photography-related sense of photo-.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, photo- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/photo_2"
+        },
+        {
+          "name": "U.S. Department of Justice, Photographic Glossary",
+          "url": "https://www.ojp.gov/pdffiles1/Digitization/31566NCJRS.pdf#page=21"
+        },
+        {
+          "name": "NASA Thesaurus, photoengraving and photographic terminology",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf#page=728"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:1ab0acb3fdcebe9cf5e4",
+      "form": "photo",
+      "source": "journalist",
+      "target": "photojournalist",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        16866
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A photojournalist is a journalist who works with photographs. The relation is semantically transparent, though the immediate route may be photojournalism plus -ist rather than direct prefixation of journalist.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, photo- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/photo_2"
+        },
+        {
+          "name": "U.S. Department of Justice, Photographic Glossary",
+          "url": "https://www.ojp.gov/pdffiles1/Digitization/31566NCJRS.pdf#page=21"
+        },
+        {
+          "name": "NASA Thesaurus, photoengraving and photographic terminology",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf#page=728"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:85e24d7d027a18e4e0ba",
+      "form": "photo",
+      "source": "mechanical",
+      "target": "photomechanical",
+      "source_pos": "adjective",
+      "target_pos": "adjective",
+      "source_rows": [
+        16643
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Photomechanical refers to processes combining photographic or light-based image production with mechanical methods, especially printing. This fits the photography-related photo- sense, although the technical term is specialized.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, photo- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/photo_2"
+        },
+        {
+          "name": "U.S. Department of Justice, Photographic Glossary",
+          "url": "https://www.ojp.gov/pdffiles1/Digitization/31566NCJRS.pdf#page=21"
+        },
+        {
+          "name": "NASA Thesaurus, photoengraving and photographic terminology",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf#page=728"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:fb3858fc2cdb302bcbb4",
+      "form": "photo",
+      "source": "realistic",
+      "target": "photorealistic",
+      "source_pos": "adjective",
+      "target_pos": "adjective",
+      "source_rows": [
+        29256
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Photorealistic describes imagery or art rendered with the appearance of a photograph. This is a clear photography-related use of photo-.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, photo- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/photo_2"
+        },
+        {
+          "name": "U.S. Department of Justice, Photographic Glossary",
+          "url": "https://www.ojp.gov/pdffiles1/Digitization/31566NCJRS.pdf#page=21"
+        },
+        {
+          "name": "NASA Thesaurus, photoengraving and photographic terminology",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf#page=728"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:3affeb1d6f95fad14651",
+      "form": "photo",
+      "source": "sensitise",
+      "target": "photosensitise",
+      "source_pos": "verb",
+      "target_pos": "verb",
+      "source_rows": [
+        34414
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "To photosensitise is to make something sensitive to light or radiation. This is a direct light-related formation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, photo- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/photo_2"
+        },
+        {
+          "name": "NASA Thesaurus, photochemical and photoelectric terminology",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf#page=728"
+        },
+        {
+          "name": "NASA Thesaurus, photoelectric and photoconductive terminology",
+          "url": "https://ntrs.nasa.gov/api/citations/20000026924/downloads/thesvol1a.pdf#page=728"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:b5c81ccdb39d2c669a9d",
+      "form": "photo",
+      "source": "sensitivity",
+      "target": "photosensitivity",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        16948
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Photosensitivity is sensitivity to light or radiation. The light-related photo- sense is explicit.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, photo- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/photo_2"
+        },
+        {
+          "name": "NASA Thesaurus, photochemical and photoelectric terminology",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf#page=728"
+        },
+        {
+          "name": "NASA Thesaurus, photoelectric and photoconductive terminology",
+          "url": "https://ntrs.nasa.gov/api/citations/20000026924/downloads/thesvol1a.pdf#page=728"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:06ba70ffb936b2e0e51b",
+      "form": "photo",
+      "source": "sensitize",
+      "target": "photosensitize",
+      "source_pos": "verb",
+      "target_pos": "verb",
+      "source_rows": [
+        16950
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "To photosensitize is to make something sensitive to light or radiation. This is a direct light-related formation; it is the American spelling counterpart of photosensitise.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, photo- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/photo_2"
+        },
+        {
+          "name": "NASA Thesaurus, photochemical and photoelectric terminology",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf#page=728"
+        },
+        {
+          "name": "NASA Thesaurus, photoelectric and photoconductive terminology",
+          "url": "https://ntrs.nasa.gov/api/citations/20000026924/downloads/thesvol1a.pdf#page=728"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:db9b5cf4bdbc07489c10",
+      "form": "photo",
+      "source": "synthesis",
+      "target": "photosynthesis",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        6519
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Photosynthesis is synthesis of organic compounds using radiant energy, usually sunlight. Oxford explicitly gives photosynthesis as an example of the light-related photo- sense.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, photo- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/photo_2"
+        },
+        {
+          "name": "NASA Thesaurus, photochemical and photoelectric terminology",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf#page=728"
+        },
+        {
+          "name": "NASA Thesaurus, photoelectric and photoconductive terminology",
+          "url": "https://ntrs.nasa.gov/api/citations/20000026924/downloads/thesvol1a.pdf#page=728"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:36aac27600ebc47fb18f",
+      "form": "photo",
+      "source": "synthesize",
+      "target": "photosynthesize",
+      "source_pos": "verb",
+      "target_pos": "verb",
+      "source_rows": [
+        207197
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Photosynthesize means to carry out photosynthesis. The target is a clear light-related technical verb; its immediate relationship may also be interpreted as a verb built from photosynthesis.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, photo- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/photo_2"
+        },
+        {
+          "name": "NASA Thesaurus, photochemical and photoelectric terminology",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf#page=728"
+        },
+        {
+          "name": "NASA Thesaurus, photoelectric and photoconductive terminology",
+          "url": "https://ntrs.nasa.gov/api/citations/20000026924/downloads/thesvol1a.pdf#page=728"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:46b73c64b2d3447b2428",
+      "form": "photo",
+      "source": "therapy",
+      "target": "phototherapy",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        16970
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Phototherapy is treatment using light, especially controlled exposure to particular wavelengths. This is a direct light-related photo- formation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, photo- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/photo_2"
+        },
+        {
+          "name": "NASA Thesaurus, photochemical and photoelectric terminology",
+          "url": "https://www.sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf#page=728"
+        },
+        {
+          "name": "NASA Thesaurus, photoelectric and photoconductive terminology",
+          "url": "https://ntrs.nasa.gov/api/citations/20000026924/downloads/thesvol1a.pdf#page=728"
         }
       ],
       "human_review_status": "pending",

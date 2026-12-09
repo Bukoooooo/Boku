@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "description": "Human decision ledger for explicit Boku word-family boundaries. Empty by design until a reviewer supplies evidence-backed decisions.",
+  "policy": {
+    "approval_requires_human_review": true,
+    "heuristic_triage_is_not_evidence": true,
+    "family_membership_must_be_explicit": true,
+    "every_displayed_edge_requires_individual_acceptance": true,
+    "inflectional_relationships_are_excluded": true,
+    "uncertain_decisions_remain_pending": true
+  },
+  "families": []
+}

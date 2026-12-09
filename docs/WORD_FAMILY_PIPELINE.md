@@ -133,3 +133,17 @@ These five forms match 3,759 prefix-labelled MorphyNet edge records in the curre
 The exporter now reads `data/research/combining_forms_reviewed.json` separately from the unreviewed candidate inventory. When a prefix-labelled MorphyNet edge uses one of the five reviewed forms, the graph receives a `reviewed_morpheme_classification` annotation containing the form-level class, position, sense notes, confidence, and source URLs. The annotation explicitly sets `edge_review_status: unreviewed` and `edge_approved: false`.
 
 The new `build/word-family-reviewed-combining-form-edge-review.md` report lists every matching edge, source row, validation warning, and the classification evidence. This is an edge-level review queue, not an approval list. The original MorphyNet relation type and morpheme fields remain unchanged.
+
+
+## Build the complete derivational affix inventory
+
+The workflow also runs:
+
+```sh
+python scripts/build_affix_inventory.py \
+  --candidates build/word-family-candidates.json \
+  --out-json build/word-family-affix-inventory.json \
+  --report build/word-family-affix-inventory.md
+```
+
+This groups every distinct MorphyNet prefix and suffix label separately and records its edge count, source-row IDs, POS transitions, and representative source-target examples. It does not decide whether a label is a productive affix, combining form, bound root, clipping, compound element, spelling variant, or bad analysis. Every label is unclassified and pending review. Frequency is used only to prioritize work; it is not validity evidence. The JSON and Markdown outputs are uploaded as workflow artifacts. The inventory does not change the directed graph, edge decisions, production vocabulary, or application.

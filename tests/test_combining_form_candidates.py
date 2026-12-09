@@ -21,6 +21,10 @@ class CombiningFormCandidateInventoryTest(unittest.TestCase):
         self.assertEqual(data["source"]["license"], "MIT")
         self.assertEqual(data["source"]["git_blob_sha"],
                          "d92561d0ea2780da72c6eda7654a73c1c161dec2")
+        notices = Path(__file__).resolve().parents[1] / data["source"]["third_party_notices"]
+        self.assertTrue(notices.exists())
+        self.assertIn("Copyright (c) 2019 Colin Goldberg",
+                      notices.read_text(encoding="utf-8"))
 
     def test_candidate_forms_are_unique_and_unreviewed(self):
         data = json.loads(INVENTORY.read_text(encoding="utf-8"))

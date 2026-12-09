@@ -122,6 +122,26 @@
     {
       "name": "Oxford Guide to English Grammar, suffixes -man/-woman",
       "url": "https://www.seaproti.org/wp-content/uploads/2025/09/Oxford-Guide-to-English-Grammar.pdf#page=378"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, -ous suffix",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/ous"
+    },
+    {
+      "name": "Collins English Dictionary, -ous suffix",
+      "url": "https://www.collinsdictionary.com/dictionary/english/ous"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, -age suffix",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/age_2"
+    },
+    {
+      "name": "The Cambridge Grammar of the English Language, -age nominalisations",
+      "url": "https://content.fimsschools.com/academy.fims.org.pk/The%20Cambridge%20Grammar%20of%20the%20English%20Language.pdf#page=1710"
+    },
+    {
+      "name": "Cambridge Dictionary, Grammar: Suffixes",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/suffixes"
     }
   ],
   "records": [
@@ -1827,6 +1847,59 @@
       ],
       "source_ids": [
         27
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ous",
+      "morpheme": "ous",
+      "classification": "multisense_adjective_forming_suffix",
+      "confidence": "high",
+      "rationale": "Forms adjectives commonly meaning having, full of, or characterized by the base quality. The spelling variants -ious, -eous, and -uous occur in many established formations and must not be assumed to represent separable English suffixes in every word. In chemistry, -ous also marks the lower of two possible valence states in contrast with -ic. Many formations are Latinate or lexicalized, and some targets have bound or altered bases; an inventory match does not establish the immediate source or validate an individual edge.",
+      "pos_patterns": [
+        "noun→adjective",
+        "verb→adjective",
+        "bound_root→adjective"
+      ],
+      "illustrative_examples": [
+        "danger→dangerous",
+        "mountain→mountainous",
+        "grace→gracious",
+        "ferrous (lower valence contrasted with ferric)"
+      ],
+      "source_ids": [
+        28,
+        29,
+        32
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:age",
+      "morpheme": "age",
+      "classification": "multisense_nominal_suffix",
+      "confidence": "high",
+      "rationale": "Forms nouns with several related but distinct senses: action or result (breakage), state or condition (bondage), collection or group (baggage), amount or measure (mileage), cost or charge (postage), and place or location (anchorage). It attaches predominantly to nouns and verbs, with occasional adjective bases. The suffix is historically established and not uniformly productive; many targets are lexicalized and the source-target direction may be ambiguous. Individual edges require direct lexical and immediate-base review.",
+      "pos_patterns": [
+        "verb→noun",
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "break→breakage",
+        "bond→bondage",
+        "mile→mileage",
+        "post→postage",
+        "anchor→anchorage"
+      ],
+      "source_ids": [
+        30,
+        31,
+        32
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

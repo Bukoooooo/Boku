@@ -289,6 +289,20 @@ class PreassessClassifiedAffixEdgesTests(unittest.TestCase):
             result = make_assessment(edge(str(i), affix, source, source_pos, target, target_pos))
             self.assertEqual(result["preliminary_assessment"], expected, affix)
 
+
+    def test_eighth_prefix_batch_routes_clipped_and_technical_forms_to_review(self):
+        cases = [
+            ("prefix:perma", "ban", "verb", "permaban", "noun"),
+            ("prefix:ur", "text", "noun", "urtext", "noun"),
+            ("prefix:viro", "cell", "noun", "virocell", "noun"),
+            ("prefix:visuo", "spatial", "adjective", "visuospatial", "adjective"),
+            ("prefix:yester", "year", "noun", "yesteryear", "noun"),
+        ]
+        for i, (affix, source, source_pos, target, target_pos) in enumerate(cases, 300):
+            result = make_assessment(edge(str(i), affix, source, source_pos, target, target_pos))
+            self.assertEqual(result["preliminary_assessment"], "needs_sense_review", affix)
+            self.assertNotEqual(result["preliminary_assessment"], "likely_valid_derivational_formation")
+
     def test_manual_entries_override_generated_triage(self):
         queue = {"edges": [
             edge("1", "suffix:ness", "kind", "adjective", "kindness", "noun"),

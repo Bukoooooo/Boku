@@ -101,7 +101,7 @@ python scripts/export_directed_word_family_graph.py \
   --report build/word-family-directed-graph.md
 ```
 
-The exporter creates POS-specific lexical nodes and directed source-to-target edges. It preserves source rows, source dataset metadata, validation results, and cross-cluster review links. It reports nodes with multiple incoming edges, cycle back-edges, placeholder endpoints, and integrity warnings. It does not approve family boundaries. The resulting graph is a research artifact, not the production family schema.
+The exporter creates POS-specific lexical nodes and directed source-to-target edges. It preserves source rows, source dataset metadata, validation results, and cross-cluster review links. It reports nodes with multiple incoming edges, cycle edges, unresolved POS placeholders, and integrity warnings. Cross-cluster prefix links receive a string-based triage label (exact/near base, distant stem, generic placeholder, or no obvious alignment); these labels are only for review prioritization and are not lexical or morphological proof. It does not approve family boundaries. The resulting graph is a research artifact, not the production family schema.
 
 ## Tests
 

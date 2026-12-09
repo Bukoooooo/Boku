@@ -161,5 +161,37 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
 
 
+    def test_seventh_scientific_combining_form_batch_preserves_senses_and_allomorphs(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "prefix:adeno": "medical_gland_combining_form",
+            "prefix:audio": "hearing_sound_and_sound_reproduction_combining_form",
+            "prefix:carbo": "carbon_chemical_combining_form",
+            "prefix:cyano": "multisense_blue_and_cyanide_chemical_combining_form",
+            "prefix:gluco": "glucose_related_biochemical_combining_form",
+            "prefix:pneumo": "multisense_lung_air_and_respiration_combining_form",
+            "prefix:thrombo": "blood_clot_and_coagulation_combining_form",
+            "prefix:spectro": "spectrum_and_spectroscopic_combining_form",
+            "prefix:sulfo": "sulfur_and_sulfonyl_chemical_combining_form",
+            "prefix:cosmo": "world_universe_and_space_combining_form",
+        }
+        for key, classification in expected.items():
+            self.assertEqual(by_id[key]["reviewed_class"], classification)
+            self.assertTrue(by_id[key]["source_ids"])
+            self.assertEqual(by_id[key]["edge_review_status"], "pending")
+            self.assertFalse(by_id[key]["edge_approved"])
+            self.assertFalse(by_id[key]["production_approved"])
+        self.assertIn("aden-", by_id["prefix:adeno"]["rationale"])
+        self.assertIn("standalone", by_id["prefix:audio"]["rationale"])
+        self.assertIn("carb-", by_id["prefix:carbo"]["rationale"])
+        self.assertIn("cyan-", by_id["prefix:cyano"]["rationale"])
+        self.assertIn("glyco-", by_id["prefix:gluco"]["rationale"])
+        self.assertIn("pneum-", by_id["prefix:pneumo"]["rationale"])
+        self.assertIn("thromb-", by_id["prefix:thrombo"]["rationale"])
+        self.assertIn("spectroscopy", by_id["prefix:spectro"]["rationale"])
+        self.assertIn("sulfur", by_id["prefix:sulfo"]["rationale"])
+        self.assertIn("cosm-", by_id["prefix:cosmo"]["rationale"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -11,7 +11,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
 
     def test_expected_high_frequency_suffix_inventory_is_present(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 161)
+        self.assertEqual(len(records), 171)
         ids = {record["affix_id"] for record in records}
         for suffix in (
             "ly", "ness", "er", "able", "less", "like", "ing", "y",
@@ -353,6 +353,33 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
         self.assertIn("intermediate -fy verb", by_id["suffix:fication"]["rationale"])
         self.assertIn("clinical", by_id["suffix:mania"]["rationale"])
         self.assertIn("sugar", by_id["suffix:ose"]["rationale"])
+
+
+
+    def test_sixteenth_batch_preserves_technical_and_compound_formations(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "suffix:ean": "orthographic_allomorph_of_an_ian_geographical_and_relational_suffix",
+            "suffix:rix": "stem_replacement_residue_of_feminine_agent_suffix_trix",
+            "suffix:uria": "medical_urine_presence_or_condition_suffix",
+            "suffix:mobile": "automobile_extracted_vehicle_or_service_combining_form",
+            "suffix:cast": "broadcast_extracted_media_transmission_splinter",
+            "suffix:ene": "multisense_chemical_and_demonymic_ending",
+            "suffix:ergic": "technical_activated_sensitive_releasing_combining_form",
+            "suffix:tastic": "playful_evaluative_libfix_from_fantastic",
+            "suffix:long": "duration_and_direction_free_compound_second_element",
+            "suffix:ade": "multisense_action_result_agent_beverage_noun_suffix",
+        }
+        for key, classification in expected.items():
+            self.assertEqual(by_id[key]["classification"], classification)
+            self.assertTrue(by_id[key]["source_ids"])
+            self.assertEqual(by_id[key]["edge_review_status"], "pending")
+            self.assertFalse(by_id[key]["edge_approved"])
+            self.assertFalse(by_id[key]["production_approved"])
+        self.assertIn("stem-replacement", by_id["suffix:rix"]["rationale"])
+        self.assertIn("double bond", by_id["suffix:ene"]["rationale"])
+        self.assertIn("broadcast", by_id["suffix:cast"]["rationale"])
+        self.assertIn("not a bound suffix", by_id["suffix:long"]["rationale"])
 
 
 

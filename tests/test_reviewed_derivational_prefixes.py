@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 262)
+        self.assertEqual(len(records), 267)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -255,6 +255,30 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
         self.assertIn("prote-", by_id["prefix:proteo"]["rationale"])
         self.assertIn("vibration", by_id["prefix:vibro"]["rationale"])
         self.assertIn("temple", by_id["prefix:temporo"]["rationale"])
+
+
+    def test_eighth_prefix_batch_preserves_clipped_and_homonymous_senses(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "prefix:perma": "clipped_permanent_fixed_state_prefix",
+            "prefix:ur": "multisense_germanic_original_and_greek_urinary_prefix",
+            "prefix:viro": "virus_related_scientific_combining_form",
+            "prefix:visuo": "vision_and_sight_scientific_combining_form",
+            "prefix:yester": "archaic_previous_period_time_combining_form",
+        }
+        for key, classification in expected.items():
+            record = by_id[key]
+            self.assertEqual(record["reviewed_class"], classification)
+            self.assertTrue(record["source_ids"])
+            self.assertEqual(record["edge_review_status"], "pending")
+            self.assertFalse(record["edge_approved"])
+            self.assertFalse(record["production_approved"])
+        self.assertIn("homonymous", by_id["prefix:ur"]["rationale"])
+        self.assertIn("urinary", by_id["prefix:ur"]["rationale"])
+        self.assertIn("virus", by_id["prefix:viro"]["rationale"])
+        self.assertIn("visuospatial", by_id["prefix:visuo"]["rationale"])
+        self.assertIn("unproductive", by_id["prefix:yester"]["rationale"])
+
 
 
 if __name__ == "__main__":

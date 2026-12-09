@@ -718,6 +718,42 @@
     {
       "name": "Collins English Dictionary, toxico- combining form",
       "url": "https://www.collinsdictionary.com/us/dictionary/english/toxico"
+    },
+    {
+      "name": "Dictionary.com, gravi- combining form of Latin gravis",
+      "url": "https://www.dictionary.com/browse/gravimetry"
+    },
+    {
+      "name": "Merriam-Webster's Dictionary of Prefixes, Suffixes, and Combining Forms, glio-",
+      "url": "https://www.spellingbee.com/sites/default/files/inline-files/Merriam-Webster%27s%20Dictionary%20of%20Prefixes%2C%20Suffixes%20and%20Combining%20Forms.pdf#page=24"
+    },
+    {
+      "name": "Report of the Committee on Dental Nomenclature, mesio- and disto- directions",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10109701/"
+    },
+    {
+      "name": "Collins English Dictionary, proximo and proximal",
+      "url": "https://www.collinsdictionary.com/dictionary/english/proximo"
+    },
+    {
+      "name": "Collins English Dictionary, tribo- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/tribo"
+    },
+    {
+      "name": "Collins English Dictionary, mitochondrion etymology for mito-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/mitochondrion"
+    },
+    {
+      "name": "A Grammatical Dictionary of Botanical Latin, pauci-",
+      "url": "https://www.mobot.org/mobot/latindict/keyDetail.aspx?keyWord=pauc-"
+    },
+    {
+      "name": "Collins English Dictionary, sulph- and sulpho- variants",
+      "url": "https://www.collinsdictionary.com/dictionary/english/sulph"
+    },
+    {
+      "name": "Collins English Dictionary, uber- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/uber"
     }
   ],
   "records": [
@@ -3474,6 +3510,34 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:glio",
+      "form": "glio",
+      "display_form": "glio-",
+      "reviewed_class": "glia_glial_cells_and_glue_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Merriam-Webster documents gli- and glio- from New Latin/Modern Greek glia 'glue', with senses including glioma/glial cells, neuroglial structures, and material embedded in a gelatinous matrix or resembling glue. Preserve the medical/neuroglial sense separately from the glue-like/material sense; gli- is an allomorph.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "glioblastoma",
+        "gliogenesis",
+        "gliocyte",
+        "gliosis",
+        "glioprotection"
+      ],
+      "source_ids": [
+        178
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:gluco",
       "form": "gluco",
       "display_form": "gluco-",
@@ -3546,6 +3610,34 @@
       "source_ids": [
         96,
         77
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:gravi",
+      "form": "gravi",
+      "display_form": "gravi-",
+      "reviewed_class": "weight_heaviness_and_gravity_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A Latin-derived combining form from gravis meaning heavy, weight, or gravity (gravimetry, gravimeter, graviperception, gravitaxis). Dictionary.com explicitly analyses gravi- as the combining form of Latin gravis 'heavy'. Distinguish the physical weight/gravity sense from unrelated uses of grave/seriousness and verify the technical target sense.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective",
+        "verb→verb"
+      ],
+      "illustrative_examples": [
+        "gravimetry",
+        "gravimeter",
+        "graviperception",
+        "gravitaxis"
+      ],
+      "source_ids": [
+        177
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -4829,6 +4921,34 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:mesio",
+      "form": "mesio",
+      "display_form": "mesio-",
+      "reviewed_class": "dental_direction_toward_midline_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "In dental nomenclature, mesio- is the combining form of mesial and indicates direction toward the midline of the face along the dental arch. It commonly combines with another directional element (mesio-occlusal, mesiodistal). It is a restricted anatomical/dental element, not a general prefix meaning middle in every context.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "adverb→adverb"
+      ],
+      "illustrative_examples": [
+        "mesioangular",
+        "mesiobasal",
+        "mesiodistal",
+        "mesiolingual",
+        "mesiocoronal"
+      ],
+      "source_ids": [
+        179
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:meso",
       "form": "meso",
       "display_form": "meso-",
@@ -5005,6 +5125,35 @@
         0,
         1,
         2
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:mito",
+      "form": "mito",
+      "display_form": "mito-",
+      "reviewed_class": "multisense_thread_mitosis_and_mitochondria_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Merriam-Webster documents mit- and mito- from Greek mitos 'thread', with senses for thread and mitosis; Collins gives the same Greek origin in mitochondrion. In contemporary biological compounds, mito- can also refer to mitochondria/mitochondrial systems (mitogenome, mitonuclear). Preserve the thread/mitosis and mitochondria senses separately.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "mitosis",
+        "mitochondrion",
+        "mitogenome",
+        "mitonuclear",
+        "mitoinhibitory"
+      ],
+      "source_ids": [
+        182,
+        178
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -6050,6 +6199,34 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:pauci",
+      "form": "pauci",
+      "display_form": "pauci-",
+      "reviewed_class": "few_or_small_number_latin_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A Latin-derived combining form from paucus meaning few or a small number, used especially in botanical, biological, and medical terminology (paucicellular, paucibacillary, pauciflorous). It is distinct from parvi- meaning small in physical size and from Greek oligo- meaning few. Preserve the numerical 'few in number' sense.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "paucicellular",
+        "paucibacillary",
+        "pauciflorous",
+        "paucinervous",
+        "pauciserial"
+      ],
+      "source_ids": [
+        183
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:pedo",
       "form": "pedo",
       "display_form": "pedo-",
@@ -6665,6 +6842,34 @@
       "source_ids": [
         2,
         7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:proximo",
+      "form": "proximo",
+      "display_form": "proximo-",
+      "reviewed_class": "anatomical_near_or_proximal_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "In anatomical compounds such as proximobasal, proximocaudal, and proximodistal, proximo- represents the proximal/near end or position, from Latin proximus 'nearest'. Collins also records the separate adverb proximo meaning 'in or during the next month'; do not confuse that lexical adverb with the anatomical combining element. Verify the target's spatial sense.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "adverb→adverb"
+      ],
+      "illustrative_examples": [
+        "proximobasal",
+        "proximocaudal",
+        "proximodistal",
+        "proximolateral",
+        "proximomedial"
+      ],
+      "source_ids": [
+        180
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -7336,6 +7541,33 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:sulpho",
+      "form": "sulpho",
+      "display_form": "sulpho-",
+      "reviewed_class": "british_orthographic_variant_of_sulfo_sulfur_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Sulpho- is the chiefly British spelling variant of sulfo-/sulf-, representing sulfur or a sulfur-containing group in chemical compounds. Collins notes the 'ph' spelling in British English and gives sulpho-/sulf- as positional/spelling variants. Preserve the British spelling as its own source label but connect its sense to the already reviewed sulfo-/sulf- family; do not confuse it with unrelated sulph- sequences.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "sulphobenzoate",
+        "sulpholipid",
+        "sulphosalt",
+        "sulphocarbonyl"
+      ],
+      "source_ids": [
+        184
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:super",
       "form": "super",
       "display_form": "super-",
@@ -7740,6 +7972,34 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:tribo",
+      "form": "tribo",
+      "display_form": "tribo-",
+      "reviewed_class": "friction_mechanical_and_physical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A Greek-derived combining form indicating friction, from tribein 'to rub' (triboelectricity, tribochemistry, tribocorrosion, tribofilm). It is a technical physical/mechanical element. Preserve the friction sense and do not confuse it with unrelated uses of tribe or tribadism.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "triboelectricity",
+        "tribochemistry",
+        "tribocorrosion",
+        "tribofilm",
+        "tribosystem"
+      ],
+      "source_ids": [
+        181
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:turbo",
       "form": "turbo",
       "display_form": "turbo-",
@@ -7787,6 +8047,34 @@
       ],
       "source_ids": [
         170
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:uber",
+      "form": "uber",
+      "display_form": "uber-",
+      "reviewed_class": "informal_german_derived_extreme_degree_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Uber-/über- is a German-derived combining form meaning the highest, greatest, or most extreme example of something (ubernerd, ubercool, uberchic). Collins describes it as combining with nouns and adjectives and marks the use as journalistic/informal. Preserve the intensity sense, spelling variant über-, and register; it is not the rideshare brand in these formations.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "uberchef",
+        "ubercool",
+        "ubernerd",
+        "uberchic",
+        "uberfabulous"
+      ],
+      "source_ids": [
+        185
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

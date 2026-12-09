@@ -306,3 +306,14 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - The six remaining cases are deliberately held for sense/source analysis rather than being auto-approved.
 - All 319 human decisions remain pending; zero edge approvals; production approval remains false.
 - Latest assessment update: `db110c2c40eeddee65f98206b5fafc9315a21fed`; documentation update: `fa2ad7ca2ce2db7aed2206419876cc09bf169adf`.
+
+
+## Complete affix inventory pipeline added
+
+- Added `scripts/build_affix_inventory.py` and unit tests.
+- The workflow now builds a full inventory of exact MorphyNet prefix/suffix labels, preserving source row IDs, edge counts, representative source-target examples, and POS transitions.
+- Every label is unclassified and pending review. The inventory does not infer that a label is a valid productive affix and does not approve or modify any graph edge.
+- A previous generated snapshot contained 1,762 distinct prefix/suffix labels across 129,521 derivational edge records: 1,240 prefix labels and 522 suffix labels. The updated workflow will regenerate and verify these figures.
+- JSON and Markdown inventory outputs are now included in the workflow artifact.
+- Latest combining-form triage remains 313 likely candidates and 6 sense-review cases out of 319; all human decisions remain pending and zero edges are approved.
+- Latest pipeline commits: inventory script `503b49183287f1633c402f58a1a28964157f96fd`, tests `1448f47e81ced852527ccb30ade03a5405cb29f9`, workflow `41ab3b84fb586853e752dd561a51250edf563e49`, documentation `f248db0e76bf7b198fea33cb0a677a9dcd52a785`.

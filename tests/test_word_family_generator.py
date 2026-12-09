@@ -74,7 +74,7 @@ class GeneratorSmokeTest(unittest.TestCase):
                 "walk\twalker\tV\tN\ter\tsuffix\n",
                 encoding="utf-8",
             )
-            (root / "vocabulary.json").write_text('["walk"]', encoding="utf-8")
+            (root / "vocabulary.json").write_text('[["walk", 1, "", "walk"]]', encoding="utf-8")
             (root / "families.json").write_text('{"groups":[]}', encoding="utf-8")
             subprocess.run([
                 sys.executable, str(SCRIPT), "--source", str(root / "source.tsv"),

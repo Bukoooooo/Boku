@@ -534,10 +534,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
         self.assertIn("as a regular suffix", by_id["suffix:sploitation"]["rationale"])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-    def test_twenty_first_batch_preserves_multisense_and_borrowed_suffixes(self):
+def test_twenty_first_batch_preserves_multisense_and_borrowed_suffixes(self):
         by_id = {record["affix_id"]: record for record in self.data["records"]}
         expected = {
             "suffix:ino": "multisense_physics_and_diminutive_suffix",
@@ -556,3 +553,6 @@ if __name__ == "__main__":
         self.assertIn("honorific", by_id["suffix:ji"]["rationale"])
         self.assertIn("splinter", by_id["suffix:licious"]["rationale"])
         self.assertIn("consumes", by_id["suffix:vore"]["rationale"])
+
+if __name__ == "__main__":
+    unittest.main()

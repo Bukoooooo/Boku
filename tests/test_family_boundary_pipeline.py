@@ -13,7 +13,7 @@ class BoundaryPipelineTests(unittest.TestCase):
    td=Path(td);(td/'g.json').write_text(json.dumps({'nodes':[],'edges':[]}));(td/'l.json').write_text(json.dumps({'families':[]}));subprocess.run([sys.executable,str(TREES),'--graph',str(td/'g.json'),'--ledger',str(td/'l.json'),'--out',str(td/'o.json'),'--report',str(td/'r.md')],check=True);out=json.loads((td/'o.json').read_text());self.assertEqual(out['families'],[])
  def test_multi_parent_is_preserved_and_cycle_blocks(self):
   ns=[{'node_id':x} for x in ['a#noun','b#noun','c#noun']]
-  es=[{'edge_id':i,'source_node_id':s,'target_node_id':t,'relation_kind':'derivation','morpheme_type':'suffix','approved':True,'review_status':'accepted'} for i,s,t in [('1','a#noun','c#noun'),('2','b#noun','c#noun')]]
+  es=[{'edge_id':i,'source_node_id':s,'target_node_id':t,'relation_kind':'derivation','morpheme_type':'suffix','approved':False,'review_status':'candidate'} for i,s,t in [('1','a#noun','c#noun'),('2','b#noun','c#noun')]]
   ledger={'families':[{'family_id':'f','display_name':'F','boundary_status':'approved','approved':True,'member_node_ids':[n['node_id'] for n in ns],'anchor_node_ids':['a#noun','b#noun'],'accepted_edge_ids':['1','2']}]}
   with tempfile.TemporaryDirectory() as td:
    td=Path(td);(td/'g.json').write_text(json.dumps({'nodes':ns,'edges':es}));(td/'l.json').write_text(json.dumps(ledger));subprocess.run([sys.executable,str(TREES),'--graph',str(td/'g.json'),'--ledger',str(td/'l.json'),'--out',str(td/'o.json'),'--report',str(td/'r.md')],check=True);out=json.loads((td/'o.json').read_text());self.assertEqual(out['families'][0]['alternate_parent_node_ids'],['c#noun'])

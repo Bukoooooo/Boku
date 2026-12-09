@@ -11,7 +11,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
 
     def test_expected_high_frequency_suffix_inventory_is_present(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 102)
+        self.assertEqual(len(records), 112)
         ids = {record["affix_id"] for record in records}
         for suffix in (
             "ly", "ness", "er", "able", "less", "like", "ing", "y",
@@ -23,7 +23,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
             "ese", "ette", "scape", "worthy", "esque", "ance", "ine",
             "ant", "wards", "ence", "ible", "ory", "ster", "ase", "th",
             "itis", "ome", "ess", "some", "ise", "wise", "en", "ite",
-            "dom", "ling", "ical", "let", "man", "ous", "age", "an", "ie", "s", "wide", "free", "wear", "gate", "most", "in", "le", "o", "son", "woman", "ville", "work", "land", "side", "fest", "fy", "tion", "eer", "ics", "ative", "arian", "iform", "osis",
+            "dom", "ling", "ical", "let", "man", "ous", "age", "an", "ie", "s", "wide", "free", "wear", "gate", "most", "in", "le", "o", "son", "woman", "ville", "work", "land", "side", "fest", "fy", "tion", "eer", "ics", "ative", "arian", "iform", "osis", "kin", "ium", "iferous", "ferous", "phile", "ure", "athon", "core", "ual", "ably",
         ):
             self.assertIn("suffix:" + suffix, ids)
 
@@ -131,6 +131,27 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
             self.assertEqual(by_id[key]["classification"], classification)
             self.assertFalse(by_id[key]["edge_approved"])
             self.assertFalse(by_id[key]["production_approved"])
+
+
+    def test_ninth_batch_preserves_historical_and_layered_suffix_analyses(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "suffix:kin": "historical_diminutive_suffix_with_homonymous_free_element",
+            "suffix:ium": "technical_latinized_noun_suffix",
+            "suffix:iferous": "adjectival_bearing_combining_form_with_linking_i",
+            "suffix:ferous": "adjectival_bearing_combining_form",
+            "suffix:phile": "person_or_thing_affinity_combining_form",
+            "suffix:ure": "multisense_abstract_noun_suffix",
+            "suffix:athon": "event_forming_libfix_or_suffix",
+            "suffix:core": "modern_style_and_genre_combining_form",
+            "suffix:ual": "historical_or_allomorphic_adjective_ending",
+            "suffix:ably": "layered_adverb_forming_sequence_able_plus_ly",
+        }
+        for key, classification in expected.items():
+            self.assertEqual(by_id[key]["classification"], classification)
+            self.assertFalse(by_id[key]["edge_approved"])
+            self.assertFalse(by_id[key]["production_approved"])
+        self.assertIn("otherkin", " ".join(by_id["suffix:kin"]["rationale"] + by_id["suffix:kin"]["caveats"]))
 
     def test_every_classification_has_evidence_and_no_edge_approval(self):
         self.assertTrue(self.data["shared_sources"])

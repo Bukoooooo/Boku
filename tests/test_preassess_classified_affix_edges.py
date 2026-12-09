@@ -24,6 +24,19 @@ class PreassessClassifiedAffixEdgesTests(unittest.TestCase):
         self.assertEqual(unknown["preliminary_assessment"], "pending")
 
 
+
+    def test_sixth_suffix_batch_routes_semantic_patterns_to_review(self):
+        wide = make_assessment(edge("22", "suffix:wide", "Europe", "noun", "Europe-wide", "adjective"))
+        self.assertEqual(wide["preliminary_assessment"], "needs_sense_review")
+        free = make_assessment(edge("23", "suffix:free", "stress", "noun", "stress-free", "adjective"))
+        self.assertEqual(free["preliminary_assessment"], "needs_sense_review")
+        wear = make_assessment(edge("24", "suffix:wear", "sport", "noun", "sportswear", "noun"))
+        self.assertEqual(wear["preliminary_assessment"], "needs_sense_review")
+        gate = make_assessment(edge("25", "suffix:gate", "climate", "noun", "climategate", "noun"))
+        self.assertEqual(gate["preliminary_assessment"], "needs_sense_review")
+        most = make_assessment(edge("26", "suffix:most", "south", "noun", "southmost", "adjective"))
+        self.assertEqual(most["preliminary_assessment"], "needs_sense_review")
+
     def test_fifth_suffix_batch_avoids_automatic_positive_edges(self):
         an = make_assessment(edge("18", "suffix:an", "Africa", "noun", "African", "adjective"))
         self.assertEqual(an["preliminary_assessment"], "needs_sense_review")

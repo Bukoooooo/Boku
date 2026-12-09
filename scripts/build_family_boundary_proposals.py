@@ -144,14 +144,23 @@ def main():
     ]
     lines += [f"| {label} | {count:,} |" for label, count in result["stats"]["triage_label_counts"].items()]
     lines += ["", "## Proposals", "",
-              "| Edge | Relationship | POS | Source dataset | Source rows | Triage | Review reasons |",
-              "|---|---|---|---|---|---|---|"]
+              "| Edge | Source → target | POS | Lexical support | Triage | Source | License | Rows | Validation reasons |",
+              "|---|---|---|---|---|---|---|---|---|"]
     for proposal in result["proposals"]:
         rel, provenance, validation = proposal["relationship"], proposal["provenance"], proposal["validation"]
-        lines.append("| `{}` | {} → {} | {} → {} | {} | {} | {} | {} |".format(
-            proposal["edge_id"], proposal["source"].get("lemma"), proposal["target"].get("lemma"),
-            rel.get("source_pos"), rel.get("target_pos"), provenance.get("dataset", "unknown"),
-            ", ".join(map(str, provenance.get("source_rows", []))), proposal["triage"]["label"],
+        source_lex = proposal["source"]["lexical_evidence"]
+        target_lex = proposal["target"]["lexical_evidence"]
+        source_support = source_lex.get("validation_status") or ("placeholder" if proposal["source"].get("placeholder") else "unknown")
+        target_support = target_lex.get("validation_status") or ("placeholder" if proposal["target"].get("placeholder") else "unknown")
+        source_url = provenance.get("source_url", "")
+        source_name = provenance.get("dataset", "unknown")
+        source_label = f"[{source_name}]({source_url})" if source_url else source_name
+        lines.append("| `{}` | {} → {} | {} → {} | {} / {} | {} | {} | {} | {} | {} |".format(
+            proposal["edge_id"], proposal["source"].get("lemma") or proposal["source"].get("display_lemma"),
+            proposal["target"].get("lemma") or proposal["target"].get("display_lemma"),
+            rel.get("source_pos"), rel.get("target_pos"), source_support, target_support,
+            proposal["triage"]["label"], source_label, provenance.get("license", "not recorded"),
+            ", ".join(map(str, provenance.get("source_rows", []))),
             ", ".join(validation.get("review_reasons", []))))
     args.report.write_text("\n".join(lines) + "\n", encoding="utf-8")
 

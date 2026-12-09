@@ -168,6 +168,7 @@ jobs:
             data/research/combining_forms_reviewed.json
             data/research/derivational_suffixes_reviewed.json
             data/research/derivational_prefixes_reviewed.json
+            data/research/derivational_prefixes_reviewed.json
             docs/COMBINING_FORM_FIRST_PASS_REVIEW.md
             data/research/COMBINING_FORM_THIRD_PARTY_NOTICES.md
             data/sources/esdb-Copyright.txt

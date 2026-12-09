@@ -426,6 +426,99 @@
         "manageability",
         "mismanaged"
       ]
+    },
+    {
+      "family_id": "play",
+      "display_name": "play",
+      "expected_lemmas": [
+        "play",
+        "player",
+        "playful",
+        "playfulness",
+        "playfully",
+        "playmate",
+        "replay",
+        "replayable",
+        "playability"
+      ]
+    },
+    {
+      "family_id": "work",
+      "display_name": "work",
+      "expected_lemmas": [
+        "work",
+        "worker",
+        "working",
+        "workable",
+        "workability",
+        "workman",
+        "workwoman",
+        "overwork",
+        "underwork",
+        "workless",
+        "unworkable",
+        "workaholic"
+      ]
+    },
+    {
+      "family_id": "run",
+      "display_name": "run",
+      "expected_lemmas": [
+        "run",
+        "runner",
+        "running",
+        "overrun",
+        "rerun",
+        "runny",
+        "outrun",
+        "underrun"
+      ]
+    },
+    {
+      "family_id": "read",
+      "display_name": "read",
+      "expected_lemmas": [
+        "read",
+        "reader",
+        "readable",
+        "readability",
+        "reading",
+        "unread",
+        "unreadable",
+        "reread",
+        "misread",
+        "readably"
+      ]
+    },
+    {
+      "family_id": "write",
+      "display_name": "write",
+      "expected_lemmas": [
+        "write",
+        "writer",
+        "writing",
+        "writable",
+        "rewrite",
+        "writerly",
+        "underwrite",
+        "underwriting",
+        "unwritten"
+      ]
+    },
+    {
+      "family_id": "learn",
+      "display_name": "learn",
+      "expected_lemmas": [
+        "learn",
+        "learner",
+        "learning",
+        "learned",
+        "learnedness",
+        "unlearn",
+        "relearn",
+        "unlearned",
+        "learnable"
+      ]
     }
   ]
 }

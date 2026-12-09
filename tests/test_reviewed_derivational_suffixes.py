@@ -11,7 +11,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
 
     def test_expected_high_frequency_suffix_inventory_is_present(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 94)
+        self.assertEqual(len(records), 102)
         ids = {record["affix_id"] for record in records}
         for suffix in (
             "ly", "ness", "er", "able", "less", "like", "ing", "y",
@@ -23,7 +23,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
             "ese", "ette", "scape", "worthy", "esque", "ance", "ine",
             "ant", "wards", "ence", "ible", "ory", "ster", "ase", "th",
             "itis", "ome", "ess", "some", "ise", "wise", "en", "ite",
-            "dom", "ling", "ical", "let", "man", "ous", "age", "an", "ie", "s", "wide", "free", "wear", "gate", "most", "in", "le", "o", "son", "woman", "ville", "work", "land", "side", "fest",
+            "dom", "ling", "ical", "let", "man", "ous", "age", "an", "ie", "s", "wide", "free", "wear", "gate", "most", "in", "le", "o", "son", "woman", "ville", "work", "land", "side", "fest", "fy", "tion", "eer", "ics", "ative", "arian", "iform", "osis",
         ):
             self.assertIn("suffix:" + suffix, ids)
 
@@ -111,6 +111,24 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
         self.assertEqual(by_id["suffix:side"]["classification"], "locative_compound_forming_suffixoid")
         self.assertEqual(by_id["suffix:fest"]["classification"], "event_forming_combining_form")
         for key in ("suffix:in", "suffix:le", "suffix:o", "suffix:son", "suffix:woman", "suffix:ville", "suffix:work", "suffix:land", "suffix:side", "suffix:fest"):
+            self.assertFalse(by_id[key]["edge_approved"])
+            self.assertFalse(by_id[key]["production_approved"])
+
+
+    def test_eighth_batch_classifies_common_and_technical_suffixes(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "suffix:fy": "verb_forming_causative_and_inchoative_suffix",
+            "suffix:tion": "multisense_abstract_noun_forming_suffix",
+            "suffix:eer": "agent_and_association_noun_suffix",
+            "suffix:ics": "field_activity_and_quality_noun_suffix",
+            "suffix:ative": "multisense_tendency_and_relation_adjective_suffix",
+            "suffix:arian": "person_and_adherent_noun_adjective_suffix",
+            "suffix:iform": "adjectival_shape_combining_form",
+            "suffix:osis": "medical_and_general_process_condition_noun_suffix",
+        }
+        for key, classification in expected.items():
+            self.assertEqual(by_id[key]["classification"], classification)
             self.assertFalse(by_id[key]["edge_approved"])
             self.assertFalse(by_id[key]["production_approved"])
 

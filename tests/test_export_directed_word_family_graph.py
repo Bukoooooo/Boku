@@ -1,4 +1,5 @@
 import json
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -202,6 +203,27 @@ class DirectedGraphExportTest(unittest.TestCase):
                 node["node_id"] for node in cluster_details["multi_parent_anchor_bridge_nodes"]
             })
 
+
+
+    def test_anchor_groups_preserve_same_spelling_across_pos(self):
+        functions = runpy.run_path(str(SCRIPT))
+        group_fn = functions["anchor_groups_after_removal"]
+        adjacency = {
+            "same#adjective": {"bridge#noun"},
+            "same#noun": {"bridge#noun"},
+            "other#noun": {"bridge#noun"},
+            "bridge#noun": {"same#adjective", "same#noun", "other#noun"},
+        }
+        anchors = {"same#adjective", "same#noun", "other#noun"}
+        nodes = {
+            node_id: {"lemma": node_id.split("#")[0], "pos": node_id.split("#")[1]}
+            for node_id in adjacency
+        }
+        groups = group_fn(adjacency, "bridge#noun", anchors, nodes)
+        self.assertEqual(
+            {tuple(group) for group in groups},
+            {("same#adjective",), ("same#noun",), ("other#noun",)},
+        )
 
 if __name__ == "__main__":
     unittest.main()

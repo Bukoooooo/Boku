@@ -141,3 +141,13 @@
 - Hardened tree compilation with iterative cycle detection, complete lexical node records, anchor validation, duplicate edge-ID checks, and a regression test for a 1,305-node acyclic family.
 - The research branch is 580 commits ahead of `main`, zero behind; `main` remains at its prior commit. No production files were changed.
 - Next: make the boundary queue more useful for expert review by surfacing the actual separated anchor groups alongside each structural bridge hint. These remain diagnostic signals, not approval decisions.
+
+
+## 2026-12-09: POS-specific anchor-group correction
+
+- Run #573 completed successfully: https://github.com/Bukoooooo/Boku/actions/runs/48319480290.
+- Verified the boundary review artifact includes bridge-node details and separated anchor groups for the 1,449 clusters with anchor-separating bridge hints.
+- During inspection, found that the original bridge report reduced anchors to spelling lemmas. Since the graph deliberately distinguishes POS-specific nodes, identical spellings such as `act#noun` and `act#verb` could appear as repeated indistinguishable labels across separated components.
+- Corrected anchor-group reporting to preserve exact POS-specific node IDs and added a separate count of separated anchor nodes alongside distinct lemmas.
+- Added a regression test where the same spelling appears as both noun and adjective on different sides of a bridge.
+- No family decisions or relationships were approved, rejected, or rewritten by this diagnostic correction.

@@ -245,7 +245,7 @@ def find_articulation_points(node_ids, edges):
 
 
 def anchor_groups_after_removal(adjacency, removed_node, anchor_node_ids, nodes):
-    """Return anchor lemmas in each remaining component after removing one node."""
+    """Return POS-specific anchor node IDs in each component after removing one node."""
     seen, groups = set(), []
     for start in adjacency:
         if start == removed_node or start in seen:
@@ -259,12 +259,9 @@ def anchor_groups_after_removal(adjacency, removed_node, anchor_node_ids, nodes)
                 if neighbor != removed_node and neighbor not in seen:
                     seen.add(neighbor)
                     stack.append(neighbor)
-        anchor_lemmas = sorted({
-            nodes[node]["lemma"] for node in component & anchor_node_ids
-            if node in nodes
-        })
-        if anchor_lemmas:
-            groups.append(anchor_lemmas)
+        anchor_ids = sorted(component & anchor_node_ids)
+        if anchor_ids:
+            groups.append(anchor_ids)
     return groups
 
 
@@ -544,12 +541,12 @@ def main():
             separated_groups = anchor_groups_after_removal(
                 cluster_adjacency, bridge, anchor_node_ids, nodes
             )
-            distinct_anchor_lemmas = {lemma for group in separated_groups for lemma in group}
-            if len(separated_groups) >= 2 and len(distinct_anchor_lemmas) >= 2:
+            distinct_anchor_node_ids = {node_id for group in separated_groups for node_id in group}
+            distinct_anchor_lemmas = {
+                nodes[node_id]["lemma"] for node_id in distinct_anchor_node_ids if node_id in nodes
+            }
+            if len(separated_groups) >= 2 and len(distinct_anchor_node_ids) >= 2:
                 group_sizes = [len(set(group)) for group in separated_groups]
-                anchor_lemmas_separated = {
-                    lemma for group in separated_groups for lemma in group
-                }
                 anchor_separating_bridges.append({
                     "node_id": bridge,
                     "degree": degree[bridge],
@@ -557,7 +554,8 @@ def main():
                     "incoming_edge_count": incoming_edge_counts_for_bridges[bridge],
                     "distinct_parent_count": len(incoming_parent_sets_for_bridges[bridge]),
                     "separated_component_count": len(separated_groups),
-                    "separated_anchor_lemma_count": len(anchor_lemmas_separated),
+                    "separated_anchor_lemma_count": len(distinct_anchor_lemmas),
+                    "separated_anchor_node_count": len(distinct_anchor_node_ids),
                     "anchor_balance_score": min(group_sizes) if group_sizes else 0,
                     "separated_anchor_groups": separated_groups,
                 })

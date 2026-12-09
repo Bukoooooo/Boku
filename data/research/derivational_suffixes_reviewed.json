@@ -142,6 +142,38 @@
     {
       "name": "Cambridge Dictionary, Grammar: Suffixes",
       "url": "https://dictionary.cambridge.org/grammar/british-grammar/suffixes"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, -an suffix",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/an_2"
+    },
+    {
+      "name": "Cambridge Dictionary, Grammar: Nationalities, languages, countries and regions",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/nationalities-languages-countries-and-regions"
+    },
+    {
+      "name": "World English Historical Dictionary, -an",
+      "url": "https://www.wehd.com/3/-an.html"
+    },
+    {
+      "name": "Dictionary of the Scots Language, -ie suffix",
+      "url": "https://www.dsl.ac.uk/entry/snd/ie"
+    },
+    {
+      "name": "On the Diminutive in English, scholarly article",
+      "url": "https://litere.uvt.ro/publicatii/BAS/pdf/no/bas_2011_articles/27%20321-332.pdf"
+    },
+    {
+      "name": "Cambridge Dictionary, Grammar: Verbs: basic forms",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/verbs-forms"
+    },
+    {
+      "name": "Cambridge Dictionary, Grammar: Possession",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/possessives"
+    },
+    {
+      "name": "The Cambridge Guide to English Usage, -s",
+      "url": "https://content.fimsschools.com/ebooks/English%2001/The%20Cambridge%20Guide%20to%20English%20Usage.pdf#page=495"
     }
   ],
   "records": [
@@ -1900,6 +1932,84 @@
         30,
         31,
         32
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:an",
+      "morpheme": "an",
+      "classification": "multisense_noun_and_adjective_suffix",
+      "confidence": "high",
+      "rationale": "Forms adjectives and nouns indicating origin, association, characteristic, or belonging (including inhabitants and adherents); it can also form specialist/person nouns. Many formations attach to place names, proper names, ideologies, or fields. Historical relationships with -ian and other learned endings exist, but the separately annotated MorphyNet label -ian must remain distinct and no spelling-only substitution is assumed. Proper-name bases, lexicalized forms, and immediate-base identity require individual review.",
+      "pos_patterns": [
+        "noun→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "Rome→Roman",
+        "Africa→African",
+        "Libra→Libran",
+        "Republic→Republican"
+      ],
+      "source_ids": [
+        33,
+        34,
+        35
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ie",
+      "morpheme": "ie",
+      "classification": "multisense_hypocoristic_and_diminutive_suffix",
+      "confidence": "high",
+      "rationale": "A familiar and diminutive noun-forming ending used in affectionate or jocular forms of common nouns and personal names (auntie, doggie, Annie), and in some colloquial nouns for a person or thing associated with a base (surfie, townie). It can convey affection, familiarity, smallness, or occasionally disparagement. The related spellings -y and -ey occur in overlapping formations. Name forms often require shortening or clipping before -ie is added, and many words ending in -ie have unrelated histories; the MorphyNet source is not automatically the immediate morphological base.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "aunt→auntie",
+        "dog→doggie",
+        "Anne→Annie",
+        "surf→surfie",
+        "town→townie"
+      ],
+      "source_ids": [
+        36,
+        37
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:s",
+      "morpheme": "s",
+      "classification": "mixed_inflectional_and_lexicalized_s_ending",
+      "confidence": "high",
+      "rationale": "The dominant English functions of -s are inflectional: regular noun plural marking and the third-person singular present-tense ending on verbs. Possessive -'s is a separate clitic-like construction and should not be conflated with a derivational suffix. There are also limited lexicalized or familiarity-related noun/adverb formations with final -s, so every MorphyNet edge must be checked in context rather than automatically discarded or accepted. This ending is not a general derivational word-family rule.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→verb",
+        "adjective→noun",
+        "adjective→adverb"
+      ],
+      "illustrative_examples": [
+        "book→books (plural inflection)",
+        "work→works (third-person singular present)",
+        "acoustic→acoustics (lexicalized noun)",
+        "about→abouts (lexicalized adverb)"
+      ],
+      "source_ids": [
+        38,
+        39,
+        40
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

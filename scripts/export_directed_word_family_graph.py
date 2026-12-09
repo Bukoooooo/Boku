@@ -466,6 +466,7 @@ def main():
         "**Duplicate incoming edge records from the same parent:** %s" % duplicate_parent_edge_records,
         "", "## Nodes with three or more incoming edges", "",
     ]
+    edge_by_id = {edge["edge_id"]: edge for edge in edges}
     for item in multiple_parent_details:
         if item["incoming_edge_count"] < 3:
             continue
@@ -474,7 +475,7 @@ def main():
             % (item["node_id"], item["incoming_edge_count"], item["distinct_parent_count"])
         )
         for edge_id in item["incoming_edge_ids"]:
-            edge = next(edge for edge in edges if edge["edge_id"] == edge_id)
+            edge = edge_by_id[edge_id]
             rows = ",".join(str(row) for row in edge["source_evidence"]["source_rows"]) or "not supplied"
             reasons = ", ".join(edge.get("validation", {}).get("review_reasons", [])) or "no edge-level warning"
             parent_lines.append(

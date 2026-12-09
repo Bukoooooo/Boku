@@ -42,6 +42,9 @@ class FamilyBoundaryProposalTests(unittest.TestCase):
         self.assertFalse(proposal["approved"])
         self.assertEqual(proposal["human_decision"], "pending")
         self.assertEqual(out["stats"]["approved_proposals"], 0)
+        self.assertEqual(out["stats"]["split_components_covered"], 1)
+        self.assertEqual(out["stats"]["split_components_without_proposals"], 0)
+        self.assertEqual(out["stats"]["proposals_with_complete_provenance"], 1)
 
     def test_inflection_warning_is_not_mislabeled_as_derivation(self):
         graph = self.graph()

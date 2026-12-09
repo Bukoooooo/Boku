@@ -436,29 +436,6 @@
       "production_approved": false
     },
     {
-      "edge_id": "edge:7592520f1b944bc4c1ff",
-      "preliminary_assessment": "likely_valid_combining_form_compound",
-      "assessment_confidence": "high",
-      "assessment_rationale": "Biochemistry is the chemistry of living organisms and their processes. The source chemistry is transparently retained as the second element.",
-      "assessment_sources": [
-        {
-          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
-          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
-        },
-        {
-          "name": "Specialist or dictionary evidence for target term",
-          "url": "https://www.eubios.info/biodict.htm"
-        }
-      ],
-      "human_review_status": "pending",
-      "human_decision": "pending",
-      "human_reviewer": null,
-      "human_review_date": null,
-      "human_notes": "",
-      "edge_approved": false,
-      "production_approved": false
-    },
-    {
       "edge_id": "edge:fb69ce3d5613c15e4b18",
       "preliminary_assessment": "likely_valid_combining_form_compound",
       "assessment_confidence": "medium",
@@ -3851,32 +3828,6 @@
       "production_approved": false
     },
     {
-      "edge_id": "edge:7592520f1b944bc4c1ff",
-      "form": "bio",
-      "source": "chemistry",
-      "target": "biochemistry",
-      "preliminary_assessment": "likely_valid_combining_form_compound",
-      "assessment_confidence": "medium",
-      "assessment_rationale": "Biochemistry is the chemistry of living organisms and biological processes. The life-related bio- element combines transparently with chemistry.",
-      "assessment_sources": [
-        {
-          "name": "NASA Thesaurus, Volume 1, biological and technical terminology",
-          "url": "https://sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf"
-        },
-        {
-          "name": "Health Canada, Biotechnology glossary",
-          "url": "https://www.canada.ca/en/health-canada/services/science-research/emerging-technology/biotechnology/about-biotechnology/glossary-biotechnology.html"
-        }
-      ],
-      "human_review_status": "pending",
-      "human_decision": "pending",
-      "human_reviewer": null,
-      "human_review_date": null,
-      "human_notes": "",
-      "edge_approved": false,
-      "production_approved": false
-    },
-    {
       "edge_id": "edge:0893d0dca366e26ee1c6",
       "form": "chemo",
       "source": "receptor",
@@ -6620,6 +6571,40 @@
         {
           "name": "Collins English Dictionary",
           "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:7592520f1b944bc4c1ff",
+      "form": "bio",
+      "source": "chemistry",
+      "target": "biochemistry",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Biochemistry is the chemistry of living organisms and their processes. The source chemistry is transparently retained as the second element; the life-related bio- sense is supported by the target definition. The MorphyNet source row is retained in the generated queue.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, bio- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/bio"
+        },
+        {
+          "name": "Specialist or dictionary evidence for target term",
+          "url": "https://www.eubios.info/biodict.htm"
+        },
+        {
+          "name": "NASA Thesaurus, Volume 1, biological and technical terminology",
+          "url": "https://sti.nasa.gov/docs/thesaurus/thesaurus-vol-1.pdf"
+        },
+        {
+          "name": "Health Canada, Biotechnology glossary",
+          "url": "https://www.canada.ca/en/health-canada/services/science-research/emerging-technology/biotechnology/about-biotechnology/glossary-biotechnology.html"
         }
       ],
       "human_review_status": "pending",

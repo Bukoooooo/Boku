@@ -2450,9 +2450,10 @@ function renderWordFamily(word){
  const available=new Set(words.map(item=>item.word.toLowerCase()));
  const members=[...new Set(family.words)].filter(member=>available.has(member.toLowerCase())&&member.toLowerCase()!==word.word.toLowerCase());
  if(!members.length)return '';
- return '<div class="word-family">'+members.map(member=>
-  '<button type="button" class="family-link" data-family-word="'+esc(member)+'">'+esc(member)+'</button>'
- ).join(' <span class="family-separator">·</span> ')+'</div>';
+ const familyName=family.base.charAt(0).toUpperCase()+family.base.slice(1);
+ return '<div class="word-family"><span class="word-family-label">'+esc(familyName)+' word family:</span> '+members.map((member,index)=>
+  (index?'<span class="family-separator">·</span>':'')+'<button type="button" class="family-link" data-family-word="'+esc(member)+'">'+esc(member)+'</button>'
+ ).join(' ')+'</div>';
 }
 async function loadVocabulary(){
  try{

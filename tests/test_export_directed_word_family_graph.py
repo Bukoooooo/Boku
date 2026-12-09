@@ -65,7 +65,7 @@ class DirectedGraphExportTest(unittest.TestCase):
             audit = {"groups": [{
                 "source_component_index": 4, "source_base_candidates": ["alpha"],
                 "clusters": [{
-                    "cluster_index": 0, "base_candidates": ["alpha"], "member_count": 4,
+                    "cluster_index": 0, "base_candidates": ["alpha", "gamma"], "member_count": 4,
                     "review_reasons": ["multiple_boku_base_candidates_need_review"],
                     "members": members, "relationships": edges,
                 }],
@@ -77,11 +77,13 @@ class DirectedGraphExportTest(unittest.TestCase):
             report = root / "report.md"
             review_report = root / "prefix-review.md"
             multiple_parent_report = root / "multiple-parent-review.md"
+            cluster_review_report = root / "cluster-review.md"
             subprocess.run([
                 sys.executable, str(SCRIPT), "--graph-audit", str(source),
                 "--out", str(output), "--report", str(report),
                 "--prefix-review-report", str(review_report),
                 "--multiple-parent-report", str(multiple_parent_report),
+                "--cluster-review-report", str(cluster_review_report),
             ], check=True, capture_output=True, text=True)
 
             result = json.loads(output.read_text(encoding="utf-8"))
@@ -132,6 +134,9 @@ class DirectedGraphExportTest(unittest.TestCase):
             self.assertIn("accelerate#verb -> decelerate#verb", review_report.read_text(encoding="utf-8"))
             self.assertTrue(multiple_parent_report.exists())
             self.assertIn("beta#noun", multiple_parent_report.read_text(encoding="utf-8"))
+            self.assertTrue(cluster_review_report.exists())
+            self.assertIn("alpha, `gamma`", cluster_review_report.read_text(encoding="utf-8"))
+            self.assertEqual(result["stats"]["clusters_with_multiple_boku_anchors"], 1)
 
 
 if __name__ == "__main__":

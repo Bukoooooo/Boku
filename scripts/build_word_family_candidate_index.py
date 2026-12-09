@@ -11,11 +11,14 @@ def build(graph, atlas):
     memberships = defaultdict(set)
     roles = defaultdict(set)
     neighborhoods = {}
+    edge_index = {edge["edge_id"]: edge for edge in graph.get("edges", [])}
+    candidate_edge_ids = set()
 
     def add_neighborhood(record, kind, start_key):
         start_id = record[start_key]
         neighborhood_id = "{}:{}".format(kind, start_id)
         member_ids = sorted(set([start_id] + record.get("candidate_member_node_ids", [])))
+        candidate_edge_ids.update(record.get("candidate_edge_ids", []))
         neighborhoods[neighborhood_id] = {
             "neighborhood_id": neighborhood_id,
             "neighborhood_type": kind,
@@ -89,6 +92,42 @@ def build(graph, atlas):
         for node_id, item in node_index.items() if len(item["candidate_neighborhood_ids"]) > 1
     ]
     shared_nodes.sort(key=lambda item: (-len(item["candidate_neighborhood_ids"]), item["lemma"] or "", item["node_id"]))
+
+    candidate_edge_index = {}
+    for edge_id in sorted(candidate_edge_ids):
+        edge = edge_index.get(edge_id)
+        if edge is None:
+            candidate_edge_index[edge_id] = {"edge_id": edge_id, "present_in_graph": False}
+            continue
+        source_id, target_id = edge.get("source_node_id"), edge.get("target_node_id")
+        source_node, target_node = nodes.get(source_id, {}), nodes.get(target_id, {})
+        candidate_edge_index[edge_id] = {
+            "edge_id": edge_id,
+            "present_in_graph": True,
+            "source_node_id": source_id,
+            "target_node_id": target_id,
+            "source": {
+                "lemma": source_node.get("lemma"), "pos": source_node.get("pos"),
+                "boku_status": source_node.get("boku_status"),
+                "lexical_validation_status": source_node.get("lexical_evidence", {}).get("validation_status"),
+            },
+            "target": {
+                "lemma": target_node.get("lemma"), "pos": target_node.get("pos"),
+                "boku_status": target_node.get("boku_status"),
+                "lexical_validation_status": target_node.get("lexical_evidence", {}).get("validation_status"),
+            },
+            "relationship": {
+                key: edge.get(key) for key in (
+                    "relation_kind", "morpheme_type", "morpheme", "source_pos", "target_pos",
+                    "source_pos_resolution", "target_pos_resolution", "partition_status",
+                    "partition_reason", "source_component_index", "source_cluster_index", "target_cluster_index")
+            },
+            "source_evidence": edge.get("source_evidence", {}),
+            "validation": edge.get("validation", {}),
+            "reviewed_morpheme_classification": edge.get("reviewed_morpheme_classification"),
+            "human_decision": "pending",
+            "approved": False,
+        }
     for lemma in lemma_index:
         lemma_index[lemma] = sorted(lemma_index[lemma])
 
@@ -119,6 +158,10 @@ def build(graph, atlas):
             "uncovered_source_candidates": len(uncovered_ids),
             "nodes_in_multiple_candidate_neighborhoods": len(shared_nodes),
             "candidate_neighborhoods": len(neighborhoods),
+            "candidate_edges_indexed": len(candidate_edge_index),
+            "candidate_edges_missing_from_graph": sum(not edge.get("present_in_graph") for edge in candidate_edge_index.values()),
+            "candidate_edges_with_source_provenance": sum(bool(edge.get("source_evidence")) for edge in candidate_edge_index.values()),
+            "approved_candidate_edges": sum(edge.get("approved", False) for edge in candidate_edge_index.values()),
             "approved_neighborhoods": sum(item["approved"] for item in neighborhoods.values()),
             "pending_neighborhoods": sum(item["human_decision"] == "pending" for item in neighborhoods.values()),
             "neighborhood_membership_count_distribution": dict(sorted(membership_counts.items())),
@@ -127,6 +170,7 @@ def build(graph, atlas):
         "lemma_index": dict(sorted(lemma_index.items())),
         "multi_pos_lemmas": multi_pos_lemmas,
         "neighborhoods": neighborhoods,
+        "candidate_edge_index": candidate_edge_index,
         "shared_nodes": shared_nodes,
         "boku_anchors_without_neighborhood": sorted(boku_anchors_without_neighborhood),
         "uncovered_source_node_ids": sorted(uncovered_ids),

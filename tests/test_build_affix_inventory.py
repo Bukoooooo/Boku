@@ -31,7 +31,7 @@ class AffixInventoryTests(unittest.TestCase):
         self.assertEqual(by_id["prefix:un"]["source_rows"], [2])
         self.assertEqual(by_id["suffix:un"]["source_rows"], [5])
         self.assertEqual(by_id["suffix:ly"]["source_rows"], [4])
-        self.assertEqual(by_id["suffix:ly"]["classification"], None)
+        self.assertIsNone(by_id["suffix:ly"]["classification"])
         self.assertEqual(by_id["suffix:ly"]["human_review_status"], "pending")
         self.assertFalse(by_id["suffix:ly"]["production_approved"])
 
@@ -58,7 +58,6 @@ class AffixInventoryTests(unittest.TestCase):
             {"source_pos": "adjective", "target_pos": "noun", "count": 2}
         ])
 
-
     def test_reviewed_suffix_overlay_is_applied_without_approving_edges(self):
         candidates = {"groups": [{"relationships": [
             {"source": "kind", "target": "kindness", "source_pos": "adjective",
@@ -82,8 +81,7 @@ class AffixInventoryTests(unittest.TestCase):
         self.assertEqual(record["human_review_status"], "pending")
         self.assertFalse(record["production_approved"])
 
-
-    def test_reviewed_combining_form_overlay_is_applied_to_prefix_only(self):
+    def test_reviewed_combining_form_overlay_respects_initial_and_final_position(self):
         candidates = {"groups": [{"relationships": [
             {"source": "biology", "target": "astrobiology", "source_pos": "noun",
              "target_pos": "noun", "morpheme": "astro", "type": "prefix",
@@ -91,20 +89,32 @@ class AffixInventoryTests(unittest.TestCase):
             {"source": "biology", "target": "biologyist", "source_pos": "noun",
              "target_pos": "noun", "morpheme": "astro", "type": "suffix",
              "source_rows": [21]},
+            {"source": "oxygen", "target": "oxygenogen", "source_pos": "noun",
+             "target_pos": "noun", "morpheme": "gen", "type": "suffix",
+             "source_rows": [22]},
         ]}]}
-        reviewed = {"records": [{
-            "form": "astro",
-            "reviewed_class": "combining_form",
-            "confidence": "high",
-            "senses": [{"meaning": "stars or outer space"}],
-            "caveats": ["The matching edges remain individually unreviewed."],
-            "sources": [{"name": "Dictionary", "url": "https://example.org"}],
-        }]}
+        reviewed = {"records": [
+            {
+                "form": "astro", "reviewed_class": "combining_form",
+                "position": ["initial"], "confidence": "high",
+                "senses": [{"meaning": "stars or outer space"}],
+                "caveats": ["The matching edges remain individually unreviewed."],
+                "sources": [{"name": "Dictionary", "url": "https://example.org"}],
+            },
+            {
+                "form": "gen", "reviewed_class": "final_combining_form",
+                "position": ["final"], "confidence": "medium",
+                "senses": [{"meaning": "that which produces"}],
+                "caveats": [],
+                "sources": [{"name": "Dictionary", "url": "https://example.org/gen"}],
+            },
+        ]}
         records, _ = build_inventory(candidates, reviewed_combining_forms=reviewed)
         by_id = {record["affix_id"]: record for record in records}
         self.assertEqual(by_id["prefix:astro"]["classification"], "combining_form")
-        self.assertEqual(by_id["suffix:astro"]["classification"], None)
-        self.assertEqual(by_id["prefix:astro"]["classification_senses"][0]["meaning"], "stars or outer space")
+        self.assertIsNone(by_id["suffix:astro"]["classification"])
+        self.assertEqual(by_id["suffix:gen"]["classification"], "final_combining_form")
+        self.assertEqual(by_id["suffix:gen"]["classification_senses"][0]["meaning"], "that which produces")
         self.assertFalse(by_id["prefix:astro"]["production_approved"])
 
     def test_empty_morpheme_is_not_an_inventory_item(self):

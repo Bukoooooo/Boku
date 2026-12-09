@@ -641,6 +641,27 @@ SUFFIX_FOURTH_BATCH_RULES = {
         ("verb", "noun"): ("needs_sense_review", "low", "Some -osis nouns relate to verbal processes or bound stems. Confirm the immediate base and semantic sense."),
     },
 
+    "suffix:phobia": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The final combining form -phobia denotes fear, dread, or aversion. Verify the target sense and distinguish clinical disorder, ordinary fear, and aversion; the first element may be a combining form."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some -phobia formations use adjectival bases. Confirm the intended fear/aversion sense and immediate component."),
+    },
+    "suffix:cide": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The final combining form -cide has distinct agent/thing and act-of-killing senses. Verify the target sense and the first combining element."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some -cide formations may use adjectival or bound bases. Confirm the agent/action sense and source element."),
+    },
+    "suffix:ectomy": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The final combining form -ectomy denotes surgical excision/removal. Verify the anatomical structure, medical sense, and first combining element."),
+    },
+    "suffix:meter": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The final combining form -meter denotes a measuring instrument or, in prosody, a metrical line. Verify the intended sense and first combining element."),
+    },
+    "suffix:gram": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The final combining form -gram denotes something written, drawn, or recorded. Distinguish it from the free noun gram as a unit of mass and verify the first combining element."),
+    },
+    "suffix:graphy": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The final combining form -graphy denotes an art/science, image-production method, or writing/recording process. Verify the target sense and linking vowel/first combining element."),
+    },
+
 }
 
 

@@ -425,10 +425,10 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
             self.assertFalse(by_id[key]["production_approved"])
         self.assertIn("saturated hydrocarbons", by_id["suffix:ane"]["rationale"])
         self.assertIn("linguistic", by_id["suffix:eme"]["rationale"])
-        self.assertIn("variant of -ana", by_id["suffix:iana"]["rationale"])
-        self.assertIn("Spanish and Italian", by_id["suffix:ista"]["rationale"])
+        self.assertIn("alternative form", by_id["suffix:iana"]["rationale"])
+        self.assertIn("Spanish/Italian", by_id["suffix:ista"]["rationale"])
         self.assertIn("contraction", by_id["suffix:n't"]["rationale"])
-        self.assertIn("not one coherent", by_id["suffix:sies"]["rationale"])
+        self.assertIn("one stable suffix", by_id["suffix:sies"]["rationale"])
 
 
 

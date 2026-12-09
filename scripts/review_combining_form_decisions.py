@@ -25,8 +25,14 @@ def validate_and_compile(queue, ledger):
     compiled = []
     for edge_id, edge in queue_edges.items():
         decision = ledger_edges.get(edge_id, {})
-        for key in ("form", "source", "target", "source_rows"):
-            if key in decision and decision[key] != edge.get(key):
+        identity_values = {
+            "form": edge.get("form"),
+            "source": edge.get("source", {}).get("lemma"),
+            "target": edge.get("target", {}).get("lemma"),
+            "source_rows": edge.get("source_rows"),
+        }
+        for key, expected in identity_values.items():
+            if key in decision and decision[key] != expected:
                 raise ValueError("Identity/provenance mismatch for %s field %s" % (edge_id, key))
         assessment = decision.get("preliminary_assessment", "pending")
         human_decision = decision.get("human_decision", "pending")

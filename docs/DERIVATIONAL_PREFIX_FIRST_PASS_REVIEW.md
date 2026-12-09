@@ -234,3 +234,24 @@ Twelve additional initial combining forms have been classified:
 Evidence: Collins entries for [idio-](https://www.collinsdictionary.com/dictionary/english/idio), [iatro-](https://www.collinsdictionary.com/dictionary/english/iatro), [iodo-](https://www.collinsdictionary.com/dictionary/english/iodo), [twi-](https://www.collinsdictionary.com/dictionary/english/twi), [leuco-](https://www.collinsdictionary.com/dictionary/english/leuco), [rhizo-](https://www.collinsdictionary.com/dictionary/english/rhizo), [sclero-](https://www.collinsdictionary.com/dictionary/english/sclero), [nona-](https://www.collinsdictionary.com/dictionary/english/nona), and [toxico-](https://www.collinsdictionary.com/us/dictionary/english/toxico); the [BIPM SI prefix list](https://www.bipm.org/en/measurement-units/si-prefixes) documents exa, peta, and zetta with their exact factors and symbols.
 
 The twelve labels account for 175 MorphyNet source edge records. This is a workload count, not validation. In particular, nona- requires careful separation from negative non-, and the SI prefixes retain their exact powers of ten.
+
+
+## Eleventh pass: physical, medical, anatomical, and modern combining forms
+
+Nine additional initial combining forms have been classified:
+
+| Form | Main sense | Important distinction |
+|---|---|---|
+| gravi- | weight, heaviness, gravity | From Latin gravis 'heavy'. |
+| glio- | glia/glial cells; glue-like material | Variants gli- and glio-; medical and material senses. |
+| mesio- | toward the dental midline | Restricted dental/anatomical directional element. |
+| proximo- | proximal/near position | Anatomical sense is distinct from proximo meaning 'next month'. |
+| tribo- | friction | Greek tribein 'to rub'; technical physical/mechanical form. |
+| mito- | thread, mitosis; mitochondria | Preserve thread/mitosis and mitochondrial senses separately. |
+| pauci- | few, small number | Latin paucus; distinct from small-in-size parvi-. |
+| sulpho- | sulfur/sulfur-containing group | British spelling variant of sulfo-/sulf-. |
+| uber- | highest, greatest, most extreme | German-derived informal/journalistic intensifier; preserve register. |
+
+Evidence: Dictionary.com [gravi-](https://www.dictionary.com/browse/gravimetry); Merriam-Webster's *Dictionary of Prefixes, Suffixes, and Combining Forms* for [glio-](https://www.spellingbee.com/sites/default/files/inline-files/Merriam-Webster%27s%20Dictionary%20of%20Prefixes%2C%20Suffixes%20and%20Combining%20Forms.pdf#page=24); the [Report of the Committee on Dental Nomenclature](https://pmc.ncbi.nlm.nih.gov/articles/PMC10109701/) for mesio-/disto-; Collins [proximo](https://www.collinsdictionary.com/dictionary/english/proximo) and [tribo-](https://www.collinsdictionary.com/dictionary/english/tribo); Collins [mitochondrion](https://www.collinsdictionary.com/dictionary/english/mitochondrion) etymology; the *Grammatical Dictionary of Botanical Latin* [pauc-](https://www.mobot.org/mobot/latindict/keyDetail.aspx?keyWord=pauc-); Collins [sulph-](https://www.collinsdictionary.com/dictionary/english/sulph) and [uber-](https://www.collinsdictionary.com/dictionary/english/uber).
+
+The nine labels account for 132 MorphyNet source edge records. This is a workload count, not validation. The anatomical direction forms remain specialized, and the mitochondrial/thread senses of mito- are kept separate.

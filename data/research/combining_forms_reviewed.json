@@ -1181,6 +1181,255 @@
           "supports": "Describes -ology as initial medial -o- plus -logy, and distinguishes the informal noun ology."
         }
       ]
+    },
+    {
+      "form": "phobia",
+      "display_form": "-phobia",
+      "reviewed_class": "final_combining_form",
+      "position": [
+        "final"
+      ],
+      "senses": [
+        {
+          "meaning": "fear, dread, or aversion toward the person, thing, or situation named by the first element",
+          "origin": "Greek -phobos ‘fear’ plus -ia; used as a final combining form in learned and later English formations",
+          "examples": [
+            "agoraphobia",
+            "hydrophobia",
+            "xenophobia",
+            "arachnophobia"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 0,
+      "caveats": [
+        "Distinguish the final combining form from the independent noun phobia, which can be used as a free word.",
+        "The first element may be a combining form rather than an independent English word; a linking vowel -o- often appears.",
+        "The form can denote a clinical disorder, an ordinary fear, or a strong aversion; do not infer a diagnosis from the word alone.",
+        "No prefix-labelled MorphyNet edges are counted."
+      ],
+      "sources": [
+        {
+          "name": "Collins English Dictionary, -phobia",
+          "url": "https://www.collinsdictionary.com/dictionary/english/phobia",
+          "supports": "Identifies -phobia as a combining form meaning fear, dread, or aversion, including medical and non-medical uses."
+        }
+      ]
+    },
+    {
+      "form": "cide",
+      "display_form": "-cide",
+      "reviewed_class": "final_combining_form",
+      "position": [
+        "final"
+      ],
+      "senses": [
+        {
+          "meaning": "a person or thing that kills; an act or instance of killing",
+          "origin": "Latin -cida ‘killer’ and -cidium ‘act of killing’, from caedere ‘to kill’; borrowed through French",
+          "examples": [
+            "insecticide",
+            "homicide",
+            "genocide",
+            "regicide",
+            "suicide"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 0,
+      "caveats": [
+        "Keep the agent/thing sense and the act-of-killing sense distinct; they have related but historically different Latin sources.",
+        "The first element may be a bound root or combining form, not a free English word.",
+        "Distinguish -cide from the adjective-forming -cidal.",
+        "No prefix-labelled MorphyNet edges are counted."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, -cide",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/cide",
+          "supports": "Defines -cide as a combining form in nouns for an act of killing or a person/thing that kills."
+        },
+        {
+          "name": "Collins English Dictionary, -cide",
+          "url": "https://www.collinsdictionary.com/dictionary/english/cide",
+          "supports": "Distinguishes the killer/agent and act-of-killing senses and their Latin origins."
+        }
+      ]
+    },
+    {
+      "form": "ectomy",
+      "display_form": "-ectomy",
+      "reviewed_class": "final_combining_form",
+      "position": [
+        "final"
+      ],
+      "senses": [
+        {
+          "meaning": "surgical excision or removal of an anatomical structure",
+          "origin": "Greek ektomē ‘a cutting out’, from ek ‘out’ plus temnein ‘to cut’; final medical combining form",
+          "examples": [
+            "appendectomy",
+            "tonsillectomy",
+            "mastectomy",
+            "cholecystectomy"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 0,
+      "caveats": [
+        "This is a medical combining form, not a general-purpose suffix; it normally follows an anatomical combining form or root.",
+        "The final -y is part of the established noun formation and should not be mistaken for an unrelated base.",
+        "Distinguish -ectomy (removal) from -otomy (cutting into) and -ostomy (creating an opening).",
+        "No prefix-labelled MorphyNet edges are counted."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, -ectomy",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/ectomy",
+          "supports": "Identifies -ectomy as a combining form in nouns for an operation in which part of the body is removed."
+        },
+        {
+          "name": "Taber's Medical Dictionary, -ectomy",
+          "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/769558/0/_ectomy",
+          "supports": "Defines the medical combining form as surgical excision of an anatomical structure and gives its Greek origin."
+        }
+      ]
+    },
+    {
+      "form": "meter",
+      "display_form": "-meter",
+      "reviewed_class": "final_combining_form",
+      "position": [
+        "final"
+      ],
+      "senses": [
+        {
+          "meaning": "an instrument for measuring; in prosody, a line with a specified number of measures",
+          "origin": "Greek metron ‘measure’; final combining form",
+          "examples": [
+            "barometer",
+            "thermometer",
+            "chronometer",
+            "pentameter"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 0,
+      "caveats": [
+        "Distinguish the final combining form -meter from the independent word meter/metre as a unit of length or rhythm.",
+        "The instrument sense and prosodic line sense are related but distinct.",
+        "The first element may be a classical combining form, often with a linking vowel.",
+        "No prefix-labelled MorphyNet edges are counted."
+      ],
+      "sources": [
+        {
+          "name": "Taber's Medical Dictionary, -meter",
+          "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/757900/0/_meter",
+          "supports": "Defines -meter as a measuring instrument and gives Greek metron origin."
+        },
+        {
+          "name": "Oxford -meter entry reproduced by SABDA",
+          "url": "https://classic.net.bible.org/lexicon.php?word=-meter",
+          "supports": "Records the instrument-forming sense and the prosodic line sense."
+        }
+      ]
+    },
+    {
+      "form": "gram",
+      "display_form": "-gram",
+      "reviewed_class": "final_combining_form",
+      "position": [
+        "final"
+      ],
+      "senses": [
+        {
+          "meaning": "a thing written, drawn, or recorded, often in a specified way",
+          "origin": "Greek gramma ‘thing written; letter of the alphabet’, from graphein ‘to write’",
+          "examples": [
+            "telegram",
+            "hologram",
+            "monogram",
+            "anagram",
+            "chronogram"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 0,
+      "caveats": [
+        "Distinguish final -gram from the independent noun gram, a unit of mass.",
+        "The element is related to -graph and -graphy but has its own final-combining-form meaning and distribution.",
+        "The first element is often a classical combining form and may use a linking vowel.",
+        "No prefix-labelled MorphyNet edges are counted."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, gram / -gram",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/gram",
+          "supports": "Records -gram as a thing written or drawn and gives telegram and hologram examples."
+        },
+        {
+          "name": "Oxford Companion to the English Language, combining forms",
+          "url": "https://students.apexcollegeofnursingsciences.com/wp-content/uploads/2024/09/The_Oxford_companion_to_the_english_language.pdf#page=265",
+          "supports": "Distinguishes final -gram, -graph, and -graphy as related but separate combining forms."
+        }
+      ]
+    },
+    {
+      "form": "graphy",
+      "display_form": "-graphy",
+      "reviewed_class": "final_combining_form",
+      "position": [
+        "final"
+      ],
+      "senses": [
+        {
+          "meaning": "a type of art or science; a method of producing images; a form or process of writing, drawing, recording, or describing",
+          "origin": "Greek -graphia ‘writing’, from graphein ‘to write’; final combining form",
+          "examples": [
+            "geography",
+            "photography",
+            "radiography",
+            "calligraphy",
+            "biography"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 0,
+      "caveats": [
+        "The form has several related senses: descriptive science, image-production method, and writing/drawing/description.",
+        "It often combines with an initial combining form through linking -o-, but the linking vowel is not part of the final element itself.",
+        "Keep -graphy distinct from -graph (thing/instrument) and -gram (thing written/recorded).",
+        "No prefix-labelled MorphyNet edges are counted."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, -graphy",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/graphy",
+          "supports": "Defines -graphy as a combining form in nouns for an art/science, image-production method, or form of writing/drawing."
+        },
+        {
+          "name": "Taber's Medical Dictionary, -graphy",
+          "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/767109/0/_graphy",
+          "supports": "Defines -graphy as a process or form of writing or recording."
+        },
+        {
+          "name": "Oxford Companion to the English Language, combining forms",
+          "url": "https://students.apexcollegeofnursingsciences.com/wp-content/uploads/2024/09/The_Oxford_companion_to_the_english_language.pdf#page=265",
+          "supports": "Explains final combining forms and distinguishes -gram, -graph, and -graphy."
+        }
+      ]
     }
   ]
 }

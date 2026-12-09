@@ -127,7 +127,7 @@ def ensure_placeholder(nodes, lemma, pos, component_index, cluster_id):
     return key
 
 
-def detect_cycle_back_edges(nodes, edges):
+def detect_cycle_edges(nodes, edges):
     adjacency = defaultdict(list)
     for edge in edges:
         if edge["source_node_id"] in nodes and edge["target_node_id"] in nodes:
@@ -261,7 +261,7 @@ def main():
 
     incoming = Counter(edge["target_node_id"] for edge in edges)
     multiple_parent_nodes = sorted(node for node, count in incoming.items() if count > 1)
-    cycle_edge_ids = detect_cycle_back_edges(nodes, edges)
+    cycle_edge_ids = detect_cycle_edges(nodes, edges)
     stats.update({
         "nodes": len(nodes),
         "directed_relationships": len(edges),
@@ -269,7 +269,7 @@ def main():
         "source_components": len(components),
         "cross_cluster_review_edges": sum(e["partition_status"] == "cross_cluster_review" for e in edges),
         "nodes_with_multiple_incoming_edges": len(multiple_parent_nodes),
-        "cycle_back_edges": len(cycle_edge_ids),
+        "cycle_edges": len(cycle_edge_ids),
         "placeholder_nodes": sum(n["placeholder"] for n in nodes.values()),
         "integrity_warnings": len(integrity_warnings),
     })
@@ -295,7 +295,7 @@ def main():
         "exploratory_clusters": clusters,
         "source_components": components,
         "nodes_with_multiple_incoming_edges": multiple_parent_nodes,
-        "cycle_back_edge_ids": cycle_edge_ids,
+        "cycle_edge_ids": cycle_edge_ids,
         "integrity_warnings": integrity_warnings,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)

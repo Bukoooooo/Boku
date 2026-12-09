@@ -155,8 +155,8 @@ def main():
         "## Partition rule", "",
         "- Only prefix edges flagged because the source base does not appear anywhere in the derived form are excluded from connectivity.",
         "- Every excluded edge is retained as a reviewable cross-cluster relationship.",
-        "- Prefix forms may contain the base after an affix and may also add a suffix; this screen allows the base anywhere in the target.
-- This is a conservative diagnostic cut, not proof that an edge is wrong or that a resulting cluster is a true family.",
+        "- Prefix forms may contain the base after an affix and may also add a suffix; this screen allows the base anywhere in the target.",
+        "- This is a conservative diagnostic cut, not proof that an edge is wrong or that a resulting cluster is a true family.",
         "- All other edges and their original direction/evidence are preserved.", "", "## Counts", "",
     ]
     lines.extend("- **%s:** %s" % (key.replace("_", " "), format(value, ","))

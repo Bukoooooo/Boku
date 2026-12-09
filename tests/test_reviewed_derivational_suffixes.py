@@ -11,7 +11,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
 
     def test_expected_high_frequency_suffix_inventory_is_present(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 124)
+        self.assertEqual(len(records), 132)
         ids = {record["affix_id"] for record in records}
         for suffix in (
             "ly", "ness", "er", "able", "less", "like", "ing", "y",
@@ -23,7 +23,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
             "ese", "ette", "scape", "worthy", "esque", "ance", "ine",
             "ant", "wards", "ence", "ible", "ory", "ster", "ase", "th",
             "itis", "ome", "ess", "some", "ise", "wise", "en", "ite",
-            "dom", "ling", "ical", "let", "man", "ous", "age", "an", "ie", "s", "wide", "free", "wear", "gate", "most", "in", "le", "o", "son", "woman", "ville", "work", "land", "side", "fest", "fy", "tion", "eer", "ics", "ative", "arian", "iform", "osis", "kin", "ium", "iferous", "ferous", "phile", "ure", "athon", "core", "ual", "ably", "fold", "craft", "omics", "aholic", "t", "n", "ar", "on", "et", "ton", "speak", "kind",
+            "dom", "ling", "ical", "let", "man", "ous", "age", "an", "ie", "s", "wide", "free", "wear", "gate", "most", "in", "le", "o", "son", "woman", "ville", "work", "land", "side", "fest", "fy", "tion", "eer", "ics", "ative", "arian", "iform", "osis", "kin", "ium", "iferous", "ferous", "phile", "ure", "athon", "core", "ual", "ably", "fold", "craft", "omics", "aholic", "t", "n", "ar", "on", "et", "ton", "speak", "kind", "ia", "ide", "ridden", "burger", "atory", "genic", "phobic", "holic",
         ):
             self.assertIn("suffix:" + suffix, ids)
 
@@ -215,6 +215,32 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
             self.assertFalse(by_id[key]["edge_approved"])
             self.assertFalse(by_id[key]["production_approved"])
             self.assertEqual(by_id[key]["edge_review_status"], "pending")
+
+
+
+    def test_twelfth_batch_preserves_classical_technical_and_compound_boundaries(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "suffix:ia": "multisense_classical_noun_forming_and_plural_ending",
+            "suffix:ide": "technical_chemical_compound_noun_suffix",
+            "suffix:ridden": "participial_compound_forming_second_element",
+            "suffix:burger": "food_name_combining_form_extracted_from_hamburger",
+            "suffix:atory": "historical_adjective_suffix_with_affix_replacement",
+            "suffix:genic": "layered_generation_and_suitability_adjective_forming_element",
+            "suffix:phobic": "phobe_plus_ic_adjective_forming_combining_element",
+            "suffix:holic": "variant_addiction_forming_libfix",
+        }
+        for key, classification in expected.items():
+            self.assertEqual(by_id[key]["classification"], classification)
+            self.assertTrue(by_id[key]["source_ids"])
+            self.assertEqual(by_id[key]["edge_review_status"], "pending")
+            self.assertFalse(by_id[key]["edge_approved"])
+            self.assertFalse(by_id[key]["production_approved"])
+        self.assertIn("plural", by_id["suffix:ia"]["rationale"])
+        self.assertIn("not a bound suffix", by_id["suffix:ridden"]["rationale"])
+        self.assertIn("affix replacement", by_id["suffix:atory"]["rationale"])
+        self.assertIn("-gen + -ic", by_id["suffix:genic"]["rationale"])
+        self.assertIn("variant of -aholic", by_id["suffix:holic"]["rationale"])
 
 
 

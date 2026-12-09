@@ -206,3 +206,10 @@
 - Priority combines the type of evidence warning, whether a node is already in Boku's vocabulary, endpoint Boku status, and graph degree. It does not change candidate status or make linguistic decisions.
 - Reports now show high-priority Boku anchor nodes and edges touching existing Boku vocabulary first, while the JSON retains the complete review queues and source provenance.
 - Added tests for score calculation, ordering inputs, and the invariant that all records remain unapproved.
+
+
+## 2026-12-09: Review-priority test fixture correction
+
+- The first run of the new priority-scoring tests caught two incorrect expected values in the synthetic fixture. The implementation's scores correctly reflected the fixture's Boku-anchor status and absence of endpoint degree.
+- Corrected the expected scores to 9 for the POS-flagged node and 7 for the inflection-sensitive edge. No production graph data or review decisions were affected.
+- The full workflow is being rerun before accepting the priority-scoring refinement.

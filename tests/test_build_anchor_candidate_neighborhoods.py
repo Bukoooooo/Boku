@@ -48,7 +48,7 @@ class AnchorCandidateNeighborhoodTests(unittest.TestCase):
 
     def test_directed_neighborhoods_preserve_overlap_and_warnings(self):
         out = build(self.graph())
-        self.assertEqual(out["stats"]["boku_anchor_nodes_with_cluster_membership"], 2)
+        self.assertEqual(out["stats"]["boku_anchor_neighborhoods"], 2)
         by_anchor = {x["anchor_node_id"]: x for x in out["anchor_neighborhoods"]}
         self.assertIn("derived#noun", by_anchor["base#noun"]["candidate_member_node_ids"])
         self.assertIn("shared#noun", by_anchor["base#verb"]["candidate_member_node_ids"])

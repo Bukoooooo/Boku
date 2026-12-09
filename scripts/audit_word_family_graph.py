@@ -10,7 +10,7 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-CUT_REASON = "prefix_relation_base_not_found_at_target_end"
+CUT_REASON = "prefix_relation_base_not_found_in_target"
 
 
 class UnionFind:
@@ -153,9 +153,10 @@ def main():
         "# Boku word-family graph structure audit", "",
         "Exploratory partition only. No family is approved and no production file is modified.", "",
         "## Partition rule", "",
-        "- Only prefix edges flagged because the source base does not appear at the end of the derived form are excluded from connectivity.",
+        "- Only prefix edges flagged because the source base does not appear anywhere in the derived form are excluded from connectivity.",
         "- Every excluded edge is retained as a reviewable cross-cluster relationship.",
-        "- This is a conservative diagnostic cut, not proof that an edge is wrong or that a resulting cluster is a true family.",
+        "- Prefix forms may contain the base after an affix and may also add a suffix; this screen allows the base anywhere in the target.
+- This is a conservative diagnostic cut, not proof that an edge is wrong or that a resulting cluster is a true family.",
         "- All other edges and their original direction/evidence are preserved.", "", "## Counts", "",
     ]
     lines.extend("- **%s:** %s" % (key.replace("_", " "), format(value, ","))

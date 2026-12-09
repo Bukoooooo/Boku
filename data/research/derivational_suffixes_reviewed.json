@@ -330,6 +330,82 @@
     {
       "name": "Collins English Dictionary, -osis suffix",
       "url": "https://www.collinsdictionary.com/dictionary/english/osis"
+    },
+    {
+      "name": "Oxford Dictionary, -kin suffix (reproduced)",
+      "url": "https://classic.net.bible.org/lexicon.php?word=-kin"
+    },
+    {
+      "name": "Etymonline, -kin",
+      "url": "https://www.etymonline.com/word/-kin"
+    },
+    {
+      "name": "Taber's Medical Dictionary, -ium",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/737451/all/_ium"
+    },
+    {
+      "name": "Collins English Dictionary, -ium",
+      "url": "https://www.collinsdictionary.com/dictionary/english/ium"
+    },
+    {
+      "name": "Oxford Dictionary, -ferous combining form (reproduced)",
+      "url": "https://classic.net.bible.org/lexicon.php?word=-ferous"
+    },
+    {
+      "name": "Collins English Dictionary, -ferous",
+      "url": "https://www.collinsdictionary.com/dictionary/english/ferous"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, -phile",
+      "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/phile"
+    },
+    {
+      "name": "Taber's Medical Dictionary, -phile",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/748180/0/_phile__phil"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, -ure",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/ure"
+    },
+    {
+      "name": "Collins English Dictionary, -ure",
+      "url": "https://www.collinsdictionary.com/dictionary/english/ure"
+    },
+    {
+      "name": "Etymonline, -ure",
+      "url": "https://www.etymonline.com/word/-ure"
+    },
+    {
+      "name": "Cambridge Dictionary, -athon",
+      "url": "https://dictionary.cambridge.org/dictionary/english/athon"
+    },
+    {
+      "name": "Language change and morphological processes, -(a)thon libfix",
+      "url": "https://pressto.amu.edu.pl/index.php/yplm/article/download/26575/24189#page=15"
+    },
+    {
+      "name": "Cambridge Dictionary, -core",
+      "url": "https://dictionary.cambridge.org/dictionary/english/core"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, -core",
+      "url": "https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/core_4"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, -al",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/al_2"
+    },
+    {
+      "name": "Etymonline, -al",
+      "url": "https://www.etymonline.com/word/-al"
+    },
+    {
+      "name": "Cambridge Grammar Today, adjective forms",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/adjectives-forms"
+    },
+    {
+      "name": "The Oxford Guide to English Usage, -able and -ly",
+      "url": "https://scritub.com/limba/engleza/grammar/The-Oxford-Guide-to-English-Us17217653.php"
     }
   ],
   "records": [
@@ -2723,6 +2799,257 @@
       "source_ids": [
         78,
         79
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:kin",
+      "morpheme": "kin",
+      "classification": "historical_diminutive_suffix_with_homonymous_free_element",
+      "confidence": "high",
+      "rationale": "A historical diminutive suffix, originally borrowed from Middle Dutch/Low German and used in nouns and personal names to indicate a small or familiar version of the base (lambkin, catkin, manikin, ladykin). It is now limited and many forms are obscure or lexicalized. The same spelling also occurs as a free second element meaning kind, type, or community in newer compounds such as otherkin and beastkin; that is a separate analysis and must not be conflated with diminutive -kin.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "lamb→lambkin",
+        "cat→catkin",
+        "man→manikin",
+        "lady→ladykin"
+      ],
+      "source_ids": [
+        80,
+        81
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ium",
+      "morpheme": "ium",
+      "classification": "technical_latinized_noun_suffix",
+      "confidence": "high",
+      "rationale": "A Latinized noun-forming suffix used in names of chemical elements, positive ions, biological structures, and other scientific terms, and in Latinized nouns more generally (sodium, titanium, ammonium, syncytium, endoneurium). It is also a Latinization of Greek -ion. Many formations are technical coinages from classical roots or names, not transparent derivatives of modern English words; preserve the scientific naming context and distinguish -ium from -um.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "sodium",
+        "titanium",
+        "ammonium",
+        "syncytium",
+        "endoneurium"
+      ],
+      "source_ids": [
+        82,
+        83
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:iferous",
+      "morpheme": "iferous",
+      "classification": "adjectival_bearing_combining_form_with_linking_i",
+      "confidence": "high",
+      "rationale": "A classical adjectival combining form, usually appearing as -iferous, meaning bearing, having, or producing the thing named by the first element (auriferous, odoriferous, carboniferous, bulbiferous). The linking -i- is often part of the form; bases may be Latin roots or combining forms rather than free English words. Keep it distinct from the separately labelled -ferous while recording their close relationship.",
+      "pos_patterns": [
+        "noun→adjective",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "auriferous",
+        "odoriferous",
+        "carboniferous",
+        "bulbiferous"
+      ],
+      "source_ids": [
+        84,
+        85
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ferous",
+      "morpheme": "ferous",
+      "classification": "adjectival_bearing_combining_form",
+      "confidence": "high",
+      "rationale": "A classical adjectival combining form from Latin ferre ‘to bear’, meaning bearing, producing, yielding, containing, or conveying (coniferous, crystalliferous, pestiferous). It often appears in the expanded form -iferous with a linking -i-. Preserve -ferous and -iferous as separate source labels and do not merge their edges solely because they share a sense.",
+      "pos_patterns": [
+        "noun→adjective",
+        "verb→adjective"
+      ],
+      "illustrative_examples": [
+        "coniferous",
+        "crystalliferous",
+        "pestiferous",
+        "auriferous"
+      ],
+      "source_ids": [
+        84,
+        85
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:phile",
+      "morpheme": "phile",
+      "classification": "person_or_thing_affinity_combining_form",
+      "confidence": "high",
+      "rationale": "A suffix/combining form meaning a person or thing that has a strong liking, enthusiasm, or affinity for the first element (bibliophile, Anglophile, audiophile, oenophile, thermophile). It occurs in nouns and adjectives and has related forms -phil and -ophile, often with a linking vowel -o-. Distinguish genuine affinity formations from ordinary words ending in the same letters.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "bibliophile",
+        "Anglophile",
+        "audiophile",
+        "oenophile",
+        "thermophile"
+      ],
+      "source_ids": [
+        86,
+        87
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ure",
+      "morpheme": "ure",
+      "classification": "multisense_abstract_noun_suffix",
+      "confidence": "high",
+      "rationale": "Forms nouns denoting an action, process, result, product, state, function, office, rank, or collective body (closure, failure, exposure, seizure, legislature, composure). It is largely inherited or borrowed through Old French and Latin, and many formations are lexicalized or have historical bases not identical to modern English verbs. Do not assume every -ure noun has a transparent contemporary source.",
+      "pos_patterns": [
+        "verb→noun",
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "close→closure",
+        "fail→failure",
+        "expose→exposure",
+        "seize→seizure",
+        "legislate→legislature"
+      ],
+      "source_ids": [
+        88,
+        89,
+        90
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:athon",
+      "morpheme": "athon",
+      "classification": "event_forming_libfix_or_suffix",
+      "confidence": "high",
+      "rationale": "A modern event-forming element extracted from marathon and attached to a noun, verb, adjective, or complex base to name a prolonged activity, contest, gathering, or event, often with an organized or fundraising goal (walkathon, readathon, danceathon, swimathon). Cambridge classifies it as a suffix, while morphological research also analyses it as a libfix released from a blend. Preserve this boundary uncertainty; telethon is historically a blend/clipping formation.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "walkathon",
+        "readathon",
+        "danceathon",
+        "swimathon",
+        "telethon"
+      ],
+      "source_ids": [
+        91,
+        92
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:core",
+      "morpheme": "core",
+      "classification": "modern_style_and_genre_combining_form",
+      "confidence": "high",
+      "rationale": "A modern combining form reanalysed from hardcore, used to name music genres and, increasingly, styles of clothing, fashion, art, furniture, or internet aesthetics (metalcore, cottagecore, normcore, weirdcore). It is productive in contemporary media and online language, but its meaning is culture- and context-dependent and can shift rapidly. Distinguish the combining form from the independent noun core.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "metalcore",
+        "cottagecore",
+        "normcore",
+        "weirdcore",
+        "mumblecore"
+      ],
+      "source_ids": [
+        93,
+        94
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ual",
+      "morpheme": "ual",
+      "classification": "historical_or_allomorphic_adjective_ending",
+      "confidence": "medium",
+      "rationale": "The surface sequence -ual occurs in many Latin-derived adjectives, but it is not a generally productive independent English suffix. In numerous words it is better analysed as a thematic/linking -u- plus -al, or as a historical Latin -ualis formation (actual, annual, textual, consensual, accentual). Some MorphyNet source-target pairs may reflect etymological or semantic relationships rather than direct modern suffixation. Preserve the source label while requiring individual morphological analysis.",
+      "pos_patterns": [
+        "noun→adjective",
+        "adjective→adjective",
+        "verb→adjective"
+      ],
+      "illustrative_examples": [
+        "actual",
+        "annual",
+        "textual",
+        "consensual",
+        "accentual"
+      ],
+      "source_ids": [
+        95,
+        96
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ably",
+      "morpheme": "ably",
+      "classification": "layered_adverb_forming_sequence_able_plus_ly",
+      "confidence": "high",
+      "rationale": "A surface ending that normally represents the layered sequence adjective suffix -able plus adverb suffix -ly, not one atomic suffix. The final e of -able is usually dropped before -ly (acceptable→acceptably, comfortable→comfortably, reasonable→reasonably). A source verb such as accept is generally not the immediate base of acceptably; the intermediate adjective acceptable must be represented. Preserve this layered morphology and do not approve direct verb-to-adverb edges without checking the intermediate form.",
+      "pos_patterns": [
+        "verb→adverb",
+        "noun→adverb"
+      ],
+      "illustrative_examples": [
+        "accept→acceptable→acceptably",
+        "comfort→comfortable→comfortably",
+        "reason→reasonable→reasonably",
+        "probable→probably"
+      ],
+      "source_ids": [
+        97,
+        98
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

@@ -388,8 +388,35 @@ def main():
             target_member = group_member_by_word.get(target_word, {})
             record = make_edge(edge, source_member, target_member, component_index, None,
                                "cross_cluster_review", source_manifest)
-            # Quarantined edges may not belong to a retained cluster; keep explicit placeholders.
-            ensure_placeholder(nodes, source_word, record["source_pos"], component_index, None, source_member)
+            # MorphyNet sometimes uses the literal "prefix" as a generic
+            # placeholder source for an affix analysis, not as a lexical parent.
+            # Give each such unresolved record its own endpoint so unrelated
+            # cross-cluster edges cannot reconnect through one shared prefix node.
+            if source_word == "prefix" and edge.get("type") == "prefix":
+                isolated_id = "unresolved-source:" + record["edge_id"].split(":", 1)[1]
+                record["source_node_id"] = isolated_id
+                record["source_endpoint_status"] = "generic_placeholder_not_lexical_parent"
+                nodes[isolated_id] = {
+                    "node_id": isolated_id,
+                    "lemma": None,
+                    "display_lemma": "[unresolved generic prefix source]",
+                    "normalized_lemma": None,
+                    "pos": None,
+                    "source_lemma_annotation": source_word,
+                    "source_pos_annotation": record["source_pos"],
+                    "source_edge_id": record["edge_id"],
+                    "placeholder_reason": "generic_morphology_placeholder_source",
+                    "boku_status": "not_a_lexical_item",
+                    "lexical_evidence": {},
+                    "review_status": "needs_review",
+                    "sense_status": "not_applicable",
+                    "exploratory_cluster_ids": [],
+                    "source_component_indices": [component_index],
+                    "placeholder": True,
+                    "generic_placeholder": True,
+                }
+            else:
+                ensure_placeholder(nodes, source_word, record["source_pos"], component_index, None, source_member)
             ensure_placeholder(nodes, target_word, record["target_pos"], component_index, None, target_member)
             if record["edge_id"] not in edge_ids:
                 edges.append(record)
@@ -502,6 +529,7 @@ def main():
         "multiple_edges_from_same_parent": multiple_edges_from_same_parent,
         "cycle_edges": len(cycle_edge_ids),
         "placeholder_nodes": sum(n["placeholder"] for n in nodes.values()),
+        "isolated_generic_source_placeholders": sum(n.get("generic_placeholder", False) for n in nodes.values()),
         "integrity_warnings": len(integrity_warnings),
     })
 
@@ -515,6 +543,7 @@ def main():
             "multiple_incoming_edges_allowed": True,
             "cycles_are_reviewed_not_silently_removed": True,
             "source_relationships_are_preserved": True,
+            "generic_placeholder_sources_are_isolated": True,
         },
         "input_provenance": {
             "primary_source": source_manifest,

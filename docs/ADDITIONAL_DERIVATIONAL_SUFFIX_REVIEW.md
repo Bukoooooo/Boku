@@ -242,3 +242,25 @@ Evidence: Oxford [-fold](https://www.oxfordlearnersdictionaries.com/definition/e
 The MorphyNet inventory contains 30 source records labelled -fold, 59 -craft, 30 -omics, and 40 -aholic, for 159 source annotations. These counts are not verified relationships. All supported POS patterns are routed to individual sense review; none receives automatic edge approval. The -craft records are explicitly treated as compounds, and -omics as a layered technical element.
 
 All human decisions remain pending. No production vocabulary or family graph is changed by this form-level classification.
+
+
+## Eleventh batch: ambiguous endings, scientific suffixes, and compound elements
+
+Eight further labels have been classified:
+
+| Form | Classification | Main sense / caution |
+|---|---|---|
+| `-t` | Heterogeneous surface ending | Includes the `/-t/` allomorph of past-tense/past-participle inflection, but many matches are unrelated endings or false segmentations. |
+| `-n` | Heterogeneous surface ending | Includes the `/-n/` irregular past-participle allomorph; not a general derivational suffix. Keep `-an`, `-en`, and `-ian` distinct. |
+| `-ar` | Multisense agent/relation suffix | Person nouns such as beggar and adjectives meaning connected with or similar to, such as circular and angular. |
+| `-on` | Technical particle/minimal-unit suffix | Names subatomic particles, quanta, molecular/genetic units, and some inert gases. |
+| `-et` | Historical diminutive noun suffix | Old French-derived diminutive, now opaque in many borrowings; distinct from `-ette` and `-let`. |
+| `-ton` | Historical toponymic settlement element | From Old English `tūn`, enclosure/farmstead/settlement; primarily in place names, not common-word derivation. |
+| `-speak` | Modern compound-forming element | From `Newspeak`; names the jargon or style of a group, institution, or situation. |
+| `-kind` | Free category compound element | The independent noun `kind` meaning type/category in forms such as humankind, womankind, and animalkind. |
+
+Evidence: Halle and Marantz (1993), [“Pieces of Inflection”](https://web.mit.edu/morrishalle/pubworks/papers/1993_Halle_Marantz_Hale_Keyser_Distributed_Morphology_Pieces_of_Inflection.pdf), and Cambridge's [irregular verbs](https://dictionary.cambridge.org/grammar/british-grammar/irregular-verbs); Oxford [`-ar`](https://www.oxfordlearnersdictionaries.com/definition/american_english/ar_1); Collins [`-on`](https://www.collinsdictionary.com/us/dictionary/english/on), Etymonline [`-on`](https://www.etymonline.com/word/-on), and *Complex Words in English*; Etymonline [`-et`](https://www.etymonline.com/word/-et) and Oxford [circlet](https://www.oxfordlearnersdictionaries.com/us/definition/english/circlet); the Society for Name Studies in Britain and Ireland's [place-name interpretation guide](https://www.snsbi.org.uk/exploring-names/interpreting-place-names/) and Etymonline [`-ton`](https://www.etymonline.com/word/-ton); the *Oxford Companion to the English Language* entry for [`-speak`](https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/speak), Dictionary.com [Newspeak](https://www.dictionary.com/browse/newspeak), and Cambridge [kind](https://dictionary.cambridge.org/dictionary/english/kind).
+
+The MorphyNet inventory contains 78 source records labelled `-t`, 70 `-n`, 69 `-ar`, 64 `-on`, 59 `-et`, 46 `-ton`, 45 `-speak`, and 44 `-kind`. These 475 records are source annotations, not verified relationships. The `-t` and `-n` buckets are heterogeneous surface endings, and the place-name and free compound elements are not bound suffixes. All supported POS patterns are routed to sense review or inflectional review; no positive automatic edge rule is added.
+
+All human decisions remain pending. No production vocabulary or family graph is changed by this classification.

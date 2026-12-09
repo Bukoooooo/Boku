@@ -71,3 +71,8 @@ The latest inventory overlay covers 216 labels (139 prefix, 77 suffix). The gene
 ## Latest 10,555-edge snapshot
 
 The current form overlay covers 269 labels (190 prefix, 79 suffix), leaving 1,493 unclassified. The generated clean queue and compiled ledger contain 10,555 edges. Automated preliminary statuses: 7,184 likely candidates, 1,847 sense review, 1,519 pending, and 5 likely inflectional/non-derivational. All human decisions remain pending and no edge is approved.
+
+
+## 10,644-edge compilation snapshot
+
+The inventory now covers 281 labels (199 prefix, 82 suffix), leaving 1,481 unclassified. The clean queue and generated ledger contain 10,644 edges. Preliminary statuses: 7,184 likely derivational candidates, 1,847 sense review, 1,608 pending, and 5 likely inflectional/non-derivational. All human decisions remain pending; no edge is approved.

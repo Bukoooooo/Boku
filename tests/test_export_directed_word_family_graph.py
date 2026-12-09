@@ -137,6 +137,10 @@ class DirectedGraphExportTest(unittest.TestCase):
             self.assertTrue(cluster_review_report.exists())
             self.assertIn("`alpha`, `gamma`", cluster_review_report.read_text(encoding="utf-8"))
             self.assertEqual(result["stats"]["clusters_with_multiple_boku_anchors"], 1)
+            cluster_details = result["cluster_review_details"][0]
+            self.assertIn("beta#noun", {
+                node["node_id"] for node in cluster_details["potential_bridge_nodes"]
+            })
 
 
 if __name__ == "__main__":

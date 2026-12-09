@@ -486,6 +486,54 @@
     {
       "name": "Cambridge Dictionary, kind",
       "url": "https://dictionary.cambridge.org/dictionary/english/kind"
+    },
+    {
+      "name": "Etymonline, -ia",
+      "url": "https://www.etymonline.com/word/-ia"
+    },
+    {
+      "name": "Oxford English Vocabulary, -ia",
+      "url": "https://slovar-vocab.com/english/oxford-vocab/ia-6695221.html"
+    },
+    {
+      "name": "Collins English Dictionary, -ide",
+      "url": "https://www.collinsdictionary.com/dictionary/english/ide"
+    },
+    {
+      "name": "Taber's Medical Dictionary, -ide/-id",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/742950/all/_ide___id"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, ridden",
+      "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/ridden_1"
+    },
+    {
+      "name": "Collins English Dictionary, -burger",
+      "url": "https://www.collinsdictionary.com/dictionary/english/burger"
+    },
+    {
+      "name": "Soudek (1971), The Development and Use of the Morpheme Burger in American English",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/ling.1971.9.68.61/html"
+    },
+    {
+      "name": "The Cambridge Grammar of the English Language, -ory/-atory",
+      "url": "https://content.fimsschools.com/academy.fims.org.pk/The%20Cambridge%20Grammar%20of%20the%20English%20Language.pdf#page=1722"
+    },
+    {
+      "name": "Collins English Dictionary, -genic",
+      "url": "https://www.collinsdictionary.com/dictionary/english/genic"
+    },
+    {
+      "name": "Taber's Medical Dictionary, -genic",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/741887/all/_genic"
+    },
+    {
+      "name": "Collins English Dictionary, -phobic",
+      "url": "https://www.collinsdictionary.com/dictionary/english/phobic"
+    },
+    {
+      "name": "Collins English Dictionary, -holic",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/holic"
     }
   ],
   "records": [
@@ -3427,6 +3475,205 @@
       ],
       "source_ids": [
         118
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ia",
+      "morpheme": "ia",
+      "classification": "multisense_classical_noun_forming_and_plural_ending",
+      "confidence": "high",
+      "rationale": "The classical ending -ia forms or appears in nouns naming countries/regions, diseases, flowers, and abstract qualities or conditions. A separate historical use marks plurals of Latin nouns in -ium and Greek nouns in -ion (e.g. regalia, paraphernalia). Many modern words are inherited or learned formations rather than transparent productive suffixation. Preserve the plural and proper-name senses separately; verify each source-target relationship and do not infer derivation from the final letters alone.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "Arabia",
+        "Bulgaria",
+        "anemia",
+        "pneumonia",
+        "mania",
+        "regalia"
+      ],
+      "source_ids": [
+        119,
+        120
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ide",
+      "morpheme": "ide",
+      "classification": "technical_chemical_compound_noun_suffix",
+      "confidence": "high",
+      "rationale": "The technical suffix -ide forms names of binary chemical compounds and other related classes of compounds or elements, commonly attached to the name or combining form of a nonmetallic/electronegative element or radical (chloride, bromide, cyanide, glucoside, lanthanide). It is domain-specific and not a general-purpose noun-forming ending. Some source-target pairs may involve altered or bound chemical stems; confirm the exact chemical relation and target sense for every edge.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "sodium chloride",
+        "bromide",
+        "cyanide",
+        "glucoside",
+        "lanthanide"
+      ],
+      "source_ids": [
+        121,
+        122
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ridden",
+      "morpheme": "ridden",
+      "classification": "participial_compound_forming_second_element",
+      "confidence": "high",
+      "rationale": "Ridden is an independent past participle/adjective of ride and occurs as the second element in compounds meaning full of, burdened by, or afflicted with something unpleasant (disease-ridden, crime-ridden, guilt-ridden, class-ridden). It is not a bound suffix. Bedridden is lexicalized and should not be assumed to have the ordinary transparent compound meaning. Treat MorphyNet's suffix label as a source annotation only and review each compound, including spelling and hyphenation variants.",
+      "pos_patterns": [
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "disease-ridden",
+        "crime-ridden",
+        "guilt-ridden",
+        "class-ridden",
+        "debt-ridden"
+      ],
+      "source_ids": [
+        123
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:burger",
+      "morpheme": "burger",
+      "classification": "food_name_combining_form_extracted_from_hamburger",
+      "confidence": "high",
+      "rationale": "-burger is a combining form reanalysed from hamburger and used in food names whose first element identifies a garnish or substitute ingredient for the patty (cheeseburger, baconburger, fishburger). It also developed into the independent noun burger, so the boundary between suffix-like element and free compound element is historically fluid. Soudek's study documents its productivity and the debate over whether it is a suffix or word element. Check that each target is a food-name compound and not a spelling coincidence or nonce form.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "cheeseburger",
+        "baconburger",
+        "fishburger",
+        "beanburger",
+        "veggie burger"
+      ],
+      "source_ids": [
+        124,
+        125
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:atory",
+      "morpheme": "atory",
+      "classification": "historical_adjective_suffix_with_affix_replacement",
+      "confidence": "high",
+      "rationale": "-atory occurs in learned adjectives attached to Latinate bases, usually verbs, but is probably no longer productive. Many -atory adjectives correspond to nouns in -ation and are better analysed through affix replacement or a related lexical formation rather than as a freely productive suffix added to every verb (accusatory/accusation, confirmatory/confirmation, explanatory/explanation). Some bases are bound or undergo substantial stem changes. Preserve this historical and lexicalized status and verify the immediate base.",
+      "pos_patterns": [
+        "verb→adjective",
+        "noun→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "accusatory",
+        "confirmatory",
+        "explanatory",
+        "preparatory",
+        "respiratory"
+      ],
+      "source_ids": [
+        126
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:genic",
+      "morpheme": "genic",
+      "classification": "layered_generation_and_suitability_adjective_forming_element",
+      "confidence": "high",
+      "rationale": "-genic is analysed as -gen + -ic and forms adjectives with several related but distinct senses: producing or generating something, produced or caused by something, pertaining to genes, and suitable for a medium or process (carcinogenic, biogenic, cosmogenic, photogenic, telegenic). These are technical and learned formations, and some bases may be bound or undergo alternation. Verify the intended sense and immediate base rather than treating every noun/adjective-to-adjective match as the same derivation.",
+      "pos_patterns": [
+        "noun→adjective",
+        "adjective→adjective",
+        "verb→adjective"
+      ],
+      "illustrative_examples": [
+        "carcinogenic",
+        "biogenic",
+        "cosmogenic",
+        "photogenic",
+        "telegenic"
+      ],
+      "source_ids": [
+        127,
+        128
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:phobic",
+      "morpheme": "phobic",
+      "classification": "phobe_plus_ic_adjective_forming_combining_element",
+      "confidence": "high",
+      "rationale": "-phobic forms adjectives describing a strong or irrational fear, hatred, or aversion to a particular kind of person or thing; in scientific contexts it can also describe repulsion or avoidance (hydrophobic, photophobic). Collins analyses it as corresponding to -phobe and, in some uses, as -phobe + -ic. Distinguish it from the noun-forming -phobia and person/thing element -phobe. Check whether the immediate base is a noun, a -phobe form, or a scientific combining element.",
+      "pos_patterns": [
+        "noun→adjective",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "technophobic",
+        "homophobic",
+        "acrophobic",
+        "photophobic",
+        "hydrophobic"
+      ],
+      "source_ids": [
+        129
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:holic",
+      "morpheme": "holic",
+      "classification": "variant_addiction_forming_libfix",
+      "confidence": "high",
+      "rationale": "-holic is a variant of -aholic, an informal combining element extracted from alcoholic. It forms humorous or colloquial nouns for a person with a strong desire, dependence, or obsession (workaholic, chocoholic, coffeeholic). The -a- is absent in some formations, especially where the base ends in a vowel; nonce formations and clipped bases are common. Keep -holic distinct as a source label but connect its sense to -aholic. Preserve register and lexical-status cautions.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "workaholic",
+        "chocoholic",
+        "coffeeholic",
+        "computerholic",
+        "dogaholic"
+      ],
+      "source_ids": [
+        130
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

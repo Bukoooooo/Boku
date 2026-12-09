@@ -14,7 +14,7 @@ NODE_FIELDS = [
 NEIGHBORHOOD_FIELDS = [
     "neighborhood_id", "neighborhood_type", "start_node_id", "cluster_id",
     "candidate_member_count", "candidate_edge_ids",
-    "reachable_other_boku_anchor_node_ids", "review_reason_counts",
+    "reachable_other_boku_anchor_node_ids", "review_reason_counts", "human_decision", "approved",
 ]
 EDGE_FIELDS = [
     "edge_id", "present_in_graph", "source_node_id", "target_node_id",
@@ -25,7 +25,7 @@ EDGE_FIELDS = [
     "source_pos_resolution", "target_pos_resolution", "partition_status", "partition_reason",
     "source_component_index", "source_cluster_index", "target_cluster_index",
     "source_registry_id", "source_rows", "validation_status",
-    "validation_review_required", "validation_review_reasons",
+    "validation_review_required", "validation_review_reasons", "validation",
     "reviewed_morpheme_classification", "human_decision", "approved",
 ]
 
@@ -91,6 +91,7 @@ def compact(index):
             "validation_status": validation.get("status"),
             "validation_review_required": validation.get("review_required"),
             "validation_review_reasons": validation.get("review_reasons", []),
+            "validation": validation,
             "reviewed_morpheme_classification": edge.get("reviewed_morpheme_classification"),
             "human_decision": edge.get("human_decision", "pending"),
             "approved": edge.get("approved", False),
@@ -98,8 +99,8 @@ def compact(index):
         edge_rows.append([values.get(field) for field in EDGE_FIELDS])
 
     return {
-        "schema_version": 1,
-        "format": "array_rows_v1",
+        "schema_version": 2,
+        "format": "array_rows_v2",
         "policy": index.get("policy", {}),
         "stats": index.get("stats", {}),
         "node_fields": NODE_FIELDS,

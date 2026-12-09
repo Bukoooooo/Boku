@@ -52,7 +52,7 @@ jobs:
           sha256sum data/sources/morphynet-eng-derivational-v1.tsv \
             data/sources/esdb-en_US.txt data/sources/WNdb-3.0.tar.gz \
             data/sources/linguabase/word_families.core.tsv.gz \
-            data/sources/linguabase/vocabulary.full.tsv.gz | tee build/linguabase-source-sha256.txt
+            data/sources/linguabase/vocabulary.full.tsv.gz \\\n            data/sources/linguabase/scores_labels.full.tsv.gz | tee build/linguabase-source-sha256.txt
       - name: Run tests
         run: python -m unittest discover -s tests -v
       - name: Check Python syntax
@@ -145,6 +145,14 @@ jobs:
             --output build/linguabase-family-membership-priority-queue.tsv.gz \
             --summary build/linguabase-family-membership-priority-queue.json \
             --report build/linguabase-family-membership-priority-queue.md
+      - name: Join Linguabase content ratings and sensitivity labels to vocabulary candidates
+        run: |
+          python scripts/audit_linguabase_content_safety.py \
+            --input build/linguabase-vocabulary-priority-queue.tsv.gz \
+            --scores data/sources/linguabase/scores_labels.full.tsv.gz \
+            --output build/linguabase-vocabulary-safety-review.tsv.gz \
+            --summary build/linguabase-vocabulary-safety-review.json \
+            --report build/linguabase-vocabulary-safety-review.md
       - name: Generate prioritized family-boundary review queues
         run: |
           python scripts/build_family_boundary_review.py \

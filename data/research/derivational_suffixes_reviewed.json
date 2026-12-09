@@ -434,6 +434,58 @@
     {
       "name": "Oxford Advanced Learner's Dictionary, -aholic",
       "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/aholic"
+    },
+    {
+      "name": "Halle and Marantz (1993), Pieces of Inflection: English past participle suffixes -n and -t",
+      "url": "https://web.mit.edu/morrishalle/pubworks/papers/1993_Halle_Marantz_Hale_Keyser_Distributed_Morphology_Pieces_of_Inflection.pdf#page=8"
+    },
+    {
+      "name": "Cambridge Grammar Today, irregular past tense and participle forms",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/irregular-verbs"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, -ar suffix",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/american_english/ar_1"
+    },
+    {
+      "name": "Collins English Dictionary, -on suffix",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/on"
+    },
+    {
+      "name": "Etymonline, -on",
+      "url": "https://www.etymonline.com/word/-on"
+    },
+    {
+      "name": "Complex Words in English, reanalysis of -on",
+      "url": "https://livreur2soleil.com/yms/Ebooks/Anglais/Intensive%20courses/Complex%20Words%20in%20English.pdf#page=145"
+    },
+    {
+      "name": "Etymonline, -et",
+      "url": "https://www.etymonline.com/word/-et"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, circlet",
+      "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/circlet"
+    },
+    {
+      "name": "Society for Name Studies in Britain and Ireland, interpreting place-names",
+      "url": "https://www.snsbi.org.uk/exploring-names/interpreting-place-names/"
+    },
+    {
+      "name": "Etymonline, -ton",
+      "url": "https://www.etymonline.com/word/-ton"
+    },
+    {
+      "name": "Oxford Companion to the English Language, -speak",
+      "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/speak"
+    },
+    {
+      "name": "Dictionary.com, Newspeak",
+      "url": "https://www.dictionary.com/browse/newspeak"
+    },
+    {
+      "name": "Cambridge Dictionary, kind",
+      "url": "https://dictionary.cambridge.org/dictionary/english/kind"
     }
   ],
   "records": [
@@ -3183,6 +3235,198 @@
       "source_ids": [
         105,
         106
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:t",
+      "morpheme": "t",
+      "classification": "heterogeneous_surface_ending_with_inflectional_t_allomorphs",
+      "confidence": "high",
+      "rationale": "The final letter sequence -t is not one coherent derivational suffix. It includes the /-t/ allomorph of English past-tense and past-participle inflection (kept, slept, burnt), but many other MorphyNet matches are unrelated historical or Latinate endings, stem changes, or false segmentations (for example, analyst is not analyse + -t, and actual is not act + -t). Preserve the source label as a heterogeneous surface-ending bucket; inspect each edge and do not treat it as a family-building suffix.",
+      "pos_patterns": [
+        "verb→verb",
+        "noun→adjective",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "keep→kept (inflection)",
+        "sleep→slept (inflection)",
+        "burn→burnt (inflectional variant)",
+        "analyse→analyst (not -t suffixation)",
+        "act→actual (not -t suffixation)"
+      ],
+      "source_ids": [
+        106,
+        107
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:n",
+      "morpheme": "n",
+      "classification": "heterogeneous_surface_ending_with_inflectional_n_allomorphs",
+      "confidence": "high",
+      "rationale": "The final letter sequence -n is not one general derivational suffix. It includes the /-n/ allomorph of irregular English past participles (taken, known, been), but final /n/ also occurs in simple stems, Latinate endings, and unrelated derivations. The surface label must not be confused with separately reviewed suffixes such as -an, -en, or -ian. Preserve this as a heterogeneous ending and inspect every source-target pair.",
+      "pos_patterns": [
+        "verb→verb",
+        "noun→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "take→taken (inflection)",
+        "know→known (inflection)",
+        "be→been (inflection)",
+        "Africa→African (suffix -an, not bare -n)"
+      ],
+      "source_ids": [
+        106,
+        107
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ar",
+      "morpheme": "ar",
+      "classification": "multisense_agent_and_relation_suffix",
+      "confidence": "high",
+      "rationale": "A genuine but multisense suffix: in nouns it can form a person who does or is associated with an activity (beggar); in adjectives it means connected with, relating to, or similar to the base (circular, angular, polar, alveolar). These senses have different histories and distributions. Some adjective formations overlap with -al/-ular patterns and show stem changes; do not assume a single rule or accept an edge from POS alone.",
+      "pos_patterns": [
+        "noun→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "circle→circular",
+        "angle→angular",
+        "pole→polar",
+        "beg→beggar"
+      ],
+      "source_ids": [
+        108
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:on",
+      "morpheme": "on",
+      "classification": "technical_particle_and_minimal_unit_suffix",
+      "confidence": "high",
+      "rationale": "A modern scientific suffix reanalysed from electron/ion and used in names of subatomic particles, quanta, molecular or genetic units, and some inert gaseous elements (proton, neutron, photon, boson, codon, intron, neon). It is not a general-purpose noun suffix. Some coinages are playful or nonce formations; verify the scientific or lexical sense and the exact source element.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "electric→electron",
+        "neutral→neutron",
+        "code→codon",
+        "axial→axion",
+        "photon"
+      ],
+      "source_ids": [
+        109,
+        110,
+        111
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:et",
+      "morpheme": "et",
+      "classification": "historical_diminutive_noun_suffix",
+      "confidence": "high",
+      "rationale": "A historical diminutive suffix borrowed through Old French, used in nouns to indicate a smaller or younger version or a lesser rank (baronet, circlet, lappet). In many borrowings the diminutive force is no longer transparent, and many words ending in -et have unrelated origins. Keep it distinct from -ette and -let; do not infer a direct modern base from spelling alone.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "baron→baronet",
+        "circle→circlet",
+        "lap→lappet"
+      ],
+      "source_ids": [
+        112,
+        113
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ton",
+      "morpheme": "ton",
+      "classification": "historical_toponymic_settlement_element",
+      "confidence": "high",
+      "rationale": "A place-name element representing Middle English -toun and Old English tūn, originally an enclosure or farmstead and later a settlement, village, estate, or town. It is highly frequent in English place names and personal names derived from them, but is not a productive suffix for ordinary common-word families. Modern names ending in -ton can have different origins; each toponym requires historical evidence.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "Castle→Castleton",
+        "Bright→Brighton",
+        "Bishop→Bishopton",
+        "Monk→Monkton"
+      ],
+      "source_ids": [
+        114,
+        115
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:speak",
+      "morpheme": "speak",
+      "classification": "modern_compound_forming_combining_element",
+      "confidence": "high",
+      "rationale": "A modern combining element reanalysed from Newspeak, used for the characteristic language, jargon, or style of a group, institution, occupation, or situation (doublespeak, adspeak, technospeak, artspeak). It can be solid, hyphenated, or open, and often carries a critical, humorous, or pejorative tone. It is not a bound native suffix; preserve compound structure and register.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "news→Newspeak",
+        "double→doublespeak",
+        "techno→technospeak",
+        "ad→adspeak"
+      ],
+      "source_ids": [
+        116,
+        117
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:kind",
+      "morpheme": "kind",
+      "classification": "free_category_compound_element",
+      "confidence": "medium",
+      "rationale": "The independent noun kind meaning type, sort, or category functions as a second element in compounds and newer identity/community labels (humankind, womankind, animalkind, otherkind). These are compounds with a free lexical element, not bound suffix derivations. Some recent identity terms are community-specific and may have variable spelling or meaning; preserve context and do not treat all words ending in -kind as one productive suffix.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "human→humankind",
+        "woman→womankind",
+        "animal→animalkind",
+        "other→otherkind"
+      ],
+      "source_ids": [
+        118
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

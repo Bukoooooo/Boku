@@ -866,6 +866,30 @@
     {
       "name": "Etymonline, lexico- word-forming element",
       "url": "https://www.etymonline.com/word/lexico-"
+    },
+    {
+      "name": "Dictionary.com, duo- combining form",
+      "url": "https://www.dictionary.com/browse/duo"
+    },
+    {
+      "name": "American Heritage Dictionary, bis- prefix",
+      "url": "https://www.ahdictionary.com/word/search.html?q=bis-"
+    },
+    {
+      "name": "Merriam-Webster, Dictionary of Prefixes, Suffixes, and Combining Forms, bis-",
+      "url": "https://spellerscorner.wordpress.com/wp-content/uploads/2017/06/0-websters-prefixes-suffixes-dictionary.pdf#page=10"
+    },
+    {
+      "name": "Collins English Dictionary, chemico- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/chemico"
+    },
+    {
+      "name": "Collins English Dictionary, medico- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/medico"
+    },
+    {
+      "name": "Collins English Dictionary, politico- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/politico"
     }
   ],
   "records": [
@@ -1902,6 +1926,35 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:bis",
+      "form": "bis",
+      "display_form": "bis-",
+      "reviewed_class": "chemical_multiplicative_two_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A Latin-derived combining form with senses including two, both, twice, or doubled. In specialized chemical nomenclature, bis- is used especially where di- would be ambiguous for a complex structural feature (for example bisphenol). Merriam-Webster also records anatomical/medical uses. Keep the chemical multiplicative sense distinct from bi- and inspect complex chemical names carefully; a surface match does not prove the base segmentation.",
+      "pos_patterns": [
+        "noun→noun",
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "bisphenol",
+        "bisamide",
+        "bisphosphate",
+        "bisacryl",
+        "bisquaternary"
+      ],
+      "source_ids": [
+        215,
+        216
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:boro",
       "form": "boro",
       "display_form": "boro-",
@@ -2216,6 +2269,34 @@
       ],
       "source_ids": [
         203
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:chemico",
+      "form": "chemico",
+      "display_form": "chemico-",
+      "reviewed_class": "chemical_and_scientific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A learned combining form meaning chemical or chemical and, recorded by Collins in formations such as chemicophysical. In this dataset it appears with biological, ecological, genomic, mineralogical, pharmaceutical, physical, physiological, therapeutic, and vital bases. Preserve the 'chemical and' sense and distinguish chemico- from chemo-; review whether the compound expresses a chemical relation rather than simply beginning with the same letters.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "chemicophysical",
+        "chemicobiological",
+        "chemicogenomic",
+        "chemicopharmaceutical",
+        "chemicotherapeutic"
+      ],
+      "source_ids": [
+        217
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -3125,6 +3206,35 @@
       "source_ids": [
         77,
         69
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:duo",
+      "form": "duo",
+      "display_form": "duo-",
+      "reviewed_class": "quantitative_two_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A combining form meaning two, used in formations such as duologue and duobinary. Keep this numerical combining-form sense distinct from the free noun duo meaning a pair or duet. Some source targets beginning duodec- or duovigint- may encode different numerical elements, so do not approve those edges merely because they share the initial letters; verify the exact numerical morphology.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "duobinary",
+        "duocolor",
+        "duoliteral",
+        "duospace",
+        "duotone"
+      ],
+      "source_ids": [
+        214
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -5425,6 +5535,34 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:medico",
+      "form": "medico",
+      "display_form": "medico-",
+      "reviewed_class": "medical_and_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A Latin-derived combining form meaning medical or medical and, recorded in compounds such as medicolegal. Collins distinguishes this bound combining-form use from the separate informal noun medico meaning a doctor or medical student. In compounds with other adjectives, verify that the target means medical plus the second element and do not infer that all such compounds are established or equally conventional.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "medicolegal",
+        "medicoadministrative",
+        "medicoeconomic",
+        "medicopsychiatric",
+        "medicosurgical"
+      ],
+      "source_ids": [
+        218
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:medio",
       "form": "medio",
       "display_form": "medio-",
@@ -7429,6 +7567,34 @@
       ],
       "source_ids": [
         126
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:politico",
+      "form": "politico",
+      "display_form": "politico-",
+      "reviewed_class": "political_and_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A combining form meaning political or political and. Collins describes politico- as combining with adjectives to form adjectives expressing both political and the other named property, with examples such as politico-economic and politico-military; it also records politico-religious. Keep the combining-form use distinct from the standalone noun politico meaning a politician. Each target must preserve the political relation.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "politico-economic",
+        "politico-administrative",
+        "politicoethical",
+        "politicogeographical",
+        "politicoreligious"
+      ],
+      "source_ids": [
+        219
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -9455,6 +9621,34 @@
       ],
       "source_ids": [
         192
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:zepto",
+      "form": "zepto",
+      "display_form": "zepto-",
+      "reviewed_class": "SI_submultiple_prefix_10_to_minus_21",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "The official SI prefix zepto- denotes a factor of 10^-21 and has symbol z. BIPM lists it among the decimal submultiples of SI units. Preserve the exact power of ten and symbol; it is a measurement prefix, not a general synonym for tiny, and SI prefixes must not be reinterpreted as powers of two.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "zeptobarn",
+        "zeptogram",
+        "zeptometer",
+        "zeptosecond",
+        "zeptovolt"
+      ],
+      "source_ids": [
+        171
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

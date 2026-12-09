@@ -75,6 +75,22 @@ The family-word mismatch is an important expansion task. A family relationship s
 - Safety: existing vocabulary, metadata, curated families, `index.html`, and `main` are not modified by the generator.
 - Latest full CI run at this checkpoint: successful (tests, syntax check, full MorphyNet candidate generation, and artifact upload).
 
+## Cross-source lexical validator v1 checkpoint
+
+- Validator: `scripts/validate_word_family_candidates.py`
+- Tests: `tests/test_validate_word_family_candidates.py`
+- Independent cross-reference inputs: ESDB/SCOWL American English word list and Princeton WordNet 3.0.
+- Pinned MorphyNet commit: `378144f64df58c78db5245af19d16a511ccecf3a`.
+- Pinned ESDB word-list commit: `fb126c0b3666c73ee6e2e76a0302c3725cca0ac7`.
+- WordNet source: official Princeton WordNet 3.0 database archive.
+- Latest complete validation CI run: https://github.com/Bukoooooo/Boku/actions/runs/48259377095 (successful).
+- Latest artifact: `boku-word-family-research`, run 48259377095, artifact 16261754960.
+- Candidate coverage: 131,682 unique words across 5,841 exploratory components and 129,735 relationship records.
+- External word-list cross-check: 11,607 candidates appear in both lists, 9,270 in one list, and 101,624 in neither. These two resources have partially overlapping provenance, so two matches are not treated as fully independent confirmation.
+- Edge review: 11,862 relationships have no current edge-level warning; 117,873 require review. Flags cover unsupported endpoints, POS ambiguity/conflict, potentially inflectional suffixes, and curated seeds.
+- Important limitation: connected components are not final word families. They can over-merge through compounds and shared affixes. The validator explicitly marks every component as non-importable.
+- Safety: all outputs remain review artifacts. No production vocabulary, metadata, family data, app code, or `main` changes.
+
 ## Next planned phase
 
-Inspect the generated candidate artifact and its audit counts. Review the highest-risk components and lexical candidates against independent dictionary evidence before approving any import. Keep the candidate database separate from production files until the review and combined-dataset licensing decision are complete.
+Build a relationship-aware family-structure stage. It must preserve directed MorphyNet edges, avoid treating transitive connected components as true families, identify bridge/hub relationships that join unrelated roots, and allow a word to remain a candidate in more than one reviewed family when evidence supports it. Then inspect high-risk examples and document source gaps before considering any production import.

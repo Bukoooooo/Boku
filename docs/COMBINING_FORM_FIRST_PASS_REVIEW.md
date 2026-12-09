@@ -1,6 +1,6 @@
 # First-pass reviewed combining-form classifications
 
-**Status:** five morpheme senses reviewed for lexical class only. No MorphyNet edge is approved, reclassified, connected, or removed. The source candidate inventory remains unchanged.
+**Status:** ten morpheme senses reviewed for lexical class only. No MorphyNet edge is approved, reclassified, connected, or removed. The source candidate inventory remains unchanged.
 
 ## Why this is a separate layer
 
@@ -8,7 +8,7 @@ Oxford defines a combining form as a form that combines with another word or ano
 
 The reviewed records are stored in `data/research/combining_forms_reviewed.json`. The original 31-record LexiRoot candidate inventory remains untouched and marked unreviewed. These classifications apply to morpheme senses, not every appearance of a letter sequence.
 
-## First five classifications
+## First ten classifications
 
 | Form | Reviewed class | Meaning(s) | MorphyNet prefix-labelled matches |
 |---|---|---|---:|
@@ -17,6 +17,11 @@ The reviewed records are stored in `data/research/combining_forms_reviewed.json`
 | `photo-` | Initial combining form, with two distinct senses | light; photography | 626 |
 | `neuro-` | Initial combining form | nerves / nervous system | 516 |
 | `auto-` | Sense-specific combining form | self; by itself | 506 |
+| `electro-` | Initial combining form | electric; electricity | 316 |
+| `geo-` | Initial combining form | earth | 266 |
+| `macro-` | Initial combining form | large; large-scale | 343 |
+| `mono-` | Initial combining form | one; single; alone | 413 |
+| `poly-` | Initial combining form | many | 354 |
 
 ### `micro-`
 
@@ -40,7 +45,9 @@ Oxford identifies `auto-` as a combining form in the senses “of or by yourself
 
 The LexiRoot candidate's example `authentic` is not evidence for the self-related `auto-` element and should be treated as a likely false-positive example. More generally, a source example list is a candidate list, not proof that each word contains the listed morpheme.
 
-## Lexical-validation snapshot for the 3,759 matched edges
+## Lexical-validation snapshot for the first five reviewed forms
+
+The validation snapshot below applies only to the original five-form batch (3,759 edges), not to the five newly classified forms. Their edge-level validation will be reported separately after the next generated run.
 
 | Form | Matched edges | No edge-level warning | Endpoint lacks external lexical support | POS evidence needs review | Edge POS unsupported by WordNet |
 |---|---:|---:|---:|---:|---:|
@@ -52,6 +59,28 @@ The LexiRoot candidate's example `authentic` is not evidence for the self-relate
 | **Total** | **3,759** | **135** | **3,563** | **1,026** | **119** |
 
 Warning categories overlap, so their counts must not be added together. Only 135 of the 3,759 records have no edge-level warning in this snapshot. Even those are not automatically genuine: lexical attestation and POS compatibility do not prove the exact morphological path. The high number of endpoints lacking external lexical support means the practical next step is endpoint attestation and targeted review of established words, not bulk family import.
+
+## Additional five classifications
+
+### `electro-`
+
+Oxford explicitly labels `electro-` a combining form connected with electricity. Collins corroborates electric/electricity senses and records more specialized electrolytic and electron-related uses. The standalone clipping `electro` is a separate lexical use.
+
+### `geo-`
+
+Oxford explicitly labels `geo-` a combining form meaning of the earth, from Greek `ge`. The sense is well established, but the source word and target still need individual checking.
+
+### `macro-`
+
+Oxford identifies `macro-` as a combining form meaning large or on a large scale, from Greek `makros`. The standalone computing noun `macro` is a clipping and must not be merged automatically with every initial `macro` string.
+
+### `mono-`
+
+Oxford identifies `mono-` as a combining form meaning one or single, from Greek `monos`, and records the related `mon-` variant. The variant and modern clipping uses should remain distinct.
+
+### `poly-`
+
+Oxford identifies `poly-` as a combining form meaning many, from Greek `polus` and `polloi`. Modern standalone clipping uses are separate from this combining-form sense.
 
 ## What these classifications do and do not establish
 
@@ -72,5 +101,10 @@ Warning categories overlap, so their counts must not be added together. Only 135
 - Oxford, [neuro-](https://www.oxfordlearnersdictionaries.com/us/definition/english/neuro).
 - Dictionary.com, [neuro-](https://www.dictionary.com/browse/neuro), for the related `neur-` form.
 - Oxford, [auto-](https://www.oxfordlearnersdictionaries.com/definition/english/auto_2).
+- Oxford, [electro-](https://www.oxfordlearnersdictionaries.com/definition/english/electro); Collins, [electro-](https://www.collinsdictionary.com/us/dictionary/english/electro).
+- Oxford, [geo-](https://www.oxfordlearnersdictionaries.com/us/definition/english/geo).
+- Oxford, [macro-](https://www.oxfordlearnersdictionaries.com/definition/english/macro_2).
+- Oxford, [mono-](https://www.oxfordlearnersdictionaries.com/definition/english/mono_3).
+- Oxford, [poly-](https://www.oxfordlearnersdictionaries.com/us/definition/english/poly_2).
 
 The source URLs support the classification and meaning notes above. They do not independently validate the MorphyNet edges that use these elements.

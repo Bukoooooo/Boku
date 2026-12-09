@@ -119,11 +119,12 @@ The same spelling can have more than one POS. Preserve the exact POS used by eac
 3. Accepted edges must not be inflection-only relationships.
 4. Detect cycles. A cycle is a review issue, not permission to discard evidence.
 5. Detect nodes with multiple incoming derivational edges and display alternate paths instead of choosing one silently.
-6. Detect edges whose source and target POS conflict with lexical evidence.
-7. Flag unsupported, rare, technical, archaic, proper-name, and questionable forms for dictionary review.
-8. Keep spelling-change/allomorph exceptions visible and source-backed.
-9. A family can be approved only after its boundary and all displayed edges have been reviewed.
-10. Generate the learner-facing tree from accepted family membership and accepted edges only; keep candidate and disputed relationships out of the default display.
+6. Use articulation points in the undirected connectivity view as structural hints for possible bridge nodes in large clusters. These are review prioritization signals, not evidence that an edge is false.
+7. Detect edges whose source and target POS conflict with lexical evidence.
+8. Flag unsupported, rare, technical, archaic, proper-name, and questionable forms for dictionary review.
+9. Keep spelling-change/allomorph exceptions visible and source-backed.
+10. A family can be approved only after its boundary and all displayed edges have been reviewed.
+11. Generate the learner-facing tree from accepted family membership and accepted edges only; keep candidate and disputed relationships out of the default display.
 
 ## 8. Recommended implementation sequence
 

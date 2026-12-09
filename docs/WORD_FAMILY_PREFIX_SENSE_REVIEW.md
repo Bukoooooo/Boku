@@ -49,3 +49,21 @@ These records should be investigated as affix-analysis records, not interpreted 
 4. Record each decision with its evidence and confidence; keep unresolved edges unresolved.
 5. Only after review, define a separate reviewed relationship layer for learner-facing family paths. Do not turn raw connected components into flat families.
 
+
+## Additional first-pass cases
+
+| MorphyNet edge | Preliminary interpretation | Review disposition |
+|---|---|---|
+| `accompany -> unaccompanied` (`un-`) | The target sense is “without something specified occurring”. It is likely formed from the participial/adjectival base *accompanied* with `un-`, not directly from the bare verb *accompany*. | **Layered/participle-based derivation.** Keep the source analysis but represent the intermediate form if supported. |
+| `capsule -> encapsulation` (`en-`) | The target means the process or state of enclosing. The target contains both prefixal and nominalizing morphology; *encapsulate* is a likely intermediate form. | **Layered derivation.** Do not flatten to a single direct prefix edge without checking the intermediate path. |
+| `destroy -> self-destruct` (`self-`) | The target means to destroy oneself or itself. It is semantically related, but the lexical construction is *self-* + *destruct*, not transparently *self-* + *destroy*. | **Related compound/root family, not a confirmed direct derivation from destroy.** |
+| `dispute -> undisputable` (`un-`) | The target means “not open to question”. The likely immediate base is *disputable* or *indisputable*, not the noun *dispute*. | **Layered derivation and possible spelling/variant issue.** Check the source's exact target spelling and dictionary headword status. |
+| `enzyme -> lysozyme` (`lyso-`) | *Lysozyme* is a type of enzyme, but the form is built with the combining element *lyso-* and does not simply prefix the complete spelling *enzyme*. | **Technical combining-form relationship.** Retain as a specialized lexical relation, not an ordinary prefix family edge. |
+| `fetus -> superfetation` (`super-`) | The target describes a second conception during an existing pregnancy. The relation appears to involve the Latin root *fet-* and a nominal formation, rather than direct prefixing of the complete word *fetus*. | **Shared root / layered technical formation.** Require specialist etymological confirmation. |
+| `promote -> demote` (`de-`) | The target is the opposite of promotion in rank. The pair is semantically contrastive, but *demote* is not transparently formed by prefixing *de-* to *promote*. | **Parallel/contrasting formation, not a direct parent edge.** |
+| `tolerate -> intolerable` (`in-`) | The target is formed from the adjective *tolerable* plus negative `in-`; *tolerable* itself is related to *tolerate*. | **Layered derivation.** Preserve the family path through the intermediate adjective if independently verified. |
+| `interpolate -> extrapolate` (`extra-`) | The verbs share a technical semantic field and WordNet includes a shared “estimate a value” sense, but *extrapolate* is not formed by prefixing *extra-* to the complete word *interpolate*. | **Parallel formations with a shared technical root, not a direct parent edge.** |
+| `university -> multiversity` (`multi-`) | The target denotes a multi-campus university system. It may be a coined formation based on *university*, but the word also involves blending/reshaping rather than a transparent prefix operation. | **Possible coined derivative/blend.** Retain as unresolved pending dictionary and historical evidence. |
+| `stun -> astonish` (`a-`) | The senses are broadly related through surprise, but the target is not transparently formed from *stun* by adding `a-`. | **Probable semantic association rather than direct derivation.** Keep quarantined. |
+| `transportation -> teleportation` (`tele-`) | Both words refer to movement, but *teleportation* is built from *tele-* and a form of *port*, not from the complete word *transportation*. | **Shared root/technical parallel formation, not a direct parent edge.** |
+

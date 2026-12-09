@@ -71,9 +71,11 @@ class DirectedGraphExportTest(unittest.TestCase):
             source.write_text(json.dumps(audit), encoding="utf-8")
             output = root / "graph.json"
             report = root / "report.md"
+            review_report = root / "prefix-review.md"
             subprocess.run([
                 sys.executable, str(SCRIPT), "--graph-audit", str(source),
                 "--out", str(output), "--report", str(report),
+                "--prefix-review-report", str(review_report),
             ], check=True, capture_output=True, text=True)
 
             result = json.loads(output.read_text(encoding="utf-8"))
@@ -114,6 +116,8 @@ class DirectedGraphExportTest(unittest.TestCase):
             self.assertIsNone(curated["source_evidence"]["source_sha256"])
             self.assertFalse(result["policy"]["automatic_family_approval"])
             self.assertTrue(report.exists())
+            self.assertTrue(review_report.exists())
+            self.assertIn("accelerate#verb -> decelerate#verb", review_report.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

@@ -174,3 +174,15 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - Latest artifact ID: `16268217882`.
 - Next: review candidate classes and the 7,549 matched edges by morpheme, starting with high-frequency forms such as `micro`, `bio`, `photo`, `neuro`, and `auto`. Keep ordinary prefixes distinct from combining forms and do not bulk-reclassify.
 - Safety: all inventory data, annotations, reports, and scripts remain on `research/word-family-expansion-2026-12-09`. No production vocabulary, metadata, curated family data, app code, offline assets, or `main` changes.
+
+
+## First curated combining-form classification milestone
+
+- Added `data/research/combining_forms_reviewed.json` as a separate curated layer; the original 31-record LexiRoot candidate inventory remains unchanged and unreviewed.
+- Completed lexical-class review for five morpheme senses using Oxford Advanced Learner's Dictionary entries, with MedlinePlus support for `bio-` and Dictionary.com evidence for the `neuro-/neur-` allomorph.
+- Reviewed forms: `micro-`, `bio-`, `photo-`, `neuro-`, and sense-specific `auto-`.
+- The five forms match 3,759 MorphyNet prefix-labelled edge records (1,192 + 919 + 626 + 516 + 506). These edges are not approved or reclassified; the number only prioritizes future edge-level review.
+- Explicit caveats recorded: separate senses for `photo-`; distinguish Greek self-related `auto-` from the car-related clipping; do not accept LexiRoot's `authentic` example as evidence for the self-related `auto-` morpheme.
+- Added tests for the separate reviewed inventory and included the reviewed data and notes in the CI artifact.
+- Next: build an edge-level overlay that attaches the reviewed morpheme-sense classification without changing the original MorphyNet relation or approving individual edges.
+- Safety: all work remains on the research branch; no production vocabulary, app, offline assets, curated production families, or `main` changes.

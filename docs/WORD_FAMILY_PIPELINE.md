@@ -64,13 +64,13 @@ python scripts/validate_word_family_candidates.py \
   --report build/word-family-validation.md
 ```
 
-The validator reads the four WordNet index files and the ESDB/SCOWL lowercase headword list. It records SHA-256 hashes for every input used.
+The validator reads the four WordNet index files and the ESDB/SCOWL lowercase headword list. It records SHA-256 hashes for every input used. The prefix-form check is a warning-only structural sanity check, not evidence that a relationship is genuine; spelling similarity is never used to create or approve a relationship.
 
 ## Validation behavior and safeguards
 
 - Each candidate word records whether it appears in Boku, ESDB/SCOWL, and WordNet, plus available POS evidence.
 - Word status is categorized as existing Boku entry, present in both external lists, present in one external list, or not found in either.
-- Each directed MorphyNet relationship is retained and flagged if either endpoint lacks external lexical support, endpoint POS evidence is ambiguous, WordNet POS conflicts with the source annotation, a suffix may be inflectional/comparative, or a curated seed needs manual confirmation.
+- Each directed MorphyNet relationship is retained and flagged if either endpoint lacks external lexical support, endpoint POS evidence is ambiguous, WordNet POS conflicts with the source annotation, a suffix may be inflectional/comparative, a prefix edge’s base form is absent from the derived form, or a curated seed needs manual confirmation.
 - A source-list match is lexical attestation only. It does not provide a definition, sense, pronunciation, frequency ranking, or learner-level judgment.
 - Connected components remain exploratory source groupings. The validator explicitly marks them as not importable families because transitive closure can join unrelated roots through shared affixes and compounds.
 - No candidate is automatically approved or imported.

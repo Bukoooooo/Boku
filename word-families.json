@@ -1,0 +1,424 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "base": "entrepreneur",
+      "words": [
+        "entrepreneur",
+        "entrepreneurial",
+        "entrepreneurialism",
+        "entrepreneurship",
+        "entrepreneurially"
+      ]
+    },
+    {
+      "base": "act",
+      "words": [
+        "act",
+        "action",
+        "active",
+        "actively",
+        "activity",
+        "activate",
+        "activated",
+        "activation",
+        "actor",
+        "actress",
+        "react",
+        "reaction",
+        "reactive",
+        "reactivate"
+      ]
+    },
+    {
+      "base": "beauty",
+      "words": [
+        "beauty",
+        "beautiful",
+        "beautifully",
+        "beautify",
+        "beautification"
+      ]
+    },
+    {
+      "base": "care",
+      "words": [
+        "care",
+        "careful",
+        "carefully",
+        "careless",
+        "carelessly",
+        "carelessness"
+      ]
+    },
+    {
+      "base": "create",
+      "words": [
+        "create",
+        "creation",
+        "creative",
+        "creatively",
+        "creativity",
+        "creator",
+        "recreate",
+        "recreation"
+      ]
+    },
+    {
+      "base": "differ",
+      "words": [
+        "differ",
+        "different",
+        "difference",
+        "differently",
+        "differentiate",
+        "differentiation"
+      ]
+    },
+    {
+      "base": "educate",
+      "words": [
+        "educate",
+        "educated",
+        "education",
+        "educational",
+        "educator"
+      ]
+    },
+    {
+      "base": "employ",
+      "words": [
+        "employ",
+        "employee",
+        "employer",
+        "employment",
+        "unemployed",
+        "unemployment"
+      ]
+    },
+    {
+      "base": "help",
+      "words": [
+        "help",
+        "helpful",
+        "helpfully",
+        "helpless",
+        "helplessly",
+        "helper"
+      ]
+    },
+    {
+      "base": "hope",
+      "words": [
+        "hope",
+        "hopeful",
+        "hopefully",
+        "hopeless",
+        "hopelessly"
+      ]
+    },
+    {
+      "base": "inform",
+      "words": [
+        "inform",
+        "information",
+        "informative",
+        "informed",
+        "uninformed",
+        "misinformation"
+      ]
+    },
+    {
+      "base": "kind",
+      "words": [
+        "kind",
+        "kindly",
+        "kindness",
+        "unkind"
+      ]
+    },
+    {
+      "base": "manage",
+      "words": [
+        "manage",
+        "manageable",
+        "management",
+        "manager",
+        "managerial",
+        "mismanage"
+      ]
+    },
+    {
+      "base": "move",
+      "words": [
+        "move",
+        "moved",
+        "movement",
+        "moving",
+        "movable",
+        "immovable"
+      ]
+    },
+    {
+      "base": "nation",
+      "words": [
+        "nation",
+        "national",
+        "nationally",
+        "nationality",
+        "international",
+        "internationally"
+      ]
+    },
+    {
+      "base": "perform",
+      "words": [
+        "perform",
+        "performance",
+        "performer",
+        "performing"
+      ]
+    },
+    {
+      "base": "possible",
+      "words": [
+        "possible",
+        "possibly",
+        "possibility",
+        "impossible",
+        "impossibly"
+      ]
+    },
+    {
+      "base": "predict",
+      "words": [
+        "predict",
+        "prediction",
+        "predictable",
+        "predictably",
+        "unpredictable",
+        "unpredictably"
+      ]
+    },
+    {
+      "base": "rely",
+      "words": [
+        "rely",
+        "reliable",
+        "reliably",
+        "reliability",
+        "unreliable",
+        "unreliability"
+      ]
+    },
+    {
+      "base": "responsible",
+      "words": [
+        "responsible",
+        "responsibly",
+        "responsibility",
+        "irresponsible",
+        "irresponsibly"
+      ]
+    },
+    {
+      "base": "succeed",
+      "words": [
+        "succeed",
+        "success",
+        "successful",
+        "successfully",
+        "unsuccessful",
+        "unsuccessfully",
+        "successor"
+      ]
+    },
+    {
+      "base": "use",
+      "words": [
+        "use",
+        "useful",
+        "usefully",
+        "useless",
+        "uselessly",
+        "user",
+        "usage",
+        "reuse",
+        "reuseable",
+        "reusable"
+      ]
+    },
+    {
+      "base": "vary",
+      "words": [
+        "vary",
+        "varied",
+        "variety",
+        "various",
+        "variation",
+        "variable",
+        "variability"
+      ]
+    },
+    {
+      "base": "wonder",
+      "words": [
+        "wonder",
+        "wonderful",
+        "wonderfully",
+        "wonderment"
+      ]
+    },
+    {
+      "base": "friend",
+      "words": [
+        "friend",
+        "friendly",
+        "friendship",
+        "friendliness",
+        "unfriendly"
+      ]
+    },
+    {
+      "base": "comfort",
+      "words": [
+        "comfort",
+        "comfortable",
+        "comfortably",
+        "uncomfortable",
+        "uncomfortably"
+      ]
+    },
+    {
+      "base": "decide",
+      "words": [
+        "decide",
+        "decision",
+        "decisive",
+        "decisively",
+        "indecisive",
+        "indecision"
+      ]
+    },
+    {
+      "base": "depend",
+      "words": [
+        "depend",
+        "dependent",
+        "dependence",
+        "dependable",
+        "independent",
+        "independence",
+        "independently"
+      ]
+    },
+    {
+      "base": "appear",
+      "words": [
+        "appear",
+        "appearance",
+        "disappear",
+        "disappearance"
+      ]
+    },
+    {
+      "base": "accept",
+      "words": [
+        "accept",
+        "acceptable",
+        "acceptance",
+        "unacceptable",
+        "unacceptably"
+      ]
+    },
+    {
+      "base": "apply",
+      "words": [
+        "apply",
+        "application",
+        "applicant",
+        "applicable",
+        "inapplicable"
+      ]
+    },
+    {
+      "base": "believe",
+      "words": [
+        "believe",
+        "belief",
+        "believable",
+        "unbelievable",
+        "believably"
+      ]
+    },
+    {
+      "base": "explain",
+      "words": [
+        "explain",
+        "explained",
+        "explanation",
+        "explanatory"
+      ]
+    },
+    {
+      "base": "govern",
+      "words": [
+        "govern",
+        "government",
+        "governor",
+        "governmental",
+        "governing"
+      ]
+    },
+    {
+      "base": "know",
+      "words": [
+        "know",
+        "known",
+        "knowledge",
+        "knowledgeable",
+        "unknowingly"
+      ]
+    },
+    {
+      "base": "science",
+      "words": [
+        "science",
+        "scientist",
+        "scientific",
+        "scientifically"
+      ]
+    },
+    {
+      "base": "strong",
+      "words": [
+        "strong",
+        "strongly",
+        "strength",
+        "strengthen",
+        "strengthening"
+      ]
+    },
+    {
+      "base": "train",
+      "words": [
+        "train",
+        "trainer",
+        "training",
+        "trained",
+        "trainee"
+      ]
+    },
+    {
+      "base": "write",
+      "words": [
+        "write",
+        "writer",
+        "writing",
+        "written",
+        "rewrite",
+        "rewriting"
+      ]
+    }
+  ]
+}

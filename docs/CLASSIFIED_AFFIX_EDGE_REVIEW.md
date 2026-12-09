@@ -27,3 +27,15 @@ The queue retains endpoint lemma, POS, lexical evidence and WordNet glosses, the
 - No production vocabulary or app files are changed.
 
 The generated JSON and Markdown report are included in the workflow artifact. This queue is intended to prioritize edge-by-edge review of common derivational suffixes and reviewed combining forms, without conflating affix classification with family approval.
+
+
+## First automated triage results
+
+The first clean queue contains 6,799 edges across 31 suffix/final-combining-form labels. The conservative POS-aware rules produced:
+
+- 5,392 likely derivational formation candidates.
+- 991 requiring sense or immediate-base review.
+- 412 left pending because no conservative rule matched.
+- 4 flagged as likely inflectional/non-derivational, all from the adjective-to-adjective `-er` comparative pattern.
+
+All 6,799 human decisions remain pending. Zero edges are approved. These are automated preliminary classifications based on reviewed affix functions and POS transitions, not manual validation of every target meaning or derivational path. The source rows and lexical evidence remain available for the next human review stage.

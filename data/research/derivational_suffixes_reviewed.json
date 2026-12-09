@@ -738,6 +738,54 @@
     {
       "name": "Wiktionary, elevensies",
       "url": "https://en.wiktionary.org/wiki/elevensies"
+    },
+    {
+      "name": "Collins English Dictionary, -cide suffix and combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/cide"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, -ator suffix",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/ator"
+    },
+    {
+      "name": "IUPAC, alcohol suffix -ol in organic nomenclature",
+      "url": "https://publications.iupac.org/pac/pdf/1965/pdf/1101x0001.pdf#page=82"
+    },
+    {
+      "name": "Collins English Dictionary, -phone combining form",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/phone"
+    },
+    {
+      "name": "Collins English Dictionary, -plex combining form",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/plex"
+    },
+    {
+      "name": "Collins English Dictionary, mate in compounds",
+      "url": "https://www.collinsdictionary.com/dictionary/english/mate"
+    },
+    {
+      "name": "Wiktionary, English -burg toponymic suffix",
+      "url": "https://en.wiktionary.org/wiki/-burg"
+    },
+    {
+      "name": "The New Fowler's Modern English Usage, history of -ess/-ress agent suffixes",
+      "url": "https://alexandriaesl.pbworks.com/f/The%2BNew%2BFowler%27s%2BModern%2BEnglish%2BUsage.pdf#page=289"
+    },
+    {
+      "name": "Wiktionary, English -verse suffix",
+      "url": "https://en.wiktionary.org/wiki/-verse"
+    },
+    {
+      "name": "Bauer and Nation (1993), Word families, morphology and vocabulary learning",
+      "url": "https://www.lextutor.ca/morpho/fam_affix/bauer_nation_1993.pdf#page=26"
+    },
+    {
+      "name": "U.S. National Library of Medicine, suffix list for -ance/-ence",
+      "url": "https://lhncbc.nlm.nih.gov/LSG/Projects/lvg/current/docs/designDoc/UDF/derivations/suffixList.html"
+    },
+    {
+      "name": "NSW Department of Education, suggested morpheme sequence for -ance/-ence",
+      "url": "https://education.nsw.gov.au/content/dam/main-education/en/home/teaching-and-learning/curriculum/literacy-and-numeracy/professional-learning/myplfile/morphemes-suggested-sequence.pdf#page=15"
     }
   ],
   "records": [
@@ -1314,6 +1362,29 @@
       "production_approved": false
     },
     {
+      "affix_id": "suffix:ator",
+      "morpheme": "ator",
+      "classification": "agent_or_instrument_noun_suffix",
+      "confidence": "high",
+      "rationale": "Oxford identifies -ator as a noun suffix meaning a person or thing that performs an action (creator, percolator). It is especially common in Latinate formations from verbs, but some words are layered or lexicalized and the immediate base may be irregular. Keep it distinct from -or and -er, and verify that the target denotes an agent or instrument related to the source verb.",
+      "pos_patterns": [
+        "verb→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "creator",
+        "percolator",
+        "commentator",
+        "negotiator"
+      ],
+      "source_ids": [
+        183
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "suffix:atory",
       "morpheme": "atory",
       "classification": "historical_adjective_suffix_with_affix_replacement",
@@ -1388,6 +1459,29 @@
       "production_approved": false
     },
     {
+      "affix_id": "suffix:burg",
+      "morpheme": "burg",
+      "classification": "toponymic_fortified_place_proper_noun_element",
+      "confidence": "high",
+      "rationale": "The element -burg forms place names and means a fortified place, settlement, or town, from Old English burg and related Germanic forms. It is a toponymic proper-name element, not a general English common-noun suffix. Many targets are place names; some are fictional or coined names, and not every name ending in -burg has a literal fortress sense.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "Harrisburg",
+        "Gettysburg",
+        "Flemingsburg",
+        "Gibsonburg"
+      ],
+      "source_ids": [
+        188
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "suffix:burger",
       "morpheme": "burger",
       "classification": "food_name_combining_form_extracted_from_hamburger",
@@ -1444,6 +1538,29 @@
       "production_approved": false
     },
     {
+      "affix_id": "suffix:ce",
+      "morpheme": "ce",
+      "classification": "residual_surface_fragment_of_ance_ence_nominal_suffix",
+      "confidence": "high",
+      "rationale": "In this inventory, -ce is a surface fragment in formations such as abundant→abundance, arrogant→arrogance, brilliant→brilliance, and different→difference. The actual nominalizing endings are -ance/-ence, commonly accompanied by stem allomorphy (-ant/-ent changes to -ance/-ence); -ce is not an independent productive suffix. Preserve the source label for auditability but do not infer a general -ce derivation.",
+      "pos_patterns": [
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "abundant→abundance",
+        "arrogant→arrogance",
+        "brilliant→brilliance",
+        "different→difference"
+      ],
+      "source_ids": [
+        192,
+        193
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "suffix:centric",
       "morpheme": "centric",
       "classification": "center_and_focus_adjective_forming_combining_form",
@@ -1462,6 +1579,29 @@
       ],
       "source_ids": [
         134
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:cide",
+      "morpheme": "cide",
+      "classification": "multisense_killer_and_killing_noun_combining_form",
+      "confidence": "high",
+      "rationale": "The learned Latin-derived combining form -cide has two distinct noun senses: a person or thing that kills (insecticide, pesticide) and an act of killing (homicide, genocide). Related adjective formation uses -cidal. Preserve the agent and act senses separately; some modern coinages are humorous, political, or context-sensitive, and the presence of the ending alone does not establish a literal killing sense.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "insecticide",
+        "pesticide",
+        "homicide",
+        "genocide"
+      ],
+      "source_ids": [
+        182
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -3008,6 +3148,30 @@
       "production_approved": false
     },
     {
+      "affix_id": "suffix:ition",
+      "morpheme": "ition",
+      "classification": "allomorph_of_ion_action_result_noun_suffix",
+      "confidence": "high",
+      "rationale": "The ending -ition is an allomorphic realization of the broader Latin-derived deverbal nominalizer -ion, often involving irregular or lexically conditioned stem changes (acquire→acquisition, oppose→opposition, define→definition). It is not an independent suffix with unrestricted attachment. Keep it grouped conceptually with -ion while preserving the source annotation, and verify the immediate verbal base and stem alternation.",
+      "pos_patterns": [
+        "verb→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "acquisition",
+        "opposition",
+        "definition",
+        "inquisition",
+        "admonition"
+      ],
+      "source_ids": [
+        191
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "suffix:itis",
       "morpheme": "itis",
       "classification": "medical_suffix",
@@ -3464,6 +3628,30 @@
       "production_approved": false
     },
     {
+      "affix_id": "suffix:mate",
+      "morpheme": "mate",
+      "classification": "free_compound_second_element_fellow_or_partner",
+      "confidence": "high",
+      "rationale": "Mate is a free English noun meaning companion, partner, fellow, or associate and is used as a second element in compounds (classmate, roommate, teammate, shipmate). Collins explicitly identifies this compound use. It is not a bound derivational suffix; preserve it as a free compound element and verify that the target means a fellow/partner associated with the first element.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "classmate",
+        "roommate",
+        "teammate",
+        "shipmate",
+        "cellmate"
+      ],
+      "source_ids": [
+        187
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "suffix:ment",
       "morpheme": "ment",
       "classification": "derivational_suffix",
@@ -3728,6 +3916,29 @@
       "source_ids": [
         6,
         11
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ol",
+      "morpheme": "ol",
+      "classification": "chemical_alcohol_nomenclature_suffix",
+      "confidence": "high",
+      "rationale": "In systematic organic nomenclature, -ol indicates an alcohol hydroxyl group as the principal characteristic group (methanol, propan-2-ol, butanediol). It is a technical chemical suffix, not a general English noun ending. Confirm the chemical structure and nomenclature; many words ending in the letters -ol are unrelated.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "methanol",
+        "ethanol",
+        "propanol",
+        "butanediol",
+        "glycerol"
+      ],
+      "source_ids": [
+        184
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -4101,6 +4312,55 @@
       "production_approved": false
     },
     {
+      "affix_id": "suffix:phone",
+      "morpheme": "phone",
+      "classification": "multisense_sound_device_and_language_speaker_combining_form",
+      "confidence": "high",
+      "rationale": "Final -phone has several related but distinct combining-form senses: speech sound (homophone), a device producing/transmitting sound (saxophone, telephone), a musical instrument (xylophone), and a person speaking a specified language (Francophone). Some newer words ending in -phone are compounds with free phone, clipped from telephone (cellphone, speakerphone). Preserve these separate analyses and do not treat all final -phone strings as the same suffix.",
+      "pos_patterns": [
+        "noun→noun",
+        "noun→adjective",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "homophone",
+        "saxophone",
+        "telephone",
+        "xylophone",
+        "Francophone"
+      ],
+      "source_ids": [
+        185
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:plex",
+      "morpheme": "plex",
+      "classification": "number_of_units_and_building_combining_form",
+      "confidence": "high",
+      "rationale": "Final -plex has a Latin-derived sense of having a specified number of parts or folds (duplex, triplex, quadruplex), and a modern North American building/facility sense, often partly reanalysed from complex (fourplex, cineplex, metroplex). Keep the older numerical formation separate from the newer building/facility element and inspect blends or trade names individually.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "duplex",
+        "triplex",
+        "quadruplex",
+        "fourplex",
+        "cineplex"
+      ],
+      "source_ids": [
+        186
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "suffix:proof",
       "morpheme": "proof",
       "classification": "protective_suffix",
@@ -4117,6 +4377,29 @@
       "source_ids": [
         14,
         5
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ress",
+      "morpheme": "ress",
+      "classification": "rare_gendered_agent_noun_suffix_variant",
+      "confidence": "medium",
+      "rationale": "The ending -ress occurs in historically gender-marked agent nouns (actress, waitress, chantress, enchantress), often after a stem or agent-forming base. It is a rare, restricted, and sometimes dated or explicitly gendered formation; many role nouns now use gender-neutral forms. Keep it distinct from ordinary -ess and review register, lexicalization, and base allomorphy for every edge.",
+      "pos_patterns": [
+        "verb→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "actress",
+        "waitress",
+        "chantress",
+        "enchantress"
+      ],
+      "source_ids": [
+        189
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -4693,6 +4976,30 @@
       ],
       "source_ids": [
         159
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:verse",
+      "morpheme": "verse",
+      "classification": "modern_universe_derived_totality_or_fictional_world_suffixoid",
+      "confidence": "medium",
+      "rationale": "The modern element -verse is extracted from universe and forms compound nouns denoting the totality or domain associated with the first element, or the fictional world of a character/franchise (blogiverse, Twitterverse, Trekverse). It is a modern suffixoid/libfix rather than an inherited classical suffix. Distinguish it from free verse meaning poetry and review coined proper names individually.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "blogiverse",
+        "Twitterverse",
+        "Trekverse",
+        "multiverse",
+        "metaverse"
+      ],
+      "source_ids": [
+        190
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

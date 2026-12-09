@@ -39,11 +39,14 @@ def build(graph):
     anchors_by_cluster = defaultdict(list)
     cluster_members = {}
     cluster_records = {}
+    node_cluster_ids = defaultdict(list)
     for cluster in clusters:
         cluster_id = cluster["cluster_id"]
         members = set(cluster.get("member_node_ids", []))
         cluster_members[cluster_id] = members
         cluster_records[cluster_id] = cluster
+        for node_id in members:
+            node_cluster_ids[node_id].append(cluster_id)
         for node_id in members:
             node = nodes.get(node_id)
             if node and node.get("boku_status") == "in_boku_vocabulary" and not node.get("placeholder"):
@@ -149,7 +152,7 @@ def build(graph):
     uncovered_source_nodes = []
     for node_id in uncovered_ids:
         node = nodes[node_id]
-        cluster_ids = node.get("exploratory_cluster_ids", [])
+        cluster_ids = sorted(node_cluster_ids.get(node_id, node.get("exploratory_cluster_ids", [])))
         incoming_ids, outgoing_ids = [], []
         for cluster_id in cluster_ids:
             for edge in edges_by_cluster.get(cluster_id, []):

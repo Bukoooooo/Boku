@@ -201,3 +201,27 @@ Evidence: Oxford [`-fy`](https://www.oxfordlearnersdictionaries.com/definition/e
 The MorphyNet inventory contains 60 source records labelled `-fy`, 60 `-tion`, 54 `-eer`, 54 `-ics`, 53 `-ative`, 52 `-arian`, 51 `-iform`, and 42 `-osis`. These 426 records are source annotations, not verified relationships. All supported POS patterns are routed to sense review rather than positive automatic triage because of stem alternations, layered morphology, semantic variation, and specialized terminology.
 
 All human decisions remain pending. No edge approval or production approval is granted by this form-level classification.
+
+
+## Ninth batch: historical, technical, and modern combining elements
+
+Ten additional labels have been classified, preserving their different morphological statuses:
+
+| Form | Classification | Main sense / caution |
+|---|---|---|
+| `-kin` | Historical diminutive suffix | Small/familiar noun or name; limited today. The homonymous free element `kin` in `otherkin` means kind/community and is a separate analysis. |
+| `-ium` | Technical Latinized noun suffix | Chemical elements, positive ions, biological structures, and other Latinized technical nouns. |
+| `-iferous` | Adjectival bearing combining form | Bearing, having, or producing; normally includes linking `-i-`. |
+| `-ferous` | Adjectival bearing combining form | Bearing, producing, yielding, containing, or conveying; related to but kept separate from `-iferous`. |
+| `-phile` | Person/thing affinity combining form | A person or thing with strong liking, enthusiasm, or affinity; variants include `-phil` and `-ophile`. |
+| `-ure` | Multisense abstract noun suffix | Action, process, result, product, state, function, office, rank, or collective body; often inherited or lexicalized. |
+| `-athon` | Event-forming suffix/libfix | A prolonged activity, contest, gathering, or event; released from `marathon`. Academic morphology also analyses it as a libfix. |
+| `-core` | Modern style/genre combining form | Music genres and, increasingly, clothing, fashion, art, and internet aesthetics; reanalysed from `hardcore`. |
+| `-ual` | Historical/allomorphic adjective ending | Often reflects Latin `-ualis` or a thematic `-u-` plus `-al`, not a productive independent suffix. |
+| `-ably` | Layered `-able + -ly` sequence | Adverbs normally formed from an adjective in `-able`; the immediate base is often the adjective, not the source verb. |
+
+Evidence: Oxford [`-kin`](https://classic.net.bible.org/lexicon.php?word=-kin) and Etymonline [`-kin`](https://www.etymonline.com/word/-kin); Taber's [`-ium`](https://www.tabers.com/tabersonline/view/Tabers-Dictionary/737451/all/_ium) and Collins [`-ium`](https://www.collinsdictionary.com/dictionary/english/ium); Oxford [`-ferous`](https://classic.net.bible.org/lexicon.php?word=-ferous) and Collins [`-ferous`](https://www.collinsdictionary.com/dictionary/english/ferous); Oxford [`-phile`](https://www.oxfordlearnersdictionaries.com/us/definition/english/phile) and Taber's [`-phile`](https://www.tabers.com/tabersonline/view/Tabers-Dictionary/748180/0/_phile__phil); Oxford [`-ure`](https://www.oxfordlearnersdictionaries.com/definition/english/ure), Collins [`-ure`](https://www.collinsdictionary.com/dictionary/english/ure), and Etymonline [`-ure`](https://www.etymonline.com/word/-ure); Cambridge [`-athon`](https://dictionary.cambridge.org/dictionary/english/athon) and the academic discussion of `-(a)thon` as a libfix; Cambridge [`-core`](https://dictionary.cambridge.org/dictionary/english/core) and Oxford [`-core`](https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/core_4); Oxford [`-al`](https://www.oxfordlearnersdictionaries.com/definition/english/al_2) and Etymonline [`-al`](https://www.etymonline.com/word/-al); Cambridge's [adjective formation](https://dictionary.cambridge.org/grammar/british-grammar/adjectives-forms) and *The Oxford Guide to English Usage* discussion of [`-able` and `-ly`](https://scritub.com/limba/engleza/grammar/The-Oxford-Guide-to-English-Us17217653.php).
+
+The MorphyNet inventory contains 46 source records labelled `-kin`, 45 `-ium`, 41 `-iferous`, 39 `-ferous`, 39 `-phile`, 39 `-ure`, 36 `-athon`, 31 `-core`, 32 `-ual`, and 38 `-ably`. These 386 records are annotation counts, not verified relationships. All supported POS patterns are routed to sense review. No positive automatic edge rule is added, especially for historical homonyms, technical coinages, modern libfixes, and layered morphology.
+
+All human edge decisions remain pending. No production vocabulary or family graph is changed by form classification.

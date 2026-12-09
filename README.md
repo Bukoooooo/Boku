@@ -9,3 +9,9 @@ This is the complete GitHub Pages upload package for Boku.
 4. Commit the upload to the `main` branch.
 
 The package includes `index.html`, the PWA manifest, service worker, app icons, and this README.
+
+## Vocabulary data attribution
+
+The expanded vocabulary dataset includes 5,000 entries sourced from Open English WordNet. Open English WordNet is licensed under the Creative Commons Attribution 4.0 International license (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/.
+
+Boku filters duplicate entries against its existing word list and generates editable visual spelling chunks for newly added words.

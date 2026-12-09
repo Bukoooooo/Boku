@@ -474,10 +474,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
         self.assertIn("chemical nomenclature", by_id["prefix:bis"]["rationale"])
         self.assertIn("10^-21", by_id["prefix:zepto"]["rationale"])
 
-if __name__ == "__main__":
-    unittest.main()
-
-    def test_sixteenth_batch_preserves_official_si_hecto_and_yocto(self):
+def test_sixteenth_batch_preserves_official_si_hecto_and_yocto(self):
         by_id = {record["affix_id"]: record for record in self.data["records"]}
         expected = {
             "prefix:hecto": "SI_multiple_prefix_10_to_2",
@@ -495,3 +492,6 @@ if __name__ == "__main__":
         self.assertIn("10^-24", by_id["prefix:yocto"]["rationale"])
         source = self.data["shared_sources"][by_id["prefix:hecto"]["source_ids"][0]]
         self.assertIn("NIST", source["name"])
+
+if __name__ == "__main__":
+    unittest.main()

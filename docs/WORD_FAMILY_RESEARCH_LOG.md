@@ -161,3 +161,10 @@
 - The updated graph reports 1,466 clusters with anchor-separating bridge hints and 427 with multi-parent anchor bridges. These counts differ from the earlier lemma-collapsed view because POS-specific anchor nodes are now retained.
 - Structural balance analysis shows 1,430 of the 1,466 clusters have a maximum anchor-balance score of 1; only 36 have a score of 2 or 3. This suggests that raw articulation-point counts alone are a weak priority signal.
 - Updated boundary queue scoring to prioritize stronger anchor-balanced splits and multi-parent balanced bridges rather than rewarding only the number of bridge nodes. This remains triage-only.
+
+
+## 2026-12-09: Balanced-bridge prioritization test correction
+
+- The first CI attempt after changing the priority formula failed one synthetic review-queue test because its bridge fixture omitted the new `anchor_balance_score` field.
+- The production graph exporter already supplies this field. The failure was confined to the test fixture; no graph data or approval state was changed.
+- Added the missing fixture value and will rerun the full workflow before accepting the scoring change.

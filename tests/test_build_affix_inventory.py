@@ -1,0 +1,72 @@
+import unittest
+
+from scripts.build_affix_inventory import build_inventory
+
+
+class AffixInventoryTests(unittest.TestCase):
+    def test_groups_exact_prefix_and_suffix_labels_separately(self):
+        candidates = {"groups": [{"relationships": [
+            {"source": "happy", "target": "unhappy", "source_pos": "adjective",
+             "target_pos": "adjective", "morpheme": "un", "type": "prefix",
+             "source_rows": [2]},
+            {"source": "happy", "target": "happiness", "source_pos": "adjective",
+             "target_pos": "noun", "morpheme": "ness", "type": "suffix",
+             "source_rows": [3]},
+            {"source": "happy", "target": "happily", "source_pos": "adjective",
+             "target_pos": "adverb", "morpheme": "ly", "type": "suffix",
+             "source_rows": [4]},
+            {"source": "one", "target": "two", "source_pos": "noun",
+             "target_pos": "noun", "morpheme": "un", "type": "suffix",
+             "source_rows": [5]},
+            {"source": "curated", "target": "curatedly", "source_pos": "adjective",
+             "target_pos": "adverb", "morpheme": "ly", "type": "curated_seed",
+             "source_rows": [6]},
+        ]}]}
+        records, stats = build_inventory(candidates)
+        by_id = {record["affix_id"]: record for record in records}
+        self.assertEqual(stats["unique_affix_labels"], 4)
+        self.assertEqual(stats["prefix_labels"], 1)
+        self.assertEqual(stats["suffix_labels"], 3)
+        self.assertEqual(stats["edge_records"], 4)
+        self.assertEqual(by_id["prefix:un"]["source_rows"], [2])
+        self.assertEqual(by_id["suffix:un"]["source_rows"], [5])
+        self.assertEqual(by_id["suffix:ly"]["source_rows"], [4])
+        self.assertEqual(by_id["suffix:ly"]["classification"], None)
+        self.assertEqual(by_id["suffix:ly"]["human_review_status"], "pending")
+        self.assertFalse(by_id["suffix:ly"]["production_approved"])
+
+    def test_merges_duplicate_source_rows_and_counts_pos_transitions(self):
+        candidates = {"groups": [
+            {"relationships": [
+                {"source": "kind", "target": "kindness", "source_pos": "adjective",
+                 "target_pos": "noun", "morpheme": "ness", "type": "suffix",
+                 "source_rows": [10]},
+            ]},
+            {"relationships": [
+                {"source": "dark", "target": "darkness", "source_pos": "adjective",
+                 "target_pos": "noun", "morpheme": "ness", "type": "suffix",
+                 "source_rows": [11, 12]},
+            ]},
+        ]}
+        records, stats = build_inventory(candidates)
+        record = records[0]
+        self.assertEqual(stats["edge_records"], 2)
+        self.assertEqual(record["edge_count"], 2)
+        self.assertEqual(record["source_row_count"], 3)
+        self.assertEqual(record["source_rows"], [10, 11, 12])
+        self.assertEqual(record["pos_transitions"], [
+            {"source_pos": "adjective", "target_pos": "noun", "count": 2}
+        ])
+
+    def test_empty_morpheme_is_not_an_inventory_item(self):
+        candidates = {"groups": [{"relationships": [
+            {"source": "x", "target": "y", "morpheme": "", "type": "prefix",
+             "source_rows": [1]},
+        ]}]}
+        records, stats = build_inventory(candidates)
+        self.assertEqual(records, [])
+        self.assertEqual(stats["unique_affix_labels"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

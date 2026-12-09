@@ -457,6 +457,10 @@ def main():
     multiple_anchor_clusters = [cluster for cluster in clusters if len(cluster["anchor_lemmas"]) > 1]
     cluster_review_details = []
     edge_by_id = {edge["edge_id"]: edge for edge in edges}
+    incoming_edge_counts_for_bridges = Counter(edge["target_node_id"] for edge in edges)
+    incoming_parent_sets_for_bridges = defaultdict(set)
+    for edge in edges:
+        incoming_parent_sets_for_bridges[edge["target_node_id"]].add(edge["source_node_id"])
     for cluster in clusters:
         if cluster["member_count"] <= 100 and len(cluster["anchor_lemmas"]) <= 1:
             continue
@@ -484,6 +488,8 @@ def main():
                     "node_id": bridge,
                     "degree": degree[bridge],
                     "is_anchor": bridge in anchor_node_ids,
+                    "incoming_edge_count": incoming_edge_counts_for_bridges[bridge],
+                    "distinct_parent_count": len(incoming_parent_sets_for_bridges[bridge]),
                     "separated_component_count": len(separated_groups),
                     "separated_anchor_lemma_count": len(anchor_lemmas_separated),
                     "anchor_balance_score": min(group_sizes) if group_sizes else 0,
@@ -686,7 +692,8 @@ def main():
             separating_preview = sorted(
                 item["anchor_separating_bridge_nodes"],
                 key=lambda node: (-node["anchor_balance_score"],
-                                  -node["separated_anchor_lemma_count"],
+                                  -node["distinct_parent_count"],
+                                  -node["incoming_edge_count"],
                                   node["is_anchor"], node["degree"], node["node_id"])
             )[:5]
             cluster_lines.append("- **Bridge nodes separating Boku anchors:** %s total; showing up to 5 lower-degree/non-anchor connectors first: %s" % (

@@ -88,7 +88,7 @@ python scripts/audit_word_family_graph.py \
   --report build/word-family-graph-audit.md
 ```
 
-This stage currently quarantines only prefix edges that the validator flags because the source base does not appear at the end of the derived form. It keeps those relationships in a separate cross-cluster review list rather than deleting them. All other edges remain connected, with their direction and validation warnings preserved. The partition is diagnostic only: resulting clusters are not approved word families.
+This stage currently quarantines only prefix edges that the validator flags because the source base does not appear anywhere in the derived form. Prefix-derived words can also add a suffix, so the screen does not require the base to be the final characters (for example, account -> unaccountable). This is a surface-form diagnostic, not a morphology verdict: plausible spelling changes and allomorphic forms still require review. Quarantined relationships remain in a separate cross-cluster review list rather than being deleted. All other edges remain connected, with their direction and validation warnings preserved. The partition is diagnostic only: resulting clusters are not approved word families.
 
 ## Tests
 

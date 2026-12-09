@@ -7,6 +7,7 @@ import argparse
 import csv
 import json
 import re
+import hashlib
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -143,13 +144,14 @@ def main():
     for words in selected:
         root = uf.find(next(iter(words)))
         members = []
+        pos_by_word = defaultdict(set)
+        for e in edge_by_root[root]:
+            if e["source_pos"] != "unknown":
+                pos_by_word[e["source"]].add(e["source_pos"])
+            if e["target_pos"] != "unknown":
+                pos_by_word[e["target"]].add(e["target_pos"])
         for word in sorted(words):
-            pos = set()
-            for e in edge_by_root[root]:
-                if e["source"] == word and e["source_pos"] != "unknown":
-                    pos.add(e["source_pos"])
-                if e["target"] == word and e["target_pos"] != "unknown":
-                    pos.add(e["target_pos"])
+            pos = set(pos_by_word[word])
             if isinstance(metadata, dict):
                 pos.update(p for p in metadata.get(word, {}).get("pos", [])
                            if p in {"noun", "verb", "adjective", "adverb"})
@@ -167,17 +169,24 @@ def main():
             })
         group_edges = sorted(edge_by_root[root],
                              key=lambda e: (e["source"], e["target"], e["type"], e["morpheme"]))
+        base_candidates = sorted((words & vocab) | (words & curated_words))
         output_groups.append({
-            "base_candidates": sorted((words & vocab) | (words & curated_words)),
+            "base_candidates": base_candidates,
+            "component_size": len(words),
+            "large_component": len(words) > 100,
+            "multiple_boku_bases": len(words & vocab) > 1,
             "members": members,
             "relationships": group_edges,
-            "review_required": any(m["status"] != "in_boku_vocabulary" for m in members),
+            "review_required": len(words) > 100 or len(words & vocab) > 1
+                or any(m["status"] != "in_boku_vocabulary" for m in members),
         })
 
     output_groups.sort(key=lambda g: (g["base_candidates"][0] if g["base_candidates"] else "", len(g["members"])))
     status_counts = Counter(m["status"] for g in output_groups for m in g["members"])
     pos_counts = Counter(p for g in output_groups for m in g["members"] for p in m["pos"])
     total_members = sum(len(g["members"]) for g in output_groups)
+    large_groups = sum(1 for g in output_groups if g["large_component"])
+    multi_base_groups = sum(1 for g in output_groups if g["multiple_boku_bases"])
     data = {
         "schema_version": 1,
         "generated_by": "scripts/generate_word_families.py",
@@ -185,6 +194,7 @@ def main():
             "name": SOURCE_NAME, "url": SOURCE_URL, "license": LICENSE,
             "attribution": "Batsuren, Bella & Giunchiglia (2021), MorphyNet, SIGMORPHON 2021.",
             "scope": "English derivational relationships only; inflectional tables excluded.",
+            "sha256": hashlib.sha256(args.source.read_bytes()).hexdigest(),
         },
         "policy": {
             "existing_boku_data_modified": False,
@@ -198,6 +208,8 @@ def main():
             "rejected_rows": dict(rejected),
             "selected_groups": len(output_groups),
             "unique_words_in_selected_groups": total_members,
+            "large_components_over_100_words": large_groups,
+            "components_with_multiple_boku_bases": multi_base_groups,
             "member_status_counts": dict(status_counts),
             "pos_assignments": dict(pos_counts),
         },
@@ -216,7 +228,9 @@ def main():
         f"- Accepted derivational edges: **{len(morph_edges):,}**",
         f"- Curated seed links: **{len(seed_edges):,}**",
         f"- Candidate groups connected to Boku: **{len(output_groups):,}**",
-        f"- Candidate member records: **{total_members:,}**", "",
+        f"- Candidate member records: **{total_members:,}**",
+        f"- Components over 100 words: **{large_groups:,}**",
+        f"- Components with multiple Boku base candidates: **{multi_base_groups:,}**", "",
         "## Candidate status", "",
     ]
     report.extend([f"- {k}: {v:,}" for k, v in sorted(status_counts.items())] or ["- None"])

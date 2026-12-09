@@ -29,7 +29,7 @@ Only the derivational file is used. Inflectional paradigms such as *walks*, *wal
 ### Princeton WordNet 3.0
 
 - Official database archive: https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz
-- The validator reads the four lexical index files: `index.noun`, `index.verb`, `index.adj`, and `index.adv`.
+- The validator reads the four lexical index files (`index.noun`, `index.verb`, `index.adj`, and `index.adv`) plus the four corresponding synset data files (`data.noun`, `data.verb`, `data.adj`, and `data.adv`). It stores up to eight WordNet synset glosses per candidate lemma, with POS and synset lemmas, as sense-review evidence. Glosses help reviewers detect homographs and mismatched senses; they do not prove a derivational relationship.
 - License: Princeton WordNet 3.0 license. Preserve the copyright notice and disclaimer in copies and documentation.
 - WordNet provides lemma and part-of-speech evidence, not a guarantee that a candidate is useful for Boku.
 
@@ -64,7 +64,7 @@ python scripts/validate_word_family_candidates.py \
   --report build/word-family-validation.md
 ```
 
-The validator reads the four WordNet index files and the ESDB/SCOWL lowercase headword list. It records SHA-256 hashes for every input used. The prefix-form check is a warning-only structural sanity check, not evidence that a relationship is genuine; spelling similarity is never used to create or approve a relationship.
+The validator reads the four WordNet index files, four WordNet synset data files, and the ESDB/SCOWL lowercase headword list. It records SHA-256 hashes for every input used, including WordNet gloss sources. The prefix-form check is a warning-only structural sanity check, not evidence that a relationship is genuine; spelling similarity is never used to create or approve a relationship.
 
 ## Validation behavior and safeguards
 

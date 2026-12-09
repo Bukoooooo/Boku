@@ -117,3 +117,20 @@ The expanded batch draws on:
 - MedlinePlus word-part references for medical combining forms.
 - Specialist terminology sources for the biological and astro- domains.
 
+
+
+## Second expanded batch: 2026-12-09
+
+A further 76 edge-level preliminary assessments have been added across hydro-, macro-, magneto-, mono-, morpho-, poly-, psycho-, radio-, tele-, thermo-, and zoo-. The batch deliberately separates the water and hydrogen senses of hydro-, distinguishes radioactivity/radio-wave uses from the clipped radio noun, and treats the zoo in zookeeper as a clipped noun for zoological garden rather than the animal-related combining form.
+
+Current ledger coverage:
+
+- 255 of 319 clean queue records have individual preliminary assessments.
+- 246 are marked `likely_valid_combining_form_compound`.
+- 9 are marked `needs_sense_review`.
+- 64 clean queue records remain pending individual preliminary assessment.
+- All 255 human decisions remain pending.
+- Zero edges are approved; production approval remains false.
+
+Several apparently transparent compounds still require attention to derivational direction. For example, `monomaniacal` may be layered through `monomania`, and `telekinetic` may be layered through `telekinesis`. Those assessments are candidate-level triage only. The `zookeeper` edge is explicitly held for sense review because its `zoo` element is the clipped noun for zoological garden, not the animal-related combining-form sense.
+

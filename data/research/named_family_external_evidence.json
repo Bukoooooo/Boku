@@ -136,6 +136,171 @@
           "claim": "Production derives from Latin productio, from the past-participle stem of producere."
         }
       ]
+    },
+    {
+      "family_id": "connect",
+      "etymological_base": "Latin conectere, from assimilated com- (together) + nectere (bind, tie)",
+      "interpretation": "Connect derives from Latin conectere. Connection entered through Old French from Latin connexionem, while connective is formed from connect + -ive and connectivity from connective + -ity. Disconnect is dis- + connect and reconnect is re- + connect. These histories support a shared historical base but not a flat set of direct English derivation edges.",
+      "review_recommendation": "Use connect as a central modern English anchor for transparent derivatives, while retaining connection as a historical borrowing branch and preserving the distinct prefix/suffix paths for disconnect, reconnect, connective, and connectivity. All graph edges remain individually pending.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: connect",
+          "url": "https://www.etymonline.com/word/connect",
+          "claim": "Connect derives from Latin conectere, from assimilated com- (together) + nectere (bind, tie)."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: connection",
+          "url": "https://www.etymonline.com/word/connection",
+          "claim": "Connection derives through Old French from Latin connexionem, ultimately from conectere."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: connectivity",
+          "url": "https://www.etymonline.com/word/connectivity",
+          "claim": "Connectivity is formed from connective + -ity."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: disconnect",
+          "url": "https://www.etymonline.com/word/disconnect",
+          "claim": "Disconnect is formed from dis- + connect."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: reconnect",
+          "url": "https://www.etymonline.com/word/reconnect",
+          "claim": "Reconnect is formed from re- + connect."
+        }
+      ]
+    },
+    {
+      "family_id": "create",
+      "etymological_base": "Latin creare (make, bring forth, produce)",
+      "interpretation": "Create derives from Latin creare. Creation is a borrowing from Latin creatio; creator derives from Latin creator; creative is create + -ive; creativity is creative + -ity. Recreate contains re- + create, while recreation has a separate historical path through Latin recreatio/recreare and carries a distinct refreshment sense.",
+      "review_recommendation": "Use create as a modern English anchor for transparent derivatives such as creative, creator, and recreate, but retain the older Latin borrowing paths for creation and recreation. Keep the two senses of recreation distinct and do not infer direct edges solely from shared spelling.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: create",
+          "url": "https://www.etymonline.com/word/create",
+          "claim": "Create derives from Latin creatus, past participle of creare, meaning make or bring forth."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: creation",
+          "url": "https://www.etymonline.com/word/creation",
+          "claim": "Creation derives from Latin creationem, a noun of action from creare."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: creator",
+          "url": "https://www.etymonline.com/word/creator",
+          "claim": "Creator derives from Latin creator, from creatus and creare."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: creative",
+          "url": "https://www.etymonline.com/word/creative",
+          "claim": "Creative is formed from create + -ive."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: creativity",
+          "url": "https://www.etymonline.com/word/creativity",
+          "claim": "Creativity is formed from creative + -ity."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: recreate",
+          "url": "https://www.etymonline.com/word/recreate",
+          "claim": "Re-create means create anew and is formed from re- + create; recreation also has an older Latin recreare path."
+        }
+      ]
+    },
+    {
+      "family_id": "different",
+      "etymological_base": "Latin differre (dis- apart + ferre carry), with the stem different-",
+      "interpretation": "Differ derives from Latin differre. Difference derives from Latin differentia; different is related to the Latin present participle differentem; differentiate comes through Medieval Latin differentiare; differential derives from differentia. Indifferent and indifference have additional prefixal and borrowing histories.",
+      "review_recommendation": "Keep the differ/different/difference network connected through documented historical and modern derivational pathways, but preserve the separate Latin borrowing and English suffix branches. Do not assume every member is directly derived from different.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: difference",
+          "url": "https://www.etymonline.com/word/difference",
+          "claim": "Difference derives from Latin differentia, from differentem, present participle of differre."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: differentiate",
+          "url": "https://www.etymonline.com/word/differentiate",
+          "claim": "Differentiate derives through Medieval Latin differentiare from Latin differentia."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: differential",
+          "url": "https://www.etymonline.com/word/differential",
+          "claim": "Differential derives from Medieval Latin differentialis, from Latin differentia."
+        }
+      ]
+    },
+    {
+      "family_id": "educate",
+      "etymological_base": "Latin educare (bring up, rear, educate), related to educere (lead out)",
+      "interpretation": "Educate derives from Latin educare. Education is a borrowing from Latin educationem, a noun of action from educare. Educational is formed from education + -al; educative and educator have distinct Latin/English formation histories. Re-education and miseducation add English prefixes to the education base.",
+      "review_recommendation": "Treat educate and education as historically related but not as a simple modern English verb-to-noun pair. Preserve the separate Latin borrowing path and the transparent English prefix/suffix branches for educational, miseducation, and reeducation.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: educate",
+          "url": "https://www.etymonline.com/word/educate",
+          "claim": "Educate derives from Latin educatus, past participle of educare, meaning bring up, rear, or educate."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: education",
+          "url": "https://www.etymonline.com/word/education",
+          "claim": "Education derives from Latin educationem, a noun of action from educare."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: educational",
+          "url": "https://www.etymonline.com/word/educational",
+          "claim": "Educational is formed from education + -al."
+        }
+      ]
+    },
+    {
+      "family_id": "nation",
+      "etymological_base": "Latin natio (birth, origin, kind, people), from natus, past participle of nasci (be born)",
+      "interpretation": "Nation derives from Old French nacion and Latin nationem. National derives from nation and/or French national; nationalize is national + -ize; nationalization is nationalize + -ation; nationalism derives through nationalist + -ism. International adds inter- to national, while denationalize adds de- to nationalize.",
+      "review_recommendation": "Use nation as the historical/modern anchor, but preserve the multiple English branches and layered prefix/suffix constructions. Nationalization, internationalism, and denationalization should not be flattened into direct nation-to-target edges.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: nation",
+          "url": "https://www.etymonline.com/word/nation",
+          "claim": "Nation derives from Old French nacion and Latin nationem, from natus, past participle of nasci."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: national",
+          "url": "https://www.etymonline.com/word/national",
+          "claim": "National derives from French national and from nation + -al."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: nationalize",
+          "url": "https://www.etymonline.com/word/nationalize",
+          "claim": "Nationalize is formed from national + -ize."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: nationalization",
+          "url": "https://www.etymonline.com/word/nationalization",
+          "claim": "Nationalization is formed from nationalize + -ation."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: nationalism",
+          "url": "https://www.etymonline.com/word/nationalism",
+          "claim": "Nationalism derives through nationalist + -ism."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: international",
+          "url": "https://www.etymonline.com/word/international",
+          "claim": "International is formed from inter- + national."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: denationalize",
+          "url": "https://www.etymonline.com/word/denationalize",
+          "claim": "Denationalize is formed from de- + nationalize."
+        }
+      ]
     }
   ]
 }

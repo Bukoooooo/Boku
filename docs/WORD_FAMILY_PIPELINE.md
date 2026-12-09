@@ -191,3 +191,19 @@ The same output includes **source-root candidate neighborhoods** for non-Boku so
 The generator also measures how many source-attested nodes are covered by the union of Boku-anchor and source-root neighborhoods. Any remaining nodes are emitted in an explicit uncovered-node queue with their local incoming/outgoing edge IDs. This preserves cycle-only or otherwise directionally unreachable candidate nodes for review instead of silently omitting them.
 
 These are compact research views over the source graph, not newly inferred morphological relationships. The generator does not create edges from spelling similarity, does not accept family membership, and does not alter the family decision ledger or production vocabulary. Every neighborhood remains pending human review.
+
+## POS-preserving candidate family lookup index
+
+The workflow builds a search index over all candidate neighborhoods:
+
+```sh
+python scripts/build_word_family_candidate_index.py \
+  --graph build/word-family-directed-graph.json \
+  --neighborhoods build/word-family-anchor-neighborhoods.json \
+  --out-json build/word-family-candidate-index.json \
+  --report build/word-family-candidate-index.md
+```
+
+The index maps each POS-specific lexical node to every candidate neighborhood in which it appears. A separate lemma index maps a spelling to its POS-specific node IDs, so a noun and verb with the same spelling remain distinct. Shared members retain all neighborhood memberships, source-root candidates remain separate from existing Boku anchors, and uncovered cycle/directionality candidates remain searchable with no family neighborhood assigned.
+
+This is a lookup projection only. It does not flatten shared paths into one family, approve any family, or alter application data. The index and neighborhood atlas are research artifacts intended to make a later reviewed UI projection possible.

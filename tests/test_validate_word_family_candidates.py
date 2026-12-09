@@ -20,6 +20,10 @@ class CrossSourceValidationTest(unittest.TestCase):
                     {"word": "walked", "status": "source_attested_not_in_boku", "pos": ["verb"]},
                     {"word": "prefix", "status": "source_attested_not_in_boku", "pos": ["noun"]},
                     {"word": "petrodollar", "status": "source_attested_not_in_boku", "pos": ["noun"]},
+                    {"word": "account", "status": "source_attested_not_in_boku", "pos": ["noun"]},
+                    {"word": "unaccountable", "status": "source_attested_not_in_boku", "pos": ["adjective"]},
+                    {"word": "accelerate", "status": "source_attested_not_in_boku", "pos": ["verb"]},
+                    {"word": "decelerate", "status": "source_attested_not_in_boku", "pos": ["verb"]},
                 ],
                 "relationships": [
                     {"source": "walk", "target": "walker", "source_pos": "verb",
@@ -28,6 +32,10 @@ class CrossSourceValidationTest(unittest.TestCase):
                      "target_pos": "verb", "morpheme": "ed", "type": "suffix"},
                     {"source": "prefix", "target": "petrodollar", "source_pos": "noun",
                      "target_pos": "noun", "morpheme": "petro", "type": "prefix"},
+                    {"source": "account", "target": "unaccountable", "source_pos": "noun",
+                     "target_pos": "adjective", "morpheme": "un", "type": "prefix"},
+                    {"source": "accelerate", "target": "decelerate", "source_pos": "verb",
+                     "target_pos": "verb", "morpheme": "de", "type": "prefix"},
                 ],
             }]}
             (root / "candidates.json").write_text(json.dumps(candidates), encoding="utf-8")
@@ -55,8 +63,12 @@ class CrossSourceValidationTest(unittest.TestCase):
                           edges["walker"]["review_reasons"])
             self.assertIn("possible_inflectional_or_comparative_suffix_needs_review",
                           edges["walked"]["review_reasons"])
-            self.assertIn("prefix_relation_base_not_found_at_target_end",
+            self.assertIn("prefix_relation_base_not_found_in_target",
                           edges["petrodollar"]["review_reasons"])
+            self.assertNotIn("prefix_relation_base_not_found_in_target",
+                             edges["unaccountable"]["review_reasons"])
+            self.assertIn("prefix_relation_base_not_found_in_target",
+                          edges["decelerate"]["review_reasons"])
             self.assertFalse(result["policy"]["automatic_import_approved"])
             self.assertTrue(result["policy"]["esdb_has_partially_overlapping_provenance_with_wordnet"])
             self.assertTrue((root / "report.md").exists())

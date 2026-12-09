@@ -618,6 +618,34 @@
     {
       "name": "Collins English Dictionary, temporo- combining form",
       "url": "https://www.collinsdictionary.com/dictionary/english/temporo"
+    },
+    {
+      "name": "Collins English Dictionary, perma-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/perma"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, ur-",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/ur"
+    },
+    {
+      "name": "Collins English Dictionary, ur-",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/ur"
+    },
+    {
+      "name": "American Heritage Dictionary, viro-/vir-",
+      "url": "https://www.ahdictionary.com/word/search.html?id=V5123800"
+    },
+    {
+      "name": "Wiktionary, visuo-",
+      "url": "https://en.wiktionary.org/wiki/visuo-"
+    },
+    {
+      "name": "APA Dictionary of Psychology, visuospatial sketchpad",
+      "url": "https://dictionary.apa.org/visuospatial-sketchpad"
+    },
+    {
+      "name": "Collins English Dictionary, yester-",
+      "url": "https://www.collinsdictionary.com/dictionary/english/yester"
     }
   ],
   "records": [
@@ -7579,6 +7607,156 @@
       ],
       "source_ids": [
         29
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:perma",
+      "form": "perma",
+      "display_form": "perma-",
+      "reviewed_class": "clipped_permanent_fixed_state_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "An informal clipped combining form from permanent, used to indicate a fixed or lasting state (perma-tan, perma-grin) and extended in modern coinages such as permaban, permadeath, and permafree. It is best treated as a clipped/libfix-like prefix rather than a classical bound morpheme. Many forms are playful, technical, or nonce; verify that the target expresses permanence/fixed state and distinguish it from unrelated words beginning with the same letters.",
+      "pos_patterns": [
+        "noun→noun",
+        "noun→verb",
+        "adjective→adjective",
+        "verb→adjective",
+        "verb→noun",
+        "verb→verb"
+      ],
+      "illustrative_examples": [
+        "perma-tan",
+        "perma-grin",
+        "permaban",
+        "permadeath",
+        "permafree"
+      ],
+      "source_ids": [
+        152
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:ur",
+      "form": "ur",
+      "display_form": "ur-",
+      "reviewed_class": "multisense_germanic_original_and_greek_urinary_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "This label combines two homonymous elements that must remain separate. Germanic ur- means earliest, original, primitive, or prototypical (urtext, ur-language, ur-civilization). A separate Greek ur-/uro- combining form refers to urine or the urinary tract (urinalysis, urology); Collins lists ur- as a variant of uro- in those senses. The MorphyNet records include both primal/original compounds and urinary technical forms. Review each edge for the correct sense and do not merge the two morphemes.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "urtext",
+        "ur-language",
+        "ur-civilization",
+        "ur-analysis"
+      ],
+      "source_ids": [
+        153,
+        154
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:viro",
+      "form": "viro",
+      "display_form": "viro-",
+      "reviewed_class": "virus_related_scientific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A scientific combining form derived from virus, meaning virus or virus-related. It occurs in biomedical and technical formations such as virogenesis, virotherapy, virotoxin, virochemistry, and viroimmunology. Keep it distinct from vir- as a separate combining form where the source analysis differs, and verify that the target is genuinely virus-related rather than merely beginning with viro.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective",
+        "adverb→adverb"
+      ],
+      "illustrative_examples": [
+        "virogenesis",
+        "virotherapy",
+        "virotoxin",
+        "virochemistry",
+        "viroimmunology"
+      ],
+      "source_ids": [
+        155
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:visuo",
+      "form": "visuo",
+      "display_form": "visuo-",
+      "reviewed_class": "vision_and_sight_scientific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "A technical combining form meaning vision or sight, derived by surface analysis from visual and occurring in specialist terms such as visuospatial, visuomotor, visuoconstructive, and visuo-auditory. The variant visu- also occurs. It is especially common in psychology, neuroscience, and cognitive science. Verify the visual/vision sense and distinguish it from unrelated initial letter sequences.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→adjective",
+        "noun→noun",
+        "verb→adjective"
+      ],
+      "illustrative_examples": [
+        "visuospatial",
+        "visuomotor",
+        "visuoconstructive",
+        "visuo-auditory",
+        "visuocognitive"
+      ],
+      "source_ids": [
+        156,
+        157
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:yester",
+      "form": "yester",
+      "display_form": "yester-",
+      "reviewed_class": "archaic_previous_period_time_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "An archaic/literary combining form meaning of yesterday or of the period immediately preceding the present, including the day before today or the previous corresponding period (yestereve, yesternight, yesterweek, yesteryear). Collins identifies it as a prefix/combining form and notes that it is now largely unproductive. Review each target's temporal meaning and distinguish lexicalized historical forms from playful nonce formations.",
+      "pos_patterns": [
+        "noun→adverb",
+        "noun→noun",
+        "adjective→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "yestereve",
+        "yesternight",
+        "yesterweek",
+        "yesteryear",
+        "yestermorning"
+      ],
+      "source_ids": [
+        158
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

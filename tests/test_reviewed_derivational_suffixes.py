@@ -624,18 +624,18 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
     def test_twenty_fourth_batch_preserves_eight_descriptive_suffixes(self):
         by_id = {record["affix_id"]: record for record in self.data["records"]}
         expected = {
-            "suffix:phobe": "high",
-            "suffix:phobia": "high",
-            "suffix:oid": "high",
-            "suffix:genic": "high",
-            "suffix:tropic": "high",
-            "suffix:vorous": "high",
-            "suffix:aceous": "high",
-            "suffix:escent": "high",
+            "suffix:phobe": ("person_noun_combining_form_corresponding_to_phobia", "high"),
+            "suffix:phobia": ("derivational_suffix", "high"),
+            "suffix:oid": ("similative_suffix", "medium"),
+            "suffix:genic": ("layered_generation_and_suitability_adjective_forming_element", "high"),
+            "suffix:tropic": ("derivational_suffix", "high"),
+            "suffix:vorous": ("derivational_suffix", "high"),
+            "suffix:aceous": ("learned_adjective_forming_suffix", "high"),
+            "suffix:escent": ("derivational_suffix", "high"),
         }
-        for affix_id, confidence in expected.items():
+        for affix_id, (classification, confidence) in expected.items():
             record = by_id[affix_id]
-            self.assertEqual(record["classification"], "derivational_suffix")
+            self.assertEqual(record["classification"], classification)
             self.assertEqual(record["confidence"], confidence)
             self.assertTrue(record["source_ids"])
             self.assertEqual(record["edge_review_status"], "pending")

@@ -1,22 +1,46 @@
-name: Word-family generator tests
+name: Word-family generator
 
 on:
   push:
     branches:
       - research/word-family-expansion-2026-12-09
-  pull_request:
-    branches:
-      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  test:
+  build-candidates:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Download MorphyNet English derivational source
+        run: |
+          mkdir -p data/sources build
+          curl --fail --location --retry 3 \
+            "https://raw.githubusercontent.com/kbatsuren/MorphyNet/main/eng/eng.derivational.v1.tsv" \
+            --output data/sources/morphynet-eng-derivational-v1.tsv
+          sha256sum data/sources/morphynet-eng-derivational-v1.tsv
       - name: Run generator tests
         run: python -m unittest discover -s tests -v
       - name: Check generator syntax
         run: python -m py_compile scripts/generate_word_families.py
+      - name: Generate candidate families
+        run: |
+          python scripts/generate_word_families.py \
+            --source data/sources/morphynet-eng-derivational-v1.tsv \
+            --vocabulary vocabulary.json \
+            --families word-families.json \
+            --metadata word-metadata.json \
+            --out build/word-family-candidates.json \
+            --report build/word-family-audit.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: boku-word-family-candidates
+          path: |
+            build/word-family-candidates.json
+            build/word-family-audit.md
+          retention-days: 30

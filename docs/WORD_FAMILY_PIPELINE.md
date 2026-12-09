@@ -221,3 +221,17 @@ python scripts/build_word_family_candidate_index.py \
 The index maps each POS-specific lexical node to every candidate neighborhood in which it appears. A separate lemma index maps a spelling to its POS-specific node IDs, so a noun and verb with the same spelling remain distinct. Shared members retain all neighborhood memberships, source-root candidates remain separate from existing Boku anchors, and uncovered cycle/directionality candidates remain searchable with no family neighborhood assigned. A separate candidate-edge index resolves every neighborhood edge ID to its directed endpoints, POS annotations, relationship type, source dataset/row/license provenance, lexical validation status, and review warnings. Missing edge records are explicitly counted rather than silently dropped. All indexed edges remain pending and unapproved.
 
 The version-2 index includes a dedicated edge lookup keyed by source edge ID. It resolves directed source and target nodes, POS and relationship annotations, source dataset/row/license provenance, lexical validation, and review warnings. Missing edge records are counted explicitly. Every edge remains pending and unapproved. This is a lookup projection only. It does not flatten shared paths into one family, approve any family, or alter application data. The index and neighborhood atlas are research artifacts intended to make a later reviewed UI projection possible.
+
+## Compact offline distribution
+
+The full research index retains descriptive objects and complete evidence. For an offline browser build, the workflow also produces a compact array-based representation and a deterministic gzip-compressed copy:
+
+```sh
+python scripts/build_compact_word_family_index.py \
+  --input build/word-family-candidate-index.json \
+  --out-json build/word-family-candidate-index.compact.json \
+  --out-gzip build/word-family-candidate-index.compact.json.gz \
+  --report build/word-family-candidate-index.compact.md
+```
+
+The compact schema publishes field-order arrays for nodes, neighborhoods, and edges. Repeated source dataset/license/URL/checksum metadata is normalized into a source registry, while each edge retains its own source-row IDs, POS-specific endpoints, relationship, lexical validation, review warnings, and pending decision state. The verbose JSON remains available for audits; the compact and gzip outputs are distribution formats, not alternate approval sources.

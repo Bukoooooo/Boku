@@ -98,6 +98,9 @@ class DirectedGraphExportTest(unittest.TestCase):
                              "MorphyNet English derivational morphology v1")
             self.assertTrue(exported[99]["connectivity_excluded"])
             self.assertEqual(exported[99]["partition_status"], "cross_cluster_review")
+            curated = next(edge for edge in result["edges"] if edge["morpheme_type"] == "curated_seed")
+            self.assertEqual(curated["source_evidence"]["source_name"], "Boku curated family seed")
+            self.assertIsNone(curated["source_evidence"]["source_sha256"])
             self.assertFalse(result["policy"]["automatic_family_approval"])
             self.assertTrue(report.exists())
 

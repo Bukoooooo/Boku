@@ -32,7 +32,7 @@ class FamilyBoundaryProposalTests(unittest.TestCase):
         }
 
     def test_proposal_preserves_evidence_and_never_approves(self):
-        out = build(self.graph(), {"split_source_components": [{}], "cross_cluster_edges": [{"edge_id": "edge-1"}]})
+        out = build(self.graph(), {"split_source_components": [{"source_component_index": 1}], "cross_cluster_edges": [{"edge_id": "edge-1"}]})
         proposal = out["proposals"][0]
         self.assertEqual(proposal["provenance"]["source_rows"], [7])
         self.assertEqual(proposal["provenance"]["license"], "CC BY-SA 3.0")

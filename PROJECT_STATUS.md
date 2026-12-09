@@ -157,3 +157,6 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 
 - Added `docs/WORD_FAMILY_PREFIX_SENSE_REVIEW.md` with first-pass human classifications for representative cases, including likely false links, semantic opposites/parallel formations, layered derivation, and a plausible spelling-changing technical relationship.
 - The notes explicitly separate semantic relatedness from direct derivational parentage and preserve all source edges for audit.
+
+- Successful full CI run with the new report: https://github.com/Bukoooooo/Boku/actions/runs/48273716474 (all tests, syntax checks, generation, validation, graph audit, export, and artifact upload passed).
+- Prefix sense-review artifact: `boku-word-family-research`, artifact ID `16268134720`. The generated `build/word-family-prefix-sense-review.md` contains all 202 edges (3,256 lines, approximately 210 KB), with source glosses on 156 edges and target glosses on 60.

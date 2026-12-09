@@ -63,3 +63,15 @@
 - Triage counts remain: 16 generic placeholder sources, 35 near-base edit-distance-1 candidates, 43 near-base edit-distance-2 candidates, 96 distant stems, and 12 with no obvious surface alignment.
 - These labels are intended only to order manual review. They do not approve, reject, or rewrite any source relationship.
 - No production files or `main` changes.
+
+
+## 2026-12-09: Multiple-parent relationship review
+
+- Added `build/word-family-multiple-parent-review.md` to the research artifact.
+- The report lists all 73 nodes with three or more incoming edges and summarizes the 3,167 nodes with exactly two incoming edges.
+- Current graph count: 3,240 nodes with multiple incoming edges; 614 nodes have multiple edge records from a parent already represented (617 additional records). These may be alternate affix analyses or repeated source evidence, not automatically duplicates or errors.
+- Examples such as `beautification` can have legitimate paths from both `beauty` and `beautify`; the graph preserves both.
+- Exported edges now preserve original POS annotations separately from the POS used to resolve the lexical node. An unknown source annotation is not silently rewritten.
+- Latest successful CI run: https://github.com/Bukoooooo/Boku/actions/runs/48268260769.
+- Latest artifact ID: `16265809278`.
+- Next: review large clusters and multiple Boku anchors to define explicit family boundaries without collapsing legitimate alternate derivations.

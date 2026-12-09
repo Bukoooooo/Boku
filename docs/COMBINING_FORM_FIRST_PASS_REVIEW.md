@@ -1,6 +1,6 @@
 # First-pass reviewed combining-form classifications
 
-**Status:** twenty-five morpheme senses reviewed for lexical class only. No MorphyNet edge is approved, reclassified, connected, or removed. The source candidate inventory remains unchanged.
+**Status:** all 31 candidate forms now have a first-pass lexical classification. Twenty-five are initial forms and six are final or position-sensitive forms; all remain research-only. No MorphyNet edge is approved, reclassified, connected, or removed. The source candidate inventory remains unchanged.
 
 ## Why this is a separate layer
 
@@ -8,7 +8,7 @@ Oxford defines a combining form as a form that combines with another word or ano
 
 The reviewed records are stored in `data/research/combining_forms_reviewed.json`. The original 31-record LexiRoot candidate inventory remains untouched and marked unreviewed. These classifications apply to morpheme senses, not every appearance of a letter sequence.
 
-## First twenty-five classifications
+## All 31 candidate classifications
 
 | Form | Reviewed class | Meaning(s) | MorphyNet prefix-labelled matches |
 |---|---|---|---:|
@@ -37,6 +37,12 @@ The reviewed records are stored in `data/research/combining_forms_reviewed.json`
 | `theo-` | Initial combining form | God; a god | 14 |
 | `ferro-` | Technical combining form | iron; ferrous compounds | 40 |
 | `ferri-` | Technical combining form | iron; ferric compounds | 8 |
+| `chemo-` | Sense-specific combining form | chemicals; chemical reactions | 150 |
+| `crypto-` | Sense-specific combining form | hidden; secret | 62 |
+| `zoo-` | Sense-specific combining form | animal; living being | 62 |
+| `-gen` | Final combining form | producer; producing; generated | 0 prefix matches |
+| `-logy` | Final combining form | subject of study; discourse | 0 prefix matches |
+| `-ology` | Final combining-form variant | subject of study; discourse | 0 prefix matches |
 
 ### `micro-`
 
@@ -163,6 +169,32 @@ Oxford's chemical combining-form entry identifies `ferro-` with iron, especially
 
 Dictionary.com identifies `ferri-` as a combining form for iron/ferric and records `ferr-` before vowels. It distinguishes ferri- from ferro-, which commonly denotes ferrous rather than ferric compounds. Keep the oxidation-state distinction explicit.
 
+## Final forms and remaining candidate classifications
+
+### `chemo-` / `chemi-` / `chem-`
+
+Collins identifies `chemo-` as a combining form indicating chemicals or chemical reactions and records `chemi-` and `chem-` as variants. The source inventory's gloss ‘pour out; mix’ is not the modern English sense supported by these dictionary entries. The independent noun `chemo` is a shortening of chemotherapy and must be kept separate.
+
+### `crypto-`
+
+Oxford identifies `crypto-` as a combining form meaning secret, from Greek `kryptos`. Dictionary.com corroborates hidden/secret meanings and distinguishes the independent clipped noun `crypto`.
+
+### `zoo-` / `zo-`
+
+Collins identifies `zoo-` as a combining form meaning animal or living being and records `zo-` as a variant before some vowels. The free noun `zoo` is a clipping of zoological garden, so the two lexical uses must not be merged.
+
+### `-gen`
+
+The candidate label `gen` is best normalized as final `-gen` in this analysis. Dictionary sources identify a final combining form meaning that which produces, producing, or something produced; specialized chemical and botanical meanings also occur. It is not an initial prefix and therefore has no prefix-labelled MorphyNet matches in this pipeline.
+
+### `-logy`
+
+Oxford identifies `-logy` as a final combining form, commonly used with a linking `-o-`, meaning a subject of study. It also records speech/language-characteristic and discourse senses. Do not reduce every example to the literal gloss ‘study of’.
+
+### `-ology`
+
+Oxford also identifies `-ology` as a final combining form. Collins analyses it as linking `-o-` plus `-logy`. Treat these as related final-form analyses, not unrelated roots, and preserve the distinction from the informal standalone noun `ology`.
+
 ## What these classifications do and do not establish
 
 - The five morpheme senses have a dictionary-supported combining-form classification.
@@ -202,5 +234,11 @@ Dictionary.com identifies `ferri-` as a combining form for iron/ferric and recor
 - Oxford, [theo-](https://www.oxfordlearnersdictionaries.com/us/definition/english/theo_2); Collins, [theo-](https://www.collinsdictionary.com/dictionary/english/theo).
 - Oxford combining-form entries, [ferro-](https://classic.net.bible.org/lexicon.php?word=ferro-) and [ferri-](https://classic.net.bible.org/lexicon.php?word=ferri-).
 - Dictionary.com, [ferri-](https://www.dictionary.com/browse/ferri).
+- Collins, [chemo-](https://www.collinsdictionary.com/dictionary/english/chemo); Dictionary.com, [chemo-](https://www.dictionary.com/browse/chemo).
+- Oxford, [crypto-](https://www.oxfordlearnersdictionaries.com/definition/english/crypto_2); Dictionary.com, [crypto-](https://www.dictionary.com/browse/crypto).
+- Collins, [zoo-](https://www.collinsdictionary.com/dictionary/english/zoo); Dictionary.com, [zoo-](https://www.dictionary.com/browse/zoo).
+- Dictionary.com, [-gen](https://www.dictionary.com/browse/gen); Oxford [-gen](https://classic.net.bible.org/lexicon.php?word=-gen).
+- Oxford, [-logy](https://www.oxfordlearnersdictionaries.com/definition/english/logy).
+- Oxford, [-ology](https://www.oxfordlearnersdictionaries.com/definition/english/ology_2); Collins, [-ology](https://www.collinsdictionary.com/dictionary/english/ology).
 
 The source URLs support the classification and meaning notes above. They do not independently validate the MorphyNet edges that use these elements.

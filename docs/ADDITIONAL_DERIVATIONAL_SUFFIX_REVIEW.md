@@ -8,15 +8,15 @@ This batch adds 32 high-frequency suffix labels or suffix-like second elements. 
 |---|---|---|
 | `-ate` | Multisense derivational / bound form | Causative verbs and some adjective/noun formations; some stems are bound. |
 | `-ward` | Directional suffix | Direction, orientation, or movement toward a place/state. |
-| `-proof` | Free compound element | Resistant to or protected against; source word *proof* remains lexical. |
+| `-proof` | Protective suffix | Protecting against or not damaged by the named thing. |
 | `-istic` | Layered adjective suffix | Often related to `-ist/-ism + -ic`; check immediate base. |
 | `-ify` | Causative verb suffix | Make, cause to become, or render. |
 | `-ery` | Noun suffix | Place, activity, practice, collection, or occupation. |
 | `-ification` | Layered nominal suffix | Usually `-ify + -ation`; verify immediate base. |
 | `-oid` | Similative suffix | Resembling, shaped like, or having the appearance of. |
 | `-ary` | Multisense suffix | Relating to; also person/place/function nouns. |
-| `-head` | Free compound element | Independent noun used in compounds such as *Godhead*. |
-| `-ware` | Free compound element | Goods/products in compounds such as *hardware* and *software*. |
+| `-head` | Historical derivational suffix | State or condition; now survives mainly in *godhead* and *maidenhead*. |
+| `-ware` | Multisense suffix/compound element | Traditional compound use in *glassware*; productive computing suffix in *software*, *malware*, etc. |
 | `-isation` | Spelling-variant layered suffix | British spelling of `-ization`, usually process/result nouns. |
 | `-ry` | Noun suffix | State, practice, occupation, collective, or place. |
 | `-cy` | Abstract noun suffix | State, condition, quality, or office. |
@@ -52,7 +52,7 @@ This batch adds 32 high-frequency suffix labels or suffix-like second elements. 
 
 ## Safeguards
 
-- The labels `-proof`, `-head`, `-ware`, `-scape`, and `-worthy` are not treated as ordinary bound suffixes. Their source-target relationships may be compounds.
+- The labels `-scape` and `-worthy` are treated as compound elements; `-ware` retains both compound and suffixal uses. `-proof` is a protective suffix, while `-head` is a historical state/condition suffix with restricted survivors.
 - Layered forms such as `-ification`, `-isation`, and `-istic` require immediate-base review.
 - `-th` separates abstract noun derivation from ordinal inflection.
 - Technical suffixes such as `-ase`, `-itis`, and `-ome` remain domain-specific.

@@ -121,6 +121,10 @@ jobs:
             build/word-family-reviewed-combining-form-edge-review.md
             build/word-family-clean-combining-form-edge-review.json
             build/word-family-clean-combining-form-edge-review.md
+            build/word-family-combining-form-decisions.json
+            build/word-family-combining-form-decisions.md
+            data/research/combining_form_edge_decisions.json
+            docs/COMBINING_FORM_EDGE_DECISION_LEDGER.md
             data/research/combining_forms_candidates.json
             data/research/combining_forms_reviewed.json
             docs/COMBINING_FORM_FIRST_PASS_REVIEW.md

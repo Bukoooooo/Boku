@@ -238,3 +238,18 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - CI run triggered by the ledger commit: https://github.com/Bukoooooo/Boku/actions/runs/48289813358. Verify its final result and generated artifact before treating the checkpoint as validated.
 - All work remains isolated on `research/word-family-expansion-2026-12-09`. Do not merge into `main` or modify production app data without explicit permission.
 
+
+
+## Latest combining-form review progress
+
+- The clean combining-form queue remains 319 edge records.
+- 255 records now have individual preliminary assessments: 246 likely-valid compound candidates and 9 requiring sense review.
+- 64 records remain without an individual preliminary assessment.
+- All 255 human decisions remain pending. Zero edges are approved, and production approval remains false.
+- The latest 76-record batch covers hydro-, macro-, magneto-, mono-, morpho-, poly-, psycho-, radio-, tele-, thermo-, and zoo-.
+- Specific sense distinctions preserved: hydro- water vs hydrogen; radio- radio waves/radioactivity vs clipped radio; zoo- animal combining form vs clipped zoo in zookeeper.
+- Layered derivations remain flagged in rationale, not silently treated as direct derivations.
+- Latest ledger commit: `1439547c713f8f0c9735a56132667fc12c255561`; documentation commit: `73221b6690cef3c06c838b21225f205795e9eb0f`.
+- CI validation is required for the latest commit before calling this batch validated.
+- Research branch only. `main` and the production app remain untouched.
+

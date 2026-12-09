@@ -1,14 +1,36 @@
 #!/usr/bin/env python3
-"""Build non-approved, anchor-centred candidate neighborhoods from the directed graph."""
+"""Build non-approved, anchor-centred and source-root candidate neighborhoods."""
 import argparse
 import json
 from collections import Counter, defaultdict, deque
 from pathlib import Path
 
-INFLECTION_REASONS = {
-    "possible_inflection_or_comparative_suffix",
-    "possible_inflectional_relationship",
-}
+
+def reachable_subgraph(cluster_id, start_id, adjacency, edges_by_cluster, other_anchor_ids):
+    reached = {start_id}
+    queue = deque([start_id])
+    while queue:
+        current = queue.popleft()
+        for target_id, _edge_id in adjacency.get((cluster_id, current), []):
+            if target_id not in reached:
+                reached.add(target_id)
+                queue.append(target_id)
+    candidate_members = sorted(reached - {start_id})
+    candidate_edges = [
+        edge for edge in edges_by_cluster.get(cluster_id, [])
+        if edge.get("source_node_id") in reached and edge.get("target_node_id") in reached
+    ]
+    review_reasons = Counter(
+        reason for edge in candidate_edges
+        for reason in edge.get("validation", {}).get("review_reasons", [])
+    )
+    return {
+        "reachable_node_ids": sorted(reached),
+        "candidate_member_node_ids": candidate_members,
+        "candidate_edge_ids": sorted({edge["edge_id"] for edge in candidate_edges}),
+        "reachable_other_boku_anchor_node_ids": sorted((reached & other_anchor_ids) - {start_id}),
+        "review_reason_counts": dict(sorted(review_reasons.items())),
+    }
 
 
 def build(graph):
@@ -16,10 +38,12 @@ def build(graph):
     clusters = graph.get("exploratory_clusters", [])
     anchors_by_cluster = defaultdict(list)
     cluster_members = {}
+    cluster_records = {}
     for cluster in clusters:
         cluster_id = cluster["cluster_id"]
         members = set(cluster.get("member_node_ids", []))
         cluster_members[cluster_id] = members
+        cluster_records[cluster_id] = cluster
         for node_id in members:
             node = nodes.get(node_id)
             if node and node.get("boku_status") == "in_boku_vocabulary" and not node.get("placeholder"):
@@ -27,6 +51,7 @@ def build(graph):
 
     adjacency = defaultdict(list)
     edges_by_cluster = defaultdict(list)
+    indegree = Counter()
     for edge in graph.get("edges", []):
         if edge.get("partition_status") == "cross_cluster_review":
             continue
@@ -43,38 +68,18 @@ def build(graph):
             continue
         adjacency[(cluster_id, source_id)].append((target_id, edge["edge_id"]))
         edges_by_cluster[cluster_id].append(edge)
+        indegree[(cluster_id, target_id)] += 1
 
     anchor_records = []
-    memberships = defaultdict(list)
-    for cluster in clusters:
-        cluster_id = cluster["cluster_id"]
-        cluster_anchors = sorted(set(anchors_by_cluster.get(cluster_id, [])))
-        if not cluster_anchors:
-            continue
+    anchor_memberships = defaultdict(list)
+    for cluster_id, anchor_ids in anchors_by_cluster.items():
+        cluster = cluster_records[cluster_id]
+        cluster_anchors = sorted(set(anchor_ids))
         anchor_set = set(cluster_anchors)
         for anchor_id in cluster_anchors:
-            reached = {anchor_id}
-            queue = deque([anchor_id])
-            while queue:
-                current = queue.popleft()
-                for target_id, _edge_id in adjacency.get((cluster_id, current), []):
-                    if target_id not in reached:
-                        reached.add(target_id)
-                        queue.append(target_id)
-            reachable_anchors = sorted(reached & anchor_set)
-            other_anchors = [node_id for node_id in reachable_anchors if node_id != anchor_id]
-            candidate_members = sorted(reached - {anchor_id})
-            candidate_edges = [
-                edge for edge in edges_by_cluster.get(cluster_id, [])
-                if edge.get("source_node_id") in reached and edge.get("target_node_id") in reached
-            ]
-            candidate_edge_ids = sorted({edge["edge_id"] for edge in candidate_edges})
-            review_reasons = Counter(
-                reason for edge in candidate_edges
-                for reason in edge.get("validation", {}).get("review_reasons", [])
-            )
-            for node_id in candidate_members:
-                memberships[node_id].append(anchor_id)
+            neighborhood = reachable_subgraph(cluster_id, anchor_id, adjacency, edges_by_cluster, anchor_set)
+            for node_id in neighborhood["candidate_member_node_ids"]:
+                anchor_memberships[node_id].append(anchor_id)
             anchor_records.append({
                 "anchor_node_id": anchor_id,
                 "anchor_lemma": nodes[anchor_id].get("lemma"),
@@ -83,11 +88,51 @@ def build(graph):
                 "source_component_index": cluster.get("source_component_index"),
                 "cluster_member_count": cluster.get("member_count", len(cluster_members[cluster_id])),
                 "cluster_anchor_node_ids": cluster_anchors,
-                "reachable_node_ids": sorted(reached),
-                "candidate_member_node_ids": candidate_members,
-                "reachable_other_boku_anchor_node_ids": other_anchors,
-                "candidate_edge_ids": candidate_edge_ids,
-                "review_reason_counts": dict(sorted(review_reasons.items())),
+                **neighborhood,
+                "human_decision": "pending",
+                "approved": False,
+            })
+
+    source_root_records = []
+    root_memberships = defaultdict(list)
+    clusters_without_boku_anchors = 0
+    clusters_without_source_roots = 0
+    for cluster_id, members in cluster_members.items():
+        cluster = cluster_records[cluster_id]
+        cluster_anchors = set(anchors_by_cluster.get(cluster_id, []))
+        if not cluster_anchors:
+            clusters_without_boku_anchors += 1
+        roots = sorted(
+            node_id for node_id in members
+            if node_id in nodes
+            and not nodes[node_id].get("placeholder")
+            and nodes[node_id].get("boku_status") != "in_boku_vocabulary"
+            and indegree[(cluster_id, node_id)] == 0
+        )
+        if not roots:
+            clusters_without_source_roots += 1
+        for root_id in roots:
+            neighborhood = reachable_subgraph(cluster_id, root_id, adjacency, edges_by_cluster, cluster_anchors)
+            for node_id in neighborhood["candidate_member_node_ids"]:
+                root_memberships[node_id].append(root_id)
+            lexical = nodes[root_id].get("lexical_evidence", {})
+            source_root_records.append({
+                "source_root_candidate_node_id": root_id,
+                "lemma": nodes[root_id].get("lemma"),
+                "pos": nodes[root_id].get("pos"),
+                "boku_status": nodes[root_id].get("boku_status"),
+                "lexical_evidence": {
+                    "scowl_attested": lexical.get("scowl_attested"),
+                    "wordnet_pos": lexical.get("wordnet_pos", []),
+                    "morphynet_pos": lexical.get("morphynet_pos", []),
+                    "validation_status": lexical.get("validation_status"),
+                    "review_required": lexical.get("review_required"),
+                    "review_reasons": lexical.get("review_reasons", []),
+                },
+                "cluster_id": cluster_id,
+                "source_component_index": cluster.get("source_component_index"),
+                "selection_basis": "zero_incoming_within_cluster_edges_in_this_source_snapshot",
+                **neighborhood,
                 "human_decision": "pending",
                 "approved": False,
             })
@@ -95,36 +140,48 @@ def build(graph):
     shared = [
         {"node_id": node_id, "lemma": nodes[node_id].get("lemma"), "pos": nodes[node_id].get("pos"),
          "boku_status": nodes[node_id].get("boku_status"), "reachable_from_anchor_node_ids": sorted(set(anchor_ids))}
-        for node_id, anchor_ids in memberships.items() if len(set(anchor_ids)) > 1
+        for node_id, anchor_ids in anchor_memberships.items() if len(set(anchor_ids)) > 1
     ]
     shared.sort(key=lambda item: (-len(item["reachable_from_anchor_node_ids"]), item["lemma"] or "", item["node_id"]))
     anchor_records.sort(key=lambda item: (-len(item["candidate_member_node_ids"]), item["anchor_lemma"] or "", item["anchor_node_id"]))
+    source_root_records.sort(key=lambda item: (-len(item["candidate_member_node_ids"]), item["lemma"] or "", item["source_root_candidate_node_id"]))
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "generated_by": "scripts/build_anchor_candidate_neighborhoods.py",
         "policy": {
             "candidate_neighborhoods_not_approved_families": True,
             "only_directed_source_edges_are_traversed": True,
             "cross_cluster_edges_are_excluded": True,
             "shared_descendants_are_preserved_not_forced_into_one_family": True,
+            "source_roots_are_snapshot_based_candidates_not_etymological_conclusions": True,
             "inflection_warnings_are_retained_for_review": True,
             "no_relationships_are_created_from_spelling_similarity": True,
             "no_edges_or_families_are_approved": True,
             "human_decision_required_before_learner_facing_use": True,
         },
         "stats": {
-            "boku_anchor_nodes_with_cluster_membership": len(anchor_records),
-            "anchors_with_descendants": sum(bool(item["candidate_member_node_ids"]) for item in anchor_records),
+            "boku_anchor_neighborhoods": len(anchor_records),
+            "boku_anchors_with_descendants": sum(bool(item["candidate_member_node_ids"]) for item in anchor_records),
             "clusters_with_boku_anchors": len(anchors_by_cluster),
             "clusters_with_multiple_boku_anchors": sum(len(set(ids)) > 1 for ids in anchors_by_cluster.values()),
-            "candidate_member_memberships": sum(len(item["candidate_member_node_ids"]) for item in anchor_records),
-            "unique_candidate_members": len(memberships),
-            "candidate_members_reachable_from_multiple_anchors": len(shared),
-            "candidate_edge_memberships": sum(len(item["candidate_edge_ids"]) for item in anchor_records),
-            "approved_neighborhoods": sum(item["approved"] for item in anchor_records),
-            "pending_neighborhoods": sum(item["human_decision"] == "pending" for item in anchor_records),
+            "candidate_member_memberships_from_boku_anchors": sum(len(item["candidate_member_node_ids"]) for item in anchor_records),
+            "unique_candidate_members_from_boku_anchors": len(anchor_memberships),
+            "candidate_members_reachable_from_multiple_boku_anchors": len(shared),
+            "candidate_edge_memberships_from_boku_anchors": sum(len(item["candidate_edge_ids"]) for item in anchor_records),
+            "clusters_without_boku_anchors": clusters_without_boku_anchors,
+            "source_root_candidate_neighborhoods": len(source_root_records),
+            "source_root_candidates_in_clusters_without_boku_anchors": sum(
+                not anchors_by_cluster.get(item["cluster_id"]) for item in source_root_records
+            ),
+            "clusters_without_source_root_candidates": clusters_without_source_roots,
+            "candidate_member_memberships_from_source_roots": sum(len(item["candidate_member_node_ids"]) for item in source_root_records),
+            "unique_candidate_members_from_source_roots": len(root_memberships),
+            "candidate_edge_memberships_from_source_roots": sum(len(item["candidate_edge_ids"]) for item in source_root_records),
+            "approved_neighborhoods": 0,
+            "pending_neighborhoods": len(anchor_records) + len(source_root_records),
         },
         "anchor_neighborhoods": anchor_records,
+        "source_root_neighborhoods": source_root_records,
         "shared_candidate_members": shared,
     }
 
@@ -145,12 +202,22 @@ def main():
         "## Summary", "",
     ]
     lines.extend(f"- {key.replace('_', ' ')}: **{value:,}**" for key, value in result["stats"].items())
-    lines += ["", "## Largest anchor neighborhoods", "",
+    lines += ["", "## Largest existing-Boku anchor neighborhoods", "",
               "| Anchor | POS | Cluster | Candidate members | Candidate edges | Other reachable Boku anchors | Review warnings |",
               "|---|---|---|---:|---:|---|---|"]
     for item in result["anchor_neighborhoods"][:250]:
         lines.append("| {} | {} | `{}` | {} | {} | {} | {} |".format(
             item["anchor_lemma"], item["anchor_pos"], item["cluster_id"],
+            len(item["candidate_member_node_ids"]), len(item["candidate_edge_ids"]),
+            ", ".join(item["reachable_other_boku_anchor_node_ids"]) or "none",
+            ", ".join(item["review_reason_counts"].keys()) or "none"))
+    lines += ["", "## Source-root candidate neighborhoods", "",
+              "These are non-Boku lexical nodes with no incoming within-cluster edge in the current source snapshot. This does not establish historical or etymological root status.", "",
+              "| Candidate base | POS | Cluster | Candidate members | Candidate edges | Reachable Boku anchors | Review warnings |",
+              "|---|---|---|---:|---:|---|---|"]
+    for item in result["source_root_neighborhoods"][:250]:
+        lines.append("| {} | {} | `{}` | {} | {} | {} | {} |".format(
+            item["lemma"], item["pos"], item["cluster_id"],
             len(item["candidate_member_node_ids"]), len(item["candidate_edge_ids"]),
             ", ".join(item["reachable_other_boku_anchor_node_ids"]) or "none",
             ", ".join(item["review_reason_counts"].keys()) or "none"))

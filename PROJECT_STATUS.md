@@ -160,3 +160,17 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 
 - Successful full CI run with the new report: https://github.com/Bukoooooo/Boku/actions/runs/48273716474 (all tests, syntax checks, generation, validation, graph audit, export, and artifact upload passed).
 - Prefix sense-review artifact: `boku-word-family-research`, artifact ID `16268134720`. The generated `build/word-family-prefix-sense-review.md` contains all 202 edges (3,256 lines, approximately 210 KB), with source glosses on 156 edges and target glosses on 60.
+
+
+## Combining-form / morpheme-classification checkpoint
+
+- Added a 31-record research-only candidate inventory at `data/research/combining_forms_candidates.json`, sourced from LexiRoot's MIT-licensed morpheme inventory.
+- Preserved original source positions, meanings, examples, Git blob SHA, and the required LexiRoot / upstream MIT notices in `data/research/COMBINING_FORM_THIRD_PARTY_NOTICES.md`.
+- Added `docs/COMBINING_FORM_RESEARCH.md`, which distinguishes ordinary prefixes, combining forms, bound roots, final forms, and free/clipped bases. The source inventory does not itself explicitly label combining forms, so every proposed class remains unreviewed.
+- The directed graph exporter now tags prefix-labelled edges that match a candidate form in a separate `morpheme_classification_candidate` field. It preserves the original MorphyNet prefix type and morpheme string; it does not reclassify or approve edges.
+- Initial match: 7,549 prefix edge records across 28 of 31 candidate forms. This is a review queue, not 7,549 accepted word-family relationships.
+- Added `build/word-family-combining-form-review.md` to the CI artifact, together with the candidate inventory and third-party notices.
+- Successful full CI run: https://github.com/Bukoooooo/Boku/actions/runs/48274114746.
+- Latest artifact ID: `16268217882`.
+- Next: review candidate classes and the 7,549 matched edges by morpheme, starting with high-frequency forms such as `micro`, `bio`, `photo`, `neuro`, and `auto`. Keep ordinary prefixes distinct from combining forms and do not bulk-reclassify.
+- Safety: all inventory data, annotations, reports, and scripts remain on `research/word-family-expansion-2026-12-09`. No production vocabulary, metadata, curated family data, app code, offline assets, or `main` changes.

@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 272)
+        self.assertEqual(len(records), 284)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -303,6 +303,42 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
         self.assertIn("at or near the base", by_id["prefix:basi"]["rationale"])
         self.assertIn("distal", by_id["prefix:disto"]["rationale"])
 
+
+
+    def test_tenth_technical_and_numerical_combining_form_batch_preserves_exact_senses(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "prefix:idio": "individual_personal_or_peculiar_combining_form",
+            "prefix:iatro": "medicine_healer_and_medical_combining_form",
+            "prefix:iodo": "iodine_chemical_combining_form",
+            "prefix:twi": "two_or_twice_native_numerical_combining_form",
+            "prefix:exa": "SI_prefix_factor_of_ten_to_the_eighteenth",
+            "prefix:peta": "SI_prefix_factor_of_ten_to_the_fifteenth",
+            "prefix:zetta": "SI_prefix_factor_of_ten_to_the_twenty_first",
+            "prefix:leuco": "multisense_white_and_white_blood_cell_combining_form",
+            "prefix:rhizo": "root_botanical_and_biological_combining_form",
+            "prefix:sclero": "multisense_hardness_and_sclera_combining_form",
+            "prefix:nona": "nine_numerical_combining_form_with_non_homograph_warning",
+            "prefix:toxico": "poison_toxicity_and_poisoning_combining_form",
+        }
+        for key, classification in expected.items():
+            self.assertEqual(by_id[key]["reviewed_class"], classification)
+            self.assertTrue(by_id[key]["source_ids"])
+            self.assertEqual(by_id[key]["edge_review_status"], "pending")
+            self.assertFalse(by_id[key]["edge_approved"])
+            self.assertFalse(by_id[key]["production_approved"])
+        self.assertIn("personal", by_id["prefix:idio"]["rationale"])
+        self.assertIn("healer", by_id["prefix:iatro"]["rationale"])
+        self.assertIn("iod-", by_id["prefix:iodo"]["rationale"])
+        self.assertIn("two or twice", by_id["prefix:twi"]["rationale"])
+        self.assertIn("10^18", by_id["prefix:exa"]["rationale"])
+        self.assertIn("10^15", by_id["prefix:peta"]["rationale"])
+        self.assertIn("10^21", by_id["prefix:zetta"]["rationale"])
+        self.assertIn("leuko-", by_id["prefix:leuco"]["rationale"])
+        self.assertIn("rhiz-", by_id["prefix:rhizo"]["rationale"])
+        self.assertIn("sclera", by_id["prefix:sclero"]["rationale"])
+        self.assertIn("negative non-", by_id["prefix:nona"]["rationale"])
+        self.assertIn("toxo-", by_id["prefix:toxico"]["rationale"])
 
 
 if __name__ == "__main__":

@@ -11,7 +11,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
 
     def test_expected_high_frequency_suffix_inventory_is_present(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 234)
+        self.assertEqual(len(records), 235)
         ids = {record["affix_id"] for record in records}
         for suffix in (
             "ly", "ness", "er", "able", "less", "like", "ing", "y",
@@ -686,6 +686,17 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
             self.assertFalse(record["production_approved"])
         self.assertIn("one that eats", by_id["suffix:phage"]["rationale"])
         self.assertIn("eating, ingestion", by_id["suffix:phagy"]["rationale"])
+
+
+    def test_twenty_eighth_batch_preserves_generation_origin_suffix(self):
+        record = next(r for r in self.data["records"] if r["affix_id"] == "suffix:geny")
+        self.assertEqual(record["classification"], "generation_origin_production_noun_suffix")
+        self.assertEqual(record["confidence"], "high")
+        self.assertTrue(record["source_ids"])
+        self.assertEqual(record["edge_review_status"], "pending")
+        self.assertFalse(record["edge_approved"])
+        self.assertFalse(record["production_approved"])
+        self.assertIn("generation, origin", record["rationale"])
 
 if __name__ == "__main__":
     unittest.main()

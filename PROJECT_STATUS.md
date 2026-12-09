@@ -451,3 +451,18 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - All 10,251 human decisions remain pending. Zero edges approved. Production approval remains false.
 - Latest workflow run `48298154077` completed successfully.
 - Branch comparison remains isolated from `main`; no live app or production vocabulary changes have been made.
+
+
+## Verified fourth-prefix and third-suffix expansion milestone
+
+- Full CI workflow run `48297349009` completed successfully on 2026-12-09 (run #338; artifact `16281505689`). All tests, syntax checks, source downloads, candidate generation, lexical validation, graph audit/export, both review-queue builds, and both decision-ledger compilers passed.
+- The regenerated MorphyNet inventory contains 1,762 distinct affix labels across 129,521 source derivational edge records: 1,240 prefix labels (63,760 edge records) and 522 suffix labels (65,761 edge records).
+- Form-level inventory: 186 labels classified (109 prefix labels and 77 suffix labels); 1,576 remain unclassified. The 186 comprises 81 ordinary/scientific prefix records, 31 combining-form records (28 initial and 3 final), and 74 suffix/compound-element records.
+- Clean classified-affix review queue: 10,205 exact edge records, excluding 319 in the separate combining-form queue and 100,728 records requiring separate edge validation.
+- Classified-affix preliminary triage: 7,153 likely derivational formation candidates, 1,694 needing sense review, 1,353 pending, and 5 likely inflectional/non-derivational. All 10,205 human decisions remain pending; zero edge approvals and zero production approvals.
+- Separate clean combining-form queue: 319 edge records, 313 preliminary likely candidates and 6 requiring sense review. All 319 human decisions remain pending; zero edge approvals and zero production approvals.
+- Combined review workload across these two non-overlapping queues: 10,524 edge records. Preliminary classifications are not human approval.
+- Research branch comparison against `main`: 354 commits ahead, 0 behind. No production application files or vocabulary were changed; no merge to `main` was performed.
+- Artifact SHA-256: `e4384910bb3afe2bf496eba74a13e912902b639c7ede5f3bf4d27f2672bb2630`.
+- Workflow: https://github.com/Bukoooooo/Boku/actions/runs/48297349009
+- Artifact expires 2027-01-08. All changes remain isolated on `research/word-family-expansion-2026-12-09`.

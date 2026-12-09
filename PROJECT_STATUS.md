@@ -440,3 +440,14 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - All 10,205 human decisions remain pending. Zero edges approved. Production approval remains false.
 - Latest full workflow run `48297349009` completed successfully, including affix inventory overlays, queue generation, conservative preassessment, and ledger compilation.
 - This work remains isolated on the research branch. `main` and the live app remain untouched.
+
+
+## Medical/scientific combining-form milestone validated
+
+- The reviewed affix inventory now contains 216 form labels: 139 prefix labels and 77 suffix labels. 1,546 of 1,762 labels remain unclassified.
+- The latest batch added 30 medical/scientific forms, including sero-, eigen-, techno-, agro-, histo-, mechano-, pharmaco-, vaso-, lipo-, gyro-, patho-, metallo-, pyro-, fluoro-, osmo-, cyclo-, onco-, oxy-, holo-, quadri-, normo-, hepato-, omni-, pluri-, thio-, milli-, hemo-, dorso-, adipo-, and andro-.
+- The clean classified-affix edge queue now contains 10,251 edge records: 7,787 suffix/final-combining-form edges and 2,464 prefix/initial-combining-form edges.
+- Automated triage: 7,153 likely derivational formation candidates, 1,694 sense-review cases, 1,399 pending, and 5 likely inflectional/non-derivational.
+- All 10,251 human decisions remain pending. Zero edges approved. Production approval remains false.
+- Latest workflow run `48298154077` completed successfully.
+- Branch comparison remains isolated from `main`; no live app or production vocabulary changes have been made.

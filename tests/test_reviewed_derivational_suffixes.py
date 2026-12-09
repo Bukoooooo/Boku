@@ -698,5 +698,25 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
         self.assertFalse(record["production_approved"])
         self.assertIn("generation, origin", record["rationale"])
 
+
+    def test_twenty_ninth_batch_preserves_similative_and_evaluative_suffixes(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "suffix:esque": ("similative_suffix", "medium"),
+            "suffix:ette": ("evaluative_diminutive_suffix", "medium"),
+            "suffix:ling": ("multisense_noun_and_adverb_suffix", "medium"),
+        }
+        for affix_id, (classification, confidence) in expected.items():
+            record = by_id[affix_id]
+            self.assertEqual(record["classification"], classification)
+            self.assertEqual(record["confidence"], confidence)
+            self.assertTrue(record["source_ids"])
+            self.assertEqual(record["edge_review_status"], "pending")
+            self.assertFalse(record["edge_approved"])
+            self.assertFalse(record["production_approved"])
+        self.assertIn("resembling", by_id["suffix:esque"]["rationale"])
+        self.assertIn("imitation", by_id["suffix:ette"]["rationale"])
+        self.assertIn("derogatory", by_id["suffix:ling"]["rationale"])
+
 if __name__ == "__main__":
     unittest.main()

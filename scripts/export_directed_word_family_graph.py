@@ -476,10 +476,17 @@ def main():
             )
             distinct_anchor_lemmas = {lemma for group in separated_groups for lemma in group}
             if len(separated_groups) >= 2 and len(distinct_anchor_lemmas) >= 2:
+                group_sizes = [len(set(group)) for group in separated_groups]
+                anchor_lemmas_separated = {
+                    lemma for group in separated_groups for lemma in group
+                }
                 anchor_separating_bridges.append({
                     "node_id": bridge,
                     "degree": degree[bridge],
                     "is_anchor": bridge in anchor_node_ids,
+                    "separated_component_count": len(separated_groups),
+                    "separated_anchor_lemma_count": len(anchor_lemmas_separated),
+                    "anchor_balance_score": min(group_sizes) if group_sizes else 0,
                     "separated_anchor_groups": separated_groups,
                 })
         cluster_review_details.append({
@@ -678,7 +685,9 @@ def main():
         if item["anchor_separating_bridge_nodes"]:
             separating_preview = sorted(
                 item["anchor_separating_bridge_nodes"],
-                key=lambda node: (node["is_anchor"], node["degree"], node["node_id"])
+                key=lambda node: (-node["anchor_balance_score"],
+                                  -node["separated_anchor_lemma_count"],
+                                  node["is_anchor"], node["degree"], node["node_id"])
             )[:5]
             cluster_lines.append("- **Bridge nodes separating Boku anchors:** %s total; showing up to 5 lower-degree/non-anchor connectors first: %s" % (
                 len(item["anchor_separating_bridge_nodes"]),

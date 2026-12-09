@@ -89,3 +89,15 @@
 - Case study: `cluster:2293:0` combines magnetic/electromagnetic and logic/logical anchors. `magnetologic#adjective` has two incoming paths, from `logic#adjective` via `magneto-` and from `magnetology#noun` via `-ic`. This is a candidate shared derivative / combining-form bridge, not permission to merge both entire families.
 - Added `docs/WORD_FAMILY_BRIDGE_CASE_STUDY.md` with source rows and data-model implications.
 - Next: research a source-backed inventory of English combining forms and compound-forming elements, then classify prefix-labelled edges without rewriting original source annotations.
+
+
+## 2026-12-09: Combining-form candidate inventory and edge matching
+
+- Added `data/research/combining_forms_candidates.json`, a 31-record research-only subset of LexiRoot's MIT-licensed morpheme inventory.
+- Preserved the LexiRoot source blob SHA and original positions/meanings/examples. Added `data/research/COMBINING_FORM_THIRD_PARTY_NOTICES.md` with LexiRoot and upstream MIT notices.
+- Added `docs/COMBINING_FORM_RESEARCH.md`, documenting the distinction between ordinary affixes, bound roots, combining forms, and neoclassical compounds, plus license and source-quality limitations.
+- Extended the directed graph exporter to annotate prefix-labelled edges whose morpheme matches a candidate form. The original MorphyNet `type` and `morpheme` remain unchanged; candidate labels are unreviewed and do not approve edges.
+- Initial match: 7,549 prefix edge records across 28 of the 31 candidate forms. Highest counts include `micro` (1,192), `bio` (919), `photo` (626), `neuro` (516), and `auto` (506).
+- The match report is a triage queue, not 7,549 accepted relationships. The inventory itself does not create word-family edges.
+- A first CI run passed tests and generated the report, but the artifact path was missing. The workflow was corrected to include the report, candidate JSON, and third-party notices in the artifact; the rerun is in progress.
+- Next: review the matched candidate forms and distinguish ordinary prefixes from combining forms on a per-morpheme basis. Do not apply a bulk reclassification.

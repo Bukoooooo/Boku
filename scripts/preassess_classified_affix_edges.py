@@ -560,6 +560,52 @@ SUFFIX_FOURTH_BATCH_RULES = {
         ("adjective", "noun"): ("needs_sense_review", "low", "Some lexicalized nouns such as names of fields may end in -s without being ordinary plural forms. Verify the target sense; do not assume a productive derivational suffix."),
         ("adjective", "adverb"): ("needs_sense_review", "low", "A small number of lexicalized adverbs end in -s. Confirm the target's lexical meaning and whether the ending is derivational or fossilized."),
     },
+    "suffix:in": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -in ending is a specialized chemical/biochemical noun-forming suffix, often related to -ine. Verify that the target is a scientific compound name and that the source is the immediate base."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some technical -in nouns are based on adjectival forms. Confirm the domain-specific meaning and immediate source."),
+    },
+    "suffix:le": {
+        ("noun", "noun"): ("needs_sense_review", "low", "The spelling -le represents several historical suffixes and unrelated endings, including diminutive and instrumental nouns. Do not infer a derivation from spelling alone."),
+        ("verb", "verb"): ("needs_sense_review", "medium", "Some -le verbs have historical frequentative or diminutive force, but many are lexicalized or unrelated. Verify the actual historical/semantic relationship."),
+        ("verb", "noun"): ("needs_sense_review", "low", "Some nouns ending in -le have agentive or instrumental histories, but the surface ending is highly heterogeneous. Check etymology and sense."),
+        ("adjective", "adjective"): ("needs_sense_review", "low", "Some historical -le adjectives reflect older suffixes; verify the base and meaning rather than relying on the ending."),
+    },
+    "suffix:o": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -o ending may be a colloquial suffix or the result of clipping a longer noun. Distinguish these processes and verify the base."),
+        ("adjective", "noun"): ("needs_sense_review", "medium", "The -o suffix can form colloquial or derogatory person/thing nouns from adjectives. Check the target's register and intended sense."),
+        ("adjective", "adjective"): ("needs_sense_review", "low", "Some colloquial -o formations are adjectival. Confirm the target's register and meaning."),
+        ("noun", "adjective"): ("needs_sense_review", "low", "Some colloquial -o formations are adjectival, but clipping and lexicalization are common. Verify the target sense."),
+    },
+    "suffix:son": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -son ending forms patronymic/matronymic surnames. Confirm the source is a personal name and that the target is a surname; inherited surnames are not ordinary lexical derivations."),
+    },
+    "suffix:woman": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The free element woman forms gendered role/person compounds. Verify the role sense and compound base; consider whether the target is an established lexical item."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some -woman formations use adjectival or group descriptors as the first element. Verify the intended role/person sense and compound structure."),
+    },
+    "suffix:ville": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -ville element forms real place names and informal nonce locatives. Verify whether the target is a toponym or a playful place/condition name."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Informal -ville formations may attach to adjectives to name a place or state. Confirm the target's intended locative or humorous sense."),
+    },
+    "suffix:work": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The free noun work is a second element in compounds naming an activity, product, material, or result. Verify compound meaning and immediate base."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some work compounds use adjectival first elements. Confirm the target's compound meaning and source."),
+        ("verb", "noun"): ("needs_sense_review", "low", "Some work compounds relate to verbal bases. Confirm that the target is a compound and the source is its immediate first element."),
+    },
+    "suffix:land": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The free noun land forms compounds and place names. Verify the territory/landscape meaning and distinguish proper names from ordinary lexical compounds."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some land compounds use adjectival first elements. Confirm the target's geographic meaning and direct compound base."),
+    },
+    "suffix:side": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The locative -side pattern may be a compound or suffixoid. Verify the target's area/position meaning and the role of the independent noun side."),
+        ("noun", "adjective"): ("needs_sense_review", "low", "The -side element can form locative adjectives. Confirm the target's positional meaning and whether the formation is compound or suffixoid."),
+        ("noun", "adverb"): ("needs_sense_review", "low", "The -side element can form locative adverbs. Confirm the target's positional meaning and lexical status."),
+        ("adjective", "adjective"): ("needs_sense_review", "low", "Some -side adjectives are locative formations from adjectival bases. Verify the target's meaning and immediate base."),
+    },
+    "suffix:fest": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -fest combining form denotes a festival or event associated with the first element. Confirm the event sense and distinguish it from ordinary compounds."),
+        ("verb", "noun"): ("needs_sense_review", "low", "Some -fest event nouns use verbal bases. Verify the event meaning and direct base."),
+    },
 }
 
 

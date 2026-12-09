@@ -107,7 +107,6 @@ main{width:100%;}
  <div class="field"><label for="voice">Audio voice</label><select id="voice"><option value="">Default English voice</option></select></div>
  <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="light">Bright</option></select></div>
  <div class="field"><label for="brightness">Brightness · <span id="brightLabel">100%</span></label><input id="brightness" type="range" min="65" max="125" value="100"></div>
- <div class="field"><label for="searchLayout">Search and filter layout</label><select id="searchLayout"><option value="separated">Separate</option><option value="combined">Together</option></select></div>
  </section></div></header>
 <main>
 <section class="toolbar separated" id="wordToolbar">
@@ -2489,7 +2488,7 @@ function check(id){const w=words.find(x=>x.id===id),input=document.querySelector
 function editChunks(id){const w=words.find(x=>x.id===id);const current=w.chunks.join('|');const answer=prompt(`Edit the chunks for "${w.word}". Separate chunks with |\\nExample: Bea|Uti|Ful`,current);if(answer===null)return;const parts=answer.split('|').map(x=>x.trim()).filter(Boolean);if(!parts.length||parts.join('').toLowerCase()!==w.word.toLowerCase()){alert('The chunks must join together to spell the word exactly.');return}if(w.custom){const item=custom.find(x=>x.word===w.word);item.chunks=parts}else{chunkEdits[w.word]=parts.join('|')}persist();location.reload()}
 $('search').oninput=()=>{currentPage=0;render()};$('filter').onchange=()=>{currentPage=0;render()};
 $('settingsToggle').onclick=()=>{const panel=$('headerControls'),opening=panel.classList.contains('hidden');panel.classList.toggle('hidden',!opening);$('settingsToggle').setAttribute('aria-expanded',String(opening));};
-const searchLayout=$('searchLayout'),wordToolbar=$('wordToolbar');let savedSearchLayout='separated';try{savedSearchLayout=localStorage.getItem('bokuSearchLayout')||'separated'}catch(e){}if(!['separated','combined'].includes(savedSearchLayout))savedSearchLayout='separated';searchLayout.value=savedSearchLayout;wordToolbar.classList.toggle('separated',savedSearchLayout==='separated');searchLayout.onchange=()=>{const separated=searchLayout.value==='separated';wordToolbar.classList.toggle('separated',separated);try{localStorage.setItem('bokuSearchLayout',searchLayout.value)}catch(e){}};
+
 $('theme').onchange=()=>document.body.classList.toggle('light',$('theme').value==='light');
 $('brightness').oninput=()=>{$('brightLabel').textContent=$('brightness').value+'%';document.body.style.filter=`brightness(${$('brightness').value/100})`};
 $('addToggle').onclick=()=>$('addPanel').classList.toggle('hidden');$('cancelAdd').onclick=()=>$('addPanel').classList.add('hidden');

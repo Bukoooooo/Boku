@@ -130,3 +130,14 @@
 - Post-run inspection caught a packaging omission: the workflow generated the boundary queue and learner graph successfully, but the upload-artifact path list did not yet include those five new outputs/ledger. The next workflow patch adds them explicitly so downloadable artifacts contain the new review work.
 - The learner graph compiler is being hardened to emit complete lexical node records and use iterative cycle detection, avoiding recursion-depth failure for large reviewed families.
 - `main` and production application files remain untouched.
+
+
+## 2026-12-09: Boundary diagnostics artifact verified
+
+- Corrected the workflow artifact manifest and completed full research workflow run #572 successfully: https://github.com/Bukoooooo/Boku/actions/runs/48318716896.
+- Verified artifact ID `16292074592` contains the boundary-review JSON, boundary-review Markdown, learner graph JSON/Markdown, and the empty family-boundary decision ledger.
+- Verified boundary queue output: 6,027 clusters prioritized, 146 split source components, 202 cross-cluster edges, 1,449 clusters with anchor-separating bridges, and 423 clusters with multi-parent anchor bridges.
+- The learner graph output correctly contains zero approved families and zero emitted edges while the human decision ledger is empty.
+- Hardened tree compilation with iterative cycle detection, complete lexical node records, anchor validation, duplicate edge-ID checks, and a regression test for a 1,305-node acyclic family.
+- The research branch is 580 commits ahead of `main`, zero behind; `main` remains at its prior commit. No production files were changed.
+- Next: make the boundary queue more useful for expert review by surfacing the actual separated anchor groups alongside each structural bridge hint. These remain diagnostic signals, not approval decisions.

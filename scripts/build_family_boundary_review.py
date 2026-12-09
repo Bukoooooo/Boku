@@ -26,7 +26,9 @@ def main():
           'edge_ids':c.get('edge_ids',[]),'review_reasons':reasons,
           'potential_bridge_node_ids':[x.get('node_id') for x in d.get('potential_bridge_nodes',[])],
           'anchor_separating_bridge_node_ids':[x.get('node_id') for x in d.get('anchor_separating_bridge_nodes',[])],
+          'anchor_separating_bridge_details':d.get('anchor_separating_bridge_nodes',[]),
           'multi_parent_anchor_bridge_node_ids':[x.get('node_id') for x in d.get('multi_parent_anchor_bridge_nodes',[])],
+          'multi_parent_anchor_bridge_details':d.get('multi_parent_anchor_bridge_nodes',[]),
           'triage_priority_score':score,'triage_only':True,'boundary_status':'needs_human_review','approved':False})
     clusters.sort(key=lambda x:(-x['triage_priority_score'],-x['member_count'],x['cluster_id']))
     cross=[{**e,'triage_only':True,'human_decision':'pending','approved':False}
@@ -50,6 +52,11 @@ def main():
     lines += ['', '## Highest-priority clusters','', '| Cluster | Members | Edges | Anchors | Bridge hints | Reasons |','|---|---:|---:|---:|---:|---|']
     for c in clusters[:250]:
         lines.append(f"| `{c['cluster_id']}` | {c['member_count']} | {c['edge_count']} | {', '.join(c['anchor_lemmas']) or 'none'} | {len(c['anchor_separating_bridge_node_ids'])} | {', '.join(c['review_reasons']) or 'structural review'} |")
+    lines += ['', '## Anchor-separating bridge samples','', '| Cluster | Bridge node | Incoming parents | Separated components | Anchor groups after removal |','|---|---|---:|---:|---|']
+    for c in clusters[:250]:
+        for bridge in c['anchor_separating_bridge_details'][:2]:
+            groups = ' / '.join(', '.join(group) for group in bridge.get('separated_anchor_groups',[])[:4])
+            lines.append(f"| `{c['cluster_id']}` | `{bridge.get('node_id')}` | {bridge.get('distinct_parent_count',0)} | {bridge.get('separated_component_count',0)} | {groups} |")
     lines += ['', '## Split source components','', '| Component | Cluster count | Clusters | Cross-cluster edges |','|---:|---:|---|---:|']
     for c in split: lines.append(f"| {c['source_component_index']} | {len(c['cluster_ids'])} | {', '.join(c['cluster_ids'])} | {len(c['cross_cluster_edge_ids'])} |")
     lines += ['', '## Cross-cluster edge triage','', '| Edge ID | Relationship | POS | Morpheme | Triage | Source rows | Validation warnings |','|---|---|---|---|---|---|---|']

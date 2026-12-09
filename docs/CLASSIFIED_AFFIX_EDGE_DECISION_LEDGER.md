@@ -39,3 +39,10 @@ The compiler checks duplicate IDs, stale IDs, source/target/affix identity, sour
 - Form-level affix classification is not edge-level proof.
 - No edge is automatically approved.
 - No production vocabulary or application file is modified.
+
+
+## Automated preliminary triage
+
+The workflow runs `scripts/preassess_classified_affix_edges.py` before compiling the ledger. It applies a conservative table of reviewed affix senses and source-to-target POS transitions. Only explicit, expected combinations receive a positive preliminary candidate label. Ambiguous, layered, comparative, mixed-function, or unsupported transitions are routed to sense review or left pending.
+
+This is not human review. Every generated entry keeps `human_decision: pending`, `human_review_status: pending`, `edge_approved: false`, and `production_approved: false`. The committed manual ledger overrides generated triage for matching edge IDs. New manual decisions must retain the exact affix ID, source, target, and source rows.

@@ -292,14 +292,13 @@ SUFFIX_SECOND_BATCH_RULES = {
         ("adjective", "adverb"): ("likely_valid_derivational_formation", "medium", "The directional -ward suffix can form adverbs from adjectival bases; check lexicalized meanings."),
     },
     "suffix:proof": {
-        ("noun", "adjective"): ("needs_sense_review", "medium", "The reviewed element is a free compound element meaning resistant to or protected against, not a bound suffix. Check whether this edge is compounding rather than derivational suffixation."),
-        ("adjective", "adjective"): ("needs_sense_review", "low", "The reviewed element is lexical and compound-like rather than a bound suffix; verify the source-target structure."),
+        ("noun", "adjective"): ("likely_valid_derivational_formation", "high", "Cambridge explicitly defines -proof as a suffix meaning protecting against or not damaged by the base. The noun-to-adjective transition is compatible with this protective suffix sense."),
     },
     "suffix:head": {
-        ("noun", "noun"): ("needs_sense_review", "medium", "Head is an independent noun used as a second element in compounds. Check for compounding rather than suffixation."),
+        ("noun", "noun"): ("needs_sense_review", "medium", "The historical -head suffix means state or condition and survives mainly in a few lexicalized forms. Verify that the target uses this suffixal sense rather than the independent noun head."),
     },
     "suffix:ware": {
-        ("noun", "noun"): ("needs_sense_review", "medium", "Ware is an independent lexical element in compounds such as hardware/software. Check for compounding rather than suffixation."),
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -ware element has traditional compound uses and a productive computing suffixal sense. Determine which formation applies to the individual target."),
     },
     "suffix:scape": {
         ("noun", "noun"): ("needs_sense_review", "medium", "Scape is a compound element meaning scene or view; determine whether the edge is compounding rather than bound suffixation."),

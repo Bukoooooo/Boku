@@ -20,7 +20,7 @@ def sha256(path):
     return digest.hexdigest()
 
 
-def build_inventory(candidates, reviewed_suffixes=None, reviewed_combining_forms=None):
+def build_inventory(candidates, reviewed_suffixes=None, reviewed_combining_forms=None, reviewed_prefixes=None):
     groups = {}
     edge_count = 0
     for group in candidates.get("groups", []):
@@ -105,6 +105,25 @@ def build_inventory(candidates, reviewed_suffixes=None, reviewed_combining_forms
                 if isinstance(index, int) and 0 <= index < len(source_records)
             ]
             record["classification_source"] = "data/research/derivational_suffixes_reviewed.json"
+
+    if reviewed_prefixes:
+        source_records = reviewed_prefixes.get("shared_sources", [])
+        reviewed = {item["affix_id"]: item for item in reviewed_prefixes.get("records", [])}
+        for record in records:
+            if record["affix_type"] != "prefix":
+                continue
+            overlay = reviewed.get(record["affix_id"])
+            if not overlay:
+                continue
+            record["classification"] = overlay.get("reviewed_class")
+            record["classification_confidence"] = overlay.get("confidence")
+            record["classification_rationale"] = overlay.get("rationale", "")
+            record["classification_sources"] = [
+                source_records[index]
+                for index in overlay.get("source_ids", [])
+                if isinstance(index, int) and 0 <= index < len(source_records)
+            ]
+            record["classification_source"] = "data/research/derivational_prefixes_reviewed.json"
 
     if reviewed_combining_forms:
         for overlay in reviewed_combining_forms.get("records", []):
@@ -191,6 +210,7 @@ def main():
     parser.add_argument("--report", required=True, type=Path)
     parser.add_argument("--reviewed-suffixes", type=Path)
     parser.add_argument("--reviewed-combining-forms", type=Path)
+    parser.add_argument("--reviewed-prefixes", type=Path)
     args = parser.parse_args()
 
     raw = args.candidates.read_bytes()
@@ -201,7 +221,10 @@ def main():
     reviewed_combining_forms = None
     if args.reviewed_combining_forms:
         reviewed_combining_forms = json.loads(args.reviewed_combining_forms.read_text(encoding="utf-8"))
-    records, stats = build_inventory(candidates, reviewed_suffixes, reviewed_combining_forms)
+    reviewed_prefixes = None
+    if args.reviewed_prefixes:
+        reviewed_prefixes = json.loads(args.reviewed_prefixes.read_text(encoding="utf-8"))
+    records, stats = build_inventory(candidates, reviewed_suffixes, reviewed_combining_forms, reviewed_prefixes)
     source_sha = hashlib.sha256(raw).hexdigest()
     payload = {
         "schema_version": 1,
@@ -218,6 +241,8 @@ def main():
         "reviewed_suffixes_sha256": sha256(args.reviewed_suffixes) if args.reviewed_suffixes else None,
         "reviewed_combining_forms_path": str(args.reviewed_combining_forms) if args.reviewed_combining_forms else None,
         "reviewed_combining_forms_sha256": sha256(args.reviewed_combining_forms) if args.reviewed_combining_forms else None,
+        "reviewed_prefixes_path": str(args.reviewed_prefixes) if args.reviewed_prefixes else None,
+        "reviewed_prefixes_sha256": sha256(args.reviewed_prefixes) if args.reviewed_prefixes else None,
         "stats": stats,
         "affixes": records,
     }

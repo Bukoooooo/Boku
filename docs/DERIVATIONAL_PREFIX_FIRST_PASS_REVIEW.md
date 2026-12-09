@@ -178,3 +178,19 @@ Eleven further initial combining forms have been classified:
 Evidence is recorded per form from Collins English Dictionary, with NIST's official [SI prefix table](https://www.nist.gov/pml/owm/metric-si-prefixes) supporting atto-. Collins documents the allomorphs and polysemous senses noted above.
 
 The 11 labels account for 182 MorphyNet source edge records. This is a workload count, not validation. Every individual edge remains pending and no production family links are created by these classifications.
+
+## Eighth pass: clipped, historical, and technical prefixes
+
+Five additional prefix labels have been classified with sense-specific cautions:
+
+| Form | Classification | Main sense / caution |
+|---|---|---|
+| perma- | Clipped form of permanent | Informal prefix/combining form indicating a fixed or lasting state (perma-tan, permaban, permadeath). Many formations are playful or nonce. |
+| ur- | Homonymous Germanic and Greek elements | Germanic ur- means earliest/original/primitive; a separate Greek ur-/uro- element refers to urine or the urinary tract. Keep the senses separate. |
+| viro- | Virus-related scientific combining form | Refers to viruses or virus-related processes and concepts (virotherapy, virotoxin, virochemistry). |
+| visuo- | Vision/sight scientific combining form | Derived by surface analysis from visual; used in psychology, neuroscience, and cognitive science (visuospatial, visuomotor). Variant visu-. |
+| yester- | Archaic previous-period combining form | Refers to yesterday or the previous corresponding period (yestereve, yesternight, yesterweek, yesteryear); now largely unproductive. |
+
+Evidence: Collins [perma-](https://www.collinsdictionary.com/dictionary/english/perma); Oxford [ur-](https://www.oxfordlearnersdictionaries.com/definition/english/ur) and Collins [ur-](https://www.collinsdictionary.com/us/dictionary/english/ur); the American Heritage Dictionary [viro-/vir-](https://www.ahdictionary.com/word/search.html?id=V5123800); Wiktionary [visuo-](https://en.wiktionary.org/wiki/visuo-) and APA Dictionary of Psychology [visuospatial sketchpad](https://dictionary.apa.org/visuospatial-sketchpad); Collins [yester-](https://www.collinsdictionary.com/dictionary/english/yester).
+
+The MorphyNet inventory contains 24 source records labelled perma-, 24 ur-, 17 viro-, 18 visuo-, and 23 yester-, for 106 source annotations. These are not verified family relationships. All supported POS patterns remain in human sense review. The Germanic/Greek homonyms under ur- remain distinct. No edge or production approvals are created.

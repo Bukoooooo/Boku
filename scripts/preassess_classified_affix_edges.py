@@ -921,11 +921,66 @@ SUFFIX_EIGHTH_BATCH_RULES = {
 }
 
 
+# Sixteenth suffix batch: learned endings, chemical nomenclature, and libfixes.
+SUFFIX_NINTH_BATCH_RULES = {
+    "suffix:ean": {
+        ("noun","adjective"):("needs_sense_review","medium","-ean is an orthographic/allomorphic variant in the -an/-ian family. Verify the named place/person relation, stem changes, and exact suffix boundary."),
+        ("noun","noun"):("needs_sense_review","low","Some -ean-labelled targets are lexicalized nouns or proper-name derivatives. Verify the target sense and whether the ending is actually -an/-ian."),
+        ("adjective","noun"):("needs_sense_review","low","Verify the lexicalized or nominal use and the actual suffix boundary."),
+    },
+    "suffix:rix": {
+        ("noun","noun"):("needs_sense_review","medium","The source label -rix usually reflects replacement of -tor by the learned feminine agent ending -trix, not a freely added suffix. Verify the stem alternation and historical/register status."),
+        ("verb","noun"):("needs_sense_review","medium","Some -trix forms correspond to verbal agent bases through stem replacement. Verify the -tor/-trix relation and avoid treating -rix as independently productive."),
+    },
+    "suffix:uria": {
+        ("noun","noun"):("needs_sense_review","medium","Medical -uria denotes a urine condition or presence/excretion of a substance in urine. Verify the clinical meaning and the named substance/organism."),
+        ("adjective","noun"):("needs_sense_review","low","Verify the medical urine-condition sense and the technical base."),
+    },
+    "suffix:mobile": {
+        ("noun","noun"):("needs_sense_review","medium","-mobile is a combining form extracted from automobile for vehicles/mobile service units. Verify the target is a vehicle/service unit and review nonce or commercial coinages."),
+        ("adjective","noun"):("needs_sense_review","low","Verify the vehicle/mobile-service meaning and adjectival base."),
+        ("verb","noun"):("needs_sense_review","low","Some playful -mobile coinages may use verbal bases. Verify the target and lexical status."),
+        ("noun","verb"):("needs_sense_review","low","Some -mobile targets are used as verbs. Verify the intended vehicle-related meaning and conversion path."),
+    },
+    "suffix:cast": {
+        ("noun","noun"):("needs_sense_review","medium","-cast is a splinter extracted from broadcast and forms media/data transmission terms. Verify the broadcast/transmission sense and distinguish the independent verb cast."),
+        ("noun","verb"):("needs_sense_review","medium","Some -cast splinters form verbs meaning to transmit/distribute media or data. Verify the target's broadcast sense."),
+        ("adjective","noun"):("needs_sense_review","low","Verify that the target is a transmission/media term rather than an ordinary compound with cast."),
+        ("adjective","verb"):("needs_sense_review","low","Verify the broadcast-splinter meaning and lexical status."),
+        ("verb","noun"):("needs_sense_review","low","Verify the target is a media/data transmission term and the base is immediate."),
+        ("verb","verb"):("needs_sense_review","low","Verify the broadcast/transmission meaning and distinguish ordinary verb compounds."),
+    },
+    "suffix:ene": {
+        ("noun","noun"):("needs_sense_review","medium","-ene has technical chemical nomenclature and separate lexical/demonymic uses. Verify the target's chemical class or nonchemical sense and the immediate base."),
+        ("adjective","noun"):("needs_sense_review","low","Some -ene nouns may be lexicalized or learned formations. Confirm the chemical/demonymic analysis."),
+        ("noun","adjective"):("needs_sense_review","low","Some -ene adjectives are demonymic/relational rather than chemical. Verify the place/name base and suffix boundary."),
+    },
+    "suffix:ergic": {
+        ("noun","adjective"):("needs_sense_review","medium","Technical -ergic means activated by, sensitive to, releasing, or resembling the effect of a specified substance/phenomenon. Verify the biochemical/physiological relation."),
+        ("adjective","adjective"):("needs_sense_review","low","Verify the technical sense and whether the base is immediate or clipped."),
+    },
+    "suffix:tastic": {
+        ("noun","adjective"):("needs_sense_review","medium","Playful -tastic is a libfix extracted from fantastic. Verify the evaluative/sarcastic meaning, informal register, and whether the form is established or nonce."),
+        ("adjective","adjective"):("needs_sense_review","low","Verify the informal evaluative meaning and source adjective."),
+        ("verb","adjective"):("needs_sense_review","low","Verify the playful evaluative meaning, base, and lexical status."),
+    },
+    "suffix:long": {
+        ("noun","adjective"):("needs_sense_review","medium","Long is an independent adjective used as a second element in duration compounds. Verify the period-duration meaning; distinguish lexicalized direction/manner forms."),
+        ("noun","adverb"):("needs_sense_review","low","Some -long forms such as headlong are lexicalized direction/manner adverbs, not duration suffixations. Verify the sense."),
+        ("verb","adjective"):("needs_sense_review","low","Verify the compound structure and duration or direction/manner sense."),
+    },
+    "suffix:ade": {
+        ("noun","noun"):("needs_sense_review","medium","-ade has multiple action/result/participant/beverage senses and many lexicalized forms. Verify the specific target meaning and immediate base."),
+        ("noun","verb"):("needs_sense_review","low","Some -ade-labelled records may be back-formations or conversions from lexicalized nouns. Verify the verb sense and direction of derivation."),
+    },
+}
+
+
 def make_assessment(edge):
     affix_id = edge.get("affix_id")
     source_pos = edge.get("source", {}).get("pos")
     target_pos = edge.get("target", {}).get("pos")
-    rule = (RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SECOND_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_FOURTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FOURTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FIFTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SIXTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SEVENTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_EIGHTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)))
+    rule = (RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SECOND_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_FOURTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FOURTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FIFTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SIXTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SEVENTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_EIGHTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_NINTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)))
     if rule:
         status, confidence, rationale = rule
     else:

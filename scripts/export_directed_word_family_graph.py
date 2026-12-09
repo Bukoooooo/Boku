@@ -575,8 +575,8 @@ def main():
         "large_exploratory_clusters": len(large_clusters),
         "clusters_with_multiple_boku_anchors": len(multiple_anchor_clusters),
         "clusters_needing_boundary_review": len(cluster_review_details),
-        "prefix_edges_matching_combining_form_candidates": len(combining_form_edge_candidates),
-        "distinct_combining_form_candidates_matched": len({
+        "prefix_edges_matching_morpheme_classification_candidates": len(combining_form_edge_candidates),
+        "distinct_morpheme_candidates_matched": len({
             edge["morpheme_classification_candidate"]["form"]
             for edge in combining_form_edge_candidates
         }),
@@ -621,10 +621,10 @@ def main():
         "nodes_with_multiple_incoming_edges": multiple_parent_nodes,
         "multiple_parent_details": multiple_parent_details,
         "cluster_review_details": cluster_review_details,
-        "combining_form_edge_candidate_ids": [
+        "morpheme_classification_candidate_edge_ids": [
             edge["edge_id"] for edge in combining_form_edge_candidates
         ],
-        "combining_form_inventory_source": combining_inventory_source,
+        "morpheme_classification_inventory_source": combining_inventory_source,
         "cycle_edge_ids": cycle_edge_ids,
         "integrity_warnings": integrity_warnings,
     }
@@ -924,8 +924,8 @@ def main():
     args.cluster_review_report.write_text("\n".join(cluster_lines) + "\n", encoding="utf-8")
 
     combining_lines = [
-        "# Combining-form candidate edge review", "",
-        "These are prefix-labelled source edges whose morpheme matches an unreviewed candidate in the separate combining-form inventory.",
+        "# Morpheme-classification candidate edge review", "",
+        "These are prefix-labelled source edges whose morpheme matches an unreviewed candidate in the separate morpheme-classification inventory, which includes combining-form, ambiguous-prefix, bound-root, and free/clipped-base candidates.",
         "The original MorphyNet edge type and morpheme are unchanged. No edge is reclassified or approved.",
         "Candidate classes come from a research-only inventory and require individual review.", "",
         "**Matched prefix edges:** %s" % len(combining_form_edge_candidates),

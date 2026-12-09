@@ -32,6 +32,7 @@ input[type=text]{min-width:0}input:focus,select:focus,button:focus-visible{outli
 .chunks{color:var(--accent);font-size:19px;font-weight:700;margin:3px 0 12px;overflow-wrap:anywhere}
 .chunks-row{display:flex;align-items:center;gap:8px;margin:3px 0 12px}.chunks-row .chunks{flex:1;min-width:0;margin:0}.chunk-edit{flex:0 0 auto;width:34px;height:34px;padding:0;display:grid;place-items:center;font-size:19px;line-height:1;border-radius:9px;color:var(--muted)}.chunk-edit:hover{color:var(--text);border-color:var(--accent)}
 .definition{color:var(--muted);margin:0 0 12px}
+.word-family{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:0 0 13px;font-size:14px;color:var(--muted)}.word-family-label{font-weight:700;color:var(--text)}.family-link{appearance:none;border:0;background:transparent;color:var(--accent);padding:0;min-height:0;border-radius:0;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;font:inherit;cursor:pointer}.family-link:hover{text-decoration-style:solid;border:0}.family-separator{color:var(--muted)}
 .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .answer-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .answer-row input{flex:1;min-width:180px;background:var(--bg)}
@@ -2431,6 +2432,28 @@ async function loadWordMetadata(){
  try{const response=await fetch('./word-metadata.json',{cache:'no-store'});if(!response.ok)throw new Error('Word metadata could not be loaded');Object.assign(wordMetadata,await response.json());render();}
  catch(error){console.warn('Boku word metadata unavailable:',error)}
 }
+const wordFamilies={};
+async function loadWordFamilies(){
+ try{
+  const response=await fetch('./word-families.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('Word-family data could not be loaded');
+  const data=await response.json();
+  for(const family of data.groups||[]){
+   for(const member of family.words||[]) wordFamilies[String(member).toLowerCase()]=family.words;
+  }
+  render();
+ }catch(error){console.warn('Boku word-family data unavailable:',error)}
+}
+function renderWordFamily(word){
+ const family=wordFamilies[word.word.toLowerCase()];
+ if(!family)return '';
+ const available=new Set(words.map(item=>item.word.toLowerCase()));
+ const members=[...new Set(family)].filter(member=>available.has(member.toLowerCase())&&member.toLowerCase()!==word.word.toLowerCase());
+ if(!members.length)return '';
+ return '<div class="word-family"><span class="word-family-label">Word family:</span> '+members.map((member,index)=>
+  (index?'<span class="family-separator">·</span>':'')+'<button type="button" class="family-link" data-family-word="'+esc(member)+'">'+esc(member)+'</button>'
+ ).join(' ')+'</div>';
+}
 async function loadVocabulary(){
  try{
   const response=await fetch('./vocabulary.json',{cache:'no-store'});
@@ -2474,6 +2497,7 @@ function render(){
   <div class="chunks-row"><div class="chunks">${w.chunks.map(esc).join(' – ')}</div><button class="chunk-edit" data-edit="${esc(w.id)}" title="Edit chunks" aria-label="Edit chunks for ${esc(w.word)}">✎</button></div>
   ${w.definition?`<p class="definition">${esc(w.definition)}</p>`:''}
   <div class="word-example"><strong>Root / base word:</strong> <b>${esc(w.root||w.word)}</b><div class="morph-example">${w.rootExample?`<b>Example:</b> ${esc(w.rootExample)}`:'<span class="muted">No root example added yet. Open Cambridge to see usage examples.</span>'}</div><div class="morph-note"><a href="${cambridgeUrl(w.root||w.word)}" target="_blank" rel="noopener">Cambridge Dictionary: ${esc(w.root||w.word)}</a></div></div>
+  ${renderWordFamily(w)}
   <div class="answer-row"><input type="text" data-answer="${esc(w.id)}" placeholder="Type the word here..." autocomplete="off" spellcheck="false"><button class="primary" data-check="${esc(w.id)}">Check spelling</button></div>
   <div class="feedback" data-feedback="${esc(w.id)}">${progress[w.id]||''}</div>
   <button class="example-panel-toggle" type="button" data-example-toggle="${esc(w.id)}" aria-expanded="false">✎ Write Your Own Sentence</button>
@@ -2488,6 +2512,7 @@ function render(){
  $('wordList').querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>check(b.dataset.check));
  $('wordList').querySelectorAll('[data-answer]').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')check(i.dataset.answer)}));
  $('wordList').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editChunks(b.dataset.edit));
+ $('wordList').querySelectorAll('[data-family-word]').forEach(b=>b.onclick=()=>{const target=b.dataset.familyWord;$('search').value=target;$('filter').value='all';currentPage=0;render();$('wordSection').scrollIntoView({behavior:'smooth',block:'start'});});
  $('wordList').querySelectorAll('[data-example-toggle]').forEach(b=>b.onclick=()=>{const panel=$('wordList').querySelector(`[data-example-panel="${CSS.escape(b.dataset.exampleToggle)}"]`);const opening=panel.classList.contains('hidden');panel.classList.toggle('hidden',!opening);b.setAttribute('aria-expanded',String(opening));b.textContent=opening?'✎ Close Sentence Practice':'✎ Write Your Own Sentence';if(opening)panel.querySelector('textarea')?.focus()});
  $('wordList').querySelectorAll('[data-sentence]').forEach(i=>i.addEventListener('input',()=>{sentenceDrafts[i.dataset.sentence]=i.value;persist()}));
  $('wordList').querySelectorAll('[data-sentence-check]').forEach(b=>b.onclick=()=>{const id=b.dataset.sentenceCheck,area=$('wordList').querySelector(`[data-sentence="${CSS.escape(id)}"]`),feedback=$('wordList').querySelector(`[data-sentence-feedback="${CSS.escape(id)}"]`),preview=$('wordList').querySelector(`[data-sentence-highlight="${CSS.escape(id)}"]`),word=words.find(w=>w.id===id)?.word||'',sentence=area.value.trim();if(!sentence){feedback.textContent='Write a sentence first.';feedback.className='sentence-check-feedback incorrect';preview.classList.add('hidden');return;}const lower=sentence.toLowerCase(),needle=word.toLowerCase();let cursor=0,highlighted='',found=false,at;while((at=lower.indexOf(needle,cursor))!==-1){const beforeOk=at===0||!/[A-Za-z]/.test(sentence[at-1]),endAt=at+needle.length,afterOk=endAt===sentence.length||!/[A-Za-z]/.test(sentence[endAt]);if(beforeOk&&afterOk){highlighted+=esc(sentence.slice(cursor,at))+'<mark>'+esc(sentence.slice(at,endAt))+'</mark>';cursor=endAt;found=true;}else{highlighted+=esc(sentence.slice(cursor,at+1));cursor=at+1;}}highlighted+=esc(sentence.slice(cursor));preview.innerHTML=highlighted;preview.classList.remove('hidden');feedback.textContent=found?'✓ The target word is spelled correctly and highlighted in your sentence.':'The word “'+word+'” is missing. Add it with the correct spelling.';feedback.className='sentence-check-feedback '+(found?'correct':'incorrect');sentenceDrafts[id]=area.value;persist();});
@@ -2701,6 +2726,7 @@ $('theme').value='dark';
 render();
 loadVocabulary();
 loadWordMetadata();
+loadWordFamilies();
 </script>
 <script>
 if ('serviceWorker' in navigator) {

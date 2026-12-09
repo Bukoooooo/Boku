@@ -278,3 +278,13 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - Human decisions remain pending for all 319. Zero edges approved; production approval false.
 - The three updates are backed by direct dictionary etymologies and definitions. They do not alter source graph edges or source rows.
 - Latest assessment update: `05923a47bb519b6b69499bc6c4756193f3dfa2bc`; documentation update: `b4de4aad64369db4560032d43e6650cf386836d7`.
+
+
+## Second targeted dictionary review update
+
+- The 319 clean combining-form edges have all received preliminary assessments.
+- Direct dictionary/specialist evidence resolved four additional sense-review flags: autofluorescence, autogenetic, autosemantic, and polyclinic.
+- Current preliminary totals: 306 likely candidates and 13 still requiring sense review.
+- All 319 human decisions remain pending. Zero edges approved. Production approval remains false.
+- Source graph edges and source rows remain unchanged.
+- Latest assessment update: `e3a22b14b5c692944ef50342ff353ee4cff1ce3e`; documentation update: `1d0a0653e6bd519f54b685795d0ac13e8ce1e461`.

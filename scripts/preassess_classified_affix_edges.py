@@ -282,11 +282,129 @@ PREFIX_RULES = {
 }
 
 
+SUFFIX_SECOND_BATCH_RULES = {
+    "suffix:ate": {
+        ("noun", "verb"): ("likely_valid_derivational_formation", "medium", "The reviewed -ate ending can form causative verbs from nouns; some formations use bound stems, so lexical base identity still needs review."),
+        ("adjective", "verb"): ("likely_valid_derivational_formation", "medium", "The reviewed -ate ending can form causative verbs from adjectives; verify the intended sense and whether the base is independent."),
+    },
+    "suffix:ward": {
+        ("noun", "adverb"): ("likely_valid_derivational_formation", "medium", "The directional -ward suffix forms adverbs indicating movement or orientation toward a place or state."),
+        ("adjective", "adverb"): ("likely_valid_derivational_formation", "medium", "The directional -ward suffix can form adverbs from adjectival bases; check lexicalized meanings."),
+    },
+    "suffix:proof": {
+        ("noun", "adjective"): ("needs_sense_review", "medium", "The reviewed element is a free compound element meaning resistant to or protected against, not a bound suffix. Check whether this edge is compounding rather than derivational suffixation."),
+        ("adjective", "adjective"): ("needs_sense_review", "low", "The reviewed element is lexical and compound-like rather than a bound suffix; verify the source-target structure."),
+    },
+    "suffix:head": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "Head is an independent noun used as a second element in compounds. Check for compounding rather than suffixation."),
+    },
+    "suffix:ware": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "Ware is an independent lexical element in compounds such as hardware/software. Check for compounding rather than suffixation."),
+    },
+    "suffix:scape": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "Scape is a compound element meaning scene or view; determine whether the edge is compounding rather than bound suffixation."),
+    },
+    "suffix:worthy": {
+        ("noun", "adjective"): ("needs_sense_review", "medium", "Worthy is an independent adjective used as a second compound element. Check for compounding rather than suffixation."),
+        ("verb", "adjective"): ("needs_sense_review", "medium", "Worthy is an independent adjective used as a second compound element. Check the immediate base and compound structure."),
+    },
+    "suffix:istic": {
+        ("noun", "adjective"): ("needs_sense_review", "medium", "The -istic ending may represent a layered -ist/-ism plus -ic formation. Confirm the immediate base."),
+        ("adjective", "adjective"): ("needs_sense_review", "medium", "The -istic ending may be layered or lexicalized; verify the source adjective and target sense."),
+    },
+    "suffix:ify": {
+        ("adjective", "verb"): ("likely_valid_derivational_formation", "medium", "The causative -ify suffix commonly forms verbs meaning make or cause to become from adjectives."),
+        ("noun", "verb"): ("likely_valid_derivational_formation", "medium", "The causative -ify suffix commonly forms verbs from nouns; check spelling alternations and lexical sense."),
+    },
+    "suffix:ery": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -ery suffix has place, activity, collection, and occupation senses. Verify which noun-forming sense applies."),
+        ("verb", "noun"): ("likely_valid_derivational_formation", "medium", "The -ery suffix can form nouns denoting an activity, practice, or place associated with a verb."),
+    },
+    "suffix:ification": {
+        ("verb", "noun"): ("needs_sense_review", "medium", "The target is commonly layered through -ify + -ation. Verify that the source verb is the immediate base."),
+    },
+    "suffix:oid": {
+        ("noun", "adjective"): ("likely_valid_derivational_formation", "medium", "The similative -oid suffix forms adjectives meaning resembling or shaped like the noun base."),
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -oid form can be a noun meaning something resembling the base; verify the lexical sense and immediate formation."),
+    },
+    "suffix:ary": {
+        ("noun", "adjective"): ("needs_sense_review", "medium", "The -ary suffix can form relational adjectives; confirm the target meaning and immediate base."),
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -ary suffix can form person/place/function nouns; confirm the target's specific sense."),
+    },
+    "suffix:ry": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -ry suffix forms several types of nouns, including collective, place, state, and occupation nouns. Verify the target sense."),
+        ("verb", "noun"): ("likely_valid_derivational_formation", "medium", "The -ry suffix can form nouns denoting a practice, activity, or result associated with a verb."),
+    },
+    "suffix:cy": {
+        ("adjective", "noun"): ("likely_valid_derivational_formation", "medium", "The -cy suffix commonly forms abstract nouns denoting a state, quality, or condition from adjectives."),
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -cy ending has several historical and allomorphic analyses; verify the source base."),
+    },
+    "suffix:ial": {
+        ("noun", "adjective"): ("likely_valid_derivational_formation", "medium", "The -ial suffix variant forms adjectives meaning relating to or characterized by a noun base; stem changes may occur."),
+    },
+    "suffix:ese": {
+        ("noun", "adjective"): ("likely_valid_derivational_formation", "medium", "The -ese suffix forms adjectives for nationality, language, or cultural association."),
+        ("noun", "noun"): ("likely_valid_derivational_formation", "medium", "The -ese suffix can form nouns for a person, language, or cultural group associated with the base."),
+    },
+    "suffix:ette": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -ette suffix can mark small size, imitation, or historical feminine forms; the target's sense must be checked."),
+    },
+    "suffix:esque": {
+        ("noun", "adjective"): ("likely_valid_derivational_formation", "medium", "The similative -esque suffix forms adjectives meaning in the style or manner of, or resembling, the noun base."),
+    },
+    "suffix:ance": {
+        ("verb", "noun"): ("likely_valid_derivational_formation", "medium", "The -ance suffix commonly forms abstract nouns denoting an action, process, state, or result from verbs."),
+    },
+    "suffix:ine": {
+        ("noun", "noun"): ("needs_sense_review", "low", "The ending -ine is highly multisense across chemical, biological, and general vocabulary. Verify the exact suffix sense and base."),
+        ("noun", "adjective"): ("needs_sense_review", "low", "The ending -ine has several adjectival and technical uses. Verify the exact lexical sense and source relation."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "The ending -ine is ambiguous and may reflect historical stem formation rather than productive suffixation."),
+    },
+    "suffix:ant": {
+        ("verb", "adjective"): ("needs_sense_review", "medium", "The -ant ending can form adjectives but may also be participial or learned. Distinguish derivation from participle."),
+        ("verb", "noun"): ("needs_sense_review", "medium", "The -ant ending can form agent nouns; verify the agent sense and immediate base."),
+    },
+    "suffix:wards": {
+        ("noun", "adverb"): ("likely_valid_derivational_formation", "medium", "The directional -wards ending forms adverbs; final -s is part of the conventional adverbial form, not a separate derivational step."),
+        ("adjective", "adverb"): ("likely_valid_derivational_formation", "medium", "The directional -wards ending forms adverbs; check the source adjective and lexicalized direction."),
+    },
+    "suffix:ence": {
+        ("verb", "noun"): ("likely_valid_derivational_formation", "medium", "The -ence suffix commonly forms abstract nouns denoting action, state, quality, or result from verbs."),
+        ("adjective", "noun"): ("likely_valid_derivational_formation", "medium", "The -ence suffix can form abstract nouns denoting a quality or state from adjectives."),
+    },
+    "suffix:ible": {
+        ("verb", "adjective"): ("likely_valid_derivational_formation", "medium", "The -ible suffix forms adjectives meaning capable of or able to be, commonly from Latin-derived verb stems."),
+    },
+    "suffix:ory": {
+        ("verb", "adjective"): ("needs_sense_review", "medium", "The -ory suffix can form adjectives meaning serving or relating to an action; verify the lexical sense."),
+        ("noun", "adjective"): ("needs_sense_review", "medium", "The -ory suffix can form relational adjectives; verify the immediate base."),
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -ory suffix can form place or function nouns; verify the target sense."),
+    },
+    "suffix:ster": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -ster suffix can form person nouns with informal or pejorative force; verify the target's lexical sense."),
+        ("verb", "noun"): ("needs_sense_review", "medium", "The -ster suffix can form person nouns associated with an activity; verify the agent relation."),
+    },
+    "suffix:ase": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The technical -ase suffix names enzymes. Confirm that the target is an enzyme acting on or associated with the source substance."),
+    },
+    "suffix:th": {
+        ("adjective", "noun"): ("likely_valid_derivational_formation", "medium", "The nominal -th suffix can form abstract nouns denoting a state or quality from adjectives."),
+        ("numeral", "numeral"): ("likely_inflectional_or_non_derivational", "medium", "The -th ending marks ordinal numerals and is inflectional, not a derivational family relation."),
+    },
+    "suffix:itis": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The medical suffix -itis denotes inflammation of the named organ or tissue. Confirm the anatomical base and target definition."),
+    },
+    "suffix:ome": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The technical -ome suffix denotes a complete set or totality, especially in biology. Confirm the source is the intended domain base."),
+    },
+}
+
+
 def make_assessment(edge):
     affix_id = edge.get("affix_id")
     source_pos = edge.get("source", {}).get("pos")
     target_pos = edge.get("target", {}).get("pos")
-    rule = RULES.get(affix_id, {}).get((source_pos, target_pos))
+    rule = RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SECOND_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos))
     if rule:
         status, confidence, rationale = rule
     else:

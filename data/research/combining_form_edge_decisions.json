@@ -8178,17 +8178,17 @@
       "form": "theo",
       "source": "terrorism",
       "target": "theoterrorism",
-      "preliminary_assessment": "needs_sense_review",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
       "assessment_confidence": "medium",
-      "assessment_rationale": "Theoterrorism denotes terrorism motivated or justified by religious belief. Theo- 'God/deity' is semantically compatible with terrorism, but this rare specialist formation requires independent lexical verification.",
+      "assessment_rationale": "Theoterrorism is documented in contemporary academic discussion as terrorism motivated by religious belief, and specialist lexical data analyzes the formation as theo- + terrorism. The Greek-derived theo- element denotes God or a deity. This appears to be a rare or coined technical/political term rather than a common dictionary headword, so the edge is a plausible combining-form compound but its usage status should remain documented.",
       "assessment_sources": [
         {
-          "name": "Collins English Dictionary",
-          "url": "https://www.collinsdictionary.com/"
+          "name": "Cambridge University Press, Theoterrorism v. Freedom of Speech, introduction",
+          "url": "https://www.cambridge.org/core/books/abs/theoterrorism-v-freedom-of-speech/introduction/556A974F74EB8276161B2B99E0D4CA9E"
         },
         {
-          "name": "Oxford Advanced Learner's Dictionary",
-          "url": "https://www.oxfordlearnersdictionaries.com/"
+          "name": "WatkinsX Dictionary, theoterrorism: from theo- + terrorism",
+          "url": "https://dictionary.watkinsx.com/word/theoterrorism"
         }
       ],
       "human_review_status": "pending",

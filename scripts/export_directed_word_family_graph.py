@@ -236,6 +236,8 @@ def main():
     parser.add_argument("--report", type=Path, default=Path("build/word-family-directed-graph.md"))
     parser.add_argument("--prefix-review-report", type=Path,
                         default=Path("build/word-family-prefix-review.md"))
+    parser.add_argument("--multiple-parent-report", type=Path,
+                        default=Path("build/word-family-multiple-parent-review.md"))
     args = parser.parse_args()
 
     audit = json.loads(args.graph_audit.read_text(encoding="utf-8"))
@@ -329,8 +331,28 @@ def main():
             "approved": False,
         })
 
-    incoming = Counter(edge["target_node_id"] for edge in edges)
+    incoming_edges = defaultdict(list)
+    for edge in edges:
+        incoming_edges[edge["target_node_id"]].append(edge)
+    incoming = Counter({node: len(records) for node, records in incoming_edges.items()})
     multiple_parent_nodes = sorted(node for node, count in incoming.items() if count > 1)
+    multiple_parent_details = []
+    duplicate_parent_edge_records = 0
+    for node in multiple_parent_nodes:
+        records = sorted(incoming_edges[node], key=lambda edge: (
+            edge["source_node_id"], edge["morpheme_type"], edge["morpheme"],
+            edge["source_evidence"]["source_rows"]
+        ))
+        distinct_parents = len({edge["source_node_id"] for edge in records})
+        duplicate_parent_edge_records += len(records) - distinct_parents
+        multiple_parent_details.append({
+            "node_id": node,
+            "incoming_edge_count": len(records),
+            "distinct_parent_count": distinct_parents,
+            "duplicate_parent_edge_records": len(records) - distinct_parents,
+            "incoming_edge_ids": [edge["edge_id"] for edge in records],
+        })
+    multiple_parent_details.sort(key=lambda item: (-item["incoming_edge_count"], item["node_id"]))
     cycle_edge_ids = detect_cycle_edges(nodes, edges)
     triage_counts = Counter(
         edge.get("surface_form_triage", {}).get("category", "unclassified")
@@ -343,6 +365,9 @@ def main():
         "source_components": len(components),
         "cross_cluster_review_edges": sum(e["partition_status"] == "cross_cluster_review" for e in edges),
         "nodes_with_multiple_incoming_edges": len(multiple_parent_nodes),
+        "nodes_with_three_or_more_incoming_edges": sum(item["incoming_edge_count"] >= 3 for item in multiple_parent_details),
+        "nodes_with_duplicate_parent_edge_records": sum(item["duplicate_parent_edge_records"] > 0 for item in multiple_parent_details),
+        "duplicate_parent_edge_records": duplicate_parent_edge_records,
         "cycle_edges": len(cycle_edge_ids),
         "placeholder_nodes": sum(n["placeholder"] for n in nodes.values()),
         "integrity_warnings": len(integrity_warnings),
@@ -370,12 +395,14 @@ def main():
         "exploratory_clusters": clusters,
         "source_components": components,
         "nodes_with_multiple_incoming_edges": multiple_parent_nodes,
+        "multiple_parent_details": multiple_parent_details,
         "cycle_edge_ids": cycle_edge_ids,
         "integrity_warnings": integrity_warnings,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.prefix_review_report.parent.mkdir(parents=True, exist_ok=True)
+    args.multiple_parent_report.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     lines = [
@@ -428,6 +455,35 @@ def main():
             )
         review_lines.append("")
     args.prefix_review_report.write_text("\n".join(review_lines) + "\n", encoding="utf-8")
+
+    parent_lines = [
+        "# Multiple-parent relationship review", "",
+        "Multiple incoming edges are retained as separate source evidence.",
+        "Several parents may represent legitimate alternative derivations, alternate segmentations, or duplicate source records.",
+        "This report is a review aid, not a rejection or approval list.", "",
+        "**Nodes with exactly two incoming edges:** %s" % sum(item["incoming_edge_count"] == 2 for item in multiple_parent_details),
+        "**Nodes with three or more incoming edges:** %s" % sum(item["incoming_edge_count"] >= 3 for item in multiple_parent_details),
+        "**Duplicate incoming edge records from the same parent:** %s" % duplicate_parent_edge_records,
+        "", "## Nodes with three or more incoming edges", "",
+    ]
+    for item in multiple_parent_details:
+        if item["incoming_edge_count"] < 3:
+            continue
+        parent_lines.append(
+            "### `%s` (%s incoming edges, %s distinct parents)"
+            % (item["node_id"], item["incoming_edge_count"], item["distinct_parent_count"])
+        )
+        for edge_id in item["incoming_edge_ids"]:
+            edge = next(edge for edge in edges if edge["edge_id"] == edge_id)
+            rows = ",".join(str(row) for row in edge["source_evidence"]["source_rows"]) or "not supplied"
+            reasons = ", ".join(edge.get("validation", {}).get("review_reasons", [])) or "no edge-level warning"
+            parent_lines.append(
+                "- `%s -> %s`; %s `%s`; row(s) %s; warnings: %s."
+                % (edge["source_node_id"], edge["target_node_id"],
+                   edge["morpheme_type"], edge["morpheme"], rows, reasons)
+            )
+        parent_lines.append("")
+    args.multiple_parent_report.write_text("\n".join(parent_lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

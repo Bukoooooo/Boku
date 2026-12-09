@@ -1860,6 +1860,998 @@
       "human_notes": "",
       "edge_approved": false,
       "production_approved": false
+    },
+    {
+      "edge_id": "edge:d2f6c96a721aec914512",
+      "form": "neuro",
+      "source": "anatomic",
+      "target": "neuroanatomic",
+      "source_pos": "adjective",
+      "target_pos": "adjective",
+      "source_rows": [
+        75517
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Neuroanatomic is a recognized adjective meaning relating to neural tissue or the nervous system. The source anatomic is a direct semantic base; the medical dictionary explicitly analyzes neuroanatomy as neuro- + anatomy and gives neuroanatomical as its adjective.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://fadavispt.mhmedical.com/content.aspx?bookid=3587&sectionid=299242201"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:95442b66168bd5c6419e",
+      "form": "neuro",
+      "source": "anatomical",
+      "target": "neuroanatomical",
+      "source_pos": "adjective",
+      "target_pos": "adjective",
+      "source_rows": [
+        25519
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Neuroanatomical is an established adjective formed with neuro- and anatomical/anatomic. Oxford defines neuro- as connected with nerves, and Cambridge lists neuroanatomical among established nervous-system vocabulary.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://dictionary.cambridge.org/us/topics/animal-anatomy/the-brain-and-nervous-system/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:7172855569ca2b2ab2b1",
+      "form": "neuro",
+      "source": "anatomy",
+      "target": "neuroanatomy",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        25520
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "A medical dictionary explicitly parses neuroanatomy as neuro- + anatomy and defines it as the anatomy of nervous tissue, a nerve, or the nervous system.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://fadavispt.mhmedical.com/content.aspx?bookid=3587&sectionid=299242201"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:37736b9650f75859acfe",
+      "form": "neuro",
+      "source": "biological",
+      "target": "neurobiological",
+      "source_pos": "adjective",
+      "target_pos": "adjective",
+      "source_rows": [
+        39895
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Neurobiological is an established adjective related to the biological study of the nervous system. A layered route through neurobiology plus -ical is also plausible, so this is a family candidate rather than a claim about the only immediate derivation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://dictionary.cambridge.org/us/topics/animal-anatomy/the-brain-and-nervous-system/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:e9d6dfc3deb8e13b2332",
+      "form": "neuro",
+      "source": "biologist",
+      "target": "neurobiologist",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        29135
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Neurobiologist is an established specialist term. Its formation may be layered through neurobiology plus -ist rather than direct prefixation of biologist; retain the relationship as a candidate and preserve that uncertainty.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://www.loc.gov/aba/publications/FreeLCSH/N.pdf"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:cfd939dada89f659d1dc",
+      "form": "neuro",
+      "source": "biology",
+      "target": "neurobiology",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        24822
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Neurobiology is the branch of biology concerned with the nervous system, a clear neuro- + biology formation. Library of Congress subject headings place neurobiology within the neurosciences.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://www.loc.gov/aba/publications/FreeLCSH/N.pdf"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:b5ff32970e559b25fbf5",
+      "form": "neuro",
+      "source": "blastoma",
+      "target": "neuroblastoma",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        28520
+      ],
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "low",
+      "assessment_rationale": "The target is not straightforwardly neuro- + blastoma. Specialist medical terminology explicitly parses neuroblastoma as neuroblast + -oma, and neuroblast itself as neuro- + -blast. This is a layered formation with a different immediate base; do not accept the source-to-target edge as direct prefixation without human review.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://fadavispt.mhmedical.com/content.aspx?bookid=3587&sectionid=299242201"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:dc8d84bc9f1b379cd99f",
+      "form": "neuro",
+      "source": "dermatitis",
+      "target": "neurodermatitis",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        118813
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Neurodermatitis is an established medical term for a skin disorder associated with persistent itching. The lexicalized medical term is well attested, though its historical and immediate formation is less transparent than basic neuro- compounds.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://www.loc.gov/aba/publications/Archived-LCSH37/N.pdf"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:2344f252c54258398a54",
+      "form": "neuro",
+      "source": "divergent",
+      "target": "neurodivergent",
+      "source_pos": "adjective",
+      "target_pos": "adjective",
+      "source_rows": [
+        127139
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Neurodivergent is an established term describing a person whose neurological development or functioning differs from what is considered typical. The form transparently combines neuro- with divergent, although its specialized contemporary meaning should be retained rather than inferred from the ordinary adjective alone.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://dictionary.cambridge.org/us/topics/animal-anatomy/the-brain-and-nervous-system/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:911d3e8d38b3a2de6b32",
+      "form": "neuro",
+      "source": "diverse",
+      "target": "neurodiverse",
+      "source_pos": "adjective",
+      "target_pos": "adjective",
+      "source_rows": [
+        76720
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Neurodiverse is an established term used in discussions of neurological variation. Cambridge lists it among brain-and-nervous-system vocabulary; the source relationship is morphologically plausible but the specialized meaning is not simply generic diversity.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://dictionary.cambridge.org/us/topics/animal-anatomy/the-brain-and-nervous-system/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:6397bb266568aa3e0ead",
+      "form": "neuro",
+      "source": "diversity",
+      "target": "neurodiversity",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        24707
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Neurodiversity is an established noun for variation in human neurological functioning. Cambridge lists the target as a recognized term; the relation to diversity is transparent, with the specialized sense to be preserved.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://dictionary.cambridge.org/us/topics/animal-anatomy/the-brain-and-nervous-system/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:94ba98bc93af85fa6344",
+      "form": "neuro",
+      "source": "epithelium",
+      "target": "neuroepithelium",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        24856
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Neuroepithelium is a recognized anatomical term for epithelium associated with sensory structures and nerve endings. The target is a transparent neuro- + epithelium formation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://dictionary.apa.org/neuro-"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:030ade38427422d8050e",
+      "form": "neuro",
+      "source": "ethics",
+      "target": "neuroethics",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        41210
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Neuroethics is an established field examining ethical issues raised by neuroscience and neurological treatments. The formation transparently adds neuro- to ethics.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://dictionary.apa.org/neuro-"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:7729d4b08e85bfc86534",
+      "form": "neuro",
+      "source": "fibroma",
+      "target": "neurofibroma",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        31121
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Neurofibroma is a recognized tumor of peripheral nerves involving fibrous and insulating cells. The relationship to fibroma is plausible, although specialist morphology may treat the construction as neuro- plus fibroma or as a compound built around nerve tissue; keep it as a candidate.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://www.aans.org/patients/anatomy-and-glossary/glossary-of-neurosurgical-terminology/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:2143a938a0f9f548db0c",
+      "form": "neuro",
+      "source": "hormone",
+      "target": "neurohormone",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        52612
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "A neurohormone is a hormone released by neural tissue or nerve impulses. This is a transparent neuro- + hormone formation and is listed in established biomedical glossaries.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK10981/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:c2f2c6334b18b9d9780d",
+      "form": "neuro",
+      "source": "linguist",
+      "target": "neurolinguist",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        145233
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Neurolinguist is an established specialist term for someone working across neuroscience and linguistics. The target is plausibly related to linguist through neuro-, though a layered route through neurolinguistics plus -ist may also apply.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://www.carta.anthropogeny.org/glossary"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:4d64c78c630facc124c5",
+      "form": "neuro",
+      "source": "linguistics",
+      "target": "neurolinguistics",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        35068
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Neurolinguistics is an established field studying the relationship between language and the brain or nervous system. This is a clear neuro- + linguistics formation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://www.carta.anthropogeny.org/glossary"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:9eac962bd7a6b2f0766b",
+      "form": "neuro",
+      "source": "muscular",
+      "target": "neuromuscular",
+      "source_pos": "adjective",
+      "target_pos": "adjective",
+      "source_rows": [
+        30879
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Neuromuscular means relating to or involving both nerves and muscles. It is a standard neuro- technical compound based on muscular.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607437/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:7d81a40073f14176acbe",
+      "form": "neuro",
+      "source": "physiological",
+      "target": "neurophysiological",
+      "source_pos": "adjective",
+      "target_pos": "adjective",
+      "source_rows": [
+        36418
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Neurophysiological is an established adjective relating to neurophysiology and nervous-system function. The relationship may be layered through neurophysiology plus -ical; preserve it as a candidate rather than asserting a unique immediate derivation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:d7774c8c07c0caa2133",
+      "form": "neuro",
+      "source": "physiology",
+      "target": "neurophysiology",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        32396
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Neurophysiology is the branch of science concerned with the functioning of the nervous system. It is a clear neuro- + physiology formation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:f1ca7e2af7772ccc4112",
+      "form": "neuro",
+      "source": "psychiatric",
+      "target": "neuropsychiatric",
+      "source_pos": "adjective",
+      "target_pos": "adjective",
+      "source_rows": [
+        32738
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Neuropsychiatric is an established adjective relating to neuropsychiatry or mental disorders associated with nervous-system disease. The formation with neuro- is transparent, though it may be layered through neuropsychiatry plus -ic.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://www.loc.gov/aba/publications/Archived-LCSH37/N.pdf"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:50d8ef64c55df1a9851d",
+      "form": "neuro",
+      "source": "psychiatry",
+      "target": "neuropsychiatry",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        32740
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Neuropsychiatry is an established medical field concerned with mental disorders attributable to nervous-system diseases. The target is a transparent neuro- + psychiatry formation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://www.loc.gov/aba/publications/Archived-LCSH37/N.pdf"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:8a7e55dd9c2065cec740",
+      "form": "neuro",
+      "source": "psychological",
+      "target": "neuropsychological",
+      "source_pos": "adjective",
+      "target_pos": "adjective",
+      "source_rows": [
+        41986
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Neuropsychological is an established adjective relating to neuropsychology. It may be layered through neuropsychology plus -ical, so retain it as a candidate without asserting direct prefixation as the only route.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:c98126c182052e50d696",
+      "form": "neuro",
+      "source": "psychology",
+      "target": "neuropsychology",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        28970
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Neuropsychology is an established field concerned with the relationship between psychological processes and nervous-system function. The formation with neuro- is transparent.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:3c7ca7b2f14314d13bdc",
+      "form": "neuro",
+      "source": "science",
+      "target": "neuroscience",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        16240
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Neuroscience is the scientific study of the nervous system. This is a well-established neuro- compound, directly supported by Oxford's combining-form examples and APA's dictionary definition.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://dictionary.apa.org/neuro-"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:70ed9dad55f6f5de260d",
+      "form": "neuro",
+      "source": "scientist",
+      "target": "neuroscientist",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        29817
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Neuroscientist is an established term for a scientist specializing in the nervous system. The relationship to scientist is transparent, though it may be layered through neuroscience plus -ist.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://www.carta.anthropogeny.org/glossary"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:bbeb9197e7af80879bf6",
+      "form": "neuro",
+      "source": "surgeon",
+      "target": "neurosurgeon",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        15380
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Neurosurgeon is an established medical specialist who operates on the nervous system. Oxford explicitly uses neurosurgeon as an example of neuro- in nouns.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:1514e7a7d2553451db01",
+      "form": "neuro",
+      "source": "surgery",
+      "target": "neurosurgery",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        15363
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Neurosurgery is surgery involving the nervous system. It is a standard neuro- + surgery formation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://www.aans.org/patients/anatomy-and-glossary/glossary-of-neurosurgical-terminology/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:94ebf455e686b8175ce0",
+      "form": "neuro",
+      "source": "surgical",
+      "target": "neurosurgical",
+      "source_pos": "adjective",
+      "target_pos": "adjective",
+      "source_rows": [
+        25599
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Neurosurgical is an established adjective relating to neurosurgery. A layered route through neurosurgery plus -al is plausible, so the edge is retained as a family candidate without asserting immediate direct prefixation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://www.aans.org/patients/anatomy-and-glossary/glossary-of-neurosurgical-terminology/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:afdd78d1773d7d296173",
+      "form": "neuro",
+      "source": "toxic",
+      "target": "neurotoxic",
+      "source_pos": "adjective",
+      "target_pos": "adjective",
+      "source_rows": [
+        20869
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Neurotoxic means poisonous or damaging to nerves or nerve cells. This is a direct neuro- + toxic formation supported by specialist medical terminology.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://dermnetnz.org/glossary"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:31d58f065de01f74fd10",
+      "form": "neuro",
+      "source": "transmitter",
+      "target": "neurotransmitter",
+      "source_pos": "noun",
+      "target_pos": "noun",
+      "source_rows": [
+        7728
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "A neurotransmitter is a chemical messenger transmitting signals between nerve cells. This is an established neuro- compound, though its technical sense should be preserved rather than conflated with ordinary transmitters.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK10981/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:a7c204af456cb354cd4f",
+      "form": "neuro",
+      "source": "typical",
+      "target": "neurotypical",
+      "source_pos": "adjective",
+      "target_pos": "adjective",
+      "source_rows": [
+        29031
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Neurotypical is an established term referring to neurological development or functioning considered typical within a given social context. Cambridge lists it with neurodivergent and neurodiverse; retain the specialized meaning rather than deriving its full sense from typical alone.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, neuro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/neuro"
+        },
+        {
+          "name": "Target-specific dictionary or specialist reference",
+          "url": "https://dictionary.cambridge.org/us/topics/animal-anatomy/the-brain-and-nervous-system/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
     }
   ]
 }

@@ -39,4 +39,27 @@ class NamedWordFamilyAuditTests(unittest.TestCase):
             self.assertIn("cluster-a",(tmp/"r.md").read_text())
             self.assertIn("External etymological evidence",(tmp/"r.md").read_text())
 
+
+    def test_extended_named_family_seeds_have_external_evidence_and_no_approval(self):
+        seeds = json.loads((ROOT/"data/research/named_family_audit_seeds.json").read_text(encoding="utf-8"))
+        evidence = json.loads((ROOT/"data/research/named_family_external_evidence.json").read_text(encoding="utf-8"))
+        by_family = {item["family_id"]: item for item in seeds["families"]}
+        notes = {item["family_id"]: item for item in evidence["evidence_notes"]}
+        expected = {
+            "connect": 11,
+            "create": 15,
+            "different": 13,
+            "educate": 13,
+            "nation": 18,
+        }
+        self.assertTrue(set(expected).issubset(by_family))
+        for family_id, expected_count in expected.items():
+            seed = by_family[family_id]
+            note = notes[family_id]
+            self.assertEqual(len(seed["expected_lemmas"]), expected_count)
+            self.assertEqual(len(seed["expected_lemmas"]), len(set(seed["expected_lemmas"])))
+            self.assertTrue(note["sources"])
+            self.assertEqual(note["human_decision"], "pending")
+            self.assertIn("shared", note["review_recommendation"].lower())
+
 if __name__=="__main__": unittest.main()

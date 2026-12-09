@@ -178,3 +178,13 @@
 - The top structural review candidates include `cluster:2293:0` (electromagnetic / logic / magnetic), `cluster:778:0` (chemical forms), `cluster:4460:0` (produce / product / reproduction), `cluster:1474:0` (concept / conceive), and `cluster:1878:0` (generate / degeneration).
 - Added `scripts/build_word_family_boundary_case_studies.py` to package the strongest balanced bridge cases with their POS-specific anchor groups and incident source edges, including source rows and validation warnings.
 - Local artifact test emitted 36 case studies, 161 bridge cases, and 1,047 incident source-edge records. No relationships or family boundaries were approved, rejected, or rewritten.
+
+
+## 2026-12-09: POS evidence added to boundary case-study dossiers
+
+- Extended balanced-bridge case studies with lexical profiles for every Boku anchor and selected bridge node.
+- Profiles retain assigned POS, WordNet POS coverage, MorphyNet POS assignments, Boku status, validation status, review reasons, and WordNet sense evidence.
+- Flags where an anchor's assigned POS is absent from its WordNet POS evidence are review signals, not automatic rejections; WordNet coverage is incomplete.
+- The prior artifact contains 195 anchor-node appearances across 36 cases. An initial audit found 16 POS assignments not represented in the associated WordNet POS evidence, including logic#adjective and chemically#adjective. These need source-level inspection, not automatic deletion.
+- Added same-lemma/multiple-POS anchor reporting to distinguish POS ambiguity from lexical family boundaries.
+- No relationship, family membership, or approval state is changed by this diagnostic extension.

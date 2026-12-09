@@ -1,0 +1,52 @@
+import json
+import unittest
+from pathlib import Path
+
+
+class ReviewedDerivationalSuffixesTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        path = Path("data/research/derivational_suffixes_reviewed.json")
+        cls.data = json.loads(path.read_text(encoding="utf-8"))
+
+    def test_expected_high_frequency_suffix_inventory_is_present(self):
+        records = self.data["records"]
+        self.assertEqual(len(records), 31)
+        ids = {record["affix_id"] for record in records}
+        for suffix in (
+            "ly", "ness", "er", "able", "less", "like", "ing", "y",
+            "ist", "ism", "eth", "ity", "est", "ed", "al", "ize",
+            "ic", "ally", "ish", "ation", "ful", "ability", "ization",
+            "ship", "ment", "ion", "ian", "or", "ive", "ee", "hood",
+        ):
+            self.assertIn("suffix:" + suffix, ids)
+
+    def test_every_classification_has_evidence_and_no_edge_approval(self):
+        self.assertTrue(self.data["shared_sources"])
+        for record in self.data["records"]:
+            self.assertTrue(record["rationale"])
+            self.assertTrue(record["source_ids"])
+            self.assertEqual(record["edge_review_status"], "pending")
+            self.assertFalse(record["edge_approved"])
+            self.assertFalse(record["production_approved"])
+
+    def test_inflectional_and_mixed_suffixes_are_not_silently_derivational(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        self.assertEqual(by_id["suffix:eth"]["classification"], "inflectional_suffix")
+        self.assertEqual(by_id["suffix:est"]["classification"], "inflectional_suffix")
+        self.assertEqual(
+            by_id["suffix:ing"]["classification"],
+            "mixed_derivational_inflectional_suffix",
+        )
+        self.assertEqual(
+            by_id["suffix:ed"]["classification"],
+            "mixed_inflectional_and_lexicalized_suffix",
+        )
+        self.assertEqual(
+            by_id["suffix:er"]["classification"],
+            "homonymous_or_multisense_suffix",
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()

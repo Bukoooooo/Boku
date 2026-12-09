@@ -46,7 +46,7 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests -v
       - name: Check Python syntax
-        run: python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py scripts/audit_word_family_graph.py
+        run: python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py scripts/audit_word_family_graph.py scripts/export_directed_word_family_graph.py
       - name: Generate candidate families
         run: |
           python scripts/generate_word_families.py \
@@ -71,6 +71,12 @@ jobs:
             --validation build/word-family-validation.json \
             --out build/word-family-graph-audit.json \
             --report build/word-family-graph-audit.md
+      - name: Export directed evidence-preserving graph
+        run: |
+          python scripts/export_directed_word_family_graph.py \
+            --graph-audit build/word-family-graph-audit.json \
+            --out build/word-family-directed-graph.json \
+            --report build/word-family-directed-graph.md
       - uses: actions/upload-artifact@v4
         with:
           name: boku-word-family-research
@@ -81,6 +87,8 @@ jobs:
             build/word-family-validation.md
             build/word-family-graph-audit.json
             build/word-family-graph-audit.md
+            build/word-family-directed-graph.json
+            build/word-family-directed-graph.md
             data/sources/esdb-Copyright.txt
             data/sources/WordNet-LICENSE.txt
           retention-days: 30

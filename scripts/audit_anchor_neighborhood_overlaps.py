@@ -62,15 +62,17 @@ def build(graph, atlas):
         if len(anchor_ids) < 2:
             continue
         pair_rows = [item for item in pairs if item["cluster_id"] == cluster_id]
+        shared_member_ids = set()
+        for (pair_cluster_id, _left, _right), member_ids in pair_members.items():
+            if pair_cluster_id == cluster_id:
+                shared_member_ids.update(member_ids)
         cluster_summaries.append({
             "cluster_id": cluster_id,
             "source_component_index": anchor_records[anchor_ids[0]].get("source_component_index"),
             "anchor_node_ids": sorted(anchor_ids),
             "anchor_count": len(anchor_ids),
             "overlap_pair_count": len(pair_rows),
-            "shared_candidate_member_count": len({
-                example["node_id"] for item in pair_rows for example in item["shared_candidate_member_examples"]
-            }),
+            "shared_candidate_member_count": len(shared_member_ids),
             "human_decision": "pending",
             "approved": False,
         })

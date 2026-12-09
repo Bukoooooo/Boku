@@ -51,6 +51,13 @@ class DirectedGraphExportTest(unittest.TestCase):
                 "validation": {"status": "review_required", "review_reasons": ["base_not_found"]},
                 "connectivity_excluded": True, "partition_reason": "prefix_relation_base_not_found_in_target",
             }
+            spelling_exception = {
+                "source": "accelerate", "target": "decelerate", "source_pos": "verb", "target_pos": "verb",
+                "morpheme": "de", "type": "prefix", "source_rows": [100],
+                "evidence": "MorphyNet English derivational morphology v1",
+                "validation": {"status": "review_required", "review_reasons": ["prefix_relation_base_not_found_in_target"]},
+                "connectivity_excluded": True, "partition_reason": "prefix_relation_base_not_found_in_target",
+            }
             audit = {"groups": [{
                 "source_component_index": 4, "source_base_candidates": ["alpha"],
                 "clusters": [{
@@ -58,7 +65,7 @@ class DirectedGraphExportTest(unittest.TestCase):
                     "review_reasons": ["multiple_boku_base_candidates_need_review"],
                     "members": members, "relationships": edges,
                 }],
-                "quarantined_cross_cluster_edges": [cross_edge],
+                "quarantined_cross_cluster_edges": [cross_edge, spelling_exception],
             }]}
             source = root / "audit.json"
             source.write_text(json.dumps(audit), encoding="utf-8")
@@ -100,6 +107,8 @@ class DirectedGraphExportTest(unittest.TestCase):
                              "MorphyNet English derivational morphology v1")
             self.assertTrue(exported[99]["connectivity_excluded"])
             self.assertEqual(exported[99]["partition_status"], "cross_cluster_review")
+            self.assertEqual(exported[100]["surface_form_triage"]["category"],
+                             "prefix_plus_near_base_edit_2")
             curated = next(edge for edge in result["edges"] if edge["morpheme_type"] == "curated_seed")
             self.assertEqual(curated["source_evidence"]["source_name"], "Boku curated family seed")
             self.assertIsNone(curated["source_evidence"]["source_sha256"])

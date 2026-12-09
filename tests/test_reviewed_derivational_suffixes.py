@@ -383,5 +383,29 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
 
 
 
+    def test_sixteenth_batch_preserves_technical_and_non_derivational_endings(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "suffix:ane": "chemical_saturated_hydrocarbon_nomenclature_suffix",
+            "suffix:eme": "linguistic_unit_noun_combining_form",
+            "suffix:ista": "person_follower_or_enthusiast_noun_suffix",
+            "suffix:iana": "collection_associated_with_person_place_or_period_noun_suffix",
+            "suffix:n't": "negative_auxiliary_inflectional_suffix",
+            "suffix:sies": "heterogeneous_playful_surface_ending_not_single_suffix",
+        }
+        for key, classification in expected.items():
+            self.assertEqual(by_id[key]["classification"], classification)
+            self.assertTrue(by_id[key]["source_ids"])
+            self.assertEqual(by_id[key]["edge_review_status"], "pending")
+            self.assertFalse(by_id[key]["edge_approved"])
+            self.assertFalse(by_id[key]["production_approved"])
+        self.assertIn("not a general English noun suffix", by_id["suffix:ane"]["rationale"])
+        self.assertIn("linguistic system", by_id["suffix:eme"]["rationale"])
+        self.assertIn("disapproving", by_id["suffix:ista"]["rationale"])
+        self.assertIn("collection", by_id["suffix:iana"]["rationale"])
+        self.assertIn("not derivational", by_id["suffix:n't"]["rationale"])
+        self.assertIn("not a productive suffix", by_id["suffix:sies"]["rationale"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -32,12 +32,17 @@ jobs:
           curl --fail --location --retry 3 \
             "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz" \
             --output data/sources/WNdb-3.0.tar.gz
+          curl --fail --location --retry 3 \
+            "https://wordnetcode.princeton.edu/3.0/LICENSE" \
+            --output data/sources/WordNet-LICENSE.txt
           tar -xzf data/sources/WNdb-3.0.tar.gz -C data/wordnet
-          WORDNET_DIR="$(find data/wordnet -type f -name index.noun -printf '%h\\n' | head -n 1)"
-          test -n "$WORDNET_DIR"
+          WORDNET_DIR="$(dirname "$(find data/wordnet -type f -name index.noun -print -quit)")"
+          test -f "$WORDNET_DIR/index.verb"
+          test -f "$WORDNET_DIR/index.adj"
+          test -f "$WORDNET_DIR/index.adv"
           echo "WORDNET_DIR=$WORDNET_DIR" >> "$GITHUB_ENV"
           sha256sum data/sources/morphynet-eng-derivational-v1.tsv \
-            data/sources/esdb-en_US.txt data/sources/WNdb-3.0.tar.gz data/sources/WordNet-LICENSE.txt
+            data/sources/esdb-en_US.txt data/sources/WNdb-3.0.tar.gz
       - name: Run tests
         run: python -m unittest discover -s tests -v
       - name: Check Python syntax
@@ -68,4 +73,5 @@ jobs:
             build/word-family-validation.json
             build/word-family-validation.md
             data/sources/esdb-Copyright.txt
+            data/sources/WordNet-LICENSE.txt
           retention-days: 30

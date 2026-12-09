@@ -199,6 +199,23 @@ class PreassessClassifiedAffixEdgesTests(unittest.TestCase):
             self.assertEqual(result["preliminary_assessment"], "needs_sense_review", affix)
             self.assertNotEqual(result["preliminary_assessment"], "likely_valid_derivational_formation")
 
+
+    def test_thirteenth_suffix_batch_routes_compounds_and_layered_forms_to_review(self):
+        cases = [
+            ("suffix:bound", "home", "noun", "homebound", "adjective"),
+            ("suffix:ologist", "biology", "noun", "biologist", "noun"),
+            ("suffix:bot", "chat", "noun", "chatbot", "noun"),
+            ("suffix:centric", "city", "noun", "citycentric", "adjective"),
+            ("suffix:emia", "band", "noun", "bandemia", "noun"),
+            ("suffix:oma", "fibroblast", "noun", "fibroblastoma", "noun"),
+            ("suffix:ious", "felon", "noun", "felonious", "adjective"),
+            ("suffix:icity", "authentic", "adjective", "authenticity", "noun"),
+        ]
+        for i, (affix, source, source_pos, target, target_pos) in enumerate(cases, 160):
+            result = make_assessment(edge(str(i), affix, source, source_pos, target, target_pos))
+            self.assertEqual(result["preliminary_assessment"], "needs_sense_review", affix)
+            self.assertNotEqual(result["preliminary_assessment"], "likely_valid_derivational_formation")
+
     def test_manual_entries_override_generated_triage(self):
         queue = {"edges": [
             edge("1", "suffix:ness", "kind", "adjective", "kindness", "noun"),

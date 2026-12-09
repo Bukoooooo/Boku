@@ -117,18 +117,32 @@ def add_node(nodes, member, lemma, pos, component_index, cluster_id):
     return key
 
 
-def ensure_placeholder(nodes, lemma, pos, component_index, cluster_id):
+def ensure_placeholder(nodes, lemma, pos, component_index, cluster_id, member=None):
     key = node_id(lemma, pos)
+    candidate_pos = member_pos_values(member) if member else []
+    if member and pos == "unknown":
+        reason = "ambiguous_pos" if len(candidate_pos) > 1 else "missing_pos_evidence"
+    else:
+        reason = "missing_from_member_list"
     if key not in nodes:
         nodes[key] = {
             "node_id": key, "lemma": norm(lemma), "display_lemma": lemma,
             "normalized_lemma": norm(lemma), "pos": pos,
-            "boku_status": "missing_from_member_list", "lexical_evidence": {},
+            "candidate_pos": candidate_pos,
+            "placeholder_reason": reason,
+            "boku_status": member.get("status", member.get("boku_status", "unknown")) if member else "missing_from_member_list",
+            "lexical_evidence": member.get("lexical_validation", {}) if member else {},
             "review_status": "needs_review", "sense_status": "unchecked",
             "exploratory_cluster_ids": [cluster_id] if cluster_id else [],
             "source_component_indices": [component_index],
             "placeholder": True,
         }
+    else:
+        existing = nodes[key]
+        if candidate_pos:
+            existing["candidate_pos"] = sorted(set(existing.get("candidate_pos", [])) | set(candidate_pos))
+        if cluster_id and cluster_id not in existing["exploratory_cluster_ids"]:
+            existing["exploratory_cluster_ids"].append(cluster_id)
     return key
 
 
@@ -208,7 +222,7 @@ def main():
                     ("target_node_id", target_word, record["target_pos"]),
                 ):
                     if record[endpoint] not in nodes:
-                        ensure_placeholder(nodes, lemma, pos, component_index, cluster_id)
+                        ensure_placeholder(nodes, lemma, pos, component_index, cluster_id, member_by_word.get(lemma))
                         warning_type = (
                             "edge_endpoint_pos_unresolved"
                             if lemma in member_by_word
@@ -249,8 +263,8 @@ def main():
             record = make_edge(edge, source_member, target_member, component_index, None,
                                "cross_cluster_review", source_manifest)
             # Quarantined edges may not belong to a retained cluster; keep explicit placeholders.
-            ensure_placeholder(nodes, source_word, record["source_pos"], component_index, None)
-            ensure_placeholder(nodes, target_word, record["target_pos"], component_index, None)
+            ensure_placeholder(nodes, source_word, record["source_pos"], component_index, None, source_member)
+            ensure_placeholder(nodes, target_word, record["target_pos"], component_index, None, target_member)
             if record["edge_id"] not in edge_ids:
                 edges.append(record)
                 edge_ids.add(record["edge_id"])

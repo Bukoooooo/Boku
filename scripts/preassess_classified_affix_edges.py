@@ -887,6 +887,11 @@ PREFIX_FOURTH_BATCH_RULES = {
         ("noun", "noun"): ("needs_sense_review", "low",
             "The ending -tard is a highly pejorative informal libfix/compound element, often offensive. Preserve the source annotation for research but require careful contextual and usage review."),
     },
+
+    "suffix:n't": {
+        ("verb", "verb"): ("likely_inflectional_or_non_derivational", "high",
+            "The ending -n't is an inflectional negative suffix on finite auxiliary and modal forms, not derivational word formation. Preserve the form for morphological analysis but do not add a new derivational family edge."),
+    },
     "prefix:mer": {
         ("noun", "noun"): ("needs_sense_review", "medium", "The fantasy prefix mer- is associated with mermaids, mermen, and other mer-creatures. Verify that the target is a sea-creature/fantasy compound and distinguish it from homonymous Greek mer-/mero- meaning part/partial or mer- meaning thigh."),
         ("adjective", "noun"): ("needs_sense_review", "low", "Some mer- formations may use adjectival or clipped bases. Verify the fantasy sea-creature sense and do not confuse the target with Greek technical mer-/mero- forms."),

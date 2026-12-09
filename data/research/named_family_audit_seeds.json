@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "description": "Research-only seed families for checking graph coverage, cluster boundaries, POS variants, and source-backed derivational paths. Seed forms are review inputs, not approved family memberships.",
+  "families": [
+    {
+      "family_id": "separate",
+      "display_name": "separate",
+      "expected_lemmas": ["separate", "separately", "separation", "separable", "inseparable", "inseparably", "separability", "inseparability"]
+    },
+    {
+      "family_id": "necessary",
+      "display_name": "necessary",
+      "expected_lemmas": ["necessary", "necessarily", "unnecessary", "necessity", "necessitate", "necessitous", "necessitously", "unnecessariness"]
+    },
+    {
+      "family_id": "beauty",
+      "display_name": "beauty",
+      "expected_lemmas": ["beauty", "beautiful", "beautifully", "beautify", "beautification", "beautician", "beauteous"]
+    },
+    {
+      "family_id": "act",
+      "display_name": "act",
+      "expected_lemmas": ["act", "action", "active", "actively", "activity", "actor", "activate", "activation"]
+    },
+    {
+      "family_id": "produce",
+      "display_name": "produce",
+      "expected_lemmas": ["produce", "producer", "product", "production", "productive", "productivity", "reproduce", "reproduction", "reproducible"]
+    }
+  ]
+}

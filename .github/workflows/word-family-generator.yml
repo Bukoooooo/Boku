@@ -115,6 +115,13 @@ jobs:
             --graph build/word-family-directed-graph.json \
             --out-json build/word-family-pos-evidence-review.json \
             --report build/word-family-pos-evidence-review.md
+      - name: Audit named word-family coverage and cluster boundaries
+        run: |
+          python scripts/audit_named_word_families.py \
+            --graph build/word-family-directed-graph.json \
+            --seeds data/research/named_family_audit_seeds.json \
+            --out-json build/word-family-named-family-audit.json \
+            --report build/word-family-named-family-audit.md
       - name: Compile explicitly approved learner-facing word-family graph
         run: |
           python scripts/build_word_family_trees.py \
@@ -183,6 +190,9 @@ jobs:
             build/word-family-boundary-case-studies.md
             build/word-family-pos-evidence-review.json
             build/word-family-pos-evidence-review.md
+            build/word-family-named-family-audit.json
+            build/word-family-named-family-audit.md
+            data/research/named_family_audit_seeds.json
             build/word-family-trees.json
             build/word-family-trees.md
             data/research/family_boundary_decisions.json

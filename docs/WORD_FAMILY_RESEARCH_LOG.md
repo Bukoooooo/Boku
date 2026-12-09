@@ -221,3 +221,13 @@
 - Corrected the audit so unknown-POS nodes are reported under the dedicated unknown-POS evidence flag, not as a known-POS mismatch.
 - Added a regression test for an unknown-POS node that has WordNet and MorphyNet POS evidence.
 - The previous run's 2,762 mismatch count included unknown-POS records; the next successful artifact will provide the corrected count. No lexical relationships or approvals were changed.
+
+
+## 2026-12-09: Corrected POS evidence counts and named-family audit
+
+- Corrected the POS audit so POS=unknown is not mislabeled as a known-POS WordNet mismatch. Full workflow run #583 succeeded: https://github.com/Bukoooooo/Boku/actions/runs/48328287066.
+- Corrected full-graph counts: 12,958 flagged nodes; 2,600 known-POS assignments absent from WordNet POS evidence; 12,458 multi-POS MorphyNet nodes; and 163 unknown-POS nodes with MorphyNet POS evidence. Categories overlap.
+- Added a priority ranking that favors evidence warnings on existing Boku vocabulary nodes and higher-degree nodes/edges. The score is only a review-order hint.
+- Added a named-family audit for separate, necessary, beauty, act, and produce. It reports missing expected forms, multiple exploratory clusters, POS variants, and source-backed relationships without creating or approving edges.
+- Initial inspection shows the necessary/necessarily/unnecessary group in cluster 3995, while necessity/necessitate/necessitous/necessitously are in cluster 3996. This is a high-value manual boundary case, not an automatic instruction to merge.
+- No production data or main-branch files are modified.

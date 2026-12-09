@@ -126,3 +126,10 @@ Keep MorphyNet-derived relationship data under its CC BY-SA 3.0 obligations and 
 The initial candidate inventory remains unchanged and fully unreviewed. A separate file, `data/research/combining_forms_reviewed.json`, now records dictionary-supported lexical classifications for five morpheme senses: `micro-`, `bio-`, `photo-`, `neuro-`, and `auto-`. The review is sense-specific, records source URLs and caveats, and does not approve any MorphyNet edge. The separate research note is `docs/COMBINING_FORM_FIRST_PASS_REVIEW.md`.
 
 These five forms match 3,759 prefix-labelled MorphyNet edge records in the current snapshot (micro 1,192; bio 919; photo 626; neuro 516; auto 506). This is a classification-priority queue only. Every matched edge still needs independent word, POS, sense, and morphological review. In particular, `photo-` has distinct light-related and photography-related senses, while `auto-` must distinguish the Greek self-forming element from clipped car-related `auto`.
+
+
+## Edge-level overlay for reviewed combining-form senses
+
+The exporter now reads `data/research/combining_forms_reviewed.json` separately from the unreviewed candidate inventory. When a prefix-labelled MorphyNet edge uses one of the five reviewed forms, the graph receives a `reviewed_morpheme_classification` annotation containing the form-level class, position, sense notes, confidence, and source URLs. The annotation explicitly sets `edge_review_status: unreviewed` and `edge_approved: false`.
+
+The new `build/word-family-reviewed-combining-form-edge-review.md` report lists every matching edge, source row, validation warning, and the classification evidence. This is an edge-level review queue, not an approval list. The original MorphyNet relation type and morpheme fields remain unchanged.

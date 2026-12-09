@@ -47,7 +47,7 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests -v
       - name: Check Python syntax
-        run: python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py scripts/audit_word_family_graph.py scripts/export_directed_word_family_graph.py scripts/review_combining_form_edges.py scripts/review_combining_form_decisions.py
+        run: python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py scripts/audit_word_family_graph.py scripts/export_directed_word_family_graph.py scripts/review_combining_form_edges.py scripts/review_combining_form_decisions.py scripts/build_affix_inventory.py
       - name: Generate candidate families
         run: |
           python scripts/generate_word_families.py \
@@ -57,6 +57,12 @@ jobs:
             --metadata word-metadata.json \
             --out build/word-family-candidates.json \
             --report build/word-family-audit.md
+      - name: Build complete derivational affix inventory
+        run: |
+          python scripts/build_affix_inventory.py \\
+            --candidates build/word-family-candidates.json \\
+            --out-json build/word-family-affix-inventory.json \\
+            --report build/word-family-affix-inventory.md
       - name: Cross-check lexical candidates
         run: |
           python scripts/validate_word_family_candidates.py \
@@ -106,6 +112,8 @@ jobs:
           name: boku-word-family-research
           path: |
             build/word-family-candidates.json
+            build/word-family-affix-inventory.json
+            build/word-family-affix-inventory.md
             build/word-family-audit.md
             build/word-family-validation.json
             build/word-family-validation.md

@@ -30,7 +30,7 @@ class LinguabaseVocabularyPriorityQueueTests(unittest.TestCase):
                 ["COREPOS", "false", "false", "false", "true", "noun", "7"],
             ]
             with gzip.open(source, "wt", encoding="utf-8", newline="") as stream:
-                writer = csv.writer(stream, delimiter="\\t", lineterminator="\\n")
+                writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
                 writer.writerow(fields)
                 writer.writerows(rows)
 
@@ -41,7 +41,7 @@ class LinguabaseVocabularyPriorityQueueTests(unittest.TestCase):
             ], check=True)
 
             with gzip.open(output, "rt", encoding="utf-8", newline="") as stream:
-                result = list(csv.DictReader(stream, delimiter="\\t"))
+                result = list(csv.DictReader(stream, delimiter="\t"))
             self.assertEqual([row["word"] for row in result], ["corepos", "coreno", "fullpos", "fullno"])
             self.assertEqual(
                 [row["review_priority"] for row in result],

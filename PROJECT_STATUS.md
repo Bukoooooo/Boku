@@ -581,7 +581,7 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 
 - Full workflow run `48304863786` (run #430) completed successfully on 2026-12-09. All workflow stages passed, including tests, source validation, graph audit/export, both review queues, and decision-ledger compilation.
 - Artifact ID: `16283244703`; SHA-256: `239c6b05848ad1ffa1f33affb1f85075987d7455e4eb5afa1f89f04337e16d00`.
-- The full MorphyNet inventory contains 1,762 labels and 129,521 source derivational edge records. Verified form-level classifications now cover 400 labels: 267 prefix labels and 133 suffix/final-element labels. 1,362 labels remain unclassified.
+- The full MorphyNet inventory contains 1,762 labels and 129,521 source derivational edge records. Verified form-level classifications now cover 400 labels: 259 prefix labels and 141 suffix/final-element labels. 1,362 labels remain unclassified.
 - Clean classified-affix review queue: 11,069 exact edge records. Separate combining-form queue: 319 records. Combined non-overlapping human-review workload: 11,388.
 - Classified-affix preliminary triage: 7,184 likely derivational candidates, 2,266 requiring sense review, 1,611 pending, and 8 likely inflectional/non-derivational. All 11,069 human decisions remain pending; zero edge approvals and zero production approvals.
 - Combining-form queue remains 313 preliminary likely candidates and 6 needing sense review. All 319 human decisions remain pending; zero edge approvals and zero production approvals.

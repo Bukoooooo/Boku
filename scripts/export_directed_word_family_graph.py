@@ -204,8 +204,13 @@ def main():
                 ):
                     if record[endpoint] not in nodes:
                         ensure_placeholder(nodes, lemma, pos, component_index, cluster_id)
+                        warning_type = (
+                            "edge_endpoint_pos_unresolved"
+                            if lemma in member_by_word
+                            else "edge_endpoint_missing_from_cluster_members"
+                        )
                         integrity_warnings.append({
-                            "type": "edge_endpoint_missing_from_cluster_members",
+                            "type": warning_type,
                             "edge_id": record["edge_id"], "node_id": record[endpoint],
                         })
                 if record["edge_id"] not in edge_ids:
@@ -227,12 +232,17 @@ def main():
                 "boundary_status": "exploratory",
                 "approved": False,
             })
+        group_member_by_word = {}
+        for cluster in group.get("clusters", []):
+            for member in cluster.get("members", []):
+                group_member_by_word.setdefault(norm(member.get("word")), member)
         cross_edge_ids = []
         for edge in group.get("quarantined_cross_cluster_edges", []):
             source_word, target_word = norm(edge.get("source")), norm(edge.get("target"))
-            source_pos = norm(edge.get("source_pos")) or "unknown"
-            target_pos = norm(edge.get("target_pos")) or "unknown"
-            record = make_edge(edge, {}, {}, component_index, None, "cross_cluster_review", source_manifest)
+            source_member = group_member_by_word.get(source_word, {})
+            target_member = group_member_by_word.get(target_word, {})
+            record = make_edge(edge, source_member, target_member, component_index, None,
+                               "cross_cluster_review", source_manifest)
             # Quarantined edges may not belong to a retained cluster; keep explicit placeholders.
             ensure_placeholder(nodes, source_word, record["source_pos"], component_index, None)
             ensure_placeholder(nodes, target_word, record["target_pos"], component_index, None)

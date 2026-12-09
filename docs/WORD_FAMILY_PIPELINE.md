@@ -184,6 +184,8 @@ python scripts/build_anchor_candidate_neighborhoods.py \
   --report build/word-family-anchor-neighborhoods.md
 ```
 
-Each neighborhood follows only directed, within-cluster source edges from one existing Boku anchor. Quarantined cross-cluster edges and unresolved non-lexical placeholder endpoints are excluded. Other Boku anchors reachable from the starting anchor are recorded explicitly, and derived nodes reachable from multiple anchors are listed as shared candidate members rather than being forced into one family. Edge validation warnings, including possible inflectional noise, remain attached to the neighborhood for review.
+Each neighborhood follows only directed, within-cluster source edges from one existing Boku anchor. Quarantined cross-cluster edges and unresolved non-lexical placeholder endpoints are excluded. Other Boku anchors reachable from the starting anchor are recorded explicitly, and derived nodes reachable from multiple anchors are listed as shared candidate members rather than being forced into one family.
+
+The same output includes **source-root candidate neighborhoods** for non-Boku lexical nodes that have no incoming within-cluster edge in the current source snapshot. This is only a graph-based starting-point heuristic, not a claim about historical or etymological roots. It allows the review atlas to cover source-only clusters and branches that are not reachable from an existing Boku vocabulary anchor. The output preserves POS-specific node identity, candidate edge IDs, lexical evidence, and validation warnings.
 
 These are compact research views over the source graph, not newly inferred morphological relationships. The generator does not create edges from spelling similarity, does not accept family membership, and does not alter the family decision ledger or production vocabulary. Every neighborhood remains pending human review.

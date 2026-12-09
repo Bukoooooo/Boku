@@ -515,11 +515,24 @@ PREFIX_THIRD_BATCH_RULES = {
     },
 }
 
+SUFFIX_FOURTH_BATCH_RULES = {
+    "suffix:ous": {
+        ("noun", "adjective"): ("needs_sense_review", "medium", "The -ous suffix can mean full of or characterized by, but some chemical uses encode a lower of two possible valence states. Confirm the target sense and immediate base."),
+        ("adjective", "adjective"): ("needs_sense_review", "low", "The -ous ending may be lexicalized or reflect a specialized chemical/technical sense. Verify the source-target relation."),
+    },
+    "suffix:age": {
+        ("verb", "noun"): ("needs_sense_review", "medium", "The -age suffix can form action, process, result, collective, or place nouns. Verify which sense applies and whether the verb is the immediate base."),
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -age suffix has multiple noun-forming senses including collective, place, and result. Verify the target meaning and source base."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "The -age ending is multisense and may be lexicalized. Confirm the specific derivational relation."),
+    },
+}
+
+
 def make_assessment(edge):
     affix_id = edge.get("affix_id")
     source_pos = edge.get("source", {}).get("pos")
     target_pos = edge.get("target", {}).get("pos")
-    rule = (RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SECOND_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)))
+    rule = (RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SECOND_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FOURTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)))
     if rule:
         status, confidence, rationale = rule
     else:

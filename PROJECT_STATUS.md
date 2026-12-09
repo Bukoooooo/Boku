@@ -288,3 +288,12 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - All 319 human decisions remain pending. Zero edges approved. Production approval remains false.
 - Source graph edges and source rows remain unchanged.
 - Latest assessment update: `e3a22b14b5c692944ef50342ff353ee4cff1ce3e`; documentation update: `1d0a0653e6bd519f54b685795d0ac13e8ce1e461`.
+
+
+## Third targeted edge-review update
+
+- Four additional clean-queue edges were resolved with dictionary and specialist evidence: biogenetic, radiomicrometer, radiothorium, and telephotography.
+- Current preliminary counts across the 319 clean combining-form records: 310 likely candidates and 9 still requiring sense review.
+- All 319 human decisions remain pending; zero edges approved; production approval remains false.
+- Research remains isolated on the dedicated branch.
+- Latest assessment update: `1894bd7bb019311d432eb01a3072700a3a29e365`; documentation update: `2acce4d97fecc11f90ba4d95eb34d8b88758efc5`.

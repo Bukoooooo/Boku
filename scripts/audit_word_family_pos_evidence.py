@@ -23,7 +23,7 @@ def main():
     for n in graph.get("nodes",[]):
         lex=n.get("lexical_evidence",{}); pos=n.get("pos"); wn=lex.get("wordnet_pos",[]); mn=lex.get("morphynet_pos",[])
         reasons=[]
-        if wn and pos not in wn: reasons.append(NODE_REASONS[0])
+        if wn and pos != "unknown" and pos not in wn: reasons.append(NODE_REASONS[0])
         if len(mn)>1: reasons.append(NODE_REASONS[1])
         if pos=="unknown" and mn: reasons.append(NODE_REASONS[2])
         if not reasons: continue

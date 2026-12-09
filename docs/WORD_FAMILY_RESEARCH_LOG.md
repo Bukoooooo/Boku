@@ -213,3 +213,11 @@
 - The first run of the new priority-scoring tests caught two incorrect expected values in the synthetic fixture. The implementation's scores correctly reflected the fixture's Boku-anchor status and absence of endpoint degree.
 - Corrected the expected scores to 9 for the POS-flagged node and 7 for the inflection-sensitive edge. No production graph data or review decisions were affected.
 - The full workflow is being rerun before accepting the priority-scoring refinement.
+
+
+## 2026-12-09: Unknown-POS evidence classification correction
+
+- The first prioritized audit run exposed an issue in the diagnostic rule: nodes explicitly marked POS=unknown were also being counted as WordNet POS mismatches.
+- Corrected the audit so unknown-POS nodes are reported under the dedicated unknown-POS evidence flag, not as a known-POS mismatch.
+- Added a regression test for an unknown-POS node that has WordNet and MorphyNet POS evidence.
+- The previous run's 2,762 mismatch count included unknown-POS records; the next successful artifact will provide the corrected count. No lexical relationships or approvals were changed.

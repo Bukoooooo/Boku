@@ -79,15 +79,15 @@ The family-word mismatch is an important expansion task. A family relationship s
 
 - Validator: `scripts/validate_word_family_candidates.py`
 - Tests: `tests/test_validate_word_family_candidates.py`
-- Independent cross-reference inputs: ESDB/SCOWL American English word list and Princeton WordNet 3.0.
+- External cross-reference inputs: ESDB/SCOWL American English word list and Princeton WordNet 3.0.
 - Pinned MorphyNet commit: `378144f64df58c78db5245af19d16a511ccecf3a`.
 - Pinned ESDB word-list commit: `fb126c0b3666c73ee6e2e76a0302c3725cca0ac7`.
 - WordNet source: official Princeton WordNet 3.0 database archive.
-- Latest complete validation CI run: https://github.com/Bukoooooo/Boku/actions/runs/48259377095 (successful).
-- Latest artifact: `boku-word-family-research`, run 48259377095, artifact 16261754960.
+- Latest complete validation CI run: https://github.com/Bukoooooo/Boku/actions/runs/48259744356 (successful).
+- Latest artifact: `boku-word-family-research`, run 48259744356, artifact 16261488814.
 - Candidate coverage: 131,682 unique words across 5,841 exploratory components and 129,735 relationship records.
 - External word-list cross-check: 11,607 candidates appear in both lists, 9,270 in one list, and 101,624 in neither. These two resources have partially overlapping provenance, so two matches are not treated as fully independent confirmation.
-- Edge review: 11,862 relationships have no current edge-level warning; 117,873 require review. Flags cover unsupported endpoints, POS ambiguity/conflict, potentially inflectional suffixes, and curated seeds.
+- Edge review: 11,824 relationships have no current edge-level warning; 117,911 require review. Flags cover unsupported endpoints, POS ambiguity/conflict, potentially inflectional suffixes, 272 suspicious prefix-shape relationships, and curated seeds. The prefix-shape check is warning-only and is not relationship evidence.
 - Important limitation: connected components are not final word families. They can over-merge through compounds and shared affixes. The validator explicitly marks every component as non-importable.
 - Safety: all outputs remain review artifacts. No production vocabulary, metadata, family data, app code, or `main` changes.
 

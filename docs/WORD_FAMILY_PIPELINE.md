@@ -294,6 +294,6 @@ A shared_etymological_base family may have multiple English anchors, but it must
 
 ## Anchor overlap audit
 
-The workflow also reports pairs of existing Boku anchors that share candidate descendants within the same exploratory cluster. It records how many members overlap, example shared nodes, and whether directed reachability runs from one anchor to the other or in both directions. This helps prioritize clusters where several Boku words may be connected through broad or ambiguous paths.
+The workflow also reports pairs of existing Boku anchors that share candidate descendants within the same exploratory cluster. It records how many members overlap, example shared nodes, lexical validation-status counts, SCOWL and WordNet support, review warnings, and whether directed reachability runs from one anchor to the other or in both directions. This helps prioritize clusters where several Boku words may be connected through broad or ambiguous paths.
 
 Overlap is not proof that two anchors form one family. The audit does not merge or split clusters, create relationships, or approve any family. Pair and cluster summaries remain pending review.

@@ -149,7 +149,8 @@ def build(graph, boundary):
             "approved_proposals": sum(p["approved"] for p in proposals),
             "pending_proposals": sum(p["human_decision"] == "pending" for p in proposals),
         },
-        "proposals": proposals,\n        "component_dossiers": component_dossiers,
+        "proposals": proposals,
+        "component_dossiers": component_dossiers,
     }
 
 

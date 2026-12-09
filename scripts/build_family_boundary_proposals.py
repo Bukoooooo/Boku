@@ -120,7 +120,12 @@ def build(graph, boundary):
         },
         "stats": {
             "proposals": len(proposals),
-            "split_source_components": len(split_component_ids),\n            "split_components_covered": len(split_component_ids & proposal_component_ids),\n            "split_components_without_proposals": len(split_component_ids - proposal_component_ids),\n            "components_with_proposals": len(proposal_component_ids),\n            "proposals_with_complete_provenance": provenance_complete,\n            "proposals_missing_provenance_fields": len(proposals) - provenance_complete,
+            "split_source_components": len(split_component_ids),
+            "split_components_covered": len(split_component_ids & proposal_component_ids),
+            "split_components_without_proposals": len(split_component_ids - proposal_component_ids),
+            "components_with_proposals": len(proposal_component_ids),
+            "proposals_with_complete_provenance": provenance_complete,
+            "proposals_missing_provenance_fields": len(proposals) - provenance_complete,
             "triage_label_counts": dict(sorted(counts.items())),
             "approved_proposals": sum(p["approved"] for p in proposals),
             "pending_proposals": sum(p["human_decision"] == "pending" for p in proposals),

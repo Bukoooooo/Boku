@@ -11,7 +11,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
 
     def test_expected_high_frequency_suffix_inventory_is_present(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 112)
+        self.assertEqual(len(records), 116)
         ids = {record["affix_id"] for record in records}
         for suffix in (
             "ly", "ness", "er", "able", "less", "like", "ing", "y",
@@ -23,7 +23,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
             "ese", "ette", "scape", "worthy", "esque", "ance", "ine",
             "ant", "wards", "ence", "ible", "ory", "ster", "ase", "th",
             "itis", "ome", "ess", "some", "ise", "wise", "en", "ite",
-            "dom", "ling", "ical", "let", "man", "ous", "age", "an", "ie", "s", "wide", "free", "wear", "gate", "most", "in", "le", "o", "son", "woman", "ville", "work", "land", "side", "fest", "fy", "tion", "eer", "ics", "ative", "arian", "iform", "osis", "kin", "ium", "iferous", "ferous", "phile", "ure", "athon", "core", "ual", "ably",
+            "dom", "ling", "ical", "let", "man", "ous", "age", "an", "ie", "s", "wide", "free", "wear", "gate", "most", "in", "le", "o", "son", "woman", "ville", "work", "land", "side", "fest", "fy", "tion", "eer", "ics", "ative", "arian", "iform", "osis", "kin", "ium", "iferous", "ferous", "phile", "ure", "athon", "core", "ual", "ably", "fold", "craft", "omics", "aholic",
         ):
             self.assertIn("suffix:" + suffix, ids)
 
@@ -179,6 +179,23 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
             by_id["suffix:er"]["classification"],
             "homonymous_or_multisense_suffix",
         )
+
+
+    def test_tenth_batch_preserves_numeric_technical_and_compound_elements(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        self.assertEqual(by_id["suffix:fold"]["classification"], "numeric_multiplicative_adjective_and_adverb_suffix")
+        self.assertIn("multiplicative sense", by_id["suffix:fold"]["rationale"])
+        self.assertEqual(by_id["suffix:craft"]["classification"], "free_compound_forming_second_element")
+        self.assertIn("free compound-forming element", by_id["suffix:craft"]["rationale"])
+        self.assertEqual(by_id["suffix:omics"]["classification"], "technical_layered_field_forming_suffix")
+        self.assertIn("-ome + -ics", by_id["suffix:omics"]["rationale"])
+        self.assertEqual(by_id["suffix:aholic"]["classification"], "humorous_addiction_forming_libfix")
+        self.assertIn("libfix", by_id["suffix:aholic"]["rationale"])
+        for key in ("suffix:fold", "suffix:craft", "suffix:omics", "suffix:aholic"):
+            self.assertFalse(by_id[key]["edge_approved"])
+            self.assertFalse(by_id[key]["production_approved"])
+            self.assertEqual(by_id[key]["edge_review_status"], "pending")
+
 
 
 if __name__ == "__main__":

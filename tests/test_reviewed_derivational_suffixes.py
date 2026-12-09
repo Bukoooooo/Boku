@@ -11,7 +11,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
 
     def test_expected_high_frequency_suffix_inventory_is_present(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 195)
+        self.assertEqual(len(records), 201)
         ids = {record["affix_id"] for record in records}
         for suffix in (
             "ly", "ness", "er", "able", "less", "like", "ing", "y",
@@ -490,6 +490,30 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
         self.assertIn("pejorative", by_id["suffix:ard"]["rationale"])
         self.assertIn("not one uniformly productive suffix", by_id["suffix:ier"]["rationale"])
         self.assertIn("orthographic realization", by_id["suffix:ey"]["rationale"])
+
+
+    def test_nineteenth_batch_separates_technical_suffixes_libfixes_and_compounds(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "suffix:lysis": "loosening_decomposition_and_breakdown_noun_combining_form",
+            "suffix:ac": "limited_greek_adjective_suffix_variant_of_ic",
+            "suffix:and": "technical_patient_or_operand_noun_ending",
+            "suffix:gasm": "orgasm_derived_expressive_libfix",
+            "suffix:sicle": "popsicle_or_icicle_derived_informal_cold_thing_suffix",
+            "suffix:water": "free_compound_second_element_water_noun",
+        }
+        for key, classification in expected.items():
+            self.assertEqual(by_id[key]["classification"], classification)
+            self.assertTrue(by_id[key]["source_ids"])
+            self.assertEqual(by_id[key]["edge_review_status"], "pending")
+            self.assertFalse(by_id[key]["edge_approved"])
+            self.assertFalse(by_id[key]["production_approved"])
+        self.assertIn("loosening", by_id["suffix:lysis"]["rationale"])
+        self.assertIn("variant of -ic", by_id["suffix:ac"]["rationale"])
+        self.assertIn("patient, operand", by_id["suffix:and"]["rationale"])
+        self.assertIn("libfix", by_id["suffix:gasm"]["rationale"])
+        self.assertIn("libfix", by_id["suffix:sicle"]["rationale"])
+        self.assertIn("not a bound suffix", by_id["suffix:water"]["rationale"])
 
 
 if __name__ == "__main__":

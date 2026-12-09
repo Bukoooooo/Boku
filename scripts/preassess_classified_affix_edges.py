@@ -850,6 +850,43 @@ SUFFIX_SEVENTH_BATCH_RULES = {
 
 # Fourteenth prefix batch: fantasy mer- is distinct from Greek homonyms.
 PREFIX_FOURTH_BATCH_RULES = {
+
+    "suffix:phobe": {
+        ("noun", "noun"): ("needs_sense_review", "medium",
+            "The final element -phobe forms a person noun meaning someone with a fear, aversion, or hostility toward the first element. Confirm the target's specific sense and distinguish clinical terminology from social or evaluative labels."),
+    },
+    "suffix:ana": {
+        ("noun", "noun"): ("needs_sense_review", "medium",
+            "The learned/borrowed -ana element forms collections, anecdotes, or material associated with a person or place, but source-to-target links can be proper-name or title compounds. Verify lexicalization and the exact sense."),
+    },
+    "suffix:ty": {
+        ("adjective", "noun"): ("needs_sense_review", "medium",
+            "The noun-forming -ty can denote a state, quality, or condition, but it is historically distinct from the numerical ending in words such as twenty. Confirm that the target is an abstract noun and the base is immediate."),
+    },
+    "suffix:yl": {
+        ("noun", "noun"): ("needs_sense_review", "medium",
+            "The chemical ending -yl names a univalent group derived from a hydrocarbon or other parent structure. Confirm the chemical nomenclature and structural relation; do not treat it as a general English noun suffix."),
+    },
+    "suffix:aceous": {
+        ("noun", "adjective"): ("needs_sense_review", "medium",
+            "The learned -aceous suffix forms adjectives meaning having the nature or qualities of the base, often in scientific or taxonomic vocabulary. Verify the precise target sense and the base form."),
+    },
+    "suffix:person": {
+        ("noun", "noun"): ("needs_sense_review", "medium",
+            "Person is a free compound-forming element, not a bound suffix. Verify the compound meaning and avoid treating every final -person as suffixation."),
+    },
+    "suffix:off": {
+        ("verb", "noun"): ("needs_sense_review", "low",
+            "Off is a free particle in compounds and phrasal formations; the target may be a lexicalized event or activity noun. Verify compound structure and semantic relation."),
+    },
+    "suffix:ass": {
+        ("adjective", "adjective"): ("needs_sense_review", "low",
+            "Ass is a free, informal intensifying compound element in some adjective formations. It is not a productive bound suffix; check register, hyphenation, and target lexicalization."),
+    },
+    "suffix:tard": {
+        ("noun", "noun"): ("needs_sense_review", "low",
+            "The ending -tard is a highly pejorative informal libfix/compound element, often offensive. Preserve the source annotation for research but require careful contextual and usage review."),
+    },
     "prefix:mer": {
         ("noun", "noun"): ("needs_sense_review", "medium", "The fantasy prefix mer- is associated with mermaids, mermen, and other mer-creatures. Verify that the target is a sea-creature/fantasy compound and distinguish it from homonymous Greek mer-/mero- meaning part/partial or mer- meaning thigh."),
         ("adjective", "noun"): ("needs_sense_review", "low", "Some mer- formations may use adjectival or clipped bases. Verify the fantasy sea-creature sense and do not confuse the target with Greek technical mer-/mero- forms."),

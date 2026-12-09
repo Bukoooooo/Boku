@@ -309,6 +309,8 @@ def main():
                         default=Path("build/word-family-multiple-parent-review.md"))
     parser.add_argument("--cluster-review-report", type=Path,
                         default=Path("build/word-family-cluster-review.md"))
+    parser.add_argument("--sense-review-report", type=Path,
+                        default=Path("build/word-family-multiple-parent-sense-review.md"))
     args = parser.parse_args()
 
     audit = json.loads(args.graph_audit.read_text(encoding="utf-8"))
@@ -585,6 +587,7 @@ def main():
     args.prefix_review_report.parent.mkdir(parents=True, exist_ok=True)
     args.multiple_parent_report.parent.mkdir(parents=True, exist_ok=True)
     args.cluster_review_report.parent.mkdir(parents=True, exist_ok=True)
+    args.sense_review_report.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     lines = [
@@ -667,6 +670,61 @@ def main():
             )
         parent_lines.append("")
     args.multiple_parent_report.write_text("\n".join(parent_lines) + "\n", encoding="utf-8")
+
+    sense_lines = [
+        "# Multiple-parent sense review", "",
+        "Review aid for nodes with three or more incoming edge records.",
+        "WordNet glosses provide sense context only. They do not prove or disprove a morphological relationship.",
+        "Missing WordNet senses are not evidence that a word or edge is invalid.",
+        "No relationship is approved or rejected by this report.", "",
+        "**Nodes reviewed:** %s" % len([item for item in multiple_parent_details if item["incoming_edge_count"] >= 3]),
+        "**Distinct-parent distribution:** %s nodes with one distinct parent, %s with two, and %s with three or more."
+        % (
+            sum(item["distinct_parent_count"] == 1 for item in multiple_parent_details if item["incoming_edge_count"] >= 3),
+            sum(item["distinct_parent_count"] == 2 for item in multiple_parent_details if item["incoming_edge_count"] >= 3),
+            sum(item["distinct_parent_count"] >= 3 for item in multiple_parent_details if item["incoming_edge_count"] >= 3),
+        ),
+        "", "## Sense and relationship details", "",
+    ]
+
+    def append_senses(lines, node_id_value, prefix=""):
+        node = nodes.get(node_id_value, {})
+        evidence = node.get("lexical_evidence", {})
+        senses = evidence.get("wordnet_senses", [])
+        if not senses:
+            lines.append(prefix + "WordNet glosses: none available.")
+            return
+        for sense in senses:
+            lines.append(prefix + "- **%s:** %s" % (sense.get("pos", "unknown"), sense.get("gloss", "")))
+            lemmas = sense.get("lemmas", [])
+            if lemmas:
+                lines.append(prefix + "  - Synset lemmas: " + ", ".join("`%s`" % lemma for lemma in lemmas))
+
+    for item in multiple_parent_details:
+        if item["incoming_edge_count"] < 3:
+            continue
+        target_id = item["node_id"]
+        sense_lines.append("### `%s` (%s incoming records, %s distinct parents)" % (
+            target_id, item["incoming_edge_count"], item["distinct_parent_count"]
+        ))
+        sense_lines.append("**Target senses:**")
+        append_senses(sense_lines, target_id, "  ")
+        for edge_id in item["incoming_edge_ids"]:
+            edge = edge_by_id[edge_id]
+            source_id = edge["source_node_id"]
+            rows = ", ".join(str(row) for row in edge["source_evidence"]["source_rows"]) or "not supplied"
+            warnings = ", ".join(edge.get("validation", {}).get("review_reasons", [])) or "none recorded"
+            sense_lines.append(
+                "- `%s -> %s`; %s `%s`; POS %s -> %s; source row(s) %s; warnings: %s."
+                % (source_id, target_id, edge["morpheme_type"], edge["morpheme"],
+                   edge["source_pos"], edge["target_pos"], rows, warnings)
+            )
+            source_node = nodes.get(source_id, {})
+            if source_node.get("lexical_evidence", {}).get("wordnet_senses"):
+                sense_lines.append("  - Parent sense evidence:")
+                append_senses(sense_lines, source_id, "    ")
+        sense_lines.append("")
+    args.sense_review_report.write_text("\n".join(sense_lines) + "\n", encoding="utf-8")
 
     cluster_lines = [
         "# Exploratory cluster and family-boundary review", "",

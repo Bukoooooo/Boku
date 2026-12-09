@@ -2496,7 +2496,6 @@ function render(){
   <div class="word-meta">${wordMetadata[w.word.toLowerCase()]?.pos?.length?`<span class="pos">${wordMetadata[w.word.toLowerCase()].pos.map(p=>p[0].toUpperCase()+p.slice(1)).join(' · ')}</span>`:''}${wordMetadata[w.word.toLowerCase()]?.syllables?`<span class="syllable-count">${wordMetadata[w.word.toLowerCase()].syllablesEstimated?'~':''}${wordMetadata[w.word.toLowerCase()].syllables} ${wordMetadata[w.word.toLowerCase()].syllables===1?'syllable':'syllables'}</span>`:''}</div>
   <div class="chunks-row"><div class="chunks">${w.chunks.map(esc).join(' – ')}</div><button class="chunk-edit" data-edit="${esc(w.id)}" title="Edit chunks" aria-label="Edit chunks for ${esc(w.word)}">✎</button></div>
   ${w.definition?`<p class="definition">${esc(w.definition)}</p>`:''}
-  <div class="word-example"><strong>Root / base word:</strong> <b>${esc(w.root||w.word)}</b><div class="morph-example">${w.rootExample?`<b>Example:</b> ${esc(w.rootExample)}`:'<span class="muted">No root example added yet. Open Cambridge to see usage examples.</span>'}</div><div class="morph-note"><a href="${cambridgeUrl(w.root||w.word)}" target="_blank" rel="noopener">Cambridge Dictionary: ${esc(w.root||w.word)}</a></div></div>
   ${renderWordFamily(w)}
   <div class="answer-row"><input type="text" data-answer="${esc(w.id)}" placeholder="Type the word here..." autocomplete="off" spellcheck="false"><button class="primary" data-check="${esc(w.id)}">Check spelling</button></div>
   <div class="feedback" data-feedback="${esc(w.id)}">${progress[w.id]||''}</div>

@@ -28,7 +28,7 @@ input[type=text]{min-width:0}input:focus,select:focus,button:focus-visible{outli
 .summary{color:var(--muted);font-size:13px;margin:10px 2px}
 .word-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin:12px 0}
 .word-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.word{font-size:26px;font-weight:750;letter-spacing:.2px}.word-listen{font-size:14px;padding:5px 10px;min-height:36px;white-space:nowrap}.word-part-prefix{cursor:pointer;color:#3988e8;text-decoration:underline;text-decoration-color:#3988e8;text-decoration-thickness:2px;text-underline-offset:4px}.word-part-suffix{cursor:pointer;color:#e05252;text-decoration:underline;text-decoration-color:#e05252;text-decoration-thickness:2px;text-underline-offset:4px}.part-legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:8px 2px 12px;padding:10px 12px;background:var(--panel2);border-radius:10px;font-size:13px;color:var(--muted)}.part-legend strong{font-size:14px}.part-legend .blue{color:#3988e8;font-weight:800}.part-legend .red{color:#e05252;font-weight:800}
+.word{font-size:26px;font-weight:750;letter-spacing:.2px}.word-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-7px 0 8px 2px;color:var(--muted);font-size:12px;line-height:1.35}.word-meta .pos{color:var(--text);font-weight:650}.word-meta .syllable-count{color:var(--muted)}.word-listen{font-size:14px;padding:5px 10px;min-height:36px;white-space:nowrap}.word-part-prefix{cursor:pointer;color:#3988e8;text-decoration:underline;text-decoration-color:#3988e8;text-decoration-thickness:2px;text-underline-offset:4px}.word-part-suffix{cursor:pointer;color:#e05252;text-decoration:underline;text-decoration-color:#e05252;text-decoration-thickness:2px;text-underline-offset:4px}.part-legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:8px 2px 12px;padding:10px 12px;background:var(--panel2);border-radius:10px;font-size:13px;color:var(--muted)}.part-legend strong{font-size:14px}.part-legend .blue{color:#3988e8;font-weight:800}.part-legend .red{color:#e05252;font-weight:800}
 .chunks{color:var(--accent);font-size:19px;font-weight:700;margin:3px 0 12px;overflow-wrap:anywhere}
 .chunks-row{display:flex;align-items:center;gap:8px;margin:3px 0 12px}.chunks-row .chunks{flex:1;min-width:0;margin:0}.chunk-edit{flex:0 0 auto;width:34px;height:34px;padding:0;display:grid;place-items:center;font-size:19px;line-height:1;border-radius:9px;color:var(--muted)}.chunk-edit:hover{color:var(--text);border-color:var(--accent)}
 .definition{color:var(--muted);margin:0 0 12px}
@@ -2426,6 +2426,11 @@ function autoVisualChunks(word){
  if(suffix)chunks.push(suffix);
  return chunks.length?chunks:[word];
 }
+const wordMetadata={};
+async function loadWordMetadata(){
+ try{const response=await fetch('./word-metadata.json',{cache:'no-store'});if(!response.ok)throw new Error('Word metadata could not be loaded');Object.assign(wordMetadata,await response.json());render();}
+ catch(error){console.warn('Boku word metadata unavailable:',error)}
+}
 async function loadVocabulary(){
  try{
   const response=await fetch('./vocabulary.json',{cache:'no-store'});
@@ -2465,6 +2470,7 @@ function render(){
   : `No matching words · ${words.length.toLocaleString()} total · ${favorites.size} favorites`;
  $('wordList').innerHTML=pageItems.map(w=>`<article class="word-card" data-id="${esc(w.id)}">
   <div class="word-head"><div class="word">${highlightWord(w.word)}</div><button class="word-listen" data-audio="${esc(w.id)}" title="Listen to this word" aria-label="Listen to ${esc(w.word)}">🔊 Listen</button><span class="tag">${w.custom?'Your word':'Group '+w.group}</span><button class="star ${favorites.has(w.id)?'on':''}" data-fav="${esc(w.id)}" title="Add to favorites" aria-label="Toggle favorite">${favorites.has(w.id)?'★':'☆'}</button></div>
+  <div class="word-meta">${wordMetadata[w.word.toLowerCase()]?.pos?.length?`<span class="pos">${wordMetadata[w.word.toLowerCase()].pos.map(p=>p[0].toUpperCase()+p.slice(1)).join(' · ')}</span>`:''}${wordMetadata[w.word.toLowerCase()]?.syllables?`<span class="syllable-count">${wordMetadata[w.word.toLowerCase()].syllables} ${wordMetadata[w.word.toLowerCase()].syllables===1?'syllable':'syllables'}</span>`:''}${!wordMetadata[w.word.toLowerCase()]?.pos?.length?'<span class="muted">Part of speech not listed</span>':''}</div>
   <div class="chunks-row"><div class="chunks">${w.chunks.map(esc).join(' – ')}</div><button class="chunk-edit" data-edit="${esc(w.id)}" title="Edit chunks" aria-label="Edit chunks for ${esc(w.word)}">✎</button></div>
   ${w.definition?`<p class="definition">${esc(w.definition)}</p>`:''}
   <div class="word-example"><strong>Root / base word:</strong> <b>${esc(w.root||w.word)}</b><div class="morph-example">${w.rootExample?`<b>Example:</b> ${esc(w.rootExample)}`:'<span class="muted">No root example added yet. Open Cambridge to see usage examples.</span>'}</div><div class="morph-note"><a href="${cambridgeUrl(w.root||w.word)}" target="_blank" rel="noopener">Cambridge Dictionary: ${esc(w.root||w.word)}</a></div></div>
@@ -2694,6 +2700,7 @@ $('changeNext').onclick=()=>{changeIndex++;showChangeQuestion()};$('changeHear')
 $('theme').value='dark';
 render();
 loadVocabulary();
+loadWordMetadata();
 </script>
 <script>
 if ('serviceWorker' in navigator) {

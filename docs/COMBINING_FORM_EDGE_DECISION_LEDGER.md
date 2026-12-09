@@ -208,3 +208,20 @@ Current preliminary totals:
 - Zero edges approved; production approval remains false.
 
 Historical or specialist status is retained as metadata in the rationale rather than being mistaken for invalidity. The nine remaining cases lack sufficiently decisive evidence for their exact source-target relation or require a different morphological analysis.
+
+
+## Fourth targeted review pass
+
+Two additional source checks resolved further cases:
+
+- `neuro + blastoma → neuroblastoma`: Collins and Dictionary.com explicitly record the origin as neuro- + blastoma. The alternative analysis through neuroblast + -oma is also morphologically informative, but the direct prefix analysis is supported by dictionary etymology.
+- `micro + millimetre → micromillimetre`: historical Nature correspondence from 1888 documents the term and its technical meaning. It is retained as historical/nonstandard terminology, not represented as a current preferred SI unit.
+- `theo + terrorism → theoterrorism`: academic usage and specialist lexical data support the rare formation theo- + terrorism. It remains a low-frequency or coined term, not a common vocabulary item.
+
+Current preliminary totals:
+
+- 313 likely combining-form compound candidates.
+- 6 remain under sense review.
+- All 319 human decisions remain pending; zero approvals; production approval false.
+
+The remaining six are not being force-classified: bioscope (bio- + -scope, not clearly source word scope), micromillimeter (US spelling attestation), zookeeper (clipped noun zoo, not the reviewed combining form), monoclinic (Greek root rather than English source clinic), polygene (back-formation history), and radiochlorine (insufficient reliable lexical evidence).

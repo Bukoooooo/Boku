@@ -23,6 +23,49 @@ def stable_id(prefix, payload):
     return "%s:%s" % (prefix, hashlib.sha256(encoded.encode("utf-8")).hexdigest()[:20])
 
 
+def edit_distance(left, right):
+    previous = list(range(len(right) + 1))
+    for i, char_left in enumerate(left, 1):
+        current = [i]
+        for j, char_right in enumerate(right, 1):
+            current.append(min(
+                current[-1] + 1,
+                previous[j] + 1,
+                previous[j - 1] + (char_left != char_right),
+            ))
+        previous = current
+    return previous[-1]
+
+
+def prefix_surface_triage(source, target, morpheme):
+    """Heuristic queue label only; never evidence that an edge is genuine."""
+    base = norm(source).replace("-", "")
+    derived = norm(target).replace("-", "")
+    affix = norm(morpheme).split("#", 1)[0].replace("-", "")
+    if base == "prefix":
+        category, remainder, distance = "generic_placeholder_source", "", None
+    elif affix and derived.startswith(affix):
+        remainder = derived[len(affix):]
+        distance = edit_distance(base, remainder)
+        if distance == 0:
+            category = "prefix_plus_exact_base"
+        elif distance == 1:
+            category = "prefix_plus_near_base_edit_1"
+        elif distance == 2:
+            category = "prefix_plus_near_base_edit_2"
+        else:
+            category = "prefix_present_but_stem_far"
+    else:
+        category, remainder, distance = "no_obvious_surface_alignment", "", None
+    return {
+        "category": category,
+        "prefix_morpheme_normalized": affix,
+        "target_remainder_after_prefix": remainder,
+        "edit_distance_from_source_base": distance,
+        "warning": "String-based triage only. This is not lexical or morphological proof.",
+    }
+
+
 def member_pos_values(member):
     values = member.get("pos") or []
     if not values:
@@ -56,7 +99,7 @@ def make_edge(edge, source_member, target_member, component_index,
     source_url = None if is_curated_seed else source_manifest.get("url")
     source_license = None if is_curated_seed else source_manifest.get("license")
     source_hash = None if is_curated_seed else source_manifest.get("sha256")
-    return {
+    record = {
         "edge_id": stable_id("edge", identity),
         "source_node_id": node_id(source_word, source_pos),
         "target_node_id": node_id(target_word, target_pos),
@@ -88,6 +131,11 @@ def make_edge(edge, source_member, target_member, component_index,
         "review_status": "candidate",
         "approved": False,
     }
+    if partition_status == "cross_cluster_review":
+        record["surface_form_triage"] = prefix_surface_triage(
+            source_word, target_word, edge.get("morpheme", "")
+        )
+    return record
 
 
 def add_node(nodes, member, lemma, pos, component_index, cluster_id):
@@ -281,6 +329,10 @@ def main():
     incoming = Counter(edge["target_node_id"] for edge in edges)
     multiple_parent_nodes = sorted(node for node, count in incoming.items() if count > 1)
     cycle_edge_ids = detect_cycle_edges(nodes, edges)
+    triage_counts = Counter(
+        edge.get("surface_form_triage", {}).get("category", "unclassified")
+        for edge in edges if edge["partition_status"] == "cross_cluster_review"
+    )
     stats.update({
         "nodes": len(nodes),
         "directed_relationships": len(edges),
@@ -309,6 +361,7 @@ def main():
             "validation_sources": audit.get("validation_sources", {}),
         },
         "stats": dict(stats),
+        "cross_cluster_surface_triage_counts": dict(triage_counts),
         "nodes": sorted(nodes.values(), key=lambda item: item["node_id"]),
         "edges": sorted(edges, key=lambda item: item["edge_id"]),
         "exploratory_clusters": clusters,
@@ -333,6 +386,10 @@ def main():
     ]
     lines.extend("- **%s:** %s" % (key.replace("_", " "), format(value, ","))
                  for key, value in sorted(stats.items()))
+    lines.extend(["", "## Cross-cluster surface-form triage", "",
+                  "These are string-based review queue labels only, not evidence that an edge is genuine."])
+    lines.extend("- **%s:** %s" % (key.replace("_", " "), format(value, ","))
+                 for key, value in sorted(triage_counts.items()))
     args.report.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

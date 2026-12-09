@@ -135,6 +135,13 @@ jobs:
             --graph build/word-family-directed-graph.json \
             --out-json build/word-family-anchor-neighborhoods.json \
             --report build/word-family-anchor-neighborhoods.md
+      - name: Audit shared descendants between Boku anchors
+        run: |
+          python scripts/audit_anchor_neighborhood_overlaps.py \
+            --graph build/word-family-directed-graph.json \
+            --neighborhoods build/word-family-anchor-neighborhoods.json \
+            --out-json build/word-family-anchor-overlap-audit.json \
+            --report build/word-family-anchor-overlap-audit.md
       - name: Build POS-preserving candidate family lookup index
         run: |
           python scripts/build_word_family_candidate_index.py \
@@ -227,6 +234,8 @@ jobs:
             build/word-family-boundary-proposals.md
             build/word-family-anchor-neighborhoods.json
             build/word-family-anchor-neighborhoods.md
+            build/word-family-anchor-overlap-audit.json
+            build/word-family-anchor-overlap-audit.md
             build/word-family-candidate-index.json
             build/word-family-candidate-index.md
             build/word-family-candidate-index.compact.json

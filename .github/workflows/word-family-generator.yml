@@ -47,7 +47,7 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests -v
       - name: Check Python syntax
-        run: python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py scripts/audit_word_family_graph.py scripts/export_directed_word_family_graph.py scripts/review_combining_form_edges.py scripts/review_combining_form_decisions.py scripts/build_affix_inventory.py scripts/review_classified_affix_edges.py scripts/review_classified_affix_decisions.py scripts/preassess_classified_affix_edges.py scripts/build_family_boundary_review.py scripts/build_word_family_boundary_case_studies.py scripts/build_word_family_trees.py scripts/audit_named_word_families.py scripts/build_family_boundary_proposals.py scripts/build_anchor_candidate_neighborhoods.py scripts/build_word_family_candidate_index.py scripts/audit_unclassified_affix_surface_alignment.py scripts/audit_named_family_anchor_edge_cuts.py
+        run: python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py scripts/audit_word_family_graph.py scripts/export_directed_word_family_graph.py scripts/review_combining_form_edges.py scripts/review_combining_form_decisions.py scripts/build_affix_inventory.py scripts/review_classified_affix_edges.py scripts/review_classified_affix_decisions.py scripts/preassess_classified_affix_edges.py scripts/build_family_boundary_review.py scripts/build_word_family_boundary_case_studies.py scripts/build_word_family_trees.py scripts/audit_named_word_families.py scripts/build_family_boundary_proposals.py scripts/build_anchor_candidate_neighborhoods.py scripts/build_word_family_candidate_index.py scripts/audit_unclassified_affix_surface_alignment.py scripts/audit_named_family_anchor_edge_cuts.py scripts/audit_quarantined_edge_alternate_paths.py
       - name: Generate candidate families
         run: |
           python scripts/generate_word_families.py \
@@ -173,6 +173,14 @@ jobs:
             --report build/word-family-anchor-edge-cuts.md \
             --max-cut-size 3 \
             --max-pairs 5000
+      - name: Audit alternate directed paths for quarantined edges
+        run: |
+          python scripts/audit_quarantined_edge_alternate_paths.py \
+            --graph build/word-family-directed-graph.json \
+            --out-json build/word-family-quarantined-edge-paths.json \
+            --report build/word-family-quarantined-edge-paths.md \
+            --max-hops 3 \
+            --max-paths-per-edge 5
       - name: Compile explicitly approved learner-facing word-family graph
         run: |
           python scripts/build_word_family_trees.py \
@@ -258,6 +266,8 @@ jobs:
             build/word-family-named-family-audit.md
             build/word-family-anchor-edge-cuts.json
             build/word-family-anchor-edge-cuts.md
+            build/word-family-quarantined-edge-paths.json
+            build/word-family-quarantined-edge-paths.md
             data/research/named_family_audit_seeds.json
             data/research/named_family_external_evidence.json
             build/word-family-trees.json

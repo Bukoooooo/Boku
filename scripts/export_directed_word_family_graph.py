@@ -663,6 +663,9 @@ def main():
             "cycles_are_reviewed_not_silently_removed": True,
             "source_relationships_are_preserved": True,
             "generic_placeholder_sources_are_isolated": True,
+            "quarantined_links_classified_by_endpoint_cluster_membership": True,
+            "intra_cluster_quarantined_links_are_not_boundary_proposals": True,
+            "unresolved_cluster_assignments_are_separately_reported": True,
         },
         "input_provenance": {
             "primary_source": source_manifest,
@@ -743,9 +746,9 @@ def main():
             distance_text = "n/a" if distance is None else str(distance)
             review_lines.append(
                 "- `%s#%s -> %s#%s`; morpheme `%s`; row(s) %s; "
-                "component %s; clusters %s -> %s; edit distance %s; warnings: %s."
+                "partition %s; component %s; clusters %s -> %s; edit distance %s; warnings: %s."
                 % (edge["source_lemma"], edge["source_pos"], edge["target_lemma"],
-                   edge["target_pos"], edge["morpheme"], rows,
+                   edge["target_pos"], edge["morpheme"], rows, edge["partition_status"],
                    edge["source_component_index"], edge["source_cluster_index"],
                    edge["target_cluster_index"], distance_text, reasons)
             )
@@ -811,6 +814,7 @@ def main():
                 edge["source_lemma"], edge["source_pos"],
                 edge["target_lemma"], edge["target_pos"]
             ),
+            "- **Partition status:** %s." % edge["partition_status"],
             "- **MorphyNet analysis:** %s `%s`; source row(s): %s." % (
                 edge["morpheme_type"], edge["morpheme"], rows
             ),

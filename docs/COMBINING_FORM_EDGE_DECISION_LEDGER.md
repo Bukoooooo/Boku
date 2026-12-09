@@ -189,3 +189,22 @@ Updated preliminary totals for the complete 319-edge queue:
 - 319 human decisions remain pending; zero approvals; production approval false.
 
 The 13 unresolved records remain unresolved where the lexical sense, source-base identity, historical status, or immediate derivational route is not sufficiently established. In particular, transparent-looking segmentation is not being used as a substitute for lexical evidence.
+
+
+## Third targeted dictionary and specialist-source pass
+
+Four more cases now have direct support:
+
+- `bio + genetic → biogenetic`: historical scientific lexicography and dictionary data support the bio- + genetic formation and the life-origin meaning.
+- `radio + micrometer → radiomicrometer`: Collins and Dictionary.com explicitly give radio- + micrometer; museum and instrument references confirm the radiant-energy instrument.
+- `radio + thorium → radiothorium`: Collins explicitly gives radio- + thorium; historical chemistry sources confirm the former name for thorium-228.
+- `tele + photography → telephotography`: Collins and Dictionary.com explicitly give tele- + photography, with distance-related photographic meanings.
+
+Current preliminary totals:
+
+- 310 likely combining-form compound candidates.
+- 9 remain under sense review.
+- All 319 human decisions remain pending.
+- Zero edges approved; production approval remains false.
+
+Historical or specialist status is retained as metadata in the rationale rather than being mistaken for invalidity. The nine remaining cases lack sufficiently decisive evidence for their exact source-target relation or require a different morphological analysis.

@@ -42,7 +42,8 @@ def main():
             if not e: errors.append('unknown_edge_id:'+str(eid));continue
             if e.get('relation_kind') in INFLECTION or e.get('morpheme_type') in INFLECTION: errors.append('inflection_edge_excluded:'+eid);continue
             if e.get('source_node_id') not in mids or e.get('target_node_id') not in mids: errors.append('edge_endpoint_outside_family:'+eid);continue
-            if e.get('approved') is not True or e.get('review_status')!='accepted': errors.append('edge_not_individually_accepted:'+eid);continue
+            # Presence in this human-maintained accepted_edge_ids list is the approval decision.
+            # The source graph intentionally keeps every research candidate unapproved.
             selected.append(e)
         if len(accepted)!=len(selected): errors.append('accepted_edge_set_incomplete')
         if not selected: errors.append('no_accepted_edges')

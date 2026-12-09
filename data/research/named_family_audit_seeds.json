@@ -248,6 +248,105 @@
         "undecided",
         "decisional"
       ]
+    },
+    {
+      "family_id": "move",
+      "display_name": "move",
+      "expected_lemmas": [
+        "move",
+        "movement",
+        "movable",
+        "immovable",
+        "mover",
+        "remove",
+        "removal",
+        "removable",
+        "removalist",
+        "immovability",
+        "unmoved"
+      ]
+    },
+    {
+      "family_id": "form",
+      "display_name": "form",
+      "expected_lemmas": [
+        "form",
+        "formal",
+        "formally",
+        "formality",
+        "formalize",
+        "formalization",
+        "formative",
+        "formation",
+        "reform",
+        "reformation",
+        "transform",
+        "transformation",
+        "transformative",
+        "conform",
+        "conformity",
+        "conformist",
+        "inform",
+        "information",
+        "informative",
+        "misinformation"
+      ]
+    },
+    {
+      "family_id": "use",
+      "display_name": "use",
+      "expected_lemmas": [
+        "use",
+        "useful",
+        "usefully",
+        "usefulness",
+        "useless",
+        "uselessly",
+        "uselessness",
+        "user",
+        "usage",
+        "usable",
+        "usability",
+        "unusable",
+        "misuse",
+        "reuse",
+        "reusable",
+        "reusability",
+        "disuse"
+      ]
+    },
+    {
+      "family_id": "care",
+      "display_name": "care",
+      "expected_lemmas": [
+        "care",
+        "careful",
+        "carefully",
+        "carefulness",
+        "careless",
+        "carelessly",
+        "carelessness",
+        "uncaring",
+        "carer",
+        "caring"
+      ]
+    },
+    {
+      "family_id": "help",
+      "display_name": "help",
+      "expected_lemmas": [
+        "help",
+        "helpful",
+        "helpfully",
+        "helpfulness",
+        "helpless",
+        "helplessly",
+        "helplessness",
+        "helper",
+        "unhelpful",
+        "unhelpfully",
+        "unhelpfulness"
+      ]
     }
   ]
 }

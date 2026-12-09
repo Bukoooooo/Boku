@@ -36,6 +36,7 @@ class DecisionLedgerTests(unittest.TestCase):
     def test_unrecorded_edges_default_to_pending(self):
         result = validate_and_compile(self.queue, {"entries": []})
         self.assertEqual(result["stats"]["preliminary_assessments"], {"pending": 1})
+        self.assertEqual(result["stats"]["human_decisions"], {"pending": 1})
 
     def test_rejects_stale_edge_id(self):
         self.entry["edge_id"] = "edge:stale"

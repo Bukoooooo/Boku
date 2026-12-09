@@ -186,3 +186,7 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - Added tests for the separate reviewed inventory and included the reviewed data and notes in the CI artifact.
 - Next: build an edge-level overlay that attaches the reviewed morpheme-sense classification without changing the original MorphyNet relation or approving individual edges.
 - Safety: all work remains on the research branch; no production vocabulary, app, offline assets, curated production families, or `main` changes.
+
+- Extended the directed graph exporter with a separate overlay for the five reviewed morpheme senses. Matching edges receive form-level classification metadata only; each edge explicitly remains `unreviewed` and `edge_approved: false`.
+- Added `build/word-family-reviewed-combining-form-edge-review.md` to CI output. It lists all matched edges and preserves source row IDs and validation warnings, alongside dictionary source URLs and morpheme-level evidence.
+- No MorphyNet edge is automatically reclassified, approved, rejected, or removed.

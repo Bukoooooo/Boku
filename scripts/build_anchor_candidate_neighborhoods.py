@@ -207,14 +207,17 @@ def build(graph):
             ),
             "clusters_without_source_root_candidates": clusters_without_source_roots,
             "candidate_member_memberships_from_source_roots": sum(len(item["candidate_member_node_ids"]) for item in source_root_records),
-            "unique_candidate_members_from_source_roots": len(root_memberships),\n            "source_nodes_covered_by_anchor_or_root_neighborhoods": len(source_node_ids & (anchor_covered_ids | root_covered_ids)),\n            "source_nodes_not_covered_by_anchor_or_root_neighborhoods": len(uncovered_source_nodes),
+            "unique_candidate_members_from_source_roots": len(root_memberships),
+            "source_nodes_covered_by_anchor_or_root_neighborhoods": len(source_node_ids & (anchor_covered_ids | root_covered_ids)),
+            "source_nodes_not_covered_by_anchor_or_root_neighborhoods": len(uncovered_source_nodes),
             "candidate_edge_memberships_from_source_roots": sum(len(item["candidate_edge_ids"]) for item in source_root_records),
             "approved_neighborhoods": 0,
             "pending_neighborhoods": len(anchor_records) + len(source_root_records),
         },
         "anchor_neighborhoods": anchor_records,
         "source_root_neighborhoods": source_root_records,
-        "shared_candidate_members": shared,\n        "uncovered_source_nodes": uncovered_source_nodes,
+        "shared_candidate_members": shared,
+        "uncovered_source_nodes": uncovered_source_nodes,
     }
 
 
@@ -244,7 +247,7 @@ def main():
             ", ".join(item["reachable_other_boku_anchor_node_ids"]) or "none",
             ", ".join(item["review_reason_counts"].keys()) or "none"))
     lines += ["", "## Source-root candidate neighborhoods", "",
-              "These are non-Boku lexical nodes with no incoming within-cluster edge in the current source snapshot. This does not establish historical or etymological root status.", "",
+              "These are non-Boku source-attested candidate nodes with no incoming within-cluster edge in the current source snapshot. This does not establish historical or etymological root status.", "",
               "| Candidate base | POS | Cluster | Candidate members | Candidate edges | Reachable Boku anchors | Review warnings |",
               "|---|---|---|---:|---:|---|---|"]
     for item in result["source_root_neighborhoods"][:250]:

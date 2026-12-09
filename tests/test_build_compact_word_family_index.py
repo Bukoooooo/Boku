@@ -35,6 +35,8 @@ class CompactWordFamilyIndexTests(unittest.TestCase):
                     "source": {"lemma": "root", "pos": "noun", "boku_status": "in_boku_vocabulary", "lexical_validation_status": "existing_boku_entry"},
                     "target": {"lemma": "rooted", "pos": "noun", "boku_status": "source_attested_not_in_boku", "lexical_validation_status": "supported_by_both_sources"},
                     "relationship": {"relation_kind": "derivation", "morpheme_type": "suffix", "morpheme": "ed",
+                                     "source_pos": "noun", "target_pos": "noun",
+                                     "source_pos_original": "noun", "target_pos_original": "noun",
                                      "source_pos_resolution": "source_annotation", "target_pos_resolution": "source_annotation",
                                      "partition_status": "connected", "source_component_index": 1,
                                      "source_cluster_index": 0, "target_cluster_index": 0},
@@ -54,6 +56,8 @@ class CompactWordFamilyIndexTests(unittest.TestCase):
         values = dict(zip(out["edge_fields"], edge))
         self.assertEqual(values["source_rows"], [12, 13])
         self.assertEqual(values["validation_review_reasons"], ["needs_review"])
+        self.assertEqual(values["relationship_source_pos"], "noun")
+        self.assertEqual(values["source_pos_original"], "noun")
         source = out["source_registry"][values["source_registry_id"]]
         self.assertEqual(source["license"], "CC BY-SA 3.0")
         self.assertEqual(values["human_decision"], "pending")

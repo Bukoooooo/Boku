@@ -37,6 +37,9 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
         self.assertEqual(by_id["suffix:ware"]["classification"], "multisense_suffix_or_compound_element")
         self.assertEqual(by_id["suffix:ification"]["classification"], "layered_nominal_suffix")
         self.assertEqual(by_id["suffix:ward"]["classification"], "directional_suffix")
+        self.assertEqual(by_id["suffix:man"]["classification"], "free_compound_element")
+        self.assertEqual(by_id["suffix:wise"]["classification"], "adverb_forming_multisense_suffix")
+        self.assertEqual(by_id["suffix:en"]["classification"], "multisense_derivational_and_inflectional_suffix")
 
 
     def test_third_batch_keeps_multisense_and_compound_elements_distinct(self):

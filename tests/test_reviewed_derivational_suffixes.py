@@ -11,7 +11,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
 
     def test_expected_high_frequency_suffix_inventory_is_present(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 226)
+        self.assertEqual(len(records), 230)
         ids = {record["affix_id"] for record in records}
         for suffix in (
             "ly", "ness", "er", "able", "less", "like", "ing", "y",
@@ -619,6 +619,36 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
         self.assertIn("government", by_id["suffix:archy"]["rationale"])
         self.assertIn("lysis", by_id["suffix:lytic"]["rationale"])
         self.assertIn("adjectival", by_id["suffix:eous"]["rationale"])
+
+
+    def test_twenty_fourth_batch_preserves_eight_descriptive_suffixes(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "suffix:phobe": "high",
+            "suffix:phobia": "high",
+            "suffix:oid": "high",
+            "suffix:genic": "high",
+            "suffix:tropic": "high",
+            "suffix:vorous": "high",
+            "suffix:aceous": "high",
+            "suffix:escent": "high",
+        }
+        for affix_id, confidence in expected.items():
+            record = by_id[affix_id]
+            self.assertEqual(record["classification"], "derivational_suffix")
+            self.assertEqual(record["confidence"], confidence)
+            self.assertTrue(record["source_ids"])
+            self.assertEqual(record["edge_review_status"], "pending")
+            self.assertFalse(record["edge_approved"])
+            self.assertFalse(record["production_approved"])
+        self.assertIn("fear", by_id["suffix:phobe"]["rationale"])
+        self.assertIn("fear", by_id["suffix:phobia"]["rationale"])
+        self.assertIn("resemblance", by_id["suffix:oid"]["rationale"])
+        self.assertIn("production", by_id["suffix:genic"]["rationale"])
+        self.assertIn("turned toward", by_id["suffix:tropic"]["rationale"])
+        self.assertIn("eating", by_id["suffix:vorous"]["rationale"])
+        self.assertIn("resembling", by_id["suffix:aceous"]["rationale"])
+        self.assertIn("becoming", by_id["suffix:escent"]["rationale"])
 
 if __name__ == "__main__":
     unittest.main()

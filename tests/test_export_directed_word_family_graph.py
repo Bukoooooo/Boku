@@ -95,6 +95,7 @@ class DirectedGraphExportTest(unittest.TestCase):
             multiple_parent_report = root / "multiple-parent-review.md"
             cluster_review_report = root / "cluster-review.md"
             sense_review_report = root / "sense-review.md"
+            prefix_sense_review_report = root / "prefix-sense-review.md"
             combining_form_report = root / "combining-form-review.md"
             candidate_inventory = Path(__file__).resolve().parents[1] / "data" / "research" / "combining_forms_candidates.json"
             subprocess.run([
@@ -104,6 +105,7 @@ class DirectedGraphExportTest(unittest.TestCase):
                 "--multiple-parent-report", str(multiple_parent_report),
                 "--cluster-review-report", str(cluster_review_report),
                 "--sense-review-report", str(sense_review_report),
+                "--prefix-sense-review-report", str(prefix_sense_review_report),
                 "--combining-form-candidates", str(candidate_inventory),
                 "--combining-form-report", str(combining_form_report),
             ], check=True, capture_output=True, text=True)
@@ -170,6 +172,12 @@ class DirectedGraphExportTest(unittest.TestCase):
             self.assertTrue(cluster_review_report.exists())
             self.assertIn("`alpha`, `gamma`", cluster_review_report.read_text(encoding="utf-8"))
             self.assertTrue(sense_review_report.exists())
+            self.assertTrue(prefix_sense_review_report.exists())
+            prefix_sense_text = prefix_sense_review_report.read_text(encoding="utf-8")
+            self.assertIn("Cross-cluster prefix sense review", prefix_sense_text)
+            self.assertIn("accelerate#verb -> decelerate#verb", prefix_sense_text)
+            self.assertIn("WordNet glosses: none available.", prefix_sense_text)
+            self.assertIn("Human decision:** pending", prefix_sense_text)
             self.assertIn("a sample definition", sense_review_report.read_text(encoding="utf-8"))
             self.assertEqual(result["stats"]["clusters_with_multiple_boku_anchors"], 1)
             self.assertTrue(combining_form_report.exists())

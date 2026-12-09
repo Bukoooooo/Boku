@@ -622,3 +622,18 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - Research branch comparison: 479 commits ahead of `main`, 0 behind. No production application, vocabulary, metadata, curated family data, or offline assets were changed; no merge to `main` was performed.
 - Workflow: https://github.com/Bukoooooo/Boku/actions/runs/48307306053
 - Artifact expires 2027-01-08. All work remains isolated on `research/word-family-expansion-2026-12-09`.
+
+## Verified 440-label affix milestone
+
+- Full workflow run `48307306053` (run #471) completed successfully on 2026-12-09. Tests, syntax checks, candidate generation, affix inventory, lexical validation, graph audit/export, both review queues, and both decision-ledger validations passed.
+- Artifact ID: `16286133438`; SHA-256: `9dfb9d0d9e1f1a1408a71581845aeb9fa9e8ecf52b325e8baf0a20cce5584826`.
+- The full MorphyNet inventory contains 1,762 labels and 129,521 source derivational edge records. Verified form-level classifications now cover 440 labels: 270 prefix labels and 170 suffix/final-element labels. 1,322 labels remain unclassified.
+- Clean classified-affix review queue: 11,156 exact edge records. Separate combining-form queue: 319 records. Combined non-overlapping human-review workload: 11,475.
+- Classified-affix preliminary triage: 7,184 likely derivational candidates, 2,343 requiring sense review, 1,621 pending, and 8 likely inflectional/non-derivational. All 11,156 human decisions remain pending; zero edge approvals and zero production approvals.
+- Combining-form queue remains 313 preliminary likely candidates and 6 needing sense review. All 319 human decisions remain pending; zero edge approvals and zero production approvals.
+- This checkpoint includes the ninth suffix/compound review batch (nine labels, including -phobe, -ana, -ty, -yl, -aceous, -person, -off, -ass, and -tard), the twelfth learned/technical suffix batch (12 labels), and the seventh scientific/fantasy prefix batch (including mer-). The -ass and -tard entries carry explicit vulgar/ableist warnings, contain no illustrative examples, and remain research-only. The `-ce` and `-sies` surface labels remain unclassified pending separate analysis.
+- Graph audit: 5,841 source components partitioned into 6,027 exploratory clusters; 146 components split and 202 suspicious prefix edges quarantined for review. These are diagnostic partitions, not final approved families.
+- The classified-affix queue excludes 112,003 records requiring separate edge validation and 319 records already in the combining-form queue. Unclassified labels remain outside the clean queue.
+- No production application, vocabulary, metadata, or curated family data was changed. No merge to `main`; all work remains isolated on `research/word-family-expansion-2026-12-09`.
+- Workflow: https://github.com/Bukoooooo/Boku/actions/runs/48307306053
+- Artifact expires 2027-01-08.

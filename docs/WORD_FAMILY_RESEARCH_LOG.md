@@ -261,3 +261,10 @@
 - The approved-tree exporter now preserves the family membership basis and etymological base metadata. It still requires explicit family approval and individually accepted edges; root evidence does not auto-accept direct edges.
 - Added regression tests for multi-anchor shared-root projection and rejection when source evidence is missing.
 - This schema supports cases such as necessary / necessity / necessitate, where historical evidence supports a common Latin base but the English words form separate derivational branches.
+
+
+## 2026-12-09: Named-family etymology source coverage expanded
+
+- Added direct Etymonline entries for beautify and beautician to the beauty evidence note.
+- Added the action entry to the act evidence note, directly supporting its derivation from Latin actio and agere.
+- These additions strengthen source coverage for the stated family interpretations; they do not change any family or edge decision.

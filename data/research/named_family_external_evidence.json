@@ -14,9 +14,21 @@
       "review_recommendation": "A shared Latin-base family is supported. Preserve the distinct English suffix and prefix branches rather than linking every member directly to separate.",
       "human_decision": "pending",
       "sources": [
-        {"source_name":"Online Etymology Dictionary: separate","url":"https://www.etymonline.com/word/separate","claim":"Separate derives from Latin separatus, past participle of separare; separately is separate plus -ly."},
-        {"source_name":"Online Etymology Dictionary: separation","url":"https://www.etymonline.com/word/separation","claim":"Separation derives from Latin separatio, a noun of action from the past-participle stem of separare."},
-        {"source_name":"Online Etymology Dictionary: separable","url":"https://www.etymonline.com/word/separable","claim":"Separable derives from Latin separabilis, from separare."}
+        {
+          "source_name": "Online Etymology Dictionary: separate",
+          "url": "https://www.etymonline.com/word/separate",
+          "claim": "Separate derives from Latin separatus, past participle of separare; separately is separate plus -ly."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: separation",
+          "url": "https://www.etymonline.com/word/separation",
+          "claim": "Separation derives from Latin separatio, a noun of action from the past-participle stem of separare."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: separable",
+          "url": "https://www.etymonline.com/word/separable",
+          "claim": "Separable derives from Latin separabilis, from separare."
+        }
       ]
     },
     {
@@ -26,9 +38,21 @@
       "review_recommendation": "Consider a shared etymological-root family with multiple English anchors and separate derivational branches. Do not invent a direct necessary-to-necessity edge.",
       "human_decision": "pending",
       "sources": [
-        {"source_name":"Online Etymology Dictionary: necessary","url":"https://www.etymonline.com/word/necessary","claim":"Necessary derives from Latin necessarius, from necesse; necessity derives from Latin necessitas, also from necesse."},
-        {"source_name":"Online Etymology Dictionary: necessitate","url":"https://www.etymonline.com/word/necessitate","claim":"Necessitate derives from Medieval Latin necessitatus, from necessitare, from Latin necessitas."},
-        {"source_name":"Oxford Learner's Dictionaries: necessitate","url":"https://www.oxfordlearnersdictionaries.com/us/definition/english/necessitate","claim":"Necessitate is based on Latin necesse through necessitare."}
+        {
+          "source_name": "Online Etymology Dictionary: necessary",
+          "url": "https://www.etymonline.com/word/necessary",
+          "claim": "Necessary derives from Latin necessarius, from necesse; necessity derives from Latin necessitas, also from necesse."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: necessitate",
+          "url": "https://www.etymonline.com/word/necessitate",
+          "claim": "Necessitate derives from Medieval Latin necessitatus, from necessitare, from Latin necessitas."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: necessitate",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/necessitate",
+          "claim": "Necessitate is based on Latin necesse through necessitare."
+        }
       ]
     },
     {
@@ -38,9 +62,31 @@
       "review_recommendation": "Use beauty as a lexical anchor for its English derivatives while preserving the deeper historical origin as a separate etymological note.",
       "human_decision": "pending",
       "sources": [
-        {"source_name":"Online Etymology Dictionary: beauty","url":"https://www.etymonline.com/word/beauty","claim":"Beauty derives from Old French beaute and Vulgar Latin bellitas, from Latin bellus."},
-        {"source_name":"Online Etymology Dictionary: beautiful","url":"https://www.etymonline.com/word/beautiful","claim":"Beautiful is beauty plus -ful."},
-        {"source_name":"Online Etymology Dictionary: beautification","url":"https://www.etymonline.com/word/beautification","claim":"Beautification is beauty plus -fication."}
+        {
+          "source_name": "Online Etymology Dictionary: beauty",
+          "url": "https://www.etymonline.com/word/beauty",
+          "claim": "Beauty derives from Old French beaute and Vulgar Latin bellitas, from Latin bellus."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: beautiful",
+          "url": "https://www.etymonline.com/word/beautiful",
+          "claim": "Beautiful is beauty plus -ful."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: beautification",
+          "url": "https://www.etymonline.com/word/beautification",
+          "claim": "Beautification is beauty plus -fication."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: beautify",
+          "url": "https://www.etymonline.com/word/beautify",
+          "claim": "Beautify is formed from beauty plus -fy."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: beautician",
+          "url": "https://www.etymonline.com/word/beautician",
+          "claim": "Beautician is formed from beauty plus an ending modeled on technician."
+        }
       ]
     },
     {
@@ -50,8 +96,21 @@
       "review_recommendation": "Represent the historically shared base separately from the modern English branches. The large connected cluster still requires boundary review.",
       "human_decision": "pending",
       "sources": [
-        {"source_name":"Online Etymology Dictionary: act","url":"https://www.etymonline.com/word/act","claim":"Act derives from Latin actus and actum, from agere."},
-        {"source_name":"Online Etymology Dictionary: active","url":"https://www.etymonline.com/word/active","claim":"Active derives from Latin activus, from actus; activate is active plus -ate."}
+        {
+          "source_name": "Online Etymology Dictionary: act",
+          "url": "https://www.etymonline.com/word/act",
+          "claim": "Act derives from Latin actus and actum, from agere."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: active",
+          "url": "https://www.etymonline.com/word/active",
+          "claim": "Active derives from Latin activus, from actus; activate is active plus -ate."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: action",
+          "url": "https://www.etymonline.com/word/action",
+          "claim": "Action derives from Latin actio, a noun of action from the past-participle stem of agere."
+        }
       ]
     },
     {
@@ -61,9 +120,21 @@
       "review_recommendation": "A shared historical base is supported, but preserve the distinct borrowing and derivational pathways. The large cluster still requires boundary review.",
       "human_decision": "pending",
       "sources": [
-        {"source_name":"Online Etymology Dictionary: produce","url":"https://www.etymonline.com/word/produce","claim":"Produce derives from Latin producere."},
-        {"source_name":"Online Etymology Dictionary: product","url":"https://www.etymonline.com/word/product","claim":"Product derives from Latin productum, a noun use of the past participle of producere."},
-        {"source_name":"Online Etymology Dictionary: production","url":"https://www.etymonline.com/word/production","claim":"Production derives from Latin productio, from the past-participle stem of producere."}
+        {
+          "source_name": "Online Etymology Dictionary: produce",
+          "url": "https://www.etymonline.com/word/produce",
+          "claim": "Produce derives from Latin producere."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: product",
+          "url": "https://www.etymonline.com/word/product",
+          "claim": "Product derives from Latin productum, a noun use of the past participle of producere."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: production",
+          "url": "https://www.etymonline.com/word/production",
+          "claim": "Production derives from Latin productio, from the past-participle stem of producere."
+        }
       ]
     }
   ]

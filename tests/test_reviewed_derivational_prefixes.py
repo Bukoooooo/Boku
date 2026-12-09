@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 345)
+        self.assertEqual(len(records), 349)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -567,6 +567,29 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
         self.assertIn("rotary", by_id["prefix:roto"]["rationale"])
         self.assertIn("four elements", by_id["prefix:quad"]["rationale"])
         self.assertIn("clipped free form", by_id["prefix:quad"]["rationale"])
+
+
+    def test_twentieth_batch_preserves_four_anatomical_and_quantitative_forms(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "prefix:matri": ("mother_and_motherhood_combining_form", "high"),
+            "prefix:pent": ("five_numeric_combining_form", "medium"),
+            "prefix:rostro": ("beak_rostrum_anatomical_combining_form", "high"),
+            "prefix:viscero": ("viscera_internal_organs_combining_form", "high"),
+        }
+        for affix_id, (reviewed_class, confidence) in expected.items():
+            record = by_id[affix_id]
+            self.assertEqual(record["reviewed_class"], reviewed_class)
+            self.assertEqual(record["confidence"], confidence)
+            self.assertTrue(record["source_ids"])
+            self.assertEqual(record["edge_review_status"], "pending")
+            self.assertFalse(record["edge_approved"])
+            self.assertFalse(record["production_approved"])
+        self.assertIn("mother", by_id["prefix:matri"]["rationale"])
+        self.assertIn("five", by_id["prefix:pent"]["rationale"])
+        self.assertIn("penthouse", by_id["prefix:pent"]["rationale"])
+        self.assertIn("rostrum", by_id["prefix:rostro"]["rationale"])
+        self.assertIn("viscera", by_id["prefix:viscero"]["rationale"])
 
 if __name__ == "__main__":
     unittest.main()

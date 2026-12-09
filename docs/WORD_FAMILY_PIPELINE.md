@@ -76,11 +76,25 @@ The validator reads the four WordNet index files and the ESDB/SCOWL lowercase he
 - No candidate is automatically approved or imported.
 - The generator and validator do not modify `vocabulary.json`, `word-metadata.json`, `word-families.json`, `index.html`, service-worker files, or `main`.
 
+## Run exploratory graph partition audit
+
+After lexical validation:
+
+```sh
+python scripts/audit_word_family_graph.py \
+  --candidates build/word-family-candidates.json \
+  --validation build/word-family-validation.json \
+  --out build/word-family-graph-audit.json \
+  --report build/word-family-graph-audit.md
+```
+
+This stage currently quarantines only prefix edges that the validator flags because the source base does not appear at the end of the derived form. It keeps those relationships in a separate cross-cluster review list rather than deleting them. All other edges remain connected, with their direction and validation warnings preserved. The partition is diagnostic only: resulting clusters are not approved word families.
+
 ## Tests
 
 ```sh
 python -m unittest discover -s tests -v
-python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py
+python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py scripts/audit_word_family_graph.py
 ```
 
 ## Licensing and attribution

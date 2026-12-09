@@ -46,7 +46,7 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests -v
       - name: Check Python syntax
-        run: python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py
+        run: python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py scripts/audit_word_family_graph.py
       - name: Generate candidate families
         run: |
           python scripts/generate_word_families.py \

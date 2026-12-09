@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 81)
+        self.assertEqual(len(records), 111)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -23,6 +23,16 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
             self.assertFalse(record["edge_approved"])
             self.assertFalse(record["production_approved"])
 
+
+    def test_medical_and_scientific_combining_forms_keep_senses_distinct(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        self.assertEqual(by_id["prefix:sero"]["reviewed_class"], "medical_combining_form")
+        self.assertEqual(by_id["prefix:eigen"]["reviewed_class"], "technical_combining_form")
+        self.assertEqual(by_id["prefix:fluoro"]["reviewed_class"], "chemical_multisense_combining_form")
+        self.assertEqual(by_id["prefix:oxy"]["reviewed_class"], "chemical_multisense_combining_form")
+        self.assertEqual(by_id["prefix:osmo"]["reviewed_class"], "technical_multisense_combining_form")
+        self.assertEqual(by_id["prefix:milli"]["reviewed_class"], "quantitative_measure_prefix")
+        self.assertEqual(by_id["prefix:andro"]["reviewed_class"], "biological_multisense_combining_form")
 
     def test_second_batch_preserves_combining_form_and_historical_distinctions(self):
         by_id = {record["affix_id"]: record for record in self.data["records"]}

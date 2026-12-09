@@ -20,7 +20,7 @@ def sha256(path):
     return digest.hexdigest()
 
 
-def build_inventory(candidates):
+def build_inventory(candidates, reviewed_suffixes=None):
     groups = {}
     edge_count = 0
     for group in candidates.get("groups", []):
@@ -89,6 +89,23 @@ def build_inventory(candidates):
             "production_approved": False,
         })
 
+    if reviewed_suffixes:
+        source_records = reviewed_suffixes.get("shared_sources", [])
+        reviewed = {item["affix_id"]: item for item in reviewed_suffixes.get("records", [])}
+        for record in records:
+            overlay = reviewed.get(record["affix_id"])
+            if not overlay:
+                continue
+            record["classification"] = overlay.get("classification")
+            record["classification_confidence"] = overlay.get("confidence")
+            record["classification_rationale"] = overlay.get("rationale", "")
+            record["classification_sources"] = [
+                source_records[index]
+                for index in overlay.get("source_ids", [])
+                if isinstance(index, int) and 0 <= index < len(source_records)
+            ]
+            record["classification_source"] = "data/research/derivational_suffixes_reviewed.json"
+
     stats = {
         "unique_affix_labels": len(records),
         "prefix_labels": sum(r["affix_type"] == "prefix" for r in records),
@@ -146,11 +163,15 @@ def main():
     parser.add_argument("--candidates", required=True, type=Path)
     parser.add_argument("--out-json", required=True, type=Path)
     parser.add_argument("--report", required=True, type=Path)
+    parser.add_argument("--reviewed-suffixes", type=Path)
     args = parser.parse_args()
 
     raw = args.candidates.read_bytes()
     candidates = json.loads(raw.decode("utf-8"))
-    records, stats = build_inventory(candidates)
+    reviewed_suffixes = None
+    if args.reviewed_suffixes:
+        reviewed_suffixes = json.loads(args.reviewed_suffixes.read_text(encoding="utf-8"))
+    records, stats = build_inventory(candidates, reviewed_suffixes)
     source_sha = hashlib.sha256(raw).hexdigest()
     payload = {
         "schema_version": 1,
@@ -163,6 +184,8 @@ def main():
         },
         "source": candidates.get("source", {}),
         "candidate_input_sha256": source_sha,
+        "reviewed_suffixes_path": str(args.reviewed_suffixes) if args.reviewed_suffixes else None,
+        "reviewed_suffixes_sha256": sha256(args.reviewed_suffixes) if args.reviewed_suffixes else None,
         "stats": stats,
         "affixes": records,
     }

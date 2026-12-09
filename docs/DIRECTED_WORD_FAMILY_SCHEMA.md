@@ -125,11 +125,13 @@ The same spelling can have more than one POS. Preserve the exact POS used by eac
 
 ## 8. Recommended implementation sequence
 
-1. Add a deterministic graph-export script that converts the existing candidate and validation artifacts into node and edge records without changing their meaning.
-2. Add stable node IDs using lemma + POS, preserving unknown-POS nodes separately.
-3. Add explicit family-boundary records as a separate review layer.
-4. Add tests for multi-POS spellings, multiple incoming edges, cycles, missing endpoints, and preserved source provenance.
-5. Generate review reports for large clusters, multiple Boku anchors, and cross-cluster edges.
-6. Only after this model is validated, design the Boku UI projection and production import format.
+1. [x] Add a deterministic graph-export script that converts the existing candidate and validation artifacts into node and edge records without changing their meaning.
+2. [x] Add stable node IDs using lemma + POS, preserving unknown-POS nodes separately and retaining candidate POS options for ambiguous nodes.
+3. [ ] Add explicit family-boundary records as a separate review layer.
+4. [x] Add tests for multi-POS spellings, multiple incoming edges, cycles, and source provenance. Missing/ambiguous endpoints are represented explicitly and reported.
+5. [ ] Generate focused review reports for large clusters, multiple Boku anchors, and cross-cluster edges.
+6. [ ] Only after this model is validated, design the Boku UI projection and production import format.
+
+The v1 exporter is implemented at `scripts/export_directed_word_family_graph.py`. It is review-only and is run by the research GitHub Actions workflow. See `docs/WORD_FAMILY_PIPELINE.md` and `docs/WORD_FAMILY_RESEARCH_LOG.md` for run and artifact details.
 
 No production JSON, app code, offline assets, curated family data, or `main` branch should be changed during these steps.

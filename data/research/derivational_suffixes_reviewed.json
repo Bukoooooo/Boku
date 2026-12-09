@@ -174,6 +174,34 @@
     {
       "name": "The Cambridge Guide to English Usage, -s",
       "url": "https://content.fimsschools.com/ebooks/English%2001/The%20Cambridge%20Guide%20to%20English%20Usage.pdf#page=495"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, -wide suffix",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/wide_1"
+    },
+    {
+      "name": "Cambridge Dictionary, -free suffix",
+      "url": "https://dictionary.cambridge.org/dictionary/english/free"
+    },
+    {
+      "name": "Cohen (2020), Activewear and other vaguer y: A morphological perspective on aggregate-mass",
+      "url": "https://www.asau.ru/files/pdf/2692005.pdf#page=54"
+    },
+    {
+      "name": "Cambridge Dictionary blog, Words of Watergate: Part 2",
+      "url": "https://dictionaryblog.cambridge.org/2013/01/28/words-of-watergate-part-2/"
+    },
+    {
+      "name": "Etymonline, -gate suffix",
+      "url": "https://www.etymonline.com/word/-gate"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, -most suffix",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/most_2"
+    },
+    {
+      "name": "Etymonline, -most suffix",
+      "url": "https://www.etymonline.com/word/-most"
     }
   ],
   "records": [
@@ -2010,6 +2038,122 @@
         38,
         39,
         40
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:wide",
+      "morpheme": "wide",
+      "classification": "adjectival_and_adverbial_suffix",
+      "confidence": "high",
+      "rationale": "Forms adjectives and adverbs meaning happening or existing throughout the whole of a specified country, area, organization, or thing (nationwide, Europe-wide). It attaches to nominal bases and may appear hyphenated or closed. Do not confuse the suffixal sense with ordinary independent uses of the adjective/adverb wide; individual source-target meanings and lexicalization still require checking.",
+      "pos_patterns": [
+        "noun→adjective",
+        "noun→adverb"
+      ],
+      "illustrative_examples": [
+        "nation→nationwide",
+        "Europe→Europe-wide",
+        "country→countrywide"
+      ],
+      "source_ids": [
+        41
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:free",
+      "morpheme": "free",
+      "classification": "adjectival_suffix_or_free_compound_element",
+      "confidence": "high",
+      "rationale": "Used at the end of words to form adjectives meaning without or free from the base (lead-free, stress-free, hassle-free), and in a distinct no-charge sense (rent-free, interest-free). Cambridge explicitly labels -free a suffix, while the independent adjective free also functions as a compound constituent. The two semantic patterns must be distinguished and each target checked.",
+      "pos_patterns": [
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "lead→lead-free",
+        "stress→stress-free",
+        "rent→rent-free",
+        "interest→interest-free"
+      ],
+      "source_ids": [
+        42
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:wear",
+      "morpheme": "wear",
+      "classification": "productive_compound_forming_suffixoid",
+      "confidence": "high",
+      "rationale": "A productive English noun-forming pattern creating aggregate-mass nouns for categories of clothing, including items worn by a particular person/sex, on a body part, for a use, or in a particular way (footwear, neckwear, sportswear, swimwear, outerwear). Scholarly analysis treats -wear as a regular derivational pattern but notes that its classification as compound, affix, or affixoid/semi-affix is debated. Preserve this boundary uncertainty; verify the intended clothing sense and immediate base.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "foot→footwear",
+        "neck→neckwear",
+        "sport→sportswear",
+        "swim→swimwear",
+        "outer→outerwear"
+      ],
+      "source_ids": [
+        43
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:gate",
+      "morpheme": "gate",
+      "classification": "productive_scandal_naming_suffix",
+      "confidence": "high",
+      "rationale": "A modern suffix abstracted from Watergate and attached to a name, event, activity, or issue to coin the name of a scandal or controversy, often with a pejorative or sensational effect (Irangate, climategate, Partygate). Many formations are ephemeral, nonce, or proper-name-like. Confirm that the target actually denotes a scandal associated with the base; do not connect ordinary compounds ending in the independent noun gate.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "Iran→Irangate",
+        "climate→climategate",
+        "party→Partygate"
+      ],
+      "source_ids": [
+        44,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:most",
+      "morpheme": "most",
+      "classification": "spatial_superlative_suffix",
+      "confidence": "high",
+      "rationale": "Forms adjectives meaning furthest in a specified direction, position, or dimension (innermost, southernmost, topmost). It continues historical Old English -mest, later assimilated to the form most, and is distinct from the independent word most and from the regular superlative suffix -est. Its modern productivity is limited and many formations are lexicalized or directionally specialized.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→adjective",
+        "adverb→adjective"
+      ],
+      "illustrative_examples": [
+        "south→southmost",
+        "southern→southernmost",
+        "top→topmost",
+        "anterior→anteriormost"
+      ],
+      "source_ids": [
+        46,
+        47
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

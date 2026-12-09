@@ -154,3 +154,21 @@ The inventory builder accepts `--reviewed-suffixes data/research/derivational_su
 The same builder also accepts `--reviewed-combining-forms data/research/combining_forms_reviewed.json`. It overlays reviewed initial combining-form senses onto matching prefix labels only, preserving the distinction between prefix and suffix positions. The form-level classification does not approve any individual source edge.
 
 The affix inventory builder also accepts `--reviewed-prefixes data/research/derivational_prefixes_reviewed.json`. This overlays first-pass classifications for common initial prefixes. The specialized combining-form overlay takes precedence if any label overlaps. These classifications remain sense-specific and do not approve individual edges.
+
+## Evidence-linked split-component boundary proposals
+
+The pipeline also builds an individual proposal record for every quarantined cross-cluster edge:
+
+```sh
+python scripts/build_family_boundary_proposals.py \
+  --graph build/word-family-directed-graph.json \
+  --boundary-review build/word-family-boundary-review.json \
+  --out-json build/word-family-boundary-proposals.json \
+  --report build/word-family-boundary-proposals.md
+```
+
+The proposal JSON preserves the directed edge, both endpoint profiles, POS annotations and resolution, lexical cross-checks, validation warnings, source dataset, source URL, license, source-row identifiers, source component, and both exploratory cluster IDs. Each proposal receives a conservative review-priority label. Labels describe what needs examination; they do not assert that an edge is valid, invalid, a false friend, or a genuine family bridge. Spelling distance alone is never treated as proof.
+
+The report also groups proposals into source-component dossiers. The component coverage metrics make it possible to verify that every split source component has a corresponding review dossier, and provenance metrics report whether each proposal has dataset, URL, license, and source-row information. Placeholder endpoints are explicitly marked as unresolved non-lexical nodes.
+
+All proposals and component dossiers remain pending. The generator does not alter the family-boundary decision ledger, approve or reject edges, merge exploratory clusters, or change learner-facing vocabulary. Derivational relationships remain distinct from inflectional warnings. Human review and explicit decisions are required before a relationship can appear in a learner-facing family tree.

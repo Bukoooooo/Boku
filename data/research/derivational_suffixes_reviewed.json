@@ -1035,6 +1035,16 @@
       "name": "Collins English Dictionary, -escent suffix",
       "url": "https://www.collinsdictionary.com/dictionary/english/escent",
       "supports": "Defines -escent as forming adjectives meaning beginning to be, do, or show, or in the process of becoming."
+    },
+    {
+      "name": "Wiktionary, -preneur suffix entry",
+      "url": "https://en.wiktionary.org/wiki/-preneur",
+      "supports": "Identifies -preneur as a suffix/back-formation from entrepreneur and lists derived coinages."
+    },
+    {
+      "name": "Collins English Dictionary, -onym combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/onym",
+      "supports": "Defines -onym as a combining form indicating a name or word and traces it to Greek onoma."
     }
   ],
   "records": [
@@ -6503,6 +6513,51 @@
       ],
       "source_ids": [
         248
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:preneur",
+      "morpheme": "preneur",
+      "classification": "entrepreneur_blend_splinter",
+      "confidence": "medium",
+      "rationale": "A blend splinter extracted from entrepreneur and used in coinages for a person who starts or operates a venture in the domain named by the first element, as in mompreneur, foodpreneur, and solopreneur. Treat it as a blending element rather than a regular inherited derivational suffix; many formations are informal or nonce.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "dad→dadpreneur",
+        "food→foodpreneur",
+        "solo→solopreneur"
+      ],
+      "source_ids": [
+        249
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:onym",
+      "morpheme": "onym",
+      "classification": "name_or_word_forming_combining_suffix",
+      "confidence": "high",
+      "rationale": "A Greek-derived combining form meaning name or word, used in nouns that denote a particular kind of word or name. Examples include aptonym, capitonym, charactonym, and typonym. Preserve the lexical/linguistic sense and distinguish it from unrelated endings that merely share the letters -onym.",
+      "pos_patterns": [
+        "adjective→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "apt→aptonym",
+        "capital→capitonym",
+        "character→charactonym"
+      ],
+      "source_ids": [
+        250
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

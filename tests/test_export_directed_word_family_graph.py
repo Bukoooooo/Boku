@@ -1,0 +1,92 @@
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "export_directed_word_family_graph.py"
+
+
+class DirectedGraphExportTest(unittest.TestCase):
+    def test_preserves_pos_multiple_parents_cycles_and_provenance(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            members = [
+                {"word": "alpha", "pos": ["noun", "adjective"], "status": "in_boku_vocabulary",
+                 "lexical_validation": {"wordnet_pos": ["noun", "adjective"]}},
+                {"word": "beta", "pos": ["noun"], "status": "source_attested_not_in_boku",
+                 "lexical_validation": {"wordnet_pos": ["noun"]}},
+                {"word": "gamma", "pos": ["noun"], "status": "source_attested_not_in_boku",
+                 "lexical_validation": {"wordnet_pos": ["noun"]}},
+                {"word": "delta", "pos": ["noun"], "status": "source_attested_not_in_boku",
+                 "lexical_validation": {"wordnet_pos": ["noun"]}},
+            ]
+            edges = [
+                {"source": "alpha", "target": "beta", "source_pos": "noun", "target_pos": "noun",
+                 "morpheme": "a", "type": "suffix", "source_rows": [10],
+                 "evidence": "MorphyNet English derivational morphology v1",
+                 "validation": {"status": "candidate", "review_reasons": []}},
+                {"source": "gamma", "target": "beta", "source_pos": "noun", "target_pos": "noun",
+                 "morpheme": "g", "type": "prefix", "source_rows": [11],
+                 "evidence": "MorphyNet English derivational morphology v1",
+                 "validation": {"status": "candidate", "review_reasons": []}},
+                {"source": "beta", "target": "alpha", "source_pos": "noun", "target_pos": "noun",
+                 "morpheme": "b", "type": "suffix", "source_rows": [12],
+                 "evidence": "MorphyNet English derivational morphology v1",
+                 "validation": {"status": "candidate", "review_reasons": []}},
+                {"source": "alpha", "target": "delta", "source_pos": "adjective", "target_pos": "noun",
+                 "morpheme": "ness", "type": "suffix", "source_rows": [13],
+                 "evidence": "MorphyNet English derivational morphology v1",
+                 "validation": {"status": "candidate", "review_reasons": []}},
+            ]
+            cross_edge = {
+                "source": "ghost", "target": "other", "source_pos": "verb", "target_pos": "noun",
+                "morpheme": "re", "type": "prefix", "source_rows": [99],
+                "evidence": "MorphyNet English derivational morphology v1",
+                "validation": {"status": "review_required", "review_reasons": ["base_not_found"]},
+                "connectivity_excluded": True, "partition_reason": "prefix_relation_base_not_found_in_target",
+            }
+            audit = {"groups": [{
+                "source_component_index": 4, "source_base_candidates": ["alpha"],
+                "clusters": [{
+                    "cluster_index": 0, "base_candidates": ["alpha"], "member_count": 4,
+                    "review_reasons": ["multiple_boku_base_candidates_need_review"],
+                    "members": members, "relationships": edges,
+                }],
+                "quarantined_cross_cluster_edges": [cross_edge],
+            }]}
+            source = root / "audit.json"
+            source.write_text(json.dumps(audit), encoding="utf-8")
+            output = root / "graph.json"
+            report = root / "report.md"
+            subprocess.run([
+                sys.executable, str(SCRIPT), "--graph-audit", str(source),
+                "--out", str(output), "--report", str(report),
+            ], check=True, capture_output=True, text=True)
+
+            result = json.loads(output.read_text(encoding="utf-8"))
+            nodes = {node["node_id"]: node for node in result["nodes"]}
+            self.assertIn("alpha#noun", nodes)
+            self.assertIn("alpha#adjective", nodes)
+            self.assertNotEqual(nodes["alpha#noun"]["node_id"], nodes["alpha#adjective"]["node_id"])
+            self.assertIn("ghost#verb", nodes)
+            self.assertTrue(nodes["ghost#verb"]["placeholder"])
+
+            incoming = result["nodes_with_multiple_incoming_edges"]
+            self.assertIn("beta#noun", incoming)
+            self.assertGreaterEqual(result["stats"]["cycle_back_edges"], 1)
+
+            exported = {edge["source_evidence"]["source_rows"][0]: edge for edge in result["edges"]}
+            self.assertEqual(exported[10]["source_node_id"], "alpha#noun")
+            self.assertEqual(exported[10]["target_node_id"], "beta#noun")
+            self.assertEqual(exported[10]["source_evidence"]["dataset"],
+                             "MorphyNet English derivational morphology v1")
+            self.assertTrue(exported[99]["connectivity_excluded"])
+            self.assertEqual(exported[99]["partition_status"], "cross_cluster_review")
+            self.assertFalse(result["policy"]["automatic_family_approval"])
+            self.assertTrue(report.exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

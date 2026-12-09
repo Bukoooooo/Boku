@@ -130,3 +130,21 @@ The original MorphyNet `type` and `morpheme` fields must always remain intact. A
 6. Keep every original edge and all production data unchanged until the new relationship layer is reviewed.
 
 No automatic reclassification or production import is authorized by this research checkpoint.
+
+
+## 8. Additional final combining forms
+
+Six additional final combining forms have been researched separately from the original 31 candidate morphemes. They do not alter the original candidate inventory and are not treated as initial prefixes:
+
+| Final form | Main meaning | Examples |
+|---|---|---|
+| `-phobia` | Fear, dread, or aversion toward the first element | agoraphobia, hydrophobia, xenophobia |
+| `-cide` | A killer/thing that kills, or an act of killing | insecticide, homicide, genocide, regicide |
+| `-ectomy` | Surgical excision or removal of an anatomical structure | appendectomy, tonsillectomy, mastectomy |
+| `-meter` | Measuring instrument; in prosody, a line with a specified number of measures | barometer, thermometer, pentameter |
+| `-gram` | A thing written, drawn, or recorded | telegram, hologram, monogram |
+| `-graphy` | An art/science, image-production method, or form/process of writing, drawing, or recording | geography, photography, radiography, calligraphy |
+
+Evidence: Collins [`-phobia`](https://www.collinsdictionary.com/dictionary/english/phobia); Oxford [`-cide`](https://www.oxfordlearnersdictionaries.com/definition/english/cide) and Collins [`-cide`](https://www.collinsdictionary.com/dictionary/english/cide); Oxford [`-ectomy`](https://www.oxfordlearnersdictionaries.co.uk/definition/english/ectomy) and Taber's Medical Dictionary [`-ectomy`](https://www.tabers.com/tabersonline/view/Tabers-Dictionary/769558/0/_ectomy); Taber's [`-meter`](https://www.tabers.com/tabersonline/view/Tabers-Dictionary/757900/0/_meter) and the Oxford entry for [`-meter`](https://classic.net.bible.org/lexicon.php?word=-meter); Oxford [`-gram`](https://www.oxfordlearnersdictionaries.com/us/definition/english/gram); Oxford [`-graphy`](https://www.oxfordlearnersdictionaries.co.uk/definition/english/graphy) and Taber's [`-graphy`](https://www.tabers.com/tabersonline/view/Tabers-Dictionary/767109/0/_graphy).
+
+These six are classified as final combining forms, not ordinary native suffixes. Their first elements may themselves be bound roots or combining forms, and a linking vowel may occur. The records explicitly preserve distinctions among related forms such as `-graph`, `-gram`, and `-graphy`, and between `-cide` agent and action senses. Each has zero initial-prefix matches; no prefix edges are inferred and no word-family edges are created by this classification.

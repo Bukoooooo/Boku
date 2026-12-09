@@ -319,3 +319,21 @@ Eight further initial forms have been classified:
 Evidence: Collins [boro-](https://www.collinsdictionary.com/dictionary/english/boro), [dermo-](https://www.collinsdictionary.com/dictionary/english/dermo), [deutero-](https://www.collinsdictionary.com/dictionary/english/deutero), [dodeca-](https://www.collinsdictionary.com/dictionary/english/dodeca), and [quinque-](https://www.collinsdictionary.com/dictionary/english/quinque); Merriam-Webster's *Dictionary of Prefixes, Suffixes, and Combining Forms* for [feto-/feti-](https://www.spellingbee.com/sites/default/files/inline-files/Merriam-Webster%27s%20Dictionary%20of%20Prefixes%2C%20Suffixes%20and%20Combining%20Forms.pdf#page=24) and [spatio-](https://cdn.gotoknow.org/assets/media/files/000/065/549/original_Webster-Dict_of_Prefix-Suffix.pdf#page=52); and Etymonline's [lexico-](https://www.etymonline.com/word/lexico-) entry.
 
 These eight labels account for 89 MorphyNet source edge records. This is a workload count, not a count of verified derivations. Numerical and technical combining forms are not ordinary productive prefixes in every context. All edge decisions remain pending, and no automatic approvals or production changes are introduced.
+
+
+## Fifteenth pass: numerical, chemical, and compound-forming elements
+
+Six further initial forms have been classified:
+
+| Form | Main sense | Important distinction |
+|---|---|---|
+| bis- | two, both, twice, doubled | Specialized chemical nomenclature may use bis- where di- would be ambiguous. |
+| chemico- | chemical; chemical and | Distinct from chemo- and from arbitrary initial letter sequences. |
+| duo- | two | Keep the numerical combining form distinct from the free noun duo; inspect duodec- lookalikes separately. |
+| medico- | medical; medical and | Bound combining form is distinct from the standalone noun medico. |
+| politico- | political; political and | Usually forms adjective compounds; distinct from the noun politico. |
+| zepto- | SI factor 10^-21, symbol z | Official decimal SI submultiple; not a generic intensifier or binary prefix. |
+
+Evidence: the [American Heritage Dictionary](https://www.ahdictionary.com/word/search.html?q=bis-) and Merriam-Webster's *Dictionary of Prefixes, Suffixes, and Combining Forms* for bis-; Collins [chemico-](https://www.collinsdictionary.com/dictionary/english/chemico), [medico-](https://www.collinsdictionary.com/dictionary/english/medico), and [politico-](https://www.collinsdictionary.com/dictionary/english/politico); Dictionary.com [duo-](https://www.dictionary.com/browse/duo); and BIPM's [official SI prefix table](https://www.bipm.org/en/measurement-units/si-prefixes) for zepto-.
+
+The six labels account for 68 MorphyNet source edge records. This is a workload count, not a validation count. In particular, the duo- label includes source forms that may instead contain duodec- or another numeral, and bis- needs chemical-structure-aware review. All individual edge decisions remain pending.

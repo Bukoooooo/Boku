@@ -301,6 +301,136 @@
           "claim": "Denationalize is formed from de- + nationalize."
         }
       ]
+    },
+    {
+      "family_id": "happy",
+      "etymological_base": "Middle English hap (chance, fortune), from Old Norse happ, plus English -y",
+      "interpretation": "Happy originally meant lucky or favored by fortune, from hap + -y. Happily is happy + -ly; happiness is happy + -ness; unhappy is un- + happy; unhappily is un- + happily; unhappiness is unhappy + -ness. The forms have transparent English branches from the adjective happy.",
+      "review_recommendation": "Use happy as the English anchor for its suffixal and prefixal derivatives. Keep the historical hap base as etymological context, not as a direct English derivation edge, and preserve the distinct -ly and -ness branches.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: happy",
+          "url": "https://www.etymonline.com/word/happy",
+          "claim": "Happy derives from hap (chance, fortune) + -y."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: happiness",
+          "url": "https://www.etymonline.com/word/happiness",
+          "claim": "Happiness is formed from happy + -ness."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: happily",
+          "url": "https://www.etymonline.com/word/happily",
+          "claim": "Happily is formed from happy + -ly."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: unhappy",
+          "url": "https://www.etymonline.com/word/unhappy",
+          "claim": "Unhappy is formed from un- + happy; unhappily is related through un- + happily."
+        }
+      ]
+    },
+    {
+      "family_id": "possible",
+      "etymological_base": "Latin possibilis (that can be done), from posse (be able)",
+      "interpretation": "Possible entered through Old French from Latin possibilis, from posse. Possibly is possible + -ly; possibility is possible + -ity; impossible is in- (assimilated as im-) + possible; impossibly and impossibility add English suffixes to those branches. The root connection is historical, while the modern prefix and suffix paths remain distinct.",
+      "review_recommendation": "Use possible as the modern English anchor for transparent -ly and -ity derivatives. Keep impossible as a separate negative-prefix branch and do not flatten all forms into direct possible-to-target links.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: possible",
+          "url": "https://www.etymonline.com/word/possible",
+          "claim": "Possible derives from Latin possibilis, from posse, meaning be able."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: possibly",
+          "url": "https://www.etymonline.com/word/possibly",
+          "claim": "Possibly is formed from possible + -ly."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: impossible",
+          "url": "https://www.etymonline.com/word/impossible",
+          "claim": "Impossible derives from Latin impossibilis, from in- + possibilis."
+        }
+      ]
+    },
+    {
+      "family_id": "value",
+      "etymological_base": "Latin valere (be strong, be worth), through Old French valoir/value",
+      "interpretation": "Value entered through Old French value from valoir, ultimately Latin valere. Valuation derives through French valuation from valuer/valoir. Devaluation is de- + valuation, while devalue is a back-formation from devaluation. Valuable, invaluable, evaluate, and related formations require their own source-backed branches rather than a single direct link to value.",
+      "review_recommendation": "Represent value as the shared historical base, but preserve the borrowing, prefixal, and back-formation paths. In particular, do not assume devalue directly generated devaluation or that every evaluate-related form is a simple suffix attachment to value.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: value",
+          "url": "https://www.etymonline.com/word/value",
+          "claim": "Value derives from Old French value/valoir, ultimately Latin valere."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: valuation",
+          "url": "https://www.etymonline.com/word/valuation",
+          "claim": "Valuation derives from French valuation, from valuer, from Old French valoir."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: devaluation",
+          "url": "https://www.etymonline.com/word/devaluation",
+          "claim": "Devaluation is formed from de- + valuation."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: devalue",
+          "url": "https://www.etymonline.com/word/devalue",
+          "claim": "Devalue is a back-formation from devaluation."
+        }
+      ]
+    },
+    {
+      "family_id": "employ",
+      "etymological_base": "Old French emploiier/employer, from Latin implicare (enfold, involve)",
+      "interpretation": "Employ entered through Old French emploiier/employer from Latin implicare. Employment is employ + -ment; employee is employ + -ee; employable is employ + -able; unemployment adds un- to employment; reemployment adds re- to employment. Employer and employability follow separate English suffixal branches.",
+      "review_recommendation": "Use employ as the modern English anchor for transparent English derivatives, while retaining the older French/Latin borrowing history. Keep the employee -ee branch distinct from the employer -er branch and preserve the prefixal paths for unemployment and reemployment.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: employ",
+          "url": "https://www.etymonline.com/word/employ",
+          "claim": "Employ derives through Old French from Latin implicare."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: employment",
+          "url": "https://www.etymonline.com/word/employment",
+          "claim": "Employment is formed from employ + -ment."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: employee",
+          "url": "https://www.etymonline.com/word/employee",
+          "claim": "Employee is formed from employ + -ee."
+        }
+      ]
+    },
+    {
+      "family_id": "decide",
+      "etymological_base": "Latin decidere (cut off, determine), from de- + caedere (cut)",
+      "interpretation": "Decide derives from Latin decidere, literally cut off. Decision derives from Latin decisionem, a noun of action from decidere. Decisive follows the Latin decisivus branch; indecisive adds in- to decisive; decisiveness adds -ness; undecided is un- + decided. The family therefore contains related but distinct borrowing and English derivational paths.",
+      "review_recommendation": "Use decide as a central modern English anchor but preserve decision as a historical borrowing and the decisive/indecisive/decisiveness branches separately. Avoid inventing direct English edges from decide to every member.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: decide",
+          "url": "https://www.etymonline.com/word/decide",
+          "claim": "Decide derives from Latin decidere, literally cut off, from de- + caedere."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: decision",
+          "url": "https://www.etymonline.com/word/decision",
+          "claim": "Decision derives from Latin decisionem, a noun of action from decidere."
+        },
+        {
+          "source_name": "An Etymological Dictionary of Modern English, decide entry",
+          "url": "https://ocw.ui.ac.id/pluginfile.php/1102/mod_folder/content/0/Origins%20-%20An%20Etymological%20Dictionary%20of%20Modern%20English.pdf#page=768",
+          "claim": "The entry traces decision and decisive to Latin decisionem and decisivus from decidere, and indecisive to in- + decisive."
+        }
+      ]
     }
   ]
 }

@@ -413,3 +413,26 @@ Six further labels have been examined:
 Evidence: University of Illinois [IUPAC organic nomenclature rules for -ane](https://www.chem.uiuc.edu/GenChemReferences/nomenclature_rules.html); U.S. National Library of Medicine [Lexical Tools suffix list, -eme](https://lhncbc.nlm.nih.gov/LSG/Projects/lvg/current/docs/designDoc/UDF/derivations/suffixList.html); Oxford [-ista](https://www.oxfordlearnersdictionaries.com/definition/english/ista) and [-iana](https://www.oxfordlearnersdictionaries.com/definition/english/iana); The Cambridge Grammar of the English Language, [negative auxiliary -n't](https://content.fimsschools.com/academy.fims.org.pk/The%20Cambridge%20Grammar%20of%20the%20English%20Language.pdf#page=1620), and Cambridge [not/n’t](https://dictionary.cambridge.org/grammar/british-grammar/not_2); Wiktionary entries for [backsie](https://en.wiktionary.org/wiki/backsie), [funsies](https://en.wiktionary.org/wiki/funsies), and [elevensies](https://en.wiktionary.org/wiki/elevensies).
 
 The MorphyNet inventory contains source records for all six labels, but the -n't records are grammatical rather than derivational and are triaged as non-derivational. The -sies records remain heterogeneous and require individual review. No edge or production approvals are created.
+
+
+## Seventeenth batch: technical, compound, and allomorphic suffix labels
+
+Eleven labels have been classified, including true derivational suffixes, technical combining forms, free compound elements, and source annotations that are not independent suffixes:
+
+| Form | Classification | Main sense / caution |
+|---|---|---|
+| -cide | Multisense Latin-derived combining form | A killer or an act of killing; keep the two senses separate. |
+| -ator | Agent/instrument noun suffix | Person or thing performing an action; distinguish from -or/-er and inspect base allomorphy. |
+| -ol | Chemical nomenclature suffix | Marks an alcohol hydroxyl group in systematic organic names. |
+| -phone | Multisense sound combining form | Speech sound, sound-producing device/instrument, or language speaker; distinguish free phone compounds. |
+| -plex | Numerical/building combining form | Number of parts/folds, and modern building/facility formations. |
+| -mate | Free compound second element | Fellow, companion, or partner; not a bound suffix. |
+| -burg | Toponymic proper-name element | Fortified place/settlement in place names, not a general common-noun suffix. |
+| -ress | Rare gendered agent suffix | Historical and restricted; often dated, and gender-neutral alternatives are common. |
+| -verse | Modern universe-derived suffixoid | Totality/domain or fictional world; distinct from free verse in poetry. |
+| -ition | Allomorph of -ion | Action/result nominalizer with lexically conditioned stem changes. |
+| -ce | Residual fragment of -ance/-ence | Surface sequence in allomorphic nominalizations, not an independent productive suffix. |
+
+Evidence: Collins entries for [-cide](https://www.collinsdictionary.com/dictionary/english/cide), [-phone](https://www.collinsdictionary.com/us/dictionary/english/phone), [-plex](https://www.collinsdictionary.com/us/dictionary/english/plex), and [mate](https://www.collinsdictionary.com/dictionary/english/mate); Oxford's [-ator](https://www.oxfordlearnersdictionaries.com/definition/english/ator); IUPAC [alcohol nomenclature](https://publications.iupac.org/pac/pdf/1965/pdf/1101x0001.pdf#page=82); historical [toponymic -burg](https://en.wiktionary.org/wiki/-burg); Fowler's [discussion of -ess/-ress](https://alexandriaesl.pbworks.com/f/The%2BNew%2BFowler%27s%2BModern%2BEnglish%2BUsage.pdf#page=289); modern [-verse](https://en.wiktionary.org/wiki/-verse); Bauer and Nation (1993) on [-ition as a co-allomorph of -ion](https://www.lextutor.ca/morpho/fam_affix/bauer_nation_1993.pdf#page=26); and the NLM [suffix list](https://lhncbc.nlm.nih.gov/LSG/Projects/lvg/current/docs/designDoc/UDF/derivations/suffixList.html) plus NSW [morpheme sequence](https://education.nsw.gov.au/content/dam/main-education/en/home/teaching-and-learning/curriculum/literacy-and-numeracy/professional-learning/myplfile/morphemes-suggested-sequence.pdf#page=15) for -ance/-ence.
+
+The 11 labels account for 218 MorphyNet source edge records. This is a workload count, not validation. No positive edge-triage rules or human approvals were created by this form-level pass.

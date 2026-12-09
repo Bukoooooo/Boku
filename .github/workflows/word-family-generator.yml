@@ -78,7 +78,8 @@ jobs:
             --out build/word-family-directed-graph.json \
             --report build/word-family-directed-graph.md \
             --prefix-review-report build/word-family-prefix-review.md \
-            --multiple-parent-report build/word-family-multiple-parent-review.md
+            --multiple-parent-report build/word-family-multiple-parent-review.md \
+            --cluster-review-report build/word-family-cluster-review.md
       - uses: actions/upload-artifact@v4
         with:
           name: boku-word-family-research
@@ -93,6 +94,7 @@ jobs:
             build/word-family-directed-graph.md
             build/word-family-prefix-review.md
             build/word-family-multiple-parent-review.md
+            build/word-family-cluster-review.md
             data/sources/esdb-Copyright.txt
             data/sources/WordNet-LICENSE.txt
           retention-days: 30

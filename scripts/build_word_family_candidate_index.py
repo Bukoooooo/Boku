@@ -45,6 +45,7 @@ def build(graph, atlas):
 
     uncovered_ids = {item["node_id"] for item in atlas.get("uncovered_source_nodes", [])}
     boku_anchors_without_neighborhood = []
+    ambiguous_pos_boku_placeholders = []
     node_index = {}
     lemma_index = defaultdict(list)
     pos_counts_by_lemma = defaultdict(set)
@@ -58,10 +59,12 @@ def build(graph, atlas):
         node_roles = sorted(roles.get(node_id, set()))
         if node_id in uncovered_ids:
             node_roles.append("uncovered_cycle_or_directionality_candidate")
-        if node.get("boku_status") == "in_boku_vocabulary" and not candidate_ids:
-            node_roles.append("boku_anchor_without_neighborhood")
         if node.get("placeholder_reason") == "ambiguous_pos":
             node_roles.append("ambiguous_pos_unresolved")
+            if node.get("boku_status") == "in_boku_vocabulary":
+                ambiguous_pos_boku_placeholders.append(node_id)
+        elif node.get("boku_status") == "in_boku_vocabulary" and not candidate_ids:
+            node_roles.append("boku_anchor_without_neighborhood")
             boku_anchors_without_neighborhood.append(node_id)
         profile = {
             "node_id": node_id,
@@ -140,7 +143,7 @@ def build(graph, atlas):
         lemma_index[lemma] = sorted(lemma_index[lemma])
 
     return {
-        "schema_version": 2,
+        "schema_version": 3,
         "generated_by": "scripts/build_word_family_candidate_index.py",
         "policy": {
             "lookup_index_not_an_approved_family_database": True,
@@ -183,6 +186,7 @@ def build(graph, atlas):
         "candidate_edge_index": candidate_edge_index,
         "shared_nodes": shared_nodes,
         "boku_anchors_without_neighborhood": sorted(boku_anchors_without_neighborhood),
+        "ambiguous_pos_boku_placeholder_node_ids": sorted(ambiguous_pos_boku_placeholders),
         "uncovered_source_node_ids": sorted(uncovered_ids),
     }
 

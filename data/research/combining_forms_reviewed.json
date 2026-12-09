@@ -377,6 +377,191 @@
           "supports": "Explicitly labels poly- a combining form meaning many and records Greek origin."
         }
       ]
+    },
+    {
+      "form": "thermo",
+      "display_form": "thermo-",
+      "reviewed_class": "combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "relating to heat",
+          "origin": "Greek thermos ‘hot’, thermē ‘heat’",
+          "examples": [
+            "thermometer",
+            "thermodynamic",
+            "thermonuclear"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 232,
+      "caveats": [
+        "The reviewed sense is heat-related; check individual specialist compounds and layered derivatives separately.",
+        "The 232 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, thermo-",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/thermo",
+          "supports": "Explicitly identifies thermo- as a combining form relating to heat and gives Greek origin."
+        }
+      ]
+    },
+    {
+      "form": "hydro",
+      "display_form": "hydro-",
+      "reviewed_class": "combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "connected with water",
+          "origin": "Greek hudōr ‘water’",
+          "examples": [
+            "hydroelectricity",
+            "hydrology",
+            "hydrosphere"
+          ]
+        },
+        {
+          "meaning": "combined with hydrogen",
+          "origin": "scientific/chemical use",
+          "examples": [
+            "hydrochloric acid"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 209,
+      "caveats": [
+        "Oxford also records hydr(o)- and the reduced hydr- before vowels; preserve allomorphy rather than requiring literal hydro-.",
+        "Water-related and hydrogen-related chemical senses must not be conflated.",
+        "The 209 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, hydr(o)-",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/hydr-o",
+          "supports": "Explicitly identifies the combining form, water sense, chemical hydrogen sense, and Greek origin."
+        },
+        {
+          "name": "Oxford Advanced American Dictionary, hydro-",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/american_english/hydro_2",
+          "supports": "Corroborates water-related and hydrogen-related senses."
+        }
+      ]
+    },
+    {
+      "form": "psycho",
+      "display_form": "psycho-",
+      "reviewed_class": "combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "connected with the mind",
+          "origin": "Greek psukhē ‘breath, soul, mind’",
+          "examples": [
+            "psychology",
+            "psychoanalysis",
+            "psychotherapy"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 180,
+      "caveats": [
+        "Oxford records the related form psych-; preserve it as a variant/allomorph where relevant.",
+        "The standalone informal noun psycho is a clipping/slang word and must not be treated as the combining form in every occurrence.",
+        "The 180 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, psycho-",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/psycho_4",
+          "supports": "Explicitly identifies psycho- as a combining form connected with the mind, records psych- variant and Greek origin."
+        }
+      ]
+    },
+    {
+      "form": "phono",
+      "display_form": "phono-",
+      "reviewed_class": "combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "connected with sound or voice",
+          "origin": "Greek phōnē ‘sound, voice’",
+          "examples": [
+            "phonograph",
+            "phonology",
+            "phonetic"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 26,
+      "caveats": [
+        "Oxford records phon- as a related form before some vowel-initial elements; retain this variant rather than assuming every word begins with phono-.",
+        "The standalone noun phono can be a clipping of phonograph and is distinct from the combining form.",
+        "The 26 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, phono-",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/phono",
+          "supports": "Explicitly labels phono- a combining form connected with sound and records phon- and Greek origin."
+        },
+        {
+          "name": "Collins English Dictionary, phono-",
+          "url": "https://www.collinsdictionary.com/dictionary/english/phono",
+          "supports": "Corroborates sound/voice meaning, phon- variant and distinguishes standalone clipped noun phono."
+        }
+      ]
+    },
+    {
+      "form": "chrono",
+      "display_form": "chrono-",
+      "reviewed_class": "combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "relating to time",
+          "origin": "Greek khronos ‘time’",
+          "examples": [
+            "chronological",
+            "chronology",
+            "chronometer"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 62,
+      "caveats": [
+        "Chrono- may participate in layered scientific formations; source-to-target edges still require individual verification.",
+        "The 62 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, chrono-",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/chrono",
+          "supports": "Explicitly labels chrono- a combining form relating to time and gives Greek origin."
+        }
+      ]
     }
   ]
 }

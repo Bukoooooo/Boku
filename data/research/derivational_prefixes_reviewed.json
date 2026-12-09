@@ -134,6 +134,54 @@
     {
       "name": "Collins English Dictionary, exo- combining form",
       "url": "https://www.collinsdictionary.com/us/dictionary/english/exo"
+    },
+    {
+      "name": "Dictionary.com, tri- combining form",
+      "url": "https://www.dictionary.com/browse/tri"
+    },
+    {
+      "name": "Collins English Dictionary, tri- prefix",
+      "url": "https://www.collinsdictionary.com/dictionary/english/tri"
+    },
+    {
+      "name": "Dictionary.com, oligo- combining form",
+      "url": "https://www.dictionary.com/browse/oligo"
+    },
+    {
+      "name": "Dictionary.com, penta- combining form",
+      "url": "https://www.dictionary.com/browse/penta"
+    },
+    {
+      "name": "Dictionary.com, epi- prefix",
+      "url": "https://www.dictionary.com/browse/epi"
+    },
+    {
+      "name": "Collins English Dictionary, epi- prefix",
+      "url": "https://www.collinsdictionary.com/dictionary/english/epi"
+    },
+    {
+      "name": "Collins English Dictionary, mal- prefix",
+      "url": "https://www.collinsdictionary.com/dictionary/english/mal"
+    },
+    {
+      "name": "Collins English Dictionary, ortho- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/ortho"
+    },
+    {
+      "name": "Collins English Dictionary, osteo- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/osteo"
+    },
+    {
+      "name": "Collins English Dictionary, glyco- combining form",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/glyco"
+    },
+    {
+      "name": "Collins English Dictionary, organo- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/organo"
+    },
+    {
+      "name": "Collins English Dictionary, stereo- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/stereo"
     }
   ],
   "records": [
@@ -2029,6 +2077,271 @@
       ],
       "source_ids": [
         30
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:tri",
+      "form": "tri",
+      "display_form": "tri-",
+      "reviewed_class": "quantitative_numerical_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Numerical prefix/combining form meaning three or threefold; in some formations it also indicates an event occurring every three units. Preserve the periodic sense separately from the cardinal-number sense. Dictionary sources show both Greek and Latin origins and technical chemistry uses.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective",
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "acid→triacid",
+        "atom→triatomic",
+        "axis→triaxial"
+      ],
+      "source_ids": [
+        31,
+        32
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:oligo",
+      "form": "oligo",
+      "display_form": "oligo-",
+      "reviewed_class": "quantitative_scientific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Greek-derived combining form meaning few or little, especially in scientific and biological vocabulary. Dictionary.com records olig- before a vowel. It is quantitative and must not be confused with unrelated initial letter sequences.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "poly→oligopoly",
+        "peptide→oligopeptide",
+        "nucleotide→oligonucleotide"
+      ],
+      "source_ids": [
+        33
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:penta",
+      "form": "penta",
+      "display_form": "penta-",
+      "reviewed_class": "quantitative_numerical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Greek-derived numerical combining form meaning five, including the technical sense containing five atoms or groups. Dictionary.com records pent- before a vowel. Do not treat every target beginning with penta as a transparent direct derivative without checking its chemical or lexical structure.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "gon→pentagon",
+        "meter→pentameter",
+        "valent→pentavalent"
+      ],
+      "source_ids": [
+        34
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:epi",
+      "form": "epi",
+      "display_form": "epi-",
+      "reviewed_class": "multisense_locative_temporal_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Greek-derived prefix with related but distinct senses: on/upon/above/over, in addition to, after, and near/close to. Collins records ep- before a vowel and eph- in some forms before h. Edge review must select the sense appropriate to the target.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective",
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "dermis→epidermis",
+        "center→epicenter",
+        "genesis→epigenesis"
+      ],
+      "source_ids": [
+        35,
+        36
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:mal",
+      "form": "mal",
+      "display_form": "mal-",
+      "reviewed_class": "negative_evaluative_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Latin-derived prefix meaning bad, badly, wrong, wrongly, ill, or defective. It occurs in established loanwords and newer formations. Do not confuse mal- with male- as a word sequence or with the unrelated word male meaning a sex category.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective",
+        "verb→verb"
+      ],
+      "illustrative_examples": [
+        "nutrition→malnutrition",
+        "treat→maltreat",
+        "function→malfunction"
+      ],
+      "source_ids": [
+        37
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:ortho",
+      "form": "ortho",
+      "display_form": "ortho-",
+      "reviewed_class": "multisense_scientific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Greek-derived combining form with senses including straight/upright, perpendicular, and correct/proper. It also has specialized chemistry senses for positional isomers and highly hydrated oxyacids. Collins records orth- before a vowel in many contexts. The target's technical domain determines the intended sense.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "graphy→orthography",
+        "phosphoric→orthophosphoric",
+        "dontics→orthodontics"
+      ],
+      "source_ids": [
+        38
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:osteo",
+      "form": "osteo",
+      "display_form": "osteo-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Medical and biological combining form meaning bone or bones, from Greek osteon. Collins records oste- before a vowel. Keep the bone sense distinct from unrelated spellings that merely begin with oste.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "pathy→osteopathy",
+        "genesis→osteogenesis",
+        "blast→osteoblast"
+      ],
+      "source_ids": [
+        39
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:glyco",
+      "form": "glyco",
+      "display_form": "glyco-",
+      "reviewed_class": "biochemical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Greek-derived biochemical combining form meaning sugar, glucose, or glucose and its derivatives. Collins records glyc- before a vowel and notes the related but distinct gluco- form. The exact biochemical sense and immediate base require edge-level review.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "gen→glycogen",
+        "lipid→glycolipid",
+        "protein→glycoprotein"
+      ],
+      "source_ids": [
+        40
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:organo",
+      "form": "organo",
+      "display_form": "organo-",
+      "reviewed_class": "multisense_scientific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Greek-derived combining form with related senses: organ or organs in biology/medicine, organic groups or compounds in chemistry, and more rarely a musical instrument. The chemistry sense is not simply interchangeable with the anatomical sense. Check the domain and target definition for every edge.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "genesis→organogenesis",
+        "metallic→organometallic",
+        "phosphate→organophosphate"
+      ],
+      "source_ids": [
+        41
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:stereo",
+      "form": "stereo",
+      "display_form": "stereo-",
+      "reviewed_class": "scientific_spatial_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Greek-derived combining form meaning solid, hard, or three-dimensional; Collins also records stere- before a vowel. Keep this scientific combining form distinct from the clipped standalone noun stereo for stereophonic equipment or sound.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "scope→stereoscope",
+        "chemistry→stereochemistry",
+        "lithography→stereolithography"
+      ],
+      "source_ids": [
+        42
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

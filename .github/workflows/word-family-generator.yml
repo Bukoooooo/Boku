@@ -47,7 +47,7 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests -v
       - name: Check Python syntax
-        run: python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py scripts/audit_word_family_graph.py scripts/export_directed_word_family_graph.py scripts/review_combining_form_edges.py
+        run: python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py scripts/audit_word_family_graph.py scripts/export_directed_word_family_graph.py scripts/review_combining_form_edges.py scripts/review_combining_form_decisions.py
       - name: Generate candidate families
         run: |
           python scripts/generate_word_families.py \
@@ -93,6 +93,13 @@ jobs:
             --graph build/word-family-directed-graph.json \
             --out-json build/word-family-clean-combining-form-edge-review.json \
             --report build/word-family-clean-combining-form-edge-review.md
+      - name: Validate and compile reviewed combining-form edge decisions
+        run: |
+          python scripts/review_combining_form_decisions.py \
+            --queue build/word-family-clean-combining-form-edge-review.json \
+            --ledger data/research/combining_form_edge_decisions.json \
+            --out build/word-family-combining-form-decisions.json \
+            --report build/word-family-combining-form-decisions.md
       - uses: actions/upload-artifact@v4
         with:
           name: boku-word-family-research

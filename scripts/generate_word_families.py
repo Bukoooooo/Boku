@@ -55,7 +55,7 @@ def vocabulary_words(data):
 def parse_source(path):
     edges, rejected = [], Counter()
     with path.open(encoding="utf-8-sig", newline="") as f:
-        for line_no, row in enumerate(csv.reader(f, delimiter="\\t"), 1):
+        for line_no, row in enumerate(csv.reader(f, delimiter="\t"), 1):
             if not row or all(not c.strip() for c in row):
                 continue
             if len(row) < 7:
@@ -207,7 +207,7 @@ def main():
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.report.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    args.out.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     report = [
         "# Boku word-family generation audit", "",
@@ -234,7 +234,7 @@ def main():
         "4. POS comes from MorphyNet source/target annotations and existing Boku metadata; empty POS means evidence is unavailable.",
         "5. Preserve MorphyNet CC BY-SA 3.0 attribution and share-alike terms for adapted data.", "",
     ])
-    args.report.write_text("\\n".join(report), encoding="utf-8")
+    args.report.write_text("\n".join(report), encoding="utf-8")
     print(json.dumps(data["stats"], indent=2))
     print(f"Wrote {args.out} and {args.report}")
 

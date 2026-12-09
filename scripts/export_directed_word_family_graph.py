@@ -148,7 +148,7 @@ def make_edge(edge, source_member, target_member, component_index,
         "review_status": "candidate",
         "approved": False,
     }
-    if partition_status == "cross_cluster_review":
+    if partition_status in {"cross_cluster_review", "intra_cluster_quarantined_review", "cluster_assignment_unresolved_review"}:
         record["surface_form_triage"] = prefix_surface_triage(
             source_word, target_word, edge.get("morpheme", "")
         )
@@ -410,12 +410,23 @@ def main():
             for member in cluster.get("members", []):
                 group_member_by_word.setdefault(norm(member.get("word")), member)
         cross_edge_ids = []
+        intra_cluster_edge_ids = []
+        unresolved_cluster_edge_ids = []
+        quarantined_edge_ids = []
         for edge in group.get("quarantined_cross_cluster_edges", []):
             source_word, target_word = norm(edge.get("source")), norm(edge.get("target"))
             source_member = group_member_by_word.get(source_word, {})
             target_member = group_member_by_word.get(target_word, {})
+            source_cluster = edge.get("source_cluster")
+            target_cluster = edge.get("target_cluster")
+            if source_cluster is None or target_cluster is None:
+                partition_status = "cluster_assignment_unresolved_review"
+            elif source_cluster == target_cluster:
+                partition_status = "intra_cluster_quarantined_review"
+            else:
+                partition_status = "cross_cluster_review"
             record = make_edge(edge, source_member, target_member, component_index, None,
-                               "cross_cluster_review", source_manifest)
+                               partition_status, source_manifest)
             # MorphyNet sometimes uses the literal "prefix" as a generic
             # placeholder source for an affix analysis, not as a lexical parent.
             # Give each such unresolved record its own endpoint so unrelated
@@ -449,12 +460,21 @@ def main():
             if record["edge_id"] not in edge_ids:
                 edges.append(record)
                 edge_ids.add(record["edge_id"])
-            cross_edge_ids.append(record["edge_id"])
+            quarantined_edge_ids.append(record["edge_id"])
+            if partition_status == "cross_cluster_review":
+                cross_edge_ids.append(record["edge_id"])
+            elif partition_status == "intra_cluster_quarantined_review":
+                intra_cluster_edge_ids.append(record["edge_id"])
+            else:
+                unresolved_cluster_edge_ids.append(record["edge_id"])
         components.append({
             "source_component_index": component_index,
             "source_base_candidates": group.get("source_base_candidates", []),
             "cluster_ids": component_cluster_ids,
             "cross_cluster_edge_ids": cross_edge_ids,
+            "intra_cluster_quarantined_edge_ids": intra_cluster_edge_ids,
+            "unresolved_cluster_assignment_edge_ids": unresolved_cluster_edge_ids,
+            "quarantined_edge_ids": quarantined_edge_ids,
             "boundary_status": "exploratory",
             "approved": False,
         })
@@ -591,12 +611,23 @@ def main():
         edge.get("surface_form_triage", {}).get("category", "unclassified")
         for edge in edges if edge["partition_status"] == "cross_cluster_review"
     )
+    intra_cluster_triage_counts = Counter(
+        edge.get("surface_form_triage", {}).get("category", "unclassified")
+        for edge in edges if edge["partition_status"] == "intra_cluster_quarantined_review"
+    )
+    unresolved_cluster_triage_counts = Counter(
+        edge.get("surface_form_triage", {}).get("category", "unclassified")
+        for edge in edges if edge["partition_status"] == "cluster_assignment_unresolved_review"
+    )
     stats.update({
         "nodes": len(nodes),
         "directed_relationships": len(edges),
         "exploratory_clusters": len(clusters),
         "source_components": len(components),
         "cross_cluster_review_edges": sum(e["partition_status"] == "cross_cluster_review" for e in edges),
+        "intra_cluster_quarantined_edges": sum(e["partition_status"] == "intra_cluster_quarantined_review" for e in edges),
+        "unresolved_cluster_assignment_review_edges": sum(e["partition_status"] == "cluster_assignment_unresolved_review" for e in edges),
+        "connectivity_excluded_edges": sum(e.get("connectivity_excluded", False) for e in edges),
         "large_exploratory_clusters": len(large_clusters),
         "clusters_with_multiple_boku_anchors": len(multiple_anchor_clusters),
         "clusters_needing_boundary_review": len(cluster_review_details),
@@ -639,6 +670,8 @@ def main():
         },
         "stats": dict(stats),
         "cross_cluster_surface_triage_counts": dict(triage_counts),
+        "intra_cluster_quarantined_surface_triage_counts": dict(intra_cluster_triage_counts),
+        "unresolved_cluster_assignment_surface_triage_counts": dict(unresolved_cluster_triage_counts),
         "nodes": sorted(nodes.values(), key=lambda item: item["node_id"]),
         "edges": sorted(edges, key=lambda item: item["edge_id"]),
         "exploratory_clusters": clusters,
@@ -688,11 +721,11 @@ def main():
 
     review_groups = defaultdict(list)
     for edge in edges:
-        if edge["partition_status"] == "cross_cluster_review":
+        if edge["partition_status"] in {"cross_cluster_review", "intra_cluster_quarantined_review", "cluster_assignment_unresolved_review"}:
             category = edge.get("surface_form_triage", {}).get("category", "unclassified")
             review_groups[category].append(edge)
     review_lines = [
-        "# Cross-cluster prefix relationship review queue", "",
+        "# Quarantined prefix relationship review queue", "",
         "All entries below are unresolved source relationships, not rejected edges.",
         "Surface-form categories are string-only triage labels and must not be treated as proof.",
         "Every entry retains its original MorphyNet source row and validation warnings.", "",
@@ -724,10 +757,10 @@ def main():
     # Glosses are context only; they never automatically approve or reject an edge.
     prefix_cross_edges = [
         edge for edge in edges
-        if edge["partition_status"] == "cross_cluster_review"
+        if edge["partition_status"] in {"cross_cluster_review", "intra_cluster_quarantined_review", "cluster_assignment_unresolved_review"}
     ]
     prefix_sense_lines = [
-        "# Cross-cluster prefix sense review", "",
+        "# Quarantined prefix sense review", "",
         "This report pairs every quarantined prefix edge with available WordNet sense evidence.",
         "WordNet glosses are sense context only. They do not prove or disprove derivation.",
         "Missing glosses are not evidence that a word or relationship is invalid.",

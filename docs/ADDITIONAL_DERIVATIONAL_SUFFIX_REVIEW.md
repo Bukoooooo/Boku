@@ -103,3 +103,19 @@ The current reviewed suffix inventory also contains 11 additional forms with the
 Evidence for these records is individually linked in the source map in `data/research/derivational_suffixes_reviewed.json`, including Oxford Learner's Dictionaries, Collins, the American Heritage Dictionary, and the Oxford Guide to English Grammar.
 
 The reviewed suffix inventory now contains 74 unique labels in total. The first 31 common forms, the second batch of 32, and these 11 additional forms remain form-level classifications only; all corresponding edges still require individual review.
+
+
+## Fourth batch: high-frequency multisense suffixes
+
+Two further suffix labels have been classified:
+
+| Form | Classification | Main sense / caution |
+|---|---|---|
+| `-ous` | Multisense adjective-forming suffix | Commonly forms adjectives meaning having, full of, or characterized by a quality. Also has a specialized chemical sense marking the lower of two possible valence states relative to `-ic`. The spellings `-ious`, `-eous`, and `-uous` are variants in established formations, not automatic evidence of a productive suffix on every matching word. |
+| `-age` | Multisense nominal suffix | Nouns denoting action/result, state/condition, collection/group, amount, cost, or place. It attaches mainly to nouns and verbs, occasionally adjectives; many formations are lexicalized and the suffix is not uniformly productive. |
+
+Evidence: Oxford Advanced Learner's Dictionary entries for [`-ous`](https://www.oxfordlearnersdictionaries.com/definition/english/ous) and [`-age`](https://www.oxfordlearnersdictionaries.com/definition/english/age_2), Collins English Dictionary's [`-ous`](https://www.collinsdictionary.com/dictionary/english/ous), and *The Cambridge Grammar of the English Language* discussion of `-age` nominalisations.
+
+The MorphyNet inventory contains 271 source edge records labelled `-ous` and 261 labelled `-age`. These are source-record counts only, not counts of verified formations. The classifications deliberately do not add automatic positive edge-triage rules: each edge must still establish the target sense, source meaning, and immediate derivational base. In particular, chemistry-specific `-ous` formations and lexicalized or location/measure `-age` formations need individual review.
+
+All associated edge decisions remain pending. No edge or production data is approved or changed by this form-level update.

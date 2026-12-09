@@ -1,0 +1,797 @@
+{
+  "schema_version": 1,
+  "generated_by": "manual first-pass suffix sense review",
+  "policy": {
+    "form_classification_only": true,
+    "edge_decisions_created": false,
+    "source_graph_changed": false,
+    "all_edge_approvals_pending": true,
+    "production_approved": false,
+    "classification_is_sense_specific": true
+  },
+  "source_note": "High-frequency labels selected from the MorphyNet candidate inventory by edge count. Frequency is a prioritization signal only.",
+  "shared_sources": [
+    {
+      "name": "Cambridge Dictionary, Grammar: Suffixes",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/suffixes"
+    },
+    {
+      "name": "Cambridge Dictionary, Grammar: Adjectives: forms",
+      "url": "https://dictionary.cambridge.org/uk/grammar/british-grammar/adjectives-ing-and-ed"
+    },
+    {
+      "name": "Cambridge Grammar of English, Spelling and suffixes",
+      "url": "https://content.fimsschools.com/ebooks/English%2002/Cambridge%20Grammar%20of%20English.pdf#page=865"
+    },
+    {
+      "name": "U.S. National Library of Medicine, Lexical Tools suffix list",
+      "url": "https://lhncbc.nlm.nih.gov/LSG/Projects/lvg/current/docs/designDoc/UDF/derivations/suffixList.html"
+    },
+    {
+      "name": "Athabasca University, Word forms",
+      "url": "https://www.athabascau.ca/write-site/english-grammar-handbook/concise-esl-support/word-forms.html"
+    }
+  ],
+  "records": [
+    {
+      "affix_id": "suffix:ly",
+      "morpheme": "ly",
+      "classification": "mixed_derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Adverb-forming from adjectives (quickly); also adjective-forming in established forms from nouns (friendly, fatherly). Keep the adverbial and adjectival senses separate.",
+      "pos_patterns": [
+        "adjective→adverb",
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "quick→quickly",
+        "friend→friendly"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ness",
+      "morpheme": "ness",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Forms abstract nouns denoting a state, quality, or condition, usually from adjectives.",
+      "pos_patterns": [
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "kind→kindness",
+        "dark→darkness"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:er",
+      "morpheme": "er",
+      "classification": "homonymous_or_multisense_suffix",
+      "confidence": "medium",
+      "rationale": "Agentive/instrumental noun formation from verbs or nouns (writer, Londoner); also comparative adjective inflection (faster). Separate the derivational agentive suffix from comparative -er.",
+      "pos_patterns": [
+        "verb→noun",
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "write→writer",
+        "fast→faster"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:able",
+      "morpheme": "able",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Forms adjectives meaning capable of being or doing, or suitable/fit for the action expressed by the base; spelling and base allomorphy can occur.",
+      "pos_patterns": [
+        "verb→adjective"
+      ],
+      "illustrative_examples": [
+        "read→readable",
+        "drink→drinkable"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:less",
+      "morpheme": "less",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Forms adjectives meaning without or lacking the thing named by the base.",
+      "pos_patterns": [
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "hope→hopeless",
+        "home→homeless"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:like",
+      "morpheme": "like",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Forms adjectives meaning resembling, characteristic of, or having the qualities of the base.",
+      "pos_patterns": [
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "child→childlike",
+        "business→businesslike"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ing",
+      "morpheme": "ing",
+      "classification": "mixed_derivational_inflectional_suffix",
+      "confidence": "medium",
+      "rationale": "Inflectional present participle/gerund form of verbs; also forms lexicalized deverbal nouns and adjectives. Each edge must be checked for grammatical inflection versus a new lexical item.",
+      "pos_patterns": [
+        "verb→verb",
+        "verb→noun",
+        "verb→adjective"
+      ],
+      "illustrative_examples": [
+        "walk→walking",
+        "build→building"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:y",
+      "morpheme": "y",
+      "classification": "mixed_derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Often forms adjectives meaning characterized by, full of, or having the quality of a noun; also occurs in diminutive or familiar noun formations. Multiple senses and stem changes occur.",
+      "pos_patterns": [
+        "noun→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "rain→rainy",
+        "dog→doggy"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ist",
+      "morpheme": "ist",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Forms nouns for people who practice, specialize in, support, or are associated with an activity, doctrine, or field.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "art→artist",
+        "cycle→cyclist"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ism",
+      "morpheme": "ism",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Forms nouns denoting doctrines, systems, movements, practices, characteristic behavior, or conditions.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "social→socialism",
+        "capital→capitalism"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:eth",
+      "morpheme": "eth",
+      "classification": "inflectional_suffix",
+      "confidence": "medium",
+      "rationale": "Archaic third-person singular present-tense verb ending (e.g. doth, goeth); not a productive modern derivational suffix.",
+      "pos_patterns": [
+        "verb→verb"
+      ],
+      "illustrative_examples": [
+        "do→doth",
+        "go→goeth"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ity",
+      "morpheme": "ity",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Forms abstract nouns denoting a state, condition, or quality, commonly from adjectives and sometimes with stem changes.",
+      "pos_patterns": [
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "equal→equality",
+        "pure→purity"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:est",
+      "morpheme": "est",
+      "classification": "inflectional_suffix",
+      "confidence": "medium",
+      "rationale": "Forms the superlative degree of adjectives and adverbs; comparative/superlative morphology is inflection, not a new derivational family member by default.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "adverb→adverb"
+      ],
+      "illustrative_examples": [
+        "fast→fastest",
+        "soon→soonest"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ed",
+      "morpheme": "ed",
+      "classification": "mixed_inflectional_and_lexicalized_suffix",
+      "confidence": "medium",
+      "rationale": "Regular past-tense and past-participle inflection on verbs; participial adjectives and lexicalized forms may require separate lexical treatment. Do not accept as derivation solely from the ending.",
+      "pos_patterns": [
+        "verb→verb",
+        "verb→adjective"
+      ],
+      "illustrative_examples": [
+        "walk→walked",
+        "interest→interested"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:al",
+      "morpheme": "al",
+      "classification": "mixed_derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Forms adjectives meaning relating to or characterized by a base; also forms nouns denoting an action, process, or result in some learned formations.",
+      "pos_patterns": [
+        "noun→adjective",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "music→musical",
+        "arrive→arrival"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ize",
+      "morpheme": "ize",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Forms verbs meaning make, cause to become, treat or characterize as, or perform an action associated with the base. -ise is a spelling variant in many words.",
+      "pos_patterns": [
+        "noun→verb",
+        "adjective→verb"
+      ],
+      "illustrative_examples": [
+        "modern→modernize",
+        "hospital→hospitalize"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ic",
+      "morpheme": "ic",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Forms adjectives meaning relating to, characteristic of, or associated with the base; often learned or Greek/Latin-derived formations.",
+      "pos_patterns": [
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "poet→poetic",
+        "atom→atomic"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ally",
+      "morpheme": "ally",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Common adverb-forming ending, often realized as -al + -ly from an adjective. Review whether the immediate base is the adjective in -al rather than the unsuffixed source.",
+      "pos_patterns": [
+        "adjective→adverb"
+      ],
+      "illustrative_examples": [
+        "historic→historically",
+        "basic→basically"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ish",
+      "morpheme": "ish",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Forms adjectives meaning somewhat, approximately, resembling, or characteristic of; also appears in nationality/language adjectives.",
+      "pos_patterns": [
+        "noun→adjective",
+        "numeral→adjective"
+      ],
+      "illustrative_examples": [
+        "child→childish",
+        "green→greenish"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ation",
+      "morpheme": "ation",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Forms nouns denoting an action, process, state, or result, commonly from verbs; often involves stem changes and may overlap with -ion/-ation analyses.",
+      "pos_patterns": [
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "inform→information",
+        "organize→organization"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ful",
+      "morpheme": "ful",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Forms adjectives meaning full of, characterized by, or having the qualities of the base; can also form nouns in a measure/container sense.",
+      "pos_patterns": [
+        "noun→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "hope→hopeful",
+        "spoon→spoonful"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ability",
+      "morpheme": "ability",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Forms abstract nouns denoting the capacity, quality, or state associated with an -able adjective. Often a layered formation: base + -able + -ity.",
+      "pos_patterns": [
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "readable→readability",
+        "reliable→reliability"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ization",
+      "morpheme": "ization",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Forms nouns denoting the process, action, or result of an -ize verb; commonly a layered formation from verb + -ation/-ion.",
+      "pos_patterns": [
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "modernize→modernization",
+        "organize→organization"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ship",
+      "morpheme": "ship",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Forms nouns denoting state, condition, relationship, office, skill, or collective status.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "friend→friendship",
+        "member→membership"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ment",
+      "morpheme": "ment",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Forms nouns denoting an action, process, result, product, or means, commonly from verbs.",
+      "pos_patterns": [
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "develop→development",
+        "employ→employment"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ion",
+      "morpheme": "ion",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Forms nouns denoting an action, process, state, or result, usually from verbs; many forms involve stem alternations and allomorphy.",
+      "pos_patterns": [
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "act→action",
+        "decide→decision"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ian",
+      "morpheme": "ian",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Forms nouns for people associated with a place, activity, profession, or field; also forms related adjectives.",
+      "pos_patterns": [
+        "noun→noun",
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "Canada→Canadian",
+        "history→historian"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:or",
+      "morpheme": "or",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Forms agent or instrument nouns, especially in learned or Latin-derived formations; distinguish from unrelated word-final sequences.",
+      "pos_patterns": [
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "act→actor",
+        "translate→translator"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ive",
+      "morpheme": "ive",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Forms adjectives meaning having the nature, tendency, or function of the base; commonly derived from verbs or nouns.",
+      "pos_patterns": [
+        "verb→adjective",
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "act→active",
+        "effect→effective"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ee",
+      "morpheme": "ee",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Forms nouns for a person who is the recipient, subject, or participant in an action; some established words denote the active participant instead.",
+      "pos_patterns": [
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "employ→employee",
+        "train→trainee"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:hood",
+      "morpheme": "hood",
+      "classification": "derivational_suffix",
+      "confidence": "medium",
+      "rationale": "Forms nouns denoting a state, period, condition, group, or collective relationship.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "child→childhood",
+        "brother→brotherhood"
+      ],
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    }
+  ]
+}

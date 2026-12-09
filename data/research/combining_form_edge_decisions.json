@@ -1262,6 +1262,604 @@
       "human_notes": "",
       "edge_approved": false,
       "production_approved": false
+    },
+    {
+      "edge_id": "edge:79345d418b629c5190f9",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Microaggression denotes a subtle slight or discriminatory comment or action. Micro- expresses smallness or subtle scale, supporting this compound.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.dictionary.com/browse/microaggression"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:b039ec03bbae700f0b60",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Microbiological means relating to microbiology or microorganisms. The micro- element is established, though a layered route through microbiology plus -ical is also plausible.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.collinsdictionary.com/dictionary/english/microbiological"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:98f3aa8f6fba3d380cff",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A microbiologist studies microorganisms. The target is transparently related to biologist, though a layered route through microbiology plus -ist is also plausible.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.collinsdictionary.com/dictionary/english/microbiologist"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:92c6c2d84c351a893cb6",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Microbiology is the scientific study of microorganisms, a clear micro- + biology formation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/microbiology"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:c3eacbe227f527b51f7e",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "A microbrewery is a small brewery, a direct use of micro- in its small-scale sense.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.merriam-webster.com/dictionary/microbrewery"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:fb928a84d19a684db66d",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "A microclimate is the climate of a small or localized area, a direct micro- + climate formation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/microclimate"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:66a44aa9dd87f93746d2",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A microcontroller is a compact integrated circuit containing a processor and associated functions, a conventional technical micro- compound.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.britannica.com/technology/microcontroller"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:1e23de4abb4145fd43a7",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Microcrystalline describes a substance made of very small crystals, retaining crystalline as its adjectival base.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.collinsdictionary.com/dictionary/english/microcrystalline"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:5ac808c858fce8264101",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Microeconomic relates to microeconomics and the economic activity of individual units, an established small-scale use of micro-.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/microeconomic"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:33a2d7a363c8499ee046",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Microeconomics studies economic activity at the level of individual consumers, firms, or markets, a direct micro- + economics formation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/microeconomics"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:79acec56ba6262b1d495",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A microeconomist specializes in microeconomics. A layered route through microeconomics plus -ist is also plausible.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.collinsdictionary.com/dictionary/english/microeconomist"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:2634297b70a81bc30ed4",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Microelectronic relates to microelectronics or very small electronic circuits, using micro- in its established technical sense.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.collinsdictionary.com/dictionary/english/microelectronic"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:5f8a062a2136835236a0",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Microevolution refers to small-scale evolutionary change within populations, a clear scientific micro- + evolution compound.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.britannica.com/science/microevolution"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:1b78854ebf3a7aa4caf9",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "A microfiber is an extremely fine fiber, a direct micro- + fiber formation with conventional spelling.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.merriam-webster.com/dictionary/microfiber"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:ef8c45e78609c74edbec",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Microflora refers to microscopic or very small organisms in an environment, an established scientific micro- + flora compound.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.collinsdictionary.com/dictionary/english/microflora"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:61040b471d9dfcd085d4",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Microgauss denotes one millionth of a gauss, applying micro- as a measurement prefix. Both original source rows remain preserved.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.astro.ucla.edu/~wright/BBhistory.html"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:6c5a1f3dbb8b6168441a",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "A microgram is one millionth of a gram, a standard measurement-prefix formation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:5fa96d390119a1179c64",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Micromanagement is detailed or excessive control of a process or others' work, using micro- in its small-scale/detail-focused sense.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.merriam-webster.com/dictionary/micromanagement"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:30821a43fb7d93e320c1",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A micromanager is someone who micromanages. Its immediate derivation may be through micromanage plus -er, so retain as a layered family candidate.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.merriam-webster.com/dictionary/micromanager"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:a21158e3f2bfceec2b58",
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "low",
+      "assessment_rationale": "This is interpretable as one millionth of a millimeter, but it is a nested metric-prefix construction and not the usual standardized unit name. Nanometer is conventional at this scale. Confirm lexical attestation before accepting.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.nist.gov/pml/owm/metric-si/si-units"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:7ac1c1d5401452453b77",
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "low",
+      "assessment_rationale": "Same issue as the US spelling: mathematically interpretable but nonstandard and redundant relative to nanometre. Keep pending lexical-attestation review rather than accepting from spelling alone.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.nist.gov/pml/owm/metric-si/si-units"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:395d07ced1185eab7e06",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "A microorganism is an organism too small to be seen clearly without magnification, a direct and standard micro- + organism formation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/microorganism"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:73bc410f50a71a8bb642",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "A microprocessor is a compact processor implemented on an integrated circuit, a standard micro- + processor technical compound.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.britannica.com/technology/microprocessor"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:a73ab226b9fada4c01c5",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "A microradian is one millionth of a radian, applying micro- as the standard one-millionth measurement prefix.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.nist.gov/pml/owm/metric-si/si-units"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:6603f7720db2168501a6",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "A microtubule is a very small tube-like structure in a cell, a direct micro- + tubule biological compound.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.britannica.com/science/microtubule"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:37169097329a2b27bf54",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "A microvolt is one millionth of a volt, a standard measurement-prefix formation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, micro- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        },
+        {
+          "name": "Target-term dictionary or specialist evidence",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/micro"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
     }
   ]
 }

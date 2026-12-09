@@ -26,6 +26,74 @@
     {
       "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
       "url": "https://medlineplus.gov/appendixa.html"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, be- prefix",
+      "url": "https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/be_3"
+    },
+    {
+      "name": "Language Portal of Canada, be- prefix",
+      "url": "https://our-languages.canada.ca/en/writing-tips-plus/be-"
+    },
+    {
+      "name": "F.A. Davis, Medical Terminology in a Flash, Appendix B: Glossary of Word Elements",
+      "url": "https://fadavisat.mhmedical.com/content.aspx?bookid=2641&sectionid=217179650"
+    },
+    {
+      "name": "Laws & Ryder (2014), MorphoQuantics, Appendix A: word-initial affixes",
+      "url": "https://morphoquantics.co.uk/Resources/Laws%20%26%20Ryder%20%282014%29.pdf#page=13"
+    },
+    {
+      "name": "Cambridge Dictionary, nano- prefix",
+      "url": "https://dictionary.cambridge.org/dictionary/english/nano"
+    },
+    {
+      "name": "NIST, Metric (SI) Prefixes",
+      "url": "https://www.nist.gov/pml/owm/metric-si-prefixes"
+    },
+    {
+      "name": "Cambridge Dictionary, eco- prefix",
+      "url": "https://dictionary.cambridge.org/dictionary/english/eco"
+    },
+    {
+      "name": "Cambridge Dictionary, quasi- prefix",
+      "url": "https://dictionary.cambridge.org/dictionary/english/quasi"
+    },
+    {
+      "name": "Collins English Dictionary, cryo- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/cryo"
+    },
+    {
+      "name": "Dictionary.com, immuno- combining form",
+      "url": "https://www.dictionary.com/browse/immuno"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, cyber- combining form",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/cyber"
+    },
+    {
+      "name": "Cambridge Dictionary, socio- prefix",
+      "url": "https://dictionary.cambridge.org/dictionary/english/socio"
+    },
+    {
+      "name": "Cambridge Dictionary, ethno- prefix",
+      "url": "https://dictionary.cambridge.org/dictionary/english/ethno"
+    },
+    {
+      "name": "Cambridge Dictionary, equi- prefix",
+      "url": "https://dictionary.cambridge.org/dictionary/english/equi"
+    },
+    {
+      "name": "Cambridge Dictionary, paleo-/palaeo- spelling note",
+      "url": "https://dictionary.cambridge.org/dictionary/english/paleo"
+    },
+    {
+      "name": "Idaho State University, Prefixes handout",
+      "url": "https://www.isu.edu/media/libraries/student-success/tutoring/handouts-writing/editing-and-mechanics/prefixes.pdf#page=2"
+    },
+    {
+      "name": "Merriam-Webster, mid- prefix",
+      "url": "https://www.merriam-webster.com/dictionary/mid-"
     }
   ],
   "records": [
@@ -857,6 +925,840 @@
       ],
       "source_ids": [
         2
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:multi",
+      "form": "multi",
+      "display_form": "multi-",
+      "reviewed_class": "quantitative_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means many or multiple; commonly forms adjectives and nouns. Distinguish the general 'many' sense from measurement or technical uses.",
+      "pos_patterns": [
+        "noun→adjective",
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "culture→multiculture",
+        "task→multitask"
+      ],
+      "source_ids": [
+        3,
+        2,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:nano",
+      "form": "nano",
+      "display_form": "nano-",
+      "reviewed_class": "quantitative_and_measure_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Two related senses: extremely small, and the SI factor one billionth (10⁻⁹). Keep the size sense separate from the exact measurement factor.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "technology→nanotechnology",
+        "second→nanosecond"
+      ],
+      "source_ids": [
+        8,
+        9,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:bi",
+      "form": "bi",
+      "display_form": "bi-",
+      "reviewed_class": "quantitative_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means two or twice. Keep this numerical prefix distinct from bio- meaning life/living organisms.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "cycle→bicycle",
+        "lingual→bilingual"
+      ],
+      "source_ids": [
+        3,
+        6,
+        2,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:immuno",
+      "form": "immuno",
+      "display_form": "immuno-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to immunity, immune function, or the immune system. This is a medical combining form, not the negative allomorph im-.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "logy→immunology",
+        "suppressive→immunosuppressive"
+      ],
+      "source_ids": [
+        13,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:cyber",
+      "form": "cyber",
+      "display_form": "cyber-",
+      "reviewed_class": "modern_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to electronic communication networks, especially the internet. Oxford notes its historical development from cybernetics; do not treat every initial cyber string as this sense.",
+      "pos_patterns": [
+        "noun→noun",
+        "noun→adjective",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "netics→cybernetics",
+        "cafe→cybercafe"
+      ],
+      "source_ids": [
+        14,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:fore",
+      "form": "fore",
+      "display_form": "fore-",
+      "reviewed_class": "temporal_and_locative_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means before, in front, or at an earlier position/time. Some forms are lexicalized and need edge-level review.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→verb",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "ground→foreground",
+        "warn→forewarn"
+      ],
+      "source_ids": [
+        1,
+        2,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:mid",
+      "form": "mid",
+      "display_form": "mid-",
+      "reviewed_class": "locative_and_temporal_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means in the middle of, at a midpoint, or during the middle of a period.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "sentence→mid-sentence",
+        "day→midday"
+      ],
+      "source_ids": [
+        20,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:self",
+      "form": "self",
+      "display_form": "self-",
+      "reviewed_class": "reflexive_compound_element",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means oneself or one's own. Often forms compounds with a noun/adjective/participle; many analyses are compound formations rather than ordinary prefixation.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "esteem→self-esteem",
+        "sufficient→self-sufficient"
+      ],
+      "source_ids": [
+        2,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:para",
+      "form": "para",
+      "display_form": "para-",
+      "reviewed_class": "multisense_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Has distinct senses including alongside/beside and abnormal or related to. Medical, technical, and general formations must be distinguished by context.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "medical→paramedical",
+        "normal→paranormal"
+      ],
+      "source_ids": [
+        3,
+        2,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:paleo",
+      "form": "paleo",
+      "display_form": "paleo-",
+      "reviewed_class": "temporal_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means ancient or relating to the distant past; US spelling. It often appears in scientific and historical compounds.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "biology→paleobiology",
+        "climate→paleoclimate"
+      ],
+      "source_ids": [
+        2,
+        18,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:eco",
+      "form": "eco",
+      "display_form": "eco-",
+      "reviewed_class": "environmental_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to the environment or ecology. Cambridge treats eco- as a prefix; Oxford treats it as a combining form. Preserve the form-level classification without forcing a single theoretical label.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "friendly→eco-friendly",
+        "tourism→ecotourism"
+      ],
+      "source_ids": [
+        10,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:iso",
+      "form": "iso",
+      "display_form": "iso-",
+      "reviewed_class": "quantitative_and_relational_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means equal, same, or uniform. The intended sense depends on the technical domain and should not be inferred from spelling alone.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "metric→isometric",
+        "morphic→isomorphic"
+      ],
+      "source_ids": [
+        3,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:quasi",
+      "form": "quasi",
+      "display_form": "quasi-",
+      "reviewed_class": "degree_and_approximation_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means almost, partly, or apparently but not genuinely the thing named by the base.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "official→quasi-official",
+        "scientific→quasi-scientific"
+      ],
+      "source_ids": [
+        11,
+        2,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:di",
+      "form": "di",
+      "display_form": "di-",
+      "reviewed_class": "quantitative_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means two, twice, or double in learned and technical formations. Keep separate from dis- negation/opposition and from ordinary initial letters.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "oxide→dioxide",
+        "syllable→disyllable"
+      ],
+      "source_ids": [
+        6,
+        2,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:peri",
+      "form": "peri",
+      "display_form": "peri-",
+      "reviewed_class": "locative_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means around or surrounding. It is common in medical and scientific formations.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "meter→perimeter",
+        "cardial→pericardial"
+      ],
+      "source_ids": [
+        3,
+        6,
+        2,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:cryo",
+      "form": "cryo",
+      "display_form": "cryo-",
+      "reviewed_class": "temperature_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Indicates low temperature, frost, cold, or freezing; used in scientific and medical terminology.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "genics→cryogenics",
+        "surgery→cryosurgery"
+      ],
+      "source_ids": [
+        12,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:hetero",
+      "form": "hetero",
+      "display_form": "hetero-",
+      "reviewed_class": "relational_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means different, other, or unlike. Distinguish it from homo- meaning same and from unrelated initial letter sequences.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "sexual→heterosexual",
+        "geneous→heterogeneous"
+      ],
+      "source_ids": [
+        6,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:proto",
+      "form": "proto",
+      "display_form": "proto-",
+      "reviewed_class": "temporal_and_origin_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means first, earliest, original, or primitive; technical meaning varies by discipline.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "type→prototype",
+        "history→protohistory"
+      ],
+      "source_ids": [
+        2,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:endo",
+      "form": "endo",
+      "display_form": "endo-",
+      "reviewed_class": "locative_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means within, inside, or internal. Common in medical and scientific compounds.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "scope→endoscope",
+        "genous→endogenous"
+      ],
+      "source_ids": [
+        3,
+        6,
+        2,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:supra",
+      "form": "supra",
+      "display_form": "supra-",
+      "reviewed_class": "locative_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means above, over, or upon; commonly used in learned and technical compounds.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "national→supranational",
+        "structure→suprastructure"
+      ],
+      "source_ids": [
+        3,
+        2,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:uni",
+      "form": "uni",
+      "display_form": "uni-",
+      "reviewed_class": "quantitative_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means one or single. Distinguish from mono- where the lexical history and preferred formation differ.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "cycle→unicycle",
+        "lateral→unilateral"
+      ],
+      "source_ids": [
+        3,
+        2,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:retro",
+      "form": "retro",
+      "display_form": "retro-",
+      "reviewed_class": "directional_and_temporal_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means backward, behind, or relating to the past. Preserve the backward-motion and retrospective senses.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "active→retroactive",
+        "spect→retrospect"
+      ],
+      "source_ids": [
+        3,
+        2,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:palaeo",
+      "form": "palaeo",
+      "display_form": "palaeo-",
+      "reviewed_class": "temporal_combining_form_variant",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "British spelling variant of paleo-, meaning ancient or relating to the distant past. Keep palaeo- and paleo- as separate source labels but link their reviewed senses.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "lithic→palaeolithic",
+        "botany→palaeobotany"
+      ],
+      "source_ids": [
+        2,
+        18,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:pan",
+      "form": "pan",
+      "display_form": "pan-",
+      "reviewed_class": "quantitative_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means all, whole, or involving an entire group or range. The exact scope of 'all' depends on the compound.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "theism→pantheism",
+        "European→pan-European"
+      ],
+      "source_ids": [
+        2,
+        19,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:homo",
+      "form": "homo",
+      "display_form": "homo-",
+      "reviewed_class": "relational_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means same or alike in technical and learned formations. Distinguish from the independent noun homo and unrelated word beginnings.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "geneous→homogeneous",
+        "sexual→homosexual"
+      ],
+      "source_ids": [
+        3,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:socio",
+      "form": "socio",
+      "display_form": "socio-",
+      "reviewed_class": "social_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to society, social factors, or sociological matters; common in social-science compounds.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "economic→socioeconomic",
+        "political→sociopolitical"
+      ],
+      "source_ids": [
+        15,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:hemi",
+      "form": "hemi",
+      "display_form": "hemi-",
+      "reviewed_class": "quantitative_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means half or one of two equal parts; common in anatomical, geometric, and technical compounds.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "sphere→hemisphere",
+        "plegia→hemiplegia"
+      ],
+      "source_ids": [
+        3,
+        6,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:ethno",
+      "form": "ethno",
+      "display_form": "ethno-",
+      "reviewed_class": "cultural_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to people, peoples, culture, or the study of societies and cultures. Cambridge notes its use with another area of study.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "musicology→ethnomusicology",
+        "centric→ethnocentric"
+      ],
+      "source_ids": [
+        16,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:equi",
+      "form": "equi",
+      "display_form": "equi-",
+      "reviewed_class": "quantitative_and_relational_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means equal or equally; derived from Latin aequus. It commonly forms learned adjectives and nouns.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "distant→equidistant",
+        "angular→equiangular"
+      ],
+      "source_ids": [
+        17,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:be",
+      "form": "be",
+      "display_form": "be-",
+      "reviewed_class": "historical_multisense_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Old English prefix with several historical functions: around/all over, intensive, cause/make, affect/provide with, or treat as. Many forms are lexicalized and the prefix is not freely productive in modern English.",
+      "pos_patterns": [
+        "noun→verb",
+        "adjective→verb",
+        "verb→verb",
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "friend→befriend",
+        "little→belittle"
+      ],
+      "source_ids": [
+        4,
+        5,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:a",
+      "form": "a",
+      "display_form": "a-",
+      "reviewed_class": "homonymous_multisense_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Several distinct a- formations exist: privative 'not/without' (often Greek-derived), locative/state senses (asleep, aboard), and other historical functions. Do not merge all initial a- forms into one productive prefix rule.",
+      "pos_patterns": [
+        "noun→adjective",
+        "adjective→adjective",
+        "verb→verb"
+      ],
+      "illustrative_examples": [
+        "moral→amoral",
+        "sleep→asleep"
+      ],
+      "source_ids": [
+        2,
+        6,
+        19,
+        7
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

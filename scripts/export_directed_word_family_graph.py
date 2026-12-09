@@ -237,7 +237,31 @@ def find_articulation_points(node_ids, edges):
     for node in adjacency:
         if node not in discovery:
             visit(node)
-    return sorted(articulation)
+    return sorted(articulation), adjacency
+
+
+def anchor_groups_after_removal(adjacency, removed_node, anchor_node_ids, nodes):
+    """Return anchor lemmas in each remaining component after removing one node."""
+    seen, groups = set(), []
+    for start in adjacency:
+        if start == removed_node or start in seen:
+            continue
+        stack, component = [start], set()
+        seen.add(start)
+        while stack:
+            current = stack.pop()
+            component.add(current)
+            for neighbor in adjacency[current]:
+                if neighbor != removed_node and neighbor not in seen:
+                    seen.add(neighbor)
+                    stack.append(neighbor)
+        anchor_lemmas = sorted({
+            nodes[node]["lemma"] for node in component & anchor_node_ids
+            if node in nodes
+        })
+        if anchor_lemmas:
+            groups.append(anchor_lemmas)
+    return groups
 
 
 def detect_cycle_edges(nodes, edges):
@@ -414,7 +438,23 @@ def main():
         for edge in cluster_edges:
             degree[edge["source_node_id"]] += 1
             degree[edge["target_node_id"]] += 1
-        bridge_nodes = find_articulation_points(cluster["member_node_ids"], cluster_edges)
+        bridge_nodes, cluster_adjacency = find_articulation_points(
+            cluster["member_node_ids"], cluster_edges
+        )
+        anchor_node_ids = set(cluster["anchor_node_ids"])
+        anchor_separating_bridges = []
+        for bridge in bridge_nodes:
+            separated_groups = anchor_groups_after_removal(
+                cluster_adjacency, bridge, anchor_node_ids, nodes
+            )
+            distinct_anchor_lemmas = {lemma for group in separated_groups for lemma in group}
+            if len(separated_groups) >= 2 and len(distinct_anchor_lemmas) >= 2:
+                anchor_separating_bridges.append({
+                    "node_id": bridge,
+                    "degree": degree[bridge],
+                    "is_anchor": bridge in anchor_node_ids,
+                    "separated_anchor_groups": separated_groups,
+                })
         cluster_review_details.append({
             "cluster_id": cluster["cluster_id"],
             "source_component_index": cluster["source_component_index"],
@@ -428,6 +468,7 @@ def main():
                 for node, count in degree.most_common(10) if count >= 5
             ],
             "potential_bridge_node_count": len(bridge_nodes),
+            "anchor_separating_bridge_nodes": anchor_separating_bridges,
             "potential_bridge_nodes": [
                 {"node_id": node, "degree": degree[node],
                  "is_anchor": node in cluster["anchor_node_ids"]}
@@ -453,6 +494,8 @@ def main():
         "clusters_needing_boundary_review": len(cluster_review_details),
         "reviewed_clusters_with_potential_bridge_nodes": sum(bool(item["potential_bridge_nodes"]) for item in cluster_review_details),
         "potential_bridge_nodes_in_reviewed_clusters": sum(len(item["potential_bridge_nodes"]) for item in cluster_review_details),
+        "clusters_with_anchor_separating_bridges": sum(bool(item["anchor_separating_bridge_nodes"]) for item in cluster_review_details),
+        "anchor_separating_bridge_nodes": sum(len(item["anchor_separating_bridge_nodes"]) for item in cluster_review_details),
         "nodes_with_multiple_incoming_edges": len(multiple_parent_nodes),
         "nodes_with_three_or_more_incoming_edges": sum(item["incoming_edge_count"] >= 3 for item in multiple_parent_details),
         "nodes_with_multiple_edges_from_same_parent": sum(item["multiple_edges_from_same_parent"] > 0 for item in multiple_parent_details),
@@ -602,6 +645,18 @@ def main():
             cluster_lines.append("- **High-degree nodes:** %s" % (
                 ", ".join("`%s` (%s)" % (node["node_id"], node["degree"])
                           for node in item["high_degree_nodes"])
+            ))
+        if item["anchor_separating_bridge_nodes"]:
+            separating_preview = sorted(
+                item["anchor_separating_bridge_nodes"],
+                key=lambda node: (-node["degree"], node["node_id"])
+            )[:5]
+            cluster_lines.append("- **Bridge nodes separating Boku anchors:** %s total; showing up to 5: %s" % (
+                len(item["anchor_separating_bridge_nodes"]),
+                "; ".join("`%s` separates %s" % (
+                    node["node_id"], " / ".join("[" + ", ".join(group) + "]"
+                                                for group in node["separated_anchor_groups"])
+                ) for node in separating_preview)
             ))
         if item["potential_bridge_nodes"]:
             bridge_preview = sorted(

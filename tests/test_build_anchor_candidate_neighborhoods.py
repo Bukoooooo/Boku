@@ -30,7 +30,7 @@ class AnchorCandidateNeighborhoodTests(unittest.TestCase):
             "exploratory_clusters": [
                 {
                     "cluster_id": "cluster:1:0", "source_component_index": 1,
-                    "member_count": 4, "member_node_ids": [n["node_id"] for n in nodes if n["node_id"] not in {"placeholder#unknown", "newroot#noun", "newchild#noun"}],
+                    "member_count": 4, "member_node_ids": [n["node_id"] for n in nodes if n["node_id"] not in {"placeholder#unknown", "newroot#noun", "newchild#noun", "cyclea#noun", "cycleb#noun"}],
                 },
                 {
                     "cluster_id": "cluster:2:0", "source_component_index": 2,

@@ -171,3 +171,21 @@ Updated preliminary totals:
 - Zero edges approved; production approval remains false.
 
 These changes affect only the preliminary assessment and its evidence notes. The MorphyNet source rows and edge records are unchanged.
+
+
+## Second targeted dictionary pass
+
+A further four cases were resolved using direct etymological or specialist references:
+
+- `auto + fluorescence → autofluorescence`: biomedical literature defines native/self-induced fluorescence; dictionary sources identify auto- + fluorescence.
+- `auto + genetic → autogenetic`: Etymonline and Dictionary.com explicitly identify auto- + genetic and the self-generated meaning.
+- `auto + semantic → autosemantic`: linguistics references document the self-contained meaning and the auto-/semantic formation.
+- `poly + clinic → polyclinic`: Etymonline, Collins, and historical Webster's document the poly- + clinic interpretation, while also noting the historical respelling from policlinic.
+
+Updated preliminary totals for the complete 319-edge queue:
+
+- 306 likely combining-form compound candidates.
+- 13 remain under sense review.
+- 319 human decisions remain pending; zero approvals; production approval false.
+
+The 13 unresolved records remain unresolved where the lexical sense, source-base identity, historical status, or immediate derivational route is not sufficiently established. In particular, transparent-looking segmentation is not being used as a substitute for lexical evidence.

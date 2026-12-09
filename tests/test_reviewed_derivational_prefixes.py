@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 201)
+        self.assertEqual(len(records), 231)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -23,6 +23,16 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
             self.assertFalse(record["edge_approved"])
             self.assertFalse(record["production_approved"])
 
+
+    def test_sixth_prefix_batch_preserves_medical_and_si_prefixes(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        self.assertEqual(by_id["prefix:centi"]["reviewed_class"], "quantitative_measure_prefix")
+        self.assertEqual(by_id["prefix:femto"]["reviewed_class"], "quantitative_measure_prefix")
+        self.assertEqual(by_id["prefix:tera"]["reviewed_class"], "quantitative_measure_prefix")
+        self.assertEqual(by_id["prefix:deci"]["reviewed_class"], "quantitative_measure_prefix")
+        self.assertEqual(by_id["prefix:myelo"]["reviewed_class"], "medical_multisense_combining_form")
+        self.assertEqual(by_id["prefix:seleno"]["reviewed_class"], "scientific_multisense_combining_form")
+        self.assertEqual(by_id["prefix:video"]["reviewed_class"], "clipped_media_compound_element")
 
     def test_fifth_medical_and_scientific_batch_preserves_specialized_forms(self):
         by_id = {record["affix_id"]: record for record in self.data["records"]}

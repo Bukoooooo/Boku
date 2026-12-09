@@ -606,6 +606,41 @@ SUFFIX_FOURTH_BATCH_RULES = {
         ("noun", "noun"): ("needs_sense_review", "medium", "The -fest combining form denotes a festival or event associated with the first element. Confirm the event sense and distinguish it from ordinary compounds."),
         ("verb", "noun"): ("needs_sense_review", "low", "Some -fest event nouns use verbal bases. Verify the event meaning and direct base."),
     },
+    "suffix:fy": {
+        ("noun", "verb"): ("needs_sense_review", "medium", "The -fy suffix forms verbs meaning make, cause to become, or become. Verify the source sense, stem change, and distinguish the separately annotated -ify form."),
+        ("adjective", "verb"): ("needs_sense_review", "medium", "The -fy suffix can form causative or inchoative verbs from adjectives. Verify the target meaning and direct base."),
+    },
+    "suffix:tion": {
+        ("verb", "noun"): ("needs_sense_review", "medium", "The -tion suffix forms action, process, state, or result nouns, often with Latinate stem allomorphy. Verify the modern base and distinguish -tion from -ation, -sion, and -ion."),
+        ("noun", "noun"): ("needs_sense_review", "low", "Some -tion nouns are formed from nominal or bound stems. Confirm the lexical relation and immediate base."),
+    },
+    "suffix:eer": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -eer suffix forms people connected with an activity or subject, sometimes pejoratively. Verify the target's person sense and immediate noun base."),
+        ("verb", "verb"): ("needs_sense_review", "low", "Some -eer verbs are back-formations from nouns in -eering or have specialized meanings. Verify direction and sense."),
+    },
+    "suffix:ics": {
+        ("adjective", "noun"): ("needs_sense_review", "medium", "The -ics suffix forms field, activity, or property nouns, often from -ic or -ical adjectives. Verify singular field sense versus plural activity/property sense and the immediate base."),
+        ("noun", "noun"): ("needs_sense_review", "low", "Some -ics nouns derive from nominal or bound stems. Confirm the field/activity meaning and immediate base."),
+    },
+    "suffix:ative": {
+        ("verb", "adjective"): ("needs_sense_review", "medium", "The -ative suffix can mean doing or tending to do something, but some formations are layered -ate plus -ive. Verify the structure and target meaning."),
+        ("noun", "adjective"): ("needs_sense_review", "low", "Some -ative adjectives are based on nouns or stems. Confirm whether the formation is direct or layered."),
+        ("adjective", "adjective"): ("needs_sense_review", "low", "The -ative ending is multisense and may reflect layered morphology. Verify the target sense and immediate base."),
+    },
+    "suffix:arian": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -arian suffix forms person/adherent nouns and is often layered -ary plus -an. Verify the target role/belief and immediate base."),
+        ("noun", "adjective"): ("needs_sense_review", "low", "Some -arian forms function as adjectives denoting association or belief. Verify the intended sense and layered structure."),
+        ("adjective", "noun"): ("needs_sense_review", "low", "Some -arian person nouns are based on adjectival stems. Confirm the source and semantic relation."),
+    },
+    "suffix:iform": {
+        ("noun", "adjective"): ("needs_sense_review", "medium", "The -iform ending is normally a classical combining form -i- plus -form, meaning shaped like or having a specified form. Verify the classical base and target shape sense."),
+        ("adjective", "adjective"): ("needs_sense_review", "low", "Some -iform adjectives use adjectival or bound stems. Verify the target's shape/number sense and exact morphological structure."),
+    },
+    "suffix:osis": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The -osis suffix forms process, state, condition, formation, or increase nouns. Verify the medical/scientific sense and distinguish normal processes from pathological conditions."),
+        ("verb", "noun"): ("needs_sense_review", "low", "Some -osis nouns relate to verbal processes or bound stems. Confirm the immediate base and semantic sense."),
+    },
+
 }
 
 

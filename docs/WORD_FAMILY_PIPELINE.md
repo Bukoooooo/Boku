@@ -90,11 +90,24 @@ python scripts/audit_word_family_graph.py \
 
 This stage currently quarantines only prefix edges that the validator flags because the source base does not appear anywhere in the derived form. Prefix-derived words can also add a suffix, so the screen does not require the base to be the final characters (for example, account -> unaccountable). This is a surface-form diagnostic, not a morphology verdict: plausible spelling changes and allomorphic forms still require review. Quarantined relationships remain in a separate cross-cluster review list rather than being deleted. All other edges remain connected, with their direction and validation warnings preserved. The partition is diagnostic only: resulting clusters are not approved word families.
 
+## Export directed evidence-preserving graph
+
+After the graph audit:
+
+```sh
+python scripts/export_directed_word_family_graph.py \
+  --graph-audit build/word-family-graph-audit.json \
+  --out build/word-family-directed-graph.json \
+  --report build/word-family-directed-graph.md
+```
+
+The exporter creates POS-specific lexical nodes and directed source-to-target edges. It preserves source rows, source dataset metadata, validation results, and cross-cluster review links. It reports nodes with multiple incoming edges, cycle back-edges, placeholder endpoints, and integrity warnings. It does not approve family boundaries. The resulting graph is a research artifact, not the production family schema.
+
 ## Tests
 
 ```sh
 python -m unittest discover -s tests -v
-python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py scripts/audit_word_family_graph.py
+python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py scripts/audit_word_family_graph.py scripts/export_directed_word_family_graph.py
 ```
 
 ## Licensing and attribution

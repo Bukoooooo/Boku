@@ -1,6 +1,6 @@
 # First-pass reviewed combining-form classifications
 
-**Status:** ten morpheme senses reviewed for lexical class only. No MorphyNet edge is approved, reclassified, connected, or removed. The source candidate inventory remains unchanged.
+**Status:** fifteen morpheme senses reviewed for lexical class only. No MorphyNet edge is approved, reclassified, connected, or removed. The source candidate inventory remains unchanged.
 
 ## Why this is a separate layer
 
@@ -8,7 +8,7 @@ Oxford defines a combining form as a form that combines with another word or ano
 
 The reviewed records are stored in `data/research/combining_forms_reviewed.json`. The original 31-record LexiRoot candidate inventory remains untouched and marked unreviewed. These classifications apply to morpheme senses, not every appearance of a letter sequence.
 
-## First ten classifications
+## First fifteen classifications
 
 | Form | Reviewed class | Meaning(s) | MorphyNet prefix-labelled matches |
 |---|---|---|---:|
@@ -22,6 +22,11 @@ The reviewed records are stored in `data/research/combining_forms_reviewed.json`
 | `macro-` | Initial combining form | large; large-scale | 343 |
 | `mono-` | Initial combining form | one; single; alone | 413 |
 | `poly-` | Initial combining form | many | 354 |
+| `thermo-` | Initial combining form | heat | 232 |
+| `hydro-` | Initial combining form | water; hydrogen in chemistry | 209 |
+| `psycho-` | Initial combining form | mind | 180 |
+| `phono-` | Initial combining form | sound; voice | 26 |
+| `chrono-` | Initial combining form | time | 62 |
 
 ### `micro-`
 
@@ -82,6 +87,28 @@ Oxford identifies `mono-` as a combining form meaning one or single, from Greek 
 
 Oxford identifies `poly-` as a combining form meaning many, from Greek `polus` and `polloi`. Modern standalone clipping uses are separate from this combining-form sense.
 
+## Additional five classifications
+
+### `thermo-`
+
+Oxford identifies `thermo-` as a combining form relating to heat, from Greek `thermos` and `thermē`. Examples include thermometer and thermonuclear. This is a heat-related element, not a blanket label for every word beginning with the letters thermo.
+
+### `hydro-` / `hydr(o)-`
+
+Oxford identifies `hydr(o)-` as a combining form relating to water and also records a chemistry sense meaning combined with hydrogen. It notes the reduced form `hydr-` before vowels. These senses and allomorphic forms must remain distinguishable.
+
+### `psycho-` / `psych-`
+
+Oxford identifies `psycho-` as a combining form connected with the mind, from Greek `psukhē`, and records `psych-` as a related form. The informal standalone noun `psycho` is a separate clipped/slang lexical item.
+
+### `phono-` / `phon-`
+
+Oxford identifies `phono-` as a combining form connected with sound or sounds, from Greek `phōnē`, and records `phon-` as a related form. Collins independently corroborates sound/voice and distinguishes the standalone clipped noun `phono`.
+
+### `chrono-`
+
+Oxford identifies `chrono-` as a combining form relating to time, from Greek `khronos`. The form occurs in words such as chronological, chronology, and chronometer.
+
 ## What these classifications do and do not establish
 
 - The five morpheme senses have a dictionary-supported combining-form classification.
@@ -106,5 +133,10 @@ Oxford identifies `poly-` as a combining form meaning many, from Greek `polus` a
 - Oxford, [macro-](https://www.oxfordlearnersdictionaries.com/definition/english/macro_2).
 - Oxford, [mono-](https://www.oxfordlearnersdictionaries.com/definition/english/mono_3).
 - Oxford, [poly-](https://www.oxfordlearnersdictionaries.com/us/definition/english/poly_2).
+- Oxford, [thermo-](https://www.oxfordlearnersdictionaries.com/definition/english/thermo).
+- Oxford, [hydr(o)-](https://www.oxfordlearnersdictionaries.com/definition/english/hydr-o) and [hydro-](https://www.oxfordlearnersdictionaries.com/definition/american_english/hydro_2).
+- Oxford, [psycho-](https://www.oxfordlearnersdictionaries.com/definition/english/psycho_4).
+- Oxford, [phono-](https://www.oxfordlearnersdictionaries.com/definition/english/phono); Collins, [phono-](https://www.collinsdictionary.com/dictionary/english/phono).
+- Oxford, [chrono-](https://www.oxfordlearnersdictionaries.com/definition/english/chrono).
 
 The source URLs support the classification and meaning notes above. They do not independently validate the MorphyNet edges that use these elements.

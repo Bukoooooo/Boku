@@ -152,3 +152,5 @@ This groups every distinct MorphyNet prefix and suffix label separately and reco
 The inventory builder accepts `--reviewed-suffixes data/research/derivational_suffixes_reviewed.json`. This overlays the 31 first-pass suffix classifications onto matching inventory records, including the source references and sense-specific cautions. Unreviewed labels remain null/unclassified. This overlay is a form-level description only: all edge decisions remain pending.
 
 The same builder also accepts `--reviewed-combining-forms data/research/combining_forms_reviewed.json`. It overlays reviewed initial combining-form senses onto matching prefix labels only, preserving the distinction between prefix and suffix positions. The form-level classification does not approve any individual source edge.
+
+The affix inventory builder also accepts `--reviewed-prefixes data/research/derivational_prefixes_reviewed.json`. This overlays first-pass classifications for common initial prefixes. The specialized combining-form overlay takes precedence if any label overlaps. These classifications remain sense-specific and do not approve individual edges.

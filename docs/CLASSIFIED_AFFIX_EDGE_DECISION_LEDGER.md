@@ -46,3 +46,8 @@ The compiler checks duplicate IDs, stale IDs, source/target/affix identity, sour
 The workflow runs `scripts/preassess_classified_affix_edges.py` before compiling the ledger. It applies a conservative table of reviewed affix senses and source-to-target POS transitions. Only explicit, expected combinations receive a positive preliminary candidate label. Ambiguous, layered, comparative, mixed-function, or unsupported transitions are routed to sense review or left pending.
 
 This is not human review. Every generated entry keeps `human_decision: pending`, `human_review_status: pending`, `edge_approved: false`, and `production_approved: false`. The committed manual ledger overrides generated triage for matching edge IDs. New manual decisions must retain the exact affix ID, source, target, and source rows.
+
+
+## First compiled triage snapshot
+
+The generated classified-affix queue contains 6,799 edge records. The first automated triage snapshot records 5,392 likely derivational formation candidates, 991 sense-review cases, 412 pending cases, and 4 likely inflectional/non-derivational comparative-`-er` cases. All 6,799 human decisions remain pending and the compiled ledger reports zero edge approvals. This snapshot is generated from the queue and the committed manual override ledger; it is not a human-approved family dataset.

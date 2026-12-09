@@ -99,8 +99,8 @@ def compact(index):
         edge_rows.append([values.get(field) for field in EDGE_FIELDS])
 
     return {
-        "schema_version": 2,
-        "format": "array_rows_v2",
+        "schema_version": 3,
+        "format": "array_rows_v3",
         "policy": index.get("policy", {}),
         "stats": index.get("stats", {}),
         "node_fields": NODE_FIELDS,
@@ -114,6 +114,7 @@ def compact(index):
         "edges": edge_rows,
         "source_registry": source_registry,
         "boku_anchors_without_neighborhood": index.get("boku_anchors_without_neighborhood", []),
+        "ambiguous_pos_boku_placeholder_node_ids": index.get("ambiguous_pos_boku_placeholder_node_ids", []),
         "uncovered_source_node_ids": index.get("uncovered_source_node_ids", []),
     }
 
@@ -142,6 +143,8 @@ def validate_compact(compact_index):
     node_id_set = set(node_ids)
     neighborhood_id_set = set(neighborhood_ids)
     edge_id_set = set(edge_ids)
+    if any(node_id not in node_id_set for node_id in compact_index.get("ambiguous_pos_boku_placeholder_node_ids", [])):
+        raise ValueError("Ambiguous POS placeholder list references a missing node")
     if any(node_id not in node_id_set for ids in compact_index["lemma_index"].values() for node_id in ids):
         raise ValueError("Lemma index references a missing node")
     node_neighborhoods_idx = node_fields.index("candidate_neighborhood_ids")

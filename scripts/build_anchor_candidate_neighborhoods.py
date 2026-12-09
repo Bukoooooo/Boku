@@ -193,6 +193,10 @@ def build(graph):
     shared.sort(key=lambda item: (-len(item["reachable_from_anchor_node_ids"]), item["lemma"] or "", item["node_id"]))
     anchor_records.sort(key=lambda item: (-len(item["candidate_member_node_ids"]), item["anchor_lemma"] or "", item["anchor_node_id"]))
     source_root_records.sort(key=lambda item: (-len(item["candidate_member_node_ids"]), item["lemma"] or "", item["source_root_candidate_node_id"]))
+    source_root_validation_status_counts = Counter(
+        item["lexical_evidence"].get("validation_status") or "unknown"
+        for item in source_root_records
+    )
     return {
         "schema_version": 2,
         "generated_by": "scripts/build_anchor_candidate_neighborhoods.py",
@@ -232,6 +236,7 @@ def build(graph):
         },
         "anchor_neighborhoods": anchor_records,
         "source_root_neighborhoods": source_root_records,
+        "source_root_validation_status_counts": dict(sorted(source_root_validation_status_counts.items())),
         "shared_candidate_members": shared,
         "uncovered_source_nodes": uncovered_source_nodes,
     }
@@ -262,14 +267,18 @@ def main():
             len(item["candidate_member_node_ids"]), len(item["candidate_edge_ids"]),
             ", ".join(item["reachable_other_boku_anchor_node_ids"]) or "none",
             ", ".join(item["review_reason_counts"].keys()) or "none"))
+    lines += ["", "## Source-root lexical cross-check", "",
+              "| Validation status | Candidate roots |", "|---|---:|"]
+    for status, count in result["source_root_validation_status_counts"].items():
+        lines.append(f"| {status} | {count:,} |")
     lines += ["", "## Source-root candidate neighborhoods", "",
               "These are non-Boku source-attested candidate nodes with no incoming within-cluster edge in the current source snapshot. This does not establish historical or etymological root status.", "",
-              "| Candidate base | POS | Cluster | Candidate members | Candidate edges | Reachable Boku anchors | Review warnings |",
-              "|---|---|---|---:|---:|---|---|"]
+              "| Candidate base | POS | Lexical validation | Cluster | Candidate members | Candidate edges | Reachable Boku anchors | Review warnings |",
+              "|---|---|---|---|---:|---:|---|---|"]
     for item in result["source_root_neighborhoods"][:250]:
-        lines.append("| {} | {} | `{}` | {} | {} | {} | {} |".format(
-            item["lemma"], item["pos"], item["cluster_id"],
-            len(item["candidate_member_node_ids"]), len(item["candidate_edge_ids"]),
+        lines.append("| {} | {} | {} | `{}` | {} | {} | {} | {} |".format(
+            item["lemma"], item["pos"], item["lexical_evidence"].get("validation_status") or "unknown",
+            item["cluster_id"], len(item["candidate_member_node_ids"]), len(item["candidate_edge_ids"]),
             ", ".join(item["reachable_other_boku_anchor_node_ids"]) or "none",
             ", ".join(item["review_reason_counts"].keys()) or "none"))
     lines += ["", "## Source nodes not reached from any Boku anchor or source-root candidate", "",

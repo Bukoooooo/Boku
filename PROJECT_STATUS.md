@@ -671,3 +671,19 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - Research branch comparison: 517 commits ahead of `main`, 0 behind. No production application, vocabulary, metadata, curated family data, or offline assets were changed; no merge to `main` was performed.
 - Workflow: https://github.com/Bukoooooo/Boku/actions/runs/48309516447
 - Artifact expires 2027-01-08. All work remains isolated on `research/word-family-expansion-2026-12-09`.
+
+## Verified 491-label affix milestone
+
+- Full workflow run `48309718367` completed successfully on 2026-12-09. Tests, syntax checks, candidate generation, complete affix inventory, lexical validation, graph audit/export, both review queues, preliminary triage, decision-ledger validation, and artifact upload passed.
+- Artifact ID: `16288021949`; SHA-256: `47cb57626b289ef45503cde711718a794199c7d52d21a63edec6e963a5bba494`.
+- The full MorphyNet inventory contains 1,762 labels and 129,521 source derivational edge records. Verified form-level classifications now cover 491 labels: 295 prefix labels and 196 suffix/final-element labels. 1,271 labels remain unclassified.
+- Clean classified-affix review queue: 11,237 exact edge records. Separate clean combining-form queue: 319 records. Combined non-overlapping human-review workload: 11,556.
+- Classified-affix preliminary triage: 7,184 likely derivational candidates, 2,365 requiring sense review, 1,676 pending, and 12 likely inflectional/non-derivational. All 11,237 human decisions remain pending; zero edge approvals and zero production approvals.
+- Combining-form queue remains 313 preliminary likely candidates and 6 needing sense review. All 319 human decisions remain pending; zero edge approvals and zero production approvals.
+- This checkpoint includes five additional clipped/technical prefixes (`perma-`, `ur-`, `viro-`, `visuo-`, `yester-`) and eleven further prefix classifications from the scientific/historical review stream (`agri-`, `atto-`, `dermato-`, `ichno-`, `octo-`, `oro-`, `proteo-`, `reno-`, `sesqui-`, `temporo-`, `vibro-`), plus eleven suffix/compound labels (`-ator`, `-burg`, `-ce`, `-cide`, `-ition`, `-mate`, `-ol`, `-phone`, `-plex`, `-ress`, `-verse`). Together these labels account for 506 source annotations. `-ce` remains a residual surface ending rather than a productive suffix; all related edges remain unapproved.
+- The new `ur-` record separates Germanic original/primal meaning from Greek urinary terminology. `perma-` and `yester-` are clipped/historical forms; `viro-` and `visuo-` are technical combining forms. The suffix additions distinguish chemical, agentive, compound, and libfix patterns. All individual edges remain subject to human review.
+- Graph audit: 5,841 source components partitioned into 6,027 exploratory clusters; 146 components split and 202 suspicious prefix edges quarantined for review. 136 clusters exceed 100 words; 1,779 clusters contain multiple Boku anchor candidates. These are diagnostic partitions, not approved families.
+- The classified-affix queue excludes 112,861 records requiring separate edge validation and 319 records already assigned to the combining-form queue. Unclassified labels remain outside the clean queue.
+- No production application, vocabulary, metadata, curated family data, or offline assets were changed. No merge to `main`; all work remains isolated on `research/word-family-expansion-2026-12-09`.
+- Workflow: https://github.com/Bukoooooo/Boku/actions/runs/48309718367
+- Artifact expires 2027-01-08.

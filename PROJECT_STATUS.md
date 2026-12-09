@@ -401,3 +401,17 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - The nine-form scientific/numerical prefix batch remains form-level only; its 942 inventory edges are not assumed to be 942 clean or valid relationships.
 - All changes remain on `research/word-family-expansion-2026-12-09`. No changes to `main`, the live app, or production vocabulary/family files.
 
+
+
+## Third suffix classification batch in progress
+
+- Added 11 more high-frequency suffix labels or compound elements: `-ess`, `-some`, `-ise`, `-wise`, `-en`, `-ite`, `-dom`, `-ling`, `-ical`, `-let`, and `-man`.
+- These labels account for 3,938 source edge records in the full MorphyNet affix inventory. This is not a count of clean or accepted derivations.
+- The classifications preserve important homonym and morphology distinctions: `-some` as English suffix versus Greek body-combining form; the several senses of `-en`, `-ite`, and `-ise`; `-ical` as a possible layered `-ic + -al`; and `-man` as a free compound element, not a bound suffix.
+- Reviewed suffix inventory now contains 74 labels. Expected complete affix inventory count after regeneration: 176 classified labels and 1,586 unclassified labels, subject to CI verification.
+- Added per-form dictionary references, expanded the suffix regression test, and documented the batch.
+- Data commit: `33012e3fac0f4957657337d3fe50f9c637bb30c5`; test commit: `d136eae5900b587aa8af40e08503149a36cc7f61`; documentation commit: `1ca9a27766794dc5c2fda3fcbc1c8e2c94e24255`.
+- This update remains form-level only. No source edge is approved and production approval remains false.
+- CI must regenerate the inventory and edge queue before the updated counts are treated as validated.
+- All work remains on `research/word-family-expansion-2026-12-09`; `main` and the live app remain untouched.
+

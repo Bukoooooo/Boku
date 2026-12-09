@@ -97,6 +97,8 @@ main{width:100%;}
 }
 @media(min-width:601px){.toolbar{display:flex}}
 
+
+ .pagination{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 28px;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.pagination button{min-width:112px}.pagination button:disabled{opacity:.4;cursor:not-allowed}#pageInfo{min-width:110px;text-align:center}
 </style></head>
 <body>
 <header><div class="header-inner"><div class="brand"><img src="Bokupng.png" alt="Boku logo" alt="Boku logo"><h1>Boku Dictionary</h1></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p><section class="header-controls" aria-label="Audio and display settings">
@@ -127,6 +129,11 @@ main{width:100%;}
  <div class="actions"><button id="saveNew" class="primary">Add to list</button><button id="cancelAdd">Cancel</button><span id="addFeedback" class="small"></span></div>
 </section>
 <div id="wordList"></div>
+ <nav id="wordPagination" class="pagination" aria-label="Vocabulary pages">
+  <button id="prevPage" type="button">← Previous</button>
+  <span id="pageInfo" class="small" aria-live="polite"></span>
+  <button id="nextPage" type="button">Next →</button>
+ </nav>
 </section>
 <section id="buildSection" class="hidden">
  <div class="lesson-panel">
@@ -2440,20 +2447,32 @@ async function loadVocabulary(){
   console.info('Boku vocabulary loaded:',added,'new words from',entries.length,'source entries.');
  }catch(error){console.warn('Boku vocabulary expansion unavailable:',error)}
 }
+const WORDS_PER_PAGE=25;
+let currentPage=0;
 function render(){
  const q=$('search').value.trim().toLowerCase(),f=$('filter').value;
  const list=words.filter(w=>(!q||w.word.toLowerCase().includes(q))&&(f==='all'||(f==='favorites'?favorites.has(w.id):(f==='custom'?w.custom:!w.custom&&w.group===+f))));
- $('summary').textContent=`Showing ${list.length} of ${words.length} words · ${favorites.size} favorites`;
- $('wordList').innerHTML=list.map(w=>`<article class="word-card" data-id="${esc(w.id)}">
- <div class="word-head"><div class="word">${highlightWord(w.word)}</div><span class="tag">${w.custom?'Your word':'Group '+w.group}</span><button class="star ${favorites.has(w.id)?'on':''}" data-fav="${esc(w.id)}" title="Add to favorites" aria-label="Toggle favorite">${favorites.has(w.id)?'★':'☆'}</button></div>
- <div class="chunks">${w.chunks.map(esc).join(' – ')}</div>
- ${w.definition?`<p class="definition">${esc(w.definition)}</p>`:''}
- <div class="word-example"><strong>Root / base word:</strong> <b>${esc(w.root||w.word)}</b><div class="morph-example">${w.rootExample?`<b>Example:</b> ${esc(w.rootExample)}`:'<span class="muted">No root example added yet. Open Cambridge to see usage examples.</span>'}</div><div class="morph-note"><a href="${cambridgeUrl(w.root||w.word)}" target="_blank" rel="noopener">Cambridge Dictionary: ${esc(w.root||w.word)}</a></div></div>
- <div class="word-example"><strong>Example:</strong> ${exampleSentence(w.word)?esc(exampleSentence(w.word)):'<span class="muted">Open Cambridge Dictionary for real usage examples.</span>'}<div class="morph-note"><a href="${cambridgeUrl(w.word)}" target="_blank" rel="noopener">Cambridge Dictionary: ${esc(w.word)}</a></div><label for="sentence-${esc(w.id)}">Write your own sentence using <b>${esc(w.word)}</b></label><input class="sentence-input" id="sentence-${esc(w.id)}" data-sentence="${esc(w.id)}" type="text" placeholder="Write a sentence of your own..." value="${esc(sentenceDrafts[w.id]||'')}"></div>
- <div class="actions"><button data-audio="${esc(w.id)}">🔊 Listen</button><button data-edit="${esc(w.id)}">Edit chunks</button></div>
- <div class="answer-row"><input type="text" data-answer="${esc(w.id)}" placeholder="Type the word here..." autocomplete="off" spellcheck="false"><button class="primary" data-check="${esc(w.id)}">Check spelling</button></div>
- <div class="feedback" data-feedback="${esc(w.id)}">${progress[w.id]||''}</div>
- </article>`).join('')||'<p class="muted">No words match this filter.</p>';
+ const pageCount=Math.max(1,Math.ceil(list.length/WORDS_PER_PAGE));
+ currentPage=Math.min(currentPage,pageCount-1);
+ const start=currentPage*WORDS_PER_PAGE,end=Math.min(start+WORDS_PER_PAGE,list.length);
+ const pageItems=list.slice(start,end);
+ $('summary').textContent=list.length
+  ? `Showing ${start+1}–${end} of ${list.length.toLocaleString()} matching words · ${words.length.toLocaleString()} total · ${favorites.size} favorites`
+  : `No matching words · ${words.length.toLocaleString()} total · ${favorites.size} favorites`;
+ $('wordList').innerHTML=pageItems.map(w=>`<article class="word-card" data-id="${esc(w.id)}">
+  <div class="word-head"><div class="word">${highlightWord(w.word)}</div><span class="tag">${w.custom?'Your word':'Group '+w.group}</span><button class="star ${favorites.has(w.id)?'on':''}" data-fav="${esc(w.id)}" title="Add to favorites" aria-label="Toggle favorite">${favorites.has(w.id)?'★':'☆'}</button></div>
+  <div class="chunks">${w.chunks.map(esc).join(' – ')}</div>
+  ${w.definition?`<p class="definition">${esc(w.definition)}</p>`:''}
+  <div class="word-example"><strong>Root / base word:</strong> <b>${esc(w.root||w.word)}</b><div class="morph-example">${w.rootExample?`<b>Example:</b> ${esc(w.rootExample)}`:'<span class="muted">No root example added yet. Open Cambridge to see usage examples.</span>'}</div><div class="morph-note"><a href="${cambridgeUrl(w.root||w.word)}" target="_blank" rel="noopener">Cambridge Dictionary: ${esc(w.root||w.word)}</a></div></div>
+  <div class="word-example"><strong>Example:</strong> ${exampleSentence(w.word)?esc(exampleSentence(w.word)):'<span class="muted">Open Cambridge Dictionary for real usage examples.</span>'}<div class="morph-note"><a href="${cambridgeUrl(w.word)}" target="_blank" rel="noopener">Cambridge Dictionary: ${esc(w.word)}</a></div><label for="sentence-${esc(w.id)}">Write your own sentence using <b>${esc(w.word)}</b></label><input class="sentence-input" id="sentence-${esc(w.id)}" data-sentence="${esc(w.id)}" type="text" placeholder="Write a sentence of your own..." value="${esc(sentenceDrafts[w.id]||'')}"></div>
+  <div class="actions"><button data-audio="${esc(w.id)}">🔊 Listen</button><button data-edit="${esc(w.id)}">Edit chunks</button></div>
+  <div class="answer-row"><input type="text" data-answer="${esc(w.id)}" placeholder="Type the word here..." autocomplete="off" spellcheck="false"><button class="primary" data-check="${esc(w.id)}">Check spelling</button></div>
+  <div class="feedback" data-feedback="${esc(w.id)}">${progress[w.id]||''}</div>
+  </article>`).join('')||'<p class="muted">No words match this filter.</p>';
+ $('pageInfo').textContent=`Page ${currentPage+1} of ${pageCount}`;
+ $('prevPage').disabled=currentPage===0;
+ $('nextPage').disabled=currentPage>=pageCount-1;
+ $('wordPagination').classList.toggle('hidden',list.length<=WORDS_PER_PAGE);
  $('wordList').querySelectorAll('[data-audio]').forEach(b=>b.onclick=()=>speak(words.find(w=>w.id===b.dataset.audio).word));
  $('wordList').querySelectorAll('[data-part-audio]').forEach(part=>part.onclick=()=>speak(part.dataset.partAudio));
  $('wordList').querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const id=b.dataset.fav;favorites.has(id)?favorites.delete(id):favorites.add(id);persist();render()});
@@ -2462,9 +2481,11 @@ function render(){
  $('wordList').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editChunks(b.dataset.edit));
  $('wordList').querySelectorAll('[data-sentence]').forEach(i=>i.addEventListener('input',()=>{sentenceDrafts[i.dataset.sentence]=i.value;persist()}));
 }
+$('prevPage').onclick=()=>{if(currentPage>0){currentPage--;render();$('wordSection').scrollIntoView({behavior:'smooth',block:'start'})}};
+$('nextPage').onclick=()=>{currentPage++;render();$('wordSection').scrollIntoView({behavior:'smooth',block:'start'})};
 function check(id){const w=words.find(x=>x.id===id),input=document.querySelector(`[data-answer="${CSS.escape(id)}"]`),fb=document.querySelector(`[data-feedback="${CSS.escape(id)}"]`);if(!input.value.trim()){fb.textContent='Type your answer first.';fb.className='feedback incorrect';return}if(input.value.trim().toLowerCase()===w.word.toLowerCase()){fb.textContent='✓ Correct! Well done.';fb.className='feedback correct';progress[id]='✓ Correct!'}else{fb.textContent='Not quite. Check the spelling and try again.';fb.className='feedback incorrect';progress[id]='';}persist()}
 function editChunks(id){const w=words.find(x=>x.id===id);const current=w.chunks.join('|');const answer=prompt(`Edit the chunks for "${w.word}". Separate chunks with |\\nExample: Bea|Uti|Ful`,current);if(answer===null)return;const parts=answer.split('|').map(x=>x.trim()).filter(Boolean);if(!parts.length||parts.join('').toLowerCase()!==w.word.toLowerCase()){alert('The chunks must join together to spell the word exactly.');return}if(w.custom){const item=custom.find(x=>x.word===w.word);item.chunks=parts}else{chunkEdits[w.word]=parts.join('|')}persist();location.reload()}
-$('search').oninput=render;$('filter').onchange=render;
+$('search').oninput=()=>{currentPage=0;render()};$('filter').onchange=()=>{currentPage=0;render()};
 $('speed').oninput=()=>$('speedLabel').textContent=(+$('speed').value).toFixed(2)+'×';
 $('theme').onchange=()=>document.body.classList.toggle('light',$('theme').value==='light');
 $('brightness').oninput=()=>{$('brightLabel').textContent=$('brightness').value+'%';document.body.style.filter=`brightness(${$('brightness').value/100})`};

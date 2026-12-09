@@ -321,6 +321,10 @@ def main():
                         default=Path("data/research/combining_forms_candidates.json"))
     parser.add_argument("--combining-form-report", type=Path,
                         default=Path("build/word-family-combining-form-review.md"))
+    parser.add_argument("--reviewed-combining-form-inventory", type=Path,
+                        default=Path("data/research/combining_forms_reviewed.json"))
+    parser.add_argument("--reviewed-combining-form-report", type=Path,
+                        default=Path("build/word-family-reviewed-combining-form-edge-review.md"))
     args = parser.parse_args()
 
     audit = json.loads(args.graph_audit.read_text(encoding="utf-8"))
@@ -332,6 +336,13 @@ def main():
     combining_candidates = {
         normalize_morpheme(record["form"]): record
         for record in combining_inventory.get("records", [])
+    }
+    reviewed_combining_inventory = json.loads(
+        args.reviewed_combining_form_inventory.read_text(encoding="utf-8")
+    )
+    reviewed_combining_forms = {
+        normalize_morpheme(record["form"]): record
+        for record in reviewed_combining_inventory.get("records", [])
     }
     nodes, edges, clusters, components = {}, [], [], []
     edge_ids = set()
@@ -452,6 +463,7 @@ def main():
         })
 
     combining_form_edge_candidates = []
+    reviewed_combining_form_edge_candidates = []
     for edge in edges:
         if edge["morpheme_type"] != "prefix":
             continue
@@ -469,6 +481,21 @@ def main():
                 "approved": False,
             }
             combining_form_edge_candidates.append(edge)
+        reviewed = reviewed_combining_forms.get(form) if edge["morpheme_type"] == "prefix" else None
+        if reviewed:
+            edge["reviewed_morpheme_classification"] = {
+                "form": reviewed["form"],
+                "reviewed_class": reviewed["reviewed_class"],
+                "position": reviewed.get("position", []),
+                "senses": reviewed.get("senses", []),
+                "confidence": reviewed.get("confidence"),
+                "review_status": reviewed.get("review_status"),
+                "sources": reviewed.get("sources", []),
+                "edge_review_status": "unreviewed",
+                "edge_approved": False,
+                "policy": "morpheme-sense classification only; does not validate this relationship",
+            }
+            reviewed_combining_form_edge_candidates.append(edge)
 
     incoming_edges = defaultdict(list)
     for edge in edges:
@@ -625,6 +652,10 @@ def main():
             edge["edge_id"] for edge in combining_form_edge_candidates
         ],
         "morpheme_classification_inventory_source": combining_inventory_source,
+        "reviewed_morpheme_classification_edge_ids": [
+            edge["edge_id"] for edge in reviewed_combining_form_edge_candidates
+        ],
+        "reviewed_morpheme_classification_status": reviewed_combining_inventory.get("status"),
         "cycle_edge_ids": cycle_edge_ids,
         "integrity_warnings": integrity_warnings,
     }
@@ -634,6 +665,7 @@ def main():
     args.multiple_parent_report.parent.mkdir(parents=True, exist_ok=True)
     args.cluster_review_report.parent.mkdir(parents=True, exist_ok=True)
     args.combining_form_report.parent.mkdir(parents=True, exist_ok=True)
+    args.reviewed_combining_form_report.parent.mkdir(parents=True, exist_ok=True)
     args.sense_review_report.parent.mkdir(parents=True, exist_ok=True)
     args.prefix_sense_review_report.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -961,6 +993,56 @@ def main():
             )
         combining_lines.append("")
     args.combining_form_report.write_text("\n".join(combining_lines) + "\n", encoding="utf-8")
+
+    reviewed_lines = [
+        "# Edge-level review queue for curated combining-form senses", "",
+        "This report overlays curated morpheme-sense classifications onto matching MorphyNet prefix-labelled edges.",
+        "A reviewed morpheme class does **not** approve any edge. Each relationship remains unreviewed until its endpoints, senses, POS, and derivational or compound analysis are checked.",
+        "The original MorphyNet relation type, morpheme, source rows, and validation evidence are unchanged.", "",
+        "**Matched edge records:** %s" % len(reviewed_combining_form_edge_candidates),
+        "**Distinct reviewed morpheme forms:** %s" % len({
+            edge["reviewed_morpheme_classification"]["form"]
+            for edge in reviewed_combining_form_edge_candidates
+        }),
+        "**All matched edge decisions:** pending.", "",
+    ]
+    reviewed_by_form = defaultdict(list)
+    for edge in reviewed_combining_form_edge_candidates:
+        reviewed_by_form[edge["reviewed_morpheme_classification"]["form"]].append(edge)
+    for form in sorted(reviewed_by_form):
+        classification = reviewed_by_form[form][0]["reviewed_morpheme_classification"]
+        reviewed_lines.extend([
+            "## `%s` (%s)" % (form, classification["reviewed_class"]),
+            "- **Position:** %s" % (", ".join(classification.get("position", [])) or "not specified"),
+            "- **Confidence:** %s" % (classification.get("confidence") or "not specified"),
+            "- **Senses:** %s" % "; ".join(
+                "%s (%s)" % (sense.get("meaning", ""), sense.get("origin", "origin not specified"))
+                for sense in classification.get("senses", [])
+            ),
+            "- **Classification sources:** %s" % "; ".join(
+                source.get("name", "unnamed source") + " - " + source.get("url", "")
+                for source in classification.get("sources", [])
+            ),
+            "- **Matched edge records:** %s" % len(reviewed_by_form[form]),
+            "",
+        ])
+        for edge in sorted(reviewed_by_form[form], key=lambda item: (
+            item["source_lemma"], item["target_lemma"], item["source_evidence"]["source_rows"]
+        )):
+            rows = ", ".join(str(row) for row in edge["source_evidence"]["source_rows"]) or "not supplied"
+            warnings = ", ".join(edge.get("validation", {}).get("review_reasons", [])) or "no edge-level warning"
+            reviewed_lines.append(
+                "- `%s#%s -> %s#%s`; source row(s): %s; validation: %s; "
+                "**edge status: pending review**."
+                % (edge["source_lemma"], edge["source_pos_original"],
+                   edge["target_lemma"], edge["target_pos_original"], rows, warnings)
+            )
+        reviewed_lines.append("")
+    args.reviewed_combining_form_report.write_text(
+        "\\n".join(reviewed_lines) + "\\n", encoding="utf-8"
+    )
+
+
 
 
 if __name__ == "__main__":

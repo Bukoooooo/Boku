@@ -350,3 +350,13 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - The 4 comparative-`-er` flags are intentionally separate from derivational approval. The 991 sense-review cases include layered or multisense formations; 412 unmatched patterns were left pending.
 - Workflow run `48293961799` completed successfully, including queue generation, automated preassessment, and generic ledger compilation.
 - The generated preassessment is not manual validation and does not modify source graph edges.
+
+
+## Common prefix form classifications added
+
+- Added 31 first-pass classifications for common ordinary prefixes, separate from the specialized combining-form inventory.
+- The reviewed forms distinguish homonymous and multisense prefixes such as `un-`, `re-`, `over-`, `de-`, `in-`, `dis-`, `out-`, and `trans-`.
+- The negative `in-` sense is kept separate from the locative `in-` sense; its negative allomorphs `il-`, `im-`, and `ir-` are explicitly noted.
+- Source references are assigned per prefix rather than assuming every reference supports every label.
+- The affix inventory builder now overlays ordinary prefixes, specialized combining forms, and derivational suffixes as separate form classifications. Individual source edges remain pending.
+- CI is regenerating the complete inventory with the new prefix overlay and validating the latest source attribution and tests.

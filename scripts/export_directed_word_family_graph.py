@@ -696,11 +696,12 @@ def main():
                                   -node["incoming_edge_count"],
                                   node["is_anchor"], node["degree"], node["node_id"])
             )[:5]
-            cluster_lines.append("- **Bridge nodes separating Boku anchors:** %s total; showing up to 5 lower-degree/non-anchor connectors first: %s" % (
+            cluster_lines.append("- **Bridge nodes separating Boku anchors:** %s total; prioritizing balanced splits and multiple parents: %s" % (
                 len(item["anchor_separating_bridge_nodes"]),
-                "; ".join("`%s` separates %s" % (
-                    node["node_id"], " / ".join("[" + ", ".join(group) + "]"
-                                                for group in node["separated_anchor_groups"])
+                "; ".join("`%s` (balance %s, %s parents) separates %s" % (
+                    node["node_id"], node["anchor_balance_score"], node["distinct_parent_count"],
+                    " / ".join("[" + ", ".join(group) + "]"
+                               for group in node["separated_anchor_groups"])
                 ) for node in separating_preview)
             ))
         if item["potential_bridge_nodes"]:

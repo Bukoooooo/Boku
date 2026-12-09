@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 231)
+        self.assertEqual(len(records), 232)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -146,6 +146,19 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
         self.assertEqual(by_id["prefix:in"]["reviewed_class"], "homonymous_and_allomorphic_prefix")
         self.assertIn("il-", by_id["prefix:in"]["rationale"])
         self.assertEqual(by_id["prefix:over"]["reviewed_class"], "multisense_prefix")
+
+
+    def test_seventh_prefix_batch_distinguishes_fantasy_mer_from_greek_homonyms(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        mer = by_id["prefix:mer"]
+        self.assertEqual(mer["reviewed_class"], "fantasy_mermaid_associated_prefix")
+        self.assertIn("Greek mer-/mero-", mer["rationale"])
+        self.assertIn("sea-creature", mer["rationale"])
+        self.assertTrue(mer["source_ids"])
+        self.assertEqual(mer["edge_review_status"], "pending")
+        self.assertFalse(mer["edge_approved"])
+        self.assertFalse(mer["production_approved"])
+
 
 
 if __name__ == "__main__":

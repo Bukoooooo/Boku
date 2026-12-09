@@ -1039,7 +1039,7 @@
       "morpheme": "ane",
       "classification": "chemical_saturated_hydrocarbon_nomenclature_suffix",
       "confidence": "high",
-      "rationale": "In systematic organic nomenclature, -ane marks a saturated hydrocarbon parent (methane, ethane, propane, butane). It is a technical naming element, not a general English noun suffix. The source base may be a carbon-count root or a chemical stem rather than an ordinary English word; verify the structure and nomenclature before assessing any edge.",
+      "rationale": "In systematic organic nomenclature, -ane marks a parent in saturated hydrocarbons and a saturated hydrocarbon parent (methane, ethane, propane, butane). It is a technical naming element, not a general English noun suffix. The source base may be a carbon-count root or a chemical stem rather than an ordinary English word; verify the structure and nomenclature before assessing any edge.",
       "pos_patterns": [
         "noun→noun"
       ],

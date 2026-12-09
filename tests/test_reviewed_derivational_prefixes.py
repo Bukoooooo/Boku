@@ -11,7 +11,7 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
 
     def test_expected_prefixes_and_initial_position(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 251)
+        self.assertEqual(len(records), 262)
         ids = {record["affix_id"] for record in records}
         self.assertEqual(len(ids), len(records))
         for record in records:
@@ -221,6 +221,40 @@ class ReviewedDerivationalPrefixesTests(unittest.TestCase):
         self.assertIn("Latin-derived", by_id["prefix:veno"]["rationale"])
         self.assertIn("not a general negative prefix", by_id["prefix:anarcho"]["rationale"])
         self.assertIn("robot", by_id["prefix:robo"]["rationale"])
+
+
+    def test_ninth_scientific_combining_form_batch_preserves_allomorphs_and_homonyms(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "prefix:dermato": "skin_medical_combining_form",
+            "prefix:sesqui": "one_and_a_half_and_chemical_ratio_combining_form",
+            "prefix:ichno": "trace_track_and_footprint_combining_form",
+            "prefix:reno": "kidney_anatomical_combining_form",
+            "prefix:octo": "eight_numerical_combining_form",
+            "prefix:agri": "agriculture_and_farming_combining_form",
+            "prefix:atto": "SI_prefix_factor_of_ten_to_the_minus_eighteen",
+            "prefix:oro": "multisense_mountain_and_mouth_combining_form",
+            "prefix:proteo": "protein_biochemical_combining_form",
+            "prefix:vibro": "vibration_mechanical_combining_form",
+            "prefix:temporo": "temple_anatomical_combining_form",
+        }
+        for key, classification in expected.items():
+            self.assertEqual(by_id[key]["reviewed_class"], classification)
+            self.assertTrue(by_id[key]["source_ids"])
+            self.assertEqual(by_id[key]["edge_review_status"], "pending")
+            self.assertFalse(by_id[key]["edge_approved"])
+            self.assertFalse(by_id[key]["production_approved"])
+        self.assertIn("dermat-", by_id["prefix:dermato"]["rationale"])
+        self.assertIn("two", by_id["prefix:sesqui"]["rationale"])
+        self.assertIn("ichn-", by_id["prefix:ichno"]["rationale"])
+        self.assertIn("reni-", by_id["prefix:reno"]["rationale"])
+        self.assertIn("octa-", by_id["prefix:octo"]["rationale"])
+        self.assertIn("agro-", by_id["prefix:agri"]["rationale"])
+        self.assertIn("10^-18", by_id["prefix:atto"]["rationale"])
+        self.assertIn("two distinct", by_id["prefix:oro"]["rationale"])
+        self.assertIn("prote-", by_id["prefix:proteo"]["rationale"])
+        self.assertIn("vibration", by_id["prefix:vibro"]["rationale"])
+        self.assertIn("temple", by_id["prefix:temporo"]["rationale"])
 
 
 if __name__ == "__main__":

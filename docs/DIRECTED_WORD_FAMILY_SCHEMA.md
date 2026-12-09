@@ -1,0 +1,135 @@
+# Directed word-family graph: proposed data model
+
+**Status:** research design, not production schema.  
+**Scope:** derivational relationships and learner-facing word-family trees.  
+**Safety:** this document does not change application data or approve any candidate relationship.
+
+## 1. Core decision: store a directed graph, not a flat family list
+
+A word family is not reliably represented by one undirected connected component. The source data records directed derivational relationships, and a word may have more than one supported derivational path. Therefore:
+
+- Store lexical nodes and directed edges separately.
+- Preserve every source-to-target relationship, its part of speech, affix, source record, and review decision.
+- Allow multiple incoming edges when sources support multiple derivations.
+- Treat connected components as exploratory groupings only.
+- Assign a family boundary explicitly after review; do not define a family as "everything reachable from one connected component."
+- Build the user-facing tree as a view over the graph. The display may select a primary path while showing alternate parents and cross-links.
+
+This structure is technically a directed graph and may be a DAG after accepted edges are checked. Do not assume it is acyclic: detect cycles and send them to review rather than silently removing an edge.
+
+## 2. Separate lexical nodes from spelling strings
+
+A node should represent a lexical item, not just a raw spelling. At minimum, its identity includes a normalized lemma and part of speech. The same spelling with different parts of speech must not be collapsed into one node.
+
+Suggested deterministic key:
+
+`normalized_lemma#pos`
+
+Examples:
+
+- `separate#adjective`
+- `separate#verb`
+- `separation#noun`
+- `necessarily#adverb`
+
+If POS is unknown, use an explicit `unknown` value and keep the node unresolved. Do not silently merge it with a known-POS node. Sense identity can be added later when a source provides reliable sense identifiers; POS alone does not resolve homographs.
+
+Suggested node fields:
+
+| Field | Purpose |
+|---|---|
+| `node_id` | Stable identifier for the lexical item + POS |
+| `lemma` | Display spelling |
+| `normalized_lemma` | Matching key, without changing display spelling |
+| `pos` | Source-supported part of speech |
+| `boku_status` | Existing entry, missing entry, or unknown |
+| `lexical_evidence` | SCOWL, WordNet, Boku metadata, and future dictionary evidence |
+| `sense_status` | Unchecked, sense-checked, ambiguous, or disputed |
+| `review_status` | Candidate, accepted, rejected, or needs review |
+
+## 3. Directed relationship records
+
+An edge means that a specific source supports a relationship from one lexical node to another. It does not imply that every member is a direct derivative of the family anchor.
+
+Suggested edge fields:
+
+| Field | Purpose |
+|---|---|
+| `edge_id` | Stable source-qualified identifier |
+| `source_node_id` | Base / source lexical node |
+| `target_node_id` | Derived / target lexical node |
+| `relation_kind` | Derivation, compounding, conversion, allomorph, or other reviewed relation |
+| `morpheme_type` | Prefix, suffix, infix, compound, or unknown |
+| `morpheme` | Exact source annotation, e.g. `un`, `ly`, `ation` |
+| `source_pos` / `target_pos` | Original POS labels, retained even if they differ from node POS |
+| `source_evidence` | Dataset, version/commit, source row or record ID, license |
+| `validation` | Lexical support, POS agreement, shape warnings, and review notes |
+| `review_status` | Candidate, accepted, rejected, or disputed |
+
+Do not replace the original source annotation with an inferred affix. If a spelling change means the source base is not visible in the target, retain the source edge as an exception candidate and request stronger evidence. Do not use spelling similarity alone to create a new edge.
+
+## 4. Family boundaries are explicit records
+
+A family is a reviewed collection of lexical nodes and accepted paths, not an automatic connected component.
+
+Suggested family fields:
+
+- `family_id`: stable internal identifier.
+- `display_name`: e.g. "separate word family".
+- `anchor_node_ids`: one or more reviewed starting forms. These are display anchors, not necessarily linguistic roots.
+- `member_node_ids`: explicit family membership.
+- `accepted_edge_ids`: edges permitted to appear in the learner-facing tree.
+- `boundary_status`: exploratory, needs review, reviewed, approved, or rejected.
+- `boundary_notes`: why these members belong together and what remains unresolved.
+- `source_component_ids`: traceability back to exploratory source groups.
+
+Allow a node to be associated with more than one family only when evidence supports it. Do not force every connected node into exactly one family.
+
+## 5. Example: the necessary / necessity distinction
+
+The current MorphyNet candidate graph provides these directed paths:
+
+- `necessary#adjective -> necessarily#adverb` (`-ly`)
+- `necessary#adjective -> unnecessary#adjective` (`un-`)
+- `unnecessary#adjective -> unnecessarily#adverb` (`-ly`)
+- `necessity#noun -> necessitate#verb` (`-ate`)
+
+MorphyNet does **not** provide a direct edge between `necessary` and `necessity` in this snapshot. The current graph therefore keeps these as separate exploratory clusters. Do not invent a direct edge merely because the words look related. A future etymological or derivational source may support a broader shared-root grouping, but that evidence must be stored as its own relationship type and source.
+
+This example also shows why the graph must preserve POS: `necessary` is an adjective, `necessarily` an adverb, `necessity` a noun, and `necessitate` a verb.
+
+## 6. Example: separate family
+
+The current source data provides a substantial directed family around `separate`, including:
+
+- `separate#adjective -> separately#adverb` (`-ly`)
+- `separate#adjective -> separateness#noun` (`-ness`)
+- `separate#adjective -> separation#noun` (`-ion`)
+- `separation#noun -> separative#adjective` (`-ive`)
+- `separative#adjective -> separatively#adverb` (`-ly`)
+
+The same spelling can have more than one POS. Preserve the exact POS used by each source edge; do not assume the adjective and verb senses are interchangeable. Curated Boku family links remain separately attributed and require review.
+
+## 7. Graph validation before learner-facing display
+
+1. Every edge endpoint must resolve to a node with a compatible lemma and POS.
+2. Every edge must retain at least one source record or be explicitly marked as a curated Boku relationship.
+3. Accepted edges must not be inflection-only relationships.
+4. Detect cycles. A cycle is a review issue, not permission to discard evidence.
+5. Detect nodes with multiple incoming derivational edges and display alternate paths instead of choosing one silently.
+6. Detect edges whose source and target POS conflict with lexical evidence.
+7. Flag unsupported, rare, technical, archaic, proper-name, and questionable forms for dictionary review.
+8. Keep spelling-change/allomorph exceptions visible and source-backed.
+9. A family can be approved only after its boundary and all displayed edges have been reviewed.
+10. Generate the learner-facing tree from accepted family membership and accepted edges only; keep candidate and disputed relationships out of the default display.
+
+## 8. Recommended implementation sequence
+
+1. Add a deterministic graph-export script that converts the existing candidate and validation artifacts into node and edge records without changing their meaning.
+2. Add stable node IDs using lemma + POS, preserving unknown-POS nodes separately.
+3. Add explicit family-boundary records as a separate review layer.
+4. Add tests for multi-POS spellings, multiple incoming edges, cycles, missing endpoints, and preserved source provenance.
+5. Generate review reports for large clusters, multiple Boku anchors, and cross-cluster edges.
+6. Only after this model is validated, design the Boku UI projection and production import format.
+
+No production JSON, app code, offline assets, curated family data, or `main` branch should be changed during these steps.

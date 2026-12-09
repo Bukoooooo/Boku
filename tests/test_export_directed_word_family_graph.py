@@ -95,6 +95,8 @@ class DirectedGraphExportTest(unittest.TestCase):
             multiple_parent_report = root / "multiple-parent-review.md"
             cluster_review_report = root / "cluster-review.md"
             sense_review_report = root / "sense-review.md"
+            combining_form_report = root / "combining-form-review.md"
+            candidate_inventory = Path(__file__).resolve().parents[1] / "data" / "research" / "combining_forms_candidates.json"
             subprocess.run([
                 sys.executable, str(SCRIPT), "--graph-audit", str(source),
                 "--out", str(output), "--report", str(report),
@@ -102,6 +104,8 @@ class DirectedGraphExportTest(unittest.TestCase):
                 "--multiple-parent-report", str(multiple_parent_report),
                 "--cluster-review-report", str(cluster_review_report),
                 "--sense-review-report", str(sense_review_report),
+                "--combining-form-candidates", str(candidate_inventory),
+                "--combining-form-report", str(combining_form_report),
             ], check=True, capture_output=True, text=True)
 
             result = json.loads(output.read_text(encoding="utf-8"))

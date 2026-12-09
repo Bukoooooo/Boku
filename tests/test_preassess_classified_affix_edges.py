@@ -27,6 +27,20 @@ class PreassessClassifiedAffixEdgesTests(unittest.TestCase):
 
 
 
+
+    def test_six_final_combining_form_rules_require_sense_review(self):
+        cases = [
+            ("suffix:phobia", "agora", "noun", "agoraphobia", "noun"),
+            ("suffix:cide", "insect", "noun", "insecticide", "noun"),
+            ("suffix:ectomy", "appendix", "noun", "appendectomy", "noun"),
+            ("suffix:meter", "thermo", "noun", "thermometer", "noun"),
+            ("suffix:gram", "tele", "noun", "telegram", "noun"),
+            ("suffix:graphy", "photo", "noun", "photography", "noun"),
+        ]
+        for i, (affix, source, source_pos, target, target_pos) in enumerate(cases, 70):
+            result = make_assessment(edge(str(i), affix, source, source_pos, target, target_pos))
+            self.assertEqual(result["preliminary_assessment"], "needs_sense_review", affix)
+
     def test_eighth_suffix_batch_routes_supported_patterns_to_review(self):
         cases = [
             ("suffix:fy", "pure", "adjective", "purify", "verb"),

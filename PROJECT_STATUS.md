@@ -497,3 +497,14 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - Research branch comparison: 371 commits ahead of `main`, 0 behind. No production application, vocabulary, or family data was changed.
 - Workflow: https://github.com/Bukoooooo/Boku/actions/runs/48299209271
 - Artifact expires 2027-01-08. All work remains on `research/word-family-expansion-2026-12-09`.
+
+
+## Latest prefix/suffix research milestone
+
+- The reviewed affix inventory now contains 269 labels: 190 prefix labels and 79 suffix labels. 1,493 of the 1,762 labels remain unclassified.
+- The clean classified-affix queue now contains 10,555 edge records: 7,909 suffix/final-combining-form edges and 2,646 prefix/initial-combining-form edges.
+- Automated preliminary triage: 7,184 likely derivational candidates, 1,847 sense-review cases, 1,519 pending, and 5 likely inflectional/non-derivational.
+- All 10,555 human decisions remain pending. Zero edges approved. Production approval false.
+- The latest validated full workflow is run `48299328858`.
+- The latest reviewed prefix additions include additional numerical, medical, anatomical, chemical, and technical forms; their form classifications do not automatically validate individual edges.
+- Research branch only; production app and `main` remain untouched.

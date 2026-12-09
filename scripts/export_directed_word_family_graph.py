@@ -127,7 +127,8 @@ def make_edge(edge, source_member, target_member, component_index,
         "partition_reason": edge.get("partition_reason"),
         "connectivity_excluded": bool(edge.get("connectivity_excluded", False)),
         "source_component_index": component_index,
-        "source_cluster_index": cluster_index,
+        "source_cluster_index": edge.get("source_cluster", cluster_index),
+        "target_cluster_index": edge.get("target_cluster", cluster_index),
         "review_status": "candidate",
         "approved": False,
     }
@@ -233,6 +234,8 @@ def main():
     parser.add_argument("--graph-audit", required=True, type=Path)
     parser.add_argument("--out", type=Path, default=Path("build/word-family-directed-graph.json"))
     parser.add_argument("--report", type=Path, default=Path("build/word-family-directed-graph.md"))
+    parser.add_argument("--prefix-review-report", type=Path,
+                        default=Path("build/word-family-prefix-review.md"))
     args = parser.parse_args()
 
     audit = json.loads(args.graph_audit.read_text(encoding="utf-8"))
@@ -372,6 +375,7 @@ def main():
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.report.parent.mkdir(parents=True, exist_ok=True)
+    args.prefix_review_report.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     lines = [
@@ -391,6 +395,39 @@ def main():
     lines.extend("- **%s:** %s" % (key.replace("_", " "), format(value, ","))
                  for key, value in sorted(triage_counts.items()))
     args.report.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    review_groups = defaultdict(list)
+    for edge in edges:
+        if edge["partition_status"] == "cross_cluster_review":
+            category = edge.get("surface_form_triage", {}).get("category", "unclassified")
+            review_groups[category].append(edge)
+    review_lines = [
+        "# Cross-cluster prefix relationship review queue", "",
+        "All entries below are unresolved source relationships, not rejected edges.",
+        "Surface-form categories are string-only triage labels and must not be treated as proof.",
+        "Every entry retains its original MorphyNet source row and validation warnings.", "",
+        "**Review status:** pending. No edge is approved or deleted.", "",
+    ]
+    for category in sorted(review_groups):
+        review_lines.extend(["## " + category.replace("_", " "), ""])
+        for edge in sorted(review_groups[category],
+                           key=lambda item: (item["source_lemma"], item["target_lemma"],
+                                             item["source_evidence"]["source_rows"])):
+            rows = ",".join(str(row) for row in edge["source_evidence"]["source_rows"]) or "not supplied"
+            reasons = ", ".join(edge.get("validation", {}).get("review_reasons", [])) or "no edge-level warning"
+            triage = edge.get("surface_form_triage", {})
+            distance = triage.get("edit_distance_from_source_base")
+            distance_text = "n/a" if distance is None else str(distance)
+            review_lines.append(
+                "- `%s#%s -> %s#%s`; morpheme `%s`; row(s) %s; "
+                "component %s; clusters %s -> %s; edit distance %s; warnings: %s."
+                % (edge["source_lemma"], edge["source_pos"], edge["target_lemma"],
+                   edge["target_pos"], edge["morpheme"], rows,
+                   edge["source_component_index"], edge["source_cluster_index"],
+                   edge["target_cluster_index"], distance_text, reasons)
+            )
+        review_lines.append("")
+    args.prefix_review_report.write_text("\n".join(review_lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

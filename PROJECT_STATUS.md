@@ -482,3 +482,18 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - Research branch comparison: 367 commits ahead of `main`, 0 behind. No merge to `main`, no production vocabulary edits, and no live-app changes.
 - Workflow: https://github.com/Bukoooooo/Boku/actions/runs/48298768391
 - Artifact expires 2027-01-08. Research remains isolated on `research/word-family-expansion-2026-12-09`.
+
+
+## Latest conservative edge-triage validation
+
+- Workflow run `48299209271` (run #360) completed successfully on 2026-12-09. The full pipeline passed after the new suffix and prefix triage rules were added.
+- Artifact ID: `16282032170`; SHA-256: `a1085168c0918fd6f4b5ca4d57116c3b919305fe627edf109037d7b951acf44a`.
+- The verified inventory remains 243 classified labels and 1,519 unclassified labels out of 1,762.
+- The 10,518-edge clean classified-affix queue now has preliminary triage of 7,184 likely derivational formation candidates, 1,847 requiring sense review, 1,482 pending, and 5 likely inflectional/non-derivational. All 10,518 human decisions remain pending; zero edges approved and zero production approvals.
+- The 319-edge combining-form queue remains 313 preliminary likely candidates and 6 needing sense review. All 319 human decisions remain pending; zero edge approvals and zero production approvals.
+- The new `-ous` and `-age` rules route all 122 matching clean edges (100 `-ous`, 22 `-age`) to sense review, not automatic approval. The remaining 410 of their 532 source records require separate edge validation and are not in the clean queue.
+- New rules for the expanded prefix inventory also changed preliminary classifications; no rule changes human decisions or approval flags.
+- Combined clean review workload remains 10,837 non-overlapping edge records. The classified-affix queue excludes 104,748 records requiring separate edge validation and 319 records already in the combining-form queue.
+- Research branch comparison: 371 commits ahead of `main`, 0 behind. No production application, vocabulary, or family data was changed.
+- Workflow: https://github.com/Bukoooooo/Boku/actions/runs/48299209271
+- Artifact expires 2027-01-08. All work remains on `research/word-family-expansion-2026-12-09`.

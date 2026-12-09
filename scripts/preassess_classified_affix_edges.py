@@ -1041,11 +1041,42 @@ PREFIX_FIFTH_BATCH_RULES = {
 }
 
 
+# Ninth prefix batch: historical, family-compound, and technical forms.
+PREFIX_SIXTH_BATCH_RULES = {
+    "prefix:at": {
+        ("adjective","adverb"):("needs_sense_review","low","At- has distinct Old English senses and a Latin ad- assimilated allomorph before t. Verify the historical source and do not infer a valid prefix from the initial letters."),
+        ("noun","verb"):("needs_sense_review","low","At- formations may be historical, lexicalized, or nonce. Verify whether the target uses Old English at-/æt- or Latin ad- assimilation."),
+        ("verb","verb"):("needs_sense_review","medium","At- may represent Old English at-/æt- or assimilated Latin ad-. Check the exact etymology and immediate base; many source examples are obsolete or questionable."),
+    },
+    "prefix:with": {
+        ("noun","noun"):("needs_sense_review","low","Historical with- means away/back/against in lexicalized compounds. Verify the old prefix sense and distinguish the independent preposition with."),
+        ("noun","verb"):("needs_sense_review","medium","With- survives in lexicalized verbs such as withhold/withstand/withdraw. Verify the historical prefix sense and target meaning; do not treat every nonce form as valid."),
+        ("verb","verb"):("needs_sense_review","medium","With- is largely unproductive and survives in lexicalized verbs. Verify the historical sense and exact derivational relation."),
+    },
+    "prefix:great": {
+        ("adjective","noun"):("needs_sense_review","medium","Great- is an independent adjective used as a free compound element in kinship terms to mark one generation older. It is not a bound prefix; verify the family-generation relation."),
+        ("noun","noun"):("needs_sense_review","medium","Verify that the compound names the corresponding older-generation relative and not an ordinary adjective compound."),
+    },
+    "prefix:basi": {
+        ("adjective","adjective"):("needs_sense_review","medium","Basi- is a technical anatomical/botanical combining form meaning at or near the base. Verify the positional sense and distinguish baso- variants or unrelated initial sequences."),
+        ("adverb","adverb"):("needs_sense_review","low","Verify the technical base-position meaning and target's lexical status."),
+        ("noun","adjective"):("needs_sense_review","low","Verify the anatomical/botanical base-position sense and the immediate base."),
+        ("noun","noun"):("needs_sense_review","low","Some basi- nouns may be technical or chemical-base formations. Verify the intended sense and source."),
+        ("verb","adjective"):("needs_sense_review","low","Verify the technical base-position meaning and immediate base."),
+    },
+    "prefix:disto": {
+        ("adjective","adjective"):("needs_sense_review","medium","Disto- is a restricted dental/anatomical combining form meaning distal, away from the midline/reference point. Verify the exact directional surface and technical context."),
+        ("adverb","adverb"):("needs_sense_review","low","Verify the distal directional meaning and whether the target is a technical adverb."),
+        ("noun","noun"):("needs_sense_review","low","Verify the dental/anatomical distal sense and the immediate base."),
+    },
+}
+
+
 def make_assessment(edge):
     affix_id = edge.get("affix_id")
     source_pos = edge.get("source", {}).get("pos")
     target_pos = edge.get("target", {}).get("pos")
-    rule = (RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SECOND_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_FOURTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_FIFTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FOURTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FIFTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SIXTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SEVENTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_EIGHTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_NINTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_TENTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)))
+    rule = (RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SECOND_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_FOURTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_FIFTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_SIXTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FOURTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_FIFTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SIXTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SEVENTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_EIGHTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_NINTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_TENTH_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)))
     if rule:
         status, confidence, rationale = rule
     else:

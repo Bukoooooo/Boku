@@ -153,3 +153,21 @@ The 20 sense-review cases are intentionally not marked valid. They include ambig
 
 The queue itself is unchanged at 319 records. Source row references, source provenance, and original MorphyNet relation metadata remain in the generated queue. The decision ledger only records assessment metadata and exact edge IDs. CI validation is being rerun after duplicate-ID consolidation and final triage.
 
+
+
+## Targeted dictionary re-check of sense-review items
+
+A follow-up source check resolved three of the 20 initial sense-review flags:
+
+- `hydro + oxide → hydroxide`: Collins and Etymonline explicitly give the formation as hydro- + oxide.
+- `astro + dome → astrodome`: Merriam-Webster and Collins explicitly give astro- + dome and define the technical celestial-navigation sense. The secondary stadium sense does not invalidate the technical compound.
+- `cyto + membrane → cytomembrane`: Collins explicitly gives cyto- + membrane and defines the cell-membrane sense.
+
+Updated preliminary totals:
+
+- 302 likely combining-form compound candidates.
+- 17 still require sense review.
+- All 319 human decisions remain pending.
+- Zero edges approved; production approval remains false.
+
+These changes affect only the preliminary assessment and its evidence notes. The MorphyNet source rows and edge records are unchanged.

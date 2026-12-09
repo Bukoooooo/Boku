@@ -132,9 +132,9 @@ The same spelling can have more than one POS. Preserve the exact POS used by eac
 2. [x] Add stable node IDs using lemma + POS, preserving unknown-POS nodes separately and retaining candidate POS options for ambiguous nodes.
 3. [ ] Add explicit family-boundary records as a separate review layer.
 4. [x] Add tests for multi-POS spellings, multiple incoming edges, cycles, and source provenance. Missing/ambiguous endpoints are represented explicitly and reported.
-5. [x] Generate categorized reports for cross-cluster edges and multiple-parent relationships. [ ] Add focused review reports for large clusters and multiple Boku anchors.
+5. [x] Generate categorized reports for cross-cluster edges, multiple-parent relationships, large clusters, and multiple Boku anchors. Add articulation and anchor-separating bridge analysis as structural review hints.
 6. [ ] Only after this model is validated, design the Boku UI projection and production import format.
 
-The v1 exporter is implemented at `scripts/export_directed_word_family_graph.py`. It is review-only and is run by the research GitHub Actions workflow. See `docs/WORD_FAMILY_PIPELINE.md` and `docs/WORD_FAMILY_RESEARCH_LOG.md` for run and artifact details.
+The v1 exporter is implemented at `scripts/export_directed_word_family_graph.py`. It is review-only and is run by the research GitHub Actions workflow. See `docs/WORD_FAMILY_PIPELINE.md`, `docs/WORD_FAMILY_RESEARCH_LOG.md`, and `docs/WORD_FAMILY_BRIDGE_CASE_STUDY.md` for run, artifact, and bridge-analysis details. Next, classify combining forms separately from ordinary prefixes before creating explicit family-boundary records.
 
 No production JSON, app code, offline assets, curated family data, or `main` branch should be changed during these steps.

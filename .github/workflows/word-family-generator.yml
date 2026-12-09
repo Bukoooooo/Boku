@@ -59,9 +59,9 @@ jobs:
             --report build/word-family-audit.md
       - name: Build complete derivational affix inventory
         run: |
-          python scripts/build_affix_inventory.py \\
-            --candidates build/word-family-candidates.json \\
-            --out-json build/word-family-affix-inventory.json \\
+          python scripts/build_affix_inventory.py \
+            --candidates build/word-family-candidates.json \
+            --out-json build/word-family-affix-inventory.json \
             --report build/word-family-affix-inventory.md
       - name: Cross-check lexical candidates
         run: |

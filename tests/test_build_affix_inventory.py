@@ -58,6 +58,30 @@ class AffixInventoryTests(unittest.TestCase):
             {"source_pos": "adjective", "target_pos": "noun", "count": 2}
         ])
 
+
+    def test_reviewed_suffix_overlay_is_applied_without_approving_edges(self):
+        candidates = {"groups": [{"relationships": [
+            {"source": "kind", "target": "kindness", "source_pos": "adjective",
+             "target_pos": "noun", "morpheme": "ness", "type": "suffix",
+             "source_rows": [10]},
+        ]}]}
+        reviewed = {
+            "shared_sources": [{"name": "Dictionary", "url": "https://example.org"}],
+            "records": [{
+                "affix_id": "suffix:ness",
+                "classification": "derivational_suffix",
+                "confidence": "high",
+                "rationale": "Forms abstract nouns.",
+                "source_ids": [0],
+            }],
+        }
+        records, _ = build_inventory(candidates, reviewed)
+        record = records[0]
+        self.assertEqual(record["classification"], "derivational_suffix")
+        self.assertEqual(record["classification_sources"][0]["name"], "Dictionary")
+        self.assertEqual(record["human_review_status"], "pending")
+        self.assertFalse(record["production_approved"])
+
     def test_empty_morpheme_is_not_an_inventory_item(self):
         candidates = {"groups": [{"relationships": [
             {"source": "x", "target": "y", "morpheme": "", "type": "prefix",

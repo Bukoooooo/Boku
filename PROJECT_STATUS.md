@@ -129,3 +129,17 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - Among those 73: 27 have three distinct source nodes, 43 have two distinct source nodes, and 3 have repeated analyses from only one source node.
 - The 617 additional edge records from an already represented parent across 614 nodes include both repeated source rows and alternate affix analyses (for example, `-ion/-tion`, `-ery/-ry`, and prefix allomorph spellings). They must not be blindly collapsed or treated as independent parent words.
 - Multiple-parent count is a review-priority signal, not a family-quality score. Some cases are legitimate layered derivations; others may be spelling coincidences or POS/sense mismatches. Sense-level evidence is the next needed validation layer.
+
+
+## WordNet sense-evidence checkpoint
+
+- Extended `scripts/validate_word_family_candidates.py` to parse Princeton WordNet 3.0 `data.noun`, `data.verb`, `data.adj`, and `data.adv` synsets in addition to the index files.
+- Candidate lexical evidence now includes up to eight WordNet gloss records per lemma, with POS, synset lemmas, and synset offset. SHA-256 hashes are recorded for all four data files as well as the four index files.
+- The latest validation attached 58,380 sense records to 26,867 candidate lemmas. These glosses are review evidence only; they do not prove or disprove a derivational edge.
+- Added a focused exporter report, `build/word-family-multiple-parent-sense-review.md`, pairing target glosses with incoming parent paths, POS, affix annotations, source rows, and validation warnings for all 73 nodes with at least three incoming edge records.
+- Added tests for WordNet gloss parsing and report generation. CI passed all tests, syntax checks, generation, validation, graph audit, export, and artifact upload.
+- Successful run: https://github.com/Bukoooooo/Boku/actions/runs/48271771656.
+- Latest artifact: `boku-word-family-research`, artifact ID `16267897211`.
+- Added `docs/WORD_FAMILY_SENSE_REVIEW.md` with preliminary human-review notes. Strong sense-mismatch candidates include `earl -> earless` (British peer title versus an adjective meaning lacking external ears) and `ionization -> unionization` (chemical ions versus labor unions). These remain proposed review decisions, not automatic deletions.
+- Other reviewed examples show why multiple parents must remain flexible: `unacceptably` and `unemployment` can have layered or alternate paths; `unjustly` may be better represented as a parallel/antonymic formation rather than a direct parent from `justly`.
+- Safety: all new code, reports, and notes remain on the research branch. No production vocabulary, metadata, family data, app code, offline assets, or `main` changes.

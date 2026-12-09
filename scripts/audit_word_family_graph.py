@@ -135,6 +135,8 @@ def main():
     result = {
         "schema_version": 1,
         "generated_by": "scripts/audit_word_family_graph.py",
+        "source": candidate_data.get("source", {}),
+        "validation_sources": validation_data.get("sources", {}),
         "policy": {
             "final_word_families_approved": False,
             "only_cut_rule": CUT_REASON,

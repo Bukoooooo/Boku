@@ -990,6 +990,31 @@
       "name": "Florida Department of Education, English Language Arts standards glossary table",
       "url": "https://www.fldoe.org/core/fileparse.php/19975/urlt/5-5.pdf#page=205",
       "supports": "Lists quad- as a prefix meaning four."
+    },
+    {
+      "name": "Collins English Dictionary, matri- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/matri",
+      "supports": "Defines matri- as mother or motherhood and traces it to Latin mater."
+    },
+    {
+      "name": "Merriam-Webster, penta- combining form and variant pent-",
+      "url": "https://www.merriam-webster.com/dictionary/penta-",
+      "supports": "Defines penta- as five and lists pent- as a variant, especially before a vowel."
+    },
+    {
+      "name": "Webster's Dictionary of Prefixes, Suffixes, and Combining Forms, rostr-/rostro- entry",
+      "url": "https://www.ingilizcecin.com/wp-content/uploads/2019/06/www.ingilizcecin.com--75034.pdf#page=49",
+      "supports": "Defines rostr-, rostri-, and rostro- as beak/rostrum and rostral."
+    },
+    {
+      "name": "World English Historical Dictionary, viscero- entry (Murray's New English Dictionary)",
+      "url": "https://wehd.com/101/Viscero-.html",
+      "supports": "Identifies viscero- as a combining form of Latin viscera used in anatomical terms."
+    },
+    {
+      "name": "Wiktionary, viscero- English combining form",
+      "url": "https://en.wiktionary.org/wiki/viscero-",
+      "supports": "Defines viscero- as viscera and lists derived anatomical terms."
     }
   ],
   "records": [
@@ -10258,6 +10283,112 @@
       "source_ids": [
         238,
         239
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:matri",
+      "form": "matri",
+      "display_form": "matri-",
+      "reviewed_class": "mother_and_motherhood_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Matri- is a Latin-derived combining form meaning mother or motherhood, used in family, social, and biological terminology. Before a vowel, related forms such as matr- may occur; keep the reviewed label matri- distinct from those alternate forms.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "focal→matrifocal",
+        "lineage→matrilineage",
+        "local→matrilocal"
+      ],
+      "source_ids": [
+        240
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:pent",
+      "form": "pent",
+      "display_form": "pent-",
+      "reviewed_class": "five_numeric_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Pent- is a variant of penta-, the Greek-derived combining form meaning five, especially before vowels. Restrict this label to formations whose meaning genuinely involves five; do not assume every word beginning with the letters pent uses this combining form (for example, inspect penthouse separately).",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "acid→pentacid",
+        "oxide→pentoxide",
+        "aluminium→pentaluminium"
+      ],
+      "source_ids": [
+        241
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:rostro",
+      "form": "rostro",
+      "display_form": "rostro-",
+      "reviewed_class": "beak_rostrum_anatomical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Rostro- is a Latin-derived combining form related to rostrum, meaning beak or rostrum; it also forms anatomical directional adjectives such as rostrolateral and rostrocaudal. Preserve the anatomical and zoological senses rather than treating it as a general direction prefix.",
+      "pos_patterns": [
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "caudal→rostrocaudal",
+        "lateral→rostrolateral",
+        "nasal→rostronasal"
+      ],
+      "source_ids": [
+        242
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:viscero",
+      "form": "viscero",
+      "display_form": "viscero-",
+      "reviewed_class": "viscera_internal_organs_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Viscero- is a combining form of Latin viscera, used in anatomical terms referring to internal organs. Preserve the anatomical sense and distinguish it from the adjective visceral and from unrelated string matches.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "atrial→visceroatrial",
+        "cranium→viscerocranium",
+        "motor→visceromotor"
+      ],
+      "source_ids": [
+        243,
+        244
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

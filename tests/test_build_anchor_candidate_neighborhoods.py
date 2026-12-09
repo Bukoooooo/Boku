@@ -86,6 +86,7 @@ class AnchorCandidateNeighborhoodTests(unittest.TestCase):
         self.assertEqual(out["stats"]["source_root_candidates_in_clusters_without_boku_anchors"], 1)
         self.assertEqual(roots["newroot#noun"]["selection_basis"], "zero_incoming_within_cluster_edges_in_this_source_snapshot")
         self.assertFalse(roots["newroot#noun"]["approved"])
+        self.assertEqual(out["source_root_validation_status_counts"]["unknown"], 1)
 
     def test_cycle_only_source_nodes_are_reported_as_uncovered(self):
         out = build(self.graph())

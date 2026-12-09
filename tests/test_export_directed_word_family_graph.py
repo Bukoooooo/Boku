@@ -135,7 +135,7 @@ class DirectedGraphExportTest(unittest.TestCase):
             self.assertTrue(multiple_parent_report.exists())
             self.assertIn("beta#noun", multiple_parent_report.read_text(encoding="utf-8"))
             self.assertTrue(cluster_review_report.exists())
-            self.assertIn("alpha, `gamma`", cluster_review_report.read_text(encoding="utf-8"))
+            self.assertIn("`alpha`, `gamma`", cluster_review_report.read_text(encoding="utf-8"))
             self.assertEqual(result["stats"]["clusters_with_multiple_boku_anchors"], 1)
 
 

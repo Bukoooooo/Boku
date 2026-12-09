@@ -255,3 +255,27 @@ Nine additional initial combining forms have been classified:
 Evidence: Dictionary.com [gravi-](https://www.dictionary.com/browse/gravimetry); Merriam-Webster's *Dictionary of Prefixes, Suffixes, and Combining Forms* for [glio-](https://www.spellingbee.com/sites/default/files/inline-files/Merriam-Webster%27s%20Dictionary%20of%20Prefixes%2C%20Suffixes%20and%20Combining%20Forms.pdf#page=24); the [Report of the Committee on Dental Nomenclature](https://pmc.ncbi.nlm.nih.gov/articles/PMC10109701/) for mesio-/disto-; Collins [proximo](https://www.collinsdictionary.com/dictionary/english/proximo) and [tribo-](https://www.collinsdictionary.com/dictionary/english/tribo); Collins [mitochondrion](https://www.collinsdictionary.com/dictionary/english/mitochondrion) etymology; the *Grammatical Dictionary of Botanical Latin* [pauc-](https://www.mobot.org/mobot/latindict/keyDetail.aspx?keyWord=pauc-); Collins [sulph-](https://www.collinsdictionary.com/dictionary/english/sulph) and [uber-](https://www.collinsdictionary.com/dictionary/english/uber).
 
 The nine labels account for 132 MorphyNet source edge records. This is a workload count, not validation. The anatomical direction forms remain specialized, and the mitochondrial/thread senses of mito- are kept separate.
+
+
+## Twelfth pass: geographic, historical, anatomical, and technical combining forms
+
+Twelve additional initial elements have been classified:
+
+| Form | Main sense | Important distinction |
+|---|---|---|
+| regio- | region/position in technical chemistry | Specialized in regiochemistry and regioselectivity; not a general prefix for regional. |
+| Anglo- | English/England | Proper-name-based cultural/geographic combining form. |
+| afore- | before/earlier | Native combining form; free afore is archaic/dialectal. |
+| nether- | lower/below | Free adjective used in compounds, not a bound prefix. |
+| acro- | height, summit, tip, extremity | Greek combining form; includes anatomical extremity sense. |
+| athero- | fatty substance/arterial plaque | Medical combining form for plaque deposits. |
+| caudo- | tail/tail-end | Latin anatomical direction/structure element. |
+| gero- | old age/aging | Modern clipped form related to geronto-/gerontological; keep the source form distinct. |
+| ichthyo- | fish/fish-related | Variant ichthy- before a vowel. |
+| yotta- | SI factor 10^24 | Official decimal prefix, symbol Y. |
+| necro- | death, corpse, dead tissue | Variant necr- before a vowel. |
+| musculo- | muscle | Latin-derived anatomical combining form. |
+
+Evidence: Collins [Anglo-](https://www.collinsdictionary.com/dictionary/english/anglo), [afore-](https://www.collinsdictionary.com/dictionary/english/afore), [acro-](https://www.collinsdictionary.com/dictionary/english/acro), [ichthyo-](https://www.collinsdictionary.com/dictionary/english/ichthyo), [geronto-](https://www.collinsdictionary.com/dictionary/english/geronto), [necro-](https://www.collinsdictionary.com/dictionary/english/necro), and [musculo-](https://www.collinsdictionary.com/dictionary/english/musculo); Pearson's [medical terminology reference for athero-](https://www.pearson.de/media/muster/ext/9781292053066.pdf#page=8); the [Dictionary of Word Roots and Combining Forms](https://www.penguinprof.com/uploads/8/4/3/1/8431323/dictionary_of_word_roots_and_combining_forms.pdf#page=138) for caudo-; BIPM's [official SI prefix table](https://www.bipm.org/en/measurement-units/si-prefixes) for yotta; Collins [nether](https://www.collinsdictionary.com/dictionary/english/nether); and the [IUPAC Gold Book](https://goldbook.iupac.org/terms/view/R05243) for regioselectivity.
+
+The twelve labels account for 164 MorphyNet source edge records. This is a workload count, not validation. The nether- element is a free adjective in compounds, and regio- remains specialized and sense-dependent.

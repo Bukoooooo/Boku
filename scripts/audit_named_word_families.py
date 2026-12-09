@@ -28,9 +28,13 @@ def main():
     p.add_argument("--out-json",type=Path,default=Path("build/word-family-named-family-audit.json"))
     p.add_argument("--report",type=Path,default=Path("build/word-family-named-family-audit.md"))
     p.add_argument("--max-cluster-edges",type=int,default=5000)
+    p.add_argument("--external-evidence",type=Path)
     a=p.parse_args()
     graph=json.loads(a.graph.read_text(encoding="utf-8"))
     seed_data=json.loads(a.seeds.read_text(encoding="utf-8"))
+    evidence_data=json.loads(a.external_evidence.read_text(encoding="utf-8")) if a.external_evidence else {"evidence_notes": []}
+    evidence_by_family={x["family_id"]:x for x in evidence_data.get("evidence_notes",[])}
+    edge_by_id={e["edge_id"]:e for e in edges}
     nodes=graph.get("nodes",[]); edges=graph.get("edges",[])
     by_lemma=defaultdict(list); by_id={n["node_id"]:n for n in nodes}
     for n in nodes: by_lemma[n.get("lemma","")].append(n)
@@ -64,9 +68,14 @@ def main():
         member_ids=set()
         for cid in selected_cluster_ids:
             member_ids.update(clusters.get(cid,{}).get("member_node_ids",[]))
-        family_edges=[e for e in edges if e["source_node_id"] in member_ids and e["target_node_id"] in member_ids]
+        cluster_edge_ids=set()
+        for cid in selected_cluster_ids:
+            cluster_edge_ids.update(clusters.get(cid,{}).get("edge_ids",[]))
+        family_edges=[edge_by_id[eid] for eid in cluster_edge_ids if eid in edge_by_id]
+        boundary_edges=[e for e in edges if (e["source_node_id"] in member_ids or e["target_node_id"] in member_ids) and e["edge_id"] not in cluster_edge_ids]
         expected_edges=[e for e in edges if e.get("source_lemma") in expected or e.get("target_lemma") in expected]
         family_edges.sort(key=lambda e:(e.get("source_lemma",""),e.get("target_lemma",""),e.get("edge_id","")))
+        boundary_edges.sort(key=lambda e:(e.get("source_lemma",""),e.get("target_lemma",""),e.get("edge_id","")))
         expected_edges.sort(key=lambda e:(e.get("source_lemma",""),e.get("target_lemma",""),e.get("edge_id","")))
         truncated=len(family_edges)>max(0,a.max_cluster_edges)
         shown_family_edges=family_edges[:max(0,a.max_cluster_edges)]
@@ -76,6 +85,8 @@ def main():
         if len(selected_cluster_ids)>1: review_flags.append("expected_forms_span_multiple_exploratory_clusters")
         if any(len(pos)>1 for pos in pos_multiplicity.values()): review_flags.append("expected_forms_have_multiple_pos_nodes")
         if any(e.get("validation",{}).get("review_reasons") for e in expected_edges): review_flags.append("expected_form_edges_have_validation_warnings")
+        if boundary_edges: review_flags.append("cross_cluster_boundary_edges_present")
+        external_note=evidence_by_family.get(seed["family_id"])
         families.append({
             "family_id":seed["family_id"],"display_name":seed.get("display_name",seed["family_id"]),
             "expected_lemmas":expected,"expected_lemmas_found":found,"expected_lemmas_missing":missing,
@@ -86,6 +97,9 @@ def main():
             "expected_form_edge_records":[edge_record(e) for e in expected_edges],
             "exploratory_cluster_edge_records":[edge_record(e) for e in shown_family_edges],
             "exploratory_cluster_edges_total":len(family_edges),
+            "boundary_edge_records":[edge_record(e) for e in boundary_edges],
+            "boundary_edges_total":len(boundary_edges),
+            "external_evidence_note":external_note,
             "exploratory_cluster_edges_truncated":truncated,
             "review_flags":review_flags,"human_decision":"pending","approved":False,
             "diagnostic_only":True,
@@ -99,12 +113,14 @@ def main():
         "expected_lemmas_missing":sum(len(f["expected_lemmas_missing"]) for f in families),
         "expected_form_edge_records":sum(len(f["expected_form_edge_records"]) for f in families),
         "cluster_edge_records_emitted":sum(len(f["exploratory_cluster_edge_records"]) for f in families),
+        "boundary_edge_records_emitted":sum(len(f["boundary_edge_records"]) for f in families),
+        "families_with_external_evidence_notes":sum(bool(f["external_evidence_note"]) for f in families),
     }
     out={"schema_version":1,"generated_by":"scripts/audit_named_word_families.py",
          "policy":{"diagnostic_only":True,"seed_forms_are_not_approved_family_membership":True,
          "cluster_connectivity_is_not_linguistic_proof":True,"spelling_similarity_does_not_create_edges":True,
          "missing_expected_form_is_a_coverage_flag_not_a_rejection":True,
-         "all_relationships_remain_candidates":True},
+         "all_relationships_remain_candidates":True,"etymological_evidence_does_not_imply_direct_english_derivation_edges":True},
          "stats":stats,"families":families}
     a.out_json.parent.mkdir(parents=True,exist_ok=True); a.report.parent.mkdir(parents=True,exist_ok=True)
     a.out_json.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
@@ -129,11 +145,21 @@ def main():
         lines += ["","### Exploratory cluster split","","| Cluster | Expected forms present | Members | Edges | Boundary status |","|---|---|---:|---:|---|"]
         for c in f["cluster_groups"]:
             lines.append(f"| {c['cluster_id']} | {', '.join(c['expected_lemmas_in_cluster'])} | {c['member_count']} | {c['edge_count']} | {c['boundary_status']} |")
+        note=f.get("external_evidence_note")
+        if note:
+            lines += ["","### External etymological evidence","",f"- Etymological base: {note.get('etymological_base','not specified')}",f"- Interpretation: {note.get('interpretation','')}",f"- Review recommendation: {note.get('review_recommendation','')}",f"- Human decision: {note.get('human_decision','pending')}","","| Source | Evidence summary | URL |","|---|---|---|"]
+            for source in note.get("sources",[]):
+                lines.append(f"| {source.get('source_name','')} | {source.get('claim','')} | {source.get('url','')} |")
         lines += ["","### Source-backed relationships","","| Edge | Relationship | Morpheme | Dataset | Source rows | Warnings |","|---|---|---|---|---|---|"]
         for e in f["expected_form_edge_records"]:
             ev=e.get("source_evidence",{}); val=e.get("validation",{})
             lines.append(f"| {e['edge_id']} | {e['source_node_id']} → {e['target_node_id']} | {e.get('morpheme','')} | {ev.get('dataset','unknown')} | {', '.join(map(str,ev.get('source_rows',[])))} | {', '.join(val.get('review_reasons',[]))} |")
         if not f["expected_form_edge_records"]: lines.append("| none | | | | | |")
+        lines += ["","### Boundary edges touching selected clusters","","| Edge | Relationship | Partition status | Dataset | Source rows | Warnings |","|---|---|---|---|---|---|"]
+        for e in f["boundary_edge_records"]:
+            ev=e.get("source_evidence",{}); val=e.get("validation",{})
+            lines.append(f"| {e['edge_id']} | {e['source_node_id']} → {e['target_node_id']} | {e.get('partition_status','')} | {ev.get('dataset','unknown')} | {', '.join(map(str,ev.get('source_rows',[])))} | {', '.join(val.get('review_reasons',[]))} |")
+        if not f["boundary_edge_records"]: lines.append("| none | | | | | |")
         lines.append("")
     a.report.write_text("\n".join(lines)+"\n",encoding="utf-8")
 

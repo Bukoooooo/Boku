@@ -20,15 +20,20 @@ class NamedWordFamilyAuditTests(unittest.TestCase):
             ],
         }
         seeds={"families":[{"family_id":"necessary","display_name":"necessary","expected_lemmas":["necessary","necessarily","necessity","necessitate"]}]}
+        evidence={"evidence_notes":[{"family_id":"necessary","etymological_base":"Latin necesse","interpretation":"Separate English branches share a historical base.","review_recommendation":"Use a shared root record, not an invented direct edge.","human_decision":"pending","sources":[{"source_name":"Oxford","url":"https://example.test/oxford","claim":"necessitate is based on Latin necesse"}]}]}
         with tempfile.TemporaryDirectory() as tmp:
             tmp=Path(tmp); (tmp/"g.json").write_text(json.dumps(graph)); (tmp/"s.json").write_text(json.dumps(seeds))
-            subprocess.run([sys.executable,str(SCRIPT),"--graph",str(tmp/"g.json"),"--seeds",str(tmp/"s.json"),"--out-json",str(tmp/"o.json"),"--report",str(tmp/"r.md")],check=True)
+            (tmp/"e.json").write_text(json.dumps(evidence))
+            subprocess.run([sys.executable,str(SCRIPT),"--graph",str(tmp/"g.json"),"--seeds",str(tmp/"s.json"),"--external-evidence",str(tmp/"e.json"),"--out-json",str(tmp/"o.json"),"--report",str(tmp/"r.md")],check=True)
             out=json.loads((tmp/"o.json").read_text()); f=out["families"][0]
             self.assertEqual(f["expected_lemmas_missing"],["necessarily","necessitate"])
             self.assertIn("expected_forms_span_multiple_exploratory_clusters",f["review_flags"])
             self.assertEqual(f["cluster_groups"][0]["edge_count"],1)
+            self.assertEqual(f["external_evidence_note"]["etymological_base"],"Latin necesse")
+            self.assertEqual(f["boundary_edges_total"],0)
             self.assertFalse(f["approved"])
             self.assertEqual(f["expected_form_edge_records"][0]["source_evidence"]["source_rows"],[1])
             self.assertIn("cluster-a",(tmp/"r.md").read_text())
+            self.assertIn("External etymological evidence",(tmp/"r.md").read_text())
 
 if __name__=="__main__": unittest.main()

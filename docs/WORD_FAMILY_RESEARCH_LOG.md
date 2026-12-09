@@ -241,3 +241,14 @@
 - The necessary test family is split across cluster 3995 (necessary / necessarily / unnecessary branch) and cluster 3996 (necessity / necessitate / necessitous branch). The graph has source-backed relationships inside both branches but no connecting relationship between the branches. This remains a manual review candidate.
 - The first generated report displayed zero edges in its cluster summary because the graph schema stores edge IDs rather than an edge_count field on exploratory cluster records. The JSON edge extraction and total family edge counts were correct; corrected the display to count the cluster's edge_ids and added a regression assertion.
 - All 40 forms and all relationships remain exploratory and unapproved.
+
+
+## 2026-12-09: External etymology evidence for named-family research
+
+- Added source-linked etymology notes for all five targeted families. The notes distinguish shared historical roots from direct modern English derivational edges.
+- For necessary, Online Etymology Dictionary and Oxford Learner's Dictionaries trace necessary, necessity, and necessitate through distinct Latin forms to Latin necesse. This supports a multi-anchor historical-root family review, not a direct edge between necessary and necessity.
+- For separate, the sources trace separate, separation, and separable to Latin separare.
+- For beauty, the sources trace beauty through Old French and Vulgar Latin to Latin bellus and identify several modern English formations from beauty.
+- For act, the sources trace act, action, and active to Latin agere/actus; activate is formed from active plus -ate.
+- For produce, the sources trace produce, product, and production to Latin producere through distinct Latin forms.
+- External etymology remains supporting evidence only. All five family decisions remain pending, and no graph edge is created or approved by this note.

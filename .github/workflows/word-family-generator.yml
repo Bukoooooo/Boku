@@ -120,7 +120,7 @@ jobs:
           python scripts/audit_named_word_families.py \
             --graph build/word-family-directed-graph.json \
             --seeds data/research/named_family_audit_seeds.json \
-            --out-json build/word-family-named-family-audit.json \
+            --external-evidence data/research/named_family_external_evidence.json \\\n            --out-json build/word-family-named-family-audit.json \
             --report build/word-family-named-family-audit.md
       - name: Compile explicitly approved learner-facing word-family graph
         run: |
@@ -193,6 +193,7 @@ jobs:
             build/word-family-named-family-audit.json
             build/word-family-named-family-audit.md
             data/research/named_family_audit_seeds.json
+            data/research/named_family_external_evidence.json
             build/word-family-trees.json
             build/word-family-trees.md
             data/research/family_boundary_decisions.json

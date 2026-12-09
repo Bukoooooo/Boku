@@ -3104,9 +3104,9 @@
         "manifold"
       ],
       "source_ids": [
+        100,
         101,
-        102,
-        103
+        102
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -3131,7 +3131,7 @@
         "fieldcraft"
       ],
       "source_ids": [
-        104
+        103
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -3156,7 +3156,7 @@
         "culturomics"
       ],
       "source_ids": [
-        105
+        104
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -3181,8 +3181,8 @@
         "spendaholic"
       ],
       "source_ids": [
-        106,
-        107
+        105,
+        106
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

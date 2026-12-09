@@ -11,7 +11,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
 
     def test_expected_high_frequency_suffix_inventory_is_present(self):
         records = self.data["records"]
-        self.assertEqual(len(records), 177)
+        self.assertEqual(len(records), 188)
         ids = {record["affix_id"] for record in records}
         for suffix in (
             "ly", "ness", "er", "able", "less", "like", "ing", "y",
@@ -430,6 +430,40 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
         self.assertIn("contraction", by_id["suffix:n't"]["rationale"])
         self.assertIn("one stable suffix", by_id["suffix:sies"]["rationale"])
 
+
+
+    def test_seventeenth_batch_separates_true_suffixes_from_compound_elements_and_allomorphs(self):
+        by_id = {record["affix_id"]: record for record in self.data["records"]}
+        expected = {
+            "suffix:cide": "multisense_killer_and_killing_noun_combining_form",
+            "suffix:ator": "agent_or_instrument_noun_suffix",
+            "suffix:ol": "chemical_alcohol_nomenclature_suffix",
+            "suffix:phone": "multisense_sound_device_and_language_speaker_combining_form",
+            "suffix:plex": "number_of_units_and_building_combining_form",
+            "suffix:mate": "free_compound_second_element_fellow_or_partner",
+            "suffix:burg": "toponymic_fortified_place_proper_noun_element",
+            "suffix:ress": "rare_gendered_agent_noun_suffix_variant",
+            "suffix:verse": "modern_universe_derived_totality_or_fictional_world_suffixoid",
+            "suffix:ition": "allomorph_of_ion_action_result_noun_suffix",
+            "suffix:ce": "residual_surface_fragment_of_ance_ence_nominal_suffix",
+        }
+        for key, classification in expected.items():
+            self.assertEqual(by_id[key]["classification"], classification)
+            self.assertTrue(by_id[key]["source_ids"])
+            self.assertEqual(by_id[key]["edge_review_status"], "pending")
+            self.assertFalse(by_id[key]["edge_approved"])
+            self.assertFalse(by_id[key]["production_approved"])
+        self.assertIn("two distinct", by_id["suffix:cide"]["rationale"])
+        self.assertIn("person or thing", by_id["suffix:ator"]["rationale"])
+        self.assertIn("not a general English noun ending", by_id["suffix:ol"]["rationale"])
+        self.assertIn("free phone", by_id["suffix:phone"]["rationale"])
+        self.assertIn("complex", by_id["suffix:plex"]["rationale"])
+        self.assertIn("not a bound", by_id["suffix:mate"]["rationale"])
+        self.assertIn("proper-name", by_id["suffix:burg"]["rationale"])
+        self.assertIn("gender-neutral", by_id["suffix:ress"]["rationale"])
+        self.assertIn("universe", by_id["suffix:verse"]["rationale"])
+        self.assertIn("allomorphic", by_id["suffix:ition"]["rationale"])
+        self.assertIn("not an independent productive suffix", by_id["suffix:ce"]["rationale"])
 
 
 if __name__ == "__main__":

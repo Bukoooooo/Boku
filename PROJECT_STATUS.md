@@ -108,3 +108,24 @@ The family-word mismatch is an important expansion task. A family relationship s
 ## Next planned phase
 
 The review-only directed graph exporter is implemented in `scripts/export_directed_word_family_graph.py` and runs in CI. Latest successful full run: https://github.com/Bukoooooo/Boku/actions/runs/48268260769; artifact ID `16265809278`. The export contains 138,385 POS-specific nodes and 129,735 directed relationships across 6,027 exploratory clusters. It reports 3,240 nodes with multiple incoming edges, six cycle edges (three reciprocal loops), 163 unresolved-POS placeholder nodes, and 202 cross-cluster review edges. Surface-form triage for those 202 edges: 16 generic placeholder sources, 35 near-base edit-distance-1 candidates, 43 near-base edit-distance-2 candidates, 96 distant stems, and 12 with no obvious surface alignment. These are prioritization labels only, not proof. The artifact includes `build/word-family-prefix-review.md`, a categorized list of all 202 edges with source rows, POS, cluster IDs, and validation warnings, plus `build/word-family-multiple-parent-review.md`. The latter lists all 73 nodes with three or more incoming edges and summarizes 3,167 nodes with exactly two. There are 617 additional edge records from a parent already represented across 614 nodes; these may be alternate affix analyses or repeated evidence, not necessarily duplicates. Preliminary cycle findings are documented in `docs/WORD_FAMILY_CYCLE_REVIEW.md`. Next: review the 202 cross-cluster edges and the highest-impact multiple-parent nodes, then define explicit reviewed family-boundary records. The learner-facing family tree should show supported paths rather than treating every connected component as one flat family.
+
+
+## Generic morphology-placeholder isolation checkpoint
+
+- Updated `scripts/export_directed_word_family_graph.py` so a quarantined MorphyNet prefix edge whose source annotation is the generic placeholder `prefix` receives a unique, non-lexical source endpoint per edge.
+- This prevents 16 unrelated cross-cluster records from reconnecting through one shared placeholder node. Each original edge, target, POS annotation, source row, and validation warning remains preserved.
+- The lexical word node `prefix#noun` may still exist for genuine lexical relationships such as `prefix -> prefixless`; the 16 generic placeholder records no longer point to it.
+- Added regression coverage in `tests/test_export_directed_word_family_graph.py` for two generic placeholder edges, asserting that their source endpoints are isolated and not represented by `prefix#noun`.
+- Updated `docs/WORD_FAMILY_PIPELINE.md` with the isolation rule.
+- Successful full CI run: https://github.com/Bukoooooo/Boku/actions/runs/48270380876.
+- Latest artifact: `boku-word-family-research`, artifact ID `16266357497`.
+- Latest graph export: 138,401 nodes, 129,735 directed relationships, 6,027 exploratory clusters, 202 cross-cluster review edges, and 16 isolated generic source placeholders. The additional 16 nodes are intentional unresolved endpoints, not new English words.
+- The existing `prefix#noun` lexical node remains because it is also a real English headword used in genuine relationships; only generic placeholder source records are isolated from it.
+- Safety: all changes remain on `research/word-family-expansion-2026-12-09`; no production data, app code, offline assets, or `main` changes.
+
+## Preliminary multiple-parent interpretation
+
+- The latest graph reports 3,240 nodes with multiple incoming edge records and 73 nodes with at least three incoming edges.
+- Among those 73: 27 have three distinct source nodes, 43 have two distinct source nodes, and 3 have repeated analyses from only one source node.
+- The 617 additional edge records from an already represented parent across 614 nodes include both repeated source rows and alternate affix analyses (for example, `-ion/-tion`, `-ery/-ry`, and prefix allomorph spellings). They must not be blindly collapsed or treated as independent parent words.
+- Multiple-parent count is a review-priority signal, not a family-quality score. Some cases are legitimate layered derivations; others may be spelling coincidences or POS/sense mismatches. Sense-level evidence is the next needed validation layer.

@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Compile explicitly approved word families from reviewed boundary decisions."""
+import argparse,json
+from collections import defaultdict
+from pathlib import Path
+
+INFLECTION={'inflection','inflectional','plural','past_tense','present_participle','comparative','superlative'}
+def cycle_path(nodes,edges):
+    adj=defaultdict(list)
+    for e in edges: adj[e['source_node_id']].append(e['target_node_id'])
+    state={}; stack=[]
+    def visit(n):
+        state[n]=1; stack.append(n)
+        for nxt in adj[n]:
+            if state.get(nxt)==1: return stack[stack.index(nxt):]+[nxt]
+            if state.get(nxt,0)==0:
+                found=visit(nxt)
+                if found:return found
+        stack.pop();state[n]=2;return None
+    for n in nodes:
+        if state.get(n,0)==0:
+            found=visit(n)
+            if found:return found
+    return None
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--graph',type=Path,required=True);p.add_argument('--ledger',type=Path,required=True);p.add_argument('--out',type=Path,default=Path('build/word-family-trees.json'));p.add_argument('--report',type=Path,default=Path('build/word-family-trees.md'));a=p.parse_args()
+    g=json.loads(a.graph.read_text(encoding='utf-8'));ledger=json.loads(a.ledger.read_text(encoding='utf-8'))
+    nodes={n['node_id']:n for n in g.get('nodes',[])};edges={e['edge_id']:e for e in g.get('edges',[])}
+    families=[];blocked=[];seen=set()
+    for f in ledger.get('families',[]):
+        fid=f.get('family_id','')
+        if f.get('boundary_status')!='approved' or f.get('approved') is not True: continue
+        errors=[]; mids=set(f.get('member_node_ids',[])); anchors=f.get('anchor_node_ids',[]); accepted=f.get('accepted_edge_ids',[])
+        if not fid: errors.append('missing_family_id')
+        if not mids: errors.append('empty_member_node_ids')
+        if any(x not in nodes for x in mids): errors.append('unknown_member_node_id')
+        if not anchors or any(x not in mids for x in anchors): errors.append('anchor_missing_or_outside_family')
+        selected=[]
+        for eid in accepted:
+            e=edges.get(eid)
+            if not e: errors.append('unknown_edge_id:'+str(eid));continue
+            if e.get('relation_kind') in INFLECTION or e.get('morpheme_type') in INFLECTION: errors.append('inflection_edge_excluded:'+eid);continue
+            if e.get('source_node_id') not in mids or e.get('target_node_id') not in mids: errors.append('edge_endpoint_outside_family:'+eid);continue
+            if e.get('approved') is not True or e.get('review_status')!='accepted': errors.append('edge_not_individually_accepted:'+eid);continue
+            selected.append(e)
+        if len(accepted)!=len(selected): errors.append('accepted_edge_set_incomplete')
+        if not selected: errors.append('no_accepted_edges')
+        cyc=cycle_path(mids,selected)
+        if cyc: errors.append('cycle_detected:'+ ' -> '.join(cyc))
+        if fid in seen: errors.append('duplicate_family_id')
+        seen.add(fid)
+        if errors: blocked.append({'family_id':fid,'errors':errors});continue
+        indegree=defaultdict(int);outgoing=defaultdict(list)
+        for e in selected: indegree[e['target_node_id']]+=1;outgoing[e['source_node_id']].append(e['edge_id'])
+        families.append({'family_id':fid,'display_name':f['display_name'],'anchor_node_ids':anchors,
+          'member_node_ids':sorted(mids),'accepted_edges':selected,
+          'alternate_parent_node_ids':sorted(n for n,c in indegree.items() if c>1),
+          'outgoing_edge_ids_by_node':dict(outgoing),'source_component_ids':f.get('source_component_ids',[]),
+          'boundary_notes':f.get('boundary_notes',''),'graph_semantics':'directed_acyclic_graph','approved':True})
+    out={'schema_version':1,'generated_by':'scripts/build_word_family_trees.py','policy':{'only_explicitly_approved_families_emitted':True,'only_individually_accepted_edges_emitted':True,'multi_parent_paths_preserved':True,'cycles_block_family':True,'inflectional_edges_excluded':True},'stats':{'approved_families_emitted':len(families),'families_blocked':len(blocked),'accepted_edges_emitted':sum(len(f['accepted_edges']) for f in families)},'families':families,'blocked_families':blocked}
+    a.out.parent.mkdir(parents=True,exist_ok=True);a.report.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    lines=['# Approved learner-facing word-family graph','','Only explicitly approved boundaries and individually accepted source edges are emitted. Multiple parents are preserved. Cyclic families are blocked, not repaired by deleting edges.','',f"- Approved families emitted: **{len(families):,}**",f"- Families blocked: **{len(blocked):,}**",f"- Accepted edges emitted: **{out['stats']['accepted_edges_emitted']:,}**",'']
+    if not families: lines += ['No approved families are available yet. This is expected while the boundary decision ledger contains no human-approved families.','']
+    for b in blocked: lines.append(f"- `{b['family_id']}`: {', '.join(b['errors'])}")
+    a.report.write_text('\n'.join(lines)+'\n',encoding='utf-8')
+if __name__=='__main__':main()

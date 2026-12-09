@@ -134,3 +134,24 @@ Ten additional initial combining forms have been classified from the MorphyNet i
 Evidence is recorded per form from Collins English Dictionary. The source entries explicitly identify these as combining forms and document the stated variants or technical senses. The Collins definition of [combining form](https://www.collinsdictionary.com/dictionary/english/combining-form) is also used to keep these bound classical/technical elements distinct from ordinary free-word prefixation.
 
 The ten labels account for 160 MorphyNet source edge records in the current inventory. This count is only a workload signal. Form-level classification does not validate any individual edge, and no edges have been approved, rejected, or reconnected.
+
+
+## Eighth pass: medical, scientific, and modern combining forms
+
+Nine additional initial combining forms have been classified:
+
+| Form | Main sense | Important distinction |
+|---|---|---|
+| chondro- | cartilage; also grain/granular | Keep medical and granular senses separate; variants chondri- and chondr-. |
+| hydroxy- | hydroxyl group in chemical compounds | Layered from hydro- + oxy(gen); variant hydrox-. |
+| hypno- | sleep; hypnosis/hypnotism | Variant hypn- before a vowel; preserve both senses. |
+| heli- | sun-related helio- variant; helicopter clipping | Two distinct combining-form histories and meanings. |
+| copro- | dung/excrement/feces; sometimes obscenity | Variant copr-; context-sensitive technical and figurative senses. |
+| amphi- | both sides/ends, both kinds, around | Distinct from Latin ambi- despite overlap. |
+| veno- | vein | Latin-derived anatomical form, distinct from Greek phlebo-. |
+| anarcho- | anarchism-related compounds | Combines with nouns/adjectives; not a general negative prefix. |
+| robo- | robot/machine/automation | Modern back-formation from robot; preserve automation sense. |
+
+Evidence is recorded per form from Collins English Dictionary. The entries document the stated meanings and allomorphs; heli- has separate sun-related and helicopter-related analyses, and chondro- has both cartilage and grain senses. The homonymous uro- form remains separately classified.
+
+The nine labels account for 153 MorphyNet source edge records. This is a workload count, not validation. Every edge remains individually pending and no production word-family links are created by these classifications.

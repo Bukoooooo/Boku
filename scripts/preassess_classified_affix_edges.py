@@ -154,11 +154,150 @@ RULES = {
 }
 
 
+PREFIX_RULES = {
+    "prefix:non": {
+        ("noun", "noun"): "The negative non- prefix commonly forms nouns expressing absence or non-participation.",
+        ("adjective", "adjective"): "The negative non- prefix commonly forms adjectives expressing absence or negation.",
+    },
+    "prefix:un": {
+        ("adjective", "adjective"): "The negative un- sense commonly forms opposite or negative adjectives.",
+        ("verb", "verb"): "The reversative un- sense can express undoing, removal, or reversal of a verb action.",
+    },
+    "prefix:re": {
+        ("verb", "verb"): "The reviewed re- sense commonly forms verbs meaning do again or return to a prior state.",
+    },
+    "prefix:anti": {
+        ("noun", "noun"): "The oppositional anti- sense commonly forms nouns for opposition to the base concept.",
+        ("adjective", "adjective"): "The oppositional anti- sense commonly forms adjectives meaning opposed to the base concept.",
+    },
+    "prefix:pre": {
+        ("noun", "noun"): "The temporal pre- sense means before the event or period named by the noun.",
+        ("adjective", "adjective"): "The temporal pre- sense forms adjectives meaning prior to or preceding the base.",
+    },
+    "prefix:over": {
+        ("verb", "verb"): "The degree/manner over- sense commonly forms verbs meaning do too much or excessively.",
+        ("adjective", "adjective"): "The degree over- sense can form adjectives meaning excessive or too much.",
+    },
+    "prefix:sub": {
+        ("noun", "noun"): "The locative sub- sense commonly forms nouns meaning a subdivision or something below/under the base.",
+        ("adjective", "adjective"): "The locative/degree sub- sense can form adjectives meaning below or subordinate to the base.",
+    },
+    "prefix:super": {
+        ("noun", "noun"): "The super- sense commonly forms nouns denoting something above, beyond, or additional to the base.",
+        ("adjective", "adjective"): "The super- sense commonly forms adjectives meaning above, beyond, or exceptional.",
+    },
+    "prefix:inter": {
+        ("noun", "noun"): "The relational inter- sense forms nouns involving relations between or among the base entities.",
+        ("adjective", "adjective"): "The relational inter- sense forms adjectives meaning between or involving multiple groups.",
+        ("verb", "verb"): "The relational inter- sense can form verbs expressing interaction between parties or entities.",
+    },
+    "prefix:de": {
+        ("verb", "verb"): "The reversative/removal de- sense commonly forms verbs meaning reverse, remove, reduce, or undo the base action.",
+    },
+    "prefix:in": {
+        ("noun", "noun"): "The in- form is homonymous: it can mean not or in/into/within. Sense review is required.",
+        ("adjective", "adjective"): "The in- form is homonymous and has negative and locative senses; sense review is required.",
+        ("verb", "verb"): "The in- form can be locative (in/into) or negative in learned formations; sense review is required.",
+    },
+    "prefix:mis": {
+        ("verb", "verb"): "The manner/evaluative mis- sense commonly forms verbs meaning do wrongly or badly.",
+    },
+    "prefix:co": {
+        ("noun", "noun"): "The relational co- sense commonly forms nouns denoting joint participation or partnership.",
+        ("verb", "verb"): "The relational co- sense commonly forms verbs denoting joint action or operation.",
+    },
+    "prefix:under": {
+        ("verb", "verb"): "The degree under- sense commonly forms verbs meaning insufficiently or below the required level.",
+        ("adjective", "adjective"): "The degree under- sense can form adjectives meaning below or insufficient.",
+    },
+    "prefix:post": {
+        ("noun", "noun"): "The temporal post- sense forms nouns relating to a period or event after the base.",
+        ("adjective", "adjective"): "The temporal post- sense forms adjectives meaning subsequent to the base event or period.",
+    },
+    "prefix:semi": {
+        ("noun", "noun"): "The degree semi- sense commonly forms nouns denoting a half or partial instance of the base.",
+        ("adjective", "adjective"): "The degree semi- sense forms adjectives meaning partly or to some extent.",
+    },
+    "prefix:pseudo": {
+        ("noun", "noun"): "The evaluative pseudo- sense forms nouns denoting something false or apparently but not genuinely the base.",
+        ("adjective", "adjective"): "The evaluative pseudo- sense forms adjectives meaning false, pretended, or not genuinely the base.",
+    },
+    "prefix:out": {
+        ("verb", "verb"): "The surpassing out- sense commonly forms verbs meaning exceed or perform better than the base action.",
+    },
+    "prefix:dis": {
+        ("verb", "verb"): "The dis- prefix can mark reversal, removal, opposition, or negation of a verb action.",
+        ("noun", "noun"): "The dis- prefix can form nouns expressing opposition, separation, or a contrary state.",
+        ("adjective", "adjective"): "The dis- prefix can form adjectives expressing negation or an opposite quality.",
+    },
+    "prefix:counter": {
+        ("noun", "noun"): "The oppositional counter- sense forms nouns denoting an opposing or responsive counterpart.",
+        ("verb", "verb"): "The oppositional counter- sense forms verbs meaning act against or in response to the base action.",
+    },
+    "prefix:intra": {
+        ("noun", "noun"): "The locative intra- sense forms nouns denoting something within the base system or group.",
+        ("adjective", "adjective"): "The locative intra- sense forms adjectives meaning within or internal to the base.",
+    },
+    "prefix:trans": {
+        ("noun", "noun"): "The trans- sense can form nouns involving movement or relation across boundaries.",
+        ("verb", "verb"): "The trans- sense can form verbs meaning carry, move, or change across/from one state to another.",
+        ("adjective", "adjective"): "The trans- sense can form adjectives meaning across or extending through the base domain.",
+    },
+    "prefix:meta": {
+        ("noun", "noun"): "The meta- sense can form nouns referring to a higher-level or self-referential version of the base.",
+        ("adjective", "adjective"): "The meta- sense can form adjectives meaning about the base itself or at a higher level.",
+    },
+    "prefix:pro": {
+        ("noun", "noun"): "The pro- sense can form nouns denoting support for or advocacy of the base.",
+        ("adjective", "adjective"): "The pro- sense can form adjectives meaning in favour of or supporting the base.",
+    },
+    "prefix:ultra": {
+        ("adjective", "adjective"): "The degree ultra- sense forms adjectives meaning beyond the usual limit or extremely.",
+        ("noun", "noun"): "The ultra- sense can form nouns denoting something beyond or at an extreme level.",
+    },
+    "prefix:extra": {
+        ("adjective", "adjective"): "The extra- sense can form adjectives meaning outside/beyond or more than usual.",
+        ("noun", "noun"): "The extra- sense can form nouns denoting something outside or additional to the base.",
+    },
+    "prefix:mega": {
+        ("noun", "noun"): "The size/degree mega- sense forms nouns denoting something very large; measurement uses require the million-scale sense.",
+        ("adjective", "adjective"): "The size/degree mega- sense can form adjectives meaning very large or great.",
+    },
+    "prefix:mini": {
+        ("noun", "noun"): "The size mini- sense forms nouns denoting a smaller or miniature version of the base.",
+        ("adjective", "adjective"): "The size mini- sense can form adjectives meaning small or reduced in scale.",
+    },
+    "prefix:hyper": {
+        ("adjective", "adjective"): "The degree hyper- sense commonly forms adjectives meaning excessive or above normal.",
+        ("noun", "noun"): "The hyper- sense can form nouns denoting an excessive or above-normal condition.",
+    },
+    "prefix:hypo": {
+        ("adjective", "adjective"): "The degree hypo- sense commonly forms adjectives meaning deficient, below normal, or under.",
+        ("noun", "noun"): "The hypo- sense can form nouns denoting a deficient or below-normal condition.",
+    },
+    "prefix:neo": {
+        ("noun", "noun"): "The temporal neo- sense forms nouns denoting a new or revived form of the base.",
+        ("adjective", "adjective"): "The temporal neo- sense forms adjectives meaning new, recent, or revived.",
+    },
+}
+
+
 def make_assessment(edge):
     affix_id = edge.get("affix_id")
     source_pos = edge.get("source", {}).get("pos")
     target_pos = edge.get("target", {}).get("pos")
     rule = RULES.get(affix_id, {}).get((source_pos, target_pos))
+    if rule:
+        status, confidence, rationale = rule
+    else:
+        prefix_rationale = PREFIX_RULES.get(affix_id, {}).get((source_pos, target_pos))
+        if prefix_rationale:
+            status = "needs_sense_review" if affix_id == "prefix:in" else "likely_valid_derivational_formation"
+            confidence = "medium"
+            rationale = prefix_rationale + " The POS transition is compatible with the reviewed prefix sense, but the exact target meaning and immediate derivational relation remain for human review."
+            rule = (status, confidence, rationale)
+        else:
+            rule = None
     if not rule:
         return {
             "preliminary_assessment": "pending",

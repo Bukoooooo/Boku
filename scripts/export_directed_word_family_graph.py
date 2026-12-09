@@ -250,6 +250,8 @@ def main():
                         default=Path("build/word-family-prefix-review.md"))
     parser.add_argument("--multiple-parent-report", type=Path,
                         default=Path("build/word-family-multiple-parent-review.md"))
+    parser.add_argument("--cluster-review-report", type=Path,
+                        default=Path("build/word-family-cluster-review.md"))
     args = parser.parse_args()
 
     audit = json.loads(args.graph_audit.read_text(encoding="utf-8"))
@@ -304,11 +306,13 @@ def main():
             anchors = []
             for anchor in cluster.get("base_candidates", []):
                 anchors.extend(cluster_node_ids_by_lemma.get(norm(anchor), []))
+            anchor_lemmas = sorted({nodes[key]["lemma"] for key in anchors})
             clusters.append({
                 "cluster_id": cluster_id,
                 "source_component_index": component_index,
                 "source_cluster_index": cluster_index,
                 "anchor_node_ids": sorted(set(anchors)),
+                "anchor_lemmas": anchor_lemmas,
                 "member_node_ids": sorted(set(member_node_ids)),
                 "edge_ids": sorted(set(cluster_edge_ids)),
                 "member_count": cluster.get("member_count", len(member_node_ids)),
@@ -365,6 +369,34 @@ def main():
             "incoming_edge_ids": [edge["edge_id"] for edge in records],
         })
     multiple_parent_details.sort(key=lambda item: (-item["incoming_edge_count"], item["node_id"]))
+    large_clusters = [cluster for cluster in clusters if cluster["member_count"] > 100]
+    multiple_anchor_clusters = [cluster for cluster in clusters if len(cluster["anchor_lemmas"]) > 1]
+    cluster_review_details = []
+    edge_by_id = {edge["edge_id"]: edge for edge in edges}
+    for cluster in clusters:
+        if cluster["member_count"] <= 100 and len(cluster["anchor_lemmas"]) <= 1:
+            continue
+        degree = Counter()
+        for edge_id in cluster["edge_ids"]:
+            edge = edge_by_id[edge_id]
+            degree[edge["source_node_id"]] += 1
+            degree[edge["target_node_id"]] += 1
+        cluster_review_details.append({
+            "cluster_id": cluster["cluster_id"],
+            "source_component_index": cluster["source_component_index"],
+            "source_cluster_index": cluster["source_cluster_index"],
+            "member_count": cluster["member_count"],
+            "edge_count": len(cluster["edge_ids"]),
+            "anchor_lemmas": cluster["anchor_lemmas"],
+            "review_reasons": cluster["review_reasons"],
+            "high_degree_nodes": [
+                {"node_id": node, "degree": count}
+                for node, count in degree.most_common(10) if count >= 5
+            ],
+        })
+    cluster_review_details.sort(key=lambda item: (
+        -item["member_count"], -len(item["anchor_lemmas"]), item["cluster_id"]
+    ))
     cycle_edge_ids = detect_cycle_edges(nodes, edges)
     triage_counts = Counter(
         edge.get("surface_form_triage", {}).get("category", "unclassified")
@@ -376,6 +408,9 @@ def main():
         "exploratory_clusters": len(clusters),
         "source_components": len(components),
         "cross_cluster_review_edges": sum(e["partition_status"] == "cross_cluster_review" for e in edges),
+        "large_exploratory_clusters": len(large_clusters),
+        "clusters_with_multiple_boku_anchors": len(multiple_anchor_clusters),
+        "clusters_needing_boundary_review": len(cluster_review_details),
         "nodes_with_multiple_incoming_edges": len(multiple_parent_nodes),
         "nodes_with_three_or_more_incoming_edges": sum(item["incoming_edge_count"] >= 3 for item in multiple_parent_details),
         "nodes_with_multiple_edges_from_same_parent": sum(item["multiple_edges_from_same_parent"] > 0 for item in multiple_parent_details),
@@ -408,6 +443,7 @@ def main():
         "source_components": components,
         "nodes_with_multiple_incoming_edges": multiple_parent_nodes,
         "multiple_parent_details": multiple_parent_details,
+        "cluster_review_details": cluster_review_details,
         "cycle_edge_ids": cycle_edge_ids,
         "integrity_warnings": integrity_warnings,
     }
@@ -415,6 +451,7 @@ def main():
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.prefix_review_report.parent.mkdir(parents=True, exist_ok=True)
     args.multiple_parent_report.parent.mkdir(parents=True, exist_ok=True)
+    args.cluster_review_report.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     lines = [
@@ -497,6 +534,38 @@ def main():
             )
         parent_lines.append("")
     args.multiple_parent_report.write_text("\n".join(parent_lines) + "\n", encoding="utf-8")
+
+    cluster_lines = [
+        "# Exploratory cluster and family-boundary review", "",
+        "These are source-connected clusters, not approved word families.",
+        "Multiple Boku base candidates and large cluster size are review signals only.",
+        "Anchor lemmas are Boku base candidates found inside the cluster; they are not automatically linguistic roots.", "",
+        "**Clusters over 100 members:** %s" % len(large_clusters),
+        "**Clusters with multiple Boku base candidates:** %s" % len(multiple_anchor_clusters),
+        "**Total clusters listed for boundary review:** %s" % len(cluster_review_details),
+        "", "## Clusters requiring review", "",
+    ]
+    for item in cluster_review_details:
+        cluster_lines.append(
+            "### `%s` (%s members, %s edges)"
+            % (item["cluster_id"], item["member_count"], item["edge_count"])
+        )
+        cluster_lines.append("- **Boku base candidates:** %s" % (
+            ", ".join("`%s`" % lemma for lemma in item["anchor_lemmas"]) or "none"
+        ))
+        cluster_lines.append("- **Review reasons:** %s" % (
+            ", ".join(item["review_reasons"]) or "large cluster / boundary review"
+        ))
+        if item["high_degree_nodes"]:
+            cluster_lines.append("- **High-degree nodes:** %s" % (
+                ", ".join("`%s` (%s)" % (node["node_id"], node["degree"])
+                          for node in item["high_degree_nodes"])
+            ))
+        cluster_lines.append("- **Source component:** %s; cluster index: %s" % (
+            item["source_component_index"], item["source_cluster_index"]
+        ))
+        cluster_lines.append("")
+    args.cluster_review_report.write_text("\n".join(cluster_lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

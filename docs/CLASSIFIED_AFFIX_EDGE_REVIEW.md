@@ -75,3 +75,10 @@ The latest conservative triage snapshot reports:
 - 5 likely inflectional/non-derivational cases.
 
 All 10,205 human decisions remain pending. Zero edges are approved. The queue, form overlays, and generic decision compiler passed CI in run `48297349009`.
+
+
+## Medical/scientific combining-form expansion
+
+The form inventory now contains 216 reviewed labels: 139 prefix labels and 77 suffix labels. The latest batch added 30 medical/scientific combining forms including `sero-`, `histo-`, `pharmaco-`, `vaso-`, `lipo-`, `patho-`, `onco-`, `hemo-`, `hepato-`, and `milli-`. The clean classified-affix queue now contains 10,251 edges.
+
+Updated automated triage: 7,153 likely derivational candidates, 1,694 sense-review cases, 1,399 pending, and 5 likely inflectional/non-derivational. All 10,251 human decisions remain pending; zero edges are approved. CI passed in run `48298154077`.

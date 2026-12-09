@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "policy": {
+    "research_only": true,
+    "production_approved": false,
+    "automatic_approval": false,
+    "automatic_rejection": false,
+    "preliminary_assessments_are_not_human_decisions": true,
+    "all_source_edges_are_preserved": true
+  },
+  "entries": [
+    {
+      "edge_id": "edge:3d8eb6196fbff4b86054",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology, auto- combining form",
+          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+        },
+        {
+          "name": "Princeton WordNet 3.0",
+          "url": "https://wordnet.princeton.edu/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:778f532185428232868b",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology, auto- combining form",
+          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+        },
+        {
+          "name": "Princeton WordNet 3.0",
+          "url": "https://wordnet.princeton.edu/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:072a23805fa319d02c1c",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology, auto- combining form",
+          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+        },
+        {
+          "name": "Princeton WordNet 3.0",
+          "url": "https://wordnet.princeton.edu/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:43e3809c8ba2ea1013cd",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology, auto- combining form",
+          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+        },
+        {
+          "name": "Princeton WordNet 3.0",
+          "url": "https://wordnet.princeton.edu/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:bc13495527b58ac3694b",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology, auto- combining form",
+          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+        },
+        {
+          "name": "Princeton WordNet 3.0",
+          "url": "https://wordnet.princeton.edu/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:df59eaccf039fb68ab70",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology, auto- combining form",
+          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+        },
+        {
+          "name": "Princeton WordNet 3.0",
+          "url": "https://wordnet.princeton.edu/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:9c89aaa2cf5162be5a9c",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology, auto- combining form",
+          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+        },
+        {
+          "name": "Princeton WordNet 3.0",
+          "url": "https://wordnet.princeton.edu/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:a32d9eb71c83ed0a4a5a",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology, auto- combining form",
+          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+        },
+        {
+          "name": "Princeton WordNet 3.0",
+          "url": "https://wordnet.princeton.edu/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:06a4ff0deaeddc77f8cc",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology, auto- combining form",
+          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+        },
+        {
+          "name": "Princeton WordNet 3.0",
+          "url": "https://wordnet.princeton.edu/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:c925c9f62e7bd4130bde",
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "low",
+      "assessment_rationale": "The target gloss is compatible with a possible auto- sense, but the precise semantic path and immediate-base analysis need a more specific dictionary check.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology, auto- combining form",
+          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+        },
+        {
+          "name": "Princeton WordNet 3.0",
+          "url": "https://wordnet.princeton.edu/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:a6632acc2b3135ae1f21",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology, auto- combining form",
+          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+        },
+        {
+          "name": "Princeton WordNet 3.0",
+          "url": "https://wordnet.princeton.edu/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:3d43baac068021a5fcf8",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology, auto- combining form",
+          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+        },
+        {
+          "name": "Princeton WordNet 3.0",
+          "url": "https://wordnet.princeton.edu/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:b4227fec6f078becf762",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology, auto- combining form",
+          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+        },
+        {
+          "name": "Princeton WordNet 3.0",
+          "url": "https://wordnet.princeton.edu/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:2aacccdd94295999a55f",
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "low",
+      "assessment_rationale": "The target gloss is compatible with a possible auto- sense, but the precise semantic path and immediate-base analysis need a more specific dictionary check.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology, auto- combining form",
+          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+        },
+        {
+          "name": "Princeton WordNet 3.0",
+          "url": "https://wordnet.princeton.edu/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:b27e4846123782cbf8b2",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology, auto- combining form",
+          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+        },
+        {
+          "name": "Princeton WordNet 3.0",
+          "url": "https://wordnet.princeton.edu/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:740c23979cb0bf5eb15e",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_sources": [
+        {
+          "name": "APA Dictionary of Psychology, auto- combining form",
+          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+        },
+        {
+          "name": "Princeton WordNet 3.0",
+          "url": "https://wordnet.princeton.edu/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    }
+  ]
+}

@@ -80,6 +80,8 @@ jobs:
             --prefix-review-report build/word-family-prefix-review.md \
             --multiple-parent-report build/word-family-multiple-parent-review.md \
             --cluster-review-report build/word-family-cluster-review.md \
+            --combining-form-candidates data/research/combining_forms_candidates.json \
+            --combining-form-report build/word-family-combining-form-review.md \
             --sense-review-report build/word-family-multiple-parent-sense-review.md
       - uses: actions/upload-artifact@v4
         with:

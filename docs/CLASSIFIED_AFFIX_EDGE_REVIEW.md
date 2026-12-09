@@ -56,3 +56,22 @@ Updated conservative automated triage:
 - 4 likely inflectional/non-derivational comparative-`-er` cases.
 
 Within the 2,058 prefix edges specifically, 1,367 are likely candidates, 210 need sense review, and 481 remain pending. All 8,857 human decisions remain pending and zero edges are approved. The queue and triage passed CI in run `48295466555`.
+
+
+## Expanded inventory after second suffix batch and scientific-prefix additions
+
+The complete affix inventory now contains 186 reviewed form labels: 109 prefix labels and 77 suffix labels. There are 1,576 unclassified labels still pending future research.
+
+The clean classified-affix queue now contains 10,205 edge records:
+
+- 7,787 suffix/final-combining-form edges.
+- 2,418 ordinary-prefix/initial-combining-form edges.
+
+The latest conservative triage snapshot reports:
+
+- 7,153 likely derivational formation candidates.
+- 1,694 sense-review cases.
+- 1,353 pending because no conservative rule matched.
+- 5 likely inflectional/non-derivational cases.
+
+All 10,205 human decisions remain pending. Zero edges are approved. The queue, form overlays, and generic decision compiler passed CI in run `48297349009`.

@@ -347,6 +347,85 @@
         "unhelpfully",
         "unhelpfulness"
       ]
+    },
+    {
+      "family_id": "govern",
+      "display_name": "govern",
+      "expected_lemmas": [
+        "govern",
+        "government",
+        "governmental",
+        "governor",
+        "governance",
+        "governable",
+        "ungovernable",
+        "misgovern",
+        "misgovernment"
+      ]
+    },
+    {
+      "family_id": "organize",
+      "display_name": "organize",
+      "expected_lemmas": [
+        "organize",
+        "organization",
+        "organizational",
+        "organizationally",
+        "organizer",
+        "organized",
+        "reorganize",
+        "reorganization",
+        "disorganized",
+        "disorganization"
+      ]
+    },
+    {
+      "family_id": "communicate",
+      "display_name": "communicate",
+      "expected_lemmas": [
+        "communicate",
+        "communication",
+        "communicator",
+        "communicative",
+        "communicatively",
+        "miscommunication",
+        "telecommunication",
+        "telecommunicate",
+        "telecommunicator"
+      ]
+    },
+    {
+      "family_id": "develop",
+      "display_name": "develop",
+      "expected_lemmas": [
+        "develop",
+        "development",
+        "developer",
+        "developmental",
+        "developmentally",
+        "underdeveloped",
+        "undeveloped",
+        "redevelop",
+        "redevelopment",
+        "redeveloped"
+      ]
+    },
+    {
+      "family_id": "manage",
+      "display_name": "manage",
+      "expected_lemmas": [
+        "manage",
+        "management",
+        "manager",
+        "managerial",
+        "managerially",
+        "mismanage",
+        "mismanagement",
+        "manageable",
+        "unmanageable",
+        "manageability",
+        "mismanaged"
+      ]
     }
   ]
 }

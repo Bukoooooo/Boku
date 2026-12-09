@@ -350,7 +350,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
             self.assertEqual(by_id[key]["edge_review_status"], "pending")
             self.assertFalse(by_id[key]["edge_approved"])
             self.assertFalse(by_id[key]["production_approved"])
-        self.assertIn("corresponding verb", by_id["suffix:fication"]["rationale"])
+        self.assertIn("intermediate -fy verb", by_id["suffix:fication"]["rationale"])
         self.assertIn("clinical", by_id["suffix:mania"]["rationale"])
         self.assertIn("sugar", by_id["suffix:ose"]["rationale"])
 

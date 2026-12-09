@@ -487,3 +487,19 @@ Two further labels have been classified conservatively:
 Evidence: Collins [-cide](https://www.collinsdictionary.com/dictionary/english/cide); Hamans, [Recognition as a factor in lexical change](https://edition.fi/ufy/catalog/download/1039/1039/3863?inline=1#page=5), which discusses reanalysis of -icide; Mattiello, [Paradigmatic morphology: splinters, combining forms, and secreted affixes](https://www.researchgate.net/publication/326325965_Paradigmatic_morphology_splinters_combining_forms_and_secreted_affixes), which analyses blaxploitation/sexploitation as blends; and Cambridge's [definition of libfix](https://dictionary.cambridge.org/dictionary/english/libfix).
 
 The two labels account for 33 MorphyNet source edge records. This is a workload count, not validation. No edge approvals or automatic positive rules were added.
+
+
+## Twenty-first batch: borrowed, expressive, and technical final elements
+
+Four additional final forms have been classified:
+
+| Form | Classification | Main sense / caution |
+|---|---|---|
+| -ino | Multisense physics and diminutive suffix | In particle physics it names a fermionic supersymmetric partner of a boson; informal endearing/diminutive formations are a separate sense. |
+| -ji | South Asian honorific suffix | Hindi-derived respect marker after a person's name, title, or kinship term; preserve cultural/pragmatic function. |
+| -licious | Expressive blend splinter / emerging suffix | Reanalysed from delicious; morphological status is debated, and register/context must be reviewed. |
+| -vore | Final eater/consumer combining form | Names an eater or consumer of the first element; a bound final combining form, not a generic agent suffix. |
+
+Evidence: Dictionary.com [-vore](https://www.dictionary.com/browse/vore) and [-ji](https://www.dictionary.com/browse/ji); the Government of Canada's [Language Portal -vore guidance](https://our-languages.canada.ca/en/writing-tips-plus/-vore); *The Handbook of World Englishes* [discussion of -ji](https://content.fimsschools.com/ebooks/english%20book/The%20Handbook%20of%20World%20Englishes.pdf#page=159); Brian Williams Smith's [study of -licious formations](https://brianwilliamsmith.github.io/papers/bws_licious.pdf#page=48) and Mattiello's [discussion of splinters and secreted affixes](https://www.academia.edu/12068801/morphology); and the [Fermilab thesis on supersymmetric particle nomenclature](https://lss.fnal.gov/archive/thesis/1900/fermilab-thesis-1998-09.pdf#page=43) plus Wiktionary's [English -ino entry](https://en.wiktionary.org/wiki/-ino).
+
+The four labels account for 49 MorphyNet source edge records. This is a workload count, not validation. The -ino label is explicitly multisense, -ji is a borrowed honorific, -licious remains a marginal/expressive formation, and -vore is retained as a combining form. All individual edge decisions remain pending.

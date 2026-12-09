@@ -538,6 +538,42 @@
     {
       "name": "Collins English Dictionary, combining form definition",
       "url": "https://www.collinsdictionary.com/dictionary/english/combining-form"
+    },
+    {
+      "name": "Collins English Dictionary, chondro- combining form",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/chondro"
+    },
+    {
+      "name": "Collins English Dictionary, hydroxy- combining form",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/hydroxy"
+    },
+    {
+      "name": "Collins English Dictionary, hypno- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/hypno"
+    },
+    {
+      "name": "Collins English Dictionary, heli- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/heli"
+    },
+    {
+      "name": "Collins English Dictionary, copro- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/copro"
+    },
+    {
+      "name": "Collins English Dictionary, amphi- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/amphi"
+    },
+    {
+      "name": "Collins English Dictionary, veno- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/veno"
+    },
+    {
+      "name": "Collins English Dictionary, anarcho- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/anarcho"
+    },
+    {
+      "name": "Collins English Dictionary, robo- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/robo"
     }
   ],
   "records": [
@@ -837,6 +873,33 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:amphi",
+      "form": "amphi",
+      "display_form": "amphi-",
+      "reviewed_class": "multisense_both_sides_around_and_two_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A Greek-derived combining form meaning on both sides, at both ends, of both kinds, or around/about; it can also convey two/both. Preserve the spatial and duality senses separately (amphipod, amphitrichous, amphibious, amphibole). Do not collapse it with Latin ambi-, although the forms overlap in some meanings.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "amphipod",
+        "amphibious",
+        "amphibole",
+        "amphiaster"
+      ],
+      "source_ids": [
+        137
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:an",
       "form": "an",
       "display_form": "an-",
@@ -859,6 +922,32 @@
         2,
         21,
         94
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:anarcho",
+      "form": "anarcho",
+      "display_form": "anarcho-",
+      "reviewed_class": "anarchism_related_compound_forming_combining_element",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Combines with nouns and adjectives to form words describing something both anarchistic/anarchist and the second element (anarcho-pacifist, anarcho-capitalism, anarcho-syndicalism). It is a modern political combining form, not a general negative prefix. Review political and historical senses without inferring endorsement or ideology from word form.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "anarcho-pacifist",
+        "anarcho-capitalism",
+        "anarcho-syndicalism"
+      ],
+      "source_ids": [
+        139
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -1530,6 +1619,32 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:chondro",
+      "form": "chondro",
+      "display_form": "chondro-",
+      "reviewed_class": "multisense_cartilage_and_granular_medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A Greek-derived combining form with two documented senses: cartilage, especially in medical terminology, and grain/granular in other technical formations. Related forms include chondri- and chondr- before a vowel. Keep the cartilage and grain senses separate and preserve the source's allomorphs; this is a technical combining form, not a general English prefix.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "chondroma",
+        "chondrosarcoma",
+        "chondrule"
+      ],
+      "source_ids": [
+        132
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:chromo",
       "form": "chromo",
       "display_form": "chromo-",
@@ -1708,6 +1823,33 @@
       "source_ids": [
         72,
         69
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:copro",
+      "form": "copro",
+      "display_form": "copro-",
+      "reviewed_class": "multisense_fecal_and_obscene_medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Indicates dung, excrement, or feces, and may extend to obscene/obscenity-related senses; copr- is a documented variant before a vowel. This is a technical and sometimes offensive medical/biological combining form. Keep the literal biological sense distinct from the figurative obscenity sense and review usage context.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "coprolite",
+        "coprophagous",
+        "coprology",
+        "copremia"
+      ],
+      "source_ids": [
+        136
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -3198,6 +3340,35 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:heli",
+      "form": "heli",
+      "display_form": "heli-",
+      "reviewed_class": "multisense_helio_variant_and_helicopter_clipping_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Collins documents two different formations: heli- as an allomorph of helio- (sun-related words such as helianthus), and heli- as a clipped combining form from helicopter (helidrop, helilift, heli-skiing). Keep the Greek sun sense separate from the modern helicopter sense; do not merge them as one morpheme.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective",
+        "verb→verb"
+      ],
+      "illustrative_examples": [
+        "helianthus",
+        "heliport",
+        "helidrop",
+        "helilift",
+        "heli-skiing"
+      ],
+      "source_ids": [
+        135
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:helio",
       "form": "helio",
       "display_form": "helio-",
@@ -3517,6 +3688,32 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:hydroxy",
+      "form": "hydroxy",
+      "display_form": "hydroxy-",
+      "reviewed_class": "chemical_hydroxyl_group_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "In chemical names, hydroxy- indicates the presence of one or more hydroxyl groups or ions; hydrox- may occur before a vowel. It is a layered technical form built from hydro- and oxy(gen), not a general synonym of hydro-. Distinguish the bound chemical combining form from the independent adjective hydroxy meaning containing hydroxyl.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "hydroxybutyric",
+        "hydroxyketone",
+        "hydroxyapatite"
+      ],
+      "source_ids": [
+        133
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:hyper",
       "form": "hyper",
       "display_form": "hyper-",
@@ -3538,6 +3735,32 @@
         0,
         2,
         3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:hypno",
+      "form": "hypno",
+      "display_form": "hypno-",
+      "reviewed_class": "multisense_sleep_and_hypnosis_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "Indicates sleep or hypnosis/hypnotism, from Greek hypnos; hypn- is a documented form before a vowel. These related senses should remain distinguishable in technical terms (hypnology, hypnotherapy, hypnophobia). Do not conflate hypno- with the unrelated surface sequence in words that merely begin with hypn.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "hypnology",
+        "hypnotherapy",
+        "hypnophobia"
+      ],
+      "source_ids": [
+        134
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -5959,6 +6182,33 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:robo",
+      "form": "robo",
+      "display_form": "robo-",
+      "reviewed_class": "robot_and_automation_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A modern combining form/back-formation from robot, denoting a machine, robot, or automated process/service (robo-adviser, robocall, robotaxi). Preserve the machine/robot sense and the broader automated sense separately. It is a modern clipped combining form, not the full historical prefix auto-.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "robocall",
+        "robotaxi",
+        "robo-adviser",
+        "robotrading"
+      ],
+      "source_ids": [
+        140
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:seleno",
       "form": "seleno",
       "display_form": "seleno-",
@@ -6858,6 +7108,32 @@
         43,
         44,
         45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:veno",
+      "form": "veno",
+      "display_form": "veno-",
+      "reviewed_class": "vein_anatomical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A Latin-derived combining form meaning vein, used in anatomical and medical compounds (venostasis). It is distinct from the Greek-derived phlebo- and from the free noun vein. Confirm that the target has a venous/anatomical meaning.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "venostasis",
+        "venography",
+        "venous"
+      ],
+      "source_ids": [
+        138
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

@@ -8226,6 +8226,84 @@
       "human_notes": "",
       "edge_approved": false,
       "production_approved": false
+    },
+    {
+      "edge_id": "edge:b2999a2dc01c2f7400a4",
+      "form": "astro",
+      "source": "dome",
+      "target": "astrodome",
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Astrodome is a lexicalized proper-name-like/common-noun formation strongly associated with a domed stadium, rather than transparently a dome relating to stars or outer space. The astro- sense and possible naming history need checking before treating this as a productive space-related combining-form edge.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:09c021ec7b35f1db9c5b",
+      "form": "cyto",
+      "source": "membrane",
+      "target": "cytomembrane",
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "low",
+      "assessment_rationale": "The intended sense appears to be a cell membrane, making cyto- semantically plausible. However, cytomembrane is rare and its lexical status and exact relationship to membrane need specialist confirmation; retain pending rather than infer validity from transparent parts alone.",
+      "assessment_sources": [
+        {
+          "name": "MedlinePlus, Appendix A: Word Parts and What They Mean",
+          "url": "https://medlineplus.gov/appendixa.html"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:bb5d1c86134314afff0b",
+      "form": "electro",
+      "source": "mechanical",
+      "target": "electromechanical",
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Electromechanical means involving both electrical and mechanical processes or devices. The electrical electro- element combines transparently with mechanical. This is a distinct source edge record and remains subject to human review.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary",
+          "url": "https://www.oxfordlearnersdictionaries.com/"
+        },
+        {
+          "name": "Collins English Dictionary",
+          "url": "https://www.collinsdictionary.com/"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
     }
   ]
 }

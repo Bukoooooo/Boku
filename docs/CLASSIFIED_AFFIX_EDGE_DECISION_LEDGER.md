@@ -61,3 +61,8 @@ After adding the 31 ordinary-prefix classifications, the clean queue and generat
 ## Latest 10,205-edge compilation snapshot
 
 The inventory overlay now covers 186 form labels (109 prefix, 77 suffix) and leaves 1,576 labels unclassified. The clean classified-affix queue and compiled ledger contain 10,205 edges. Automated preliminary assessments: 7,153 likely derivational candidates, 1,694 sense review, 1,353 pending, and 5 likely inflectional/non-derivational. All human decisions remain pending and zero edges are approved.
+
+
+## Medical/scientific form expansion snapshot
+
+The latest inventory overlay covers 216 labels (139 prefix, 77 suffix). The generated queue and compiled ledger contain 10,251 edges. Preliminary triage remains 7,153 likely candidates, 1,694 sense-review, 1,399 pending, and 5 likely inflectional/non-derivational. All human decisions remain pending and no edge is approved.

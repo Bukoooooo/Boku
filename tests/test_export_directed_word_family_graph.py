@@ -39,6 +39,10 @@ class DirectedGraphExportTest(unittest.TestCase):
                  "morpheme": "ness", "type": "suffix", "source_rows": [13],
                  "evidence": "MorphyNet English derivational morphology v1",
                  "validation": {"status": "candidate", "review_reasons": []}},
+                {"source": "alpha", "target": "delta", "source_pos": "unknown", "target_pos": "noun",
+                 "morpheme": "", "type": "curated_seed", "source_rows": [],
+                 "evidence": "Boku curated family seed",
+                 "validation": {"status": "review_required", "review_reasons": ["curated_seed_requires_manual_review"]}},
             ]
             cross_edge = {
                 "source": "ghost", "target": "other", "source_pos": "verb", "target_pos": "noun",
@@ -72,6 +76,12 @@ class DirectedGraphExportTest(unittest.TestCase):
             self.assertNotEqual(nodes["alpha#noun"]["node_id"], nodes["alpha#adjective"]["node_id"])
             self.assertIn("ghost#verb", nodes)
             self.assertTrue(nodes["ghost#verb"]["placeholder"])
+            self.assertIn("alpha#unknown", nodes)
+            self.assertTrue(nodes["alpha#unknown"]["placeholder"])
+            self.assertIn(
+                "edge_endpoint_pos_unresolved",
+                {warning["type"] for warning in result["integrity_warnings"]},
+            )
 
             incoming = result["nodes_with_multiple_incoming_edges"]
             self.assertIn("beta#noun", incoming)

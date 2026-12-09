@@ -74,17 +74,25 @@ def member_pos_values(member):
 
 
 def resolve_edge_pos(edge_value, member):
-    value = norm(edge_value)
-    if value and value != "unknown":
-        return value
+    original = norm(edge_value) or "unknown"
     positions = member_pos_values(member)
-    return positions[0] if len(positions) == 1 else "unknown"
+    if original != "unknown":
+        return original, original, "source_annotation"
+    if len(positions) == 1 and positions[0] != "unknown":
+        return positions[0], original, "single_member_pos_fallback"
+    if len(positions) > 1:
+        return "unknown", original, "ambiguous_member_pos"
+    return "unknown", original, "no_pos_evidence"
 
 
 def make_edge(edge, source_member, target_member, component_index,
               cluster_index, partition_status, source_manifest):
-    source_pos = resolve_edge_pos(edge.get("source_pos"), source_member)
-    target_pos = resolve_edge_pos(edge.get("target_pos"), target_member)
+    source_pos, source_pos_original, source_pos_resolution = resolve_edge_pos(
+        edge.get("source_pos"), source_member
+    )
+    target_pos, target_pos_original, target_pos_resolution = resolve_edge_pos(
+        edge.get("target_pos"), target_member
+    )
     source_word = norm(edge.get("source"))
     target_word = norm(edge.get("target"))
     rows = sorted(set(edge.get("source_rows", [])))
@@ -107,6 +115,10 @@ def make_edge(edge, source_member, target_member, component_index,
         "target_lemma": target_word,
         "source_pos": source_pos,
         "target_pos": target_pos,
+        "source_pos_original": source_pos_original,
+        "target_pos_original": target_pos_original,
+        "source_pos_resolution": source_pos_resolution,
+        "target_pos_resolution": target_pos_resolution,
         "relation_kind": "derivation" if edge.get("type") in {"prefix", "suffix"} else edge.get("type", "unknown"),
         "morpheme_type": edge.get("type", "unknown"),
         "morpheme": edge.get("morpheme", ""),

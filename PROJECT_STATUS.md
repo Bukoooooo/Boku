@@ -687,3 +687,20 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - No production application, vocabulary, metadata, curated family data, or offline assets were changed. No merge to `main`; all work remains isolated on `research/word-family-expansion-2026-12-09`.
 - Workflow: https://github.com/Bukoooooo/Boku/actions/runs/48309718367
 - Artifact expires 2027-01-08.
+
+
+## Verified 515-label affix and combining-form milestone
+
+- Full workflow run `48310553325` (run #524) completed successfully on 2026-12-09. All stages passed, including tests, source validation, graph audit/export, both review queues, preliminary triage, decision-ledger validation, and artifact upload.
+- Artifact ID: `16287213565`; SHA-256: `8c99d1729b786a66fb78a4537c9cb87671b509b47c8d9172c7c98bf648e0c618`.
+- The complete MorphyNet inventory remains 1,762 affix labels and 129,521 source derivational edge records. Form-level classifications now cover 515 labels; 1,247 remain unclassified.
+- The latest pass adds 12 initial combining forms (`idio-`, `iatro-`, `iodo-`, `twi-`, `exa-`, `peta-`, `zetta-`, `leuco-`, `rhizo-`, `sclero-`, `nona-`, and `toxico-`) and seven suffix/final labels (`-nik`, `-tron`, `-one`, `-ancy`, `-ard`, `-ier`, and `-ey`). These 19 labels account for 280 MorphyNet source edge records. This is a workload count, not a validation count.
+- Clean classified-affix review queue: 11,262 exact edge records. Separate clean combining-form queue: 319 records. Combined human-review workload: 11,581 non-overlapping records.
+- Classified-affix preliminary triage: 7,184 likely derivational candidates, 2,370 needing sense review, 1,696 pending, and 12 likely inflectional/non-derivational. All 11,262 human decisions remain pending; zero edge approvals and zero production approvals.
+- Combining-form preliminary triage: 313 likely candidates and 6 needing sense review. All 319 human decisions remain pending; zero edge approvals and zero production approvals.
+- The classified-affix queue excludes 113,208 source edge records requiring separate edge validation and 319 records already assigned to the separate combining-form queue. Unclassified labels remain outside the clean queue.
+- Latest graph audit: 5,841 source components partitioned into 6,027 exploratory clusters; 146 components split; 202 prefix edges quarantined from automatic component merging but retained as cross-cluster review links; 136 exploratory clusters exceed 100 words; 1,779 clusters contain multiple Boku anchor candidates.
+- Directed graph export: 138,401 POS-specific nodes and 129,735 directed source relationships. Multiple parents and cycles are preserved for review rather than forced into strict trees.
+- Research branch comparison: 532 commits ahead of `main`, 0 behind. No production application, vocabulary, metadata, curated family data, or offline assets were changed; no merge to `main` was performed.
+- Workflow: https://github.com/Bukoooooo/Boku/actions/runs/48310553325
+- Artifact expires 2027-01-08. All work remains isolated on `research/word-family-expansion-2026-12-09`.

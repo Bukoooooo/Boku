@@ -197,3 +197,16 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - Added a regression test that rejects literal escaped newline sequences in the generated report.
 - The validation snapshot shows only 135/3,759 matching edges without edge-level warnings; 3,563 have at least one endpoint lacking external lexical support. Warning categories overlap. This reinforces that form-level review is not edge approval.
 - Latest compare against `main`: research branch ahead by 185 commits, behind by 0. No production app, vocabulary, metadata, curated production families, offline assets, or `main` files have been changed.
+
+
+## Clean combining-form edge sense-review queue checkpoint
+
+- Added scripts/review_combining_form_edges.py and tests/test_review_combining_form_edges.py.
+- The new script reads the directed evidence graph and selects only edges that have a reviewed combining-form sense overlay, have no edge-level validation warnings, and remain unapproved.
+- It creates build/word-family-clean-combining-form-edge-review.json and .md, showing source and target lexical evidence side by side: Boku membership, SCOWL attestation, WordNet POS, and available WordNet glosses.
+- The report preserves MorphyNet source row IDs, original relation/morpheme annotations, POS, and partition status. Missing evidence is not treated as proof of invalidity.
+- Snapshot from successful run https://github.com/Bukoooooo/Boku/actions/runs/48277405360: 135 selected edges (auto 16, bio 38, micro 26, neuro 32, photo 23). These are review priorities only, not approved relationships.
+- Latest artifact: boku-word-family-research, artifact ID 16269622698.
+- Full workflow passed: tests, syntax checks, candidate generation, lexical validation, graph audit, directed graph export, clean-edge review generation, and artifact upload.
+- Added docs/COMBINING_FORM_EDGE_SENSE_REVIEW.md to describe the selection policy and next manual-review stage.
+- Current branch comparison: 191 commits ahead of main, 0 behind. Changes remain limited to research scripts, tests, workflow, data, and documentation. No production app, vocabulary, metadata, curated production families, offline assets, or main files have been modified.

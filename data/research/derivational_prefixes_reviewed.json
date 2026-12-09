@@ -5816,6 +5816,806 @@
       "edge_review_status": "pending",
       "edge_approved": false,
       "production_approved": false
+    },
+    {
+      "affix_id": "prefix:centi",
+      "form": "centi",
+      "display_form": "centi-",
+      "reviewed_class": "quantitative_measure_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "SI prefix meaning one hundredth (10⁻²); preserve the exact metric factor.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "meter→centimeter",
+        "liter→centiliter"
+      ],
+      "source_ids": [
+        9,
+        60
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:femto",
+      "form": "femto",
+      "display_form": "femto-",
+      "reviewed_class": "quantitative_measure_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "SI prefix meaning one quadrillionth (10⁻¹⁵); preserve the exact metric factor.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "second→femtosecond",
+        "meter→femtometer"
+      ],
+      "source_ids": [
+        9,
+        60
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:myelo",
+      "form": "myelo",
+      "display_form": "myelo-",
+      "reviewed_class": "medical_multisense_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to bone marrow or the spinal cord; the intended anatomical sense depends on the target.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "cyte→myelocyte",
+        "pathy→myelopathy"
+      ],
+      "source_ids": [
+        3,
+        43,
+        44,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:naso",
+      "form": "naso",
+      "display_form": "naso-",
+      "reviewed_class": "anatomical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to the nose or nasal region.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "pharyngeal→nasopharyngeal",
+        "lacrimal→nasolacrimal"
+      ],
+      "source_ids": [
+        3,
+        43,
+        44,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:seleno",
+      "form": "seleno",
+      "display_form": "seleno-",
+      "reviewed_class": "scientific_multisense_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Can relate to the moon (Greek Selene) or to selenium in chemistry; preserve the astronomical and chemical senses separately.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "graphy→selenography",
+        "cyte→selenocyte"
+      ],
+      "source_ids": [
+        46,
+        7
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:sono",
+      "form": "sono",
+      "display_form": "sono-",
+      "reviewed_class": "acoustic_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to sound or sound waves; common in ultrasound and acoustic terminology.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "gram→sonogram",
+        "luminescence→sonoluminescence"
+      ],
+      "source_ids": [
+        46,
+        105
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:apo",
+      "form": "apo",
+      "display_form": "apo-",
+      "reviewed_class": "directional_and_origin_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means away from, off, separate, or derived from; in biochemistry, apo- can indicate a protein without its required cofactor.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "morphine→apomorphine",
+        "protein→apoprotein"
+      ],
+      "source_ids": [
+        1,
+        2,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:baro",
+      "form": "baro",
+      "display_form": "baro-",
+      "reviewed_class": "physical_science_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to weight, pressure, or atmospheric pressure; common in barometric and barometric-pressure terminology.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "meter→barometer",
+        "metric→barometric"
+      ],
+      "source_ids": [
+        46,
+        105
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:broncho",
+      "form": "broncho",
+      "display_form": "broncho-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to the bronchus or bronchial tubes.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "scope→bronchoscope",
+        "pneumonia→bronchopneumonia"
+      ],
+      "source_ids": [
+        3,
+        43,
+        44,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:cranio",
+      "form": "cranio",
+      "display_form": "cranio-",
+      "reviewed_class": "anatomical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to the cranium or skull; distinguish from cerebro- relating to the brain.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "facial→craniofacial",
+        "metric→craniometric"
+      ],
+      "source_ids": [
+        3,
+        43,
+        44,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:oculo",
+      "form": "oculo",
+      "display_form": "oculo-",
+      "reviewed_class": "anatomical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to the eye or ocular structures.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "motor→oculomotor",
+        "nasal→oculonasal"
+      ],
+      "source_ids": [
+        3,
+        43,
+        44,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:aqua",
+      "form": "aqua",
+      "display_form": "aqua-",
+      "reviewed_class": "water_combining_element",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Latin-derived element meaning water, used in compounds such as aquaculture and aquifer. Often a lexical/combining element rather than a bound prefix.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "culture→aquaculture",
+        "duct→aqueduct"
+      ],
+      "source_ids": [
+        46,
+        105
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:centro",
+      "form": "centro",
+      "display_form": "centro-",
+      "reviewed_class": "locative_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to a center, central position, or central structure.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "sphere→centrosphere",
+        "meric→centromeric"
+      ],
+      "source_ids": [
+        46,
+        105
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:hemato",
+      "form": "hemato",
+      "display_form": "hemato-",
+      "reviewed_class": "blood_combining_form_variant",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to blood; variant of hemat- and hemo-. Keep the spelling variant distinct while linking its sense to the same blood-related family.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "logy→hematology",
+        "poiesis→hematopoiesis"
+      ],
+      "source_ids": [
+        3,
+        43,
+        44,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:homeo",
+      "form": "homeo",
+      "display_form": "homeo-",
+      "reviewed_class": "relational_scientific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means similar, same, or constant; common in homeostasis and homeomorphic terminology. Distinguish from homo- meaning same.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "stasis→homeostasis",
+        "morphic→homeomorphic"
+      ],
+      "source_ids": [
+        46,
+        105
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:oxo",
+      "form": "oxo",
+      "display_form": "oxo-",
+      "reviewed_class": "chemical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to oxygen or an oxo group in chemical nomenclature; technical use should be checked against the target compound.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "acid→oxoacid",
+        "anion→oxoanion"
+      ],
+      "source_ids": [
+        46,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:pheno",
+      "form": "pheno",
+      "display_form": "pheno-",
+      "reviewed_class": "scientific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to appearance or observable characteristics, especially phenotype and phenotypic traits.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "type→phenotype",
+        "copy→phenocopy"
+      ],
+      "source_ids": [
+        46,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:sialo",
+      "form": "sialo",
+      "display_form": "sialo-",
+      "reviewed_class": "medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to saliva or salivary glands.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "adenitis→sialadenitis",
+        "logy→sialography"
+      ],
+      "source_ids": [
+        3,
+        43,
+        44,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:clinico",
+      "form": "clinico",
+      "display_form": "clinico-",
+      "reviewed_class": "clinical_compound_element",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to clinical practice or the bedside/clinical domain. Often a compound-forming element rather than a productive bound prefix.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "pathological→clinicopathological",
+        "biological→clinicobiological"
+      ],
+      "source_ids": [
+        46,
+        105
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:dendro",
+      "form": "dendro",
+      "display_form": "dendro-",
+      "reviewed_class": "biological_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to a tree or branching structure; common in botany, biology, and neuroscience.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "logy→dendrology",
+        "gram→dendrogram"
+      ],
+      "source_ids": [
+        46,
+        105
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:fronto",
+      "form": "fronto",
+      "display_form": "fronto-",
+      "reviewed_class": "anatomical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to the forehead or frontal region, especially in anatomical and neurological terminology.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "temporal→frontotemporal",
+        "parietal→frontoparietal"
+      ],
+      "source_ids": [
+        3,
+        43,
+        44,
+        45
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:helio",
+      "form": "helio",
+      "display_form": "helio-",
+      "reviewed_class": "astronomical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to the sun; common in astronomy and solar science.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "centric→heliocentric",
+        "physics→heliophysics"
+      ],
+      "source_ids": [
+        46,
+        105
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:ribo",
+      "form": "ribo",
+      "display_form": "ribo-",
+      "reviewed_class": "biochemical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to ribose, ribonucleic acid, or ribosomal structures; technical meaning depends on the target.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "nucleic→ribonucleic",
+        "some→ribosome"
+      ],
+      "source_ids": [
+        3,
+        46,
+        105
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:tera",
+      "form": "tera",
+      "display_form": "tera-",
+      "reviewed_class": "quantitative_measure_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "SI prefix meaning one trillion (10¹²); preserve the exact metric factor.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "byte→terabyte",
+        "watt→terawatt"
+      ],
+      "source_ids": [
+        9,
+        60
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:anthropo",
+      "form": "anthropo",
+      "display_form": "anthropo-",
+      "reviewed_class": "human_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to human beings, humankind, or human society.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "logy→anthropology",
+        "morphic→anthropomorphic"
+      ],
+      "source_ids": [
+        46,
+        105
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:bromo",
+      "form": "bromo",
+      "display_form": "bromo-",
+      "reviewed_class": "chemical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to bromine or bromine-containing compounds.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "benzene→bromobenzene",
+        "ethane→bromoethane"
+      ],
+      "source_ids": [
+        46,
+        3
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:topo",
+      "form": "topo",
+      "display_form": "topo-",
+      "reviewed_class": "locative_scientific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to place, position, or spatial arrangement; common in topology and topographic terms.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "logy→topology",
+        "graphy→topography"
+      ],
+      "source_ids": [
+        46,
+        105
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:ambi",
+      "form": "ambi",
+      "display_form": "ambi-",
+      "reviewed_class": "quantitative_and_locative_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Means both, on both sides, or around; Latin-derived. Distinguish from amphi- where Greek formation is involved.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "dextrous→ambidextrous",
+        "valent→ambivalent"
+      ],
+      "source_ids": [
+        1,
+        2,
+        46
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:amino",
+      "form": "amino",
+      "display_form": "amino-",
+      "reviewed_class": "chemical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "Relates to an amino group or amino compounds; technical chemical sense.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "acid→amino acid",
+        "transferase→aminotransferase"
+      ],
+      "source_ids": [
+        3,
+        46,
+        105
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:deci",
+      "form": "deci",
+      "display_form": "deci-",
+      "reviewed_class": "quantitative_measure_prefix",
+      "position": [
+        "initial"
+      ],
+      "confidence": "medium",
+      "rationale": "SI prefix meaning one tenth (10⁻¹); preserve the exact metric factor.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "meter→decimeter",
+        "liter→deciliter"
+      ],
+      "source_ids": [
+        9,
+        60
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
     }
   ]
 }

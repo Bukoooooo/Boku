@@ -1,0 +1,53 @@
+import unittest
+
+from scripts.preassess_classified_affix_edges import build_ledger, make_assessment
+
+
+def edge(edge_id, affix_id, source, source_pos, target, target_pos):
+    return {
+        "edge_id": edge_id, "affix_id": affix_id,
+        "source": {"lemma": source, "pos": source_pos},
+        "target": {"lemma": target, "pos": target_pos},
+        "source_rows": [1],
+        "affix_classification_sources": [{"name": "Dictionary"}],
+    }
+
+
+class PreassessClassifiedAffixEdgesTests(unittest.TestCase):
+    def test_safe_pos_rules_and_conservative_fallback(self):
+        ness = make_assessment(edge("1", "suffix:ness", "kind", "adjective", "kindness", "noun"))
+        self.assertEqual(ness["preliminary_assessment"], "likely_valid_derivational_formation")
+        self.assertEqual(ness["assessment_confidence"], "high")
+        comparative = make_assessment(edge("2", "suffix:er", "fast", "adjective", "faster", "adjective"))
+        self.assertEqual(comparative["preliminary_assessment"], "likely_inflectional_or_non_derivational")
+        unknown = make_assessment(edge("3", "suffix:ness", "kind", "noun", "kindness", "noun"))
+        self.assertEqual(unknown["preliminary_assessment"], "pending")
+
+    def test_manual_entries_override_generated_triage(self):
+        queue = {"edges": [
+            edge("1", "suffix:ness", "kind", "adjective", "kindness", "noun"),
+            edge("2", "suffix:able", "read", "verb", "readable", "adjective"),
+        ]}
+        manual = {"entries": [{
+            "edge_id": "1", "affix_id": "suffix:ness",
+            "source": "kind", "target": "kindness", "source_rows": [1],
+            "preliminary_assessment": "needs_sense_review",
+            "assessment_confidence": "low", "assessment_rationale": "Manual override.",
+            "human_review_status": "pending", "human_decision": "pending",
+            "human_reviewer": None, "human_review_date": None, "human_notes": "",
+            "edge_approved": False, "production_approved": False,
+        }]}
+        ledger = build_ledger(queue, manual)
+        self.assertEqual(ledger["entries"][0]["preliminary_assessment"], "needs_sense_review")
+        self.assertEqual(ledger["entries"][0]["assessment_rationale"], "Manual override.")
+        self.assertEqual(ledger["entries"][1]["preliminary_assessment"], "likely_valid_derivational_formation")
+        self.assertFalse(ledger["entries"][1]["edge_approved"])
+        self.assertFalse(ledger["entries"][1]["production_approved"])
+
+    def test_stale_manual_entry_fails(self):
+        with self.assertRaisesRegex(ValueError, "stale edge IDs"):
+            build_ledger({"edges": []}, {"entries": [{"edge_id": "stale"}]})
+
+
+if __name__ == "__main__":
+    unittest.main()

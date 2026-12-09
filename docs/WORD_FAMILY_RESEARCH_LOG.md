@@ -252,3 +252,12 @@
 - For act, the sources trace act, action, and active to Latin agere/actus; activate is formed from active plus -ate.
 - For produce, the sources trace produce, product, and production to Latin producere through distinct Latin forms.
 - External etymology remains supporting evidence only. All five family decisions remain pending, and no graph edge is created or approved by this note.
+
+
+## 2026-12-09: Explicit shared-etymological-base family support
+
+- Extended the learner-facing family schema to distinguish a normal derivational network from a shared historical-root family or mixed family.
+- Shared-root and mixed families must provide a historical form, language, and source evidence for the etymological base. Incomplete evidence blocks projection.
+- The approved-tree exporter now preserves the family membership basis and etymological base metadata. It still requires explicit family approval and individually accepted edges; root evidence does not auto-accept direct edges.
+- Added regression tests for multi-anchor shared-root projection and rejection when source evidence is missing.
+- This schema supports cases such as necessary / necessity / necessitate, where historical evidence supports a common Latin base but the English words form separate derivational branches.

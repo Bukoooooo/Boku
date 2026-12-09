@@ -78,9 +78,11 @@ Suggested family fields:
 
 - `family_id`: stable internal identifier.
 - `display_name`: e.g. "separate word family".
-- `anchor_node_ids`: one or more reviewed starting forms. These are display anchors, not necessarily linguistic roots.
+- `anchor_node_ids`: one or more reviewed starting forms. These are display anchors, not necessarily linguistic roots. A shared etymological-root family may have multiple English anchors.
 - `member_node_ids`: explicit family membership.
-- `accepted_edge_ids`: edges permitted to appear in the learner-facing tree.
+- `accepted_edge_ids`: edges permitted to appear in the learner-facing tree. Each edge is accepted individually; shared-root evidence does not create a direct edge between anchors.
+- `family_membership_basis`: `derivational_network`, `shared_etymological_base`, or `mixed`.
+- `etymological_base`: optional object containing the historical form, language, and source evidence. Required for `shared_etymological_base` and `mixed` families.
 - `boundary_status`: exploratory, needs review, reviewed, approved, or rejected.
 - `boundary_notes`: why these members belong together and what remains unresolved.
 - `source_component_ids`: traceability back to exploratory source groups.
@@ -96,7 +98,7 @@ The current MorphyNet candidate graph provides these directed paths:
 - `unnecessary#adjective -> unnecessarily#adverb` (`-ly`)
 - `necessity#noun -> necessitate#verb` (`-ate`)
 
-MorphyNet does **not** provide a direct edge between `necessary` and `necessity` in this snapshot. The current graph therefore keeps these as separate exploratory clusters. Do not invent a direct edge merely because the words look related. A future etymological or derivational source may support a broader shared-root grouping, but that evidence must be stored as its own relationship type and source.
+MorphyNet does **not** provide a direct edge between `necessary` and `necessity` in this snapshot. The current graph therefore keeps these as separate exploratory clusters. Do not invent a direct edge merely because the words look related. External etymological sources now support a possible broader shared-root grouping under Latin *necesse*. If reviewed and approved, model it as a family with multiple English anchors and an explicit `etymological_base`, while keeping the two English derivational branches separate. Do not invent a direct `necessary -> necessity` edge.
 
 This example also shows why the graph must preserve POS: `necessary` is an adjective, `necessarily` an adverb, `necessity` a noun, and `necessitate` a verb.
 

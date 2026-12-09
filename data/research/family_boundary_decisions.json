@@ -7,7 +7,10 @@
     "family_membership_must_be_explicit": true,
     "every_displayed_edge_requires_individual_acceptance": true,
     "inflectional_relationships_are_excluded": true,
-    "uncertain_decisions_remain_pending": true
+    "uncertain_decisions_remain_pending": true,
+    "shared_etymological_base_supports_multiple_anchors": true,
+    "shared_etymological_base_requires_source_evidence": true,
+    "shared_etymological_base_does_not_imply_direct_edge_acceptance": true
   },
   "families": []
 }

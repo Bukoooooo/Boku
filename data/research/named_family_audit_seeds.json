@@ -5,27 +5,172 @@
     {
       "family_id": "separate",
       "display_name": "separate",
-      "expected_lemmas": ["separate", "separately", "separation", "separable", "inseparable", "inseparably", "separability", "inseparability"]
+      "expected_lemmas": [
+        "separate",
+        "separately",
+        "separation",
+        "separable",
+        "inseparable",
+        "inseparably",
+        "separability",
+        "inseparability"
+      ]
     },
     {
       "family_id": "necessary",
       "display_name": "necessary",
-      "expected_lemmas": ["necessary", "necessarily", "unnecessary", "necessity", "necessitate", "necessitous", "necessitously", "unnecessariness"]
+      "expected_lemmas": [
+        "necessary",
+        "necessarily",
+        "unnecessary",
+        "necessity",
+        "necessitate",
+        "necessitous",
+        "necessitously",
+        "unnecessariness"
+      ]
     },
     {
       "family_id": "beauty",
       "display_name": "beauty",
-      "expected_lemmas": ["beauty", "beautiful", "beautifully", "beautify", "beautification", "beautician", "beauteous"]
+      "expected_lemmas": [
+        "beauty",
+        "beautiful",
+        "beautifully",
+        "beautify",
+        "beautification",
+        "beautician",
+        "beauteous"
+      ]
     },
     {
       "family_id": "act",
       "display_name": "act",
-      "expected_lemmas": ["act", "action", "active", "actively", "activity", "actor", "activate", "activation"]
+      "expected_lemmas": [
+        "act",
+        "action",
+        "active",
+        "actively",
+        "activity",
+        "actor",
+        "activate",
+        "activation"
+      ]
     },
     {
       "family_id": "produce",
       "display_name": "produce",
-      "expected_lemmas": ["produce", "producer", "product", "production", "productive", "productivity", "reproduce", "reproduction", "reproducible"]
+      "expected_lemmas": [
+        "produce",
+        "producer",
+        "product",
+        "production",
+        "productive",
+        "productivity",
+        "reproduce",
+        "reproduction",
+        "reproducible"
+      ]
+    },
+    {
+      "family_id": "connect",
+      "display_name": "connect",
+      "expected_lemmas": [
+        "connect",
+        "connection",
+        "connective",
+        "connectivity",
+        "connector",
+        "disconnect",
+        "disconnection",
+        "reconnect",
+        "reconnection",
+        "connectable",
+        "unconnected"
+      ]
+    },
+    {
+      "family_id": "create",
+      "display_name": "create",
+      "expected_lemmas": [
+        "create",
+        "creation",
+        "creator",
+        "creative",
+        "creatively",
+        "creativity",
+        "recreate",
+        "recreation",
+        "recreational",
+        "recreationally",
+        "uncreative",
+        "uncreatively",
+        "uncreativeness",
+        "creationism",
+        "creationist"
+      ]
+    },
+    {
+      "family_id": "different",
+      "display_name": "different",
+      "expected_lemmas": [
+        "differ",
+        "different",
+        "differently",
+        "difference",
+        "differentiate",
+        "differentiation",
+        "differentiator",
+        "differential",
+        "differentially",
+        "differentiable",
+        "indifferent",
+        "indifference",
+        "indifferently"
+      ]
+    },
+    {
+      "family_id": "educate",
+      "display_name": "educate",
+      "expected_lemmas": [
+        "educate",
+        "education",
+        "educational",
+        "educationally",
+        "educator",
+        "educative",
+        "educability",
+        "educable",
+        "uneducated",
+        "miseducation",
+        "miseducate",
+        "reeducate",
+        "reeducation"
+      ]
+    },
+    {
+      "family_id": "nation",
+      "display_name": "nation",
+      "expected_lemmas": [
+        "nation",
+        "national",
+        "nationally",
+        "nationalism",
+        "nationalist",
+        "nationalistic",
+        "nationalize",
+        "nationalization",
+        "international",
+        "internationally",
+        "internationalism",
+        "internationalist",
+        "internationalize",
+        "internationalization",
+        "multinational",
+        "multinationally",
+        "denationalize",
+        "denationalization"
+      ]
     }
   ]
 }

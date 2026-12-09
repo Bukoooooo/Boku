@@ -940,6 +940,247 @@
           "supports": "Records the chemical combining form containing iron, especially ferric compounds, from Latin ferrum."
         }
       ]
+    },
+    {
+      "form": "chemo",
+      "display_form": "chemo-",
+      "reviewed_class": "sense_specific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "chemical; chemically induced; involving chemistry or chemical reactions",
+          "origin": "New Latin; chem- extracted from chemical/chemistry with linking -o-",
+          "examples": [
+            "chemotherapy",
+            "chemosynthesis",
+            "chemotaxis"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 150,
+      "caveats": [
+        "The candidate inventory's gloss ‘pour out; mix’ is not the supported modern English combining-form sense; replace it in the curated interpretation with chemical/chemically induced.",
+        "The standalone noun chemo is a clipping of chemotherapy, not itself evidence for the combining form.",
+        "Related forms include chemi- and chem- in specified environments.",
+        "The 150 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "Collins English Dictionary, chemo-",
+          "url": "https://www.collinsdictionary.com/dictionary/english/chemo",
+          "supports": "Explicitly identifies chemo- as a combining form indicating chemicals or chemical reactions and records chemi-/chem- variants."
+        },
+        {
+          "name": "Dictionary.com, chemo-",
+          "url": "https://www.dictionary.com/browse/chemo",
+          "supports": "Corroborates chemical, chemically induced, and chemistry senses and distinguishes standalone chemo as a shortening of chemotherapy."
+        }
+      ]
+    },
+    {
+      "form": "crypto",
+      "display_form": "crypto-",
+      "reviewed_class": "sense_specific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "hidden; secret; concealed",
+          "origin": "Greek kryptos ‘hidden’",
+          "examples": [
+            "cryptography",
+            "cryptogenic",
+            "crypto-communist"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 62,
+      "caveats": [
+        "Oxford records the secret sense; specialist scientific uses can mean hidden/covered or cryptographic, so individual word sense must be checked.",
+        "Standalone crypto can be a clipping for cryptography or cryptocurrency and is not automatically the bound combining form.",
+        "The 62 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, crypto-",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/crypto_2",
+          "supports": "Explicitly identifies crypto- as a combining form meaning secret, from Greek kryptos."
+        },
+        {
+          "name": "Dictionary.com, crypto-",
+          "url": "https://www.dictionary.com/browse/crypto",
+          "supports": "Corroborates hidden/secret meanings and distinguishes the independent noun crypto from the combining form."
+        }
+      ]
+    },
+    {
+      "form": "zoo",
+      "display_form": "zoo-",
+      "reviewed_class": "sense_specific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "animal; living being",
+          "origin": "Greek zōion ‘animal’",
+          "examples": [
+            "zoology",
+            "zooplankton",
+            "zoometry"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 62,
+      "caveats": [
+        "The combining form zoo- is distinct from the free noun zoo, which is a clipping of zoological garden.",
+        "Collins and Dictionary.com also record zo- before some vowels; preserve that variant explicitly when supported.",
+        "The source candidate's root position does not mean zoo- is a free root in every example.",
+        "The 62 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "Collins English Dictionary, zoo-",
+          "url": "https://www.collinsdictionary.com/dictionary/english/zoo",
+          "supports": "Explicitly identifies zoo- as a combining form meaning animal/living being, gives Greek origin and zo- variant."
+        },
+        {
+          "name": "Dictionary.com, zoo-",
+          "url": "https://www.dictionary.com/browse/zoo",
+          "supports": "Corroborates the animal/living-being combining form and distinguishes the standalone noun zoo."
+        }
+      ]
+    },
+    {
+      "form": "gen",
+      "display_form": "-gen",
+      "reviewed_class": "final_combining_form",
+      "position": [
+        "final"
+      ],
+      "senses": [
+        {
+          "meaning": "that which produces; producing or generated; in some scientific uses, growth or origin",
+          "origin": "Greek genēs ‘born, of a specified kind’, related to gignomai ‘be born, become’",
+          "examples": [
+            "hydrogen",
+            "antigen",
+            "carcinogen",
+            "endogen"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 0,
+      "caveats": [
+        "The source candidate's bare label gen is best normalized as final -gen in this combining-form analysis; do not interpret it as a productive initial prefix.",
+        "Dictionary sources distinguish producing/producer meanings from produced/generated meanings, and specialized botanical/chemical senses.",
+        "This is a final combining form and is outside the current MorphyNet prefix-labelled matching pipeline; no prefix edges are inferred.",
+        "The original candidate record remains unchanged."
+      ],
+      "sources": [
+        {
+          "name": "Dictionary.com, -gen",
+          "url": "https://www.dictionary.com/browse/gen",
+          "supports": "Identifies -gen as a combining form meaning that which produces, with endogen and hydrogen examples; Collins gives producing/produced senses."
+        },
+        {
+          "name": "Oxford -gen entry reproduced by SABDA",
+          "url": "https://classic.net.bible.org/lexicon.php?word=-gen",
+          "supports": "Records -gen as a final combining form with chemical producer and botanical growth senses, from Greek -genes."
+        }
+      ]
+    },
+    {
+      "form": "logy",
+      "display_form": "-logy",
+      "reviewed_class": "final_combining_form",
+      "position": [
+        "final"
+      ],
+      "senses": [
+        {
+          "meaning": "a subject of study or interest; also a characteristic of speech or language, or discourse",
+          "origin": "Greek logos ‘word, discourse, account’ via French/Medieval Latin forms",
+          "examples": [
+            "biology",
+            "geology",
+            "genealogy",
+            "trilogy"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 0,
+      "caveats": [
+        "This is a final combining form, not an initial prefix. It is commonly preceded by linking -o- in formations such as biology and geology.",
+        "The meaning is not always literally ‘study of’: Oxford also records speech/language characteristics and discourse senses.",
+        "The original candidate's source positions include root/suffix; the curated review treats -logy as a final combining form, without overwriting that source metadata.",
+        "No prefix-labelled MorphyNet matches are counted."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, -logy",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/logy",
+          "supports": "Explicitly labels -logy a combining form and distinguishes subject of study from speech/writing and discourse senses."
+        },
+        {
+          "name": "Oxford -logy entry reproduced by SABDA",
+          "url": "https://classic.net.bible.org/lexicon.php?word=-logy",
+          "supports": "Provides additional historical and semantic detail for the final combining form."
+        }
+      ]
+    },
+    {
+      "form": "ology",
+      "display_form": "-ology",
+      "reviewed_class": "final_combining_form_variant",
+      "position": [
+        "final"
+      ],
+      "senses": [
+        {
+          "meaning": "a subject of study; also a characteristic of speech or writing",
+          "origin": "A reanalysis/combination of linking -o- plus -logy",
+          "examples": [
+            "sociology",
+            "phraseology",
+            "genealogy"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 0,
+      "caveats": [
+        "Oxford treats -ology as a final combining form and also notes -logy; Collins describes -ology as initial medial -o- plus -logy.",
+        "Do not double-count -ology and -logy as unrelated roots. Represent the relationship between the variants and linking vowel explicitly.",
+        "Standalone ology is also an informal noun meaning a field of knowledge; that is separate from the final combining form.",
+        "No prefix-labelled MorphyNet matches are counted."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, -ology",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/ology_2",
+          "supports": "Explicitly labels -ology a combining form and records study and speech/writing senses."
+        },
+        {
+          "name": "Collins English Dictionary, -ology",
+          "url": "https://www.collinsdictionary.com/dictionary/english/ology",
+          "supports": "Describes -ology as initial medial -o- plus -logy, and distinguishes the informal noun ology."
+        }
+      ]
     }
   ]
 }

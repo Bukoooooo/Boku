@@ -66,6 +66,18 @@
     {
       "name": "National Library of Medicine, Lexical Tools suffix list",
       "url": "https://lhncbc.nlm.nih.gov/LSG/Projects/lvg/current/docs/designDoc/UDF/derivations/suffixList.html"
+    },
+    {
+      "name": "Cambridge Learner's Dictionary, -proof suffix",
+      "url": "https://dictionary.cambridge.org/us/dictionary/learner-english/proof"
+    },
+    {
+      "name": "Etymonline, -head suffix etymology",
+      "url": "https://www.etymonline.com/word/-head"
+    },
+    {
+      "name": "Oxford Research Archive, DeCesaris paper on -ware as a compound-forming element",
+      "url": "https://ora.ox.ac.uk/objects/uuid%3A91c3ae56-91c8-4344-8590-73fd3239dd0b/files/m61f282238e4291a1ed627c38be43b6db#page=6"
     }
   ],
   "records": [
@@ -878,9 +890,9 @@
     {
       "affix_id": "suffix:proof",
       "morpheme": "proof",
-      "classification": "free_compound_element_not_bound_suffix",
-      "confidence": "medium",
-      "rationale": "In compounds such as waterproof and foolproof, proof is a free lexical element meaning resistant to or protected against. Treat source-to-target links as compounding, not ordinary suffixation.",
+      "classification": "protective_suffix",
+      "confidence": "high",
+      "rationale": "Cambridge explicitly lists -proof as a suffix meaning protecting against or not damaged by the named thing (bulletproof, waterproof). This is a genuine suffixal use, not merely an ordinary compound with the noun proof.",
       "pos_patterns": [
         "noun→adjective",
         "adjective→adjective"
@@ -890,7 +902,8 @@
         "fool→foolproof"
       ],
       "source_ids": [
-        6
+        14,
+        5
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -1033,9 +1046,9 @@
     {
       "affix_id": "suffix:head",
       "morpheme": "head",
-      "classification": "free_compound_element_not_bound_suffix",
-      "confidence": "medium",
-      "rationale": "In words such as Godhead and letterhead, head is a lexical noun used as the second element of a compound. It is not a bound derivational suffix.",
+      "classification": "historical_derivational_suffix",
+      "confidence": "high",
+      "rationale": "-head is a historical noun-forming suffix meaning state or condition, related to -hood. Its surviving standard examples are mainly godhead and maidenhead, so it should not be treated as a freely productive modern suffix.",
       "pos_patterns": [
         "noun→noun"
       ],
@@ -1044,8 +1057,8 @@
         "letter→letterhead"
       ],
       "source_ids": [
-        6,
-        11
+        15,
+        6
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -1054,9 +1067,9 @@
     {
       "affix_id": "suffix:ware",
       "morpheme": "ware",
-      "classification": "free_compound_element_not_bound_suffix",
+      "classification": "multisense_suffix_or_compound_element",
       "confidence": "medium",
-      "rationale": "In compounds such as hardware, cookware, and software, ware is a free lexical element referring to goods or products. Treat these as compounds, not bound suffixation.",
+      "rationale": "-ware has a traditional compound-element sense in glassware/silverware and a productive modern computing suffixal sense abstracted from software. The two uses should be distinguished rather than classifying every -ware edge as the same formation.",
       "pos_patterns": [
         "noun→noun"
       ],
@@ -1065,6 +1078,7 @@
         "soft→software"
       ],
       "source_ids": [
+        16,
         6
       ],
       "edge_review_status": "pending",

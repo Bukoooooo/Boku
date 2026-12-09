@@ -134,3 +134,22 @@ Current ledger coverage:
 
 Several apparently transparent compounds still require attention to derivational direction. For example, `monomaniacal` may be layered through `monomania`, and `telekinetic` may be layered through `telekinesis`. Those assessments are candidate-level triage only. The `zookeeper` edge is explicitly held for sense review because its `zoo` element is the clipped noun for zoological garden, not the animal-related combining-form sense.
 
+
+
+## Complete clean-queue preliminary triage: 2026-12-09
+
+The full clean queue of 319 edge records now has an individual preliminary assessment. A duplicate edge identifier discovered by CI was resolved by consolidating the two biochemistry assessment records into one record and preserving their combined evidence. The ledger now has 319 entries with 319 unique IDs.
+
+Current counts:
+
+- `likely_valid_combining_form_compound`: 299
+- `needs_sense_review`: 20
+- Pending preliminary assessments in this 319-record clean queue: 0
+- Human decisions pending: 319
+- Edge approvals: 0
+- Production approvals: 0
+
+The 20 sense-review cases are intentionally not marked valid. They include ambiguous lexical senses, rare or historical technical terminology, and cases where surface segmentation is not enough to establish the intended combining-form sense. All 319 records remain review-only; the preliminary assessment does not approve a MorphyNet edge or prove that the source is the immediate derivational base.
+
+The queue itself is unchanged at 319 records. Source row references, source provenance, and original MorphyNet relation metadata remain in the generated queue. The decision ledger only records assessment metadata and exact edge IDs. CI validation is being rerun after duplicate-ID consolidation and final triage.
+

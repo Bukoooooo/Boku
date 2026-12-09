@@ -454,11 +454,72 @@ SUFFIX_THIRD_BATCH_RULES = {
 }
 
 
+PREFIX_THIRD_BATCH_RULES = {
+    "prefix:en": {
+        ("noun", "verb"): ("likely_valid_derivational_formation", "medium", "The causative/locative en- prefix can form verbs meaning put into, provide with, or cause to become the noun base."),
+        ("adjective", "verb"): ("likely_valid_derivational_formation", "medium", "The causative en- prefix can form verbs meaning make or cause to become the adjective base."),
+    },
+    "prefix:im": {
+        ("adjective", "adjective"): ("likely_valid_derivational_formation", "high", "The negative im- is an allomorph of in- before labial consonants and means not or without."),
+    },
+    "prefix:il": {
+        ("adjective", "adjective"): ("likely_valid_derivational_formation", "high", "The negative il- is an allomorph of in- before l and means not or without."),
+    },
+    "prefix:ir": {
+        ("adjective", "adjective"): ("likely_valid_derivational_formation", "high", "The negative ir- is an allomorph of in- before r and means not or without."),
+    },
+    "prefix:circum": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The locative circum- means around or surrounding. Verify the target's spatial/technical sense and immediate base."),
+        ("adjective", "adjective"): ("needs_sense_review", "medium", "The locative circum- means around or surrounding. Verify the target's spatial/technical sense and immediate base."),
+    },
+    "prefix:con": {
+        ("verb", "verb"): ("needs_sense_review", "medium", "The relational con- means with or together and has assimilated variants. Confirm the Latin relational sense rather than an accidental initial string."),
+        ("noun", "noun"): ("needs_sense_review", "medium", "The relational con- means with or together and has assimilated variants. Confirm the target sense and base."),
+    },
+    "prefix:hexa": {
+        ("noun", "noun"): ("likely_valid_derivational_formation", "medium", "The numerical hexa- combining form means six; confirm the target is a six-part or six-unit technical formation."),
+        ("adjective", "adjective"): ("likely_valid_derivational_formation", "medium", "The numerical hexa- combining form means six; confirm the target's technical meaning."),
+    },
+    "prefix:dys": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "The medical dys- means difficult, abnormal, defective, or impaired. Confirm the target's specific medical sense."),
+        ("adjective", "adjective"): ("needs_sense_review", "medium", "The medical dys- means difficult, abnormal, defective, or impaired. Confirm the target's specific medical sense."),
+    },
+    "prefix:arch": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "Arch- has chief/principal, extreme, and historical/ancient senses. Verify the intended sense and lexical base."),
+        ("adjective", "adjective"): ("needs_sense_review", "medium", "Arch- has chief/principal, extreme, and historical/ancient senses. Verify the intended sense and lexical base."),
+    },
+    "prefix:contra": {
+        ("noun", "noun"): ("likely_valid_derivational_formation", "medium", "The oppositional contra- means against, opposite, or in contrast to the base."),
+        ("adjective", "adjective"): ("likely_valid_derivational_formation", "medium", "The oppositional contra- means against, opposite, or in contrast to the base."),
+        ("verb", "verb"): ("likely_valid_derivational_formation", "medium", "The oppositional contra- can form verbs expressing action against or in contrast to the base."),
+    },
+    "prefix:ex": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "Ex- can mean former or out of/from. Verify which sense applies to this noun formation."),
+        ("verb", "verb"): ("needs_sense_review", "medium", "Ex- can mean out of/from or former in lexicalized formations. Verify the target meaning and immediate base."),
+    },
+    "prefix:per": {
+        ("noun", "noun"): ("needs_sense_review", "low", "Per- has technical senses including through, throughout, and by/for each. Confirm the domain-specific meaning."),
+        ("adjective", "adjective"): ("needs_sense_review", "low", "Per- has technical senses including through and throughout. Confirm the domain-specific meaning."),
+    },
+    "prefix:gastro": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "Gastro- relates to the stomach. Confirm the target's anatomical/medical meaning and direct base."),
+        ("adjective", "adjective"): ("needs_sense_review", "medium", "Gastro- relates to the stomach. Confirm the target's anatomical/medical meaning and direct base."),
+    },
+    "prefix:angio": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "Angio- relates to vessels, especially blood or lymph vessels. Confirm the target's medical meaning and direct base."),
+        ("adjective", "adjective"): ("needs_sense_review", "medium", "Angio- relates to vessels, especially blood or lymph vessels. Confirm the target's medical meaning and direct base."),
+    },
+    "prefix:demi": {
+        ("noun", "noun"): ("needs_sense_review", "medium", "Demi- means half, partly, or an intermediate degree. Verify the target's exact quantitative or figurative sense."),
+        ("adjective", "adjective"): ("needs_sense_review", "medium", "Demi- means half, partly, or an intermediate degree. Verify the target's exact quantitative or figurative sense."),
+    },
+}
+
 def make_assessment(edge):
     affix_id = edge.get("affix_id")
     source_pos = edge.get("source", {}).get("pos")
     target_pos = edge.get("target", {}).get("pos")
-    rule = (RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SECOND_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)))
+    rule = (RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_SECOND_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or SUFFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)) or PREFIX_THIRD_BATCH_RULES.get(affix_id, {}).get((source_pos, target_pos)))
     if rule:
         status, confidence, rationale = rule
     else:

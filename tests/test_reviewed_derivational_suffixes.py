@@ -151,7 +151,7 @@ class ReviewedDerivationalSuffixesTests(unittest.TestCase):
             self.assertEqual(by_id[key]["classification"], classification)
             self.assertFalse(by_id[key]["edge_approved"])
             self.assertFalse(by_id[key]["production_approved"])
-        self.assertIn("otherkin", " ".join(by_id["suffix:kin"]["rationale"] + by_id["suffix:kin"]["caveats"]))
+        self.assertIn("otherkin", by_id["suffix:kin"]["rationale"])
 
     def test_every_classification_has_evidence_and_no_edge_approval(self):
         self.assertTrue(self.data["shared_sources"])

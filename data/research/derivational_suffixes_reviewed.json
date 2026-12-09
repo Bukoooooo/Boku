@@ -858,6 +858,38 @@
     {
       "name": "Cambridge Dictionary, libfix in morphology",
       "url": "https://dictionary.cambridge.org/dictionary/english/libfix"
+    },
+    {
+      "name": "Dictionary.com, -vore combining form",
+      "url": "https://www.dictionary.com/browse/vore"
+    },
+    {
+      "name": "Government of Canada Language Portal, -vore",
+      "url": "https://our-languages.canada.ca/en/writing-tips-plus/-vore"
+    },
+    {
+      "name": "Dictionary.com, -ji honorific suffix",
+      "url": "https://www.dictionary.com/browse/ji"
+    },
+    {
+      "name": "The Handbook of World Englishes, English honorific suffix -ji",
+      "url": "https://content.fimsschools.com/ebooks/english%20book/The%20Handbook%20of%20World%20Englishes.pdf#page=159"
+    },
+    {
+      "name": "Brian Williams Smith, dissertation on -licious formations",
+      "url": "https://brianwilliamsmith.github.io/papers/bws_licious.pdf#page=48"
+    },
+    {
+      "name": "Mattiello, morphology and -licious as a splinter",
+      "url": "https://www.academia.edu/12068801/morphology"
+    },
+    {
+      "name": "Fermilab thesis, supersymmetric particle -ino naming convention",
+      "url": "https://lss.fnal.gov/archive/thesis/1900/fermilab-thesis-1998-09.pdf#page=43"
+    },
+    {
+      "name": "Wiktionary, English -ino suffix and its physics sense",
+      "url": "https://en.wiktionary.org/wiki/-ino"
     }
   ],
   "records": [
@@ -3183,6 +3215,32 @@
       "production_approved": false
     },
     {
+      "affix_id": "suffix:ino",
+      "morpheme": "ino",
+      "classification": "multisense_physics_and_diminutive_suffix",
+      "confidence": "high",
+      "rationale": "A multisense ending with at least two distinct English uses. In particle physics, -ino names a fermionic supersymmetric partner of a boson (photino, gluino, gaugino, chargino, neutralino); in informal internet/DoggoLingo formations it can act as a diminutive or endearing suffix (pupperino). The Italian diminutive origin is also reflected in established forms such as neutrino, but do not project one sense onto every word ending in -ino. Verify the base, domain, and intended meaning edge by edge.",
+      "pos_patterns": [
+        "adjective→noun",
+        "noun→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "charge→chargino",
+        "dilaton→dilatino",
+        "gauge→gaugino",
+        "neutral→neutralino",
+        "pupper→pupperino"
+      ],
+      "source_ids": [
+        218,
+        219
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "suffix:ion",
       "morpheme": "ion",
       "classification": "derivational_suffix",
@@ -3610,6 +3668,30 @@
       "production_approved": false
     },
     {
+      "affix_id": "suffix:ji",
+      "morpheme": "ji",
+      "classification": "South_Asian_honorific_suffix",
+      "confidence": "high",
+      "rationale": "An honorific suffix of South Asian origin, especially Hindi -jī, conveying respect when added after a person's name, title, or kinship term. It appears in English usage in formations such as guruji, auntyji, brotherji, and sirji. This is a culturally specific borrowed suffix, not a general English noun-forming ending; retain its respectful/pragmatic function and review the base and context of each form.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "aunty→auntyji",
+        "brother→brotherji",
+        "guru→guruji",
+        "sir→sirji",
+        "master→masterji"
+      ],
+      "source_ids": [
+        214,
+        215
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "suffix:kin",
       "morpheme": "kin",
       "classification": "historical_diminutive_suffix_with_homonymous_free_element",
@@ -3747,6 +3829,31 @@
       ],
       "source_ids": [
         26
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:licious",
+      "morpheme": "licious",
+      "classification": "expressive_blend_splinter_and_emergent_suffix",
+      "confidence": "medium",
+      "rationale": "An expressive suffix-like element reanalysed from the ending of delicious and repeated in analogical formations such as bubblicious, bootylicious, and pizzalicious. Morphological research treats it as a splinter/libfix or marginal emerging suffix, with debate over whether all formations are blends or suffixation. It is informal, evaluative, and often playful; some coinages can be identity-referential or offensive, so context and register require individual review. Do not treat it as an ordinary neutral adjective suffix.",
+      "pos_patterns": [
+        "noun→adjective",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "apple→applelicious",
+        "bubble→bubblicious",
+        "cheese→cheeselicious",
+        "pizza→pizzalicious",
+        "babe→babealicious"
+      ],
+      "source_ids": [
+        216,
+        217
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -5441,6 +5548,31 @@
         59,
         60,
         61
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:vore",
+      "morpheme": "vore",
+      "classification": "final_eater_consumption_combining_form",
+      "confidence": "high",
+      "rationale": "A final combining form meaning one that eats or consumes the substance or organism named by the first element, from Latin vorare 'to eat/devour'. It forms names for animals and other consumers (carnivore, herbivore, folivore, locavore, photovore). It is a bound final element rather than a general productive English suffix for any agent noun; check that the base denotes what is consumed and preserve figurative or coined extensions as such.",
+      "pos_patterns": [
+        "adjective→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "animal→animalivore",
+        "bacteria→bacterivore",
+        "fruit→fruitivore",
+        "local→locavore",
+        "organic→organivore"
+      ],
+      "source_ids": [
+        212,
+        213
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

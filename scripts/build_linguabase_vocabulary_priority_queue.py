@@ -27,13 +27,13 @@ def build_queue(args):
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with gzip.open(args.input, "rt", encoding="utf-8", newline="") as source, \
          gzip.open(args.output, "wt", encoding="utf-8", newline="") as target:
-        reader = csv.DictReader(source, delimiter="\\t")
+        reader = csv.DictReader(source, delimiter="\t")
         required = {"word", "in_core", "is_mwe", "in_boku_vocabulary", "in_morphynet_graph"}
         if not required.issubset(reader.fieldnames or []):
             raise ValueError(f"Input is missing columns: {sorted(required - set(reader.fieldnames or []))}")
         input_fields = list(reader.fieldnames)
         fields = input_fields + ["review_priority", "review_priority_rank"]
-        writer = csv.DictWriter(target, fieldnames=fields, delimiter="\\t", lineterminator="\\n")
+        writer = csv.DictWriter(target, fieldnames=fields, delimiter="\t", lineterminator="\n")
         writer.writeheader()
         for row in reader:
             word = row.get("word", "")
@@ -86,7 +86,7 @@ def build_queue(args):
         "stats": dict(stats),
     }
     args.summary.parent.mkdir(parents=True, exist_ok=True)
-    args.summary.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    args.summary.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     lines = [
         "# Linguabase single-word vocabulary priority queue", "",
         "This queue prioritizes review effort only. It does not establish lexical validity, infer POS, assess content safety, or approve entries.", "",
@@ -102,7 +102,7 @@ def build_queue(args):
     lines.extend(f"- **{key.replace('_', ' ')}:** {value:,}" for key, value in sorted(stats.items()))
     lines += ["", "Human approvals: **0**", "Production approvals: **0**", ""]
     args.report.parent.mkdir(parents=True, exist_ok=True)
-    args.report.write_text("\\n".join(lines), encoding="utf-8")
+    args.report.write_text("\n".join(lines), encoding="utf-8")
 
 
 def main():

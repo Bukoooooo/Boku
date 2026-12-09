@@ -13,15 +13,15 @@
       "edge_id": "edge:3d8eb6196fbff4b86054",
       "preliminary_assessment": "likely_valid_combining_form_compound",
       "assessment_confidence": "medium",
-      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_rationale": "The target denotes an antibody directed against the organism's own substances or tissues. This is a clear self-related auto- formation and is compatible with the source noun antibody.",
       "assessment_sources": [
         {
-          "name": "APA Dictionary of Psychology, auto- combining form",
-          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+          "name": "US National Cancer Institute, autoantibody",
+          "url": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/autoantibody"
         },
         {
-          "name": "Princeton WordNet 3.0",
-          "url": "https://wordnet.princeton.edu/"
+          "name": "MedlinePlus, Autoantibody Testing",
+          "url": "https://medlineplus.gov/lab-tests/autoantibody-testing/"
         }
       ],
       "human_review_status": "pending",
@@ -36,15 +36,15 @@
       "edge_id": "edge:778f532185428232868b",
       "preliminary_assessment": "likely_valid_combining_form_compound",
       "assessment_confidence": "medium",
-      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_rationale": "An autobiographer is someone who writes an autobiography. The self-life sense is explicit. The immediate morphological route may be through autobiography plus -er rather than simple prefixation of biographer, so this remains a preliminary family link rather than an approved direct derivation.",
       "assessment_sources": [
         {
-          "name": "APA Dictionary of Psychology, auto- combining form",
-          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+          "name": "Cambridge Dictionary, autobiographer",
+          "url": "https://dictionary.cambridge.org/dictionary/english/autobiographer"
         },
         {
-          "name": "Princeton WordNet 3.0",
-          "url": "https://wordnet.princeton.edu/"
+          "name": "Cambridge Dictionary, autobiography",
+          "url": "https://dictionary.cambridge.org/dictionary/english/autobiography"
         }
       ],
       "human_review_status": "pending",
@@ -59,15 +59,15 @@
       "edge_id": "edge:072a23805fa319d02c1c",
       "preliminary_assessment": "likely_valid_combining_form_compound",
       "assessment_confidence": "medium",
-      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_rationale": "Autobiographical means based on or involving the writer's own life. The meaning supports the self-related auto- element added to biographical.",
       "assessment_sources": [
         {
-          "name": "APA Dictionary of Psychology, auto- combining form",
-          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+          "name": "Cambridge Dictionary, autobiographical",
+          "url": "https://dictionary.cambridge.org/dictionary/english/autobiographical"
         },
         {
-          "name": "Princeton WordNet 3.0",
-          "url": "https://wordnet.princeton.edu/"
+          "name": "Oxford Advanced Learner's Dictionary, autobiographical",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/autobiographical"
         }
       ],
       "human_review_status": "pending",
@@ -82,15 +82,19 @@
       "edge_id": "edge:43e3809c8ba2ea1013cd",
       "preliminary_assessment": "likely_valid_combining_form_compound",
       "assessment_confidence": "medium",
-      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_rationale": "Autobiography is a person's own life story, written by that person. This is a direct and well-attested self-related auto- formation from biography.",
       "assessment_sources": [
         {
-          "name": "APA Dictionary of Psychology, auto- combining form",
-          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+          "name": "Oxford Advanced Learner's Dictionary, autobiography",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/autobiography"
         },
         {
-          "name": "Princeton WordNet 3.0",
-          "url": "https://wordnet.princeton.edu/"
+          "name": "Cambridge Dictionary, autobiography",
+          "url": "https://dictionary.cambridge.org/dictionary/english/autobiography"
+        },
+        {
+          "name": "Oxford Advanced Learner's Dictionary, auto- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/auto_2"
         }
       ],
       "human_review_status": "pending",
@@ -105,15 +109,15 @@
       "edge_id": "edge:bc13495527b58ac3694b",
       "preliminary_assessment": "likely_valid_combining_form_compound",
       "assessment_confidence": "medium",
-      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_rationale": "Autocatalysis is catalysis in which a product of the reaction acts as a catalyst. This is a clear technical use of auto- for a process acting within or through its own product, rather than a simple synonym for ordinary catalysis.",
       "assessment_sources": [
         {
-          "name": "APA Dictionary of Psychology, auto- combining form",
-          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+          "name": "IUPAC Gold Book, autocatalytic reaction",
+          "url": "https://goldbook.iupac.org/terms/view/A00525"
         },
         {
-          "name": "Princeton WordNet 3.0",
-          "url": "https://wordnet.princeton.edu/"
+          "name": "IUPAC Gold Book, catalyst",
+          "url": "https://goldbook.iupac.org/terms/view/C00876/1000"
         }
       ],
       "human_review_status": "pending",
@@ -128,15 +132,15 @@
       "edge_id": "edge:df59eaccf039fb68ab70",
       "preliminary_assessment": "likely_valid_combining_form_compound",
       "assessment_confidence": "medium",
-      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_rationale": "IUPAC defines an autocatalytic reaction by the product also functioning as a catalyst. The adjective autocatalytic is explicitly listed as a derived form of autocatalysis, supporting the target's technical sense and relation.",
       "assessment_sources": [
         {
-          "name": "APA Dictionary of Psychology, auto- combining form",
-          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+          "name": "IUPAC Gold Book, autocatalytic reaction",
+          "url": "https://goldbook.iupac.org/terms/view/A00525"
         },
         {
-          "name": "Princeton WordNet 3.0",
-          "url": "https://wordnet.princeton.edu/"
+          "name": "Collins Dictionary, autocatalysis",
+          "url": "https://www.collinsdictionary.com/dictionary/english/autocatalysis"
         }
       ],
       "human_review_status": "pending",
@@ -151,15 +155,15 @@
       "edge_id": "edge:9c89aaa2cf5162be5a9c",
       "preliminary_assessment": "likely_valid_combining_form_compound",
       "assessment_confidence": "medium",
-      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_rationale": "Autodidactic means self-taught or learning without a teacher. The formation is explicitly analysable as Greek auto- 'self' plus didactic, supporting the relationship.",
       "assessment_sources": [
         {
-          "name": "APA Dictionary of Psychology, auto- combining form",
-          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+          "name": "Dictionary.com, autodidactic",
+          "url": "https://www.dictionary.com/browse/autodidactic"
         },
         {
-          "name": "Princeton WordNet 3.0",
-          "url": "https://wordnet.princeton.edu/"
+          "name": "Online Etymology Dictionary, autodidactic",
+          "url": "https://www.etymonline.com/word/autodidactic"
         }
       ],
       "human_review_status": "pending",
@@ -174,15 +178,19 @@
       "edge_id": "edge:a32d9eb71c83ed0a4a5a",
       "preliminary_assessment": "likely_valid_combining_form_compound",
       "assessment_confidence": "medium",
-      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_rationale": "Autoeroticism refers to sexual excitement or gratification generated by or within the self. Dictionary evidence explicitly analyses the word as auto- plus eroticism.",
       "assessment_sources": [
         {
-          "name": "APA Dictionary of Psychology, auto- combining form",
-          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+          "name": "APA Dictionary of Psychology, autoeroticism",
+          "url": "https://dictionary.apa.org/autoeroticism"
         },
         {
-          "name": "Princeton WordNet 3.0",
-          "url": "https://wordnet.princeton.edu/"
+          "name": "Collins Dictionary, autoeroticism",
+          "url": "https://www.collinsdictionary.com/dictionary/english/autoeroticism"
+        },
+        {
+          "name": "Online Etymology Dictionary, auto-erotic",
+          "url": "https://www.etymonline.com/word/auto-erotic"
         }
       ],
       "human_review_status": "pending",
@@ -195,14 +203,10 @@
     },
     {
       "edge_id": "edge:06a4ff0deaeddc77f8cc",
-      "preliminary_assessment": "likely_valid_combining_form_compound",
-      "assessment_confidence": "medium",
-      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "low",
+      "assessment_rationale": "The apparent meaning may involve fluorescence originating within the sample or material itself, but this pass did not locate a sufficiently authoritative, directly relevant definition to verify the precise sense and immediate-base relationship. Keep pending until a specialist source is found.",
       "assessment_sources": [
-        {
-          "name": "APA Dictionary of Psychology, auto- combining form",
-          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
-        },
         {
           "name": "Princeton WordNet 3.0",
           "url": "https://wordnet.princeton.edu/"
@@ -243,15 +247,15 @@
       "edge_id": "edge:a6632acc2b3135ae1f21",
       "preliminary_assessment": "likely_valid_combining_form_compound",
       "assessment_confidence": "medium",
-      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_rationale": "Autoimmunity is an immune reaction against the organism's own cells or tissues. This is a clear self-directed technical formation from immunity.",
       "assessment_sources": [
         {
-          "name": "APA Dictionary of Psychology, auto- combining form",
-          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+          "name": "NCBI MedGen, Autoimmunity",
+          "url": "https://www.ncbi.nlm.nih.gov/medgen/2136"
         },
         {
-          "name": "Princeton WordNet 3.0",
-          "url": "https://wordnet.princeton.edu/"
+          "name": "Online Etymology Dictionary, autoimmune",
+          "url": "https://www.etymonline.com/word/autoimmune"
         }
       ],
       "human_review_status": "pending",
@@ -266,15 +270,15 @@
       "edge_id": "edge:3d43baac068021a5fcf8",
       "preliminary_assessment": "likely_valid_combining_form_compound",
       "assessment_confidence": "medium",
-      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_rationale": "An auto-injector is a device that automatically performs injection actions after activation. This fits the 'by itself/automatic' sense of auto-, not the 'self' sense. The source and target share the injector base.",
       "assessment_sources": [
         {
-          "name": "APA Dictionary of Psychology, auto- combining form",
-          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+          "name": "FDA, Innoject Auto-injector indications and mechanism",
+          "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf4/K042557.pdf"
         },
         {
-          "name": "Princeton WordNet 3.0",
-          "url": "https://wordnet.princeton.edu/"
+          "name": "Oxford Advanced Learner's Dictionary, auto- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/auto_2"
         }
       ],
       "human_review_status": "pending",
@@ -289,15 +293,15 @@
       "edge_id": "edge:b4227fec6f078becf762",
       "preliminary_assessment": "likely_valid_combining_form_compound",
       "assessment_confidence": "medium",
-      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_rationale": "Autoloader denotes a loader with an automatic loading mechanism. This fits the automatic/by-itself sense of auto-. The dictionary evidence found in this pass is domain-specific, so retain as preliminary pending broader sense confirmation.",
       "assessment_sources": [
         {
-          "name": "APA Dictionary of Psychology, auto- combining form",
-          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+          "name": "Dictionary.com, autoloader",
+          "url": "https://www.dictionary.com/browse/autoloader"
         },
         {
-          "name": "Princeton WordNet 3.0",
-          "url": "https://wordnet.princeton.edu/"
+          "name": "Oxford Advanced Learner's Dictionary, auto- combining form",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/auto_2"
         }
       ],
       "human_review_status": "pending",
@@ -335,15 +339,19 @@
       "edge_id": "edge:b27e4846123782cbf8b2",
       "preliminary_assessment": "likely_valid_combining_form_compound",
       "assessment_confidence": "medium",
-      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_rationale": "Auto-suggestion is suggestion directed toward oneself. Historical and dictionary evidence explicitly analyses the form as auto- plus suggestion.",
       "assessment_sources": [
         {
-          "name": "APA Dictionary of Psychology, auto- combining form",
-          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+          "name": "Online Etymology Dictionary, autosuggestion",
+          "url": "https://www.etymonline.com/word/autosuggestion"
         },
         {
-          "name": "Princeton WordNet 3.0",
-          "url": "https://wordnet.princeton.edu/"
+          "name": "Oxford Advanced Learner's Dictionary, autosuggestion",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/autosuggestion"
+        },
+        {
+          "name": "Cambridge Dictionary, autosuggestion",
+          "url": "https://dictionary.cambridge.org/dictionary/english/autosuggestion"
         }
       ],
       "human_review_status": "pending",
@@ -358,15 +366,19 @@
       "edge_id": "edge:740c23979cb0bf5eb15e",
       "preliminary_assessment": "likely_valid_combining_form_compound",
       "assessment_confidence": "medium",
-      "assessment_rationale": "The target sense appears compatible with the self-related or internally acting sense of auto-. Source and target have matching parts of speech. This is a preliminary assessment, not a human approval.",
+      "assessment_rationale": "Autosuggestion is suggestion arising from oneself; dictionary evidence explicitly identifies the self-suggestion meaning and the auto- + suggestion formation.",
       "assessment_sources": [
         {
-          "name": "APA Dictionary of Psychology, auto- combining form",
-          "url": "https://www.iccpp.org/wp-content/uploads/2020/06/APA-Dictionary-of-Psychology-by-American-Psychological-Association-z-lib.org_-2.pdf#page=112"
+          "name": "Online Etymology Dictionary, autosuggestion",
+          "url": "https://www.etymonline.com/word/autosuggestion"
         },
         {
-          "name": "Princeton WordNet 3.0",
-          "url": "https://wordnet.princeton.edu/"
+          "name": "Oxford Advanced Learner's Dictionary, autosuggestion",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/autosuggestion"
+        },
+        {
+          "name": "Cambridge Dictionary, autosuggestion",
+          "url": "https://dictionary.cambridge.org/dictionary/english/autosuggestion"
         }
       ],
       "human_review_status": "pending",

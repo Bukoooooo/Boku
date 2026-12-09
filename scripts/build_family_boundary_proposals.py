@@ -15,10 +15,11 @@ def endpoint_profile(node, node_id):
                 "lexical_evidence": {}, "exploratory_cluster_ids": [],
                 "source_component_indices": []}
     lexical = node.get("lexical_evidence", {})
+    is_placeholder = bool(node.get("placeholder", False) or node.get("boku_status") == "not_a_lexical_item")
     return {
-        "node_id": node_id, "present": True, "lemma": node.get("lemma"),
+        "node_id": node_id, "present": not is_placeholder, "lemma": node.get("lemma"),
         "display_lemma": node.get("display_lemma"), "pos": node.get("pos"),
-        "boku_status": node.get("boku_status"), "placeholder": node.get("placeholder", False),
+        "boku_status": node.get("boku_status"), "placeholder": is_placeholder,
         "lexical_evidence": {
             "scowl_attested": lexical.get("scowl_attested"),
             "wordnet_pos": lexical.get("wordnet_pos", []),
@@ -46,11 +47,16 @@ def triage(edge, source, target):
                    edge.get("source_pos_resolution") == "source_annotation" and
                    edge.get("target_pos_resolution") == "source_annotation")
     distance = shape.get("edit_distance_from_source_base")
-    if reasons & INFLECTION_REASONS:
+    if source.get("placeholder") or target.get("placeholder") or not source.get("lemma") or not target.get("lemma"):
+        label = "unresolved_endpoint_review"
+    elif reasons & INFLECTION_REASONS:
         label = "possible_inflectional_noise"
-    elif (shape.get("category") in {"prefix_present_but_stem_far", "no_obvious_surface_alignment"}
-          or (distance is not None and distance >= 2)):
-        label = "possible_false_friend_or_shape_mismatch"
+    elif shape.get("category") in {"generic_placeholder_source", "no_obvious_surface_alignment"}:
+        label = "surface_alignment_unresolved"
+    elif shape.get("category") == "prefix_present_but_stem_far" or (distance is not None and distance >= 3):
+        label = "surface_remainder_mismatch_review"
+    elif shape.get("category") in {"prefix_plus_near_base_edit_1", "prefix_plus_near_base_edit_2"}:
+        label = "near_base_variant_review"
     elif (shape.get("category") == "prefix_plus_exact_base" and source_supported
           and target_supported and pos_aligned):
         label = "surface_aligned_bridge_candidate"
@@ -97,9 +103,10 @@ def build(graph, boundary):
         })
     counts = Counter(p["triage"]["label"] for p in proposals)
     return {
-        "schema_version": 1, "generated_by": "scripts/build_family_boundary_proposals.py",
+        "schema_version": 2, "generated_by": "scripts/build_family_boundary_proposals.py",
         "policy": {
             "diagnostic_only": True, "triage_labels_are_not_linguistic_proof": True,
+            "no_false_friend_conclusions_from_spelling_distance": True,
             "no_edges_approved_or_rejected": True, "no_source_evidence_discarded": True,
             "derivation_kept_separate_from_inflection": True,
             "human_decision_required_for_every_proposal": True,

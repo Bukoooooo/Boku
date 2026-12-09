@@ -838,6 +838,34 @@
     {
       "name": "Oxford Dictionary, occipito- combining form (lexical archive)",
       "url": "https://classic.net.bible.org/lexicon.php?word=occipito-"
+    },
+    {
+      "name": "Collins English Dictionary, deutero- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/deutero"
+    },
+    {
+      "name": "Collins English Dictionary, dodeca- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/dodeca"
+    },
+    {
+      "name": "Collins English Dictionary, quinque- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/quinque"
+    },
+    {
+      "name": "Collins English Dictionary, boro- chemical combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/boro"
+    },
+    {
+      "name": "Collins English Dictionary, dermo- combining form",
+      "url": "https://www.collinsdictionary.com/dictionary/english/dermo"
+    },
+    {
+      "name": "Merriam-Webster, Dictionary of Prefixes, Suffixes, and Combining Forms, spatio-",
+      "url": "https://cdn.gotoknow.org/assets/media/files/000/065/549/original_Webster-Dict_of_Prefix-Suffix.pdf#page=52"
+    },
+    {
+      "name": "Etymonline, lexico- word-forming element",
+      "url": "https://www.etymonline.com/word/lexico-"
     }
   ],
   "records": [
@@ -1874,6 +1902,33 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:boro",
+      "form": "boro",
+      "display_form": "boro-",
+      "reviewed_class": "boron_chemical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A chemical combining form used in the names of compounds in which boron is present. Collins records boro- and the shortened bor- before a vowel, with borofluoride as an example. Keep this strictly within chemical nomenclature; do not treat every boro-initial string as a morphological relationship.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "borofluoride",
+        "borosilicate",
+        "borocarbonate",
+        "borocarbide",
+        "boropeptide"
+      ],
+      "source_ids": [
+        210
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:bromo",
       "form": "bromo",
       "display_form": "bromo-",
@@ -2827,6 +2882,64 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:dermo",
+      "form": "dermo",
+      "display_form": "dermo-",
+      "reviewed_class": "skin_anatomical_combining_form_variant",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A Greek-derived medical and anatomical combining form relating to skin, recorded as a variant of dermato-. It appears in terms such as dermocosmetic, dermoskeleton, and dermovascular. Preserve the relationship to dermato- without treating dermo-, derm-, derma-, and dermato- as freely interchangeable in every word; check the target's actual skin-related meaning.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "adjective→noun",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "dermocosmetic",
+        "dermoskeleton",
+        "dermovascular",
+        "dermopathologist",
+        "dermofasciectomy"
+      ],
+      "source_ids": [
+        211
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:deutero",
+      "form": "deutero",
+      "display_form": "deutero-",
+      "reviewed_class": "second_and_deuterium_scientific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A Greek-derived combining form meaning second or secondary; in chemistry it can specifically indicate the presence of deuterium. Collins records deuto- and shortened deuter-/deut- variants in relevant environments. Preserve the general ordinal sense separately from isotope/chemical use, and verify each target's scientific sense.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→noun",
+        "verb→verb"
+      ],
+      "illustrative_examples": [
+        "deuterocanonical",
+        "deuterium",
+        "deuterobenzene",
+        "deuterochloroform",
+        "deuteroreduction"
+      ],
+      "source_ids": [
+        207
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:di",
       "form": "di",
       "display_form": "di-",
@@ -2932,6 +3045,33 @@
       "source_ids": [
         165,
         166
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:dodeca",
+      "form": "dodeca",
+      "display_form": "dodeca-",
+      "reviewed_class": "quantitative_twelve_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A Greek-derived numerical combining form meaning twelve, used in scientific and technical compounds. Collins records dodec- as a shortened form before a vowel. The numeral sense is precise; do not confuse it with unrelated words that merely begin with dodeca, and confirm that the target denotes twelve units or parts.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "dodecagon",
+        "dodecahedron",
+        "dodecaphonic",
+        "dodecapeptide",
+        "dodecahydrate"
+      ],
+      "source_ids": [
+        208
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -3543,6 +3683,34 @@
       "source_ids": [
         9,
         60
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:feto",
+      "form": "feto",
+      "display_form": "feto-",
+      "reviewed_class": "fetal_medical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A Latin-derived medical combining form denoting a fetus or fetal relation. Merriam-Webster records feto-/feti- and foeto-/foeti- variants. The targets should carry a fetal or fetus-related sense; preserve spelling variants and do not treat every similar initial sequence as a medical compound.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "fetoembryonic",
+        "fetomaternal",
+        "fetoprotein",
+        "fetopathology",
+        "fetotoxicity"
+      ],
+      "source_ids": [
+        178
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -5088,6 +5256,35 @@
       ],
       "source_ids": [
         205
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:lexico",
+      "form": "lexico",
+      "display_form": "lexico-",
+      "reviewed_class": "lexical_words_and_lexicon_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A word-forming element meaning pertaining to words or lexicons, and in compounds lexical and. It is derived from Greek lexikos through Latinized scientific vocabulary. Examples include lexicography and lexicology; in this inventory it also combines with grammar, semantics, syntax, and related linguistic terms. Verify that the target expresses a lexical/word-related relationship.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "adverb→adverb",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "lexicogrammar",
+        "lexicosemantic",
+        "lexicosyntactic",
+        "lexicostatistics",
+        "lexicography"
+      ],
+      "source_ids": [
+        213
       ],
       "edge_review_status": "pending",
       "edge_approved": false,
@@ -7535,6 +7732,35 @@
       "production_approved": false
     },
     {
+      "affix_id": "prefix:quinque",
+      "form": "quinque",
+      "display_form": "quinque-",
+      "reviewed_class": "quantitative_five_latin_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A Latin-derived numerical combining form meaning five, five times, or a multiple of five. Collins records quinqu- before a vowel. Keep it distinct from the Greek form penta- and check that each technical target expresses five, fivefold, or division into five parts.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "noun→noun",
+        "verb→adjective"
+      ],
+      "illustrative_examples": [
+        "quinquevalent",
+        "quinquefoliolate",
+        "quinquecapsular",
+        "quinquelateral",
+        "quinquenerved"
+      ],
+      "source_ids": [
+        209
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
       "affix_id": "prefix:re",
       "form": "re",
       "display_form": "re-",
@@ -7984,6 +8210,35 @@
       "source_ids": [
         46,
         105
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "prefix:spatio",
+      "form": "spatio",
+      "display_form": "spatio-",
+      "reviewed_class": "spatial_space_combining_form",
+      "position": [
+        "initial"
+      ],
+      "confidence": "high",
+      "rationale": "A Latin-derived combining form from spatium meaning space, or spatial and. Merriam-Webster records formations such as spatiography and spatiotemporal. It is a technical space-related element, not a general prefix meaning place in every context; review the semantic contribution and immediate structure of each target.",
+      "pos_patterns": [
+        "adjective→adjective",
+        "adverb→adverb",
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "spatiotemporal",
+        "spatiocultural",
+        "spatiochromatic",
+        "spatiodynamics",
+        "spatiomap"
+      ],
+      "source_ids": [
+        212
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

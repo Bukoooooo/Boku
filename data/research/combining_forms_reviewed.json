@@ -738,6 +738,208 @@
           "supports": "Explicitly defines cyto- as a combining form meaning cells."
         }
       ]
+    },
+    {
+      "form": "tele",
+      "display_form": "tele-",
+      "reviewed_class": "sense_specific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "over a long distance; far",
+          "origin": "Greek tēle- ‘far off’",
+          "examples": [
+            "telepathy",
+            "telescopic"
+          ]
+        },
+        {
+          "meaning": "connected with television or done using a telephone",
+          "origin": "modern clippings/abbreviations",
+          "examples": [
+            "teletext",
+            "telesales"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 293,
+      "caveats": [
+        "Oxford explicitly says television and telephone senses are abbreviations; keep them separate from the classical distance sense.",
+        "The candidate inventory includes other meanings such as complete/end/terminus that are not supported as senses of the productive English initial tele- combining form in this source.",
+        "The 293 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, tele-",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/tele",
+          "supports": "Explicitly labels tele- a combining form, distinguishes far/distance, television, and telephone senses, and identifies the latter two as abbreviations."
+        },
+        {
+          "name": "APA Dictionary of Psychology, tele-",
+          "url": "https://dictionary.apa.org/tele-",
+          "supports": "Corroborates distant/over-distance and television/telephone senses."
+        }
+      ]
+    },
+    {
+      "form": "radio",
+      "display_form": "radio-",
+      "reviewed_class": "sense_specific_combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "relating to radio waves or broadcasting",
+          "origin": "radio, ultimately radius/ray in some technical formations",
+          "examples": [
+            "radio-controlled",
+            "radiotelephone"
+          ]
+        },
+        {
+          "meaning": "relating to radioactivity or radiation",
+          "origin": "radius/ray and modern scientific formations",
+          "examples": [
+            "radiotherapy",
+            "radioactive"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 265,
+      "caveats": [
+        "Oxford distinguishes radio-wave/broadcasting and radioactivity senses; historical technical sources also record ray/radius and anatomical uses such as radio-carpal.",
+        "Standalone radio is a free noun/verb and must not be conflated with the bound combining form.",
+        "The 265 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, radio-",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/radio_3",
+          "supports": "Explicitly labels radio- a combining form and distinguishes radio/broadcasting from radioactivity."
+        },
+        {
+          "name": "Dictionary.com, radio-",
+          "url": "https://www.dictionary.com/browse/radio",
+          "supports": "Documents radiation, radio-wave, and radioactive senses."
+        }
+      ]
+    },
+    {
+      "form": "theo",
+      "display_form": "theo-",
+      "reviewed_class": "combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "connected with God or a god",
+          "origin": "Greek theos ‘god’",
+          "examples": [
+            "theology",
+            "theocracy",
+            "theocentric"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 14,
+      "caveats": [
+        "Oxford and Collins record the- as a related form before vowels; preserve this allomorph separately where evidenced.",
+        "Words such as Theodore may contain the same historical element but should not be accepted from string matching alone; proper names and opaque formations require special review.",
+        "The 14 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, theo-",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/theo_2",
+          "supports": "Explicitly identifies theo- as a combining form connected with God or a god, from Greek theos."
+        },
+        {
+          "name": "Collins English Dictionary, theo-",
+          "url": "https://www.collinsdictionary.com/dictionary/english/theo",
+          "supports": "Corroborates theo- and the- before a vowel, meaning God or gods."
+        }
+      ]
+    },
+    {
+      "form": "ferro",
+      "display_form": "ferro-",
+      "reviewed_class": "technical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "iron, especially in ferrous compounds or iron-containing alloys",
+          "origin": "Latin ferrum ‘iron’",
+          "examples": [
+            "ferrocyanide",
+            "ferromanganese",
+            "ferroconcrete"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 40,
+      "caveats": [
+        "This is a technical chemical/materials combining form; ferro- is associated especially with ferrous iron, while ferri- marks ferric iron in many chemical terms.",
+        "The 40 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "Oxford combining-form entry reproduced by SABDA, ferro-",
+          "url": "https://classic.net.bible.org/lexicon.php?word=ferro-",
+          "supports": "Records ferro- as a chemistry combining form for iron, especially ferrous compounds and iron-containing alloys, from Latin ferrum."
+        }
+      ]
+    },
+    {
+      "form": "ferri",
+      "display_form": "ferri-",
+      "reviewed_class": "technical_combining_form",
+      "position": [
+        "initial"
+      ],
+      "senses": [
+        {
+          "meaning": "iron, especially ferric iron or compounds containing iron in the trivalent state",
+          "origin": "Latin ferrum ‘iron’",
+          "examples": [
+            "ferricyanide",
+            "ferriferous"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "review_status": "reviewed_morpheme_class_only",
+      "matched_morphynet_prefix_edges": 8,
+      "caveats": [
+        "Ferri- and ferro- are related but not interchangeable: ferri- commonly indicates ferric iron, while ferro- commonly indicates ferrous iron.",
+        "Dictionary.com records ferr- as a variant before a vowel; preserve it as an allomorph where evidenced.",
+        "The 8 matched edges remain unreviewed individually."
+      ],
+      "sources": [
+        {
+          "name": "Dictionary.com, ferri-",
+          "url": "https://www.dictionary.com/browse/ferri",
+          "supports": "Identifies ferri- as a combining form for iron/ferric, gives ferr- before vowels, and distinguishes ferro-."
+        },
+        {
+          "name": "Oxford combining-form entry reproduced by SABDA, ferri-",
+          "url": "https://classic.net.bible.org/lexicon.php?word=ferri-",
+          "supports": "Records the chemical combining form containing iron, especially ferric compounds, from Latin ferrum."
+        }
+      ]
     }
   ]
 }

@@ -57,6 +57,7 @@ class DirectedGraphExportTest(unittest.TestCase):
                 "evidence": "MorphyNet English derivational morphology v1",
                 "validation": {"status": "review_required", "review_reasons": ["base_not_found"]},
                 "connectivity_excluded": True, "partition_reason": "prefix_relation_base_not_found_in_target",
+                "source_cluster": 0, "target_cluster": 1,
             }
             spelling_exception = {
                 "source": "accelerate", "target": "decelerate", "source_pos": "verb", "target_pos": "verb",
@@ -64,6 +65,7 @@ class DirectedGraphExportTest(unittest.TestCase):
                 "evidence": "MorphyNet English derivational morphology v1",
                 "validation": {"status": "review_required", "review_reasons": ["prefix_relation_base_not_found_in_target"]},
                 "connectivity_excluded": True, "partition_reason": "prefix_relation_base_not_found_in_target",
+                "source_cluster": 0, "target_cluster": 1,
             }
             generic_prefix_one = {
                 "source": "prefix", "target": "petrodollar", "source_pos": "noun", "target_pos": "noun",
@@ -71,6 +73,7 @@ class DirectedGraphExportTest(unittest.TestCase):
                 "evidence": "MorphyNet English derivational morphology v1",
                 "validation": {"status": "review_required", "review_reasons": ["prefix_relation_base_not_found_in_target"]},
                 "connectivity_excluded": True, "partition_reason": "prefix_relation_base_not_found_in_target",
+                "source_cluster": 0, "target_cluster": 1,
             }
             generic_prefix_two = {
                 "source": "prefix", "target": "unisex", "source_pos": "noun", "target_pos": "adjective",
@@ -78,6 +81,15 @@ class DirectedGraphExportTest(unittest.TestCase):
                 "evidence": "MorphyNet English derivational morphology v1",
                 "validation": {"status": "review_required", "review_reasons": ["prefix_relation_base_not_found_in_target"]},
                 "connectivity_excluded": True, "partition_reason": "prefix_relation_base_not_found_in_target",
+                "source_cluster": 0, "target_cluster": 1,
+            }
+            intra_edge = {
+                "source": "gamma", "target": "beta", "source_pos": "noun", "target_pos": "noun",
+                "morpheme": "x", "type": "prefix", "source_rows": [103],
+                "evidence": "MorphyNet English derivational morphology v1",
+                "validation": {"status": "review_required", "review_reasons": ["prefix_relation_base_not_found_in_target"]},
+                "connectivity_excluded": True, "partition_reason": "prefix_relation_base_not_found_in_target",
+                "source_cluster": 0, "target_cluster": 0,
             }
             audit = {"groups": [{
                 "source_component_index": 4, "source_base_candidates": ["alpha"],
@@ -85,8 +97,17 @@ class DirectedGraphExportTest(unittest.TestCase):
                     "cluster_index": 0, "base_candidates": ["alpha", "gamma"], "member_count": 4,
                     "review_reasons": ["multiple_boku_base_candidates_need_review"],
                     "members": members, "relationships": edges,
+                }, {
+                    "cluster_index": 1, "base_candidates": [], "member_count": 4,
+                    "review_reasons": [],
+                    "members": [
+                        {"word": "other", "pos": ["noun"], "status": "source_attested_not_in_boku", "lexical_validation": {"wordnet_pos": ["noun"]}},
+                        {"word": "decelerate", "pos": ["verb"], "status": "source_attested_not_in_boku", "lexical_validation": {"wordnet_pos": ["verb"]}},
+                        {"word": "petrodollar", "pos": ["noun"], "status": "source_attested_not_in_boku", "lexical_validation": {"wordnet_pos": ["noun"]}},
+                        {"word": "unisex", "pos": ["adjective"], "status": "source_attested_not_in_boku", "lexical_validation": {"wordnet_pos": ["adjective"]}},
+                    ], "relationships": [],
                 }],
-                "quarantined_cross_cluster_edges": [cross_edge, spelling_exception, generic_prefix_one, generic_prefix_two],
+                "quarantined_cross_cluster_edges": [cross_edge, spelling_exception, generic_prefix_one, generic_prefix_two, intra_edge],
             }]}
             source = root / "audit.json"
             source.write_text(json.dumps(audit), encoding="utf-8")
@@ -153,6 +174,13 @@ class DirectedGraphExportTest(unittest.TestCase):
             self.assertFalse(exported[11]["morpheme_classification_candidate"]["approved"])
             self.assertTrue(exported[99]["connectivity_excluded"])
             self.assertEqual(exported[99]["partition_status"], "cross_cluster_review")
+            self.assertEqual(exported[103]["partition_status"], "intra_cluster_quarantined_review")
+            self.assertEqual(result["stats"]["cross_cluster_review_edges"], 4)
+            self.assertEqual(result["stats"]["intra_cluster_quarantined_edges"], 1)
+            self.assertEqual(result["stats"]["connectivity_excluded_edges"], 5)
+            self.assertEqual(len(result["source_components"][0]["cross_cluster_edge_ids"]), 4)
+            self.assertEqual(len(result["source_components"][0]["intra_cluster_quarantined_edge_ids"]), 1)
+            self.assertEqual(len(result["source_components"][0]["quarantined_edge_ids"]), 5)
             self.assertNotIn("prefix#noun", nodes)
             self.assertNotEqual(exported[101]["source_node_id"], exported[102]["source_node_id"])
             self.assertTrue(nodes[exported[101]["source_node_id"]]["generic_placeholder"])
@@ -177,7 +205,7 @@ class DirectedGraphExportTest(unittest.TestCase):
             self.assertTrue(sense_review_report.exists())
             self.assertTrue(prefix_sense_review_report.exists())
             prefix_sense_text = prefix_sense_review_report.read_text(encoding="utf-8")
-            self.assertIn("Cross-cluster prefix sense review", prefix_sense_text)
+            self.assertIn("Quarantined prefix sense review", prefix_sense_text)
             self.assertIn("accelerate#verb -> decelerate#verb", prefix_sense_text)
             self.assertIn("WordNet glosses: none available.", prefix_sense_text)
             self.assertIn("Human decision:** pending", prefix_sense_text)

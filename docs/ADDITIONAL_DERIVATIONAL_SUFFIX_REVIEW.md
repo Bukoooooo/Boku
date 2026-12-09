@@ -155,3 +155,27 @@ Evidence: Oxford Advanced Learner's Dictionary [`-wide`](https://www.oxfordlearn
 The MorphyNet inventory contains 106 source records labelled `-wide`, 93 labelled `-free`, 99 labelled `-wear`, 82 labelled `-gate`, and 73 labelled `-most`. These 453 records are annotation counts, not verified relationships. The automated triage rules send all supported POS patterns to sense review. In particular, the -wear boundary between compounding and suffixation, the two senses of -free, scandal semantics for -gate, and spatial superlative semantics for -most must be checked edge by edge.
 
 All edge decisions remain pending. No source graph or production data is modified.
+
+
+## Seventh batch: technical, historical, surname, and compound-forming endings
+
+Ten further high-frequency labels have been classified. Several are not ordinary bound suffixes:
+
+| Form | Classification | Main sense / caution |
+|---|---|---|
+| `-in` | Technical chemical noun suffix | Names certain compounds, proteins, enzymes, hormones, cell components, antibodies, and pharmaceuticals; specialized rather than general-purpose. |
+| `-le` | Historical homonymous suffixes | Several distinct histories and functions: diminutive, instrumental/agentive, adjectival, and frequentative/diminutive verb patterns. The spelling alone is not one morpheme. |
+| `-o` | Colloquial and clipping suffix | Informal shortenings and slang/familiarity formations; clipping and suffixation must be separated. |
+| `-son` | Patronymic/matronymic surname suffix | Forms surnames from personal names; often inherited and no longer semantically transparent for current bearers. |
+| `-woman` | Gendered free compound/combining element | Role and profession compounds; not a bound suffix. Gender-neutral role terms are often preferred in contemporary usage. |
+| `-ville` | Toponymic/informal locative suffixoid | Real place names and playful nonce names for a place, condition, or situation. |
+| `-work` | Free compound element | The independent noun `work` as a second element in activity, product, material, or result compounds. |
+| `-land` | Free geographic compound element | The independent noun `land` in compounds and place names; not a general bound suffix. |
+| `-side` | Locative compound-forming suffixoid | Nouns, adjectives, and adverbs denoting an area alongside or a position relative to a landmark/boundary; compound/suffixoid boundary retained. |
+| `-fest` | Event-forming combining form | From German `Fest`, used for festivals, gatherings, special occasions, and colloquial event names. |
+
+Evidence: Taber's Medical Dictionary [`-in`](https://www.tabers.com/tabersonline/view/Tabers-Dictionary/758447/all/_in); World English Historical Dictionary [`-le`](https://wehd.com/53/-le.html), Etymonline [`-le`](https://www.etymonline.com/word/-le), and the scholarly article [*On the Diminutive in English*](https://litere.uvt.ro/publicatii/BAS/pdf/no/bas_2011_articles/27%20321-332.pdf); Collins [`-o`](https://www.collinsdictionary.com/us/dictionary/english/o), Etymonline [`-o`](https://www.etymonline.com/word/-o), and Elisa Mattiello, [*An Introduction to English Slang*](https://arpi.unipi.it/retrieve/e0d6c926-ccc9-fcf8-e053-d805fe0aa794/An%20Introduction%20to%20English%20Slang_2008.pdf); *The Oxford Dictionary of Family Names in Britain and Ireland* and the BMJ article [“Medical patronymics, metronymics, and papponymics”](https://www.bmj.com/content/376/bmj.o437); Collins [`-woman`](https://www.collinsdictionary.com/us/dictionary/english/woman) and *The Cambridge Grammar of the English Language*; Cambridge [`-ville`](https://dictionary.cambridge.org/dictionary/english/ville), Collins [`-ville`](https://www.collinsdictionary.com/us/dictionary/english/ville), and Etymonline; Cambridge's [compound-word guidance](https://dictionary.cambridge.org/grammar/british-grammar/compound-words); Oxford [`-fest`](https://www.oxfordlearnersdictionaries.com/us/definition/american_english/fest), Etymonline [`-fest`](https://www.etymonline.com/word/-fest), and Mattiello's discussion of the combining form.
+
+The MorphyNet inventory contains 125 source records labelled `-in`, 110 `-le`, 106 `-o`, 103 `-son`, 100 `-woman`, 94 `-ville`, 93 `-work`, 89 `-land`, 89 `-side`, and 76 `-fest`. These 985 source records are annotation counts, not verified relationships. The automated triage rules send supported POS patterns to sense review; no positive automatic edge rule is added. Free compound elements, historical homonyms, clippings, proper names, and specialist terminology require individual inspection.
+
+All edge decisions remain pending. No production vocabulary, family graph, or live application data is modified.

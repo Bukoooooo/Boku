@@ -107,6 +107,7 @@ def compact(index):
         "nodes": node_rows,
         "lemma_index": index.get("lemma_index", {}),
         "multi_pos_lemmas": index.get("multi_pos_lemmas", {}),
+        "shared_nodes": index.get("shared_nodes", []),
         "neighborhood_fields": NEIGHBORHOOD_FIELDS,
         "neighborhoods": neighborhood_rows,
         "edge_fields": EDGE_FIELDS,

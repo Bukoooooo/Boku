@@ -58,3 +58,26 @@ The first pass draws on Cambridge's overview of common English prefixes, Oxford'
 - Form-level classification is not edge-level validation.
 - All matching source edges remain pending individual review.
 - No family membership is created, no source edge is removed, and no production vocabulary or app file is modified.
+
+
+## Third pass: scientific and numerical prefix labels
+
+Nine further high-frequency labels have been classified, selected from the MorphyNet affix inventory by edge count. They account for 942 source edge records in total:
+
+| Label | Inventory edge records | First-pass sense |
+|---|---:|---|
+| `tetra-` | 117 | four |
+| `phyto-` | 114 | plant or vegetation |
+| `cardio-` | 105 | heart |
+| `allo-` | 102 | other, different; specialized chemical isomer sense |
+| `meso-` | 102 | middle or median |
+| `myo-` | 102 | muscle |
+| `phospho-` | 101 | phosphorus, phosphoric acid, or phosphate-related biochemical group |
+| `xeno-` | 100 | foreign, strange, alien, or guest |
+| `exo-` | 99 | outside, outer, external, or beyond |
+
+The review preserves documented allomorphs where relevant: `phyt-`, `my-`, `phosph-`, `all-`, and `xen-`. It also keeps specialized meanings separate. In particular, `phospho-` is treated as a biochemical nomenclature element, while `allo-` has a general other/different sense and a specialized chemistry sense. `cardio-` as a combining form is not conflated with the clipped standalone noun *cardio* for aerobic exercise.
+
+Evidence includes Collins English Dictionary, Oxford Advanced Learner's Dictionary, the Language Portal of Canada, MedlinePlus, and the IUPAC Compendium of Chemical Terminology. Each reviewed label has its own source references in the machine-readable inventory.
+
+This remains form-level classification only. It does not establish that every MorphyNet edge using one of these labels is a valid direct derivation. The 942 matching source edges remain individually unapproved and require edge-level review.

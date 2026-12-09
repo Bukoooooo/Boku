@@ -306,3 +306,27 @@ Evidence: Oxford [bound](https://www.oxfordlearnersdictionaries.com/us/definitio
 The MorphyNet inventory contains 27 source records labelled -bound, 26 -ologist, 25 -bot, 24 -centric, 24 -emia, 25 -oma, 25 -ious, and 25 -icity, for 201 source annotations. These counts are not verified relationships. All supported POS patterns are routed to individual sense review. The -bound records are treated as compounds; -ologist and -bot as combining forms; -emia and -oma as technical medical suffixes; -ious as an allomorphic variant of -ous; and -icity as a layered -ic + -ity sequence. No edge or production approvals are created.
 
 All human edge decisions remain pending. No production vocabulary or family graph is changed by form classification.
+
+## Fourteenth batch: specialized suffixes, compounds, and sensitive libfixes
+
+Nine more labels have been reviewed. Their distinct functions and register constraints are preserved:
+
+| Form | Classification | Main sense / caution |
+|---|---|---|
+| -phobe | Person-noun combining form | Nouns for a person or thing with a strong fear, hatred, or aversion to the named thing; corresponds to -phobia and -phobic. |
+| -ana | Collection/memorabilia noun suffix | Collection of objects, facts, stories, or sayings associated with a person, place, period, or field; variant -iana. |
+| -ty | Two homonymous suffixes | Old English -tig in multiples of ten (twenty, thirty) and Latin/Old French -té/-tas in abstract quality nouns (cruelty, safety). Keep the two senses separate. |
+| -yl | Chemical radical suffix | Technical chemical suffix used to name radicals/substituent groups under systematic nomenclature. |
+| -aceous | Learned adjective suffix | Relating to, belonging to, resembling, or made of; especially scientific/botanical. Distinguish it from -acious, where -ac- belongs to the stem and -ious is the suffix. |
+| -person | Gender-neutral role/number compound element | Forms role nouns and number-based adjectives (chairperson, two-person). It is a combining form/free element, not always a bound suffix. |
+| -off | Particle-derived compound noun element | Competition/event nouns (bake-off, dance-off) and lexicalized phrasal-verb nouns (drop-off, brush-off). These are distinct patterns, not one unrestricted suffix. |
+| -ass | Vulgar colloquial intensifying/nominalizing element | A US colloquial form used as an intensifier and sometimes to form person nouns. Register is vulgar; linguistic analyses differ on suffix, clitic, and constructional status. Not a neutral learner-facing pattern. |
+| -tard | Highly derogatory ableist libfix | Extracted from a slur and used in insulting coinages. Included only for morphological documentation; no learner examples and no production approval. |
+
+Evidence: Collins [-phobe](https://www.collinsdictionary.com/us/english-language-learning/phobe) and Cambridge [-phobe](https://dictionary.cambridge.org/dictionary/english/phobe); Oxford [-ana](https://www.oxfordlearnersdictionaries.com/definition/english/ana); Collins [-ty](https://www.collinsdictionary.com/dictionary/english/ty) and Etymonline [-ty](https://www.etymonline.com/word/-ty); IUPAC [Blue Book, radical suffix -yl](https://iupac.qmul.ac.uk/BlueBook/P7.html); Collins [-aceous](https://www.collinsdictionary.com/dictionary/english/aceous); Collins [-person](https://www.collinsdictionary.com/dictionary/english/person); Cambridge [-off](https://dictionary.cambridge.org/dictionary/english/off); Collins [-ass](https://www.collinsdictionary.com/dictionary/english/ass), Siddiqi (2011), [The English intensifier ass](https://www.ledonline.it/snippets/allegati/snippets23006.pdf), and Sánchez Fajardo (2022), [Pejorative Suffixes and Combining Forms in English](https://doi.org/10.1075/slcs.222); Zwicky (2010), [Libfixes](https://arnoldzwicky.org/2010/01/23/libfixes/), and Berry (2022), [Neologasming: Topics in Modern English Word Formation](https://ling.yale.edu/media/225/download?inline=).
+
+The MorphyNet inventory contains 24 source records labelled -phobe, 25 -ana, 26 -ty, 26 -yl, 23 -aceous, 23 -person, 22 -off, 32 -ass, and 34 -tard, for 235 source annotations. These counts are not verified relationships. All supported POS patterns are routed to human sense review. The -ty homonyms remain separate; -person and -off are compound/particle elements; -ass and -tard are marked for register and sensitivity, with no learner-facing examples. No edge or production approvals are created.
+
+Two other high-frequency surface labels remain deliberately unclassified: -ce appears in records whose actual morphology is usually -ance/-ence with stem alternation, not a suffix -ce; -sies appears in playful or plural-like forms and needs a separate inflection/nonce-word analysis. Neither is promoted to a derivational suffix based on its spelling alone.
+
+All human edge decisions remain pending. No production vocabulary or family graph is changed by form classification.

@@ -100,10 +100,11 @@ python scripts/export_directed_word_family_graph.py \
   --out build/word-family-directed-graph.json \
   --report build/word-family-directed-graph.md \
   --prefix-review-report build/word-family-prefix-review.md \
-  --multiple-parent-report build/word-family-multiple-parent-review.md
+  --multiple-parent-report build/word-family-multiple-parent-review.md \
+  --cluster-review-report build/word-family-cluster-review.md
 ```
 
-The exporter creates POS-specific lexical nodes and directed source-to-target edges. It preserves source rows, source dataset metadata, validation results, and cross-cluster review links. It reports nodes with multiple incoming edges, cycle edges, unresolved POS placeholders, and integrity warnings. Cross-cluster prefix links receive a string-based triage label (exact/near base, distant stem, generic placeholder, or no obvious alignment); these labels are only for review prioritization and are not lexical or morphological proof. The separate `build/word-family-prefix-review.md` report lists every quarantined edge with its source row, POS, cluster IDs, and validation warnings. The `build/word-family-multiple-parent-review.md` report lists nodes with three or more incoming edges and their parent paths, while summarizing nodes with exactly two incoming edges. Multiple parents are not automatically errors. The exporter does not approve family boundaries. The resulting graph is a research artifact, not the production family schema.
+The exporter creates POS-specific lexical nodes and directed source-to-target edges. It preserves source rows, source dataset metadata, validation results, and cross-cluster review links. It reports nodes with multiple incoming edges, cycle edges, unresolved POS placeholders, and integrity warnings. Cross-cluster prefix links receive a string-based triage label (exact/near base, distant stem, generic placeholder, or no obvious alignment); these labels are only for review prioritization and are not lexical or morphological proof. The separate `build/word-family-prefix-review.md` report lists every quarantined edge with its source row, POS, cluster IDs, and validation warnings. The `build/word-family-multiple-parent-review.md` report lists nodes with three or more incoming edges and their parent paths, while summarizing nodes with exactly two incoming edges. The `build/word-family-cluster-review.md` report lists all large clusters and clusters with multiple Boku base candidates, including high-degree nodes to help review family boundaries. Multiple parents and multiple base candidates are not automatically errors. The exporter does not approve family boundaries. The resulting graph is a research artifact, not the production family schema.
 
 ## Tests
 

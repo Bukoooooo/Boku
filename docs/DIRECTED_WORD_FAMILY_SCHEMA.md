@@ -32,7 +32,7 @@ Examples:
 - `separation#noun`
 - `necessarily#adverb`
 
-If POS is unknown, use an explicit `unknown` value and keep the node unresolved. Do not silently merge it with a known-POS node. Sense identity can be added later when a source provides reliable sense identifiers; POS alone does not resolve homographs.
+If POS is unknown, use an explicit `unknown` value and keep the node unresolved. Do not silently merge it with a known-POS node. Sense identity can be added later when a source provides reliable sense identifiers; POS alone does not resolve homographs. The current research validator now stores up to eight WordNet synset glosses per lemma, with POS and synset lemmas. These glosses are contextual evidence for human sense review, not proof of derivation or family membership.
 
 Suggested node fields:
 
@@ -43,7 +43,7 @@ Suggested node fields:
 | `normalized_lemma` | Matching key, without changing display spelling |
 | `pos` | Source-supported part of speech |
 | `boku_status` | Existing entry, missing entry, or unknown |
-| `lexical_evidence` | SCOWL, WordNet, Boku metadata, and future dictionary evidence |
+| `lexical_evidence` | SCOWL, WordNet POS and synset glosses, Boku metadata, and future dictionary evidence |
 | `sense_status` | Unchecked, sense-checked, ambiguous, or disputed |
 | `review_status` | Candidate, accepted, rejected, or needs review |
 

@@ -30,7 +30,7 @@ class DirectedGraphExportTest(unittest.TestCase):
                  "evidence": "MorphyNet English derivational morphology v1",
                  "validation": {"status": "candidate", "review_reasons": []}},
                 {"source": "gamma", "target": "beta", "source_pos": "noun", "target_pos": "noun",
-                 "morpheme": "g", "type": "prefix", "source_rows": [11],
+                 "morpheme": "magneto", "type": "prefix", "source_rows": [11],
                  "evidence": "MorphyNet English derivational morphology v1",
                  "validation": {"status": "candidate", "review_reasons": []}},
                 {"source": "beta", "target": "alpha", "source_pos": "noun", "target_pos": "noun",
@@ -137,6 +137,11 @@ class DirectedGraphExportTest(unittest.TestCase):
             self.assertEqual(exported[10]["target_node_id"], "beta#noun")
             self.assertEqual(exported[10]["source_evidence"]["dataset"],
                              "MorphyNet English derivational morphology v1")
+            self.assertEqual(exported[11]["morpheme_type"], "prefix")
+            self.assertEqual(exported[11]["morpheme"], "magneto")
+            self.assertEqual(exported[11]["morpheme_classification_candidate"]["candidate_class"],
+                             "initial_combining_form_candidate")
+            self.assertFalse(exported[11]["morpheme_classification_candidate"]["approved"])
             self.assertTrue(exported[99]["connectivity_excluded"])
             self.assertEqual(exported[99]["partition_status"], "cross_cluster_review")
             self.assertNotIn("prefix#noun", nodes)
@@ -163,6 +168,8 @@ class DirectedGraphExportTest(unittest.TestCase):
             self.assertTrue(sense_review_report.exists())
             self.assertIn("a sample definition", sense_review_report.read_text(encoding="utf-8"))
             self.assertEqual(result["stats"]["clusters_with_multiple_boku_anchors"], 1)
+            self.assertTrue(combining_form_report.exists())
+            self.assertIn("magneto", combining_form_report.read_text(encoding="utf-8"))
             cluster_details = result["cluster_review_details"][0]
             self.assertIn("beta#noun", {
                 node["node_id"] for node in cluster_details["potential_bridge_nodes"]

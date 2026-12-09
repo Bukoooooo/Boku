@@ -202,6 +202,82 @@
     {
       "name": "Etymonline, -most suffix",
       "url": "https://www.etymonline.com/word/-most"
+    },
+    {
+      "name": "Taber's Medical Dictionary, -in suffix",
+      "url": "https://www.tabers.com/tabersonline/view/Tabers-Dictionary/758447/all/_in"
+    },
+    {
+      "name": "World English Historical Dictionary, -le suffix",
+      "url": "https://wehd.com/53/-le.html"
+    },
+    {
+      "name": "Etymonline, -le",
+      "url": "https://www.etymonline.com/word/-le"
+    },
+    {
+      "name": "On the Diminutive in English, -le discussion",
+      "url": "https://litere.uvt.ro/publicatii/BAS/pdf/no/bas_2011_articles/27%20321-332.pdf#page=5"
+    },
+    {
+      "name": "Collins English Dictionary, -o suffix",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/o"
+    },
+    {
+      "name": "Etymonline, -o",
+      "url": "https://www.etymonline.com/word/-o"
+    },
+    {
+      "name": "Mattiello, An Introduction to English Slang, -o",
+      "url": "https://arpi.unipi.it/retrieve/e0d6c926-ccc9-fcf8-e053-d805fe0aa794/An%20Introduction%20to%20English%20Slang_2008.pdf#page=69"
+    },
+    {
+      "name": "The Oxford Dictionary of Family Names in Britain and Ireland, -son",
+      "url": "https://api.pageplace.de/preview/DT0400.9780192527479_A30390808/preview-9780192527479_A30390808.pdf#page=22"
+    },
+    {
+      "name": "BMJ, Medical patronymics, metronymics, and papponymics",
+      "url": "https://www.bmj.com/content/376/bmj.o437"
+    },
+    {
+      "name": "Collins English Dictionary, -woman combining form",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/woman"
+    },
+    {
+      "name": "The Cambridge Grammar of the English Language, man-/woman compounds",
+      "url": "https://content.fimsschools.com/academy.fims.org.pk/The%20Cambridge%20Grammar%20of%20the%20English%20Language.pdf#page=1692"
+    },
+    {
+      "name": "Cambridge Dictionary, -ville suffix",
+      "url": "https://dictionary.cambridge.org/dictionary/english/ville"
+    },
+    {
+      "name": "Collins English Dictionary, -ville combining form",
+      "url": "https://www.collinsdictionary.com/us/dictionary/english/ville"
+    },
+    {
+      "name": "Etymonline, -ville",
+      "url": "https://www.etymonline.com/word/-ville"
+    },
+    {
+      "name": "Cambridge Dictionary, compound words",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/compound-words"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, side",
+      "url": "https://www.oxfordlearnersdictionaries.com/definition/english/side_1"
+    },
+    {
+      "name": "Oxford Advanced Learner's Dictionary, -fest combining form",
+      "url": "https://www.oxfordlearnersdictionaries.com/us/definition/american_english/fest"
+    },
+    {
+      "name": "Etymonline, -fest",
+      "url": "https://www.etymonline.com/word/-fest"
+    },
+    {
+      "name": "Mattiello, An Introduction to English Slang, -fest combining form",
+      "url": "https://arpi.unipi.it/retrieve/e0d6c926-ccc9-fcf8-e053-d805fe0aa794/An%20Introduction%20to%20English%20Slang_2008.pdf#page=122"
     }
   ],
   "records": [
@@ -2154,6 +2230,257 @@
       "source_ids": [
         46,
         47
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:in",
+      "morpheme": "in",
+      "classification": "technical_chemical_noun_forming_suffix",
+      "confidence": "high",
+      "rationale": "A specialized chemistry/biochemistry noun-forming suffix, often treated as a variant or clipping of -ine, used in names of compounds such as proteins, enzymes, hormones, tissue and cell components, antibodies, and pharmaceuticals (pepsin, insulin, myosin, agglutinin, streptomycin). It is not a general-purpose English noun suffix; many apparent -in endings are unrelated. Confirm the scientific sense and immediate base for each candidate.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "adrenal→adrenalin",
+        "actin→actinin",
+        "peps→pepsin (specialist formation)",
+        "streptomy→streptomycin (specialist formation)"
+      ],
+      "source_ids": [
+        48
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:le",
+      "morpheme": "le",
+      "classification": "historical_homonymous_multisense_suffixes",
+      "confidence": "medium",
+      "rationale": "The final sequence -le represents several historical suffixes and word-forming patterns rather than one uniform modern morpheme. Attested functions include diminutive nouns, agentive or instrumental nouns, adjectives of tendency, and expressive/frequentative or diminutive verbs (nibble, babble, crackle, twinkle). Many words ending in -le are lexicalized or derive from unrelated historical sources. Never infer a relationship from the final letters alone.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→verb",
+        "verb→noun",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "pebble (historical diminutive)",
+        "handle (instrument noun)",
+        "nibble (diminutive action)",
+        "babble (frequentative)",
+        "crackle (frequentative)"
+      ],
+      "source_ids": [
+        49,
+        50,
+        51
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:o",
+      "morpheme": "o",
+      "classification": "colloquial_and_clipping_suffix",
+      "confidence": "high",
+      "rationale": "An informal English word-forming ending used in at least two different ways: clipping or shortening longer nouns (ammo, condo, limo, promo), and adding a colloquial/slang suffix to nouns or adjectives to form familiar, humorous, or often derogatory nouns/adjectives (kiddo, cheapo, pinko, sicko, weirdo, wino). The clipped forms and genuinely suffixal derivatives must be distinguished; not every word ending in -o contains this suffix.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun",
+        "adjective→adjective",
+        "noun→adjective"
+      ],
+      "illustrative_examples": [
+        "kid→kiddo",
+        "cheap→cheapo",
+        "sick→sicko",
+        "weird→weirdo",
+        "ammunition→ammo (clipping, not suffixation)"
+      ],
+      "source_ids": [
+        52,
+        53,
+        54
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:son",
+      "morpheme": "son",
+      "classification": "patronymic_matronymic_surname_suffix",
+      "confidence": "high",
+      "rationale": "A historical surname-forming suffix added to a personal name or surname to form a patronymic or matronymic family name (Johnson, Adamson, Anderson). In most English-speaking contexts these forms have become hereditary surnames and no longer transparently mean that the current bearer is the child of the named person. Keep surname morphology separate from ordinary lexical word families and verify that each source is a genuine name base.",
+      "pos_patterns": [
+        "noun→noun"
+      ],
+      "illustrative_examples": [
+        "Adam→Adamson",
+        "John→Johnson",
+        "Anders→Anderson"
+      ],
+      "source_ids": [
+        55,
+        56
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:woman",
+      "morpheme": "woman",
+      "classification": "gendered_free_compound_and_combining_element",
+      "confidence": "high",
+      "rationale": "The free noun woman functions as a second element/combining form in role and profession nouns (chairwoman, forewoman, spokeswoman, businesswoman). These are compounds, not ordinary bound suffix derivations. Usage is gender-specific and many contemporary contexts prefer gender-neutral role terms; preserve lexical distinctions without assuming that every role has or needs a -woman counterpart.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "chair→chairwoman",
+        "business→businesswoman",
+        "spokes→spokeswoman",
+        "fore→forewoman"
+      ],
+      "source_ids": [
+        57,
+        58
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:ville",
+      "morpheme": "ville",
+      "classification": "toponymic_and_informal_locative_suffixoid",
+      "confidence": "high",
+      "rationale": "A place-name-forming element derived from French ville 'town/city', used in established toponyms and in informal or humorous nonce formations naming a place, situation, condition, or quality (Louisville, Greenville, dullsville, panicville). The informal sense is especially common in US English and can be pejorative. Distinguish actual place names from playful locative formations and ordinary words ending in the letters -ville.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "Louis→Louisville",
+        "green→Greenville",
+        "dull→dullsville",
+        "panic→panicville"
+      ],
+      "source_ids": [
+        59,
+        60,
+        61
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:work",
+      "morpheme": "work",
+      "classification": "free_compound_element",
+      "confidence": "medium",
+      "rationale": "The independent noun work is a productive second element in English compounds naming an activity, process, product, material, craft, or result (artwork, beadwork, bodywork, framework, paperwork). These are compound formations with a free lexical element, not a bound suffix. The relation between the first element and the compound must be interpreted semantically; final spelling alone is not evidence.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "art→artwork",
+        "bead→beadwork",
+        "body→bodywork",
+        "paper→paperwork"
+      ],
+      "source_ids": [
+        62
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:land",
+      "morpheme": "land",
+      "classification": "free_geographic_compound_element",
+      "confidence": "medium",
+      "rationale": "The independent noun land is used as a second element in compounds and place names referring to territory, landscape, region, or an area characterized by the first element (farmland, grassland, woodland, Disneyland). It is a free compound element, not a general bound derivational suffix. Many toponyms have individual histories, and apparent forms such as island are not transparently formed by this modern pattern.",
+      "pos_patterns": [
+        "noun→noun",
+        "adjective→noun"
+      ],
+      "illustrative_examples": [
+        "farm→farmland",
+        "grass→grassland",
+        "wood→woodland",
+        "Disney→Disneyland"
+      ],
+      "source_ids": [
+        62,
+        63
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:side",
+      "morpheme": "side",
+      "classification": "locative_compound_forming_suffixoid",
+      "confidence": "medium",
+      "rationale": "The free noun side is used in a productive locative pattern forming nouns, adjectives, and adverbs for an area alongside or a position next to/relative to a landmark or boundary (riverside, bedside, beachside, airside, planetside). Some formations are lexical compounds, others behave suffixoidally, and some are proper place names. Preserve this boundary distinction and verify the target's locative meaning.",
+      "pos_patterns": [
+        "noun→noun",
+        "noun→adjective",
+        "noun→adverb",
+        "adjective→adjective"
+      ],
+      "illustrative_examples": [
+        "river→riverside",
+        "bed→bedside",
+        "beach→beachside",
+        "air→airside",
+        "planet→planetside"
+      ],
+      "source_ids": [
+        62,
+        63
+      ],
+      "edge_review_status": "pending",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "affix_id": "suffix:fest",
+      "morpheme": "fest",
+      "classification": "event_forming_combining_form",
+      "confidence": "high",
+      "rationale": "An American English combining form borrowed from German Fest 'festival', used in colloquial compounds to denote a festival, gathering, special occasion, or prolonged event associated with the first element (Oktoberfest, jazzfest, talkfest, bookfest, gabfest, smokefest). Some formations are playful or pejorative. Keep it distinct from the independent English word fest and inspect the event sense.",
+      "pos_patterns": [
+        "noun→noun",
+        "verb→noun"
+      ],
+      "illustrative_examples": [
+        "jazz→jazzfest",
+        "talk→talkfest",
+        "book→bookfest",
+        "smoke→smokefest",
+        "gab→gabfest"
+      ],
+      "source_ids": [
+        64,
+        65,
+        66
       ],
       "edge_review_status": "pending",
       "edge_approved": false,

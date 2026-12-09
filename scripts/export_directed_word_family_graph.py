@@ -39,7 +39,7 @@ def resolve_edge_pos(edge_value, member):
 
 
 def make_edge(edge, source_member, target_member, component_index,
-              cluster_index, partition_status):
+              cluster_index, partition_status, source_manifest):
     source_pos = resolve_edge_pos(edge.get("source_pos"), source_member)
     target_pos = resolve_edge_pos(edge.get("target_pos"), target_member)
     source_word = norm(edge.get("source"))
@@ -64,6 +64,10 @@ def make_edge(edge, source_member, target_member, component_index,
         "morpheme": edge.get("morpheme", ""),
         "source_evidence": {
             "dataset": edge.get("evidence", "unknown"),
+            "source_name": source_manifest.get("name"),
+            "source_url": source_manifest.get("url"),
+            "license": source_manifest.get("license"),
+            "source_sha256": source_manifest.get("sha256"),
             "source_rows": rows,
         },
         "validation": edge.get("validation", {
@@ -165,6 +169,7 @@ def main():
     args = parser.parse_args()
 
     audit = json.loads(args.graph_audit.read_text(encoding="utf-8"))
+    source_manifest = audit.get("source", {})
     nodes, edges, clusters, components = {}, [], [], []
     edge_ids = set()
     stats = Counter()
@@ -189,7 +194,7 @@ def main():
                 source_member = member_by_word.get(source_word, {})
                 target_member = member_by_word.get(target_word, {})
                 record = make_edge(edge, source_member, target_member, component_index,
-                                   cluster_index, "connected")
+                                   cluster_index, "connected", source_manifest)
                 for endpoint, lemma, pos in (
                     ("source_node_id", source_word, record["source_pos"]),
                     ("target_node_id", target_word, record["target_pos"]),
@@ -226,7 +231,7 @@ def main():
             source_word, target_word = norm(edge.get("source")), norm(edge.get("target"))
             source_pos = norm(edge.get("source_pos")) or "unknown"
             target_pos = norm(edge.get("target_pos")) or "unknown"
-            record = make_edge(edge, {}, {}, component_index, None, "cross_cluster_review")
+            record = make_edge(edge, {}, {}, component_index, None, "cross_cluster_review", source_manifest)
             # Quarantined edges may not belong to a retained cluster; keep explicit placeholders.
             ensure_placeholder(nodes, source_word, record["source_pos"], component_index, None)
             ensure_placeholder(nodes, target_word, record["target_pos"], component_index, None)
@@ -268,6 +273,10 @@ def main():
             "multiple_incoming_edges_allowed": True,
             "cycles_are_reviewed_not_silently_removed": True,
             "source_relationships_are_preserved": True,
+        },
+        "input_provenance": {
+            "primary_source": source_manifest,
+            "validation_sources": audit.get("validation_sources", {}),
         },
         "stats": dict(stats),
         "nodes": sorted(nodes.values(), key=lambda item: item["node_id"]),

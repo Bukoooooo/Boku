@@ -268,3 +268,17 @@
 - Added direct Etymonline entries for beautify and beautician to the beauty evidence note.
 - Added the action entry to the act evidence note, directly supporting its derivation from Latin actio and agere.
 - These additions strengthen source coverage for the stated family interpretations; they do not change any family or edge decision.
+
+
+## 2026-12-10: Separate true boundary proposals from intra-cluster quarantined links
+
+- Inspected the latest complete research workflow, run #677, artifact 16339810632.
+- The graph audit still contains 5,841 source components, 6,027 exploratory clusters, 146 split source components, and 202 connectivity-excluded relationships.
+- Corrected the directed exporter to classify those 202 links by their endpoint cluster assignments: 188 true cross-cluster links, 14 intra-cluster quarantined links, and 0 unresolved cluster assignments.
+- The 188 true cross-cluster links form 188 pending, provenance-complete boundary proposals. All 146 split source components are covered; none is missing a proposal. The 14 intra-cluster links remain in their own review queue and are not mislabeled as family-boundary proposals.
+- All quarantined links remain preserved with their source rows, POS annotations, validation warnings, and surface-triage notes. No edge is automatically approved or rejected.
+- The compact POS-aware lookup index contains 138,385 lexical nodes, 16,059 candidate neighborhoods, and 129,157 candidate edges. All candidate edge records resolve to graph edges and retain source provenance; 0 neighborhoods and 0 edges are approved.
+- The affix alignment audit covers 1,762 labels; 1,190 labels and 3,993 edge records remain unclassified. Surface alignment is diagnostic only.
+- The named-family audit finds all 40 expected forms across five diagnostic families. The necessary family remains split into two exploratory clusters, supporting a pending shared-root review under Latin necesse with multiple English anchors and no invented direct necessary -> necessity edge.
+- The directed family compiler emits 0 approved families because data/research/family_boundary_decisions.json remains empty. This is the expected safe result.
+- Workflow tests, syntax checks, and all research artifact generation passed. No production vocabulary, metadata, app code, offline assets, or main branch was changed.

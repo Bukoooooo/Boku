@@ -47,3 +47,9 @@ The graph should support separate reviewed relation kinds for ordinary affixatio
 The linked Wiktionary pages are community-edited and available under CC BY-SA 4.0. This document links to them and summarizes findings in original wording; it does not copy their definitions. Specialist journal sources are cited for the technical *nanobody* term. Any later reuse of source text must follow the relevant source licence and attribution requirements.
 
 **Decision status:** all 104 P2 proposals remain pending. No source rows, approvals, family membership, learner-facing data, production files, or `main` branch changes are made by this review.
+
+
+| `teleportation#noun → chronoportation#noun` | [Chronoportation](https://en.wiktionary.org/wiki/chronoportation) is explicitly analysed as `chrono-` + `teleportation`. | Direct coined formation using the existing word *teleportation* as its base. This is a strong example of a genuine direct edge, subject to confirming the source record's sense and POS. |
+| `universe#noun → metaverse#noun` | [Collins](https://www.collinsdictionary.com/dictionary/english/metaverse) and the [International Telecommunication Union](https://www.itu.int/cities/wp-content/uploads/2023/02/Regulating-the-metaverse.pdf) describe *metaverse* as `meta-` + `(uni)verse`, coined by Neal Stephenson in 1992. | Lexicalized clipping/compound coinage based on *universe*, but the written form is not simply `meta-` prefixed to the complete word *universe*. Preserve the shortened constituent analysis rather than treating it as ordinary additive prefixation. |
+| `navigation#noun → astrogation#noun` | [Astrogation](https://en.wiktionary.org/wiki/astrogation) is identified as a blend of `astro-` + `navigation`, with the entry citing the OED. | Blend/portmanteau formation, not ordinary prefixation. The source word contributes a clipped constituent. |
+

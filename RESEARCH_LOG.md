@@ -181,3 +181,10 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - The Dictionary of the Scots Language documents greet → begrutten through the Scots participial form grutten; historic dictionaries document sweat → forswat through the old past tense swat; Collins and historic dictionaries identify reputation → demirep as demi-reputation clipped/contracted.
 - These findings motivate distinct relation labels for historical root connection, dialectal/participial derivation, inflected-base formation, and clipping/contraction. The eat → ort and dismemberment → rememberment examples remain unresolved in this pass.
 - All 104 P2 proposals remain pending. No source edges, human decisions, approvals, family membership, learner-facing data, production files, or main branch changes were made.
+ 
+
+## 2026-12-11 P2 word-formation follow-up
+
+- Added three independently sourced P2 examples: teleportation → chronoportation (direct coined formation), universe → metaverse (meta- + (uni)verse clipping/coinage), and navigation → astrogation (blend).
+- These cases reinforce that source-edge labels such as prefix cannot be accepted without checking the actual formation and segmentation. In particular, a target may contain a shortened portion of its proposed source, or be a blend rather than ordinary affixation.
+- The P2 sample now documents 16 selected cases out of 104. It remains a spot-check, not complete adjudication. All 104 proposals remain pending; no source edges or human decisions were changed.

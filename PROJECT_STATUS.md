@@ -844,3 +844,10 @@ Next work continues with evidence-backed review of the remaining high-signal aff
 - P2 independent etymology sample expanded to 13 checked cases. Four new historical findings cover afford, begrutten, forswat, and demirep.
 - These cases demonstrate historical-root, Scots participial, inflected-base, and clipping/contraction relations that should not be flattened into ordinary prefixation.
 - eat → ort and dismemberment → rememberment remain unresolved. All 104 P2 proposals remain pending.
+
+
+## 2026-12-11 P2 word-formation follow-up
+
+- The independent P2 sample now documents 16 selected cases, adding chronoportation, metaverse, and astrogation.
+- The new evidence distinguishes a direct coined formation (chrono- + teleportation), a lexicalized shortened compound/coinage (meta- + (uni)verse), and a blend (astro- + navigation). These must not all be represented as ordinary prefixation.
+- All 104 P2 proposals remain pending. This is evidence prioritization only, not approval or rejection. Research remains isolated on the research branch; no application, production data, human decision ledger, or main branch changes were made.

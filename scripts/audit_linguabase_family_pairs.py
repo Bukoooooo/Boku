@@ -45,6 +45,13 @@ def audit(args):
     with tempfile.TemporaryDirectory(prefix="boku-family-pair-audit-") as tmp:
         db = sqlite3.connect(str(Path(tmp) / "pairs.sqlite"))
         db.execute("""
+            CREATE TABLE source_memberships (
+                source_row_id TEXT NOT NULL,
+                relative_position INTEGER NOT NULL,
+                PRIMARY KEY (source_row_id, relative_position)
+            ) WITHOUT ROWID
+        """)
+        db.execute("""
             CREATE TABLE pairs (
                 pair_key TEXT PRIMARY KEY, endpoint_a TEXT, endpoint_b TEXT,
                 membership_rows INTEGER NOT NULL, source_row_ids TEXT NOT NULL,
@@ -87,6 +94,17 @@ def audit(args):
                 raise ValueError(f"Input is missing columns: {sorted(missing)}")
             for row in reader:
                 key, a, b = pair_key(row)
+                source_row_id = row["source_row_id"].strip()
+                try:
+                    relative_position = int(row["relative_position"])
+                except (TypeError, ValueError) as exc:
+                    raise ValueError(f"Invalid relative_position for source row {source_row_id!r}") from exc
+                if not source_row_id or relative_position < 1:
+                    raise ValueError(f"Invalid source membership identity: {source_row_id!r}, {relative_position}")
+                try:
+                    db.execute("INSERT INTO source_memberships VALUES (?, ?)", (source_row_id, relative_position))
+                except sqlite3.IntegrityError as exc:
+                    raise ValueError(f"Duplicate source membership identity: {source_row_id!r}, {relative_position}") from exc
                 active = row["morphynet_pair_status"] == ACTIVE
                 quarantined = row["morphynet_pair_status"] == QUARANTINED
                 left, right = truth(row, "headword_in_boku"), truth(row, "relative_in_boku")
@@ -94,8 +112,8 @@ def audit(args):
                 if direction not in DIRECTIONS:
                     raise ValueError(f"Unknown MorphyNet direction label: {direction!r}")
                 db.execute(insert_sql, (
-                    key, a, b, row["source_row_id"],
-                    row["source_row_id"] + ":" + row["relative_position"],
+                    key, a, b, source_row_id,
+                    source_row_id + ":" + str(relative_position),
                     int(row["source_tier"] == "core"),
                     int(row["source_tier"] != "core"),
                     int(active), int(quarantined),
@@ -109,6 +127,9 @@ def audit(args):
                 ))
                 stats["source_membership_rows"] += 1
         db.commit()
+        stats["unique_source_membership_identities"] = db.execute("SELECT COUNT(*) FROM source_memberships").fetchone()[0]
+        if stats["unique_source_membership_identities"] != stats["source_membership_rows"]:
+            raise ValueError("Source membership identities do not uniquely identify every input row")
         stats["unique_undirected_pairs"] = db.execute("SELECT COUNT(*) FROM pairs").fetchone()[0]
         stats["duplicate_membership_rows"] = stats["source_membership_rows"] - stats["unique_undirected_pairs"]
         fields = [

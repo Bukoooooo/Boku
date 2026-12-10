@@ -36,6 +36,11 @@ jobs:
           curl --fail --location --retry 3 \
             "https://wordnetcode.princeton.edu/3.0/LICENSE" \
             --output data/sources/WordNet-LICENSE.txt
+          curl --fail --location --retry 3 \
+            "https://github.com/globalwordnet/english-wordnet/releases/download/2025-edition/english-wordnet-2025.xml.gz" \
+            --output data/sources/english-wordnet-2025.xml.gz
+          echo "9ca6d1dcb75f822fdd66617f7d9da48142ace38dd544d6ad5e2feca1674ad3fe  data/sources/english-wordnet-2025.xml.gz" | sha256sum -c -
+          sha256sum data/sources/english-wordnet-2025.xml.gz | tee build/oewn-2025-source-sha256.txt
           mkdir -p data/sources/linguabase
           curl --fail --location --retry 3 \
             "https://huggingface.co/datasets/linguabase/linguabase/resolve/5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e/word_families/word_families.core.tsv.gz?download=true" \
@@ -60,7 +65,7 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests -v
       - name: Check Python syntax
-        run: python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py scripts/audit_word_family_graph.py scripts/export_directed_word_family_graph.py scripts/review_combining_form_edges.py scripts/review_combining_form_decisions.py scripts/build_affix_inventory.py scripts/review_classified_affix_edges.py scripts/review_classified_affix_decisions.py scripts/preassess_classified_affix_edges.py scripts/build_family_boundary_review.py scripts/build_word_family_boundary_case_studies.py scripts/build_word_family_trees.py scripts/audit_named_word_families.py scripts/build_family_boundary_proposals.py scripts/build_anchor_candidate_neighborhoods.py scripts/build_word_family_candidate_index.py scripts/audit_unclassified_affix_surface_alignment.py scripts/audit_named_family_anchor_edge_cuts.py scripts/audit_quarantined_edge_alternate_paths.py scripts/audit_linguabase_word_families.py scripts/audit_linguabase_vocabulary.py scripts/build_linguabase_vocabulary_priority_queue.py scripts/build_linguabase_family_membership_priority_queue.py scripts/audit_linguabase_content_safety.py
+        run: python -m py_compile scripts/generate_word_families.py scripts/validate_word_family_candidates.py scripts/audit_word_family_graph.py scripts/export_directed_word_family_graph.py scripts/review_combining_form_edges.py scripts/review_combining_form_decisions.py scripts/build_affix_inventory.py scripts/review_classified_affix_edges.py scripts/review_classified_affix_decisions.py scripts/preassess_classified_affix_edges.py scripts/build_family_boundary_review.py scripts/build_word_family_boundary_case_studies.py scripts/build_word_family_trees.py scripts/audit_named_word_families.py scripts/build_family_boundary_proposals.py scripts/build_anchor_candidate_neighborhoods.py scripts/build_word_family_candidate_index.py scripts/audit_unclassified_affix_surface_alignment.py scripts/audit_named_family_anchor_edge_cuts.py scripts/audit_quarantined_edge_alternate_paths.py scripts/audit_linguabase_word_families.py scripts/audit_linguabase_vocabulary.py scripts/build_linguabase_vocabulary_priority_queue.py scripts/build_linguabase_family_membership_priority_queue.py scripts/audit_linguabase_content_safety.py scripts/audit_open_english_wordnet_2025.py
       - name: Generate candidate families
         run: |
           python scripts/generate_word_families.py \
@@ -177,6 +182,16 @@ jobs:
             --graph build/word-family-directed-graph.json \
             --out-json build/word-family-pos-evidence-review.json \
             --report build/word-family-pos-evidence-review.md
+      - name: Audit Open English WordNet 2025 lexical and relation data
+        run: |
+          python scripts/audit_open_english_wordnet_2025.py \
+            --input data/sources/english-wordnet-2025.xml.gz \
+            --entries-output build/oewn-2025-lexical-entries.tsv.gz \
+            --synsets-output build/oewn-2025-synsets.tsv.gz \
+            --sense-relations-output build/oewn-2025-sense-relations.tsv.gz \
+            --synset-relations-output build/oewn-2025-synset-relations.tsv.gz \
+            --summary build/oewn-2025-audit.json \
+            --report build/oewn-2025-audit.md
       - name: Build evidence-linked family-boundary proposals
         run: |
           python scripts/build_family_boundary_proposals.py \
@@ -317,6 +332,15 @@ jobs:
             build/word-family-boundary-case-studies.md
             build/word-family-pos-evidence-review.json
             build/word-family-pos-evidence-review.md
+            build/oewn-2025-lexical-entries.tsv.gz
+            build/oewn-2025-synsets.tsv.gz
+            build/oewn-2025-sense-relations.tsv.gz
+            build/oewn-2025-synset-relations.tsv.gz
+            build/oewn-2025-audit.json
+            build/oewn-2025-audit.md
+            build/oewn-2025-source-sha256.txt
+            data/sources/english-wordnet-2025.xml.gz
+            data/sources/OPEN_ENGLISH_WORDNET_2025_NOTICE.md
             build/word-family-named-family-audit.json
             build/word-family-named-family-audit.md
             build/word-family-anchor-edge-cuts.json

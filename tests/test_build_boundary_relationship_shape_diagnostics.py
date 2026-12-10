@@ -48,6 +48,12 @@ class BoundaryRelationshipShapeDiagnosticsTests(unittest.TestCase):
         self.assertEqual(by_id["placeholder"], "unresolved_placeholder_endpoint")
         self.assertEqual(by_id["pos"], "unresolved_lemma_or_pos")
 
+    def test_placeholder_rationale_allows_lexical_lemma_with_missing_pos_node(self):
+        result = classify(edge("missing-pos-node", "till", "until", "un",
+                               target_pos="unknown", target_placeholder=True))
+        self.assertEqual(result["shape_category"], "unresolved_placeholder_endpoint")
+        self.assertIn("POS-specific node", result["rationale"])
+
     def test_curated_pair_categories_do_not_overlap(self):
         from build_boundary_relationship_shape_diagnostics import (
             COMPOUND_OR_LEXICALIZED_PAIRS, PARALLEL_FORMATION_PAIRS,

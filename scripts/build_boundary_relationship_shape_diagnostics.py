@@ -68,7 +68,7 @@ def classify(record):
 
     if source.get("placeholder") or target.get("placeholder"):
         category = "unresolved_placeholder_endpoint"
-        rationale = "At least one endpoint is a non-lexical placeholder; recover it before linguistic review."
+        rationale = "At least one endpoint is represented by a placeholder node, often because its required POS-specific node is missing; resolve the endpoint before linguistic review."
     elif not source_lemma or not target_lemma or source_pos == "unknown" or target_pos == "unknown":
         category = "unresolved_lemma_or_pos"
         rationale = "An endpoint lemma or POS is unresolved; do not infer a lexical node."

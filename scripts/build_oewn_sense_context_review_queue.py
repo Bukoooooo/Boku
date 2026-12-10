@@ -26,7 +26,7 @@ def parse_json_list(value, field_name, synset_id):
 def load_synsets(path):
     contexts = {}
     with gzip.open(path, "rt", encoding="utf-8", newline="") as stream:
-        reader = csv.DictReader(stream, delimiter="\\t")
+        reader = csv.DictReader(stream, delimiter="\t")
         required = {"synset_id", "pos_label", "definitions_json", "examples_json"}
         missing = required - set(reader.fieldnames or [])
         if missing:
@@ -179,12 +179,12 @@ def main():
     args = parser.parse_args()
     result = build(args.queue, args.synsets)
     args.out_gzip.parent.mkdir(parents=True, exist_ok=True)
-    with gzip.open(args.out_gzip, "wt", encoding="utf-8", newline="\\n") as stream:
+    with gzip.open(args.out_gzip, "wt", encoding="utf-8", newline="\n") as stream:
         for record in result["records"]:
-            stream.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\\n")
+            stream.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n")
     summary = {key: value for key, value in result.items() if key != "records"}
     args.summary.parent.mkdir(parents=True, exist_ok=True)
-    args.summary.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    args.summary.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     stats = result["stats"]
     lines = [
         "# OEWN synset sense-context review queue", "",
@@ -201,7 +201,7 @@ def main():
         "Every record remains pending. Missing synset context is reported explicitly, never guessed.", "",
     ]
     args.report.parent.mkdir(parents=True, exist_ok=True)
-    args.report.write_text("\\n".join(lines), encoding="utf-8")
+    args.report.write_text("\n".join(lines), encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -56,6 +56,30 @@ class LinguabaseFamilyPairAuditTests(unittest.TestCase):
             self.assertEqual(stats["human_approvals"], 0)
             self.assertEqual(stats["pairs_with_any_directed_morphynet_match"], 1)
 
+    def test_rejects_duplicate_source_membership_identity(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "input.tsv.gz"
+            fields = [
+                "headword", "relative", "source_row_id", "relative_position", "source_tier",
+                "morphynet_pair_status", "morphynet_direction", "headword_in_boku", "relative_in_boku",
+                "headword_is_multiword", "relative_is_multiword",
+                "headword_affix_like", "relative_affix_like",
+            ]
+            base = ["word", "words", "same-row", "1", "core", "no_morphynet_pair_match",
+                    "no_directed_pair_match", "false", "false", "false", "false", "false", "false"]
+            duplicate = ["word", "worded", "same-row", "1", "core", "no_morphynet_pair_match",
+                         "no_directed_pair_match", "false", "false", "false", "false", "false", "false"]
+            with gzip.open(source, "wt", encoding="utf-8", newline="") as fh:
+                writer = csv.writer(fh, delimiter="\\t")
+                writer.writerow(fields)
+                writer.writerows([base, duplicate])
+            with self.assertRaisesRegex(ValueError, "Duplicate source membership identity"):
+                audit(SimpleNamespace(
+                    input=source, output=root / "pairs.tsv.gz",
+                    summary=root / "summary.json", report=root / "report.md",
+                ))
+
 
 if __name__ == "__main__":
     unittest.main()

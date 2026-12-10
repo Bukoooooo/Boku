@@ -17,7 +17,7 @@ class LinguabaseVocabularyAuditTests(unittest.TestCase):
         self.wordnet_dir = self.root / "wordnet"
         self.wordnet_dir.mkdir()
         self.scowl = self.root / "scowl.txt"
-        self.scowl.write_text("# fixture\\nact\\nmystery\\nACT\\n", encoding="utf-8")
+        self.scowl.write_text("# fixture\nact\nmystery\nACT\n", encoding="utf-8")
         (self.wordnet_dir / "index.noun").write_text("act n 1 0 1 0 00000001\nmystery n 1 0 1 0 00000002\n", encoding="latin-1")
         (self.wordnet_dir / "index.verb").write_text("run v 1 0 1 0 00000003\n", encoding="latin-1")
         (self.wordnet_dir / "index.adj").write_text("good a 1 0 1 0 00000004\n", encoding="latin-1")

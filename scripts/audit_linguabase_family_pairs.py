@@ -55,7 +55,7 @@ def audit(args):
             CREATE TABLE pairs (
                 pair_key TEXT PRIMARY KEY, endpoint_a TEXT, endpoint_b TEXT,
                 membership_rows INTEGER NOT NULL, source_row_ids TEXT NOT NULL,
-                source_membership_refs TEXT NOT NULL,
+                source_membership_refs TEXT NOT NULL, source_membership_records TEXT NOT NULL,
                 core_rows INTEGER NOT NULL, full_rows INTEGER NOT NULL,
                 active_rows INTEGER NOT NULL, quarantined_rows INTEGER NOT NULL,
                 boku_both_rows INTEGER NOT NULL, boku_one_rows INTEGER NOT NULL,
@@ -67,12 +67,13 @@ def audit(args):
         """)
         insert_sql = """
             INSERT INTO pairs VALUES (
-                ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+                ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
             )
             ON CONFLICT(pair_key) DO UPDATE SET
                 membership_rows=membership_rows+1,
                 source_row_ids=source_row_ids || '|' || excluded.source_row_ids,
                 source_membership_refs=source_membership_refs || '|' || excluded.source_membership_refs,
+                source_membership_records=substr(source_membership_records,1,length(source_membership_records)-1) || ',' || substr(excluded.source_membership_records,2),
                 core_rows=core_rows+excluded.core_rows,
                 full_rows=full_rows+excluded.full_rows,
                 active_rows=active_rows+excluded.active_rows,
@@ -114,6 +115,9 @@ def audit(args):
                 db.execute(insert_sql, (
                     key, a, b, source_row_id,
                     source_row_id + ":" + str(relative_position),
+                    json.dumps([{"source_row_id": source_row_id, "relative_position": relative_position,
+                                 "headword": row["headword"], "relative": row["relative"],
+                                 "source_tier": row["source_tier"]}], ensure_ascii=False, separators=(",", ":")),
                     int(row["source_tier"] == "core"),
                     int(row["source_tier"] != "core"),
                     int(active), int(quarantined),
@@ -134,7 +138,7 @@ def audit(args):
         stats["duplicate_membership_rows"] = stats["source_membership_rows"] - stats["unique_undirected_pairs"]
         fields = [
             "endpoint_a_casefold", "endpoint_b_casefold", "membership_rows",
-            "source_row_ids", "source_membership_refs", "core_membership_rows", "full_membership_rows",
+            "source_row_ids", "source_membership_refs", "source_membership_records_json", "core_membership_rows", "full_membership_rows",
             "active_morphynet_rows", "quarantined_morphynet_rows",
             "morphynet_evidence_status", "boku_both_endpoint_rows",
             "boku_one_endpoint_rows", "boku_no_endpoint_rows",
@@ -150,11 +154,14 @@ def audit(args):
             writer.writeheader()
             cursor = db.execute("SELECT * FROM pairs ORDER BY endpoint_a, endpoint_b")
             for record in cursor:
-                (_, a, b, count, ids, membership_refs, core, full, active, quarantined,
+                [_, a, b, count, ids, membership_refs, membership_records_json, core, full, active, quarantined,
                  both, one, none, multiword, affix, morph_both,
                  morph_forward, morph_reverse, morph_none) = record
-                if count != len(ids.split("|")) or count != len(membership_refs.split("|")):
+                membership_records = json.loads(membership_records_json)
+                if (count != len(ids.split("|")) or count != len(membership_refs.split("|"))
+                        or count != len(membership_records)):
                     raise ValueError(f"Pair provenance count mismatch for {a!r}, {b!r}")
+                stats["source_membership_records_exported"] += len(membership_records)
                 stats["source_row_id_entries_exported"] += len(ids.split("|"))
                 stats["source_membership_reference_entries_exported"] += len(membership_refs.split("|"))
                 if active and quarantined:
@@ -176,6 +183,7 @@ def audit(args):
                     "endpoint_a_casefold": a, "endpoint_b_casefold": b,
                     "membership_rows": count, "source_row_ids": ids,
                     "source_membership_refs": membership_refs,
+                    "source_membership_records_json": json.dumps(membership_records, ensure_ascii=False, separators=(",", ":")),
                     "core_membership_rows": core, "full_membership_rows": full,
                     "active_morphynet_rows": active, "quarantined_morphynet_rows": quarantined,
                     "morphynet_evidence_status": evidence,
@@ -194,10 +202,12 @@ def audit(args):
         raise ValueError("Exported source-row ID entries do not reconcile to input membership rows")
     if stats["source_membership_reference_entries_exported"] != stats["source_membership_rows"]:
         raise ValueError("Exported source-membership references do not reconcile to input membership rows")
+    if stats["source_membership_records_exported"] != stats["source_membership_rows"]:
+        raise ValueError("Exported source-membership records do not reconcile to input membership rows")
     stats["human_approvals"] = 0
     stats["production_approvals"] = 0
     summary = {
-        "schema_version": 2,
+        "schema_version": 3,
         "generated_by": "scripts/audit_linguabase_family_pairs.py",
         "source": "build/linguabase-family-membership-priority-queue.tsv.gz",
         "policy": {
@@ -205,6 +215,7 @@ def audit(args):
             "pair_key": "sorted casefolded endpoints",
             "source_row_ids_preserved": True,
             "source_membership_row_positions_preserved": True,
+            "source_membership_original_endpoint_orientation_preserved": True,
             "linguabase_relations_remain_undirected": True,
             "morphynet_match_is_corroboration_not_approval": True,
             "directed_morphynet_counts_are_source_row_oriented_diagnostics_only": True,
@@ -217,7 +228,7 @@ def audit(args):
     args.summary.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     lines = [
         "# Linguabase pair-level family evidence audit", "",
-        "Pairs are grouped by sorted, casefolded endpoints. All source row IDs, relative positions, and membership counts are retained. MorphyNet matches are corroborating evidence only; its direction counts are diagnostics in the original Linguabase row orientation, not a direction assigned to the Linguabase relation. Linguabase relations remain undirected and may represent derivation, inflection, or etymological kinship. No pair is approved.", "",
+        "Pairs are grouped by sorted, casefolded endpoints. All source row IDs, relative positions, original headword/relative spellings, source tiers, and membership counts are retained in row-level provenance records. MorphyNet matches are corroborating evidence only; its direction counts are diagnostics in the original Linguabase row orientation, not a direction assigned to the Linguabase relation. Linguabase relations remain undirected and may represent derivation, inflection, or etymological kinship. No pair is approved.", "",
         "## Evidence states", "",
         "- Active MorphyNet pair corroboration",
         "- Quarantined MorphyNet match only",

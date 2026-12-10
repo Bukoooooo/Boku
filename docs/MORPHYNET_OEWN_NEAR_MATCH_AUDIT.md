@@ -15,6 +15,8 @@ This diagnostic audit examines T2 records only and reports those alternatives wi
 
 An edge can have more than one alternative category. Every OEWN relation row is retained with its recorded direction and POS. The audit does not flip or rewrite relations.
 
+The aggregate summary also breaks POS-mismatched alternatives down by endpoint: source-only, target-only, or both. For reverse-direction alternatives, these labels refer to the OEWN source and target compared with the POS values expected under an exact reversal of the MorphyNet edge. These are counts of distinct alternative POS-pair groups, not counts of unique MorphyNet edges or raw OEWN relation rows.
+
 ## Interpretation safeguards
 
 - Near-match evidence is not exact directed lemma-and-POS corroboration.

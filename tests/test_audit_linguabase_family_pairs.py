@@ -1,0 +1,55 @@
+import csv
+import gzip
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+
+from scripts.audit_linguabase_family_pairs import audit, ACTIVE, QUARANTINED
+
+
+class LinguabaseFamilyPairAuditTests(unittest.TestCase):
+    def test_groups_undirected_pairs_and_preserves_provenance_and_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "input.tsv.gz"
+            output = root / "pairs.tsv.gz"
+            summary = root / "summary.json"
+            report = root / "report.md"
+            fields = [
+                "headword", "relative", "source_row_id", "source_tier",
+                "morphynet_pair_status", "headword_in_boku", "relative_in_boku",
+                "headword_is_multiword", "relative_is_multiword",
+                "headword_affix_like", "relative_affix_like",
+            ]
+            rows = [
+                ["Separate", "separately", "row-1", "core", ACTIVE, "true", "false", "false", "false", "false", "false"],
+                ["SEPARATELY", "separate", "row-2", "full", QUARANTINED, "false", "true", "false", "false", "false", "false"],
+                ["cat", "cats", "row-3", "core", "no_morphynet_pair_match", "true", "false", "false", "false", "false", "false"],
+            ]
+            with gzip.open(source, "wt", encoding="utf-8", newline="") as fh:
+                writer = csv.writer(fh, delimiter="\t")
+                writer.writerow(fields)
+                writer.writerows(rows)
+            audit(SimpleNamespace(input=source, output=output, summary=summary, report=report))
+            with gzip.open(output, "rt", encoding="utf-8", newline="") as fh:
+                result = list(csv.DictReader(fh, delimiter="\t"))
+            self.assertEqual(len(result), 2)
+            pair = next(row for row in result if row["endpoint_a_casefold"] == "separate")
+            self.assertEqual(pair["endpoint_b_casefold"], "separately")
+            self.assertEqual(pair["membership_rows"], "2")
+            self.assertEqual(pair["source_row_ids"], "row-1|row-2")
+            self.assertEqual(pair["morphynet_evidence_status"], "mixed_active_and_quarantined_morphynet_evidence")
+            self.assertEqual(pair["directionality"], "undirected")
+            self.assertEqual(pair["human_decision"], "pending")
+            self.assertEqual(pair["approved"], "false")
+            stats = json.loads(summary.read_text(encoding="utf-8"))["stats"]
+            self.assertEqual(stats["source_membership_rows"], 3)
+            self.assertEqual(stats["unique_undirected_pairs"], 2)
+            self.assertEqual(stats["duplicate_membership_rows"], 1)
+            self.assertEqual(stats["human_approvals"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

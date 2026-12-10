@@ -66,5 +66,33 @@ class MorphyNetSourceRowVerificationTests(unittest.TestCase):
         self.assertEqual(result["records"][0]["human_decision"], "reviewer_hold")
 
 
+    def test_case_only_lemma_differences_are_normalized(self):
+        edge = self.edge()
+        edge["source"]["lemma"] = "Accelerate"
+        result = build({"edge_records": [edge]}, self.source(), "abc", "abc")
+        self.assertEqual(result["stats"]["normalized_matches"], 1)
+        self.assertEqual(result["stats"]["field_mismatches"], 0)
+        self.assertEqual(result["records"][0]["source_rows"][0]["case_only_fields"], ["source_lemma"])
+
+    def test_unknown_pos_is_normalized_but_known_pos_enrichment_is_flagged(self):
+        edge = self.edge()
+        edge["target"]["lemma"] = "example"
+        edge["relationship"]["target_pos"] = "noun"
+        source = {2: dict(self.source()[2], target_lemma="example", target_pos="unknown",
+                          target_pos_code="U")}
+        result = build({"edge_records": [edge]}, source, "abc", "abc")
+        self.assertEqual(result["stats"]["pos_enrichment_review"], 1)
+        self.assertEqual(result["records"][0]["source_rows"][0]["pos_enrichment_fields"], ["target_pos"])
+
+    def test_unresolved_placeholder_source_is_not_misreported_as_bad_row(self):
+        edge = self.edge()
+        edge["source"] = {"lemma": None, "placeholder": True}
+        source = {2: dict(self.source()[2], source_lemma="prefix")}
+        result = build({"edge_records": [edge]}, source, "abc", "abc")
+        self.assertEqual(result["stats"]["placeholder_endpoint_unresolved"], 1)
+        self.assertEqual(result["stats"]["field_mismatches"], 0)
+        self.assertTrue(result["records"][0]["source_rows"][0]["source_endpoint_placeholder"])
+
+
 if __name__ == "__main__":
     unittest.main()

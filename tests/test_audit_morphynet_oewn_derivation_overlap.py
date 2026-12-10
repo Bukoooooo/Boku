@@ -19,7 +19,7 @@ def write_relations(path, rows):
         "target_resolved", "human_decision", "approved",
     ]
     with gzip.open(path, "wt", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=fields, delimiter="\\t")
+        writer = csv.DictWriter(stream, fieldnames=fields, delimiter="\t")
         writer.writeheader()
         writer.writerows(rows)
 

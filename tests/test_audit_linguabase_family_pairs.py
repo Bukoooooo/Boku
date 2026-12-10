@@ -18,15 +18,15 @@ class LinguabaseFamilyPairAuditTests(unittest.TestCase):
             summary = root / "summary.json"
             report = root / "report.md"
             fields = [
-                "headword", "relative", "source_row_id", "source_tier",
+                "headword", "relative", "source_row_id", "relative_position", "source_tier",
                 "morphynet_pair_status", "morphynet_direction", "headword_in_boku", "relative_in_boku",
                 "headword_is_multiword", "relative_is_multiword",
                 "headword_affix_like", "relative_affix_like",
             ]
             rows = [
-                ["Separate", "separately", "row-1", "core", ACTIVE, "headword_to_relative", "true", "false", "false", "false", "false", "false"],
-                ["SEPARATELY", "separate", "row-2", "full", QUARANTINED, "relative_to_headword", "false", "true", "false", "false", "false", "false"],
-                ["cat", "cats", "row-3", "core", "no_morphynet_pair_match", "no_directed_pair_match", "true", "false", "false", "false", "false", "false"],
+                ["Separate", "separately", "row-1", "1", "core", ACTIVE, "headword_to_relative", "true", "false", "false", "false", "false", "false"],
+                ["SEPARATELY", "separate", "row-2", "2", "full", QUARANTINED, "relative_to_headword", "false", "true", "false", "false", "false", "false"],
+                ["cat", "cats", "row-3", "1", "core", "no_morphynet_pair_match", "no_directed_pair_match", "true", "false", "false", "false", "false", "false"],
             ]
             with gzip.open(source, "wt", encoding="utf-8", newline="") as fh:
                 writer = csv.writer(fh, delimiter="\t")
@@ -40,6 +40,7 @@ class LinguabaseFamilyPairAuditTests(unittest.TestCase):
             self.assertEqual(pair["endpoint_b_casefold"], "separately")
             self.assertEqual(pair["membership_rows"], "2")
             self.assertEqual(pair["source_row_ids"], "row-1|row-2")
+            self.assertEqual(pair["source_membership_refs"], "row-1:1|row-2:2")
             self.assertEqual(pair["morphynet_evidence_status"], "mixed_active_and_quarantined_morphynet_evidence")
             self.assertEqual(pair["directionality"], "undirected")
             self.assertEqual(pair["source_oriented_morphynet_headword_to_relative_rows"], "1")

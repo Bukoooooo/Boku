@@ -10,6 +10,8 @@ INFLECTION = {
     "present_participle", "comparative", "superlative",
 }
 FAMILY_BASES = {"derivational_network", "shared_etymological_base", "mixed"}
+ALLOWED_RELATION_KINDS = {"derivation", "curated_seed"}
+UNKNOWN_POS = {"", "unknown", "#unknown", "none", "null"}
 
 
 def cycle_path(nodes, edges):
@@ -122,8 +124,35 @@ def build(graph, ledger):
             if edge.get("relation_kind") in INFLECTION or edge.get("morpheme_type") in INFLECTION:
                 errors.append("inflection_edge_excluded:" + edge_id)
                 continue
-            if edge.get("source_node_id") not in member_ids or edge.get("target_node_id") not in member_ids:
+            if edge.get("relation_kind") not in ALLOWED_RELATION_KINDS:
+                errors.append("unsupported_relation_kind:" + edge_id)
+                continue
+            source_id = edge.get("source_node_id")
+            target_id = edge.get("target_node_id")
+            if source_id not in member_ids or target_id not in member_ids:
                 errors.append("edge_endpoint_outside_family:" + edge_id)
+                continue
+            source_node = nodes.get(source_id, {})
+            target_node = nodes.get(target_id, {})
+            source_pos = str(edge.get("source_pos", "")).casefold()
+            target_pos = str(edge.get("target_pos", "")).casefold()
+            node_source_pos = str(source_node.get("pos", "")).casefold()
+            node_target_pos = str(target_node.get("pos", "")).casefold()
+            if source_pos in UNKNOWN_POS or target_pos in UNKNOWN_POS:
+                errors.append("edge_pos_unresolved:" + edge_id)
+                continue
+            if node_source_pos in UNKNOWN_POS or node_target_pos in UNKNOWN_POS:
+                errors.append("node_pos_unresolved:" + edge_id)
+                continue
+            if source_pos != node_source_pos or target_pos != node_target_pos:
+                errors.append("edge_node_pos_mismatch:" + edge_id)
+                continue
+            evidence = edge.get("source_evidence")
+            required_evidence = ("dataset", "source_url", "license", "source_rows")
+            if not isinstance(evidence, dict) or any(
+                not evidence.get(field) for field in required_evidence
+            ) or not isinstance(evidence.get("source_rows"), list):
+                errors.append("incomplete_edge_source_evidence:" + edge_id)
                 continue
             # Presence in this human-maintained list is the individual edge approval.
             # The source graph intentionally keeps every research candidate unapproved.

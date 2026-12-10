@@ -225,11 +225,11 @@ jobs:
             --report build/morphynet-oewn-review-queue.md
       - name: Audit T2 MorphyNet edges for OEWN direction and POS near-matches
         run: |
-          python scripts/audit_morphynet_oewn_near_matches.py \\
-            --queue build/morphynet-oewn-review-queue.jsonl.gz \\
-            --sense-relations build/oewn-2025-sense-relations.tsv.gz \\
-            --out-gzip build/morphynet-oewn-near-match-audit.jsonl.gz \\
-            --summary build/morphynet-oewn-near-match-audit.json \\
+          python scripts/audit_morphynet_oewn_near_matches.py \
+            --queue build/morphynet-oewn-review-queue.jsonl.gz \
+            --sense-relations build/oewn-2025-sense-relations.tsv.gz \
+            --out-gzip build/morphynet-oewn-near-match-audit.jsonl.gz \
+            --summary build/morphynet-oewn-near-match-audit.json \
             --report build/morphynet-oewn-near-match-audit.md
       - name: Build OEWN synset sense-context review queue
         run: |

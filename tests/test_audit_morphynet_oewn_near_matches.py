@@ -56,10 +56,18 @@ class MorphyNetOewnNearMatchAuditTests(unittest.TestCase):
             self.write_relations(relations, [
                 {"source_lemma": "adapt", "source_pos": "noun",
                  "target_lemma": "adaptation", "target_pos": "noun"},
+                {"source_lemma": "adapt", "source_pos": "verb",
+                 "target_lemma": "adaptation", "target_pos": "verb"},
+                {"source_lemma": "adapt", "source_pos": "noun",
+                 "target_lemma": "adaptation", "target_pos": "verb"},
                 {"source_lemma": "adaptation", "source_pos": "noun",
                  "target_lemma": "adapt", "target_pos": "verb"},
                 {"source_lemma": "adaptation", "source_pos": "verb",
                  "target_lemma": "adapt", "target_pos": "noun"},
+                {"source_lemma": "adaptation", "source_pos": "noun",
+                 "target_lemma": "adapt", "target_pos": "noun"},
+                {"source_lemma": "adaptation", "source_pos": "verb",
+                 "target_lemma": "adapt", "target_pos": "verb"},
             ])
 
             result = build(queue, relations)
@@ -69,7 +77,13 @@ class MorphyNetOewnNearMatchAuditTests(unittest.TestCase):
                 "reverse_direction_exact_swapped_pos",
                 "reverse_direction_lemma_pair_different_pos",
             })
-            self.assertEqual(len(record["alternative_oewn_matches"]), 3)
+            self.assertEqual(len(record["alternative_oewn_matches"]), 7)
+            self.assertEqual(result["stats"]["same_direction_pos_pair_mismatch_source_only"], 1)
+            self.assertEqual(result["stats"]["same_direction_pos_pair_mismatch_target_only"], 1)
+            self.assertEqual(result["stats"]["same_direction_pos_pair_mismatch_both"], 1)
+            self.assertEqual(result["stats"]["reverse_direction_pos_pair_mismatch_oewn_source_only"], 1)
+            self.assertEqual(result["stats"]["reverse_direction_pos_pair_mismatch_oewn_target_only"], 1)
+            self.assertEqual(result["stats"]["reverse_direction_pos_pair_mismatch_both"], 1)
             self.assertEqual(result["stats"]["edges_with_same_direction_pos_variant"], 1)
             self.assertEqual(result["stats"]["edges_with_reverse_direction_exact_swapped_pos"], 1)
             self.assertEqual(result["stats"]["edges_with_reverse_direction_pos_variant"], 1)

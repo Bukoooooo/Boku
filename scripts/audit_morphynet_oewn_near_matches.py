@@ -171,6 +171,7 @@ def main():
     ]
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text("\n".join(lines), encoding="utf-8")
+    print(json.dumps({"near_match_audit_stats": s}, ensure_ascii=False, sort_keys=True))
 
 
 if __name__ == "__main__":

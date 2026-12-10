@@ -2447,7 +2447,7 @@ function renderWordFamily(word){
  const members=[...new Set(family.words)].filter(member=>available.has(member.toLowerCase())&&member.toLowerCase()!==word.word.toLowerCase());
  if(!members.length)return '';
  return '<div class="word-family" aria-label="Related words">'+members.map((member,index)=>
-  (index?'<span class="family-separator">·</span>':'')+'<button type="button" class="family-link" data-family-word="'+esc(member)+'" title="Open '+esc(member)+' as a full vocabulary card">'+esc(member)+'</button>'
+  (index?'<span class="family-separator">·</span>':'')+'<button type="button" class="family-link" data-family-word="'+esc(member)+'" title="Open '+esc(displayWord(member))+' as a full vocabulary card">'+esc(displayWord(member))+'</button>'
  ).join(' ')+'</div>';
 }
 async function loadVocabulary(){
@@ -2477,6 +2477,34 @@ async function loadVocabulary(){
 }
 const WORDS_PER_PAGE=25;
 let currentPage=0;
+function displayWord(word){
+ const value=String(word||'').trim();
+ return value?value.charAt(0).toLocaleUpperCase('en-US')+value.slice(1):'';
+}
+function renderWordCard(w){
+ const key=w.word.toLowerCase();
+ const meta=wordMetadata[key]||{};
+ return `<article class="word-card" data-id="${esc(w.id)}">
+  <div class="word-head"><div class="word">${highlightWord(displayWord(w.word))}</div><button class="word-listen" data-audio="${esc(w.id)}" title="Listen to this word" aria-label="Listen to ${esc(displayWord(w.word))}">🔊 Listen</button><span class="tag">${w.custom?'Your word':'Group '+w.group}</span><button class="star ${favorites.has(w.id)?'on':''}" data-fav="${esc(w.id)}" title="Add to favorites" aria-label="Toggle favorite">${favorites.has(w.id)?'★':'☆'}</button></div>
+  <div class="word-meta">${meta.pos?.length?`<span class="pos">${meta.pos.map(p=>p[0].toUpperCase()+p.slice(1)).join(' · ')}</span>`:''}${meta.syllables?`<span class="syllable-count">${meta.syllablesEstimated?'~':''}${meta.syllables} ${meta.syllables===1?'syllable':'syllables'}</span>`:''}</div>
+  <div class="chunks-row"><div class="chunks">${w.chunks.map(esc).join(' – ')}</div><button class="chunk-edit" data-edit="${esc(w.id)}" title="Edit chunks" aria-label="Edit chunks for ${esc(displayWord(w.word))}">✎</button></div>
+  ${w.definition?`<p class="definition">${esc(w.definition)}</p>`:''}
+  <div class="answer-row"><input type="text" data-answer="${esc(w.id)}" placeholder="Type the word here..." autocomplete="off" spellcheck="false"><button class="primary" data-check="${esc(w.id)}">Check spelling</button></div>
+  <div class="feedback" data-feedback="${esc(w.id)}">${progress[w.id]||''}</div>
+  ${renderWordFamily(w)}
+  </article>`;
+}
+function openFamilyWord(target){
+ const key=String(target||'').toLowerCase();
+ const index=words.findIndex(item=>item.word.toLowerCase()===key);
+ if(index<0)return;
+ $('search').value='';
+ $('filter').value='all';
+ currentPage=Math.floor(index/WORDS_PER_PAGE);
+ render();
+ const card=$('wordList').querySelector('[data-id="'+CSS.escape(words[index].id)+'"]');
+ card?.scrollIntoView({behavior:'smooth',block:'center'});
+}
 function render(){
  const q=$('search').value.trim().toLowerCase(),f=$('filter').value;
  const list=words.filter(w=>(!q||w.word.toLowerCase().includes(q))&&(f==='all'||(f==='favorites'?favorites.has(w.id):(f==='custom'?w.custom:!w.custom&&w.group===+f))));
@@ -2487,15 +2515,7 @@ function render(){
  $('summary').textContent=list.length
   ? `Showing ${start+1}–${end} of ${list.length.toLocaleString()} matching words · ${words.length.toLocaleString()} total · ${favorites.size} favorites`
   : `No matching words · ${words.length.toLocaleString()} total · ${favorites.size} favorites`;
- $('wordList').innerHTML=pageItems.map(w=>`<article class="word-card" data-id="${esc(w.id)}">
-  <div class="word-head"><div class="word">${highlightWord(w.word)}</div><button class="word-listen" data-audio="${esc(w.id)}" title="Listen to this word" aria-label="Listen to ${esc(w.word)}">🔊 Listen</button><span class="tag">${w.custom?'Your word':'Group '+w.group}</span><button class="star ${favorites.has(w.id)?'on':''}" data-fav="${esc(w.id)}" title="Add to favorites" aria-label="Toggle favorite">${favorites.has(w.id)?'★':'☆'}</button></div>
-  <div class="word-meta">${wordMetadata[w.word.toLowerCase()]?.pos?.length?`<span class="pos">${wordMetadata[w.word.toLowerCase()].pos.map(p=>p[0].toUpperCase()+p.slice(1)).join(' · ')}</span>`:''}${wordMetadata[w.word.toLowerCase()]?.syllables?`<span class="syllable-count">${wordMetadata[w.word.toLowerCase()].syllablesEstimated?'~':''}${wordMetadata[w.word.toLowerCase()].syllables} ${wordMetadata[w.word.toLowerCase()].syllables===1?'syllable':'syllables'}</span>`:''}</div>
-  <div class="chunks-row"><div class="chunks">${w.chunks.map(esc).join(' – ')}</div><button class="chunk-edit" data-edit="${esc(w.id)}" title="Edit chunks" aria-label="Edit chunks for ${esc(w.word)}">✎</button></div>
-  ${w.definition?`<p class="definition">${esc(w.definition)}</p>`:''}
-  <div class="answer-row"><input type="text" data-answer="${esc(w.id)}" placeholder="Type the word here..." autocomplete="off" spellcheck="false"><button class="primary" data-check="${esc(w.id)}">Check spelling</button></div>
-  <div class="feedback" data-feedback="${esc(w.id)}">${progress[w.id]||''}</div>
-  ${renderWordFamily(w)}
-  </article>`).join('')||'<p class="muted">No words match this filter.</p>';
+ $('wordList').innerHTML=pageItems.map(renderWordCard).join('')||'<p class="muted">No words match this filter.</p>';
  $('pageInfo').textContent=`Page ${currentPage+1} of ${pageCount}`;
  $('prevPage').disabled=currentPage===0;
  $('nextPage').disabled=currentPage>=pageCount-1;
@@ -2505,7 +2525,7 @@ function render(){
  $('wordList').querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>check(b.dataset.check));
  $('wordList').querySelectorAll('[data-answer]').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')check(i.dataset.answer)}));
  $('wordList').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editChunks(b.dataset.edit));
- $('wordList').querySelectorAll('[data-family-word]').forEach(b=>b.onclick=()=>{const target=b.dataset.familyWord;$('search').value=target;$('filter').value='all';currentPage=0;render();const card=[...$('wordList').querySelectorAll('.word-card')].find(el=>el.querySelector('.word')?.textContent.trim().toLowerCase()===target.toLowerCase());card?.scrollIntoView({behavior:'smooth',block:'center'});});
+ $('wordList').querySelectorAll('[data-family-word]').forEach(b=>b.onclick=()=>openFamilyWord(b.dataset.familyWord));
 
 }
 $('prevPage').onclick=()=>{if(currentPage>0){currentPage--;render();$('wordSection').scrollIntoView({behavior:'smooth',block:'start'})}};

@@ -96,6 +96,8 @@ class OewnSenseContextReviewQueueTests(unittest.TestCase):
             self.assertEqual(result["stats"]["t1_edges"], 1)
             self.assertEqual(result["stats"]["unique_t1_edge_ids"], 1)
             self.assertEqual(result["stats"]["unique_queue_edge_ids"], 2)
+            self.assertEqual(result["stats"]["unique_source_synsets_referenced"], 2)
+            self.assertEqual(result["stats"]["unique_target_synsets_referenced"], 1)
             self.assertEqual(result["stats"]["oewn_relation_records"], 2)
             self.assertEqual(result["stats"]["edges_with_multiple_source_synsets"], 1)
             self.assertEqual(result["stats"]["edges_with_multiple_target_synsets"], 0)

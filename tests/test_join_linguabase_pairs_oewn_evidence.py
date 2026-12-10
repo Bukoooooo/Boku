@@ -45,6 +45,11 @@ class LinguabaseOEWNEvidenceJoinTests(unittest.TestCase):
             self.assertEqual(stats["pairs_exported"], 2)
             self.assertEqual(stats["exact_oewn_sense_relation_match"], 1)
             self.assertEqual(stats["no_exact_oewn_sense_relation_match"], 1)
+            self.assertEqual(stats["matched_oewn_sense_relation_rows"], 2)
+            self.assertEqual(stats["matched_oewn_derivation_rows"], 1)
+            self.assertEqual(stats["matched_oewn_pertainym_rows"], 1)
+            self.assertEqual(stats["matched_oewn_derivation_a_to_b_rows"], 1)
+            self.assertEqual(stats["matched_oewn_derivation_b_to_a_rows"], 0)
             self.assertEqual(stats["human_approvals"], 0)
 
 

@@ -6,7 +6,7 @@
 
 ## Purpose
 
-These sixteen P4 proposals have suspicious concatenated-looking source strings with POS `unknown`. Independent lexical evidence supports a plausible target decomposition and candidate base in each case. That does **not** validate the malformed source lemma, restore its missing POS, or authorize replacing it with the candidate base. The raw MorphyNet row must remain unchanged pending an upstream-source audit.
+These sixteen P4 proposals have suspicious concatenated-looking source strings. Every raw pinned MorphyNet row has source POS `U` and target POS `U`; the resolved target POS shown in proposal labels comes from the review overlay, not the original TSV annotation. Independent lexical evidence supports a plausible target decomposition and candidate base in each case. That does **not** validate the malformed source lemma, restore its missing POS, or authorize replacing it with the candidate base. The raw MorphyNet row must remain unchanged pending an upstream-source audit. The literal source and target POS codes `U/U` must also remain unchanged.
 
 ## Case studies
 

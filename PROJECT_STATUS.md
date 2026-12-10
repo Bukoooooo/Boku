@@ -65,8 +65,17 @@ P4 breakdown:
 - The exact 18 cases, raw source strings, raw POS codes, overlay target POS, and handling rules are documented in [MorphyNet POS-enrichment audit](docs/MORPHYNET_POS_ENRICHMENT_AUDIT.md).
 - POS enrichment is a source-annotation reconciliation status, not proof that an edge is linguistically valid. Raw TSV fields and overlay fields must remain separate.
 
+### Latest review-protocol checkpoint
+
+- Added [Cross-tier proposal adjudication framework](docs/CROSS_TIER_PROPOSAL_ADJUDICATION_FRAMEWORK.md).
+- The protocol defines relationship interpretation classes, evidence levels E0-E4, a proposal dossier, source-priority guidance, and six sequential review gates.
+- It explicitly separates source fidelity, lexical attestation, formation analysis, directed-edge adjudication, family-boundary review, and learner-facing compilation.
+- Existing evidence-note coverage remains 188/188 documented (P1 30, P2 115, P3 14, P4 29). This is not approval coverage.
+- No decisions were entered: 188 pending, 0 approved, 0 rejected.
+
 ### Next research priority
 
+Build a read-only, deterministic proposal-level classification sidecar from the existing run #887 records and evidence notes. Preserve exact raw source data and keep interpretation hypotheses separate from human decision fields. Add tests proving the sidecar cannot mutate source rows, the human decision ledger, or production approvals. Report class/evidence counts only after every proposal has a grounded classification.
 Prepare a decision-ready, evidence-linked review framework for the 188 pending boundary proposals. Separate direct derivation, historical/root connection, clipping, blending, calque, combining-form construction, inflection/POS mismatch, and unresolved source anomalies. Keep every original source row and POS value intact. The framework may recommend review categories and evidence gaps, but must not create approvals, rejections, or production family edges.
 
 ---

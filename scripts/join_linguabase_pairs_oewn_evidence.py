@@ -34,7 +34,8 @@ def run(args):
             pair_key TEXT PRIMARY KEY, derivation_rows INTEGER NOT NULL,
             pertainym_rows INTEGER NOT NULL, participle_rows INTEGER NOT NULL,
             other_rows INTEGER NOT NULL, a_to_b_rows INTEGER NOT NULL,
-            b_to_a_rows INTEGER NOT NULL, relation_ids TEXT NOT NULL
+            b_to_a_rows INTEGER NOT NULL, self_pair_rows INTEGER NOT NULL,
+            relation_ids TEXT NOT NULL
         )""")
         with gzip.open(args.relations, "rt", encoding="utf-8", newline="") as stream:
             reader = csv.DictReader(stream, delimiter="\t")
@@ -52,10 +53,12 @@ def run(args):
                 pertainym = int(relation == "pertainym")
                 participle = int(relation == "participle")
                 other = int(relation not in RELATION_COLUMNS)
-                forward = int(derivation and row["source_lemma"].casefold() == a and row["target_lemma"].casefold() == b)
-                reverse = int(derivation and row["source_lemma"].casefold() == b and row["target_lemma"].casefold() == a)
+                is_self_pair = row["source_lemma"].casefold() == row["target_lemma"].casefold()
+                forward = int(derivation and not is_self_pair and row["source_lemma"].casefold() == a and row["target_lemma"].casefold() == b)
+                reverse = int(derivation and not is_self_pair and row["source_lemma"].casefold() == b and row["target_lemma"].casefold() == a)
+                self_pair = int(derivation and is_self_pair)
                 relation_id = row["source_sense_id"] + ">" + row["target_sense_id"]
-                db.execute("""INSERT INTO evidence VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                db.execute("""INSERT INTO evidence VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                     ON CONFLICT(pair_key) DO UPDATE SET
                     derivation_rows=derivation_rows+excluded.derivation_rows,
                     pertainym_rows=pertainym_rows+excluded.pertainym_rows,
@@ -63,15 +66,16 @@ def run(args):
                     other_rows=other_rows+excluded.other_rows,
                     a_to_b_rows=a_to_b_rows+excluded.a_to_b_rows,
                     b_to_a_rows=b_to_a_rows+excluded.b_to_a_rows,
+                    self_pair_rows=self_pair_rows+excluded.self_pair_rows,
                     relation_ids=relation_ids || '|' || excluded.relation_ids""",
-                    (pair, derivation, pertainym, participle, other, forward, reverse, relation_id))
+                    (pair, derivation, pertainym, participle, other, forward, reverse, self_pair, relation_id))
                 stats["resolved_oewn_sense_relation_rows_indexed"] += 1
         db.commit()
         fields_added = [
             "oewn_exact_derivation_rows", "oewn_exact_pertainym_rows",
             "oewn_exact_participle_rows", "oewn_exact_other_sense_relation_rows",
             "oewn_derivation_a_to_b_rows", "oewn_derivation_b_to_a_rows",
-            "oewn_exact_relation_source_sense_pairs", "oewn_exact_relation_evidence_status",
+            "oewn_derivation_self_pair_rows", "oewn_exact_relation_source_sense_pairs", "oewn_exact_relation_evidence_status",
             "oewn_evidence_decision", "oewn_evidence_approved",
         ]
         with gzip.open(args.pairs, "rt", encoding="utf-8", newline="") as source, \
@@ -88,10 +92,10 @@ def run(args):
                 pair, _, _ = key(row["endpoint_a_casefold"], row["endpoint_b_casefold"])
                 found = db.execute("SELECT * FROM evidence WHERE pair_key=?", (pair,)).fetchone()
                 if found:
-                    (_, derivation, pertainym, participle, other, a_to_b, b_to_a, ids) = found
+                    (_, derivation, pertainym, participle, other, a_to_b, b_to_a, self_pair, ids) = found
                     status = "exact_oewn_sense_relation_match"
                 else:
-                    derivation = pertainym = participle = other = a_to_b = b_to_a = 0
+                    derivation = pertainym = participle = other = a_to_b = b_to_a = self_pair = 0
                     ids = ""
                     status = "no_exact_oewn_sense_relation_match"
                 stats[status] += 1
@@ -102,6 +106,7 @@ def run(args):
                     stats["matched_oewn_other_sense_relation_rows"] += other
                     stats["matched_oewn_derivation_a_to_b_rows"] += a_to_b
                     stats["matched_oewn_derivation_b_to_a_rows"] += b_to_a
+                    stats["matched_oewn_derivation_self_pair_rows"] += self_pair
                     stats["matched_oewn_sense_relation_rows"] += derivation + pertainym + participle + other
                     stats["pairs_with_oewn_derivation_evidence"] += int(derivation > 0)
                     stats["pairs_with_oewn_pertainym_evidence"] += int(pertainym > 0)
@@ -118,6 +123,7 @@ def run(args):
                     "oewn_exact_other_sense_relation_rows": other,
                     "oewn_derivation_a_to_b_rows": a_to_b if found and derivation else 0,
                     "oewn_derivation_b_to_a_rows": b_to_a if found and derivation else 0,
+                    "oewn_derivation_self_pair_rows": self_pair if found and derivation else 0,
                     "oewn_exact_relation_source_sense_pairs": ids,
                     "oewn_exact_relation_evidence_status": status,
                     "oewn_evidence_decision": "pending",
@@ -136,6 +142,7 @@ def run(args):
         "policy": {
             "exact_casefolded_lemma_pair_match_only": True,
             "oewn_relation_direction_preserved_as_source_diagnostic": True,
+            "oewn_same_lemma_derivation_rows_separated_from_directional_counts": True,
             "oewn_absence_is_not_negative_evidence": True,
             "linguabase_pairs_remain_undirected": True,
             "no_derivational_direction_inferred_for_linguabase": True,

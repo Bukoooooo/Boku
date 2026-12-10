@@ -95,6 +95,14 @@ def run(args):
                     ids = ""
                     status = "no_exact_oewn_sense_relation_match"
                 stats[status] += 1
+                if found:
+                    stats["matched_oewn_derivation_rows"] += derivation
+                    stats["matched_oewn_pertainym_rows"] += pertainym
+                    stats["matched_oewn_participle_rows"] += participle
+                    stats["matched_oewn_other_sense_relation_rows"] += other
+                    stats["matched_oewn_derivation_a_to_b_rows"] += a_to_b
+                    stats["matched_oewn_derivation_b_to_a_rows"] += b_to_a
+                    stats["matched_oewn_sense_relation_rows"] += derivation + pertainym + participle + other
                 out = dict(row)
                 out.update({
                     "oewn_exact_derivation_rows": derivation,
@@ -116,7 +124,7 @@ def run(args):
     stats["human_approvals"] = 0
     stats["production_approvals"] = 0
     summary = {
-        "schema_version": 1,
+        "schema_version": 2,
         "generated_by": "scripts/join_linguabase_pairs_oewn_evidence.py",
         "policy": {
             "exact_casefolded_lemma_pair_match_only": True,
@@ -133,7 +141,7 @@ def run(args):
     args.summary.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     lines = [
         "# Linguabase pair and OEWN exact-relation evidence join", "",
-        "This joins exact casefolded endpoint pairs to resolved Open English WordNet sense relations. OEWN direction is retained only as a source diagnostic. A missing exact OEWN match is not negative evidence. Linguabase memberships remain undirected, relation subtype remains unapproved, and every decision is pending.", "",
+        "This joins exact casefolded endpoint pairs to resolved Open English WordNet sense relations. OEWN direction is retained only as a source diagnostic. The matched relation-row totals below count OEWN source rows attached to pairs in this Linguabase export, not Linguabase relationship counts. A missing exact OEWN match is not negative evidence. Linguabase memberships remain undirected, relation subtype remains unapproved, and every decision is pending.", "",
         "## Counts", "",
     ]
     lines.extend(f"- **{name.replace('_', ' ')}:** {count:,}" for name, count in sorted(stats.items()))

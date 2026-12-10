@@ -37,11 +37,11 @@ P4 records with a generic source placeholder do not contain a lexical source lem
 
 | # | Recorded source → target | Source row | Resolution issue / review direction |
 |---:|---|---:|---|
-| 15 | `afferentbaroafferent#unknown → baroafferent#adj` (`baro-`) | 181953 | Source is a concatenated unknown-POS string, not a resolved base. Recover original source tokens and POS before linguistic review. |
-| 16 | `allelictransallelic#unknown → transallelic#adj` (`trans-`) | 171994 | Source is concatenated and unknown-POS. Do not split it heuristically; recover the raw source row and dataset parsing. |
-| 17 | `roundaround#unknown → around#unknown` (`a-`) | 2790 | Source is concatenated; target is a Boku placeholder with WordNet adverb evidence and MorphyNet multi-POS annotations. Resolve the intended target POS and source segmentation. |
-| 18 | `genotypeimmunogenotype#unknown → immunogenotype#noun` (`immuno-`) | 172143 | Source concatenation/unknown POS; both forms absent from checked general lexical resources. Recover source endpoint before classifying technical morphology. |
-| 19 | `wayunderway#unknown → underway#noun` (`under-`) | 6242 | Source concatenation/unknown POS; target has adjective evidence but MorphyNet noun POS. Explicit POS conflict must be resolved from source/dictionary evidence. |
+| 15 | `afferentbaroafferent#unknown → baroafferent#adj` (`baro-`) | 181953 | The pinned TSV literally records `afferentbaroafferent` as the source lemma with POS U. This is an upstream lexical/source-data anomaly, not a proven parser concatenation. Verify against the original MorphyNet release and specialist terminology. |
+| 16 | `allelictransallelic#unknown → transallelic#adj` (`trans-`) | 171994 | The pinned TSV literally records `allelictransallelic` with POS U. Treat as an upstream source-data anomaly until independently checked; do not split it heuristically. |
+| 17 | `roundaround#unknown → around#unknown` (`a-`) | 2790 | The pinned TSV literally records `roundaround` with POS U; the target node is a placeholder with WordNet adverb evidence and MorphyNet multi-POS annotations. Resolve the target POS and source lemma using independent lexical evidence. |
+| 18 | `genotypeimmunogenotype#unknown → immunogenotype#noun` (`immuno-`) | 172143 | The pinned TSV literally records `genotypeimmunogenotype` with POS U. Both forms are absent from checked general lexical resources; verify whether this source string is a valid lemma or corrupted upstream data. |
+| 19 | `wayunderway#unknown → underway#noun` (`under-`) | 6242 | The pinned TSV literally records `wayunderway` with POS U; target has adjective evidence but MorphyNet noun POS. Resolve the source lemma and explicit target POS conflict from independent evidence. |
 | 20 | `[unresolved source] → asweat#adj` (`a-`) | 195100 | Generic source placeholder. Recover source token; target is unattested. No relation decision possible yet. |
 | 21 | `[unresolved source] → petrodollar#noun` (`petro-`) | 22085 | Generic source placeholder; target lexical entry alone cannot reconstruct the missing base. |
 | 22 | `[unresolved source] → unisex#adj` (`uni-`) | 6664 | Generic source placeholder. Target is attested, but source lemma and intended segmentation are missing. |
@@ -80,7 +80,7 @@ P4 records with a generic source placeholder do not contain a lexical source lem
 
 ## Cross-cutting findings
 
-1. **P4 is primarily a data-resolution problem.** Sixteen records have unresolved generic source placeholders and three have placeholder targets. The remaining P4 records include concatenated lemma strings with unknown POS. Linguistic classification before recovering the original token boundaries would be speculation.
+1. **P4 is primarily a data-resolution problem.** Sixteen records use the literal generic source token `prefix` in MorphyNet, so the source lemma is genuinely unavailable in those rows; three proposals have placeholder target nodes. Other P4 rows literally contain suspicious concatenated-looking source lemmas with POS U (for example `afferentbaroafferent`, `genotypeimmunogenotype`, and `criticismautocriticism`). The pinned TSV audit shows these strings are present in the source rows themselves, so this is not evidence of a parser bug. Treat them as upstream lexical-data anomalies requiring independent verification.
 2. **POS conflicts explain several P3/P4 flags.** `broadcast`, `existing`, `conserved`, `evaporated`, `twain`, `even`, `till`, and `underway` have source/target POS disagreements or multiple-POS ambiguity. Preserve the source annotation and record the discrepancy; do not silently substitute a different POS.
 3. **Technical combining forms need specialist evidence.** `cryo-`, `pharmaco-`, `boro-`, `baro-`, `immuno-`, `myo-`, `radio-`, and `photo-` may be technical constituents, but no relationship should be inferred without recovering the source lemma and checking the formation.
 4. **Historical and dialectal forms need dated evidence.** `dritten`, `bedirten`, `springe`, `besprenge`, `atwind`, `betwynde`, `atween`, and `betwixen` should not be judged by modern general dictionaries alone.
@@ -89,11 +89,11 @@ P4 records with a generic source placeholder do not contain a lexical source lem
 
 ## Recommended next steps
 
-- Add an upstream **raw-row tokenization audit** for the P4 concatenated lemmas and generic placeholders. It should compare the exact TSV fields with the parser's source/target extraction and preserve a raw-row excerpt/hash.
+- Add an **upstream source-data anomaly audit** for suspicious concatenated-looking P4 lemmas and literal `prefix` placeholders. Compare exact pinned TSV fields against the upstream release and preserve the raw row, source hash, and independent evidence. Do not rewrite the source lemmas or assume a tokenization defect.
 - Keep unresolved generic endpoints as explicit placeholders. Do not create lexical nodes, candidate families, or guessed source lemmas from them.
 - Add a separate POS-resolution queue for the mismatches listed above, preserving original POS fields and every possible POS option.
 - Keep P3 rare/technical/historical candidates pending until a suitable specialist or historical lexical source is available.
-- After the tokenization audit, consolidate the P1/P2/P3/P4 observations into a relationship-shape diagnostic. Do not let diagnostic labels modify the decision ledger.
+- After the upstream source-data anomaly audit, consolidate the P1/P2/P3/P4 observations into a relationship-shape diagnostic. Do not let diagnostic labels modify the decision ledger.
 
 ## Final status for this review phase
 

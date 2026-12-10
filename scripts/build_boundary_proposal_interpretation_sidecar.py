@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Build a read-only interpretation sidecar for MorphyNet boundary proposals.
+
+The sidecar is a review-routing aid, not an adjudicator. It preserves source-row
+snapshots, does not write to inputs, and never emits approval/decision fields.
+"""
+import argparse
+import json
+from pathlib import Path
+
+FORBIDDEN_OUTPUT_KEYS = {
+    "human_decision", "approved", "rejected", "production_approved",
+    "decision", "approval", "rejection",
+}
+
+SHAPE_HINTS = {
+    "technical_combining_form_candidate": ["COMBINING_FORM"],
+    "possible_layered_derivation": ["LAYERED_DERIVATION"],
+    "possible_parallel_or_analogical_formation": ["ANALOGICAL_OR_CONTRASTIVE"],
+    "compound_or_lexicalized_form_candidate": ["COMPOUND_OR_BLEND"],
+    "surface_alignment_only": ["DIRECT_AFFIXATION"],
+    "surface_remainder_mismatch": ["UNRESOLVED"],
+    "surface_alignment_unresolved": ["UNRESOLVED"],
+    "pos_evidence_needs_review": ["SENSE_OR_POS_MISMATCH"],
+    "pos_evidence_not_supported_by_wordnet": ["SENSE_OR_POS_MISMATCH"],
+    "unresolved_lemma_or_pos": ["UNRESOLVED"],
+    "unresolved_placeholder_endpoint": ["SOURCE_ANOMALY"],
+}
+
+
+def _index(records, label):
+    result = {}
+    for item in records:
+        key = item.get("edge_id")
+        if not key or key in result:
+            raise ValueError(f"{label}: missing or duplicate edge_id {key!r}")
+        result[key] = item
+    return result
+
+
+def _has_placeholder(proposal):
+    for endpoint in (proposal.get("source") or {}, proposal.get("target") or {}):
+        if endpoint.get("placeholder") or not endpoint.get("lemma"):
+            return True
+    return False
+
+
+def _source_anomaly(proposal, audit, shape):
+    return (
+        _has_placeholder(proposal)
+        or audit.get("verification_status") == "placeholder_endpoint_unresolved"
+        or shape.get("shape_category") == "unresolved_placeholder_endpoint"
+    )
+
+
+def build(proposal_doc, audit_doc, shape_doc):
+    proposals = _index(proposal_doc.get("proposals", []), "proposals")
+    audits = _index(audit_doc.get("records", []), "source-row audit")
+    shapes = _index(shape_doc.get("records", []), "shape diagnostics")
+    ids = set(proposals)
+    if ids != set(audits) or ids != set(shapes):
+        raise ValueError(
+            "Input edge_id sets differ: "
+            f"proposals-only={sorted(ids - set(audits) - set(shapes))[:5]}, "
+            f"audit-only={sorted(set(audits) - ids)[:5]}, "
+            f"shape-only={sorted(set(shapes) - ids)[:5]}"
+        )
+
+    records = []
+    for edge_id in sorted(ids):
+        proposal, audit, shape = proposals[edge_id], audits[edge_id], shapes[edge_id]
+        anomaly = _source_anomaly(proposal, audit, shape)
+        shape_category = shape.get("shape_category", "unclassified")
+        candidates = SHAPE_HINTS.get(shape_category, ["UNRESOLVED"])
+        if anomaly:
+            candidates = ["SOURCE_ANOMALY"]
+        records.append({
+            "proposal_id": edge_id,
+            "endpoints": {
+                "source_lemma": proposal.get("source", {}).get("lemma"),
+                "source_display": proposal.get("source", {}).get("display_lemma"),
+                "source_pos_as_proposed": proposal.get("relationship", {}).get("source_pos"),
+                "target_lemma": proposal.get("target", {}).get("lemma"),
+                "target_display": proposal.get("target", {}).get("display_lemma"),
+                "target_pos_as_proposed": proposal.get("relationship", {}).get("target_pos"),
+            },
+            "source_snapshot": {
+                "dataset": proposal.get("provenance", {}).get("dataset"),
+                "source_url": proposal.get("provenance", {}).get("source_url"),
+                "license": proposal.get("provenance", {}).get("license"),
+                "source_sha256": proposal.get("provenance", {}).get("source_sha256"),
+                "source_rows": proposal.get("provenance", {}).get("source_rows", []),
+                "audit_verification_status": audit.get("verification_status"),
+                "audit_source_rows": audit.get("source_rows", []),
+            },
+            "diagnostic_snapshot": {
+                "component_priority": audit.get("component_priority"),
+                "triage_label": shape.get("triage_label"),
+                "shape_category": shape_category,
+                "shape_rationale": shape.get("rationale"),
+            },
+            "research_interpretation": {
+                "primary_class": "SOURCE_ANOMALY" if anomaly else "UNRESOLVED",
+                "candidate_classes_for_human_review": candidates,
+                "evidence_level": "E0_UNRESOLVED",
+                "basis": (
+                    "Source endpoint or source-row integrity requires resolution before "
+                    "the proposed lexical relationship can be assessed."
+                    if anomaly else
+                    "Existing automated diagnostics and local research notes do not, "
+                    "by themselves, establish a sourced formation or directed relationship."
+                ),
+                "not_a_decision": True,
+            },
+        })
+
+    return {
+        "schema_version": 1,
+        "generated_by": "scripts/build_boundary_proposal_interpretation_sidecar.py",
+        "input_snapshot": {
+            "proposal_count": len(proposals),
+            "proposal_schema_version": proposal_doc.get("schema_version"),
+            "source_audit_schema_version": audit_doc.get("schema_version"),
+            "shape_diagnostics_schema_version": shape_doc.get("schema_version"),
+        },
+        "policy": {
+            "read_only_inputs": True,
+            "diagnostic_hints_are_not_linguistic_evidence": True,
+            "candidate_classes_require_human_review": True,
+            "no_approval_or_rejection_fields": True,
+            "no_production_family_edges": True,
+            "evidence_level_requires_external_formation_sources": True,
+        },
+        "stats": {
+            "proposal_count": len(records),
+            "source_anomaly_routing_count": sum(
+                r["research_interpretation"]["primary_class"] == "SOURCE_ANOMALY"
+                for r in records
+            ),
+            "unresolved_research_count": sum(
+                r["research_interpretation"]["primary_class"] == "UNRESOLVED"
+                for r in records
+            ),
+            "e0_count": sum(
+                r["research_interpretation"]["evidence_level"] == "E0_UNRESOLVED"
+                for r in records
+            ),
+            "human_adjudications_created": 0,
+            "production_edges_created": 0,
+        },
+        "records": records,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--proposals", type=Path, required=True)
+    parser.add_argument("--source-audit", type=Path, required=True)
+    parser.add_argument("--shape-diagnostics", type=Path, required=True)
+    parser.add_argument("--out-json", type=Path, default=Path(
+        "build/word-family-boundary-interpretation-sidecar.json"
+    ))
+    args = parser.parse_args()
+    result = build(
+        json.loads(args.proposals.read_text(encoding="utf-8")),
+        json.loads(args.source_audit.read_text(encoding="utf-8")),
+        json.loads(args.shape_diagnostics.read_text(encoding="utf-8")),
+    )
+    args.out_json.parent.mkdir(parents=True, exist_ok=True)
+    args.out_json.write_text(
+        json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(json.dumps(result["stats"], sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

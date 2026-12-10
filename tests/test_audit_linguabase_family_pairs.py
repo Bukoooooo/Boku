@@ -71,7 +71,7 @@ class LinguabaseFamilyPairAuditTests(unittest.TestCase):
             duplicate = ["word", "worded", "same-row", "1", "core", "no_morphynet_pair_match",
                          "no_directed_pair_match", "false", "false", "false", "false", "false", "false"]
             with gzip.open(source, "wt", encoding="utf-8", newline="") as fh:
-                writer = csv.writer(fh, delimiter="\\t")
+                writer = csv.writer(fh, delimiter="\t")
                 writer.writerow(fields)
                 writer.writerows([base, duplicate])
             with self.assertRaisesRegex(ValueError, "Duplicate source membership identity"):

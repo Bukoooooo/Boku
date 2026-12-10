@@ -86,6 +86,20 @@ def build(queue_path, sense_relations_path):
                         "oewn_target_pos": pair["target_pos"],
                         "oewn_relation_records": pair["records"],
                     })
+                    if category == "same_direction_lemma_pair_different_pos":
+                        mismatch = (
+                            "both" if pair["source_pos"] != source_pos and pair["target_pos"] != target_pos
+                            else "source_only" if pair["source_pos"] != source_pos
+                            else "target_only"
+                        )
+                        stats[f"same_direction_pos_pair_mismatch_{mismatch}"] += 1
+                    elif category == "reverse_direction_lemma_pair_different_pos":
+                        mismatch = (
+                            "both" if pair["source_pos"] != target_pos and pair["target_pos"] != source_pos
+                            else "oewn_source_only" if pair["source_pos"] != target_pos
+                            else "oewn_target_only"
+                        )
+                        stats[f"reverse_direction_pos_pair_mismatch_{mismatch}"] += 1
 
             attached = sum(len(group["oewn_relation_records"]) for group in alternative_groups)
             stats["t2_edges"] += 1

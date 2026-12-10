@@ -137,6 +137,7 @@ jobs:
             --vocabulary data/sources/linguabase/vocabulary.full.tsv.gz \
             --graph build/word-family-directed-graph.json \
             --wordnet-dir "$WORDNET_DIR" \
+            --scowl data/sources/esdb-en_US.txt \
             --source-revision 5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e \
             --output build/linguabase-vocabulary-candidates.tsv.gz \
             --summary build/linguabase-vocabulary-audit.json \

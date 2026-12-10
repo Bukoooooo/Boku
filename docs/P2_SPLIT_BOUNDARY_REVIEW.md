@@ -117,7 +117,7 @@ Semantic or analogical association may be strong while the direct derivational d
 
 ## Independent etymology spot-check coverage
 
-The separate P2 independent etymology report currently documents 115 selected cases out of the 115-proposal P2 tier. These are research notes, not approvals. The zero remaining cases have not yet received an individual spot-check in that report.
+The separate P2 independent etymology report now documents all 115 proposals in the P2 tier. These are research notes, not approvals or accept/reject decisions.
 
 ## Decision and safety status
 

@@ -1,7 +1,7 @@
 # P1 independent etymology spot-check
 
 **Date:** 2026-12-11  
-**Scope:** Six selected P1 boundary proposals with high-value distinctions between direct derivation, analogical coinage, clipping, and layered formation.  
+**Scope:** Sixteen selected P1 boundary proposals with high-value distinctions between direct derivation, historical relationship, analogical coinage, clipping, and layered formation.  
 **Status:** Research addendum only. It does not approve, reject, or alter any source edge.
 
 P1 means both endpoint lemma/POS pairs have lexical entries in the audited OEWN snapshot. That is lexical attestation, not proof of the proposed directed relationship. The cases below retain the original pair and distinguish immediate word formation from broader historical or analogical association.
@@ -23,6 +23,13 @@ P1 means both endpoint lemma/POS pairs have lexical entries in the audited OEWN 
 | `transportation#noun → teleportation#noun` | [Etymonline](https://www.etymonline.com/word/teleportation) analyses *teleportation* as `tele-` + the ending of *transportation* and reports its appearance in 1931, apparently coined by Charles Fort. The [transportation entry](https://www.etymonline.com/word/transportation) traces the older noun to *transport*. | Clipped-constituent coinage: *transportation* supplies the ending `-portation`, but the complete source word is not the immediate base. Keep as a model/constituent contribution, not direct whole-word derivation. |
 | `university#noun → multiversity#noun` | [Collins](https://www.collinsdictionary.com/dictionary/english/multiversity) analyses *multiversity* as `multi-` + *university* (also represented as `multi-` + `(uni)versity`). The historical attribution is not settled: Collins records Arthur Bestor (1957) for one entry, while other accounts credit Clark Kerr's 1963 popularization. See [Cambridge University Press](https://www.cambridge.org/core/books/abs/city-of-intellect/multiversity/CDBF0AF99370EC240FA6AF5515418BB8). | A genuine coined multi-formation using *university* as its model/base, with a shortened constituent analysis. Preserve the competing coinage-attribution evidence; the source edge is linguistically plausible but remains pending in the decision system. |
 
+| `gather#verb → together#adverb` | [Etymonline](https://www.etymonline.com/word/together) traces *together* to Old English *tōgædere*, from *to* + *gædere*, and notes its relationship to *gather*. [Wiktionary](https://en.wiktionary.org/wiki/together) gives an equivalent *to-* + *gather* analysis, while the historical form predates modern English spelling and morphology. | Historical cognate/compound-element relationship, not a modern verb-to-adverb derivation from *gather*. Preserve the old *gædere/gadar* element and distinguish shared Germanic history from a direct family edge. |
+| `aesthesia#noun → anesthesia#noun` | A [St George's Hospital anaesthesia publication](https://www.stgeorges.nhs.uk/wp-content/uploads/2014/04/AESTHESIA-December-2015.pdf#page=2) describes *aesthesia* as a back-formation from *anaesthesia*, with Greek privative `an-` + *aisthesis* in the earlier word. | The proposed direction is reversed. *Aesthesia* is reported as a back-formation from *anaesthesia*, not the base from which *anesthesia* is derived. Keep spelling conventions and historical direction explicit; the source pair should not be treated as ordinary `an-` prefixation of *aesthesia*. |
+| `buy#verb → aby#verb` | [Webster's 1913](https://websters1913.timcieplowski.com/word/aby/) gives Old English *ābyċġan* and explicitly analyses it as the prefix *ā-* plus *bycgan* (“buy”). [Wiktionary](https://en.wiktionary.org/wiki/aby) likewise traces *aby* through Middle English to Old English *ābyċġan*. | A genuine historical relationship with *buy*, but *aby* is an archaic survival of an Old English prefixed verb, not a modern productive derivative. Keep the historical prefix and obsolete sense labels; do not treat it as a contemporary spelling family form. |
+| `eat#verb → fress#verb` | The English *fress* entry traces the word to German *fressen* and/or Yiddish *fresn*, ultimately from Proto-Germanic *fraetaną*, analysed as *fra-* + *etaną* (“eat”). It is described as cognate with Old English *fretan* and as a doublet of *fret*. See [the lexical entry](https://wiki.rus.family/content/wiktionary_en_all_nopic_2025-07/fress) and [the German etymological dictionary](https://en.wikisource.org/wiki/An_Etymological_Dictionary_of_the_German_Language/Annotated/fressen). | The modern English verb *fress* is a borrowing/cognate, not a derivative of the modern English verb *eat*. Their relationship belongs in historical cognacy or shared-root metadata, not a directed derivational family edge. |
+| `interpolate#verb → extrapolate#verb` | [Etymonline's *extrapolate* entry](https://www.etymonline.com/word/extrapolate) dates it to 1862 and analyses it as `extra-` + an ending from *interpolate*. The [*interpolate* entry](https://www.etymonline.com/word/interpolate) traces that older verb separately to Latin *interpolare*. | A documented analogical coinage that uses the ending of *interpolate* as a model. It is not ordinary prefixation of the complete word *interpolate*. Preserve the model-word relation and clipped ending rather than a direct whole-word parent edge. |
+| `educational#adjective → co-ed#adjective` | [Etymonline's *co-ed* entry](https://www.etymonline.com/word/co-ed) says the adjective is short for *co-educational*; the noun originally referred to a female student at a co-educational institution. The [*co-educational* entry](https://www.etymonline.com/word/co-educational) traces it through *co-education* and *education*. | The proposed direct *educational* → *co-ed* edge skips *co-educational* and involves clipping/lexicalization. The noun and adjective senses also have different histories. Preserve the intermediate and POS/sense distinction; do not represent it as simple `co-` prefixation of *educational*. |
+
 ## Cross-case implications
 
 1. **Direct analogical prefixation:** *deflate* is explicitly described as a coinage based on *inflate*.
@@ -32,12 +39,15 @@ P1 means both endpoint lemma/POS pairs have lexical entries in the audited OEWN 
 5. **Intermediate lexical bases:** *self-destruct* is built on *destruct*, whose own history involves back-formation from *destruction*; *unaccompanied* uses the participle *accompanied*; and *encapsulation* passes through *encapsulate*.
 6. **Model-word coinages:** *implosion* is explicitly modelled on *explosion*, while *teleportation* borrows only the ending of *transportation*.
 7. **Coinage attribution can be disputed:** *multiversity* is a clear multi-formation, but sources disagree about its earliest coinage and later popularization.
+8. **Historical relationships can reverse the apparent direction:** *aesthesia* is described as a back-formation from *anaesthesia*, while *aby* preserves an Old English prefixed verb related to *buy*.
+9. **Shared roots are not modern derivation:** *fress* is a borrowing/cognate with a Germanic relationship to *eat*, and *together* preserves an old element related to *gather*.
+10. **Clipping can conceal an intermediate:** *co-ed* is shortened from *co-educational*, not directly prefixed to *educational*; *extrapolate* borrows an ending from *interpolate*.
 
 These distinctions support separate relation types for direct prefixation, analogical reformation, clipped-base coinage, and layered derivation. They do not authorize a production family edge by themselves.
 
 ## Decision and safety status
 
-- Eleven selected P1 cases documented; the P1 batch contains 30 proposals.
+- Seventeen selected P1 cases documented; the P1 batch contains 30 proposals.
 - No source rows changed.
 - No proposal approved, rejected, or removed.
 - No family membership or directed tree changed.

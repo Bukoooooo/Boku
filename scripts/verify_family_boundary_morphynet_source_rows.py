@@ -64,9 +64,9 @@ def build(component_review, source_rows, source_sha256, expected_sha256=None):
                 source_value, proposal_value = values["source"], values["proposal"]
                 if field.endswith("_lemma") and isinstance(source_value, str) and isinstance(proposal_value, str) and source_value.casefold() == proposal_value.casefold():
                     case_only_fields.append(field)
-                elif field.endswith("_pos") and source_value == "U" and proposal_value == "unknown":
+                elif field.endswith("_pos") and source.get(field + "_code") == "U" and proposal_value == "unknown":
                     continue
-                elif field.endswith("_pos") and source_value == "U" and proposal_value in {"noun", "verb", "adjective", "adverb"}:
+                elif field.endswith("_pos") and source.get(field + "_code") == "U" and proposal_value in {"noun", "verb", "adjective", "adverb"}:
                     pos_enrichment_fields.append(field)
                 else:
                     normalized_mismatches[field] = values

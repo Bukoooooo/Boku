@@ -260,3 +260,13 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Added `docs/MORPHYNET_POS_ENRICHMENT_AUDIT.md` with all 18 exact rows, raw strings, raw POS codes, overlay target POS, and safe data-handling rules.
 - Interpretation: POS enrichment is a provenance/annotation reconciliation status, not a linguistic verdict. Keep raw TSV POS and overlay POS in separate fields; do not use enrichment to validate or approve an edge.
 - The run #887 source-row totals remain 150 exact matches, 4 normalized matches, 18 POS-enrichment reviews, 16 placeholder-endpoint unresolved statuses, zero substantive field mismatches, and zero unverified proposals. All 188 decisions remain pending; no approvals, rejections, source rows, production data, app files, or `main` changes.
+
+
+## 2026-12-11 | Cross-tier proposal adjudication framework
+
+- Reviewed the current P1/P2/P3/P4 boundary-review memos, the run #887 reconciliation, the directed graph schema, sense review, cycle review, and pipeline documentation to avoid duplicating or contradicting existing safeguards.
+- Added `docs/CROSS_TIER_PROPOSAL_ADJUDICATION_FRAMEWORK.md` as a research protocol, not a decision ledger. It defines 12 relationship interpretation classes, evidence levels E0-E4, source-priority guidance, a required proposal dossier, six human review gates, and reporting controls.
+- The framework explicitly separates source-row fidelity, lexical attestation, morphological formation, directional edge adjudication, family-boundary decisions, and learner-facing compilation.
+- Existing evidence notes cover 30/30 P1, 115/115 P2, 14/14 P3, and 29/29 P4 proposals. This is 188/188 documented, not 188/188 adjudicated or approved.
+- Next implementation task is a read-only classification sidecar based on proposal-level records, with tests preventing changes to raw source rows and human decision fields. No category totals will be inferred from examples.
+- No proposal decisions, source rows, human decision ledger, production family data, learner-facing vocabulary, application files, or `main` branch were changed.

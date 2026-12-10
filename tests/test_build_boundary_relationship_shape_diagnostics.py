@@ -1,0 +1,82 @@
+import copy
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from build_boundary_relationship_shape_diagnostics import build, classify
+
+
+def edge(edge_id, source, target, morpheme="un", source_pos="noun",
+         target_pos="adjective", triage_category="prefix_plus_exact_base",
+         reasons=None, source_placeholder=False, target_placeholder=False,
+         priority="P1_both_endpoints_exact_pos_attested", decision="pending",
+         approved=False):
+    return {
+        "edge_id": edge_id,
+        "source": {"lemma": source, "pos": source_pos, "placeholder": source_placeholder},
+        "target": {"lemma": target, "pos": target_pos, "placeholder": target_placeholder},
+        "relationship": {"morpheme": morpheme, "source_pos": source_pos, "target_pos": target_pos},
+        "provenance": {"source_rows": [12]},
+        "validation": {"review_reasons": reasons or []},
+        "triage": {"label": "near_base_variant_review",
+                   "shape_triage": {"category": triage_category},
+                   "validation_review_reasons": []},
+        "component_review_priority": priority,
+        "human_decision": decision,
+        "approved": approved,
+        "production_approved": False,
+    }
+
+
+class BoundaryRelationshipShapeDiagnosticsTests(unittest.TestCase):
+    def test_labels_parallel_layered_technical_and_unresolved_shapes(self):
+        records = [
+            edge("parallel", "inflate", "deflate", "de"),
+            edge("layered", "capsule", "encapsulation", "en"),
+            edge("technical", "enzyme", "lysozyme", "lyso"),
+            edge("placeholder", None, "target", source_placeholder=True),
+            edge("pos", "twain", "between", "be", source_pos="adjective",
+                 target_pos="unknown", reasons=["edge_pos_not_supported_by_wordnet"]),
+        ]
+        result = build({"edge_records": records})
+        by_id = {item["edge_id"]: item["shape_category"] for item in result["records"]}
+        self.assertEqual(by_id["parallel"], "possible_parallel_or_analogical_formation")
+        self.assertEqual(by_id["layered"], "possible_layered_derivation")
+        self.assertEqual(by_id["technical"], "technical_combining_form_candidate")
+        self.assertEqual(by_id["placeholder"], "unresolved_placeholder_endpoint")
+        self.assertEqual(by_id["pos"], "unresolved_lemma_or_pos")
+
+    def test_surface_alignment_is_explicitly_not_proof(self):
+        result = classify(edge("surface", "happy", "unhappy"))
+        self.assertEqual(result["shape_category"], "surface_alignment_only")
+        self.assertIn("not morphological proof", result["rationale"])
+
+    def test_preserves_decisions_and_never_approves(self):
+        original = {
+            "edge_records": [
+                edge("pending", "root", "unrooted", decision="reviewer_hold"),
+                edge("accepted", "root", "rooted", decision="accepted_for_research",
+                     approved=True),
+            ]
+        }
+        before = copy.deepcopy(original)
+        result = build(original)
+        self.assertEqual(original, before)
+        output = {item["edge_id"]: item for item in result["records"]}
+        self.assertEqual(output["pending"]["human_decision"], "reviewer_hold")
+        self.assertEqual(output["accepted"]["human_decision"], "accepted_for_research")
+        self.assertTrue(output["accepted"]["approved"])
+        self.assertEqual(result["stats"]["approved_proposals"], 1)
+        self.assertEqual(result["stats"]["production_approvals"], 0)
+
+    def test_rejects_duplicate_or_missing_edge_ids(self):
+        with self.assertRaises(ValueError):
+            build({"edge_records": [edge("same", "a", "b"), edge("same", "c", "d")]})
+        with self.assertRaises(ValueError):
+            build({"edge_records": [{"source": {}, "target": {}}]})
+
+
+if __name__ == "__main__":
+    unittest.main()

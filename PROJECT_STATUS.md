@@ -57,9 +57,17 @@ P4 breakdown:
 - [P4 generic-placeholder case studies](docs/P4_GENERIC_PLACEHOLDER_CASE_STUDIES.md)
 - [P4 twain endpoint/POS case studies](docs/P4_TWAIN_POS_CASE_STUDIES.md)
 
+### Latest source-annotation follow-up
+
+- The run #887 artifact was reopened and all 188 structured source-row audit records were inspected.
+- All 18 `pos_enrichment_review` statuses concern target-POS enrichment in the review overlay. Their raw MorphyNet rows remain `U/U`; the source POS is still unknown.
+- The nineteenth concatenated-looking row, `roundaround → around` (row 2790), is also raw `U/U` but is not one of the 18 POS-enrichment statuses because neither POS field was enriched.
+- The exact 18 cases, raw source strings, raw POS codes, overlay target POS, and handling rules are documented in [MorphyNet POS-enrichment audit](docs/MORPHYNET_POS_ENRICHMENT_AUDIT.md).
+- POS enrichment is a source-annotation reconciliation status, not proof that an edge is linguistically valid. Raw TSV fields and overlay fields must remain separate.
+
 ### Next research priority
 
-Recover the upstream source tokens for the 16 generic-prefix placeholders and audit the 19 concatenated-source anomalies against the pinned MorphyNet TSV. Preserve exact raw rows, source hash, POS codes, and provenance. Reconstructed candidate bases are evidence leads only; do not auto-correct source rows or approve family relationships.
+Prepare a decision-ready, evidence-linked review framework for the 188 pending boundary proposals. Separate direct derivation, historical/root connection, clipping, blending, calque, combining-form construction, inflection/POS mismatch, and unresolved source anomalies. Keep every original source row and POS value intact. The framework may recommend review categories and evidence gaps, but must not create approvals, rejections, or production family edges.
 
 ---
 

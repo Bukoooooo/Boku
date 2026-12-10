@@ -231,3 +231,13 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
   - `docs/P4_GENERIC_PLACEHOLDER_CASE_STUDIES.md`
   - `docs/P4_TWAIN_POS_CASE_STUDIES.md`
 - Next work: investigate upstream source-row recovery for the 16 generic-prefix placeholder records and 19 concatenated-source anomaly records, preserving the raw pinned TSV rows. Do not replace or approve reconstructed candidate bases without an explicit human decision.
+
+
+## 2026-12-11 | Raw MorphyNet boundary-source row verification
+
+- Retrieved the exact upstream `eng/eng.derivational.v1.tsv` lines from pinned MorphyNet commit `378144f64df58c78db5245af19d16a511ccecf3a` using the recorded row numbers.
+- Verified all 16 generic-prefix placeholder rows. Their literal raw source lemma is `prefix`, source POS `N`; this is a generic placeholder token, not a lexical source lemma. The target forms and target POS codes were verified against the TSV. Five of these rows are P2 and eleven are current P4.
+- Verified all 19 concatenated-source anomaly rows. Their raw source and target POS codes are `U/U`. Three rows fall in P2 (`electronantielectron → antielectron`, `showforeshow → foreshow`, `stayforestay → forestay`); sixteen remain in current P4. The target POS shown by the review overlay for some of these cases is a resolved node POS, not the original MorphyNet annotation.
+- The exact raw TSV strings, row numbers, affix strings, relation type, and source POS codes are preserved in the updated case-study reports. No malformed source lemma was split, normalized, or replaced with a reconstructed candidate base.
+- This upstream verification supports source-row integrity only. It does not prove that any proposed morphological relationship is correct.
+- All 188 proposals remain pending; approvals 0, rejections 0. No human decisions, production families, learner-facing data, app files, or `main` changes.

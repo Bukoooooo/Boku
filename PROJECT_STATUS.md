@@ -23,7 +23,7 @@ Latest verified input: workflow #887, run ID `48585987610`, artifact `1642605209
 | **Total** | **188** | **159 independent etymology notes; 29 P4 source-resolution records** |
 
 P4 breakdown:
-- 16 concatenated-source anomalies, each with an individual candidate-base case study.
+- 16 current P4 concatenated-source anomalies, each with an individual candidate-base case study; all 19 raw rows across P2/P4 retain POS `U/U`.
 - 11 generic-prefix source placeholders, each with an individual target-structure case study.
 - 2 `twain` source/POS cases with individual historical/POS notes.
 
@@ -32,7 +32,8 @@ P4 breakdown:
 - 150 exact six-field MorphyNet row matches.
 - 4 normalized source-row matches.
 - 18 POS-enrichment review cases.
-- 16 generic-placeholder source rows.
+- 16 generic-placeholder source rows. Their exact raw source token is `prefix` with POS `N`, not a lexical base.
+- 19 concatenated-source anomaly rows have raw source/target POS `U/U`; 3 are in P2 and 16 remain in P4.
 - 0 source-row field mismatches.
 - 0 unverified proposals.
 

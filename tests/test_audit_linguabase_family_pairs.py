@@ -49,6 +49,8 @@ class LinguabaseFamilyPairAuditTests(unittest.TestCase):
             self.assertEqual(pair["approved"], "false")
             stats = json.loads(summary.read_text(encoding="utf-8"))["stats"]
             self.assertEqual(stats["source_membership_rows"], 3)
+            self.assertEqual(stats["source_row_id_entries_exported"], 3)
+            self.assertEqual(stats["source_membership_reference_entries_exported"], 3)
             self.assertEqual(stats["unique_undirected_pairs"], 2)
             self.assertEqual(stats["duplicate_membership_rows"], 1)
             self.assertEqual(stats["human_approvals"], 0)

@@ -47,6 +47,9 @@ def build(queue_path, sense_relations_path):
 
             same_direction = by_lemma_pair.get((source, target), [])
             reverse_direction = by_lemma_pair.get((target, source), [])
+            if any((pair["source_pos"], pair["target_pos"]) == (source_pos, target_pos)
+                   for pair in same_direction):
+                raise ValueError(f"T2 edge unexpectedly has an exact OEWN match: {edge_id}")
             same_direction_variants = [
                 pair for pair in same_direction
                 if (pair["source_pos"], pair["target_pos"]) != (source_pos, target_pos)

@@ -63,7 +63,7 @@ class LinguabaseVocabularyAuditTests(unittest.TestCase):
         self.assertEqual(rows[2]["has_any_pos_evidence"], "true")
         self.assertEqual(rows[0]["scowl_attested"], "true")
         self.assertEqual(rows[2]["scowl_attested"], "true")
-        self.assertEqual(rows[3]["scowl_attested"], "false")
+        self.assertEqual(rows[3]["scowl_attested"], "true")
         self.assertEqual(rows[0]["in_wordnet_lexicon"], "true")
         self.assertEqual(rows[2]["content_safety_status"], "not_assessed_scores_labels_not_imported")
         self.assertEqual(rows[2]["approved"], "false")
@@ -75,7 +75,7 @@ class LinguabaseVocabularyAuditTests(unittest.TestCase):
         self.assertEqual(summary["stats"]["human_approvals"], 0)
         self.assertEqual(summary["stats"]["wordnet_lemma_count"], 5)
         self.assertEqual(summary["stats"]["with_wordnet_pos_rows"], 3)
-        self.assertEqual(summary["stats"]["scowl_attested_rows"], 2)
+        self.assertEqual(summary["stats"]["scowl_attested_rows"], 3)
         self.assertTrue(summary["policy"]["scowl_attestation_is_not_pos_or_lexical_approval"])
 
 

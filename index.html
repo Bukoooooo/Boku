@@ -2447,7 +2447,7 @@ function renderWordFamily(word){
  const members=[...new Set(family.words)].filter(member=>available.has(member.toLowerCase())&&member.toLowerCase()!==word.word.toLowerCase());
  if(!members.length)return '';
  return '<div class="word-family" aria-label="Related words">'+members.map((member,index)=>
-  (index?'<span class="family-separator">·</span>':'')+'<button type="button" class="family-link" data-family-word="'+esc(member)+'" title="Open '+esc(member)+' as a full vocabulary card">'+esc(member)+'</button>
+  (index?'<span class="family-separator">·</span>':'')+'<button type="button" class="family-link" data-family-word="'+esc(member)+'" title="Open '+esc(member)+' as a full vocabulary card">'+esc(member)+'</button>'
  ).join(' ')+'</div>';
 }
 async function loadVocabulary(){
@@ -2510,7 +2510,15 @@ function render(){
 }
 $('prevPage').onclick=()=>{if(currentPage>0){currentPage--;render();$('wordSection').scrollIntoView({behavior:'smooth',block:'start'})}};
 $('nextPage').onclick=()=>{currentPage++;render();$('wordSection').scrollIntoView({behavior:'smooth',block:'start'})};
-function check(id){const w=words.find(x=>x.id===id),input=document.querySelector(`[data-answer="${CSS.escape(id)}"]`),fb=document.querySelector(`[data-feedback="${CSS.escape(id)}"]`);if(!input.value.trim()){fb.textContent='Type your answer first.';fb.className='feedback incorrect';return}const found=new RegExp('(^|[^A-Za-z])'+w.word+'(?=$|[^A-Za-z])','i').test(input.value);if(found){fb.textContent='✓ Correct! The word is spelled correctly.';fb.className='feedback correct';progress[id]='✓ Correct!'}else{fb.textContent='Not quite. Make sure the complete word appears with the correct spelling.';fb.className='feedback incorrect';progress[id]='';}persist()}
+function check(id){
+ const w=words.find(x=>x.id===id),input=document.querySelector(`[data-answer="${CSS.escape(id)}"]`),fb=document.querySelector(`[data-feedback="${CSS.escape(id)}"]`);
+ if(!input.value.trim()){fb.textContent='Type your answer first.';fb.className='feedback incorrect';return}
+ const escaped=w.word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ const found=new RegExp('(^|[^A-Za-z])'+escaped+'(?=$|[^A-Za-z])','i').test(input.value);
+ if(found){fb.textContent='✓ Correct! The word is spelled correctly.';fb.className='feedback correct';progress[id]='✓ Correct!'}
+ else{fb.textContent='Not quite. Make sure the complete word appears with the correct spelling.';fb.className='feedback incorrect';progress[id]='';}
+ persist()
+}
 function editChunks(id){const w=words.find(x=>x.id===id);const current=w.chunks.join('|');const answer=prompt(`Edit the chunks for "${w.word}". Separate chunks with |\\nExample: Bea|Uti|Ful`,current);if(answer===null)return;const parts=answer.split('|').map(x=>x.trim()).filter(Boolean);if(!parts.length||parts.join('').toLowerCase()!==w.word.toLowerCase()){alert('The chunks must join together to spell the word exactly.');return}if(w.custom){const item=custom.find(x=>x.word===w.word);item.chunks=parts}else{chunkEdits[w.word]=parts.join('|')}persist();location.reload()}
 $('search').oninput=()=>{currentPage=0;render()};$('filter').onchange=()=>{currentPage=0;render()};
 $('settingsToggle').onclick=()=>{const panel=$('headerControls'),opening=panel.classList.contains('hidden');panel.classList.toggle('hidden',!opening);$('settingsToggle').setAttribute('aria-expanded',String(opening));};

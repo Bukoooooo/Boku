@@ -132,6 +132,10 @@ def audit(args):
                 (_, a, b, count, ids, membership_refs, core, full, active, quarantined,
                  both, one, none, multiword, affix, morph_both,
                  morph_forward, morph_reverse, morph_none) = record
+                if count != len(ids.split("|")) or count != len(membership_refs.split("|")):
+                    raise ValueError(f"Pair provenance count mismatch for {a!r}, {b!r}")
+                stats["source_row_id_entries_exported"] += len(ids.split("|"))
+                stats["source_membership_reference_entries_exported"] += len(membership_refs.split("|"))
                 if active and quarantined:
                     evidence = "mixed_active_and_quarantined_morphynet_evidence"
                 elif active:
@@ -165,6 +169,10 @@ def audit(args):
                     "directionality": "undirected", "human_decision": "pending", "approved": "false",
                 })
         db.close()
+    if stats["source_row_id_entries_exported"] != stats["source_membership_rows"]:
+        raise ValueError("Exported source-row ID entries do not reconcile to input membership rows")
+    if stats["source_membership_reference_entries_exported"] != stats["source_membership_rows"]:
+        raise ValueError("Exported source-membership references do not reconcile to input membership rows")
     stats["human_approvals"] = 0
     stats["production_approvals"] = 0
     summary = {

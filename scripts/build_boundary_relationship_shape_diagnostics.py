@@ -17,7 +17,6 @@ PARALLEL_FORMATION_PAIRS = {
     ("promote", "demote"),
     ("interpolate", "extrapolate"),
     ("complex", "multiplex"),
-    ("transportation", "teleportation"),
     ("broadcast", "cybercast"),
     ("broadcast", "multicast"),
     ("singleton", "multiton"),
@@ -38,6 +37,8 @@ COMPOUND_OR_LEXICALIZED_PAIRS = {
     ("destroy", "self-destruct"),
     ("educational", "co-ed"),
     ("electronics", "bionics"),
+    ("transportation", "teleportation"),
+    ("university", "multiversity"),
 }
 TECHNICAL_COMBINING_FORMS = {
     "ammonio", "baro", "boro", "calori", "chrono", "cryo", "cyber",
@@ -72,18 +73,21 @@ def classify(record):
     elif not source_lemma or not target_lemma or source_pos == "unknown" or target_pos == "unknown":
         category = "unresolved_lemma_or_pos"
         rationale = "An endpoint lemma or POS is unresolved; do not infer a lexical node."
+    elif "edge_pos_not_supported_by_wordnet" in reasons:
+        category = "pos_evidence_not_supported_by_wordnet"
+        rationale = "The proposed edge POS is not supported by the WordNet cross-check; this is a review flag, not proof the POS is wrong."
     elif any("pos" in reason for reason in reasons):
-        category = "pos_evidence_conflict"
-        rationale = "Source annotation and lexical POS evidence need reconciliation without overwriting the original POS."
+        category = "pos_evidence_needs_review"
+        rationale = "Endpoint POS evidence is ambiguous or incomplete; inspect all lexical sources before assigning a definitive POS."
     elif pair in LAYERED_DERIVATION_PAIRS:
         category = "possible_layered_derivation"
         rationale = "Reviewed example suggests an intermediate or multi-step path; verify each direct edge independently."
     elif pair in PARALLEL_FORMATION_PAIRS:
         category = "possible_parallel_or_analogical_formation"
-        rationale = "Reviewed example may be parallel, contrastive, or analogical rather than a direct parent-child derivation."
+        rationale = "The pair may reflect a contrastive or analogical formation, prefix substitution, or an assimilated allomorph; verify whether the source is the direct base or a model form."
     elif pair in COMPOUND_OR_LEXICALIZED_PAIRS:
         category = "compound_or_lexicalized_form_candidate"
-        rationale = "Reviewed example may be a compound, lexicalized form, or coined construction; direct derivation is unproven."
+        rationale = "The pair may be a compound, lexicalized form, or coined construction; verify constituent boundaries and whether the source is a direct base."
     elif morpheme in TECHNICAL_COMBINING_FORMS:
         category = "technical_combining_form_candidate"
         rationale = "Morpheme label may represent a technical combining form; verify constituent boundaries and specialist evidence."
@@ -138,7 +142,7 @@ def build(component_review):
         item["edge_id"],
     ))
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "generated_by": "scripts/build_boundary_relationship_shape_diagnostics.py",
         "policy": {
             "diagnostic_only": True,

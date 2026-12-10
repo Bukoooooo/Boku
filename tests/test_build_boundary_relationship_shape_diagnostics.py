@@ -38,7 +38,9 @@ class BoundaryRelationshipShapeDiagnosticsTests(unittest.TestCase):
             edge("technical", "enzyme", "lysozyme", "lyso"),
             edge("placeholder", None, "target", source_placeholder=True),
             edge("pos", "twain", "between", "be", source_pos="adjective",
-                 target_pos="unknown", reasons=["edge_pos_not_supported_by_wordnet"]),
+                 target_pos="noun", reasons=["edge_pos_not_supported_by_wordnet"]),
+            edge("pos-review", "gather", "together", "to", source_pos="verb",
+                 target_pos="adverb", reasons=["endpoint_pos_evidence_needs_review"]),
         ]
         result = build({"edge_records": records})
         by_id = {item["edge_id"]: item["shape_category"] for item in result["records"]}
@@ -46,7 +48,8 @@ class BoundaryRelationshipShapeDiagnosticsTests(unittest.TestCase):
         self.assertEqual(by_id["layered"], "possible_layered_derivation")
         self.assertEqual(by_id["technical"], "technical_combining_form_candidate")
         self.assertEqual(by_id["placeholder"], "unresolved_placeholder_endpoint")
-        self.assertEqual(by_id["pos"], "unresolved_lemma_or_pos")
+        self.assertEqual(by_id["pos"], "pos_evidence_not_supported_by_wordnet")
+        self.assertEqual(by_id["pos-review"], "pos_evidence_needs_review")
 
     def test_placeholder_rationale_allows_lexical_lemma_with_missing_pos_node(self):
         result = classify(edge("missing-pos-node", "till", "until", "un",
@@ -59,10 +62,18 @@ class BoundaryRelationshipShapeDiagnosticsTests(unittest.TestCase):
             COMPOUND_OR_LEXICALIZED_PAIRS, PARALLEL_FORMATION_PAIRS,
         )
         self.assertFalse(PARALLEL_FORMATION_PAIRS & COMPOUND_OR_LEXICALIZED_PAIRS)
-        result = classify(edge("transportation-teleportation", "transportation",
-                               "teleportation", "tele"))
-        self.assertEqual(result["shape_category"],
-                         "possible_parallel_or_analogical_formation")
+        transport = classify(edge("transportation-teleportation", "transportation",
+                                   "teleportation", "tele"))
+        multiversity = classify(edge("university-multiversity", "university",
+                                     "multiversity", "multi"))
+        self.assertEqual(transport["shape_category"],
+                         "compound_or_lexicalized_form_candidate")
+        self.assertEqual(multiversity["shape_category"],
+                         "compound_or_lexicalized_form_candidate")
+
+    def test_schema_version_tracks_category_semantics(self):
+        result = build({"edge_records": [edge("one", "root", "unrooted")]})
+        self.assertEqual(result["schema_version"], 2)
 
     def test_surface_alignment_is_explicitly_not_proof(self):
         result = classify(edge("surface", "happy", "unhappy"))

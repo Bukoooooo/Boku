@@ -819,3 +819,13 @@ The review-only directed graph exporter is implemented in `scripts/export_direct
 - The research branch remains isolated from `main`; no application/runtime paths were changed.
 
 Next work continues with evidence-backed review of the remaining high-signal affix labels, then source-row-level edge review and family-boundary decisions. Ambiguous or unsupported forms stay pending rather than being discarded or auto-approved.
+
+
+## 2026-12-10 current checkpoint: boundary review and source-base anomalies
+
+- The 188 split-boundary proposals are all documented, but all 188 remain pending human decisions. No edge or family has been approved and no production approval exists.
+- The latest successful validation before the current source-base audit additions is workflow #886 (51/51 steps, zero failures). Source-row totals: 150 exact, 4 normalized, 18 POS-enrichment review, 16 generic placeholders, zero substantive mismatches, zero unverified.
+- A focused P4 review identified 19 possible source-lemma/target concatenation patterns, 16 generic prefix source placeholders, and five other exact rows needing historical/POS review. Candidate-base reconstruction is diagnostic only and never rewrites source rows.
+- Independent P1 etymology review found that several initially suspicious edges are historically or technically documented. Some are direct coined forms, some are layered or contrastive, and some are contractions, loans, cognates, or incorrect immediate-base proposals. Sense and relationship type must be retained.
+- The boundary classifier is being refined to separate POS evidence needing review from POS not supported by the WordNet cross-check. The new source-base audit is being added to the automated workflow and is awaiting its next CI result.
+- No production application, learner-facing vocabulary, offline assets, human decision ledger, or main branch was modified. Research remains isolated on research/word-family-expansion-2026-12-09.

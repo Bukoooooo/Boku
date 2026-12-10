@@ -1,10 +1,10 @@
 # P2 Independent Etymology Spot-Check
 
 **Date:** 2026-12-11  
-**Scope:** A focused independent check of selected P2 proposals that illustrate distinct word-formation patterns.  
+**Scope:** A focused independent check of 45 selected cases from the 115-proposal P2 tier in the latest verified OEWN 2025 evidence overlay (workflow run #887).  
 **Status:** Research addendum only. It does not approve, reject, or alter any source edge.
 
-The P2 batch contains 104 proposals. This addendum is deliberately a sample, not a complete adjudication of all 104. It currently documents 45 selected cases. It uses dictionary etymology pages and specialist publications as leads. Community-edited etymology pages are not treated as sole approval evidence.
+The latest verified OEWN 2025 evidence overlay from workflow run #887 reports 115 proposals with exactly one endpoint attested at the annotated POS. This addendum is deliberately a sample, not a complete adjudication of all 115. It currently documents 45 selected cases. The previous 104-proposal count came from an older batch profile and is superseded by run #887. It uses dictionary etymology pages and specialist publications as leads. Community-edited etymology pages are not treated as sole approval evidence.
 
 ## Pair-level findings
 
@@ -88,4 +88,4 @@ The graph should support separate reviewed relation kinds for ordinary affixatio
 
 The linked Wiktionary pages are community-edited and available under CC BY-SA 4.0. This document links to them and summarizes findings in original wording; it does not copy their definitions. Specialist journal sources are cited for the technical *nanobody* term. Any later reuse of source text must follow the relevant source licence and attribution requirements.
 
-**Decision status:** all 104 P2 proposals remain pending. No source rows, approvals, family membership, learner-facing data, production files, or `main` branch changes are made by this review.
+**Decision status:** all 115 P2 proposals in the run #887 exact-one-endpoint-attested tier remain pending. No source rows, approvals, family membership, learner-facing data, production files, or `main` branch changes are made by this review.

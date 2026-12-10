@@ -141,8 +141,8 @@ def build(queue_path, synsets_path):
                 "production_approved": False,
             })
 
-    stats["unique_t1_edge_ids"] = len(seen_edge_ids)
-    stats["t1_edges_without_context_records"] = stats["t1_edges"] - len(records)
+    stats["unique_queue_edge_ids"] = len(seen_edge_ids)
+    stats["unique_t1_edge_ids"] = stats["t1_edges"]
     stats["human_decisions_added"] = 0
     stats["production_approvals"] = 0
     return {

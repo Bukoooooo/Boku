@@ -20,7 +20,8 @@ Latest OEWN 2025 overlay from run #887:
 | All cross-cluster proposals | 188 |
 | Both endpoints attested at exact POS | 30 |
 | Exactly one endpoint attested at exact POS (P2) | 115 |
-| Neither endpoint attested at exact POS | 43 |
+| P3: both endpoints have concrete lemmas and explicit POS but neither exact-POS attested | 14 |
+| P4: at least one endpoint has unresolved lemma/POS or a placeholder | 29 |
 | P2 source exact-POS, target not attested | 96 |
 | P2 target exact-POS, source not attested | 7 |
 | P2 opposite endpoint attested at another POS | 6 |
@@ -49,7 +50,7 @@ P2 triage distribution in run #887:
 | Surface alignment unresolved | 7 |
 | Unresolved endpoint review | 6 |
 
-The string-triage distribution remains a workload hint only. Near-base strings can be technical compounds, coined terms, or forms whose proposed affix is not demonstrably attached to the source lemma. Edit distance and prefix stripping are not derivational evidence.
+The current P3/P4 inventory and exact endpoint statuses are documented in [the run #887 P3/P4 reconciliation](P3_P4_RUN_887_RECONCILIATION.md). The string-triage distribution remains a workload hint only. Near-base strings can be technical compounds, coined terms, or forms whose proposed affix is not demonstrably attached to the source lemma. Edit distance and prefix stripping are not derivational evidence.
 
 ## Review clusters that need different treatment
 

@@ -64,16 +64,29 @@ def load_wordnet_pos(wordnet_dir):
     return result
 
 
+def load_scowl_words(path):
+    """Read lowercase ESDB/SCOWL headwords as lexical attestation only."""
+    words = set()
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        raw = line.strip().split("\\t", 1)[0].strip()
+        if not raw or raw.startswith("#") or raw != raw.lower():
+            continue
+        if raw and all(char.isalpha() or char in "-'" for char in raw):
+            words.add(raw.casefold())
+    return words
+
+
 def audit(args):
     boku_words, morphynet_pos = load_graph(args.graph)
     wordnet_pos = load_wordnet_pos(args.wordnet_dir)
+    scowl_words = load_scowl_words(args.scowl)
     stats = Counter()
     seen = set()
     fields = [
         "source_dataset", "source_revision", "source_tier", "source_row_number", "source_row_id",
         "word", "familiarity_score", "familiarity_rank", "in_core", "core_rank", "is_mwe",
         "n_chars", "n_words", "in_boku_vocabulary", "in_morphynet_graph", "morphynet_pos",
-        "in_wordnet_lexicon", "wordnet_pos", "has_any_pos_evidence", "pos_evidence_sources",
+        "in_wordnet_lexicon", "wordnet_pos", "scowl_attested", "has_any_pos_evidence", "pos_evidence_sources",
         "candidate_type", "content_safety_status", "review_status", "human_decision", "approved"
     ]
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -102,6 +115,7 @@ def audit(args):
             in_morphynet = bool(pos)
             wn_pos = sorted(wordnet_pos.get(key, set()))
             in_wordnet = bool(wn_pos)
+            scowl_hit = key in scowl_words
             has_any_pos = bool(pos or wn_pos)
             pos_sources = []
             if in_morphynet:
@@ -122,6 +136,8 @@ def audit(args):
             stats["morphynet_only_pos_rows"] += int(in_morphynet and not in_wordnet)
             stats["wordnet_only_pos_rows"] += int(in_wordnet and not in_morphynet)
             stats["both_morphynet_and_wordnet_pos_rows"] += int(in_morphynet and in_wordnet)
+            stats["scowl_attested_rows"] += int(scowl_hit)
+            stats["not_scowl_attested_rows"] += int(not scowl_hit)
             stats["single_word_not_in_boku_rows"] += int(not is_mwe and not in_boku)
             stats["single_word_core_not_in_boku_rows"] += int(not is_mwe and in_core and not in_boku)
             stats["single_word_not_in_boku_with_morphynet_pos_rows"] += int(not is_mwe and not in_boku and in_morphynet)
@@ -149,6 +165,7 @@ def audit(args):
                 "morphynet_pos": "|".join(pos),
                 "in_wordnet_lexicon": str(in_wordnet).lower(),
                 "wordnet_pos": "|".join(wn_pos),
+                "scowl_attested": str(scowl_hit).lower(),
                 "has_any_pos_evidence": str(has_any_pos).lower(),
                 "pos_evidence_sources": "|".join(pos_sources),
                 "candidate_type": "existing_boku_entry" if in_boku else ("multiword_expression" if is_mwe else "single_word_candidate"),
@@ -176,9 +193,11 @@ def audit(args):
             "no_pos_inferred": True,
             "no_vocabulary_entry_approved": True,
             "content_safety_not_assessed": True,
+            "scowl_attestation_is_not_pos_or_lexical_approval": True,
         },
         "input_sha256": {
             "vocabulary_sha256": sha256_file(args.vocabulary),
+            "scowl_sha256": sha256_file(args.scowl),
             "graph_sha256": sha256_file(args.graph),
             "wordnet_index_sha256": {
                 filename: sha256_file(args.wordnet_dir / filename)
@@ -199,6 +218,7 @@ def audit(args):
               "- Keep multi-word expressions separate from single-word vocabulary candidates.",
               "- Familiarity rank is a prioritization signal, not a correctness or frequency guarantee.",
               "- MorphyNet and WordNet POS overlap are direct source evidence for review, not a complete POS assignment.",
+              "- SCOWL attestation is a separate spelling-list signal; it does not assign POS or prove sense validity.",
               "- No new word is approved or added to the production vocabulary by this audit."]
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -209,6 +229,8 @@ def main():
     parser.add_argument("--vocabulary", type=Path, required=True)
     parser.add_argument("--graph", type=Path, required=True)
     parser.add_argument("--wordnet-dir", type=Path, required=True)
+    parser.add_argument("--scowl", type=Path, required=True,
+                        help="Plain ESDB/SCOWL word list; used only for spelling attestation")
     parser.add_argument("--source-revision", required=True)
     parser.add_argument("--output", type=Path, default=Path("build/linguabase-vocabulary-candidates.tsv.gz"))
     parser.add_argument("--summary", type=Path, default=Path("build/linguabase-vocabulary-audit.json"))

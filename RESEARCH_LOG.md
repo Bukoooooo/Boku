@@ -270,3 +270,14 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Existing evidence notes cover 30/30 P1, 115/115 P2, 14/14 P3, and 29/29 P4 proposals. This is 188/188 documented, not 188/188 adjudicated or approved.
 - Next implementation task is a read-only classification sidecar based on proposal-level records, with tests preventing changes to raw source rows and human decision fields. No category totals will be inferred from examples.
 - No proposal decisions, source rows, human decision ledger, production family data, learner-facing vocabulary, application files, or `main` branch were changed.
+
+## 2026-12-11: Read-only boundary interpretation sidecar
+
+- Reopened workflow #887 artifact `16426052095` and confirmed that the proposal, source-row audit, and relationship-shape diagnostics each contain 188 records keyed by edge ID.
+- Added a deterministic sidecar generator that joins those three inputs by exact edge ID and rejects missing, duplicate, or mismatched ID sets.
+- The sidecar retains the original source-row audit payload and source provenance as snapshots. It does not mutate source rows or include human-decision, approval, rejection, or production-approval fields.
+- Primary classes are intentionally conservative: explicit placeholder/source-integrity problems route to `SOURCE_ANOMALY`; all remaining proposals stay `UNRESOLVED`. Existing shape diagnostics can suggest candidate review classes, but do not establish a linguistic conclusion.
+- Evidence level remains `E0_UNRESOLVED` for every proposal in this first pass. This is deliberate: local notes and automated shape/POS hints are not substitutes for cited formation evidence establishing the exact direction and base.
+- Added focused unit tests for read-only behavior, no decision-field leakage, source-row preservation, placeholder routing, and exact input-ID reconciliation.
+- Integrated the script into the research workflow and artifact upload. Workflow run #999 (ID `48677064311`) was queued; test and generated-output verification remain pending.
+- No human decision ledger, production family edge, vocabulary, metadata, app runtime, or `main` branch was modified.

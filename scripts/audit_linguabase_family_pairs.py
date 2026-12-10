@@ -154,7 +154,7 @@ def audit(args):
             writer.writeheader()
             cursor = db.execute("SELECT * FROM pairs ORDER BY endpoint_a, endpoint_b")
             for record in cursor:
-                [_, a, b, count, ids, membership_refs, membership_records_json, core, full, active, quarantined,
+                (_, a, b, count, ids, membership_refs, membership_records_json, core, full, active, quarantined,
                  both, one, none, multiword, affix, morph_both,
                  morph_forward, morph_reverse, morph_none) = record
                 membership_records = json.loads(membership_records_json)

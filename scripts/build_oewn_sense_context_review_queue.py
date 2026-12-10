@@ -99,10 +99,12 @@ def build(queue_path, synsets_path):
                     missing_synset_ids.add(source_synset_id or "[missing-source-synset-id]")
                 else:
                     source_contexts[source_synset_id] = source_context
+                    stats["relation_records_with_source_examples"] += int(bool(source_context["examples"]))
                 if target_context is None:
                     missing_synset_ids.add(target_synset_id or "[missing-target-synset-id]")
                 else:
                     target_contexts[target_synset_id] = target_context
+                    stats["relation_records_with_target_examples"] += int(bool(target_context["examples"]))
                 if relation.get("source_sense_id"):
                     source_sense_ids.add(relation["source_sense_id"])
                 if relation.get("target_sense_id"):
@@ -149,6 +151,13 @@ def build(queue_path, synsets_path):
     stats["unique_t1_edge_ids"] = stats["t1_edges"]
     stats["unique_source_synsets_referenced"] = len(all_source_synset_ids)
     stats["unique_target_synsets_referenced"] = len(all_target_synset_ids)
+    stats["relation_endpoint_context_slots"] = stats["oewn_relation_records"] * 2
+    stats["endpoint_contexts_with_examples"] = (
+        stats["relation_records_with_source_examples"] + stats["relation_records_with_target_examples"]
+    )
+    stats["endpoint_contexts_without_examples"] = (
+        stats["relation_endpoint_context_slots"] - stats["endpoint_contexts_with_examples"]
+    )
     stats["human_decisions_added"] = 0
     stats["production_approvals"] = 0
     return {
@@ -202,6 +211,8 @@ def main():
         f"- Edges with multiple source senses: **{stats['edges_with_multiple_source_senses']:,}**",
         f"- Edges with multiple target senses: **{stats['edges_with_multiple_target_senses']:,}**",
         f"- Edges with missing synset context: **{stats['edges_with_missing_synset_context']:,}**",
+        f"- Relation endpoints with usage examples: **{stats['endpoint_contexts_with_examples']:,} / {stats['relation_endpoint_context_slots']:,}**",
+        f"- Relation endpoints without usage examples: **{stats['endpoint_contexts_without_examples']:,}**",
         f"- Human decisions added: **0**",
         f"- Production approvals: **0**", "",
         "Every record remains pending. Missing synset context is reported explicitly, never guessed.", "",

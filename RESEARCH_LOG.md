@@ -241,3 +241,12 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - The exact raw TSV strings, row numbers, affix strings, relation type, and source POS codes are preserved in the updated case-study reports. No malformed source lemma was split, normalized, or replaced with a reconstructed candidate base.
 - This upstream verification supports source-row integrity only. It does not prove that any proposed morphological relationship is correct.
 - All 188 proposals remain pending; approvals 0, rejections 0. No human decisions, production families, learner-facing data, app files, or `main` changes.
+
+
+## 2026-12-11 | P3 and P4 raw-row annotation verification
+
+- Retrieved all 14 P3 source rows from the pinned MorphyNet TSV and checked the exact source spelling, target spelling, source POS, target POS, affix, and relation type against the independent P3 report.
+- Preserved proper-name capitalization in the raw P3 rows: `Caucasus → Transcaucasia` and `Doppler → isodop`.
+- Retrieved the two remaining P4 `twain` rows. Their raw POS codes are `J/U`: `twain → between` (row 799; `be` prefix) and `twain → atween` (row 38805; `a` prefix). The target POS remains unresolved in the source overlay; historical dictionaries identify prepositional use.
+- P4 raw source evidence is now explicitly separated from resolved lexical-node POS: generic placeholder rows preserve `prefix`/N and target POS codes; concatenated-source anomaly rows preserve U/U even when an external lexical overlay resolves the target POS.
+- No raw source row, POS annotation, human decision, or production family relationship was changed. All 188 proposals remain pending.

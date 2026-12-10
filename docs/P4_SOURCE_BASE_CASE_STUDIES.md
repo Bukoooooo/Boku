@@ -1,4 +1,4 @@
-# P4 source-base case studies: ten concatenated-source anomalies
+# P4 source-base case studies: sixteen concatenated-source anomalies
 
 **Status:** source-data and morphology research only. No source lemma is corrected and no proposal is approved or rejected.  
 **Branch:** `research/word-family-expansion-2026-12-09`  
@@ -6,7 +6,7 @@
 
 ## Purpose
 
-These ten P4 proposals have suspicious concatenated-looking source strings with POS `unknown`. Independent lexical evidence supports a plausible target decomposition and candidate base in each case. That does **not** validate the malformed source lemma, restore its missing POS, or authorize replacing it with the candidate base. The raw MorphyNet row must remain unchanged pending an upstream-source audit.
+These sixteen P4 proposals have suspicious concatenated-looking source strings with POS `unknown`. Independent lexical evidence supports a plausible target decomposition and candidate base in each case. That does **not** validate the malformed source lemma, restore its missing POS, or authorize replacing it with the candidate base. The raw MorphyNet row must remain unchanged pending an upstream-source audit.
 
 ## Case studies
 
@@ -28,6 +28,17 @@ These ten P4 proposals have suspicious concatenated-looking source strings with 
 | `metabolicphotometabolic#unknown → photometabolic#adjective` | 168150 | The [European Commission CORDIS project](https://cordis.europa.eu/project/id/786350/results) uses *photometabolic* in the title “Photometabolic Self-Replication” and describes light-driven protometabolism. The form is transparently built with scientific `photo-` + *metabolic*. | The candidate base *metabolic* is supported by the term's technical structure and usage. The literal source `metabolicphotometabolic` remains an unknown-POS source anomaly; no source lemma correction is authorized. |
 | `regulatorymyoregulatory#unknown → myoregulatory#adjective` | 179279 | [The Big Dictionary](https://bigdict.org/define/m/myoregulation) defines *myoregulation* as regulation of muscle activity and lists *myoregulatory* as a related term. [Wiktionary's category of myo-prefixed terms](https://en.wiktionary.org/wiki/Category:English_terms_prefixed_with_myo-) includes *myoregulatory*. | The candidate base *regulatory* is a plausible constituent after scientific combining form `myo-`, but the dictionary evidence also permits a layered relation through *myoregulation*. The source string `regulatorymyoregulatory` remains an unknown-POS anomaly, not an attested lexical source. |
 
+## Six further case studies
+
+| Exact recorded proposal | MorphyNet row | Independent evidence | Candidate-base interpretation |
+|---|---:|---|---|
+| `roundaround#unknown → around#unknown` | 2790 | [Etymonline](https://www.etymonline.com/word/around) and [Etymologically](https://etymologically.com/en/around) trace *around* to Middle English `a-` + *round*, from an earlier phrase “on round.” The target's OEWN record has adverb evidence, while the MorphyNet target endpoint is an unresolved placeholder with POS unknown. | The candidate base *round* is supported, but the raw source string `roundaround` is an unknown-POS concatenation and the target endpoint itself is unresolved in this overlay. Do not repair either endpoint from the plausible segmentation. |
+| `wayunderway#unknown → underway#noun` | 6242 | [Etymonline](https://www.etymonline.com/word/underway) traces *underway* to `under` + *way*, first used of ships that had begun to move. [Etymologically](https://etymologically.com/en/underway) describes it as the one-word spelling of the phrase *under way*. | The candidate constituent *way* is supported, but *underway* is a lexicalized phrase/compound rather than a simple prefixal derivative. The source string `wayunderway` is malformed/unknown-POS. Also preserve the target POS disagreement: the MorphyNet row says noun, while OEWN records adjective and other dictionaries commonly describe adverbial use. |
+| `clapbeclap#unknown → beclap#verb` | 89733 | [Wiktionary](https://en.wiktionary.org/wiki/beclap) gives two histories: Middle English *biclappen* (“catch, grasp, ensnare”), equivalent by surface analysis to `be-` + *clap*; and a later sense “clap for, applaud” directly from `be-` + *clap*. [Historic Dictionary](https://historicdictionary.com/word/beclap) records the older “catch/grasp” verb in dictionaries from 1530 to 1913. | The candidate base *clap* is supported, but the target has two distinct senses and historical pathways. The raw source `clapbeclap` remains an unknown-POS source string. Preserve the older “catch/grasp” and later “applaud” senses separately; do not auto-repair the source. |
+| `midamid#unknown → amid#adjective` | 1858 | [Etymonline](https://www.etymonline.com/word/amid) and the [World English Historical Dictionary](https://wehd.com/3/Amid.html) trace *amid* to Old English *on middan*, “in the middle,” from *midde* (“mid, middle”). The history is a phrase that became a lexicalized preposition/adverb, not a simple modern `a-` + *mid* derivative. | The candidate base *mid* is historically present, but the immediate formation is Old English *on middan*. The MorphyNet target POS is adjective, whereas major historical dictionaries classify *amid* as adverb/preposition. Keep both source and target POS unresolved for this relationship; do not accept the concatenation hypothesis as a direct edge. |
+| `nuclideradionuclide#unknown → radionuclide#noun` | 9157 | [Collins](https://www.collinsdictionary.com/dictionary/english/radionuclide) and [Wiktionary](https://en.wiktionary.org/wiki/radionuclide) explicitly analyse *radionuclide* as `radio-` + *nuclide*. [IUPAC's Gold Book](https://goldbook.iupac.org/terms/view/R05116) defines a radionuclide as a radioactive nuclide. | The candidate base *nuclide* is independently supported by specialist terminology, even though the earlier OEWN overlay did not attest the remainder. The recorded source `nuclideradionuclide` is not a lexical lemma and retains unknown POS; preserve it unchanged. |
+| `penguinlikeunpenguinlike#unknown → unpenguinlike#adjective` | 184587 | [Wiktionary](https://en.wiktionary.org/wiki/unpenguinlike) explicitly analyses *unpenguinlike* as `un-` + *penguinlike* and supplies dated literary examples. | The candidate base *penguinlike* is independently supported. The target is a playful but transparent negative-prefix formation; the malformed source string `penguinlikeunpenguinlike` remains an unknown-POS source anomaly and must not be silently replaced. |
+
 ## Findings and guardrails
 
 - All five target decompositions have independent lexical support for the proposed candidate base.
@@ -38,6 +49,6 @@ These ten P4 proposals have suspicious concatenated-looking source strings with 
 
 ## Remaining work
 
-This is a ten-case subset of the 16 current P4 concatenated-source anomalies. Six still need individual source-base investigation. The other current P4 groups remain: 11 generic-prefix source placeholders and 2 proposals with known source lemmas but unresolved target POS/endpoint status. See [the run #887 P3/P4 reconciliation](P3_P4_RUN_887_RECONCILIATION.md) and [the historical P4 source-base reconstruction audit](P4_SOURCE_BASE_RECONSTRUCTION_REVIEW.md).
+All 16 current P4 concatenated-source anomalies now have individual candidate-base case studies. This is not source-row correction or approval. The other current P4 groups remain: 11 generic-prefix source placeholders and 2 proposals with known source lemmas but unresolved target POS/endpoint status. See [the run #887 P3/P4 reconciliation](P3_P4_RUN_887_RECONCILIATION.md) and [the historical P4 source-base reconstruction audit](P4_SOURCE_BASE_RECONSTRUCTION_REVIEW.md).
 
 **Decision status:** all five proposals remain pending; approvals 0, rejections 0.

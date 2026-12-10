@@ -52,8 +52,8 @@ def run(args):
                 pertainym = int(relation == "pertainym")
                 participle = int(relation == "participle")
                 other = int(relation not in RELATION_COLUMNS)
-                forward = int(row["source_lemma"].casefold() == a and row["target_lemma"].casefold() == b)
-                reverse = int(row["source_lemma"].casefold() == b and row["target_lemma"].casefold() == a)
+                forward = int(derivation and row["source_lemma"].casefold() == a and row["target_lemma"].casefold() == b)
+                reverse = int(derivation and row["source_lemma"].casefold() == b and row["target_lemma"].casefold() == a)
                 relation_id = row["source_sense_id"] + ">" + row["target_sense_id"]
                 db.execute("""INSERT INTO evidence VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                     ON CONFLICT(pair_key) DO UPDATE SET

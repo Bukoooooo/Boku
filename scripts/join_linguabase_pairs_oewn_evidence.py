@@ -103,6 +103,13 @@ def run(args):
                     stats["matched_oewn_derivation_a_to_b_rows"] += a_to_b
                     stats["matched_oewn_derivation_b_to_a_rows"] += b_to_a
                     stats["matched_oewn_sense_relation_rows"] += derivation + pertainym + participle + other
+                    stats["pairs_with_oewn_derivation_evidence"] += int(derivation > 0)
+                    stats["pairs_with_oewn_pertainym_evidence"] += int(pertainym > 0)
+                    stats["pairs_with_oewn_participle_evidence"] += int(participle > 0)
+                    stats["pairs_with_oewn_other_relation_evidence"] += int(other > 0)
+                    stats["pairs_with_oewn_derivation_both_directions"] += int(a_to_b > 0 and b_to_a > 0)
+                    stats["pairs_with_oewn_derivation_a_to_b_only"] += int(a_to_b > 0 and b_to_a == 0)
+                    stats["pairs_with_oewn_derivation_b_to_a_only"] += int(b_to_a > 0 and a_to_b == 0)
                 out = dict(row)
                 out.update({
                     "oewn_exact_derivation_rows": derivation,

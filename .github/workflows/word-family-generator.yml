@@ -163,14 +163,6 @@ jobs:
             --output build/linguabase-family-pair-evidence.tsv.gz \
             --summary build/linguabase-family-pair-evidence.json \
             --report build/linguabase-family-pair-evidence.md
-      - name: Join exact OEWN sense relations to Linguabase family pairs
-        run: |
-          python scripts/join_linguabase_pairs_oewn_evidence.py \
-            --pairs build/linguabase-family-pair-evidence.tsv.gz \
-            --relations build/oewn-2025-sense-relations.tsv.gz \
-            --output build/linguabase-pair-oewn-evidence.tsv.gz \
-            --summary build/linguabase-pair-oewn-evidence.json \
-            --report build/linguabase-pair-oewn-evidence.md
       - name: Join Linguabase content ratings and sensitivity labels to vocabulary candidates
         run: |
           python scripts/audit_linguabase_content_safety.py \
@@ -208,6 +200,14 @@ jobs:
             --synset-relations-output build/oewn-2025-synset-relations.tsv.gz \
             --summary build/oewn-2025-audit.json \
             --report build/oewn-2025-audit.md
+      - name: Join exact OEWN sense relations to Linguabase family pairs
+        run: |
+          python scripts/join_linguabase_pairs_oewn_evidence.py \
+            --pairs build/linguabase-family-pair-evidence.tsv.gz \
+            --relations build/oewn-2025-sense-relations.tsv.gz \
+            --output build/linguabase-pair-oewn-evidence.tsv.gz \
+            --summary build/linguabase-pair-oewn-evidence.json \
+            --report build/linguabase-pair-oewn-evidence.md
       - name: Build evidence-linked family-boundary proposals
         run: |
           python scripts/build_family_boundary_proposals.py \

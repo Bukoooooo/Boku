@@ -6,7 +6,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-POS = {"N": "noun", "V": "verb", "J": "adjective", "R": "adverb"}
+POS = {"N": "noun", "V": "verb", "J": "adjective", "R": "adverb", "U": "unknown"}
 
 
 def read_source(path):
@@ -57,16 +57,51 @@ def build(component_review, source_rows, source_sha256, expected_sha256=None):
                 "morpheme_type": (source["morpheme_type"], rel.get("morpheme_type")),
             }
             mismatches = {k: {"source": a, "proposal": b} for k, (a, b) in comparisons.items() if a != b}
+            normalized_mismatches = {}
+            case_only_fields = []
+            pos_enrichment_fields = []
+            for field, values in mismatches.items():
+                source_value, proposal_value = values["source"], values["proposal"]
+                if field.endswith("_lemma") and isinstance(source_value, str) and isinstance(proposal_value, str) and source_value.casefold() == proposal_value.casefold():
+                    case_only_fields.append(field)
+                elif field.endswith("_pos") and source_value == "U" and proposal_value == "unknown":
+                    continue
+                elif field.endswith("_pos") and source_value == "U" and proposal_value in {"noun", "verb", "adjective", "adverb"}:
+                    pos_enrichment_fields.append(field)
+                else:
+                    normalized_mismatches[field] = values
+            placeholder_source = bool(edge.get("source", {}).get("placeholder"))
+            if not mismatches:
+                row_status = "exact_match"
+            elif not normalized_mismatches and not pos_enrichment_fields:
+                row_status = "normalized_match"
+            elif placeholder_source and set(normalized_mismatches) == {"source_lemma"} and not pos_enrichment_fields:
+                row_status = "placeholder_endpoint_unresolved"
+            elif not normalized_mismatches and pos_enrichment_fields:
+                row_status = "pos_enrichment_review"
+            else:
+                row_status = "field_mismatch"
             row_results.append({
-                "source_row": row_number,
-                "status": "field_mismatch" if mismatches else "exact_match",
-                "mismatches": mismatches, "source_record": source,
+                "source_row": row_number, "status": row_status,
+                "mismatches": mismatches, "normalized_mismatches": normalized_mismatches,
+                "case_only_fields": case_only_fields,
+                "pos_enrichment_fields": pos_enrichment_fields,
+                "source_endpoint_placeholder": placeholder_source,
+                "source_record": source,
             })
-        status = (
-            "exact_match" if row_results and all(x["status"] == "exact_match" for x in row_results)
-            else "field_mismatch" if any(x["status"] == "field_mismatch" for x in row_results)
-            else "unverified"
-        )
+        row_statuses = {x["status"] for x in row_results}
+        if row_statuses == {"exact_match"}:
+            status = "exact_match"
+        elif row_statuses <= {"exact_match", "normalized_match"} and "normalized_match" in row_statuses:
+            status = "normalized_match"
+        elif row_statuses <= {"exact_match", "placeholder_endpoint_unresolved"} and "placeholder_endpoint_unresolved" in row_statuses:
+            status = "placeholder_endpoint_unresolved"
+        elif row_statuses <= {"exact_match", "pos_enrichment_review"} and "pos_enrichment_review" in row_statuses:
+            status = "pos_enrichment_review"
+        elif "field_mismatch" in row_statuses:
+            status = "field_mismatch"
+        else:
+            status = "unverified"
         verified.append({
             "edge_id": edge_id, "source_lemma": edge.get("source", {}).get("lemma"),
             "target_lemma": edge.get("target", {}).get("lemma"),
@@ -81,6 +116,9 @@ def build(component_review, source_rows, source_sha256, expected_sha256=None):
     counts = Counter(x["verification_status"] for x in verified)
     stats = {
         "proposal_count": len(verified), "exact_source_row_matches": counts["exact_match"],
+        "normalized_matches": counts["normalized_match"],
+        "pos_enrichment_review": counts["pos_enrichment_review"],
+        "placeholder_endpoint_unresolved": counts["placeholder_endpoint_unresolved"],
         "field_mismatches": counts["field_mismatch"], "unverified_proposals": counts["unverified"],
         "unique_source_rows_referenced": len(seen_source_rows),
         "source_rows_referenced_more_than_once": sum(n > 1 for n in seen_source_rows.values()),
@@ -121,10 +159,13 @@ def main():
     s = result["stats"]
     lines = [
         "# MorphyNet source-row verification for split-boundary proposals", "",
-        "This audit checks that each source-row reference resolves to the pinned MorphyNet TSV line and that source lemma, target lemma, both POS tags, morpheme, and morpheme type match exactly. It verifies provenance alignment, not linguistic correctness.", "",
+        "This audit resolves each source-row reference against the pinned MorphyNet TSV. It distinguishes exact matches, case-normalized lemma matches, POS enrichment requiring review, unresolved placeholder endpoints, and substantive field mismatches. It verifies provenance alignment, not linguistic correctness.", "",
         f"- Proposals: **{s['proposal_count']:,}**",
         f"- Exact source-row matches: **{s['exact_source_row_matches']:,}**",
-        f"- Field mismatches: **{s['field_mismatches']:,}**",
+        f"- Case/POS-normalized matches: **{s['normalized_matches']:,}**",
+        f"- POS enrichment requiring review: **{s['pos_enrichment_review']:,}**",
+        f"- Unresolved placeholder endpoints: **{s['placeholder_endpoint_unresolved']:,}**",
+        f"- Substantive field mismatches: **{s['field_mismatches']:,}**",
         f"- Unverified proposals: **{s['unverified_proposals']:,}**",
         f"- Unique source rows: **{s['unique_source_rows_referenced']:,}**",
         f"- Source SHA-256: {digest}", "",

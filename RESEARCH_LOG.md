@@ -209,3 +209,25 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Expanded the independent P2 sample from 23 to 27 selected cases: endocrine → synaptocrine, electrode → polytrode, genome → toponome, and borate → ammonioborite.
 - Specialist literature and lexical sources document synapto- + endocrine for *synaptocrine* and poly- + electrode for *polytrode*. In contrast, *toponome* is built from Greek elements meaning place + law, not from *genome*. *Ammonioborite* is named for its ammonium/borate composition; this does not by itself prove direct derivation from the whole word *borate*.
 - These cases reinforce separate treatment of technical derivation, independent classical-root formations, and composition-based naming. All 104 P2 proposals remain pending; no source edges or human decisions were changed.
+
+
+## 2026-12-11 | Run #887 boundary-tier reconciliation and independent evidence coverage
+
+- Reconciled the boundary proposal queue against the latest verified OEWN 2025 overlay from workflow #887 (run ID `48585987610`, artifact `16426052095`, input commit `5f0fd7c16b2cdd0e494b9a66257637a02088a2ad`; MorphyNet source SHA-256 `5920edacc1888b14464fc5cd96beea0a721221d56d1dc0e49de22f4c7c537c50`).
+- Current 188-proposal partition: P1 30, P2 115, P3 14, P4 29. This supersedes the older run #871 P1/P2/P3/P4 split of 30/104/14/40.
+- Completed individual independent etymology evidence notes for all P1 proposals (30/30), all P2 proposals (115/115), and all P3 proposals (14/14). This is 159/188 independent case notes; it is not 159 approvals.
+- P4 current-tier documentation now covers all 29 proposals: 16 concatenated-source anomalies have individual candidate-base case studies; 11 generic-prefix source placeholders have individual target-structure case studies; and both remaining `twain` endpoint/POS cases have individual historical/POS notes.
+- The P4 source-base audit from the older 40-case profile was reconciled against run #887. Of the former 40 P4 records, 11 now fall in P2 because one endpoint has exact-POS attestation: 3 concatenated-source anomalies, 5 generic-prefix placeholders, and 3 other historical rows.
+- Latest source-row audit: 150 exact six-field MorphyNet row matches, 4 normalized matches, 18 POS-enrichment reviews, 16 generic-placeholder source rows, zero source-row field mismatches, and zero unverified proposals.
+- The P2 and P3 evidence reports distinguish direct derivation from historical root connections, clipped/blended formations, calques, technical combining-form constructions, POS/inflection mismatches, and unresolved source anomalies. Source spelling, POS, and provenance are preserved; uncertain relationships remain pending.
+- All 188 proposals remain pending. Approvals: 0. Rejections: 0. Exact directed OEWN derivation-pair corroborations: 0. Absence of an OEWN pair is not rejection evidence.
+- No human decision ledger, source row, production family edge, learner-facing vocabulary, metadata, app file, or `main` branch was modified by this research work.
+- Current reports:
+  - `docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md`
+  - `docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md`
+  - `docs/P3_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md`
+  - `docs/P3_P4_RUN_887_RECONCILIATION.md`
+  - `docs/P4_SOURCE_BASE_CASE_STUDIES.md`
+  - `docs/P4_GENERIC_PLACEHOLDER_CASE_STUDIES.md`
+  - `docs/P4_TWAIN_POS_CASE_STUDIES.md`
+- Next work: investigate upstream source-row recovery for the 16 generic-prefix placeholder records and 19 concatenated-source anomaly records, preserving the raw pinned TSV rows. Do not replace or approve reconstructed candidate bases without an explicit human decision.

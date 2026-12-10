@@ -2,8 +2,10 @@
 
 **Status:** diagnostic research memo only.  
 **Branch:** `research/word-family-expansion-2026-12-09`  
-**Input:** workflow artifact from run #871, artifact `16408056031`.  
-**Scope:** all 54 remaining cross-cluster proposals: 14 P3 and 40 P4.
+**Input:** historical workflow artifact from run #871, artifact `16408056031`; superseded for current tier counts by run #887.  
+**Historical scope:** 54 remaining cross-cluster proposals in run #871: 14 P3 and 40 P4.
+
+> **Snapshot status (2026-12-11):** This memo records the older run #871 partition of 14 P3 + 40 P4 proposals (54 total). It is **superseded for current tier counts** by workflow #887. The newer overlay partitions all 188 proposals into 30 P1 (both endpoints exact-POS attested), 115 P2 (exactly one endpoint exact-POS attested), and 43 proposals with neither endpoint exact-POS attested. The current 43-case remainder has not yet been repartitioned into P3 versus P4 in this memo. Do not use the old 14/40 split or its “188/188 reviewed” summary as current batch accounting. The individual P3/P4 observations below remain useful historical leads, but their membership and source-row diagnostics require reconciliation against run #887.
 
 ## What these tiers mean
 
@@ -108,11 +110,10 @@ P4 records with a generic source placeholder do not contain a lexical source lem
 
 ## Final status for this review phase
 
-- P1 reviewed: 30
-- P2 reviewed: 104
-- P3 reviewed: 14
-- P4 reviewed: 40
-- **Total reviewed: 188 / 188 (100%)**
+- Historical P1/P2/P3/P4 profile in run #871: 30 / 104 / 14 / 40.
+- Current run #887 profile: P1 30, P2 115, and 43 proposals with neither endpoint exact-POS attested; current P3/P4 split not yet reconciled.
+- P2 independent spot-check: 53 selected cases documented; 62 of the current 115-case P2 tier still lack an independent case note.
+- Do not interpret diagnostic tier coverage as linguistic adjudication.
 - Proposals approved: 0
 - Proposals rejected: 0
 - Human decision ledger: unchanged

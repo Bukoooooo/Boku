@@ -2,33 +2,54 @@
 
 **Status:** diagnostic research memo only.  
 **Branch:** `research/word-family-expansion-2026-12-09`  
-**Input:** workflow artifact from run #871, artifact `16408056031`.  
-**Scope:** all 104 P2 cross-cluster proposals with exactly one endpoint attested by OEWN 2025 at the annotated POS.
+**Input:** latest verified workflow #887, run ID `48585987610`, artifact `16426052095`, head commit `5f0fd7c16b2cdd0e494b9a66257637a02088a2ad`.  
+**Scope:** all 115 proposals in the latest OEWN 2025 overlay with exactly one endpoint attested at the annotated POS. This replaces the earlier 104-proposal profile from run #871.
 
 ## What P2 means
 
-P2 is a workload tier, not a relationship-confidence score. In this batch, 94 proposals have exact-POS lexical attestation only for the source endpoint; 4 have it only for the target endpoint; 6 have an endpoint attested at another POS while the opposite endpoint is exact-POS attested. The exact source-row audit found 102 exact six-field MorphyNet row matches and 2 normalized matches. This confirms provenance alignment, not linguistic correctness.
+P2 is a workload tier, not a relationship-confidence score. In run #887, 96 proposals have exact-POS attestation at the source and no target attestation; 7 have exact-POS attestation at the target and no source attestation; 6 have one endpoint exact-POS attested and the opposite endpoint attested at another POS; and 6 have one endpoint exact-POS attested while the opposite endpoint is an unresolved placeholder. The overall 188-row source audit found 150 exact six-field MorphyNet row matches, 4 normalized matches, 18 POS-enrichment review cases, 16 placeholder-endpoint cases, zero field mismatches, and zero unverified proposals. This confirms provenance alignment, not linguistic correctness.
 
-All 104 remain pending. None has exact directed OEWN derivation-pair corroboration in this snapshot. A missing endpoint entry, missing gloss, or absent OEWN pair is not rejection evidence.
+All 115 P2 proposals remain pending. None has exact directed OEWN derivation-pair corroboration in this snapshot. A missing endpoint entry, missing gloss, or absent OEWN pair is not rejection evidence.
 
 ## Batch profile
 
+Latest OEWN 2025 overlay from run #887:
+
 | Diagnostic | Count |
 |---|---:|
-| Proposals | 104 |
-| Source endpoint exact-POS only | 94 |
-| Target endpoint exact-POS only | 4 |
-| Other-POS endpoint + exact-POS opposite endpoint | 6 |
-| Exact MorphyNet source-row matches | 102 |
-| Normalized source-row matches | 2 |
-| Source-row field mismatches | 0 |
-| Unverified source rows | 0 |
-| Near-base string triage | 54 |
-| Surface-remainder mismatch triage | 44 |
-| Surface alignment unresolved | 6 |
-| All proposals still pending | 104 |
+| All cross-cluster proposals | 188 |
+| Both endpoints attested at exact POS | 30 |
+| Exactly one endpoint attested at exact POS (P2) | 115 |
+| Neither endpoint attested at exact POS | 43 |
+| P2 source exact-POS, target not attested | 96 |
+| P2 target exact-POS, source not attested | 7 |
+| P2 opposite endpoint attested at another POS | 6 |
+| P2 opposite endpoint unresolved placeholder | 6 |
+| Direct OEWN derivation-pair matches across all proposals | 0 |
+| Pending human decisions across all proposals | 188 |
+| Approved proposals across all proposals | 0 |
 
-The string-triage distribution is particularly important: 54 records are marked near-base even though many are technical compounds, coined terms, or forms whose proposed affix is not demonstrably attached to the source lemma. This confirms that edit distance and prefix stripping are only workload hints.
+Overall source-row audit from the same artifact:
+
+| Diagnostic | Count |
+|---|---:|
+| Exact six-field MorphyNet source-row matches | 150 |
+| Normalized source-row matches | 4 |
+| POS-enrichment review | 18 |
+| Placeholder-endpoint unresolved | 16 |
+| Source-row field mismatches | 0 |
+| Unverified proposals | 0 |
+
+P2 triage distribution in run #887:
+
+| Diagnostic | Count |
+|---|---:|
+| Near-base variant review | 53 |
+| Surface-remainder mismatch review | 49 |
+| Surface alignment unresolved | 7 |
+| Unresolved endpoint review | 6 |
+
+The string-triage distribution remains a workload hint only. Near-base strings can be technical compounds, coined terms, or forms whose proposed affix is not demonstrably attached to the source lemma. Edit distance and prefix stripping are not derivational evidence.
 
 ## Review clusters that need different treatment
 

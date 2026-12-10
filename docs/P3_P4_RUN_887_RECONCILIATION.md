@@ -95,7 +95,7 @@ P3 does not mean “false.” It means the current general lexical overlay does 
 
 ### P4 data-resolution breakdown
 
-The detailed historical source-base audit and its run #887 tier reconciliation are documented in [P4 source-base reconstruction](P4_SOURCE_BASE_RECONSTRUCTION_REVIEW.md).
+The detailed historical source-base audit and its run #887 tier reconciliation are documented in [P4 source-base reconstruction](P4_SOURCE_BASE_RECONSTRUCTION_REVIEW.md). Ten of the 16 current P4 concatenated-source anomalies now have independent candidate-base case studies in [P4 source-base case studies](P4_SOURCE_BASE_CASE_STUDIES.md); six remain to be researched.
 
 - 11 proposals have the literal generic source placeholder `[unresolved generic prefix source]`. There is no source lemma to research until the original upstream source token is recovered.
 - 16 proposals contain a literal source string with POS `unknown` and no external lexical match. These strings are present in the pinned source row; they must be treated as source-data anomalies until checked against the original MorphyNet release. Do not assume they are parser concatenations or split them into guessed words.

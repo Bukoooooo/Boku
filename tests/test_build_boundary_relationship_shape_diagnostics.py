@@ -48,6 +48,16 @@ class BoundaryRelationshipShapeDiagnosticsTests(unittest.TestCase):
         self.assertEqual(by_id["placeholder"], "unresolved_placeholder_endpoint")
         self.assertEqual(by_id["pos"], "unresolved_lemma_or_pos")
 
+    def test_curated_pair_categories_do_not_overlap(self):
+        from build_boundary_relationship_shape_diagnostics import (
+            COMPOUND_OR_LEXICALIZED_PAIRS, PARALLEL_FORMATION_PAIRS,
+        )
+        self.assertFalse(PARALLEL_FORMATION_PAIRS & COMPOUND_OR_LEXICALIZED_PAIRS)
+        result = classify(edge("transportation-teleportation", "transportation",
+                               "teleportation", "tele"))
+        self.assertEqual(result["shape_category"],
+                         "possible_parallel_or_analogical_formation")
+
     def test_surface_alignment_is_explicitly_not_proof(self):
         result = classify(edge("surface", "happy", "unhappy"))
         self.assertEqual(result["shape_category"], "surface_alignment_only")

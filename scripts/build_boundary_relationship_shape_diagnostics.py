@@ -38,7 +38,6 @@ COMPOUND_OR_LEXICALIZED_PAIRS = {
     ("destroy", "self-destruct"),
     ("educational", "co-ed"),
     ("electronics", "bionics"),
-    ("transportation", "teleportation"),
 }
 TECHNICAL_COMBINING_FORMS = {
     "ammonio", "baro", "boro", "calori", "chrono", "cryo", "cyber",

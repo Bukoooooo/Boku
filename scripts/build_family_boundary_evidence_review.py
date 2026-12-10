@@ -119,8 +119,8 @@ def build(proposals, queue_path, near_matches_path):
                 "Exact directed OEWN corroboration is evidence only, not an approval."
             ),
         }
-        item["human_decision"] = "pending"
-        item["approved"] = False
+        item.setdefault("human_decision", "pending")
+        item.setdefault("approved", False)
         output.append(item)
 
     missing_near_ids = set(near_index) - set(queue_index)
@@ -133,7 +133,7 @@ def build(proposals, queue_path, near_matches_path):
     stats["proposals_with_neither_endpoint_exact_pos_attested"] = endpoint_profiles["neither_endpoint_exact_pos_attested"]
     stats["human_decisions_pending"] = sum(x.get("human_decision") == "pending" for x in output)
     stats["approved_proposals"] = sum(x.get("approved") is True for x in output)
-    stats["production_approvals"] = 0
+    stats["production_approvals"] = sum(x.get("production_approved") is True for x in output)
 
     tier_summary = {k: stats[k] for k in (
         "T1_exact_directed_oewn_corroboration",
@@ -149,7 +149,7 @@ def build(proposals, queue_path, near_matches_path):
             "near_matches_are_not_exact_corroboration": True,
             "source_direction_and_pos_are_not_rewritten": True,
             "all_proposals_remain_pending": True,
-            "no_family_or_edge_approvals_created": True,
+            "no_new_family_or_edge_approvals_created": True,
             "no_proposals_removed": True,
         },
         "stats": dict(stats),

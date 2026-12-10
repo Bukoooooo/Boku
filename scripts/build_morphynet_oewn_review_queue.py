@@ -110,6 +110,12 @@ def build(graph, overlap):
 
     if by_id:
         raise ValueError(f"Overlap contains edge IDs absent from graph: {sorted(by_id)[:5]}")
+    for tier in (
+        "T1_exact_directed_oewn_corroboration",
+        "T2_no_exact_oewn_pair_match",
+        "T3_unresolved_lemma_or_pos",
+    ):
+        stats[tier] += 0
     stats["unique_graph_edge_ids"] = len(graph_ids)
     stats["human_decisions_added"] = 0
     stats["production_approvals"] = 0

@@ -44,7 +44,7 @@ class FamilyBoundaryEvidenceReviewTests(unittest.TestCase):
                             "source_endpoint": {"status": "unresolved_placeholder"},
                             "target_endpoint": {"status": "not_attested"},
                         },
-                        "human_decision": "pending", "approved": False,
+                        "human_decision": "reviewer_requested_source_check", "approved": False,
                     },
                 ]
             }
@@ -71,6 +71,7 @@ class FamilyBoundaryEvidenceReviewTests(unittest.TestCase):
                              ["no_directed_or_reverse_lemma_pair"])
             self.assertEqual(result["records"][1]["cross_source_boundary_evidence"]["review_tier"],
                              "T3_unresolved_lemma_or_pos")
+            self.assertEqual(result["records"][1]["human_decision"], "reviewer_requested_source_check")
             self.assertTrue(all(x["human_decision"] == "pending" and not x["approved"] for x in result["records"]))
             self.assertEqual(result["stats"]["production_approvals"], 0)
 

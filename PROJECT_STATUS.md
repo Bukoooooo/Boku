@@ -6,6 +6,60 @@ Default branch: `main`
 Checkpoint baseline commit: `3dd3d341b04ccee9c49d6d66a1f2ffdd42518c5c`
 Recovery branch: `backup/pre-expansion-2026-12-09`
 
+## Latest research checkpoint: 2026-12-11
+
+Research branch: `research/word-family-expansion-2026-12-09`  
+Latest recorded research-log entry: run #887 boundary-tier reconciliation and independent evidence coverage.  
+Latest verified input: workflow #887, run ID `48585987610`, artifact `16426052095`, source commit `5f0fd7c16b2cdd0e494b9a66257637a02088a2ad`.
+
+### Current boundary-review partition
+
+| Tier | Proposals | Individual evidence-note status |
+|---|---:|---|
+| P1 | 30 | 30 / 30 independently spot-checked |
+| P2 | 115 | 115 / 115 independently spot-checked |
+| P3 | 14 | 14 / 14 independently spot-checked |
+| P4 | 29 | 29 / 29 have current-tier diagnostic/source-resolution records |
+| **Total** | **188** | **159 independent etymology notes; 29 P4 source-resolution records** |
+
+P4 breakdown:
+- 16 concatenated-source anomalies, each with an individual candidate-base case study.
+- 11 generic-prefix source placeholders, each with an individual target-structure case study.
+- 2 `twain` source/POS cases with individual historical/POS notes.
+
+### Source-row audit
+
+- 150 exact six-field MorphyNet row matches.
+- 4 normalized source-row matches.
+- 18 POS-enrichment review cases.
+- 16 generic-placeholder source rows.
+- 0 source-row field mismatches.
+- 0 unverified proposals.
+
+### Decision and production safety
+
+- All 188 proposals remain pending.
+- Approved: 0. Rejected: 0.
+- Exact directed OEWN derivation-pair corroborations: 0.
+- No human decision ledger, source row, production family edge, learner-facing vocabulary, metadata, app file, or `main` branch was changed by the research work.
+- The research branch is intentionally separate from `main`; do not merge or fast-forward automatically. Website implementation remains a separate workstream.
+
+### Current research documents
+
+- [P1 independent etymology spot-check](docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md)
+- [P2 independent etymology spot-check](docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md)
+- [P3 independent etymology spot-check](docs/P3_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md)
+- [P3/P4 run #887 reconciliation](docs/P3_P4_RUN_887_RECONCILIATION.md)
+- [P4 source-base case studies](docs/P4_SOURCE_BASE_CASE_STUDIES.md)
+- [P4 generic-placeholder case studies](docs/P4_GENERIC_PLACEHOLDER_CASE_STUDIES.md)
+- [P4 twain endpoint/POS case studies](docs/P4_TWAIN_POS_CASE_STUDIES.md)
+
+### Next research priority
+
+Recover the upstream source tokens for the 16 generic-prefix placeholders and audit the 19 concatenated-source anomalies against the pinned MorphyNet TSV. Preserve exact raw rows, source hash, POS codes, and provenance. Reconstructed candidate bases are evidence leads only; do not auto-correct source rows or approve family relationships.
+
+---
+
 ## Purpose
 
 This file records the known-good project state before the next large vocabulary and word-family expansion. Update it whenever a major phase is completed so work can resume after a conversation or session interruption.

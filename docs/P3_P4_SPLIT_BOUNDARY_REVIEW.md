@@ -111,8 +111,8 @@ P4 records with a generic source placeholder do not contain a lexical source lem
 ## Final status for this review phase
 
 - Historical P1/P2/P3/P4 profile in run #871: 30 / 104 / 14 / 40.
-- Current run #887 profile: P1 30, P2 115, and 43 proposals with neither endpoint exact-POS attested; current P3/P4 split not yet reconciled.
-- P2 independent spot-check: 115 selected cases documented; zero cases in the current P2 tier lack an individual evidence note.
+- Current run #887 profile: P1 30, P2 115, P3 14, P4 29. The authoritative current inventory is in [P3/P4 reconciliation against run #887](P3_P4_RUN_887_RECONCILIATION.md).
+- P2 independent spot-check: all 115 P2 proposals have individual evidence notes. P3 independent spot-check: all 14 P3 proposals have individual evidence notes. These notes are not approvals.
 - Do not interpret diagnostic tier coverage as linguistic adjudication.
 - Proposals approved: 0
 - Proposals rejected: 0

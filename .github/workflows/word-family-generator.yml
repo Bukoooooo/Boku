@@ -239,6 +239,12 @@ jobs:
             --out-gzip build/oewn-sense-context-review-queue.jsonl.gz \
             --summary build/oewn-sense-context-review-queue.json \
             --report build/oewn-sense-context-review-queue.md
+      - name: Prioritize OEWN sense-pair human review
+        run: |
+          python scripts/prioritize_oewn_sense_pair_review.py \
+            --queue build/oewn-sense-context-review-queue.jsonl.gz \
+            --out-json build/oewn-sense-pair-review-priorities.json \
+            --report build/oewn-sense-pair-review-priorities.md
       - name: Build Boku anchor-centred candidate neighborhoods
         run: |
           python scripts/build_anchor_candidate_neighborhoods.py \
@@ -372,6 +378,8 @@ jobs:
             build/oewn-sense-context-review-queue.jsonl.gz
             build/oewn-sense-context-review-queue.json
             build/oewn-sense-context-review-queue.md
+            build/oewn-sense-pair-review-priorities.json
+            build/oewn-sense-pair-review-priorities.md
             build/word-family-anchor-neighborhoods.json
             build/word-family-anchor-neighborhoods.md
             build/word-family-anchor-overlap-audit.json

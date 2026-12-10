@@ -195,3 +195,10 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Expanded the independent P2 sample from 16 to 20 selected cases: prejudice → postjudice, char → ajar, one → bedeen, and worth → beword.
 - *Postjudice* is documented as post- + (pre)judice, a contrastive coined formation. *Ajar* is historically connected with *on char* (“on the turn”), while the OUP discussion notes uncertainty in the precise phonological path. *Beword* is an alteration of *beworth*, itself related to be- + *worth*, so the intermediate form matters. *Bedeen* has a proposed be- + *one* analysis, but the source explicitly calls its origin uncertain; it remains unresolved.
 - These cases reinforce the need to distinguish direct coinage, historical phrase formation, spelling variants/intermediate forms, and uncertain etymology. All 104 P2 proposals remain pending; no source edge or human decision was changed.
+
+
+## 2026-12-11 P2 technical and blend follow-up
+
+- Expanded the independent P2 sample from 20 to 23 selected cases: broadcast → unicast, forecast → tricast, and entertainment → agritainment.
+- *Unicast* is analysed as uni- + broadcast, with an early networking attestation in RFC 966. *Tricast* is sense-ambiguous: its betting sense is tri- + forecast, while its broadcasting sense is tri- + -cast from broadcast. *Agritainment* is a blend of agriculture + entertainment, not ordinary derivation from the whole word entertainment.
+- These findings support sense-level parentage and a distinct blend relation type. All 104 P2 proposals remain pending; no source edges or human decisions were changed.

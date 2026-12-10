@@ -858,3 +858,10 @@ Next work continues with evidence-backed review of the remaining high-signal aff
 - The P2 independent etymology sample now documents 20 selected cases out of 104. New entries cover postjudice, ajar, bedeen, and beword.
 - Findings distinguish contrastive coinage, historical phrase formation, spelling variation through an intermediate form, and unresolved etymology. The uncertain one → bedeen analysis remains unresolved.
 - All 104 P2 proposals remain pending. No source rows, approvals, rejections, family memberships, learner-facing data, production files, or main branch changes were made.
+
+
+## 2026-12-11 P2 technical and blend checkpoint
+
+- The independent P2 etymology sample now documents 23 selected cases out of 104. New findings cover unicast (uni- + broadcast), the two distinct senses/analyses of tricast (tri- + forecast versus tri- + -cast from broadcast), and agritainment (agriculture + entertainment blend).
+- The tricast case is explicitly sense-dependent; its proposed forecast parent must not be generalized to the separate broadcasting sense. Agritainment is not a direct derivative of the complete word entertainment.
+- All 104 P2 proposals remain pending. No source rows, approvals, rejections, family memberships, learner-facing data, production files, human decision ledger, or main branch changes were made.

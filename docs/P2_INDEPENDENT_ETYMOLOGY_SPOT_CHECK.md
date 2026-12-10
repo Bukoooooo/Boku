@@ -4,7 +4,7 @@
 **Scope:** A focused independent check of selected P2 proposals that illustrate distinct word-formation patterns.  
 **Status:** Research addendum only. It does not approve, reject, or alter any source edge.
 
-The P2 batch contains 104 proposals. This addendum is deliberately a sample, not a complete adjudication of all 104. It currently documents 20 selected cases. It uses dictionary etymology pages and specialist publications as leads. Community-edited etymology pages are not treated as sole approval evidence.
+The P2 batch contains 104 proposals. This addendum is deliberately a sample, not a complete adjudication of all 104. It currently documents 23 selected cases. It uses dictionary etymology pages and specialist publications as leads. Community-edited etymology pages are not treated as sole approval evidence.
 
 ## Pair-level findings
 
@@ -30,8 +30,13 @@ The P2 batch contains 104 proposals. This addendum is deliberately a sample, not
 | `one#noun → bedeen#adverb` | The proposed analysis is only reported as a belief: Middle English *bedene/bidene* is of uncertain origin and may reflect *bi* + *ene* (“once”), with a possible equivalence to be- + one. | Insufficient certainty for a direct edge from modern *one*. Keep unresolved and retain the historical uncertainty. |
 | `worth#adjective → beword#verb` | *Beword* is reported as an alteration of *beworth*, itself equivalent to be- + *worth*; the entry also has a separate, unrelated sense from be- + *word*. | Historical spelling-variant / intermediate-form relationship, not a straightforward direct derivation from modern *worth*. The sense and intermediate *beworth* must be preserved. |
 | `prejudice#noun → postjudice#noun` | *Postjudice* is explicitly analysed as post- + (pre)judice and is attested in nineteenth-century writing, including Charles L. Dodgson (1879). | Direct contrastive/coined prefixation, with the parenthetical *pre-* reflecting the contrast with *prejudice*. This supports the lexical formation, but preserve its coined sense and historical attestations. |
+| `broadcast#verb → unicast#adjective` | [Unicast](https://en.wiktionary.org/wiki/unicast) is explicitly analysed as `uni-` + `broadcast`; its networking sense is documented in RFC 966 (1985). | Direct coined technical prefixation, but preserve the networking sense and adjective/verb evidence separately. The related terms list includes *broadcast* and *multicast*. |
+| `forecast#verb → tricast#noun` | [Tricast](https://en.wiktionary.org/wiki/tricast) has a betting sense analysed as `tri-` + `forecast`. The same spelling also has a broadcasting sense analysed as `tri-` + `-cast`, from *broadcast*. | Sense-dependent formation. The proposed forecast → tricast edge is plausible only for the betting sense; do not conflate it with the separate broadcast-based sense or infer one parent for every sense. |
+| `entertainment#noun → agritainment#noun` | [Agritainment](https://en.wiktionary.org/wiki/agritainment) is identified as a blend of *agriculture* + *entertainment*; a peer-reviewed article describes agri-tainment as agricultural entertainment. | Blend/portmanteau, not ordinary derivation from the complete word *entertainment*. The source contributes a clipped constituent. |
 
 ## Additional historical and lexical checks
+
+Three more technical/coined formations illustrate the need for sense-level and blend-aware review. *Unicast* is explicitly built from `uni-` + *broadcast*, with an early networking attestation in RFC 966. *Tricast* has two distinct analyses: the betting noun is `tri-` + *forecast*, while a broadcasting noun is `tri-` + `-cast` from *broadcast*. *Agritainment* blends *agriculture* and *entertainment*, so the latter is a constituent rather than an immediate whole-word morphological parent.
 
 Four further P2 examples demonstrate why historical morphology and lexical formation must be represented separately. *Afford* is historically connected with *forth* through Old English *geforðian*, but not by directly prefixing the modern adjective *forth*. *Begrutten* is a Scots participial form built from *be-* and *grutten*, related to Scots *greet*. *Forswat* contains the old past-tense form *swat*, not the noun *sweat*. *Demirep* is a contraction of *demi-reputation*. These are real relationships, but each needs its own historical, dialectal, inflectional, or clipping relation type.
 
@@ -39,13 +44,15 @@ The P2 proposals `eat → ort` and `dismemberment → rememberment` remain unver
 
 ## What this sample demonstrates
 
-1. Some unusual P2 edges are valid direct formations: *decruit*, *decruitment*, *midibus*, *extelligence*, and *retrodict*.
+1. Some unusual P2 edges are valid direct formations: *decruit*, *decruitment*, *midibus*, *extelligence*, *retrodict*, and sense-specifically *unicast*.
 2. Some are genuine but require a distinct relation subtype: *transclusion* is prefix substitution, and *pretotype* is a layered clipping/coinage.
 3. A semantic relation does not automatically establish a derivational relation: *antibody → nanobody* is not supported as a direct morphological edge by the cited specialist accounts.
 4. Unresolved cases such as *inspection → adspection* must remain pending until the exact historical formation is documented.
 5. A dictionary entry or scientific paper establishes word use, not automatically a particular directed source edge.
 6. Historical phrase formations and spelling variants can conceal an older relationship without supporting a direct modern edge: *ajar* and *beword* require their intermediate historical forms.
 7. A proposed analysis explicitly described as uncertain, as with *bedeen*, should remain unresolved even when a plausible segmentation exists.
+8. Sense distinctions can change the apparent parent: *tricast* has separate forecast-based and broadcast-based formations.
+9. A word may contain a source as a clipped blend constituent, as in *agritainment*, without being a direct derivative of the whole source word.
 
 ## Recommended data-model consequence
 

@@ -68,7 +68,7 @@ def load_scowl_words(path):
     """Read lowercase ESDB/SCOWL headwords as lexical attestation only."""
     words = set()
     for line in path.read_text(encoding="utf-8-sig").splitlines():
-        raw = line.strip().split("\\t", 1)[0].strip()
+        raw = line.strip().split("\t", 1)[0].strip()
         if not raw or raw.startswith("#") or raw != raw.lower():
             continue
         if raw and all(char.isalpha() or char in "-'" for char in raw):

@@ -16,13 +16,13 @@ def fixture():
     ]
     edges = [
         {"edge_id": "e1", "source_node_id": "root#noun", "target_node_id": "branch#noun",
-         "relation_kind": "derivation", "morpheme_type": "suffix"},
+         "relation_kind": "derivation", "morpheme_type": "suffix", "source_pos": "noun", "target_pos": "noun", "source_evidence": {"dataset": "test", "source_url": "https://example.test/source", "license": "CC0", "source_rows": [1]}},
         {"edge_id": "e2", "source_node_id": "branch#noun", "target_node_id": "leaf#noun",
-         "relation_kind": "derivation", "morpheme_type": "suffix"},
+         "relation_kind": "derivation", "morpheme_type": "suffix", "source_pos": "noun", "target_pos": "noun", "source_evidence": {"dataset": "test", "source_url": "https://example.test/source", "license": "CC0", "source_rows": [1]}},
         {"edge_id": "e3", "source_node_id": "root#noun", "target_node_id": "leaf#noun",
-         "relation_kind": "derivation", "morpheme_type": "prefix"},
+         "relation_kind": "derivation", "morpheme_type": "prefix", "source_pos": "noun", "target_pos": "noun", "source_evidence": {"dataset": "test", "source_url": "https://example.test/source", "license": "CC0", "source_rows": [1]}},
         {"edge_id": "e4", "source_node_id": "root#noun", "target_node_id": "side#noun",
-         "relation_kind": "derivation", "morpheme_type": "prefix"},
+         "relation_kind": "derivation", "morpheme_type": "prefix", "source_pos": "noun", "target_pos": "noun", "source_evidence": {"dataset": "test", "source_url": "https://example.test/source", "license": "CC0", "source_rows": [1]}},
     ]
     family = {
         "family_id": "root-family", "display_name": "root",
@@ -36,6 +36,27 @@ def fixture():
 
 
 class DirectedWordFamilyTreeTests(unittest.TestCase):
+    def test_blocks_edges_with_incomplete_source_provenance(self):
+        graph, ledger = fixture()
+        graph["edges"][0]["source_evidence"] = {"dataset": "test", "source_rows": [1]}
+        result = build(graph, ledger)
+        self.assertEqual(result["stats"]["approved_families_emitted"], 0)
+        self.assertIn("incomplete_edge_source_evidence:e1", result["blocked_families"][0]["errors"])
+
+    def test_blocks_edge_node_pos_mismatch(self):
+        graph, ledger = fixture()
+        graph["edges"][0]["target_pos"] = "verb"
+        result = build(graph, ledger)
+        self.assertEqual(result["stats"]["approved_families_emitted"], 0)
+        self.assertIn("edge_node_pos_mismatch:e1", result["blocked_families"][0]["errors"])
+
+    def test_blocks_unsupported_relation_kinds(self):
+        graph, ledger = fixture()
+        graph["edges"][0]["relation_kind"] = "similar_spelling"
+        result = build(graph, ledger)
+        self.assertEqual(result["stats"]["approved_families_emitted"], 0)
+        self.assertIn("unsupported_relation_kind:e1", result["blocked_families"][0]["errors"])
+
     def test_empty_ledger_emits_no_families(self):
         graph, _ = fixture()
         result = build(graph, {"families": []})
@@ -68,7 +89,8 @@ class DirectedWordFamilyTreeTests(unittest.TestCase):
         graph, ledger = fixture()
         graph["edges"].append({
             "edge_id": "cycle", "source_node_id": "leaf#noun", "target_node_id": "root#noun",
-            "relation_kind": "derivation", "morpheme_type": "suffix",
+            "relation_kind": "derivation", "morpheme_type": "suffix", "source_pos": "noun", "target_pos": "noun",
+            "source_evidence": {"dataset": "test", "source_url": "https://example.test/source", "license": "CC0", "source_rows": [1]},
         })
         ledger["families"][0]["accepted_edge_ids"].append("cycle")
         result = build(graph, ledger)

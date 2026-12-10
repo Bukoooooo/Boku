@@ -25,8 +25,8 @@ class BoundaryPipelineTests(unittest.TestCase):
   with tempfile.TemporaryDirectory() as td:
    td=Path(td);(td/'g.json').write_text(json.dumps({'nodes':ns,'edges':es}));(td/'l.json').write_text(json.dumps(ledger));subprocess.run([sys.executable,str(TREES),'--graph',str(td/'g.json'),'--ledger',str(td/'l.json'),'--out',str(td/'o.json'),'--report',str(td/'r.md')],check=True);out=json.loads((td/'o.json').read_text());self.assertEqual(out['families'],[]);self.assertIn('missing_etymological_source_evidence',out['blocked_families'][0]['errors'])
  def test_long_acyclic_family_does_not_hit_python_recursion_limit(self):
-  ns=[{'node_id':f'w{i}#noun'} for i in range(1305)]
-  es=[{'edge_id':str(i),'source_node_id':f'w{i}#noun','target_node_id':f'w{i+1}#noun','relation_kind':'derivation','morpheme_type':'suffix'} for i in range(1304)]
+  ns=[{'node_id':f'w{i}#noun','pos':'noun','placeholder':False} for i in range(1305)]
+  es=[{'edge_id':str(i),'source_node_id':f'w{i}#noun','target_node_id':f'w{i+1}#noun','relation_kind':'derivation','morpheme_type':'suffix','source_pos':'noun','target_pos':'noun','source_evidence':{'dataset':'test','source_url':'https://example.test/source','license':'CC0','source_rows':[i]}} for i in range(1304)]
   ledger={'families':[{'family_id':'long','display_name':'Long family','boundary_status':'approved','approved':True,'member_node_ids':[n['node_id'] for n in ns],'anchor_node_ids':['w0#noun'],'accepted_edge_ids':[str(i) for i in range(1304)]}]}
   with tempfile.TemporaryDirectory() as td:
    td=Path(td);(td/'g.json').write_text(json.dumps({'nodes':ns,'edges':es}));(td/'l.json').write_text(json.dumps(ledger));subprocess.run([sys.executable,str(TREES),'--graph',str(td/'g.json'),'--ledger',str(td/'l.json'),'--out',str(td/'o.json'),'--report',str(td/'r.md')],check=True);out=json.loads((td/'o.json').read_text());self.assertEqual(out['stats']['approved_families_emitted'],1)

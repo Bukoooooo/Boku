@@ -172,3 +172,12 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - A focused P2 etymology addendum checks nine representative pairs: recruit → decruit, recruitment → decruitment, minibus → midibus, intelligence → extelligence, predict → retrodict, inclusion → transclusion, prototype → pretotype, antibody → nanobody, and inspection → adspection.
 - Findings distinguish direct prefixal formations from prefix substitution, layered clipping/coinage, technical naming, and unresolved proposals. In particular, antibody → nanobody is not established as a direct morphological edge; specialist literature identifies nanobody as a coined technical term for a single-domain antibody fragment.
 - The P2 review remains a sample, not a full decision pass. All 104 proposals remain pending. No approvals, rejections, family membership, production app files, or main changes were made.
+
+
+## 2026-12-11 | P2 historical morphology follow-up
+
+- Extended the P2 independent etymology sample from nine to thirteen documented cases.
+- Historical dictionaries show that forth → afford is a historical relationship through Old English geforðian, not a direct modern prefixation edge. The form preserves an older root and a changed prefix/spelling history.
+- The Dictionary of the Scots Language documents greet → begrutten through the Scots participial form grutten; historic dictionaries document sweat → forswat through the old past tense swat; Collins and historic dictionaries identify reputation → demirep as demi-reputation clipped/contracted.
+- These findings motivate distinct relation labels for historical root connection, dialectal/participial derivation, inflected-base formation, and clipping/contraction. The eat → ort and dismemberment → rememberment examples remain unresolved in this pass.
+- All 104 P2 proposals remain pending. No source edges, human decisions, approvals, family membership, learner-facing data, production files, or main branch changes were made.

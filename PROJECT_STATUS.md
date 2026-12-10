@@ -837,3 +837,10 @@ Next work continues with evidence-backed review of the remaining high-signal aff
 - P2 independent etymology sample documented in `docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md`. It distinguishes direct prefixation, contrastive prefix substitution, clipping/coinage, technical naming, and unresolved edges.
 - P2 batch: 104 proposals, all still pending. The sample is not a complete review and has not approved or rejected any edge.
 - All work remains research-only on `research/word-family-expansion-2026-12-09`; `main`, app runtime, production data, and the human decision ledger remain untouched.
+
+
+## 2026-12-11 P2 follow-up
+
+- P2 independent etymology sample expanded to 13 checked cases. Four new historical findings cover afford, begrutten, forswat, and demirep.
+- These cases demonstrate historical-root, Scots participial, inflected-base, and clipping/contraction relations that should not be flattened into ordinary prefixation.
+- eat → ort and dismemberment → rememberment remain unresolved. All 104 P2 proposals remain pending.

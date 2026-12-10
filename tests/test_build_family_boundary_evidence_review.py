@@ -72,7 +72,9 @@ class FamilyBoundaryEvidenceReviewTests(unittest.TestCase):
             self.assertEqual(result["records"][1]["cross_source_boundary_evidence"]["review_tier"],
                              "T3_unresolved_lemma_or_pos")
             self.assertEqual(result["records"][1]["human_decision"], "reviewer_requested_source_check")
-            self.assertTrue(all(x["human_decision"] == "pending" and not x["approved"] for x in result["records"]))
+            self.assertEqual(result["records"][0]["human_decision"], "pending")
+            self.assertEqual(result["records"][1]["human_decision"], "reviewer_requested_source_check")
+            self.assertTrue(all(not x["approved"] for x in result["records"]))
             self.assertEqual(result["stats"]["production_approvals"], 0)
 
     def test_rejects_missing_queue_record(self):

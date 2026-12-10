@@ -19,14 +19,14 @@ class LinguabaseFamilyPairAuditTests(unittest.TestCase):
             report = root / "report.md"
             fields = [
                 "headword", "relative", "source_row_id", "source_tier",
-                "morphynet_pair_status", "headword_in_boku", "relative_in_boku",
+                "morphynet_pair_status", "morphynet_direction", "headword_in_boku", "relative_in_boku",
                 "headword_is_multiword", "relative_is_multiword",
                 "headword_affix_like", "relative_affix_like",
             ]
             rows = [
-                ["Separate", "separately", "row-1", "core", ACTIVE, "true", "false", "false", "false", "false", "false"],
-                ["SEPARATELY", "separate", "row-2", "full", QUARANTINED, "false", "true", "false", "false", "false", "false"],
-                ["cat", "cats", "row-3", "core", "no_morphynet_pair_match", "true", "false", "false", "false", "false", "false"],
+                ["Separate", "separately", "row-1", "core", ACTIVE, "headword_to_relative", "true", "false", "false", "false", "false", "false"],
+                ["SEPARATELY", "separate", "row-2", "full", QUARANTINED, "relative_to_headword", "false", "true", "false", "false", "false", "false"],
+                ["cat", "cats", "row-3", "core", "no_morphynet_pair_match", "no_directed_pair_match", "true", "false", "false", "false", "false", "false"],
             ]
             with gzip.open(source, "wt", encoding="utf-8", newline="") as fh:
                 writer = csv.writer(fh, delimiter="\t")
@@ -41,14 +41,14 @@ class LinguabaseFamilyPairAuditTests(unittest.TestCase):
             self.assertEqual(pair["membership_rows"], "2")
             self.assertEqual(pair["source_row_ids"], "row-1|row-2")
             self.assertEqual(pair["morphynet_evidence_status"], "mixed_active_and_quarantined_morphynet_evidence")
-            self.assertEqual(pair["directionality"], "undirected")
+            self.assertEqual(pair["directionality"], "undirected")\n            self.assertEqual(pair["source_oriented_morphynet_headword_to_relative_rows"], "1")\n            self.assertEqual(pair["source_oriented_morphynet_relative_to_headword_rows"], "1")
             self.assertEqual(pair["human_decision"], "pending")
             self.assertEqual(pair["approved"], "false")
             stats = json.loads(summary.read_text(encoding="utf-8"))["stats"]
             self.assertEqual(stats["source_membership_rows"], 3)
             self.assertEqual(stats["unique_undirected_pairs"], 2)
             self.assertEqual(stats["duplicate_membership_rows"], 1)
-            self.assertEqual(stats["human_approvals"], 0)
+            self.assertEqual(stats["human_approvals"], 0)\n            self.assertEqual(stats["pairs_with_any_directed_morphynet_match"], 1)
 
 
 if __name__ == "__main__":

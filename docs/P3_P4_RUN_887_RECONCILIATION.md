@@ -21,7 +21,7 @@ The run #887 OEWN 2025 overlay partitions the 188 cross-cluster proposals as fol
 
 This replaces the older run #871 split of P1/P2/P3/P4 = 30/104/14/40. The P3 count happens to remain 14; the P4 count is now 29. Do not carry the old P4 inventory or old 54-case total forward as current.
 
-P2 now has an individual evidence note for all 115 proposals in [the P2 independent etymology report](P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md). These notes are not approvals or rejections.
+P2 now has an individual evidence note for all 115 proposals in [the P2 independent etymology report](P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md). P3 now has individual notes for all 14 proposals in [the P3 independent etymology spot-check](P3_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md). These notes are not approvals or rejections.
 
 ## Source-row audit from the same run
 
@@ -104,7 +104,7 @@ P3 does not mean “false.” It means the current general lexical overlay does 
 1. Recover the 11 generic-prefix source tokens from the original MorphyNet release and verify their exact row identity before any etymological assessment.
 2. Audit the 16 unknown-POS source strings against the pinned TSV and upstream release. Preserve raw source strings, row numbers, and source hash; do not normalize or split them heuristically.
 3. Resolve the explicit POS/placeholder issues in the two `twain` rows and the `roundaround → around` row using historical lexical sources.
-4. Research the 14 P3 candidates individually, prioritizing dated dictionaries and specialist sources for rare, technical, and dialectal forms.
+4. The 14 P3 candidates now have individual evidence notes in the linked P3 report. Strengthen unresolved technical and specialist cases before any decision.
 5. Keep the P3/P4 triage labels diagnostic only. They must not alter the human decision ledger, approval state, family graph, or learner-facing vocabulary.
 
 ## Decision and safety status

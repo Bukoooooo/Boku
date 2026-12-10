@@ -12,6 +12,17 @@
 
 Across these 54 records, the MorphyNet source-row audit reports 18 exact row matches, 2 normalized matches, 18 POS-enrichment reviews, and 16 unresolved generic-placeholder source rows. There are no substantive field mismatches and no unverified rows. POS enrichment means the TSV has POS U while the proposal resolves it to a specific POS; it is not an exact source-POS match. This verifies provenance correspondence only. All 54 proposals remain pending and none has an exact directed OEWN pair match.
 
+## Source-row audit profile
+
+| Verification status | Count |
+|---|---:|
+| Exact source-row match | 18 |
+| Normalized source-row match | 2 |
+| POS-enrichment review | 18 |
+| Generic-placeholder source unresolved | 16 |
+| Field mismatches | 0 |
+| Unverified | 0 |
+
 ## P3: both endpoints lack exact-POS OEWN attestation
 
 | # | Candidate edge | Source row | Diagnostic observation |

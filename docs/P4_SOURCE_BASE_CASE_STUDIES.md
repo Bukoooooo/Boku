@@ -1,4 +1,4 @@
-# P4 source-base case studies: five concatenated-source anomalies
+# P4 source-base case studies: ten concatenated-source anomalies
 
 **Status:** source-data and morphology research only. No source lemma is corrected and no proposal is approved or rejected.  
 **Branch:** `research/word-family-expansion-2026-12-09`  
@@ -20,6 +20,8 @@ These ten P4 proposals have suspicious concatenated-looking source strings with 
 
 ## Five additional case studies
 
+| Exact recorded proposal | MorphyNet row | Independent evidence | Candidate-base interpretation |
+|---|---:|---|---|
 | `eruptiveaneruptive#unknown → aneruptive#adjective` | 202479 | [Word.ws](https://word.ws/aneruptive) defines *aneruptive* as “not accompanied by eruptions” and analyses it as `an-` + *eruptive*. [Wiktionary](https://en.wiktionary.org/wiki/eruptive) lists *aneruptive* among derivatives of *eruptive*. | The candidate base *eruptive* is independently supported. The literal source `eruptiveaneruptive` remains an unknown-POS concatenated source string; preserve it unchanged. |
 | `finalsuperfinal#unknown → superfinal#noun` | 125847 | [Wiktionary](https://en.wiktionary.org/wiki/superfinal) explicitly analyses *superfinal* as `super-` + *final*, a sports noun for a deciding match. | The candidate base *final* is independently supported. The exact source row `finalsuperfinal` is still malformed/unknown-POS and must not be replaced with *final* automatically. |
 | `meanbemean#unknown → bemean#verb` | 65873 | [Wiktionary](https://en.wiktionary.org/wiki/bemean) gives two distinct formations: Middle English *bemenen* from `be-` + *mean* (“signify”), and a later `be-` + *mean* (“base, lowly”) formation. [Dictionary.com](https://www.dictionary.com/browse/bemean) confirms the latter “make mean; demean” sense. | The candidate base *mean* is plausible, but the target has two etymologies and the source POS is unknown. The precise source sense/POS cannot be reconstructed from the concatenated string alone. Preserve the raw source and both possible historical paths; do not auto-select one. |

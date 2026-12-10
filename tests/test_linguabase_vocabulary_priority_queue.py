@@ -18,16 +18,16 @@ class LinguabaseVocabularyPriorityQueueTests(unittest.TestCase):
             report = root / "report.md"
             fields = [
                 "word", "in_core", "is_mwe", "in_boku_vocabulary",
-                "in_morphynet_graph", "morphynet_pos", "familiarity_rank",
+                "in_morphynet_graph", "morphynet_pos", "wordnet_pos", "familiarity_rank",
             ]
             rows = [
-                ["corepos", "true", "false", "false", "true", "noun", "1"],
-                ["coreno", "true", "false", "false", "false", "", "2"],
-                ["fullpos", "false", "false", "false", "true", "verb", "3"],
-                ["fullno", "false", "false", "false", "false", "", "4"],
-                ["A phrase", "true", "true", "false", "true", "noun", "5"],
-                ["already", "true", "false", "true", "true", "noun", "6"],
-                ["COREPOS", "false", "false", "false", "true", "noun", "7"],
+                ["corepos", "true", "false", "false", "true", "noun", "", "1"],
+                ["coreno", "true", "false", "false", "false", "", "", "2"],
+                ["fullpos", "false", "false", "false", "false", "", "verb", "3"],
+                ["fullno", "false", "false", "false", "false", "", "", "4"],
+                ["A phrase", "true", "true", "false", "true", "noun", "", "5"],
+                ["already", "true", "false", "true", "true", "noun", "", "6"],
+                ["COREPOS", "false", "false", "false", "true", "noun", "", "7"],
             ]
             with gzip.open(source, "wt", encoding="utf-8", newline="") as stream:
                 writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
@@ -46,10 +46,10 @@ class LinguabaseVocabularyPriorityQueueTests(unittest.TestCase):
             self.assertEqual(
                 [row["review_priority"] for row in result],
                 [
-                    "P1_core_with_morphynet_pos",
-                    "P2_core_without_morphynet_pos",
-                    "P3_full_with_morphynet_pos",
-                    "P4_full_without_morphynet_pos",
+                    "P1_core_with_lexical_pos_evidence",
+                    "P2_core_without_lexical_pos_evidence",
+                    "P3_full_with_lexical_pos_evidence",
+                    "P4_full_without_lexical_pos_evidence",
                 ],
             )
             data = json.loads(summary.read_text(encoding="utf-8"))

@@ -13,10 +13,10 @@ from pathlib import Path
 
 
 PRIORITY = {
-    (True, True): ("P1_core_with_morphynet_pos", 1),
-    (True, False): ("P2_core_without_morphynet_pos", 2),
-    (False, True): ("P3_full_with_morphynet_pos", 3),
-    (False, False): ("P4_full_without_morphynet_pos", 4),
+    (True, True): ("P1_core_with_lexical_pos_evidence", 1),
+    (True, False): ("P2_core_without_lexical_pos_evidence", 2),
+    (False, True): ("P3_full_with_lexical_pos_evidence", 3),
+    (False, False): ("P4_full_without_lexical_pos_evidence", 4),
 }
 
 
@@ -28,7 +28,7 @@ def build_queue(args):
     with gzip.open(args.input, "rt", encoding="utf-8", newline="") as source, \
          gzip.open(args.output, "wt", encoding="utf-8", newline="") as target:
         reader = csv.DictReader(source, delimiter="\t")
-        required = {"word", "in_core", "is_mwe", "in_boku_vocabulary", "in_morphynet_graph"}
+        required = {"word", "in_core", "is_mwe", "in_boku_vocabulary", "morphynet_pos", "wordnet_pos"}
         if not required.issubset(reader.fieldnames or []):
             raise ValueError(f"Input is missing columns: {sorted(required - set(reader.fieldnames or []))}")
         input_fields = list(reader.fieldnames)
@@ -55,12 +55,20 @@ def build_queue(args):
                 continue
             seen.add(key)
             in_core = row.get("in_core", "").lower() == "true"
-            has_pos = row.get("in_morphynet_graph", "").lower() == "true" and bool(row.get("morphynet_pos", "").strip())
+            morphynet_pos = row.get("morphynet_pos", "").strip()
+            wordnet_pos = row.get("wordnet_pos", "").strip()
+            has_morphynet = bool(morphynet_pos)
+            has_wordnet = bool(wordnet_pos)
+            has_pos = has_morphynet or has_wordnet
             label, rank = PRIORITY[(in_core, has_pos)]
             stats[label] += 1
             out = dict(row)
             out["review_priority"] = label
             out["review_priority_rank"] = rank
+            out["pos_evidence_sources"] = "|".join(
+                source for source, present in (("MorphyNet", has_morphynet), ("WordNet", has_wordnet))
+                if present
+            )
             writer.writerow(out)
 
     stats["unique_single_word_candidates"] = len(seen)
@@ -78,10 +86,10 @@ def build_queue(args):
             "deduplication_key": "casefolded_word; first source row retained",
         },
         "priority_definitions": {
-            "P1_core_with_morphynet_pos": "Core single-word candidates with MorphyNet POS evidence; POS still requires review.",
-            "P2_core_without_morphynet_pos": "Core single-word candidates without MorphyNet POS evidence.",
-            "P3_full_with_morphynet_pos": "Non-core single-word candidates with MorphyNet POS evidence.",
-            "P4_full_without_morphynet_pos": "Non-core single-word candidates without MorphyNet POS evidence.",
+            "P1_core_with_lexical_pos_evidence": "Core single-word candidates with direct MorphyNet or WordNet POS evidence; POS still requires review.",
+            "P2_core_without_lexical_pos_evidence": "Core single-word candidates without direct MorphyNet or WordNet POS evidence.",
+            "P3_full_with_lexical_pos_evidence": "Non-core single-word candidates with direct MorphyNet or WordNet POS evidence.",
+            "P4_full_without_lexical_pos_evidence": "Non-core single-word candidates without direct MorphyNet or WordNet POS evidence.",
         },
         "stats": dict(stats),
     }
@@ -92,11 +100,11 @@ def build_queue(args):
         "This queue prioritizes review effort only. It does not establish lexical validity, infer POS, assess content safety, or approve entries.", "",
         "## Priority tiers", "",
         "| Tier | Meaning |", "|---|---|",
-        "| P1 | Core, with MorphyNet POS evidence |",
-        "| P2 | Core, without MorphyNet POS evidence |",
-        "| P3 | Full-only, with MorphyNet POS evidence |",
-        "| P4 | Full-only, without MorphyNet POS evidence |", "",
-        "Familiarity and core ranks remain in each row for sorting within a tier. POS evidence is a review signal, not a final POS assignment. The first source row for each case-folded spelling is retained; all original rows remain in the upstream audit export.", "",
+        "| P1 | Core, with MorphyNet or WordNet POS evidence |",
+        "| P2 | Core, without MorphyNet or WordNet POS evidence |",
+        "| P3 | Full-only, with MorphyNet or WordNet POS evidence |",
+        "| P4 | Full-only, without MorphyNet or WordNet POS evidence |", "",
+        "Familiarity and core ranks remain in each row for sorting within a tier. Direct POS evidence from MorphyNet and WordNet is a review signal, not a final POS assignment. The first source row for each case-folded spelling is retained; all original rows remain in the upstream audit export.", "",
         "## Counts", "",
     ]
     lines.extend(f"- **{key.replace('_', ' ')}:** {value:,}" for key, value in sorted(stats.items()))

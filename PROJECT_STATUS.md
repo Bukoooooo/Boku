@@ -829,3 +829,11 @@ Next work continues with evidence-backed review of the remaining high-signal aff
 - Independent P1 etymology review found that several initially suspicious edges are historically or technically documented. Some are direct coined forms, some are layered or contrastive, and some are contractions, loans, cognates, or incorrect immediate-base proposals. Sense and relationship type must be retained.
 - The boundary classifier is being refined to separate POS evidence needing review from POS not supported by the WordNet cross-check. The new source-base audit is being added to the automated workflow and is awaiting its next CI result.
 - No production application, learner-facing vocabulary, offline assets, human decision ledger, or main branch was modified. Research remains isolated on research/word-family-expansion-2026-12-09.
+
+
+## 2026-12-11 research checkpoint
+
+- Latest workflow #887 succeeded (52 reported steps completed, zero failures); artifact 16426052095.
+- P2 independent etymology sample documented in `docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md`. It distinguishes direct prefixation, contrastive prefix substitution, clipping/coinage, technical naming, and unresolved edges.
+- P2 batch: 104 proposals, all still pending. The sample is not a complete review and has not approved or rejected any edge.
+- All work remains research-only on `research/word-family-expansion-2026-12-09`; `main`, app runtime, production data, and the human decision ledger remain untouched.

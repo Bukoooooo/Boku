@@ -164,3 +164,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - A Wiktionary spot-check of all 30 P1 candidates found historical, coined, layered, analogical, contraction, and root-level relations. It corrected the preliminary classification of transportation → teleportation: the documented formation is tele- + transportation, so the diagnostic routes it as a coined/lexicalized form rather than a parallel formation. University → multiversity is also documented as multi- + university.
 - The shape classifier now distinguishes POS evidence that merely needs review from an edge POS not supported by the WordNet cross-check. Neither label is a rejection. The new source-base anomaly report and tests are added on the research branch; the next CI run validates these changes.
 - No source rows, human decisions, approvals, family memberships, production files, or main changes were made. All work remains isolated on research/word-family-expansion-2026-12-09.
+
+
+## 2026-12-11 | P2 independent etymology spot-check
+
+- Workflow #887 (run ID 48585987610) completed successfully: all 52 reported job steps completed and no step failed. Artifact ID 16426052095 was produced from commit 5f0fd7c16b2cdd0e494b9a66257637a02088a2ad.
+- A focused P2 etymology addendum checks nine representative pairs: recruit → decruit, recruitment → decruitment, minibus → midibus, intelligence → extelligence, predict → retrodict, inclusion → transclusion, prototype → pretotype, antibody → nanobody, and inspection → adspection.
+- Findings distinguish direct prefixal formations from prefix substitution, layered clipping/coinage, technical naming, and unresolved proposals. In particular, antibody → nanobody is not established as a direct morphological edge; specialist literature identifies nanobody as a coined technical term for a single-domain antibody fragment.
+- The P2 review remains a sample, not a full decision pass. All 104 proposals remain pending. No approvals, rejections, family membership, production app files, or main changes were made.

@@ -1,0 +1,39 @@
+# P2 Independent Etymology Spot-Check
+
+**Date:** 2026-12-11  
+**Scope:** A focused independent check of selected P2 proposals that illustrate distinct word-formation patterns.  
+**Status:** Research addendum only. It does not approve, reject, or alter any source edge.
+
+The P2 batch contains 104 proposals. This addendum is deliberately a sample, not a complete adjudication of all 104. It uses dictionary etymology pages and specialist publications as leads. Community-edited etymology pages are not treated as sole approval evidence.
+
+## Pair-level findings
+
+| Proposed P2 pair | Finding | Relationship interpretation |
+|---|---|---|
+| `recruit#noun → decruit#verb` | [Decruit](https://en.wiktionary.org/wiki/decruit) is explicitly analysed as de- + recruit. | Direct coined prefixal formation. Preserve the noun-to-verb POS transition and check the source annotation. |
+| `recruitment#noun → decruitment#noun` | [Decruitment](https://en.wiktionary.org/wiki/decruitment) is de- + recruitment. | Direct prefixal formation, with a distinct technical audiology sense also recorded. Sense-check before merging senses. |
+| `minibus#noun → midibus#noun` | [Midibus](https://en.wiktionary.org/wiki/midibus) is analysed as mid- + minibus. | Direct formation using mid- attached to the existing base. |
+| `intelligence#noun → extelligence#noun` | [Extelligence](https://en.wiktionary.org/wiki/extelligence) is ex- + intelligence, coined by Ian Stewart and Jack Cohen in *Figments of Reality* (1997). | Direct coined prefixal formation with an explicit contrast to intelligence. |
+| `predict#verb → retrodict#verb` | [Retrodict](https://en.wiktionary.org/wiki/retrodict) is retro- + predict. | Direct coined prefixal formation. |
+| `inclusion#noun → transclusion#noun` | [Transclusion](https://en.wiktionary.org/wiki/transclusion) was coined by Ted Nelson by replacing the in- element of inclusion with trans-. | Prefix substitution / analogical coinage, not ordinary additive prefixation. |
+| `prototype#noun → pretotype#noun` | [Pretotype](https://en.wiktionary.org/wiki/pretotype) is described as a clipping of *pre-prototype*, from pre- + prototype, patterned after prototype. The [originator's account](https://www.pretotyping.org/story.html) says the earlier coined form *pretendotype* was shortened to *pretotype*. | Layered clipping and analogical coinage. Keep the intermediate formation explicit where possible. |
+| `antibody#noun → nanobody#noun` | Specialist literature reports that Ablynx coined *nanobody* as a term for small single-domain antibody fragments, based on their nanometric size. See the [2020 review](https://pmc.ncbi.nlm.nih.gov/articles/PMC7148493/) and [2014 review](https://pmc.ncbi.nlm.nih.gov/articles/PMC3936291/). | Do not assume *nanobody* is morphologically derived from the whole word *antibody*. Antibody is a semantic/category comparison, not an established immediate morphological base. |
+| `inspection#noun → adspection#noun` | The preliminary lookup did not establish a reliable, independent etymology for this specific formation. | Keep unresolved. Similarity to inspection and a plausible ad- element are insufficient to assert the edge. |
+
+## What this sample demonstrates
+
+1. Some unusual P2 edges are valid direct formations: *decruit*, *decruitment*, *midibus*, *extelligence*, and *retrodict*.
+2. Some are genuine but require a distinct relation subtype: *transclusion* is prefix substitution, and *pretotype* is a layered clipping/coinage.
+3. A semantic relation does not automatically establish a derivational relation: *antibody → nanobody* is not supported as a direct morphological edge by the cited specialist accounts.
+4. Unresolved cases such as *inspection → adspection* must remain pending until the exact historical formation is documented.
+5. A dictionary entry or scientific paper establishes word use, not automatically a particular directed source edge.
+
+## Recommended data-model consequence
+
+The graph should support separate reviewed relation kinds for ordinary affixation, prefix substitution/contrastive coinage, clipping and layered coinage, technical naming/semantic analogy, and shared etymological base without a direct derivational edge. These relation types should be stored only when supported by evidence.
+
+## Evidence and licensing note
+
+The linked Wiktionary pages are community-edited and available under CC BY-SA 4.0. This document links to them and summarizes findings in original wording; it does not copy their definitions. Specialist journal sources are cited for the technical *nanobody* term. Any later reuse of source text must follow the relevant source licence and attribution requirements.
+
+**Decision status:** all 104 P2 proposals remain pending. No source rows, approvals, family membership, learner-facing data, production files, or `main` branch changes are made by this review.

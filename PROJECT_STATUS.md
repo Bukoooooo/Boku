@@ -73,6 +73,16 @@ P4 breakdown:
 - Existing evidence-note coverage remains 188/188 documented (P1 30, P2 115, P3 14, P4 29). This is not approval coverage.
 - No decisions were entered: 188 pending, 0 approved, 0 rejected.
 
+### Latest implementation checkpoint: read-only interpretation sidecar
+
+- Added `scripts/build_boundary_proposal_interpretation_sidecar.py` and focused unit tests.
+- The sidecar joins proposal, raw MorphyNet source-row audit, and shape-diagnostic records by exact edge ID. It fails closed if IDs are missing, duplicated, or inconsistent.
+- It preserves raw source-row snapshots and diagnostic provenance, but deliberately excludes all human-decision and approval fields from its output.
+- Automated labels are only candidate review routes. Every proposal remains `E0_UNRESOLVED` until reliable formation evidence is attached; surface alignment, POS cross-checks, and local notes do not independently establish a directed derivational edge.
+- Clear placeholder/source-integrity cases are routed as `SOURCE_ANOMALY`; all other proposals remain `UNRESOLVED` as the primary class. Candidate classes are explicitly non-decisional.
+- Integrated the generator, syntax check, tests, and artifact output into the research-branch workflow. Run #999 (ID `48677064311`) was queued at the time of this checkpoint. Generated sidecar counts and tests are not yet verified.
+- This implementation changes only research tooling and workflow configuration. No learner-facing data, source TSV, human decision ledger, production family edge, app runtime file, or `main` branch was changed.
+
 ### Next research priority
 
 Build a read-only, deterministic proposal-level classification sidecar from the existing run #887 records and evidence notes. Preserve exact raw source data and keep interpretation hypotheses separate from human decision fields. Add tests proving the sidecar cannot mutate source rows, the human decision ledger, or production approvals. Report class/evidence counts only after every proposal has a grounded classification.

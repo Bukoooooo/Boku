@@ -250,3 +250,13 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Retrieved the two remaining P4 `twain` rows. Their raw POS codes are `J/U`: `twain → between` (row 799; `be` prefix) and `twain → atween` (row 38805; `a` prefix). The target POS remains unresolved in the source overlay; historical dictionaries identify prepositional use.
 - P4 raw source evidence is now explicitly separated from resolved lexical-node POS: generic placeholder rows preserve `prefix`/N and target POS codes; concatenated-source anomaly rows preserve U/U even when an external lexical overlay resolves the target POS.
 - No raw source row, POS annotation, human decision, or production family relationship was changed. All 188 proposals remain pending.
+
+
+## 2026-12-11 | MorphyNet POS-enrichment interpretation audit
+
+- Re-opened the actual run #887 artifact (`16426052095`) and inspected all 188 structured source-row audit records rather than relying only on the Markdown summary.
+- Confirmed all 18 `pos_enrichment_review` statuses concern the target POS field in the review overlay. Their raw MorphyNet source rows retain `U/U`; the source POS remains unknown, while an external lexical overlay supplies a target POS.
+- Separately identified the nineteenth concatenated-looking `roundaround → around` row (2790), which also retains raw `U/U` but is classified `exact_match` because neither POS field was enriched. This prevents conflating all 19 source-shape anomalies with the 18 POS-enrichment statuses.
+- Added `docs/MORPHYNET_POS_ENRICHMENT_AUDIT.md` with all 18 exact rows, raw strings, raw POS codes, overlay target POS, and safe data-handling rules.
+- Interpretation: POS enrichment is a provenance/annotation reconciliation status, not a linguistic verdict. Keep raw TSV POS and overlay POS in separate fields; do not use enrichment to validate or approve an edge.
+- The run #887 source-row totals remain 150 exact matches, 4 normalized matches, 18 POS-enrichment reviews, 16 placeholder-endpoint unresolved statuses, zero substantive field mismatches, and zero unverified proposals. All 188 decisions remain pending; no approvals, rejections, source rows, production data, app files, or `main` changes.

@@ -851,3 +851,10 @@ Next work continues with evidence-backed review of the remaining high-signal aff
 - The independent P2 sample now documents 16 selected cases, adding chronoportation, metaverse, and astrogation.
 - The new evidence distinguishes a direct coined formation (chrono- + teleportation), a lexicalized shortened compound/coinage (meta- + (uni)verse), and a blend (astro- + navigation). These must not all be represented as ordinary prefixation.
 - All 104 P2 proposals remain pending. This is evidence prioritization only, not approval or rejection. Research remains isolated on the research branch; no application, production data, human decision ledger, or main branch changes were made.
+
+
+## 2026-12-11 P2 historical and contrastive follow-up
+
+- The P2 independent etymology sample now documents 20 selected cases out of 104. New entries cover postjudice, ajar, bedeen, and beword.
+- Findings distinguish contrastive coinage, historical phrase formation, spelling variation through an intermediate form, and unresolved etymology. The uncertain one → bedeen analysis remains unresolved.
+- All 104 P2 proposals remain pending. No source rows, approvals, rejections, family memberships, learner-facing data, production files, or main branch changes were made.

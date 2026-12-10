@@ -4,7 +4,7 @@
 **Scope:** A focused independent check of selected P2 proposals that illustrate distinct word-formation patterns.  
 **Status:** Research addendum only. It does not approve, reject, or alter any source edge.
 
-The P2 batch contains 104 proposals. This addendum is deliberately a sample, not a complete adjudication of all 104. It uses dictionary etymology pages and specialist publications as leads. Community-edited etymology pages are not treated as sole approval evidence.
+The P2 batch contains 104 proposals. This addendum is deliberately a sample, not a complete adjudication of all 104. It currently documents 20 selected cases. It uses dictionary etymology pages and specialist publications as leads. Community-edited etymology pages are not treated as sole approval evidence.
 
 ## Pair-level findings
 
@@ -26,12 +26,16 @@ The P2 batch contains 104 proposals. This addendum is deliberately a sample, not
 | `teleportation#noun → chronoportation#noun` | [Chronoportation](https://en.wiktionary.org/wiki/chronoportation) is explicitly analysed as `chrono-` + `teleportation`. | Direct coined formation using the existing word *teleportation* as its base. This is a strong example of a genuine direct edge, subject to confirming the source record's sense and POS. |
 | `universe#noun → metaverse#noun` | [Collins](https://www.collinsdictionary.com/dictionary/english/metaverse) and the [International Telecommunication Union](https://www.itu.int/cities/wp-content/uploads/2023/02/Regulating-the-metaverse.pdf) describe *metaverse* as `meta-` + `(uni)verse`, coined by Neal Stephenson in 1992. | Lexicalized clipping/compound coinage based on *universe*, but the written form is not simply `meta-` prefixed to the complete word *universe*. Preserve the shortened constituent analysis rather than treating it as ordinary additive prefixation. |
 | `navigation#noun → astrogation#noun` | [Astrogation](https://en.wiktionary.org/wiki/astrogation) is identified as a blend of `astro-` + `navigation`, with the entry citing the OED. | Blend/portmanteau formation, not ordinary prefixation. The source word contributes a clipped constituent. |
+| `char#verb → ajar#adverb` | Historical sources connect *ajar* with Middle English *on char*, “on the turn,” from *char* “a turn.” Etymonline and Oxford retain this history; Oxford notes the older constituent is obsolete. | Historical phrase-based formation with later phonological/spelling change, not a transparent modern prefix operation. The OUP etymology discussion cautions that details of the sound change remain debated. Preserve as historical formation, not simple modern derivation. |
+| `one#noun → bedeen#adverb` | The proposed analysis is only reported as a belief: Middle English *bedene/bidene* is of uncertain origin and may reflect *bi* + *ene* (“once”), with a possible equivalence to be- + one. | Insufficient certainty for a direct edge from modern *one*. Keep unresolved and retain the historical uncertainty. |
+| `worth#adjective → beword#verb` | *Beword* is reported as an alteration of *beworth*, itself equivalent to be- + *worth*; the entry also has a separate, unrelated sense from be- + *word*. | Historical spelling-variant / intermediate-form relationship, not a straightforward direct derivation from modern *worth*. The sense and intermediate *beworth* must be preserved. |
+| `prejudice#noun → postjudice#noun` | *Postjudice* is explicitly analysed as post- + (pre)judice and is attested in nineteenth-century writing, including Charles L. Dodgson (1879). | Direct contrastive/coined prefixation, with the parenthetical *pre-* reflecting the contrast with *prejudice*. This supports the lexical formation, but preserve its coined sense and historical attestations. |
 
 ## Additional historical and lexical checks
 
 Four further P2 examples demonstrate why historical morphology and lexical formation must be represented separately. *Afford* is historically connected with *forth* through Old English *geforðian*, but not by directly prefixing the modern adjective *forth*. *Begrutten* is a Scots participial form built from *be-* and *grutten*, related to Scots *greet*. *Forswat* contains the old past-tense form *swat*, not the noun *sweat*. *Demirep* is a contraction of *demi-reputation*. These are real relationships, but each needs its own historical, dialectal, inflectional, or clipping relation type.
 
-The P2 proposals `eat → ort` and `dismemberment → rememberment` remain unverified in this pass. No edge should be accepted based on a speculative segmentation.
+The P2 proposals `eat → ort` and `dismemberment → rememberment` remain unverified in this pass. `one → bedeen` also remains unresolved because the proposed connection is explicitly uncertain. No edge should be accepted based on a speculative segmentation.
 
 ## What this sample demonstrates
 
@@ -40,6 +44,8 @@ The P2 proposals `eat → ort` and `dismemberment → rememberment` remain unver
 3. A semantic relation does not automatically establish a derivational relation: *antibody → nanobody* is not supported as a direct morphological edge by the cited specialist accounts.
 4. Unresolved cases such as *inspection → adspection* must remain pending until the exact historical formation is documented.
 5. A dictionary entry or scientific paper establishes word use, not automatically a particular directed source edge.
+6. Historical phrase formations and spelling variants can conceal an older relationship without supporting a direct modern edge: *ajar* and *beword* require their intermediate historical forms.
+7. A proposed analysis explicitly described as uncertain, as with *bedeen*, should remain unresolved even when a plausible segmentation exists.
 
 ## Recommended data-model consequence
 

@@ -188,3 +188,10 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Added three independently sourced P2 examples: teleportation → chronoportation (direct coined formation), universe → metaverse (meta- + (uni)verse clipping/coinage), and navigation → astrogation (blend).
 - These cases reinforce that source-edge labels such as prefix cannot be accepted without checking the actual formation and segmentation. In particular, a target may contain a shortened portion of its proposed source, or be a blend rather than ordinary affixation.
 - The P2 sample now documents 16 selected cases out of 104. It remains a spot-check, not complete adjudication. All 104 proposals remain pending; no source edges or human decisions were changed.
+
+
+## 2026-12-11 P2 historical and contrastive follow-up
+
+- Expanded the independent P2 sample from 16 to 20 selected cases: prejudice → postjudice, char → ajar, one → bedeen, and worth → beword.
+- *Postjudice* is documented as post- + (pre)judice, a contrastive coined formation. *Ajar* is historically connected with *on char* (“on the turn”), while the OUP discussion notes uncertainty in the precise phonological path. *Beword* is an alteration of *beworth*, itself related to be- + *worth*, so the intermediate form matters. *Bedeen* has a proposed be- + *one* analysis, but the source explicitly calls its origin uncertain; it remains unresolved.
+- These cases reinforce the need to distinguish direct coinage, historical phrase formation, spelling variants/intermediate forms, and uncertain etymology. All 104 P2 proposals remain pending; no source edge or human decision was changed.

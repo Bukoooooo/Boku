@@ -55,6 +55,8 @@ def build(queue_path, synsets_path):
     records = []
     stats = Counter()
     seen_edge_ids = set()
+    all_source_synset_ids = set()
+    all_target_synset_ids = set()
     with gzip.open(queue_path, "rt", encoding="utf-8") as stream:
         for line_number, line in enumerate(stream, 1):
             if not line.strip():
@@ -87,6 +89,10 @@ def build(queue_path, synsets_path):
                     raise ValueError(f"OEWN relation POS mismatch for {edge_id}")
                 source_synset_id = relation.get("source_synset_id")
                 target_synset_id = relation.get("target_synset_id")
+                if source_synset_id:
+                    all_source_synset_ids.add(source_synset_id)
+                if target_synset_id:
+                    all_target_synset_ids.add(target_synset_id)
                 source_context = synsets.get(source_synset_id)
                 target_context = synsets.get(target_synset_id)
                 if source_context is None:
@@ -115,8 +121,6 @@ def build(queue_path, synsets_path):
             stats["edges_with_multiple_source_senses"] += int(len(source_sense_ids) > 1)
             stats["edges_with_multiple_target_senses"] += int(len(target_sense_ids) > 1)
             stats["edges_with_missing_synset_context"] += int(bool(missing_synset_ids))
-            stats["unique_source_synsets_referenced"] += len(source_contexts)
-            stats["unique_target_synsets_referenced"] += len(target_contexts)
             records.append({
                 "edge_id": edge_id,
                 "source_node_id": item.get("source_node_id"),
@@ -143,6 +147,8 @@ def build(queue_path, synsets_path):
 
     stats["unique_queue_edge_ids"] = len(seen_edge_ids)
     stats["unique_t1_edge_ids"] = stats["t1_edges"]
+    stats["unique_source_synsets_referenced"] = len(all_source_synset_ids)
+    stats["unique_target_synsets_referenced"] = len(all_target_synset_ids)
     stats["human_decisions_added"] = 0
     stats["production_approvals"] = 0
     return {

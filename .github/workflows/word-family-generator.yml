@@ -249,11 +249,11 @@ jobs:
             --report build/word-family-boundary-component-review.md
       - name: Verify split-boundary MorphyNet source-row provenance
         run: |
-          python scripts/verify_family_boundary_morphynet_source_rows.py \\
-            --source data/sources/morphynet-eng-derivational-v1.tsv \\
-            --component-review build/word-family-boundary-component-review.json \\
-            --expected-sha256 5920edacc1888b14464fc5cd96beea0a721221d56d1dc0e49de22f4c7c537c50 \\
-            --out-json build/word-family-boundary-morphynet-source-row-audit.json \\
+          python scripts/verify_family_boundary_morphynet_source_rows.py \
+            --source data/sources/morphynet-eng-derivational-v1.tsv \
+            --component-review build/word-family-boundary-component-review.json \
+            --expected-sha256 5920edacc1888b14464fc5cd96beea0a721221d56d1dc0e49de22f4c7c537c50 \
+            --out-json build/word-family-boundary-morphynet-source-row-audit.json \
             --report build/word-family-boundary-morphynet-source-row-audit.md
       - name: Build OEWN synset sense-context review queue
         run: |

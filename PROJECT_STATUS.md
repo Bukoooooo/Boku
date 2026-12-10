@@ -34,6 +34,8 @@ P4 breakdown:
 - 18 POS-enrichment review cases.
 - 16 generic-placeholder source rows. Their exact raw source token is `prefix` with POS `N`, not a lexical base.
 - 19 concatenated-source anomaly rows have raw source/target POS `U/U`; 3 are in P2 and 16 remain in P4.
+- All 14 P3 raw source rows have been checked against the pinned TSV; proper-name capitalization and POS codes are preserved.
+- The two remaining P4 `twain` rows preserve raw POS `J/U`; target POS is unresolved in the source overlay.
 - 0 source-row field mismatches.
 - 0 unverified proposals.
 

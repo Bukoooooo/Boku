@@ -231,6 +231,15 @@ jobs:
             --out-gzip build/morphynet-oewn-near-match-audit.jsonl.gz \
             --summary build/morphynet-oewn-near-match-audit.json \
             --report build/morphynet-oewn-near-match-audit.md
+      - name: Join family-boundary proposals to cross-source evidence
+        run: |
+          python scripts/build_family_boundary_evidence_review.py \
+            --proposals build/word-family-boundary-proposals-oewn.json \
+            --queue build/morphynet-oewn-review-queue.jsonl.gz \
+            --near-matches build/morphynet-oewn-near-match-audit.jsonl.gz \
+            --out-gzip build/word-family-boundary-evidence-review.jsonl.gz \
+            --summary build/word-family-boundary-evidence-review.json \
+            --report build/word-family-boundary-evidence-review.md
       - name: Build OEWN synset sense-context review queue
         run: |
           python scripts/build_oewn_sense_context_review_queue.py \
@@ -376,6 +385,9 @@ jobs:
             build/morphynet-oewn-near-match-audit.jsonl.gz
             build/morphynet-oewn-near-match-audit.json
             build/morphynet-oewn-near-match-audit.md
+            build/word-family-boundary-evidence-review.jsonl.gz
+            build/word-family-boundary-evidence-review.json
+            build/word-family-boundary-evidence-review.md
             build/oewn-sense-context-review-queue.jsonl.gz
             build/oewn-sense-context-review-queue.json
             build/oewn-sense-context-review-queue.md

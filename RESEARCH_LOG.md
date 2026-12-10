@@ -202,3 +202,10 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Expanded the independent P2 sample from 20 to 23 selected cases: broadcast → unicast, forecast → tricast, and entertainment → agritainment.
 - *Unicast* is analysed as uni- + broadcast, with an early networking attestation in RFC 966. *Tricast* is sense-ambiguous: its betting sense is tri- + forecast, while its broadcasting sense is tri- + -cast from broadcast. *Agritainment* is a blend of agriculture + entertainment, not ordinary derivation from the whole word entertainment.
 - These findings support sense-level parentage and a distinct blend relation type. All 104 P2 proposals remain pending; no source edges or human decisions were changed.
+
+
+## 2026-12-11 P2 technical morphology follow-up
+
+- Expanded the independent P2 sample from 23 to 27 selected cases: endocrine → synaptocrine, electrode → polytrode, genome → toponome, and borate → ammonioborite.
+- Specialist literature and lexical sources document synapto- + endocrine for *synaptocrine* and poly- + electrode for *polytrode*. In contrast, *toponome* is built from Greek elements meaning place + law, not from *genome*. *Ammonioborite* is named for its ammonium/borate composition; this does not by itself prove direct derivation from the whole word *borate*.
+- These cases reinforce separate treatment of technical derivation, independent classical-root formations, and composition-based naming. All 104 P2 proposals remain pending; no source edges or human decisions were changed.

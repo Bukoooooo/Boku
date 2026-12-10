@@ -865,3 +865,10 @@ Next work continues with evidence-backed review of the remaining high-signal aff
 - The independent P2 etymology sample now documents 23 selected cases out of 104. New findings cover unicast (uni- + broadcast), the two distinct senses/analyses of tricast (tri- + forecast versus tri- + -cast from broadcast), and agritainment (agriculture + entertainment blend).
 - The tricast case is explicitly sense-dependent; its proposed forecast parent must not be generalized to the separate broadcasting sense. Agritainment is not a direct derivative of the complete word entertainment.
 - All 104 P2 proposals remain pending. No source rows, approvals, rejections, family memberships, learner-facing data, production files, human decision ledger, or main branch changes were made.
+
+
+## 2026-12-11 P2 technical morphology checkpoint
+
+- The independent P2 etymology sample now documents 27 selected cases out of 104. New findings cover synaptocrine (synapto- + endocrine), polytrode (poly- + electrode), toponome (Greek place + law, not genome), and ammonioborite (a mineral name referring to ammonium and borate composition).
+- The evidence distinguishes direct technical formations from independent classical-root construction and composition-based naming. No automated acceptance or rejection is made.
+- All 104 P2 proposals remain pending. No source rows, approvals, rejections, family memberships, learner-facing data, production files, human decision ledger, or main branch changes were made.

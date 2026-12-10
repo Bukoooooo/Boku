@@ -16,6 +16,8 @@ class LinguabaseVocabularyAuditTests(unittest.TestCase):
         self.graph = self.root / "graph.json"
         self.wordnet_dir = self.root / "wordnet"
         self.wordnet_dir.mkdir()
+        self.scowl = self.root / "scowl.txt"
+        self.scowl.write_text("# fixture\\nact\\nmystery\\nACT\\n", encoding="utf-8")
         (self.wordnet_dir / "index.noun").write_text("act n 1 0 1 0 00000001\nmystery n 1 0 1 0 00000002\n", encoding="latin-1")
         (self.wordnet_dir / "index.verb").write_text("run v 1 0 1 0 00000003\n", encoding="latin-1")
         (self.wordnet_dir / "index.adj").write_text("good a 1 0 1 0 00000004\n", encoding="latin-1")
@@ -47,7 +49,7 @@ class LinguabaseVocabularyAuditTests(unittest.TestCase):
     def test_exports_full_lexicon_as_unapproved_candidates(self):
         script = Path(__file__).resolve().parents[1] / "scripts" / "audit_linguabase_vocabulary.py"
         subprocess.run([sys.executable, str(script), "--vocabulary", str(self.vocab), "--graph", str(self.graph),
-                        "--wordnet-dir", str(self.wordnet_dir),
+                        "--wordnet-dir", str(self.wordnet_dir), "--scowl", str(self.scowl),
                         "--source-revision", "fixture", "--output", str(self.output),
                         "--summary", str(self.summary), "--report", str(self.report)], check=True)
         with gzip.open(self.output, "rt", encoding="utf-8", newline="") as f:
@@ -59,6 +61,9 @@ class LinguabaseVocabularyAuditTests(unittest.TestCase):
         self.assertEqual(rows[2]["morphynet_pos"], "noun")
         self.assertEqual(rows[2]["wordnet_pos"], "noun")
         self.assertEqual(rows[2]["has_any_pos_evidence"], "true")
+        self.assertEqual(rows[0]["scowl_attested"], "true")
+        self.assertEqual(rows[2]["scowl_attested"], "true")
+        self.assertEqual(rows[3]["scowl_attested"], "false")
         self.assertEqual(rows[0]["in_wordnet_lexicon"], "true")
         self.assertEqual(rows[2]["content_safety_status"], "not_assessed_scores_labels_not_imported")
         self.assertEqual(rows[2]["approved"], "false")
@@ -70,6 +75,8 @@ class LinguabaseVocabularyAuditTests(unittest.TestCase):
         self.assertEqual(summary["stats"]["human_approvals"], 0)
         self.assertEqual(summary["stats"]["wordnet_lemma_count"], 5)
         self.assertEqual(summary["stats"]["with_wordnet_pos_rows"], 3)
+        self.assertEqual(summary["stats"]["scowl_attested_rows"], 2)
+        self.assertTrue(summary["policy"]["scowl_attestation_is_not_pos_or_lexical_approval"])
 
 
 if __name__ == "__main__":

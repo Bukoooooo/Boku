@@ -18,16 +18,16 @@ class LinguabaseVocabularyPriorityQueueTests(unittest.TestCase):
             report = root / "report.md"
             fields = [
                 "word", "in_core", "is_mwe", "in_boku_vocabulary",
-                "in_morphynet_graph", "morphynet_pos", "wordnet_pos", "familiarity_rank",
+                "in_morphynet_graph", "morphynet_pos", "wordnet_pos", "familiarity_rank", "scowl_attested",
             ]
             rows = [
-                ["corepos", "true", "false", "false", "true", "noun", "", "1"],
-                ["coreno", "true", "false", "false", "false", "", "", "2"],
-                ["fullpos", "false", "false", "false", "false", "", "verb", "3"],
-                ["fullno", "false", "false", "false", "false", "", "", "4"],
-                ["A phrase", "true", "true", "false", "true", "noun", "", "5"],
-                ["already", "true", "false", "true", "true", "noun", "", "6"],
-                ["COREPOS", "false", "false", "false", "true", "noun", "", "7"],
+                ["corepos", "true", "false", "false", "true", "noun", "", "1", "true"],
+                ["coreno", "true", "false", "false", "false", "", "", "2", "false"],
+                ["fullpos", "false", "false", "false", "false", "", "verb", "3", "true"],
+                ["fullno", "false", "false", "false", "false", "", "", "4", "false"],
+                ["A phrase", "true", "true", "false", "true", "noun", "", "5", "true"],
+                ["already", "true", "false", "true", "true", "noun", "", "6", "true"],
+                ["COREPOS", "false", "false", "false", "true", "noun", "", "7", "true"],
             ]
             with gzip.open(source, "wt", encoding="utf-8", newline="") as stream:
                 writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
@@ -43,6 +43,8 @@ class LinguabaseVocabularyPriorityQueueTests(unittest.TestCase):
             with gzip.open(output, "rt", encoding="utf-8", newline="") as stream:
                 result = list(csv.DictReader(stream, delimiter="\t"))
             self.assertEqual([row["word"] for row in result], ["corepos", "coreno", "fullpos", "fullno"])
+            self.assertEqual(len(result[0]), len(set(result[0])))
+            self.assertEqual(result[0]["scowl_attested"], "true")
             self.assertEqual(
                 [row["review_priority"] for row in result],
                 [
@@ -54,6 +56,10 @@ class LinguabaseVocabularyPriorityQueueTests(unittest.TestCase):
             )
             data = json.loads(summary.read_text(encoding="utf-8"))
             self.assertEqual(data["stats"]["unique_single_word_candidates"], 4)
+            self.assertEqual(data["stats"]["P1_core_with_lexical_pos_evidence_scowl_attested"], 1)
+            self.assertEqual(data["stats"]["P2_core_without_lexical_pos_evidence_not_scowl_attested"], 1)
+            self.assertEqual(data["stats"]["P3_full_with_lexical_pos_evidence_scowl_attested"], 1)
+            self.assertEqual(data["stats"]["P4_full_without_lexical_pos_evidence_not_scowl_attested"], 1)
             self.assertEqual(data["stats"]["multiword_rows_excluded"], 1)
             self.assertEqual(data["stats"]["existing_boku_rows_excluded"], 1)
             self.assertEqual(data["stats"]["duplicate_casefolded_candidate_rows_excluded"], 1)

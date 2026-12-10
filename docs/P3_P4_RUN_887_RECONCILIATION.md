@@ -99,7 +99,7 @@ The detailed historical source-base audit and its run #887 tier reconciliation a
 
 - 11 proposals have the literal source lemma `prefix` with POS `N`, a generic placeholder rather than a lexical base. The raw upstream tokens are verified against the pinned TSV, but they do not identify lexical source lemmas.
 - 16 proposals contain literal concatenated-looking source strings with raw MorphyNet POS codes `U/U` and no external lexical match. The target POS shown in the table is a resolved node POS from the review overlay when available, not the original TSV annotation. Preserve the exact raw source strings and `U/U` codes; treat them as source-data anomalies until checked against the original MorphyNet release. Do not split them into guessed words.
-- The remaining two P4 cases involve known source lemmas with target POS/endpoint resolution problems (`twain → atween` and `twain → between`); the `roundaround → around` row is already included among the 16 unknown-source strings and also has an unresolved target placeholder. These flags overlap and must not be summed as mutually exclusive buckets.
+- The remaining two P4 cases involve known source lemmas with target POS/endpoint resolution problems (`twain → atween` and `twain → between`); both raw MorphyNet rows have POS codes `J/U`; the `roundaround → around` row is already included among the 16 unknown-source strings and also has an unresolved target placeholder. These flags overlap and must not be summed as mutually exclusive buckets.
 
 ## Recommended next steps
 

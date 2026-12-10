@@ -41,6 +41,13 @@ class LinguabaseFamilyPairAuditTests(unittest.TestCase):
             self.assertEqual(pair["membership_rows"], "2")
             self.assertEqual(pair["source_row_ids"], "row-1|row-2")
             self.assertEqual(pair["source_membership_refs"], "row-1:1|row-2:2")
+            membership_records = json.loads(pair["source_membership_records_json"])
+            self.assertEqual(membership_records, [
+                {"source_row_id": "row-1", "relative_position": 1, "headword": "Separate",
+                 "relative": "separately", "source_tier": "core"},
+                {"source_row_id": "row-2", "relative_position": 2, "headword": "SEPARATELY",
+                 "relative": "separate", "source_tier": "full"},
+            ])
             self.assertEqual(pair["morphynet_evidence_status"], "mixed_active_and_quarantined_morphynet_evidence")
             self.assertEqual(pair["directionality"], "undirected")
             self.assertEqual(pair["source_oriented_morphynet_headword_to_relative_rows"], "1")
@@ -51,6 +58,7 @@ class LinguabaseFamilyPairAuditTests(unittest.TestCase):
             self.assertEqual(stats["source_membership_rows"], 3)
             self.assertEqual(stats["source_row_id_entries_exported"], 3)
             self.assertEqual(stats["source_membership_reference_entries_exported"], 3)
+            self.assertEqual(stats["source_membership_records_exported"], 3)
             self.assertEqual(stats["unique_undirected_pairs"], 2)
             self.assertEqual(stats["duplicate_membership_rows"], 1)
             self.assertEqual(stats["human_approvals"], 0)

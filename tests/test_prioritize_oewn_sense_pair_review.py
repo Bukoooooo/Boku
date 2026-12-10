@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from prioritize_oewn_sense_pair_review import build
+from prioritize_oewn_sense_pair_review import build, write_prioritized_jsonl_gzip
 
 
 class OewnSensePairReviewPriorityTests(unittest.TestCase):
@@ -56,6 +56,19 @@ class OewnSensePairReviewPriorityTests(unittest.TestCase):
             self.assertEqual(result["records"][0]["human_decision"], "pending")
             self.assertFalse(result["records"][0]["production_approved"])
             self.assertEqual(result["stats"]["production_approvals"], 0)
+
+    def test_writes_complete_prioritized_records_as_gzip_jsonl(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "nested" / "priorities.jsonl.gz"
+            records = [
+                {"edge_id": "first", "review_priority_order": 1, "human_decision": "pending"},
+                {"edge_id": "second", "review_priority_order": 2, "human_decision": "pending"},
+            ]
+            write_prioritized_jsonl_gzip(records, path)
+            with gzip.open(path, "rt", encoding="utf-8") as stream:
+                actual = [json.loads(line) for line in stream]
+            self.assertEqual(actual, records)
+            self.assertTrue(all(item["human_decision"] == "pending" for item in actual))
 
     def test_rejects_t1_without_sense_pair_records(self):
         with tempfile.TemporaryDirectory() as tmp:

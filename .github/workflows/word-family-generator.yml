@@ -244,7 +244,7 @@ jobs:
           python scripts/prioritize_oewn_sense_pair_review.py \
             --queue build/oewn-sense-context-review-queue.jsonl.gz \
             --out-json build/oewn-sense-pair-review-priorities.json \
-            --report build/oewn-sense-pair-review-priorities.md
+            --report build/oewn-sense-pair-review-priorities.md \
             --out-gzip build/oewn-sense-pair-review-priorities.jsonl.gz
       - name: Build Boku anchor-centred candidate neighborhoods
         run: |

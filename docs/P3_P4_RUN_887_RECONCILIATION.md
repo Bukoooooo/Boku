@@ -44,9 +44,9 @@ Across all 188 proposals, the artifact reports zero exact directed OEWN derivati
 |---:|---|---:|---|---|
 | 1 | `atwind#verb → betwynde#verb` | 89815 | surface-remainder mismatch review | not attested / not attested |
 | 2 | `broadcast#adjective → cybercast#noun` | 57165 | surface-remainder mismatch review; source lemma has other-POS evidence | lemma attested at other POS / not attested |
-| 3 | `caucasus#noun → transcaucasia#noun` | 49825 | near-base variant review; geographical naming requires historical evidence | not attested / not attested |
+| 3 | `Caucasus#noun → Transcaucasia#noun` | 49825 | near-base variant review; geographical naming requires historical evidence | not attested / not attested |
 | 4 | `conserved#verb → cryoconserve#verb` | 173105 | near-base variant review; participial source may not be the immediate base | lemma attested at other POS / not attested |
-| 5 | `doppler#noun → isodop#noun` | 129366 | surface-remainder mismatch review; specialist technical evidence needed | not attested / not attested |
+| 5 | `Doppler#noun → isodop#noun` | 129366 | surface-remainder mismatch review; specialist technical evidence needed | not attested / not attested |
 | 6 | `dritten#verb → bedirten#adjective` | 88303 | near-base variant review; historical/dialectal evidence needed | not attested / not attested |
 | 7 | `ductal#adjective → panantigen#adjective` | 166319 | surface alignment unresolved; technical segmentation unverified | not attested / not attested |
 | 8 | `epigenomic#adjective → pharmacoepigenome#noun` | 189864 | near-base variant review; technical combining-form and POS transition need evidence | not attested / not attested |

@@ -10,7 +10,7 @@
 - **P3 (14):** neither endpoint is attested by OEWN at the exact annotated POS. Some endpoints do have other-POS entries, but that does not validate the source POS or the proposed relation.
 - **P4 (40):** at least one endpoint lemma or POS is unresolved, or a generic non-lexical placeholder is used. P4 is an endpoint-resolution queue, not a linguistic review queue.
 
-Across these 54 records, the MorphyNet source-row audit confirms 53 exact row matches and 1 normalized match, with no substantive mismatches and no unverified rows. This verifies source-row correspondence only. All 54 proposals remain pending and none has an exact directed OEWN pair match.
+Across these 54 records, the MorphyNet source-row audit reports 18 exact row matches, 2 normalized matches, 18 POS-enrichment reviews, and 16 unresolved generic-placeholder source rows. There are no substantive field mismatches and no unverified rows. POS enrichment means the TSV has POS U while the proposal resolves it to a specific POS; it is not an exact source-POS match. This verifies provenance correspondence only. All 54 proposals remain pending and none has an exact directed OEWN pair match.
 
 ## P3: both endpoints lack exact-POS OEWN attestation
 
@@ -84,7 +84,7 @@ P4 records with a generic source placeholder do not contain a lexical source lem
 2. **POS conflicts explain several P3/P4 flags.** `broadcast`, `existing`, `conserved`, `evaporated`, `twain`, `even`, `till`, and `underway` have source/target POS disagreements or multiple-POS ambiguity. Preserve the source annotation and record the discrepancy; do not silently substitute a different POS.
 3. **Technical combining forms need specialist evidence.** `cryo-`, `pharmaco-`, `boro-`, `baro-`, `immuno-`, `myo-`, `radio-`, and `photo-` may be technical constituents, but no relationship should be inferred without recovering the source lemma and checking the formation.
 4. **Historical and dialectal forms need dated evidence.** `dritten`, `bedirten`, `springe`, `besprenge`, `atwind`, `betwynde`, `atween`, and `betwixen` should not be judged by modern general dictionaries alone.
-5. **A source-row match is not a linguistic endorsement.** The 53 exact and 1 normalized source-row matches show the audit queue preserves MorphyNet's rows. They do not certify every analysis in the source dataset.
+5. **A source-row match is not a linguistic endorsement.** The 18 exact and 2 normalized matches verify exact/normalized source-row alignment; the 18 POS-enrichment and 16 placeholder cases retain their distinct audit statuses. None certifies every analysis in the source dataset.
 6. **No absence-based rejection.** OEWN/SCOWL non-attestation is expected for rare, technical, historical, and coined forms. The absence of an entry cannot be used as a rejection rule.
 
 ## Recommended next steps

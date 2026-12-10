@@ -46,7 +46,9 @@ def audit(args):
                 active_rows INTEGER NOT NULL, quarantined_rows INTEGER NOT NULL,
                 boku_both_rows INTEGER NOT NULL, boku_one_rows INTEGER NOT NULL,
                 boku_none_rows INTEGER NOT NULL, multiword_rows INTEGER NOT NULL,
-                affix_rows INTEGER NOT NULL
+                affix_rows INTEGER NOT NULL,
+                morph_both INTEGER NOT NULL, morph_forward INTEGER NOT NULL,
+                morph_reverse INTEGER NOT NULL, morph_none INTEGER NOT NULL
             )
         """)
         with gzip.open(args.input, "rt", encoding="utf-8", newline="") as source:
@@ -101,7 +103,7 @@ def audit(args):
             cursor = db.execute("SELECT * FROM pairs ORDER BY endpoint_a, endpoint_b")
             for record in cursor:
                 (key, a, b, count, ids, core, full, active, quarantined,
-                 both, one, none, multiword, affix) = record
+                 both, one, none, multiword, affix, morph_both, morph_forward, morph_reverse, morph_none) = record
                 if active and quarantined:
                     evidence = "mixed_active_and_quarantined_morphynet_evidence"
                 elif active:
@@ -113,7 +115,7 @@ def audit(args):
                 stats[evidence] += 1
                 stats["pairs_with_duplicate_memberships"] += int(count > 1)
                 stats["pairs_with_multiword_endpoint"] += int(multiword > 0)
-                stats["pairs_with_affix_like_endpoint"] += int(affix > 0)
+                stats["pairs_with_affix_like_endpoint"] += int(affix > 0)\n                stats["pairs_with_any_directed_morphynet_match"] += int(morph_both + morph_forward + morph_reverse > 0)
                 writer.writerow({
                     "endpoint_a_casefold": a, "endpoint_b_casefold": b,
                     "membership_rows": count, "source_row_ids": ids,
@@ -138,7 +140,7 @@ def audit(args):
             "pair_key": "sorted casefolded endpoints",
             "source_row_ids_preserved": True,
             "linguabase_relations_remain_undirected": True,
-            "morphynet_match_is_corroboration_not_approval": True,
+            "morphynet_match_is_corroboration_not_approval": True,\n            "directed_morphynet_counts_are_source_row_oriented_diagnostics_only": True,
             "no_derivational_direction_inferred": True,
             "no_membership_approved": True,
         },

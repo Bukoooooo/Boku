@@ -41,14 +41,17 @@ class LinguabaseFamilyPairAuditTests(unittest.TestCase):
             self.assertEqual(pair["membership_rows"], "2")
             self.assertEqual(pair["source_row_ids"], "row-1|row-2")
             self.assertEqual(pair["morphynet_evidence_status"], "mixed_active_and_quarantined_morphynet_evidence")
-            self.assertEqual(pair["directionality"], "undirected")\n            self.assertEqual(pair["source_oriented_morphynet_headword_to_relative_rows"], "1")\n            self.assertEqual(pair["source_oriented_morphynet_relative_to_headword_rows"], "1")
+            self.assertEqual(pair["directionality"], "undirected")
+            self.assertEqual(pair["source_oriented_morphynet_headword_to_relative_rows"], "1")
+            self.assertEqual(pair["source_oriented_morphynet_relative_to_headword_rows"], "1")
             self.assertEqual(pair["human_decision"], "pending")
             self.assertEqual(pair["approved"], "false")
             stats = json.loads(summary.read_text(encoding="utf-8"))["stats"]
             self.assertEqual(stats["source_membership_rows"], 3)
             self.assertEqual(stats["unique_undirected_pairs"], 2)
             self.assertEqual(stats["duplicate_membership_rows"], 1)
-            self.assertEqual(stats["human_approvals"], 0)\n            self.assertEqual(stats["pairs_with_any_directed_morphynet_match"], 1)
+            self.assertEqual(stats["human_approvals"], 0)
+            self.assertEqual(stats["pairs_with_any_directed_morphynet_match"], 1)
 
 
 if __name__ == "__main__":

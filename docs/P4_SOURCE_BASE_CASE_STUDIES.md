@@ -51,4 +51,4 @@ These sixteen P4 proposals have suspicious concatenated-looking source strings. 
 
 All 16 current P4 concatenated-source anomalies now have individual candidate-base case studies. This is not source-row correction or approval. The other current P4 groups remain: 11 generic-prefix source placeholders and 2 proposals with known source lemmas but unresolved target POS/endpoint status. See [the run #887 P3/P4 reconciliation](P3_P4_RUN_887_RECONCILIATION.md) and [the historical P4 source-base reconstruction audit](P4_SOURCE_BASE_RECONSTRUCTION_REVIEW.md).
 
-**Decision status:** all five proposals remain pending; approvals 0, rejections 0.
+**Decision status:** all 16 proposals remain pending; approvals 0, rejections 0.

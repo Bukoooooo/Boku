@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
 """Verify boundary proposal provenance against exact pinned MorphyNet TSV rows."""
-import argparse, hashlib, json
+import argparse
+import hashlib
+import json
 from collections import Counter
 from pathlib import Path
 
 POS = {"N": "noun", "V": "verb", "J": "adjective", "R": "adverb"}
+
 
 def read_source(path):
     raw = path.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
     rows = {}
     for line_number, line in enumerate(raw.decode("utf-8").splitlines(), 1):
-        fields = line.split("\\t")
+        fields = line.split("\t")
         if len(fields) != 6:
             continue
         rows[line_number] = {
@@ -23,6 +26,7 @@ def read_source(path):
             "raw_tsv_line": line,
         }
     return digest, rows
+
 
 def build(component_review, source_rows, source_sha256, expected_sha256=None):
     if expected_sha256 and source_sha256 != expected_sha256:
@@ -52,15 +56,17 @@ def build(component_review, source_rows, source_sha256, expected_sha256=None):
                 "morpheme": (source["morpheme"], rel.get("morpheme")),
                 "morpheme_type": (source["morpheme_type"], rel.get("morpheme_type")),
             }
-            mismatches = {k: {"source": a, "proposal": b} for k, (a,b) in comparisons.items() if a != b}
+            mismatches = {k: {"source": a, "proposal": b} for k, (a, b) in comparisons.items() if a != b}
             row_results.append({
                 "source_row": row_number,
                 "status": "field_mismatch" if mismatches else "exact_match",
                 "mismatches": mismatches, "source_record": source,
             })
-        status = ("exact_match" if row_results and all(x["status"] == "exact_match" for x in row_results)
-                  else "field_mismatch" if any(x["status"] == "field_mismatch" for x in row_results)
-                  else "unverified")
+        status = (
+            "exact_match" if row_results and all(x["status"] == "exact_match" for x in row_results)
+            else "field_mismatch" if any(x["status"] == "field_mismatch" for x in row_results)
+            else "unverified"
+        )
         verified.append({
             "edge_id": edge_id, "source_lemma": edge.get("source", {}).get("lemma"),
             "target_lemma": edge.get("target", {}).get("lemma"),
@@ -99,6 +105,7 @@ def build(component_review, source_rows, source_sha256, expected_sha256=None):
         "stats": stats, "records": verified,
     }
 
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--source", type=Path, required=True)
@@ -110,7 +117,7 @@ def main():
     digest, rows = read_source(a.source)
     result = build(json.loads(a.component_review.read_text(encoding="utf-8")), rows, digest, a.expected_sha256)
     a.out_json.parent.mkdir(parents=True, exist_ok=True)
-    a.out_json.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    a.out_json.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     s = result["stats"]
     lines = [
         "# MorphyNet source-row verification for split-boundary proposals", "",
@@ -120,7 +127,7 @@ def main():
         f"- Field mismatches: **{s['field_mismatches']:,}**",
         f"- Unverified proposals: **{s['unverified_proposals']:,}**",
         f"- Unique source rows: **{s['unique_source_rows_referenced']:,}**",
-        f"- Source SHA-256: `{digest}`", "",
+        f"- Source SHA-256: {digest}", "",
         "| Source row | Relationship | Verification |", "|---:|---|---|",
     ]
     for item in result["records"]:
@@ -129,8 +136,9 @@ def main():
             lines.append(f"| {row.get('source_row', 'missing')} | {relation} | {row['status']} |")
     lines += ["", "Original review decisions are preserved. No approvals or rejections are created.", ""]
     a.report.parent.mkdir(parents=True, exist_ok=True)
-    a.report.write_text("\\n".join(lines), encoding="utf-8")
+    a.report.write_text("\n".join(lines), encoding="utf-8")
     print(json.dumps({"morphynet_source_row_verification": s}, sort_keys=True))
+
 
 if __name__ == "__main__":
     main()

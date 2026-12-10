@@ -1,52 +1,40 @@
-# P1 Independent Etymology Spot-Check
+# P1 independent etymology spot-check
 
-**Date:** 2026-12-10  
-**Scope:** The 30 P1 proposals in the first-pass split-boundary review.  
-**Status:** Secondary-source research only. No human decision, edge approval, or production approval is changed.
+**Date:** 2026-12-11  
+**Scope:** Six selected P1 boundary proposals with high-value distinctions between direct derivation, analogical coinage, clipping, and layered formation.  
+**Status:** Research addendum only. It does not approve, reject, or alter any source edge.
 
-This addendum supplements and supersedes selected preliminary hypotheses in the first-pass P1 review. The original memo remains preserved as the first-pass audit. The spot-check used Wiktionary etymology entries as leads; these are community-edited sources and should be corroborated with historical or specialist dictionaries before any final decision.
+P1 means both endpoint lemma/POS pairs have lexical entries in the audited OEWN snapshot. That is lexical attestation, not proof of the proposed directed relationship. The cases below retain the original pair and distinguish immediate word formation from broader historical or analogical association.
 
 ## Pair-level findings
 
-| Proposed pair | Independent etymology finding | Review interpretation |
+| Proposed P1 pair | Evidence | Relationship interpretation |
 |---|---|---|
-| accelerate → decelerate | [decelerate](https://en.wiktionary.org/wiki/decelerate) is described through de- + (ac)celerate. | Contrastive prefix substitution; not a simple additive prefix. |
-| accompany → unaccompanied | [unaccompanied](https://en.wiktionary.org/wiki/unaccompanied) is un- + accompanied. | Layered path through the participial form; keep the intermediate form explicit. |
-| gather → together | [together](https://en.wiktionary.org/wiki/together) has a historical to- + gather analysis. | Historical derivation with an adverbial target and older source form. |
-| aesthesia → anesthesia | [anaesthesia](https://en.wiktionary.org/wiki/anaesthesia) is an- + -aesthesia; anesthesia is its US spelling variant. | Combining-form and spelling-variant path, not necessarily a free-word base edge. |
-| stun → astonish | [astonish](https://en.wiktionary.org/wiki/astonish) traces through older astony/astun forms and -ish. | Historically connected, but not a simple modern a- + stun construction. |
-| bush → rebuke | [rebuke](https://en.wiktionary.org/wiki/rebuke) records a historical re- + bush analysis with an older source sense. | Sense-specific historical formation; do not use the modern shrub sense as the only interpretation. |
-| butt → abut | [abut](https://en.wiktionary.org/wiki/abut) records a- + butt. | Historical formation; source POS and the relevant butt sense need review. |
-| buy → aby | [aby](https://en.wiktionary.org/wiki/aby) records a- + buy. | Archaic historical derivation; retain its dated status. |
-| capsule → encapsulation | [encapsulation](https://en.wiktionary.org/wiki/encapsulation) has an en- + capsule + -ation path, alongside an encapsulate + -ion analysis. | Layered derivation; the source row's prefix-only annotation is incomplete. |
-| will → chill | [chill](https://en.wiktionary.org/wiki/chill) includes a contraction of “I will”. | Contraction relation, not an ordinary derivational family edge. |
-| compact → decompress | [decompress](https://en.wiktionary.org/wiki/decompress) is de- + compress. | The proposed source compact is not the direct base. |
-| complex → multiplex | [multiplex](https://en.wiktionary.org/wiki/multiplex) is formed from multi- + -plex. | Shared element does not make complex the direct source. |
-| conceptive → contraceptive | [contraceptive](https://en.wiktionary.org/wiki/contraceptive) is contra- + conceptive. | Documented coined prefixal formation; retain as a lexicalized derivative candidate. |
-| destroy → self-destruct | [self-destruct](https://en.wiktionary.org/wiki/self-destruct) is self- + destruct. | The immediate base is destruct, not destroy. |
-| eat → fress | [fress](https://en.wiktionary.org/wiki/fress) is connected through German/Yiddish and the older Germanic fra- + eat formation. | Loan/root-level relationship, not a direct modern English prefix derivative. |
-| eat → fret | [fret](https://en.wiktionary.org/wiki/fret) traces to Proto-Germanic fra- + etan. | Historical root relationship, not direct derivation from modern English eat. |
-| educational → co-ed | [co-ed](https://en.wiktionary.org/wiki/co-ed) is short for coeducational. | Clipping/abbreviation path; educational is not the direct source. |
-| electronics → bionics | [bionics](https://en.wiktionary.org/wiki/bionics) is bio- + electronics. | Technical coined construction; retain the constituent and coinage information. |
-| enzyme → lysozyme | [lysozyme](https://en.wiktionary.org/wiki/lysozyme) is lyso- + enzyme. | Technical combining-form construction, not an ordinary inflection. |
-| explosion → implosion | [implosion](https://en.wiktionary.org/wiki/implosion) is im- + explosion. | Direct prefixal/contrastive formation; preserve the assimilated im- allomorph. |
-| interpolate → extrapolate | [extrapolate](https://en.wiktionary.org/wiki/extrapolate) is extra- + (inter)polate. | Analogical/contrastive formation; verify whether interpolate is a model or immediate base. |
-| fetus → superfetation | [superfetation](https://en.wiktionary.org/wiki/superfetation) traces to Latin super- + fetus. | Latin root-level relation, not necessarily a direct English derivation. |
-| aught → freight | [freight](https://en.wiktionary.org/wiki/freight) records a possible for- + aught historical analysis. | Preserve as a historical etymology lead; corroborate before treating it as a direct family edge. |
-| greet → regret | [regret](https://en.wiktionary.org/wiki/regret) records re- + greet with an older “weep” sense. | Historical derivation; sense identity is essential. |
-| inflate → deflate | [deflate](https://en.wiktionary.org/wiki/deflate) is described through de- + (in)flate. | Contrastive prefix substitution rather than ordinary prefix addition. |
-| intensifier → bewilder | [bewilder](https://en.wiktionary.org/wiki/bewilder) is be- + wilder. | Intensifier is not the direct base. |
-| lair → beleaguer | [beleaguer](https://en.wiktionary.org/wiki/beleaguer) has a historical be- + lair analysis with an older source sense. | Sense-specific/borrowed historical path; verify source-language history. |
-| promote → demote | [demote](https://en.wiktionary.org/wiki/demote) is de- + promote with the ending abstracted. | Contrastive formation with truncation; not simple prefix addition. |
-| transportation → teleportation | [teleportation](https://en.wiktionary.org/wiki/teleportation) is tele- + transportation. | Direct coined formation. The diagnostic category is corrected to compound/lexicalized coined form, not parallel formation. |
-| university → multiversity | [multiversity](https://en.wiktionary.org/wiki/multiversity) is multi- + university. | Direct coined formation; route as a lexicalized coinage candidate. |
+| `inflate#verb → deflate#verb` | [Etymonline's *deflate* entry](https://www.etymonline.com/word/deflate) dates the English verb to 1891 and explicitly describes it as a coinage with `de-` based on *inflate*. Its [*inflate* entry](https://www.etymonline.com/word/inflate) traces *inflate* separately to Latin `inflare`, “blow into.” | Strong direct analogical/prefixal formation from *inflate* in English. Do not treat *deflate* as simply an inherited Latin counterpart: the English coinage is specifically based on the existing English verb. The edge is linguistically well-supported, but remains pending in the decision system. |
+| `promote#verb → demote#verb` | [Etymonline's *demote* entry](https://www.etymonline.com/word/demote) dates *demote* to 1881 and describes it as an American coinage from `de-` plus an ending abstracted from *promote*. The [*promote* entry](https://www.etymonline.com/word/promote) traces *promote* to Old French and Latin `promovere`. | A real analogical relationship, but not ordinary prefixation of the complete word *promote*. The formation extracts and reuses a word-final pattern from *promote*. Model as analogical reformation / suffixal-pattern borrowing, not a standard direct `de-` + whole-base edge. |
+| `accelerate#verb → decelerate#verb` | [Etymonline's *decelerate* entry](https://www.etymonline.com/word/decelerate) says the verb, first recorded in 1899, was probably a back-formation from *deceleration*. Its [*deceleration* entry](https://www.etymonline.com/word/deceleration) describes the noun as coined with `de-` plus *(ac)celeration*. [Etymonline's *accelerate* entry](https://www.etymonline.com/word/accelerate) traces the older verb to Latin `accelerare`. | The proposed verb-to-verb edge is not the clearest immediate formation. The better-supported path is *acceleration* → *deceleration* (with the *ac-* element removed/reanalysed) → *decelerate* by back-formation. Keep the source pair pending and represent the intermediate noun if the graph supports layered paths. |
+| `enzyme#noun → lysozyme#noun` | [Etymonline](https://www.etymonline.com/word/lysozyme) says Alexander Fleming coined *lysozyme* in 1922 from `lyso-` (“loosening, dissolving”) plus a suffix from *enzyme*. [Collins](https://www.collinsdictionary.com/dictionary/english/lysozyme) likewise gives `lyso-` + `(en)zyme`. | Genuine formation using a clipped constituent of *enzyme*, but not simple prefixation of the complete word. Classify as clipped-base / combining-form coinage, preserving *enzyme* as a model/base contributor rather than automatically treating it as ordinary whole-word prefixation. |
+| `electronics#noun → bionics#noun` | [Etymonline](https://www.etymonline.com/word/bionics) analyses *bionics* as `bio-` (“life”) plus a second element from *electronic*. A specialist historical overview in [Frontiers](https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2013.00003/full) reports that Jack E. Steele coined the term in 1958 for a research program. | The proposed *electronics* parent is too broad as a whole-word derivation. The formation combines `bio-` with an element abstracted from *electronic/electronics*. Use a clipped constituent / analogical technical coinage relation, not direct prefixation of *electronics*. |
+| `destroy#verb → self-destruct#verb` | [Etymonline's *self-destruct* entry](https://www.etymonline.com/word/self-destruct) analyses it as `self-` + *destruct*. The [*destruct* entry](https://www.etymonline.com/word/destruct) says the verb arose around 1958, probably as a back-formation from *destruction* in aerospace/defense jargon. | The proposed *destroy* → *self-destruct* edge skips the immediate base *destruct*. *Destruct* itself is a back-formation from *destruction*, not simply a clipped form of *destroy*. Preserve the intermediate and distinguish back-formation from compounding with `self-`. |
 
-## Implications for review
+## Cross-case implications
 
-1. A number of P1 candidates initially suspected from surface shape are supported by explicit historical or technical etymologies.
-2. Several source words require sense-specific treatment: gather, greet, bush, butt, lair, aught, and eat.
-3. Some pairs are not direct derivational edges: contractions, clippings, loans, cognates, and shared-root forms must have separate relationship types.
-4. The direct coined formations transportation → teleportation and university → multiversity should not be discarded because their spelling remainders are unusual.
-5. Wiktionary is used here as a research lead, not an automatic approval source. Any copied Wiktionary content would require its attribution and share-alike licensing conditions to be respected.
+1. **Direct analogical prefixation:** *deflate* is explicitly described as a coinage based on *inflate*.
+2. **Pattern extraction:** *demote* borrows an ending from *promote*; this is not additive prefixation of the whole source.
+3. **Layered derivation:** *decelerate* is best traced through *deceleration* in the cited account.
+4. **Clipped constituents:** *lysozyme* and *bionics* use elements abstracted from longer words, not the complete source lemmas.
+5. **Intermediate lexical bases:** *self-destruct* is built on *destruct*, whose own history involves back-formation from *destruction*.
 
-All 30 proposals remain pending. This addendum changes review hypotheses only; it does not alter source rows, family membership, the decision ledger, or production data.
+These distinctions support separate relation types for direct prefixation, analogical reformation, clipped-base coinage, and layered derivation. They do not authorize a production family edge by themselves.
+
+## Decision and safety status
+
+- Six selected P1 cases documented; the P1 batch contains 30 proposals.
+- No source rows changed.
+- No proposal approved, rejected, or removed.
+- No family membership or directed tree changed.
+- No human decision ledger changed.
+- No production application files or `main` branch changes.
+- All conclusions are research hypotheses grounded in the cited etymological accounts; the original MorphyNet annotations remain preserved.
+
+**Evidence note:** Etymonline is used for historical formation summaries; Collins and the specialist Frontiers article provide additional support for technical coinages. This report paraphrases findings and links to the sources rather than reproducing their text.

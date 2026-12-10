@@ -1,7 +1,7 @@
 # P1 independent etymology spot-check
 
 **Date:** 2026-12-11  
-**Scope:** Sixteen selected P1 boundary proposals with high-value distinctions between direct derivation, historical relationship, analogical coinage, clipping, and layered formation.  
+**Scope:** Seventeen selected P1 boundary proposals with high-value distinctions between direct derivation, historical relationship, analogical coinage, clipping, and layered formation.  
 **Status:** Research addendum only. It does not approve, reject, or alter any source edge.
 
 P1 means both endpoint lemma/POS pairs have lexical entries in the audited OEWN snapshot. That is lexical attestation, not proof of the proposed directed relationship. The cases below retain the original pair and distinguish immediate word formation from broader historical or analogical association.

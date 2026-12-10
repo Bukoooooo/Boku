@@ -1,8 +1,13 @@
-# P4 Source-Base Reconstruction Review
+# P4 source-base reconstruction: historical audit and run #887 reconciliation
 
-**Date:** 2026-12-10  
-**Scope:** All 40 P4 proposals in the P3/P4 split-boundary review.  
+**Date:** 2026-12-10; reconciled 2026-12-11  
+**Historical input:** run #871, 40 P4 proposals.  
+**Current input:** run #887, artifact `16426052095`, workflow run `48585987610`.  
 **Status:** Diagnostic and external-evidence review only. No source row or human decision is modified.
+
+> **Current run #887 reconciliation:** The former 40-case P4 tier is now partitioned across current P2 and P4. Current run #887 contains 29 P4 proposals: 16 unknown-POS source-lemma/target concatenation patterns, 11 generic-prefix source placeholders, and 2 other source rows with unresolved target POS/endpoint status (`twain → between` and `twain → atween`). Eleven cases from the older P4 audit now fall in P2 because one endpoint is attested at the exact annotated POS: 3 concatenation-pattern rows (`electronantielectron → antielectron`, `showforeshow → foreshow`, `stayforestay → forestay`), 5 generic-prefix placeholders (`amain`, `dioxin`, `outstrip`, `revamp`, `unisex`), and 3 other source rows (`even → anent`, `till → until`, `two → betwixen`). Thus the old 40-case inventory is still useful source-base evidence, but it must not be treated as the current P4 tier. The current P3/P4 partition is P3 14 + P4 29 = 43; see [the run #887 reconciliation](P3_P4_RUN_887_RECONCILIATION.md).
+
+The source-base reconstruction audit still contains 35 anomaly candidates in total: 19 concatenation-pattern records and 16 generic-prefix placeholders. Thirty of the 35 candidate remainders are OEWN-attested, but this is lexical-existence evidence only, not proof of the original relationship. The source audit in run #887 reports 150 exact six-field row matches, 4 normalized matches, 18 POS-enrichment reviews, 16 generic-placeholder source rows, zero field mismatches, and zero unverified proposals.
 
 ## Source provenance
 

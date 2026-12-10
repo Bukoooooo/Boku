@@ -32,7 +32,7 @@ def build_queue(args):
         if not required.issubset(reader.fieldnames or []):
             raise ValueError(f"Input is missing columns: {sorted(required - set(reader.fieldnames or []))}")
         input_fields = list(reader.fieldnames)
-        fields = input_fields + ["review_priority", "review_priority_rank", "pos_evidence_sources"]
+        fields = list(dict.fromkeys(input_fields + ["review_priority", "review_priority_rank", "pos_evidence_sources"]))
         writer = csv.DictWriter(target, fieldnames=fields, delimiter="\t", lineterminator="\n")
         writer.writeheader()
         for row in reader:
@@ -62,6 +62,9 @@ def build_queue(args):
             has_pos = has_morphynet or has_wordnet
             label, rank = PRIORITY[(in_core, has_pos)]
             stats[label] += 1
+            scowl_attested = row.get("scowl_attested", "").strip().lower() == "true"
+            stats[f"{label}_scowl_attested"] += int(scowl_attested)
+            stats[f"{label}_not_scowl_attested"] += int(not scowl_attested)
             out = dict(row)
             out["review_priority"] = label
             out["review_priority_rank"] = rank

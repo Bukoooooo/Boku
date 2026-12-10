@@ -63,17 +63,17 @@ P3 does not mean “false.” It means the current general lexical overlay does 
 
 | # | Exact recorded source → target | MorphyNet row | Diagnostic | OEWN source / target |
 |---:|---|---:|---|---|
-| 1 | `[unresolved generic prefix source]#unknown → asweat#adjective` | 195100 | generic source placeholder; no source lemma to assess | unresolved placeholder / not attested |
-| 2 | `[unresolved generic prefix source]#unknown → befezzed#adjective` | 168483 | generic source placeholder; no source lemma to assess | unresolved placeholder / not attested |
-| 3 | `[unresolved generic prefix source]#unknown → bering#verb` | 144408 | generic source placeholder; no source lemma to assess | unresolved placeholder / not attested |
-| 4 | `[unresolved generic prefix source]#unknown → forehold#verb` | 82216 | generic source placeholder; keep separate from the noun proposal below | unresolved placeholder / not attested |
-| 5 | `[unresolved generic prefix source]#unknown → forehold#noun` | 82215 | generic source placeholder; separate POS and source row from the verb proposal above | unresolved placeholder / not attested |
-| 6 | `[unresolved generic prefix source]#unknown → heterodont#adjective` | 5162 | generic source placeholder; target has POS ambiguity in source data | unresolved placeholder / not attested |
-| 7 | `[unresolved generic prefix source]#unknown → megadiverse#adjective` | 107025 | generic source placeholder; no source lemma to assess | unresolved placeholder / not attested |
-| 8 | `[unresolved generic prefix source]#unknown → petrodollar#noun` | 22085 | generic source placeholder; no source lemma to assess | unresolved placeholder / not attested |
-| 9 | `[unresolved generic prefix source]#unknown → preformative#noun` | 102758 | generic source placeholder; no source lemma to assess | unresolved placeholder / not attested |
-| 10 | `[unresolved generic prefix source]#unknown → telenursing#noun` | 105943 | generic source placeholder; technical target does not reveal its missing parent | unresolved placeholder / not attested |
-| 11 | `[unresolved generic prefix source]#unknown → unforget#verb` | 148254 | generic source placeholder; no source lemma to assess | unresolved placeholder / not attested |
+| 1 | `prefix#noun → asweat#adjective` | 195100 | generic source placeholder; no source lemma to assess | unresolved placeholder / not attested |
+| 2 | `prefix#noun → befezzed#adjective` | 168483 | generic source placeholder; no source lemma to assess | unresolved placeholder / not attested |
+| 3 | `prefix#noun → bering#verb` | 144408 | generic source placeholder; no source lemma to assess | unresolved placeholder / not attested |
+| 4 | `prefix#noun → forehold#verb` | 82216 | generic source placeholder; keep separate from the noun proposal below | unresolved placeholder / not attested |
+| 5 | `prefix#noun → forehold#noun` | 82215 | generic source placeholder; separate POS and source row from the verb proposal above | unresolved placeholder / not attested |
+| 6 | `prefix#noun → heterodont#adjective` | 5162 | generic source placeholder; target has POS ambiguity in source data | unresolved placeholder / not attested |
+| 7 | `prefix#noun → megadiverse#adjective` | 107025 | generic source placeholder; no source lemma to assess | unresolved placeholder / not attested |
+| 8 | `prefix#noun → petrodollar#noun` | 22085 | generic source placeholder; no source lemma to assess | unresolved placeholder / not attested |
+| 9 | `prefix#noun → preformative#noun` | 102758 | generic source placeholder; no source lemma to assess | unresolved placeholder / not attested |
+| 10 | `prefix#noun → telenursing#noun` | 105943 | generic source placeholder; technical target does not reveal its missing parent | unresolved placeholder / not attested |
+| 11 | `prefix#noun → unforget#verb` | 148254 | generic source placeholder; no source lemma to assess | unresolved placeholder / not attested |
 | 12 | `afferentbaroafferent#unknown → baroafferent#adjective` | 181953 | literal unknown-POS source string; preserve raw TSV token, do not split heuristically | not attested / not attested |
 | 13 | `allelictransallelic#unknown → transallelic#adjective` | 171994 | literal unknown-POS source string; upstream source-data anomaly review | not attested / not attested |
 | 14 | `boratepolyborate#unknown → polyborate#noun` | 169712 | literal unknown-POS source string; technical chemistry source recovery needed | not attested / not attested |
@@ -97,7 +97,7 @@ P3 does not mean “false.” It means the current general lexical overlay does 
 
 The detailed historical source-base audit and its run #887 tier reconciliation are documented in [P4 source-base reconstruction](P4_SOURCE_BASE_RECONSTRUCTION_REVIEW.md). All 16 current P4 concatenated-source anomalies now have individual candidate-base case studies in [P4 source-base case studies](P4_SOURCE_BASE_CASE_STUDIES.md). All 11 current P4 generic-prefix placeholders now have individual target-structure case studies in [P4 generic-placeholder case studies](P4_GENERIC_PLACEHOLDER_CASE_STUDIES.md), and both remaining known-source/unknown-target-POS cases have individual historical and POS notes in [P4 twain endpoint case studies](P4_TWAIN_POS_CASE_STUDIES.md). None of these reports repairs the raw source strings or approves any proposal.
 
-- 11 proposals have the literal generic source placeholder `[unresolved generic prefix source]`. There is no source lemma to research until the original upstream source token is recovered.
+- 11 proposals have the literal source lemma `prefix` with POS `N`, a generic placeholder rather than a lexical base. The raw upstream token is verified, but it does not identify a lexical source lemma.
 - 16 proposals contain a literal source string with POS `unknown` and no external lexical match. These strings are present in the pinned source row; they must be treated as source-data anomalies until checked against the original MorphyNet release. Do not assume they are parser concatenations or split them into guessed words.
 - The remaining two P4 cases involve known source lemmas with target POS/endpoint resolution problems (`twain → atween` and `twain → between`); the `roundaround → around` row is already included among the 16 unknown-source strings and also has an unresolved target placeholder. These flags overlap and must not be summed as mutually exclusive buckets.
 

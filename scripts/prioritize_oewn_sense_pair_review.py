@@ -126,15 +126,25 @@ def build(queue_path):
     }
 
 
+def write_prioritized_jsonl_gzip(records, path):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with gzip.open(path, "wt", encoding="utf-8", newline="\\n") as stream:
+        for record in records:
+            stream.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--queue", type=Path, required=True)
     parser.add_argument("--out-json", type=Path, default=Path("build/oewn-sense-pair-review-priorities.json"))
+    parser.add_argument("--out-gzip", type=Path, default=Path("build/oewn-sense-pair-review-priorities.jsonl.gz"))
     parser.add_argument("--report", type=Path, default=Path("build/oewn-sense-pair-review-priorities.md"))
     args = parser.parse_args()
     result = build(args.queue)
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
     args.out_json.write_text(json.dumps({k: v for k, v in result.items() if k != "records"}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_prioritized_jsonl_gzip(result["records"], args.out_gzip)
     report = [
         "# OEWN sense-pair review priorities", "",
         "This queue orders exact directed T1 edges for human review by sense multiplicity and availability of dictionary context. It does not score semantic fit or select a canonical sense pair.", "",

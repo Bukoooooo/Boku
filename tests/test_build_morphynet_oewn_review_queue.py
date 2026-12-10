@@ -25,6 +25,38 @@ class MorphyNetOewnReviewQueueTests(unittest.TestCase):
         self.assertFalse(result["records"][0]["production_approved"])
         self.assertEqual(result["records"][0]["human_decision"], "pending")
 
+    def test_placeholder_graph_endpoint_is_t3_even_if_raw_pair_matches_oewn(self):
+        graph = {
+            "nodes": [
+                {"node_id": "unresolved-source:e1", "placeholder": True, "boku_status": "not_a_lexical_item"},
+                {"node_id": "target#noun", "lemma": "target", "pos": "noun", "placeholder": False,
+                 "boku_status": "source_attested_not_in_boku"},
+            ],
+            "edges": [{
+                "edge_id": "e1", "relation_kind": "derivation",
+                "source_node_id": "unresolved-source:e1", "target_node_id": "target#noun",
+                "source_lemma": "prefix", "source_pos": "noun",
+                "target_lemma": "target", "target_pos": "noun",
+            }],
+        }
+        overlap = {"matches": [{
+            "edge_id": "e1", "source_lemma": "prefix", "source_pos": "noun",
+            "target_lemma": "target", "target_pos": "noun",
+            "oewn_derivation_records": [{"sense": "evidence-only"}],
+        }]}
+        result = build(graph, overlap)
+        record = result["records"][0]
+        self.assertEqual(record["cross_source_review_tier"], "T3_unresolved_lemma_or_pos")
+        self.assertEqual(record["source_endpoint_resolution"], "placeholder_node")
+        self.assertEqual(record["source_lemma"], "prefix")
+        self.assertEqual(record["cross_source_match_status"], "exact_pair_record_present_but_endpoint_unresolved")
+        self.assertEqual(record["oewn_derivation_record_count"], 1)
+        self.assertEqual(result["stats"]["T1_exact_directed_oewn_corroboration"], 0)
+        self.assertEqual(result["stats"]["T3_unresolved_lemma_or_pos"], 1)
+        self.assertEqual(result["stats"]["edges_with_placeholder_endpoint"], 1)
+        self.assertEqual(record["human_decision"], "pending")
+        self.assertFalse(record["production_approved"])
+
     def test_pair_mismatch_is_rejected(self):
         graph = {"edges":[{"edge_id":"e1","relation_kind":"derivation","source_lemma":"root","source_pos":"noun","target_lemma":"rooted","target_pos":"adjective"}]}
         overlap = {"matches":[{"edge_id":"e1","source_lemma":"root","source_pos":"noun","target_lemma":"other","target_pos":"adjective"}]}

@@ -14,7 +14,28 @@ def key(item):
         item.get("target_pos"),
     )
 
+def endpoint_resolution(nodes, edge, side):
+    node_id = edge.get(f"{side}_node_id")
+    node = nodes.get(node_id) if node_id else None
+    if node_id and node is None:
+        return "missing_graph_node"
+    if node and (node.get("placeholder") or node.get("boku_status") == "not_a_lexical_item"):
+        return "placeholder_node"
+    lemma = edge.get(f"{side}_lemma")
+    pos = edge.get(f"{side}_pos")
+    if not lemma or not pos or pos == "unknown":
+        return "missing_lemma_or_pos"
+    return "resolved_source_annotation"
+
+
 def build(graph, overlap):
+    nodes = {}
+    for node in graph.get("nodes", []):
+        node_id = node.get("node_id")
+        if not node_id or node_id in nodes:
+            raise ValueError(f"Missing or duplicate graph node ID: {node_id!r}")
+        nodes[node_id] = node
+
     by_id = {}
     for match in overlap.get("matches", []):
         edge_id = match.get("edge_id")
@@ -33,19 +54,28 @@ def build(graph, overlap):
             raise ValueError(f"Missing or duplicate graph edge ID: {edge_id!r}")
         graph_ids.add(edge_id)
         match = by_id.pop(edge_id, None)
-        if match:
-            if key(edge) != key(match):
-                raise ValueError(f"Overlap pair does not match graph edge {edge_id}")
+        if match and key(edge) != key(match):
+            raise ValueError(f"Overlap pair does not match graph edge {edge_id}")
+
+        source_resolution = endpoint_resolution(nodes, edge, "source")
+        target_resolution = endpoint_resolution(nodes, edge, "target")
+        unresolved = (
+            source_resolution != "resolved_source_annotation"
+            or target_resolution != "resolved_source_annotation"
+        )
+        if unresolved:
+            tier = "T3_unresolved_lemma_or_pos"
+        elif match:
             tier = "T1_exact_directed_oewn_corroboration"
-            oewn_records = match.get("oewn_derivation_records", [])
         else:
-            if not all((edge.get("source_lemma"), edge.get("source_pos"),
-                        edge.get("target_lemma"), edge.get("target_pos"))) or \
-               edge.get("source_pos") == "unknown" or edge.get("target_pos") == "unknown":
-                tier = "T3_unresolved_lemma_or_pos"
-            else:
-                tier = "T2_no_exact_oewn_pair_match"
-            oewn_records = []
+            tier = "T2_no_exact_oewn_pair_match"
+        oewn_records = match.get("oewn_derivation_records", []) if match else []
+        if match and unresolved:
+            match_status = "exact_pair_record_present_but_endpoint_unresolved"
+        elif match:
+            match_status = "exact_directed_pair_match"
+        else:
+            match_status = "no_exact_pair_match"
         record = {
             "edge_id": edge_id,
             "source_node_id": edge.get("source_node_id"),
@@ -59,6 +89,9 @@ def build(graph, overlap):
             "review_status": edge.get("review_status"),
             "morphynet_approved": edge.get("approved"),
             "source_evidence": edge.get("source_evidence"),
+            "source_endpoint_resolution": source_resolution,
+            "target_endpoint_resolution": target_resolution,
+            "cross_source_match_status": match_status,
             "cross_source_review_tier": tier,
             "oewn_derivation_record_count": len(oewn_records),
             "oewn_derivation_records": oewn_records,
@@ -69,6 +102,10 @@ def build(graph, overlap):
         stats[tier] += 1
         stats["morphynet_derivation_edges"] += 1
         stats["edges_with_source_evidence"] += int(bool(edge.get("source_evidence")))
+        stats["edges_with_placeholder_endpoint"] += int(
+            source_resolution == "placeholder_node" or target_resolution == "placeholder_node"
+        )
+        stats["edges_with_unresolved_endpoint"] += int(unresolved)
         stats["oewn_records_attached"] += len(oewn_records)
 
     if by_id:
@@ -83,6 +120,7 @@ def build(graph, overlap):
             "complete_derivation_edge_coverage": True,
             "cross_source_match_is_not_approval": True,
             "no_direction_or_pos_inference": True,
+            "explicit_placeholder_nodes_are_not_treated_as_lexical_endpoints": True,
             "unmatched_edges_are_not_rejected": True,
             "all_human_decisions_remain_pending": True,
             "production_approvals_added": 0,
@@ -90,7 +128,7 @@ def build(graph, overlap):
         "tier_definitions": {
             "T1_exact_directed_oewn_corroboration": "Exact directed lemma-and-POS pair occurs in MorphyNet and OEWN derivation records.",
             "T2_no_exact_oewn_pair_match": "Resolved MorphyNet pair has no exact directed OEWN match; this is not negative evidence.",
-            "T3_unresolved_lemma_or_pos": "One or more endpoint lemma/POS fields are unresolved.",
+            "T3_unresolved_lemma_or_pos": "One or more endpoint lemma/POS fields are unresolved, or a graph endpoint is an explicit non-lexical placeholder.",
         },
         "stats": dict(stats),
         "records": records,

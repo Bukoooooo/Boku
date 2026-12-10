@@ -45,19 +45,19 @@ The project documents derivational records as directed source-word -> target-wor
 
 Attribution and share-alike obligations must be preserved if MorphyNet-derived data is redistributed. Keep a source-level provenance field or sidecar manifest for imported relations.
 
-### 2. CatVar via Universal Derivations (valuable secondary candidate)
+### 2. CatVar 2.1 (usefulness confirmed, held for license compatibility)
 
-Project: https://ufal.mff.cuni.cz/universal-derivations
-UDer 1.1 reports the English CatVar resource at 82,675 lexemes, 24,628 relations, and 58,047 families. The listed license is OSL-1.1.
+Official source: https://clipdemos.umiacs.umd.edu/catvar/download.html
+UDer 1.1 reports the English CatVar resource at 82,675 lexemes, 24,628 relations, and 58,047 families. The official CatVar 2.1 download page confirms OSL-1.1 and describes clusters of uninflected lexemes with part-of-speech variants.
 
-CatVar may add derivational variants and family links not covered by MorphyNet. Before use, inspect the actual CatVar license text, data fields, relation semantics, and redistribution compatibility. Do not assume OSL-1.1 is equivalent to a Creative Commons license.
+The OSL-1.1 text treats external deployment of derivative works as distribution and requires distributed original/derivative works to remain under OSL-1.1, with attribution and source-code notices. Because Boku has a public repository and web app, CatVar is held outside the Boku pipeline pending a separate compatibility review. See `docs/BAWF_CATVAR_SOURCE_ASSESSMENT.md`.
 
-### 3. BAWF British and American Word Families Project (large candidate, pending license clarification)
+### 3. BAWF British and American Word Families Project (high-priority supplemental candidate)
 
-Project: https://cgg-projects.github.io/BAWF_V2/ (newer site; V1 remains documented in the associated 2026 paper).
-The site describes curated and full word-family datasets, compound data, roots, affixes, frequency and familiarity measures, and downloadable compressed CSV files. It describes the project as open/Creative Commons, but the inspected landing page does not identify a precise Creative Commons license version or provide enough detail to establish redistribution conditions.
+Project: https://cgg-projects.github.io/BAWF_V1/; newer site: https://cgg-projects.github.io/BAWF_V2/.
+The BAWF V1 repository README explicitly declares CC BY 4.0. The inspected V1 repository snapshot is pinned at commit `be24901b2083e7662bef5a1e53588f5d5a12e24f` and contains the main, compound, curated-family, and alternative-baseword/etymology datasets. The paper describes approximately 319,999 non-compound wordforms and 57,945 compounds, with baseword/root/affix parses and frequency/familiarity/educational metadata.
 
-The site also warns that AI-informed morphology may contain errors. Treat it as a candidate for discovery, comparison, and validation, not an unquestioned gold standard. Obtain the exact license and inspect the dataset documentation before copying any data into Boku.
+BAWF is AI-informed: the paper reports GPT-4.1 fine-tuned on approximately 6,000 MorphoLex-coded words and 73% exact overall coding agreement with MorphoLex among 65,900 overlapping words. The authors acknowledge errors and incomplete parses. BAWF's CC BY 4.0 declaration is recorded, but upstream provenance review remains necessary because the work uses MorphoLex training data, Wiktionary, and BNC/COCA-derived information. Keep BAWF as a separate, attributed, review-only candidate; do not automatically convert suggested bases or roots into approved directed edges. See `docs/BAWF_CATVAR_SOURCE_ASSESSMENT.md`.
 
 ### 4. Open English WordNet (supporting lexical validation, not a family generator)
 
@@ -107,8 +107,9 @@ Boku's UI may render connected forms as a family tree or network, but should not
 ## Next actions
 
 - [x] Inspect MorphyNet's English derivational file and exact format. The TSV has six columns and 225,131 English derivational rows; see MORPHYNET_PILOT_AUDIT.md.
-- [ ] Inspect CatVar's data and OSL-1.1 terms.
-- [ ] Resolve BAWF's exact dataset license and download metadata.
+- [x] Inspect CatVar's official data description and OSL-1.1 terms; hold the source outside public Boku outputs pending compatibility review.
+- [x] Confirm BAWF V1 repository's declared CC BY 4.0 license and pin its inspected source snapshot; upstream MorphoLex/corpus provenance review remains open.
+- [ ] Acquire and audit BAWF V1 files as a separate review-only source, preserving source rows, file hashes, field semantics, and licensing notices.
 - [x] Build and inspect a targeted pilot slice touching separate, necessity, necessary, necessitate, unnecessary, and beauty family forms; see MORPHYNET_PILOT_AUDIT.md.
 - [ ] Compare precision and coverage across sources before choosing an import strategy.
 - [ ] Design a reproducible script and a provenance manifest before producing a large JSON update.
@@ -143,3 +144,11 @@ Candidate lookup index v3 exports 138,385 POS-tagged nodes, 131,682 distinct lem
 The compact browser/offline representation preserves the complete edge-validation payload, source registry, shared-node memberships, and human-decision state. Its JSON representation is 135,689,348 bytes and gzip is 13,204,275 bytes (90.3% reduction). This is a research artifact only, not a production app update.
 
 Newly reviewed affix records remain pending at the edge level. No edge/family approvals or production vocabulary changes were made. Research branch only; main remains untouched.
+
+
+## 2026-12-10: Linguabase source-membership provenance and BAWF/CatVar source assessment
+
+- Workflow #871 completed successfully: https://github.com/Bukoooooo/Boku/actions/runs/48545859547. All 50 steps passed.
+- Artifact SHA-256 matched GitHub's published digest. The pair export contains 3,884,862 undirected pair rows and preserves all 4,251,838 source-membership identities, original headword/relative orientation, source tier, source row ID, and relative position. Full TSV validation found zero duplicate identities, orientation mismatches, missing fields, miscounts, or decision-state violations. All memberships remain pending and unapproved.
+- Verified `main` remains at `ad0a86952a79f423db6715e2969080c58b3453e8`; no application or production data was changed.
+- Added `docs/BAWF_CATVAR_SOURCE_ASSESSMENT.md`. BAWF V1's repository README declares CC BY 4.0 and its source snapshot is pinned. Its AI-generated morphology and upstream MorphoLex/Wiktionary/corpus provenance remain validation and rights-review concerns. CatVar's official OSL-1.1 terms impose external-deployment and share-alike conditions, so CatVar is held outside public Boku outputs.

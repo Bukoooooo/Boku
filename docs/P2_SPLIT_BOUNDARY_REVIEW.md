@@ -111,9 +111,13 @@ Semantic or analogical association may be strong while the direct derivational d
 1. **Separate affixation from combining-form construction.** A source's broad `prefix` label is not sufficient to classify `immuno-`, `xeno-`, `tele-`, `ammonio-`, `calori-`, `synapto-`, `topo-`, and similar technical elements as ordinary prefixes.
 2. **Add a coined/analogical formation flag.** Technical and playful coinages often borrow a model word without being directly derived from that whole word.
 3. **Add intermediate-form checks.** A target may be formed through an unattested-in-this-graph intermediate or through a different POS. Flag this for research; do not synthesize the missing node or edge.
-4. **Keep source integrity separate from linguistic validity.** The 102 exact and 2 normalized row matches show that the proposal queue faithfully reflects the pinned MorphyNet rows. That does not certify the source's analysis.
+4. **Keep source integrity separate from linguistic validity.** The 150 exact and 4 normalized row matches in run #887 show that the proposal queue faithfully reflects the pinned MorphyNet rows. That does not certify the source's analysis.
 5. **Do not infer rejection from missing OEWN entries.** Most P2 proposals have only one exact-POS endpoint entry. Rare, technical, and coined terms are expected to be unevenly covered by a general lexical resource.
 6. **Use a diagnostic sidecar.** Proposed labels should be hypotheses such as `combining_form_candidate`, `coined_or_analogical_candidate`, `possible_layered_derivation`, `base_or_POS_mismatch_warning`, and `historical_etymology_required`. They must not mutate source edges or decision fields.
+
+## Independent etymology spot-check coverage
+
+The separate P2 independent etymology report currently documents 62 selected cases out of the 115-proposal P2 tier. These are research notes, not approvals. The remaining 53 cases have not yet received an individual spot-check in that report.
 
 ## Decision and safety status
 

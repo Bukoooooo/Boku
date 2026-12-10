@@ -48,7 +48,7 @@ TECHNICAL_COMBINING_FORMS = {
 
 
 def normalized(value):
-    return str(value or "").strip().casefold().replace("-", "").replace("_", "")
+    return str(value or "").strip().casefold().replace("_", "")
 
 
 def classify(record):
@@ -65,7 +65,7 @@ def classify(record):
     pair = (normalized(source_lemma), normalized(target_lemma))
     reasons = set(validation.get("review_reasons", []))
     reasons.update(triage.get("validation_review_reasons", []))
-    morpheme = normalized(relationship.get("morpheme", "")).lstrip("-")
+    morpheme = normalized(relationship.get("morpheme", "")).strip("-")
 
     if source.get("placeholder") or target.get("placeholder"):
         category = "unresolved_placeholder_endpoint"

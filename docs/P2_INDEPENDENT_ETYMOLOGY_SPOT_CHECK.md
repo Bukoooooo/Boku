@@ -1,10 +1,10 @@
 # P2 Independent Etymology Spot-Check
 
 **Date:** 2026-12-11  
-**Scope:** A focused independent check of 115 selected cases from the 115-proposal P2 tier in the latest verified OEWN 2025 evidence overlay (workflow run #887).  
+**Scope:** Independent etymology spot-check of all 115 proposals in the latest verified OEWN 2025 P2 tier (workflow run #887).  
 **Status:** Research addendum only. It does not approve, reject, or alter any source edge.
 
-The latest verified OEWN 2025 evidence overlay from workflow run #887 reports 115 proposals with exactly one endpoint attested at the annotated POS. This addendum now has an individual evidence note for every proposal in the current 115-case P2 tier. It is complete note coverage, not a complete adjudication or approval of the proposals. It currently documents 115 selected cases. The previous 104-proposal count came from an older batch profile and is superseded by run #887. It uses dictionary etymology pages and specialist publications as leads. Community-edited etymology pages are not treated as sole approval evidence.
+The latest verified OEWN 2025 evidence overlay from workflow run #887 reports 115 proposals with exactly one endpoint attested at the annotated POS. This addendum now has an individual evidence note for every proposal in the current 115-case P2 tier. It is complete note coverage, not a complete adjudication or approval of the proposals. It documents all 115 cases. The previous 104-proposal count came from an older batch profile and is superseded by run #887. It uses dictionary etymology pages and specialist publications as leads. Community-edited etymology pages are not treated as sole approval evidence.
 
 ## Pair-level findings
 

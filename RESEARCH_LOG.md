@@ -468,3 +468,13 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Added 20 records to `data/research/classified_affix_edge_decisions.json`, all with human decisions pending, no edge approvals, and no production approvals. Added `docs/CLASSIFIED_AFFIX_20_BOUNDARY_CASES.md`.
 - This creates a preliminary review sample only; the remaining 12,673 classified-affix edges are still pending unless already covered by future evidence work.
 
+
+
+## 2026-12-11 | BAWF V1 field-semantics and evidence-independence audit
+
+- Reviewed the live BAWF V1 column definitions and the 2026 published paper against the previously pinned repository snapshot.
+- Clarified that BAWF's `Baseword`, GPT-coded word parts, `GPT_Root`, and estimated prefix/suffix fields are AI-assisted hypotheses; the classical-root fields are derived from Wiktionary etymology with LLM assistance.
+- Identified a critical evidence-independence rule: BAWF's `ALTBASE_Batsuren et al _2021` field is explicitly an alternative-baseword source from MorphyNet. It cannot count as independent corroboration of a MorphyNet edge. BAWF's shared Wiktionary lineage also means some lexical/etymological comparisons may share upstream evidence.
+- Confirmed BAWF's useful separate role: broad lexical discovery, frequency/familiarity prioritization, and learner-oriented metadata. Its 2026 paper reports approximately 378,000 wordforms and explicitly acknowledges errors/noise in AI-generated parses.
+- Added `docs/BAWF_V1_FIELD_SEMANTICS_AND_EVIDENCE_INDEPENDENCE_AUDIT.md`. It records field roles, provenance dependencies, source limitations, and the redistribution gate.
+- BAWF remains a review-only supplemental source. No BAWF rows were imported, no family edges or human decisions were created, and no production files or `main` branch were changed.

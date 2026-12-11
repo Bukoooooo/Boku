@@ -118,7 +118,23 @@ main{width:100%;}
 @media(min-width:601px){.toolbar{display:flex}}
 
 
- .pagination{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 28px;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.pagination button{min-width:112px}.pagination button:disabled{opacity:.4;cursor:not-allowed}#pageInfo{min-width:110px;text-align:center}
+ .pagination{display:none!important}
+.browse-word-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:14px 0 28px}
+.browse-letter-group{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding-top:12px}
+.browse-letter-heading{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:6px 0 2px;padding:0 2px;color:var(--accent);font-size:22px;font-weight:800;scroll-margin-top:90px}
+.browse-letter-heading:after{content:"";height:1px;background:var(--line);flex:1}
+.browse-word-tile{display:flex;align-items:center;justify-content:flex-start;width:100%;min-width:0;min-height:42px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:15px;font-weight:650;text-align:left;text-transform:capitalize;overflow-wrap:anywhere}
+.browse-word-tile:hover{background:var(--panel2);border-color:var(--accent);color:var(--accent)}
+.browse-alphabet{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.browse-alphabet button{min-width:34px;min-height:34px;padding:5px 8px;font-size:13px;font-weight:750}
+.browse-alphabet button:disabled{opacity:.3;cursor:default}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:14px}
+.topic-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:112px;padding:15px;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
+.topic-card strong{font-size:17px}.topic-card span{font-size:13px;color:var(--muted);line-height:1.4}.topic-card small{margin-top:auto;color:var(--accent);font-size:12px}
+.topic-word-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}
+.topic-word-heading h3{margin:0;font-size:20px}
+.topic-empty{padding:18px;background:var(--panel2);border-radius:10px;color:var(--muted)}
+@media(max-width:600px){.browse-word-grid,.browse-letter-group{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.browse-word-tile{font-size:14px;min-height:40px;padding:7px 9px}.browse-alphabet{gap:4px;padding:8px}.browse-alphabet button{min-width:30px;min-height:32px;padding:4px 6px}.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topic-card{min-height:105px;padding:12px}}
 
 /* Compact site navigation lives in the header, not the page content. */
 header .header-nav{position:static;display:block;max-width:1000px;margin:12px auto 0;padding:10px 0 0;border-top:1px solid var(--line);background:transparent;overflow:visible;scrollbar-width:none}
@@ -233,7 +249,7 @@ body.add-word-open{overflow:hidden}
  <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="light">Bright</option></select></div>
  <div class="field"><label for="brightness">Brightness · <span id="brightLabel">100%</span></label><input id="brightness" type="range" min="65" max="125" value="100"></div>
  <div class="field setting-check"><label for="highlightPartsDefault">Highlight verified Prefix / Suffix by default</label><input id="highlightPartsDefault" type="checkbox"></div>
- </section><div class="navtabs header-nav"><div class="navtabs-main"><button id="tabWords" class="active">Home</button><button id="tabBrowse" type="button">Browse</button><button id="tabBuild">Prefixes &amp; Suffixes</button><button id="tabPartPractice">Suffix and Prefix Practice List</button><button id="tabTransform">Spelling Transformations</button><button id="tabCheat">Spelling Rules and Explanations</button><button id="addToggle" type="button">＋ Add Word</button></div>
+ </section><div class="navtabs header-nav"><div class="navtabs-main"><button id="tabWords" class="active">Home</button><button id="tabBrowse" type="button">Browse</button><button id="tabTopics" type="button">Vocabulary Topics</button><button id="tabBuild">Prefixes &amp; Suffixes</button><button id="tabPartPractice">Suffix and Prefix Practice List</button><button id="tabTransform">Spelling Transformations</button><button id="tabCheat">Spelling Rules and Explanations</button><button id="addToggle" type="button">＋ Add Word</button></div>
 <div class="header-word-search" id="headerWordSearchWrap">
  <label class="visually-hidden" for="headerWordSearch">Find a word</label>
  <input id="headerWordSearch" type="text" placeholder="Find a word..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="headerWordSuggestions">
@@ -263,8 +279,15 @@ body.add-word-open{overflow:hidden}
  </nav>
 
 
-<div id="wordList"></div>
+<div id="wordList" class="browse-word-grid"></div>
 </section>
+</section>
+<section id="topicsSection" class="hidden">
+ <div class="lesson-panel topic-explorer">
+  <div class="browse-heading"><div><h2>Vocabulary Topics</h2><p class="lesson-intro">Explore useful words from different fields and areas of life.</p></div></div>
+  <div class="lesson-tools"><input id="topicSearch" type="text" placeholder="Find a topic or word..." aria-label="Find a topic or word"></div>
+  <div id="topicContent"></div>
+ </div>
 </section>
 <section id="buildSection" class="hidden">
  <div class="lesson-panel">
@@ -2951,7 +2974,7 @@ function check(id,card){
 }
 function editChunks(id){const w=resolveWordRecord(id);if(!w||w.pendingFamily)return;const current=w.chunks.join('|');const answer=prompt(`Edit the chunks for "${w.word}". Separate chunks with |\\nExample: Bea|Uti|Ful`,current);if(answer===null)return;const parts=answer.split('|').map(x=>x.trim()).filter(Boolean);if(!parts.length||parts.join('').toLowerCase()!==w.word.toLowerCase()){alert('The chunks must join together to spell the word exactly.');return}if(w.custom){const item=custom.find(x=>x.word===w.word);item.chunks=parts}else{chunkEdits[w.word]=parts.join('|')}persist();location.reload()}
 $('toggleWordHistory').onclick=()=>{showAllWordHistory=!showAllWordHistory;renderWordHistory()};
-$('search').oninput=()=>{currentPage=0;if($('search').value.trim()&&wordView!=='browse')showWordBrowse();else if(!$('search').value.trim()&&$('filter').value==='all'&&wordView==='browse')showWordHome();else render()};$('filter').onchange=()=>{currentPage=0;if($('filter').value!=='all'&&wordView!=='browse')showWordBrowse();else if($('filter').value==='all'&&!$('search').value.trim()&&wordView==='browse')showWordHome();else render()};$('tabBrowse').onclick=showWordBrowse;$('browseHome').onclick=showWordHome;document.querySelectorAll('[data-home-category]').forEach(b=>b.onclick=()=>{$('filter').value=b.dataset.homeCategory;$('search').value='';currentPage=0;showWordBrowse()});
+$('search').oninput=()=>{currentPage=0;if($('search').value.trim()&&wordView!=='browse')showWordBrowse();else if(!$('search').value.trim()&&$('filter').value==='all'&&wordView==='browse')showWordHome();else render()};$('filter').onchange=()=>{currentPage=0;if($('filter').value!=='all'&&wordView!=='browse')showWordBrowse();else if($('filter').value==='all'&&!$('search').value.trim()&&wordView==='browse')showWordHome();else render()};$('tabBrowse').onclick=showWordBrowse;$('tabTopics').onclick=()=>showMainTab('topics');$('browseHome').onclick=showWordHome;document.querySelectorAll('[data-home-category]').forEach(b=>b.onclick=()=>{$('filter').value=b.dataset.homeCategory;$('search').value='';currentPage=0;showWordBrowse()});
 $('settingsToggle').onclick=()=>{const panel=$('headerControls'),opening=panel.classList.contains('hidden');panel.classList.toggle('hidden',!opening);$('settingsToggle').setAttribute('aria-expanded',String(opening));};
 
 const headerSearch=$('headerWordSearch'),headerSuggestions=$('headerWordSuggestions');
@@ -3225,7 +3248,7 @@ $('rules').innerHTML=rules.map(r=>`<article class="rule"><strong>${esc(r[0])}</s
 let qi=0;const questions=[['Which prefix means “again”?','re-','re- means again or back. Example: rewrite.'],['Which suffix means “without”?','-less','-less means lacking or without. Example: careless.'],['Complete the noun: different → differ____','ence','The noun is difference, ending in -ence.'],['Which spelling is correct?','hopefully','Hopeful + ly becomes hopefully, with two Ls in -fully.'],['Choose the correct form: happy + ness','happiness','Change consonant + y to i before -ness: happiness.'],['Which prefix means “before”?','pre-','pre- means before. Example: preview.'],['Complete the adjective: read + ____','able','Readable means able to be read.'],['Which ending forms the adverb from personal?','-ally','personal + ly becomes personally, ending in -ally.'],['Which word is spelled correctly?','running','Run doubles its final n before -ing: running.'],['Which prefix means “between”?','inter-','inter- means between or among. Example: international.']];
 function showMorphQ(){const q=questions[qi%questions.length];$('morphQuestion').textContent=q[0];$('morphAnswer').value='';$('morphFeedback').textContent='';$('morphFeedback').className='feedback'}
 $('morphCheck').onclick=()=>{const q=questions[qi%questions.length],v=$('morphAnswer').value.trim().toLowerCase();const ok=v===q[1].toLowerCase();$('morphFeedback').textContent=ok?'✓ Correct! '+q[2]:'Not quite. Correct answer: '+q[1]+'. '+q[2];$('morphFeedback').className='feedback '+(ok?'correct':'incorrect')};$('morphNext').onclick=()=>{qi++;showMorphQ()};$('morphAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')$('morphCheck').click()});showMorphQ();
-function showMainTab(which){$('tabBrowse').classList.remove('active');$('wordSection').classList.toggle('hidden',which!=='words');$('buildSection').classList.toggle('hidden',which!=='build');$('partPracticeSection').classList.toggle('hidden',which!=='practice');$('transformSection').classList.toggle('hidden',which!=='transform');$('cheatSection').classList.toggle('hidden',which!=='cheat');$('tabWords').classList.toggle('active',which==='words');$('tabBuild').classList.toggle('active',which==='build');$('tabPartPractice').classList.toggle('active',which==='practice');$('tabTransform').classList.toggle('active',which==='transform');$('tabCheat').classList.toggle('active',which==='cheat');if(which==='build')renderMorph();if(which==='practice')renderPracticeCategories()}$('tabWords').onclick=()=>{showMainTab('words');showWordHome()};$('homeLogo').onclick=e=>{e.preventDefault();showMainTab('words');showWordHome()};$('tabBuild').onclick=()=>showMainTab('build');$('tabPartPractice').onclick=()=>showMainTab('practice');$('tabTransform').onclick=()=>showMainTab('transform');$('tabCheat').onclick=()=>showMainTab('cheat');$('morphSearch').oninput=renderMorph;$('morphType').onchange=renderMorph;
+function showMainTab(which){$('tabBrowse').classList.remove('active');$('topicsSection').classList.add('hidden');$('tabTopics').classList.toggle('active',which==='topics');$('wordSection').classList.toggle('hidden',which!=='words');$('buildSection').classList.toggle('hidden',which!=='build');$('partPracticeSection').classList.toggle('hidden',which!=='practice');$('transformSection').classList.toggle('hidden',which!=='transform');$('cheatSection').classList.toggle('hidden',which!=='cheat');$('tabWords').classList.toggle('active',which==='words');$('tabBuild').classList.toggle('active',which==='build');$('tabPartPractice').classList.toggle('active',which==='practice');$('tabTransform').classList.toggle('active',which==='transform');$('tabCheat').classList.toggle('active',which==='cheat');if(which==='build')renderMorph();if(which==='practice')renderPracticeCategories()}$('tabWords').onclick=()=>{showMainTab('words');showWordHome()};$('homeLogo').onclick=e=>{e.preventDefault();showMainTab('words');showWordHome()};$('tabBuild').onclick=()=>showMainTab('build');$('tabPartPractice').onclick=()=>showMainTab('practice');$('tabTransform').onclick=()=>showMainTab('transform');$('tabCheat').onclick=()=>showMainTab('cheat');$('morphSearch').oninput=renderMorph;$('morphType').onchange=renderMorph;
 
 
 const changeQuestions=[
@@ -3264,4 +3287,6 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Offline setup unavailable:', err)));
 }
 </script>
+
+<script src="./browse-topics.js"></script>
 </body></html>

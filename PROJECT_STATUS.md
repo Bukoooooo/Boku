@@ -80,7 +80,7 @@ P4 breakdown:
 - It preserves raw source-row snapshots and diagnostic provenance, but deliberately excludes all human-decision and approval fields from its output.
 - Automated labels are only candidate review routes. Every proposal remains `E0_UNRESOLVED` until reliable formation evidence is attached; surface alignment, POS cross-checks, and local notes do not independently establish a directed derivational edge.
 - Clear placeholder/source-integrity cases are routed as `SOURCE_ANOMALY`; all other proposals remain `UNRESOLVED` as the primary class. Candidate classes are explicitly non-decisional.
-- Integrated the generator, syntax check, tests, and artifact output into the research-branch workflow. Run #999 (ID `48677064311`) was queued at the time of this checkpoint. Generated sidecar counts and tests are not yet verified.
+- Integrated the generator, syntax check, tests, and artifact output into the research-branch workflow. The latest code/test commit triggered workflow run #1010 (ID `48678814885`), which remains queued. Generated sidecar counts and tests are not yet verified.
 - This implementation changes only research tooling and workflow configuration. No learner-facing data, source TSV, human decision ledger, production family edge, app runtime file, or `main` branch was changed.
 
 ### Proposal-level evidence-note linkage

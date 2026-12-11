@@ -975,3 +975,13 @@ Next work continues with evidence-backed review of the remaining high-signal aff
 - Source-row audit statuses remain 150 exact matches, 4 normalized matches, 18 POS-enrichment reviews, and 16 placeholder-endpoint unresolved records; zero substantive field mismatches and zero unverified proposals. Preserve original POS codes and overlay annotations separately.
 - Every linked note's recorded source URLs remain explicitly marked `source_links_independently_verified: false`. Note linkage confirms retrieval and pair matching, not that each cited page currently supports the claim.
 - No approvals, rejections, production family edges, learner-facing vocabulary, application files, or `main` changes were created.
+
+## 2026-12-11: Independent source verification of boundary anomalies, batch 1
+
+- Reviewed all 19 proposal records routed as `SOURCE_ANOMALY` in the run #1017 sidecar against independent public references.
+- Added `docs/INDEPENDENT_SOURCE_VERIFICATION_BOUNDARY_ANOMALIES_BATCH_1.md` with per-case URLs, evidence type, POS/direction caveats, and source-row status.
+- 14 target formations/constituent analyses received direct external support, 2 received partial/historical support (until and between), and 2 were not independently checked (unisex and amain). The malformed `roundaround` source endpoint is an overlapping source-integrity flag; the target `around` formation itself is independently documented.
+- Verified examples include heterodont as hetero- + -odont (combining forms), dioxin as chemical nomenclature, befezzed as a layered be- + fezzed construction, and separate noun/verb formations of forehold.
+- The till/until record has a POS mismatch: the relevant constituent is prepositional, not the proposed noun. The twain/between record is a historical relationship through Old English `betweonum`, not a direct modern `twain` → `between` derivation.
+- External references support target analyses but do not recover the missing generic MorphyNet `prefix` source lemma. No edge is approved or rejected. All 188 proposal evidence levels and all human decision fields remain unchanged.
+- No raw source rows, production data, learner-facing vocabulary, application files, or `main` branch content were modified.

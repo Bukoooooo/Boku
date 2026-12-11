@@ -82,6 +82,9 @@ class LinguabaseFamilyAuditTests(unittest.TestCase):
     def test_summary_records_duplicates_overlap_and_zero_approvals(self):
         self.run_audit()
         data = json.loads(self.summary.read_text(encoding="utf-8"))
+        self.assertEqual(data["schema_version"], 2)
+        self.assertTrue(data["policy"]["active_and_quarantined_morphynet_matches_preserved_separately"])
+        self.assertTrue(data["policy"]["quarantined_directions_excluded_from_active_direction_counts"])
         self.assertEqual(data["source"]["revision"], "fixture-revision")
         self.assertEqual(data["stats"]["family_rows"], 3)
         self.assertEqual(data["stats"]["memberships"], 8)

@@ -115,6 +115,8 @@ class FamilyMembershipPriorityQueueTests(unittest.TestCase):
             self.assertEqual(result[3]["has_active_morphynet_corroboration"], "true")
             self.assertEqual(result[3]["has_quarantined_morphynet_match"], "true")
             data = json.loads(summary.read_text(encoding="utf-8"))
+            self.assertEqual(data["schema_version"], 2)
+            self.assertTrue(data["policy"]["mixed_active_and_quarantined_matches_flag_both"])
             self.assertEqual(data["stats"]["source_membership_rows"], 4)
             self.assertEqual(data["stats"]["unique_undirected_pairs"], 3)
             self.assertEqual(data["stats"]["duplicate_pair_membership_rows"], 1)

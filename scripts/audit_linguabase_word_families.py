@@ -259,7 +259,7 @@ def audit(args):
         "boku_vocabulary_sha256": sha256_file(args.boku_vocabulary),
     }
     output = {
-        "schema_version": 1,
+        "schema_version": 2,
         "generated_by": "scripts/audit_linguabase_word_families.py",
         "source": {
             "dataset": "Linguabase",
@@ -275,6 +275,9 @@ def audit(args):
             "no_family_or_edge_approved": True,
             "boku_membership_uses_canonical_vocabulary_not_candidate_graph": True,
             "original_source_rows_preserved_in_membership_export": True,
+            "active_and_quarantined_morphynet_matches_preserved_separately": True,
+            "mixed_active_and_quarantined_pair_matches_preserved": True,
+            "quarantined_directions_excluded_from_active_direction_counts": True,
         },
         "input_sha256": hashes,
         "stats": dict(stats),

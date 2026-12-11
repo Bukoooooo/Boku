@@ -126,7 +126,7 @@ def build_queue(args):
     stats["human_approvals"] = 0
     stats["production_approvals"] = 0
     summary = {
-        "schema_version": 1,
+        "schema_version": 2,
         "generated_by": "scripts/build_linguabase_family_membership_priority_queue.py",
         "source": "build/linguabase-family-memberships.tsv.gz",
         "policy": {
@@ -137,6 +137,8 @@ def build_queue(args):
             "all_source_membership_rows_preserved": True,
             "duplicate_pairs_retained_with_occurrence_count": True,
             "no_membership_approved": True,
+            "mixed_active_and_quarantined_matches_flag_both": True,
+            "quarantined_only_matches_do_not_count_as_active": True,
         },
         "priority_definitions": {
             "P1_both_endpoints_in_boku": "Both endpoints already occur in Boku; review as high-value anchor memberships.",
@@ -159,7 +161,7 @@ def build_queue(args):
         "| P3 | One Boku endpoint, no active MorphyNet pair |",
         "| P4 | No Boku endpoint + active MorphyNet pair |",
         "| P5 | No Boku endpoint, no active MorphyNet pair |", "",
-        "Every source membership row is retained with its source row ID. Repeated undirected pairs are not discarded; their occurrence count is attached. Multiword and affix-like endpoints are flagged for review, not automatically excluded.", "",
+        "Every source membership row is retained with its source row ID. Repeated undirected pairs are not discarded; their occurrence count is attached. Mixed active/quarantined matches carry both evidence flags, while quarantined-only matches never count as active corroboration. Multiword and affix-like endpoints are flagged for review, not automatically excluded.", "",
         "## Counts", "",
     ]
     lines.extend(f"- **{key.replace('_', ' ')}:** {value:,}" for key, value in sorted(stats.items()))

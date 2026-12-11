@@ -1187,26 +1187,9 @@ body.layout-hybrid .header-nav .navtabs-main button{width:100%;min-height:41px;t
 body.layout-hybrid .header-word-search{margin-top:16px}
 body.layout-hybrid main{max-width:1500px;margin:24px 0 0 224px;padding:24px 32px 70px}
 body.layout-hybrid .header-inner{max-width:1500px}
-body.layout-floating header{padding-bottom:16px;background:linear-gradient(145deg,var(--panel),var(--bg));border-bottom-color:transparent}
-body.layout-floating .header-nav{position:fixed;z-index:80;left:50%;bottom:22px;transform:translateX(-50%);width:min( min(1120px, calc(100vw - 36px)), 1120px);margin:0;padding:10px 12px;border:1px solid color-mix(in srgb,var(--line) 78%,transparent);border-radius:22px;background:color-mix(in srgb,var(--panel) 82%,transparent);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);box-shadow:0 18px 55px rgba(0,0,0,.38),0 2px 12px rgba(0,0,0,.2)}
-body.layout-floating .header-nav .navtabs-main{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;overflow:visible}
-body.layout-floating .header-nav .navtabs-main button{min-height:40px;padding:8px 12px;border-radius:13px;background:transparent;border-color:transparent;font-size:13px}
-body.layout-floating .header-nav .navtabs-main button.active{background:linear-gradient(135deg,var(--panel2),color-mix(in srgb,var(--accent) 15%,var(--panel)));border-color:color-mix(in srgb,var(--accent) 35%,var(--line));box-shadow:0 4px 16px rgba(0,0,0,.2)}
-body.layout-floating .header-word-search{display:none}
-body.layout-floating main{padding-bottom:120px}
-body.floating-teal{
- --bg:#0b1719;--panel:#11252a;--panel2:#1a353d;--text:#edf7f4;--muted:#a5c0bd;--line:#31535a;--accent:#f0b36a;--good:#7ed9bd;--bad:#f19b8f;
- background:radial-gradient(ellipse at 12% 0%,rgba(36,139,132,.28),transparent 36%),radial-gradient(ellipse at 88% 18%,rgba(52,105,151,.22),transparent 34%),linear-gradient(145deg,#0b1719 0%,#10272d 52%,#101c27 100%);color:var(--text)
-}
-body.floating-teal header{background:linear-gradient(115deg,rgba(17,37,42,.96),rgba(15,34,43,.92) 58%,rgba(24,47,55,.94));border-color:rgba(111,181,174,.18)}
-body.floating-teal .toolbar,body.floating-teal .word-card,body.floating-teal .lesson-panel,body.floating-teal .topic-card,body.floating-teal .browse-word-tile{background:linear-gradient(145deg,rgba(27,57,64,.96),rgba(17,39,46,.98));border-color:rgba(113,174,170,.2);box-shadow:0 12px 30px rgba(0,0,0,.16)}
-body.floating-teal button.primary{background:linear-gradient(125deg,#f0b36a,#e6c58e);color:#18272a;border-color:#e9bd80}
-body.floating-teal button:hover{border-color:#80d9c8}
-body.floating-teal.layout-floating .header-nav{background:linear-gradient(120deg,rgba(17,45,51,.88),rgba(27,57,68,.84) 55%,rgba(40,62,67,.84));border-color:rgba(127,206,192,.3);box-shadow:0 18px 60px rgba(0,0,0,.45),0 0 28px rgba(55,166,154,.12)}
 @media(max-width:900px){
- body.layout-tabbed .header-nav,body.layout-hybrid .header-nav,body.layout-floating .header-nav{position:relative;left:auto;right:auto;top:auto;bottom:auto;transform:none;width:auto;max-width:none;margin:12px 0 0;padding:10px 0;background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none}
+ body.layout-tabbed .header-nav,body.layout-hybrid .header-nav{position:relative;left:auto;right:auto;top:auto;bottom:auto;transform:none;width:auto;max-width:none;margin:12px 0 0;padding:10px 0;background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none}
  body.layout-hybrid main{margin:12px auto;padding:0 12px 40px}
- body.layout-floating main{padding-bottom:40px}
  body.layout-tabbed .header-nav .navtabs-main{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}
 }
 
@@ -1215,8 +1198,8 @@ body.floating-teal.layout-floating .header-nav{background:linear-gradient(120deg
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><button type="button" id="mobileHeaderSearch" class="mobile-header-search" aria-label="Search words"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span>Search</span></button></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
 <button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="headerControls">⚙ Settings</button><section id="headerControls" class="header-controls hidden" aria-label="Audio and display settings">
  <div class="field"><label for="voice">Audio voice</label><select id="voice"><option value="">Default English voice</option></select></div>
- <div class="field"><label for="layout">Layout</label><select id="layout"><option value="top">Top navigation</option><option value="sidebar">Sidebar</option><option value="sidebar-compact">Collapsible sidebar</option><option value="three-panel">Three-panel workspace</option><option value="tabbed">Tabbed workspace</option><option value="hybrid">Hybrid navigation</option><option value="floating">Floating navigation</option></select></div>
- <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="multiverse">Multiverse</option><option value="hyperspace-graphite">Hyperspace Graphite</option><option value="midnight-purple">Midnight Purple</option><option value="ocean-blue">Ocean Blue</option><option value="portfolio-noir">Portfolio Noir</option><option value="darkroom">Darkroom</option><option value="floating-teal">Floating Teal</option></select></div>
+ <div class="field"><label for="layout">Layout</label><select id="layout"><option value="top">Top navigation</option><option value="sidebar">Sidebar</option><option value="sidebar-compact">Collapsible sidebar</option><option value="three-panel">Three-panel workspace</option><option value="tabbed">Tabbed workspace</option><option value="hybrid">Hybrid navigation</option></select></div>
+ <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="multiverse">Multiverse</option><option value="hyperspace-graphite">Hyperspace Graphite</option><option value="midnight-purple">Midnight Purple</option><option value="ocean-blue">Ocean Blue</option><option value="portfolio-noir">Portfolio Noir</option><option value="darkroom">Darkroom</option></select></div>
  <div class="field"><label for="brightness">Brightness · <span id="brightLabel">100%</span></label><input id="brightness" type="range" min="65" max="125" value="100"></div>
  <div class="field setting-check"><label for="highlightPartsDefault">Highlight verified Prefix / Suffix by default</label><input id="highlightPartsDefault" type="checkbox"></div>
  </section><button type="button" id="sidebarCollapseToggle" class="sidebar-collapse-toggle" aria-label="Collapse sidebar" aria-pressed="false">‹</button><div class="navtabs header-nav"><div class="navtabs-main"><button id="tabWords" class="active">Home</button><button id="tabTopics" type="button">Vocabulary Topics</button><button id="tabBrowse" type="button">Browse</button><button id="tabBuild">Prefixes &amp; Suffixes</button><button id="tabPartPractice">Suffix and Prefix Practice List</button><button id="tabTransform">Spelling Transformations</button><button id="tabCheat">Spelling Rules and Explanations</button><button id="addToggle" type="button">＋ Add Word</button></div>
@@ -4012,8 +3995,8 @@ document.addEventListener('click',event=>{if(!$('headerWordSearchWrap').contains
 
 
 
-function applyTheme(value){['midnight-purple','ocean-blue','portfolio-noir','darkroom','multiverse','hyperspace-graphite','floating-teal'].forEach(name=>document.body.classList.toggle(name,value===name));const colors={'midnight-purple':'#191925','ocean-blue':'#172536','portfolio-noir':'#020203','darkroom':'#101010','multiverse':'#000000','hyperspace-graphite':'#111315','floating-teal':'#0b1719'};const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=colors[value]||'#17191e';}
-function applyLayout(value){const allowed=['top','sidebar','sidebar-compact','three-panel','tabbed','hybrid','floating'];const layout=allowed.includes(value)?value:'top';document.body.classList.remove('layout-sidebar','layout-sidebar-compact','layout-three-panel','layout-tabbed','layout-hybrid','layout-floating');if(layout!=='top')document.body.classList.add('layout-'+layout);const toggle=$('sidebarCollapseToggle');if(toggle){toggle.setAttribute('aria-pressed',String(layout==='sidebar-compact'));toggle.setAttribute('aria-label',layout==='sidebar-compact'?'Expand sidebar':'Collapse sidebar');}return layout;}
+function applyTheme(value){['midnight-purple','ocean-blue','portfolio-noir','darkroom','multiverse','hyperspace-graphite'].forEach(name=>document.body.classList.toggle(name,value===name));const colors={'midnight-purple':'#191925','ocean-blue':'#172536','portfolio-noir':'#020203','darkroom':'#101010','multiverse':'#000000','hyperspace-graphite':'#111315'};const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=colors[value]||'#17191e';}
+function applyLayout(value){const allowed=['top','sidebar','sidebar-compact','three-panel','tabbed','hybrid'];const layout=allowed.includes(value)?value:'top';document.body.classList.remove('layout-sidebar','layout-sidebar-compact','layout-three-panel','layout-tabbed','layout-hybrid','layout-floating');if(layout!=='top')document.body.classList.add('layout-'+layout);const toggle=$('sidebarCollapseToggle');if(toggle){toggle.setAttribute('aria-pressed',String(layout==='sidebar-compact'));toggle.setAttribute('aria-label',layout==='sidebar-compact'?'Expand sidebar':'Collapse sidebar');}return layout;}
 $('layout').value=applyLayout(saved.layout||'top');
 $('layout').onchange=()=>{const value=applyLayout($('layout').value);$('layout').value=value;persist();};
 $('sidebarCollapseToggle').onclick=()=>{const next=document.body.classList.contains('layout-sidebar-compact')?'sidebar':'sidebar-compact';$('layout').value=applyLayout(next);persist();};
@@ -4262,9 +4245,10 @@ function showChangeQuestion(){const q=changeQuestions[changeIndex%changeQuestion
 $('changeCheck').onclick=()=>{const q=changeQuestions[changeIndex%changeQuestions.length],v=$('changeAnswer').value.trim().toLowerCase();if(!v){$('changeFeedback').textContent='Type your answer first.';$('changeFeedback').className='feedback';return}const ok=v===q[1];$('changeFeedback').textContent=ok?'✓ Correct! '+q[2]:'Not quite. The correct spelling is '+q[1]+'. '+q[2];$('changeFeedback').className='feedback '+(ok?'correct':'incorrect');changeChecked=true};
 $('changeNext').onclick=()=>{changeIndex++;showChangeQuestion()};$('changeHear').onclick=()=>speak(changeQuestions[changeIndex%changeQuestions.length][1]);$('changeAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')$('changeCheck').click()});showChangeQuestion();
 
-$('theme').value=['dark','multiverse','hyperspace-graphite','midnight-purple','ocean-blue','portfolio-noir','darkroom','floating-teal'].includes(saved.theme)?saved.theme:'dark';
+$('theme').value=['dark','multiverse','hyperspace-graphite','midnight-purple','ocean-blue','portfolio-noir','darkroom'].includes(saved.theme)?saved.theme:'dark';
 applyTheme($('theme').value);
-$('layout').value=applyLayout(saved.layout||'top');
+$('layout').value=applyLayout(saved.layout==='floating'?'top':(saved.layout||'top'));
+if(saved.layout==='floating'||saved.theme==='floating-teal'){saved.layout='top';saved.theme=saved.theme==='floating-teal'?'dark':saved.theme;persist();}
 $('highlightPartsDefault').checked=highlightPartsDefault;
 $('highlightPartsDefault').onchange=()=>{
  highlightPartsDefault=$('highlightPartsDefault').checked;

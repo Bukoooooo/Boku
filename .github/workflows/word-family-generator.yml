@@ -480,6 +480,8 @@ jobs:
         with:
           name: boku-word-family-research
           path: |
+            build/boku-syllable-coverage-audit.json
+            build/boku-syllable-coverage-audit.md
             build/word-family-candidates.json
             build/word-family-affix-inventory.json
             build/word-family-affix-inventory.md

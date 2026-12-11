@@ -20,11 +20,11 @@ The family is a useful test of the difference between historical borrowing and p
 | educational | adjective | 1650s “due to education”; later “pertaining to education,” from *education + -al*. | Candidate education#noun → educational#adjective; source explicitly supports this base. |
 | educationally | adverb | Listed as a related form under *educational*. | Candidate educational#adjective → educationally#adverb; verify lexical/POS row. |
 | educable | adjective | 1836, from French *éducable*. | Borrowed form; do not automatically model as an English educate + -able edge. |
-| educability | noun | 1821, from *educable + -ity*. | Candidate educable#adjective → educability#noun, but the base is itself a French borrowing. |
+| educability | noun | 1821, from educable + -ity. | Explicit educable#adjective → educability#noun; the base is itself a French borrowing. |
 | re-educate | verb | 1808, explicitly from English re- + educate. | Strong candidate prefixal edge educate#verb → re-educate#verb. |
 | re-education | noun | Listed as a related form under *re-educate*. | Candidate re-educate#verb → re-education#noun; verify exact source/POS and whether the noun is analyzed from the verb or independently. |
-| miseducate | verb | 1790, explicitly from mis- + educate. | Strong candidate prefixal edge educate#verb → miseducate#verb. |
-| uneducated | adjective | 1580s, from un- + past participle of *educate*. | Candidate prefixal/participial analysis; preserve adjective sense and participial morphology rather than treating it as a simple verb derivative without type. |
+| miseducate | verb | 1790, mis- + educate. | Explicit prefixal edge candidate educate#verb → miseducate#verb. |
+| uneducated | adjective | 1580s, un- + past participle of educate. | Explicit prefix-plus-participle formation; preserve the adjective and participial relation type. |
 | educe | verb | Early 15th century from Latin *educere*, “lead out, bring out”; related etymologically to *educate* but from a distinct Latin verb. | Shared Latin etymological neighborhood, not an English derivative of *educate*. |
 
 ## Candidate relation map
@@ -66,4 +66,9 @@ Online Etymology Dictionary entries, accessed 2026-12-12:
 - [re-educate](https://www.etymonline.com/word/re-educate)
 - [uneducated](https://www.etymonline.com/word/uneducated)
 - [miseducate](https://www.etymonline.com/word/miseducate)
+- [educator](https://www.etymonline.com/word/educator)
+- [educative](https://www.etymonline.com/word/educative)
+- [educational](https://www.etymonline.com/word/educational)
+- [educability](https://www.etymonline.com/search?q=education)
+- [uneducated](https://www.etymonline.com/word/uneducated)
 - [educable and related forms](https://www.etymonline.com/search?q=education)

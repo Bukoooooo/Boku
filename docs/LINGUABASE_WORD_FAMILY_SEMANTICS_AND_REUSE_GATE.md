@@ -237,3 +237,13 @@ The sample's Linguabase membership row links *inveterate* and *venerate*, but in
 - *Venerate* comes from Latin `venerari` (“revere, worship”), from `venus/veneris` (“love, desire”): https://www.etymonline.com/word/venerate
 
 The resemblance is orthographic, not a shared derivational or etymological family. This is a concrete example of why Linguabase membership cannot be surfaced directly as a WordCard family link.
+
+
+#### Shared-root but not direct derivation: `solid ↔ solidarity`
+
+The sampled pair *solid/solidarity* is historically related, but not as a direct English derivation. *Solid* comes through Old French *solide* from Latin *solidus*. *Solidarity* entered English from French *solidarité*, from *solidaire*, ultimately from the same Latin *solidus*. The relation is therefore a shared etymological base through French, not a direct `solid → solidarity` suffixation:
+- https://www.etymonline.com/word/solid
+- https://www.etymonline.com/word/solidarity
+- https://www.etymonline.com/word/solidary
+
+If Boku later supports historical cognate/shared-root links, this pair can be considered there. It should not be represented as a direct derivational edge.

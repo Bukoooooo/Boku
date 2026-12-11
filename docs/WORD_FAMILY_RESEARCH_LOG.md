@@ -488,3 +488,11 @@
 - CMUdict's data has its own BSD-2-Clause-style notice and disclaimer; CMU states commercial and research use are unrestricted and requests acknowledgement.
 - If Boku redistributes derived counts, preserve the CMU copyright/license notice and disclaimer and acknowledge Carnegie Mellon University. Do not treat the pysyllables MIT code license as replacing the underlying data terms.
 - Added the distinction to `docs/SYLLABIFICATION_SOURCE_SEMANTICS_AND_REUSE_AUDIT.md`. No count data was imported or changed.
+
+
+### P2 sample POS/inflection spot-check
+
+- Active MorphyNet pairs in the deterministic sample include clear inflectional cases: `clean → cleanest`, `comply → complying`, and `chant → chanting`.
+- Other pairs are layered or sense-sensitive: `father#noun → fathered#verb`, `bite#noun → biting#verb`, and `James#noun → Jameson#noun`.
+- The sample also includes a plausible historical derivation `hand → handsome` and a historical/orthographic pair `dower → dowry`.
+- These are sample-specific observations. They confirm that active MorphyNet corroboration cannot replace POS, sense, inflection, and relation-type adjudication.

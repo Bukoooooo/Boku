@@ -338,7 +338,10 @@
       "if": {
         "properties": {
           "learner_facing_review_status": {
-            "const": "approved"
+            "enum": [
+              "approved",
+              "rejected"
+            ]
           }
         },
         "required": [
@@ -354,9 +357,13 @@
           "learner_facing_reviewed_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "decision": {
+            "const": "accept"
           }
         },
         "required": [
+          "decision",
           "learner_facing_reviewer",
           "learner_facing_reviewed_at"
         ]

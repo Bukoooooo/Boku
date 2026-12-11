@@ -26,7 +26,7 @@ The split is not by itself evidence of an error. The source histories distinguis
 - `necessarily` is formed from the English adjective `necessary` plus `-ly`.
 - `unnecessary` is formed with the negative prefix `un-` from `necessary`.
 - `necessity` entered through Old French `necessité`, from Latin `necessitas`, related to `necesse` and `necessary`.
-- `necessitate` entered from Medieval Latin `necessitatus`, from `necessitare`, itself from Latin `necessitas`.
+- `necessitate` entered from Medieval Latin `necessitatus`, from `necessitare`, itself from Latin `necessitas`. This is a Latin/Medieval Latin formation, not proof that English `necessitate` was derived from the English noun `necessity`.
 - `necessitous` is historically associated with French `nécessiteux`, from the `necessité` branch.
 
 Sources:
@@ -36,10 +36,10 @@ Sources:
 
 Research interpretation:
 - Retain the English derivational edges `necessary → necessarily` and `necessary → unnecessary` as distinct candidate relationships.
-- Retain `necessity → necessitate` only as a source-supported candidate, with sense and direction checks.
+- Do not create a directed English edge `necessity → necessitate` from spelling or shared root alone. Both are connected through Latin `necessitas`, but `necessitate` entered through a Medieval Latin formation and `necessity` through Old French/Latin borrowing.
 - Do not invent a direct English suffix edge `necessary → necessity`. The historical relationship is a shared Latin root and separate borrowing path, not transparently a productive English derivation.
 - A broad family view may group these under a common etymological root, but must label that relation separately from direct derivation.
-- Keep all current candidate edges pending human review.
+- Keep the English derivational candidates `necessary → necessarily` and `necessary → unnecessary` pending human review. Keep `necessitate` in the historical Latin relation layer unless independent evidence establishes a modern English derivation.
 
 ## Case 2: form and its prefixed / derived relatives
 

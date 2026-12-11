@@ -112,3 +112,74 @@ The sample records the SHA-256 of its exact source queue and the deterministic s
 This execution has not reviewed or approved any individual edge. The 2,491 clean candidates are not approvals, and the 19,700 review-required edges remain in the complete review population. The sample only selects a manageable and reproducible workload. Human reviewers must still apply the approval rubric to every selected edge, retain competing parents, and decide family membership separately.
 
 No review ledger was populated. No learner-facing approval or production approval was created. `main`, the website-development branch, and the live site were not modified.
+
+
+## Latest reproducible execution: workflow #1068
+
+This addendum supersedes the earlier sample-execution figures above for the latest workflow run. The earlier #1066 figures are retained as historical execution records.
+
+- Successful workflow: [#1068](https://github.com/Bukoooooo/Boku/actions/runs/48722755961)
+- Run ID: `48722755961`
+- Tested commit: `13cd9d58ed37a8976d133d0255f4d84b0510aff9`
+- Research branch: `research/word-family-expansion-2026-12-09`
+- Artifact ID: `16492081852`
+- Artifact SHA-256: `515435861234eccd778182a68c456d028e1a1ff05d90d900f6da594ef906f2e9`
+- Artifact size: 472,307,731 bytes
+- Source queue: `build/morphynet-oewn-review-queue.jsonl.gz`
+- Source queue records: **129,521**
+- Source queue SHA-256: `748171919c2817dd3733d5973d657346831373f0a3c748cd07dceeebbb797292`
+
+The ZIP artifact was downloaded and its SHA-256 independently checked against GitHub's artifact digest. The sample JSON and Markdown were read from the archive.
+
+### Updated sample output
+
+- Candidate target lemmas in the ten-affix pilot: **21,860**
+- Selected target lemmas: **132**
+- All incoming derivation edges retained: **199**
+- Pilot-affix edges: **190**
+- Other-affix context edges: **9**
+- Pilot-affix review-required edges: **115**
+- Pilot-affix clean lexical-support candidates: **75**
+- Review-required edges across all retained edges, including context: **118**
+- Non-review-required edges across all retained edges, including context: **81**
+- Populated stratum/bucket combinations: **10**
+
+The 132 targets are selected once across POS-specific nodes, and all incoming derivation edges are preserved for each selected target. Clean candidates and review-required targets remain separately sampled. The deterministic seed remains `boku-affix-pilot-2026-12-11-v1`.
+
+### Updated stratum counts
+
+| Primary stratum | Validation bucket | Population targets | Sampled |
+|---|---|---:|---:|
+| Competing affix segmentations | Clean candidate | 41 | 20 |
+| Competing affix segmentations | Review required | 27 | 20 |
+| Inflection-boundary flag | Clean candidate | 1 | 1 |
+| Inflection-boundary flag | Review required | 1 | 1 |
+| Lower-risk comparison | Clean candidate | 2,368 | 20 |
+| Lower-risk comparison | Review required | 10,367 | 20 |
+| POS or morphology conflict | Review required | 8,945 | 20 |
+| Same-affix multiple parents | Clean candidate | 7 | 7 |
+| Same-affix multiple parents | Review required | 3 | 3 |
+| Source or endpoint anomaly | Review required | 100 | 20 |
+
+The changed population and stratum counts reflect the exact queue generated in workflow #1068. They replace the #1066 counts for current reporting.
+
+### Artifact-level graph integrity
+
+The same artifact contains a POS-preserving candidate index with:
+
+- **138,385** lexical nodes representing **131,682** lemmas.
+- **16,059** candidate neighborhoods.
+- **129,157** directed candidate edges, all with source provenance.
+- **0** candidate edges missing from the index.
+- **0** approved candidate edges and **0** approved neighborhoods.
+- **35,186** nodes occurring in multiple candidate neighborhoods.
+
+The explicitly approved learner-facing graph contains **0 families and 0 accepted edges**. This is the expected safe result while no human decisions have been recorded; the candidate index is research material, not a learner-facing family database.
+
+### Workflow validation
+
+Workflow #1068 completed successfully. The single build job completed all steps, including tests, candidate generation, the full evidence audits, the ten-affix sample, candidate-index integrity checks, approved-graph compilation, and artifact upload.
+
+### Review and production boundary
+
+This execution creates no human review decisions, no edge approvals, no family-membership approvals, and no production approvals. The sample is a deterministic review workload only. The 75 clean pilot candidates are not approved relationships. No changes were made to `main`, the website-development branch, or the live site.

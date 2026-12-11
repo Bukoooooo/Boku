@@ -33,6 +33,8 @@ class ArtifactAwareReviewValidatorTests(unittest.TestCase):
         self.edge = edge_record()
         self.membership = membership_record()
         self.graph = {
+            "generated_by": "scripts/export_directed_word_family_graph.py",
+            "policy": {"review_only": True, "automatic_family_approval": False},
             "nodes": [
                 {"node_id": "node:walk", "lemma": "walk", "pos": "verb"},
                 {"node_id": "node:walker", "lemma": "walker", "pos": "noun"},

@@ -369,3 +369,14 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - The paper-cited WiktConv repository lookup at the author's GitHub namespace returned 404. Record only that the code/version was not verified at that endpoint, not that the tool never existed.
 - No Wiktionary revision/template invocation or direct-extraction versus enrichment origin was recovered. Do not label the record as enriched based on the “coverage upgrade” commit message.
 - No raw source row, POS, human decision, family edge, learner-facing data, app file, or `main` changed. All 188 proposals remain pending; approvals 0, rejections 0.
+
+
+## 2026-12-11 | MorphyNet English TSV content-level comparison
+
+- Added `docs/MORPHYNET_ENGLISH_TSV_CONTENT_DIFF_AUDIT.md` after fetching both complete TSV blobs by immutable commit URLs and comparing exact six-field line strings.
+- Initial 2021-08-05 file: 186,279 physical lines, 186,089 distinct exact row strings (190 duplicate physical lines). Coverage-upgrade 2021-08-25 file: 225,131 physical lines, 225,131 distinct rows. Unique-row set difference: 39,042 revised-only records and 11,244 initial-only records. These are distinct-row set counts, not GitHub patch line counts.
+- All 19/19 exact six-field concatenation-pattern anomaly records in the current audit are absent from the initial file and present in the 2021-08-25 coverage-upgrade file.
+- Their plausible lexical-base counterparts mostly appear in the same upgrade: only exact `way → underway` N→N was already present in the initial file. Initial `electron → antielectron` was N→U, while the revised counterpart is N→N. Thus same-release counterpart records are not independent historical corroboration for these cases.
+- Of the 16 current generic literal-`prefix` source records, 4 exact rows predate the upgrade (`asweat`, `dioxin`, `preformative`, `befezzed`); 12 first appear in the revised file (including both `forehold` POS rows).
+- Target-specific comparison also exposed material POS/source shifts for `between`, `atween`, `anent`, `antielectron`, `forehold`, `telenursing`, `unforget`, `amain`, `palaeoheterodont`, and `aroundness`. Preserve as a separate POS-history review; do not auto-normalize.
+- The commit establishes release-level appearance only. It does not prove cross-lingual enrichment for any particular row. No raw MorphyNet/Boku rows, POS, decisions, family edges, app files, or `main` changed. Approvals/rejections remain 0/0; all 188 proposals remain pending.

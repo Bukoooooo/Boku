@@ -207,15 +207,6 @@ jobs:
             --output build/linguabase-family-pair-evidence.tsv.gz \
             --summary build/linguabase-family-pair-evidence.json \
             --report build/linguabase-family-pair-evidence.md
-      - name: Build deterministic Linguabase Boku-anchor pair review sample
-        run: |
-          python scripts/build_linguabase_anchor_pair_review_sample.py \
-            --input build/linguabase-family-pair-evidence.tsv.gz \
-            --graph build/word-family-directed-graph.json \
-            --output build/linguabase-anchor-pair-review-sample.tsv.gz \
-            --summary build/linguabase-anchor-pair-review-sample.json \
-            --report build/linguabase-anchor-pair-review-sample.md \
-            --sample-per-stratum 50
       - name: Join Linguabase content ratings and sensitivity labels to vocabulary candidates
         run: |
           python scripts/audit_linguabase_content_safety.py \
@@ -273,6 +264,15 @@ jobs:
             --output build/linguabase-pair-oewn-evidence.tsv.gz \
             --summary build/linguabase-pair-oewn-evidence.json \
             --report build/linguabase-pair-oewn-evidence.md
+      - name: Build deterministic Linguabase Boku-anchor pair review sample
+        run: |
+          python scripts/build_linguabase_anchor_pair_review_sample.py \
+            --input build/linguabase-pair-oewn-evidence.tsv.gz \
+            --graph build/word-family-directed-graph.json \
+            --output build/linguabase-anchor-pair-review-sample.tsv.gz \
+            --summary build/linguabase-anchor-pair-review-sample.json \
+            --report build/linguabase-anchor-pair-review-sample.md \
+            --sample-per-stratum 50
       - name: Build evidence-linked family-boundary proposals
         run: |
           python scripts/build_family_boundary_proposals.py \

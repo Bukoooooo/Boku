@@ -314,6 +314,34 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "learner_facing_review_status": {
+            "const": "approved"
+          }
+        },
+        "required": [
+          "learner_facing_review_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "learner_facing_reviewer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "learner_facing_reviewed_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "learner_facing_reviewer",
+          "learner_facing_reviewed_at"
+        ]
+      }
     }
   ],
   "$defs": {

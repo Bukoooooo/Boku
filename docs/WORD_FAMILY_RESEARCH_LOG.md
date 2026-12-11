@@ -942,3 +942,12 @@
 - The index explicitly distinguishes initial research coverage from full lexical-row validation and human adjudication.
 - Added a prioritized queue of remaining POS, sense, immediate-base, and source checks, including ambiguous or source-conflicted forms.
 - The evidence ledger remains at 31 pending human decisions; no edge approvals, graph changes, seed changes, or production data were made.
+
+
+## 2026-12-12: Direct Boku named-family lexical/POS coverage audit
+
+- Added [BOKU_NAMED_FAMILY_LEXICAL_POS_COVERAGE_AUDIT_2026-12-12.md](BOKU_NAMED_FAMILY_LEXICAL_POS_COVERAGE_AUDIT_2026-12-12.md), comparing all 332 unique expected lemmas across 31 named-family seeds with the active `vocabulary.json` and `word-metadata.json`.
+- Found 148/332 expected lemmas present and 184 absent. All 148 present forms have non-empty POS metadata; only two (*beautiful*, *beautifully*) have morphology metadata explicitly marked verified.
+- This is a read-only coverage diagnostic. Missing forms are not automatic import recommendations; each still requires lexical status, POS/sense, provenance, licensing, and relation-type review.
+- Updated the named-family coverage index to include this distinction between research coverage and active Boku vocabulary coverage.
+- No vocabulary, metadata, family seeds, graph edges, human decisions, or production data changed.

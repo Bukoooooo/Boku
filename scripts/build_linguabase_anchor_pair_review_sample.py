@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+"""Build a deterministic human-review sample of high-priority Linguabase pairs.
+
+Only unique P1/P2 pairs are eligible:
+- P1: both endpoints already occur in Boku.
+- P2: one endpoint occurs in Boku and the pair has active MorphyNet corroboration.
+
+Multiword and affix-like endpoints are excluded from this WordCard-focused sample,
+but remain preserved in the full research queue. Linguabase relations stay
+undirected and untyped. This script never approves a membership or edge.
+"""
+import argparse
+import csv
+import gzip
+import hashlib
+import heapq
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+
+REQUIRED = {
+    "endpoint_a_casefold", "endpoint_b_casefold", "membership_rows",
+    "source_row_ids", "source_membership_refs", "source_membership_records_json",
+    "core_membership_rows", "full_membership_rows", "active_morphynet_rows",
+    "quarantined_morphynet_rows", "morphynet_evidence_status",
+    "boku_both_endpoint_rows", "boku_one_endpoint_rows", "boku_no_endpoint_rows",
+    "multiword_endpoint_rows", "affix_like_endpoint_rows",
+    "directionality", "relation_semantics", "human_decision", "approved",
+}
+
+
+def as_int(row, key):
+    try:
+        value = int(row[key])
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ValueError(f"Invalid integer field {key!r}: {row.get(key)!r}") from exc
+    if value < 0:
+        raise ValueError(f"Negative count in {key!r}: {value}")
+    return value
+
+
+def pair_key(row):
+    a = row["endpoint_a_casefold"].casefold()
+    b = row["endpoint_b_casefold"].casefold()
+    if not a or not b or a == b:
+        raise ValueError(f"Invalid or self-referential pair: {a!r}, {b!r}")
+    return tuple(sorted((a, b)))
+
+
+def classify_tier(row):
+    both = as_int(row, "boku_both_endpoint_rows")
+    one = as_int(row, "boku_one_endpoint_rows")
+    active = as_int(row, "active_morphynet_rows")
+    if both:
+        return "P1_both_endpoints_in_boku"
+    if one and active:
+        return "P2_one_boku_endpoint_active_morphynet"
+    return None
+
+
+def validate_row(row):
+    missing = REQUIRED - set(row)
+    if missing:
+        raise ValueError(f"Input is missing columns: {sorted(missing)}")
+    if row["directionality"] != "undirected":
+        raise ValueError(f"Linguabase pair must remain undirected, got {row['directionality']!r}")
+    if row["relation_semantics"] != "morphological_or_etymological_kin_unspecified":
+        raise ValueError(f"Unexpected relation semantics: {row['relation_semantics']!r}")
+    if row["human_decision"] != "pending" or row["approved"].lower() != "false":
+        raise ValueError("Input pair has a non-pending decision or approval state")
+    count = as_int(row, "membership_rows")
+    if count < 1:
+        raise ValueError("membership_rows must be at least 1")
+    if count != len(row["source_row_ids"].split("|")):
+        raise ValueError("source_row_ids count does not match membership_rows")
+    if count != len(row["source_membership_refs"].split("|")):
+        raise ValueError("source_membership_refs count does not match membership_rows")
+    records = json.loads(row["source_membership_records_json"])
+    if not isinstance(records, list) or len(records) != count:
+        raise ValueError("source_membership_records_json count does not match membership_rows")
+    if row["morphynet_evidence_status"] not in {
+        "active_morphynet_pair_corroboration",
+        "quarantined_morphynet_match_only",
+        "mixed_active_and_quarantined_morphynet_evidence",
+        "no_morphynet_pair_match",
+    }:
+        raise ValueError(f"Unknown MorphyNet evidence status: {row['morphynet_evidence_status']!r}")
+
+
+def build(args):
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.summary.parent.mkdir(parents=True, exist_ok=True)
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+    stats = Counter()
+    seen = set()
+    strata = defaultdict(list)
+    with gzip.open(args.input, "rt", encoding="utf-8", newline="") as source:
+        reader = csv.DictReader(source, delimiter="\t")
+        missing = REQUIRED - set(reader.fieldnames or [])
+        if missing:
+            raise ValueError(f"Input is missing columns: {sorted(missing)}")
+        input_fields = list(reader.fieldnames)
+        for row in reader:
+            stats["input_unique_pairs"] += 1
+            validate_row(row)
+            key = pair_key(row)
+            if key in seen:
+                raise ValueError(f"Duplicate undirected pair in pair-level input: {key!r}")
+            seen.add(key)
+            tier = classify_tier(row)
+            if tier is None:
+                stats["non_p1_p2_pairs_excluded"] += 1
+                continue
+            if as_int(row, "multiword_endpoint_rows") > 0:
+                stats["multiword_p1_p2_pairs_excluded"] += 1
+                continue
+            if as_int(row, "affix_like_endpoint_rows") > 0:
+                stats["affix_like_p1_p2_pairs_excluded"] += 1
+                continue
+            status = row["morphynet_evidence_status"]
+            stratum = f"{tier}__{status}"
+            selection_hash = hashlib.sha256(
+                f"{args.seed}\0{stratum}\0{key[0]}\0{key[1]}".encode("utf-8")
+            ).hexdigest()
+            row["_sample_tier"] = tier
+            row["_sample_stratum"] = stratum
+            row["_selection_hash"] = selection_hash
+            strata[stratum].append(row)
+            stats[f"eligible_{tier}"] += 1
+
+    selected = []
+    stratum_summary = []
+    for stratum, rows in sorted(strata.items()):
+        rows.sort(key=lambda row: (row["_selection_hash"], row["endpoint_a_casefold"], row["endpoint_b_casefold"]))
+        chosen = rows[:args.sample_per_stratum]
+        selected.extend(chosen)
+        tier = chosen[0]["_sample_tier"] if chosen else stratum.split("__", 1)[0]
+        stratum_summary.append({
+            "stratum": stratum,
+            "tier": tier,
+            "population_pairs": len(rows),
+            "sampled_pairs": len(chosen),
+            "sample_pair_keys": [
+                [row["endpoint_a_casefold"], row["endpoint_b_casefold"]] for row in chosen
+            ],
+        })
+        stats[f"selected_{tier}"] += len(chosen)
+        stats[f"selected_{stratum}"] += len(chosen)
+
+    selected.sort(key=lambda row: (
+        row["_sample_tier"], row["_sample_stratum"], row["_selection_hash"]
+    ))
+    output_fields = list(dict.fromkeys(input_fields + [
+        "review_sample_rank", "review_tier", "review_stratum", "selection_hash",
+        "review_status", "human_decision", "approved",
+    ]))
+    # The source pair audit already carries pending/false fields. Keep them
+    # explicit and add a separate sample-review status.
+    with gzip.open(args.output, "wt", encoding="utf-8", newline="") as target:
+        writer = csv.DictWriter(target, fieldnames=output_fields, delimiter="\t", lineterminator="\n")
+        writer.writeheader()
+        for rank, row in enumerate(selected, 1):
+            out = dict(row)
+            out.update({
+                "review_sample_rank": rank,
+                "review_tier": row["_sample_tier"],
+                "review_stratum": row["_sample_stratum"],
+                "selection_hash": row["_selection_hash"],
+                "review_status": "pending_human_review",
+                "human_decision": "pending",
+                "approved": "false",
+            })
+            for key in ("_sample_tier", "_sample_stratum", "_selection_hash"):
+                out.pop(key, None)
+            writer.writerow(out)
+
+    stats["selected_unique_pairs"] = len(selected)
+    stats["human_approvals"] = 0
+    stats["production_approvals"] = 0
+    summary = {
+        "schema_version": 1,
+        "generated_by": "scripts/build_linguabase_anchor_pair_review_sample.py",
+        "source": args.input.as_posix(),
+        "selection": {
+            "seed": args.seed,
+            "sample_per_stratum": args.sample_per_stratum,
+            "sampling_unit": "unique undirected casefolded endpoint pair",
+            "strata": "P1/P2 tier crossed with MorphyNet evidence status",
+            "filters": [
+                "P1: both endpoints already occur in Boku",
+                "P2: one Boku endpoint plus active MorphyNet pair corroboration",
+                "multiword endpoint pairs excluded from this word-level sample",
+                "affix-like endpoint pairs excluded from this word-level sample",
+            ],
+            "deterministic_sha256_selection": True,
+        },
+        "policy": {
+            "linguabase_relations_remain_undirected": True,
+            "relation_type_not_inferred": True,
+            "morphynet_corroboration_is_not_approval": True,
+            "all_source_membership_provenance_preserved": True,
+            "multiword_and_affix_like_rows_remain_in_full_queue": True,
+            "sample_is_not_approval": True,
+            "human_approvals": 0,
+            "production_approvals": 0,
+        },
+        "stats": dict(stats),
+        "strata": stratum_summary,
+    }
+    args.summary.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    lines = [
+        "# Linguabase Boku-anchor family-pair review sample", "",
+        "This is a deterministic human-review worklist, not an approved family graph.", "",
+        f"- Eligible P1/P2 unique pairs: **{sum(v for k, v in stats.items() if k.startswith('eligible_')):,}**",
+        f"- Selected unique pairs: **{stats['selected_unique_pairs']:,}**",
+        f"- Sample size per populated stratum: **{args.sample_per_stratum:,}**",
+        f"- Seed: `{args.seed}`", "",
+        "## Strata", "",
+        "| Tier / evidence status | Population pairs | Sampled pairs |",
+        "|---|---:|---:|",
+    ]
+    lines.extend(
+        f"| {item['stratum']} | {item['population_pairs']:,} | {item['sampled_pairs']:,} |"
+        for item in stratum_summary
+    )
+    lines += [
+        "", "## Review constraints", "",
+        "- Linguabase relations remain undirected; no derivational direction or relation type is inferred.",
+        "- Active MorphyNet pair corroboration is a review signal, not an approval.",
+        "- Source membership IDs, original orientations, and provenance records are retained.",
+        "- Multiword and affix-like pairs are excluded from this WordCard-focused sample but remain in the full research queue.",
+        "- Every selected pair remains pending human review; no production approval is created.", "",
+    ]
+    args.report.write_text("\n".join(lines), encoding="utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, required=True)
+    parser.add_argument("--output", type=Path, default=Path("build/linguabase-anchor-pair-review-sample.tsv.gz"))
+    parser.add_argument("--summary", type=Path, default=Path("build/linguabase-anchor-pair-review-sample.json"))
+    parser.add_argument("--report", type=Path, default=Path("build/linguabase-anchor-pair-review-sample.md"))
+    parser.add_argument("--seed", default="boku-linguabase-anchor-pairs-2026-12-11-v1")
+    parser.add_argument("--sample-per-stratum", type=int, default=50)
+    args = parser.parse_args()
+    if args.sample_per_stratum < 1:
+        parser.error("--sample-per-stratum must be at least 1")
+    build(args)
+
+
+if __name__ == "__main__":
+    main()

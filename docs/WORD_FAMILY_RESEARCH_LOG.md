@@ -689,3 +689,21 @@
 - Documented the mixed English/French history of *misuse* and the noun-based prefixal formation of *reusable* from *usable*.
 - Research-only. No graph edges, seeds, human decisions, approvals, or production data changed.
 - Sources: Online Etymology Dictionary entries for use, useful, useless, usable, usage, user, misuse, utilize, utilization, and utility (accessed 2026-12-12).
+
+
+## 2026-12-12: Care / careful / careless family case study
+
+- Added [CARE_CAREFUL_CARELESS_FAMILY_CASE_STUDY_2026-12-12.md](CARE_CAREFUL_CARELESS_FAMILY_CASE_STUDY_2026-12-12.md).
+- Distinguished *care#noun* from *care#verb*: *careful* and *careless* are noun-based, while *caring* as a verbal noun/adjective derives from the verb.
+- Recorded the historical sense change in *careless* (originally “free from anxiety”) and the compound structures of *caretaker* and *caregiver*.
+- Kept *carer* pending a direct lexical source check. Research-only; no graph edges or approvals changed.
+- Sources: Online Etymology Dictionary entries for care, careful, carefully, carefulness, careless, caring, caretaker, and caregiver (accessed 2026-12-12).
+
+## 2026-12-12: Help / helpful / helpless family case study
+
+- Added [HELP_HELPFUL_HELPLESS_FAMILY_CASE_STUDY_2026-12-12.md](HELP_HELPFUL_HELPLESS_FAMILY_CASE_STUDY_2026-12-12.md).
+- Distinguished *helper* and *helping* from verb *help* versus *helpful* and *helpless* from noun *help*.
+- Documented *unhelpful* as an explicit un- + helpful formation and retained its related adverb/noun derivatives as candidates pending lexical/POS row checks.
+- Kept *self-help* as a compound and *helpmeet* for separate historical research.
+- Research-only; no graph edges, seeds, human decisions, approvals, or production data changed.
+- Sources: Online Etymology Dictionary entries for help, helper, helpful, helpless, and unhelpful (accessed 2026-12-12).

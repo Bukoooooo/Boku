@@ -173,12 +173,14 @@ def build(args):
             if key in seen:
                 raise ValueError(f"Duplicate undirected pair in pair-level input: {key!r}")
             seen.add(key)
-            if key[0] == key[1]:
-                stats["self_membership_pairs_excluded"] += 1
-                continue
             tier = classify_tier(row)
             if tier is None:
                 stats["non_p1_p2_pairs_excluded"] += 1
+                continue
+            # Count self-memberships only when they would otherwise qualify
+            # for the P1/P2 WordCard review sample.
+            if key[0] == key[1]:
+                stats["self_membership_pairs_excluded"] += 1
                 continue
             if as_int(row, "multiword_endpoint_rows") > 0:
                 stats["multiword_p1_p2_pairs_excluded"] += 1

@@ -120,6 +120,7 @@ class LinguabaseAnchorPairReviewSampleTests(unittest.TestCase):
             self.row("omicron", "suffix-like", both=1, active=1,
                      evidence="active_morphynet_pair_corroboration", affix=1, row_id="affix"),
             self.row("xi", "xi", both=1, evidence="no_morphynet_pair_match", row_id="self"),
+            self.row("upsilon", "upsilon", none=1, row_id="self-non-p1-p2"),
         ]
         with tempfile.TemporaryDirectory() as directory:
             selected, summary, report = self.run_build(
@@ -163,7 +164,7 @@ class LinguabaseAnchorPairReviewSampleTests(unittest.TestCase):
         self.assertEqual(by_pair[("eta", "theta")]["morphynet_graph_nonconnected_edge_count"], "1")
         self.assertEqual(summary["stats"]["multiword_p1_p2_pairs_excluded"], 1)
         self.assertEqual(summary["stats"]["affix_like_p1_p2_pairs_excluded"], 1)
-        self.assertEqual(summary["stats"]["non_p1_p2_pairs_excluded"], 2)
+        self.assertEqual(summary["stats"]["non_p1_p2_pairs_excluded"], 3)
         self.assertEqual(summary["stats"]["self_membership_pairs_excluded"], 1)
         self.assertTrue(summary["policy"]["self_membership_pairs_excluded_from_sample"])
         self.assertTrue(summary["policy"]["self_memberships_remain_in_full_queue"])
@@ -173,7 +174,7 @@ class LinguabaseAnchorPairReviewSampleTests(unittest.TestCase):
         self.assertEqual(summary["graph"]["total_graph_edge_count"], 4)
         self.assertEqual(summary["graph"]["selected_pairs_with_morphynet_edges"], 3)
         self.assertEqual(summary["graph"]["selected_pairs_without_morphynet_edges"], 1)
-        self.assertEqual(summary["source"]["input_unique_pair_count"], 9)
+        self.assertEqual(summary["source"]["input_unique_pair_count"], 10)
         self.assertIn("not an approved family graph", report)
 
     def test_sampling_is_deterministic_across_input_order(self):

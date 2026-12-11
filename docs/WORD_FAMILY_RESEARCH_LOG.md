@@ -333,3 +333,13 @@
 - The approved-family compiler emitted zero families because the human boundary ledger is intentionally empty. The combining-form queue contains 330 pending edges; the classified-affix queue contains 12,693 pending edges. Both have zero edge approvals.
 - Artifact #1144: `boku-word-family-research`, artifact ID `16524266077`, 507,989,071 bytes. A follow-up workflow #1145 was started to add the syllable coverage JSON/Markdown outputs that were omitted from #1144's artifact path list.
 - No production vocabulary, learner-facing family graph, or `main` branch was changed. At this checkpoint `main` remained at `7239046037bab9d05d838acbf42cbcee409306c9`.
+
+
+### Workflow #1144 additional structural-review counts
+
+- Named-family audit: 31 named families, 332 expected lemmas, 328 found, 4 missing; 3 families span multiple exploratory clusters. All 31 have external evidence notes.
+- Anchor-centred index: 15,444 Boku-anchor neighborhoods; 122,392 unique candidate members reachable from anchors; 25,821 candidate members are reachable from multiple Boku anchors. These are candidate paths, not approved memberships.
+- Anchor-overlap audit: 3,635 anchor pairs share candidate members; 3,169 have one-way reachability and one has mutual reachability. All 3,635 remain pending.
+- Named-family edge-cut audit examined 715 anchor pairs. It found 206 one-edge cuts, 181 two-edge cuts, and 78 three-edge cuts at or below the configured threshold; 119 cases involve placeholder cut endpoints. These structural cuts prioritize review but do not prove a linguistic family boundary.
+- Quarantined-edge alternate-path audit reviewed 14 edges: 6 have 8 alternative directed paths, while 8 have none. No quarantined edge was promoted.
+- MorphyNet source-base anomaly audit found 35 candidates: 19 concatenation-like source anomalies and 16 generic prefix placeholders. Thirty candidate bases are OEWN-attested, five are not; all 35 remain pending.

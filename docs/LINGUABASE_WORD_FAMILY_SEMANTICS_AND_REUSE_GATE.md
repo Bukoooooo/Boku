@@ -151,3 +151,15 @@ A row-level scan of the #1144 priority queue grouped endpoints using the same so
 - All P1/P2 rows have **zero multiword-endpoint flags and zero affix-like-endpoint flags**.
 
 This makes the 47,543 unique P1/P2 pairs the cleanest first human-review batch for Boku's existing vocabulary. It is still only a prioritized review set: sense matching, relationship semantics, evidence independence, and explicit human adjudication remain required. No pair is approved.
+
+
+The 47,543-pair P1/P2 population breaks down into four evidence strata:
+
+| Tier / MorphyNet evidence status | Population pairs |
+|---|---:|
+| P1, no MorphyNet pair match | 22,104 |
+| P1, active MorphyNet pair corroboration | 3,204 |
+| P1, quarantined-only MorphyNet match | 5 |
+| P2, active MorphyNet pair corroboration | 22,230 |
+
+There are no P1/P2 mixed-evidence pairs in this run. With a deterministic sample cap of 50 per populated stratum, the planned review sample contains 155 pairs (50 + 50 + 5 + 50). This deliberately samples the tiny quarantined-only stratum in full while keeping the larger strata manageable.

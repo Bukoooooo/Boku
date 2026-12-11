@@ -445,3 +445,10 @@
 - The 47,543 P1/P2 pairs include 526 self-membership pairs, all in P1/no-MorphyNet. Excluding them leaves 47,017 eligible WordCard review pairs.
 - The four sample strata are 21,578 P1/no-MorphyNet, 3,204 P1/active, 5 P1/quarantined-only, and 22,230 P2/active. The 155-pair sample remains 50 + 50 + 5 + 50.
 - Self-memberships remain preserved in the full research audit but are excluded from the WordCard review sample.
+
+
+### Linguabase sample spot-check caveats
+
+- The deterministic sample includes active MorphyNet matches such as `great ↔ greater` (adjective comparative ambiguity) and `bite ↔ biting` (possible participial/inflectional ambiguity). These require exact POS/sense review despite active pair corroboration.
+- The five P1/quarantined-only pairs are `till/until`, `butt/abut`, `gather/together`, `afford/forth`, and `internet/network`; their MorphyNet records remain quarantined.
+- These are individual sample observations, not dataset-wide error estimates. They reinforce the no-auto-approval and inflection-separation rules.

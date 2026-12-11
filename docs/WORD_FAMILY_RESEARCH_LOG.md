@@ -575,3 +575,11 @@
 - The `form` seed spans five clusters. A common Latin `forma/formare` history supports a broad etymological grouping, but does not justify flattening all prefixed verbs into direct derivatives of English `form`.
 - Four expected forms absent from the derivational graph are participial forms (`disorganized`, `underdeveloped`, `redeveloped`, `mismanaged`) rather than obvious missing derivational lemmas. This reveals that future seed data should distinguish lemmas, inflected forms, and lexicalized participle candidates.
 - Proposed keeping derivation, inflection, shared etymological root, and semantic/lexical relatedness in separate relation layers. No edges or families were approved, rejected, or changed.
+
+
+## 2026-12-12: Classified-affix automated triage spot-check
+
+- Added [CLASSIFIED_AFFIX_TRIAGE_SPOT_CHECK_2026-12-12.md](CLASSIFIED_AFFIX_TRIAGE_SPOT_CHECK_2026-12-12.md) documenting the generated 12,688-edge queue and review priorities.
+- Inspected all 13 records triaged as likely inflectional/non-derivational: one irregular participle (`forgive → forgiven`), ten negative contractions with `-n't`, one historical irregular/lexicalized modal relation (`owe → ought`), and one archaic person/number inflection (`shall → shalt`). They remain pending human review.
+- Inspected the sole likely-wrong-analysis case: `abduce → abduct` with proposed `-t`. The cited etymology suggests `abduct` is probably a back-formation from `abduction`; historical relatedness does not support the proposed directed suffix analysis.
+- The 8,185 likely-formation and 2,626 sense-review labels remain automated triage only. All 12,688 human decisions remain pending; no approvals or production data changed.

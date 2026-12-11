@@ -233,7 +233,7 @@ test('homepage history shows three recent WordCards with an expandable full list
   assert.ok(!toggle.classList.contains('hidden'), 'show-all control should appear when more than three entries exist');
   assert.equal(toggle.textContent, 'Show all history');
   toggle.click();
-  assert.equal(list.querySelectorAll('.word-card').length, 5, 'show-all should reveal the full history');
+  assert.equal(list.querySelectorAll('.word-card').length, 4, 'show-all should reveal every previous word except the active WordCard');
   assert.equal(toggle.textContent, 'Show less');
   toggle.click();
   assert.equal(list.querySelectorAll('.word-card').length, 3, 'show-less should restore the compact homepage history');

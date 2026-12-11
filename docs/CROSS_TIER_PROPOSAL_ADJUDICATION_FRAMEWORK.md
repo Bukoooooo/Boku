@@ -37,7 +37,8 @@ Each proposal should receive one primary *research interpretation* and any appli
 | `INFLECTION_OR_VARIANT` | Difference is grammatical inflection, number, comparison, spelling, or lexical variant rather than derivation | Lexical/grammatical sources identify the relevant paradigm or variant | Importing it into a derivational tree |
 | `SENSE_OR_POS_MISMATCH` | Source and target senses or POS do not support the proposed analysis | Sense-level dictionary evidence and source POS audit | Treating lemma-level gloss similarity as proof |
 | `SOURCE_ANOMALY` | Raw source endpoint is a placeholder, concatenated string, unresolved node, or other source-integrity issue | Exact raw source row and pinned source file | Splitting, correcting, or replacing the source string without provenance |
-| `UNRELATED_OR_FALSE` | Available positive evidence indicates the proposed source and target are unrelated or that the candidate edge is a false analysis | Independently documented, incompatible formation histories or an attested different base for the target | Treating a missing dictionary match or lack of evidence as proof of unrelatedness |\n| `UNRESOLVED` | Available evidence does not establish a defensible formation or direction | Explicitly record the missing evidence and next source needed | Filling gaps with spelling similarity, guesswork, or automated confidence |
+| `UNRELATED_OR_FALSE` | Available positive evidence indicates the proposed source and target are unrelated or that the candidate edge is a false analysis | Independently documented, incompatible formation histories or an attested different base for the target | Treating a missing dictionary match or lack of evidence as proof of unrelatedness |
+| `UNRESOLVED` | Available evidence does not establish a defensible formation or direction | Explicitly record the missing evidence and next source needed | Filling gaps with spelling similarity, guesswork, or automated confidence |
 
 A proposal may need multiple flags. For example, a technical coinage can be both `COMBINING_FORM` and `ANALOGICAL_OR_CONTRASTIVE`; a historical participial formation can be both `HISTORICAL_FORMATION` and `LAYERED_DERIVATION`. Do not force mixed formations into one oversimplified class.
 
@@ -152,14 +153,14 @@ Never collapse these into a single “completed” or “accuracy” percentage.
 
 ## 8. Current safety baseline
 
-At the time this framework was prepared:
+Latest reconciled safety baseline:
 
-- 188 proposals are in the run #887 boundary batch.
-- 188 remain pending human decisions.
-- 0 approved and 0 rejected.
-- 0 exact directed OEWN derivation-pair matches in the audited snapshot.
-- Source-row audit: 150 exact six-field matches, 4 normalized matches, 18 POS-enrichment review statuses, 16 placeholder-endpoint unresolved statuses, 0 substantive source-row field mismatches, and 0 unverified proposals.
-- POS enrichment and placeholder diagnostics overlap other anomaly categories; do not sum them as mutually exclusive buckets.
+- Workflow #1083 contains 195 proposals: 30 with both endpoints attested by OEWN at the proposed POS, 117 with exactly one endpoint attested, and 48 with neither endpoint attested. Nineteen proposals contain placeholder endpoints. These are lexical-attestation counts, not validity rankings.
+- All 195 proposals remain pending human decisions; 0 approved, 0 rejected, and 0 production approvals.
+- The #1083 source-row audit reports 0 field mismatches and 0 unverified proposals. The 188-case #887 tier table above is retained only as the historical baseline.
+- A later structured-preassessment file contains 71 provisional records: 3 E0, 33 E2, 32 E3, and 3 E4 after evidence-level calibration. These are research classifications, not human adjudications.
+- The 7 proposals added between #887 and #1083 have individual research notes; see `docs/POST_RUN_1083_AUDIT_AND_NEW_BOUNDARY_PROPOSALS.md`.
+- Lexical-attestation tiers, source-anomaly flags, and preassessment classes are different dimensions; do not add them as if they were mutually exclusive buckets.
 - No raw MorphyNet source row, human decision, approved family edge, learner-facing vocabulary, production app file, or `main` branch is changed by this protocol.
 
 ## 9. Next implementation task

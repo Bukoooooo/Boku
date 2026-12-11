@@ -109,6 +109,8 @@ class LinguabaseAnchorPairReviewSampleTests(unittest.TestCase):
         self.assertEqual(summary["stats"]["affix_like_p1_p2_pairs_excluded"], 1)
         self.assertEqual(summary["stats"]["non_p1_p2_pairs_excluded"], 2)
         self.assertEqual(summary["stats"]["self_membership_pairs_excluded"], 1)
+        self.assertTrue(summary["policy"]["self_membership_pairs_excluded_from_sample"])
+        self.assertTrue(summary["policy"]["self_memberships_remain_in_full_queue"])
         self.assertEqual(summary["stats"]["human_approvals"], 0)
         self.assertEqual(len(summary["source"]["sha256"]), 64)
         self.assertEqual(summary["source"]["input_unique_pair_count"], 9)

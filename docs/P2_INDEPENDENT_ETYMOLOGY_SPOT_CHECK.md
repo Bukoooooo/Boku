@@ -197,3 +197,12 @@ The sources located in this follow-up confirm attested use and the stated format
 - *Chronoportation* is analysed as `chrono-` + `teleportation`; published examples date to 1961 and 1988, but the explicit formation analysis is still Wiktionary-derived: https://en.wiktionary.org/wiki/chronoportation
 
 **Interpretation:** Both are plausible coined technical/fictional formations, but retain their specialized register and keep the current decisions pending until a primary coinage source or independent historical dictionary corroborates the segmentation.
+
+
+### `minibus#noun → midibus#noun`: independent formation-shape check
+
+The existing Wiktionary analysis says `mid-` + `minibus`, but an independent German-language academic discussion describes *midibus* as deliberate wordplay: the vehicle class sits between the larger bus and the minibus, so the *minibus* is playfully recast as a *midibus* using the idea of *midway*. A separate 2003 design paper also defines the midibus as a new class between minibus and bus:
+- https://www.romanistik.uni-jena.de/iromedia/2440/band-4-fit.pdf#page=19
+- https://www.designsociety.org/download-publication/19908/the_conceptual_design_of_the_mercedes_-_benz_concept_midibus_using_methodic_design#page=1
+
+**Interpretation:** The minibus is a plausible model/base contributor, but the evidence supports a coined size-contrast wordplay more clearly than a routine additive `mid-` prefix. Reclassify the proposed relationship as analogical/contrastive for review; do not silently assume a canonical morpheme boundary. The edge remains pending.

@@ -311,3 +311,10 @@
 - The en_US data is derived from CMUdict through a CMUdict-to-IPA conversion and is not independent corroboration of CMUdict. The en_UK data is derived from ipacards, identified by IPA-dict as GPL-3.0; the repository-wide MIT licence does not override third-party dataset licences.
 - IPA-dict supplies pronunciation transcriptions, not orthographic syllable boundaries. It is not a replacement for a syllabification dataset.
 - No pronunciation data was imported; no Boku vocabulary, production metadata, or application files changed.
+
+
+## 2026-12-11: Syllable audit artifact wiring correction
+
+- The successful workflow #1144 ran the syllable coverage audit, but its JSON/Markdown outputs were missing from the uploaded artifact file list.
+- Updated `.github/workflows/word-family-generator.yml` to include `build/boku-syllable-coverage-audit.json` and `build/boku-syllable-coverage-audit.md` in the research artifact.
+- This is an artifact-publication correction only. It does not change the syllable audit logic, production metadata, or any approvals.

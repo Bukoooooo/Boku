@@ -45,6 +45,10 @@
 - UDer lists 13,813 lexemes, 7,855 relations, and 5,958 families under CC BY-NC-SA 3.0.
 - Boku use: not suitable for a production dataset where commercial use is intended or may later be introduced.
 
+## Repository-level licensing boundary
+
+The current repository root has no `LICENSE` file. `THIRD_PARTY_NOTICES.md` records licences for selected third-party materials, but it does not declare a licence for Boku's own code or dataset. Do not infer an overall Boku licence or compatibility with OSL, CC BY-SA, or other source terms from the repository being public. The project owner should make a separate licensing decision before adopting resources with reciprocal or share-alike obligations. This audit does not add or change a repository licence.
+
 ## Source-selection decision
 
 No additional resource is promoted to Boku production. Linguabase v1.1 (CC0) remains a useful low-friction discovery source, while MorphyNet remains the principal typed derivational source. WordNet/OEWN and independent dictionary or etymological evidence should be used for verification. Every source must retain its own lineage so a derivative dataset is not counted as independent corroboration.

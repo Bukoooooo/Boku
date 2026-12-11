@@ -500,3 +500,6 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - The English Morpho-Semantic Database in UDer is listed at 13,813 lexemes and 7,855 relations under CC BY-NC-SA 3.0, so it is not a production-ready commercial-use source.
 - Overall decision: no new source is promoted to Boku production. Linguabase CC0 remains the best low-friction discovery input; MorphyNet remains the main typed derivational source, with WordNet/OEWN and independent dictionary/etymology evidence used for verification. Preserve source lineage so derived resources do not count as independent corroboration.
 - Sources: https://clipdemos.umiacs.umd.edu/catvar/ ; https://github.com/nizarhabash1/catvar ; https://ufal.mff.cuni.cz/universal-derivations ; https://ling.fixie.tools/morphology/data ; https://github.com/hugomailhot/MorphoLex-en/blob/master/LICENSE.md ; https://catalog.ldc.upenn.edu/LDC96L14 ; https://lukyjanek.github.io/publications/2018-techrep-dermorpho.pdf
+
+
+- Additional licensing boundary noted: the repository root currently has no `LICENSE` file. `THIRD_PARTY_NOTICES.md` covers selected third-party sources but does not declare a licence for Boku's own code or data. No overall licence or compatibility with reciprocal/share-alike datasets is assumed; the project owner must decide separately.

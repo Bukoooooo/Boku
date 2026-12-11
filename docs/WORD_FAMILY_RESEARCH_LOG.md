@@ -480,3 +480,11 @@
 
 - The sampled pair `solid/solidarity` is historically related through Latin `solidus`, but *solidarity* entered English from French `solidarité` via `solidaire` and `solide`.
 - This is a shared etymological base, not a direct English `solid → solidarity` derivation. Keep it out of the direct derivational graph unless a separate historical/cognate relation type is supported.
+
+
+## 2026-12-11: CMUdict-derived syllable-count licensing clarified
+
+- Confirmed the `pysyllables` package code is MIT, but its count table is derived from CMUdict by counting lexical stress markers.
+- CMUdict's data has its own BSD-2-Clause-style notice and disclaimer; CMU states commercial and research use are unrestricted and requests acknowledgement.
+- If Boku redistributes derived counts, preserve the CMU copyright/license notice and disclaimer and acknowledge Carnegie Mellon University. Do not treat the pysyllables MIT code license as replacing the underlying data terms.
+- Added the distinction to `docs/SYLLABIFICATION_SOURCE_SEMANTICS_AND_REUSE_AUDIT.md`. No count data was imported or changed.

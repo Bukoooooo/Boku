@@ -1278,12 +1278,104 @@ body.midnight-purple #mobileSettingsPage #headerControls .field{background:linea
 body.portfolio-noir #mobileSettingsPage{background:radial-gradient(ellipse at 15% 0%,rgba(52,37,192,.25),transparent 42%),linear-gradient(145deg,#020203,#101117 55%,#020203)}
 body.portfolio-noir #mobileSettingsPage .mobile-settings-header{background:linear-gradient(115deg,rgba(13,14,25,.98),rgba(5,5,10,.98) 55%,rgba(23,46,105,.97));border-color:rgba(145,6,213,.30)}
 body.portfolio-noir #mobileSettingsPage #headerControls .field{background:linear-gradient(145deg,rgba(18,18,25,.98),rgba(8,8,12,.99));border-color:rgba(247,243,248,.12)}
+
+/* Darkroom theme: monochrome editorial styling inspired by Darkroom's minimal, image-led identity. */
+body.darkroom{
+ --bg:#101010;--panel:#191919;--panel2:#242424;--text:#f2f0eb;--muted:#aaa7a0;
+ --line:#393936;--accent:#e6e1d7;--good:#b8c7b5;--bad:#d78d86;
+ background:#101010;color:var(--text);
+}
+body.darkroom:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.11;
+ background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px);
+ background-size:100% 5px;
+}
+body.darkroom header{
+ background:#111;border-bottom:1px solid #454541;box-shadow:none;
+}
+body.darkroom .brand img{filter:grayscale(1) contrast(1.12)}
+body.darkroom .header-nav{border-color:#393936}
+body.darkroom .navtabs button,
+body.darkroom header .header-nav button{
+ background:#191919;border:1px solid #44443f;color:#d9d6cf;border-radius:5px;
+ box-shadow:none;text-transform:uppercase;letter-spacing:.045em;font-size:11px;
+}
+body.darkroom .navtabs button.active,
+body.darkroom header .header-nav button.active,
+body.darkroom button.primary{
+ background:#eeeae1;border:1px solid #eeeae1;color:#111;
+ box-shadow:none;font-weight:800;
+}
+body.darkroom button:hover{border-color:#e6e1d7;box-shadow:none}
+body.darkroom input,body.darkroom select,body.darkroom textarea{
+ background:#171717;border:1px solid #484844;color:#f2f0eb;border-radius:5px;
+}
+body.darkroom input:focus,body.darkroom select:focus,body.darkroom textarea:focus,
+body.darkroom button:focus-visible{outline-color:#e6e1d7}
+body.darkroom .toolbar,
+body.darkroom .toolbar.separated .field,
+body.darkroom .word-card,
+body.darkroom .word-history-panel,
+body.darkroom .lesson-panel,
+body.darkroom .add-panel,
+body.darkroom .home-explore{
+ background:#191919;border:1px solid #393936;border-radius:7px;
+ box-shadow:none;
+}
+body.darkroom .featured-word-panel,
+body.darkroom .part-legend,
+body.darkroom .practice-row,
+body.darkroom .morph-card,
+body.darkroom .rule,
+body.darkroom .lesson-quiz{
+ background:#20201e;border:1px solid #55534d;border-radius:6px;
+ box-shadow:none;
+}
+body.darkroom .word-card{border-radius:7px}
+body.darkroom .chunks{color:#e6e1d7}
+body.darkroom .browse-word-tile,
+body.darkroom .topic-card{
+ background:#181818;border:1px solid #3b3b37;border-radius:5px;box-shadow:none;
+}
+body.darkroom .browse-word-tile:hover,
+body.darkroom .topic-card:hover{
+ background:#292925;border-color:#e6e1d7;color:#fff;
+}
+body.darkroom .browse-letter-heading{color:#e6e1d7;letter-spacing:.08em;text-transform:uppercase}
+body.darkroom .browse-alphabet{
+ background:#141414;border:1px solid #393936;box-shadow:none;
+}
+body.darkroom .tag{border:1px solid #55534d;background:#222;color:#dedbd3;border-radius:3px}
+body.darkroom .answer-input-wrap input,
+body.darkroom .practice-entry input{background:#111;border-color:#55534d}
+body.darkroom .answer-input-wrap .answer-check.primary{background:#eeeae1;color:#111;border-color:#eeeae1}
+body.darkroom .mobile-bottom-nav,
+body.darkroom .mobile-more-panel{
+ background:#111;border-color:#454541;box-shadow:0 -6px 18px rgba(0,0,0,.32);
+}
+body.darkroom .mobile-bottom-nav button.active{color:#f2f0eb}
+body.darkroom .mobile-more-panel button{background:#1b1b1b;border:1px solid #44443f}
+body.darkroom .mobile-more-panel button.primary{background:#eeeae1;color:#111}
+body.darkroom .header-controls{border-color:#454541}
+body.darkroom .word-family{border-color:#393936}
+body.darkroom .featured-word-panel .word-card{border-color:#77736a}
+body.darkroom .word-pending-note{background:#222;border-color:#55534d}
+body.darkroom .section-title,
+body.darkroom h1,body.darkroom h2,body.darkroom h3{letter-spacing:-.035em}
+@media(max-width:600px){
+ body.darkroom header{background:#111}
+ body.darkroom .word-card,body.darkroom .lesson-panel{border-radius:7px}
+ body.darkroom #mobileSettingsPage{background:#101010}
+ body.darkroom #mobileSettingsPage .mobile-settings-header{background:#111;border-bottom:1px solid #454541}
+ body.darkroom #mobileSettingsPage .mobile-settings-close{background:#202020;border:1px solid #55534d;color:#f2f0eb}
+}
+
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><button type="button" id="mobileHeaderSearch" class="mobile-header-search" aria-label="Search words"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span>Search</span></button></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
 <button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="headerControls">⚙ Settings</button><section id="headerControls" class="header-controls hidden" aria-label="Audio and display settings">
  <div class="field"><label for="voice">Audio voice</label><select id="voice"><option value="">Default English voice</option></select></div>
- <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="light">Bright</option><option value="midnight-purple">Midnight Purple</option><option value="ocean-blue">Ocean Blue</option><option value="forest-green">Forest Green</option><option value="rose-quartz">Rose Quartz</option><option value="portfolio-noir">Portfolio Noir</option></select></div>
+ <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="light">Bright</option><option value="midnight-purple">Midnight Purple</option><option value="ocean-blue">Ocean Blue</option><option value="forest-green">Forest Green</option><option value="rose-quartz">Rose Quartz</option><option value="portfolio-noir">Portfolio Noir</option><option value="darkroom">Darkroom</option></select></div>
  <div class="field"><label for="brightness">Brightness · <span id="brightLabel">100%</span></label><input id="brightness" type="range" min="65" max="125" value="100"></div>
  <div class="field setting-check"><label for="highlightPartsDefault">Highlight verified Prefix / Suffix by default</label><input id="highlightPartsDefault" type="checkbox"></div>
  </section><div class="navtabs header-nav"><div class="navtabs-main"><button id="tabWords" class="active">Home</button><button id="tabTopics" type="button">Vocabulary Topics</button><button id="tabBrowse" type="button">Browse</button><button id="tabBuild">Prefixes &amp; Suffixes</button><button id="tabPartPractice">Suffix and Prefix Practice List</button><button id="tabTransform">Spelling Transformations</button><button id="tabCheat">Spelling Rules and Explanations</button><button id="addToggle" type="button">＋ Add Word</button></div>
@@ -4074,7 +4166,7 @@ document.addEventListener('click',event=>{if(!$('headerWordSearchWrap').contains
 
 
 
-function applyTheme(value){['light','midnight-purple','ocean-blue','forest-green','rose-quartz','portfolio-noir'].forEach(name=>document.body.classList.toggle(name,value===name));const colors={'midnight-purple':'#191925','ocean-blue':'#172536','forest-green':'#17251f','rose-quartz':'#281923','portfolio-noir':'#020203','light':'#eef0f4'};const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=colors[value]||'#17191e';}
+function applyTheme(value){['light','midnight-purple','ocean-blue','forest-green','rose-quartz','portfolio-noir','darkroom'].forEach(name=>document.body.classList.toggle(name,value===name));const colors={'midnight-purple':'#191925','ocean-blue':'#172536','forest-green':'#17251f','rose-quartz':'#281923','portfolio-noir':'#020203','darkroom':'#101010','light':'#eef0f4'};const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=colors[value]||'#17191e';}
 $('theme').onchange=()=>{applyTheme($('theme').value);persist();};
 $('brightness').oninput=()=>{$('brightLabel').textContent=$('brightness').value+'%';document.body.style.filter=`brightness(${$('brightness').value/100})`};
 function openAddWordWindow(){

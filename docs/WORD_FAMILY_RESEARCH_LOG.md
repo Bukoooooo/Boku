@@ -503,3 +503,9 @@
 - The deterministic P1/P2 sample now joins selected pairs to the directed MorphyNet graph.
 - Each sampled row carries exact source/target lemma and POS, original POS annotation/resolution, morpheme type/label, graph partition/reason, validation review reasons, MorphyNet source row IDs, source checksum, and approval state.
 - The sample summary records the directed-graph checksum and selected-pair edge coverage. This makes POS and inflection review practical without treating Linguabase's undirected membership as directional.
+
+
+### Syllable source revisions pinned
+
+- #1145 used `voberoi/pysyllables` commit `e1950ac306975f5d197bca7ad5ed9b0c680b0fb2` and CMUdict `cmudict-0.7b` commit `042e84a2afdae37ab91723dd552dc52aa5616a28`.
+- The pysyllables table uses the first pronunciation only; the Boku audit separately evaluates all CMUdict pronunciation variants and flags count differences for review.

@@ -408,3 +408,10 @@
 - 2,632 pairs have an affix-like endpoint; 1,789 source self-memberships and 366,976 duplicate membership rows also require explicit handling.
 - Recommendation: preserve all rows for research, but later partition single-word pairs from phrase/compound, affix-like, self-membership, duplicate, and unresolved/quarantined cases before any learner-facing export.
 - No source memberships were deleted, approved, or imported.
+
+
+## 2026-12-11: Linguabase Boku-anchor priority counts
+
+- Added priority-tier counts to `docs/LINGUABASE_WORD_FAMILY_SEMANTICS_AND_REUSE_GATE.md`.
+- The queue contains 39,007 P1 source rows with both endpoints in Boku and 40,077 P2 rows with one Boku endpoint plus active MorphyNet pair corroboration. The remaining 4.16 million rows are lower-priority discovery strata.
+- These are source-row counts, not distinct approved edges. P1/P2 still require sense, relation-type, multiword, affix-like, and provenance checks. Cross-source matches are not human approval or assumed independent evidence.

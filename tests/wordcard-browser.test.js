@@ -13,10 +13,9 @@ async function createApp(storage = {}) {
   const speech = { spoken: [], getVoices: () => [], cancel() {}, speak(item) { this.spoken.push(item.text); } };
   const dom = new JSDOM(html, {
     url: 'https://boku.test/',
-    runScripts: 'dangerously',
+    runScripts: 'outside-only',
     pretendToBeVisual: true,
     beforeParse(window) {
-      Object.entries(storage).forEach(([key, value]) => window.localStorage.setItem(key, JSON.stringify(value)));
       Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: speech });
       window.SpeechSynthesisUtterance = function (text) { this.text = text; };
       window.fetch = async (url) => {
@@ -30,7 +29,10 @@ async function createApp(storage = {}) {
       window.alert = () => {};
     }
   });
-  await new Promise(resolve => dom.window.addEventListener('load', resolve, { once: true }));
+  Object.entries(storage).forEach(([key, value]) => dom.window.localStorage.setItem(key, JSON.stringify(value)));
+  [...dom.window.document.querySelectorAll('script')].forEach(script => {
+    if (!script.src) dom.window.eval(script.textContent);
+  });
   await new Promise(resolve => {
     const started = Date.now();
     const poll = () => {

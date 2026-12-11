@@ -86,6 +86,7 @@ class LinguabaseAnchorPairReviewSampleTests(unittest.TestCase):
                      evidence="active_morphynet_pair_corroboration", multiword=1, row_id="multi"),
             self.row("omicron", "suffix-like", both=1, active=1,
                      evidence="active_morphynet_pair_corroboration", affix=1, row_id="affix"),
+            self.row("xi", "xi", both=1, evidence="no_morphynet_pair_match", row_id="self"),
         ]
         with tempfile.TemporaryDirectory() as directory:
             selected, summary, report = self.run_build(Path(directory), rows, "sample")
@@ -107,9 +108,10 @@ class LinguabaseAnchorPairReviewSampleTests(unittest.TestCase):
         self.assertEqual(summary["stats"]["multiword_p1_p2_pairs_excluded"], 1)
         self.assertEqual(summary["stats"]["affix_like_p1_p2_pairs_excluded"], 1)
         self.assertEqual(summary["stats"]["non_p1_p2_pairs_excluded"], 2)
+        self.assertEqual(summary["stats"]["self_membership_pairs_excluded"], 1)
         self.assertEqual(summary["stats"]["human_approvals"], 0)
         self.assertEqual(len(summary["source"]["sha256"]), 64)
-        self.assertEqual(summary["source"]["input_unique_pair_count"], 8)
+        self.assertEqual(summary["source"]["input_unique_pair_count"], 9)
         self.assertIn("not an approved family graph", report)
 
     def test_sampling_is_deterministic_across_input_order(self):

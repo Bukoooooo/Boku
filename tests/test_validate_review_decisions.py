@@ -120,6 +120,41 @@ class ArtifactAwareReviewValidatorTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertTrue(any("lacks an independently accepted edge decision" in item for item in report["errors"]))
 
+
+    def test_missing_graph_edge_endpoint_fails_closed(self):
+        graph = dict(self.graph)
+        graph["nodes"] = [self.graph["nodes"][0]]
+        result, report = self.run_validator(graph=graph)
+        self.assertEqual(result.returncode, 1)
+        self.assertTrue(any("graph edge endpoint target_node_id is absent" in item for item in report["errors"]))
+
+    def test_non_object_decision_record_fails_closed(self):
+        paths = {
+            "graph": self.root / "graph.json",
+            "manifest": self.root / "manifest.json",
+            "edge": self.root / "edge-decisions.json",
+            "membership": self.root / "membership-decisions.json",
+            "out": self.root / "report.json",
+        }
+        for key, value in {
+            "graph": self.graph,
+            "manifest": self.manifest,
+            "edge": ["not-an-object"],
+            "membership": [self.membership],
+        }.items():
+            paths[key].write_text(json.dumps(value), encoding="utf-8")
+        result = subprocess.run([
+            sys.executable, str(SCRIPT),
+            "--graph", str(paths["graph"]),
+            "--manifest", str(paths["manifest"]),
+            "--edge-decisions", str(paths["edge"]),
+            "--membership-decisions", str(paths["membership"]),
+            "--out", str(paths["out"]),
+        ], cwd=ROOT, capture_output=True, text=True)
+        report = json.loads(paths["out"].read_text(encoding="utf-8"))
+        self.assertEqual(result.returncode, 1)
+        self.assertTrue(any("record is not an object" in item for item in report["errors"]))
+
     def test_stale_anchor_fails_closed(self):
         membership = dict(self.membership)
         membership["anchor_node_ids"] = ["missing#noun"]

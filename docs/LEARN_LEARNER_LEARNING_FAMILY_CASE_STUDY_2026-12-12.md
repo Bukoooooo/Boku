@@ -8,7 +8,7 @@
 | Form | POS | Source-supported history | Boku treatment |
 |---|---|---|---|
 | learn | verb | Old English *leornian*, “get knowledge, study, read, think about,” from Proto-Germanic *lisnojanan*. | Inherited Germanic verb. |
-| learner | noun | Seed form; direct lexical entry not retrieved in this pass. | Candidate agent noun from learn#verb; hold pending direct source/POS check. |
+| learner | noun | Wiktionary analyzes it as learn + -er. | Candidate learn#verb → learner#noun; Wiktionary supports the formation. |
 | learning | noun | Old English *leornung*, verbal noun from *leornian*; “knowledge acquired by systematic study” from the mid-14th century. | Verbal noun/gerund, not a suffixal derivation. |
 | learned | adjective | Mid-14th century, past-participial adjective from learn in its former transitive sense. | Lexicalized participial adjective; distinct from verb inflection. |
 | learnedness | noun | Listed as a related form under *learned*. | Candidate learned#adjective → learnedness#noun; verify exact lexical/POS row. |
@@ -17,7 +17,7 @@
 | learnability | noun | Listed as a related form under *learnable*. | Candidate learnable#adjective → learnability#noun; verify exact lexical/POS row. |
 | unlearn | verb | Mid-15th century, un- “reverse, opposite of” + learn; “forget knowledge,” later “unteach.” | Strong prefixal candidate learn#verb → unlearn#verb. |
 | unlearned | adjective | Late 14th century, un- + learned; later also “not acquired by learning.” | Prefixal adjective based on learned, with an older historical form from *lere*; preserve both pathways. |
-| relearn | verb | Seed form; direct entry not retrieved in this pass. | Candidate re- + learn; hold pending lexical source check. |
+| relearn | verb | Wiktionary analyzes it as re- + learn and records the verb sense “learn again.” | Explicit prefixal candidate learn#verb → relearn#verb. |
 | unlearnt | participle | Listed as an occasional past tense and past participle variant of learn. | Inflectional form, not a derivative. |
 
 ## Candidate relation map
@@ -32,8 +32,8 @@
 | unlearned | adjective | learned#adjective or learn#verb participle | Historical alternatives; preserve ambiguity |
 | learnedness | noun | learned#adjective | Candidate; verify lexical/POS row |
 | learnedly | adverb | learned#adjective | Candidate; verify lexical/POS row |
-| learner | noun | learn#verb | Candidate agent noun; direct source required |
-| relearn | verb | learn#verb | Candidate; verify direct source |
+| learner | noun | learn#verb | Wiktionary supports learn + -er |
+| relearn | verb | learn#verb | Wiktionary supports re- + learn |
 | unlearnt | participle | learn#verb | Inflection only |
 
 ## Research conclusions
@@ -42,7 +42,7 @@
 2. *Learned* is a lexicalized past-participial adjective. *Unlearned* has historical ambiguity: the source traces one sense to un- + learned, while older *unlǣred* and *unlered* forms came from the separate Old English verb *lǣran/lere* “teach.”
 3. *Learnable* is explicitly learn + -able. *Learnability* is likely based on the adjective, but the exact entry should be verified before a graph decision.
 4. *Unlearn* is an explicit negative/reversative prefixal verb. *Unlearnt* is an inflectional variant, not a derivative.
-5. The seed's *learner* and *relearn* remain pending direct source/POS checks. No edge is approved for production.
+5. Wiktionary explicitly supports *learner* as learn + -er and *relearn* as re- + learn. No edge is approved for production.
 
 ## Sources
 
@@ -55,3 +55,5 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [unlearn](https://www.etymonline.com/word/unlearn)
 - [unlearned](https://www.etymonline.com/word/unlearned)
 - [learnt](https://www.etymonline.com/word/learnt)
+- [learner](https://en.wiktionary.org/wiki/learner)
+- [relearn](https://en.wiktionary.org/wiki/relearn)

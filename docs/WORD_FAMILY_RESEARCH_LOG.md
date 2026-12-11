@@ -423,3 +423,9 @@
 - 79,084 P1/P2 source rows reduce to 47,543 unique pairs: 25,313 P1 and 22,230 P2.
 - All P1/P2 rows have zero multiword-endpoint and zero affix-like-endpoint flags. The first-review set is therefore word-level at the endpoint-shape level.
 - The set still requires sense and relation-type adjudication; no pair was approved.
+
+
+### Linguabase P1/P2 evidence-stratum distribution
+
+- The 47,543 unique P1/P2 pairs comprise 22,104 P1 pairs with no MorphyNet match, 3,204 P1 pairs with active MorphyNet corroboration, 5 P1 pairs with quarantined-only matches, and 22,230 P2 pairs with active corroboration.
+- There are no mixed-evidence P1/P2 pairs in this audit. A 50-per-stratum deterministic sample will therefore contain 155 pairs, including all five quarantined-only P1 cases.

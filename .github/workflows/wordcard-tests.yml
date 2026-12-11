@@ -30,5 +30,7 @@ jobs:
         run: |
           node --check word-card.js
           node -e "const fs=require('fs');const h=fs.readFileSync('index.html','utf8');for(const m of h.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)){if(!/\bsrc\s*=/.test(m[1]))new Function(m[2]);}"
+      - name: Install browser test environment
+        run: npm install --no-save --no-package-lock jsdom@26
       - name: Run WordCard tests
-        run: node --test tests/word-card.test.js
+        run: node --test tests/*.test.js

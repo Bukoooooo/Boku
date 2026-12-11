@@ -122,7 +122,7 @@ test('provides a permanent selected-word display and routes family clicks to it'
   assert.match(html, /function renderSelectedWord\(/);
   assert.match(html, /function openFamilyWord\(target,fromBrowseList\)/);
   assert.match(html, /renderSelectedWord\(\);/);
-  assert.match(html, /openFamilyWord\(button\.dataset\.familyWord,container\.id==='wordList'\)/);
+  assert.match(html, /openFamilyWord\(target\.dataset\.familyWord,container\.id==='wordList'\)/);
   assert.doesNotMatch(html, /card\?\.scrollIntoView\(\{behavior:'smooth',block:'center'\}\)/);
   assert.match(html, /data-family-word=/);
   assert.ok(html.includes('let selectedPendingWord=saved.selectedPendingWord?{'));
@@ -178,4 +178,39 @@ test('places Add Word after the rules tab at the far right of the header navigat
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.match(html, /id="tabCheat"[^>]*>Spelling Rules and Explanations<\/button><button id="addToggle"/);
   assert.match(html, /header \.header-nav #addToggle\{margin-left:auto\}/);
+});
+
+test('migrates legacy favorite IDs to stable case-insensitive word keys', () => {
+  const words = [{ id: 's0', word: 'Beautiful' }, { id: 'c0', word: 'MyWord' }];
+  const favorites = WordCard.migrateFavorites(['s0', 'myword', 'unknown'], words);
+  assert.deepEqual(Array.from(favorites).sort(), ['beautiful', 'myword', 'unknown']);
+});
+test('favorite toggling uses a stable word key and can be reversed', () => {
+  const favorites = new Set();
+  assert.equal(WordCard.toggleFavorite(favorites, 'Beautiful'), true);
+  assert.equal(favorites.has('beautiful'), true);
+  assert.equal(WordCard.toggleFavorite(favorites, 'BEAUTIFUL'), false);
+  assert.equal(favorites.size, 0);
+});
+test('favorite button exposes its current state accessibly', () => {
+  const record = WordCard.createRecord('beautiful', {}, { id: 's0', word: 'beautiful', favorite: true });
+  const html = WordCard.render(record);
+  assert.match(html, /aria-pressed="true"/);
+  assert.match(html, /Remove from favorites/);
+});
+test('WordCard actions use delegated listeners and check answers inside the clicked card', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(html, /container\.addEventListener\('click'/);
+  assert.match(html, /check\(target\.dataset\.check,target\.closest\('\.word-card'\)\)/);
+  assert.match(html, /check\(answer\.dataset\.answer,answer\.closest\('\.word-card'\)\)/);
+  assert.match(html, /container\.dataset\.wordCardActionsBound==='true'/);
+  assert.match(html, /favorites\.has\(BokuWordCard\.favoriteKey\(w\.word\)\)/);
+});
+
+test('migrates favourites safely when the word array contains sparse slots', () => {
+  const words = [];
+  words[0] = { id: 's0', word: 'starter' };
+  words[2] = { id: 'v2', word: 'just' };
+  const favorites = WordCard.migrateFavorites(['v2'], words);
+  assert.deepEqual(Array.from(favorites), ['just']);
 });

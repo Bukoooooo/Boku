@@ -1,9 +1,9 @@
 THIRD-PARTY DATA NOTICES
 
-1. CMU Pronouncing Dictionary syllable counts
+1. CMU Pronouncing Dictionary (CMUdict) and pysyllables syllable counts
 The pronunciation-based syllable-count data is derived from the CMU Pronouncing Dictionary and distributed through pysyllables.
-Source: https://github.com/voberoi/pysyllables
-pysyllables is licensed under the MIT License.
+pysyllables source: https://github.com/voberoi/pysyllables
+pysyllables code/package is licensed under the MIT License. The MIT notice below applies to pysyllables.
 
 Copyright (c) 2019 Vikram Oberoi
 
@@ -25,31 +25,27 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-2. Brown Corpus part-of-speech wordlists
-Part-of-speech labels are also informed by wordlists from the Brown University Standard Corpus of Present-Day American English, compiled by Martin O'Leary in the syllpos project.
-Source: https://github.com/mewo2/syllpos
-The syllpos code and wordlists are licensed under the MIT License.
+Underlying CMUdict data:
+- Copyright (C) 1993-2015 Carnegie Mellon University.
+- Upstream licence: https://github.com/cmusphinx/cmudict/blob/master/LICENSE
+- CMUdict's upstream README states that research and commercial use are unrestricted and requests acknowledgement of the dictionary's origin.
+- CMUdict has its own BSD 3-Clause licence. The pysyllables MIT licence does not replace the underlying CMUdict terms. Any distribution containing CMUdict-derived syllable-count data must retain the CMUdict copyright notice, licence conditions, disclaimer, and requested acknowledgement. Include the upstream CMUdict LICENSE text with the distribution.
 
-Copyright (c) 2015 Martin O'Leary
+2. Brown Corpus / syllpos legacy provenance note
+The syllpos README says its wordlists are taken from the Brown University Standard Corpus of Present-Day American English and that syllable counts are taken from CMUdict:
+https://github.com/mewo2/syllpos
 
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-"Software"), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
+The syllpos LICENSE.md states that its code is MIT-licensed. It does not separately establish that Brown-Corpus-derived wordlists are MIT-licensed. The Brown Corpus itself is listed by NLTK as usable for non-commercial purposes only, and the Brown Corpus manual restricts printouts to bona fide non-profit research; commercial publishers and other non-academic organisations must obtain permission.
 
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
+Sources:
+- Brown Corpus package terms: https://github.com/nltk/nltk_data/blob/gh-pages/packages/corpora/brown.xml
+- Brown Corpus manual: https://listings.lib.msu.edu/public-corpora/cd421/manuals/brown/INDEX.HTM
+- NLTK dataset licence overview: https://github.com/nltk/nltk_data/blob/gh-pages/DATASET-LICENSES.md
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
-NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
-LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
-WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+Current Boku provenance check:
+- The current word-metadata.json source declaration identifies WordNet 3.1 plus manually tagged common function words as the POS sources.
+- No standalone syllpos/Brown wordlist directory is present in the current repository tree.
+- Therefore the Brown reference above is retained as a legacy/unverified provenance lead, not as a confirmed current production dependency. Do not import or redistribute Brown-derived wordlists, or use them in a commercial Boku release, without written permission and a separate rights review. Remove this legacy note only after confirming that no Brown-derived data remain in the committed vocabulary or metadata.
 
 3. WordNet lexical part-of-speech data
 WordNet 3.1 lexical index data is distributed through the moos/wordnet-db project.

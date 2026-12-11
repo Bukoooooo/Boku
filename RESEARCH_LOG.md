@@ -506,3 +506,12 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 
 
 - Workflow #1131 passed the schema-list validation but exposed a second exact-identity issue: the `could → chud` proposal preserves raw target POS `U`, while the preassessment had `unknown`. Corrected only that tuple to `U`; `shall → chell` remains `unknown` because that is the exact POS label in its generated proposal. Added a regression test requiring exact raw-POS preservation.
+
+
+## 2026-12-11 | Syllable/POS data provenance and licence audit
+
+- CMUdict has its own BSD 3-Clause licence and an upstream acknowledgement request. The pysyllables MIT licence applies to its package/code but does not replace CMUdict's underlying data licence. Corrected `THIRD_PARTY_NOTICES.md` to retain both sources and require the CMUdict notice in distributions containing derived syllable counts.
+- The syllpos README says its wordlists are taken from the Brown Corpus; its MIT LICENSE describes the code but does not separately license those corpus-derived wordlists. NLTK's Brown package metadata says non-commercial use only, and the Brown Corpus manual restricts corpus printouts to bona fide non-profit research and requires permission for commercial public use.
+- Current Boku `word-metadata.json` declares WordNet 3.1 and manual tagging as POS sources, and no standalone syllpos/Brown wordlist directory exists. Brown is therefore treated as legacy/unverified provenance, not a confirmed current production dependency. No Brown data was imported or changed.
+- Added `docs/THIRD_PARTY_DATA_PROVENANCE_AND_LICENSE_REVIEW.md` and corrected the Brown wording in `THIRD_PARTY_NOTICES.md`. No application data or `main` branch changed.
+- Sources: https://github.com/cmusphinx/cmudict/blob/master/LICENSE ; https://github.com/voberoi/pysyllables ; https://github.com/mewo2/syllpos ; https://github.com/nltk/nltk_data/blob/gh-pages/packages/corpora/brown.xml ; https://listings.lib.msu.edu/public-corpora/cd421/manuals/brown/INDEX.HTM

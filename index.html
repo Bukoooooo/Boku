@@ -126,7 +126,7 @@ header .header-nav #tabCheat{order:0;max-width:none;margin:0;font-weight:600}
 .part-toggle[aria-disabled="true"]{opacity:.35;cursor:help}
 .part-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .word-listen{display:inline-grid;place-items:center;width:34px;height:34px;min-height:34px;padding:4px;border-radius:8px;flex:0 0 auto}
-.word-listen img{display:block;width:23px;height:23px;object-fit:contain}
+.word-listen img{display:block;width:23px;height:23px;object-fit:contain}body.light .word-listen img{filter:invert(1)}
 @media(max-width:600px){header .header-nav{margin-top:10px;padding-top:8px}header .header-nav .navtabs-main{gap:5px}header .header-nav button{font-size:12px;padding:7px 9px;min-height:34px}}
 </style></head>
 <body>
@@ -134,7 +134,7 @@ header .header-nav #tabCheat{order:0;max-width:none;margin:0;font-weight:600}
  <div class="field"><label for="voice">Audio voice</label><select id="voice"><option value="">Default English voice</option></select></div>
  <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="light">Bright</option></select></div>
  <div class="field"><label for="brightness">Brightness · <span id="brightLabel">100%</span></label><input id="brightness" type="range" min="65" max="125" value="100"></div>
- <div class="field setting-check"><label for="highlightPartsDefault">Prefix / Suffix highlighting by default</label><input id="highlightPartsDefault" type="checkbox"></div>
+ <div class="field setting-check"><label for="highlightPartsDefault">Highlight verified Prefix / Suffix by default</label><input id="highlightPartsDefault" type="checkbox"></div>
  </section><div class="navtabs header-nav"><div class="navtabs-main"><button id="tabWords" class="active">Vocabulary Practice</button><button id="tabBuild">Prefixes &amp; Suffixes</button><button id="tabPartPractice">Suffix and Prefix Practice List</button><button id="tabTransform">Spelling Transformations</button><button id="addToggle" type="button">＋ Add Word</button><button id="tabCheat">Spelling Rules and Explanations</button></div></div></div></header>
 <main>
 <section class="toolbar separated" id="wordToolbar">

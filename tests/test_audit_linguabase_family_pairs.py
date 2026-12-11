@@ -81,9 +81,9 @@ class LinguabaseFamilyPairAuditTests(unittest.TestCase):
                 "headword_affix_like", "relative_affix_like",
             ]
             base = ["word", "words", "same-row", "1", "core", "no_morphynet_pair_match",
-                    "no_directed_pair_match", "no_directed_pair_match", "no_directed_pair_match", "false", "false", "false", "false", "false", "false"]
+                    "no_directed_pair_match", "no_directed_pair_match", "false", "false", "false", "false", "false", "false"]
             duplicate = ["word", "worded", "same-row", "1", "core", "no_morphynet_pair_match",
-                         "no_directed_pair_match", "false", "false", "false", "false", "false", "false"]
+                         "no_directed_pair_match", "no_directed_pair_match", "false", "false", "false", "false", "false", "false"]
             with gzip.open(source, "wt", encoding="utf-8", newline="") as fh:
                 writer = csv.writer(fh, delimiter="\t")
                 writer.writerow(fields)

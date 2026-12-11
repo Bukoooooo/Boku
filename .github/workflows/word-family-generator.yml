@@ -212,6 +212,8 @@ jobs:
             --report build/oewn-2025-audit.md
       - name: Audit full-source unanchored MorphyNet components
         run: python scripts/audit_unanchored_morphynet_components.py --source data/sources/morphynet-eng-derivational-v1.tsv --vocabulary vocabulary.json --families word-families.json --metadata word-metadata.json --scowl data/sources/esdb-en_US.txt --oewn-entries build/oewn-2025-lexical-entries.tsv.gz --out-json build/word-family-unanchored-components.json --out-gzip build/word-family-unanchored-components.jsonl.gz --report build/word-family-unanchored-components.md
+      - name: Build evidence-tiered unanchored component review queue
+        run: python scripts/build_unanchored_component_review_queue.py --input build/word-family-unanchored-components.jsonl.gz --out-json build/word-family-unanchored-component-review-queue.json --out-gzip build/word-family-unanchored-component-review-queue.jsonl.gz --report build/word-family-unanchored-component-review-queue.md
       - name: Join exact OEWN sense relations to Linguabase family pairs
         run: |
           python scripts/join_linguabase_pairs_oewn_evidence.py \
@@ -463,6 +465,9 @@ jobs:
             build/word-family-unanchored-components.json
             build/word-family-unanchored-components.jsonl.gz
             build/word-family-unanchored-components.md
+            build/word-family-unanchored-component-review-queue.json
+            build/word-family-unanchored-component-review-queue.jsonl.gz
+            build/word-family-unanchored-component-review-queue.md
             build/morphynet-oewn-near-match-audit.jsonl.gz
             build/morphynet-oewn-near-match-audit.json
             build/morphynet-oewn-near-match-audit.md

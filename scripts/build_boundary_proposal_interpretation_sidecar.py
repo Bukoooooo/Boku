@@ -28,7 +28,6 @@ SHAPE_HINTS = {
 }
 
 
-
 import re
 
 
@@ -54,21 +53,20 @@ def _plain_markdown(text):
 
 def read_research_notes(paths):
     notes = {}
-    unmatched = []
     for path in paths:
         kind = path.name.replace(".md", "")
         for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             if not line.lstrip().startswith("|") or "→" not in line:
                 continue
-            code_spans = re.findall(r"`([^`]+)`", line)
-            pair_text = next((span for span in code_spans if "→" in span and "#" in span), None)
-            pair = _normal_pair(pair_text) if pair_text else None
+            cells = line.strip().strip("|").split("|")
+            pair_text = cells[0].strip()
+            pair = _normal_pair(pair_text)
             if not pair:
                 continue
             links = [{"label": label.strip(), "url": url.strip()} for label, url in
                      re.findall(r"\[([^\]]+)\]\((https?://[^)]+)\)", line)]
-            cells = [_plain_markdown(cell) for cell in line.strip().strip("|").split("|")]
-            summary = " | ".join(cells[1:])[:1400]
+            clean_cells = [_plain_markdown(cell) for cell in cells]
+            summary = " | ".join(clean_cells[1:])[:1400]
             record = {
                 "document": path.as_posix(),
                 "line": line_number,

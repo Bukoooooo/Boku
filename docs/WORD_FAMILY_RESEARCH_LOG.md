@@ -1084,3 +1084,10 @@
 - Added the remaining curated `act` group forms to the combined case study: `acted` is an inflectional past/participle form, while `reactivate` is re- + `activate`, not directly re- + `act`.
 - Added source records to the named-family evidence ledger; all human decisions remain pending.
 - No active vocabulary, POS/morphology metadata, curated membership, graph edges, approvals, or production data changed.
+
+
+## 2026-12-12: Completed use curated-family member coverage
+
+- Expanded the use-family case study with the curated forms `reuse`, `reusable`, and `reuseable`.
+- Confirmed *reuse* is re- + use in both verb and noun uses; *reusable* is re- + usable; *reuseable* is an alternative spelling of *reusable*, not a separate derivational lemma.
+- Updated the primary evidence ledger and kept all decisions pending. No vocabulary or graph data changed.

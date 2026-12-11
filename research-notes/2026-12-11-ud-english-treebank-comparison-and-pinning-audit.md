@@ -135,3 +135,17 @@ The EWT statistics page reports 14 AUX lemmas and 15,925 AUX tokens, with be, ha
 Official sources:
 - English AUX documentation: https://universaldependencies.org/en/pos/AUX
 - EWT AUX statistics: https://universaldependencies.org/treebanks/en_ewt/en_ewt-pos-AUX.html
+
+
+## Particle and infinitive-marker boundary
+
+UD's general PART definition is deliberately restrictive: it is used only when a function word does not fit another POS category. English examples include negation not, clitic n't, the infinitive marker to, and possessive clitic 's. However, to is also an ADP in prepositional uses, and 's has more than one grammatical function. The word's use and tokenization must be represented, not inferred from its spelling alone.
+
+A frequent trap for a learner dictionary is the phrase-particle use in verbs such as give in or end up. UD does **not** tag these verbal particles as PART; they are analyzed as ADP or ADV by origin, with a language-specific compound:prt relation to the verb. This relation is not a derivational suffix and must not enter Boku's prefix/suffix or derivational-family graph.
+
+For Boku, keep grammatical particles, infinitive-marker uses, clitics, prepositions, and phrasal-verb particles as separate grammatical/use relationships. The visible WordCard may simplify the terminology, but its underlying evidence should preserve these distinctions.
+
+Official sources:
+- UD general PART definition: https://universaldependencies.org/u/pos/PART.html
+- English-specific syntax and compound:prt: https://universaldependencies.org/en/specific-syntax.html
+- English infinitive marker and clause marker: https://universaldependencies.org/en/dep/mark.html

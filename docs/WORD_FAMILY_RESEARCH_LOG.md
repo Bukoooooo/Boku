@@ -1021,3 +1021,11 @@
 - Key findings: *friendly* and *friendship* are separate derivatives of friend; *comfortable* and *acceptable* entered through French/Latin rather than simple modern English suffixation; *dependable* is depend + -able while *dependent/dependence* have borrowing histories; *appearance* is borrowed while *disappear → disappearance* is an English branch; *application/applicant* have Latin histories while *applicable → inapplicable* is a typed English branch.
 - Eighteen of the 24 curated-only families now have source-led case-study coverage. Six remain: believe, explain, know, science, strong, and train.
 - No curated membership, active vocabulary, metadata, graph edges, human decisions, or production data changed.
+
+
+## 2026-12-12: Fourth curated-only family extension batch and coverage completion
+
+- Added [CURATED_FAMILY_EXTENSION_CASE_STUDIES_4_2026-12-12.md](CURATED_FAMILY_EXTENSION_CASE_STUDIES_4_2026-12-12.md) for believe, explain, know, science, strong, and train.
+- Key findings: *belief* has an older Germanic noun history and spelling shaped by analogy with *believe*; *explanation* and *explanatory* have Latin/French histories; *knowledge* has an obscure second element and should not be segmented as know + -ledge; *strength* is an inherited Germanic abstract noun; *scientist* is an English hybrid coinage from Latin scientia; *trainer* and *trainee* are distinct agent/recipient formations from train.
+- All 24 curated-only family anchors now have source-led case-study coverage, either in the original named-family studies or the four extension batches.
+- This completes initial research coverage of all 31 named-family seeds and all 40 curated family anchors. It does not complete individual lexical/POS validation or human adjudication. No curated membership, active vocabulary, metadata, graph edges, human decisions, approvals, or production data changed.

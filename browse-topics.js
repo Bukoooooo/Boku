@@ -43,6 +43,8 @@
   root.innerHTML='<div class="topic-grid">'+visible.map(t=>'<button type="button" class="topic-card" data-topic-id="'+t.id+'"><strong>'+esc(t.name)+'</strong><span>'+esc(t.description)+'</span><small>'+topicMatches(t).length+' words in dictionary · Explore →</small></button>').join('')+'</div>';
   root.querySelectorAll('[data-topic-id]').forEach(button=>button.onclick=()=>{activeTopic=button.dataset.topicId;document.getElementById('topicSearch').value='';renderTopics()});
  }
+ let activeLetter='A';
+ const BROWSE_PAGE_SIZE=100;
  function renderAlphabeticalBrowse(){
   if(typeof wordView==='undefined'||wordView!=='browse')return;
   const query=document.getElementById('search').value.trim().toLowerCase();
@@ -50,23 +52,39 @@
   const favs=typeof favorites!=='undefined'?favorites:new Set();
   const list=allWords().filter(w=>(!query||w.word.toLowerCase().includes(query))&&(filter==='all'||(filter==='favorites'?favs.has(BokuWordCard.favoriteKey(w.word)):(filter==='custom'?w.custom:!w.custom&&w.group===Number(filter)))));
   list.sort((a,b)=>a.word.localeCompare(b.word,'en',{sensitivity:'base'}));
-  document.getElementById('browseTitle').textContent=query?'Search results for "'+document.getElementById('search').value.trim()+'"':(filter==='all'?'Browse all words':'Browse words');
-  document.getElementById('summary').textContent=list.length.toLocaleString()+' words · Alphabetical order';
-  const present=new Set(list.map(w=>w.word.charAt(0).toUpperCase()));
-  const jump='<nav class="browse-alphabet" aria-label="Jump to letter">'+alphabet.map(letter=>'<button type="button" data-letter-jump="'+letter+'" '+(present.has(letter)?'':'disabled')+'>'+letter+'</button>').join('')+'</nav>';
-  const groups=alphabet.map(letter=>{
-   const group=list.filter(w=>w.word.charAt(0).toUpperCase()===letter);if(!group.length)return '';
-   return '<section class="browse-letter-group" id="browse-letter-'+letter+'"><h3 class="browse-letter-heading">'+letter+'</h3>'+group.map(w=>'<button type="button" class="browse-word-tile" data-browse-word="'+esc(w.word)+'">'+esc(displayWord(w.word))+'</button>').join('')+'</section>';
-  }).join('');
+  const lettersPresent=new Set(list.map(w=>w.word.charAt(0).toUpperCase()));
+  if(!query&&!lettersPresent.has(activeLetter))activeLetter=alphabet.find(letter=>lettersPresent.has(letter))||'A';
+  const shown=query?list:list.filter(w=>w.word.charAt(0).toUpperCase()===activeLetter);
+  const pageCount=Math.max(1,Math.ceil(shown.length/BROWSE_PAGE_SIZE));
+  let page=Number(document.getElementById('wordPagination').dataset.page||0);
+  page=Math.min(Math.max(0,page),pageCount-1);
+  document.getElementById('wordPagination').dataset.page=String(page);
+  const start=page*BROWSE_PAGE_SIZE,end=Math.min(start+BROWSE_PAGE_SIZE,shown.length);
+  const pageItems=shown.slice(start,end);
+  document.getElementById('browseTitle').textContent=query?'Search results':(filter==='all'?'Browse words':'Browse · '+({favorites:'Favorites',custom:'My added words',1:'Foundations',2:'Everyday',3:'Challenging',4:'Advanced',5:'Expert'}[filter]||'Words'));
+  document.getElementById('summary').textContent=query
+   ? shown.length.toLocaleString()+' matching words · Search across the dictionary'
+   : shown.length.toLocaleString()+' words beginning with '+activeLetter+' · '+list.length.toLocaleString()+' words in this selection';
+  const jump='<nav class="browse-alphabet" aria-label="Choose starting letter">'+alphabet.map(letter=>'<button type="button" data-letter="'+letter+'" class="'+(letter===activeLetter&&!query?'active':'')+'" '+(lettersPresent.has(letter)?'':'disabled')+'>'+letter+'</button>').join('')+'</nav>';
   const root=document.getElementById('wordList');
-  root.innerHTML=jump+groups+(list.length?'':'<p class="muted">No words match this filter.</p>');
+  root.innerHTML=jump+(pageItems.length?pageItems.map(w=>'<button type="button" class="browse-word-tile" data-browse-word="'+esc(w.word)+'">'+esc(displayWord(w.word))+'</button>').join(''):'<p class="muted">No words match this letter or filter.</p>');
   root.querySelectorAll('[data-browse-word]').forEach(button=>button.onclick=()=>{const record=allWords().find(w=>w.word.toLowerCase()===button.dataset.browseWord.toLowerCase());if(record)openWordCard(record,true)});
-  root.querySelectorAll('[data-letter-jump]').forEach(button=>button.onclick=()=>document.getElementById('browse-letter-'+button.dataset.letterJump)?.scrollIntoView({behavior:'smooth',block:'start'}));
+  root.querySelectorAll('[data-letter]').forEach(button=>button.onclick=()=>{activeLetter=button.dataset.letter;document.getElementById('search').value='';document.getElementById('wordPagination').dataset.page='0';render()});
+  const pagination=document.getElementById('wordPagination');
+  pagination.classList.toggle('hidden',shown.length<=BROWSE_PAGE_SIZE);
+  document.getElementById('pageInfo').textContent='Page '+(page+1)+' of '+pageCount;
+  document.getElementById('prevPage').disabled=page===0;
+  document.getElementById('nextPage').disabled=page>=pageCount-1;
+  document.getElementById('prevPage').onclick=()=>{pagination.dataset.page=String(Math.max(0,page-1));render()};
+  document.getElementById('nextPage').onclick=()=>{pagination.dataset.page=String(Math.min(pageCount-1,page+1));render()};
  }
  const originalRender=render;
  render=function(){originalRender();renderAlphabeticalBrowse()};
  document.getElementById('tabTopics').addEventListener('click',showTopics);
  document.getElementById('topicSearch').addEventListener('input',renderTopics);
+ document.getElementById('search').addEventListener('input',()=>{document.getElementById('wordPagination').dataset.page='0';render()});
+ document.getElementById('filter').addEventListener('change',()=>{activeLetter='A';document.getElementById('wordPagination').dataset.page='0';render()});
+ document.getElementById('tabBrowse').addEventListener('click',()=>{activeLetter='A';document.getElementById('search').value='';document.getElementById('wordPagination').dataset.page='0';setTimeout(render,0)});
  document.getElementById('tabBrowse').addEventListener('click',()=>document.getElementById('topicsSection').classList.add('hidden'));
  document.getElementById('tabWords').addEventListener('click',()=>document.getElementById('topicsSection').classList.add('hidden'));
 })();

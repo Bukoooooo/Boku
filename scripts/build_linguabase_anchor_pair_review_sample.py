@@ -49,8 +49,8 @@ def as_int(row, key):
 def pair_key(row):
     a = row["endpoint_a_casefold"].casefold()
     b = row["endpoint_b_casefold"].casefold()
-    if not a or not b or a == b:
-        raise ValueError(f"Invalid or self-referential pair: {a!r}, {b!r}")
+    if not a or not b:
+        raise ValueError(f"Invalid empty pair endpoint: {a!r}, {b!r}")
     return tuple(sorted((a, b)))
 
 
@@ -114,6 +114,9 @@ def build(args):
             if key in seen:
                 raise ValueError(f"Duplicate undirected pair in pair-level input: {key!r}")
             seen.add(key)
+            if key[0] == key[1]:
+                stats["self_membership_pairs_excluded"] += 1
+                continue
             tier = classify_tier(row)
             if tier is None:
                 stats["non_p1_p2_pairs_excluded"] += 1

@@ -181,7 +181,6 @@ class ArtifactAwareReviewValidatorTests(unittest.TestCase):
         }]
         unrelated["source_rows"] = [46]
         membership = dict(self.membership)
-        membership["membership_basis"] = "derivational_network"
         membership["accepted_edge_ids"] = [unrelated["edge_id"]]
         result, report = self.run_validator(edge=[self.edge, unrelated], membership=membership, graph=graph)
         self.assertEqual(result.returncode, 1)
@@ -212,7 +211,6 @@ class ArtifactAwareReviewValidatorTests(unittest.TestCase):
         }]
         second_edge["source_rows"] = [46]
         membership = dict(self.membership)
-        membership["membership_basis"] = "derivational_network"
         membership["anchor_node_ids"] = ["node:walk", "node:stroll"]
         membership["accepted_edge_ids"] = [self.edge["edge_id"], second_edge["edge_id"]]
         result, report = self.run_validator(edge=[self.edge, second_edge], membership=membership, graph=graph)

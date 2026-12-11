@@ -1,0 +1,83 @@
+# Named-family research coverage and next audit
+
+**Date:** 2026-12-12  
+**Branch:** `research/word-family-expansion-2026-12-09`  
+**Status:** Research coverage index only. No graph edges, seed memberships, POS assignments, human decisions, approvals, or production data were changed.
+
+## Coverage status
+
+The 31 named-family seed groups now have an associated case-study or boundary-research note. This means each group has received an initial source-led historical/morphological review; it does **not** mean every individual lemma, POS, sense, immediate base, or graph edge has been fully validated.
+
+The primary ledger remains `data/research/named_family_external_evidence.json`. It contains 31 evidence-note groups. Every `human_decision` remains `pending`. The notes distinguish English derivation, inflection/participial forms, historical borrowing, shared etymological roots, compounds, blends, and semantic/lexical relatedness.
+
+## Case-study index
+
+| Seed family | Research note |
+|---|---|
+| separate | [Separate family boundary case study](SEPARATE_FAMILY_BOUNDARY_CASE_STUDY_2026-12-12.md) |
+| necessary | [Named-family boundary follow-up](NAMED_FAMILY_BOUNDARY_FOLLOWUP_2026-12-12.md) |
+| beauty | [Beauty and happy morphology case studies](WORD_FAMILY_MORPHOLOGY_CASE_STUDIES_2026-12-12.md) |
+| happy | [Beauty and happy morphology case studies](WORD_FAMILY_MORPHOLOGY_CASE_STUDIES_2026-12-12.md) |
+| act | [Act / produce / connect case studies](ACT_PRODUCE_CONNECT_FAMILY_CASE_STUDIES_2026-12-12.md) |
+| produce | [Act / produce / connect case studies](ACT_PRODUCE_CONNECT_FAMILY_CASE_STUDIES_2026-12-12.md) |
+| connect | [Act / produce / connect case studies](ACT_PRODUCE_CONNECT_FAMILY_CASE_STUDIES_2026-12-12.md) |
+| create | [Create / creation / creative case study](CREATE_CREATION_CREATIVE_FAMILY_CASE_STUDY_2026-12-12.md) |
+| different | [Differ / different / differentiate case study](DIFFER_DIFFERENT_DIFFERENTIATE_FAMILY_CASE_STUDY_2026-12-12.md) |
+| educate | [Educate / education case study](EDUCATE_EDUCATION_FAMILY_CASE_STUDY_2026-12-12.md) |
+| nation | [Nation / national / international case study](NATION_NATIONAL_INTERNATIONAL_FAMILY_CASE_STUDY_2026-12-12.md) |
+| possible | [Possible / possibility / impossible case study](POSSIBLE_POSSIBILITY_IMPOSSIBLE_FAMILY_CASE_STUDY_2026-12-12.md) |
+| value | [Value / valuable / evaluate case study](VALUE_VALUABLE_EVALUATE_FAMILY_CASE_STUDY_2026-12-12.md) |
+| employ | [Employ / employment / employee case study](EMPLOY_EMPLOYMENT_EMPLOYEE_FAMILY_CASE_STUDY_2026-12-12.md) |
+| decide | [Decide / decision / decisive case study](DECIDE_DECISION_DECISIVE_FAMILY_CASE_STUDY_2026-12-12.md) |
+| move | [Move / movement / movable case study](MOVE_MOVEMENT_MOVABLE_FAMILY_CASE_STUDY_2026-12-12.md) |
+| form | [Form / formal / formation case study](FORM_FORMAL_FORMATION_FAMILY_CASE_STUDY_2026-12-12.md) |
+| use | [Use / useful / useless case study](USE_USEFUL_USELESS_FAMILY_CASE_STUDY_2026-12-12.md) |
+| care | [Care / careful / careless case study](CARE_CAREFUL_CARELESS_FAMILY_CASE_STUDY_2026-12-12.md) |
+| help | [Help / helpful / helpless case study](HELP_HELPFUL_HELPLESS_FAMILY_CASE_STUDY_2026-12-12.md) |
+| govern | [Govern / government / governance case study](GOVERN_GOVERNMENT_GOVERNANCE_FAMILY_CASE_STUDY_2026-12-12.md) |
+| organize | [Organize / organization / reorganize case study](ORGANIZE_ORGANIZATION_REORGANIZE_FAMILY_CASE_STUDY_2026-12-12.md) |
+| communicate | [Communicate / communication case study](COMMUNICATE_COMMUNICATION_FAMILY_CASE_STUDY_2026-12-12.md) |
+| develop | [Develop / development / redevelop case study](DEVELOP_DEVELOPMENT_REDEVELOP_FAMILY_CASE_STUDY_2026-12-12.md) |
+| manage | [Manage / management / manager case study](MANAGE_MANAGEMENT_MANAGER_FAMILY_CASE_STUDY_2026-12-12.md) |
+| play | [Play / playful / replay case study](PLAY_PLAYFUL_REPLAY_FAMILY_CASE_STUDY_2026-12-12.md) |
+| work | [Work / worker / workable case study](WORK_WORKER_WORKABLE_FAMILY_CASE_STUDY_2026-12-12.md) |
+| run | [Run / runner / rerun case study](RUN_RUNNER_RERUN_FAMILY_CASE_STUDY_2026-12-12.md) |
+| read | [Read / readable / reread case study](READ_READABLE_READER_FAMILY_CASE_STUDY_2026-12-12.md) |
+| write | [Write / writer / rewrite case study](WRITE_WRITER_REWRITE_FAMILY_CASE_STUDY_2026-12-12.md) |
+| learn | [Learn / learner / learning case study](LEARN_LEARNER_LEARNING_FAMILY_CASE_STUDY_2026-12-12.md) |
+
+## Cross-family rules reinforced by the research
+
+1. **Do not infer direct English derivation from shared Latin roots.** Borrowings such as *creation*, *creator*, *education*, *educator*, *connection*, *movement*, *decision*, *possibility*, *information*, and *formation* may share historical roots with English verbs/adjectives without being formed from those modern English lemmas.
+2. **Record the immediate base, not just the family root.** Examples include *readable → readability*, *connective → connectivity*, *manageable → manageability*, *educational → educationally*, and *valuable → valuably*.
+3. **Separate borrowing from productive modern morphology.** Some entries have both historical borrowing and later synchronic reanalysis; preserve both with source and date rather than overwriting the historical path.
+4. **Treat participles as typed forms.** Examples include *uneducated*, *unwritten*, *unmoved*, *underdeveloped*, *underdeveloped*, *undecided*, and *unconnected*. Do not silently promote every participle to a new derivational lemma.
+5. **Preserve competing analyses.** Examples include *unhappily* (un- + happily or unhappy + -ly), *invaluable* (two different sense histories), *beautification* (competing immediate-base analyses), *reorganization* (French borrowing or native formation), and *disconnect* (possibly a back-formation from disconnection).
+6. **Keep compounds and blends distinct.** Examples include *playmate*, *workman*, *workaholic*, *caretaker*, *caregiver*, and *handwritten*.
+7. **Preserve POS and sense.** Identical spellings such as *care* noun/verb, *use* noun/verb, *play* noun/verb, *work* noun/verb, *read* noun/verb, and *recreate* with distinct senses must not collapse into one node without sense-aware modeling.
+
+## Next validation queue
+
+The next phase should move beyond broad family narratives and validate individual seed lemmas against exact lexical rows, POS, sense, and source evidence. Priority items currently marked for additional direct lexical/POS checks include:
+
+- **necessary:** *necessitous*, *necessitously*, and *unnecessariness*; preserve the correction that shared Latin *necessitas* does not establish an English *necessity → necessitate* edge.
+- **beauty / happy:** settle the immediate base for *beautification* only if a source supports it; retain both analyses of *unhappily*.
+- **create:** distinguish both senses of *recreate/recreation* and keep *procreate* direction unresolved where sources disagree.
+- **different:** verify exact lexical/POS rows for *differently* and lexicalized participial adjectives.
+- **educate:** check exact source/POS rows for *educationally* and *re-education*.
+- **nation:** check *multinationally*, *nationalistic*, *internationalist*, and *denationalization* immediate-base/POS records.
+- **value:** verify *valuably* and *evaluator*; retain the two sense-specific histories of *invaluable*.
+- **employ:** verify *employable*, *employability*, and *reemployment* at the lexical-row level.
+- **decide:** verify *decisional* and the exact POS/senses of adverbial and nominal derivatives.
+- **move:** verify *movability* and the immediate bases for *immovably* and related abstract nouns.
+- **form:** verify *formality*, *formalization*, *transformative*, and any remaining prefixal family items against exact sources.
+- **use:** verify *usability*, *unusable*, *reusability*, *disuse*, and *reuse* with POS/sense distinctions.
+- **care / help:** verify remaining adverbial and abstract-noun derivatives against direct lexical rows.
+- **govern / organize:** verify *governmentally*, *ungovernability*, *organizationally*, and the competing *reorganization* analyses.
+- **communicate:** verify *communicatively*, *telecommunicate*, and *telecommunicator*; do not infer them from telecommunication.
+- **develop / manage:** verify *developmentally*, *managerially*, and exact POS/senses of participial adjectives.
+- **play / work:** verify *playfully*, *playfulness*, *playability*, *workability*, *workwoman*, and *workless*.
+- **run / read / write / learn:** verify *runny* and *underrun* sense records, *readably*, *unread*, *underwriting*, and *learnability/learnedness*.
+- **connect / produce:** retain *reconnection* as re- + connection; verify any remaining *connectable* and reproductive adjective spellings against the Boku lexical dataset.
+
+This queue is a research priority list, not an approval list. The primary evidence ledger's 31 human decisions remain pending until explicit human adjudication.

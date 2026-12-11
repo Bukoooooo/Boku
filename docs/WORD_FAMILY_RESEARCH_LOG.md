@@ -891,3 +891,12 @@
 - Updated both case studies and the primary external-evidence ledger while keeping all human decisions pending.
 - No graph edges, seeds, human decisions, approvals, or production data changed.
 - Sources: Online Etymology Dictionary entries for undifferentiated, differentiate, differentiation, educator, educative, educational, educability, uneducated, and miseducate (accessed 2026-12-12).
+
+
+## 2026-12-12: Reconcile all named-family evidence interpretations
+
+- Audited all 31 entries in `data/research/named_family_external_evidence.json` against the case-study findings and corrected overbroad or unsupported relationship claims.
+- Corrected *creator* to a Latin agent-noun borrowing rather than a simple English *create + -or* derivative; corrected *possibility* to its Old French/Latin borrowing history rather than an assumed English *possible + -ity* formation.
+- Corrected *movement* to its Old French/Medieval Latin borrowing history, and separated *care* noun and verb branches. Kept *carer*, *workless*, *underwork*, *underrun*, *reader*, *writable*, *writerly*, *learner*, and *relearn* pending direct lexical evidence.
+- Clarified *disorganize* and *denationalize* as French entry histories with transparent modern prefix structure, and preserved distinct paths for *education*, *educator*, and participial forms.
+- All 31 `human_decision` values remain `pending`. No graph edges or production data were modified.

@@ -620,12 +620,13 @@
       "evidence_direction": "supports_proposed_direction",
       "provisional_recommendation": "candidate_for_acceptance_review",
       "formation_path": "de- + recruitment.",
-      "supporting_evidence": "The lexical entry explicitly analyzes decruitment as de- + recruitment.",
-      "contrary_evidence": "A distinct technical audiology sense should not be merged with unrelated senses.",
+      "supporting_evidence": "The lexical entry explicitly analyzes decruitment as de- + recruitment. Independent HRM textbooks define decruitment as workforce reduction in contrast to recruitment, and a 2017 literature review examines decruitment in organizational succession planning. Specialist audiology literature independently attests a separate technical sense.",
+      "contrary_evidence": "The spelling also has a distinct audiology sense with its own technical history; it must not be merged with the workforce-reduction sense. The exact business sense remains uncommon and context-specific.",
       "unresolved_questions": [
-        "Verify the audiology sense and preserve sense-specific metadata."
+        "Keep the business workforce-reduction sense separate from the audiology sense.",
+        "Confirm the proposed source recruitment#noun sense and preserve the target's sense-specific metadata."
       ],
-      "next_research_action": "Review as a direct prefixal formation with a separate technical sense.",
+      "next_research_action": "Review as a coined de- formation of recruitment in the business sense, with separate sense records for the unrelated audiology usage.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
     {

@@ -94,3 +94,21 @@ For WordCard, one canonical headword can display multiple POS labels where justi
 - ATIS treebank documentation: https://universaldependencies.org/treebanks/en_atis/
 - English-POS/UPOS guidelines: https://universaldependencies.org/v2/postags.html
 - UD licensing overview: https://universaldependencies.org/contributing/licensing.html
+
+
+## WordCard implication: do not collapse determiners and pronouns
+
+The official UD English-specific DET and PRON documentation makes an important distinction for the Core Grammar & Function Words topic:
+
+- A form is DET when it modifies a nominal (for example, this book); a demonstrative or wh-form can be PRON when it stands as the nominal itself (for example, this is mine; what happened?).
+- English DET is not simply the traditional school-grammar determiner list. UD includes some forms that traditional grammars may call pronouns, and its language-specific guidance lists lexemes with grammatical features.
+- The English PRON documentation separates personal, possessive, indefinite, demonstrative, reciprocal, and other pronoun patterns. It also treats inflected surface forms and lemmas distinctly.
+- A single WordCard should therefore be able to display multiple POS/use labels and inflected forms, rather than splitting the same lemma into unrelated dictionary entries or assigning one context-free POS label.
+- Boku may expose a learner-friendly traditional category as its primary label while preserving UD UPOS as source evidence. Do not present UD categories as the only correct school-grammar taxonomy.
+
+This is especially relevant to the user's requested core words: the, a, an, this, that, these, those, what, which, your, they, them, and related forms. For example, them can appear in a demonstrative/determiner-like analysis in UD English-specific materials, while traditional teaching resources may classify it as a personal pronoun. Preserve the source-specific analysis and let Boku's learner-facing editorial policy decide the displayed explanation.
+
+Official sources:
+- English DET documentation: https://universaldependencies.org/en/pos/DET.html
+- English PRON documentation: https://universaldependencies.org/en/pos/PRON.html
+- Universal POS overview: https://universaldependencies.org/u/pos/

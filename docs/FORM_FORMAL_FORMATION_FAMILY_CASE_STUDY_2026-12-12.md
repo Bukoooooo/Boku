@@ -17,16 +17,26 @@
 | formative | adjective / noun | Late 15th century, from French *formatif*, from Latin *format-* (participial stem of *formare*). | French/Latin borrowing, not automatically English form + -ative. |
 | formation | noun | Late 14th/early 15th century, from Old French *formacion* and directly Latin *formationem*, noun of action from *formare*. | Borrowing/history relation; not automatically English form + -ation. |
 | reformation | noun | Late 14th/early 15th century, from Old French and Latin *reformationem*, from *reformare* (re- + formare). | Borrowing from French/Latin, though the Latin structure is transparent. |
-| reform | verb / noun | Seed form; direct entry not retrieved in this pass. | Candidate re- + form, but source/POS/sense check required. |
+| reform | verb / noun | Late 14th century, from Old French *reformer* and directly from Latin *reformare*, re- + *formare*. | Borrowed verb/noun with transparent Latin prefix structure; not automatically a new English re- + form formation. |
 | transform | verb | Late 14th century, from Old French *transformer* and Latin *transformare* (trans- + formare). | French/Latin borrowing, not automatically English trans- + form. |
 | transformation | noun | c. 1400, from Old French *transformation* and Church Latin *transformationem*, noun of action from *transformare*. | Borrowing/history relation; not automatically an English transform + -ation coinage. |
 | transformative | adjective | Listed as a related form under *transform*. | Candidate transform#verb → transformative#adjective; verify exact lexical/POS row. |
-| conformity | noun | Seed form; direct entry not retrieved in this pass. | Shared form-family spelling is not enough to infer a direct edge; separate historical research needed. |
-| conformist | noun/adjective | Seed form; direct entry not retrieved in this pass. | Hold pending direct source and relation analysis. |
-| inform | verb | Seed form; direct entry not retrieved in this pass. | Historical Latin/French forms may relate to form, but do not assume a transparent English prefix edge. |
-| information | noun | Seed form; direct entry not retrieved in this pass. | Historical borrowing likely; exact source and direction require dedicated review. |
-| informative | adjective | Seed form; direct entry not retrieved in this pass. | Hold pending direct source/POS verification. |
-| misinformation | noun | Seed form; direct entry not retrieved in this pass. | Candidate mis- + information, but verify direct entry and sense. |
+| conformity | noun | Early 15th century, from Old French *conformité* and Late Latin *conformitas*, from *conformare*. | Borrowing/history relation, not automatically an English con- + form + -ity formation. |
+| conformist | noun | 1630s, from *conform + -ist*. | Explicit English derivative of conform#verb. |
+| inform | verb | Early 14th century, from Old French *informer* and directly from Latin *informare*, in- + *formare*. | Borrowed verb with transparent Latin prefix structure; not automatically a modern English prefixation from form. |
+| information | noun | Late 14th century, from Old French *informacion* and Latin *informationem*, a noun of action from *informare*. | Borrowing/history relation, not automatically English inform + -ation. |
+| informative | adjective | 1650s, from Medieval Latin *informativus*, from Latin *informatus*, past participle of *informare*. | Latin borrowing; not automatically an English inform + -ative formation. |
+| misinformation | noun | 1580s for “action of misinforming,” 1660s for “wrong or false information,” from mis- + information. | Explicit prefixal noun from information#noun. |
+
+| conform | verb | Mid-14th century, from Old French *conformer* and Latin *conformare*, com- + *formare*. | Borrowing/history relation; do not assume modern English prefixation. |
+| conformable | adjective | Late 15th century, conform + -able. | Explicit English derivative from conform#verb. |
+| conformation | noun | 1510s, from Latin *conformationem*, noun of action from *conformare*. | Latin borrowing/history relation. |
+| conformism | noun | 1890, from conform + -ism. | Explicit English derivative from conform#verb. |
+| reformer | noun | Mid-15th century, agent noun from reform (verb). | Explicit English agent noun. |
+| reformist | noun | 1580s, from reform + -ist. | Explicit English derivative from reform. |
+| re-formation | noun | Early 15th century, re- + formation, “act of forming anew.” | Distinct English prefixal formation; do not merge with reformation. |
+| misinform | verb | Late 14th century, mis- + inform. | Explicit English prefixal verb. |
+| informational | adjective | 1810, from information + -al. | Explicit noun-to-adjective formation. |
 
 ## Candidate relation map
 
@@ -42,7 +52,9 @@
 | transform | verb | Latin transformare via Old French | Borrowing/history relation |
 | transformation | noun | Latin transformatio via French/Church Latin | Borrowing/history relation |
 | transformative | adjective | transform#verb | Candidate; verify exact entry/POS |
-| reform, conformity, conformist, inform, information, informative, misinformation | mixed | unresolved | Separate source-led analyses required |
+| conform#verb → conformable#adjective, conform#verb → conformist#noun, conform#verb → conformism#noun | mixed | English suffixal derivatives from borrowed verb | Keep separate from Latin borrowing conformation and French/Latin conformity |
+| reform#verb → reformer#noun, reform#verb → reformist#noun | noun | English agent/affiliation derivatives from borrowed verb | Candidate directed branches |
+| inform#verb → misinform#verb; information#noun → misinformation#noun; information#noun → informational#adjective | mixed | English prefix/suffix formations | Keep informative as a Medieval Latin borrowing, not an English inform + -ative derivative |
 
 ## Research conclusions
 
@@ -50,7 +62,9 @@
 2. The clearest English formations in the current source pass are *formal → formally*, *formal → formalize*, and potentially *formalize → formalization* pending exact lexical-source confirmation.
 3. The Latin structure of *reformation* and *transformation* should be recorded in etymological history, not silently converted into modern English derivational edges from *form*.
 4. Similar spelling across *form*, *conform*, *inform*, and *transform* does not establish a single contemporary English family graph. Each prefixal/borrowing path needs its own source and sense analysis.
-5. The seed family is intentionally broader than the set of currently supported English derivations. Keep uncertain links in review; no edge is approved for production.
+5. The seed family is intentionally broader than the set of currently supported English derivations. *Conform*, *inform*, and *reform* entered through French/Latin, although their Latin structures are transparent. Later English forms such as *conformist*, *conformism*, *conformable*, *reformer*, *reformist*, *misinform*, *misinformation*, and *informational* have clearer English derivational pathways.
+6. *Informative* is from Medieval Latin *informativus*, so do not force it as an English *inform + -ative* child. *Conformation*, *conformity*, *information*, and *reformation* also have borrowing histories. The hyphenated *re-formation* is a separate English re- + formation construction.
+7. Keep uncertain links in review; no edge is approved for production.
 
 ## Sources
 
@@ -64,3 +78,19 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [formative](https://www.etymonline.com/word/formative)
 - [reformation](https://www.etymonline.com/word/reformation)
 - [transform](https://www.etymonline.com/word/transform)
+- [conform](https://www.etymonline.com/word/conform)
+- [conformity](https://www.etymonline.com/word/conformity)
+- [conformable](https://www.etymonline.com/word/conformable)
+- [conformist](https://www.etymonline.com/word/conformist)
+- [conformism](https://www.etymonline.com/word/conformism)
+- [conformation](https://www.etymonline.com/word/conformation)
+- [reform](https://www.etymonline.com/word/reform)
+- [reformer](https://www.etymonline.com/word/reformer)
+- [reformist](https://www.etymonline.com/word/reformist)
+- [re-formation](https://www.etymonline.com/word/re-formation)
+- [inform](https://www.etymonline.com/word/inform)
+- [information](https://www.etymonline.com/word/information)
+- [informative](https://www.etymonline.com/word/informative)
+- [informational](https://www.etymonline.com/word/informational)
+- [misinform](https://www.etymonline.com/word/misinform)
+- [misinformation](https://www.etymonline.com/word/misinformation)

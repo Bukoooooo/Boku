@@ -725,3 +725,29 @@
 - Kept participial *organized/disorganized* forms separate from lexicalized adjectives and inflectional data.
 - Research-only; no graph edges, seeds, human decisions, approvals, or production data changed.
 - Sources: Online Etymology Dictionary entries for organize, organization, organized, organizer, reorganize, reorganization, disorganize, and disorganization (accessed 2026-12-12).
+
+
+## 2026-12-12: Communicate / communication family case study
+
+- Added [COMMUNICATE_COMMUNICATION_FAMILY_CASE_STUDY_2026-12-12.md](COMMUNICATE_COMMUNICATION_FAMILY_CASE_STUDY_2026-12-12.md).
+- Distinguished *communication* as a French/Latin borrowing older in English than *communicate*, and *communicative* as a French/Latin borrowing rather than an automatic English -ive derivative.
+- Identified *miscommunication* as explicitly mis- + *communication*. Kept communicator, communicatively, and tele-forms pending direct lexical/POS verification.
+- Research-only; no graph edges, seeds, human decisions, approvals, or production data changed.
+- Sources: Online Etymology Dictionary entries for communicate, communication, communicative, miscommunication, and communiqué (accessed 2026-12-12).
+
+## 2026-12-12: Develop / development / redevelop family case study
+
+- Added [DEVELOP_DEVELOPMENT_REDEVELOP_FAMILY_CASE_STUDY_2026-12-12.md](DEVELOP_DEVELOPMENT_REDEVELOP_FAMILY_CASE_STUDY_2026-12-12.md).
+- Identified *development* and *developer* as direct English derivatives of *develop*, and *developmental* as based on the noun *development*.
+- Distinguished *redevelopment* (re- + development) from *redevelop* (re- + develop); the noun is attested earlier than the verb.
+- Documented *underdeveloped* as under- + past participle, and kept *undeveloped* unresolved pending exact prefix/sense verification.
+- Research-only; no graph edges, seeds, human decisions, approvals, or production data changed.
+- Sources: Online Etymology Dictionary entries for develop, development, developer, developmental, redevelop, redevelopment, and underdeveloped (accessed 2026-12-12).
+
+## 2026-12-12: Manage / management / manager family case study
+
+- Added [MANAGE_MANAGEMENT_MANAGER_FAMILY_CASE_STUDY_2026-12-12.md](MANAGE_MANAGEMENT_MANAGER_FAMILY_CASE_STUDY_2026-12-12.md).
+- Identified *management* and *manager* as direct derivatives of *manage*, *managerial* as based on *manager*, and *manageability* as based on *manageable*.
+- Documented that *mismanagement* is mis- + *management* and predates *mismanage*, preventing an assumed verb-first chain.
+- Kept participial *mismanaged* distinct from lexicalized adjective senses. Research-only; no graph edges or approvals changed.
+- Sources: Online Etymology Dictionary entries for manage, management, manager, managerial, manageable, manageability, mismanage, and mismanagement (accessed 2026-12-12).

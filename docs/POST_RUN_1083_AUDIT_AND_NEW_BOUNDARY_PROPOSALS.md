@@ -69,3 +69,17 @@ All outputs are review-only. The artifact reports zero human adjudications and z
 3. Reconcile the current 195-proposal partition against the historical 188-proposal checkpoint.
 4. Continue targeted evidence work on the three multi-cluster named families and the four missing expected forms.
 5. Keep all decisions pending until direct formation/direction evidence and human review are recorded.
+
+
+## Why the proposal count increased from 188 to 195
+
+The run-to-run comparison of the two archived artifacts confirms the seven are genuinely new proposal IDs, with no removals or replacements: #887 had 188 IDs; #1083 has all 188 plus these seven.
+
+This is consistent with the canonical Boku vocabulary snapshot changing between the two source commits:
+
+- `vocabulary.json` blob at the #887 input commit: `acb0213eaab82d2b19bbb50cd181eb8af1fd64ae` (1,048,235 characters).
+- `vocabulary.json` blob at the #1083 input commit: `24748b12af356bd3e65ab2fd35c411a7eadcfecb` (1,161,761 characters).
+- The candidate generator uses `vocabulary.json` as its anchor input. Candidate audit counts rise from 9,181 to 10,299 nodes marked `in_boku_vocabulary`; selected connected groups rise from 5,841 to 6,743.
+- The graph audit consequently rises from 146 to 153 split source components and from 188 to 195 cross-cluster boundary proposals.
+
+Thus the seven additional proposals are a coverage consequence of the updated canonical vocabulary anchoring more MorphyNet components, not seven new MorphyNet source rows or an accidental duplication. The exact same seven IDs appear as the seven additional split components. The generator/source data remain pinned to the same MorphyNet source snapshot. This is a diagnostic explanation from the paired artifacts and pinned input commits, not evidence that any new edge is linguistically valid.

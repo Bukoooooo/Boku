@@ -459,3 +459,12 @@
 - Follow-up research found a documented historical relation: *internet* is a shortening of *internetwork/inter-network*, formed from `inter-` + `network`, with early technical use from the 1970s.
 - This supports a possible `network → internetwork → internet` path, not necessarily the direct `network → internet` edge currently quarantined.
 - Keep the MorphyNet edge quarantined pending human review of the intermediate form and relation type; do not promote it automatically.
+
+
+### Historical source checks for quarantined Linguabase pairs
+
+- `till/until`: historical compound with Old Norse `und` (“up to/as far as”) + till; not the negative English `un-` prefix. The MorphyNet source POS is also unsuitable.
+- `butt/abut`: parallel historical forms from related Old French/Germanic roots; not a direct English noun-to-verb derivation.
+- `gather/together`: Old English `tōgædere` is `to` + a form related to `geador` and the gather root; historical kinship, not a routine modern derivation.
+- `forth/afford`: afford descends from OE `geforðian` (`ge-` + `forðian`, from `forð`); later spelling changes produced modern `afford`. The quarantined `a-` + `forth` analysis and adjective POS are misleading.
+- These pairs should remain quarantined as direct derivation edges but may be represented in a separate historical/etymological relation layer after sense/POS review.

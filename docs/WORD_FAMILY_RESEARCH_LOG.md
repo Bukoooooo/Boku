@@ -602,3 +602,13 @@
 - Documented why present-day segmentability (`in- + separable`, `separable + -ity`) must not silently overwrite historical borrowing evidence.
 - This is research interpretation only. No graph edges, seed forms, human decisions, approvals, or production data were changed.
 - Sources: Online Etymology Dictionary entries for separate, separation, separable, inseparable, and inseparability (accessed 2026-12-12).
+
+
+## 2026-12-12: Act / produce / connect named-family case studies
+
+- Added `docs/ACT_PRODUCE_CONNECT_FAMILY_CASE_STUDIES_2026-12-12.md`, covering all 8 expected forms in `act`, all 9 in `produce`, and all 11 in `connect`.
+- `act`: distinguished Latin/French borrowing histories (`action`, `active`, `activity`, `actor`) from English derivation candidates (`active → actively`, `active → activate → activation`).
+- `produce`: documented why `product`, `production`, and `productive` reflect Latin/Medieval Latin formations and borrowing, while `producer`, `productivity`, and `reproduce` have clearer English derivational pathways. Left `reproduction` and `reproducible` pending exact lexical-source checks.
+- `connect`: documented that `connection` is a borrowing predating the English verb in its recorded history; `disconnect` may be a back-formation from `disconnection`; and `connective → connectivity`, `connector`, and `reconnect` have clearer English formation histories.
+- All interpretations are research-only. No named-family seed, graph edge, review ledger, POS record, or production data was changed or approved.
+- Sources: Online Etymology Dictionary entries linked in the case-study note (accessed 2026-12-12).

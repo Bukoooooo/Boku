@@ -22,7 +22,6 @@
 | usage | noun | c. 1300, from Anglo-French/Old French *usage*, from *us*, from Latin *usus*. | Historical borrowing; not automatically English use + -age. |
 | user | noun | c. 1400, agent noun from *use* (verb). | Strong candidate use#verb → user#noun. |
 | misuse | verb / noun | Late 14th century, from mis- + use (verb) and in part from Old French *mesuser*; noun from mis- + use (noun) and in part from Old French *mesus*. | Prefixal English formation with a French borrowing contribution; keep verb and noun analyses distinct. |
-| useful? | adjective | Not an independent lemma variant. | Avoid duplicate/variant rows. |
 | utilize | verb | 1794, from French *utiliser*, from Italian *utilizzare*, from *utile*, Latin *utilis*, from *uti*. | Borrowing, not an English derivative of *use*. |
 | utilization | noun | 1847, noun of action from *utilize*. | Candidate utilize#verb → utilization#noun. |
 | utility | noun | Late 14th century from Old French *utilite*, from Latin *utilitas*, from *utilis*. | Borrowing from French/Latin; shared root with use, not direct English derivation. |

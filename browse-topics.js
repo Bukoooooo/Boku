@@ -36,7 +36,7 @@
    const matches=topicMatches(topic).filter(w=>!query||w.word.toLowerCase().includes(query));
    root.innerHTML='<div class="topic-word-heading"><h3>'+esc(topic.name)+'</h3><button type="button" id="topicBack">← All topics</button></div><p class="lesson-intro">'+esc(topic.description)+'</p><p class="summary">'+matches.length+' matching words currently in Boku</p><div class="browse-word-grid">'+matches.map(w=>'<button type="button" class="browse-word-tile" data-topic-word="'+esc(w.word)+'">'+esc(displayWord(w.word))+'</button>').join('')+'</div>'+(matches.length?'':'<p class="topic-empty">No matching words are currently in the dictionary. More vocabulary can be added to this topic as Boku grows.</p>');
    document.getElementById('topicBack').onclick=()=>{activeTopic=null;document.getElementById('topicSearch').value='';renderTopics()};
-   root.querySelectorAll('[data-topic-word]').forEach(button=>button.onclick=()=>{const record=allWords().find(w=>w.word.toLowerCase()===button.dataset.topicWord.toLowerCase());if(record)openWordCard(record,true)});
+   root.querySelectorAll('[data-topic-word]').forEach(button=>button.onclick=()=>{const record=allWords().find(w=>w.word.toLowerCase()===button.dataset.topicWord.toLowerCase());if(record){showMainTab('words');openWordCard(record,true)}});
    return;
   }
   const visible=topicData.filter(t=>(t.name+' '+t.description+' '+t.words.join(' ')).toLowerCase().includes(query));

@@ -75,7 +75,7 @@ class BoundaryProposalPreassessmentTests(unittest.TestCase):
         self.assertEqual(result["stats"]["production_edges_created"], 0)
 
     def test_unknown_proposal_id_is_rejected(self):
-        with self.assertRaisesRegex(ValueError, "unknown proposal IDs"):
+        with self.assertRaisesRegex(ValueError, "unknown proposal ID"):
             apply_preassessments(sample_sidecar(), {"edge:missing": {**sample_preassessment(), "edge_id": "edge:missing"}})
 
     def test_preassessment_requires_matching_linked_evidence_note(self):
@@ -104,7 +104,7 @@ class BoundaryProposalPreassessmentTests(unittest.TestCase):
                 json.dumps({"schema_version": 1, "records": [preassessment, preassessment]}),
                 encoding="utf-8",
             )
-            with self.assertRaisesRegex(ValueError, "Duplicate preassessment edge_id"):
+            with self.assertRaisesRegex(ValueError, "Duplicate preassessment identity"):
                 load_preassessments(path)
 
     def test_exact_endpoint_pair_resolves_unique_proposal(self):

@@ -670,3 +670,22 @@
 - Documented *unemployed* as un- plus the past participle, with no assumed intermediate verb *unemploy*; *unemployment*, *underemployment*, and *misemployment* are noun-based prefixal formations from *employment*.
 - Research-only. No graph edges, seeds, human decisions, approvals, or production data changed.
 - Sources: Online Etymology Dictionary entries for employ, employment, employer, employee, employé, unemployed, unemployment, underemployment, and misemployment (accessed 2026-12-12).
+
+
+## 2026-12-12: Move / movement / movable family case study
+
+- Added [MOVE_MOVEMENT_MOVABLE_FAMILY_CASE_STUDY_2026-12-12.md](MOVE_MOVEMENT_MOVABLE_FAMILY_CASE_STUDY_2026-12-12.md).
+- Distinguished *movement* and *movable* as historical French/Medieval Latin borrowings from later English formations; do not infer simple *move + -ment* or *move + -able* histories from spelling.
+- Documented *remove* as Latin *re- + movere* via French, not a modern English derivative of *move*; *removable* is a clear English *remove + -able* candidate.
+- Kept *immovable* and *immovability* as typed prefixal/suffixal candidates and distinguished participial forms from lexicalized adjectives.
+- Research-only. No graph edges, seeds, human decisions, approvals, or production data changed.
+- Sources: Online Etymology Dictionary entries for move, movement, moving, movable, immovable, remove, and removable (accessed 2026-12-12).
+
+## 2026-12-12: Use / useful / useless family case study
+
+- Added [USE_USEFUL_USELESS_FAMILY_CASE_STUDY_2026-12-12.md](USE_USEFUL_USELESS_FAMILY_CASE_STUDY_2026-12-12.md).
+- Identified *use#noun → useful* and *use#noun → useless* alongside *use#verb → user*, preserving distinct POS nodes.
+- Distinguished *usage* as a French borrowing; *usable* as an early borrowing with a probable later English re-formation; and *utilize/utility* as French/Italian/Latin-derived forms rather than straightforward English children of *use*.
+- Documented the mixed English/French history of *misuse* and the noun-based prefixal formation of *reusable* from *usable*.
+- Research-only. No graph edges, seeds, human decisions, approvals, or production data changed.
+- Sources: Online Etymology Dictionary entries for use, useful, useless, usable, usage, user, misuse, utilize, utilization, and utility (accessed 2026-12-12).

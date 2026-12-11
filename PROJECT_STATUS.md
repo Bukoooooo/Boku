@@ -6,7 +6,19 @@ Default branch: `main`
 Checkpoint baseline commit: `3dd3d341b04ccee9c49d6d66a1f2ffdd42518c5c`
 Recovery branch: `backup/pre-expansion-2026-12-09`
 
-## Latest research checkpoint: 2026-12-11
+## Latest verified research checkpoint: workflow #1083 (2026-12-11)
+
+- Latest successful research workflow: [#1083](https://github.com/Bukoooooo/Boku/actions/runs/48756297163), run ID `48756297163`, source commit `299043b7b8cb9b09808a3a47daf2075166b174d2`, artifact `16509815774`.
+- Full artifact downloaded and inspected. All workflow steps completed successfully, including the named-family, anchor edge-cut, alternate-path, POS, and boundary interpretation audits.
+- Current boundary proposal population is **195**, superseding the previous 188-proposal #887 snapshot. OEWN exact-POS profile: 30 both endpoints attested, 117 one endpoint, 48 neither. 19 contain placeholder endpoints. Exact directed OEWN derivation-pair matches: 0.
+- Interpretation sidecar: 188/195 proposals have linked individual research notes; 7 are newly surfaced/unmatched and need dedicated notes. All 195 remain E0, pending; approvals 0, rejections 0, production edges 0.
+- New seven-case queue and preliminary source leads: [post-run #1083 audit](docs/POST_RUN_1083_AUDIT_AND_NEW_BOUNDARY_PROPOSALS.md).
+- Graph audit: 6,936 exploratory clusters, 153 components split, 209 quarantined prefix edges. POS review flags 13,370 nodes and 56,134 edges; these are review queues, not error counts.
+- Named-family audit: 31 families, 332 expected lemmas, 328 found, 4 absent (`disorganized`, `underdeveloped`, `redeveloped`, `mismanaged`); 3 families span multiple exploratory clusters.
+- Anchor connectivity: 715 pairs examined, 214 disconnected, 465 have cuts of at most three edges; 119 cut cases include placeholder endpoints. Quarantined alternate paths: 6 of 14 reviewed edges have alternate paths. None of these structural diagnostics authorizes an edge.
+- Approved learner-facing output remains empty: 0 approved families and 0 accepted edges. No production vocabulary, metadata, app runtime, curated family data, or `main` changes were made. Do not merge automatically.
+
+## Historical research checkpoint: workflow #887 (2026-12-11)
 
 Research branch: `research/word-family-expansion-2026-12-09`  
 Latest recorded research-log entry: run #887 boundary-tier reconciliation and independent evidence coverage.  

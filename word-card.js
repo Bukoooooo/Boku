@@ -146,9 +146,9 @@
     var chunks = record.visualChunks.items.map(esc).join(' – ');
     var family = opts.familyHtml || '';
     var groupLabel = record.legacy.custom ? 'Your word' : 'Group ' + esc(record.legacy.group);
-    var partControl = parts.length
-      ? '<button type="button" class="part-toggle" data-parts-toggle="' + esc(record.id) + '" aria-pressed="' + String(showParts) + '" title="Toggle verified prefix and suffix highlighting">Prefix / Suffix</button>'
-      : '';
+    var partControl = '<button type="button" class="part-toggle" data-parts-toggle="' + esc(record.id) + '" aria-pressed="' + String(showParts) + '"' +
+      (parts.length ? '' : ' disabled') +
+      ' title="' + (parts.length ? 'Toggle verified prefix and suffix highlighting' : 'No verified prefix or suffix data is available for this word yet') + '">Prefix / Suffix</button>';
 
     return '<article class="word-card" data-id="' + esc(record.id) + '" data-word-card-version="1">' +
       '<div class="word-head"><div class="word">' + wordHtml + '</div>' +

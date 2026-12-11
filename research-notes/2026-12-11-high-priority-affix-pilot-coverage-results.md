@@ -73,3 +73,50 @@ This does **not** show that those affixes or relationships are invalid. OEWN cov
 - Workflow artifact: [run 48696184121](https://github.com/Bukoooooo/Boku/actions/runs/48696184121).
 
 This report is diagnostic research only. It creates no human decisions, approvals, or production family memberships.
+
+
+## Additional audit: automated preassessment and pilot gaps
+
+The classified-affix preassessment artifact contains all 2,491 lexically supported candidates from this ten-affix pilot. Its machine-only triage is:
+- 2,154 labelled likely valid derivational formation.
+- 296 left pending because the conservative rule set does not cover the POS/function pattern.
+- 41 labelled needs sense review, all from the exact -tion pilot label.
+- Human decisions: 0.
+- Production approvals: 0.
+
+These are triage labels, not approvals. The clean classified-affix queue does not contain the 19,701 review-required pilot edges. Those must remain in a separate review queue and must not be omitted from human sampling. A review pilot that samples only the clean queue would be biased toward lexically supported endpoints.
+
+Examples show why pending rules should not be converted automatically into approvals:
+- The re- candidate member → remember is lexically supported at the endpoint level, but etymological evidence shows remember comes through Old French remembrer and Latin rememorari, not from the English noun member. This is not a direct member → remember derivation.
+- The re- candidates solution → resolution and cognition → recognition are also unsafe as direct English base relationships. The words share Latin roots, but resolution is not formed by adding English re- to solution, and recognition is not formed by adding English re- to cognition.
+- These examples demonstrate that endpoint lexical support does not validate the proposed immediate base or affix analysis.
+
+The conservative preassessment also leaves valid-looking patterns pending where its rules are incomplete. Examples include adverb-to-adverb un- forms, noun-to-noun re- forms such as repayment or reabsorption, and some verb-to-adjective -ful forms. These should be reviewed by affix function and sense, not automatically rejected or approved.
+
+## Broader -tion nominalization review
+
+The exact -tion pilot label covers only 60 edges. The same broader action/result-noun formation area appears under separate MorphyNet labels:
+- -tion: 60 edges, 41 lexically supported candidates, 41 OEWN pair matches.
+- -ation: 833 edges, 317 lexically supported candidates, 276 OEWN pair matches.
+- -ion: 554 edges, 326 lexically supported candidates, 307 OEWN pair matches.
+- -ition: 16 edges, 10 lexically supported candidates, 11 OEWN pair matches.
+- -ification: 194 edges, 38 lexically supported candidates, 26 OEWN pair matches.
+- -isation: 156 edges, 15 lexically supported candidates, no exact OEWN pair match.
+- -ization: 595 edges, 38 lexically supported candidates, 1 OEWN pair match.
+- -sion: 2 edges, 1 lexically supported candidate, 1 OEWN pair match.
+
+Together these labels contain 2,410 candidate edges, 786 lexically supported candidates, 1,624 review-required edges, and 663 exact OEWN lemma/POS pair matches. These are not one interchangeable suffix. Treat them as a broader nominalization review family with separate surface labels, stem alternations, and immediate-base analyses. The original -tion-only pilot is incomplete for this process family.
+
+## Inflection and comparative warning
+
+The full-graph POS/inflection evidence audit flags 55,035 edges for POS or morphology review. This includes 4,961 possible inflectional or comparative/superlative suffix cases, with the following surface labels: -ed, -es, -est, -ing, and -s. These categories overlap with other review reasons.
+
+Do not assume every -ed or -ing edge is a simple inflection, because some participial adjectives and gerunds have independent lexical senses. Do not assume every such edge is derivational either. Keep inflectional forms, lexicalized participial adjectives, and derivational family links distinct until reviewed.
+
+## Revised use of the pilot
+
+1. Keep all 22,192 original pilot edges in scope.
+2. Review both the 2,491 lexically supported candidates and representative samples from the 19,701 review-required edges.
+3. Expand the nominalization pilot beyond the literal -tion label, retaining each separate source affix label.
+4. Add explicit review cases for immediate-base errors and shared-root lookalikes.
+5. Treat all automated preassessment output as workload ordering only. No record is approved.

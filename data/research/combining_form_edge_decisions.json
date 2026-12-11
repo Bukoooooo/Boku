@@ -8324,6 +8324,313 @@
       "human_notes": "",
       "edge_approved": false,
       "production_approved": false
+    },
+    {
+      "edge_id": "edge:56525fa464b76986a61b",
+      "form": "cyto",
+      "source": "pathogenic",
+      "target": "cytopathogenic",
+      "source_rows": [
+        74616
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Dictionary.com explicitly analyzes cytopathogenic as cyto- + pathogenic and defines it in relation to cellular pathology. The source and target are lexical entries with matching adjective POS. This is a direct combining-form construction; retain the specialist sense and do not generalize cyto- to unrelated meanings.",
+      "assessment_sources": [
+        {
+          "name": "Dictionary.com, cytopathogenic",
+          "url": "https://www.dictionary.com/browse/cytopathogenic"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:eee4a97c7fb737a91cd6",
+      "form": "mono",
+      "source": "theism",
+      "target": "monotheism",
+      "source_rows": [
+        292
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Etymonline explicitly analyzes monotheism as mono- plus -theism. Cambridge University Press also explains the Greek mono-/theos components and doctrinal suffix. The target is a recognized noun and the prefixal construction is transparent, although its historical route includes Greek/French borrowing.",
+      "assessment_sources": [
+        {
+          "name": "Online Etymology Dictionary, monotheism",
+          "url": "https://www.etymonline.com/word/monotheism"
+        },
+        {
+          "name": "Cambridge University Press excerpt, monotheism etymology",
+          "url": "https://assets.cambridge.org/97810095/69194/excerpt/9781009569194_excerpt.pdf"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:2a4b9d61bb1a62f1d9b6",
+      "form": "mono",
+      "source": "theist",
+      "target": "monotheist",
+      "source_rows": [
+        11807
+      ],
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "high",
+      "assessment_rationale": "The target is valid, but Etymonline gives its immediate formation as monotheism + -ist, not mono- + theist. The MorphyNet row may capture a constituent relationship but should not be accepted as the immediate directed derivation without a layered-formation decision.",
+      "assessment_sources": [
+        {
+          "name": "Online Etymology Dictionary, monotheist",
+          "url": "https://www.etymonline.com/word/monotheist"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:6f5e17589e89fc41759b",
+      "form": "mono",
+      "source": "theistic",
+      "target": "monotheistic",
+      "source_rows": [
+        8007
+      ],
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Etymonline gives the target's immediate formation as monotheist + -ic. The proposed theistic → monotheistic edge with mono- is a plausible constituent analysis but does not match the documented immediate derivation; retain for layered-derivation/sense review.",
+      "assessment_sources": [
+        {
+          "name": "Online Etymology Dictionary, monotheistic",
+          "url": "https://www.etymonline.com/word/monotheistic"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:4336ad1380874629f466",
+      "form": "morpho",
+      "source": "phoneme",
+      "target": "morphophoneme",
+      "source_rows": [
+        120896
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Dictionary.com explicitly analyzes morphophoneme as morpho- (a combining form for morpheme) + phoneme and defines the specialist linguistic term. The source and target are both nouns; this is a direct combining-form construction.",
+      "assessment_sources": [
+        {
+          "name": "Dictionary.com, morphophoneme",
+          "url": "https://www.dictionary.com/browse/morphophoneme"
+        },
+        {
+          "name": "Routledge Dictionary of Language and Linguistics, morphophoneme",
+          "url": "https://coehuman.uodiyala.edu.iq/uploads/Coehuman%20library%20pdf/English%20library%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D8%A7%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A/linguistics/Routledge%20Dictionary%20of%20Language%20and%20Linguistics.pdf"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:6fb194ee5a66706b5c2d",
+      "form": "morpho",
+      "source": "phonemic",
+      "target": "morphophonemic",
+      "source_rows": [
+        120897
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Dictionary.com records the formation as morph(eme) + -o- + phonemic; Collins defines the adjective as relating to morphophonemics or morphophonemes. The MorphyNet edge is consistent with the combining-form analysis and matching adjective POS.",
+      "assessment_sources": [
+        {
+          "name": "Dictionary.com, morphophonemic",
+          "url": "https://www.dictionary.com/browse/morphophonemic"
+        },
+        {
+          "name": "Collins English Dictionary, morphophonemic",
+          "url": "https://www.collinsdictionary.com/us/dictionary/english/morphophonemic"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:ed1cd15ca1aff75bf858",
+      "form": "morpho",
+      "source": "phonemics",
+      "target": "morphophonemics",
+      "source_rows": [
+        120899
+      ],
+      "preliminary_assessment": "likely_valid_combining_form_compound",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Collins explicitly gives the American English origin as morpho- + phonemics and defines the term as the study of phonemic variations in morphemes. The source and target are nouns and the edge is a direct combining-form construction.",
+      "assessment_sources": [
+        {
+          "name": "Collins English Dictionary, morphophonemics",
+          "url": "https://www.collinsdictionary.com/dictionary/english/morphophonemics"
+        },
+        {
+          "name": "Dictionary.com, morphophonemics",
+          "url": "https://www.dictionary.com/browse/morphophonemics"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:3c694235c8214cd1bc7f",
+      "form": "poly",
+      "source": "theism",
+      "target": "polytheism",
+      "source_rows": [
+        289
+      ],
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Polytheism is well attested, but Etymonline and Oxford trace it through French to Greek polytheia/polytheos, from polys + theos. That supports a Greek combining construction, not necessarily direct derivation from the standalone English noun theism. Retain as a historical constituent/borrowing review case.",
+      "assessment_sources": [
+        {
+          "name": "Online Etymology Dictionary, polytheism",
+          "url": "https://www.etymonline.com/word/polytheism"
+        },
+        {
+          "name": "Oxford Advanced Learner's Dictionary, polytheism",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/polytheism"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:bf47251d47544c112b7c",
+      "form": "poly",
+      "source": "theist",
+      "target": "polytheist",
+      "source_rows": [
+        9938
+      ],
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Etymonline gives polytheist as polytheism + -ist. The proposed theist → polytheist edge may reflect the visible constituent but is not the documented immediate formation. Keep pending for a layered derivation decision.",
+      "assessment_sources": [
+        {
+          "name": "Online Etymology Dictionary, polytheist",
+          "url": "https://www.etymonline.com/word/polytheist"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:0ba713cce50680f45ca8",
+      "form": "poly",
+      "source": "theistic",
+      "target": "polytheistic",
+      "source_rows": [
+        275
+      ],
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Wiktionary analyzes polytheistic as poly- + theistic, but the historical family also has a layered polytheism → polytheist → polytheistic path. The exact immediate formation and whether this is a direct combining-form edge need sense review rather than automatic acceptance.",
+      "assessment_sources": [
+        {
+          "name": "Wiktionary, polytheistic",
+          "url": "https://en.wiktionary.org/wiki/polytheistic"
+        },
+        {
+          "name": "Online Etymology Dictionary, polytheist",
+          "url": "https://www.etymonline.com/word/polytheist"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:613f578f1a71c3a253f9",
+      "form": "tele",
+      "source": "gnostic",
+      "target": "telegnostic",
+      "source_rows": [
+        93009
+      ],
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Collins treats telegnostic as a derived form of telegnosis and traces telegnosis to tele- + -gnosis; Wiktionary-derived sources also analyze telegnostic as tele- + gnostic. The lexical relationship is real, but the immediate base and morpheme segmentation need specialist sense review.",
+      "assessment_sources": [
+        {
+          "name": "Collins English Dictionary, telegnosis",
+          "url": "https://www.collinsdictionary.com/dictionary/english/telegnosis"
+        },
+        {
+          "name": "Dictionary.com, telegnosis",
+          "url": "https://www.dictionary.com/browse/telegnosis"
+        },
+        {
+          "name": "The Big Dictionary, telegnostic",
+          "url": "https://bigdict.org/define/t/telegnostic"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
     }
   ]
 }

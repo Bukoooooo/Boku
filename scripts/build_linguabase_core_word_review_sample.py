@@ -43,6 +43,23 @@ def surface_flags(word):
     return flags
 
 
+def content_safety_triage(rating):
+    """Flag source-rating review priority without making a safety decision."""
+    if rating == "G":
+        return "source_G_rating_pending_human_review"
+    if rating == "PG":
+        return "source_PG_rating_pending_human_review"
+    if rating in {"PG-13", "R", "X"}:
+        return "elevated_source_rating_hold_pending_human_review"
+    if rating == "missing_scores_labels":
+        return "missing_source_labels_hold_pending_human_review"
+    if rating == "rating_missing":
+        return "missing_rating_hold_pending_human_review"
+    if rating == "conflicting_duplicate_ratings":
+        return "conflicting_ratings_hold_pending_human_review"
+    return "unrecognized_rating_hold_pending_human_review"
+
+
 def build(args):
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.summary.parent.mkdir(parents=True, exist_ok=True)
@@ -109,10 +126,11 @@ def build(args):
         )
         counts = Counter()
         rating_counts = Counter()
+        safety_triage_counts = Counter()
         pos_counts = Counter()
         output_fields = list(dict.fromkeys(input_fields + [
             "core_review_rank", "selection_rule", "surface_review_flags",
-            "core_review_status", "core_review_approved",
+            "core_review_status", "core_review_approved", "content_safety_triage",
         ]))
         with gzip.open(args.output, "wt", encoding="utf-8", newline="") as target:
             writer = csv.DictWriter(target, fieldnames=output_fields, delimiter="\t",
@@ -153,6 +171,9 @@ def build(args):
                 ))
                 rating = row.get("content_rating_review_bucket", "missing_scores_labels")
                 rating_counts[rating] += 1
+                triage = content_safety_triage(rating)
+                row["content_safety_triage"] = triage
+                safety_triage_counts[triage] += 1
                 priority = row.get("review_priority", "unknown")
                 pos_counts[priority] += 1
 
@@ -177,12 +198,15 @@ def build(args):
                 "no_pos_inferred": True,
                 "surface_flags_are_review_hints_only": True,
                 "source_content_ratings_are_not_safety_approvals": True,
+                "elevated_or_missing_rating_labels_receive_explicit_review_hold": True,
+                "rating_triage_does_not_exclude_or_approve_entries": True,
                 "no_vocabulary_entries_approved": True,
                 "no_production_approvals": True,
             },
             "stats": dict(stats),
             "review_priority_counts": dict(sorted(pos_counts.items())),
             "content_rating_review_bucket_counts": dict(sorted(rating_counts.items())),
+            "content_safety_triage_counts": dict(sorted(safety_triage_counts.items())),
         }
         args.summary.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
                                 encoding="utf-8")
@@ -206,6 +230,12 @@ def build(args):
             "## Content-rating review buckets", "",
             "| Source bucket | Entries |", "|---|---:|",
         ]
+        lines.extend(f"| {key} | {value:,} |" for key, value in sorted(rating_counts.items()))
+        lines += ["", "## Safety-triage interpretation", "",
+                  "Source ratings are screening labels only. PG-13, R, X, missing, conflicting, and unrecognized labels receive an explicit review hold. G and PG labels also remain pending human review. No rating is treated as a safety approval, and no entry is removed from this research sample solely by rating.", "",
+                  "| Safety-triage bucket | Entries |", "|---|---:|"]
+        lines.extend(f"| {key} | {value:,} |" for key, value in sorted(safety_triage_counts.items()))
+        lines += ["", "## Source content-rating buckets", "", "| Source bucket | Entries |", "|---|---:|"]
         lines.extend(f"| {key} | {value:,} |" for key, value in sorted(rating_counts.items()))
         lines += ["", "## Candidate review priority tiers", "",
                   "| Existing queue tier | Entries |", "|---|---:|"]

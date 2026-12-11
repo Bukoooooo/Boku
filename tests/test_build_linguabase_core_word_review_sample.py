@@ -87,6 +87,16 @@ class LinguabaseCoreWordReviewSampleTests(unittest.TestCase):
             self.assertEqual(data["stats"]["non_core_rows_excluded"], 1)
             self.assertTrue(data["policy"]["no_vocabulary_entries_approved"])
 
+    def test_content_safety_triage_keeps_all_ratings_pending(self):
+        from scripts.build_linguabase_core_word_review_sample import content_safety_triage
+        self.assertEqual(content_safety_triage("G"), "source_G_rating_pending_human_review")
+        self.assertEqual(content_safety_triage("PG"), "source_PG_rating_pending_human_review")
+        self.assertEqual(content_safety_triage("X"), "elevated_source_rating_hold_pending_human_review")
+        self.assertEqual(content_safety_triage("R"), "elevated_source_rating_hold_pending_human_review")
+        self.assertEqual(content_safety_triage("missing_scores_labels"), "missing_source_labels_hold_pending_human_review")
+        self.assertEqual(content_safety_triage("rating_missing"), "missing_rating_hold_pending_human_review")
+        self.assertEqual(content_safety_triage("conflicting_duplicate_ratings"), "conflicting_ratings_hold_pending_human_review")
+
     def test_surface_flags_are_review_hints_not_decisions(self):
         from scripts.build_linguabase_core_word_review_sample import surface_flags
         flags = surface_flags("They're")

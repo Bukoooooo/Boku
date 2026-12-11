@@ -1457,7 +1457,8 @@
         "Determine whether phrase contractions are represented in a separate Boku relation layer and verify target POS."
       ],
       "next_research_action": "Keep as an obsolete dialectal contraction, not a direct derivational edge.",
-      "evidence_note_path": "docs/UNLINKED_BOUNDARY_PROPOSAL_REVIEW.md"
+      "evidence_note_path": "docs/UNLINKED_BOUNDARY_PROPOSAL_REVIEW.md",
+      "edge_id": "edge:ebb87fb75f95eba9799f"
     },
     {
       "source_lemma": "acridine",

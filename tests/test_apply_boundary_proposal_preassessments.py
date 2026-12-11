@@ -155,6 +155,27 @@ class BoundaryProposalPreassessmentTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Duplicate preassessment identity"):
                 load_preassessments(path)
 
+    def test_edge_id_is_authoritative_when_overlay_pos_differs_from_raw_pos(self):
+        sidecar = sample_sidecar()
+        sidecar["records"][0]["proposal_id"] = "edge:could-chud"
+        sidecar["records"][0]["endpoints"] = {
+            "source_lemma": "could",
+            "source_pos_as_proposed": "verb",
+            "target_lemma": "chud",
+            "target_pos_as_proposed": "verb",
+        }
+        preassessment = sample_preassessment()
+        preassessment["edge_id"] = "edge:could-chud"
+        preassessment.update({
+            "source_lemma": "could",
+            "source_pos": "verb",
+            "target_lemma": "chud",
+            "target_pos": "U",
+        })
+        result = apply_preassessments(sidecar, {"edge:could-chud": preassessment})
+        self.assertTrue(result["records"][0]["research_interpretation"]["preassessment_applied"])
+        self.assertEqual(result["records"][0]["research_interpretation"]["evidence_level"], "E3_DIRECTIONAL_RELATION")
+
     def test_exact_endpoint_pair_resolves_unique_proposal(self):
         sidecar = sample_sidecar()
         preassessment = sample_preassessment()

@@ -50,11 +50,8 @@ def load_vocabulary(path):
 
 
 def load_graph_signals(path):
+    """Load relationship corroboration only; graph nodes are not the full Boku lexicon."""
     graph = json.loads(path.read_text(encoding="utf-8"))
-    boku_words = {
-        node["lemma"].casefold() for node in graph.get("nodes", [])
-        if node.get("boku_status") == "in_boku_vocabulary" and not node.get("placeholder")
-    }
     active_pairs, quarantined_pairs = set(), set()
     active_directions, quarantined_directions = set(), set()
     for edge in graph.get("edges", []):
@@ -70,7 +67,24 @@ def load_graph_signals(path):
         else:
             active_pairs.add(key)
             active_directions.add(directed)
-    return boku_words, active_pairs, quarantined_pairs, active_directions, quarantined_directions
+    return active_pairs, quarantined_pairs, active_directions, quarantined_directions
+
+
+def load_boku_vocabulary(path):
+    """Read canonical Boku entries, including words absent from the family graph."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    entries = data if isinstance(data, list) else data.get("words", [])
+    words = set()
+    for entry in entries:
+        if isinstance(entry, dict):
+            word = entry.get("word")
+        elif isinstance(entry, (list, tuple)) and entry:
+            word = entry[0]
+        else:
+            word = None
+        if isinstance(word, str) and word.strip():
+            words.add(word.strip().casefold())
+    return words
 
 
 def flag_affix_like(value):
@@ -79,7 +93,8 @@ def flag_affix_like(value):
 
 def audit(args):
     vocab_words, vocab_core_words, vocab_mwe_words, vocab_rows = load_vocabulary(args.vocabulary)
-    boku_words, morph_active, morph_quarantined, active_dirs, quarantined_dirs = load_graph_signals(args.graph)
+    boku_words = load_boku_vocabulary(args.boku_vocabulary)
+    morph_active, morph_quarantined, active_dirs, quarantined_dirs = load_graph_signals(args.graph)
     stats = Counter()
     unique_headwords = set()
     unique_members = set()
@@ -208,7 +223,7 @@ def audit(args):
     stats["vocabulary_unique_words"] = len(vocab_words)
     stats["vocabulary_core_words"] = len(vocab_core_words)
     stats["vocabulary_multiword_entries"] = len(vocab_mwe_words)
-    stats["boku_lemma_count"] = len(boku_words)
+    stats["boku_vocabulary_unique_word_count"] = len(boku_words)
     stats["morphynet_active_undirected_pairs"] = len(morph_active)
     stats["morphynet_quarantined_undirected_pairs"] = len(morph_quarantined)
     stats["human_approvals"] = 0
@@ -218,6 +233,7 @@ def audit(args):
         "families_sha256": sha256_file(args.families),
         "vocabulary_sha256": sha256_file(args.vocabulary),
         "graph_sha256": sha256_file(args.graph),
+        "boku_vocabulary_sha256": sha256_file(args.boku_vocabulary),
     }
     output = {
         "schema_version": 1,
@@ -234,6 +250,7 @@ def audit(args):
             "no_directed_derivation_edges_inferred": True,
             "no_POS_inferred": True,
             "no_family_or_edge_approved": True,
+            "boku_membership_uses_canonical_vocabulary_not_candidate_graph": True,
             "original_source_rows_preserved_in_membership_export": True,
         },
         "input_sha256": hashes,
@@ -242,7 +259,7 @@ def audit(args):
     args.summary.parent.mkdir(parents=True, exist_ok=True)
     args.summary.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     lines = ["# Linguabase word-family candidate audit", "",
-             "This is an undirected, relation-type-unspecified candidate membership source. It is not a directed derivational graph and is not ground truth.", "",
+             "This is an undirected, relation-type-unspecified candidate membership source. It is not a directed derivational graph and is not ground truth. Boku membership is checked against canonical vocabulary.json; the candidate graph is used only for relationship corroboration.", "",
              f"- Dataset revision: `{args.source_revision}`", "- License: CC0 1.0", "- Human approvals: 0", "- Production approvals: 0", "",
              "## Summary", ""]
     lines.extend(f"- **{key.replace('_', ' ')}:** {value:,}" for key, value in sorted(stats.items()))
@@ -261,6 +278,8 @@ def main():
     parser.add_argument("--families", type=Path, required=True)
     parser.add_argument("--vocabulary", type=Path, required=True)
     parser.add_argument("--graph", type=Path, required=True)
+    parser.add_argument("--boku-vocabulary", type=Path, required=True,
+                        help="Canonical Boku vocabulary.json used for existing-entry checks")
     parser.add_argument("--source-revision", required=True)
     parser.add_argument("--output", type=Path, default=Path("build/linguabase-family-memberships.tsv.gz"))
     parser.add_argument("--summary", type=Path, default=Path("build/linguabase-family-audit.json"))

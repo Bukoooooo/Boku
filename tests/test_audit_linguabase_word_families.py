@@ -18,6 +18,8 @@ class LinguabaseFamilyAuditTests(unittest.TestCase):
         self.families = self.root / "families.tsv.gz"
         self.vocabulary = self.root / "vocabulary.tsv.gz"
         self.graph = self.root / "graph.json"
+        self.boku_vocabulary = self.root / "boku-vocabulary.json"
+        self.boku_vocabulary.write_text(json.dumps([["act", 1], ["acting", 2], ["activity", 3]]), encoding="utf-8")
         self.output = self.root / "memberships.tsv.gz"
         self.summary = self.root / "summary.json"
         self.report = self.root / "report.md"
@@ -53,7 +55,7 @@ class LinguabaseFamilyAuditTests(unittest.TestCase):
     def run_audit(self):
         subprocess.run([
             sys.executable, str(Path(__file__).resolve().parents[1] / "scripts" / "audit_linguabase_word_families.py"),
-            "--families", str(self.families), "--vocabulary", str(self.vocabulary), "--graph", str(self.graph),
+            "--families", str(self.families), "--vocabulary", str(self.vocabulary), "--graph", str(self.graph), "--boku-vocabulary", str(self.boku_vocabulary),
             "--source-revision", "fixture-revision", "--output", str(self.output),
             "--summary", str(self.summary), "--report", str(self.report),
         ], check=True)
@@ -73,6 +75,7 @@ class LinguabaseFamilyAuditTests(unittest.TestCase):
         self.assertEqual(rows[0]["morphynet_pair_status"], "corroborated_by_active_morphynet_edge")
         self.assertEqual(rows[3]["relative_is_multiword"], "true")
         self.assertEqual(rows[6]["headword_affix_like"], "true")
+        self.assertEqual(rows[5]["relative_in_boku"], "true")
 
     def test_summary_records_duplicates_overlap_and_zero_approvals(self):
         self.run_audit()
@@ -82,6 +85,8 @@ class LinguabaseFamilyAuditTests(unittest.TestCase):
         self.assertEqual(data["stats"]["memberships"], 8)
         self.assertEqual(data["stats"]["memberships_with_active_morphynet_pair"], 2)
         self.assertEqual(data["stats"]["memberships_with_both_endpoints_in_boku"], 2)
+        self.assertEqual(data["stats"]["boku_vocabulary_unique_word_count"], 3)
+        self.assertTrue(data["policy"]["boku_membership_uses_canonical_vocabulary_not_candidate_graph"])
         self.assertEqual(data["stats"]["self_memberships"], 1)
         self.assertEqual(data["stats"]["human_approvals"], 0)
         self.assertEqual(data["stats"]["production_approvals"], 0)

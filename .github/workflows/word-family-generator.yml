@@ -146,6 +146,7 @@ jobs:
         run: |
           python scripts/audit_linguabase_vocabulary.py \
             --vocabulary data/sources/linguabase/vocabulary.full.tsv.gz \
+            --boku-vocabulary vocabulary.json \
             --graph build/word-family-directed-graph.json \
             --wordnet-dir "$WORDNET_DIR" \
             --scowl data/sources/esdb-en_US.txt \

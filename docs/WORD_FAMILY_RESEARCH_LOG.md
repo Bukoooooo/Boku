@@ -959,3 +959,10 @@
 - Found 28 missing active-vocabulary forms already present in curated family membership groups; 156 are absent from both active vocabulary and curated family membership.
 - Added the overlap list to the Boku lexical/POS coverage audit and updated the coverage index. These overlaps are review candidates only, not approvals or import instructions.
 - No vocabulary, family membership, metadata, graph, human decision, or production data changed.
+
+
+## 2026-12-12: Curated-family missing-word review queue
+
+- Added [BOKU_CURATED_FAMILY_MISSING_WORD_REVIEW_QUEUE_2026-12-12.md](BOKU_CURATED_FAMILY_MISSING_WORD_REVIEW_QUEUE_2026-12-12.md), isolating the 28 expected named-family forms that are absent from active vocabulary but already occur in curated family membership groups.
+- Added expected POS and source/formation cautions for each word, including homograph splits, borrowing histories, ambiguous immediate bases, and noun-versus-verb nodes.
+- The queue is for prioritized human lexical review only. No entries were added to `vocabulary.json`, `word-metadata.json`, or `word-families.json`; no graph edges or human decisions changed.

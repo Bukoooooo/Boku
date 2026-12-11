@@ -45,15 +45,34 @@ test('keeps visual chunks separate from authentic syllable data', () => {
   assert.equal(record.syllables.division, null);
 });
 
-test('does not highlight guessed or unverified word parts', () => {
-  const record = WordCard.createRecord('beautiful', {}, {
-    id: 'v3', word: 'beautiful', chunks: ['Bea', 'Uti', 'Ful']
+test('shows the P/S control on words without morphology data but does not invent highlights', () => {
+  const record = WordCard.createRecord('example', {}, {
+    id: 'v3', word: 'example', chunks: ['Ex', 'Am', 'Ple']
   });
 
   const html = WordCard.render(record, { showParts: true });
   assert.equal(html.includes('word-part-prefix'), false);
   assert.equal(html.includes('word-part-suffix'), false);
-  assert.equal(html.includes('part-toggle'), false, 'unverified words should not show a misleading morphology control');
+  assert.match(html, /data-parts-toggle="v3"/);
+});
+
+test('renders likely morphology candidates separately from verified segments', () => {
+  const record = WordCard.createRecord('happiness', {
+    morphology: {
+      likelySegments: [{
+        type: 'suffix', text: 'ness', start: 6, end: 10,
+        verification: 'likely', source: 'dictionary-base-match'
+      }]
+    }
+  }, {
+    id: 'v3-likely', word: 'happiness', chunks: ['Hap', 'Pi', 'Ness']
+  });
+
+  const html = WordCard.render(record, { showParts: true });
+  assert.match(html, /word-part-suffix/);
+  assert.match(html, /Likely suffix: ness/);
+  assert.equal(WordCard.verifiedSegments(record).length, 0);
+  assert.equal(WordCard.likelySegments(record).length, 1);
 });
 
 test('highlights only explicitly verified morphology when enabled', () => {

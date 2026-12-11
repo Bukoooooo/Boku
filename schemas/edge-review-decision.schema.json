@@ -157,6 +157,63 @@
       "if": {
         "properties": {
           "decision": {
+            "const": "accept"
+          }
+        },
+        "required": [
+          "decision"
+        ]
+      },
+      "then": {
+        "properties": {
+          "immediate_base_status": {
+            "enum": [
+              "direct",
+              "layered_intermediate"
+            ]
+          },
+          "morphology_status": {
+            "enum": [
+              "derivation",
+              "lexicalized_form"
+            ]
+          },
+          "semantic_status": {
+            "const": "meaning_preserved_or_predictable"
+          },
+          "lexical_evidence_refs": {
+            "minItems": 1
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reviewer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reviewed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "display_default": {
+            "const": false
+          },
+          "learner_facing_review_status": {
+            "const": "pending"
+          }
+        },
+        "required": [
+          "rationale",
+          "reviewer",
+          "reviewed_at"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
             "enum": [
               "reject",
               "quarantine",

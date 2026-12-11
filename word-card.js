@@ -1,0 +1,178 @@
+/* Boku WordCard foundation v1
+ * Canonical word records and the single renderer used by every vocabulary entry.
+ * Legacy vocabulary is adapted at runtime; no source vocabulary is rewritten.
+ */
+(function (global) {
+  'use strict';
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (char) {
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]);
+    });
+  }
+
+  function createRecord(word, metadata, state) {
+    var meta = metadata || {};
+    var source = state || {};
+    var spelling = String(source.word || word || '').trim();
+    var id = String(source.id || 'word-' + spelling.toLocaleLowerCase('en-US'));
+    var definition = String(source.definition || '');
+    var meanings = Array.isArray(source.meanings) ? source.meanings.map(function (meaning, index) {
+      return {
+        id: String(meaning.id || id + '-meaning-' + (index + 1)),
+        definition: String(meaning.definition || ''),
+        examples: Array.isArray(meaning.examples) ? meaning.examples.slice() : [],
+        usageNotes: Array.isArray(meaning.usageNotes) ? meaning.usageNotes.slice() : [],
+        synonyms: Array.isArray(meaning.synonyms) ? meaning.synonyms.slice() : [],
+        antonyms: Array.isArray(meaning.antonyms) ? meaning.antonyms.slice() : [],
+        verification: meaning.verification || 'pending',
+        sources: Array.isArray(meaning.sources) ? meaning.sources.slice() : []
+      };
+    }) : (definition ? [{
+      id: id + '-meaning-1',
+      definition: definition,
+      examples: [],
+      usageNotes: [],
+      verification: source.definitionVerification || 'unverified',
+      sources: []
+    }] : []);
+
+    var chunks = Array.isArray(source.chunks) ? source.chunks.slice() : [spelling];
+    var pos = Array.isArray(meta.pos) ? meta.pos.slice() : [];
+    var syllableCount = Number(meta.syllables) || null;
+    var morphology = meta.morphology && typeof meta.morphology === 'object' ? meta.morphology : {};
+
+    return {
+      schemaVersion: 1,
+      id: id,
+      canonicalId: 'word:' + spelling.toLocaleLowerCase('en-US'),
+      spelling: spelling,
+      displaySpelling: spelling ? spelling.charAt(0).toLocaleUpperCase('en-US') + spelling.slice(1) : '',
+      meanings: meanings,
+      grammar: {
+        partsOfSpeech: pos,
+        verification: meta.posVerification || 'source-unrecorded'
+      },
+      pronunciation: {
+        audioText: spelling,
+        locale: meta.locale || 'en-US',
+        ipa: meta.ipa || null,
+        verification: meta.pronunciationVerification || 'pending'
+      },
+      syllables: {
+        count: syllableCount,
+        division: Array.isArray(meta.syllableDivision) ? meta.syllableDivision.slice() : null,
+        accent: meta.syllableAccent || 'en-US',
+        verification: meta.syllablesEstimated ? 'estimated' : (syllableCount ? 'count-only' : 'unavailable'),
+        source: meta.syllableSource || null
+      },
+      visualChunks: {
+        items: chunks,
+        editable: true,
+        origin: source.custom ? 'user-word' : (source.chunkSource || 'legacy-display-chunks')
+      },
+      morphology: {
+        baseWord: source.root || meta.root || null,
+        baseWordVerification: source.rootVerification || 'unverified',
+        segments: Array.isArray(morphology.segments) ? morphology.segments.slice() : [],
+        verification: morphology.verification || 'pending'
+      },
+      relationships: {
+        familyGroupIds: Array.isArray(source.familyGroupIds) ? source.familyGroupIds.slice() : []
+      },
+      learning: {
+        favorite: Boolean(source.favorite),
+        progress: source.progress || '',
+        learnedStatus: source.learnedStatus || 'not-reviewed',
+        difficulty: source.difficulty || null,
+        attempts: Number.isFinite(source.attempts) ? source.attempts : 0,
+        accuracy: Number.isFinite(source.accuracy) ? source.accuracy : null,
+        lastPracticed: source.lastPracticed || null
+      },
+      provenance: {
+        source: source.source || 'legacy-boku-data',
+        migrated: true
+      },
+      legacy: {
+        group: source.group,
+        custom: Boolean(source.custom),
+        pendingFamily: Boolean(source.pendingFamily)
+      }
+    };
+  }
+
+  function verifiedSegments(record) {
+    var spelling = record.spelling.toLocaleLowerCase('en-US');
+    return record.morphology.segments.filter(function (segment) {
+      if (!segment || segment.verification !== 'verified') return false;
+      var start = Number(segment.start);
+      var end = Number(segment.end);
+      var text = String(segment.text || '');
+      return Number.isInteger(start) && Number.isInteger(end) &&
+        start >= 0 && end > start && end <= spelling.length &&
+        spelling.slice(start, end) === text.toLocaleLowerCase('en-US') &&
+        (segment.type === 'prefix' || segment.type === 'suffix');
+    });
+  }
+
+  function render(record, options) {
+    var opts = options || {};
+    var spelling = record.displaySpelling;
+    var parts = verifiedSegments(record);
+    var showParts = Boolean(opts.showParts && parts.length);
+    var wordHtml = esc(spelling);
+
+    if (showParts) {
+      var cursor = 0;
+      var pieces = [];
+      parts.slice().sort(function (a, b) { return a.start - b.start; }).forEach(function (part) {
+        if (part.start < cursor) return;
+        pieces.push(esc(spelling.slice(cursor, part.start)));
+        pieces.push('<span class="word-part-' + part.type + '" data-part-audio="' + esc(part.text) + '" title="Verified ' + part.type + ': ' + esc(part.text) + '">' + esc(spelling.slice(part.start, part.end)) + '</span>');
+        cursor = part.end;
+      });
+      pieces.push(esc(spelling.slice(cursor)));
+      wordHtml = pieces.join('');
+    }
+
+    var pos = record.grammar.partsOfSpeech.map(function (item) {
+      return '<span class="pos">' + esc(String(item).charAt(0).toUpperCase() + String(item).slice(1)) + '</span>';
+    }).join(' · ');
+    var syllable = record.syllables.count
+      ? '<span class="syllable-count">' + (record.syllables.verification === 'estimated' ? '~' : '') + esc(record.syllables.count) + ' ' + (record.syllables.count === 1 ? 'syllable' : 'syllables') + '</span>'
+      : '';
+    var meanings = record.meanings.map(function (meaning) {
+      return meaning.definition ? '<p class="definition">' + esc(meaning.definition) + '</p>' : '';
+    }).join('');
+    var chunks = record.visualChunks.items.map(esc).join(' – ');
+    var family = opts.familyHtml || '';
+    var groupLabel = record.legacy.pendingFamily ? 'Family word · details pending' : (record.legacy.custom ? 'Your word' : 'Group ' + esc(record.legacy.group));
+    var partControl = '<button type="button" class="part-toggle" data-parts-toggle="' + esc(record.id) + '" aria-pressed="' + String(showParts) + '"' +
+      (parts.length ? '' : ' disabled') +
+      ' title="' + (parts.length ? 'Toggle verified prefix and suffix highlighting' : 'No verified prefix or suffix data is available for this word yet') + '">Prefix / Suffix</button>';
+
+    var pendingNotice = record.legacy.pendingFamily ? '<p class="word-pending-note">This word is connected to the family, but its vocabulary entry has not been added or verified yet.</p>' : '';
+    var chunkEdit = record.legacy.pendingFamily ? '<button class="chunk-edit" type="button" disabled title="Chunk editing is unavailable until this word has a vocabulary record">✎</button>' : '<button class="chunk-edit" data-edit="' + esc(record.id) + '" title="Edit visual spelling chunks" aria-label="Edit chunks for ' + esc(spelling) + '">✎</button>';
+
+    return '<article class="word-card" data-id="' + esc(record.id) + '" data-word-card-version="1">' +
+      '<div class="word-head"><div class="word">' + wordHtml + '</div>' +
+      '<button class="word-listen" data-audio="' + esc(record.id) + '" title="Listen to this word" aria-label="Listen to ' + esc(spelling) + '">🔊 Listen</button>' +
+      '<span class="tag">' + groupLabel + '</span>' +
+      '<button class="star ' + (record.learning.favorite ? 'on' : '') + '" data-fav="' + esc(record.id) + '" title="Add to favorites" aria-label="Toggle favorite">' + (record.learning.favorite ? '★' : '☆') + '</button></div>' +
+      '<div class="word-meta">' + pos + syllable + partControl + '</div>' +
+      pendingNotice +
+      '<div class="chunks-row"><div class="chunks">' + chunks + '</div>' + chunkEdit + '</div>' +
+      meanings +
+      '<div class="answer-row"><input type="text" data-answer="' + esc(record.id) + '" placeholder="Type the word here..." autocomplete="off" spellcheck="false"><button class="primary" data-check="' + esc(record.id) + '">Check spelling</button></div>' +
+      '<div class="feedback" data-feedback="' + esc(record.id) + '">' + esc(record.learning.progress) + '</div>' +
+      family +
+      '</article>';
+  }
+
+  global.BokuWordCard = Object.freeze({
+    schemaVersion: 1,
+    createRecord: createRecord,
+    render: render,
+    verifiedSegments: verifiedSegments
+  });
+})(window);

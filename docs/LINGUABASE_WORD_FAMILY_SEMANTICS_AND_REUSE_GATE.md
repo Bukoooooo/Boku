@@ -99,3 +99,28 @@ The pair join is a large full-source audit, not a sample: 3,884,862 undirected L
 
 **Policy:** retain OEWN as typed sense-level corroboration (derivation, pertainym, participle, and other relations), preserve both directions where the source is symmetric, and require independent directional formation evidence before creating a directed derivational edge. No Linguabase membership or OEWN relation was approved or added to production.
 
+
+
+## Full core-audit findings: multiword and non-WordCard candidates
+
+Workflow #1144 audited the pinned core family table and produced 4,251,838 source membership rows, grouped into 3,884,862 unique undirected pairs. The pair-level audit found:
+
+- **2,449,912 pairs (63.1%) have at least one multiword endpoint.**
+- **2,632 pairs have an affix-like endpoint.**
+- **351,193 pairs have duplicate source membership rows** (366,976 duplicate rows beyond the first occurrence).
+- **1,789 self-memberships** were present in the source.
+- **32,713 unique pairs** had active MorphyNet pair corroboration; **31** had quarantined-only MorphyNet matches.
+- **17,415 unique pairs** matched an exact OEWN sense-relation pair; these include multiple relation types and do not make the Linguabase pair directional or approved.
+
+### WordCard routing consequence
+
+The full Linguabase family table is not a word-level WordCard family list. Multiword pairs make up nearly two-thirds of the unique pair set. They must not be surfaced as ordinary one-word family members. Keep them in a separate phrase/compound review lane, preserving original source orientation and row provenance. Affix-like endpoints likewise need separate morpheme/lexeme review rather than automatic inclusion as headwords.
+
+The current audit deliberately preserves these rows and flags them rather than deleting them. That is correct for research completeness, but any later WordCard candidate export should add an explicit eligibility partition:
+- single-word lexical endpoint pair;
+- multiword/phrase endpoint pair;
+- affix-like endpoint pair;
+- self-membership or duplicate source membership;
+- unresolved or quarantined evidence.
+
+No family membership is approved by these counts or by a MorphyNet/OEWN match. The output remains a review dataset only.

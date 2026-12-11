@@ -35,7 +35,7 @@ Sources:
 
 ## WordNet 3.1 packaging and licence label
 
-The `moos/wordnet-db` README identifies its database files as WordNet 3.1. The repository's LICENSE file is headed `WordNet Release 3.0`, because that is the upstream Princeton licence text supplied with the package. Boku's use of WordNet 3.1 data with the Princeton WordNet licence notice is therefore not a version mismatch. The package wrapper's MIT licence is separate from the underlying WordNet database licence.
+The `moos/wordnet-db` README identifies its database files as WordNet 3.1. The repository's LICENSE file is headed `WordNet Release 3.0`, because that is the upstream Princeton licence text supplied with the package. Boku's use of WordNet 3.1 data with the Princeton WordNet licence notice is therefore not a version mismatch. The package wrapper's MIT licence is separate from the underlying WordNet database licence. For WordNet 3.1 POS data, retain the separate copyright line “WordNet 3.1 Copyright 2011 by Princeton University. All rights reserved.” NLTK's wordnet31 package manifest lists that notice with the Princeton permission terms; the existing WordNet 3.0 dictionary definitions retain the 2006 copyright notice.
 
 Sources:
 - https://github.com/moos/wordnet-db

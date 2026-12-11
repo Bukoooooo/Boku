@@ -522,3 +522,5 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 
 - Traced Boku's dictionary-definition source chain: `nightblade9/simple-english-dictionary` repackages `tusharlock10/Dictionary`; the latter's generator uses NLTK WordNet synsets. NLTK's corpus manifest identifies WordNet 3.0. Added the Princeton WordNet 3.0 provenance to the notices, distinct from WordNet 3.1 POS metadata; exact NLTK corpus snapshot remains unpinned.
 - Added explicit CC BY 3.0 attribution for the Google Books Ngram-derived frequency list (david47k compilation, Ngram dataset 20120701, 1950-2012). No vocabulary or definition data were changed.
+
+- Clarified the separate Princeton copyright notices: WordNet 3.0 dictionary definitions use the 2006 copyright line; WordNet 3.1 POS data also require the 2011 copyright line, with the same Princeton permission terms.

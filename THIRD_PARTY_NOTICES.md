@@ -70,6 +70,8 @@ use or for distribution.
 
 WordNet 3.0 Copyright 2006 by Princeton University. All rights reserved.
 
+For the WordNet 3.1 database files distributed through moos/wordnet-db, also retain this upstream copyright notice: WordNet 3.1 Copyright 2011 by Princeton University. All rights reserved. NLTK's wordnet31 package metadata lists the same Princeton permission terms for WordNet 3.1.
+
 THIS SOFTWARE AND DATABASE IS PROVIDED "AS IS" AND PRINCETON
 UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR
 IMPLIED. BY WAY OF EXAMPLE, BUT NOT LIMITATION, PRINCETON

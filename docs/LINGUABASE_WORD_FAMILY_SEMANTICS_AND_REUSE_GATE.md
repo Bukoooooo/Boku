@@ -268,3 +268,14 @@ These examples are drawn from the deterministic P2 sample and are not a complete
 The deterministic sample builder also joins the selected 155 pairs to the directed MorphyNet graph. Each sample row now carries `morphynet_edge_records_json` with the exact source/target lemma and POS, original POS annotations and resolution, relation kind, morpheme type/label, graph partition status/reason, validation status/review reasons, MorphyNet source row IDs, source checksum, and approval state. The sample summary records the graph file checksum and the number of selected pairs with/without matching graph edges.
 
 This enrichment lets reviewers distinguish, for example, adjective comparative forms from noun derivations, verb participles from lexicalized adjectives, and active graph edges from quarantined ones without assuming that an undirected Linguabase pair has a derivational direction.
+
+
+### OEWN exact-sense evidence enrichment
+
+The sample is generated after the exact OEWN pair join. Each sampled row also retains:
+- exact OEWN derivation, pertainym, participle, and other relation-row counts;
+- OEWN derivation source direction counts (A→B and B→A);
+- the pipe-delimited source/target sense-ID pairs;
+- OEWN evidence status, decision state, and approval state.
+
+The sample builder validates that relation counts agree with the number of retained sense-pair IDs and that every OEWN decision remains pending/unapproved. OEWN direction is kept as a source diagnostic only; it does not assign direction to the Linguabase membership. The sample summary reports how many selected pairs have each OEWN relation type.

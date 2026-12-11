@@ -1038,3 +1038,13 @@
 - All 24 `human_decision` fields are `pending`; the file explicitly states that it is research-only and not a production import or approval ledger.
 - The combined named-family and curated-only research coverage now comprises 55 family-specific anchors, while individual lexical/POS validation and human adjudication remain open.
 - No curated membership, active vocabulary, POS metadata, morphology metadata, graph edges, human decisions, approvals, or production data changed.
+
+
+## 2026-12-12: Cross-ledger structural validation
+
+- Reparsed both evidence JSON files and compared their family IDs with the seed and curated-family files.
+- Confirmed 31 named-family seeds have 31 matching pending evidence notes, and all 24 curated-only groups have 24 matching pending extension notes.
+- Confirmed no curated-only family is missing an extension evidence note, no extension note points outside the curated-only set, and all 55 notes contain at least one source record.
+- Combined source-record count across both ledgers: 299. Every human decision remains pending.
+- Confirmed all four curated-family extension case-study documents and the coverage/lexical audit documents exist on the research branch.
+- No vocabulary, POS metadata, morphology metadata, family membership, graph edges, human decisions, approvals, or production data changed.

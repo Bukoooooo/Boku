@@ -900,3 +900,11 @@
 - Corrected *movement* to its Old French/Medieval Latin borrowing history, and separated *care* noun and verb branches. Kept *carer*, *workless*, *underwork*, *underrun*, *reader*, *writable*, *writerly*, *learner*, and *relearn* pending direct lexical evidence.
 - Clarified *disorganize* and *denationalize* as French entry histories with transparent modern prefix structure, and preserved distinct paths for *education*, *educator*, and participial forms.
 - All 31 `human_decision` values remain `pending`. No graph edges or production data were modified.
+
+
+## 2026-12-12: Wiktionary cross-checks for remaining named-family forms
+
+- Added independently attributed Wiktionary evidence for *carer* (care + -er), *underwork* (under- + work), *runny* (run + -y), *underrun* (under- + run), *reader* (Old English agent noun), *writable* (write + -able), *writerly* (writer + -ly), *learner* (learn + -er), *relearn* (re- + learn), and *replayable* (replay + -able).
+- Updated seven case studies and the primary external-evidence ledger. Etymonline and Wiktionary sources remain separately identified; no source claims were silently attributed to the wrong dictionary.
+- Kept POS and sense distinctions, particularly the multiple verb/noun senses of *underwork* and *underrun*.
+- All 31 family human decisions remain pending. No graph edges, seed memberships, approvals, or production data changed.

@@ -47,7 +47,8 @@ Scope: public-source checks of the 19 proposals routed as `SOURCE_ANOMALY` in th
 
 ## Next verification pass
 
-1. Recover the exact upstream MorphyNet source annotation for every generic `prefix` placeholder, if the source distribution or annotation documentation permits it.
-2. Verify the remaining two unisex and amain target analyses from independent specialist or historical references.
+1. Audit the literal `prefix` source field against all records in the published English TSV. The first pass found 27 such rows in total and 9 same-target/same-affix counterpart records for 8 distinct targets; see `docs/MORPHYNET_LITERAL_PREFIX_SOURCE_FIELD_AUDIT.md`.
+2. Verify the remaining target analyses for `unisex` and `amain` from independent specialist or historical references, while keeping their POS and source-row discrepancies separate.
 3. Check whether source records for the technical and combining-form cases preserve intended morphological segmentation separately from lexical derivation.
-4. Keep all cases pending until the proposal-level evidence and the original source-row semantics are reconciled.
+4. Retrieve the original Wiktionary entry/revision or extraction-code evidence for the counterpart cases before proposing any source-row reconciliation.
+5. Keep all cases pending until the proposal-level evidence and original source-row semantics are reconciled.

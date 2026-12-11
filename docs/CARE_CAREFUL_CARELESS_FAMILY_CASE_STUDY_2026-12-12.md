@@ -18,7 +18,7 @@
 | caring | noun | 1550s, verbal noun from care (verb), “act or state of showing concern.” | Strong care#verb → caring#noun (gerund/verbal noun). |
 | caring | adjective | 1966, present-participle adjective from care (verb). | Distinct adjective/participle sense; do not collapse with the noun. |
 | uncaring | adjective | 1786, from un- + caring. | Explicit candidate caring#adjective → uncaring#adjective; preserve the participial/adjectival base. |
-| carer | noun | Seed form; source verification still required. | Keep pending; do not infer from the suffix alone. |
+| carer | noun | Wiktionary analyzes it as care + -er, with the noun meaning someone who regularly looks after another person. | Candidate care#verb → carer#noun; Wiktionary supports the formation, but retain the source tier separately from Etymonline evidence. |
 | caretaker | noun | 1769, from care (noun) + agent noun of take. | Compound, not a simple suffixal derivative of care. |
 | caregiver | noun | By 1974, from care (noun) + giver. | Compound, not a simple suffixal derivative of care. |
 
@@ -37,7 +37,7 @@
 | uncaring | adjective | caring#adjective | Explicit un- + caring |
 | caretaker | noun | care + taker | Compound |
 | caregiver | noun | care + giver | Compound |
-| carer | noun | unresolved | Keep in review pending direct source |
+| carer | noun | care#verb | Wiktionary supports care + -er; source tier recorded separately |
 
 ## Research conclusions
 
@@ -45,7 +45,7 @@
 2. *Carefully* and *carefulness* are based on *careful*. Their old senses also show why sense history should be preserved rather than assuming today's meaning existed at first attestation.
 3. *Careless* began with a positive/neutral sense “free from anxiety”; its current inattentive sense is later. A single family edge can therefore connect forms whose senses shifted considerably.
 4. *Caretaker* and *caregiver* are compounds. They should not be treated as simple -er derivatives of *care*.
-5. *Uncaring* is explicitly un- + *caring*. *Carelessness* has an Old English formation from *careless*, but the modern negligence sense may be a fresh formation. The seed's *carer* still requires direct lexical source verification.
+5. *Uncaring* is explicitly un- + *caring*. *Carelessness* has an Old English formation from *careless*, but the modern negligence sense may be a fresh formation. Wiktionary explicitly analyzes *carer* as care + -er; retain that source attribution separately.
 6. No graph edge is approved for production.
 
 ## Sources
@@ -62,3 +62,4 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [caregiver](https://www.etymonline.com/word/caregiver)
 - [uncaring](https://www.etymonline.com/word/uncaring)
 - [carelessness](https://www.etymonline.com/word/carelessness)
+- [carer](https://en.wiktionary.org/wiki/carer)

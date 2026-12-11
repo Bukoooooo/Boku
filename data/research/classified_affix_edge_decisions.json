@@ -6,5 +6,546 @@
     "production_approved": false,
     "source_queue_is_authoritative": true
   },
-  "entries": []
+  "entries": [
+    {
+      "edge_id": "edge:c917aca2d6426393b244",
+      "affix_id": "suffix:en",
+      "source": "hark",
+      "target": "hearken",
+      "source_rows": [
+        12808
+      ],
+      "preliminary_assessment": "needs_sense_review",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "The words are historically related, but the direction and segmentation need review. Etymonline traces hearken to Old English heorcnian, a suffixed form of *heorcian* (the root of hark); Historic Dictionary also records older dictionaries describing hark as contracted from hearken. This is not a straightforward modern inflection.",
+      "assessment_sources": [
+        {
+          "name": "Online Etymology Dictionary, hearken",
+          "url": "https://www.etymonline.com/word/hearken"
+        },
+        {
+          "name": "Historic Dictionary, hark",
+          "url": "https://historicdictionary.com/word/hark"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:b0c0af90c478d7662373",
+      "affix_id": "suffix:er",
+      "source": "droll",
+      "target": "droller",
+      "source_rows": [
+        40945
+      ],
+      "preliminary_assessment": "likely_inflectional_or_non_derivational",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Droller is the comparative form of the adjective droll, not a new derivational lexeme. Cambridge marks droll as an adjective taking -er/-est; dictionary-derived entries explicitly identify droller as its comparative.",
+      "assessment_sources": [
+        {
+          "name": "Cambridge Dictionary, droll",
+          "url": "https://dictionary.cambridge.org/dictionary/english/droll"
+        },
+        {
+          "name": "Wiktionary, droller",
+          "url": "https://en.wiktionary.org/wiki/droller"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:356402b8bda155b16d1a",
+      "affix_id": "suffix:er",
+      "source": "honest",
+      "target": "honester",
+      "source_rows": [
+        38804
+      ],
+      "preliminary_assessment": "likely_inflectional_or_non_derivational",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Honester is an older/nonstandard comparative form of honest, equivalent to more honest. Shakespeare's Words records it as a historical comparative, and Wiktionary labels it dated/nonstandard comparative.",
+      "assessment_sources": [
+        {
+          "name": "Shakespeare's Words, comparative forms",
+          "url": "https://www.shakespeareswords.com/Public/LanguageCompanion/ThemesAndTopics.aspx?TopicId=8"
+        },
+        {
+          "name": "Wiktionary, honester",
+          "url": "https://en.wiktionary.org/wiki/honester"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:f8775fdae1225d7047a9",
+      "affix_id": "suffix:er",
+      "source": "joyful",
+      "target": "joyfuller",
+      "source_rows": [
+        92890
+      ],
+      "preliminary_assessment": "likely_inflectional_or_non_derivational",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Joyfuller is recorded as a comparative form of joyful. It is an inflectional degree form, not a new derivational family member; the -er form is uncommon and should be marked as a variant rather than a core vocabulary item.",
+      "assessment_sources": [
+        {
+          "name": "Merriam-Webster Scrabble Word Finder, joyful",
+          "url": "https://scrabble.merriam.com/finder/joyfuller"
+        },
+        {
+          "name": "Cambridge University Press, adjective comparison examples",
+          "url": "https://www.cambridge.org/core/services/aop-file-manager/file/5bd889b86431f1de07115e6f/211-Adjective-comparisons.pdf"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:fb07ca0d9c7ffe1da3cd",
+      "affix_id": "suffix:er",
+      "source": "painful",
+      "target": "painfuller",
+      "source_rows": [
+        92892
+      ],
+      "preliminary_assessment": "likely_inflectional_or_non_derivational",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Painfuller is explicitly listed as a comparative form of painful (alongside more painful). Comparative degree is inflectional, not a derivational family edge.",
+      "assessment_sources": [
+        {
+          "name": "Wiktionary-derived English entry, painful",
+          "url": "https://www.olps.co.za/kiwix/content/wiktionary_en_all_nopic_2024-05/A/painful"
+        },
+        {
+          "name": "Cambridge University Press, adjective comparison examples",
+          "url": "https://www.cambridge.org/core/services/aop-file-manager/file/5bd889b86431f1de07115e6f/211-Adjective-comparisons.pdf"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:8c2ec49dfbae26696ce9",
+      "affix_id": "suffix:er",
+      "source": "saucy",
+      "target": "saucier",
+      "source_rows": [
+        10127
+      ],
+      "preliminary_assessment": "likely_inflectional_or_non_derivational",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Oxford and Collins explicitly identify saucier as the comparative form of saucy. This is adjective degree inflection, not derivation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, saucy",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/saucy"
+        },
+        {
+          "name": "Collins English Dictionary, saucy",
+          "url": "https://www.collinsdictionary.com/us/dictionary/english/saucy"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:3f8cb121ec0a666918d3",
+      "affix_id": "suffix:n",
+      "source": "forgive",
+      "target": "forgiven",
+      "source_rows": [
+        640
+      ],
+      "preliminary_assessment": "likely_inflectional_or_non_derivational",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Forgiven is the irregular past participle of forgive, not a derivational form. Cambridge's irregular verb table explicitly gives forgive, forgave, forgiven.",
+      "assessment_sources": [
+        {
+          "name": "Cambridge Dictionary, irregular verbs",
+          "url": "https://dictionary.cambridge.org/grammar/british-grammar/irregular-verbs"
+        },
+        {
+          "name": "Cambridge Dictionary, forgive",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/forgive"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:1fe71dcbb3fda08658f6",
+      "affix_id": "suffix:n't",
+      "source": "could",
+      "target": "couldn't",
+      "source_rows": [
+        1591
+      ],
+      "preliminary_assessment": "likely_inflectional_or_non_derivational",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Couldn't is the negative contraction of could + not. Cambridge Grammar states that n't is the contracted form of not attached to modal and auxiliary verbs; this is a grammatical contraction, not derivation.",
+      "assessment_sources": [
+        {
+          "name": "Cambridge Grammar, forming negative statements",
+          "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/forming-negative-statements-questions-and-imperatives"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:b9e899f0c10bce83ac4d",
+      "affix_id": "suffix:n't",
+      "source": "did",
+      "target": "didn't",
+      "source_rows": [
+        1590
+      ],
+      "preliminary_assessment": "likely_inflectional_or_non_derivational",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Didn't is the negative contraction of did + not. Cambridge Grammar identifies n't as the contracted form of not used with auxiliaries; it is not derivational word formation.",
+      "assessment_sources": [
+        {
+          "name": "Cambridge Grammar, forming negative statements",
+          "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/forming-negative-statements-questions-and-imperatives"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:f9582173f38ab4974be9",
+      "affix_id": "suffix:n't",
+      "source": "does",
+      "target": "doesn't",
+      "source_rows": [
+        1587
+      ],
+      "preliminary_assessment": "likely_inflectional_or_non_derivational",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Doesn't is the negative contraction of does + not. Cambridge Grammar identifies n't as the contracted form of not used with auxiliaries; it is not derivational word formation.",
+      "assessment_sources": [
+        {
+          "name": "Cambridge Grammar, forming negative statements",
+          "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/forming-negative-statements-questions-and-imperatives"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:f1329853262ef883f7f2",
+      "affix_id": "suffix:n't",
+      "source": "had",
+      "target": "hadn't",
+      "source_rows": [
+        1589
+      ],
+      "preliminary_assessment": "likely_inflectional_or_non_derivational",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Hadn't is the negative contraction of had + not. Cambridge Grammar identifies n't as the contracted form of not used with auxiliaries; it is not derivational word formation.",
+      "assessment_sources": [
+        {
+          "name": "Cambridge Grammar, forming negative statements",
+          "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/forming-negative-statements-questions-and-imperatives"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:55f9c37ceb34f59d1c6f",
+      "affix_id": "suffix:n't",
+      "source": "has",
+      "target": "hasn't",
+      "source_rows": [
+        1588
+      ],
+      "preliminary_assessment": "likely_inflectional_or_non_derivational",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Hasn't is the negative contraction of has + not. Cambridge Grammar identifies n't as the contracted form of not used with auxiliaries; it is not derivational word formation.",
+      "assessment_sources": [
+        {
+          "name": "Cambridge Grammar, forming negative statements",
+          "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/forming-negative-statements-questions-and-imperatives"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:c1adb255d75177275e8e",
+      "affix_id": "suffix:n't",
+      "source": "ought",
+      "target": "oughtn't",
+      "source_rows": [
+        1596
+      ],
+      "preliminary_assessment": "likely_inflectional_or_non_derivational",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Oughtn't is the negative contraction of ought + not. Cambridge Grammar includes ought among auxiliaries that take n't; this is a grammatical contraction, not derivation.",
+      "assessment_sources": [
+        {
+          "name": "Cambridge Grammar, forming negative statements",
+          "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/forming-negative-statements-questions-and-imperatives"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:00267a92b2ec09a9969a",
+      "affix_id": "suffix:n't",
+      "source": "shall",
+      "target": "shan't",
+      "source_rows": [
+        1594
+      ],
+      "preliminary_assessment": "likely_inflectional_or_non_derivational",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Shan't is a negative contraction of shall + not. Cambridge's grammar notes n't as a contracted form and older grammar references record shan't as the rare negative contraction of shall. This is a contraction, not derivation.",
+      "assessment_sources": [
+        {
+          "name": "Cambridge Grammar, forming negative statements",
+          "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/forming-negative-statements-questions-and-imperatives"
+        },
+        {
+          "name": "A–Z of English Grammar and Usage, negative contractions",
+          "url": "https://vicasa.org/wp-content/uploads/2024/06/2-An-A-Z-of-English-Grammar-and-Usage.pdf"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:76d15ca0adcfa2e51af1",
+      "affix_id": "suffix:n't",
+      "source": "should",
+      "target": "shouldn't",
+      "source_rows": [
+        9050
+      ],
+      "preliminary_assessment": "likely_inflectional_or_non_derivational",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Shouldn't is the negative contraction of should + not. Cambridge Grammar identifies n't as the contracted form of not used with modal verbs; it is not derivational word formation.",
+      "assessment_sources": [
+        {
+          "name": "Cambridge Grammar, forming negative statements",
+          "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/forming-negative-statements-questions-and-imperatives"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:c554491f7cca629423bc",
+      "affix_id": "suffix:n't",
+      "source": "was",
+      "target": "wasn't",
+      "source_rows": [
+        2693
+      ],
+      "preliminary_assessment": "likely_inflectional_or_non_derivational",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Wasn't is the negative contraction of was + not. Cambridge Grammar identifies n't as the contracted form of not used with be and auxiliary verbs; it is not derivational word formation.",
+      "assessment_sources": [
+        {
+          "name": "Cambridge Grammar, forming negative statements",
+          "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/forming-negative-statements-questions-and-imperatives"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:d1db59972d4d5f1c749f",
+      "affix_id": "suffix:n't",
+      "source": "would",
+      "target": "wouldn't",
+      "source_rows": [
+        1592
+      ],
+      "preliminary_assessment": "likely_inflectional_or_non_derivational",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Wouldn't is the negative contraction of would + not. Cambridge Grammar identifies n't as the contracted form of not used with modal verbs; it is not derivational word formation.",
+      "assessment_sources": [
+        {
+          "name": "Cambridge Grammar, forming negative statements",
+          "url": "https://dictionary.cambridge.org/us/grammar/british-grammar/forming-negative-statements-questions-and-imperatives"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:34ceb089b424a747388b",
+      "affix_id": "suffix:t",
+      "source": "abduce",
+      "target": "abduct",
+      "source_rows": [
+        224341
+      ],
+      "preliminary_assessment": "likely_wrong_analysis",
+      "assessment_confidence": "high",
+      "assessment_rationale": "The proposed suffix -t is not supported as a productive derivational formation. Etymonline says abduct is probably a back-formation from abduction and only compares it with the earlier verb abduce. The two are historically related, but the directed abduce + -t analysis is misleading.",
+      "assessment_sources": [
+        {
+          "name": "Online Etymology Dictionary, abduct",
+          "url": "https://www.etymonline.com/word/abduct"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:2c99cffab95860d70441",
+      "affix_id": "suffix:t",
+      "source": "owe",
+      "target": "ought",
+      "source_rows": [
+        5552
+      ],
+      "preliminary_assessment": "likely_inflectional_or_non_derivational",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Ought is historically the past tense of Old English āgan, the ancestor of owe, and became detached as a modal auxiliary. This is an irregular historical inflection/lexicalization, not a derivational -t suffix.",
+      "assessment_sources": [
+        {
+          "name": "Online Etymology Dictionary, ought",
+          "url": "https://www.etymonline.com/word/ought"
+        },
+        {
+          "name": "American Heritage Dictionary, ought",
+          "url": "https://ahdictionary.com/word/search.html?q=ought"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:c2df215f01ad58b97b98",
+      "affix_id": "suffix:t",
+      "source": "shall",
+      "target": "shalt",
+      "source_rows": [
+        209165
+      ],
+      "preliminary_assessment": "likely_inflectional_or_non_derivational",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Shalt is the archaic second-person singular form of shall, not a derivational word. Dictionary.com explicitly labels it the archaic second-person singular of shall.",
+      "assessment_sources": [
+        {
+          "name": "Dictionary.com, shalt",
+          "url": "https://www.dictionary.com/browse/shalt"
+        },
+        {
+          "name": "NETBible, shalt",
+          "url": "https://classic.net.bible.org/lexicon.php?word=shalt"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    }
+  ]
 }

@@ -129,6 +129,13 @@ header .header-nav #addToggle{margin-left:auto}
 .word-listen{display:inline-grid;place-items:center;width:34px;height:34px;min-height:34px;padding:4px;border-radius:8px;flex:0 0 auto}
 .word-listen img{display:block;width:23px;height:23px;object-fit:contain}body.light .word-listen img{filter:invert(1)}
 @media(max-width:600px){header .header-nav{margin-top:10px;padding-top:8px}header .header-nav .navtabs-main{gap:5px}header .header-nav button{font-size:12px;padding:7px 9px;min-height:34px}}
+
+/* Compact, reliable WordCard controls */
+.word-meta .part-toggle{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;min-width:20px;min-height:20px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:13px;font-weight:800;line-height:1;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
+.word-meta .part-toggle[aria-disabled="true"]{opacity:.35;cursor:help}
+.word-meta .part-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.word-head .word-listen{width:28px;height:28px;min-width:28px;min-height:28px;padding:3px;border-radius:7px;display:inline-grid;place-items:center;flex:0 0 28px}
+.word-head .word-listen img{width:17px;height:17px;max-width:17px;max-height:17px;object-fit:contain}
 </style></head>
 <body>
 <header><div class="header-inner"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p><button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="headerControls">⚙ Settings</button><section id="headerControls" class="header-controls hidden" aria-label="Audio and display settings">
@@ -2688,10 +2695,31 @@ function render(){
  bindWordCardActions($('wordList'));
 }
 function bindWordCardActions(container){
- if(!container||container.dataset.wordCardActionsBound==='true')return;
+ if(!container)return;
+ // Bind the tiny morphology letter directly after each card render. This avoids
+ // relying on the delegated card-action listener for this small custom control.
+ container.querySelectorAll('[data-parts-toggle]').forEach(control=>{
+  if(control.dataset.partsToggleBound==='true')return;
+  control.dataset.partsToggleBound='true';
+  const activate=event=>{
+   event.preventDefault();
+   const word=resolveWordRecord(control.dataset.partsToggle);
+   if(!word)return;
+   const record=BokuWordCard.createRecord(word.word,getWordMetadata(word.word),{...word});
+   if(!BokuWordCard.verifiedSegments(record).length)return;
+   partOverrides[word.id]=!wordCardPartsEnabled(word);
+   persist();
+   render();
+  };
+  control.addEventListener('click',activate);
+  control.addEventListener('keydown',event=>{
+   if(event.key==='Enter'||event.key===' '){activate(event);}
+  });
+ });
+ if(container.dataset.wordCardActionsBound==='true')return;
  container.dataset.wordCardActionsBound='true';
  container.addEventListener('click',event=>{
-  const target=event.target.closest('[data-audio],[data-part-audio],[data-fav],[data-check],[data-edit],[data-family-word],[data-parts-toggle]');
+  const target=event.target.closest('[data-audio],[data-part-audio],[data-fav],[data-check],[data-edit],[data-family-word]');
   if(!target||!container.contains(target))return;
   if(target.hasAttribute('data-audio')){
    const word=resolveWordRecord(target.dataset.audio);
@@ -2713,22 +2741,8 @@ function bindWordCardActions(container){
    openFamilyWord(target.dataset.familyWord,container.id==='wordList');
    return;
   }
-  if(target.hasAttribute('data-parts-toggle')){
-   const word=resolveWordRecord(target.dataset.partsToggle);
-   if(!word||!BokuWordCard.verifiedSegments(BokuWordCard.createRecord(word.word,getWordMetadata(word.word),{...word})).length)return;
-   partOverrides[word.id]=!wordCardPartsEnabled(word);
-   persist();
-   render();
-  }
  });
  container.addEventListener('keydown',event=>{
-  if(event.key!=='Enter'&&event.key!==' ')return;
-  const control=event.target.closest('[data-parts-toggle]');
-  if(control&&container.contains(control)){
-   event.preventDefault();
-   control.click();
-   return;
-  }
   if(event.key==='Enter'){
    const answer=event.target.closest('[data-answer]');
    if(answer&&container.contains(answer))check(answer.dataset.answer,answer.closest('.word-card'));

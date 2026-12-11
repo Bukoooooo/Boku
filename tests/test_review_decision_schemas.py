@@ -131,6 +131,25 @@ class ReviewDecisionSchemaTests(unittest.TestCase):
         record["learner_facing_reviewed_at"] = "2026-12-11T13:00:00Z"
         self.assertEqual(self.errors(self.membership_schema, record), [])
 
+
+    def test_derivational_membership_requires_an_accepted_edge_reference(self):
+        record = membership_record()
+        record["membership_basis"] = "derivational_network"
+        record["accepted_edge_ids"] = []
+        record["etymological_evidence_refs"] = []
+        self.assertTrue(self.errors(self.membership_schema, record))
+        record["accepted_edge_ids"] = ["edge:" + "d" * 20]
+        self.assertEqual(self.errors(self.membership_schema, record), [])
+
+    def test_learner_facing_rejection_requires_its_own_review_record(self):
+        record = edge_record()
+        record["decision"] = "reject"
+        record["learner_facing_review_status"] = "rejected"
+        self.assertTrue(self.errors(self.edge_schema, record))
+        record["learner_facing_reviewer"] = "independent-reviewer"
+        record["learner_facing_reviewed_at"] = "2026-12-11T13:00:00Z"
+        self.assertEqual(self.errors(self.edge_schema, record), [])
+
     def test_research_schemas_never_allow_production_approval(self):
         for schema, record in (
             (self.edge_schema, edge_record()),

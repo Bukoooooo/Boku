@@ -36,10 +36,10 @@ Sources:
 
 Research interpretation:
 - Retain the English derivational edges `necessary → necessarily` and `necessary → unnecessary` as distinct candidate relationships.
-- Do not create a directed English edge `necessity → necessitate` from spelling or shared root alone. Both are connected through Latin `necessitas`, but `necessitate` entered through a Medieval Latin formation and `necessity` through Old French/Latin borrowing.
+- MorphyNet contains a candidate `necessity#noun → necessitate#verb` edge with an `-ate` analysis. Preserve that source record as a candidate, but do not treat it as an accepted English derivation: the etymological account traces `necessitate` through Medieval Latin `necessitatus/necessitare` from Latin `necessitas`, while English `necessity` entered through Old French/Latin. The source edge may reflect the Latin formation pathway rather than a modern English noun-to-verb derivation.
 - Do not invent a direct English suffix edge `necessary → necessity`. The historical relationship is a shared Latin root and separate borrowing path, not transparently a productive English derivation.
 - A broad family view may group these under a common etymological root, but must label that relation separately from direct derivation.
-- Keep the English derivational candidates `necessary → necessarily` and `necessary → unnecessary` pending human review. Keep `necessitate` in the historical Latin relation layer unless independent evidence establishes a modern English derivation.
+- Keep the English derivational candidates `necessary → necessarily` and `necessary → unnecessary` pending human review. Keep the MorphyNet `necessity → necessitate` candidate quarantined/pending with its original source annotation; classify it as historical/Latin-pathway ambiguity unless human review establishes a direct English derivation.
 
 ## Case 2: form and its prefixed / derived relatives
 

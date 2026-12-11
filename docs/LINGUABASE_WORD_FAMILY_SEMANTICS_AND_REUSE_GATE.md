@@ -174,3 +174,16 @@ The 47,543 P1/P2 unique pairs include **526 self-membership pairs**. The sample 
 - P2/active MorphyNet: 22,230.
 
 The 155-pair deterministic sample remains 50 + 50 + 5 + 50. Self-memberships remain preserved in the full audit, but are not meaningful family edges for WordCard review.
+
+
+### Manual review checklist for the 155-pair sample
+
+For each selected pair, reviewers should record:
+
+1. **Lexical identity:** Are both endpoints valid single-word lexical entries in the intended sense, rather than inflected variants, affixes, compounds, or phrases?
+2. **Part of speech and sense:** Which exact POS and sense of each endpoint are involved? Do not rely on spelling alone.
+3. **Relation type:** Is the relation direct derivation, inflection, shared etymological root, analogical/contrastive coinage, phrase/compound membership, or unrelated?
+4. **Direction:** Only assign a derivational direction when independent evidence supports it. Linguabase itself supplies undirected membership.
+5. **Layering:** Does the apparent relationship require an intermediate form (for example, a participle or a derived base)? Do not flatten a multi-step path into a false direct edge.
+6. **Evidence independence:** Record independent dictionary/academic sources. MorphyNet pair matches are useful corroboration, not proof and not assumed statistically independent.
+7. **Decision provenance:** Record reviewer, date, source URLs/editions, exact sense/POS, and rationale in the separate human decision ledger. Never treat a sample row, preassessment, or automated score as approval.

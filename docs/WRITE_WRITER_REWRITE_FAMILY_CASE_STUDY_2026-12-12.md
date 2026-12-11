@@ -1,0 +1,51 @@
+# Write / writer / rewrite family case study
+
+**Date:** 2026-12-12  
+**Status:** Research-only. No graph edges, seed forms, POS records, human decisions, approvals, or production data were changed.
+
+## Historical evidence and POS
+
+| Form | POS | Source-supported history | Boku treatment |
+|---|---|---|---|
+| write | verb | Old English *writan*, originally “score, outline, draw,” later “set down in writing.” Strong verb with past *wrote* and past participle *written*. | Inherited Germanic verb; preserve irregular inflection. |
+| writer | noun | Listed among related forms under *write*; exact direct entry not retrieved in this pass. | Candidate agent noun from write#verb; verify direct lexical/POS evidence. |
+| writing | noun / participle | Verbal noun and present participle of write; noun use should be separated by sense. | Inflectional participle and verbal noun, not a derivational suffix edge. |
+| writable | adjective | Seed form; direct lexical source not retrieved in this pass. | Candidate write#verb → writable#adjective; verify direct entry and spelling. |
+| rewrite | verb / noun | Listed among related forms under *write*; exact entry details not retrieved in this pass. | Candidate re- + write verb; noun use may be conversion. Verify exact source/POS. |
+| overwrite | verb | 1690s, over- + write; computer sense from 1959. | Strong prefixal candidate write#verb → overwrite#verb. |
+| overwritten | participle/adjective | Past participle of overwrite. | Inflectional form; adjective senses need separate lexical evidence. |
+| handwritten | adjective | 1745, from hand + past participle of write. | Compound plus participial form; not a simple derivative of write. |
+| unwritten | adjective | Late 14th century, un- + past participle of write. | Typed prefix-plus-participle formation, not a simple adjective suffix. |
+| underwriting | noun / participle | Seed form; exact direct entry not retrieved in this pass. | May be a gerund/participle of underwrite; verify source and POS. |
+| underwrite | verb | Listed among related forms under *write*. | Candidate under- + write; direct source details should be checked before acceptance. |
+| writerly | adjective | Seed form; direct lexical source not retrieved in this pass. | Candidate writer#noun + -ly, but hold pending source/POS evidence. |
+
+## Candidate relation map
+
+| Target | POS | Proposed immediate base | Evidence status |
+|---|---|---|---|
+| overwrite | verb | write#verb | Explicit over- + write |
+| unwritten | adjective | write#verb participle | Explicit un- + past participle |
+| handwritten | adjective | hand + written | Compound + participial form |
+| underwrite | verb | write#verb | Candidate; direct entry check required |
+| rewrite | verb | write#verb | Candidate; direct entry check required |
+| writer | noun | write#verb | Candidate agent noun; direct entry check required |
+| writable | adjective | write#verb | Candidate; direct entry check required |
+| writerly | adjective | writer#noun | Candidate; direct entry check required |
+| writing | noun | write#verb | Verbal noun/gerund |
+| underwriting | noun | underwrite#verb | Candidate verbal noun; verify exact lexical entry |
+
+## Research conclusions
+
+1. *Write* has irregular inflection: *wrote* and *written* must not be mistaken for derivational family members.
+2. *Unwritten* is explicitly un- plus the past participle, while *handwritten* is hand + written. These belong in typed participial/compound relations.
+3. *Overwrite* is explicitly over- + write. The seed's *rewrite* and *underwrite* are plausible prefixal formations but need direct source verification in this pass.
+4. *Writer*, *writable*, *writerly*, and *underwriting* remain pending direct lexical/POS verification rather than being accepted from spelling alone.
+5. No graph edge is approved for production.
+
+## Sources
+
+Online Etymology Dictionary, accessed 2026-12-12:
+
+- [write](https://www.etymonline.com/word/write)
+- [unwritten](https://www.etymonline.com/word/unwritten)

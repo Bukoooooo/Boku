@@ -255,3 +255,12 @@ The syllable-count source used for the audit has two separate licensing layers:
 - CMU's README explicitly says research and commercial use are unrestricted and requests acknowledgement of the dictionary's origin when it is used or redistributed: https://github.com/cmusphinx/cmudict
 
 **Reuse decision:** The MIT license on the pysyllables code should not be treated as replacing the CMUdict terms for the derived syllable-count data. If Boku redistributes CMUdict-derived counts, preserve the CMU copyright/license notice and disclaimer and acknowledge Carnegie Mellon University. Keep the pinned source revision and checksums with the generated data. The current audit only reports coverage and does not import or overwrite Boku metadata.
+
+
+### Exact pronunciation-source revisions
+
+Workflow #1145 pinned:
+- `voberoi/pysyllables` commit `e1950ac306975f5d197bca7ad5ed9b0c680b0fb2`, file blob `bc56e6c7bcdf9d642fe0db789b68e67e257fea07`.
+- `Alexir/CMUdict` commit `042e84a2afdae37ab91723dd552dc52aa5616a28`, `cmudict-0.7b` file blob `7efeb18b5bd77083f7b0db67f9133f3fbac453eb`.
+
+The count method is the number of lexical stress markers in each CMUdict pronunciation. The pysyllables table uses the **first pronunciation only**; the Boku audit separately checks all CMUdict pronunciation variants and routes differing syllable counts to manual review. This is why the report distinguishes first-pronunciation counts from variant-count sets.

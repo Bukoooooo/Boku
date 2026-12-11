@@ -63,3 +63,13 @@ The Fixie dataset explicitly says analyses sourced only from MorphoLex-EN were e
 | MorphoLex-EN | CC BY-NC-SA 4.0 | Separate research database, but non-commercial | Non-commercial research reference only; exclude from production |
 
 Neither dataset changes Boku's production vocabulary, metadata, family graph, or WordCard. No human approvals or production edges are created by this audit.
+
+## 4. WordCard display boundary
+
+Keep three different concepts separate in both the data model and interface:
+
+- **Syllables:** phonological units, backed by pronunciation evidence such as CMUdict. Their count and boundaries must not be inferred from spelling morphology.
+- **Morphemes:** meaningful morphological constituents such as prefixes, roots, and suffixes. They can cross syllable boundaries or have spelling alternations.
+- **Visual chunks:** Boku's learner-facing spelling groupings. These are a custom teaching aid, not linguistic syllables or morphemes.
+
+If Boku later uses Fixie segmentation as a candidate source, store it in a distinct morphology field with source/version and review status. Never overwrite authentic syllable data or silently relabel morpheme segmentation as syllabification.

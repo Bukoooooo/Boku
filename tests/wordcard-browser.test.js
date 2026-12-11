@@ -151,8 +151,9 @@ test('the small Prefix / Suffix letter toggles verified highlighting in both Wor
   const featuredToggle = featured.querySelector('[data-parts-toggle]');
   const browseToggle = browse.querySelector('[data-parts-toggle]');
   assert.ok(featuredToggle && browseToggle, 'both cards should render the compact toggle');
-  assert.equal(featuredToggle.getAttribute('aria-disabled'), 'false');
-  assert.equal(browseToggle.getAttribute('aria-disabled'), 'false');
+  assert.equal(featuredToggle.textContent, 'P/S');
+  assert.equal(browseToggle.textContent, 'P/S');
+  assert.equal(featuredToggle.hasAttribute('aria-disabled'), false);
   browseToggle.click();
   assert.ok(featured.querySelector('.word-part-suffix'), 'toggling the browsing card should update the selected card for the same word');
   assert.ok(browse.querySelector('.word-part-suffix'), 'toggling the browsing card should show the verified suffix there too');

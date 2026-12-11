@@ -17,9 +17,9 @@ def sha256_file(path):
     return digest.hexdigest()
 
 
-def load_graph(path):
+def load_graph_pos(path):
+    """Load MorphyNet POS evidence only; graph membership is not Boku vocabulary membership."""
     graph = json.loads(path.read_text(encoding="utf-8"))
-    boku_words = set()
     morphynet_pos = defaultdict(set)
     for node in graph.get("nodes", []):
         if node.get("placeholder"):
@@ -27,12 +27,27 @@ def load_graph(path):
         lemma = (node.get("lemma") or "").casefold()
         if not lemma:
             continue
-        if node.get("boku_status") == "in_boku_vocabulary":
-            boku_words.add(lemma)
         pos = node.get("pos")
         if pos and node.get("boku_status") != "not_a_lexical_item":
             morphynet_pos[lemma].add(pos)
-    return boku_words, morphynet_pos
+    return morphynet_pos
+
+
+def load_boku_vocabulary(path):
+    """Read canonical Boku entries, including words with no family-graph node."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    words = set()
+    entries = data if isinstance(data, list) else data.get("words", [])
+    for entry in entries:
+        if isinstance(entry, dict):
+            word = entry.get("word")
+        elif isinstance(entry, (list, tuple)) and entry:
+            word = entry[0]
+        else:
+            word = None
+        if isinstance(word, str) and word.strip():
+            words.add(word.strip().casefold())
+    return words
 
 
 def load_wordnet_pos(wordnet_dir):
@@ -77,7 +92,8 @@ def load_scowl_words(path):
 
 
 def audit(args):
-    boku_words, morphynet_pos = load_graph(args.graph)
+    boku_words = load_boku_vocabulary(args.boku_vocabulary)
+    morphynet_pos = load_graph_pos(args.graph)
     wordnet_pos = load_wordnet_pos(args.wordnet_dir)
     scowl_words = load_scowl_words(args.scowl)
     stats = Counter()
@@ -176,7 +192,7 @@ def audit(args):
             })
 
     stats["unique_casefolded_words"] = len(seen)
-    stats["boku_lemma_count"] = len(boku_words)
+    stats["boku_vocabulary_unique_word_count"] = len(boku_words)
     stats["morphynet_lemma_count"] = len(morphynet_pos)
     stats["wordnet_lemma_count"] = len(wordnet_pos)
     stats["human_approvals"] = 0
@@ -192,6 +208,7 @@ def audit(args):
             "review_only": True,
             "no_pos_inferred": True,
             "no_vocabulary_entry_approved": True,
+            "boku_membership_uses_canonical_vocabulary_not_candidate_graph": True,
             "content_safety_not_assessed": True,
             "scowl_attestation_is_not_pos_or_lexical_approval": True,
         },
@@ -199,6 +216,7 @@ def audit(args):
             "vocabulary_sha256": sha256_file(args.vocabulary),
             "scowl_sha256": sha256_file(args.scowl),
             "graph_sha256": sha256_file(args.graph),
+            "boku_vocabulary_sha256": sha256_file(args.boku_vocabulary),
             "wordnet_index_sha256": {
                 filename: sha256_file(args.wordnet_dir / filename)
                 for filename in ("index.noun", "index.verb", "index.adj", "index.adv")
@@ -209,7 +227,7 @@ def audit(args):
     args.summary.parent.mkdir(parents=True, exist_ok=True)
     args.summary.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     lines = ["# Linguabase vocabulary coverage audit", "",
-             "This is a review-only lexical coverage inventory. It does not add words to Boku or infer POS.",
+             "This is a review-only lexical coverage inventory. Existing Boku membership is checked against canonical vocabulary.json, not the smaller derivational candidate graph. It does not add words to Boku or infer POS.",
              "Content safety is not assessed in this pass; the source's scores_labels table must be joined before any learner-facing use.", "",
              f"- Dataset revision: `{args.source_revision}`", "- Tier: full vocabulary", "- License: CC0 1.0", "- Human approvals: 0", "- Production approvals: 0", "",
              "## Summary", ""]
@@ -226,7 +244,10 @@ def audit(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--vocabulary", type=Path, required=True)
+    parser.add_argument("--vocabulary", type=Path, required=True,
+                        help="Linguabase full vocabulary TSV")
+    parser.add_argument("--boku-vocabulary", type=Path, required=True,
+                        help="Canonical Boku vocabulary.json used for existing-entry checks")
     parser.add_argument("--graph", type=Path, required=True)
     parser.add_argument("--wordnet-dir", type=Path, required=True)
     parser.add_argument("--scowl", type=Path, required=True,

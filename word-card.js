@@ -64,7 +64,7 @@
         count: syllableCount,
         division: Array.isArray(meta.syllableDivision) ? meta.syllableDivision.slice() : null,
         accent: meta.syllableAccent || 'en-US',
-        verification: meta.syllablesEstimated ? 'estimated' : (syllableCount ? 'count-only' : 'unavailable'),
+        verification: meta.syllableVerification || (meta.syllablesEstimated ? 'estimated' : (syllableCount ? 'count-only' : 'unavailable')),
         source: meta.syllableSource || null
       },
       visualChunks: {

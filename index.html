@@ -2580,7 +2580,7 @@ async function loadVocabulary(){
   const response=await fetch('./vocabulary.json',{cache:'no-store'});
   if(!response.ok)throw new Error('Vocabulary file could not be loaded');
   const entries=await response.json();
-  const known=new Set(words.map(w=>w.word.toLowerCase()));
+  const known=new Set(words.filter(Boolean).map(w=>w.word.toLowerCase()));
   let added=0;
   entries.forEach((entry,index)=>{
    if(!Array.isArray(entry)||!entry[0])return;
@@ -2634,7 +2634,7 @@ function renderWordCard(w){
 }
 function getSelectedWord(){
  if(selectedPendingWord)return selectedPendingWord;
- return words.find(item=>item.id===selectedWordId)||words[0]||null;
+ return words.find(item=>item&&item.id===selectedWordId)||words.find(Boolean)||null;
 }
 function renderSelectedWord(){
  const selected=getSelectedWord();
@@ -2645,12 +2645,12 @@ function renderSelectedWord(){
  bindWordCardActions($('featuredWordCard'));
 }
 function resolveWordRecord(id){
- return words.find(item=>item.id===id)||((selectedPendingWord&&selectedPendingWord.id===id)?selectedPendingWord:null);
+ return words.find(item=>item&&item.id===id)||((selectedPendingWord&&selectedPendingWord.id===id)?selectedPendingWord:null);
 }
 function openFamilyWord(target,fromBrowseList){
  const key=normalizeWordKey(target);
  if(!key)return;
- const existing=words.find(item=>normalizeWordKey(item.word)===key);
+ const existing=words.find(item=>item&&normalizeWordKey(item.word)===key);
  if(existing){
   selectedWordId=existing.id;
   selectedPendingWord=null;

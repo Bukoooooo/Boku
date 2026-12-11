@@ -3670,8 +3670,7 @@ if ('serviceWorker' in navigator) {
   document.body.classList.remove('mobile-settings-open');
   if(settingsOriginalParent)settingsOriginalParent.insertBefore(settingsControls,settingsOriginalNext);
   settingsControls.classList.add('hidden');
-  const moreSettings=panel.querySelector('.more-settings');
-  if(moreSettings)moreSettings.focus();
+  if(more)more.focus();
  }
  if(settingsClose)settingsClose.addEventListener('click',closeMobileSettings);
  function activate(id){

@@ -135,8 +135,8 @@
       wordHtml = pieces.join('');
     }
 
-    var pos = record.grammar.partsOfSpeech.map(function (item) {
-      return '<span class="pos">' + esc(String(item).charAt(0).toUpperCase() + String(item).slice(1)) + '</span>';
+    var pos = (Array.isArray(record.grammar.partsOfSpeech) ? record.grammar.partsOfSpeech : []).map(function (item) {
+      return '<span class="pos" aria-label="Part of speech">' + esc(String(item).charAt(0).toUpperCase() + String(item).slice(1)) + '</span>';
     }).join(' · ');
     var syllable = record.syllables.count
       ? '<span class="syllable-count">' + (record.syllables.verification === 'estimated' ? '~' : '') + esc(record.syllables.count) + ' ' + (record.syllables.count === 1 ? 'syllable' : 'syllables') + '</span>'
@@ -147,16 +147,15 @@
     var chunks = record.visualChunks.items.map(esc).join(' – ');
     var family = opts.familyHtml || '';
     var groupLabel = record.legacy.pendingFamily ? 'Family word · details pending' : (record.legacy.custom ? 'Your word' : 'Group ' + esc(record.legacy.group));
-    var partControl = '<button type="button" class="part-toggle" data-parts-toggle="' + esc(record.id) + '" aria-pressed="' + String(showParts) + '"' +
-      (parts.length ? '' : ' disabled') +
-      ' title="' + (parts.length ? 'Toggle verified prefix and suffix highlighting' : 'No verified prefix or suffix data is available for this word yet') + '">Prefix / Suffix</button>';
+    var partControl = '<span class="part-toggle" role="button" tabindex="0" data-parts-toggle="' + esc(record.id) + '" aria-pressed="' + String(showParts) + '" aria-disabled="' + String(!parts.length) + '"' +
+      ' title="' + (parts.length ? 'Toggle verified prefix and suffix highlighting' : 'No verified prefix or suffix data is available for this word yet') + '">i</span>';
 
     var pendingNotice = record.legacy.pendingFamily ? '<p class="word-pending-note">This word is connected to the family, but its vocabulary entry has not been added or verified yet.</p>' : '';
     var chunkEdit = record.legacy.pendingFamily ? '<button class="chunk-edit" type="button" disabled title="Chunk editing is unavailable until this word has a vocabulary record">✎</button>' : '<button class="chunk-edit" data-edit="' + esc(record.id) + '" title="Edit visual spelling chunks" aria-label="Edit chunks for ' + esc(spelling) + '">✎</button>';
 
     return '<article class="word-card" data-id="' + esc(record.id) + '" data-word-card-version="1">' +
       '<div class="word-head"><div class="word">' + wordHtml + '</div>' +
-      '<button class="word-listen" data-audio="' + esc(record.id) + '" title="Listen to this word" aria-label="Listen to ' + esc(spelling) + '">🔊 Listen</button>' +
+      '<button class="word-listen" type="button" data-audio="' + esc(record.id) + '" title="Listen to this word" aria-label="Listen to ' + esc(spelling) + '"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADo0lEQVR42u2bPagcdRTFf2d2xA9SaCNIVCzT2QjiB0RJGrFQ0BTaKFgoIoIWNqJYWKiNBoJIIGhIIfgqwcJGtFJT2KSxsdBXiB8ISkDUzMyxyB1yWZ/v7c7u2zc7Oxf+/IfZ2Zk5Z869/88La2y2J+n4Odvbtivbv9p+Oc4XtsXQzHYZ9SHb7/uKNen4tWmihgBcCfztti8E2CqBr6Ncsn24/d8QwBfp+EnbFwPwJf/X6qiPDkIF6atfbftUAlp5Z6tDEbsSUK6D5IGJpMr2EeAD4E6gBgpgty+7p+yLdZB8gD8BfBngqwC+sF8XfZa8pAaQ7beAj4Ab4ssvTbllj8FXtm8BzgL3zyj59VZANHFFgH8QOB/glyb53hJgeyLJkhrbrwKfADctW/K9dIEk+RuB08BDQBM/72v7XR605IFW8kejibstJL+Sdyt6IPna9gvAZ6sGf2AKSJK/HngXeAxwyH6l71R2kOzcJsn5HgH+DuAccCRF+ZUrspxVroCjY7Joz66w/RTwDnDNqiU/NwHRLteZiA7tcRPBrrZ9D/BeOn+ggbicAXxj+1HgGeDWWQcZ7S3i2kckXYhz1wZw73cTtxABEaVr288DJxd8znXTakjtfP8IiEBV274ZeCNetukQpFoF9ALsPAqYRHC6KyTbtTvaJV6s1Pb6ogoQg7VZJK1NJ4CRgJGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgE0jYKOnxHo/qbmo/d9Mbx31eeCfuK6i27R4sXYKkORYGNkGXorryqjnKe22Fq2bAoiFkULSSds/As8Ch9ufZ7z/VcChUFEmvelLbNl1sSPWBQtJW8BWh8XRkssrwBfbpTbgz6S85qBdZM+HBwmTdpVYUhP1LOVvSX+0/4nl8a+Ap4G/4vlV7/sBLfDYxjZ3yWQCjaTTwL3AtynAurcE5ODYpewQYEtJ3wB3Ax8mV2x6TcCyLLbITCT9Lulx4MXUZFaDJyC1Mgoi3gaOA98nlxj+WCBtkyslfc7lneAfBwnNKlyiF7205BK/SHoYeCV1puqNGA0mlygkvQ48APzElc0awx8Op83SpaRPwyW+SC7hQROwg0tsA8eAN+Ndtd8u0SvLSY+2T9j+bZcssU5ZY70eqrY7U8MltsIlvg6XqJfhEr2fEou4UAUJ3wH3AafSULvemNmsqcTJJzYqcTIBnyd1thpU6uwUETl5+szGJE9PkTCdPv9DfPWfZ02f/xeyLkAKP/9kXwAAAABJRU5ErkJggg==" alt="" aria-hidden="true"></button>' +
       '<span class="tag">' + groupLabel + '</span>' +
       '<button class="star ' + (record.learning.favorite ? 'on' : '') + '" data-fav="' + esc(record.id) + '" title="Add to favorites" aria-label="Toggle favorite">' + (record.learning.favorite ? '★' : '☆') + '</button></div>' +
       '<div class="word-meta">' + pos + syllable + partControl + '</div>' +

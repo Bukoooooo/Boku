@@ -399,3 +399,12 @@
 - Refined the `minibus → midibus` preassessment recommendation to `candidate_for_non_derivational_relation`.
 - The independent evidence supports a wordplay/model-word relationship, not a settled productive morpheme boundary. Keep it as a related-term candidate and out of the derivational family graph unless Boku later adopts a distinct analogical-relation type.
 - No decision or approval was made.
+
+
+## 2026-12-11: Linguabase multiword-family routing gate
+
+- Added full-core pair metrics and WordCard routing guidance to `docs/LINGUABASE_WORD_FAMILY_SEMANTICS_AND_REUSE_GATE.md`.
+- 2,449,912 of 3,884,862 unique Linguabase family pairs (63.1%) contain at least one multiword endpoint. These are not ordinary one-word WordCard family candidates.
+- 2,632 pairs have an affix-like endpoint; 1,789 source self-memberships and 366,976 duplicate membership rows also require explicit handling.
+- Recommendation: preserve all rows for research, but later partition single-word pairs from phrase/compound, affix-like, self-membership, duplicate, and unresolved/quarantined cases before any learner-facing export.
+- No source memberships were deleted, approved, or imported.

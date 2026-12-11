@@ -25,6 +25,11 @@ REQUIRED = {
     "boku_both_endpoint_rows", "boku_one_endpoint_rows", "boku_no_endpoint_rows",
     "multiword_endpoint_rows", "affix_like_endpoint_rows",
     "directionality", "relation_semantics", "human_decision", "approved",
+    "oewn_exact_derivation_rows", "oewn_exact_pertainym_rows",
+    "oewn_exact_participle_rows", "oewn_exact_other_sense_relation_rows",
+    "oewn_derivation_a_to_b_rows", "oewn_derivation_b_to_a_rows",
+    "oewn_exact_relation_source_sense_pairs", "oewn_exact_relation_evidence_status",
+    "oewn_evidence_decision", "oewn_evidence_approved",
 }
 
 
@@ -75,6 +80,8 @@ def validate_row(row):
         raise ValueError(f"Unexpected relation semantics: {row['relation_semantics']!r}")
     if row["human_decision"] != "pending" or row["approved"].lower() != "false":
         raise ValueError("Input pair has a non-pending decision or approval state")
+    if row["oewn_evidence_decision"] != "pending" or row["oewn_evidence_approved"].lower() != "false":
+        raise ValueError("Input pair has a non-pending OEWN decision or approval state")
     count = as_int(row, "membership_rows")
     if count < 1:
         raise ValueError("membership_rows must be at least 1")
@@ -276,6 +283,18 @@ def build(args):
             writer.writerow(out)
 
     stats["selected_unique_pairs"] = len(selected)
+    for row in selected:
+        stats["selected_pairs_with_exact_oewn_relation"] += int(
+            row["oewn_exact_relation_evidence_status"] == "exact_oewn_sense_relation_match"
+        )
+        stats["selected_pairs_with_oewn_derivation"] += int(as_int(row, "oewn_exact_derivation_rows") > 0)
+        stats["selected_pairs_with_oewn_pertainym"] += int(as_int(row, "oewn_exact_pertainym_rows") > 0)
+        stats["selected_pairs_with_oewn_participle"] += int(as_int(row, "oewn_exact_participle_rows") > 0)
+        stats["selected_pairs_with_oewn_other_relation"] += int(as_int(row, "oewn_exact_other_sense_relation_rows") > 0)
+        stats["selected_pairs_with_oewn_derivation_both_directions"] += int(
+            as_int(row, "oewn_derivation_a_to_b_rows") > 0
+            and as_int(row, "oewn_derivation_b_to_a_rows") > 0
+        )
     stats["human_approvals"] = 0
     stats["production_approvals"] = 0
     summary = {
@@ -286,7 +305,17 @@ def build(args):
             "path": args.input.as_posix(),
             "sha256": sha256_file(args.input),
             "input_unique_pair_count": stats["input_unique_pairs"],
-            "coverage": "pinned Linguabase core family-membership pair audit; source revision is recorded in the companion family audit and source checksum manifest",
+            "coverage": "pinned Linguabase core family-membership pairs enriched with exact OEWN sense-relation diagnostics; source revisions and checksums are recorded in companion audit manifests",
+        },
+        "oewn": {
+            "selected_pairs_with_exact_relation": stats["selected_pairs_with_exact_oewn_relation"],
+            "selected_pairs_with_derivation": stats["selected_pairs_with_oewn_derivation"],
+            "selected_pairs_with_pertainym": stats["selected_pairs_with_oewn_pertainym"],
+            "selected_pairs_with_participle": stats["selected_pairs_with_oewn_participle"],
+            "selected_pairs_with_other_relation": stats["selected_pairs_with_oewn_other_relation"],
+            "selected_pairs_with_derivation_both_directions": stats["selected_pairs_with_oewn_derivation_both_directions"],
+            "all_oewn_decisions_pending": True,
+            "no_oewn_evidence_approved": True,
         },
         "graph": {
             "filename": args.graph.name,
@@ -354,6 +383,7 @@ def build(args):
         "- Active MorphyNet pair corroboration is a review signal, not an approval.",
         "- Matching MorphyNet graph edges are attached with exact source/target POS, morpheme, partition, and review reasons.",
         "- Pair-level MorphyNet status is cross-checked against the attached graph edges; any mismatch is flagged in the sample row and summary.",
+        "- Exact OEWN sense-relation counts and source sense-pair IDs are retained as independent lexical diagnostics; they do not approve the Linguabase pair.",
         "- Source membership IDs, original orientations, and provenance records are retained.",
         "- Multiword and affix-like pairs are excluded from this WordCard-focused sample but remain in the full research queue.",
         "- Every selected pair remains pending human review; no production approval is created.", "",

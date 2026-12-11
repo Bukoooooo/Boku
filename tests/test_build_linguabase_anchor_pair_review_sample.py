@@ -54,14 +54,46 @@ class LinguabaseAnchorPairReviewSampleTests(unittest.TestCase):
             writer.writeheader()
             writer.writerows(rows)
 
-    def run_build(self, root, rows, suffix, sample_per_stratum=1):
+    def write_graph(self, path, edges=None):
+        path.write_text(json.dumps({"edges": edges or []}), encoding="utf-8")
+
+    def graph_edge(self, source, target, source_pos, target_pos, partition="connected"):
+        return {
+            "edge_id": f"edge:{source}:{target}",
+            "source_lemma": source,
+            "source_pos": source_pos,
+            "source_pos_original": source_pos,
+            "source_pos_resolution": "source_annotation",
+            "target_lemma": target,
+            "target_pos": target_pos,
+            "target_pos_original": target_pos,
+            "target_pos_resolution": "source_annotation",
+            "relation_kind": "derivation",
+            "morpheme_type": "suffix",
+            "morpheme": "test",
+            "partition_status": partition,
+            "partition_reason": None if partition == "connected" else "test quarantine",
+            "review_status": "candidate",
+            "validation": {"status": "review_required", "review_reasons": ["test review"]},
+            "source_evidence": {
+                "dataset": "MorphyNet fixture",
+                "source_url": "https://example.org/morphynet",
+                "source_sha256": "a" * 64,
+                "source_rows": [1],
+            },
+            "approved": False,
+        }
+
+    def run_build(self, root, rows, suffix, sample_per_stratum=1, graph_edges=None):
         source = root / f"input-{suffix}.tsv.gz"
+        graph = root / f"graph-{suffix}.json"
         output = root / f"output-{suffix}.tsv.gz"
         summary = root / f"summary-{suffix}.json"
         report = root / f"report-{suffix}.md"
         self.write_input(source, rows)
+        self.write_graph(graph, graph_edges)
         build(SimpleNamespace(
-            input=source, output=output, summary=summary, report=report,
+            input=source, graph=graph, output=output, summary=summary, report=report,
             seed="fixed-test-seed", sample_per_stratum=sample_per_stratum,
         ))
         with gzip.open(output, "rt", encoding="utf-8", newline="") as stream:
@@ -89,7 +121,15 @@ class LinguabaseAnchorPairReviewSampleTests(unittest.TestCase):
             self.row("xi", "xi", both=1, evidence="no_morphynet_pair_match", row_id="self"),
         ]
         with tempfile.TemporaryDirectory() as directory:
-            selected, summary, report = self.run_build(Path(directory), rows, "sample")
+            selected, summary, report = self.run_build(
+                Path(directory), rows, "sample",
+                graph_edges=[
+                    self.graph_edge("alpha", "beta", "noun", "adjective"),
+                    self.graph_edge("epsilon", "zeta", "verb", "noun"),
+                    self.graph_edge("eta", "theta", "noun", "verb", "connected"),
+                    self.graph_edge("theta", "eta", "verb", "noun", "cross_cluster_review"),
+                ],
+            )
         self.assertEqual(len(selected), 4)
         self.assertEqual({row["review_tier"] for row in selected}, {
             "P1_both_endpoints_in_boku",
@@ -105,6 +145,18 @@ class LinguabaseAnchorPairReviewSampleTests(unittest.TestCase):
         self.assertTrue(all(row["human_decision"] == "pending" for row in selected))
         self.assertTrue(all(row["approved"] == "false" for row in selected))
         self.assertTrue(all(row["source_membership_records_json"] for row in selected))
+        by_pair = {(row["endpoint_a_casefold"], row["endpoint_b_casefold"]): row for row in selected}
+        alpha_edges = json.loads(by_pair[("alpha", "beta")]["morphynet_edge_records_json"])
+        self.assertEqual(len(alpha_edges), 1)
+        self.assertEqual(alpha_edges[0]["source_pos"], "noun")
+        self.assertEqual(alpha_edges[0]["target_pos"], "adjective")
+        self.assertEqual(alpha_edges[0]["partition_status"], "connected")
+        gamma_edges = json.loads(by_pair[("delta", "gamma")]["morphynet_edge_records_json"])
+        self.assertEqual(gamma_edges, [])
+        eta_edges = json.loads(by_pair[("eta", "theta")]["morphynet_edge_records_json"])
+        self.assertEqual(len(eta_edges), 2)
+        self.assertEqual(by_pair[("eta", "theta")]["morphynet_graph_connected_edge_count"], "1")
+        self.assertEqual(by_pair[("eta", "theta")]["morphynet_graph_nonconnected_edge_count"], "1")
         self.assertEqual(summary["stats"]["multiword_p1_p2_pairs_excluded"], 1)
         self.assertEqual(summary["stats"]["affix_like_p1_p2_pairs_excluded"], 1)
         self.assertEqual(summary["stats"]["non_p1_p2_pairs_excluded"], 2)
@@ -113,6 +165,10 @@ class LinguabaseAnchorPairReviewSampleTests(unittest.TestCase):
         self.assertTrue(summary["policy"]["self_memberships_remain_in_full_queue"])
         self.assertEqual(summary["stats"]["human_approvals"], 0)
         self.assertEqual(len(summary["source"]["sha256"]), 64)
+        self.assertEqual(len(summary["graph"]["sha256"]), 64)
+        self.assertEqual(summary["graph"]["total_graph_edge_count"], 4)
+        self.assertEqual(summary["graph"]["selected_pairs_with_morphynet_edges"], 3)
+        self.assertEqual(summary["graph"]["selected_pairs_without_morphynet_edges"], 1)
         self.assertEqual(summary["source"]["input_unique_pair_count"], 9)
         self.assertIn("not an approved family graph", report)
 
@@ -137,9 +193,11 @@ class LinguabaseAnchorPairReviewSampleTests(unittest.TestCase):
             root = Path(directory)
             source = root / "input.tsv.gz"
             self.write_input(source, [row, duplicate])
+            graph = root / "graph.json"
+            self.write_graph(graph)
             with self.assertRaisesRegex(ValueError, "Duplicate undirected pair"):
                 build(SimpleNamespace(
-                    input=source, output=root / "out.tsv.gz",
+                    input=source, graph=graph, output=root / "out.tsv.gz",
                     summary=root / "summary.json", report=root / "report.md",
                     seed="seed", sample_per_stratum=1,
                 ))
@@ -152,9 +210,11 @@ class LinguabaseAnchorPairReviewSampleTests(unittest.TestCase):
             root = Path(directory)
             source = root / "input.tsv.gz"
             self.write_input(source, [row])
+            graph = root / "graph.json"
+            self.write_graph(graph)
             with self.assertRaisesRegex(ValueError, "status/count mismatch"):
                 build(SimpleNamespace(
-                    input=source, output=root / "out.tsv.gz",
+                    input=source, graph=graph, output=root / "out.tsv.gz",
                     summary=root / "summary.json", report=root / "report.md",
                     seed="seed", sample_per_stratum=1,
                 ))
@@ -166,9 +226,11 @@ class LinguabaseAnchorPairReviewSampleTests(unittest.TestCase):
             root = Path(directory)
             source = root / "input.tsv.gz"
             self.write_input(source, [row])
+            graph = root / "graph.json"
+            self.write_graph(graph)
             with self.assertRaisesRegex(ValueError, "non-pending decision"):
                 build(SimpleNamespace(
-                    input=source, output=root / "out.tsv.gz",
+                    input=source, graph=graph, output=root / "out.tsv.gz",
                     summary=root / "summary.json", report=root / "report.md",
                     seed="seed", sample_per_stratum=1,
                 ))

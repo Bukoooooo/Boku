@@ -82,7 +82,7 @@ def _reject_forbidden_keys(value: Any, path: str = "root") -> None:
 
 def preassessment_identity(record: dict[str, Any]) -> str:
     if record.get("edge_id"):
-        return f"edge:{record['edge_id']}"
+        return record["edge_id"]
     if all(record.get(field) for field in PAIR_IDENTITY_FIELDS):
         source, source_pos, target, target_pos = (
             str(record[field]).strip() for field in PAIR_IDENTITY_FIELDS

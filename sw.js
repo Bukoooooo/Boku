@@ -1,4 +1,4 @@
-const CACHE_NAME = 'spelling-trainer-v96';
+const CACHE_NAME = 'spelling-trainer-v97';
 const APP_FILES = [
   './',
   './index.html',

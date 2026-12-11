@@ -402,9 +402,23 @@ header .header-word-search input{width:100%}
  header .header-word-search{margin:6px auto 0;width:100%;max-width:420px}
  header .header-word-search input{min-height:36px;padding-top:6px;padding-bottom:6px}
 }
+
+/* Mobile header: keep the tagline, and place Search beside the brand. */
+@media(max-width:600px){
+ .mobile-header-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ .mobile-header-top .brand-home{min-width:0}
+ .mobile-header-top .brand{gap:8px}
+ .mobile-header-top .brand img{width:42px;height:42px}
+ .mobile-header-top h1{font-size:20px;line-height:1.15}
+ header p{display:block;margin:3px 0 0;font-size:10px;line-height:1.25}
+ .mobile-header-search{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;min-height:34px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font-size:12px;font-weight:700}
+ .mobile-header-search svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ header .header-word-search{display:none}
+}
+@media(min-width:601px){.mobile-header-search{display:none}}
 </style></head>
 <body>
-<header><div class="header-inner"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
+<header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><button type="button" id="mobileHeaderSearch" class="mobile-header-search" aria-label="Search words"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span>Search</span></button></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
 <button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="headerControls">⚙ Settings</button><section id="headerControls" class="header-controls hidden" aria-label="Audio and display settings">
  <div class="field"><label for="voice">Audio voice</label><select id="voice"><option value="">Default English voice</option></select></div>
  <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="light">Bright</option></select></div>
@@ -3457,7 +3471,7 @@ if ('serviceWorker' in navigator) {
 <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile navigation">
  <button type="button" data-target="tabWords" class="active" aria-label="Home"><span class="nav-icon">⌂</span><span>Home</span></button>
  <button type="button" data-target="tabTopics" aria-label="Vocabulary Topics"><span class="nav-icon">▦</span><span>Topics</span></button>
- <button type="button" data-target="tabBrowse" aria-label="Browse"><span class="nav-icon">⌕</span><span>Browse</span></button>
+ <button type="button" data-target="tabBrowse" aria-label="Search"><span class="nav-icon">⌕</span><span>Search</span></button>
  <button type="button" data-target="tabPartPractice" aria-label="Suffix and Prefix Practice List"><span class="nav-icon">✎</span><span>Practice</span></button>
  <button type="button" id="mobileMoreToggle" aria-expanded="false" aria-controls="mobileMorePanel"><span class="nav-icon">☰</span><span>More</span></button>
 </nav>
@@ -3471,9 +3485,11 @@ if ('serviceWorker' in navigator) {
 <script>
 (function(){
  const bar=document.getElementById('mobileBottomNav');
+ const headerSearch=document.getElementById('mobileHeaderSearch');
  const panel=document.getElementById('mobileMorePanel');
  const more=document.getElementById('mobileMoreToggle');
  if(!bar||!panel||!more)return;
+ if(headerSearch)headerSearch.addEventListener('click',()=>{const browse=document.getElementById('tabBrowse');if(browse)browse.click();bar.querySelectorAll('button[data-target]').forEach(b=>b.classList.toggle('active',b.dataset.target==='tabBrowse'));more.classList.remove('active');closeMore();});
  function closeMore(){panel.classList.add('hidden');more.setAttribute('aria-expanded','false')}
  function activate(id){
   const target=document.getElementById(id);

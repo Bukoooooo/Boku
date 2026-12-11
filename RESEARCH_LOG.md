@@ -291,3 +291,13 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Added a unit test for exact pair matching and the unverified-link marker; repaired the test module import and fixture newline during code review.
 - Updated the research workflow to pass the six P1/P2/P3/P4 note documents into the sidecar.
 - CI run verification is pending; no output coverage count is claimed yet.
+
+
+## 2026-12-11: Boundary interpretation sidecar CI validation
+
+- Workflow #1017 (run ID `48683485845`, commit `393a4fbdbcb0dae0cd1067defd88fdf236573a34`) completed successfully: 53/53 steps, zero failed steps.
+- Downloaded and inspected artifact `16474545393`. The generated `build/word-family-boundary-interpretation-sidecar.json` contains all 188 proposals and links 188/188 research-note records; zero proposals are unmatched.
+- The sidecar classifies 19 proposals as `SOURCE_ANOMALY` and 169 as `UNRESOLVED`. All 188 remain `E0_UNRESOLVED`. This is diagnostic routing, not linguistic adjudication.
+- Source-row audit statuses remain 150 exact matches, 4 normalized matches, 18 POS-enrichment reviews, and 16 placeholder-endpoint unresolved records; zero substantive field mismatches and zero unverified proposals. Preserve original POS codes and overlay annotations separately.
+- Every linked note's recorded source URLs remain explicitly marked `source_links_independently_verified: false`. Note linkage confirms retrieval and pair matching, not that each cited page currently supports the claim.
+- No approvals, rejections, production family edges, learner-facing vocabulary, application files, or `main` changes were created.

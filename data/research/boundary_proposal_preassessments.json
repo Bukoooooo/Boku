@@ -1337,7 +1337,9 @@
       "formation_path": "ch- + shall, with ch- representing ich/che ('I'); the whole form contracts 'I shall'.",
       "supporting_evidence": "Wiktionary-derived lexical evidence and the historical Exmoor dialect glossary both record the contraction.",
       "contrary_evidence": "The source verb shall is only one constituent of a pronoun-plus-verb phrase; chell is not a prefixal derivative.",
-      "unresolved_questions": "Determine whether phrase contractions are represented in a separate Boku relation layer.",
+      "unresolved_questions": [
+        "Determine whether phrase contractions are represented in a separate Boku relation layer."
+      ],
       "next_research_action": "Keep as an obsolete dialectal contraction, not a direct derivational edge.",
       "evidence_note_path": "docs/UNLINKED_BOUNDARY_PROPOSAL_REVIEW.md"
     },
@@ -1359,7 +1361,9 @@
       "formation_path": "The intended structure is non- + perturbative, but the supplied target omits the second r in perturbative.",
       "supporting_evidence": "Wiktionary-derived entries record both nonpertubative and the standard nonperturbative spelling; scientific usage confirms nonperturbative.",
       "contrary_evidence": "The exact target spelling is nonstandard and should not be silently normalized or treated as the standard lemma.",
-      "unresolved_questions": "Decide whether the misspelled/variant form belongs in a spelling-variant layer or should be rejected.",
+      "unresolved_questions": [
+        "Decide whether the misspelled/variant form belongs in a spelling-variant layer or should be rejected."
+      ],
       "next_research_action": "Keep pending spelling-variant policy; create any corrected nonperturbative candidate separately.",
       "evidence_note_path": "docs/UNLINKED_BOUNDARY_PROPOSAL_REVIEW.md"
     },
@@ -1380,7 +1384,9 @@
       "formation_path": "Old English wiþernām / Old Norse viðrnam is a historical compound meaning a taking-back, containing wither- plus the old 'take' element related to nim.",
       "supporting_evidence": "Etymonline documents niman ('take'); the Anglo-Norman Dictionary and historical lexical entries document withernam/withername and its older formation.",
       "contrary_evidence": "The modern/archaic English verb nim is not the immediate uninflected base; the target reflects an older compound and nominal form.",
-      "unresolved_questions": "Decide whether historical verbal-noun/root relations belong in a separate etymology layer.",
+      "unresolved_questions": [
+        "Decide whether historical verbal-noun/root relations belong in a separate etymology layer."
+      ],
       "next_research_action": "Keep as a historical compound/root relation, not a direct modern verb-to-noun edge.",
       "evidence_note_path": "docs/UNLINKED_BOUNDARY_PROPOSAL_REVIEW.md"
     },
@@ -1401,7 +1407,9 @@
       "formation_path": "Exclave was formed by substituting ex- for en- in enclave.",
       "supporting_evidence": "The CIDE/1913 Webster entry explicitly states the substitution; Wiktionary gives ex- + (en)clave.",
       "contrary_evidence": "This is prefix replacement/contrastive coinage, not ordinary addition of a prefix to the unchanged source.",
-      "unresolved_questions": "Decide whether prefix-substitution antonyms/contrasts are stored separately from productive derivations.",
+      "unresolved_questions": [
+        "Decide whether prefix-substitution antonyms/contrasts are stored separately from productive derivations."
+      ],
       "next_research_action": "Keep as an analogical/contrastive relation.",
       "evidence_note_path": "docs/UNLINKED_BOUNDARY_PROPOSAL_REVIEW.md"
     },
@@ -1422,7 +1430,9 @@
       "formation_path": "Eulogy was borrowed through Latin from Greek eulogia, from eu- + -logia ('good words/speaking').",
       "supporting_evidence": "Etymological sources document the Greek formation and borrowing pathway.",
       "contrary_evidence": "The English combining form/logia is not the immediate English parent; the target is a historical borrowing from a Greek compound.",
-      "unresolved_questions": "Decide whether Greek combining-form relationships are displayed separately from English derivational families.",
+      "unresolved_questions": [
+        "Decide whether Greek combining-form relationships are displayed separately from English derivational families."
+      ],
       "next_research_action": "Keep as a shared Greek constituent/root relation only.",
       "evidence_note_path": "docs/UNLINKED_BOUNDARY_PROPOSAL_REVIEW.md"
     },
@@ -1443,7 +1453,9 @@
       "formation_path": "ch- + could, with ch- representing ich ('I'); the whole form contracts 'I could'.",
       "supporting_evidence": "The historical lexical entry records chud as an obsolete West Country contraction of 'I could'.",
       "contrary_evidence": "The source verb could is only one constituent of a pronoun-plus-verb phrase; chud is not a prefixal derivative.",
-      "unresolved_questions": "Determine whether phrase contractions are represented in a separate Boku relation layer and verify target POS.",
+      "unresolved_questions": [
+        "Determine whether phrase contractions are represented in a separate Boku relation layer and verify target POS."
+      ],
       "next_research_action": "Keep as an obsolete dialectal contraction, not a direct derivational edge.",
       "evidence_note_path": "docs/UNLINKED_BOUNDARY_PROPOSAL_REVIEW.md"
     },
@@ -1464,7 +1476,9 @@
       "formation_path": "Nitracrine is a technical chemical name for a nitro-substituted acridine compound; the target name reflects a clipped/combined chemical naming formation.",
       "supporting_evidence": "PubChem, MeSH, and the WHO proposed INN document identify nitracrine as a nitroacridine/acridine derivative.",
       "contrary_evidence": "The complete English noun acridine is not simply prefixed by nitr-; the target is a specialized chemical name and the morphology is not established as ordinary derivation.",
-      "unresolved_questions": "Seek a chemical nomenclature source explaining the lexical naming form, not just the molecular structure.",
+      "unresolved_questions": [
+        "Seek a chemical nomenclature source explaining the lexical naming form, not just the molecular structure."
+      ],
       "next_research_action": "Keep as a technical chemical naming relation, not an ordinary word-family edge.",
       "evidence_note_path": "docs/UNLINKED_BOUNDARY_PROPOSAL_REVIEW.md"
     }

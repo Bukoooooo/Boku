@@ -73,7 +73,7 @@ def build(graph, overlap):
         if match and unresolved:
             match_status = "exact_pair_record_present_but_endpoint_unresolved"
         elif match:
-            match_status = "exact_directed_pair_match"
+            match_status = "exact_lemma_pos_pair_match"
         else:
             match_status = "no_exact_pair_match"
         record = {
@@ -125,6 +125,8 @@ def build(graph, overlap):
         "policy": {
             "complete_derivation_edge_coverage": True,
             "cross_source_match_is_not_approval": True,
+            "oewn_derivation_is_symmetric_and_direction_neutral": True,
+            "oewn_cannot_establish_base_to_derived_direction": True,
             "no_direction_or_pos_inference": True,
             "explicit_placeholder_nodes_are_not_treated_as_lexical_endpoints": True,
             "unmatched_edges_are_not_rejected": True,
@@ -132,8 +134,8 @@ def build(graph, overlap):
             "production_approvals_added": 0,
         },
         "tier_definitions": {
-            "T1_exact_directed_oewn_corroboration": "Exact directed lemma-and-POS pair occurs in MorphyNet and OEWN derivation records.",
-            "T2_no_exact_oewn_pair_match": "Resolved MorphyNet pair has no exact directed OEWN match; this is not negative evidence.",
+            "T1_exact_directed_oewn_corroboration": "Legacy tier key: exact lemma-and-POS pair occurs in MorphyNet and OEWN derivational-relatedness records. OEWN's relation is symmetric and does not corroborate base-to-derived direction.",
+            "T2_no_exact_oewn_pair_match": "Resolved MorphyNet pair has no exact lemma-and-POS pair match in OEWN; this is not negative evidence.",
             "T3_unresolved_lemma_or_pos": "One or more endpoint lemma/POS fields are unresolved, or a graph endpoint is an explicit non-lexical placeholder.",
         },
         "stats": dict(stats),
@@ -160,13 +162,13 @@ def main():
     s = result["stats"]
     lines = [
         "# MorphyNet / OEWN derivation review queue", "",
-        "Complete review queue for every MorphyNet derivation edge. OEWN overlap is corroborating evidence only; it does not approve an edge or establish sense equivalence.", "",
+        "Complete review queue for every MorphyNet derivation edge. OEWN overlap corroborates a lemma/POS relationship pair only; its symmetric relation does not establish base-to-derived direction, approve an edge, or establish sense equivalence.", "",
         f"- Total derivation edges: **{s['morphynet_derivation_edges']:,}**",
-        f"- T1 exact directed OEWN corroboration: **{s['T1_exact_directed_oewn_corroboration']:,}**",
-        f"- T2 resolved pair without exact OEWN match: **{s['T2_no_exact_oewn_pair_match']:,}**",
+        f"- T1 exact OEWN lemma/POS-pair corroboration: **{s['T1_exact_directed_oewn_corroboration']:,}**",
+        f"- T2 resolved pair without exact OEWN lemma/POS-pair match: **{s['T2_no_exact_oewn_pair_match']:,}**",
         f"- T3 unresolved lemma/POS: **{s['T3_unresolved_lemma_or_pos']:,}**",
         f"- OEWN relation records attached: **{s['oewn_records_attached']:,}**",
-        "", "T2 is not a rejection category. Source direction and POS are preserved exactly. Every record remains pending; no production approval is created.", "",
+        "", "T2 is not a rejection category. MorphyNet source direction and POS are preserved exactly. OEWN derivational relatedness is symmetric and supplies no base-to-derived direction. Every record remains pending; no production approval is created.", "",
     ]
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text("\n".join(lines), encoding="utf-8")

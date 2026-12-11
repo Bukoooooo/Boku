@@ -64684,5 +64684,509 @@
     5,
     "To speak in favor of someone or something based on one’s experience.",
     "vouch"
+  ],
+  [
+    "a",
+    1,
+    "one; used before a singular count noun when referring to something non-specific",
+    "a"
+  ],
+  [
+    "an",
+    1,
+    "one; used before a singular count noun beginning with a vowel sound",
+    "an"
+  ],
+  [
+    "the",
+    1,
+    "used before a noun to refer to a particular person, thing, or group",
+    "the"
+  ],
+  [
+    "i",
+    1,
+    "the person speaking or writing",
+    "i"
+  ],
+  [
+    "he",
+    1,
+    "a male person or animal already mentioned or known",
+    "he"
+  ],
+  [
+    "she",
+    1,
+    "a female person or animal already mentioned or known",
+    "she"
+  ],
+  [
+    "it",
+    1,
+    "a thing, animal, idea, or situation already mentioned or known",
+    "it"
+  ],
+  [
+    "we",
+    1,
+    "the speaker or writer together with one or more other people",
+    "we"
+  ],
+  [
+    "they",
+    1,
+    "two or more people, animals, or things already mentioned or known",
+    "they"
+  ],
+  [
+    "you",
+    1,
+    "the person or people being spoken or written to",
+    "you"
+  ],
+  [
+    "me",
+    1,
+    "the speaker or writer as the object of a verb or preposition",
+    "me"
+  ],
+  [
+    "him",
+    1,
+    "a male person or animal as the object of a verb or preposition",
+    "him"
+  ],
+  [
+    "her",
+    1,
+    "a female person or animal as the object of a verb or preposition",
+    "her"
+  ],
+  [
+    "us",
+    1,
+    "the speaker or writer and other people as the object of a verb or preposition",
+    "us"
+  ],
+  [
+    "them",
+    1,
+    "people, animals, or things as the object of a verb or preposition",
+    "them"
+  ],
+  [
+    "my",
+    1,
+    "belonging or relating to the person speaking or writing",
+    "my"
+  ],
+  [
+    "your",
+    1,
+    "belonging or relating to the person being addressed",
+    "your"
+  ],
+  [
+    "his",
+    1,
+    "belonging or relating to a male person or animal",
+    "his"
+  ],
+  [
+    "its",
+    1,
+    "belonging or relating to a thing, animal, or organization",
+    "its"
+  ],
+  [
+    "our",
+    1,
+    "belonging or relating to the speaker or writer and others",
+    "our"
+  ],
+  [
+    "their",
+    1,
+    "belonging or relating to the people or things mentioned",
+    "their"
+  ],
+  [
+    "hers",
+    1,
+    "something that belongs to a female person or animal",
+    "hers"
+  ],
+  [
+    "ours",
+    1,
+    "something that belongs to the speaker or writer and others",
+    "ours"
+  ],
+  [
+    "yours",
+    1,
+    "something that belongs to the person or people being addressed",
+    "yours"
+  ],
+  [
+    "theirs",
+    1,
+    "something that belongs to the people or things mentioned",
+    "theirs"
+  ],
+  [
+    "those",
+    1,
+    "referring to specific people or things farther away or already mentioned",
+    "those"
+  ],
+  [
+    "these",
+    1,
+    "referring to specific people or things nearby or just mentioned",
+    "these"
+  ],
+  [
+    "this",
+    1,
+    "referring to a particular person or thing nearby or just mentioned",
+    "this"
+  ],
+  [
+    "that",
+    1,
+    "referring to a particular person or thing farther away or already mentioned",
+    "that"
+  ],
+  [
+    "who",
+    1,
+    "asking or referring to which person or people",
+    "who"
+  ],
+  [
+    "whom",
+    1,
+    "who as the object of a verb or preposition",
+    "whom"
+  ],
+  [
+    "whose",
+    1,
+    "asking or showing who something belongs to",
+    "whose"
+  ],
+  [
+    "which",
+    1,
+    "asking or identifying one or more people or things from a group",
+    "which"
+  ],
+  [
+    "what",
+    1,
+    "asking for information about something or asking someone to identify something",
+    "what"
+  ],
+  [
+    "where",
+    1,
+    "in, at, or to what place",
+    "where"
+  ],
+  [
+    "when",
+    1,
+    "at what time or during which time",
+    "when"
+  ],
+  [
+    "how",
+    1,
+    "in what way, manner, or condition",
+    "how"
+  ],
+  [
+    "of",
+    1,
+    "showing a connection, belonging, part, amount, or relationship",
+    "of"
+  ],
+  [
+    "to",
+    1,
+    "showing direction, destination, relationship, or the person affected",
+    "to"
+  ],
+  [
+    "in",
+    1,
+    "inside or within a place, area, period, or situation",
+    "in"
+  ],
+  [
+    "on",
+    1,
+    "touching or supported by a surface; also used for days and topics",
+    "on"
+  ],
+  [
+    "at",
+    1,
+    "showing a particular place, point, time, or activity",
+    "at"
+  ],
+  [
+    "by",
+    1,
+    "near, through the action of, or before a particular time",
+    "by"
+  ],
+  [
+    "for",
+    1,
+    "intended for, in support of, or lasting a period of time",
+    "for"
+  ],
+  [
+    "from",
+    1,
+    "showing the starting point, source, or origin",
+    "from"
+  ],
+  [
+    "with",
+    1,
+    "together with or using something",
+    "with"
+  ],
+  [
+    "without",
+    2,
+    "not having or not using something",
+    "without"
+  ],
+  [
+    "during",
+    2,
+    "throughout a particular period of time",
+    "during"
+  ],
+  [
+    "before",
+    2,
+    "earlier than a time or event",
+    "before"
+  ],
+  [
+    "because",
+    2,
+    "for the reason that",
+    "because"
+  ],
+  [
+    "although",
+    2,
+    "despite the fact that; even though",
+    "although"
+  ],
+  [
+    "if",
+    1,
+    "introducing a condition or possibility",
+    "if"
+  ],
+  [
+    "unless",
+    2,
+    "except if; if not",
+    "unless"
+  ],
+  [
+    "until",
+    2,
+    "up to the time when",
+    "until"
+  ],
+  [
+    "since",
+    1,
+    "from a time in the past; or because",
+    "since"
+  ],
+  [
+    "and",
+    1,
+    "joining words, phrases, or clauses together",
+    "and"
+  ],
+  [
+    "but",
+    1,
+    "introducing a contrast or exception",
+    "but"
+  ],
+  [
+    "or",
+    1,
+    "showing a choice or alternative",
+    "or"
+  ],
+  [
+    "nor",
+    1,
+    "joining a negative alternative to another negative",
+    "nor"
+  ],
+  [
+    "so",
+    1,
+    "showing a result or purpose",
+    "so"
+  ],
+  [
+    "as",
+    1,
+    "in the way or to the degree that; while",
+    "as"
+  ],
+  [
+    "is",
+    1,
+    "third-person singular present form of be",
+    "is"
+  ],
+  [
+    "am",
+    1,
+    "first-person singular present form of be",
+    "am"
+  ],
+  [
+    "was",
+    1,
+    "past form of be used with I, he, she, and it",
+    "was"
+  ],
+  [
+    "were",
+    1,
+    "past form of be used with you, we, and they",
+    "were"
+  ],
+  [
+    "be",
+    1,
+    "to exist or have a particular state or identity",
+    "be"
+  ],
+  [
+    "been",
+    1,
+    "past participle of be",
+    "been"
+  ],
+  [
+    "do",
+    1,
+    "to perform or carry out an action; also used to form questions and negatives",
+    "do"
+  ],
+  [
+    "does",
+    1,
+    "third-person singular present form of do",
+    "does"
+  ],
+  [
+    "did",
+    1,
+    "past form of do",
+    "did"
+  ],
+  [
+    "has",
+    1,
+    "third-person singular present form of have",
+    "has"
+  ],
+  [
+    "had",
+    1,
+    "past form of have",
+    "had"
+  ],
+  [
+    "could",
+    1,
+    "past form of can; also used for polite requests or possibility",
+    "could"
+  ],
+  [
+    "shall",
+    1,
+    "used with I or we to express a future action or formal obligation",
+    "shall"
+  ],
+  [
+    "should",
+    1,
+    "used to give advice or express what is expected",
+    "should"
+  ],
+  [
+    "would",
+    1,
+    "used for imagined situations, polite requests, or repeated past actions",
+    "would"
+  ],
+  [
+    "too",
+    1,
+    "more than is needed; also meaning in addition",
+    "too"
+  ],
+  [
+    "also",
+    2,
+    "in addition; too",
+    "also"
+  ],
+  [
+    "again",
+    2,
+    "one more time; another time",
+    "again"
+  ],
+  [
+    "almost",
+    2,
+    "not quite; very nearly",
+    "almost"
+  ],
+  [
+    "maybe",
+    2,
+    "possibly; perhaps",
+    "maybe"
+  ],
+  [
+    "perhaps",
+    2,
+    "possibly; maybe",
+    "perhaps"
+  ],
+  [
+    "up",
+    1,
+    "toward a higher place or position",
+    "up"
+  ],
+  [
+    "no",
+    1,
+    "not any; used to show that something does not exist or is not allowed",
+    "no"
   ]
 ]

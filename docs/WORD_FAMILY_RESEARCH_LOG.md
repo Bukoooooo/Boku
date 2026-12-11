@@ -438,3 +438,10 @@
 - It also surfaced 45 existing estimated counts without source, two estimated overrides that disagree with source counts (`entrepreneurialism` 7 vs 8; `separatism` 4 vs 5), and two alternative-pronunciation values (`our`, `ours`). No current value was changed.
 - The eight variant-review words are `conciliatory`, `dour`, `forte`, `maverick`, `oeuvre`, `quandary`, `retiring`, and `segue`.
 - Artifact ID: `16526005595`. Full interpretation and decision gate are in `docs/SYLLABIFICATION_SOURCE_SEMANTICS_AND_REUSE_AUDIT.md`.
+
+
+### Self-membership exclusion from P1/P2 sample
+
+- The 47,543 P1/P2 pairs include 526 self-membership pairs, all in P1/no-MorphyNet. Excluding them leaves 47,017 eligible WordCard review pairs.
+- The four sample strata are 21,578 P1/no-MorphyNet, 3,204 P1/active, 5 P1/quarantined-only, and 22,230 P2/active. The 155-pair sample remains 50 + 50 + 5 + 50.
+- Self-memberships remain preserved in the full research audit but are excluded from the WordCard review sample.

@@ -163,3 +163,14 @@ The 47,543-pair P1/P2 population breaks down into four evidence strata:
 | P2, active MorphyNet pair corroboration | 22,230 |
 
 There are no P1/P2 mixed-evidence pairs in this run. With a deterministic sample cap of 50 per populated stratum, the planned review sample contains 155 pairs (50 + 50 + 5 + 50). This deliberately samples the tiny quarantined-only stratum in full while keeping the larger strata manageable.
+
+
+### Self-membership adjustment for the WordCard sample
+
+The 47,543 P1/P2 unique pairs include **526 self-membership pairs**. The sample builder excludes self-pairs as well as multiword and affix-like endpoints, leaving **47,017 eligible P1/P2 pairs**. All 526 P1/P2 self-pairs fall in the P1/no-MorphyNet stratum, reducing that stratum from 22,104 to 21,578. The other three strata are unchanged:
+- P1/no MorphyNet: 21,578 eligible pairs;
+- P1/active MorphyNet: 3,204;
+- P1/quarantined-only: 5;
+- P2/active MorphyNet: 22,230.
+
+The 155-pair deterministic sample remains 50 + 50 + 5 + 50. Self-memberships remain preserved in the full audit, but are not meaningful family edges for WordCard review.

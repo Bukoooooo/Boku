@@ -216,6 +216,9 @@ header .header-nav #addToggle{margin-left:auto}
 .add-word-card{margin:0;padding:22px;border-color:var(--accent);}
 .add-card-section{min-width:0;margin:0 0 17px}.add-card-section>label,.add-field-label{display:block;font-size:13px;font-weight:750;margin:0 0 7px;color:var(--text)}
 .add-card-section input,.add-card-section textarea{width:100%;box-sizing:border-box;background:var(--bg);}
+/* Keep typed Add WordCard content readable in every theme. */
+.add-word-card .add-card-section input,.add-word-card .add-card-section textarea{color:#fff;-webkit-text-fill-color:#fff;caret-color:#fff;}
+.add-word-card .add-card-section input::placeholder,.add-word-card .add-card-section textarea::placeholder{color:#aeb5c2;-webkit-text-fill-color:#aeb5c2;opacity:1;}
 .add-card-section textarea{resize:vertical;min-height:68px}
 .add-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .pos-choice-list{display:flex;flex-wrap:wrap;gap:8px}.pos-choice{position:relative;cursor:pointer}.pos-choice input{position:absolute;opacity:0;pointer-events:none}.pos-choice span{display:block;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:650;background:var(--panel2);transition:border-color .15s,background .15s}.pos-choice input:checked+span{background:var(--accent);border-color:var(--accent);color:#101a32}.pos-choice input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px}

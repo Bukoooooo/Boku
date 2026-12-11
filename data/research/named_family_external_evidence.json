@@ -697,8 +697,8 @@
     {
       "family_id": "care",
       "etymological_base": "Old English caru/cearu (sorrow, anxiety, concern), from Proto-Germanic *karō",
-      "interpretation": "Care is inherited from Old English caru/cearu. Careful is care (noun) + -ful; carefully is careful + -ly; careless is care (noun) + -less; carelessness has an Old English formation from careless + -ness, while the modern negligence sense may be a fresh formation. Caring is a verbal noun and present-participle adjective from care (verb); uncaring is un- + caring. Carer remains pending direct lexical-source verification.",
-      "review_recommendation": "Use separate care noun and verb nodes. Preserve the -ful/-less branches from the noun and the verbal-noun/participle branch from the verb. Do not approve carer from spelling alone; it needs direct lexical evidence.",
+      "interpretation": "Care is inherited from Old English caru/cearu. Careful is care (noun) + -ful; carefully is careful + -ly; careless is care (noun) + -less; carelessness has an Old English formation from careless + -ness, while the modern negligence sense may be a fresh formation. Caring is a verbal noun and present-participle adjective from care (verb); uncaring is un- + caring; Wiktionary explicitly analyzes carer as care + -er.",
+      "review_recommendation": "Use separate care noun and verb nodes. Preserve the -ful/-less branches from the noun and the verbal-noun/participle and -er branches from the verb. Keep the source provenance for carer distinct from the Etymonline evidence.",
       "human_decision": "pending",
       "sources": [
         {
@@ -735,6 +735,11 @@
           "source_name": "Online Etymology Dictionary: uncaring",
           "url": "https://www.etymonline.com/word/uncaring",
           "claim": "Uncaring is un- + caring."
+        },
+        {
+          "source_name": "Wiktionary: carer",
+          "url": "https://en.wiktionary.org/wiki/carer",
+          "claim": "Wiktionary explicitly analyzes English carer as care + -er and defines it as a person who regularly looks after another person."
         }
       ]
     },
@@ -935,8 +940,8 @@
     {
       "family_id": "play",
       "etymological_base": "Old English plega/plæga and plegan (quick motion, recreation, exercise, activity)",
-      "interpretation": "Play is inherited from Old English plega/plegan. Player is an agent noun from play; playful is play + -ful; playfully is playful + -ly; playfulness is playful + -ness; replay is re- + play. Playmate is a compound, not a suffixal derivative, and should remain a separate relation type.",
-      "review_recommendation": "Use play as the native English anchor and preserve the -er, -ful, -ly, and -ness branches. Keep replay as a prefixal branch and playmate as a compound rather than flattening every form into direct derivations.",
+      "interpretation": "Play is inherited from Old English plega/plegan. Player is an agent noun from play; playful is play + -ful; playfully is playful + -ly; playfulness is playful + -ness; replay is re- + play. Wiktionary analyzes replayable as replay + -able. Playmate is a compound, not a suffixal derivative.",
+      "review_recommendation": "Use play as the native English anchor and preserve the -er, -ful, -ly, -ness, and replay + -able branches. Keep replay as a prefixal branch and playmate as a compound rather than flattening every form into direct derivations.",
       "human_decision": "pending",
       "sources": [
         {
@@ -958,14 +963,19 @@
           "source_name": "Online Etymology Dictionary: player",
           "url": "https://www.etymonline.com/word/player",
           "claim": "Player is an Old English agent noun from play (verb)."
+        },
+        {
+          "source_name": "Wiktionary: replayable",
+          "url": "https://en.wiktionary.org/wiki/replayable",
+          "claim": "Wiktionary explicitly analyzes replayable as replay + -able."
         }
       ]
     },
     {
       "family_id": "work",
       "etymological_base": "Old English weorc (work, deed) and wyrcan/wircan (work, make, perform), from Proto-Germanic",
-      "interpretation": "Work is inherited from Old English weorc and wyrcan/wircan. Worker is an agent noun from work (verb); workable is work (verb) + -able; workability is workable + -ity; workman is an Old English work + man compound. Overwork is a prefixal verb with later noun use; workaholic is a later blend modeled on alcoholic. Workwoman is a parallel compound candidate; workless and underwork require direct lexical verification.",
-      "review_recommendation": "Preserve suffixal, prefixal, compound, and blend relations separately. Do not treat workman/workwoman or workaholic as ordinary suffixal derivatives. Keep workless, underwork, and workwoman pending direct source/POS checks.",
+      "interpretation": "Work is inherited from Old English weorc and wyrcan/wircan. Worker is an agent noun from work (verb); workable is work (verb) + -able; workability is workable + -ity; workman is an Old English work + man compound. Overwork is a prefixal verb with later noun use; Wiktionary analyzes underwork as under- + work with verb and noun senses; workaholic is a later blend modeled on alcoholic. Workwoman and workless still require direct lexical verification.",
+      "review_recommendation": "Preserve suffixal, prefixal, compound, and blend relations separately. Do not treat workman/workwoman or workaholic as ordinary suffixal derivatives. Wiktionary supports underwork; keep workwoman and workless pending direct source/POS checks.",
       "human_decision": "pending",
       "sources": [
         {
@@ -982,14 +992,19 @@
           "source_name": "Online Etymology Dictionary: workman",
           "url": "https://www.etymonline.com/word/workman",
           "claim": "Workman is work + man, attested in Old English."
+        },
+        {
+          "source_name": "Wiktionary: underwork",
+          "url": "https://en.wiktionary.org/wiki/underwork",
+          "claim": "Wiktionary explicitly analyzes underwork as under- + work and records separate verb and noun senses."
         }
       ]
     },
     {
       "family_id": "run",
       "etymological_base": "Old English rinnan/irnan and ærnan/ear(n)an, related Germanic verbs for running and moving",
-      "interpretation": "Run reflects a merger of two related Old English verbs. Runner is an agent noun from run; running is an inflectional participle and verbal noun; rerun is re- + run; outrun and overrun have prefixal histories. Underrun is a seed form whose exact lexical entry and POS require direct verification. Preserve irregular inflectional forms separately.",
-      "review_recommendation": "Use run as the lexical anchor, keep runner and running as separate morphological relation types, and preserve supported re-, out-, and over- branches. Do not infer underrun from spelling without direct lexical evidence. Treat past-tense and participial forms as inflectional unless independently lexicalized.",
+      "interpretation": "Run reflects a merger of two related Old English verbs. Runner is an agent noun from run; running is an inflectional participle and verbal noun; rerun is re- + run; outrun and overrun have prefixal histories. Wiktionary analyzes runny as run + -y and underrun as under- + run, with distinct adjective, verb, and noun senses. Preserve irregular inflectional forms separately.",
+      "review_recommendation": "Use run as the lexical anchor, keep runner and running as separate morphological relation types, and preserve supported re-, out-, over-, and under- branches. Treat past-tense and participial forms as inflectional unless independently lexicalized.",
       "human_decision": "pending",
       "sources": [
         {
@@ -1011,14 +1026,24 @@
           "source_name": "Online Etymology Dictionary: runner",
           "url": "https://www.etymonline.com/word/runner",
           "claim": "Runner is an agent noun from run (verb)."
+        },
+        {
+          "source_name": "Wiktionary: runny",
+          "url": "https://en.wiktionary.org/wiki/runny",
+          "claim": "Wiktionary explicitly analyzes runny as run + -y and records adjective senses."
+        },
+        {
+          "source_name": "Wiktionary: underrun",
+          "url": "https://en.wiktionary.org/wiki/underrun",
+          "claim": "Wiktionary explicitly analyzes underrun as under- + run and records verb and noun senses."
         }
       ]
     },
     {
       "family_id": "read",
       "etymological_base": "Old English rædan/gerædan (advise, counsel, interpret, read), from Proto-Germanic *redan",
-      "interpretation": "Read is inherited from Old English rædan/gerædan, originally with senses including advise, counsel, and interpret. Readable is read + -able; readability is readable + -ity; unreadable is un- + readable; misread and reread add mis- and re- to read. Reading is a verbal noun and lexical noun. Reader is an agent-noun candidate but remains pending direct source/POS verification in this research pass.",
-      "review_recommendation": "Use read as the native anchor but distinguish irregular inflection from lexicalized derivatives. Preserve the adjective, abstract noun, and prefixal branches, and treat reading as a noun/gerund with POS-sensitive relations. Verify reader against its own lexical entry before approval.",
+      "interpretation": "Read is inherited from Old English rædan/gerædan, originally with senses including advise, counsel, and interpret. Wiktionary traces reader to Old English rēdere/rǣdere, equivalent to read + -er. Readable is read + -able; readability is readable + -ity; unreadable is un- + readable; misread and reread add mis- and re- to read. Reading is a verbal noun and lexical noun.",
+      "review_recommendation": "Use read as the native anchor but distinguish irregular inflection from lexicalized derivatives. Preserve the agent, adjective, abstract noun, and prefixal branches, and treat reading as a noun/gerund with POS-sensitive relations.",
       "human_decision": "pending",
       "sources": [
         {
@@ -1035,14 +1060,19 @@
           "source_name": "Online Etymology Dictionary: unreadable",
           "url": "https://www.etymonline.com/word/unreadable",
           "claim": "Unreadable is un- + readable."
+        },
+        {
+          "source_name": "Wiktionary: reader",
+          "url": "https://en.wiktionary.org/wiki/reader",
+          "claim": "Wiktionary traces reader to Old English rēdere/rǣdere, equivalent to read + -er."
         }
       ]
     },
     {
       "family_id": "write",
       "etymological_base": "Old English writan (score, outline, write), from Proto-Germanic *writanan",
-      "interpretation": "Write is inherited from Old English writan. Writer is an Old English agent noun; writing is a verbal noun/participle; rewrite is re- + write; underwrite is Old English under- + write, a loan-translation of Latin subscribere; underwriter is an agent noun from underwrite; unwritten is un- + the past participle. Writable and writerly require direct lexical/POS verification.",
-      "review_recommendation": "Use write as the native anchor, with distinct agent, verbal-noun, and prefixal branches. Do not confuse written with a derivational form; it is an irregular participle that may be lexicalized in adjective use. Keep writable/writerly pending direct source checks.",
+      "interpretation": "Write is inherited from Old English writan. Writer is an Old English agent noun; writing is a verbal noun/participle; rewrite is re- + write; underwrite is Old English under- + write, a loan-translation of Latin subscribere; underwriter is an agent noun from underwrite; unwritten is un- + the past participle. Wiktionary analyzes writable as write + -able and writerly as writer + -ly.",
+      "review_recommendation": "Use write as the native anchor, with distinct agent, verbal-noun, adjective, and prefixal branches. Do not confuse written with a derivational form; it is an irregular participle that may be lexicalized in adjective use.",
       "human_decision": "pending",
       "sources": [
         {
@@ -1074,14 +1104,24 @@
           "source_name": "Online Etymology Dictionary: unwritten",
           "url": "https://www.etymonline.com/word/unwritten",
           "claim": "Unwritten is un- + the past participle of write."
+        },
+        {
+          "source_name": "Wiktionary: writable",
+          "url": "https://en.wiktionary.org/wiki/writable",
+          "claim": "Wiktionary explicitly analyzes writable as write + -able."
+        },
+        {
+          "source_name": "Wiktionary: writerly",
+          "url": "https://en.wiktionary.org/wiki/writerly",
+          "claim": "Wiktionary explicitly analyzes writerly as writer + -ly."
         }
       ]
     },
     {
       "family_id": "learn",
       "etymological_base": "Old English leornian (get knowledge, study, read), from Proto-Germanic *lisnojanan",
-      "interpretation": "Learn is inherited from Old English leornian. Learning is a verbal noun; learned is a lexicalized past-participial adjective; learnable is learn + -able; unlearn is un- + learn. Unlearned has historical alternatives, including an older form related to the separate Old English verb læran/lere “teach.” Learner and relearn remain pending direct lexical/POS checks in this research pass.",
-      "review_recommendation": "Use learn as the native anchor and preserve agent, participial, adjective, and prefixal branches. Treat learned as a participial adjective and keep inflectional forms separate. Do not infer learner or relearn solely from spelling; verify direct lexical evidence.",
+      "interpretation": "Learn is inherited from Old English leornian. Wiktionary analyzes learner as learn + -er and relearn as re- + learn. Learning is a verbal noun; learned is a lexicalized past-participial adjective; learnable is learn + -able; unlearn is un- + learn. Unlearned has historical alternatives, including an older form related to the separate Old English verb læran/lere “teach.”",
+      "review_recommendation": "Use learn as the native anchor and preserve agent, participial, adjective, and prefixal branches. Treat learned as a participial adjective and keep inflectional forms separate.",
       "human_decision": "pending",
       "sources": [
         {
@@ -1093,6 +1133,16 @@
           "source_name": "Online Etymology Dictionary: unlearn",
           "url": "https://www.etymonline.com/word/unlearn",
           "claim": "Unlearn is un- + learn."
+        },
+        {
+          "source_name": "Wiktionary: learner",
+          "url": "https://en.wiktionary.org/wiki/learner",
+          "claim": "Wiktionary explicitly analyzes learner as learn + -er."
+        },
+        {
+          "source_name": "Wiktionary: relearn",
+          "url": "https://en.wiktionary.org/wiki/relearn",
+          "claim": "Wiktionary explicitly analyzes relearn as re- + learn."
         }
       ]
     }

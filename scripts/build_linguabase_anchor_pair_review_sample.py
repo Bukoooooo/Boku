@@ -28,6 +28,14 @@ REQUIRED = {
 }
 
 
+def sha256_file(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def as_int(row, key):
     try:
         value = int(row[key])
@@ -179,7 +187,13 @@ def build(args):
     summary = {
         "schema_version": 1,
         "generated_by": "scripts/build_linguabase_anchor_pair_review_sample.py",
-        "source": args.input.as_posix(),
+        "source": {
+            "filename": args.input.name,
+            "path": args.input.as_posix(),
+            "sha256": sha256_file(args.input),
+            "input_unique_pair_count": stats["input_unique_pairs"],
+            "coverage": "pinned Linguabase core family-membership pair audit; source revision is recorded in the companion family audit and source checksum manifest",
+        },
         "selection": {
             "seed": args.seed,
             "sample_per_stratum": args.sample_per_stratum,

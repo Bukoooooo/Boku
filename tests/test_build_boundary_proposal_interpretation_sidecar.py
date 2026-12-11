@@ -97,13 +97,13 @@ class InterpretationSidecarTests(unittest.TestCase):
         self.assertFalse(record["research_note_links"][0]["source_links_independently_verified"])
         self.assertEqual(result["stats"]["proposals_with_linked_research_notes"], 1)
 
-    def test_unknown_source_pos_note_links_using_exact_proposal_pos(self):
+    def test_unknown_raw_source_pos_note_links_using_review_overlay_pos(self):
         proposal, audit, shape = fixture()
         proposal["proposals"][0]["edge_id"] = "edge-could-chud"
         proposal["proposals"][0]["source"]["lemma"] = "could"
         proposal["proposals"][0]["target"]["lemma"] = "chud"
         proposal["proposals"][0]["relationship"] = {
-            "source_pos": "verb", "target_pos": "unknown"
+            "source_pos": "verb", "target_pos": "verb"
         }
         audit["records"][0]["edge_id"] = "edge-could-chud"
         audit["records"][0]["source_rows"][0]["source_record"] = {
@@ -115,14 +115,15 @@ class InterpretationSidecarTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             note = Path(tmp) / "UNLINKED_BOUNDARY_PROPOSAL_REVIEW.md"
             note.write_text(
-                "| could#verb → chud#unknown | [Dictionary](https://example.test/chud) records the dialectal contraction. | Not direct derivation. |\n",
+                "| could#verb → chud#verb | [Dictionary](https://example.test/chud) records the dialectal contraction. | Not direct derivation. |\n",
                 encoding="utf-8",
             )
             result = build(proposal, audit, shape, read_research_notes([note]))
         self.assertEqual(result["stats"]["proposals_with_linked_research_notes"], 1)
         self.assertEqual(result["records"][0]["research_note_links"][0]["recorded_pair"],
                          "could#verb → chud#unknown")
-        self.assertEqual(result["records"][0]["endpoints"]["target_pos_as_proposed"], "unknown")
+        self.assertEqual(result["records"][0]["endpoints"]["target_pos_as_proposed"], "verb")
+        self.assertEqual(result["records"][0]["source_snapshot"]["audit_source_rows"][0]["source_record"]["target_pos"], "unknown")
 
     def test_source_row_snapshot_is_retained_verbatim(self):
         proposal, audit, shape = fixture()

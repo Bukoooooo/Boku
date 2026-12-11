@@ -49,6 +49,9 @@ async function createApp(storage = {}) {
 
 test('favourites toggle in the selected card, persist by word, and filter correctly', async () => {
   const { dom, window, document } = await createApp();
+  const search = document.querySelector('#search');
+  search.value = 'beautiful';
+  search.dispatchEvent(new window.Event('input', { bubbles: true }));
   const browseCard = document.querySelector('#wordList .word-card');
   const word = browseCard.querySelector('.word').textContent.trim().toLowerCase();
   browseCard.querySelector('[data-fav]').click();
@@ -82,7 +85,10 @@ test('legacy vocabulary favourite IDs are migrated after asynchronous vocabulary
 });
 
 test('spelling checker updates the card that was clicked, not its duplicate selected card', async () => {
-  const { dom, document } = await createApp();
+  const { dom, window, document } = await createApp();
+  const search = document.querySelector('#search');
+  search.value = 'beautiful';
+  search.dispatchEvent(new window.Event('input', { bubbles: true }));
   const browseCard = document.querySelector('#wordList .word-card');
   const featuredCard = document.querySelector('#featuredWordCard .word-card');
   const target = browseCard.querySelector('.word').textContent.trim();
@@ -209,4 +215,29 @@ test('every listed WordCard word directly opens the active card and history stay
   assert.equal(reopened.document.querySelector('#featuredWordCard .word').textContent.trim().toLowerCase(), 'beautiful');
   assert.equal(reopened.document.querySelector('#wordHistoryList .word').textContent.trim().toLowerCase(), 'beautifully', 'viewing history should persist after reopening Boku');
   reopened.dom.window.close();
+});
+
+test('homepage shows only the active WordCard and history until search or category browsing is requested', async () => {
+  const { dom, window, document } = await createApp();
+  const browse = document.querySelector('#wordBrowsePanel');
+  assert.ok(browse.classList.contains('hidden'), 'browse results must be hidden on the homepage');
+  assert.equal(document.querySelectorAll('#wordList .word-card').length, 0, 'the homepage must not render a vocabulary listing');
+  assert.ok(document.querySelector('#featuredWordCard .word-card'), 'the active WordCard remains on the homepage');
+  assert.ok(document.querySelector('#wordHistoryPanel'), 'viewing history remains directly below the active card');
+
+  const filter = document.querySelector('#filter');
+  filter.value = '1';
+  filter.dispatchEvent(new window.Event('change', { bubbles: true }));
+  assert.ok(!browse.classList.contains('hidden'), 'choosing a category should reveal the browse results');
+  const listedWord = document.querySelector('#wordList .word-open');
+  assert.ok(listedWord, 'category results must render clickable word headings');
+  const selectedBefore = document.querySelector('#featuredWordCard .word').textContent.trim().toLowerCase();
+  const targetWord = listedWord.dataset.openWord.toLowerCase();
+  listedWord.click();
+  const selectedAfter = document.querySelector('#featuredWordCard .word').textContent.trim().toLowerCase();
+  assert.equal(selectedAfter, targetWord, 'clicking a category word must replace the active WordCard');
+  if (selectedBefore !== selectedAfter) {
+    assert.equal(document.querySelector('#wordHistoryList .word').textContent.trim().toLowerCase(), selectedBefore);
+  }
+  dom.window.close();
 });

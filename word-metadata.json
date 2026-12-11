@@ -34884,7 +34884,22 @@
     "syllables": 3,
     "pos": [
       "adjective"
-    ]
+    ],
+    "morphology": {
+      "verification": "verified",
+      "segments": [
+        {
+          "type": "suffix",
+          "text": "ful",
+          "start": 6,
+          "end": 9,
+          "verification": "verified"
+        }
+      ],
+      "sources": [
+        "https://dictionary.cambridge.org/us/grammar/british-grammar/adjectives-forms"
+      ]
+    }
   },
   "bed": {
     "syllables": 1,
@@ -53180,7 +53195,30 @@
     "syllables": 3,
     "pos": [
       "adverb"
-    ]
+    ],
+    "morphology": {
+      "verification": "verified",
+      "segments": [
+        {
+          "type": "suffix",
+          "text": "ful",
+          "start": 6,
+          "end": 9,
+          "verification": "verified"
+        },
+        {
+          "type": "suffix",
+          "text": "ly",
+          "start": 9,
+          "end": 11,
+          "verification": "verified"
+        }
+      ],
+      "sources": [
+        "https://dictionary.cambridge.org/us/grammar/british-grammar/adjectives-forms",
+        "https://dictionary.cambridge.org/grammar/british-grammar/adverbs-forms"
+      ]
+    }
   },
   "beaver": {
     "syllables": 2,

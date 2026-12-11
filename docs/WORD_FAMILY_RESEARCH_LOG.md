@@ -751,3 +751,28 @@
 - Documented that *mismanagement* is mis- + *management* and predates *mismanage*, preventing an assumed verb-first chain.
 - Kept participial *mismanaged* distinct from lexicalized adjective senses. Research-only; no graph edges or approvals changed.
 - Sources: Online Etymology Dictionary entries for manage, management, manager, managerial, manageable, manageability, mismanage, and mismanagement (accessed 2026-12-12).
+
+
+## 2026-12-12: Play / playful / replay family case study
+
+- Added [PLAY_PLAYFUL_REPLAY_FAMILY_CASE_STUDY_2026-12-12.md](PLAY_PLAYFUL_REPLAY_FAMILY_CASE_STUDY_2026-12-12.md).
+- Distinguished noun-based *playful* from verb-based *playable* and *replay*. Recorded the obsolete early sense of *playable* and its later modern sense.
+- Kept *playmate* as a compound, *replay* noun as later conversion, and player/replayable/adverbial and nominal derivatives pending direct lexical-row checks.
+- Research-only; no graph edges, seeds, human decisions, approvals, or production data changed.
+- Sources: Online Etymology Dictionary entries for play, playful, playable, replay, and playmate (accessed 2026-12-12).
+
+## 2026-12-12: Work / worker / workable family case study
+
+- Added [WORK_WORKER_WORKABLE_FAMILY_CASE_STUDY_2026-12-12.md](WORK_WORKER_WORKABLE_FAMILY_CASE_STUDY_2026-12-12.md).
+- Distinguished *worker* and *workable* as verb-based formations, *working* as participial/adjectival, and *workaholic* as a blend modeled on *alcoholic*.
+- Documented *unworkable* as un- + *workable* and *overwork* as a prefixal verb with later noun use. Kept compound and uncertain seed forms pending.
+- Research-only; no graph edges, seeds, human decisions, approvals, or production data changed.
+- Sources: Online Etymology Dictionary entries for work, worker, workable, overwork, and workaholic (accessed 2026-12-12).
+
+## 2026-12-12: Run / runner / rerun family case study
+
+- Added [RUN_RUNNER_RERUN_FAMILY_CASE_STUDY_2026-12-12.md](RUN_RUNNER_RERUN_FAMILY_CASE_STUDY_2026-12-12.md).
+- Documented the historical merger of related Old English verbs behind modern *run*, and separated inflectional *ran/running* from derivational forms.
+- Identified *rerun*, *overrun*, and *outrun* as prefixal formations while keeping runner, runny, and underrun pending direct lexical/POS verification.
+- Research-only; no graph edges, seeds, human decisions, approvals, or production data changed.
+- Sources: Online Etymology Dictionary entries for run, rerun, overrun, and outrun (accessed 2026-12-12).

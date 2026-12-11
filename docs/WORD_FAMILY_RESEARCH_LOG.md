@@ -367,3 +367,10 @@
 - Added independent academic context to `docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md`.
 - The evidence describes *midibus* as wordplay on *minibus* and the idea of *midway*, naming a bus class between a minibus and a full-size bus. This supports a model-word/contrastive relation but does not establish a routine additive `mid-` + `minibus` morpheme boundary.
 - The candidate should be reviewed as analogical/contrastive rather than assumed direct affixation. No approval or ledger change was made.
+
+
+## 2026-12-11: Midibus preassessment refined
+
+- Updated the research-only `minibus#noun → midibus#noun` preassessment from `DIRECT_AFFIXATION` to `ANALOGICAL_OR_CONTRASTIVE`, based on the independent academic formation-shape evidence.
+- The record remains E3 and `candidate_for_acceptance_review`; it is not an approval. The unresolved question now explicitly asks whether the relation should be represented as a model-word/contrastive coinage rather than a direct derivational edge.
+- No human decision or production edge was created.

@@ -56,6 +56,8 @@ test('favourites toggle in the selected card, persist by word, and filter correc
   let saved = JSON.parse(window.localStorage.getItem('simpleSpellingList.v1'));
   assert.ok(saved.favorites.includes(word));
   assert.equal(document.querySelector('#featuredWordCard [data-fav]').getAttribute('aria-pressed'), 'true');
+  search.value = '';
+  search.dispatchEvent(new window.Event('input', { bubbles: true }));
   const filter = document.querySelector('#filter');
   filter.value = 'favorites';
   filter.dispatchEvent(new window.Event('change', { bubbles: true }));

@@ -107,8 +107,8 @@
     {
       "family_id": "act",
       "etymological_base": "Latin agere via actus and actum",
-      "interpretation": "Act derives from Latin actus/actum from agere; action derives from actio from agere; active derives from activus from actus; activate is active plus -ate.",
-      "review_recommendation": "Represent the historically shared base separately from the modern English branches. The large connected cluster still requires boundary review.",
+      "interpretation": "Act as a noun and verb has Latin history related to agere/actus; action entered through Anglo-French/Old French from Latin actio; active and activity entered through French/Latin. Actor is a Latin agent-noun borrowing. Actively is active + -ly; activate is active + -ate; activation is a noun of action from activate. Acting is the present participle/adjective and verbal noun from act. Actionable is action + -able, so its immediate base is the noun action, not act.",
+      "review_recommendation": "Keep act's noun and verb nodes distinct. Preserve borrowing history for action, active, activity, and actor; use the documented English derivational branches actively, activate, activation, acting (typed participial/gerund), and action → actionable. Do not infer act → actionable.",
       "human_decision": "pending",
       "sources": [
         {
@@ -125,14 +125,24 @@
           "source_name": "Online Etymology Dictionary: action",
           "url": "https://www.etymonline.com/word/action",
           "claim": "Action derives from Latin actio, a noun of action from the past-participle stem of agere."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: acting",
+          "url": "https://www.etymonline.com/word/acting",
+          "claim": "Acting as an adjective is a present-participle adjective from act; acting as a noun is a verbal noun."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: actionable",
+          "url": "https://www.etymonline.com/word/actionable",
+          "claim": "Actionable is action + -able, so the immediate base is the noun action."
         }
       ]
     },
     {
       "family_id": "produce",
       "etymological_base": "Latin producere",
-      "interpretation": "Produce derives from Latin producere; product derives from Latin productum, the past participle of producere; production derives from Latin productio from the past-participle stem of producere.",
-      "review_recommendation": "A shared historical base is supported, but preserve the distinct borrowing and derivational pathways. The large cluster still requires boundary review.",
+      "interpretation": "Produce entered from Latin producere. Producer is an English agent noun from produce; product and production entered as Latin/Medieval Latin formations; productive entered through French/Medieval Latin; productivity is productive + -ity. Reproduce is re- + produce; reproduction is a noun of action from reproduce; reproducible is reproduce + -ible (Wiktionary); reproduceable is reproduce + -able; reproductible is reproduction + -able; reproductive is reproduce + -ive.",
+      "review_recommendation": "Preserve separate historical borrowing and English derivational branches. Do not flatten product/production/productive into a simple English suffix chain. Keep the different spellings and bases of reproducible, reproduceable, and reproductible distinct.",
       "human_decision": "pending",
       "sources": [
         {
@@ -149,14 +159,39 @@
           "source_name": "Online Etymology Dictionary: production",
           "url": "https://www.etymonline.com/word/production",
           "claim": "Production derives from Latin productio, from the past-participle stem of producere."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: reproduction",
+          "url": "https://www.etymonline.com/word/reproduction",
+          "claim": "Reproduction is a noun of action from reproduce."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: reproduceable",
+          "url": "https://www.etymonline.com/word/reproduceable",
+          "claim": "Reproduceable is reproduce + -able."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: reproductible",
+          "url": "https://www.etymonline.com/word/reproductible",
+          "claim": "Reproductible is reproduction + -able."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: reproductive",
+          "url": "https://www.etymonline.com/word/reproductive",
+          "claim": "Reproductive is reproduce + -ive."
+        },
+        {
+          "source_name": "Wiktionary: reproducible",
+          "url": "https://en.wiktionary.org/wiki/reproducible",
+          "claim": "Wiktionary explicitly analyzes reproducible as reproduce + -ible."
         }
       ]
     },
     {
       "family_id": "connect",
       "etymological_base": "Latin conectere, from assimilated com- (together) + nectere (bind, tie)",
-      "interpretation": "Connect entered from Latin conectere. Connection entered through Old French from Latin connexionem. Connective is connect + -ive and connectivity is connective + -ity. Reconnect is re- + connect. Disconnect is dis- + connect in form, but Etymonline notes it may be a back-formation from disconnection; disconnection itself is dis- + connection. Preserve the direction uncertainty and the distinct borrowing history of connection.",
-      "review_recommendation": "Use connect as a central modern English anchor for transparent derivatives, while retaining connection as a historical borrowing branch. Keep disconnect's possible back-formation direction unresolved; do not assume it is straightforwardly derived from connect. All graph edges remain individually pending.",
+      "interpretation": "Connect entered from Latin conectere; connection entered through Old French from Latin connexio. Connective is connect + -ive and connectivity is connective + -ity; connector is an agent noun from connect. Disconnect is dis- + connect in form but may be a back-formation from disconnection. Reconnect is re- + connect. Reconnection is re- + connection (Wiktionary), not necessarily a noun formed from reconnect. Connectable is connect + -able (Wiktionary); unconnected is un- + the past participle of connect.",
+      "review_recommendation": "Use connect as a modern English anchor for transparent derivatives. Retain connection as a borrowing branch; keep disconnect's possible back-formation direction unresolved. Preserve noun-based re- + connection and typed un- + participle analyses, rather than forcing a simple verb-first chain.",
       "human_decision": "pending",
       "sources": [
         {
@@ -188,6 +223,21 @@
           "source_name": "Online Etymology Dictionary: disconnection",
           "url": "https://www.etymonline.com/word/disconnection",
           "claim": "Disconnection is dis- + connection; connection itself entered through Old French/Latin."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: unconnected",
+          "url": "https://www.etymonline.com/word/unconnected",
+          "claim": "Unconnected is un- + the past participle of connect."
+        },
+        {
+          "source_name": "Wiktionary: reconnection",
+          "url": "https://en.wiktionary.org/wiki/reconnection",
+          "claim": "Wiktionary explicitly analyzes reconnection as re- + connection, not as an -ion derivative from reconnect."
+        },
+        {
+          "source_name": "Wiktionary: connectable",
+          "url": "https://en.wiktionary.org/wiki/connectable",
+          "claim": "Wiktionary explicitly analyzes connectable as connect + -able."
         }
       ]
     },

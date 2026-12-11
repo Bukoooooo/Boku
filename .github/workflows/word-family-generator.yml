@@ -329,6 +329,12 @@ jobs:
             --research-note docs/P4_SOURCE_BASE_CASE_STUDIES.md \
             --research-note docs/P4_TWAIN_POS_CASE_STUDIES.md \
             --out-json build/word-family-boundary-interpretation-sidecar.json
+      - name: Apply structured P1 proposal preassessments
+        run: |
+          python scripts/apply_boundary_proposal_preassessments.py \
+            --sidecar-json build/word-family-boundary-interpretation-sidecar.json \
+            --preassessments data/research/boundary_proposal_preassessments.json \
+            --out-json build/word-family-boundary-interpretation-sidecar.json
       - name: Build OEWN synset sense-context review queue
         run: |
           python scripts/build_oewn_sense_context_review_queue.py \

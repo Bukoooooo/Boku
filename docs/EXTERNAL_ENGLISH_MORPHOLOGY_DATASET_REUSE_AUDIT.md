@@ -73,3 +73,40 @@ Keep three different concepts separate in both the data model and interface:
 - **Visual chunks:** Boku's learner-facing spelling groupings. These are a custom teaching aid, not linguistic syllables or morphemes.
 
 If Boku later uses Fixie segmentation as a candidate source, store it in a distinct morphology field with source/version and review status. Never overwrite authentic syllable data or silently relabel morpheme segmentation as syllabification.
+
+## 3. CatVar 2.1: English categorial-variation clusters
+
+Sources:
+- Official CatVar 2.1 page: https://clipdemos.umiacs.umd.edu/catvar/
+- GitHub data and source documentation: https://github.com/nizarhabash1/catvar
+- Exact data file: https://github.com/nizarhabash1/catvar/blob/master/catvar21.signed
+- Open Software License 1.1: https://github.com/nizarhabash1/catvar/blob/master/LICENSE.txt
+- UDer 1.1 harmonized resource summary: https://ufal.mff.cuni.cz/universal-derivations
+
+### What it contains
+
+CatVar groups uninflected English lexemes with categorial (POS) variants into clusters. Examples include *hunger* (verb/noun), *hungry* (adjective), and *hungriness* (noun), or *develop*, *developer*, *developed*, *developing*, and *development*. It is a broad cross-POS family resource, not a directed derivation graph.
+
+The pinned GitHub file `catvar21.signed` has blob SHA `7d3c11b6e71425a35a1fba555595931ff334eedc` at repository commit `849925e11458ee59c77175759a21d023698d2255`. Parsing its published cluster format yields:
+- 51,972 clusters.
+- 82,675 unique word-plus-POS lexemes.
+- 13,368 non-singleton clusters.
+- 4 POS tags: noun, adjective, adverb, verb.
+- Boku vocabulary overlap: 10,458 of 10,865 word spellings.
+- 7,577 CatVar clusters contain at least one Boku vocabulary word; 3,853 contain at least two Boku words; 3,281 are fully contained in Boku's vocabulary.
+
+The official CatVar web page advertises different aggregate counts (63,146 clusters and 109,807 words), while the GitHub 2.1 README and file describe 51,972 clusters and 82,676 word/POS entries (82,675 unique). The count discrepancy likely reflects different versions or counting conventions. The pinned GitHub file above is the reproducible snapshot used for the overlap calculation; do not mix its counts with the website's totals.
+
+### Structure and provenance limitations
+
+- The file is cluster-based: each cluster lists word/POS items with source-signature codes. It does not encode a parent/child direction, immediate base, affix, morpheme boundary, or relation type for each pair.
+- Source signatures are attached to lexical entries, not necessarily to every pairwise relation in a cluster. A shared cluster must not be treated as proof that every member derives directly from every other member.
+- CatVar combines several older sources and methods: WordNet 1.6, Brown Corpus, ENGLEX, NOMLEX, the LCS verb/preposition lexicon, LDOCE, and Porter-stemmer clustering. Some inputs have their own provenance and rights conditions. The CatVar README's signature codes help identify entry-level sources but do not resolve every relation's evidence.
+- It is useful for finding POS-family candidates and discovering missing Boku lexical links, but its 2003-era data and broad clustering require careful review. Its output may include semantic/categorial relatives that are not direct morphological derivations.
+
+### Licence and distribution risk
+
+CatVar 2.1 is licensed under the Open Software License 1.1 (OSL-1.1), not a permissive dictionary-data licence. OSL-1.1 requires distributed copies and derivative works to use OSL-1.1. Its external-deployment clause treats network deployment of a derivative work as distribution. Therefore embedding CatVar-derived clusters in Boku's public PWA could impose OSL-1.1 licensing on the derivative data/application component. The licence also does not grant third-party rights beyond those the CatVar licensor controls; its source list includes Brown Corpus and LDOCE among other inputs.
+
+**Decision:** research-only candidate discovery. Do not copy CatVar clusters or derived family links into Boku's production data or public PWA unless the project explicitly accepts OSL-1.1 obligations and the underlying third-party source rights are separately cleared. If used for private review, preserve the source signatures and independently verify each proposed Boku relationship.
+

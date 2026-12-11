@@ -478,3 +478,13 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Confirmed BAWF's useful separate role: broad lexical discovery, frequency/familiarity prioritization, and learner-oriented metadata. Its 2026 paper reports approximately 378,000 wordforms and explicitly acknowledges errors/noise in AI-generated parses.
 - Added `docs/BAWF_V1_FIELD_SEMANTICS_AND_EVIDENCE_INDEPENDENCE_AUDIT.md`. It records field roles, provenance dependencies, source limitations, and the redistribution gate.
 - BAWF remains a review-only supplemental source. No BAWF rows were imported, no family edges or human decisions were created, and no production files or `main` branch were changed.
+
+
+## 2026-12-11 | Multi-parent derivation audit from workflow #1116 artifact
+
+- Downloaded and inspected artifact `16512966487` from workflow #1116 (`48765637984`). Graph generation and directed-graph export completed before the workflow was cancelled during the later Linguabase audit.
+- Found 3,374 lexical nodes with multiple incoming relationship records: 2,765 have at least two distinct parent nodes; 609 are repeated incoming records from only one parent and are not true multi-parent targets. 77 targets have three or more incoming records.
+- Exclusive structural partition of the 2,765 distinct-parent targets: 126 include a curated-seed edge; 525 share the same affix type and exact label across parents; 566 share affix type but differ in label; 1,548 have mixed affix types and/or relation kinds.
+- Overlapping risk indicators: 2,061 have at least one review-required incoming edge; 2,133 have multiple POS transitions; 259 use an unknown-original-POS fallback. These are review flags, not error or approval counts.
+- Added `docs/MULTI_PARENT_DERIVATION_AUDIT_1116.md`. It documents the revised counts, category method, representative patterns, WordCard data-model implications, and the workflow cancellation qualification.
+- No human decisions, approvals, production graph, vocabulary, metadata, app runtime, or `main` changes. All relationships remain research-only.

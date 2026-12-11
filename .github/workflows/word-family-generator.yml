@@ -136,6 +136,7 @@ jobs:
           python scripts/audit_linguabase_word_families.py \
             --families data/sources/linguabase/word_families.core.tsv.gz \
             --vocabulary data/sources/linguabase/vocabulary.full.tsv.gz \
+            --boku-vocabulary vocabulary.json \
             --graph build/word-family-directed-graph.json \
             --source-revision 5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e \
             --output build/linguabase-family-memberships.tsv.gz \

@@ -1019,3 +1019,11 @@ Next work continues with evidence-backed review of the remaining high-signal aff
 - The primary paper reports a 3% derivation increase for English from enrichment (25.6% across all languages). Therefore, row-level Wiktionary template evidence must not be assumed for every English TSV record.
 - The next source audit must classify row origin only after evidence: direct extraction, cross-lingual enrichment candidate, source-row anomaly, or unresolved. These are provenance labels, not edge approvals.
 - Current research branch remains isolated. All 188 boundary proposals remain pending; no approvals or rejections; no source-row, POS, family, learner-facing, app, or `main` changes.
+
+
+## 2026-12-11 research checkpoint: five P4 counterpart formations checked
+
+- Added `docs/MORPHYNET_P4_FIVE_COUNTERPART_FORMATION_VERIFICATION.md`.
+- Five candidate target formations are independently supported: petrodollar, unisex, revamp (verb), outstrip, and forehold (nautical noun).
+- Sense/POS restrictions are documented. These are not approvals and do not establish the historical source revision or exact extraction-template invocation.
+- All five provenance states remain `ORIGIN_UNRESOLVED`. No raw source fields, POS, decisions, production families, app files, or `main` were changed.

@@ -80,6 +80,25 @@ class BoundaryProposalPreassessmentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unresolved_questions must be a list of strings"):
             validate_preassessment(preassessment)
 
+    def test_exact_endpoint_pair_preserves_raw_unknown_pos_label(self):
+        sidecar = sample_sidecar()
+        sidecar["records"][0]["endpoints"] = {
+            "source_lemma": "shall",
+            "source_pos_as_proposed": "verb",
+            "target_lemma": "chell",
+            "target_pos_as_proposed": "U",
+        }
+        preassessment = sample_preassessment()
+        del preassessment["edge_id"]
+        preassessment.update({
+            "source_lemma": "shall",
+            "source_pos": "verb",
+            "target_lemma": "chell",
+            "target_pos": "U",
+        })
+        result = apply_preassessments(sidecar, {preassessment_identity(preassessment): preassessment})
+        self.assertTrue(result["records"][0]["research_interpretation"]["preassessment_applied"])
+
     def test_unknown_proposal_id_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "unknown proposal ID"):
             apply_preassessments(sample_sidecar(), {"edge:missing": {**sample_preassessment(), "edge_id": "edge:missing"}})

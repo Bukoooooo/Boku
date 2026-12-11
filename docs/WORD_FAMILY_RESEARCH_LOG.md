@@ -842,3 +842,34 @@
 - Added source support for `mover`, `unmoved`, and `removal`, clarifying that removal is remove + -al and unmoved is un- + past participle.
 - These are research-note corrections only. No seed membership, graph edge, human decision, approval, or production data changed.
 - Sources: Online Etymology Dictionary entries for communicator, telecommunication, player, runner, workman, writer, rewrite, underwrite, underwriter, undeveloped, mover, unmoved, and removal (accessed 2026-12-12).
+
+
+## 2026-12-12: Additional source verification for care and govern families
+
+- Confirmed *uncaring* is un- + *caring* and clarified that *carelessness* has an Old English formation, while its modern negligence sense may be a fresh formation.
+- Confirmed *misgovern* is mis- + *govern* and *ungovernable* is un- + *governable*. Kept *misgovernance* as a separate noun-based branch from *governance*.
+- Updated the care and govern case studies with exact entries. No graph edges or approvals changed.
+- Sources: Online Etymology Dictionary entries for uncaring, caring, carelessness, governable, misgovern, ungovernable, and misgovernance (accessed 2026-12-12).
+
+## 2026-12-12: Necessary-family direction correction
+
+- Corrected [NAMED_FAMILY_BOUNDARY_FOLLOWUP_2026-12-12.md](NAMED_FAMILY_BOUNDARY_FOLLOWUP_2026-12-12.md): *necessitate* is traced to Medieval Latin *necessitatus* from *necessitare*, from Latin *necessitas*. This does not establish an English directed edge *necessity → necessitate*.
+- Retained *necessary → necessarily* and *necessary → unnecessary* as English derivational candidates; kept the shared Latin *necessitas* ancestry in the historical relation layer.
+- No human decision or graph edge was changed or approved.
+- Sources: Online Etymology Dictionary entries for necessary, necessity, necessarily, unnecessary, necessitate, and necessitation (accessed 2026-12-12).
+
+## 2026-12-12: Expanded value-family source audit
+
+- Expanded [VALUE_VALUABLE_EVALUATE_FAMILY_CASE_STUDY_2026-12-12.md](VALUE_VALUABLE_EVALUATE_FAMILY_CASE_STUDY_2026-12-12.md) with *invaluable*, *valueless*, *overvalue*, *undervalue*, and *devalue*.
+- Recorded the two distinct sense histories of *invaluable*: the older “too valuable to estimate” formation from value + -able with in-, and a later “worthless” sense from in- + valuable.
+- Corrected *devalue* as a back-formation from *devaluation*, not a simple de- + value verb.
+- No graph edges, seeds, human decisions, approvals, or production data changed.
+- Sources: Online Etymology Dictionary entries for invaluable, valueless, overvalue, undervalue, devaluation, and devalue (accessed 2026-12-12).
+
+## 2026-12-12: Expanded nation-family source audit
+
+- Expanded [NATION_NATIONAL_INTERNATIONAL_FAMILY_CASE_STUDY_2026-12-12.md](NATION_NATIONAL_INTERNATIONAL_FAMILY_CASE_STUDY_2026-12-12.md) with source-verified *nation*, *nationalist*, *nationalism*, *nationality*, *internationalism*, *internationalize*, *internationalization*, and *denationalize*.
+- Confirmed *nationalist → nationalism*, *international → internationalism*, *international → internationalize*, and *international → internationalization*. The source explicitly analyzes *internationalization* as international + -ization, not necessarily as a derivative of *internationalize*.
+- Kept *denationalize*'s French borrowing pathway distinct from its transparent de- + nationalize structure.
+- No graph edges, seeds, human decisions, approvals, or production data changed.
+- Sources: Online Etymology Dictionary entries for nation, national, nationalist, nationalism, nationality, international, internationalism, internationalize, internationalization, and denationalize (accessed 2026-12-12).

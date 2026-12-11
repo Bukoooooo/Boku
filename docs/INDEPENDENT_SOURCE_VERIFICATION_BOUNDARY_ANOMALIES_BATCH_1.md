@@ -39,7 +39,7 @@ Scope: public-source checks of the 19 proposals routed as `SOURCE_ANOMALY` in th
 ## Batch-level result
 
 - 19/19 anomaly records reviewed against the exact run #1017 sidecar endpoints.
-- 14 target formations or constituent analyses received direct external support in this batch; 2 received partial/historical support; 2 were not independently checked (unisex, amain); 1 case is represented by a malformed source string (roundaround) whose target formation is supported but whose source endpoint is not.
+- 14 target formations or constituent analyses received direct external support in this batch (including around, whose source endpoint is malformed); 2 received partial/historical support (until and between); 2 were not independently checked (unisex and amain). The malformed roundaround endpoint is an overlapping source-integrity flag, not an additional case category.
 - These are evidence assessments, not approvals. The generic placeholder source rows remain unresolved even where a target's morphology is transparent.
 - The till → until and twain → between proposals are not validated as direct modern lexical derivations: both require historical constituent and POS-aware handling.
 - The roundaround → around record must not be silently normalized to round → around.

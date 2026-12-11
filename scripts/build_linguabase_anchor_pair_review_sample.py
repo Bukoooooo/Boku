@@ -82,6 +82,25 @@ def validate_row(row):
         raise ValueError("Input pair has a non-pending decision or approval state")
     if row["oewn_evidence_decision"] != "pending" or row["oewn_evidence_approved"].lower() != "false":
         raise ValueError("Input pair has a non-pending OEWN decision or approval state")
+    oewn_counts = [
+        as_int(row, "oewn_exact_derivation_rows"),
+        as_int(row, "oewn_exact_pertainym_rows"),
+        as_int(row, "oewn_exact_participle_rows"),
+        as_int(row, "oewn_exact_other_sense_relation_rows"),
+    ]
+    oewn_total = sum(oewn_counts)
+    oewn_status = row["oewn_exact_relation_evidence_status"]
+    if oewn_status not in {
+        "exact_oewn_sense_relation_match",
+        "no_exact_oewn_sense_relation_match",
+    }:
+        raise ValueError(f"Unknown OEWN evidence status: {oewn_status!r}")
+    if (oewn_status == "exact_oewn_sense_relation_match") != (oewn_total > 0):
+        raise ValueError("OEWN evidence status/count mismatch")
+    sense_pair_ids = row["oewn_exact_relation_source_sense_pairs"]
+    sense_pair_count = len(sense_pair_ids.split("|")) if sense_pair_ids else 0
+    if sense_pair_count != oewn_total:
+        raise ValueError("OEWN sense-pair provenance count does not match relation counts")
     count = as_int(row, "membership_rows")
     if count < 1:
         raise ValueError("membership_rows must be at least 1")

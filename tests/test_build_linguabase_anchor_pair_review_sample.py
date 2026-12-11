@@ -22,9 +22,10 @@ class LinguabaseAnchorPairReviewSampleTests(unittest.TestCase):
 
     def row(self, a, b, *, both=0, one=0, none=0, active=0, quarantined=0,
             evidence="no_morphynet_pair_match", multiword=0, affix=0, row_id="row"):
+        endpoint_a, endpoint_b = sorted((a.casefold(), b.casefold()))
         return {
-            "endpoint_a_casefold": a,
-            "endpoint_b_casefold": b,
+            "endpoint_a_casefold": endpoint_a,
+            "endpoint_b_casefold": endpoint_b,
             "membership_rows": "1",
             "source_row_ids": row_id,
             "source_membership_refs": row_id + ":1",

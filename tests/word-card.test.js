@@ -24,6 +24,7 @@ test('adapts legacy words into the canonical WordCard model', () => {
 
   assert.equal(record.schemaVersion, 1);
   assert.equal(record.id, 'v1');
+  assert.equal(record.canonicalId, 'word:beautiful');
   assert.equal(record.displaySpelling, 'Beautiful');
   assert.deepEqual(Array.from(record.grammar.partsOfSpeech), ['adjective']);
   assert.equal(record.syllables.count, 3);

@@ -124,3 +124,14 @@ This also means the overview's count of 13 active treebanks and the release's En
 
 Official source:
 - English-ESL treebank page: https://universaldependencies.org/treebanks/en_esl/
+
+
+## Auxiliary coverage for the core grammar topic
+
+The official English AUX documentation lists modal auxiliaries can, could, may, might, shall, should, will, would, must, ought, need, and dare; non-modal auxiliaries be, have, do, and get can also function as auxiliaries. Several are ambiguous with lexical VERB uses, and get/need/dare are often lexical verbs rather than auxiliaries. Boku should therefore include the full candidate set in its Core Grammar & Function Words research queue, but preserve use-level distinctions rather than labeling every occurrence or sense as AUX.
+
+The EWT statistics page reports 14 AUX lemmas and 15,925 AUX tokens, with be, have, will, do, can, would, could, should, may, and might among its most frequent lemmas. It also records ambiguity between AUX and VERB for be, have, do, will, and can, among others. This supports a multi-use WordCard design and confirms that a corpus frequency list is not a complete modal-auxiliary inventory.
+
+Official sources:
+- English AUX documentation: https://universaldependencies.org/en/pos/AUX
+- EWT AUX statistics: https://universaldependencies.org/treebanks/en_ewt/en_ewt-pos-AUX.html

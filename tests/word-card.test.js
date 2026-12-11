@@ -51,7 +51,7 @@ test('does not highlight guessed or unverified word parts', () => {
   const html = WordCard.render(record, { showParts: true });
   assert.equal(html.includes('word-part-prefix'), false);
   assert.equal(html.includes('word-part-suffix'), false);
-  assert.match(html, /Prefix \/ Suffix<\\/button>/);
+  assert.ok(html.includes('Prefix / Suffix</button>'));
   assert.match(html, /part-toggle[^>]*disabled/);
 });
 

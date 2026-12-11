@@ -247,3 +247,17 @@ The sampled pair *solid/solidarity* is historically related, but not as a direct
 - https://www.etymonline.com/word/solidary
 
 If Boku later supports historical cognate/shared-root links, this pair can be considered there. It should not be represented as a direct derivational edge.
+
+
+#### P2 sample: active MorphyNet does not eliminate inflection and layering
+
+The P2 sample also contains active MorphyNet matches whose exact POS pair changes the interpretation:
+
+- `clean#adjective → cleanest#adjective`: comparative inflection, not a derivational family edge.
+- `comply#verb → complying#verb` and `chant#verb → chanting#verb`: participial/inflectional forms, not derivational edges.
+- `father#noun → fathered#verb` and `bite#noun → biting#verb`: the source POS and target form suggest a possible layered noun→verb→inflected-form path; do not flatten without sense/POS review.
+- `James#noun → Jameson#noun`: a proper-name/patronymic-type relation, not an ordinary common-word family link.
+- `dower#noun → dowry#noun`: historical/orthographic kinship needs separate review, not automatic suffixation.
+- `hand#noun → handsome#adjective`: a real historical derivational formation with semantic development; it illustrates that some unusual-looking pairs may be valid, but need evidence.
+
+These examples are drawn from the deterministic P2 sample and are not a complete classification of the sample. They demonstrate that even active MorphyNet corroboration must be checked against exact POS, inflection, register, and relation type.

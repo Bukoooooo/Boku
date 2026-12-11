@@ -893,8 +893,8 @@
     {
       "family_id": "use",
       "etymological_base": "Latin uti (make use of, employ), through Old French user/usage",
-      "interpretation": "Use entered through Old French user from Latin uti. Useful is use + -ful; useless is use + -less; user is use + -er; usage came through Old French usage; usable entered through Old French and was later re-formed from use + -able. Misuse, reuse, and disuse are distinct prefixal branches; reusability is reusable + -ity.",
-      "review_recommendation": "Use use as the modern English anchor for transparent derivatives, while preserving the older French/Latin borrowing history of usage and usable. Keep the mis-, re-, and dis- branches separate and do not treat every form as a direct suffixation of use.",
+      "interpretation": "Use entered through Old French user from Latin uti. Useful is use + -ful; useless is use + -less; user is use + -er; usage came through Old French usage; usable entered through Old French and was later re-formed from use + -able. Misuse, reuse, and disuse are distinct prefixal branches; reusability is reusable + -ity. Reuse is re- + use in both verb and noun uses. Reusable is re- + usable; reuseable is an alternative spelling of reusable, not a separate lemma.",
+      "review_recommendation": "Use use as the modern English anchor for transparent derivatives, while preserving the older French/Latin borrowing history of usage and usable. Keep the mis-, re-, and dis- branches separate and do not treat every form as a direct suffixation of use. Keep the noun and verb uses of reuse separate and normalize reuseable as a spelling variant of reusable rather than a duplicate family node.",
       "human_decision": "pending",
       "sources": [
         {
@@ -921,6 +921,16 @@
           "source_name": "Online Etymology Dictionary: reuse",
           "url": "https://www.etymonline.com/word/reuse",
           "claim": "Reuse is formed from re- + use."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: reusable",
+          "url": "https://www.etymonline.com/word/reusable",
+          "claim": "Reusable is re- + usable."
+        },
+        {
+          "source_name": "Wiktionary: reuseable",
+          "url": "https://en.wiktionary.org/wiki/reuseable",
+          "claim": "Reuseable is an alternative spelling of reusable."
         }
       ]
     },

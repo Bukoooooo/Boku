@@ -1309,8 +1309,7 @@ body.layout-crypto-dashboard #cryptoDashboardHome{display:block;margin:0 0 22px}
 .crypto-rail-card p{margin:0;color:#9cb2ad;font-size:11px;line-height:1.6}
 .crypto-rail-link{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:8px;padding:9px 10px;border:1px solid #304744;border-radius:9px;background:#1d302e;color:#c8e9df;text-align:left;font-size:11px}
 .crypto-rail-link:hover{border-color:#69dfbd}
-.crypto-rail-progress{height:7px;margin:12px 0 6px;overflow:hidden;border-radius:20px;background:#2b3c3b}
-.crypto-rail-progress span{display:block;width:68%;height:100%;border-radius:20px;background:linear-gradient(90deg,#48b997,#8ce8c8)}
+.crypto-rail-divider{height:1px;margin:13px 0 8px;background:linear-gradient(90deg,#69dfbd,rgba(105,223,189,.08))}
 body.layout-crypto-dashboard .word-card,body.layout-crypto-dashboard .lesson-panel,body.layout-crypto-dashboard .add-panel{border-color:#2b4140;background:linear-gradient(145deg,#1b2a2b,#172122)}
 body.layout-crypto-dashboard .featured-word-panel,body.layout-crypto-dashboard .word-history-panel{border-color:#2b4140;background:#172323}
 body.layout-crypto-dashboard .toolbar{background:#172323;border-color:#2b4140}
@@ -1486,7 +1485,7 @@ body.layout-crypto-dashboard .toolbar{background:#172323;border-color:#2b4140}
  <div class="side-panel-card side-panel-tip"><h3>A useful routine</h3><p>Choose a word, study its chunks, listen to it, then type it from memory. Revisit its family when you want to explore related words.</p></div>
 </aside>
 <aside id="cryptoDashboardRail" aria-label="Dashboard side panel">
- <section class="crypto-rail-card"><span class="crypto-rail-label">YOUR LIBRARY</span><h3>Build your vocabulary</h3><p>Explore new words and keep useful discoveries close at hand.</p><div class="crypto-rail-progress" aria-hidden="true"><span></span></div><p>Explore the dictionary at your own pace.</p><button type="button" class="crypto-rail-link" data-layout-target="tabBrowse">Open dictionary <span>↗</span></button></section>
+ <section class="crypto-rail-card"><span class="crypto-rail-label">YOUR LIBRARY</span><h3>Build your vocabulary</h3><p>Explore new words and keep useful discoveries close at hand.</p><div class="crypto-rail-divider" aria-hidden="true"></div><p>Explore the dictionary at your own pace.</p><button type="button" class="crypto-rail-link" data-layout-target="tabBrowse">Open dictionary <span>↗</span></button></section>
  <section class="crypto-rail-card"><span class="crypto-rail-label">WORD BUILDING</span><h3>Learn the structure</h3><p>Study prefixes, suffixes and spelling transformations to understand how words are built.</p><button type="button" class="crypto-rail-link" data-layout-target="tabBuild">Explore word parts <span>↗</span></button><button type="button" class="crypto-rail-link" data-layout-target="tabTransform">Spelling transformations <span>↗</span></button></section>
  <section class="crypto-rail-card"><span class="crypto-rail-label">STUDY TIP</span><h3>Small steps add up</h3><p>Choose one word, study its chunks, listen to it, then spell it from memory. Revisit related words when you are ready.</p></section>
 </aside>

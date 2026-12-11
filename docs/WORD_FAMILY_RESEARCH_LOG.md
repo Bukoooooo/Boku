@@ -829,3 +829,16 @@
 - Flagged the broad *form/conform/inform/transform* seed cluster as a false-edge risk: shared spelling and Latin roots do not prove direct modern English derivation.
 - Left multiple seed forms pending exact source/POS/sense checks; no graph edges or approvals changed.
 - Sources: Online Etymology Dictionary entries for form, formal, formally, formalize, formation, formative, reformation, and transform (accessed 2026-12-12).
+
+
+## 2026-12-12: Exact-source reconciliation for named-family case studies
+
+- Rechecked previously unresolved seed forms against their individual Etymonline entries and corrected seven case studies.
+- `communicator` is a Late Latin agent-noun borrowing from *communicare*, while `telecommunication` is a French borrowing from tele- + *communication*; neither is treated as a fresh English suffixal derivative of the verb.
+- Confirmed `player` as an Old English agent noun from *play* and `runner` as an agent noun from *run*.
+- Confirmed `workman` as an Old English compound of *work* + *man*.
+- Confirmed `writer` as an Old English agent noun, `rewrite` as re- + *write*, and `underwrite` as an Old English under- + *write* loan-translation of Latin *subscribere*.
+- Confirmed `undeveloped` as un- + past participle of *develop*, distinct from `underdeveloped` (under- + past participle).
+- Added source support for `mover`, `unmoved`, and `removal`, clarifying that removal is remove + -al and unmoved is un- + past participle.
+- These are research-note corrections only. No seed membership, graph edge, human decision, approval, or production data changed.
+- Sources: Online Etymology Dictionary entries for communicator, telecommunication, player, runner, workman, writer, rewrite, underwrite, underwriter, undeveloped, mover, unmoved, and removal (accessed 2026-12-12).

@@ -107,3 +107,30 @@ Do not replace `nonpertubative` with `nonperturbative`, infer a POS for `chell` 
 This case is no longer wholly unresolved. The target *withername* is an attested historical legal noun, also spelled *withernam*. The source record's `wither` prefix and `nim` base have a genuine historical explanation: `wither-` means “against,” while `nam` is a seizure/taking form connected to Old English `niman` “to take.” A Wiktionary-derived historical analysis traces the word through Old English `wiþernām` and Old Norse `viðrnam`, equivalent to `wither- + nim`.
 
 The exact MorphyNet row remains `nim\twithername\tV\tN\twither\tprefix`. That row is source-faithful, but it compresses a historical formation and a POS shift. The evidence supports an etymological component relationship, not yet a clean claim that the modern English verb *nim* directly produced the noun *withername*. Keep the row pending and classify the relationship as historical formation/shared etymological base, with the POS and historical pathway made explicit.
+
+
+## Follow-up source verification and relationship interpretation
+
+This is a research classification, not a decision-ledger update. The current sidecar remains E0 for all 195 proposals.
+
+| Proposal | Evidence located | Recommended interpretation route | Remaining limitation |
+|---|---|---|---|
+| `shall → chell` | The entry identifies *chell* as an obsolete West Country contraction, “I shall,” from `ch-` + `shall`, with `ch-` from `ich` or `che`. It cites the 1839 *An Exmoor Scolding*. https://kaikki.org/dictionary/English/meaning/c/ch/chell.html | `HISTORICAL_FORMATION` / contraction, not ordinary derivation | Raw target POS is U; preserve unknown. |
+| `perturbative → nonpertubative` | The exact target spelling has a dictionary-derived entry meaning “not perturbative” and is analyzed as `non-` + `perturbative`. https://word.ws/nonpertubative. Wiktionary's *perturbative* entry lists both the exact target spelling and the standard-spelled `nonperturbative` as derived terms. https://en.wiktionary.org/wiki/perturbative | `DIRECT_AFFIXATION` candidate | The exact spelling appears nonstandard relative to `nonperturbative`; lexical status and independent attestation need verification. Preserve source spelling. |
+| `nim → withername` | Historic Dictionary's Webster 1913 entry and Wiktionary-derived Kaikki explain the historical formation through `wiþernām/viðrnam`, with `wither-` “against” + `nim/nam` “taking.” https://historicdictionary.com/word/withernam and https://kaikki.org/dictionary/English/meaning/w/wi/withername.html | `HISTORICAL_FORMATION` / `SHARED_ETYMOLOGICAL_BASE` | The exact source POS is V, but the target is a lexicalized historical noun; not a simple modern English verb-to-noun derivation. |
+| `enclave → exclave` | Webster 1913 explicitly states *exclave* was formed from *enclave* by substituting `ex-` for `en-`; Collins independently describes it as `ex-` + `-clave` on the model of *enclave*. https://historicdictionary.com/word/exclave and https://www.collinsdictionary.com/dictionary/english/exclave | `ANALOGICAL_OR_CONTRASTIVE`, with unusually strong direct formation evidence | It is a contrastive analogical coinage, not a routine productive prefix family relation. Human family-policy decision remains required. |
+| `logia → eulogy` | *Eulogy* is traced through Latin *eulogium* to Greek *eulogia*, from `eu` + `-logia` (“speaking”). https://www.etymonline.com/word/eulogy | `COMBINING_FORM` / historical borrowing analysis | The evidence supports a Greek constituent, not the standalone English noun `logia` as immediate parent. |
+| `could → chud` | Wiktionary identifies the exact historical sense as an obsolete West Country contraction “I could,” from `ch-` + `could`, ultimately `ich` + `could`; it cites Shakespeare's *King Lear*. https://en.wiktionary.org/wiki/chud | `HISTORICAL_FORMATION` / contraction, not ordinary derivation | Raw MorphyNet target POS is U; a later verb overlay is not the raw source annotation. |
+| `acridine → nitracrine` | PubChem/ChEBI identifies nitracrine as a member of acridines and DrugBank describes it as an acridine derivative. A peer-reviewed paper discusses nitracrine among acridine derivatives and identifies its nitro-acridine structure. https://pubchem.ncbi.nlm.nih.gov/summary/summary.cgi?cid=20628 and https://pmc.ncbi.nlm.nih.gov/articles/PMC1976693/ | Technical compound/chemical derivative candidate; consider `COMPOUND_OR_BLEND` or `COMBINING_FORM` | Chemical-family membership and structure do not yet establish the exact lexical naming process or justify a learner-facing word-family edge. |
+
+### Practical conclusion
+
+The seven additions are not seven equivalent derivations. Current evidence suggests:
+- one promising direct prefixation candidate with an exact-spelling caveat (`nonpertubative`);
+- one well-documented analogical formation (`exclave`);
+- two historical contractions (`chell`, `chud`);
+- one historical etymological/root connection (`withername`);
+- one Greek constituent/borrowing analysis (`eulogy`);
+- one specialist chemical derivative/compound (`nitracrine`).
+
+None should be auto-approved. In particular, the contractions, Greek constituent, and historical root connection should not be flattened into ordinary derivational family edges merely because MorphyNet encodes them as prefix relations.

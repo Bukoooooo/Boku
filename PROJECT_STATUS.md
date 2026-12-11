@@ -1027,3 +1027,10 @@ Next work continues with evidence-backed review of the remaining high-signal aff
 - Five candidate target formations are independently supported: petrodollar, unisex, revamp (verb), outstrip, and forehold (nautical noun).
 - Sense/POS restrictions are documented. These are not approvals and do not establish the historical source revision or exact extraction-template invocation.
 - All five provenance states remain `ORIGIN_UNRESOLVED`. No raw source fields, POS, decisions, production families, app files, or `main` were changed.
+
+
+## 2026-12-11 correction: MorphyNet methodology/evaluation details
+
+- Rechecked the full 2021 paper. Derivation enrichment infers a missing language-A relation only when source, target, and affix are cognate with an attested derivation in language B; CogNet supplies the cognate links.
+- English derivation coverage increase from enrichment is 3%. Manual evaluation precision was 98.9% overall and 99.5% for English, based on 1,000 records per language in five languages, half derivational. This does not validate individual anomalous rows.
+- The provenance memo and research log now state these exact details. WiktConv code/version and per-row origins remain unverified.

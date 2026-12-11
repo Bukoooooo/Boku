@@ -528,6 +528,316 @@ body.midnight-purple .word-pending-note{background:rgba(179,168,222,.07);border-
 }
 
 
+
+/* Ocean Blue theme: a reversible visual skin, isolated from app behavior. */
+body.ocean-blue{
+ --bg:#0d1520;--panel:#172536;--panel2:#20354a;--text:#eef7ff;--muted:#a9bfd3;
+ --line:#334b62;--accent:#70c7ff;--good:#83ddb5;--bad:#ff929f;
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(23,106,168,.22),transparent 38%),
+  radial-gradient(ellipse at 88% 16%,rgba(169,205,232,.10),transparent 34%),
+  linear-gradient(145deg,#0d1520 0%,#132235 48%,#0d1520 100%);
+ background-attachment:fixed;
+}
+body.ocean-blue:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.20;
+ background-image:radial-gradient(rgba(169,205,232,.22) .7px,transparent .7px);
+ background-size:18px 18px;
+ mask-image:linear-gradient(to bottom,black,transparent 78%);
+}
+body.ocean-blue header{
+ background:linear-gradient(115deg,rgba(31,29,48,.97),rgba(22,22,35,.96) 55%,rgba(38,29,67,.94));
+ border-bottom:1px solid rgba(112,199,255,.24);
+ box-shadow:0 14px 44px rgba(5,4,15,.28);
+}
+body.ocean-blue .brand img{filter:drop-shadow(0 5px 16px rgba(112,199,255,.20))}
+body.ocean-blue .header-nav{border-color:rgba(112,199,255,.20)}
+body.ocean-blue .navtabs button,
+body.ocean-blue header .header-nav button{
+ background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+ border-color:rgba(169,205,232,.17);color:#d9d4ef;
+}
+body.ocean-blue .navtabs button.active,
+body.ocean-blue header .header-nav button.active,
+body.ocean-blue button.primary{
+ background:linear-gradient(135deg,#176aa8,#104a7a 72%,#58a9e5);
+ border-color:#4e9ccc;color:#fff;
+ box-shadow:0 5px 18px rgba(23,106,168,.28),inset 0 1px rgba(255,255,255,.18);
+}
+body.ocean-blue button:hover{border-color:#4e9ccc;box-shadow:0 0 0 1px rgba(140,117,217,.10)}
+body.ocean-blue input,body.ocean-blue select{
+ background:linear-gradient(145deg,#1b2b3d,#191927);border-color:#3c5b75;color:var(--text);
+}
+body.ocean-blue input:focus,body.ocean-blue select:focus,
+body.ocean-blue button:focus-visible{outline-color:#70c7ff}
+body.ocean-blue .toolbar,
+body.ocean-blue .toolbar.separated .field,
+body.ocean-blue .word-card,
+body.ocean-blue .word-history-panel,
+body.ocean-blue .lesson-panel,
+body.ocean-blue .add-panel,
+body.ocean-blue .home-explore{
+ background:linear-gradient(145deg,rgba(34,32,52,.97),rgba(23,23,37,.98));
+ border:1px solid rgba(169,205,232,.19);
+ box-shadow:0 12px 30px rgba(4,3,14,.19),inset 0 1px rgba(255,255,255,.035);
+}
+body.ocean-blue .featured-word-panel,
+body.ocean-blue .part-legend,
+body.ocean-blue .practice-row,
+body.ocean-blue .morph-card,
+body.ocean-blue .rule,
+body.ocean-blue .lesson-quiz{
+ background:linear-gradient(135deg,rgba(23,106,168,.13),rgba(35,33,54,.96) 48%,rgba(29,28,44,.98));
+ border:1px solid rgba(140,117,217,.24);
+}
+body.ocean-blue .word-card{border-radius:18px}
+body.ocean-blue .chunks{color:#a9cde8}
+body.ocean-blue .browse-word-tile,
+body.ocean-blue .topic-card{
+ background:linear-gradient(145deg,#20354a,#172536);
+ border-color:rgba(169,205,232,.18);
+}
+body.ocean-blue .browse-word-tile:hover,
+body.ocean-blue .topic-card:hover{
+ background:linear-gradient(135deg,rgba(23,106,168,.24),#20354a);
+ border-color:#4e9ccc;color:#fff;
+}
+body.ocean-blue .browse-letter-heading{color:#a9cde8}
+body.ocean-blue .browse-alphabet{
+ background:rgba(25,25,37,.92);border-color:rgba(169,205,232,.18);
+}
+body.ocean-blue .tag{border-color:rgba(169,205,232,.26);background:rgba(169,205,232,.06)}
+body.ocean-blue .answer-input-wrap input,
+body.ocean-blue .practice-entry input{background:#0a111b}
+body.ocean-blue .answer-input-wrap .answer-check.primary{
+ background:linear-gradient(135deg,#176aa8,#104a7a);color:#fff;border-color:#4e9ccc;
+}
+body.ocean-blue .mobile-bottom-nav,
+body.ocean-blue .mobile-more-panel{
+ background:linear-gradient(145deg,rgba(29,27,45,.98),rgba(17,17,28,.98));
+ border-color:rgba(112,199,255,.25);
+ box-shadow:0 -8px 28px rgba(4,3,14,.32);
+}
+body.ocean-blue .mobile-bottom-nav button.active{color:#a9cde8}
+body.ocean-blue .mobile-more-panel button{background:rgba(255,255,255,.045);border-color:rgba(169,205,232,.17)}
+body.ocean-blue .mobile-more-panel button.primary{background:linear-gradient(135deg,#176aa8,#104a7a)}
+body.ocean-blue .header-controls{border-color:rgba(112,199,255,.20)}
+body.ocean-blue .word-family{border-color:rgba(169,205,232,.18)}
+body.ocean-blue .featured-word-panel .word-card{border-color:rgba(112,199,255,.48)}
+body.ocean-blue .word-pending-note{background:rgba(169,205,232,.07);border-color:rgba(169,205,232,.24)}
+@media(max-width:600px){
+ body.ocean-blue header{background:linear-gradient(155deg,rgba(31,29,48,.99),rgba(19,19,31,.98) 72%,rgba(38,29,67,.96))}
+ body.ocean-blue .word-card,body.ocean-blue .lesson-panel{border-radius:15px}
+}
+
+
+
+/* Forest Green theme: a reversible visual skin, isolated from app behavior. */
+body.forest-green{
+ --bg:#0e1714;--panel:#17251f;--panel2:#22352b;--text:#f0f8f1;--muted:#a9bdaf;
+ --line:#354b3d;--accent:#8bd5a5;--good:#83ddb5;--bad:#ff929f;
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(35,121,79,.22),transparent 38%),
+  radial-gradient(ellipse at 88% 16%,rgba(181,216,191,.10),transparent 34%),
+  linear-gradient(145deg,#0e1714 0%,#122019 48%,#0e1714 100%);
+ background-attachment:fixed;
+}
+body.forest-green:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.20;
+ background-image:radial-gradient(rgba(181,216,191,.22) .7px,transparent .7px);
+ background-size:18px 18px;
+ mask-image:linear-gradient(to bottom,black,transparent 78%);
+}
+body.forest-green header{
+ background:linear-gradient(115deg,rgba(31,29,48,.97),rgba(22,22,35,.96) 55%,rgba(38,29,67,.94));
+ border-bottom:1px solid rgba(139,213,165,.24);
+ box-shadow:0 14px 44px rgba(5,4,15,.28);
+}
+body.forest-green .brand img{filter:drop-shadow(0 5px 16px rgba(139,213,165,.20))}
+body.forest-green .header-nav{border-color:rgba(139,213,165,.20)}
+body.forest-green .navtabs button,
+body.forest-green header .header-nav button{
+ background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+ border-color:rgba(181,216,191,.17);color:#d9d4ef;
+}
+body.forest-green .navtabs button.active,
+body.forest-green header .header-nav button.active,
+body.forest-green button.primary{
+ background:linear-gradient(135deg,#23794f,#155638 72%,#43a875);
+ border-color:#4d9b70;color:#fff;
+ box-shadow:0 5px 18px rgba(35,121,79,.28),inset 0 1px rgba(255,255,255,.18);
+}
+body.forest-green button:hover{border-color:#4d9b70;box-shadow:0 0 0 1px rgba(140,117,217,.10)}
+body.forest-green input,body.forest-green select{
+ background:linear-gradient(145deg,#1b2b22,#191927);border-color:#405b48;color:var(--text);
+}
+body.forest-green input:focus,body.forest-green select:focus,
+body.forest-green button:focus-visible{outline-color:#8bd5a5}
+body.forest-green .toolbar,
+body.forest-green .toolbar.separated .field,
+body.forest-green .word-card,
+body.forest-green .word-history-panel,
+body.forest-green .lesson-panel,
+body.forest-green .add-panel,
+body.forest-green .home-explore{
+ background:linear-gradient(145deg,rgba(34,32,52,.97),rgba(23,23,37,.98));
+ border:1px solid rgba(181,216,191,.19);
+ box-shadow:0 12px 30px rgba(4,3,14,.19),inset 0 1px rgba(255,255,255,.035);
+}
+body.forest-green .featured-word-panel,
+body.forest-green .part-legend,
+body.forest-green .practice-row,
+body.forest-green .morph-card,
+body.forest-green .rule,
+body.forest-green .lesson-quiz{
+ background:linear-gradient(135deg,rgba(35,121,79,.13),rgba(35,33,54,.96) 48%,rgba(29,28,44,.98));
+ border:1px solid rgba(140,117,217,.24);
+}
+body.forest-green .word-card{border-radius:18px}
+body.forest-green .chunks{color:#b5d8bf}
+body.forest-green .browse-word-tile,
+body.forest-green .topic-card{
+ background:linear-gradient(145deg,#22352b,#17251f);
+ border-color:rgba(181,216,191,.18);
+}
+body.forest-green .browse-word-tile:hover,
+body.forest-green .topic-card:hover{
+ background:linear-gradient(135deg,rgba(35,121,79,.24),#22352b);
+ border-color:#4d9b70;color:#fff;
+}
+body.forest-green .browse-letter-heading{color:#b5d8bf}
+body.forest-green .browse-alphabet{
+ background:rgba(25,25,37,.92);border-color:rgba(181,216,191,.18);
+}
+body.forest-green .tag{border-color:rgba(181,216,191,.26);background:rgba(181,216,191,.06)}
+body.forest-green .answer-input-wrap input,
+body.forest-green .practice-entry input{background:#0a120e}
+body.forest-green .answer-input-wrap .answer-check.primary{
+ background:linear-gradient(135deg,#23794f,#155638);color:#fff;border-color:#4d9b70;
+}
+body.forest-green .mobile-bottom-nav,
+body.forest-green .mobile-more-panel{
+ background:linear-gradient(145deg,rgba(29,27,45,.98),rgba(17,17,28,.98));
+ border-color:rgba(139,213,165,.25);
+ box-shadow:0 -8px 28px rgba(4,3,14,.32);
+}
+body.forest-green .mobile-bottom-nav button.active{color:#b5d8bf}
+body.forest-green .mobile-more-panel button{background:rgba(255,255,255,.045);border-color:rgba(181,216,191,.17)}
+body.forest-green .mobile-more-panel button.primary{background:linear-gradient(135deg,#23794f,#155638)}
+body.forest-green .header-controls{border-color:rgba(139,213,165,.20)}
+body.forest-green .word-family{border-color:rgba(181,216,191,.18)}
+body.forest-green .featured-word-panel .word-card{border-color:rgba(139,213,165,.48)}
+body.forest-green .word-pending-note{background:rgba(181,216,191,.07);border-color:rgba(181,216,191,.24)}
+@media(max-width:600px){
+ body.forest-green header{background:linear-gradient(155deg,rgba(31,29,48,.99),rgba(19,19,31,.98) 72%,rgba(38,29,67,.96))}
+ body.forest-green .word-card,body.forest-green .lesson-panel{border-radius:15px}
+}
+
+
+
+/* Rose Quartz theme: a reversible visual skin, isolated from app behavior. */
+body.rose-quartz{
+ --bg:#1b1118;--panel:#281923;--panel2:#382331;--text:#fff1f5;--muted:#c7aab7;
+ --line:#59404f;--accent:#f2a6c2;--good:#83ddb5;--bad:#ff929f;
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(192,68,120,.22),transparent 38%),
+  radial-gradient(ellipse at 88% 16%,rgba(233,185,206,.10),transparent 34%),
+  linear-gradient(145deg,#1b1118 0%,#24151f 48%,#1b1118 100%);
+ background-attachment:fixed;
+}
+body.rose-quartz:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.20;
+ background-image:radial-gradient(rgba(233,185,206,.22) .7px,transparent .7px);
+ background-size:18px 18px;
+ mask-image:linear-gradient(to bottom,black,transparent 78%);
+}
+body.rose-quartz header{
+ background:linear-gradient(115deg,rgba(31,29,48,.97),rgba(22,22,35,.96) 55%,rgba(38,29,67,.94));
+ border-bottom:1px solid rgba(242,166,194,.24);
+ box-shadow:0 14px 44px rgba(5,4,15,.28);
+}
+body.rose-quartz .brand img{filter:drop-shadow(0 5px 16px rgba(242,166,194,.20))}
+body.rose-quartz .header-nav{border-color:rgba(242,166,194,.20)}
+body.rose-quartz .navtabs button,
+body.rose-quartz header .header-nav button{
+ background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+ border-color:rgba(233,185,206,.17);color:#d9d4ef;
+}
+body.rose-quartz .navtabs button.active,
+body.rose-quartz header .header-nav button.active,
+body.rose-quartz button.primary{
+ background:linear-gradient(135deg,#c04478,#80234f 72%,#e16a9a);
+ border-color:#d66b99;color:#fff;
+ box-shadow:0 5px 18px rgba(192,68,120,.28),inset 0 1px rgba(255,255,255,.18);
+}
+body.rose-quartz button:hover{border-color:#d66b99;box-shadow:0 0 0 1px rgba(140,117,217,.10)}
+body.rose-quartz input,body.rose-quartz select{
+ background:linear-gradient(145deg,#30202b,#191927);border-color:#68495c;color:var(--text);
+}
+body.rose-quartz input:focus,body.rose-quartz select:focus,
+body.rose-quartz button:focus-visible{outline-color:#f2a6c2}
+body.rose-quartz .toolbar,
+body.rose-quartz .toolbar.separated .field,
+body.rose-quartz .word-card,
+body.rose-quartz .word-history-panel,
+body.rose-quartz .lesson-panel,
+body.rose-quartz .add-panel,
+body.rose-quartz .home-explore{
+ background:linear-gradient(145deg,rgba(34,32,52,.97),rgba(23,23,37,.98));
+ border:1px solid rgba(233,185,206,.19);
+ box-shadow:0 12px 30px rgba(4,3,14,.19),inset 0 1px rgba(255,255,255,.035);
+}
+body.rose-quartz .featured-word-panel,
+body.rose-quartz .part-legend,
+body.rose-quartz .practice-row,
+body.rose-quartz .morph-card,
+body.rose-quartz .rule,
+body.rose-quartz .lesson-quiz{
+ background:linear-gradient(135deg,rgba(192,68,120,.13),rgba(35,33,54,.96) 48%,rgba(29,28,44,.98));
+ border:1px solid rgba(140,117,217,.24);
+}
+body.rose-quartz .word-card{border-radius:18px}
+body.rose-quartz .chunks{color:#e9b9ce}
+body.rose-quartz .browse-word-tile,
+body.rose-quartz .topic-card{
+ background:linear-gradient(145deg,#382331,#281923);
+ border-color:rgba(233,185,206,.18);
+}
+body.rose-quartz .browse-word-tile:hover,
+body.rose-quartz .topic-card:hover{
+ background:linear-gradient(135deg,rgba(192,68,120,.24),#382331);
+ border-color:#d66b99;color:#fff;
+}
+body.rose-quartz .browse-letter-heading{color:#e9b9ce}
+body.rose-quartz .browse-alphabet{
+ background:rgba(25,25,37,.92);border-color:rgba(233,185,206,.18);
+}
+body.rose-quartz .tag{border-color:rgba(233,185,206,.26);background:rgba(233,185,206,.06)}
+body.rose-quartz .answer-input-wrap input,
+body.rose-quartz .practice-entry input{background:#160d13}
+body.rose-quartz .answer-input-wrap .answer-check.primary{
+ background:linear-gradient(135deg,#c04478,#80234f);color:#fff;border-color:#d66b99;
+}
+body.rose-quartz .mobile-bottom-nav,
+body.rose-quartz .mobile-more-panel{
+ background:linear-gradient(145deg,rgba(29,27,45,.98),rgba(17,17,28,.98));
+ border-color:rgba(242,166,194,.25);
+ box-shadow:0 -8px 28px rgba(4,3,14,.32);
+}
+body.rose-quartz .mobile-bottom-nav button.active{color:#e9b9ce}
+body.rose-quartz .mobile-more-panel button{background:rgba(255,255,255,.045);border-color:rgba(233,185,206,.17)}
+body.rose-quartz .mobile-more-panel button.primary{background:linear-gradient(135deg,#c04478,#80234f)}
+body.rose-quartz .header-controls{border-color:rgba(242,166,194,.20)}
+body.rose-quartz .word-family{border-color:rgba(233,185,206,.18)}
+body.rose-quartz .featured-word-panel .word-card{border-color:rgba(242,166,194,.48)}
+body.rose-quartz .word-pending-note{background:rgba(233,185,206,.07);border-color:rgba(233,185,206,.24)}
+@media(max-width:600px){
+ body.rose-quartz header{background:linear-gradient(155deg,rgba(31,29,48,.99),rgba(19,19,31,.98) 72%,rgba(38,29,67,.96))}
+ body.rose-quartz .word-card,body.rose-quartz .lesson-panel{border-radius:15px}
+}
+
+
+
 /* Full-screen mobile Settings page. Desktop settings layout remains untouched. */
 .mobile-settings-page{display:none}
 @media(max-width:600px){
@@ -557,7 +867,7 @@ body.midnight-purple #mobileSettingsPage #headerControls .field{background:linea
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><button type="button" id="mobileHeaderSearch" class="mobile-header-search" aria-label="Search words"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span>Search</span></button></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
 <button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="headerControls">⚙ Settings</button><section id="headerControls" class="header-controls hidden" aria-label="Audio and display settings">
  <div class="field"><label for="voice">Audio voice</label><select id="voice"><option value="">Default English voice</option></select></div>
- <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="light">Bright</option><option value="midnight-purple">Midnight Purple</option></select></div>
+ <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="light">Bright</option><option value="midnight-purple">Midnight Purple</option><option value="ocean-blue">Ocean Blue</option><option value="forest-green">Forest Green</option><option value="rose-quartz">Rose Quartz</option></select></div>
  <div class="field"><label for="brightness">Brightness · <span id="brightLabel">100%</span></label><input id="brightness" type="range" min="65" max="125" value="100"></div>
  <div class="field setting-check"><label for="highlightPartsDefault">Highlight verified Prefix / Suffix by default</label><input id="highlightPartsDefault" type="checkbox"></div>
  </section><div class="navtabs header-nav"><div class="navtabs-main"><button id="tabWords" class="active">Home</button><button id="tabTopics" type="button">Vocabulary Topics</button><button id="tabBrowse" type="button">Browse</button><button id="tabBuild">Prefixes &amp; Suffixes</button><button id="tabPartPractice">Suffix and Prefix Practice List</button><button id="tabTransform">Spelling Transformations</button><button id="tabCheat">Spelling Rules and Explanations</button><button id="addToggle" type="button">＋ Add Word</button></div>
@@ -3348,7 +3658,7 @@ document.addEventListener('click',event=>{if(!$('headerWordSearchWrap').contains
 
 
 
-function applyTheme(value){document.body.classList.toggle('light',value==='light');document.body.classList.toggle('midnight-purple',value==='midnight-purple');const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=value==='midnight-purple'?'#191925':value==='light'?'#eef0f4':'#17191e';}
+function applyTheme(value){['light','midnight-purple','ocean-blue','forest-green','rose-quartz'].forEach(name=>document.body.classList.toggle(name,value===name));const colors={'midnight-purple':'#191925','ocean-blue':'#172536','forest-green':'#17251f','rose-quartz':'#281923','light':'#eef0f4'};const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=colors[value]||'#17191e';}
 $('theme').onchange=()=>{applyTheme($('theme').value);persist();};
 $('brightness').oninput=()=>{$('brightLabel').textContent=$('brightness').value+'%';document.body.style.filter=`brightness(${$('brightness').value/100})`};
 function openAddWordWindow(){
@@ -3593,7 +3903,7 @@ function showChangeQuestion(){const q=changeQuestions[changeIndex%changeQuestion
 $('changeCheck').onclick=()=>{const q=changeQuestions[changeIndex%changeQuestions.length],v=$('changeAnswer').value.trim().toLowerCase();if(!v){$('changeFeedback').textContent='Type your answer first.';$('changeFeedback').className='feedback';return}const ok=v===q[1];$('changeFeedback').textContent=ok?'✓ Correct! '+q[2]:'Not quite. The correct spelling is '+q[1]+'. '+q[2];$('changeFeedback').className='feedback '+(ok?'correct':'incorrect');changeChecked=true};
 $('changeNext').onclick=()=>{changeIndex++;showChangeQuestion()};$('changeHear').onclick=()=>speak(changeQuestions[changeIndex%changeQuestions.length][1]);$('changeAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')$('changeCheck').click()});showChangeQuestion();
 
-$('theme').value=['dark','light','midnight-purple'].includes(saved.theme)?saved.theme:'dark';
+$('theme').value=['dark','light','midnight-purple','ocean-blue','forest-green','rose-quartz'].includes(saved.theme)?saved.theme:'dark';
 applyTheme($('theme').value);
 $('highlightPartsDefault').checked=highlightPartsDefault;
 $('highlightPartsDefault').onchange=()=>{

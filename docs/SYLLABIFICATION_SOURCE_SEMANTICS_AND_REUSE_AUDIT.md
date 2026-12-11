@@ -207,3 +207,40 @@ Sources:
 - Buckeye Corpus home and access terms: https://buckeyecorpus.osu.edu/home
 - Buckeye Corpus FAQ: https://buckeyecorpus.osu.edu/faq
 - Stanford corpus access restrictions: https://linguistics.stanford.edu/resources/resources-corpora/accessing-corpora
+
+
+## 10. Verified Boku syllable coverage results (workflow #1145)
+
+The workflow now includes the syllable audit report in its downloadable artifact. The #1145 audit covered 10,865 vocabulary words and reported:
+
+| Measure | Words |
+|---|---:|
+| Existing syllable metadata | 9,698 |
+| Existing exact source matches | 9,649 |
+| Existing alternative-pronunciation values | 2 |
+| Existing estimated overrides | 2 |
+| Existing estimated values without source | 45 |
+| Missing syllable metadata | 1,167 |
+| Missing words with a source count | 991 |
+| Unambiguous source candidates | 983 |
+| Pronunciation-variant reviews | 8 |
+| Manual pronunciation reviews | 176 |
+| Total review records exported | 1,216 |
+
+The audit found no existing unresolved mismatches, no unverified values without source, no source candidates lacking CMUdict variants, and no source candidates with a variant-count mismatch.
+
+### Existing metadata exceptions
+
+- **45 existing counts** are marked as estimates without source evidence. They remain in place but should not be presented as source-verified.
+- **2 estimated overrides disagree with the pinned source count:** `entrepreneurialism` is recorded as 7 while the source count/CMUdict variants give 8; `separatism` is recorded as 4 while the source gives 5. These need manual pronunciation/dialect review, not automatic replacement.
+- **2 alternative-pronunciation values** (`our`, `ours`) have both one- and two-syllable CMUdict variants. Retain pronunciation variation rather than forcing one universal count.
+
+### Eight source-variant review words
+
+`conciliatory` (5/6), `dour` (1/2), `forte` (1/2), `maverick` (2/3), `oeuvre` (1/2), `quandary` (2/3), `retiring` (3/4), and `segue` (1/2).
+
+### Decision
+
+The 983 unambiguous values are research candidates only. Do not overwrite current metadata automatically. Resolve dialect and pronunciation policy first, manually review the eight variant words and 176 manual cases, and source the 45 existing estimates plus the two conflicting overrides. The audit is coverage/count evidence only; it does not provide orthographic syllable boundaries and does not generate Boku visual spelling chunks.
+
+**Artifact:** workflow #1145, artifact ID `16526005595`, `build/boku-syllable-coverage-audit.json` and `build/boku-syllable-coverage-audit.md`.

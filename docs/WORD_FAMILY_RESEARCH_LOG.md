@@ -707,3 +707,21 @@
 - Kept *self-help* as a compound and *helpmeet* for separate historical research.
 - Research-only; no graph edges, seeds, human decisions, approvals, or production data changed.
 - Sources: Online Etymology Dictionary entries for help, helper, helpful, helpless, and unhelpful (accessed 2026-12-12).
+
+
+## 2026-12-12: Govern / government / governance family case study
+
+- Added [GOVERN_GOVERNMENT_GOVERNANCE_FAMILY_CASE_STUDY_2026-12-12.md](GOVERN_GOVERNMENT_GOVERNANCE_FAMILY_CASE_STUDY_2026-12-12.md).
+- Distinguished *government*, *governance*, and *governor* as Old French/Latin borrowings from the explicit English formations *governable* and *ungovernable*.
+- Documented *governmental* as based on the noun *government* and *misgovernance* as based on *governance*, not automatically on the verb *misgovern*.
+- Kept *misgovern* pending direct entry and sense verification. Research-only; no graph edges or approvals changed.
+- Sources: Online Etymology Dictionary entries for govern, governable, governance, governmental, governor, and misgovernance (accessed 2026-12-12).
+
+## 2026-12-12: Organize / organization / reorganize family case study
+
+- Added [ORGANIZE_ORGANIZATION_REORGANIZE_FAMILY_CASE_STUDY_2026-12-12.md](ORGANIZE_ORGANIZATION_REORGANIZE_FAMILY_CASE_STUDY_2026-12-12.md).
+- Distinguished *organization* as a Medieval Latin borrowing from *organize*, and *disorganize* as a French borrowing, while retaining their modern morphological relationships as separate possible analyses.
+- Identified *organizer* and *reorganize* as clear English formations; preserved competing French/native pathways for *reorganization*.
+- Kept participial *organized/disorganized* forms separate from lexicalized adjectives and inflectional data.
+- Research-only; no graph edges, seeds, human decisions, approvals, or production data changed.
+- Sources: Online Etymology Dictionary entries for organize, organization, organized, organizer, reorganize, reorganization, disorganize, and disorganization (accessed 2026-12-12).

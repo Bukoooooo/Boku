@@ -92,17 +92,33 @@ CatVar 2.1 is licensed under the Open Software License 1.1 (OSL-1.1), not a perm
 
 **Decision:** research-only candidate discovery. Do not copy CatVar clusters or derived family links into Boku's production data or public PWA unless the project explicitly accepts OSL-1.1 obligations and the underlying third-party source rights are separately cleared. If used for private review, preserve the source signatures and independently verify each proposed Boku relationship.
 
-## 4. Decision
+## 4. E-CELEX: English derivational morphology from CELEX 2.5
+
+Sources:
+- CELEX 2.5 product page: https://catalog.ldc.upenn.edu/LDC96L14
+- CELEX user agreement: https://catalog.ldc.upenn.edu/license/celex-user-agreement.pdf
+- Universal Derivations 1.1 resource inventory: https://ufal.mff.cuni.cz/universal-derivations
+- Morphological Resources of Derivational Word-Formation Relations (2018 review): https://lukyjanek.github.io/publications/2018-techrep-dermorpho.pdf
+
+E-CELEX is the English derivational lexicon derived from the English CELEX 2.5 database. A 2018 resource review reports approximately 43,650 lemmas, 56,245 relations, and 10,535 families. CELEX itself contains detailed English orthography, phonology, derivational/compositional morphology, inflectional paradigms, syntax, and frequency information. This makes it a potentially valuable research benchmark for distinguishing derivation, composition, and inflection.
+
+**Distribution restriction:** the LDC CELEX user agreement says the database is for research purposes and may not be copied or redistributed outside the user's research group. Do not treat the UDer inventory's “GPL-3.0 (for scripts)” note as a licence for the underlying CELEX data; the CELEX database remains subject to its own user agreement. It is not suitable for importing into Boku's public PWA or a commercial product.
+
+**Language distinction:** the University of Stuttgart DErivCELEX download page describes the German DErivCELEX resource. Do not confuse that German resource with E-CELEX, the English derivational lexicon based on CELEX 2.5.
+
+Decision: research-only comparison if Boku has authorized CELEX access and the user agreement permits the planned analysis. No CELEX data should be copied into the repository or redistributed.
+
+## 5. Decision
 
 | Dataset | License | Independence from Boku's MorphyNet | Recommended role |
 |---|---|---|---|
 | Fixie English Morpheme Segmentation Lexicon | CC BY-SA 3.0 | No; derived from MorphyNet | Review-only segmentation and affix glossary cross-check |
 | MorphoLex-EN | CC BY-NC-SA 4.0 | Separate research database, but non-commercial | Non-commercial research reference only; exclude from production |
-| CatVar 2.1 | OSL-1.1 | Mixed older sources; not independent for every relation | Private candidate discovery only; no public PWA import without accepting OSL and clearing source rights |
+| CatVar 2.1 | OSL-1.1 | Mixed older sources; not independent for every relation | Private candidate discovery only; no public PWA import without accepting OSL and clearing source rights |\n| E-CELEX | CELEX/LDC user agreement | Expert-constructed English morphology; access and reuse restricted | Research-only if access agreement permits; no repository copy or public PWA import |
 
 Neither dataset changes Boku's production vocabulary, metadata, family graph, or WordCard. No human approvals or production edges are created by this audit.
 
-## 5. WordCard display boundary
+## 6. WordCard display boundary
 
 Keep three different concepts separate in both the data model and interface:
 

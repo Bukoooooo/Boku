@@ -397,6 +397,14 @@ def build(args):
         for item in stratum_summary
     )
     lines += [
+        "", "## OEWN diagnostics", "",
+        f"- Selected pairs with an exact OEWN sense-relation match: **{stats['selected_pairs_with_exact_oewn_relation']:,}**",
+        f"- Selected pairs with OEWN derivation evidence: **{stats['selected_pairs_with_oewn_derivation']:,}**",
+        f"- Selected pairs with OEWN pertainym evidence: **{stats['selected_pairs_with_oewn_pertainym']:,}**",
+        f"- Selected pairs with OEWN participle evidence: **{stats['selected_pairs_with_oewn_participle']:,}**",
+        f"- Selected pairs with OEWN other-relation evidence: **{stats['selected_pairs_with_oewn_other_relation']:,}**",
+        f"- Selected pairs with OEWN derivation records in both directions: **{stats['selected_pairs_with_oewn_derivation_both_directions']:,}**",
+        "All OEWN evidence decisions remain pending; no Linguabase pair is approved by an OEWN match.",
         "", "## Review constraints", "",
         "- Linguabase relations remain undirected; no derivational direction or relation type is inferred.",
         "- Active MorphyNet pair corroboration is a review signal, not an approval.",

@@ -2745,6 +2745,51 @@ function displayWord(word){
  const value=String(word||'').trim();
  return value?value.charAt(0).toLocaleUpperCase('en-US')+value.slice(1):'';
 }
+// Temporary morphology inference: use the app's affix lesson examples and
+// dictionary-listed base words. These are candidates, not verified analyses.
+let morphologyDictionaryCache={size:-1,words:null};
+function inferLikelyWordParts(spelling){
+ const word=String(spelling||'').toLocaleLowerCase('en-US');
+ if(!/^[a-z]+$/.test(word))return [];
+ if(!morphologyDictionaryCache.words||morphologyDictionaryCache.size!==words.length){
+  morphologyDictionaryCache={size:words.length,words:new Set(words.map(item=>normalizeWordKey(item.word)).filter(Boolean))};
+ }
+ const dictionary=morphologyDictionaryCache.words;
+ const candidates=[];
+ const rows=Array.isArray(morphs)?morphs:[];
+ rows.forEach(row=>{
+  const type=row[0],rawAffix=String(row[1]||''),examples=String(row[3]||'').split(',').map(value=>value.trim().toLocaleLowerCase('en-US'));
+  if(type!=='prefix'&&type!=='suffix')return;
+  const affixes=rawAffix.split('/').map(value=>value.replace(/^-|-$/g,'').trim().toLocaleLowerCase('en-US')).filter(value=>/^[a-z]{2,}$/.test(value));
+  affixes.forEach(affix=>{
+   const start=type==='prefix'?0:word.length-affix.length;
+   const end=type==='prefix'?affix.length:word.length;
+   if(start<0||word.slice(start,end)!==affix||word.length-affix.length<3)return;
+   const stem=type==='prefix'?word.slice(affix.length):word.slice(0,-affix.length);
+   const exampleMatch=examples.includes(word);
+   const stemForms=[stem];
+   if(type==='suffix'){
+    if(/i$/.test(stem))stemForms.push(stem.slice(0,-1)+'y');
+    if(/[^aeiou]e$/.test(stem))stemForms.push(stem.slice(0,-1));
+    if(stem.length>2&&/(.)\\1$/.test(stem))stemForms.push(stem.slice(0,-1));
+   }
+   if(!exampleMatch&&!stemForms.some(base=>dictionary.has(base)))return;
+   candidates.push({type,text:word.slice(start,end),start,end,verification:'likely',source:exampleMatch?'affix-lesson-example':'dictionary-base-match'});
+  });
+ });
+ // Prefer the longest plausible affix at each edge and never overlap.
+ const verified=(getWordMetadata(spelling).morphology||{}).segments||[];
+ const occupied=verified.filter(part=>part&&part.verification==='verified').map(part=>[Number(part.start),Number(part.end)]);
+ const unique=[];
+ candidates.sort((a,b)=>(b.end-b.start)-(a.end-a.start));
+ candidates.forEach(part=>{
+  if(occupied.some(range=>part.start<range[1]&&part.end>range[0]))return;
+  if(unique.some(item=>item.type===part.type))return;
+  if(unique.some(item=>part.start<item.end&&part.end>item.start))return;
+  unique.push(part);
+ });
+ return unique;
+}
 function wordCardPartsEnabled(word){
  return Object.prototype.hasOwnProperty.call(partOverrides,word.id)
   ? Boolean(partOverrides[word.id])
@@ -2753,6 +2798,7 @@ function wordCardPartsEnabled(word){
 function renderWordCard(w){
  const key=normalizeWordKey(w.word);
  const metadata={...getWordMetadata(w.word),...(w.metadata||{})};
+ metadata.morphology={...(metadata.morphology||{}),likelySegments:inferLikelyWordParts(w.word)};
  const record=BokuWordCard.createRecord(w.word,metadata,{
   ...w,
   familyGroupIds:familyIdsForWord(w.word),
@@ -2849,7 +2895,7 @@ function bindWordCardActions(container){
    const word=resolveWordRecord(control.dataset.partsToggle);
    if(!word)return;
    const record=BokuWordCard.createRecord(word.word,getWordMetadata(word.word),{...word});
-   if(!BokuWordCard.verifiedSegments(record).length)return;
+   if(!BokuWordCard.displaySegments(record).length)return;
    partOverrides[word.id]=!wordCardPartsEnabled(word);
    persist();
    render();

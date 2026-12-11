@@ -102,7 +102,7 @@ class InterpretationSidecarTests(unittest.TestCase):
         result = build(proposal, audit, shape)
         self.assertEqual(
             result["records"][0]["source_snapshot"]["audit_source_rows"][0]["source_record"]["raw_tsv_line"],
-            "root\tunrooted\tN\tJ\tun\tprefix",
+            "root\tunrooted\tN\tU\tun\tprefix",
         )
 
 

@@ -6,7 +6,6 @@ This tool is research-only. It never exports or approves production data.
 import argparse
 import json
 import sys
-from collections import Counter
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
@@ -88,6 +87,17 @@ def main():
     errors = []
     warnings = []
     datasets = manifest.get("datasets", {})
+    if not isinstance(datasets, dict):
+        errors.append("manifest: datasets must be an object keyed by dataset name")
+        datasets = {}
+    for field in ARTIFACT_FIELDS:
+        if not manifest.get(field):
+            errors.append("manifest: missing required artifact field %s" % field)
+    if graph.get("generated_by") != "scripts/export_directed_word_family_graph.py":
+        errors.append("graph: unexpected generated_by identifier")
+    policy = graph.get("policy", {})
+    if policy.get("review_only") is not True or policy.get("automatic_family_approval") is not False:
+        errors.append("graph: missing review-only/no-automatic-approval policy flags")
     graph_edges = {}
     duplicate_graph_edges = set()
     for edge in graph.get("edges", []):

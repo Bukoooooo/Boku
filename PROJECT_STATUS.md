@@ -15,6 +15,7 @@ Recovery branch: `backup/pre-expansion-2026-12-09`
 - New seven-case queue and preliminary source leads: [post-run #1083 audit](docs/POST_RUN_1083_AUDIT_AND_NEW_BOUNDARY_PROPOSALS.md).
 - Graph audit: 6,936 exploratory clusters, 153 components split, 209 quarantined prefix edges. POS review flags 13,370 nodes and 56,134 edges; these are review queues, not error counts.
 - Named-family audit: 31 families, 332 expected lemmas, 328 found, 4 absent (`disorganized`, `underdeveloped`, `redeveloped`, `mismanaged`); 3 families span multiple exploratory clusters.
+- Follow-up classification: `disorganized` exists in an unanchored `disorganize` component; `underdeveloped` is based on the participle `developed`; `redeveloped` and `mismanaged` are inflectional forms, not missing derivational edges. The `necessary` and `form` cluster splits reflect distinct historical borrowing paths; the `develop` split reflects an omitted inflectional bridge. See [named-family gap and cluster-boundary audit](docs/NAMED_FAMILY_GAPS_AND_CLUSTER_BOUNDARY_AUDIT.md).
 - Anchor connectivity: 715 pairs examined, 214 disconnected, 465 have cuts of at most three edges; 119 cut cases include placeholder endpoints. Quarantined alternate paths: 6 of 14 reviewed edges have alternate paths. None of these structural diagnostics authorizes an edge.
 - Approved learner-facing output remains empty: 0 approved families and 0 accepted edges. No production vocabulary, metadata, app runtime, curated family data, or `main` changes were made. Do not merge automatically.
 

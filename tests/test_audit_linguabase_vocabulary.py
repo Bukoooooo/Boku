@@ -73,7 +73,7 @@ class LinguabaseVocabularyAuditTests(unittest.TestCase):
         self.assertEqual(rows[2]["content_safety_status"], "not_assessed_scores_labels_not_imported")
         self.assertEqual(rows[2]["approved"], "false")
         summary = json.loads(self.summary.read_text(encoding="utf-8"))
-        self.assertEqual(summary["stats"]["rows"], 4)
+        self.assertEqual(summary["stats"]["rows"], 5)
         self.assertEqual(summary["stats"]["multiword_rows"], 1)
         self.assertEqual(summary["stats"]["in_boku_rows"], 3)
         self.assertEqual(summary["stats"]["boku_vocabulary_unique_word_count"], 2)

@@ -329,3 +329,14 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Additional formation distinctions: heterodont is hetero- + -odont (combining forms); dioxin is di- + oxy(gen) + -in (technical formation); befezzed is layered via immediate base *fezzed*; telenursing is a technical tele- + nursing construction.
 - These sources verify target formation but do not fix the original MorphyNet source fields. All affected proposal edges remain pending.
 - No source rows, family edges, decision fields, production vocabulary, application files, or `main` branch content were modified.
+
+
+## 2026-12-11 | MorphyNet extraction and enrichment provenance review
+
+- Added `docs/MORPHYNET_EXTRACTION_AND_ENRICHMENT_PROVENANCE_REVIEW.md` after reviewing the primary 2021 MorphyNet paper.
+- Confirmed the documented pipeline separates Wiktionary morphology-template extraction from cross-lingual derivational enrichment. The paper reports a 25.6% overall increase in derivations from enrichment; English's reported increase is 3%.
+- This means Boku must not assume every English TSV edge has a direct English Wiktionary template record. Per-row origin must be traced before assigning direct-extraction or enrichment provenance.
+- The paper describes the derivational source word as the immediate source word. Preserve that field and its POS exactly; candidate stripping/reconstruction is not a source correction.
+- Dataset-level manual precision (>98%, as stated in the paper abstract) is not an individual-edge guarantee and does not resolve known anomalous rows.
+- Next: trace the 16 current P4 unknown-POS concatenation rows and 11 generic-prefix rows against exact Wiktionary revisions/templates and, where relevant, the cross-lingual enrichment path. Inspect WiktConv implementation/version if accessible.
+- No raw source rows, POS fields, human decisions, family edges, learner-facing data, app files, or `main` content changed. All 188 proposals remain pending; approvals 0; rejections 0.

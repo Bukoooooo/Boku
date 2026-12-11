@@ -48,7 +48,7 @@ input[type=text]{min-width:0}input:focus,select:focus,button:focus-visible{outli
 .chunks{color:var(--accent);font-size:19px;font-weight:700;margin:3px 0 12px;overflow-wrap:anywhere}
 .chunks-row{display:flex;align-items:center;gap:8px;margin:3px 0 12px}.chunks-row .chunks{flex:1;min-width:0;margin:0}.chunk-edit{flex:0 0 auto;width:34px;height:34px;padding:0;display:grid;place-items:center;font-size:19px;line-height:1;border-radius:9px;color:var(--muted)}.chunk-edit:hover{color:var(--text);border-color:var(--accent)}
 .definition{color:var(--muted);margin:0 0 12px}
-.word-family{display:flex;width:100%;box-sizing:border-box;align-items:baseline;justify-content:flex-end;gap:7px;flex-wrap:wrap;margin:14px 0 0 auto;padding-top:10px;font-size:14px;color:var(--muted);text-align:right}.word-family-label{font-weight:700;color:var(--text)}.family-pending{color:var(--muted);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;opacity:.8}.family-link{appearance:none;border:0;background:transparent;color:var(--accent);padding:0;min-height:0;border-radius:0;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;font:inherit;text-transform:capitalize;cursor:pointer}.family-link:hover{text-decoration-style:solid;border:0}.family-separator{color:var(--muted)}
+.word-family{display:flex;width:100%;box-sizing:border-box;align-items:baseline;justify-content:flex-end;gap:7px;flex-wrap:wrap;margin:14px 0 0 auto;padding-top:10px;font-size:14px;color:var(--muted);text-align:right}.family-pending{color:var(--muted);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;opacity:.8}.family-link{appearance:none;border:0;background:transparent;color:var(--accent);padding:0;min-height:0;border-radius:0;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;font:inherit;text-transform:capitalize;cursor:pointer}.family-link:hover{text-decoration-style:solid;border:0}.family-separator{color:var(--muted)}
 .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .answer-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .answer-row input{flex:1;min-width:180px;background:var(--bg)}
@@ -2592,7 +2592,7 @@ function renderWordFamily(word){
   const targetSpelling=record?record.word:sourceName;
   return '<button type="button" class="family-link'+(record?'':' family-pending')+'" data-family-word="'+esc(targetSpelling)+'" title="'+(record?'Open '+esc(label)+' as the selected WordCard':'Open an incomplete WordCard for '+esc(label))+'">'+esc(label)+'</button>';
  });
- return '<div class="word-family" aria-label="Word family"><span class="word-family-label">Word family:</span>'+links.map((link,index)=>(index?'<span class="family-separator">·</span>':'')+link).join(' ')+'</div>';
+ return '<div class="word-family" aria-label="Word family">'+links.map((link,index)=>(index?'<span class="family-separator">·</span>':'')+link).join(' ')+'</div>';
 }
 async function loadVocabulary(){
  try{
@@ -2726,8 +2726,18 @@ function render(){
 }
 function bindWordCardActions(container){
  if(!container)return;
- // Bind the tiny morphology letter directly after each card render. This avoids
- // relying on the delegated card-action listener for this small custom control.
+ // Bind each word heading directly. The word must open the permanent active
+ // WordCard even when it lives inside a repeated/search-results card list.
+ container.querySelectorAll('[data-open-word]').forEach(control=>{
+  if(control.dataset.openWordBound==='true')return;
+  control.dataset.openWordBound='true';
+  control.addEventListener('click',event=>{
+   event.preventDefault();
+   event.stopPropagation();
+   openWordCard(control.dataset.openWord,container.id==='wordList');
+  });
+ });
+ // Bind the tiny morphology letter directly after each card render.
  container.querySelectorAll('[data-parts-toggle]').forEach(control=>{
   if(control.dataset.partsToggleBound==='true')return;
   control.dataset.partsToggleBound='true';
@@ -2749,7 +2759,7 @@ function bindWordCardActions(container){
  if(container.dataset.wordCardActionsBound==='true')return;
  container.dataset.wordCardActionsBound='true';
  container.addEventListener('click',event=>{
-  const target=event.target.closest('[data-audio],[data-part-audio],[data-open-word],[data-fav],[data-check],[data-edit],[data-family-word]');
+  const target=event.target.closest('[data-audio],[data-part-audio],[data-fav],[data-check],[data-edit],[data-family-word]');
   if(!target||!container.contains(target))return;
   if(target.hasAttribute('data-audio')){
    const word=resolveWordRecord(target.dataset.audio);
@@ -2757,7 +2767,6 @@ function bindWordCardActions(container){
    return;
   }
   if(target.hasAttribute('data-part-audio')){speak(target.dataset.partAudio);return;}
-  if(target.hasAttribute('data-open-word')){openWordCard(target.dataset.openWord,container.id==='wordList');return;}
   if(target.hasAttribute('data-fav')){
    const word=resolveWordRecord(target.dataset.fav);
    if(!word)return;

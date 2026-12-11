@@ -18,6 +18,8 @@ The 31 named-family seed groups contain **332 expected lemmas**, all unique acro
 
 This is a Boku vocabulary coverage measurement, not a claim that the 184 absent forms should all be imported. Some are valid derivational candidates, some are participles or inflections, some are historical borrowings, some have ambiguous immediate bases, and some still need sense/POS review.
 
+**Do not confuse this with exploratory graph coverage.** The separate named-family graph audit previously reported 328/332 expected forms present in the exploratory graph. That graph includes MorphyNet-derived candidates and other research nodes, including forms that are not in the active Boku vocabulary. The 148/332 figure here measures only exact membership in active `vocabulary.json`. Graph presence is not dictionary inclusion, and neither metric is a production approval.
+
 ## Per-family coverage
 
 | Family | Expected | In Boku | Missing | Verified morphology metadata | Missing expected lemmas |

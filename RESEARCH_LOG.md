@@ -401,3 +401,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Artifact candidate counts show Boku-anchored nodes increasing 9,181 → 10,299, selected source groups 5,841 → 6,743, split components 146 → 153, and boundary proposals 188 → 195. This accounts for the seven additional proposal IDs as coverage from the expanded canonical vocabulary, not new MorphyNet source rows.
 - Updated the #1083 audit memo with this run-to-run reconciliation. No edge validity or approval is implied; all 195 remain pending and E0.
 
+
+
+## 2026-12-11 | Historical formation evidence recovered for nim → withername
+
+- Follow-up search located historic dictionary evidence for *withernam / withername*. Webster 1913, surfaced via Historic Dictionary, analyzes it as Old English `wiþernām`, with `wither` “against” + `nam` “a seizure,” from `niman` “to take.” A Wiktionary-derived Kaikki record traces the historical form through Old English `wiþernām` and Old Norse `viðrnam`, segmented as `wither- + nim`.
+- This establishes a genuine historical etymological component connection, but not necessarily a direct contemporary English `nim#verb → withername#noun` derivation. The exact MorphyNet row remains `nim\twithername\tV\tN\twither\tprefix`; preserve V→N and do not rewrite the source record.
+- Updated the #1083 seven-proposal audit memo. Recommended interpretation route: historical formation/shared etymological base, with POS-history caveat; still pending and no E-level or approval change entered.
+

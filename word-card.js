@@ -23,6 +23,8 @@
         definition: String(meaning.definition || ''),
         examples: Array.isArray(meaning.examples) ? meaning.examples.slice() : [],
         usageNotes: Array.isArray(meaning.usageNotes) ? meaning.usageNotes.slice() : [],
+        synonyms: Array.isArray(meaning.synonyms) ? meaning.synonyms.slice() : [],
+        antonyms: Array.isArray(meaning.antonyms) ? meaning.antonyms.slice() : [],
         verification: meaning.verification || 'pending',
         sources: Array.isArray(meaning.sources) ? meaning.sources.slice() : []
       };
@@ -43,6 +45,7 @@
     return {
       schemaVersion: 1,
       id: id,
+      canonicalId: 'word:' + spelling.toLocaleLowerCase('en-US'),
       spelling: spelling,
       displaySpelling: spelling ? spelling.charAt(0).toLocaleUpperCase('en-US') + spelling.slice(1) : '',
       meanings: meanings,
@@ -69,6 +72,8 @@
         origin: source.custom ? 'user-word' : (source.chunkSource || 'legacy-display-chunks')
       },
       morphology: {
+        baseWord: source.root || meta.root || null,
+        baseWordVerification: source.rootVerification || 'unverified',
         segments: Array.isArray(morphology.segments) ? morphology.segments.slice() : [],
         verification: morphology.verification || 'pending'
       },
@@ -77,7 +82,12 @@
       },
       learning: {
         favorite: Boolean(source.favorite),
-        progress: source.progress || ''
+        progress: source.progress || '',
+        learnedStatus: source.learnedStatus || 'not-reviewed',
+        difficulty: source.difficulty || null,
+        attempts: Number.isFinite(source.attempts) ? source.attempts : 0,
+        accuracy: Number.isFinite(source.accuracy) ? source.accuracy : null,
+        lastPracticed: source.lastPracticed || null
       },
       provenance: {
         source: source.source || 'legacy-boku-data',

@@ -5,11 +5,22 @@ on:
   push:
     branches:
       - research/word-family-expansion-2026-12-09
+    paths:
+      - ".github/workflows/word-family-generator.yml"
+      - "scripts/**"
+      - "tests/**"
+      - "data/**"
+      - "word-families.json"
+      - "docs/P1_*.md"
+      - "docs/P2_*.md"
+      - "docs/P3_*.md"
+      - "docs/P4_*.md"
+      - "docs/UNLINKED_BOUNDARY_PROPOSAL_REVIEW.md"
   workflow_dispatch:
 
 concurrency:
   group: word-family-generator-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: read

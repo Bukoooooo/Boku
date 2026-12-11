@@ -3388,6 +3388,15 @@ function startPracticeGroup(id){
  $('partPracticeProgress').textContent=`${items.length} words · all on one page`;
  $('partPracticePrompt').textContent='Type the complete word for each base word. Check each answer when you are ready.';
  $('practiceWordList').innerHTML=items.map((item,i)=>`<article class="practice-row" data-practice-row="${i}"><div class="practice-word-label"><div class="practice-base">${esc(item.base)}</div><button type="button" class="practice-audio-icon" data-practice-audio="${i}" title="Hear ${esc(item.base)}" aria-label="Hear ${esc(item.base)}"><img src="https://i.ibb.co/bR6HL0MT/Sound-Icon1-0.png" alt=""></button></div><div class="practice-entry"><input type="text" data-practice-answer="${i}" placeholder="Type the complete word..." autocomplete="off" spellcheck="false" aria-label="Complete word for ${esc(item.base)}"><button class="primary" data-practice-check="${i}">Check</button></div><div class="feedback" data-practice-feedback="${i}" aria-live="polite"></div></article>`).join('');
+  // Mobile keyboards must not correct or capitalize spelling answers for the learner.
+  if(window.matchMedia('(max-width: 600px)').matches){
+   $('practiceWordList').querySelectorAll('[data-practice-answer]').forEach(input=>{
+    input.setAttribute('autocorrect','off');
+    input.setAttribute('autocapitalize','off');
+    input.setAttribute('spellcheck','false');
+    input.setAttribute('autocomplete','off');
+   });
+  }
  $('practiceWordList').querySelectorAll('[data-practice-check]').forEach(b=>b.onclick=()=>checkPracticeRow(+b.dataset.practiceCheck));
  $('practiceWordList').querySelectorAll('[data-practice-audio]').forEach(b=>b.onclick=()=>speak(practiceState.items[+b.dataset.practiceAudio].base));
  $('practiceWordList').querySelectorAll('[data-practice-answer]').forEach(input=>input.addEventListener('keydown',e=>{if(e.key==='Enter')checkPracticeRow(+input.dataset.practiceAnswer)}));

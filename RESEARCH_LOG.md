@@ -552,3 +552,6 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - 9,698 vocabulary words have syllable metadata; 1,167 are missing it. Of the missing words, 991 have pysyllables counts: 983 are unambiguous across all CMUdict pronunciation variants, and 8 have different syllable counts across variants. 176 are absent from both sources and need manual pronunciation research.
 - Existing values: 9,649 exact matches, 45 estimated entries absent from source (already flagged), 2 estimated overrides, and 2 valid one-syllable alternate pronunciations (our/ours). No syllable counts changed.
 - Added a reproducible research audit script, tests, pinned-source workflow downloads, and a coverage report. All proposed counts remain unapproved and production metadata is unchanged.
+
+
+- Resolved the sole unmatched boundary-note link in the #1138 sidecar audit: `could → chud` has raw MorphyNet POS codes `V/U`, while the proposal review layer assigns the target POS `verb`. Bound its preassessment by exact proposal ID, recorded both raw POS codes separately, and aligned the note's pair label with the review-layer endpoint POS. The raw source row remains unchanged.

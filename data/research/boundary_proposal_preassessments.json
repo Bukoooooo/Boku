@@ -1440,7 +1440,7 @@
       "source_lemma": "could",
       "source_pos": "verb",
       "target_lemma": "chud",
-      "target_pos": "U",
+      "target_pos": "verb",
       "proposal_tier": "UNLINKED",
       "primary_class": "HISTORICAL_FORMATION",
       "secondary_flags": [
@@ -1458,7 +1458,9 @@
       ],
       "next_research_action": "Keep as an obsolete dialectal contraction, not a direct derivational edge.",
       "evidence_note_path": "docs/UNLINKED_BOUNDARY_PROPOSAL_REVIEW.md",
-      "edge_id": "edge:ebb87fb75f95eba9799f"
+      "edge_id": "edge:ebb87fb75f95eba9799f",
+      "raw_source_pos_code": "V",
+      "raw_target_pos_code": "U"
     },
     {
       "source_lemma": "acridine",

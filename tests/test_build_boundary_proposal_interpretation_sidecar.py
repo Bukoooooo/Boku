@@ -26,9 +26,13 @@ def fixture():
         }],
     }
     audit = {"schema_version": 1, "records": [{
-        "edge_id": "edge-1", "verification_status": "exact_match",
+        "edge_id": "edge-1", "verification_status": "pos_enrichment_review",
         "component_priority": "P1", "source_rows": [{
-            "source_row": 12, "source_record": {"raw_tsv_line": "root\tunrooted\tN\tJ\tun\tprefix"}
+            "source_row": 12, "source_record": {
+                "source_lemma": "root", "source_pos": "noun",
+                "target_lemma": "unrooted", "target_pos": "unknown",
+                "raw_tsv_line": "root\tunrooted\tN\tU\tun\tprefix"
+            }
         }],
         "human_decision": "pending", "approved": False,
     }]}
@@ -82,7 +86,7 @@ class InterpretationSidecarTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             note = Path(tmp) / "P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
             note.write_text(
-                "| `root#noun → unrooted#adjective` | [Etymology](https://example.test/word) confirms a formation. | Direct formation. |\n",
+                "| root#noun → unrooted#adjective | [Etymology](https://example.test/word) confirms a formation. | Direct formation. |\n",
                 encoding="utf-8",
             )
             notes = read_research_notes([note])

@@ -1343,12 +1343,72 @@ body.layout-crypto-dashboard .toolbar{background:#172323;border-color:#2b4140}
  .crypto-dash-card{padding:13px}
 }
 
+
+/* Wireframe workspace: left navigation, central WordCard, right history, bottom vocabulary browser. */
+body.layout-wireframe{display:grid;grid-template-columns:210px minmax(0,1fr) 230px;grid-template-rows:100vh;min-height:100vh;padding:0;overflow:hidden;background:radial-gradient(ellipse at 55% -20%,rgba(73,132,178,.15),transparent 42%),var(--bg)}
+body.layout-wireframe header{grid-column:1;grid-row:1;position:relative;top:auto;height:100vh;overflow-y:auto;padding:22px 13px;border:0;border-right:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel));}
+body.layout-wireframe .header-inner{width:100%;max-width:none}
+body.layout-wireframe .brand{gap:8px;align-items:center}
+body.layout-wireframe .brand img{width:42px;height:42px}
+body.layout-wireframe .brand h1{font-size:19px;line-height:1.15}
+body.layout-wireframe header p{font-size:11px;line-height:1.45;margin:10px 0 13px}
+body.layout-wireframe .settings-toggle{width:100%;margin:8px 0 12px}
+body.layout-wireframe .header-controls{grid-template-columns:1fr;max-width:none;gap:8px;padding:10px 0}
+body.layout-wireframe .header-nav{margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--line)}
+body.layout-wireframe .header-nav .navtabs-main{display:flex;flex-direction:column;align-items:stretch;gap:5px;overflow:visible}
+body.layout-wireframe .header-nav button{width:100%;min-height:36px;padding:7px 9px;text-align:left;white-space:normal;font-size:11px;line-height:1.3}
+body.layout-wireframe .header-nav #addToggle{margin:8px 0 0;text-align:center}
+body.layout-wireframe .header-word-search{position:fixed;z-index:80;left:210px;right:230px;top:0;margin:0;padding:7px 15px;background:var(--panel);border-bottom:1px solid var(--line)}
+body.layout-wireframe .header-word-search input{width:100%;min-height:38px;background:var(--bg)}
+body.layout-wireframe main{grid-column:2;grid-row:1;min-width:0;width:100%;max-width:none;height:100vh;overflow-y:auto;margin:0;padding:58px 20px 190px}
+body.layout-wireframe #cryptoDashboardHome{display:none!important}
+body.layout-wireframe #wordSection{display:block;min-width:0}
+body.layout-wireframe #wordHomeView,body.layout-wireframe .home-primary{display:block;max-width:none;width:100%;margin:0}
+body.layout-wireframe #featuredWordPanel{margin:0;min-height:300px}
+body.layout-wireframe #wordHistoryPanel{position:fixed;z-index:35;top:0;right:0;width:230px;height:100vh;overflow-y:auto;margin:0;padding:64px 12px 18px;border:0;border-left:1px solid var(--line);border-radius:0;background:var(--panel)}
+body.layout-wireframe .word-history-heading{display:block}
+body.layout-wireframe .word-history-heading span{display:block;margin-top:4px}
+body.layout-wireframe .word-history-list{gap:8px}
+body.layout-wireframe .word-history-list .word-card{padding:10px}
+body.layout-wireframe #wordBrowsePanel{display:block!important;position:fixed;z-index:30;left:210px;right:230px;bottom:0;height:178px;overflow:auto;margin:0;padding:10px 15px 14px;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--panel)}
+body.layout-wireframe #wordBrowsePanel.hidden{display:block!important}
+body.layout-wireframe #wordBrowsePanel .browse-heading{margin:0 0 5px;align-items:center}
+body.layout-wireframe #wordBrowsePanel .browse-heading h2{font-size:15px}
+body.layout-wireframe #wordBrowsePanel .browse-heading button{display:none}
+body.layout-wireframe #wireframeCategory{max-width:190px;min-height:34px;padding:5px 9px;font-size:12px}
+body.layout-wireframe #wordBrowsePanel .summary{margin:3px 0;font-size:10px}
+body.layout-wireframe #wordBrowsePanel #wordList{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 0}
+body.layout-wireframe #wordBrowsePanel #wordList .word-card{flex:0 0 auto;width:auto;max-width:190px;margin:0;padding:5px 9px;border-radius:8px}
+body.layout-wireframe #wordBrowsePanel #wordList .word-card .word{font-size:13px}
+body.layout-wireframe #wordBrowsePanel #wordList .word-card .word-meta,
+body.layout-wireframe #wordBrowsePanel #wordList .word-card .chunks,
+body.layout-wireframe #wordBrowsePanel #wordList .word-card .definition,
+body.layout-wireframe #wordBrowsePanel #wordList .word-card .actions,
+body.layout-wireframe #wordBrowsePanel #wordList .word-card .word-family{display:none}
+body.layout-wireframe #wordBrowsePanel #wordPagination{display:none!important}
+body.layout-wireframe #wordToolbar{display:none!important}
+body.layout-wireframe #cryptoDashboardRail{display:none!important}
+body.layout-wireframe main>section:not(#cryptoDashboardHome):not(#wordToolbar):not(#wordSection){grid-column:1/-1;min-width:0}
+body.layout-wireframe #wordSection.hidden{display:none!important}
+body.layout-wireframe #topicsSection:not(.hidden),body.layout-wireframe #buildSection:not(.hidden),body.layout-wireframe #partPracticeSection:not(.hidden),body.layout-wireframe #transformSection:not(.hidden),body.layout-wireframe #cheatSection:not(.hidden){height:100vh;overflow:auto;padding-top:55px}
+@media(max-width:760px){
+ body.layout-wireframe{display:block;overflow:auto;min-height:100vh}
+ body.layout-wireframe header{height:auto;position:relative;padding:15px 12px;border-right:0;border-bottom:1px solid var(--line);overflow:visible}
+ body.layout-wireframe .header-nav .navtabs-main{flex-direction:row;flex-wrap:wrap}
+ body.layout-wireframe .header-nav button{width:auto;flex:0 1 auto}
+ body.layout-wireframe .header-word-search{position:relative;left:auto;right:auto;top:auto;margin-top:10px;padding:0;border:0;background:transparent}
+ body.layout-wireframe main{height:auto;min-height:0;overflow:visible;padding:15px 12px 20px}
+ body.layout-wireframe #wordHistoryPanel{position:relative;top:auto;right:auto;width:auto;height:auto;max-height:330px;margin:14px 0;padding:13px;border:1px solid var(--line);border-radius:14px}
+ body.layout-wireframe #wordBrowsePanel{position:relative;left:auto;right:auto;bottom:auto;height:auto;max-height:260px;margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:14px}
+ body.layout-wireframe #wordBrowsePanel .browse-heading button{display:inline-flex}
+ body.layout-wireframe #featuredWordPanel{min-height:0}
+}
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><button type="button" id="mobileHeaderSearch" class="mobile-header-search" aria-label="Search words"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span>Search</span></button></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
 <button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="headerControls">⚙ Settings</button><section id="headerControls" class="header-controls hidden" aria-label="Audio and display settings">
  <div class="field"><label for="voice">Audio voice</label><select id="voice"><option value="">Default English voice</option></select></div>
- <div class="field"><label for="layout">Layout</label><select id="layout"><option value="top">Top navigation</option><option value="sidebar">Sidebar</option><option value="three-panel">Three-panel workspace</option><option value="crypto-dashboard">Dashboard workspace</option></select></div>
+ <div class="field"><label for="layout">Layout</label><select id="layout"><option value="top">Top navigation</option><option value="sidebar">Sidebar</option><option value="three-panel">Three-panel workspace</option><option value="crypto-dashboard">Dashboard workspace</option><option value="wireframe">Wireframe workspace</option></select></div>
  <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="multiverse">Multiverse</option><option value="hyperspace-graphite">Hyperspace Graphite</option><option value="midnight-purple">Midnight Purple</option><option value="ocean-blue">Ocean Blue</option><option value="portfolio-noir">Portfolio Noir</option><option value="darkroom">Darkroom</option></select></div>
  <div class="field"><label for="brightness">Brightness · <span id="brightLabel">100%</span></label><input id="brightness" type="range" min="65" max="125" value="100"></div>
  <div class="field setting-check"><label for="highlightPartsDefault">Highlight verified Prefix / Suffix by default</label><input id="highlightPartsDefault" type="checkbox"></div>
@@ -1386,7 +1446,7 @@ body.layout-crypto-dashboard .toolbar{background:#172323;border-color:#2b4140}
  <div id="wordHistoryList" class="word-history-list"><p class="word-history-empty">Words you open will appear here, newest first.</p></div><div class="word-history-actions"><button type="button" id="toggleWordHistory" class="hidden">Show all history</button></div>
 </section>
 </div></div><section id="wordBrowsePanel" class="word-browse-panel hidden" aria-label="Word search and category results">
-<div class="browse-heading"><h2 id="browseTitle">Browse words</h2><button type="button" id="browseHome">← Back to Home</button></div><div class="summary" id="summary"></div>
+<div class="browse-heading"><h2 id="browseTitle">Browse words</h2><select id="wireframeCategory" aria-label="Choose vocabulary category"><option value="all">All vocabulary</option><option value="1">Foundations</option><option value="2">Everyday</option><option value="3">Challenging</option><option value="4">Advanced</option><option value="5">Expert</option><option value="favorites">Favorites</option><option value="custom">My added words</option></select><button type="button" id="browseHome">← Back to Home</button></div><div class="summary" id="summary"></div>
  <nav id="wordPagination" class="pagination" aria-label="Vocabulary pages">
   <button id="prevPage" type="button">← Previous</button>
   <span id="pageInfo" class="small" aria-live="polite"></span>
@@ -4016,7 +4076,7 @@ let wordView='home';
 function showWordHome(){wordView='home';$('wordHomeView').classList.remove('hidden');$('wordToolbar').classList.add('hidden');$('wordBrowsePanel').classList.add('hidden');$('tabWords').classList.add('active');$('tabBrowse').classList.remove('active');window.scrollTo({top:0,behavior:'smooth'});}
 function showWordBrowse(){showMainTab('words');wordView='browse';$('wordHomeView').classList.add('hidden');$('wordToolbar').classList.remove('hidden');$('wordBrowsePanel').classList.remove('hidden');$('tabWords').classList.remove('active');$('tabBrowse').classList.add('active');render();window.scrollTo({top:0,behavior:'smooth'});}
 function render(){
- const q=$('search').value.trim().toLowerCase(),f=$('filter').value,browsing=wordView==='browse';$('wordBrowsePanel').classList.toggle('hidden',!browsing);
+ const q=$('search').value.trim().toLowerCase(),f=$('filter').value,browsing=wordView==='browse'||document.body.classList.contains('layout-wireframe');$('wordBrowsePanel').classList.toggle('hidden',!browsing);
  if(browsing){
   const list=words.filter(w=>(!q||w.word.toLowerCase().includes(q))&&(f==='all'||(f==='favorites'?favorites.has(BokuWordCard.favoriteKey(w.word)):(f==='custom'?w.custom:!w.custom&&w.group===+f))));
   const pageCount=Math.max(1,Math.ceil(list.length/WORDS_PER_PAGE));currentPage=Math.min(currentPage,pageCount-1);
@@ -4087,6 +4147,7 @@ function bindWordCardActions(container){
   }
  });
 }
+$('wireframeCategory').onchange=()=>{$('filter').value=$('wireframeCategory').value;currentPage=0;render();};
 $('prevPage').onclick=()=>{if(currentPage>0){currentPage--;render();$('wordSection').scrollIntoView({behavior:'smooth',block:'start'})}};
 $('nextPage').onclick=()=>{currentPage++;render();$('wordSection').scrollIntoView({behavior:'smooth',block:'start'})};
 function check(id,card){
@@ -4165,9 +4226,9 @@ document.addEventListener('click',event=>{if(!$('headerWordSearchWrap').contains
 
 function applyTheme(value){['midnight-purple','ocean-blue','portfolio-noir','darkroom','multiverse','hyperspace-graphite'].forEach(name=>document.body.classList.toggle(name,value===name));const colors={'midnight-purple':'#191925','ocean-blue':'#172536','portfolio-noir':'#020203','darkroom':'#101010','multiverse':'#000000','hyperspace-graphite':'#111315'};const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=colors[value]||'#17191e';}
 function updateDashboardStats(){const wordCount=document.getElementById('dashboardWordCount'),favoriteCount=document.getElementById('dashboardFavoriteCount'),historyCount=document.getElementById('dashboardHistoryCount');if(wordCount)wordCount.textContent=typeof words!=='undefined'?words.length.toLocaleString():'—';if(favoriteCount)favoriteCount.textContent=typeof favorites!=='undefined'?favorites.size.toLocaleString():'—';if(historyCount)historyCount.textContent=typeof viewHistory!=='undefined'?viewHistory.length.toLocaleString():'—';}
-function applyLayout(value){const allowed=['top','sidebar','three-panel','crypto-dashboard'];const layout=allowed.includes(value)?value:'top';document.body.classList.remove('layout-sidebar','layout-sidebar-compact','layout-three-panel','layout-tabbed','layout-hybrid','layout-command-center','layout-modular-workspace','layout-focus','layout-floating','layout-crypto-dashboard');if(layout!=='top')document.body.classList.add('layout-'+layout);updateDashboardStats();return layout;}
+function applyLayout(value){const allowed=['top','sidebar','three-panel','crypto-dashboard','wireframe'];const layout=allowed.includes(value)?value:'top';document.body.classList.remove('layout-sidebar','layout-sidebar-compact','layout-three-panel','layout-tabbed','layout-hybrid','layout-command-center','layout-modular-workspace','layout-focus','layout-floating','layout-crypto-dashboard');if(layout!=='top')document.body.classList.add('layout-'+layout);updateDashboardStats();return layout;}
 $('layout').value=applyLayout(saved.layout||'top');
-$('layout').onchange=()=>{const value=applyLayout($('layout').value);$('layout').value=value;persist();};
+$('layout').onchange=()=>{const value=applyLayout($('layout').value);$('layout').value=value;persist();if(value==='wireframe'){wordView='home';$('wordHomeView').classList.remove('hidden');render();}};
 
 document.querySelectorAll('[data-layout-target]').forEach(button=>button.addEventListener('click',()=>$(button.dataset.layoutTarget)?.click()));
 $('theme').onchange=()=>{applyTheme($('theme').value);persist();};

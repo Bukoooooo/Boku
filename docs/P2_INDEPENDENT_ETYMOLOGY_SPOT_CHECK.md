@@ -206,3 +206,16 @@ The existing Wiktionary analysis says `mid-` + `minibus`, but an independent Ger
 - https://www.designsociety.org/download-publication/19908/the_conceptual_design_of_the_mercedes_-_benz_concept_midibus_using_methodic_design#page=1
 
 **Interpretation:** The minibus is a plausible model/base contributor, but the evidence supports a coined size-contrast wordplay more clearly than a routine additive `mid-` prefix. Reclassify the proposed relationship as analogical/contrastive for review; do not silently assume a canonical morpheme boundary. The edge remains pending.
+
+
+### `inspection#noun → adspection#noun`: Latin parallel formation found
+
+A stronger source check changes the interpretation of this case. Latin dictionaries record **adspectio** as a noun meaning “a looking, view, inspection” from **adspicio/adspicere**; Lewis & Short records **inspectio** from **inspicio/inspicere**. Both verbs belong to the same Latin `specio` (“look”) root, but they use different preverbs (`ad-` versus `in-`):
+- Latin `adspectio`: https://upload.wikimedia.org/wikipedia/commons/c/cb/Nouveau_dictionnaire_latin-fran%C3%A7ais_%28IA_nouveaudictionna00suck%29.pdf#page=38
+- Lewis & Short `inspectio`: https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionary-entries.atlas_v1%3Alat.ls.perseus-eng2-n23916/
+- Lewis & Short `inspicio`: https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionary-entries.atlas_v1%3Alat.ls.perseus-eng2-n23931/
+- Government terminology record for veterinary `adspection`: https://www.btb.termiumplus.gc.ca/tpv2alpha/alpha-eng.html?i=&index=enb&lang=eng&srchtxt=CROUP
+
+The English veterinary term is attested in a government terminology record, but the exact route into English (direct Latin borrowing, German veterinary terminology, or later English re-formation) is not settled by that record. The separate Commonwealth acronym use (“advice and inspection”) is unrelated.
+
+**Revised interpretation:** The proposed English `inspection → adspection` direction is not established. The strongest supported relationship is a shared Latin `specio` root with parallel `in-` and `ad-` formations. Treat this as a shared-etymological-base candidate, not a direct derivational edge, unless a source establishes a later English formation from *inspection*.

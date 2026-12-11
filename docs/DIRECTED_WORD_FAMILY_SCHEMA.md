@@ -123,9 +123,9 @@ The current MorphyNet candidate graph provides these directed paths:
 - `necessary#adjective -> necessarily#adverb` (`-ly`)
 - `necessary#adjective -> unnecessary#adjective` (`un-`)
 - `unnecessary#adjective -> unnecessarily#adverb` (`-ly`)
-- `necessity#noun -> necessitate#verb` (`-ate`)
+- `necessity#noun -> necessitate#verb` (`-ate`) is present as a MorphyNet candidate edge in this snapshot. Preserve it with its source annotation, but keep it pending: the etymological account traces English `necessitate` through Medieval Latin `necessitatus/necessitare` from Latin `necessitas`, while English `necessity` entered through Old French/Latin. The candidate may represent a Latin formation pathway rather than a direct modern English noun-to-verb derivation.
 
-MorphyNet does **not** provide a direct edge between `necessary` and `necessity` in this snapshot. The current graph therefore keeps these as separate exploratory clusters. Do not invent a direct edge merely because the words look related. External etymological sources now support a possible broader shared-root grouping under Latin *necesse*. If reviewed and approved, model it as a family with multiple English anchors and an explicit `etymological_base`, while keeping the two English derivational branches separate. Do not invent a direct `necessary -> necessity` edge.
+MorphyNet does **not** provide a direct edge between `necessary` and `necessity` in this snapshot. The current graph therefore keeps these as separate exploratory clusters. Do not invent a direct edge merely because the words look related. External etymological sources support a broader shared historical base through Latin *necesse/necessitas*. If reviewed and approved, model it as a family with multiple English anchors and an explicit `etymological_base`, while keeping the English derivational branches separate. Preserve the MorphyNet `necessity → necessitate` edge as a pending, source-attributed candidate; do not present it as an accepted English derivation without adjudication.
 
 This example also shows why the graph must preserve POS: `necessary` is an adjective, `necessarily` an adverb, `necessity` a noun, and `necessitate` a verb.
 

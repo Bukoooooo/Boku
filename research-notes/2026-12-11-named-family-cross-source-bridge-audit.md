@@ -129,7 +129,7 @@ This source is valuable for proposing family-group membership and vocabulary cov
 - MorphyNet English derivational morphology v1, CC BY-SA 3.0.
 - Open English WordNet 2025, CC BY 4.0 plus the underlying Princeton WordNet 3.1 license notice.
 - Linguabase source rows and source IDs retained in the workflow artifacts.
-- Workflow artifact: https://github.com/Bukoooooo/Boku/actions/runs/48696184121
+- Workflow artifact: https://github.com/Bukoooooo/Boku/actions/runs/48704691507
 
 This report creates no human decisions, family approvals, or production memberships.
 

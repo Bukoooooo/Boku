@@ -35,7 +35,7 @@ OEWN can still provide valuable independent lexical corroboration at the word-se
 
 ## What the current run says
 
-From workflow run 48696184121:
+From workflow run 48704691507:
 - MorphyNet/OEWN exact lemma-and-POS pair matches: 5,628 edges.
 - T2 near-match audit: 1,939 edges have a same-order lemma pair with a POS variant; 1,939 have a reverse-order lemma pair with a POS variant. These categories may overlap and must not be summed.
 - 121,386 T2 edges have no lemma-pair match in either order.
@@ -60,6 +60,22 @@ T2 absence remains **not negative evidence**. A POS near-match remains a review 
 - Open English WordNet 2025 release: https://github.com/globalwordnet/english-wordnet/releases/tag/2025-edition
 - W3C RDF/OWL Representation of WordNet, `der` relation: https://www.w3.org/TR/wordnet-rdf/Overview.html#der
 - MorphyNet source and license details are retained in the current research artifact and graph records.
-- Workflow run: https://github.com/Bukoooooo/Boku/actions/runs/48696184121
+- Workflow run: https://github.com/Bukoooooo/Boku/actions/runs/48704691507
 
 This is a research interpretation correction only. It does not approve, reject, or change any production word-family relationship.
+
+
+## Latest pipeline rerun
+
+Workflow run 48704691507 completed successfully and uploaded artifact 16483854435. It reproduced the same core counts:
+- 5,628 exact MorphyNet/OEWN lemma-and-POS pair matches.
+- 10,904 OEWN sense-relation records attached.
+- 2,777 edges with more than one OEWN sense-pair record.
+- 0 human decisions and 0 production approvals.
+
+The review-queue output now explicitly records:
+- oewn_derivation_is_symmetric = true.
+- oewn_cannot_establish_base_to_derived_direction = true.
+- cross_source_match_status = exact_lemma_pos_pair_match.
+
+The legacy tier key T1_exact_directed_oewn_corroboration remains for compatibility, but its tier definition now explicitly says it is direction-neutral. Do not interpret the legacy name literally. A later schema migration should rename the tier key after updating all downstream consumers and tests.

@@ -4,7 +4,7 @@
 
 This is a diagnostic profile of the ten-affix pilot defined in `2026-12-11-high-priority-affix-edge-review-pilot.md`: `un-`, `re-`, `pre-`, `dis-`, `-ness`, `-ment`, `-able`, `-less`, `-ful`, and `-tion`.
 
-Source artifact: successful GitHub Actions run [48696184121](https://github.com/Bukoooooo/Boku/actions/runs/48696184121), artifact `boku-word-family-research`. All counts below refer to the pinned MorphyNet graph and pinned OEWN 2025 source in that artifact.
+Source artifact: successful GitHub Actions run [48704691507](https://github.com/Bukoooooo/Boku/actions/runs/48704691507), artifact `boku-word-family-research`. All counts below refer to the pinned MorphyNet graph and pinned OEWN 2025 source in that artifact.
 
 ## Overall result
 
@@ -70,7 +70,7 @@ This does **not** show that those affixes or relationships are invalid. OEWN cov
 
 - MorphyNet English derivational morphology v1, source-row provenance retained in the artifact; CC BY-SA 3.0.
 - Open English WordNet 2025, pinned revision and SHA-256 retained in the artifact; CC BY 4.0 plus the underlying Princeton WordNet 3.1 license notice.
-- Workflow artifact: [run 48696184121](https://github.com/Bukoooooo/Boku/actions/runs/48696184121).
+- Workflow artifact: [run 48704691507](https://github.com/Bukoooooo/Boku/actions/runs/48704691507).
 
 This report is diagnostic research only. It creates no human decisions, approvals, or production family memberships.
 

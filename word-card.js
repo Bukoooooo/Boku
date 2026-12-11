@@ -150,13 +150,17 @@
       (parts.length ? '' : ' disabled') +
       ' title="' + (parts.length ? 'Toggle verified prefix and suffix highlighting' : 'No verified prefix or suffix data is available for this word yet') + '">Prefix / Suffix</button>';
 
-    var pendingNotice = record.legacy.pendingFamily ? '<p class="word-pending-note">This word is connected to the family, but its vocabulary entry has not been added or verified yet.</p>' : '';\n    var chunkEdit = record.legacy.pendingFamily ? '<button class="chunk-edit" type="button" disabled title="Chunk editing is unavailable until this word has a vocabulary record">✎</button>' : '<button class="chunk-edit" data-edit="' + esc(record.id) + '" title="Edit visual spelling chunks" aria-label="Edit chunks for ' + esc(spelling) + '">✎</button>';\n\n    return '<article class="word-card" data-id="' + esc(record.id) + '" data-word-card-version="1">' +
+    var pendingNotice = record.legacy.pendingFamily ? '<p class="word-pending-note">This word is connected to the family, but its vocabulary entry has not been added or verified yet.</p>' : '';
+    var chunkEdit = record.legacy.pendingFamily ? '<button class="chunk-edit" type="button" disabled title="Chunk editing is unavailable until this word has a vocabulary record">✎</button>' : '<button class="chunk-edit" data-edit="' + esc(record.id) + '" title="Edit visual spelling chunks" aria-label="Edit chunks for ' + esc(spelling) + '">✎</button>';
+
+    return '<article class="word-card" data-id="' + esc(record.id) + '" data-word-card-version="1">' +
       '<div class="word-head"><div class="word">' + wordHtml + '</div>' +
       '<button class="word-listen" data-audio="' + esc(record.id) + '" title="Listen to this word" aria-label="Listen to ' + esc(spelling) + '">🔊 Listen</button>' +
       '<span class="tag">' + groupLabel + '</span>' +
       '<button class="star ' + (record.learning.favorite ? 'on' : '') + '" data-fav="' + esc(record.id) + '" title="Add to favorites" aria-label="Toggle favorite">' + (record.learning.favorite ? '★' : '☆') + '</button></div>' +
       '<div class="word-meta">' + pos + syllable + partControl + '</div>' +
-      '<div class="chunks-row"><div class="chunks">' + chunks + '</div><button class="chunk-edit" data-edit="' + esc(record.id) + '" title="Edit visual spelling chunks" aria-label="Edit chunks for ' + esc(spelling) + '">✎</button></div>' +
+      pendingNotice +
+      '<div class="chunks-row"><div class="chunks">' + chunks + '</div>' + chunkEdit + '</div>' +
       meanings +
       '<div class="answer-row"><input type="text" data-answer="' + esc(record.id) + '" placeholder="Type the word here..." autocomplete="off" spellcheck="false"><button class="primary" data-check="' + esc(record.id) + '">Check spelling</button></div>' +
       '<div class="feedback" data-feedback="' + esc(record.id) + '">' + esc(record.learning.progress) + '</div>' +

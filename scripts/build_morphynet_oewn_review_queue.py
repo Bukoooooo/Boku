@@ -57,6 +57,11 @@ def build(graph, overlap):
         if match and key(edge) != key(match):
             raise ValueError(f"Overlap pair does not match graph edge {edge_id}")
 
+        validation = edge.get("validation") or {}
+        validation_status = validation.get("status", "missing_validation")
+        validation_review_required = bool(validation.get("review_required", False))
+        validation_review_reasons = validation.get("review_reasons", [])
+
         source_resolution = endpoint_resolution(nodes, edge, "source")
         target_resolution = endpoint_resolution(nodes, edge, "target")
         unresolved = (
@@ -86,7 +91,10 @@ def build(graph, overlap):
             "target_pos": edge.get("target_pos"),
             "morpheme": edge.get("morpheme"),
             "morpheme_type": edge.get("morpheme_type"),
-            "review_status": edge.get("review_status"),
+            "graph_review_status": edge.get("review_status"),
+            "morphynet_validation_status": validation_status,
+            "morphynet_validation_review_required": validation_review_required,
+            "morphynet_validation_review_reasons": validation_review_reasons,
             "morphynet_approved": edge.get("approved"),
             "source_evidence": edge.get("source_evidence"),
             "source_endpoint_resolution": source_resolution,
@@ -101,6 +109,10 @@ def build(graph, overlap):
         records.append(record)
         stats[tier] += 1
         stats["morphynet_derivation_edges"] += 1
+        stats[f"morphynet_validation_status:{validation_status}"] += 1
+        stats["morphynet_validation_review_required_edges"] += int(validation_review_required)
+        for reason in validation_review_reasons:
+            stats[f"morphynet_validation_reason:{reason}"] += 1
         stats["edges_with_source_evidence"] += int(bool(edge.get("source_evidence")))
         stats["edges_with_placeholder_endpoint"] += int(
             source_resolution == "placeholder_node" or target_resolution == "placeholder_node"
@@ -124,6 +136,7 @@ def build(graph, overlap):
         "generated_by": "scripts/build_morphynet_oewn_review_queue.py",
         "policy": {
             "complete_derivation_edge_coverage": True,
+            "morphynet_validation_status_and_review_reasons_preserved": True,
             "cross_source_match_is_not_approval": True,
             "oewn_derivation_is_symmetric_and_direction_neutral": True,
             "oewn_cannot_establish_base_to_derived_direction": True,

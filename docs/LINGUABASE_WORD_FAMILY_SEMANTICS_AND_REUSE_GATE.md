@@ -208,3 +208,23 @@ Unlike the other quarantined examples, the **network/internet** pair has a plaus
 - https://www.rfc-editor.org/rfc/rfc675
 
 This supports a **layered historical path** `network → internetwork → internet`, not necessarily a simple direct `network → internet` prefixation edge. If Boku does not include `internetwork` as an intermediate lexical node, preserve the pair as a historical/related-term candidate rather than flattening it. The MorphyNet edge remains quarantined until a human review resolves the exact formation path and relation type.
+
+
+#### Historical analysis of the other four quarantined sample pairs
+
+A source check of the remaining quarantined-only pairs shows why the queue must preserve them for review rather than automatically accept or delete them:
+
+| Pair | Independent historical evidence | Safe interpretation |
+|---|---|---|
+| `till ↔ until` | *Until* is historically a compound with `un-` from Old Norse `und` meaning “up to/as far as” plus *till*. A 2022 historical-linguistics article also treats *till* and *until* as Old Norse borrowings. | A historical compound/related-form candidate, not the negative English `un-` prefix. The quarantined MorphyNet row's `till#noun → until#unknown` POS annotation is not sufficient. |
+| `butt ↔ abut` | *Abut* comes from Old French `aboter/abuter`, from `à` + `boter/bouter`; *butt* is separately traced to a related Old French/Germanic “push/strike” source. | Shared historical root or cognate relationship, not a direct English noun-to-verb derivation from *butt*. |
+| `gather ↔ together` | Old English *tōgædere* is `to` + `gædere`, a form related to *geador* and the same historical root as *gather*. | Historical/etymological kinship, not a straightforward modern `to-` + *gather* derivation. |
+| `forth ↔ afford` | *Afford* descends from Old English `geforðian`, from completive `ge-` + `forðian`, itself from `forð` (“forth/forward”). The old prefix later reduced to `a-`, and `th` changed to `d`; the modern spelling was later misread as a Latin-looking `af-`. | A genuine historical relation with a layered Old English formation, but not the simple modern `a-` + *forth* segmentation shown by the quarantined edge. The proposal's adjective POS for *forth* also needs correction. |
+
+Sources:
+- *Until*: https://www.etymonline.com/word/until and Kortmann, “The Emergence and Loss of the English Minor Complementizers till and until”: https://journals.sagepub.com/doi/10.1177/00754242221126698
+- *Abut/butt*: https://www.etymonline.com/word/abut and https://www.etymonline.com/word/butt
+- *Together/gather*: https://www.etymonline.com/word/together and the World English Historical Dictionary: https://www.wehd.com/95/Together.html
+- *Afford/forth*: https://www.etymonline.com/word/afford and https://www.etymonline.com/word/forth
+
+These cases support preserving historical and cognate relationships in a separate relation layer, while keeping them out of a direct derivational family graph unless the exact formation path, POS, and sense are established.

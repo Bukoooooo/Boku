@@ -392,3 +392,12 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - The approved learner-facing graph remains empty (0 approved families, 0 accepted edges). The sidecar created 0 human adjudications and 0 production edges. No production vocabulary, metadata, app runtime, curated family data, or `main` branch changes.
 - Next: create individual research notes for the seven unmatched proposals; verify the reason the proposal population expanded from 188 to 195; investigate the three multi-cluster named families and four missing expected forms; preserve all pending states.
 
+
+
+## 2026-12-11 | Reconcile #887 to #1083 boundary proposal expansion
+
+- Downloaded and compared both archived workflow artifacts. #1083 contains exactly the 188 #887 proposal IDs plus seven new IDs; no old proposal IDs were removed or replaced.
+- Compared the pinned input commits: canonical `vocabulary.json` changed from blob `acb0213eaab82d2b19bbb50cd181eb8af1fd64ae` at the #887 input to `24748b12af356bd3e65ab2fd35c411a7eadcfecb` at the #1083 input. The generator uses this canonical file to anchor candidate components.
+- Artifact candidate counts show Boku-anchored nodes increasing 9,181 → 10,299, selected source groups 5,841 → 6,743, split components 146 → 153, and boundary proposals 188 → 195. This accounts for the seven additional proposal IDs as coverage from the expanded canonical vocabulary, not new MorphyNet source rows.
+- Updated the #1083 audit memo with this run-to-run reconciliation. No edge validity or approval is implied; all 195 remain pending and E0.
+

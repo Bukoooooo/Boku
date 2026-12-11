@@ -566,3 +566,12 @@
 - The five comparative-form ledger entries previously excluded from the clean queue remain preserved in `data/research/classified_affix_edge_decisions_archived.json`; the active ledger contains only records belonging to the clean queue. No human decisions were altered, and no approvals were added.
 - **Next research priorities:** (1) independently adjudicate high-value named-family boundary cases and missing forms; (2) review the 12,688 classified-affix edges in bounded, evidence-rich batches, starting with the highest-confidence derivational candidates while keeping automated assessments distinct from human decisions; (3) improve vocabulary prioritization using lexical POS evidence, core/familiarity signals, and the separate safety labels; (4) preserve the separate unanchored-component expansion track; and (5) maintain WordCard's POS-safe, multi-neighborhood lookup behavior. Do not publish exploratory clusters or unreviewed edges as confirmed families.
 - All work remains on `research/word-family-expansion-2026-12-09`. `main` was not modified.
+
+
+## 2026-12-12: Named-family follow-up distinguishes derivation, inflection, and shared roots
+
+- Added [NAMED_FAMILY_BOUNDARY_FOLLOWUP_2026-12-12.md](NAMED_FAMILY_BOUNDARY_FOLLOWUP_2026-12-12.md) after inspecting the full named-family audit output and checking independent etymological references.
+- The `necessary` seed family spans two clusters because `necessary / necessarily / unnecessary` and `necessity / necessitate / necessitous` follow related but distinct borrowing and formation histories. The broad Latin-root connection should not be encoded as a fabricated direct English derivation edge.
+- The `form` seed spans five clusters. A common Latin `forma/formare` history supports a broad etymological grouping, but does not justify flattening all prefixed verbs into direct derivatives of English `form`.
+- Four expected forms absent from the derivational graph are participial forms (`disorganized`, `underdeveloped`, `redeveloped`, `mismanaged`) rather than obvious missing derivational lemmas. This reveals that future seed data should distinguish lemmas, inflected forms, and lexicalized participle candidates.
+- Proposed keeping derivation, inflection, shared etymological root, and semantic/lexical relatedness in separate relation layers. No edges or families were approved, rejected, or changed.

@@ -8,6 +8,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
+MIXED = "present_as_active_and_quarantined_morphynet_edges"
+
 EXCLUDED_GRAPH_STATUSES = {
     "cross_cluster_review", "intra_cluster_quarantined_review",
     "cluster_assignment_unresolved_review"
@@ -105,7 +107,7 @@ def audit(args):
         "relative_position", "headword", "relative", "headword_in_vocabulary", "relative_in_vocabulary",
         "headword_in_core_vocabulary", "relative_in_core_vocabulary", "headword_is_multiword",
         "relative_is_multiword", "headword_affix_like", "relative_affix_like", "headword_in_boku",
-        "relative_in_boku", "morphynet_pair_status", "morphynet_direction",
+        "relative_in_boku", "morphynet_pair_status", "morphynet_direction", "morphynet_quarantined_direction",
         "candidate_relation_type", "directionality", "human_decision", "approved"
     ]
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -163,24 +165,44 @@ def audit(args):
                     stats["affix_like_relative_memberships"] += 1
                 if relative != relative.lower():
                     stats["capitalized_relative_memberships"] += 1
-                if pair_key in morph_active:
+                has_active = pair_key in morph_active
+                has_quarantined = pair_key in morph_quarantined
+                if has_active and has_quarantined:
+                    morph_status = MIXED
+                elif has_active:
                     morph_status = "corroborated_by_active_morphynet_edge"
-                    stats["memberships_with_active_morphynet_pair"] += 1
-                elif pair_key in morph_quarantined:
+                elif has_quarantined:
                     morph_status = "present_only_as_quarantined_morphynet_edge"
-                    stats["memberships_with_quarantined_morphynet_pair"] += 1
                 else:
                     morph_status = "no_morphynet_pair_match"
-                forward = (head_key, rel_key) in active_dirs or (head_key, rel_key) in quarantined_dirs
-                reverse = (rel_key, head_key) in active_dirs or (rel_key, head_key) in quarantined_dirs
-                if forward and reverse:
+                stats["memberships_with_active_morphynet_pair"] += int(has_active)
+                stats["memberships_with_quarantined_morphynet_pair"] += int(has_quarantined)
+                stats["memberships_with_both_active_and_quarantined_morphynet_pairs"] += int(has_active and has_quarantined)
+
+                active_forward = (head_key, rel_key) in active_dirs
+                active_reverse = (rel_key, head_key) in active_dirs
+                quarantined_forward = (head_key, rel_key) in quarantined_dirs
+                quarantined_reverse = (rel_key, head_key) in quarantined_dirs
+                if active_forward and active_reverse:
                     direction = "both_directions_in_morphynet"
-                elif forward:
+                elif active_forward:
                     direction = "headword_to_relative"
-                elif reverse:
+                elif active_reverse:
                     direction = "relative_to_headword"
                 else:
                     direction = "no_directed_pair_match"
+                if quarantined_forward and quarantined_reverse:
+                    quarantined_direction = "both_directions_in_morphynet"
+                elif quarantined_forward:
+                    quarantined_direction = "headword_to_relative"
+                elif quarantined_reverse:
+                    quarantined_direction = "relative_to_headword"
+                else:
+                    quarantined_direction = "no_directed_pair_match"
+                stats["active_morphynet_forward_direction_rows"] += int(active_forward)
+                stats["active_morphynet_reverse_direction_rows"] += int(active_reverse)
+                stats["quarantined_morphynet_forward_direction_rows"] += int(quarantined_forward)
+                stats["quarantined_morphynet_reverse_direction_rows"] += int(quarantined_reverse)
                 if head_key in boku_words:
                     stats["memberships_with_boku_headword"] += 1
                 if rel_key in boku_words:
@@ -208,6 +230,7 @@ def audit(args):
                     "relative_in_boku": str(rel_key in boku_words).lower(),
                     "morphynet_pair_status": morph_status,
                     "morphynet_direction": direction,
+                    "morphynet_quarantined_direction": quarantined_direction,
                     "candidate_relation_type": "morphological_or_etymological_kin_unspecified",
                     "directionality": "undirected",
                     "human_decision": "pending",
@@ -267,6 +290,8 @@ def audit(args):
               "- Keep core and full tiers separate. This audit processes core only.",
               "- The source relatives list mixes inflections, derivations, and etymological kin without POS or direction.",
               "- A MorphyNet pair match is cross-source corroboration, not automatic approval.",
+              "- Active and quarantined MorphyNet pair matches and directions are recorded separately; a mixed pair remains explicitly mixed.",
+              "- Direction diagnostics are partitioned by graph status; quarantined directions never contribute to active-direction counts."
               "- Multi-word, capitalization, affix-like, missing-vocabulary, and ambiguous candidates remain reviewable records.",
               "- Every output membership retains its original source row number and remains pending."]
     args.report.parent.mkdir(parents=True, exist_ok=True)

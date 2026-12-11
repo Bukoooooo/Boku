@@ -1069,3 +1069,11 @@
 - Extended [DIRECTED_WORD_FAMILY_SCHEMA.md](DIRECTED_WORD_FAMILY_SCHEMA.md) with proposed formation subtypes surfaced by the 55-family research: suffixation, prefixation, back-formation, conversion, agent/recipient noun, verbal noun, participial form, prefix-plus-participle, compound, blend, loan translation, and analogical formation.
 - Added examples showing why historical borrowing must remain separate from productive English derivation and why exact immediate bases must be preserved rather than flattening every relationship to the family anchor.
 - This is a schema-design recommendation only. No production schema, graph records, scripts, edges, or approvals changed.
+
+
+## 2026-12-12: Full 30-form separate curated-group audit
+
+- Expanded [SEPARATE_FAMILY_BOUNDARY_CASE_STUDY_2026-12-12.md](SEPARATE_FAMILY_BOUNDARY_CASE_STUDY_2026-12-12.md) beyond the original eight-form seed to cover all 30 entries in the current curated `separate` group.
+- Classified the group into English derivatives, French/Latin borrowing histories, inflections/participles, rare/technical forms, and unresolved immediate-base cases.
+- Added exact Wiktionary evidence for *separably*, *separableness*, *separatively*, *separatory*, *separatistic*, *separability*, and *separateness*, and Etymonline evidence for *separatism*, *separatist*, *separator*, *separatrix*, *separationist*, and *separationism*.
+- Updated the primary named-family evidence ledger while preserving its human decision as pending. No curated membership or production data changed.

@@ -47,6 +47,8 @@ The #1190 index demonstrates the required lookup behavior:
 
 Therefore, clicking `beautifully` can resolve its own POS-specific node and still find the same candidate neighborhoods that contain `beautiful` and `beauty`. The website should not depend on the clicked word being the original family anchor. These are candidate memberships only; their edges remain pending review.
 
+Implementation detail: when a user opens a word card, resolve the clicked POS-specific `node_id`, read that node's `candidate_neighborhood_ids`, and inspect every listed neighborhood. Do not search only for neighborhoods whose `start_node_id` equals the clicked node. Union and deduplicate the related node IDs, then use the edge index to show the actual directed relationship and evidence. This is the key to making a family remain visible when the user clicks a non-anchor member such as `beautifully`.
+
 ## Recommended WordCard behavior
 
 1. Resolve a search to a POS-specific node. Never merge homographs or different parts of speech just because the spelling matches.

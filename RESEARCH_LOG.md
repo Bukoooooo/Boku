@@ -422,3 +422,16 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - `acridine → nitracrine` is supported as a technical chemical derivative/member of acridines by PubChem/ChEBI and peer-reviewed chemistry literature, but exact word-formation and learner-facing family status remain unresolved.
 - Expanded the #1083 audit memo with sources and interpretation routes. No formal E-level change, human decision, production edge, or approval was entered; the sidecar remains E0/pending for all 195.
 
+
+
+## 2026-12-11 | Named-family gap and cluster-boundary investigation
+
+- Investigated all four forms absent from the 31-family audit and all three families spanning multiple exploratory clusters.
+- `disorganized` is present in MorphyNet but sits in an unanchored component with `disorganize`; the pinned TSV has `disorganize → disorganized` (row 222936), but no `organize → disorganize` edge. Etymonline and Webster support the historical `dis-/dés- + organize/organiser` formation. Proposed route is `organize → disorganize → disorganized`, with the first edge independently sourced and still pending.
+- `underdeveloped` is present as a source for `underdevelopedness` (row 76096), but is not connected to `develop` in MorphyNet. Etymonline defines its formation as `under +` the past participle of `develop`. Keep it distinct from `undeveloped`, which has its own MorphyNet edge `developed → undeveloped` (row 6417).
+- `redeveloped` and `mismanaged` do not occur as exact endpoints in the pinned derivational TSV. Cambridge identifies `redeveloped` as past simple/past participle of `redevelop`; Dictionary.com identifies `mismanaged` as past tense/past participle of `mismanage`. These belong in inflection/conjugation data, not as new derivational edges.
+- The `necessary` split is supported by distinct Latin borrowing histories for *necessary* and *necessity*; do not invent `necessary → necessity`.
+- The `form` split reflects several historically distinct Latin/French borrowing and formation paths (formal, formation, transform, inform, conform, reform); do not merge all clusters by spelling/root similarity.
+- The `develop` split reflects the missing inflectional bridge `develop → developed` before the MorphyNet prefix edge `developed → undeveloped`. This is expected when inflections are kept outside the derivational graph.
+- Added `docs/NAMED_FAMILY_GAPS_AND_CLUSTER_BOUNDARY_AUDIT.md`. No seeds, source rows, decisions, graph edges, production data, or `main` changed.
+

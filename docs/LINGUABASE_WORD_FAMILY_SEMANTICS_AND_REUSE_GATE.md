@@ -261,3 +261,10 @@ The P2 sample also contains active MorphyNet matches whose exact POS pair change
 - `hand#noun → handsome#adjective`: a real historical derivational formation with semantic development; it illustrates that some unusual-looking pairs may be valid, but need evidence.
 
 These examples are drawn from the deterministic P2 sample and are not a complete classification of the sample. They demonstrate that even active MorphyNet corroboration must be checked against exact POS, inflection, register, and relation type.
+
+
+### MorphyNet POS enrichment for the anchor sample
+
+The deterministic sample builder also joins the selected 155 pairs to the directed MorphyNet graph. Each sample row now carries `morphynet_edge_records_json` with the exact source/target lemma and POS, original POS annotations and resolution, relation kind, morpheme type/label, graph partition status/reason, validation status/review reasons, MorphyNet source row IDs, source checksum, and approval state. The sample summary records the graph file checksum and the number of selected pairs with/without matching graph edges.
+
+This enrichment lets reviewers distinguish, for example, adjective comparative forms from noun derivations, verb participles from lexicalized adjectives, and active graph edges from quarantined ones without assuming that an undirected Linguabase pair has a derivational direction.

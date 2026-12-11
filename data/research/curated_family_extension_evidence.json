@@ -1,0 +1,718 @@
+{
+  "schema_version": 1,
+  "description": "Source-led evidence notes for curated word-family groups outside the named-family seed set. Research-only; not an approval ledger.",
+  "policy": {
+    "external_etymology_is_supporting_evidence_only": true,
+    "shared_historical_base_does_not_imply_direct_english_derivation": true,
+    "human_decision_required": true,
+    "not_a_production_import": true
+  },
+  "evidence_notes": [
+    {
+      "family_id": "entrepreneur",
+      "etymological_base": "Old French entreprendre; Latin prehendere",
+      "interpretation": "Entrepreneur entered English as a reborrowing from French entrepreneur, an agent noun from entreprendre. Entrepreneurial is entrepreneur + -ial. Entrepreneurship is listed as a related form; its immediate -ship analysis remains candidate pending exact lexical verification. Entrepreneurialism and entrepreneurially need direct lexical confirmation.",
+      "review_recommendation": "Keep the French-borrowed anchor separate from English derivatives. Treat entrepreneurial as supported; keep entrepreneurship, entrepreneurialism, and entrepreneurially pending until the immediate bases and POS are confirmed.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: entrepreneur",
+          "url": "https://www.etymonline.com/word/entrepreneur",
+          "claim": "Entrepreneur is a reborrowing from French entrepreneur, an agent noun from entreprendre."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: entrepreneurial",
+          "url": "https://www.etymonline.com/word/entrepreneurial",
+          "claim": "Entrepreneurial is formed from entrepreneur + -ial."
+        }
+      ]
+    },
+    {
+      "family_id": "hope",
+      "etymological_base": "Old English hopian / hopa; Proto-Germanic",
+      "interpretation": "Hope is an Old English noun and verb. Hopeful and hopeless are sibling adjective formations from the noun; hopefully and hopelessly attach to their respective adjectives. The noun use of hopeful is a later POS development.",
+      "review_recommendation": "Preserve separate hope noun and verb nodes. Keep hopeful and hopeless as sibling derivatives from the noun, not as parent and child; attach the adverbs to their respective adjectives.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: hope",
+          "url": "https://www.etymonline.com/word/hope",
+          "claim": "Hope noun and verb are Old English forms."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: hopeful",
+          "url": "https://www.etymonline.com/word/hopeful",
+          "claim": "Hopeful is hope (noun) + -ful."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: hopefully",
+          "url": "https://www.etymonline.com/word/hopefully",
+          "claim": "Hopefully is hopeful + -ly."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: hopeless",
+          "url": "https://www.etymonline.com/word/hopeless",
+          "claim": "Hopeless is hope (noun) + -less."
+        }
+      ]
+    },
+    {
+      "family_id": "kind",
+      "etymological_base": "Old English (ge)cynde / gecynd",
+      "interpretation": "Kind adjective and kind noun are separate POS nodes with related Old English histories. Kindly has distinct adjective and adverb histories; kindness is kind adjective + -ness; unkind is un- + kind.",
+      "review_recommendation": "Keep the noun and adjective nodes separate. Do not flatten the adverb kindly into a simple modern adjective + -ly chain without retaining its Old English adverb history.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: kind",
+          "url": "https://www.etymonline.com/word/kind",
+          "claim": "Kind adjective derives from Old English (ge)cynde; the noun kind has a related but separate Old English history."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: kindly",
+          "url": "https://www.etymonline.com/word/kindly",
+          "claim": "Kindly adjective derives from kind + -ly, while the adverb has an Old English gecyndelice history."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: kindness",
+          "url": "https://www.etymonline.com/word/kindness",
+          "claim": "Kindness is kind (adjective) + -ness."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: unkind",
+          "url": "https://www.etymonline.com/word/unkind",
+          "claim": "Unkind is un- + kind."
+        }
+      ]
+    },
+    {
+      "family_id": "perform",
+      "etymological_base": "Old French parfornir; Latin perficere",
+      "interpretation": "Perform entered through Anglo-French/Old French. Performance is perform + -ance; performer is an agent noun from perform; performing is a verbal noun/participle and requires POS-sensitive treatment.",
+      "review_recommendation": "Preserve performance and performer as separate branches from perform. Keep performing in the verbal-noun/inflectional layer, not as a new derivational lemma.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: perform",
+          "url": "https://www.etymonline.com/word/perform",
+          "claim": "Perform entered through Anglo-French/Old French from parfornir."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: performance",
+          "url": "https://www.etymonline.com/word/performance",
+          "claim": "Performance is perform + -ance."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: performer",
+          "url": "https://www.etymonline.com/word/performer",
+          "claim": "Performer is an agent noun from perform."
+        }
+      ]
+    },
+    {
+      "family_id": "predict",
+      "etymological_base": "Latin praedicere / praedictus",
+      "interpretation": "Prediction entered through French/Medieval Latin from Latin praedicere. English predict may be a back-formation from prediction or a borrowing from the Latin participle. Predictable is predict + -able; unpredictable is un- + predictable.",
+      "review_recommendation": "Do not assume predict historically generated prediction in English. Keep prediction as a borrowing branch and preserve the back-formation alternative for predict; later suffixal/prefixal branches from predict/predictable are source-supported.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: predict",
+          "url": "https://www.etymonline.com/word/predict",
+          "claim": "Predict may be a back-formation from prediction or from Latin praedicatus."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: prediction",
+          "url": "https://www.etymonline.com/word/prediction",
+          "claim": "Prediction entered from French and Medieval Latin as a noun of action from praedicere."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: predictable",
+          "url": "https://www.etymonline.com/word/predictable",
+          "claim": "Predictable is predict + -able."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: unpredictable",
+          "url": "https://www.etymonline.com/word/unpredictable",
+          "claim": "Unpredictable is un- + predictable."
+        }
+      ]
+    },
+    {
+      "family_id": "rely",
+      "etymological_base": "Latin religare via Old French relier",
+      "interpretation": "Rely entered through Old French relier from Latin religare. Reliable is rely + -able; reliability is reliable + -ity; unreliable is un- + reliable; unreliability is based on unreliable.",
+      "review_recommendation": "Use the borrowed verb as the English anchor for later derivations. Preserve immediate bases reliable and unreliable for the adjective-derived forms.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: rely",
+          "url": "https://www.etymonline.com/word/rely",
+          "claim": "Rely entered from Old French relier, ultimately Latin religare."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: reliable",
+          "url": "https://www.etymonline.com/word/reliable",
+          "claim": "Reliable is rely + -able."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: reliability",
+          "url": "https://www.etymonline.com/word/reliability",
+          "claim": "Reliability is reliable + -ity."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: unreliable",
+          "url": "https://www.etymonline.com/word/unreliable",
+          "claim": "Unreliable is un- + reliable."
+        }
+      ]
+    },
+    {
+      "family_id": "responsible",
+      "etymological_base": "Latin respondere / respons- via French",
+      "interpretation": "Responsible entered through French/Latin. Responsibility is responsible + -ity; irresponsible is in- + responsible; adverbs attach to the respective adjectives.",
+      "review_recommendation": "Keep responsible as a borrowing anchor; preserve adjective-based noun and negative branches. Do not infer every related adverb from spelling without exact POS confirmation.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: responsible",
+          "url": "https://www.etymonline.com/word/responsible",
+          "claim": "Responsible is from French responsable, based on Latin respons-."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: responsibility",
+          "url": "https://www.etymonline.com/word/responsibility",
+          "claim": "Responsibility is responsible + -ity."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: irresponsible",
+          "url": "https://www.etymonline.com/word/irresponsible",
+          "claim": "Irresponsible is in- + responsible."
+        }
+      ]
+    },
+    {
+      "family_id": "succeed",
+      "etymological_base": "Latin succedere / successus via Old French",
+      "interpretation": "Succeed entered through Old French/Latin; success is a Latin borrowing from successus, not an English noun formed from succeed. Successful is success + -ful; unsuccessful is un- + successful; successor is a French/Latin borrowing.",
+      "review_recommendation": "Keep success and successor in historical borrowing relations; preserve the English branch success → successful → unsuccessful and its adverbs. Do not assume succeed → success as an English derivation.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: succeed",
+          "url": "https://www.etymonline.com/word/succeed",
+          "claim": "Succeed entered from Old French succeder and Latin succedere."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: success",
+          "url": "https://www.etymonline.com/word/success",
+          "claim": "Success derives from Latin successus, a noun use of the past participle of succedere."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: successful",
+          "url": "https://www.etymonline.com/word/successful",
+          "claim": "Successful is success (noun) + -ful."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: unsuccessful",
+          "url": "https://www.etymonline.com/word/unsuccessful",
+          "claim": "Unsuccessful is un- + successful."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: successor",
+          "url": "https://www.etymonline.com/word/successor",
+          "claim": "Successor entered from Anglo-French/Old French and Latin successor."
+        }
+      ]
+    },
+    {
+      "family_id": "vary",
+      "etymological_base": "Latin variare / varius",
+      "interpretation": "Vary entered through Old French/Latin. Variety, various, variation, and variable have French/Latin borrowing histories; variability is variable + -ity. Varied is a past-participial adjective.",
+      "review_recommendation": "Do not flatten the whole set into English vary + suffix edges. Preserve borrowings, the participial adjective, and the clear variable → variability branch.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: vary",
+          "url": "https://www.etymonline.com/word/vary",
+          "claim": "Vary entered from Old French variier and Latin variare."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: variety",
+          "url": "https://www.etymonline.com/word/variety",
+          "claim": "Variety entered from French variété and Latin varietatem."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: various",
+          "url": "https://www.etymonline.com/word/various",
+          "claim": "Various derives from Latin varius."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: variation",
+          "url": "https://www.etymonline.com/word/variation",
+          "claim": "Variation entered from Old French and Latin variationem."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: variable",
+          "url": "https://www.etymonline.com/word/variable",
+          "claim": "Variable entered from Old French and Late Latin variabilis."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: variability",
+          "url": "https://www.etymonline.com/word/variability",
+          "claim": "Variability is variable + -ity."
+        }
+      ]
+    },
+    {
+      "family_id": "wonder",
+      "etymological_base": "Old English wundor / wundrian; Proto-Germanic",
+      "interpretation": "Wonder has distinct inherited noun and verb nodes. Wonderful is wonder (noun) + -ful; wonderment is wonder (verb) + -ment; wonderfully is based on wonderful.",
+      "review_recommendation": "Preserve the POS split: wonderful derives from the noun, wonderment from the verb, and wonderfully from the adjective.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: wonder",
+          "url": "https://www.etymonline.com/word/wonder",
+          "claim": "Wonder noun and verb derive from Old English wundor and wundrian."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: wonderful",
+          "url": "https://www.etymonline.com/word/wonderful",
+          "claim": "Wonderful is wonder (noun) + -ful."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: wonderment",
+          "url": "https://www.etymonline.com/word/wonderment",
+          "claim": "Wonderment is a verbal noun from wonder (verb)."
+        }
+      ]
+    },
+    {
+      "family_id": "friend",
+      "etymological_base": "Old English freond; Proto-Germanic frijōjands",
+      "interpretation": "Friend is inherited from Old English. Friendly is friend + -ly; friendship is friend + -ship; friendliness is friendly + -ness; unfriendly is un- + friendly.",
+      "review_recommendation": "Preserve separate immediate bases for friendly, friendship, friendliness, and unfriendly.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: friend",
+          "url": "https://www.etymonline.com/word/friend",
+          "claim": "Friend is inherited from Old English freond."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: friendly",
+          "url": "https://www.etymonline.com/word/friendly",
+          "claim": "Friendly is friend + -ly."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: unfriendly",
+          "url": "https://www.etymonline.com/word/unfriendly",
+          "claim": "Unfriendly is un- + friendly."
+        }
+      ]
+    },
+    {
+      "family_id": "comfort",
+      "etymological_base": "Late Latin confortare via Old French conforter",
+      "interpretation": "Comfort noun and verb entered through Old French/Latin. Comfortable entered through Anglo-French/Old French and is not automatically an English comfort + -able formation. Comfortably is comfortable + -ly; uncomfortable is un- + comfortable.",
+      "review_recommendation": "Preserve comfortable's borrowing history and use the adjective as the base for the adverb and negative adjective.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: comfort",
+          "url": "https://www.etymonline.com/word/comfort",
+          "claim": "Comfort noun derives from Old French confort; verb from Old French conforter and Late Latin confortare."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: comfortable",
+          "url": "https://www.etymonline.com/word/comfortable",
+          "claim": "Comfortable entered from Anglo-French/Old French confortable."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: comfortably",
+          "url": "https://www.etymonline.com/word/comfortably",
+          "claim": "Comfortably is comfortable + -ly."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: uncomfortable",
+          "url": "https://www.etymonline.com/word/uncomfortable",
+          "claim": "Uncomfortable is un- + comfortable."
+        }
+      ]
+    },
+    {
+      "family_id": "depend",
+      "etymological_base": "Latin dependere via Old French dependre",
+      "interpretation": "Depend entered through Old French/Latin. Dependent and dependence have French/Latin borrowing histories; dependable is depend + -able; independent is in- + dependent; independence is independent + -ence.",
+      "review_recommendation": "Keep dependent/dependence as borrowing branches and preserve dependable and independent as separate English formations.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: depend",
+          "url": "https://www.etymonline.com/word/depend",
+          "claim": "Depend entered from Old French dependre and Latin dependere."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: dependent",
+          "url": "https://www.etymonline.com/word/dependent",
+          "claim": "Dependent entered from Old French dependant and Latin dependentem."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: dependence",
+          "url": "https://www.etymonline.com/word/dependence",
+          "claim": "Dependence entered from Old French dépendance and Medieval Latin dependentia."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: dependable",
+          "url": "https://www.etymonline.com/word/dependable",
+          "claim": "Dependable is depend + -able."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: independent",
+          "url": "https://www.etymonline.com/word/independent",
+          "claim": "Independent is in- + dependent."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: independence",
+          "url": "https://www.etymonline.com/word/independence",
+          "claim": "Independence is independent + -ence."
+        }
+      ]
+    },
+    {
+      "family_id": "appear",
+      "etymological_base": "Latin apparere via Old French aparoir",
+      "interpretation": "Appear entered through Old French from Latin apparere. Appearance entered through Anglo-French/Old French and Latin; disappear is dis- + appear; disappearance is disappear + -ance.",
+      "review_recommendation": "Do not force appearance as an English suffixal derivative from appear. Preserve disappear → disappearance as the clearer English branch.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: appear",
+          "url": "https://www.etymonline.com/word/appear",
+          "claim": "Appear entered from Old French aparoir/aperer and Latin apparere."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: appearance",
+          "url": "https://www.etymonline.com/word/appearance",
+          "claim": "Appearance entered from Anglo-French/Old French and Latin apparentia."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: disappear",
+          "url": "https://www.etymonline.com/word/disappear",
+          "claim": "Disappear is dis- + appear."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: disappearance",
+          "url": "https://www.etymonline.com/word/disappearance",
+          "claim": "Disappearance is disappear + -ance."
+        }
+      ]
+    },
+    {
+      "family_id": "accept",
+      "etymological_base": "Latin acceptare via Old French accepter",
+      "interpretation": "Accept entered through Old French/Latin. Acceptable and acceptance have French/Latin borrowing histories; unacceptable is un- + acceptable; unacceptably derives from the adjective.",
+      "review_recommendation": "Do not assume accept → acceptable or accept → acceptance as productive English derivation; preserve the borrowing histories and adjective-based negative branch.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: accept",
+          "url": "https://www.etymonline.com/word/accept",
+          "claim": "Accept entered from Old French accepter or Latin acceptare."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: acceptable",
+          "url": "https://www.etymonline.com/word/acceptable",
+          "claim": "Acceptable entered from Old French acceptable and Latin acceptabilis."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: acceptance",
+          "url": "https://www.etymonline.com/word/acceptance",
+          "claim": "Acceptance entered from French acceptance, from accepter."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: unacceptable",
+          "url": "https://www.etymonline.com/word/unacceptable",
+          "claim": "Unacceptable is un- + acceptable."
+        }
+      ]
+    },
+    {
+      "family_id": "apply",
+      "etymological_base": "Latin applicare via Old French aploiier",
+      "interpretation": "Apply entered through Old French/Latin. Application and applicant have Latin/French histories; applicable is based on the Latin stem of apply + -able; inapplicable is in- + applicable.",
+      "review_recommendation": "Keep application and applicant as historical borrowing/participial branches, distinct from applicable and inapplicable.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: apply",
+          "url": "https://www.etymonline.com/word/apply",
+          "claim": "Apply entered from Old French aploiier and Latin applicare."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: application",
+          "url": "https://www.etymonline.com/word/application",
+          "claim": "Application derives from French application and Latin applicationem."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: applicable",
+          "url": "https://www.etymonline.com/word/applicable",
+          "claim": "Applicable is formed from the Latin stem of apply + -able."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: inapplicable",
+          "url": "https://www.etymonline.com/word/inapplicable",
+          "claim": "Inapplicable is in- + applicable."
+        }
+      ]
+    },
+    {
+      "family_id": "believe",
+      "etymological_base": "Old English belyfan; Proto-Germanic ga-laubjan",
+      "interpretation": "Believe is inherited from Old English. Belief is an older Germanic noun whose spelling was altered by analogy with believe; believable is believe + -able; unbelievable is un- + believable.",
+      "review_recommendation": "Do not treat belief as a simple suffixal derivative of believe. Preserve believable and unbelievable as the English derivational branch.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: believe",
+          "url": "https://www.etymonline.com/word/believe",
+          "claim": "Believe is inherited from Old English belyfan and Proto-Germanic ga-laubjan."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: belief",
+          "url": "https://www.etymonline.com/word/belief",
+          "claim": "Belief derives from West Germanic ga-laubon; its English be- spelling was influenced by believe."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: believable",
+          "url": "https://www.etymonline.com/word/believable",
+          "claim": "Believable is believe + -able."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: unbelievable",
+          "url": "https://www.etymonline.com/word/unbelievable",
+          "claim": "Unbelievable is un- + believable."
+        }
+      ]
+    },
+    {
+      "family_id": "explain",
+      "etymological_base": "Latin explanare; ex- + planus",
+      "interpretation": "Explain entered from Latin explanare. Explanation is a Latin noun of action via French/Latin; explanatory is from or modeled on Late Latin explanatorius. Explained is an inflectional participle.",
+      "review_recommendation": "Do not assume English explain + -ation or explain + -atory. Preserve the Latin borrowing histories and treat explained as inflection/participle.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: explain",
+          "url": "https://www.etymonline.com/word/explain",
+          "claim": "Explain entered from Latin explanare, ex- + planus."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: explanation",
+          "url": "https://www.etymonline.com/word/explanation",
+          "claim": "Explanation derives from Latin explanationem, a noun of action from explanare."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: explanatory",
+          "url": "https://www.etymonline.com/word/explanatory",
+          "claim": "Explanatory is from or modeled on Late Latin explanatorius."
+        }
+      ]
+    },
+    {
+      "family_id": "know",
+      "etymological_base": "Old English cnawan; Proto-Germanic knew-; PIE gno-",
+      "interpretation": "Know is an inherited strong verb with past knew and past participle known. Knowledge is an Old English noun with an obscure second element; knowledgeable has an older “capable of being known” sense and a later “having knowledge” sense, probably a new formation from knowledge. Unknowing is un- + present participle of know.",
+      "review_recommendation": "Keep known as inflection, not derivation. Do not segment knowledge as know + -ledge. Preserve both senses of knowledgeable and the participial basis of unknowing/unknowingly.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: know",
+          "url": "https://www.etymonline.com/word/know",
+          "claim": "Know is Old English cnawan, a class VII strong verb."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: knowledge",
+          "url": "https://www.etymonline.com/word/knowledge",
+          "claim": "Knowledge is Old English cnawlece; the second element is obscure and may be Scandinavian."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: knowledgeable",
+          "url": "https://www.etymonline.com/word/knowledgeable",
+          "claim": "Knowledgeable originally meant capable of being known from knowledge + -able; the modern sense is probably a new formation."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: knowing",
+          "url": "https://www.etymonline.com/word/knowing",
+          "claim": "Knowing is a present-participle adjective from know."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: unknowing",
+          "url": "https://www.etymonline.com/word/unknowing",
+          "claim": "Unknowing is un- + the present participle of know."
+        }
+      ]
+    },
+    {
+      "family_id": "science",
+      "etymological_base": "Latin scientia / scire via Old French",
+      "interpretation": "Science entered through Old French from Latin scientia. Scientist was coined in English in 1834 as a hybrid from Latin scientia by analogy with artist. Scientific entered through French/Medieval Latin scientificus; scientifically is based on the adjective.",
+      "review_recommendation": "Keep science, scientist, and scientific as historically distinct formations; do not infer a simple science + -ist or science + -ific English chain.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: science",
+          "url": "https://www.etymonline.com/word/science",
+          "claim": "Science entered from Old French science and Latin scientia, from sciens/scire."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: scientist",
+          "url": "https://www.etymonline.com/word/scientist",
+          "claim": "Scientist was coined in English in 1834 from Latin scientia by analogy with artist."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: scientific",
+          "url": "https://www.etymonline.com/word/scientific",
+          "claim": "Scientific entered from French scientifique and Medieval Latin scientificus."
+        }
+      ]
+    },
+    {
+      "family_id": "strong",
+      "etymological_base": "Old English strang; Proto-Germanic strangaz",
+      "interpretation": "Strong is inherited from Old English. Strongly is strong + -ly; strength is an inherited Germanic abstract noun related to strong, not a simple modern English strong + -th operation; strengthen is strength + -en; strengthening is a verbal noun/participle.",
+      "review_recommendation": "Preserve strength as a historical cognate/abstract noun and strengthen as a derivative from strength. Keep strengthening in the verbal-noun/inflectional layer.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: strong",
+          "url": "https://www.etymonline.com/word/strong",
+          "claim": "Strong is inherited from Old English strang and Proto-Germanic strangaz."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: strongly",
+          "url": "https://www.etymonline.com/word/strongly",
+          "claim": "Strongly is from strong + -ly."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: strengthen",
+          "url": "https://www.etymonline.com/word/strengthen",
+          "claim": "Strengthen is strength + -en; strength derives from Old English strengþu."
+        }
+      ]
+    },
+    {
+      "family_id": "train",
+      "etymological_base": "Old French trainer; Vulgar Latin trag(i)nare; Latin trahere",
+      "interpretation": "Train in the instructional verb sense developed in English from the older noun/verb senses of drawing or dragging. Trainer is an agent noun; trainee is train + -ee; training is a verbal noun with sense evolution; retrain is re- + train.",
+      "review_recommendation": "Preserve the noun-to-verb development of train, the agent/recipient distinction trainer vs trainee, and the verbal-noun/participle status of training/trained.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: train",
+          "url": "https://www.etymonline.com/word/train",
+          "claim": "Train (verb) in the instructional sense developed from earlier senses of drawing/manipulating into a desired form."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: trainer",
+          "url": "https://www.etymonline.com/word/trainer",
+          "claim": "Trainer is an agent noun from train (verb)."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: trainee",
+          "url": "https://www.etymonline.com/word/trainee",
+          "claim": "Trainee is train (verb, instruct) + -ee."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: training",
+          "url": "https://www.etymonline.com/word/training",
+          "claim": "Training is a verbal noun from train (verb), with later instructional/athletic senses."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: retrain",
+          "url": "https://www.etymonline.com/word/retrain",
+          "claim": "Retrain is re- + train."
+        }
+      ]
+    },
+    {
+      "family_id": "differ",
+      "etymological_base": "Latin differre via Old French differer",
+      "interpretation": "Differ entered through Old French/Latin. Different and difference also entered through French/Latin; differentiate derives from Medieval Latin differentiare; differentiation is a noun of action from differentiate; undifferentiated is un- + the past participle.",
+      "review_recommendation": "Preserve borrowing/history relations for different and difference. Keep differentiate/differentiation and undifferentiated as separately typed pathways; no direct English differ → different edge by spelling alone.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: differ",
+          "url": "https://www.etymonline.com/word/differ",
+          "claim": "Differ entered from Old French differer and Latin differre."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: different",
+          "url": "https://www.etymonline.com/word/different",
+          "claim": "Different entered from Old French different and Latin differentem."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: difference",
+          "url": "https://www.etymonline.com/word/difference",
+          "claim": "Difference entered from Old French difference and Latin differentia."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: differentiate",
+          "url": "https://www.etymonline.com/word/differentiate",
+          "claim": "Differentiate derives from Medieval Latin differentiatus/differentiare from Latin differentia."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: differentiation",
+          "url": "https://www.etymonline.com/word/differentiation",
+          "claim": "Differentiation is a noun of action from differentiate."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: undifferentiated",
+          "url": "https://www.etymonline.com/word/undifferentiated",
+          "claim": "Undifferentiated is un- + the past participle of differentiate."
+        }
+      ]
+    },
+    {
+      "family_id": "inform",
+      "etymological_base": "Latin informare via Old French informer",
+      "interpretation": "Inform entered through Old French/Latin. Information is a French/Latin noun of action from informare; informative is a Medieval Latin borrowing; informational is information + -al; misinform is mis- + inform; misinformation is mis- + information.",
+      "review_recommendation": "Preserve historical borrowing for information and informative. Keep the English prefixal branches misinform and misinformation separate, and attach informational to the noun information.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Online Etymology Dictionary: inform",
+          "url": "https://www.etymonline.com/word/inform",
+          "claim": "Inform entered from Old French informer and Latin informare."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: information",
+          "url": "https://www.etymonline.com/word/information",
+          "claim": "Information entered from Old French informacion and Latin informationem."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: informative",
+          "url": "https://www.etymonline.com/word/informative",
+          "claim": "Informative derives from Medieval Latin informativus."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: informational",
+          "url": "https://www.etymonline.com/word/informational",
+          "claim": "Informational is information + -al."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: misinform",
+          "url": "https://www.etymonline.com/word/misinform",
+          "claim": "Misinform is mis- + inform."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: misinformation",
+          "url": "https://www.etymonline.com/word/misinformation",
+          "claim": "Misinformation is mis- + information."
+        }
+      ]
+    }
+  ]
+}

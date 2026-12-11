@@ -17,7 +17,9 @@
 | uselessly | adverb | Listed as a related form under *useless*. | Candidate useless#adjective → uselessly#adverb; verify lexical/POS record. |
 | uselessness | noun | Listed as a related form under *useless*. | Candidate useless#adjective → uselessness#noun; verify lexical/POS record. |
 | usable | adjective | Late 14th century from Old French *usable*; not common before c. 1840, when probably re-formed from English *use + -able*. | Two-stage history: early borrowing and later English re-formation. Preserve both. |
+| reuse | verb / noun | Verb 1843 and noun 1850, re- + use. | Explicit prefixal verb and noun; preserve POS nodes separately. |
 | reusable | adjective | 1922, from re- “again” + usable. | Candidate usable#adjective → reusable#adjective. |
+| reuseable | adjective | Wiktionary lists this as an alternative spelling of reusable. | Spelling variant, not a separate derivational lemma. |
 | unusable | adjective | Listed as a related form under *usable*. | Candidate un- + usable; verify exact lexical entry and sense. |
 | usage | noun | c. 1300, from Anglo-French/Old French *usage*, from *us*, from Latin *usus*. | Historical borrowing; not automatically English use + -age. |
 | user | noun | c. 1400, agent noun from *use* (verb). | Strong candidate use#verb → user#noun. |
@@ -37,7 +39,9 @@
 | usefulness | noun | useful#adjective | Candidate; verify lexical/POS row |
 | uselessly | adverb | useless#adjective | Candidate; verify lexical/POS row |
 | uselessness | noun | useless#adjective | Candidate; verify lexical/POS row |
+| reuse | verb/noun | use#verb / use#noun | Explicit re- + use; separate POS/senses |
 | reusable | adjective | usable#adjective | Explicit re- + usable |
+| reuseable | adjective | reusable#adjective | Alternative spelling only; do not create a duplicate lemma node |
 | utilization | noun | utilize#verb | Explicit noun of action |
 | usable | adjective | Old French usable; later possible English use + -able re-formation | Preserve borrowing and re-formation analyses |
 | usage | noun | Old French usage | Borrowing, not automatic English suffixation |
@@ -52,7 +56,7 @@
 3. *Usable* has a layered history: it was borrowed from Old French, then probably re-formed from English *use + -able* around the 19th century. Store both historical and later synchronic evidence where supported.
 4. *Misuse* has both prefixal English structure and French contribution. Preserve its noun and verb senses separately.
 5. *Utilize*, *utilization*, and *utility* share Latin *uti/utilis* background with *use*, but *utilize* entered through French/Italian and *utility* through French/Latin. They are not automatically English derivations from *use*.
-6. *Reusable* is based on *usable*, not directly on the verb *use*. No candidate edge is approved for production.
+6. *Reusable* is based on *usable*, not directly on the verb *use*. *Reuse* is re- + use (verb and noun); *reuseable* is an alternative spelling of *reusable*, not a distinct derivational form. No candidate edge is approved for production.
 
 ## Sources
 
@@ -68,3 +72,6 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [utilize](https://www.etymonline.com/word/utilize)
 - [utilization](https://www.etymonline.com/word/utilization)
 - [utility](https://www.etymonline.com/word/utility)
+- [reuse](https://www.etymonline.com/word/reuse)
+- [reusable](https://www.etymonline.com/word/reusable)
+- [reuseable](https://en.wiktionary.org/wiki/reuseable)

@@ -13,7 +13,6 @@ import argparse
 import csv
 import gzip
 import hashlib
-import heapq
 import json
 from collections import Counter, defaultdict
 from pathlib import Path

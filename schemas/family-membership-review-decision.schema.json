@@ -316,10 +316,39 @@
       "if": {
         "properties": {
           "learner_facing_review_status": {
-            "enum": [
-              "approved",
-              "rejected"
-            ]
+            "const": "approved"
+          }
+        },
+        "required": [
+          "learner_facing_review_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "const": "accept"
+          },
+          "learner_facing_reviewer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "learner_facing_reviewed_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "decision",
+          "learner_facing_reviewer",
+          "learner_facing_reviewed_at"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "learner_facing_review_status": {
+            "const": "rejected"
           }
         },
         "required": [
@@ -335,13 +364,9 @@
           "learner_facing_reviewed_at": {
             "type": "string",
             "format": "date-time"
-          },
-          "decision": {
-            "const": "accept"
           }
         },
         "required": [
-          "decision",
           "learner_facing_reviewer",
           "learner_facing_reviewed_at"
         ]

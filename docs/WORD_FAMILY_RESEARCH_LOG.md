@@ -360,3 +360,10 @@
 - Found a distinct acronym use of `adspection` meaning “advice and inspection.” This is not evidence for the separate rare lexical analysis `ad-` + `inspection`; that formation still lacks independent corroboration and remains E2/pending.
 - For `retrodict` and `chronoportation`, published examples support attested usage, but explicit etymological segmentation remains primarily community-dictionary sourced. Keep register and coinage context and do not promote these edges automatically.
 - No preassessment, decision ledger, family boundary, production edge, or vocabulary record was approved or changed.
+
+
+## 2026-12-11: Midibus formation-shape clarification
+
+- Added independent academic context to `docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md`.
+- The evidence describes *midibus* as wordplay on *minibus* and the idea of *midway*, naming a bus class between a minibus and a full-size bus. This supports a model-word/contrastive relation but does not establish a routine additive `mid-` + `minibus` morpheme boundary.
+- The candidate should be reviewed as analogical/contrastive rather than assumed direct affixation. No approval or ledger change was made.

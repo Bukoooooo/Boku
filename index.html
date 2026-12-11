@@ -1480,12 +1480,145 @@ body.radio-bloom .word-pending-note{background:rgba(255,255,255,.07);border-colo
  body.radio-bloom #mobileSettingsPage .mobile-settings-close{background:#321b52;border:1px solid rgba(226,183,255,.25);color:#fff7ff}
 }
 
+
+
+/* Tactile Motion: warm paper, layered stationery and gentle physical feedback. */
+body.tactile-motion{
+ --bg:#e9e2d5;--panel:#f7f1e6;--panel2:#eee5d6;--text:#302a25;--muted:#786e62;
+ --line:#d2c4b1;--accent:#a85e45;--good:#47765d;--bad:#b34e46;
+ background:
+  radial-gradient(ellipse at 12% 4%,rgba(255,255,255,.8),transparent 34%),
+  radial-gradient(ellipse at 92% 18%,rgba(194,157,119,.20),transparent 34%),
+  linear-gradient(145deg,#e9e2d5 0%,#ded3c2 55%,#eee7dc 100%);
+ background-attachment:fixed;
+}
+body.tactile-motion:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.24;
+ background-image:
+  radial-gradient(rgba(91,67,45,.17) .55px,transparent .8px),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.18) 0,rgba(255,255,255,.18) 1px,transparent 1px,transparent 4px);
+ background-size:7px 7px,100% 4px;
+}
+body.tactile-motion header{
+ background:linear-gradient(145deg,rgba(250,245,235,.98),rgba(235,224,207,.98));
+ border-bottom:1px solid #cdbba4;
+ box-shadow:0 8px 26px rgba(73,54,36,.10);
+}
+body.tactile-motion .brand img{filter:drop-shadow(0 3px 3px rgba(72,52,34,.16))}
+body.tactile-motion .header-nav{border-color:#d2c4b1}
+body.tactile-motion .navtabs button,
+body.tactile-motion header .header-nav button{
+ background:linear-gradient(155deg,#fbf7ef,#eae0d1);
+ border:1px solid #d4c5b2;color:#574a3e;border-radius:10px;
+ box-shadow:0 2px 0 #d1c1ad,0 4px 10px rgba(74,54,35,.07);
+}
+body.tactile-motion .navtabs button:active,
+body.tactile-motion header .header-nav button:active{transform:translateY(2px);box-shadow:0 0 0 #d1c1ad}
+body.tactile-motion .navtabs button.active,
+body.tactile-motion header .header-nav button.active,
+body.tactile-motion button.primary{
+ background:linear-gradient(145deg,#b66d52,#98513e);
+ border:1px solid #8d4b39;color:#fffaf3;
+ box-shadow:0 3px 0 #75402f,0 6px 13px rgba(103,59,43,.17);
+}
+body.tactile-motion button:hover{border-color:#a85e45}
+body.tactile-motion input,body.tactile-motion select,body.tactile-motion textarea{
+ background:linear-gradient(145deg,#fffaf1,#f0e7d9);
+ border:1px solid #d0c0aa;color:#302a25;border-radius:9px;
+ box-shadow:inset 0 1px 2px rgba(83,61,39,.06);
+}
+body.tactile-motion input:focus,body.tactile-motion select:focus,body.tactile-motion textarea:focus,
+body.tactile-motion button:focus-visible{outline-color:#a85e45}
+body.tactile-motion .toolbar,
+body.tactile-motion .toolbar.separated .field,
+body.tactile-motion .word-card,
+body.tactile-motion .word-history-panel,
+body.tactile-motion .lesson-panel,
+body.tactile-motion .add-panel,
+body.tactile-motion .home-explore{
+ background:linear-gradient(150deg,rgba(251,247,239,.98),rgba(239,230,216,.98));
+ border:1px solid #d4c5b2;border-radius:13px;
+ box-shadow:0 5px 0 rgba(194,177,154,.48),0 12px 24px rgba(75,57,39,.09);
+}
+body.tactile-motion .word-card{
+ position:relative;isolation:isolate;
+ animation:tactile-card-arrive .34s cubic-bezier(.2,.75,.25,1) both;
+}
+body.tactile-motion .word-card:before{
+ content:"";position:absolute;inset:5px;border:1px solid rgba(166,137,104,.20);
+ border-radius:9px;pointer-events:none;z-index:-1;
+}
+body.tactile-motion .featured-word-panel,
+body.tactile-motion .part-legend,
+body.tactile-motion .practice-row,
+body.tactile-motion .morph-card,
+body.tactile-motion .rule,
+body.tactile-motion .lesson-quiz{
+ background:linear-gradient(145deg,#f3eadc,#e8dccb);
+ border:1px solid #d0bea7;border-radius:10px;
+ box-shadow:inset 0 1px rgba(255,255,255,.75),0 3px 8px rgba(75,57,39,.06);
+}
+body.tactile-motion .chunks{color:#8d503d;font-family:Georgia,serif;letter-spacing:.01em}
+body.tactile-motion .word{font-family:Georgia,serif;letter-spacing:-.025em}
+body.tactile-motion .browse-word-tile,
+body.tactile-motion .topic-card{
+ background:linear-gradient(150deg,#fbf7ef,#eee4d5);
+ border:1px solid #d3c2ad;border-radius:10px;
+ box-shadow:0 2px 0 rgba(194,177,154,.65),0 5px 12px rgba(75,57,39,.06);
+}
+body.tactile-motion .browse-word-tile:hover,
+body.tactile-motion .topic-card:hover{
+ background:linear-gradient(145deg,#fffaf1,#ead7c4);
+ border-color:#b77a60;color:#754330;transform:translateY(-2px);
+}
+body.tactile-motion .browse-letter-heading{color:#98513e;font-family:Georgia,serif}
+body.tactile-motion .browse-alphabet{
+ background:rgba(248,242,231,.94);border:1px solid #d4c5b2;
+ box-shadow:0 3px 10px rgba(75,57,39,.06);
+}
+body.tactile-motion .tag{border:1px solid #d0bda6;background:#eee3d3;color:#655648;border-radius:5px}
+body.tactile-motion .answer-input-wrap input,
+body.tactile-motion .practice-entry input{background:#fffaf1;border-color:#cdbba4}
+body.tactile-motion .answer-input-wrap .answer-check.primary{
+ background:linear-gradient(145deg,#b66d52,#98513e);color:#fffaf3;border-color:#8d4b39;
+ box-shadow:0 2px 0 #75402f;
+}
+body.tactile-motion .mobile-bottom-nav,
+body.tactile-motion .mobile-more-panel{
+ background:linear-gradient(150deg,rgba(250,245,235,.99),rgba(231,219,202,.99));
+ border-color:#cdbba4;box-shadow:0 -5px 20px rgba(73,54,36,.13);
+}
+body.tactile-motion .mobile-bottom-nav button.active{color:#98513e}
+body.tactile-motion .mobile-more-panel button{background:#f6eee2;border:1px solid #d4c5b2;color:#574a3e}
+body.tactile-motion .mobile-more-panel button.primary{background:linear-gradient(145deg,#b66d52,#98513e);color:#fffaf3}
+body.tactile-motion .header-controls{border-color:#d2c4b1}
+body.tactile-motion .word-family{border-color:#d2c4b1}
+body.tactile-motion .featured-word-panel .word-card{border-color:#b98a70}
+body.tactile-motion .word-pending-note{background:#eee3d3;border-color:#d0bda6;color:#786e62}
+body.tactile-motion .word-open:hover{color:#98513e}
+@keyframes tactile-card-arrive{
+ from{opacity:.65;transform:translateY(7px) scale(.992)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+@media(max-width:600px){
+ body.tactile-motion header{background:linear-gradient(155deg,#fbf7ef,#e9ddcb)}
+ body.tactile-motion .word-card,body.tactile-motion .lesson-panel{border-radius:12px}
+ body.tactile-motion #mobileSettingsPage{background:linear-gradient(145deg,#eee5d7,#e2d5c3)}
+ body.tactile-motion #mobileSettingsPage .mobile-settings-header{background:linear-gradient(145deg,#fbf7ef,#e9ddcb);border-bottom:1px solid #d2c4b1}
+ body.tactile-motion #mobileSettingsPage .mobile-settings-close{background:#f1e5d6;border:1px solid #d0bda6;color:#574a3e}
+}
+@media(prefers-reduced-motion:reduce){
+ body.tactile-motion *,body.tactile-motion *:before,body.tactile-motion *:after{
+  animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;
+ }
+}
+
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><button type="button" id="mobileHeaderSearch" class="mobile-header-search" aria-label="Search words"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span>Search</span></button></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
 <button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="headerControls">⚙ Settings</button><section id="headerControls" class="header-controls hidden" aria-label="Audio and display settings">
  <div class="field"><label for="voice">Audio voice</label><select id="voice"><option value="">Default English voice</option></select></div>
- <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="light">Bright</option><option value="midnight-purple">Midnight Purple</option><option value="ocean-blue">Ocean Blue</option><option value="forest-green">Forest Green</option><option value="rose-quartz">Rose Quartz</option><option value="portfolio-noir">Portfolio Noir</option><option value="darkroom">Darkroom</option><option value="radio-bloom">Radio Bloom</option></select></div>
+ <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="light">Bright</option><option value="midnight-purple">Midnight Purple</option><option value="ocean-blue">Ocean Blue</option><option value="forest-green">Forest Green</option><option value="rose-quartz">Rose Quartz</option><option value="portfolio-noir">Portfolio Noir</option><option value="darkroom">Darkroom</option><option value="radio-bloom">Radio Bloom</option><option value="tactile-motion">Tactile Motion</option></select></div>
  <div class="field"><label for="brightness">Brightness · <span id="brightLabel">100%</span></label><input id="brightness" type="range" min="65" max="125" value="100"></div>
  <div class="field setting-check"><label for="highlightPartsDefault">Highlight verified Prefix / Suffix by default</label><input id="highlightPartsDefault" type="checkbox"></div>
  </section><div class="navtabs header-nav"><div class="navtabs-main"><button id="tabWords" class="active">Home</button><button id="tabTopics" type="button">Vocabulary Topics</button><button id="tabBrowse" type="button">Browse</button><button id="tabBuild">Prefixes &amp; Suffixes</button><button id="tabPartPractice">Suffix and Prefix Practice List</button><button id="tabTransform">Spelling Transformations</button><button id="tabCheat">Spelling Rules and Explanations</button><button id="addToggle" type="button">＋ Add Word</button></div>
@@ -4276,7 +4409,7 @@ document.addEventListener('click',event=>{if(!$('headerWordSearchWrap').contains
 
 
 
-function applyTheme(value){['light','midnight-purple','ocean-blue','forest-green','rose-quartz','portfolio-noir','darkroom','radio-bloom'].forEach(name=>document.body.classList.toggle(name,value===name));const colors={'midnight-purple':'#191925','ocean-blue':'#172536','forest-green':'#17251f','rose-quartz':'#281923','portfolio-noir':'#020203','darkroom':'#101010','radio-bloom':'#24104b','light':'#eef0f4'};const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=colors[value]||'#17191e';}
+function applyTheme(value){['light','midnight-purple','ocean-blue','forest-green','rose-quartz','portfolio-noir','darkroom','radio-bloom','tactile-motion'].forEach(name=>document.body.classList.toggle(name,value===name));const colors={'midnight-purple':'#191925','ocean-blue':'#172536','forest-green':'#17251f','rose-quartz':'#281923','portfolio-noir':'#020203','darkroom':'#101010','radio-bloom':'#24104b','tactile-motion':'#e9e2d5','light':'#eef0f4'};const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=colors[value]||'#17191e';}
 $('theme').onchange=()=>{applyTheme($('theme').value);persist();};
 $('brightness').oninput=()=>{$('brightLabel').textContent=$('brightness').value+'%';document.body.style.filter=`brightness(${$('brightness').value/100})`};
 function openAddWordWindow(){

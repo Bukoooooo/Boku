@@ -32,7 +32,7 @@ input[type=text]{min-width:0}input:focus,select:focus,button:focus-visible{outli
 .featured-word-panel .word-card{margin:0;border-color:var(--accent)}
 .word-open{display:inline-flex;align-items:center;min-width:0;padding:0;border:0;border-radius:4px;background:transparent;color:inherit;text-align:left;line-height:inherit;cursor:pointer;touch-action:manipulation}
 .word-open:hover{border:0;color:var(--accent)}.word-open:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.word-history-panel{margin:12px 0 22px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.word-browse-panel{margin-top:14px}.word-history-panel{margin:12px 0 22px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
 .word-history-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 8px}
 .word-history-heading strong{font-size:14px;letter-spacing:.2px}.word-history-heading span{font-size:12px;color:var(--muted)}
 .word-history-list{display:grid;gap:10px}.word-history-list .word-card{margin:0}
@@ -158,13 +158,14 @@ header .header-nav #addToggle{margin-left:auto}
 
 <section id="wordSection">
 <section id="featuredWordPanel" class="featured-word-panel" aria-label="Selected word">
- <div class="featured-word-heading"><strong>Selected Word</strong><span id="featuredWordHint">Your active WordCard</span></div>
+ <div class="featured-word-heading"><strong>Your active WordCard</strong><span id="featuredWordHint">Your active WordCard</span></div>
  <div id="featuredWordCard" aria-live="polite"></div>
 </section>
 <section id="wordHistoryPanel" class="word-history-panel" aria-label="Recently viewed words">
  <div class="word-history-heading"><strong>Viewing History</strong><span id="wordHistoryHint">Previous WordCards appear here</span></div>
  <div id="wordHistoryList" class="word-history-list"><p class="word-history-empty">Words you open will appear here, newest first.</p></div>
 </section>
+<section id="wordBrowsePanel" class="word-browse-panel hidden" aria-label="Word search and category results">
 <div class="summary" id="summary"></div>
  <nav id="wordPagination" class="pagination" aria-label="Vocabulary pages">
   <button id="prevPage" type="button">← Previous</button>
@@ -184,6 +185,7 @@ header .header-nav #addToggle{margin-left:auto}
  <div class="actions"><button id="saveNew" class="primary">Add to list</button><button id="cancelAdd">Cancel</button><span id="addFeedback" class="small"></span></div>
 </section>
 <div id="wordList"></div>
+</section>
 </section>
 <section id="buildSection" class="hidden">
  <div class="lesson-panel">
@@ -2708,35 +2710,32 @@ function openWordCard(target,fromBrowseList){
 function openFamilyWord(target,fromBrowseList){openWordCard(target,fromBrowseList);}
 function render(){
  const q=$('search').value.trim().toLowerCase(),f=$('filter').value;
- const list=words.filter(w=>(!q||w.word.toLowerCase().includes(q))&&(f==='all'||(f==='favorites'?favorites.has(BokuWordCard.favoriteKey(w.word)):(f==='custom'?w.custom:!w.custom&&w.group===+f))));
- const pageCount=Math.max(1,Math.ceil(list.length/WORDS_PER_PAGE));
- currentPage=Math.min(currentPage,pageCount-1);
- const start=currentPage*WORDS_PER_PAGE,end=Math.min(start+WORDS_PER_PAGE,list.length);
- const pageItems=list.slice(start,end);
- $('summary').textContent=list.length
-  ? `Showing ${start+1}–${end} of ${list.length.toLocaleString()} matching words · ${words.length.toLocaleString()} total · ${favorites.size} favorites`
-  : `No matching words · ${words.length.toLocaleString()} total · ${favorites.size} favorites`;
- $('wordList').innerHTML=pageItems.map(renderWordCard).join('')||'<p class="muted">No words match this filter.</p>';
- $('pageInfo').textContent=`Page ${currentPage+1} of ${pageCount}`;
- $('prevPage').disabled=currentPage===0;
- $('nextPage').disabled=currentPage>=pageCount-1;
+ const browsing=Boolean(q)||f!=='all';
+ $('wordBrowsePanel').classList.toggle('hidden',!browsing);
+ if(browsing){
+  const list=words.filter(w=>(!q||w.word.toLowerCase().includes(q))&&(f==='all'||(f==='favorites'?favorites.has(BokuWordCard.favoriteKey(w.word)):(f==='custom'?w.custom:!w.custom&&w.group===+f))));
+  const pageCount=Math.max(1,Math.ceil(list.length/WORDS_PER_PAGE));
+  currentPage=Math.min(currentPage,pageCount-1);
+  const start=currentPage*WORDS_PER_PAGE,end=Math.min(start+WORDS_PER_PAGE,list.length);
+  const pageItems=list.slice(start,end);
+  $('summary').textContent=list.length
+   ? `Showing ${start+1}–${end} of ${list.length.toLocaleString()} matching words · ${words.length.toLocaleString()} total · ${favorites.size} favorites`
+   : `No matching words · ${words.length.toLocaleString()} total · ${favorites.size} favorites`;
+  $('wordList').innerHTML=pageItems.map(renderWordCard).join('')||'<p class="muted">No words match this filter.</p>';
+  $('pageInfo').textContent=`Page ${currentPage+1} of ${pageCount}`;
+  $('prevPage').disabled=currentPage===0;
+  $('nextPage').disabled=currentPage>=pageCount-1;
+  bindWordCardActions($('wordList'));
+ }else{
+  $('summary').textContent='';
+  $('wordList').innerHTML='';
+  $('pageInfo').textContent='';
+ }
  renderSelectedWord();
  renderWordHistory();
- bindWordCardActions($('wordList'));
 }
 function bindWordCardActions(container){
  if(!container)return;
- // Bind each word heading directly. The word must open the permanent active
- // WordCard even when it lives inside a repeated/search-results card list.
- container.querySelectorAll('[data-open-word]').forEach(control=>{
-  if(control.dataset.openWordBound==='true')return;
-  control.dataset.openWordBound='true';
-  control.addEventListener('click',event=>{
-   event.preventDefault();
-   event.stopPropagation();
-   openWordCard(control.dataset.openWord,container.id==='wordList');
-  });
- });
  // Bind the tiny morphology letter directly after each card render.
  container.querySelectorAll('[data-parts-toggle]').forEach(control=>{
   if(control.dataset.partsToggleBound==='true')return;
@@ -2759,6 +2758,12 @@ function bindWordCardActions(container){
  if(container.dataset.wordCardActionsBound==='true')return;
  container.dataset.wordCardActionsBound='true';
  container.addEventListener('click',event=>{
+  const wordTarget=event.target.closest('[data-open-word]');
+  if(wordTarget&&container.contains(wordTarget)){
+   event.preventDefault();
+   openWordCard(wordTarget.dataset.openWord,container.id==='wordList');
+   return;
+  }
   const target=event.target.closest('[data-audio],[data-part-audio],[data-fav],[data-check],[data-edit],[data-family-word]');
   if(!target||!container.contains(target))return;
   if(target.hasAttribute('data-audio')){
@@ -2811,7 +2816,7 @@ $('settingsToggle').onclick=()=>{const panel=$('headerControls'),opening=panel.c
 
 $('theme').onchange=()=>document.body.classList.toggle('light',$('theme').value==='light');
 $('brightness').oninput=()=>{$('brightLabel').textContent=$('brightness').value+'%';document.body.style.filter=`brightness(${$('brightness').value/100})`};
-$('addToggle').onclick=()=>$('addPanel').classList.toggle('hidden');$('cancelAdd').onclick=()=>$('addPanel').classList.add('hidden');
+$('addToggle').onclick=()=>{$('wordBrowsePanel').classList.remove('hidden');$('addPanel').classList.toggle('hidden');};$('cancelAdd').onclick=()=>$('addPanel').classList.add('hidden');
 $('saveNew').onclick=()=>{const word=$('newWord').value.trim(),chunks=$('newChunks').value.split('|').map(x=>x.trim()).filter(Boolean),definition=$('newDef').value.trim(),root=$('newRoot').value.trim()||word,rootExample=$('newRootExample').value.trim();const fb=$('addFeedback');if(!word||!chunks.length){fb.textContent='Enter a word and its chunks.';return}if(!/^[A-Za-z][A-Za-z'-]*$/.test(word)||chunks.join('').toLowerCase()!==word.toLowerCase()){fb.textContent='Check the word and make sure the chunks join to spell it exactly.';return}if(words.some(w=>w.word.toLowerCase()===word.toLowerCase())){fb.textContent='That word is already on the list.';return}custom.push({word,definition,chunks,root,rootExample,group:0});persist();location.reload()};
 
 const morphs=[

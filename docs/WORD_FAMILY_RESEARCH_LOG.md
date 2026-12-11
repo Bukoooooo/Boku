@@ -612,3 +612,13 @@
 - `connect`: documented that `connection` is a borrowing predating the English verb in its recorded history; `disconnect` may be a back-formation from `disconnection`; and `connective → connectivity`, `connector`, and `reconnect` have clearer English formation histories.
 - All interpretations are research-only. No named-family seed, graph edge, review ledger, POS record, or production data was changed or approved.
 - Sources: Online Etymology Dictionary entries linked in the case-study note (accessed 2026-12-12).
+
+
+## 2026-12-12: Create / creation / creative family case study
+
+- Added [CREATE_CREATION_CREATIVE_FAMILY_CASE_STUDY_2026-12-12.md](CREATE_CREATION_CREATIVE_FAMILY_CASE_STUDY_2026-12-12.md).
+- Distinguished the clearest English derivations (`create → creative → creativity`, plus candidate `creative → creatively`) from historical borrowings (`creation`, `creator`, `creature`) sharing Latin `creare/creatus` material.
+- Separated the two verb senses of `recreate` (“create anew” vs “refresh/restore”) and the related noun senses of `recreation` (“leisure/refreshment” vs “re-creation”). Their spelling overlap must not collapse distinct lexical senses.
+- Left `procreate` direction unresolved because the source describes it as a possible back-formation from `procreation` or a borrowing from Latin; `procreative` is a clearer English `-ive` candidate.
+- Preserved POS and sense distinctions throughout. This is research-only: no named-family seeds, graph edges, human decisions, approvals, or production data were changed.
+- Sources: Online Etymology Dictionary entries for create, creation, creative, creator, creature, recreate, recreation, procreate, procreation, and procreative; cross-check against Skeat's etymological dictionary as surfaced in the research search (accessed 2026-12-12).

@@ -1011,3 +1011,11 @@ Next work continues with evidence-backed review of the remaining high-signal aff
 - Independent lexical evidence now explicitly supports `ductal → panantigen` (Wiktionary: `para- + ductal`), `epigenomic → pharmacoepigenome` (Wiktionary: `pharmaco- + epigenomic`, retaining the adjective-to-noun POS transition), and `translocon → dislocon` (Wiktionary: `dis- + translocon`, with specialist literature explaining the ERAD naming contrast).
 - These findings supersede the corresponding unresolved/partial descriptions in the earlier P3 spot-check, but do not change any proposal decision or source annotation.
 - No approvals, rejections, family edges, production vocabulary, application files, or `main` changes were made. All 188 boundary proposals remain pending.
+
+
+## 2026-12-11 research checkpoint: MorphyNet origin provenance
+
+- Added `docs/MORPHYNET_EXTRACTION_AND_ENRICHMENT_PROVENANCE_REVIEW.md` and logged the finding that MorphyNet derivational records can come from direct Wiktionary morphology-template extraction or cross-lingual derivational enrichment.
+- The primary paper reports a 3% derivation increase for English from enrichment (25.6% across all languages). Therefore, row-level Wiktionary template evidence must not be assumed for every English TSV record.
+- The next source audit must classify row origin only after evidence: direct extraction, cross-lingual enrichment candidate, source-row anomaly, or unresolved. These are provenance labels, not edge approvals.
+- Current research branch remains isolated. All 188 boundary proposals remain pending; no approvals or rejections; no source-row, POS, family, learner-facing, app, or `main` changes.

@@ -282,3 +282,14 @@
 - The named-family audit finds all 40 expected forms across five diagnostic families. The necessary family remains split into two exploratory clusters, supporting a pending shared-root review under Latin necesse with multiple English anchors and no invented direct necessary -> necessity edge.
 - The directed family compiler emits 0 approved families because data/research/family_boundary_decisions.json remains empty. This is the expected safe result.
 - Workflow tests, syntax checks, and all research artifact generation passed. No production vocabulary, metadata, app code, offline assets, or main branch was changed.
+
+
+## 2026-12-11: Syllabification source semantics and reuse audit
+
+- Added `docs/SYLLABIFICATION_SOURCE_SEMANTICS_AND_REUSE_AUDIT.md`.
+- Separated syllable count, orthographic syllable division, phonetic syllabification, and learner-facing visual spelling chunks as distinct data concepts.
+- Evaluated Wolfram's paired written/phonetic syllable dataset (>74,000 words). Its resource page does not state a separate reuse licence, and Wolfram's general terms prohibit systematic extraction/bulk downloading and use with AI-powered tools without separate licensing. It is not approved for Boku ingestion.
+- Evaluated RhymeNet (201,000 words; 134,303 phonetic divisions; 91,057 written divisions; 24,360 overlap). Its author describes subjective phonetic boundary choices, and the inspected public repository has no explicit licence. No redistribution without author permission and upstream-rights review.
+- Confirmed CMUdict/pysyllables are count/pronunciation evidence, not orthographic syllable-boundary data. Keep pronunciation variants and count conflicts explicit.
+- The existing 10,865-word coverage audit remains unchanged: 9,698 have counts, 983 missing words have unambiguous count candidates, 8 require pronunciation-variant review, and 176 require manual pronunciation research.
+- No syllable values, production metadata, approvals, or application files were changed. No changes to `main`.

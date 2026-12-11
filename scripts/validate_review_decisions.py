@@ -75,6 +75,8 @@ def main():
 
     graph = load_json(args.graph)
     manifest = load_json(args.manifest)
+    if not isinstance(graph, dict) or not isinstance(manifest, dict):
+        raise ValueError("graph and manifest inputs must be JSON objects")
     edge_records = records_from(load_json(args.edge_decisions), "edge decisions")
     membership_records = records_from(load_json(args.membership_decisions), "membership decisions")
     edge_schema = load_json(args.edge_schema)
@@ -100,14 +102,20 @@ def main():
         errors.append("graph: missing review-only/no-automatic-approval policy flags")
     graph_edges = {}
     duplicate_graph_edges = set()
-    for edge in graph.get("edges", []):
+    for edge_index, edge in enumerate(graph.get("edges", [])):
+        if not isinstance(edge, dict):
+            errors.append("graph: edge[%d] is not an object" % edge_index)
+            continue
         edge_id = edge.get("edge_id")
         if edge_id in graph_edges:
             duplicate_graph_edges.add(edge_id)
         graph_edges[edge_id] = edge
     graph_nodes = {}
     duplicate_graph_nodes = set()
-    for node in graph.get("nodes", []):
+    for node_index, node in enumerate(graph.get("nodes", [])):
+        if not isinstance(node, dict):
+            errors.append("graph: node[%d] is not an object" % node_index)
+            continue
         node_id = node.get("node_id")
         if node_id in graph_nodes:
             duplicate_graph_nodes.add(node_id)
@@ -121,6 +129,9 @@ def main():
     edge_decision_ids = set()
     for index, record in enumerate(edge_records):
         label = "edge decision[%d]" % index
+        if not isinstance(record, dict):
+            errors.append("%s: record is not an object" % label)
+            continue
         validate_schema(record, edge_validator, label, errors)
         decision_id = record.get("decision_id")
         edge_id = record.get("edge_id")
@@ -138,6 +149,9 @@ def main():
         for field in ("source_node_id", "target_node_id", "source_lemma", "target_lemma", "source_pos", "target_pos"):
             if record.get(field) != source.get(field):
                 errors.append("%s: graph identity mismatch for %s on %s" % (label, field, edge_id))
+        for endpoint in ("source_node_id", "target_node_id"):
+            if source.get(endpoint) not in graph_nodes:
+                errors.append("%s: graph edge endpoint %s is absent from graph nodes" % (label, endpoint))
         graph_rows = source.get("source_evidence", {}).get("source_rows", [])
         decision_rows = record.get("source_rows", [])
         if not exact_set_equal(decision_rows, graph_rows):
@@ -154,6 +168,9 @@ def main():
     active_memberships = set()
     for index, record in enumerate(membership_records):
         label = "membership decision[%d]" % index
+        if not isinstance(record, dict):
+            errors.append("%s: record is not an object" % label)
+            continue
         validate_schema(record, membership_validator, label, errors)
         decision_id = record.get("decision_id")
         if decision_id in membership_ids:

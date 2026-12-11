@@ -318,3 +318,18 @@
 - The successful workflow #1144 ran the syllable coverage audit, but its JSON/Markdown outputs were missing from the uploaded artifact file list.
 - Updated `.github/workflows/word-family-generator.yml` to include `build/boku-syllable-coverage-audit.json` and `build/boku-syllable-coverage-audit.md` in the research artifact.
 - This is an artifact-publication correction only. It does not change the syllable audit logic, production metadata, or any approvals.
+
+
+## 2026-12-11: Full research workflow #1144 completed successfully
+
+- Workflow #1144 completed successfully on research-branch commit `1f34c81ed6aac71f6d5a90e4a5c1872c0e5774d1`; all substantive build/review stages and post-job cleanup passed.
+- The MorphyNet candidate graph contains 135,682 directed relationship records across 145,309 POS-specific nodes and 6,936 exploratory clusters. The graph audit retained 209 connectivity-excluded review edges, including 195 cross-cluster and 14 intra-cluster quarantined edges. These are review partitions, not deleted source records.
+- Lexical validation classified 13,245 relationship records as lexically supported candidates and 122,437 as review-required. POS review flagged 13,370 nodes and 56,134 edges; no edge was approved by these diagnostics.
+- Unanchored-source audit found 30,853 components containing 117,792 words and 88,005 MorphyNet derivational edges outside the current Boku-anchored components. It also found 16,992 SCOWL-attested and 21,210 OEWN-attested unanchored words. This is a substantial discovery pool, not an import list.
+- The pinned OEWN 2025 audit parsed 135,969 lexical entries, 185,129 senses, 120,254 sense relations, and 234,810 synset relations. Exact directed lemma/POS overlap with MorphyNet was 6,204 unique pairs; unmatched MorphyNet derivation records were not rejected.
+- Linguabase core-family audit retained 4,251,838 source membership rows as 3,884,862 unique undirected pairs. The pair-level OEWN join found 17,415 exact sense-relation pair matches, including 12,090 pairs with OEWN derivation evidence. Absence of an OEWN match is explicitly not negative evidence, and Linguabase memberships remain undirected.
+- Linguabase vocabulary review identified 1,031,408 unique single-word candidates not already in Boku after duplicate filtering. A 5,000-word top-core sample was generated; 2,337 had direct MorphyNet/WordNet POS evidence and 2,663 did not. Safety labels remain screening evidence only; 444,419 full candidate records lacked an exact content-label match.
+- The boundary queue contains 195 proposals, all with linked research notes and complete source provenance. All 195 remain pending. The sidecar carries 71 provisional preassessments; it created zero human adjudications and zero production edges.
+- The approved-family compiler emitted zero families because the human boundary ledger is intentionally empty. The combining-form queue contains 330 pending edges; the classified-affix queue contains 12,693 pending edges. Both have zero edge approvals.
+- Artifact #1144: `boku-word-family-research`, artifact ID `16524266077`, 507,989,071 bytes. A follow-up workflow #1145 was started to add the syllable coverage JSON/Markdown outputs that were omitted from #1144's artifact path list.
+- No production vocabulary, learner-facing family graph, or `main` branch was changed. At this checkpoint `main` remained at `7239046037bab9d05d838acbf42cbcee409306c9`.

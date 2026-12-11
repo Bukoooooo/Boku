@@ -162,3 +162,20 @@ test('highlights only source-backed morphology records from the metadata dataset
   const adverbHtml = WordCard.render(beautifully, { showParts: true });
   assert.equal((adverbHtml.match(/word-part-suffix/g) || []).length, 2);
 });
+
+test('normalizes family data from either a groups object or a direct array', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(html, /Array\.isArray\(data\)\?data:/);
+  assert.match(html, /Array\.isArray\(source\?\.members\)/);
+  assert.match(html, /familyIds=\[\.\.\.wordFamilyGroups\.values\(\)\]/);
+});
+test('global morphology setting clears stale per-word overrides', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(html, /Object\.keys\(partOverrides\)\.forEach\(id=>delete partOverrides\[id\]\)/);
+  assert.match(html, /getWordMetadata\(word\.word\)/);
+});
+test('places Add Word after the rules tab at the far right of the header navigation', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(html, /id="tabCheat"[^>]*>Spelling Rules and Explanations<\/button><button id="addToggle"/);
+  assert.match(html, /header \.header-nav #addToggle\{margin-left:auto\}/);
+});

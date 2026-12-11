@@ -119,6 +119,7 @@ header .header-nav::-webkit-scrollbar{display:none}
 header .header-nav .navtabs-main{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:6px;width:max-content;min-width:100%}
 header .header-nav button{flex:0 0 auto;white-space:nowrap;font-size:13px;line-height:1.2;min-height:36px;padding:7px 10px;border-radius:9px}
 header .header-nav #tabCheat{order:0;max-width:none;margin:0;font-weight:600}
+header .header-nav #addToggle{margin-left:auto}
 .word-meta{display:flex!important;visibility:visible!important;opacity:1!important;min-height:20px;margin:4px 0 9px 2px;gap:9px;align-items:center}
 .word-meta .pos{display:inline-flex;align-items:center;color:var(--text);font-size:13px;font-weight:700}
 .word-meta .syllable-count{font-size:12px}
@@ -135,7 +136,7 @@ header .header-nav #tabCheat{order:0;max-width:none;margin:0;font-weight:600}
  <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="light">Bright</option></select></div>
  <div class="field"><label for="brightness">Brightness · <span id="brightLabel">100%</span></label><input id="brightness" type="range" min="65" max="125" value="100"></div>
  <div class="field setting-check"><label for="highlightPartsDefault">Highlight verified Prefix / Suffix by default</label><input id="highlightPartsDefault" type="checkbox"></div>
- </section><div class="navtabs header-nav"><div class="navtabs-main"><button id="tabWords" class="active">Vocabulary Practice</button><button id="tabBuild">Prefixes &amp; Suffixes</button><button id="tabPartPractice">Suffix and Prefix Practice List</button><button id="tabTransform">Spelling Transformations</button><button id="addToggle" type="button">＋ Add Word</button><button id="tabCheat">Spelling Rules and Explanations</button></div></div></div></header>
+ </section><div class="navtabs header-nav"><div class="navtabs-main"><button id="tabWords" class="active">Vocabulary Practice</button><button id="tabBuild">Prefixes &amp; Suffixes</button><button id="tabPartPractice">Suffix and Prefix Practice List</button><button id="tabTransform">Spelling Transformations</button><button id="tabCheat">Spelling Rules and Explanations</button><button id="addToggle" type="button">＋ Add Word</button></div></div></div></header>
 <main>
 <section class="toolbar separated" id="wordToolbar">
  <div class="field"><label for="filter">Filter list</label><select id="filter"><option value="all">All words</option><option value="favorites">★ Favorites</option><option value="1">Group 1 · Foundations</option><option value="2">Group 2 · Everyday</option><option value="3">Group 3 · Challenging</option><option value="4">Group 4 · Advanced</option><option value="5">Group 5 · Expert</option><option value="custom">My added words</option></select></div>
@@ -2466,8 +2467,21 @@ function autoVisualChunks(word){
 }
 const wordMetadata={};
 async function loadWordMetadata(){
- try{const response=await fetch('./word-metadata.json',{cache:'no-store'});if(!response.ok)throw new Error('Word metadata could not be loaded');Object.assign(wordMetadata,await response.json());render();}
- catch(error){console.warn('Boku word metadata unavailable:',error)}
+ try{
+  const response=await fetch('./word-metadata.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('Word metadata could not be loaded');
+  const data=await response.json();
+  if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('Word metadata has an unexpected format');
+  Object.keys(data).forEach(key=>{wordMetadata[normalizeWordKey(key)]=data[key]});
+  render();
+  console.info('Boku word metadata loaded:',Object.keys(wordMetadata).length,'entries');
+ }catch(error){console.warn('Boku word metadata unavailable:',error)}
+}
+function getWordMetadata(word){
+ const key=normalizeWordKey(word);
+ if(wordMetadata[key])return wordMetadata[key];
+ const matchingKey=Object.keys(wordMetadata).find(item=>normalizeWordKey(item)===key);
+ return matchingKey?wordMetadata[matchingKey]:{};
 }
 const wordFamilyGroups=new Map();
 const wordFamilyMemberships=new Map();
@@ -2477,11 +2491,12 @@ function rebuildWordFamilyIndex(){
  wordFamilyGroups.clear();
  wordFamilyMemberships.clear();
  const seenFamilyIds=new Set();
- (rawWordFamilyGroups||[]).forEach((source,index)=>{
-  const base=String(source?.base||'').trim();
-  const members=[...new Map((Array.isArray(source?.words)?source.words:[])
-   .map(value=>String(value||'').trim()).filter(Boolean)
-   .map(value=>[normalizeWordKey(value),value])).values()];
+ (Array.isArray(rawWordFamilyGroups)?rawWordFamilyGroups:[]).forEach((source,index)=>{
+  const base=String(source?.base||source?.root||'').trim();
+  const sourceMembers=Array.isArray(source?.words)?source.words:(Array.isArray(source?.members)?source.members:[]);
+  const unique=new Map(sourceMembers.map(value=>String(value||'').trim()).filter(Boolean).map(value=>[normalizeWordKey(value),value]));
+  if(base&&!unique.has(normalizeWordKey(base)))unique.set(normalizeWordKey(base),base);
+  const members=[...unique.values()];
   if(!base||members.length<2)return;
   const slug=normalizeWordKey(base).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'family';
   let id='family-'+slug;
@@ -2492,7 +2507,7 @@ function rebuildWordFamilyIndex(){
   members.forEach(member=>{
    const key=normalizeWordKey(member);
    const memberships=wordFamilyMemberships.get(key)||[];
-   memberships.push(id);
+   if(!memberships.includes(id))memberships.push(id);
    wordFamilyMemberships.set(key,memberships);
   });
  });
@@ -2511,7 +2526,8 @@ function rebuildWordFamilyIndex(){
   membersMissingWordCards:missingRecords,
   inconsistentMemberships
  });
- if(missingRecords)console.warn('Some family members do not yet have WordCards. They remain visible as pending family entries.');
+ if(!wordFamilyGroups.size)console.error('Boku family data loaded but no valid family groups were found.');
+ if(missingRecords)console.warn('Some family members do not yet have full vocabulary records. They remain available as pending WordCards.');
  if(inconsistentMemberships)console.error('Word-family membership index contains inconsistent entries.');
 }
 function familyIdsForWord(word){
@@ -2522,14 +2538,21 @@ async function loadWordFamilies(){
   const response=await fetch('./word-families.json',{cache:'no-store'});
   if(!response.ok)throw new Error('Word-family data could not be loaded');
   const data=await response.json();
-  rawWordFamilyGroups=Array.isArray(data.groups)?data.groups:[];
+  const groups=Array.isArray(data)?data:(Array.isArray(data.groups)?data.groups:(Array.isArray(data.families)?data.families:[]));
+  if(!groups.length)throw new Error('Word-family file contains no readable groups');
+  rawWordFamilyGroups=groups;
   rebuildWordFamilyIndex();
   render();
- }catch(error){console.warn('Boku word-family data unavailable:',error)}
+ }catch(error){console.error('Boku word-family data unavailable:',error)}
 }
 function renderWordFamily(word){
  const key=normalizeWordKey(word.word);
- const familyIds=familyIdsForWord(word.word);
+ let familyIds=familyIdsForWord(word.word);
+ if(!familyIds.length){
+  familyIds=[...wordFamilyGroups.values()].filter(family=>
+   normalizeWordKey(family.base)===key||family.members.some(member=>normalizeWordKey(member)===key)
+  ).map(family=>family.id);
+ }
  if(!familyIds.length)return '';
  const related=new Map();
  familyIds.forEach(id=>{
@@ -2589,7 +2612,8 @@ function wordCardPartsEnabled(word){
 }
 function renderWordCard(w){
  const key=normalizeWordKey(w.word);
- const record=BokuWordCard.createRecord(w.word,wordMetadata[key]||{},{
+ const metadata=getWordMetadata(w.word);
+ const record=BokuWordCard.createRecord(w.word,metadata,{
   ...w,
   familyGroupIds:familyIdsForWord(w.word),
   favorite:favorites.has(w.id),
@@ -2681,7 +2705,7 @@ function bindWordCardActions(container){
   const toggle=()=>{
    const id=control.dataset.partsToggle;
    const word=resolveWordRecord(id);
-   if(!word||!BokuWordCard.verifiedSegments(BokuWordCard.createRecord(word.word,wordMetadata[normalizeWordKey(word.word)]||{},{...word})).length)return;
+   if(!word||!BokuWordCard.verifiedSegments(BokuWordCard.createRecord(word.word,getWordMetadata(word.word),{...word})).length)return;
    partOverrides[id]=!wordCardPartsEnabled(word);
    persist();
    render();
@@ -2908,6 +2932,8 @@ $('theme').value='dark';
 $('highlightPartsDefault').checked=highlightPartsDefault;
 $('highlightPartsDefault').onchange=()=>{
  highlightPartsDefault=$('highlightPartsDefault').checked;
+ // A settings change is the new global default, so clear old per-word overrides.
+ Object.keys(partOverrides).forEach(id=>delete partOverrides[id]);
  persist();
  render();
 };

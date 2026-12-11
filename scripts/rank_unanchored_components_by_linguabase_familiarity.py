@@ -233,7 +233,7 @@ def rank_components(args):
         "- **F1**: at least one member is in Linguabase core or the top 10,000 familiarity ranks.",
         "- **F2**: no F1 member, but at least one member is in the top 50,000.",
         "- **F3**: no F1/F2 member, but at least one member is in the top 100,000 or at least two members have a familiarity rank.",
-        "- **F4**: no core member and no member in the top 100,000.", "",
+        "- **F4**: no core member, no member in the top 100,000, and fewer than two members with any familiarity rank.", "",
         "These bands are separate from the unanchored component evidence tiers P1-P4. Evidence coverage and learner familiarity answer different questions.", "",
         "## Counts", "",
     ]

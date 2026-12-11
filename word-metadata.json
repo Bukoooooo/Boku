@@ -8,7 +8,8 @@
     "syllables": 1,
     "pos": [
       "noun",
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "know": {
@@ -45,7 +46,8 @@
     "syllables": 2,
     "pos": [
       "adjective",
-      "adverb"
+      "adverb",
+      "preposition"
     ]
   },
   "come": {
@@ -68,7 +70,8 @@
     "syllables": 1,
     "pos": [
       "noun",
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "want": {
@@ -343,7 +346,9 @@
     "syllables": 1,
     "pos": [
       "adjective",
-      "noun"
+      "noun",
+      "verb",
+      "auxiliary verb"
     ]
   },
   "other": {
@@ -377,7 +382,8 @@
     "syllables": 2,
     "pos": [
       "adjective",
-      "adverb"
+      "adverb",
+      "preposition"
     ]
   },
   "talk": {
@@ -576,7 +582,9 @@
   "being": {
     "syllables": 2,
     "pos": [
-      "noun"
+      "noun",
+      "verb",
+      "auxiliary verb"
     ]
   },
   "stay": {
@@ -621,7 +629,9 @@
   "might": {
     "syllables": 1,
     "pos": [
-      "noun"
+      "noun",
+      "verb",
+      "auxiliary verb"
     ]
   },
   "three": {
@@ -919,7 +929,8 @@
     "syllables": 1,
     "pos": [
       "noun",
-      "verb"
+      "verb",
+      "conjunction"
     ]
   },
   "wife": {
@@ -1221,7 +1232,8 @@
     "syllables": 2,
     "pos": [
       "adjective",
-      "adverb"
+      "adverb",
+      "preposition"
     ]
   },
   "death": {
@@ -1550,7 +1562,8 @@
     "syllables": 1,
     "pos": [
       "adverb",
-      "verb"
+      "verb",
+      "conjunction"
     ]
   },
   "sister": {
@@ -1569,7 +1582,8 @@
   "between": {
     "syllables": 2,
     "pos": [
-      "adverb"
+      "adverb",
+      "preposition"
     ]
   },
   "child": {
@@ -5256,7 +5270,8 @@
     "pos": [
       "adjective",
       "adverb",
-      "noun"
+      "noun",
+      "preposition"
     ]
   },
   "hiding": {
@@ -9016,7 +9031,8 @@
   "below": {
     "syllables": 2,
     "pos": [
-      "adverb"
+      "adverb",
+      "preposition"
     ]
   },
   "shopping": {
@@ -34285,7 +34301,9 @@
   "are": {
     "syllables": 1,
     "pos": [
-      "noun"
+      "noun",
+      "verb",
+      "auxiliary verb"
     ]
   },
   "argentina": {
@@ -34884,7 +34902,22 @@
     "syllables": 3,
     "pos": [
       "adjective"
-    ]
+    ],
+    "morphology": {
+      "verification": "verified",
+      "segments": [
+        {
+          "type": "suffix",
+          "text": "ful",
+          "start": 6,
+          "end": 9,
+          "verification": "verified"
+        }
+      ],
+      "sources": [
+        "https://dictionary.cambridge.org/us/grammar/british-grammar/adjectives-forms"
+      ]
+    }
   },
   "bed": {
     "syllables": 1,
@@ -35421,7 +35454,8 @@
     "syllables": 1,
     "pos": [
       "noun",
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "canon": {
@@ -42852,7 +42886,9 @@
   "may": {
     "syllables": 1,
     "pos": [
-      "noun"
+      "noun",
+      "verb",
+      "auxiliary verb"
     ]
   },
   "maine": {
@@ -49280,7 +49316,8 @@
     "syllables": 1,
     "pos": [
       "adjective",
-      "adverb"
+      "adverb",
+      "preposition"
     ]
   },
   "tie": {
@@ -50309,7 +50346,8 @@
   "why": {
     "syllables": 1,
     "pos": [
-      "noun"
+      "noun",
+      "adverb"
     ]
   },
   "whispered": {
@@ -50453,13 +50491,15 @@
     "syllables": 1,
     "pos": [
       "adverb",
-      "noun"
+      "noun",
+      "interjection"
     ]
   },
   "yet": {
     "syllables": 1,
     "pos": [
-      "adverb"
+      "adverb",
+      "conjunction"
     ]
   },
   "yield": {
@@ -53180,7 +53220,30 @@
     "syllables": 3,
     "pos": [
       "adverb"
-    ]
+    ],
+    "morphology": {
+      "verification": "verified",
+      "segments": [
+        {
+          "type": "suffix",
+          "text": "ful",
+          "start": 6,
+          "end": 9,
+          "verification": "verified"
+        },
+        {
+          "type": "suffix",
+          "text": "ly",
+          "start": 9,
+          "end": 11,
+          "verification": "verified"
+        }
+      ],
+      "sources": [
+        "https://dictionary.cambridge.org/us/grammar/british-grammar/adjectives-forms",
+        "https://dictionary.cambridge.org/grammar/british-grammar/adverbs-forms"
+      ]
+    }
   },
   "beaver": {
     "syllables": 2,
@@ -61957,7 +62020,6 @@
     ]
   },
   "idiosyncrasy": {
-    "syllables": 6,
     "pos": [
       "noun"
     ]
@@ -61985,7 +62047,8 @@
   "does": {
     "syllables": 1,
     "pos": [
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "something": {
@@ -62009,14 +62072,14 @@
   "which": {
     "syllables": 1,
     "pos": [
-      "pronoun",
       "determiner"
     ]
   },
   "would": {
     "syllables": 1,
     "pos": [
-      "modal verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "favourite": {
@@ -62083,7 +62146,6 @@
     ]
   },
   "exacerbate": {
-    "syllables": 4,
     "pos": [
       "verb"
     ]
@@ -62101,13 +62163,11 @@
     ]
   },
   "mitigate": {
-    "syllables": 3,
     "pos": [
       "verb"
     ]
   },
   "pervasive": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -62119,7 +62179,6 @@
     ]
   },
   "resilient": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -62179,7 +62238,6 @@
     ]
   },
   "meticulous": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
@@ -62294,7 +62352,6 @@
     ]
   },
   "amplify": {
-    "syllables": 3,
     "pos": [
       "verb"
     ]
@@ -62343,20 +62400,16 @@
     ]
   },
   "cite": {
-    "syllables": 1,
     "pos": [
-      "noun",
       "verb"
     ]
   },
   "cogent": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
   },
   "complacent": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -62410,7 +62463,6 @@
     ]
   },
   "degrade": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
@@ -62440,13 +62492,11 @@
     ]
   },
   "diverge": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
   },
   "divulge": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
@@ -62476,7 +62526,6 @@
     ]
   },
   "envisage": {
-    "syllables": 3,
     "pos": [
       "verb"
     ]
@@ -62531,7 +62580,6 @@
     ]
   },
   "germane": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
@@ -62544,13 +62592,11 @@
     ]
   },
   "immense": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
   },
   "immerse": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
@@ -62616,7 +62662,6 @@
     ]
   },
   "intercede": {
-    "syllables": 3,
     "pos": [
       "verb"
     ]
@@ -62640,7 +62685,6 @@
     ]
   },
   "laud": {
-    "syllables": 1,
     "pos": [
       "verb"
     ]
@@ -62765,10 +62809,8 @@
     ]
   },
   "prerequisite": {
-    "syllables": 4,
     "pos": [
-      "noun",
-      "adjective"
+      "noun"
     ]
   },
   "prohibit": {
@@ -62857,7 +62899,6 @@
     ]
   },
   "reticent": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -62888,7 +62929,6 @@
     ]
   },
   "scrutinize": {
-    "syllables": 3,
     "pos": [
       "verb"
     ]
@@ -63037,7 +63077,6 @@
     ]
   },
   "abate": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
@@ -63069,7 +63108,6 @@
     ]
   },
   "abridge": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
@@ -63105,38 +63143,31 @@
     ]
   },
   "acquiesce": {
-    "syllables": 3,
     "pos": [
       "verb"
     ]
   },
   "acquit": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
   },
   "acrimonious": {
-    "syllables": 5,
     "pos": [
       "adjective"
     ]
   },
   "adamant": {
-    "syllables": 3,
     "pos": [
-      "noun",
       "adjective"
     ]
   },
   "admonish": {
-    "syllables": 3,
     "pos": [
       "verb"
     ]
   },
   "adroit": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
@@ -63148,7 +63179,6 @@
     ]
   },
   "affable": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -63166,13 +63196,11 @@
     ]
   },
   "ailment": {
-    "syllables": 2,
     "pos": [
       "noun"
     ]
   },
   "alacrity": {
-    "syllables": 4,
     "pos": [
       "noun"
     ]
@@ -63228,7 +63256,6 @@
     ]
   },
   "ameliorate": {
-    "syllables": 4,
     "pos": [
       "verb"
     ]
@@ -63252,19 +63279,16 @@
     ]
   },
   "annul": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
   },
   "antipathy": {
-    "syllables": 4,
     "pos": [
       "noun"
     ]
   },
   "antiquated": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
@@ -63276,7 +63300,6 @@
     ]
   },
   "aplomb": {
-    "syllables": 2,
     "pos": [
       "noun"
     ]
@@ -63288,7 +63311,6 @@
     ]
   },
   "appease": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
@@ -63326,19 +63348,16 @@
     ]
   },
   "ascribe": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
   },
   "assiduous": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
   },
   "assuage": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
@@ -63362,7 +63381,6 @@
     ]
   },
   "avarice": {
-    "syllables": 3,
     "pos": [
       "noun"
     ]
@@ -63386,7 +63404,6 @@
     ]
   },
   "banal": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
@@ -63405,9 +63422,7 @@
     ]
   },
   "belligerent": {
-    "syllables": 4,
     "pos": [
-      "noun",
       "adjective"
     ]
   },
@@ -63445,7 +63460,6 @@
     ]
   },
   "bombastic": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -63458,26 +63472,21 @@
     ]
   },
   "brusque": {
-    "syllables": 1,
     "pos": [
       "adjective"
     ]
   },
   "buoyant": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
   },
   "burnish": {
-    "syllables": 2,
     "pos": [
-      "noun",
       "verb"
     ]
   },
   "cajole": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
@@ -63489,15 +63498,12 @@
     ]
   },
   "castigate": {
-    "syllables": 3,
     "pos": [
       "verb"
     ]
   },
   "caustic": {
-    "syllables": 2,
     "pos": [
-      "noun",
       "adjective"
     ]
   },
@@ -63515,7 +63521,6 @@
     ]
   },
   "cede": {
-    "syllables": 1,
     "pos": [
       "verb"
     ]
@@ -63533,7 +63538,6 @@
     ]
   },
   "chicanery": {
-    "syllables": 4,
     "pos": [
       "noun"
     ]
@@ -63551,13 +63555,11 @@
     ]
   },
   "circumspect": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
   },
   "circumvent": {
-    "syllables": 3,
     "pos": [
       "verb"
     ]
@@ -63569,13 +63571,11 @@
     ]
   },
   "coerce": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
   },
   "cognizant": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -63613,7 +63613,6 @@
     ]
   },
   "commiserate": {
-    "syllables": 4,
     "pos": [
       "verb"
     ]
@@ -63644,7 +63643,6 @@
     ]
   },
   "condone": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
@@ -63662,7 +63660,6 @@
     ]
   },
   "congeal": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
@@ -63700,7 +63697,6 @@
     ]
   },
   "contrite": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
@@ -63712,7 +63708,6 @@
     ]
   },
   "convivial": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
@@ -63724,7 +63719,6 @@
     ]
   },
   "copious": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -63770,13 +63764,11 @@
     ]
   },
   "crux": {
-    "syllables": 1,
     "pos": [
       "noun"
     ]
   },
   "cryptic": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
@@ -63788,7 +63780,6 @@
     ]
   },
   "curtail": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
@@ -63806,15 +63797,12 @@
     ]
   },
   "debunk": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
   },
   "decadent": {
-    "syllables": 3,
     "pos": [
-      "noun",
       "adjective"
     ]
   },
@@ -63825,13 +63813,11 @@
     ]
   },
   "decipher": {
-    "syllables": 3,
     "pos": [
       "verb"
     ]
   },
   "decorum": {
-    "syllables": 3,
     "pos": [
       "noun"
     ]
@@ -63912,7 +63898,6 @@
     ]
   },
   "desecrate": {
-    "syllables": 3,
     "pos": [
       "verb"
     ]
@@ -63924,7 +63909,6 @@
     ]
   },
   "desultory": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
@@ -63955,15 +63939,12 @@
     "syllablesEstimated": true
   },
   "diabolical": {
-    "syllables": 5,
     "pos": [
       "adjective"
     ]
   },
   "diminutive": {
-    "syllables": 4,
     "pos": [
-      "noun",
       "adjective"
     ]
   },
@@ -64004,7 +63985,6 @@
     ]
   },
   "disparage": {
-    "syllables": 3,
     "pos": [
       "verb"
     ]
@@ -64059,7 +64039,6 @@
     ]
   },
   "dour": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
@@ -64072,7 +64051,6 @@
     ]
   },
   "duplicity": {
-    "syllables": 4,
     "pos": [
       "noun"
     ]
@@ -64084,9 +64062,8 @@
     ]
   },
   "ebullient": {
-    "syllables": 3,
     "pos": [
-      "adjective"
+      "noun"
     ]
   },
   "efface": {
@@ -64147,7 +64124,6 @@
     ]
   },
   "encompass": {
-    "syllables": 3,
     "pos": [
       "verb"
     ]
@@ -64166,13 +64142,11 @@
     ]
   },
   "ennui": {
-    "syllables": 3,
     "pos": [
       "noun"
     ]
   },
   "enormity": {
-    "syllables": 4,
     "pos": [
       "noun"
     ]
@@ -64184,7 +64158,6 @@
     ]
   },
   "epitome": {
-    "syllables": 4,
     "pos": [
       "noun"
     ]
@@ -64196,13 +64169,11 @@
     ]
   },
   "eradicate": {
-    "syllables": 4,
     "pos": [
       "verb"
     ]
   },
   "erudite": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -64214,13 +64185,11 @@
     ]
   },
   "eulogy": {
-    "syllables": 3,
     "pos": [
       "noun"
     ]
   },
   "evanescent": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
@@ -64232,7 +64201,6 @@
     ]
   },
   "evident": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -64268,7 +64236,6 @@
     ]
   },
   "exonerate": {
-    "syllables": 4,
     "pos": [
       "verb"
     ]
@@ -64292,15 +64259,13 @@
     ]
   },
   "extricate": {
-    "syllables": 3,
     "pos": [
       "verb"
     ]
   },
   "exuberant": {
-    "syllables": 4,
     "pos": [
-      "adjective"
+      "noun"
     ]
   },
   "facile": {
@@ -64324,7 +64289,6 @@
     ]
   },
   "fastidious": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
@@ -64337,7 +64301,6 @@
     ]
   },
   "fatuous": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -64362,7 +64325,6 @@
     ]
   },
   "fickle": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
@@ -64380,16 +64342,12 @@
     ]
   },
   "flamboyant": {
-    "syllables": 3,
     "pos": [
-      "noun",
       "adjective"
     ]
   },
   "flaunt": {
-    "syllables": 1,
     "pos": [
-      "noun",
       "verb"
     ]
   },
@@ -64401,7 +64359,6 @@
     ]
   },
   "flippant": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
@@ -64413,7 +64370,6 @@
     ]
   },
   "flummox": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
@@ -64461,7 +64417,6 @@
     ]
   },
   "fractious": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
@@ -64473,7 +64428,6 @@
     ]
   },
   "frugal": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
@@ -64485,13 +64439,11 @@
     ]
   },
   "garrulous": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
   },
   "gauche": {
-    "syllables": 1,
     "pos": [
       "adjective"
     ]
@@ -64534,7 +64486,6 @@
     ]
   },
   "gratuitous": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
@@ -64558,7 +64509,6 @@
     ]
   },
   "hackneyed": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
@@ -64571,20 +64521,16 @@
     ]
   },
   "halcyon": {
-    "syllables": 3,
     "pos": [
-      "noun",
       "adjective"
     ]
   },
   "hapless": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
   },
   "haughty": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
@@ -64622,7 +64568,6 @@
     ]
   },
   "histrionic": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
@@ -64672,25 +64617,21 @@
     ]
   },
   "iconoclast": {
-    "syllables": 4,
     "pos": [
       "noun"
     ]
   },
   "idyllic": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
   },
   "ignoble": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
   },
   "immaculate": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
@@ -64726,13 +64667,11 @@
     ]
   },
   "impervious": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
   },
   "implausible": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
@@ -64750,13 +64689,11 @@
     ]
   },
   "inadvertent": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
   },
   "inane": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
@@ -64768,7 +64705,6 @@
     ]
   },
   "incite": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
@@ -64793,28 +64729,23 @@
     ]
   },
   "inconsequential": {
-    "syllables": 5,
     "pos": [
       "adjective"
     ]
   },
   "incorrigible": {
-    "syllables": 5,
     "pos": [
       "adjective"
     ]
   },
   "incredulous": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
   },
   "incumbent": {
-    "syllables": 3,
     "pos": [
-      "noun",
-      "adjective"
+      "noun"
     ]
   },
   "incur": {
@@ -64824,19 +64755,16 @@
     ]
   },
   "indefatigable": {
-    "syllables": 6,
     "pos": [
       "adjective"
     ]
   },
   "indigenous": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
   },
   "indignant": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -64848,7 +64776,6 @@
     ]
   },
   "inexorable": {
-    "syllables": 5,
     "pos": [
       "adjective"
     ]
@@ -64884,7 +64811,6 @@
     ]
   },
   "inimical": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
@@ -64902,7 +64828,6 @@
     ]
   },
   "innocuous": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
@@ -64914,25 +64839,21 @@
     ]
   },
   "insatiable": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
   },
   "insidious": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
   },
   "insinuate": {
-    "syllables": 4,
     "pos": [
       "verb"
     ]
   },
   "insipid": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -64944,7 +64865,6 @@
     ]
   },
   "insular": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -64956,9 +64876,7 @@
     ]
   },
   "intangible": {
-    "syllables": 4,
     "pos": [
-      "noun",
       "adjective"
     ]
   },
@@ -64969,13 +64887,11 @@
     ]
   },
   "interminable": {
-    "syllables": 5,
     "pos": [
       "adjective"
     ]
   },
   "intermittent": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
@@ -64987,13 +64903,11 @@
     ]
   },
   "intransigent": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
   },
   "intrepid": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -65024,10 +64938,8 @@
     ]
   },
   "inveterate": {
-    "syllables": 4,
     "pos": [
-      "adjective",
-      "adverb"
+      "adjective"
     ]
   },
   "invulnerable": {
@@ -65037,19 +64949,16 @@
     ]
   },
   "irascible": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
   },
   "irate": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
   },
   "irreverent": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
@@ -65148,13 +65057,11 @@
     ]
   },
   "laconic": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
   },
   "lambaste": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
@@ -65166,9 +65073,7 @@
     ]
   },
   "lavish": {
-    "syllables": 2,
     "pos": [
-      "verb",
       "adjective"
     ]
   },
@@ -65193,14 +65098,11 @@
     ]
   },
   "limpid": {
-    "syllables": 2,
     "pos": [
       "adjective"
-    ],
-    "syllablesEstimated": true
+    ]
   },
   "lithe": {
-    "syllables": 1,
     "pos": [
       "adjective"
     ]
@@ -65212,13 +65114,11 @@
     ]
   },
   "loquacious": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
   },
   "lucid": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
@@ -65236,13 +65136,11 @@
     ]
   },
   "magnanimous": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
   },
   "maim": {
-    "syllables": 1,
     "pos": [
       "verb"
     ]
@@ -65267,27 +65165,21 @@
     ]
   },
   "maverick": {
-    "syllables": 3,
     "pos": [
-      "noun",
-      "adjective"
+      "noun"
     ]
   },
   "meander": {
-    "syllables": 3,
     "pos": [
-      "noun",
       "verb"
     ]
   },
   "mirth": {
-    "syllables": 1,
     "pos": [
       "noun"
     ]
   },
   "modicum": {
-    "syllables": 3,
     "pos": [
       "noun"
     ]
@@ -65299,27 +65191,21 @@
     ]
   },
   "mundane": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
   },
   "munificent": {
-    "syllables": 4,
     "pos": [
-      "adjective"
-    ],
-    "syllablesEstimated": true
-  },
-  "myriad": {
-    "syllables": 3,
-    "pos": [
-      "noun",
       "adjective"
     ]
   },
+  "myriad": {
+    "pos": [
+      "noun"
+    ]
+  },
   "nadir": {
-    "syllables": 2,
     "pos": [
       "noun"
     ]
@@ -65344,7 +65230,6 @@
     ]
   },
   "nefarious": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
@@ -65356,7 +65241,6 @@
     ]
   },
   "nemesis": {
-    "syllables": 3,
     "pos": [
       "noun"
     ]
@@ -65368,7 +65252,6 @@
     ]
   },
   "obdurate": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -65406,13 +65289,11 @@
     ]
   },
   "obtuse": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
   },
   "odious": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -65425,13 +65306,11 @@
     "syllablesEstimated": true
   },
   "ominous": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
   },
   "omnipotent": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
@@ -65449,7 +65328,6 @@
     ]
   },
   "opulent": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -65485,75 +65363,61 @@
     ]
   },
   "palpable": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
   },
   "panacea": {
-    "syllables": 4,
     "pos": [
       "noun"
     ]
   },
   "paramount": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
   },
   "parochial": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
   },
   "parsimonious": {
-    "syllables": 5,
     "pos": [
       "adjective"
     ]
   },
   "paucity": {
-    "syllables": 3,
     "pos": [
       "noun"
     ]
   },
   "pedantic": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
   },
   "pedestrian": {
-    "syllables": 4,
     "pos": [
-      "noun",
       "adjective"
     ]
   },
   "pejorative": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
   },
   "penchant": {
-    "syllables": 2,
     "pos": [
       "noun"
     ]
   },
   "perennial": {
-    "syllables": 4,
     "pos": [
-      "noun",
       "adjective"
     ]
   },
   "perfunctory": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
@@ -65571,13 +65435,11 @@
     ]
   },
   "pernicious": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
   },
   "peruse": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
@@ -65595,7 +65457,6 @@
     ]
   },
   "phlegmatic": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -65626,7 +65487,6 @@
     ]
   },
   "platitude": {
-    "syllables": 3,
     "pos": [
       "noun"
     ]
@@ -65638,7 +65498,6 @@
     ]
   },
   "poignant": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
@@ -65656,10 +65515,8 @@
     ]
   },
   "preamble": {
-    "syllables": 3,
     "pos": [
-      "noun",
-      "verb"
+      "noun"
     ]
   },
   "precarious": {
@@ -65675,13 +65532,11 @@
     ]
   },
   "preclude": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
   },
   "predecessor": {
-    "syllables": 4,
     "pos": [
       "noun"
     ]
@@ -65693,7 +65548,6 @@
     ]
   },
   "preeminent": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
@@ -65705,7 +65559,6 @@
     ]
   },
   "prescient": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -65717,7 +65570,6 @@
     ]
   },
   "pretext": {
-    "syllables": 2,
     "pos": [
       "noun"
     ]
@@ -65741,20 +65593,16 @@
     ]
   },
   "procrastinate": {
-    "syllables": 4,
     "pos": [
       "verb"
     ]
   },
   "prodigal": {
-    "syllables": 3,
     "pos": [
-      "noun",
       "adjective"
     ]
   },
   "prodigious": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -65784,7 +65632,6 @@
     ]
   },
   "prolific": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -65808,7 +65655,6 @@
     ]
   },
   "prosaic": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -65826,13 +65672,11 @@
     ]
   },
   "prudent": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
   },
   "punctilious": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
@@ -65851,7 +65695,6 @@
     ]
   },
   "pusillanimous": {
-    "syllables": 5,
     "pos": [
       "adjective"
     ]
@@ -65863,25 +65706,21 @@
     ]
   },
   "quandary": {
-    "syllables": 3,
     "pos": [
       "noun"
     ]
   },
   "quell": {
-    "syllables": 1,
     "pos": [
       "verb"
     ]
   },
   "querulous": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
   },
   "quiescent": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -65893,7 +65732,6 @@
     ]
   },
   "quixotic": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -65972,7 +65810,6 @@
     ]
   },
   "relinquish": {
-    "syllables": 3,
     "pos": [
       "verb"
     ]
@@ -65984,7 +65821,6 @@
     ]
   },
   "remiss": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
@@ -66022,13 +65858,11 @@
     ]
   },
   "repudiate": {
-    "syllables": 4,
     "pos": [
       "verb"
     ]
   },
   "rescind": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
@@ -66059,7 +65893,6 @@
     ]
   },
   "retract": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
@@ -66089,9 +65922,7 @@
     ]
   },
   "rustic": {
-    "syllables": 2,
     "pos": [
-      "noun",
       "adjective"
     ]
   },
@@ -66102,11 +65933,9 @@
     ]
   },
   "sagacious": {
-    "syllables": 3,
     "pos": [
       "adjective"
-    ],
-    "syllablesEstimated": true
+    ]
   },
   "salient": {
     "syllables": 3,
@@ -66116,15 +65945,12 @@
     ]
   },
   "sanctimonious": {
-    "syllables": 5,
     "pos": [
       "adjective"
     ]
   },
   "sanguine": {
-    "syllables": 2,
     "pos": [
-      "noun",
       "adjective"
     ]
   },
@@ -66150,7 +65976,6 @@
     ]
   },
   "scapegoat": {
-    "syllables": 2,
     "pos": [
       "noun"
     ]
@@ -66162,7 +65987,6 @@
     ]
   },
   "schism": {
-    "syllables": 2,
     "pos": [
       "noun"
     ]
@@ -66175,7 +65999,6 @@
     "syllablesEstimated": true
   },
   "scrupulous": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -66199,7 +66022,6 @@
     ]
   },
   "solicitous": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
@@ -66218,26 +66040,21 @@
     ]
   },
   "spartan": {
-    "syllables": 2,
     "pos": [
-      "noun",
       "adjective"
     ]
   },
   "specious": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
   },
   "sporadic": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
   },
   "spurious": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -66262,7 +66079,6 @@
     ]
   },
   "steadfast": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
@@ -66281,7 +66097,6 @@
     ]
   },
   "stringent": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
@@ -66293,9 +66108,7 @@
     ]
   },
   "sublime": {
-    "syllables": 2,
     "pos": [
-      "verb",
       "adjective"
     ]
   },
@@ -66319,16 +66132,13 @@
     ]
   },
   "superfluous": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
   },
   "surfeit": {
-    "syllables": 2,
     "pos": [
-      "noun",
-      "verb"
+      "noun"
     ]
   },
   "surmise": {
@@ -66377,13 +66187,11 @@
     ]
   },
   "taciturn": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
   },
   "tantamount": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -66457,7 +66265,6 @@
     ]
   },
   "torpid": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
@@ -66494,7 +66301,6 @@
     ]
   },
   "transcend": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
@@ -66524,13 +66330,11 @@
     ]
   },
   "trite": {
-    "syllables": 1,
     "pos": [
       "adjective"
     ]
   },
   "truculent": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -66542,7 +66346,6 @@
     ]
   },
   "ubiquitous": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
@@ -66560,7 +66363,6 @@
     ]
   },
   "unassuming": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
@@ -66597,7 +66399,6 @@
     ]
   },
   "unremitting": {
-    "syllables": 4,
     "pos": [
       "adjective"
     ]
@@ -66615,7 +66416,6 @@
     ]
   },
   "usurp": {
-    "syllables": 2,
     "pos": [
       "verb"
     ]
@@ -66627,7 +66427,6 @@
     ]
   },
   "vacuous": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -66639,7 +66438,6 @@
     ]
   },
   "valiant": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
@@ -66651,19 +66449,16 @@
     ]
   },
   "vapid": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
   },
   "vehement": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
   },
   "venal": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
@@ -66675,11 +66470,9 @@
     ]
   },
   "verbose": {
-    "syllables": 2,
     "pos": [
       "adjective"
-    ],
-    "syllablesEstimated": true
+    ]
   },
   "veritable": {
     "syllables": 4,
@@ -66706,7 +66499,6 @@
     ]
   },
   "vilify": {
-    "syllables": 3,
     "pos": [
       "verb"
     ]
@@ -66718,10 +66510,8 @@
     ]
   },
   "virtuoso": {
-    "syllables": 4,
     "pos": [
-      "noun",
-      "adjective"
+      "noun"
     ]
   },
   "virulent": {
@@ -66737,19 +66527,16 @@
     ]
   },
   "vitiate": {
-    "syllables": 3,
     "pos": [
       "verb"
     ]
   },
   "vituperative": {
-    "syllables": 5,
     "pos": [
       "adjective"
     ]
   },
   "vivacious": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -66761,7 +66548,6 @@
     ]
   },
   "voracious": {
-    "syllables": 3,
     "pos": [
       "adjective"
     ]
@@ -66775,7 +66561,6 @@
     ]
   },
   "wary": {
-    "syllables": 2,
     "pos": [
       "adjective"
     ]
@@ -67029,7 +66814,6 @@
   "until": {
     "syllables": 2,
     "pos": [
-      "preposition",
       "conjunction"
     ]
   },
@@ -67114,7 +66898,6 @@
     ]
   },
   "liaison": {
-    "syllables": 3,
     "pos": [
       "noun"
     ]
@@ -67385,5 +67168,5063 @@
       "noun"
     ],
     "syllablesEstimated": true
+  },
+  "precipitate": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "predicate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "predilection": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "presage": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "presentiment": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "precocious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "precursor": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "pretense": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "pretentious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "cicerone": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "draconian": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "jeremiad": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "pyrrhic": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "tantalize": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "juggernaut": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "maudlin": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "platonic": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "thespian": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "arriviste": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "demur": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "insouciant": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "nonchalant": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "parvenu": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "raconteur": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "rapport": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "sangfroid": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "sortie": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "droll": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "filial": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "sans": {
+    "pos": [
+      "preposition"
+    ]
+  },
+  "bildungsroman": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "doppelganger": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "kaput": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "kitsch": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "poltergeist": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "schadenfreude": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "verboten": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "zeitgeist": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "burlesque": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "citadel": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "imbroglio": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "littoral": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "pastiche": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "salvo": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "bravado": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "cognoscenti": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "dilettante": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "intelligentsia": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "manifesto": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "ruffian": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "avatar": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "bungalow": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "mantra": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "pariah": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "pundit": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "jaunt": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "junket": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "wanderlust": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "equivocate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "predicament": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "prepossessing": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "restive": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "sedulous": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "intemperate": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "mannerism": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "redress": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "hubbub": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "murmur": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "obstreperous": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "placid": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "rambunctious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "raucous": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "susurrus": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "chary": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "heedless": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "impetuous": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "hedge": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "mince": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "palaver": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "cornucopia": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "glut": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "legion": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "plethora": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "dearth": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "iota": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "wanting": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "doctrinaire": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "abstemious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "gourmand": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "ravenous": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "sate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "bamboozle": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "bilk": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "charlatan": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "hoodwink": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "ruse": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "stalwart": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "approbative": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "deprecate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "derisory": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "lionize": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "reproach": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "belittle": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "commend": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "kudos": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "revere": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "venerate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "indolence": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "bustle": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "celerity": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "feckless": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "industrious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "lackadaisical": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "barbarism": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "brunch": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "eponymous": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "neologism": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "palindrome": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "portmanteau": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "tautology": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "oblique": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "sesquipedalian": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "turgid": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "benighted": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "collegial": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "pedagogue": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "unlettered": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "churlish": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "impolitic": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "indiscreet": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "abstruse": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "arcane": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "inscrutable": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "pellucid": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "recondite": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "contemptible": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "philistine": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "uncultivated": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "vulgar": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "wayward": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "coda": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "crescendo": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "forte": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "mellifluous": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "badger": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "dogged": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "mulish": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "slothful": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "waspish": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "apian": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "asinine": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "avian": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "elephantine": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "simian": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "ursine": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "vulpine": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "agnostic": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "apostate": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "inviolate": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "sacrilege": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "anathema": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "ecumenical": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "hagiography": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "novitiate": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "priggish": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "syncretic": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "execrate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "expunge": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "expurgate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "extenuate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "exude": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "flout": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "venial": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "allude": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "censor": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "complaisant": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "elude": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "emigrate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "immigrate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "flounder": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "illicit": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "prescribe": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "proscribe": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "aggravate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "cloying": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "ingratiate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "irksome": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "mawkish": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "vex": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "besmirch": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "calumny": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "impugn": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "libel": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "raillery": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "scurrilous": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "traduce": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "exculpate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "litigious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "subpoena": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "tort": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "conciliatory": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "implacable": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "jingoist": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "propitiate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "pugnacious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "grisly": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "horripilation": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "macabre": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "morbid": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "petrified": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "phantasmagorical": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "banish": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "clique": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "coterie": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "interdependence": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "ostracize": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "synergy": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "autocratic": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "beneficent": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "despot": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "oppressive": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "subjugate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "tyrant": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "behemoth": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "gargantuan": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "lilliputian": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "travail": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "tribulation": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "tumultuous": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "turbulent": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "vicissitude": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "cursory": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "persnickety": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "quibble": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "slipshod": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "callow": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "chrysalis": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "fledgling": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "geriatric": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "moribund": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "senile": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "parry": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "riposte": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "unassailable": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "debauchery": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "extrovert": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "inebriated": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "introvert": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "retiring": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "bucolic": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "inhospitable": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "lush": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "verdant": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "immemorial": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "perpetual": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "fitful": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "horology": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "incessant": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "cataclysmic": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "junta": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "stasis": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "turmoil": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "upheaval": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "graze": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "hamper": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "fleece": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "grouse": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "blithe": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "elated": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "exhilarated": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "melancholic": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "morose": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "saturnine": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "antediluvian": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "bimonthly": {
+    "pos": [
+      "adverb"
+    ]
+  },
+  "crepuscular": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "semimonthly": {
+    "pos": [
+      "adverb"
+    ]
+  },
+  "acrid": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "briny": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "palatable": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "succulent": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "toothsome": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "avocation": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "effervescent": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "stultifying": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "immaterial": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "impertinent": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "inflammable": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "insufferable": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "unconscionable": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "unnerve": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "buttress": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "garish": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "panache": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "protean": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "alabaster": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "azure": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "cerulean": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "chartreuse": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "mauve": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "puce": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "taupe": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "blackball": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "cynosure": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "maroon": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "outlandish": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "ruddy": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "largesse": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "miserly": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "epicurean": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "hedonist": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "profligate": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "spendthrift": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "sybarite": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "aquiline": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "bilious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "choleric": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "hamstring": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "sartorial": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "apollonian": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "chimera": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "dionysian": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "elysian": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "herculean": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "narcissist": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "cherub": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "cosmogony": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "empyrean": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "ethereal": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "numinous": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "seraphic": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "theodicy": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "buckle": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "cleave": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "conniving": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "disingenuous": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "ingenuous": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "legerdemain": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "mendacious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "subterfuge": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "greenhorn": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "maven": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "neophyte": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "novice": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "polymath": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "savant": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "tyro": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "cupidity": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "impecunious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "penurious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "barnstorm": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "canvass": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "gerrymander": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "inaugurate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "interregnum": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "muckraker": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "mudslinging": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "apparatchik": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "demagogue": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "filibuster": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "plenary": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "politico": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "agitate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "foment": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "insurgency": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "insurrection": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "seditious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "subversive": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "epiphany": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "idolatry": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "leviathan": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "pestilence": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "chortle": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "guffaw": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "parody": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "sardonic": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "uproarious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "wry": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "dirge": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "disconsolate": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "elegiac": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "lament": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "propriety": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "cipher": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "fanfare": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "illustrious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "nonentity": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "notoriety": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "snub": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "impressionable": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "insubordinate": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "irresolute": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "pliant": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "incorruptible": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "irreproachable": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "ruthless": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "turpitude": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "deferential": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "imperious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "impudent": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "kowtow": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "peremptory": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "supercilious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "confound": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "nonplussed": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "ponderous": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "chutzpah": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "kibitz": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "klutz": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "kvetch": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "nebbish": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "schmaltzy": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "shtick": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "bazaar": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "berserk": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "clairvoyant": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "hegira": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "maelstrom": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "mecca": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "saga": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "abysmal": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "mediocre": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "nonpareil": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "penultimate": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "centripetal": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "entropy": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "fulcrum": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "hypothesize": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "irrefutable": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "ascendant": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "predominate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "rampant": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "rife": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "sparse": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "adjure": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "entreat": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "gainsay": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "peevish": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "petulant": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "remonstrate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "supplicate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "galvanize": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "indomitable": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "stymie": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "thwart": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "tonic": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "entente": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "maraud": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "revanchism": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "abominable": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "curmudgeon": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "misanthrope": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "aspersion": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "excoriate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "inveigh": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "invidious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "adulterate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "defile": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "sully": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "unblemished": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "aphorism": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "dictum": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "maxim": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "precept": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "cessation": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "escalate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "truncate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "altruistic": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "egotistical": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "self-abnegation": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "self-aggrandizing": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "self-deprecating": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "self-effacing": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "selfless": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "eke": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "imp": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "ire": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "nub": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "vie": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "woe": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "carp": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "curt": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "deft": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "moil": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "pith": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "disenchantment": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "indemnification": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "infinitesimal": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "prognostication": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "pulchritudinous": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "unprepossessing": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "gossamer": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "indiscernible": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "insubstantial": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "translucent": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "ado": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "fiasco": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "fracas": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "furor": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "hullabaloo": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "rift": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "quotidian": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "avant-garde": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "pioneering": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "unconventional": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "visionary": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "blandishment": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "coax": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "duress": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "goad": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "nudge": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "baffle": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "discombobulated": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "equanimity": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "imperturbable": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "perplexed": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "poised": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "aver": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "posit": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "postulate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "deleterious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "restorative": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "revitalize": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "salubrious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "bristle": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "disgruntled": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "incensed": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "peeve": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "piqued": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "craven": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "plucky": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "redoubtable": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "undaunted": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "valorous": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "abrogate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "fiat": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "promulgate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "acumen": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "bailiwick": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "niche": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "shrewd": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "benediction": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "benefactor": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "malady": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "malapropism": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "malaria": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "maleficent": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "malfeasance": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "malice": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "malign": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "malodorous": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "anglophone": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "cacophony": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "francophone": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "homophone": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "phoneme": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "phonetic": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "eudaemonic": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "eugenics": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "euphemism": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "euphony": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "euphoria": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "euthanasia": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "anthropocene": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "anthropocentric": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "anthropogenic": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "anthropomorphic": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "anthropophagy": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "circumambulate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "circumlocution": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "circumscribe": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "aristocracy": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "autocracy": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "gerontocracy": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "plutocracy": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "technocracy": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "theocracy": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "dilate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "dissect": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "diurnal": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "diachronic": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "diadem": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "diapason": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "diorama": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "epigram": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "epigraph": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "epistolary": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "epitaph": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "epithet": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "excommunicate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "excruciating": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "exemplar": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "exhume": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "exorcise": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "expatriate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "expeditious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "expend": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "explicate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "expository": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "expostulate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "extemporaneous": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "extort": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "extradite": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "exult": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "imbibe": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "imbue": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "impair": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "impart": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "impeach": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "impel": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "impenetrable": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "implore": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "imponderable": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "impoverished": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "impuissant": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "inadmissible": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "inamorata": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "inapt": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "incandescent": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "inculcate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "incarcerate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "incentivize": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "inception": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "incinerate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "incipient": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "inclement": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "incongruous": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "inconsolable": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "incontrovertible": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "indiscriminate": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "indoctrinate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "indulgent": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "ineffable": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "inequity": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "inter": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "incapacitate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "iniquity": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "innumerable": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "instigate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "interdict": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "interject": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "interrogate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "intersperse": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "interlocutor": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "interloper": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "intermediary": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "intermission": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "internecine": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "interplay": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "submerge": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "subservient": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "subsidize": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "substantiate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "subsume": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "subterranean": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "homeopathic": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "pathogen": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "pathos": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "sociopath": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "fractal": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "refractory": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "antebellum": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "bellicose": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "bellow": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "carnage": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "carnal": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "carnation": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "carnelian": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "carnivore": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "incognito": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "precognition": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "reconnaissance": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "reconnoiter": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "minatory": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "minimalism": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "minuscule": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "minutiae": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "apogee": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "apologist": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "apoplectic": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "apothecary": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "apothegm": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "apotheosis": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "emit": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "manumit": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "noncommittal": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "omit": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "pandemic": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "pandemonium": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "panegyric": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "panoply": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "panopticon": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "pantheist": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "pantomime": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "parabola": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "paragon": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "paralegal": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "parapet": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "paroxysm": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "perigee": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "perihelion": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "periodontal": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "peripatetic": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "periphrastic": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "periscope": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "conscript": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "descry": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "inscribe": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "nondescript": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "scribe": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "subscribe": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "transcribe": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "transgress": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "transmogrify": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "transpose": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "transverse": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "prolix": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "propagate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "proponent": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "protracted": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "protuberance": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "provenance": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "providential": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "acupuncture": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "compunction": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "punctilio": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "punctuate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "disreputable": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "impute": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "putative": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "undisputed": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "inquisition": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "perquisite": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "requisite": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "requisition": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "arrogate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "derogate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "prerogative": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "roguish": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "supererogatory": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "surrogate": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "obsequies": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "obsequious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "segue": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "sequester": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "appendectomy": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "synecdoche": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "abet": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "abut": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "acolyte": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "aficionado": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "awry": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "amnesia": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "atheist": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "recitation": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "resuscitate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "unsolicited": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "conclave": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "condolence": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "conflate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "confluence": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "consanguinity": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "convoke": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "conjugal": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "connote": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "contumacious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "defenestrate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "delimit": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "delineate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "denouement": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "denude": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "detritus": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "devolve": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "encroach": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "enjoin": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "ensconce": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "ensue": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "entice": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "entourage": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "enclave": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "encomium": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "engorge": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "enthrall": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "unencumbered": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "elocution": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "emolument": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "enunciate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "evocative": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "ineluctable": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "factious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "factitious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "factoid": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "factotum": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "olfactory": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "putrefaction": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "edification": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "edifice": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "fortification": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "pontificate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "ramification": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "ratification": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "carcinogenic": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "progeny": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "digress": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "egress": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "ingress": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "regress": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "calligraphy": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "cartography": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "choreography": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "demographics": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "graphologist": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "topography": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "exigent": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "navigate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "unmitigated": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "appendage": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "compendious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "expenditure": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "impending": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "regal": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "regalia": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "regent": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "regicide": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "regnant": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "accretion": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "adulate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "banter": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "bedlam": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "beguile": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "belie": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "bemoan": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "berate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "betrothed": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "cantankerous": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "carouse": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "catatonic": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "clamber": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "collude": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "deign": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "delirious": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "demonstrative": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "dilapidated": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "disdain": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "endow": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "eschew": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "espouse": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "feral": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "festoon": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "filigree": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "finagle": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "foist": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "fritter": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "garner": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "gentrification": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "glom": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "glum": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "gripe": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "grovel": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "hallow": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "hegemony": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "heretic": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "hirsute": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "husbandry": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "idiom": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "impetus": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "imprint": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "inoculate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "itinerary": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "languorous": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "leery": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "livid": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "lull": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "meager": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "mettle": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "mull": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "myopic": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "nary": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "natter": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "natty": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "nimble": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "noisome": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "oeuvre": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "onerous": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "opine": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "ornery": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "ossify": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "pander": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "peddle": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "perpetuate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "pilfer": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "preempt": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "prevaricate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "quagmire": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "quip": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "quisling": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "quizzical": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "ramshackle": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "refine": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "retribution": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "revert": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "sequential": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "soporific": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "spurn": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "taut": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "tempest": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "titillate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "travesty": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "triage": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "ululate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "unanimous": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "unctuous": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "undulate": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "usher": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "utilitarian": {
+    "pos": [
+      "adjective"
+    ]
+  },
+  "vaunt": {
+    "pos": [
+      "verb"
+    ]
+  },
+  "vernacular": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "vignette": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "vouch": {
+    "pos": [
+      "noun"
+    ]
+  },
+  "a": {
+    "syllables": 1,
+    "pos": [
+      "article"
+    ]
+  },
+  "an": {
+    "syllables": 1,
+    "pos": [
+      "article"
+    ]
+  },
+  "the": {
+    "syllables": 1,
+    "pos": [
+      "article"
+    ]
+  },
+  "i": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "he": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "she": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "it": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "we": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "you": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "me": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "him": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "her": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "us": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "them": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "my": {
+    "syllables": 1,
+    "pos": [
+      "determiner"
+    ]
+  },
+  "your": {
+    "syllables": 1,
+    "pos": [
+      "determiner"
+    ]
+  },
+  "his": {
+    "syllables": 1,
+    "pos": [
+      "determiner"
+    ]
+  },
+  "its": {
+    "syllables": 1,
+    "pos": [
+      "determiner"
+    ]
+  },
+  "our": {
+    "syllables": 1,
+    "pos": [
+      "determiner"
+    ]
+  },
+  "hers": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "ours": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "yours": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "theirs": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "those": {
+    "syllables": 1,
+    "pos": [
+      "determiner"
+    ]
+  },
+  "these": {
+    "syllables": 1,
+    "pos": [
+      "determiner"
+    ]
+  },
+  "this": {
+    "syllables": 1,
+    "pos": [
+      "determiner"
+    ]
+  },
+  "that": {
+    "syllables": 1,
+    "pos": [
+      "determiner"
+    ]
+  },
+  "who": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "whom": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "whose": {
+    "syllables": 1,
+    "pos": [
+      "determiner"
+    ]
+  },
+  "what": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "where": {
+    "syllables": 1,
+    "pos": [
+      "adverb"
+    ]
+  },
+  "when": {
+    "syllables": 1,
+    "pos": [
+      "adverb"
+    ]
+  },
+  "how": {
+    "syllables": 1,
+    "pos": [
+      "adverb"
+    ]
+  },
+  "of": {
+    "syllables": 1,
+    "pos": [
+      "preposition"
+    ]
+  },
+  "to": {
+    "syllables": 1,
+    "pos": [
+      "preposition"
+    ]
+  },
+  "in": {
+    "syllables": 1,
+    "pos": [
+      "preposition"
+    ]
+  },
+  "on": {
+    "syllables": 1,
+    "pos": [
+      "preposition"
+    ]
+  },
+  "at": {
+    "syllables": 1,
+    "pos": [
+      "preposition"
+    ]
+  },
+  "by": {
+    "syllables": 1,
+    "pos": [
+      "preposition"
+    ]
+  },
+  "for": {
+    "syllables": 1,
+    "pos": [
+      "preposition"
+    ]
+  },
+  "from": {
+    "syllables": 1,
+    "pos": [
+      "preposition"
+    ]
+  },
+  "with": {
+    "syllables": 1,
+    "pos": [
+      "preposition"
+    ]
+  },
+  "without": {
+    "syllables": 2,
+    "pos": [
+      "preposition"
+    ]
+  },
+  "during": {
+    "syllables": 2,
+    "pos": [
+      "preposition"
+    ]
+  },
+  "before": {
+    "syllables": 2,
+    "pos": [
+      "preposition"
+    ]
+  },
+  "if": {
+    "syllables": 1,
+    "pos": [
+      "conjunction"
+    ]
+  },
+  "unless": {
+    "syllables": 2,
+    "pos": [
+      "conjunction"
+    ]
+  },
+  "since": {
+    "syllables": 1,
+    "pos": [
+      "conjunction"
+    ]
+  },
+  "and": {
+    "syllables": 1,
+    "pos": [
+      "conjunction"
+    ]
+  },
+  "but": {
+    "syllables": 1,
+    "pos": [
+      "conjunction"
+    ]
+  },
+  "or": {
+    "syllables": 1,
+    "pos": [
+      "conjunction"
+    ]
+  },
+  "nor": {
+    "syllables": 1,
+    "pos": [
+      "conjunction"
+    ]
+  },
+  "so": {
+    "syllables": 1,
+    "pos": [
+      "conjunction"
+    ]
+  },
+  "as": {
+    "syllables": 1,
+    "pos": [
+      "conjunction"
+    ]
+  },
+  "is": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "am": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "was": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "were": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "be": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "been": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "do": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "did": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "has": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "had": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "could": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "shall": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "should": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "too": {
+    "syllables": 1,
+    "pos": [
+      "adverb"
+    ]
+  },
+  "also": {
+    "syllables": 2,
+    "pos": [
+      "adverb"
+    ]
+  },
+  "almost": {
+    "syllables": 2,
+    "pos": [
+      "adverb"
+    ]
+  },
+  "maybe": {
+    "syllables": 2,
+    "pos": [
+      "adverb"
+    ]
+  },
+  "perhaps": {
+    "syllables": 2,
+    "pos": [
+      "adverb"
+    ]
+  },
+  "up": {
+    "syllables": 1,
+    "pos": [
+      "adverb"
+    ]
+  },
+  "no": {
+    "syllables": 1,
+    "pos": [
+      "determiner"
+    ]
   }
 }

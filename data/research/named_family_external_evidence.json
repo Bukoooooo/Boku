@@ -34,8 +34,8 @@
     {
       "family_id": "necessary",
       "etymological_base": "Latin necesse",
-      "interpretation": "Necessary derives from Latin necessarius from necesse; necessity derives from Latin necessitas from necesse; necessitate descends through necessitare and necessitas, also based on necesse.",
-      "review_recommendation": "Consider a shared etymological-root family with multiple English anchors and separate derivational branches. Do not invent a direct necessary-to-necessity edge.",
+      "interpretation": "Necessary derives from Latin necessarius via Old French; necessarily is necessary + -ly; unnecessary is un- + necessary. Necessity entered through Old French from Latin necessitas. Necessitate entered through Medieval Latin necessitatus from necessitare, itself from Latin necessitas. The forms share a Latin historical base, but necessity is not thereby the English immediate parent of necessitate.",
+      "review_recommendation": "Keep necessary → necessarily and necessary → unnecessary as distinct English derivational candidates. Keep necessity and necessitate linked through a shared Latin historical source, not a directed English necessity → necessitate edge. All decisions remain pending.",
       "human_decision": "pending",
       "sources": [
         {
@@ -52,6 +52,21 @@
           "source_name": "Oxford Learner's Dictionaries: necessitate",
           "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/necessitate",
           "claim": "Necessitate is based on Latin necesse through necessitare."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: necessarily",
+          "url": "https://www.etymonline.com/word/necessarily",
+          "claim": "Necessarily is formed from necessary + -ly."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: unnecessary",
+          "url": "https://www.etymonline.com/word/unnecessary",
+          "claim": "Unnecessary is un- + necessary."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: necessity",
+          "url": "https://www.etymonline.com/word/necessity",
+          "claim": "Necessity entered through Old French necessité from Latin necessitatem, related to necesse."
         }
       ]
     },
@@ -299,6 +314,31 @@
           "source_name": "Online Etymology Dictionary: denationalize",
           "url": "https://www.etymonline.com/word/denationalize",
           "claim": "Denationalize is formed from de- + nationalize."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: nationalist",
+          "url": "https://www.etymonline.com/word/nationalist",
+          "claim": "Nationalist is national (adjective) + -ist."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: nationality",
+          "url": "https://www.etymonline.com/word/nationality",
+          "claim": "Nationality is national + -ity, in some usages perhaps from French nationalité."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: internationalism",
+          "url": "https://www.etymonline.com/word/internationalism",
+          "claim": "Internationalism is international + -ism."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: internationalize",
+          "url": "https://www.etymonline.com/word/internationalize",
+          "claim": "Internationalize is international + -ize."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: internationalization",
+          "url": "https://www.etymonline.com/word/internationalization",
+          "claim": "Internationalization is international + -ization."
         }
       ]
     },
@@ -381,6 +421,51 @@
           "source_name": "Online Etymology Dictionary: devalue",
           "url": "https://www.etymonline.com/word/devalue",
           "claim": "Devalue is a back-formation from devaluation."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: valuable",
+          "url": "https://www.etymonline.com/word/valuable",
+          "claim": "Valuable is formed from the verb value + -able."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: invaluable",
+          "url": "https://www.etymonline.com/word/invaluable",
+          "claim": "Invaluable has an older sense from in- + value (verb) + -able and a later “worthless” sense from in- + valuable."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: valueless",
+          "url": "https://www.etymonline.com/word/valueless",
+          "claim": "Valueless is value (noun) + -less."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: overvalue",
+          "url": "https://www.etymonline.com/word/overvalue",
+          "claim": "Overvalue is over- + value (verb)."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: undervalue",
+          "url": "https://www.etymonline.com/word/undervalue",
+          "claim": "Undervalue is under + value (verb)."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: evaluation",
+          "url": "https://www.etymonline.com/word/evaluation",
+          "claim": "Evaluation entered from French évaluation, a noun of action from évaluer."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: evaluate",
+          "url": "https://www.etymonline.com/word/evaluate",
+          "claim": "Evaluate is a back-formation from evaluation or French évaluer, itself a back-formation from évaluation."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: evaluative",
+          "url": "https://www.etymonline.com/word/evaluative",
+          "claim": "Evaluative is evaluate + -ive."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: re-evaluate",
+          "url": "https://www.etymonline.com/word/re-evaluate",
+          "claim": "Re-evaluate is re- + evaluate."
         }
       ]
     },
@@ -405,6 +490,31 @@
           "source_name": "Online Etymology Dictionary: employee",
           "url": "https://www.etymonline.com/word/employee",
           "claim": "Employee is formed from employ + -ee."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: employer",
+          "url": "https://www.etymonline.com/word/employer",
+          "claim": "Employer is an agent noun from employ."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: unemployed",
+          "url": "https://www.etymonline.com/word/unemployed",
+          "claim": "Unemployed is un- + the past participle of employ."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: unemployment",
+          "url": "https://www.etymonline.com/word/unemployment",
+          "claim": "Unemployment is un- + employment."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: underemployment",
+          "url": "https://www.etymonline.com/word/underemployment",
+          "claim": "Underemployment is under- + employment."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: misemployment",
+          "url": "https://www.etymonline.com/word/misemployment",
+          "claim": "Misemployment is mis- + employment."
         }
       ]
     },
@@ -458,6 +568,26 @@
           "source_name": "Online Etymology Dictionary: immovable",
           "url": "https://www.etymonline.com/word/immovable",
           "claim": "Immovable is im- + movable."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: movement",
+          "url": "https://www.etymonline.com/word/movement",
+          "claim": "Movement entered from Old French movement and Medieval Latin movimentum from Latin movere; it is not automatically an English move + -ment formation."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: mover",
+          "url": "https://www.etymonline.com/word/mover",
+          "claim": "Mover is an agent noun from move (verb)."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: unmoved",
+          "url": "https://www.etymonline.com/word/unmoved",
+          "claim": "Unmoved is un- + the past participle of move."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: removal",
+          "url": "https://www.etymonline.com/word/removal",
+          "claim": "Removal is remove + -al."
         }
       ]
     },
@@ -555,6 +685,16 @@
           "source_name": "Online Etymology Dictionary: carelessness",
           "url": "https://www.etymonline.com/word/carelessness",
           "claim": "Carelessness derives from careless + -ness."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: caring",
+          "url": "https://www.etymonline.com/word/caring",
+          "claim": "Caring as a noun is a verbal noun from care; as an adjective it is a present-participle adjective from care."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: uncaring",
+          "url": "https://www.etymonline.com/word/uncaring",
+          "claim": "Uncaring is un- + caring."
         }
       ]
     },
@@ -613,6 +753,26 @@
           "source_name": "Online Etymology Dictionary: governable",
           "url": "https://www.etymonline.com/word/governable",
           "claim": "Governable is formed from govern + -able; ungovernable adds un-."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: misgovern",
+          "url": "https://www.etymonline.com/word/misgovern",
+          "claim": "Misgovern is mis- + govern."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: ungovernable",
+          "url": "https://www.etymonline.com/word/ungovernable",
+          "claim": "Ungovernable is un- + governable."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: misgovernance",
+          "url": "https://www.etymonline.com/word/misgovernance",
+          "claim": "Misgovernance is mis- + governance."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: governor",
+          "url": "https://www.etymonline.com/word/governor",
+          "claim": "Governor entered from Old French and Latin gubernator, an agent noun from gubernare."
         }
       ]
     },
@@ -695,6 +855,16 @@
           "source_name": "Online Etymology Dictionary: developmental",
           "url": "https://www.etymonline.com/word/developmental",
           "claim": "Developmental is development + -al."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: undeveloped",
+          "url": "https://www.etymonline.com/word/undeveloped",
+          "claim": "Undeveloped is un- + the past participle of develop."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: under-developed",
+          "url": "https://www.etymonline.com/word/under-developed",
+          "claim": "Underdeveloped is under- + the past participle of develop."
         }
       ]
     },
@@ -743,6 +913,11 @@
           "source_name": "Online Etymology Dictionary: replay",
           "url": "https://www.etymonline.com/word/replay",
           "claim": "Replay is formed from re- + play."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: player",
+          "url": "https://www.etymonline.com/word/player",
+          "claim": "Player is an Old English agent noun from play (verb)."
         }
       ]
     },
@@ -791,6 +966,11 @@
           "source_name": "Online Etymology Dictionary: outrun",
           "url": "https://www.etymonline.com/word/outrun",
           "claim": "Outrun is out- + run."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: runner",
+          "url": "https://www.etymonline.com/word/runner",
+          "claim": "Runner is an agent noun from run (verb)."
         }
       ]
     },
@@ -844,6 +1024,16 @@
           "source_name": "Online Etymology Dictionary: underwrite",
           "url": "https://www.etymonline.com/word/underwrite",
           "claim": "Underwrite is under- + write."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: underwriter",
+          "url": "https://www.etymonline.com/word/underwriter",
+          "claim": "Underwriter is an agent noun from underwrite."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: unwritten",
+          "url": "https://www.etymonline.com/word/unwritten",
+          "claim": "Unwritten is un- + the past participle of write."
         }
       ]
     },

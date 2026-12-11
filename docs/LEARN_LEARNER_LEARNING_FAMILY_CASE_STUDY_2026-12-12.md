@@ -1,0 +1,57 @@
+# Learn / learner / learning family case study
+
+**Date:** 2026-12-12  
+**Status:** Research-only. No graph edges, seed forms, POS records, human decisions, approvals, or production data were changed.
+
+## Historical evidence and POS
+
+| Form | POS | Source-supported history | Boku treatment |
+|---|---|---|---|
+| learn | verb | Old English *leornian*, “get knowledge, study, read, think about,” from Proto-Germanic *lisnojanan*. | Inherited Germanic verb. |
+| learner | noun | Seed form; direct lexical entry not retrieved in this pass. | Candidate agent noun from learn#verb; hold pending direct source/POS check. |
+| learning | noun | Old English *leornung*, verbal noun from *leornian*; “knowledge acquired by systematic study” from the mid-14th century. | Verbal noun/gerund, not a suffixal derivation. |
+| learned | adjective | Mid-14th century, past-participial adjective from learn in its former transitive sense. | Lexicalized participial adjective; distinct from verb inflection. |
+| learnedness | noun | Listed as a related form under *learned*. | Candidate learned#adjective → learnedness#noun; verify exact lexical/POS row. |
+| learnedly | adverb | Listed as a related form under *learned*. | Candidate learned#adjective → learnedly#adverb; verify exact lexical/POS row. |
+| learnable | adjective | 1620s, from learn + -able. | Strong candidate learn#verb → learnable#adjective. |
+| learnability | noun | Listed as a related form under *learnable*. | Candidate learnable#adjective → learnability#noun; verify exact lexical/POS row. |
+| unlearn | verb | Mid-15th century, un- “reverse, opposite of” + learn; “forget knowledge,” later “unteach.” | Strong prefixal candidate learn#verb → unlearn#verb. |
+| unlearned | adjective | Late 14th century, un- + learned; later also “not acquired by learning.” | Prefixal adjective based on learned, with an older historical form from *lere*; preserve both pathways. |
+| relearn | verb | Seed form; direct entry not retrieved in this pass. | Candidate re- + learn; hold pending lexical source check. |
+| unlearnt | participle | Listed as an occasional past tense and past participle variant of learn. | Inflectional form, not a derivative. |
+
+## Candidate relation map
+
+| Target | POS | Proposed immediate base | Evidence status |
+|---|---|---|---|
+| learning | noun | learn#verb | Explicit verbal noun |
+| learned | adjective | learn#verb | Past-participial adjective |
+| learnable | adjective | learn#verb | Explicit learn + -able |
+| learnability | noun | learnable#adjective | Candidate; verify lexical/POS row |
+| unlearn | verb | learn#verb | Explicit un- prefixation |
+| unlearned | adjective | learned#adjective or learn#verb participle | Historical alternatives; preserve ambiguity |
+| learnedness | noun | learned#adjective | Candidate; verify lexical/POS row |
+| learnedly | adverb | learned#adjective | Candidate; verify lexical/POS row |
+| learner | noun | learn#verb | Candidate agent noun; direct source required |
+| relearn | verb | learn#verb | Candidate; verify direct source |
+| unlearnt | participle | learn#verb | Inflection only |
+
+## Research conclusions
+
+1. *Learning* is explicitly a verbal noun from the verb; it should not be treated as a derivational noun created by a generic suffix rule without a verbal-noun relation type.
+2. *Learned* is a lexicalized past-participial adjective. *Unlearned* has historical ambiguity: the source traces one sense to un- + learned, while older *unlǣred* and *unlered* forms came from the separate Old English verb *lǣran/lere* “teach.”
+3. *Learnable* is explicitly learn + -able. *Learnability* is likely based on the adjective, but the exact entry should be verified before a graph decision.
+4. *Unlearn* is an explicit negative/reversative prefixal verb. *Unlearnt* is an inflectional variant, not a derivative.
+5. The seed's *learner* and *relearn* remain pending direct source/POS checks. No edge is approved for production.
+
+## Sources
+
+Online Etymology Dictionary, accessed 2026-12-12:
+
+- [learn](https://www.etymonline.com/word/learn)
+- [learning](https://www.etymonline.com/word/learning)
+- [learned](https://www.etymonline.com/word/learned)
+- [learnable](https://www.etymonline.com/word/learnable)
+- [unlearn](https://www.etymonline.com/word/unlearn)
+- [unlearned](https://www.etymonline.com/word/unlearned)
+- [learnt](https://www.etymonline.com/word/learnt)

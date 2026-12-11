@@ -435,3 +435,13 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - The `develop` split reflects the missing inflectional bridge `develop → developed` before the MorphyNet prefix edge `developed → undeveloped`. This is expected when inflections are kept outside the derivational graph.
 - Added `docs/NAMED_FAMILY_GAPS_AND_CLUSTER_BOUNDARY_AUDIT.md`. No seeds, source rows, decisions, graph edges, production data, or `main` changed.
 
+
+
+## 2026-12-11 | Curated family-seed edge and POS audit
+
+- Inspected `curated_edges()` and the graph exporter. The generator turns each curated `word-families.json` group into directed base-to-member `curated_seed` edges with unknown POS and no source rows; the exporter preserves them as `relation_kind: curated_seed`, not derivation.
+- Artifact counts: 214 curated seed edges; all 214 source endpoints and 212 target endpoints have POS metadata; 83 pairs have exactly one POS for both endpoints; 111 pairs have at least one ambiguous/unavailable endpoint. A unique POS pair still does not prove direct derivation or direction.
+- The named-family anchor edge-cut audit includes 119 placeholder curated-edge cases across 10 families, involving 32 unique curated seed edges and 28 unique unknown-POS nodes. These are not 119 MorphyNet source errors; they are untyped curated membership suggestions participating in exploratory connectivity.
+- Added `docs/CURATED_FAMILY_SEED_EDGE_AND_POS_AUDIT.md`. Recommendation: keep curated memberships as a separate reviewable family-membership layer, and exclude them from claims about directed derivational paths. Preserve the existing curated list as a discovery source; do not auto-promote or delete it.
+- No source rows, POS metadata, decisions, graph edges, production files, or `main` were modified.
+

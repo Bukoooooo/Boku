@@ -995,3 +995,11 @@ Next work continues with evidence-backed review of the remaining high-signal aff
 - Also found `round → around` alongside malformed `roundaround → around`, and `til → until` alongside `till → until`; these alternatives require separate historical/POS review.
 - Added `docs/MORPHYNET_LITERAL_PREFIX_SOURCE_FIELD_AUDIT.md` with all counts, row numbers, field values, method, and decision safeguards.
 - Updated the boundary anomaly report's follow-up tasks. No raw TSV, Boku source row, graph edge, decision ledger, approval/rejection, production data, learner-facing vocabulary, application file, or `main` branch content was changed.
+
+## 2026-12-11: Follow-up verification of remaining placeholder targets
+
+- Added `docs/MORPHYNET_PLACEHOLDER_TARGET_FORMATION_VERIFICATION_BATCH_2.md` with independent evidence for heterodont, bering, telenursing, unforget, dioxin, preformative, befezzed, unisex, amain, and the forehold verb.
+- Resolved the two previously unchecked target analyses: Wiktionary supports `uni- + sex` for unisex and `a- + main` for the adverb amain. Unisex also has an exact TSV counterpart `sex → unisex` (row 206968). Amain's candidate counterpart `main → amain` is tagged N→V, while the placeholder record is N→R; preserve the POS mismatch and the separate Spanish-derived verb etymology.
+- Additional formation distinctions: heterodont is hetero- + -odont (combining forms); dioxin is di- + oxy(gen) + -in (technical formation); befezzed is layered via immediate base *fezzed*; telenursing is a technical tele- + nursing construction.
+- These sources verify target formation but do not fix the original MorphyNet source fields. All affected proposal edges remain pending.
+- No source rows, family edges, decision fields, production vocabulary, application files, or `main` branch content were modified.

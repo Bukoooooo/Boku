@@ -7,6 +7,10 @@ on:
       - research/word-family-expansion-2026-12-09
   workflow_dispatch:
 
+concurrency:
+  group: word-family-generator-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -39,6 +43,9 @@ jobs:
           curl --fail --location --retry 3 \
             "https://github.com/globalwordnet/english-wordnet/releases/download/2025-edition/english-wordnet-2025.xml.gz" \
             --output data/sources/english-wordnet-2025.xml.gz
+          curl --fail --location --retry 3 \
+            "https://raw.githubusercontent.com/globalwordnet/english-wordnet/dc343f2683279ecbb13fab4e2fd778d7b162d287/WNDB_License.txt" \
+            --output data/sources/OEWN-2025-WNDB_License.txt
           echo "9ca6d1dcb75f822fdd66617f7d9da48142ace38dd544d6ad5e2feca1674ad3fe  data/sources/english-wordnet-2025.xml.gz" | sha256sum -c -
           sha256sum data/sources/english-wordnet-2025.xml.gz | tee build/oewn-2025-source-sha256.txt
           mkdir -p data/sources/linguabase
@@ -59,6 +66,7 @@ jobs:
           echo "WORDNET_DIR=$WORDNET_DIR" >> "$GITHUB_ENV"
           sha256sum data/sources/morphynet-eng-derivational-v1.tsv \
             data/sources/esdb-en_US.txt data/sources/WNdb-3.0.tar.gz \
+            data/sources/OEWN-2025-WNDB_License.txt \
             data/sources/linguabase/word_families.core.tsv.gz \
             data/sources/linguabase/vocabulary.full.tsv.gz \
             data/sources/linguabase/scores_labels.full.tsv.gz | tee build/linguabase-source-sha256.txt

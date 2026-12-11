@@ -100,3 +100,8 @@ Sources:
 - https://github.com/voberoi/pysyllables/blob/e1950ac306975f5d197bca7ad5ed9b0c680b0fb2/scripts/download_syllable_counts.sh
 - https://github.com/Alexir/CMUdict/blob/042e84a2afdae37ab91723dd552dc52aa5616a28/cmudict-0.7b
 - https://github.com/Alexir/CMUdict/blob/042e84a2afdae37ab91723dd552dc52aa5616a28/LICENSE
+
+
+## Current Boku syllable metadata coverage
+
+See BOKU_SYLLABLE_COVERAGE_AUDIT.md. The workflow downloads pinned pysyllables and CMUdict 0.7b snapshots and regenerates a machine-readable coverage queue as a workflow artifact. This is research-only; no syllable values are auto-applied.

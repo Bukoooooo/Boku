@@ -281,3 +281,13 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Added focused unit tests for read-only behavior, no decision-field leakage, source-row preservation, placeholder routing, and exact input-ID reconciliation.
 - Integrated the script into the research workflow and artifact upload. Workflow run #999 (ID `48677064311`) was queued; test and generated-output verification remain pending.
 - No human decision ledger, production family edge, vocabulary, metadata, app runtime, or `main` branch was modified.
+
+## 2026-12-11: Proposal-level research-note linkage
+
+- Extended the interpretation sidecar to attach existing individual research notes from P1, P2, P3, and P4 to exact proposal pairs.
+- Matching is by source lemma/POS and target lemma/POS. Where possible, the matcher uses the raw MorphyNet source-row snapshot, preserving literal placeholder and unknown-POS values; the target POS uses the proposal's recorded overlay annotation when the raw source POS is unresolved.
+- Linked note records include the document path, line number, a concise table-row summary, and source URLs already recorded in the memo. The linker explicitly marks those URLs as not independently verified.
+- This is note discovery/linkage only. It does not change the evidence level, accept the note's interpretation, change source rows, or modify human decision fields. Every proposal remains E0 until the exact formation and direction are independently supported.
+- Added a unit test for exact pair matching and the unverified-link marker; repaired the test module import and fixture newline during code review.
+- Updated the research workflow to pass the six P1/P2/P3/P4 note documents into the sidecar.
+- CI run verification is pending; no output coverage count is claimed yet.

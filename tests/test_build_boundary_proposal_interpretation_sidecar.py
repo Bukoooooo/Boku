@@ -82,7 +82,7 @@ class InterpretationSidecarTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             note = Path(tmp) / "P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
             note.write_text(
-                "| `root#noun → unrooted#adjective` | [Etymology](https://example.test/word) confirms a formation. | Direct formation. |\\n",
+                "| `root#noun → unrooted#adjective` | [Etymology](https://example.test/word) confirms a formation. | Direct formation. |\n",
                 encoding="utf-8",
             )
             notes = read_research_notes([note])

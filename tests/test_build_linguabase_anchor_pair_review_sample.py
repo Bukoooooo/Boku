@@ -142,6 +142,21 @@ class LinguabaseAnchorPairReviewSampleTests(unittest.TestCase):
                     seed="seed", sample_per_stratum=1,
                 ))
 
+
+    def test_morphynet_evidence_status_must_match_counts(self):
+        row = self.row("alpha", "beta", both=1, active=1,
+                       evidence="no_morphynet_pair_match")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "input.tsv.gz"
+            self.write_input(source, [row])
+            with self.assertRaisesRegex(ValueError, "status/count mismatch"):
+                build(SimpleNamespace(
+                    input=source, output=root / "out.tsv.gz",
+                    summary=root / "summary.json", report=root / "report.md",
+                    seed="seed", sample_per_stratum=1,
+                ))
+
     def test_non_pending_or_directional_input_is_rejected(self):
         row = self.row("alpha", "beta", both=1, evidence="no_morphynet_pair_match")
         row["approved"] = "true"

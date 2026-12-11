@@ -1077,3 +1077,10 @@
 - Classified the group into English derivatives, French/Latin borrowing histories, inflections/participles, rare/technical forms, and unresolved immediate-base cases.
 - Added exact Wiktionary evidence for *separably*, *separableness*, *separatively*, *separatory*, *separatistic*, *separability*, and *separateness*, and Etymonline evidence for *separatism*, *separatist*, *separator*, *separatrix*, *separationist*, and *separationism*.
 - Updated the primary named-family evidence ledger while preserving its human decision as pending. No curated membership or production data changed.
+
+
+## 2026-12-12: Expanded act curated membership forms
+
+- Added the remaining curated `act` group forms to the combined case study: `acted` is an inflectional past/participle form, while `reactivate` is re- + `activate`, not directly re- + `act`.
+- Added source records to the named-family evidence ledger; all human decisions remain pending.
+- No active vocabulary, POS/morphology metadata, curated membership, graph edges, approvals, or production data changed.

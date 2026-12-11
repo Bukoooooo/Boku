@@ -51,7 +51,8 @@ test('does not highlight guessed or unverified word parts', () => {
   const html = WordCard.render(record, { showParts: true });
   assert.equal(html.includes('word-part-prefix'), false);
   assert.equal(html.includes('word-part-suffix'), false);
-  assert.equal(html.includes('Prefix / Suffix'), false);
+  assert.match(html, /Prefix \/ Suffix<\\/button>/);
+  assert.match(html, /part-toggle[^>]*disabled/);
 });
 
 test('highlights only explicitly verified morphology when enabled', () => {

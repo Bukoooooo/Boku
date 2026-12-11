@@ -2710,7 +2710,7 @@ function openWordCard(target,fromBrowseList){
 function openFamilyWord(target,fromBrowseList){openWordCard(target,fromBrowseList);}
 let wordView='home';
 function showWordHome(){wordView='home';$('wordHomeView').classList.remove('hidden');$('wordToolbar').classList.add('hidden');$('wordBrowsePanel').classList.add('hidden');$('tabWords').classList.add('active');$('tabBrowse').classList.remove('active');window.scrollTo({top:0,behavior:'smooth'});}
-function showWordBrowse(){wordView='browse';$('wordHomeView').classList.add('hidden');$('wordToolbar').classList.remove('hidden');$('wordBrowsePanel').classList.remove('hidden');$('tabWords').classList.remove('active');$('tabBrowse').classList.add('active');render();window.scrollTo({top:0,behavior:'smooth'});}
+function showWordBrowse(){showMainTab('words');wordView='browse';$('wordHomeView').classList.add('hidden');$('wordToolbar').classList.remove('hidden');$('wordBrowsePanel').classList.remove('hidden');$('tabWords').classList.remove('active');$('tabBrowse').classList.add('active');render();window.scrollTo({top:0,behavior:'smooth'});}
 function render(){
  const q=$('search').value.trim().toLowerCase(),f=$('filter').value,browsing=wordView==='browse';$('wordBrowsePanel').classList.toggle('hidden',!browsing);
  if(browsing){

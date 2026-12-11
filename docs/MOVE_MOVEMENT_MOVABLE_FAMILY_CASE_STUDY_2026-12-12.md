@@ -16,7 +16,7 @@
 | immovably | adverb | Listed as a related form under *immovable*. | Candidate immovable#adjective → immovably#adverb; verify lexical/POS record. |
 | immovability | noun | Late 14th century, from immovable + -ity. | Explicit candidate immovable#adjective → immovability#noun. |
 | remove | verb | Early 14th century, from Old French *remouvoir*, from Latin *removere*, re- “back, away” + *movere*. | Borrowed verb with Latin prefixal structure; not a modern English move → remove edge. |
-| removal | noun | From the English verb *remove*, attested from the 1550s. | Candidate remove#verb → removal#noun; source says from remove, exact suffixal analysis can be stored separately. |
+| removal | noun | 1590s, from remove + -al. | Explicit candidate remove#verb → removal#noun. |
 | removable | adjective | Early 15th century, from remove + -able. | Strong candidate remove#verb → removable#adjective. |
 | removed | adjective / participle | Past participle of *remove*; adjective sense from 1540s onward. | Inflectional participle and lexicalized adjective should be distinct relation types. |
 
@@ -27,7 +27,7 @@
 | move#noun | noun | move#verb | English conversion |
 | moving | participle/adjective | move#verb | Inflectional participle; lexicalized adjective senses separate |
 | removable | adjective | remove#verb | Explicit remove + -able |
-| removal | noun | remove#verb | Source says from remove; noun formation candidate |
+| removal | noun | remove#verb | Explicit remove + -al |
 | immovable | adjective | movable#adjective | Explicit in- + movable |
 | immovability | noun | immovable#adjective | Explicit immovable + -ity |
 | immovably | adverb | immovable#adjective | Candidate -ly formation |
@@ -56,3 +56,6 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [immovable](https://www.etymonline.com/word/immovable)
 - [remove](https://www.etymonline.com/word/remove)
 - [removable](https://www.etymonline.com/word/removable)
+- [mover](https://www.etymonline.com/word/mover)
+- [unmoved](https://www.etymonline.com/word/unmoved)
+- [removal](https://www.etymonline.com/word/removal)

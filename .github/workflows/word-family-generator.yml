@@ -211,6 +211,7 @@ jobs:
         run: |
           python scripts/build_linguabase_anchor_pair_review_sample.py \
             --input build/linguabase-family-pair-evidence.tsv.gz \
+            --graph build/word-family-directed-graph.json \
             --output build/linguabase-anchor-pair-review-sample.tsv.gz \
             --summary build/linguabase-anchor-pair-review-sample.json \
             --report build/linguabase-anchor-pair-review-sample.md \

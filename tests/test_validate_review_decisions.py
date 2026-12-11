@@ -157,10 +157,32 @@ class ArtifactAwareReviewValidatorTests(unittest.TestCase):
         self.assertTrue(any("record is not an object" in item for item in report["errors"]))
 
     def test_membership_rejects_unrelated_accepted_edge(self):
-        edge = dict(self.edge)
-        edge["source_node_id"] = "node:stroll"
-        edge["source_lemma"] = "stroll"
-        result, report = self.run_validator(edge=edge)
+        unrelated = dict(self.edge)
+        unrelated.update({
+            "decision_id": "decision-edge-unrelated",
+            "edge_id": "edge:" + "e" * 20,
+            "source_node_id": "node:stroll",
+            "source_lemma": "stroll",
+        })
+        graph = dict(self.graph)
+        graph["edges"] = list(self.graph["edges"]) + [{
+            "edge_id": unrelated["edge_id"],
+            "source_node_id": "node:stroll",
+            "target_node_id": "node:walker",
+            "source_lemma": "stroll",
+            "target_lemma": "walker",
+            "source_pos": "verb",
+            "target_pos": "noun",
+            "source_evidence": {
+                "source_rows": [46],
+                "source_sha256": "c" * 64,
+                "license": "CC BY-SA 3.0",
+            },
+        }]
+        unrelated["source_rows"] = [46]
+        membership = dict(self.membership)
+        membership["accepted_edge_ids"] = [unrelated["edge_id"]]
+        result, report = self.run_validator(edge=[self.edge, unrelated], membership=membership, graph=graph)
         self.assertEqual(result.returncode, 1)
         self.assertTrue(any("do not form a directed path" in item for item in report["errors"]))
 

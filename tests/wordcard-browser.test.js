@@ -1,0 +1,137 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+const { JSDOM } = require('jsdom');
+
+const root = path.resolve(__dirname, '..');
+const htmlSource = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const wordCardSource = fs.readFileSync(path.join(root, 'word-card.js'), 'utf8');
+
+async function createApp(storage = {}) {
+  const html = htmlSource.replace('<script src="./word-card.js"></script>', '<script>' + wordCardSource + '</script>');
+  const speech = { spoken: [], getVoices: () => [], cancel() {}, speak(item) { this.spoken.push(item.text); } };
+  const dom = new JSDOM(html, {
+    url: 'https://boku.test/',
+    runScripts: 'dangerously',
+    pretendToBeVisual: true,
+    beforeParse(window) {
+      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: speech });
+      window.SpeechSynthesisUtterance = function (text) { this.text = text; };
+      window.fetch = async (url) => {
+        const name = String(url).replace(/^\.\//, '');
+        const data = JSON.parse(fs.readFileSync(path.join(root, name), 'utf8'));
+        return { ok: true, json: async () => data };
+      };
+      window.HTMLElement.prototype.scrollIntoView = function () {};
+      window.scrollTo = function () {};
+      window.prompt = () => null;
+      window.alert = () => {};
+    }
+  });
+  Object.entries(storage).forEach(([key, value]) => dom.window.localStorage.setItem(key, JSON.stringify(value)));
+  await new Promise(resolve => dom.window.addEventListener('load', resolve, { once: true }));
+  await new Promise(resolve => {
+    const started = Date.now();
+    const poll = () => {
+      const total = dom.window.document.querySelector('#summary')?.textContent || '';
+      if (total.includes('total') && dom.window.document.querySelector('#wordList .word-card')) return resolve();
+      if (Date.now() - started > 5000) return resolve();
+      setTimeout(poll, 20);
+    };
+    poll();
+  });
+  return { dom, window: dom.window, document: dom.window.document, speech };
+}
+
+test('favourites toggle in the selected card, persist by word, and filter correctly', async () => {
+  const { dom, window, document } = await createApp();
+  const browseCard = document.querySelector('#wordList .word-card');
+  const word = browseCard.querySelector('.word').textContent.trim().toLowerCase();
+  browseCard.querySelector('[data-fav]').click();
+  let saved = JSON.parse(window.localStorage.getItem('simpleSpellingList.v1'));
+  assert.ok(saved.favorites.includes(word));
+  assert.equal(document.querySelector('#featuredWordCard [data-fav]').getAttribute('aria-pressed'), 'true');
+  const filter = document.querySelector('#filter');
+  filter.value = 'favorites';
+  filter.dispatchEvent(new window.Event('change', { bubbles: true }));
+  assert.ok(document.querySelector('#wordList .word-card'));
+  document.querySelector('#featuredWordCard [data-fav]').click();
+  saved = JSON.parse(window.localStorage.getItem('simpleSpellingList.v1'));
+  assert.ok(!saved.favorites.includes(word));
+  assert.match(document.querySelector('#summary').textContent, /No matching words/);
+  dom.window.close();
+});
+
+test('legacy vocabulary favourite IDs are migrated after asynchronous vocabulary loading', async () => {
+  const vocab = JSON.parse(fs.readFileSync(path.join(root, 'vocabulary.json'), 'utf8'));
+  const targetIndex = vocab.findIndex(row => row[0] && row[0].toLowerCase() === 'beautiful');
+  assert.notEqual(targetIndex, -1);
+  const { dom, window, document } = await createApp({ 'simpleSpellingList.v1': { favorites: ['v' + targetIndex] } });
+  const filter = document.querySelector('#filter');
+  filter.value = 'favorites';
+  filter.dispatchEvent(new window.Event('change', { bubbles: true }));
+  assert.ok([...document.querySelectorAll('#wordList .word-card .word')].some(node => node.textContent.trim().toLowerCase() === 'beautiful'));
+  assert.ok(JSON.parse(window.localStorage.getItem('simpleSpellingList.v1')).favorites.includes('beautiful'));
+  dom.window.close();
+});
+
+test('spelling checker updates the card that was clicked, not its duplicate selected card', async () => {
+  const { dom, document } = await createApp();
+  const browseCard = document.querySelector('#wordList .word-card');
+  const featuredCard = document.querySelector('#featuredWordCard .word-card');
+  const target = browseCard.querySelector('.word').textContent.trim();
+  browseCard.querySelector('[data-answer]').value = 'I practised the word ' + target + ' today.';
+  browseCard.querySelector('[data-check]').click();
+  assert.match(browseCard.querySelector('[data-feedback]').textContent, /Correct/);
+  assert.equal(featuredCard.querySelector('[data-feedback]').textContent, '');
+  dom.window.close();
+});
+
+test('family navigation updates the permanent selected WordCard and keeps browsing intact', async () => {
+  const { dom, window, document } = await createApp();
+  const search = document.querySelector('#search');
+  search.value = 'beautiful';
+  search.dispatchEvent(new window.Event('input', { bubbles: true }));
+  const browseCard = document.querySelector('#wordList .word-card');
+  const familyLink = [...browseCard.querySelectorAll('[data-family-word]')].find(node => node.dataset.familyWord.toLowerCase() === 'beautifully');
+  assert.ok(familyLink, 'Beautiful should expose Beautifully in its family');
+  familyLink.click();
+  assert.equal(document.querySelector('#featuredWordCard .word').textContent.trim().toLowerCase(), 'beautifully');
+  assert.ok(document.querySelector('#wordList .word-card'), 'the browsing list remains present');
+  dom.window.close();
+});
+
+test('audio, Part of Speech, and verified morphology controls work on the selected card', async () => {
+  const { dom, window, document, speech } = await createApp();
+  const search = document.querySelector('#search');
+  search.value = 'beautiful';
+  search.dispatchEvent(new window.Event('input', { bubbles: true }));
+  const browseCard = document.querySelector('#wordList .word-card');
+  const beautiful = browseCard.querySelector('.word').textContent.trim().toLowerCase() === 'beautiful'
+    ? browseCard : [...document.querySelectorAll('#wordList .word-card')].find(card => card.querySelector('.word').textContent.trim().toLowerCase() === 'beautiful');
+  assert.ok(beautiful);
+  beautiful.querySelector('[data-family-word="Beautifully"],[data-family-word="beautifully"]')?.click();
+  document.querySelector('#featuredWordCard [data-audio]').click();
+  assert.ok(speech.spoken.some(value => value.toLowerCase() === 'beautifully' || value.toLowerCase() === 'beautiful'));
+  assert.ok(document.querySelector('#featuredWordCard .pos'), 'Part of Speech is visible');
+  const settings = document.querySelector('#highlightPartsDefault');
+  settings.checked = true;
+  settings.dispatchEvent(new window.Event('change', { bubbles: true }));
+  assert.ok(document.querySelector('#featuredWordCard .word-part-suffix'), 'verified suffix appears when global setting is enabled');
+  document.querySelector('#featuredWordCard [data-parts-toggle]').click();
+  assert.equal(document.querySelector('#featuredWordCard .word-part-suffix'), null, 'per-card control overrides the global default');
+  dom.window.close();
+});
+
+test('custom Add Word persists the new record', async () => {
+  const { dom, window, document } = await createApp();
+  document.querySelector('#addToggle').click();
+  document.querySelector('#newWord').value = 'testword';
+  document.querySelector('#newChunks').value = 'Test|Word';
+  document.querySelector('#newDef').value = 'A test entry.';
+  document.querySelector('#saveNew').click();
+  const saved = JSON.parse(window.localStorage.getItem('simpleSpellingList.v1'));
+  assert.ok(saved.custom.some(item => item.word === 'testword'));
+  dom.window.close();
+});

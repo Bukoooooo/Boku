@@ -61,7 +61,7 @@ test('renders likely morphology candidates separately from verified segments', (
     morphology: {
       likelySegments: [{
         type: 'suffix', text: 'ness', start: 5, end: 9,
-        verification: 'likely', source: 'dictionary-base-match'
+        verification: 'likely', source: 'affix-pattern'
       }]
     }
   }, {

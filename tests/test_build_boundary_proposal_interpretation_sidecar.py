@@ -109,13 +109,13 @@ class InterpretationSidecarTests(unittest.TestCase):
         audit["records"][0]["source_rows"][0]["source_record"] = {
             "source_lemma": "could", "source_pos": "verb",
             "target_lemma": "chud", "target_pos": "unknown",
-            "raw_tsv_line": "could\\tchud\\tV\\tU\\tch\\tprefix",
+            "raw_tsv_line": "could\tchud\tV\tU\tch\tprefix",
         }
         shape["records"][0]["edge_id"] = "edge-could-chud"
         with TemporaryDirectory() as tmp:
             note = Path(tmp) / "UNLINKED_BOUNDARY_PROPOSAL_REVIEW.md"
             note.write_text(
-                "| could#verb → chud#unknown | [Dictionary](https://example.test/chud) records the dialectal contraction. | Not direct derivation. |\\n",
+                "| could#verb → chud#unknown | [Dictionary](https://example.test/chud) records the dialectal contraction. | Not direct derivation. |\n",
                 encoding="utf-8",
             )
             result = build(proposal, audit, shape, read_research_notes([note]))

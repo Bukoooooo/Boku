@@ -35,7 +35,7 @@ input[type=text]{min-width:0}input:focus,select:focus,button:focus-visible{outli
 .word-browse-panel{margin-top:14px}.home-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start}.home-primary{min-width:0;max-width:1000px}.home-explore{position:sticky;top:18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}.home-explore h2{font-size:15px;margin:0 0 5px}.home-explore p{font-size:13px;color:var(--muted);margin:0 0 12px}.home-explore button{display:block;width:100%;text-align:left;margin:7px 0}.browse-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 12px}.browse-heading h2{font-size:22px;margin:0}.browse-heading button{white-space:nowrap}@media(max-width:900px){.home-layout{grid-template-columns:minmax(0,1fr)}.home-explore{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.home-explore h2,.home-explore p{grid-column:1/-1}.home-explore button{margin:0}}@media(max-width:560px){main{padding-left:12px;padding-right:12px}.home-explore{grid-template-columns:1fr}}.word-history-panel{margin:12px 0 22px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
 .word-history-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 8px}
 .word-history-heading strong{font-size:14px;letter-spacing:.2px}.word-history-heading span{font-size:12px;color:var(--muted)}
-.word-history-list{display:grid;gap:10px}.word-history-list .word-card{margin:0}
+.word-history-list{display:grid;gap:10px}.word-history-list .word-card{margin:0}.word-history-actions{display:flex;justify-content:center;margin-top:10px}.word-history-actions button{font-size:13px;padding:7px 14px}
 .word-history-empty{margin:2px;color:var(--muted);font-size:13px}
 .word-pending-note{margin:10px 2px;padding:9px 11px;border-radius:9px;background:var(--panel2);color:var(--muted);font-size:13px}
 .family-link{cursor:pointer}
@@ -163,7 +163,7 @@ header .header-nav #addToggle{margin-left:auto}
 </section>
 <section id="wordHistoryPanel" class="word-history-panel" aria-label="Recently viewed words">
  <div class="word-history-heading"><strong>Viewing History</strong><span id="wordHistoryHint">Previous WordCards appear here</span></div>
- <div id="wordHistoryList" class="word-history-list"><p class="word-history-empty">Words you open will appear here, newest first.</p></div>
+ <div id="wordHistoryList" class="word-history-list"><p class="word-history-empty">Words you open will appear here, newest first.</p></div><div class="word-history-actions"><button type="button" id="toggleWordHistory" class="hidden">Show all history</button></div>
 </section>
 </div><aside class="home-explore" aria-label="Explore vocabulary"><h2>Explore vocabulary</h2><p>Jump straight to a word group or your saved words.</p><button type="button" data-home-category="1">Foundations</button><button type="button" data-home-category="2">Everyday</button><button type="button" data-home-category="3">Challenging</button><button type="button" data-home-category="4">Advanced</button><button type="button" data-home-category="5">Expert</button><button type="button" data-home-category="favorites">★ Favorites</button><button type="button" data-home-category="custom">My added words</button></aside></div><section id="wordBrowsePanel" class="word-browse-panel hidden" aria-label="Word search and category results">
 <div class="browse-heading"><h2 id="browseTitle">Browse words</h2><button type="button" id="browseHome">← Back to Home</button></div><div class="summary" id="summary"></div>
@@ -2677,14 +2677,17 @@ function getOrCreateHistoryWord(spelling){
  if(!pendingFamilyRecords.has(key))pendingFamilyRecords.set(key,{id:'pending-family-'+key,word:String(spelling).trim(),group:0,definition:'',chunks:[String(spelling).trim()],root:String(spelling).trim(),rootExample:'',custom:false,pendingFamily:true});
  return pendingFamilyRecords.get(key);
 }
+let showAllWordHistory=false;
 function renderWordHistory(){
  const list=$('wordHistoryList');
  const active=getSelectedWord();
  const activeKey=active?normalizeWordKey(active.word):'';
  viewHistory=viewHistory.filter((value,index,array)=>value&&value!==activeKey&&array.indexOf(value)===index);
  const entries=viewHistory.map(getOrCreateHistoryWord).filter(Boolean);
- list.innerHTML=entries.length?entries.map(renderWordCard).join(''):'<p class="word-history-empty">Words you open will appear here, newest first.</p>';
+ const visibleEntries=showAllWordHistory?entries:entries.slice(0,3);
+ list.innerHTML=entries.length?visibleEntries.map(renderWordCard).join(''):'<p class="word-history-empty">Words you open will appear here, newest first.</p>';
  $('wordHistoryHint').textContent=entries.length?entries.length+' previous WordCard'+(entries.length===1?'':'s'):'Previous WordCards appear here';
+ const toggle=$('toggleWordHistory');toggle.classList.toggle('hidden',entries.length<=3);toggle.textContent=showAllWordHistory?'Show less':'Show all history';
  bindWordCardActions(list);
 }
 function resolveWordRecord(id){

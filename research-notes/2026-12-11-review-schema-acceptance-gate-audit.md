@@ -31,15 +31,17 @@ Membership display eligibility also requires separate learner-facing approval me
 
 ## Display and production gates
 
-A true `display_default` requires `decision=accept`, `learner_facing_review_status=approved`, a non-empty learner-facing reviewer, and a valid learner-facing review timestamp. Both schemas hard-code `production_approved=false`; production authorization is outside these research schemas.
+A true `display_default` requires `decision=accept`, `learner_facing_review_status=approved`, a non-empty learner-facing reviewer, and a valid learner-facing review timestamp. A learner-facing rejection also requires its own reviewer and timestamp. Learner-facing approval is permitted only on a research-accepted record. Both schemas hard-code `production_approved=false`; production authorization is outside these research schemas.
 
 ## Automated tests
 
-Added `tests/test_review_decision_schemas.py`, using Draft 2020-12 validation and format checking. Six test groups cover:
+Added `tests/test_review_decision_schemas.py`, using Draft 2020-12 validation and format checking. Eight test groups cover:
 - valid research accept records;
 - rejection of inflection and missing edge evidence;
 - display blocked until separate learner-facing approval metadata exists;
 - shared-root membership requiring etymological evidence;
+- derivational-network membership requiring at least one accepted edge reference;
+- learner-facing rejection requiring its own review record;
 - membership display blocked until separate approval metadata exists;
 - production approval always rejected.
 

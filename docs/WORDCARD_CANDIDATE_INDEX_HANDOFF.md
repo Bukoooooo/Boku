@@ -9,6 +9,10 @@ A smaller loss-preserving representation is also generated as `build/word-family
 
 The index is POS-preserving and designed to let the website find candidate neighborhoods without flattening all words into one family.
 
+## Size and delivery recommendation
+
+The #1190 compact index is **13.8 MB gzip** and **141.9 MB uncompressed**. It is a loss-preserving research artifact, but loading the entire uncompressed index into the browser would be unnecessarily heavy, especially on mobile. For a future WordCard integration, generate a small lemma-to-shard index and split card data by anchor or lemma. Load and cache only the relevant shard when a card is opened; the service worker can retain visited shards for offline use. The eventual approved production graph should be smaller than this candidate index.
+
 ## Main structures
 
 | Field | Purpose | WordCard use |

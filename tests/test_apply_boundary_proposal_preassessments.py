@@ -1,5 +1,3 @@
-import copy
-
 import pytest
 
 from scripts.apply_boundary_proposal_preassessments import (
@@ -121,4 +119,4 @@ def test_unmatched_sidecar_records_remain_unchanged():
     )
     result = apply_preassessments(sidecar, {"edge:one": sample_preassessment()})
     assert result["records"][1]["research_interpretation"]["evidence_level"] == "E0_UNRESOLVED"
-    assert result["records"][1]["research_interpretation"]["provisional_recommendation"] if "provisional_recommendation" in result["records"][1]["research_interpretation"] else True
+    assert "provisional_recommendation" not in result["records"][1]["research_interpretation"]

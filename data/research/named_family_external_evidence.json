@@ -182,8 +182,8 @@
     {
       "family_id": "act",
       "etymological_base": "Latin agere via actus and actum",
-      "interpretation": "Act as a noun and verb has Latin history related to agere/actus; action entered through Anglo-French/Old French from Latin actio; active and activity entered through French/Latin. Actor is a Latin agent-noun borrowing. Actively is active + -ly; activate is active + -ate; activation is a noun of action from activate. Acting is the present participle/adjective and verbal noun from act. Actionable is action + -able, so its immediate base is the noun action, not act.",
-      "review_recommendation": "Keep act's noun and verb nodes distinct. Preserve borrowing history for action, active, activity, and actor; use the documented English derivational branches actively, activate, activation, acting (typed participial/gerund), and action → actionable. Do not infer act → actionable.",
+      "interpretation": "Act as a noun and verb has Latin history related to agere/actus; action entered through Anglo-French/Old French from Latin actio; active and activity entered through French/Latin. Actor is a Latin agent-noun borrowing. Actively is active + -ly; activate is active + -ate; activation is a noun of action from activate. Acting is the present participle/adjective and verbal noun from act. Actionable is action + -able, so its immediate base is the noun action, not act. Reactivate is re- + activate, not re- + act. Acted is the regular past tense and past participle of act and belongs in the inflectional layer.",
+      "review_recommendation": "Keep act's noun and verb nodes distinct. Preserve borrowing history for action, active, activity, and actor; use the documented English derivational branches actively, activate, activation, acting (typed participial/gerund), and action → actionable. Do not infer act → actionable. Preserve the immediate base activate for reactivate and keep acted as an inflectional/participial form.",
       "human_decision": "pending",
       "sources": [
         {
@@ -210,6 +210,16 @@
           "source_name": "Online Etymology Dictionary: actionable",
           "url": "https://www.etymonline.com/word/actionable",
           "claim": "Actionable is action + -able, so the immediate base is the noun action."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: reactivate",
+          "url": "https://www.etymonline.com/word/reactivate",
+          "claim": "Reactivate is re- + activate, not directly re- + act."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: acted",
+          "url": "https://www.etymonline.com/word/acted",
+          "claim": "Acted is the past tense and past participle of act; adjective use requires POS/sense distinction."
         }
       ]
     },

@@ -505,7 +505,7 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Additional licensing boundary noted: the repository root currently has no `LICENSE` file. `THIRD_PARTY_NOTICES.md` covers selected third-party sources but does not declare a licence for Boku's own code or data. No overall licence or compatibility with reciprocal/share-alike datasets is assumed; the project owner must decide separately.
 
 
-- Workflow #1131 passed the schema-list validation but exposed a second exact-identity issue: the `could → chud` proposal preserves raw target POS `U`, while the preassessment had `unknown`. Corrected only that tuple to `U`; `shall → chell` remains `unknown` because that is the exact POS label in its generated proposal. Added a regression test requiring exact raw-POS preservation.
+- Workflow #1131 first exposed malformed `unresolved_questions` values; seven records were normalized to string lists without dropping their question text. The subsequent endpoint-tuple attempt was superseded by binding the `could → chud` preassessment to exact proposal ID `edge:ebb87fb75f95eba9799f`, because the proposal review layer uses target POS `verb` while the raw MorphyNet target POS code remains `U`. The note now keys `could#verb → chud#verb`; raw POS codes and the source row remain unchanged. `shall → chell` remains `unknown`. Regression tests cover schema validation and exact proposal-ID binding.
 
 
 ## 2026-12-11 | Syllable/POS data provenance and licence audit
@@ -576,3 +576,6 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Confirmed the repository root currently has no `LICENSE` file. Boku's project-level licensing remains unspecified; do not import or redistribute adapted CC BY-SA or OSL-licensed morphology datasets until the intended project licence and compatibility are deliberately resolved.
 
 - Reviewed the full Linguabase-to-OEWN pair-level sense-relation join from workflow #1138 (artifact run ID `48768808551`): 3,884,862 undirected pairs; 17,415 exact OEWN sense-relation pair matches; 12,090 pairs with derivational evidence; 3,882 pertainym; 60 participle; 6,302 other sense-relation evidence. OEWN derivational rows split exactly 21,780 A→B and 21,780 B→A; 11,836 pairs have both directions and zero pairs have only one direction. This confirms OEWN corroborates relatedness but cannot orient parent/base versus derived word. No human or production approvals.
+
+
+- Verified the full corrected boundary-preassessment stage in workflow [#1165](https://github.com/Bukoooooo/Boku/actions/runs/48791014585): 61/61 workflow steps passed, all 195 proposals received linked research notes, 71 structured preassessments were applied, and no human adjudications or production edges were created.

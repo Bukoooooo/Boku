@@ -517,3 +517,16 @@
 - Sample rows now retain OEWN derivation, pertainym, participle, and other relation counts, A→B/B→A derivation diagnostics, and source/target sense-ID pairs.
 - The sample builder validates relation-count/provenance reconciliation and requires OEWN decisions to remain pending and unapproved.
 - OEWN direction remains a source diagnostic only; it does not make Linguabase membership directional or approved.
+
+
+## 2026-12-11: Full MorphyNet / OEWN cross-source graph audit
+
+- Workflow #1165 completed successfully with **61/61 steps**. Its artifact is run [#1165](https://github.com/Bukoooooo/Boku/actions/runs/48791014585). The previously failing boundary-preassessment application step passed.
+- The boundary interpretation sidecar linked research notes to **195/195 proposals**. **71** structured preassessments were applied; **0** human adjudications and **0** production edges were created. The remaining proposals stay unresolved/review-only.
+- The Boku-anchored graph contains **135,468** MorphyNet derivation edges. The exact directed lemma/POS overlap with OEWN 2025 contains **6,302 edges**, **6,204 unique directed lemma/POS pairs**, and **11,944 OEWN relation records**. This is a cross-source candidate signal, not an approval rate or proof of base-to-derived direction.
+- All **11,944** OEWN relation records attached to exact matches had resolved target senses. Of the 6,302 matching MorphyNet edges, **6,287** had source-annotated POS at both endpoints; **15** used a single-member POS fallback. This provenance is now retained in the review queue.
+- **1,826** exact-match edges still carried validation review requirements. Overlapping reasons included **1,796** endpoint POS evidence flags, **132** possible inflection/participle flags, and **1** WordNet POS support mismatch. Exact cross-source matches therefore remain review candidates, not automatic acceptances.
+- The near-match audit found **1,998** MorphyNet edges whose lemma pair appeared in OEWN with a POS mismatch, including reverse-orientation diagnostics; it found no reverse-orientation exact swapped-POS matches. **126,551** edges had no matching lemma pair in either orientation. Absence is not negative evidence because source coverage and relation scope differ.
+- The T1/T2/T3 review queue covers all **135,468** Boku-anchored MorphyNet derivation edges: **6,302** exact lemma/POS matches, **128,549** without an exact match, and **617** with unresolved endpoints. OEWN derivational relatedness is symmetric and does not establish base-to-derived direction. No queue record is approved.
+- The 155-pair Linguabase anchor sample spot-checks are documented in [LINGUABASE_ANCHOR_PAIR_SAMPLE_SPOT_CHECKS.md](LINGUABASE_ANCHOR_PAIR_SAMPLE_SPOT_CHECKS.md). The examples show inflection, POS mismatch, compounds, sibling derivations, shared historical roots, proper names, and false similarities.
+- The validator now flags same-POS adjective `-er` edges as possible comparative inflections, while avoiding automatic flagging of agent nouns such as `walk → walker`. This adds a targeted review rule motivated by the `great → greater` sample case.

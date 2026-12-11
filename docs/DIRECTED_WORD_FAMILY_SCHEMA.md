@@ -70,6 +70,31 @@ Suggested edge fields:
 
 Do not replace the original source annotation with an inferred affix. If a spelling change means the source base is not visible in the target, retain the source edge as an exception candidate and request stronger evidence. Do not use spelling similarity alone to create a new edge.
 
+
+### 3.1 Keep morphological edges separate from other kinds of relatedness
+
+A single flat "related words" list is not sufficient. Store the relationship type and the basis for family membership separately. In particular, do not turn every Linguabase relative or every shared historical root into a direct English derivation edge.
+
+| Classification | Example | Boku treatment |
+|---|---|---|
+| Direct derivation | `observe → observer`, `nation → nationality` | Directed morphological edge with source/target POS, morpheme, evidence, and review status. |
+| Conversion | A noun used as a verb without an overt affix | Directed `conversion` edge only when the direction is evidenced. |
+| Compounding | `fire + wood → firewood` | Separate `compounding` relation, not affixation. Preserve each constituent. |
+| Inflection | `great → greater`, `clean → cleanest`, `bite → biting` | Separate inflection/form layer. Do not place comparative, plural, tense, or participle forms in the derivational family tree. |
+| Sibling derivations | `like → unlike` and `likely → unlikely`; `correspond → correspondence` and `correspond → correspondingly` | Link each form to its supported common base. Do not create a direct sibling-to-sibling edge. |
+| Shared etymological base | `ecstasy / ecstatic`, `continuum / discontinuous`, `arrive / river` | Family-level `shared_etymological_base` membership only when the historical base is documented. Do not infer a direct English derivation or its direction. |
+| Borrowing or cognate relation | English forms descended from related forms in another language | Keep in a separately labelled historical/etymological layer. |
+| Onomastic or patronymic relation | `James → Jameson` | Separate proper-name layer. Exclude from ordinary learner vocabulary families by default. |
+| Phrase contraction | `could → chud` | Separate phrase-formation/contraction record, not a derivational edge. |
+| Semantic relation | Synonym, antonym, hypernym, hyponym, meronym | Store in the separate word-relations database, preferably sense-keyed. Do not mix with morphological family edges. |
+| False similarity or homonym trap | `den / density`, `lighter / sunlight` | No family edge. Retain only as an audit/rejection record if useful. |
+
+The existing `family_membership_basis` field is the correct place to express a documented shared etymological base. Such membership must not be expanded into all-to-all pairwise derivation edges. `relation_kind` should describe a direct edge, such as derivation, conversion, compounding, or a reviewed variant relation.
+
+Case-folding is only a candidate-matching aid. Preserve original spelling, capitalization, POS, and sense evidence. The anchor sample contains a capitalized `River` record alongside lowercase `river`, and proper-name pairs such as `James / Jameson`; case-folding must not erase those distinctions.
+
+For WordCard display, the default family area should show accepted direct derivations. Inflections belong in the forms area, compounds and shared-root relatives should be separately labelled, and synonyms/antonyms belong in the separate word-relations area. No review queue or cross-source match is itself an approval.
+
 ## 4. Family boundaries are explicit records
 
 A family is a reviewed collection of lexical nodes and accepted paths, not an automatic connected component.

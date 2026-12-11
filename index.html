@@ -183,35 +183,26 @@ header .header-nav #addToggle{margin-left:auto}
  .word-history-list .chunks{font-size:16px}
 }
 
-/* Keep Viewing History clearly secondary to the active WordCard. */
+/* Keep Viewing History the same width as the active WordCard. */
 .word-history-panel{
- max-width:820px;
  width:100%;
- margin:12px auto 22px;
- padding:10px;
+ max-width:1000px;
+ margin:24px auto 40px;
+ padding:22px;
 }
-.word-history-heading{gap:8px;margin:0 2px 7px}
-.word-history-heading strong{font-size:13px}
-.word-history-heading span{font-size:11px}
-.word-history-list{gap:6px}
+.word-history-heading{gap:16px;margin:0 4px 16px}
+.word-history-list{gap:16px}
 .word-history-list .word-card{
- padding:9px 11px;
- border-radius:10px;
+ width:100%;
+ padding:22px 24px;
+ border-radius:18px;
 }
-.word-history-list .word{font-size:20px}
-.word-history-list .chunks{font-size:15px;margin-bottom:6px}
-.word-history-list .definition{font-size:13px;margin-bottom:6px}
-.word-history-list .word-family{font-size:12px;margin-top:7px;padding-top:6px}
-.word-history-list .actions{gap:5px;margin:6px 0}
-.word-history-list .actions button{font-size:12px;padding:5px 8px;min-height:32px}
-.word-history-actions{margin-top:7px}
-.word-history-actions button{font-size:12px;padding:5px 11px}
+.word-history-actions{margin-top:16px}
+.word-history-actions button{padding:10px 18px}
 @media(max-width:600px){
- .word-history-panel{max-width:100%;padding:9px}
- .word-history-list .word-card{padding:8px 9px}
- .word-history-list .word{font-size:19px}
- .word-history-list .chunks{font-size:14px}
- .word-history-list .definition{font-size:12px}
+ .word-history-panel{width:100%;max-width:100%;padding:16px}
+ .word-history-list{gap:12px}
+ .word-history-list .word-card{padding:16px}
 }
 
 </style></head>

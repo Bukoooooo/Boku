@@ -203,9 +203,6 @@
           "reviewed_at": {
             "type": "string",
             "format": "date-time"
-          },
-          "display_default": {
-            "const": false
           }
         },
         "required": [

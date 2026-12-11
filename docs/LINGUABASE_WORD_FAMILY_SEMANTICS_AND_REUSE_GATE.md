@@ -71,3 +71,31 @@ No Linguabase rows, candidate edges, vocabulary entries, metadata, human decisio
 - Table examples and `word_families` definition: https://www.linguabase.org/sample-data.html
 - Download page and CC0 statement: https://www.linguabase.org/download.html
 - Pinned source revision in Boku workflow: `5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e`
+
+
+## 6. Exact Open English WordNet sense-relation join (workflow run #1138)
+
+The pair-level audit joined the full Linguabase family-pair export against exact Open English WordNet sense relations. Source artifact: GitHub Actions run #1138 (run ID `48768808551`), output `build/linguabase-pair-oewn-evidence.json`.
+
+| Metric | Count |
+|---|---:|
+| Linguabase undirected pairs exported | 3,884,862 |
+| Pairs with an exact OEWN sense-relation match | 17,415 |
+| Pairs with OEWN derivational evidence | 12,090 |
+| Pairs with pertainym evidence | 3,882 |
+| Pairs with participle evidence | 60 |
+| Pairs with other OEWN sense-relation evidence | 6,302 |
+| Matched OEWN derivational relation rows | 44,788 |
+| Derivational rows oriented A→B | 21,780 |
+| Derivational rows oriented B→A | 21,780 |
+| Pairs with derivational evidence in both directions | 11,836 |
+| Pairs with A→B-only derivational evidence | 0 |
+| Pairs with B→A-only derivational evidence | 0 |
+| Human approvals / production approvals | 0 / 0 |
+
+The relation-category pair counts overlap and must not be summed as exclusive categories. The key result is the directionality audit: OEWN's derivationally-related sense relation appears in both directions for every non-self pair match; there are no one-direction-only pairs. OEWN can therefore corroborate that two lexemes have a derivationally related sense, but this relation does not identify the parent/base and derived word. It must never be converted into a directed Boku family edge by itself.
+
+The pair join is a large full-source audit, not a sample: 3,884,862 undirected Linguabase pairs were exported and checked. The overwhelming majority had no exact OEWN sense-relation match. Lack of a match is not evidence that two words are unrelated; it only means this particular OEWN sense relation did not corroborate that pair.
+
+**Policy:** retain OEWN as typed sense-level corroboration (derivation, pertainym, participle, and other relations), preserve both directions where the source is symmetric, and require independent directional formation evidence before creating a directed derivational edge. No Linguabase membership or OEWN relation was approved or added to production.
+

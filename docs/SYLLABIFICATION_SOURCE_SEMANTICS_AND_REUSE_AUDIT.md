@@ -189,3 +189,21 @@ The English data has important lineage distinctions:
 **Decision:** IPA-dict is a possible separately versioned pronunciation reference for comparing US and UK forms, subject to subset-specific licence and provenance handling. It does not supply the written syllable divisions needed by WordCard and must not be treated as a syllabification dataset or as independent corroboration for its CMUdict-derived US entries.
 
 Source: https://github.com/open-dict-data/ipa-dict
+
+
+## 9. ViC syllabified dictionary / Buckeye Corpus
+
+A dissertation describing the ViC syllabified dictionary reports **10,444 words** with syllabification and pronunciations in CMU-style phonetic encoding. Its procedure is based on Fisher's algorithm and Kahn's syllabification principles: extend the onset as far as a legal onset cluster permits, use only attested onset/coda clusters, and disallow ambisyllabicity. The dissertation notes that some processed entries were manually corrected.
+
+This is a useful small **phonetic benchmark** for North American conversational English, but it is not an orthographic syllable-break dictionary. It also has source-access restrictions:
+- The Buckeye Corpus is described by its publisher as free for **noncommercial** uses and requires registration.
+- The publisher's FAQ says copies may only be hosted on a password-protected server for the licensed lab/class group, not made available to the general public.
+- Stanford's corpus access page lists Buckeye among resources with restricted eligibility.
+
+**Decision:** Do not import the ViC syllabified dictionary or Buckeye-derived records into Boku's public or potentially commercial dataset without a separate permission/licence review. Keep its published syllabification method as a literature reference and potential non-commercial validation lead only.
+
+Sources:
+- Kang (2015), *Information in Sub-lexical Speech Units: A Cross-Linguistic Study*, Chapter 2: https://escholarship.org/uc/item/4d53x2dj
+- Buckeye Corpus home and access terms: https://buckeyecorpus.osu.edu/home
+- Buckeye Corpus FAQ: https://buckeyecorpus.osu.edu/faq
+- Stanford corpus access restrictions: https://linguistics.stanford.edu/resources/resources-corpora/accessing-corpora

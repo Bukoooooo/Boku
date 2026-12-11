@@ -524,3 +524,7 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Added explicit CC BY 3.0 attribution for the Google Books Ngram-derived frequency list (david47k compilation, Ngram dataset 20120701, 1950-2012). No vocabulary or definition data were changed.
 
 - Clarified the separate Princeton copyright notices: WordNet 3.0 dictionary definitions use the 2006 copyright line; WordNet 3.1 POS data also require the 2011 copyright line, with the same Princeton permission terms.
+
+
+- Completed a reproducible syllable-count alignment against pinned pysyllables snapshot e1950ac306975f5d197bca7ad5ed9b0c680b0fb2 / blob bc56e6c7bcdf9d642fe0db789b68e67e257fea07: 10,187 of 10,191 shared words match exactly; 64 absent words are all flagged estimates. The two unflagged differences (our, ours) have valid one-syllable alternate CMUdict pronunciations; two other differences are already flagged estimates. No syllable values changed.
+- Traced pysyllables to CMUdict 0.7b via Alexir/CMUdict; its download script uses an unpinned master URL. Recorded the audited CMUdict file commit 042e84a2afdae37ab91723dd552dc52aa5616a28 and corrected the notice link. The exact original import revision remains unknown.

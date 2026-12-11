@@ -27,10 +27,11 @@ SOFTWARE.
 
 Underlying CMUdict data:
 - Copyright (C) 1993-2015 Carnegie Mellon University.
-- Upstream licence: https://github.com/cmusphinx/cmudict/blob/master/LICENSE
-- CMUdict's upstream README states that research and commercial use are unrestricted and requests acknowledgement of the dictionary's origin.
+- The exact CMUdict source chain used by pysyllables is the CMUdict 0.7b file in Alexir/CMUdict: https://github.com/Alexir/CMUdict/blob/042e84a2afdae37ab91723dd552dc52aa5616a28/cmudict-0.7b
+- Audited upstream licence: https://github.com/Alexir/CMUdict/blob/042e84a2afdae37ab91723dd552dc52aa5616a28/LICENSE
+- The dictionary file header identifies CMUdict 0.07 and carries the Carnegie Mellon copyright notice dated 1993-2015. The upstream README states that research and commercial use are unrestricted and requests acknowledgement of the dictionary's origin.
 - CMUdict has its own BSD 3-Clause licence. The pysyllables MIT licence does not replace the underlying CMUdict terms. Any distribution containing CMUdict-derived syllable-count data must retain the CMUdict copyright notice, licence conditions, disclaimer, and requested acknowledgement. Include the upstream CMUdict LICENSE text with the distribution.
-- The exact CMUdict revision/checksum used to generate the currently committed syllable counts is not recorded in word-metadata.json. Treat the existing values as source-name-attributed but not revision-pinned; pin the source commit and checksum before any future regeneration.
+- The exact CMUdict revision used by the historical Boku import is not recorded. The current pysyllables snapshot audited here is pinned at commit e1950ac306975f5d197bca7ad5ed9b0c680b0fb2 (syllable-counts.txt blob bc56e6c7bcdf9d642fe0db789b68e67e257fea07); its download script fetches the CMUdict 0.7b file from a moving master branch. Treat this as an audit snapshot, not proof of the original import commit. Pin both source revisions and checksums before any future regeneration.
 
 2. Brown Corpus / syllpos legacy provenance note
 The syllpos README says its wordlists are taken from the Brown University Standard Corpus of Present-Day American English and that syllable counts are taken from CMUdict:

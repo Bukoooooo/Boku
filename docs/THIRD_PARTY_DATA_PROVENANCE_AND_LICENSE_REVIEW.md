@@ -83,3 +83,20 @@ Sources:
 2. Preserve the Princeton WordNet 3.0 notice for definitions and related lexical fields, separately from WordNet 3.1 POS metadata.
 3. Treat the exact NLTK WordNet snapshot used by the upstream definition generator as unpinned. Do not claim a precise build revision unless it can be recovered from historical source files or regenerated with a pinned NLTK corpus snapshot.
 4. Do not treat the wrapper repositories' MIT licences as replacing the WordNet data licence.
+
+
+## CMUdict/pysyllables syllable-count alignment audit
+
+- Boku `word-metadata.json` contains 10,255 syllable-count entries. Compared them against the pinned current `pysyllables/syllable-counts.txt` snapshot at repository commit `e1950ac306975f5d197bca7ad5ed9b0c680b0fb2`, blob `bc56e6c7bcdf9d642fe0db789b68e67e257fea07`.
+- 10,191 Boku entries occur in that source list; 10,187 match exactly. The four differences are `entrepreneurialism` (Boku 7, source 8; already flagged as estimated), `separatism` (Boku 4, source 5; already flagged as estimated), `our` (Boku 1, source 2), and `ours` (Boku 1, source 2).
+- The `our` and `ours` values are valid one-syllable alternatives in the CMUdict 0.7b file: both have alternate one-syllable pronunciations as well as the two-syllable first-listed pronunciation. Do not overwrite these values just to match pysyllables' first-pronunciation rule.
+- The remaining 64 Boku entries are absent from the pysyllables snapshot; all 64 are explicitly marked `syllablesEstimated: true`.
+- The pysyllables generation script downloads `Alexir/CMUdict/master/cmudict-0.7b` without pinning a commit. The audited CMUdict file is at commit `042e84a2afdae37ab91723dd552dc52aa5616a28`, identifies itself as CMUdict 0.07, and carries the 1993-2015 Carnegie Mellon copyright notice. This is the audit snapshot, not necessarily the exact revision used for the original Boku import.
+- Decision: no syllable counts changed. Updated only the source description in `word-metadata.json` and the provenance/licence notes. Keep the two estimated exceptions flagged, retain the valid `our/ours` pronunciation variants, and pin exact upstream revisions before any future regeneration.
+
+Sources:
+- https://github.com/voberoi/pysyllables/tree/e1950ac306975f5d197bca7ad5ed9b0c680b0fb2
+- https://github.com/voberoi/pysyllables/blob/e1950ac306975f5d197bca7ad5ed9b0c680b0fb2/pysyllables/syllable-counts.txt
+- https://github.com/voberoi/pysyllables/blob/e1950ac306975f5d197bca7ad5ed9b0c680b0fb2/scripts/download_syllable_counts.sh
+- https://github.com/Alexir/CMUdict/blob/042e84a2afdae37ab91723dd552dc52aa5616a28/cmudict-0.7b
+- https://github.com/Alexir/CMUdict/blob/042e84a2afdae37ab91723dd552dc52aa5616a28/LICENSE

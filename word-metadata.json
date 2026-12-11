@@ -1,6 +1,6 @@
 {
   "_sources": {
-    "syllables": "CMU Pronouncing Dictionary (CMUdict) vowel-phoneme counts; words absent from CMUdict have manually reviewed pronunciation-based estimates explicitly marked in syllablesEstimated.",
+    "syllables": "CMUdict 0.7b pronunciations via pysyllables; syllable counts are derived from lexical stress markers. Audit against pysyllables commit e1950ac306975f5d197bca7ad5ed9b0c680b0fb2 found 10,187 exact matches among 10,191 shared words; 64 absent words are manually reviewed and flagged in syllablesEstimated. Four differences remain: two flagged estimates (entrepreneurialism, separatism) and two one-syllable alternative pronunciations supported by CMUdict (our, ours). The exact upstream commit used for the original import is not recorded.",
     "partsOfSpeech": "Princeton WordNet 3.1 lexical index files for nouns, verbs, adjectives and adverbs; common grammatical function words not indexed in WordNet are manually tagged with their appropriate parts of speech.",
     "partsOfSpeechWordNet": "WordNet 3.1 lexical index files (noun, verb, adjective, adverb), distributed by moos/wordnet-db; retain the Princeton WordNet license notice."
   },

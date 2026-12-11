@@ -108,6 +108,51 @@ def validate_row(row):
         )
 
 
+def load_selected_graph_edges(graph_path, selected):
+    selected_keys = {pair_key(row) for row in selected}
+    edges_by_pair = defaultdict(list)
+    with graph_path.open("r", encoding="utf-8") as stream:
+        graph = json.load(stream)
+    edges = graph.get("edges")
+    if not isinstance(edges, list):
+        raise ValueError("Directed graph must contain an edges list")
+    for edge in edges:
+        source = str(edge.get("source_lemma", "")).casefold()
+        target = str(edge.get("target_lemma", "")).casefold()
+        if not source or not target:
+            continue
+        key = tuple(sorted((source, target)))
+        if key not in selected_keys:
+            continue
+        evidence = edge.get("source_evidence") or {}
+        validation = edge.get("validation") or {}
+        edges_by_pair[key].append({
+            "edge_id": edge.get("edge_id"),
+            "source_lemma": edge.get("source_lemma"),
+            "source_pos": edge.get("source_pos"),
+            "source_pos_original": edge.get("source_pos_original"),
+            "source_pos_resolution": edge.get("source_pos_resolution"),
+            "target_lemma": edge.get("target_lemma"),
+            "target_pos": edge.get("target_pos"),
+            "target_pos_original": edge.get("target_pos_original"),
+            "target_pos_resolution": edge.get("target_pos_resolution"),
+            "relation_kind": edge.get("relation_kind"),
+            "morpheme_type": edge.get("morpheme_type"),
+            "morpheme": edge.get("morpheme"),
+            "partition_status": edge.get("partition_status"),
+            "partition_reason": edge.get("partition_reason"),
+            "review_status": edge.get("review_status"),
+            "validation_status": validation.get("status"),
+            "review_reasons": validation.get("review_reasons", []),
+            "source_dataset": evidence.get("dataset"),
+            "source_url": evidence.get("source_url"),
+            "source_sha256": evidence.get("source_sha256"),
+            "source_rows": evidence.get("source_rows", []),
+            "approved": edge.get("approved", False),
+        })
+    return graph, edges_by_pair
+
+
 def build(args):
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.summary.parent.mkdir(parents=True, exist_ok=True)
@@ -174,8 +219,12 @@ def build(args):
     selected.sort(key=lambda row: (
         row["_sample_tier"], row["_sample_stratum"], row["_selection_hash"]
     ))
+    graph, graph_edges_by_pair = load_selected_graph_edges(args.graph, selected)
+    graph_edge_count = len(graph["edges"])
     output_fields = list(dict.fromkeys(input_fields + [
         "review_sample_rank", "review_tier", "review_stratum", "selection_hash",
+        "morphynet_edge_records_json", "morphynet_graph_edge_count",
+        "morphynet_graph_connected_edge_count", "morphynet_graph_nonconnected_edge_count",
         "review_status", "human_decision", "approved",
     ]))
     # The source pair audit already carries pending/false fields. Keep them
@@ -185,11 +234,18 @@ def build(args):
         writer.writeheader()
         for rank, row in enumerate(selected, 1):
             out = dict(row)
+            key = pair_key(row)
+            graph_edges = graph_edges_by_pair.get(key, [])
+            connected_count = sum(edge.get("partition_status") == "connected" for edge in graph_edges)
             out.update({
                 "review_sample_rank": rank,
                 "review_tier": row["_sample_tier"],
                 "review_stratum": row["_sample_stratum"],
                 "selection_hash": row["_selection_hash"],
+                "morphynet_edge_records_json": json.dumps(graph_edges, ensure_ascii=False, separators=(",", ":")),
+                "morphynet_graph_edge_count": len(graph_edges),
+                "morphynet_graph_connected_edge_count": connected_count,
+                "morphynet_graph_nonconnected_edge_count": len(graph_edges) - connected_count,
                 "review_status": "pending_human_review",
                 "human_decision": "pending",
                 "approved": "false",
@@ -210,6 +266,15 @@ def build(args):
             "sha256": sha256_file(args.input),
             "input_unique_pair_count": stats["input_unique_pairs"],
             "coverage": "pinned Linguabase core family-membership pair audit; source revision is recorded in the companion family audit and source checksum manifest",
+        },
+        "graph": {
+            "filename": args.graph.name,
+            "path": args.graph.as_posix(),
+            "sha256": sha256_file(args.graph),
+            "total_graph_edge_count": graph_edge_count,
+            "selected_pairs_with_morphynet_edges": sum(bool(graph_edges_by_pair.get(pair_key(row))) for row in selected),
+            "selected_pairs_without_morphynet_edges": sum(not graph_edges_by_pair.get(pair_key(row)) for row in selected),
+            "edge_details_include_exact_pos_and_review_partition": True,
         },
         "selection": {
             "seed": args.seed,
@@ -264,6 +329,7 @@ def build(args):
         "", "## Review constraints", "",
         "- Linguabase relations remain undirected; no derivational direction or relation type is inferred.",
         "- Active MorphyNet pair corroboration is a review signal, not an approval.",
+        "- Matching MorphyNet graph edges are attached with exact source/target POS, morpheme, partition, and review reasons.",
         "- Source membership IDs, original orientations, and provenance records are retained.",
         "- Multiword and affix-like pairs are excluded from this WordCard-focused sample but remain in the full research queue.",
         "- Every selected pair remains pending human review; no production approval is created.", "",
@@ -274,6 +340,7 @@ def build(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True)
+    parser.add_argument("--graph", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=Path("build/linguabase-anchor-pair-review-sample.tsv.gz"))
     parser.add_argument("--summary", type=Path, default=Path("build/linguabase-anchor-pair-review-sample.json"))
     parser.add_argument("--report", type=Path, default=Path("build/linguabase-anchor-pair-review-sample.md"))

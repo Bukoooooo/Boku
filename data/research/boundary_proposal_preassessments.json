@@ -472,14 +472,15 @@
       ],
       "evidence_level": "E4_INDEPENDENT_CORROBORATION",
       "evidence_direction": "supports_proposed_direction",
-      "provisional_recommendation": "Multiversity is multi- + university, a coined formation using university as the base/model.",
-      "formation_path": "Collins explicitly gives multi- + university; Cambridge University Press discusses the coinage history.",
-      "supporting_evidence": "Sources differ on earliest coinage/popularization attribution, but the formation itself is supported.",
-      "contrary_evidence": [
+      "provisional_recommendation": "candidate_for_acceptance_review",
+      "formation_path": "Multiversity is multi- + university, a coined formation using university as the base/model.",
+      "supporting_evidence": "Collins explicitly gives multi- + university; Cambridge University Press discusses the coinage history.",
+      "contrary_evidence": "Sources differ on earliest coinage/popularization attribution, but the formation itself is supported.",
+      "unresolved_questions": [
         "Resolve the competing coinage date/attribution if historical metadata is included."
       ],
-      "unresolved_questions": "Review as a direct coined prefixal formation; retain date uncertainty.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "next_research_action": "Review as a direct coined prefixal formation; retain date uncertainty."
     },
     {
       "edge_id": "edge:d6b814229333ce801b9a",

@@ -2431,27 +2431,86 @@ async function loadWordMetadata(){
  try{const response=await fetch('./word-metadata.json',{cache:'no-store'});if(!response.ok)throw new Error('Word metadata could not be loaded');Object.assign(wordMetadata,await response.json());render();}
  catch(error){console.warn('Boku word metadata unavailable:',error)}
 }
-const wordFamilies={};
+const wordFamilyGroups=new Map();
+const wordFamilyMemberships=new Map();
+let rawWordFamilyGroups=[];
+function normalizeWordKey(value){return String(value||'').trim().toLocaleLowerCase('en-US')}
+function rebuildWordFamilyIndex(){
+ wordFamilyGroups.clear();
+ wordFamilyMemberships.clear();
+ const seenFamilyIds=new Set();
+ (rawWordFamilyGroups||[]).forEach((source,index)=>{
+  const base=String(source?.base||'').trim();
+  const members=[...new Map((Array.isArray(source?.words)?source.words:[])
+   .map(value=>String(value||'').trim()).filter(Boolean)
+   .map(value=>[normalizeWordKey(value),value])).values()];
+  if(!base||members.length<2)return;
+  const slug=normalizeWordKey(base).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'family';
+  let id='family-'+slug;
+  if(seenFamilyIds.has(id))id+='-'+(index+1);
+  seenFamilyIds.add(id);
+  const group={id,base,members};
+  wordFamilyGroups.set(id,group);
+  members.forEach(member=>{
+   const key=normalizeWordKey(member);
+   const memberships=wordFamilyMemberships.get(key)||[];
+   memberships.push(id);
+   wordFamilyMemberships.set(key,memberships);
+  });
+ });
+ const records=new Map(words.map(item=>[normalizeWordKey(item.word),item]));
+ let missingRecords=0,inconsistentMemberships=0;
+ for(const [key,ids] of wordFamilyMemberships){
+  if(!records.has(key))missingRecords++;
+  for(const id of ids){
+   const group=wordFamilyGroups.get(id);
+   if(!group||!group.members.some(member=>normalizeWordKey(member)===key))inconsistentMemberships++;
+  }
+ }
+ console.info('Boku word-family validation:',{
+  families:wordFamilyGroups.size,
+  uniqueMembers:wordFamilyMemberships.size,
+  membersMissingWordCards:missingRecords,
+  inconsistentMemberships
+ });
+ if(missingRecords)console.warn('Some family members do not yet have WordCards. They remain visible as pending family entries.');
+ if(inconsistentMemberships)console.error('Word-family membership index contains inconsistent entries.');
+}
+function familyIdsForWord(word){
+ return (wordFamilyMemberships.get(normalizeWordKey(word))||[]).slice();
+}
 async function loadWordFamilies(){
  try{
   const response=await fetch('./word-families.json',{cache:'no-store'});
   if(!response.ok)throw new Error('Word-family data could not be loaded');
   const data=await response.json();
-  for(const family of data.groups||[]){
-   for(const member of family.words||[]) wordFamilies[String(member).toLowerCase()]={base:family.base,words:family.words};
-  }
+  rawWordFamilyGroups=Array.isArray(data.groups)?data.groups:[];
+  rebuildWordFamilyIndex();
   render();
  }catch(error){console.warn('Boku word-family data unavailable:',error)}
 }
 function renderWordFamily(word){
- const family=wordFamilies[word.word.toLowerCase()];
- if(!family)return '';
- const available=new Set(words.map(item=>item.word.toLowerCase()));
- const members=[...new Set(family.words)].filter(member=>available.has(member.toLowerCase())&&member.toLowerCase()!==word.word.toLowerCase());
- if(!members.length)return '';
- return '<div class="word-family" aria-label="Related words">'+members.map((member,index)=>
-  (index?'<span class="family-separator">·</span>':'')+'<button type="button" class="family-link" data-family-word="'+esc(member)+'" title="Open '+esc(displayWord(member))+' as a full vocabulary card">'+esc(displayWord(member))+'</button>'
- ).join(' ')+'</div>';
+ const key=normalizeWordKey(word.word);
+ const familyIds=familyIdsForWord(word.word);
+ if(!familyIds.length)return '';
+ const related=new Map();
+ familyIds.forEach(id=>{
+  const family=wordFamilyGroups.get(id);
+  if(!family)return;
+  family.members.forEach(member=>{
+   const memberKey=normalizeWordKey(member);
+   if(memberKey!==key&&!related.has(memberKey))related.set(memberKey,member);
+  });
+ });
+ if(!related.size)return '';
+ const records=new Map(words.map(item=>[normalizeWordKey(item.word),item]));
+ const links=[...related.entries()].map(([memberKey,sourceName])=>{
+  const record=records.get(memberKey);
+  const label=displayWord(record?.word||sourceName);
+  if(!record)return '<span class="family-pending" aria-disabled="true" title="This family member does not have a WordCard record yet">'+esc(label)+'</span>';
+  return '<button type="button" class="family-link" data-family-word="'+esc(record.word)+'" title="Open '+esc(label)+' as a full vocabulary card">'+esc(label)+'</button>';
+ });
+ return '<div class="word-family" aria-label="Word family"><span class="word-family-label">Word family:</span>'+links.map((link,index)=>(index?'<span class="family-separator">·</span>':'')+link).join(' ')+'</div>';
 }
 async function loadVocabulary(){
  try{
@@ -2474,6 +2533,7 @@ async function loadVocabulary(){
    });
    added++;
   });
+  rebuildWordFamilyIndex();
   render();
   console.info('Boku vocabulary loaded:',added,'new words from',entries.length,'source entries.');
  }catch(error){console.warn('Boku vocabulary expansion unavailable:',error)}
@@ -2493,6 +2553,7 @@ function renderWordCard(w){
  const key=w.word.toLowerCase();
  const record=BokuWordCard.createRecord(w.word,wordMetadata[key]||{},{
   ...w,
+  familyGroupIds:familyIdsForWord(w.word),
   favorite:favorites.has(w.id),
   progress:progress[w.id]||''
  });

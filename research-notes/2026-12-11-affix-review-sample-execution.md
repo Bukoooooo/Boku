@@ -12,7 +12,18 @@ Research branch: `research/word-family-expansion-2026-12-09`
 - Source queue records: **129,521**
 - Source queue SHA-256: `661eadc910530a70ee894646d1da9d99c423c939cfa951537c864abfee8be85b`
 
-The complete queue preserves all MorphyNet derivation edges, source-row evidence, validation status, and direction-neutral OEWN pair matches. The sample was generated from this exact pinned queue, not from a hand-copied count or the narrower clean-affix queue.
+The queue preserves every MorphyNet derivation edge in the exported **Boku-anchored graph**, along with source-row evidence, validation status, and direction-neutral OEWN pair matches. It is complete for that exported graph, not for the entire MorphyNet source dataset. The candidate generator selects connected components that contain an existing Boku vocabulary word or a curated family seed. Source components with no such anchor are not included.
+
+
+## Source-coverage boundary
+
+The same pinned artifact reports **223,473** unique MorphyNet derivation edges in the full source input, while the exported Boku-anchored graph contains **129,521** MorphyNet derivation edges. The difference is **93,952** source edges outside the selected anchored components. This follows the generator's explicit scope rule: it selects components connected to the existing Boku vocabulary or curated family seeds.
+
+Therefore:
+- The **22,191-edge** ten-affix population and **22,043 target** count above describe the Boku-anchored graph only.
+- They must not be presented as counts for all MorphyNet edges.
+- The unanchored source components remain a separate vocabulary/family discovery opportunity. They are not rejected or invalid merely because they are outside the current Boku-anchored export.
+- The review queue and sampler are complete for the selected graph, while whole-source coverage is intentionally false.
 
 ## Current ten-affix population
 

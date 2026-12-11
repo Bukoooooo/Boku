@@ -10,6 +10,8 @@ The 31 named-family seed groups now have an associated case-study or boundary-re
 
 The primary ledger remains `data/research/named_family_external_evidence.json`. It contains 31 evidence-note groups. Every `human_decision` remains `pending`. The notes distinguish English derivation, inflection/participial forms, historical borrowing, shared etymological roots, compounds, blends, and semantic/lexical relatedness.
 
+A separate direct audit of the active Boku vocabulary found **148 of 332** expected named-family lemmas present and **184 absent**. All 148 present forms have POS metadata, but only two have morphology metadata marked verified (*beautiful*, *beautifully*). See [Boku named-family lexical and POS coverage audit](BOKU_NAMED_FAMILY_LEXICAL_POS_COVERAGE_AUDIT_2026-12-12.md). This is a coverage diagnostic, not an import recommendation.
+
 ## Case-study index
 
 | Seed family | Research note |
@@ -58,7 +60,7 @@ The primary ledger remains `data/research/named_family_external_evidence.json`. 
 
 ## Next validation queue
 
-The next phase should move beyond broad family narratives and validate individual seed lemmas against exact lexical rows, POS, sense, and source evidence. Priority items currently marked for additional direct lexical/POS checks include:
+The next phase should move beyond broad family narratives and validate individual seed lemmas against exact lexical rows, POS, sense, and source evidence. It must also prioritize the 184 missing Boku vocabulary forms without assuming that every missing form belongs in the active dictionary. Priority items currently marked for additional direct lexical/POS checks include:
 
 - **necessary:** *necessitous*, *necessitously*, and *unnecessariness*; preserve the correction that shared Latin *necessitas* does not establish an English *necessity → necessitate* edge.
 - **beauty / happy:** settle the immediate base for *beautification* only if a source supports it; retain both analyses of *unhappily*.

@@ -35,11 +35,13 @@ A true `display_default` requires `decision=accept`, `learner_facing_review_stat
 
 ## Automated tests
 
-Added `tests/test_review_decision_schemas.py`, using Draft 2020-12 validation and format checking. Eight test groups cover:
+Added `tests/test_review_decision_schemas.py`, using Draft 2020-12 validation and format checking. Ten test groups cover:
 - valid research accept records;
 - rejection of inflection and missing edge evidence;
 - display blocked until separate learner-facing approval metadata exists;
 - shared-root membership requiring etymological evidence;
+- mixed membership requiring both accepted-edge and etymological evidence;
+- shared-root-only candidates rejected as directed derivation edges;
 - derivational-network membership requiring at least one accepted edge reference;
 - learner-facing rejection requiring its own review record;
 - membership display blocked until separate approval metadata exists;

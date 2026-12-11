@@ -8,7 +8,8 @@
     "syllables": 1,
     "pos": [
       "noun",
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "know": {
@@ -45,7 +46,8 @@
     "syllables": 2,
     "pos": [
       "adjective",
-      "adverb"
+      "adverb",
+      "preposition"
     ]
   },
   "come": {
@@ -68,7 +70,8 @@
     "syllables": 1,
     "pos": [
       "noun",
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "want": {
@@ -343,7 +346,9 @@
     "syllables": 1,
     "pos": [
       "adjective",
-      "noun"
+      "noun",
+      "verb",
+      "auxiliary verb"
     ]
   },
   "other": {
@@ -377,7 +382,8 @@
     "syllables": 2,
     "pos": [
       "adjective",
-      "adverb"
+      "adverb",
+      "preposition"
     ]
   },
   "talk": {
@@ -576,7 +582,9 @@
   "being": {
     "syllables": 2,
     "pos": [
-      "noun"
+      "noun",
+      "verb",
+      "auxiliary verb"
     ]
   },
   "stay": {
@@ -621,7 +629,9 @@
   "might": {
     "syllables": 1,
     "pos": [
-      "noun"
+      "noun",
+      "verb",
+      "auxiliary verb"
     ]
   },
   "three": {
@@ -919,7 +929,8 @@
     "syllables": 1,
     "pos": [
       "noun",
-      "verb"
+      "verb",
+      "conjunction"
     ]
   },
   "wife": {
@@ -1221,7 +1232,8 @@
     "syllables": 2,
     "pos": [
       "adjective",
-      "adverb"
+      "adverb",
+      "preposition"
     ]
   },
   "death": {
@@ -1550,7 +1562,8 @@
     "syllables": 1,
     "pos": [
       "adverb",
-      "verb"
+      "verb",
+      "conjunction"
     ]
   },
   "sister": {
@@ -1569,7 +1582,8 @@
   "between": {
     "syllables": 2,
     "pos": [
-      "adverb"
+      "adverb",
+      "preposition"
     ]
   },
   "child": {
@@ -5256,7 +5270,8 @@
     "pos": [
       "adjective",
       "adverb",
-      "noun"
+      "noun",
+      "preposition"
     ]
   },
   "hiding": {
@@ -9016,7 +9031,8 @@
   "below": {
     "syllables": 2,
     "pos": [
-      "adverb"
+      "adverb",
+      "preposition"
     ]
   },
   "shopping": {
@@ -34285,7 +34301,9 @@
   "are": {
     "syllables": 1,
     "pos": [
-      "noun"
+      "noun",
+      "verb",
+      "auxiliary verb"
     ]
   },
   "argentina": {
@@ -35436,7 +35454,8 @@
     "syllables": 1,
     "pos": [
       "noun",
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "canon": {
@@ -42867,7 +42886,9 @@
   "may": {
     "syllables": 1,
     "pos": [
-      "noun"
+      "noun",
+      "verb",
+      "auxiliary verb"
     ]
   },
   "maine": {
@@ -49295,7 +49316,8 @@
     "syllables": 1,
     "pos": [
       "adjective",
-      "adverb"
+      "adverb",
+      "preposition"
     ]
   },
   "tie": {
@@ -50324,7 +50346,8 @@
   "why": {
     "syllables": 1,
     "pos": [
-      "noun"
+      "noun",
+      "adverb"
     ]
   },
   "whispered": {
@@ -50468,13 +50491,15 @@
     "syllables": 1,
     "pos": [
       "adverb",
-      "noun"
+      "noun",
+      "interjection"
     ]
   },
   "yet": {
     "syllables": 1,
     "pos": [
-      "adverb"
+      "adverb",
+      "conjunction"
     ]
   },
   "yield": {
@@ -62022,7 +62047,8 @@
   "does": {
     "syllables": 1,
     "pos": [
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "something": {
@@ -62052,7 +62078,8 @@
   "would": {
     "syllables": 1,
     "pos": [
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "favourite": {
@@ -72070,79 +72097,92 @@
   "is": {
     "syllables": 1,
     "pos": [
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "am": {
     "syllables": 1,
     "pos": [
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "was": {
     "syllables": 1,
     "pos": [
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "were": {
     "syllables": 1,
     "pos": [
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "be": {
     "syllables": 1,
     "pos": [
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "been": {
     "syllables": 1,
     "pos": [
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "do": {
     "syllables": 1,
     "pos": [
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "did": {
     "syllables": 1,
     "pos": [
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "has": {
     "syllables": 1,
     "pos": [
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "had": {
     "syllables": 1,
     "pos": [
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "could": {
     "syllables": 1,
     "pos": [
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "shall": {
     "syllables": 1,
     "pos": [
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "should": {
     "syllables": 1,
     "pos": [
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "too": {

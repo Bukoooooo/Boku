@@ -40,6 +40,7 @@ The #1190 index demonstrates the required lookup behavior:
 
 - `beautiful#adjective` belongs to the candidate neighborhoods anchored at `beautiful` and `beauty`.
 - `beautifully#adverb` belongs to the neighborhoods anchored at `beautiful`, `beautifully`, and `beauty`.
+- The candidate edge `beautiful#adjective → beautifully#adverb` uses suffix `-ly` and has no current validation warnings. The separate curated-seed edge `beauty#noun → beautifully#adverb` is still marked `curated_seed_requires_manual_review`; it must not be displayed as a confirmed direct derivation.
 - `beauty#noun` is the shared Boku anchor.
 - `beautify#verb` is a source-attested candidate member, not currently in Boku's vocabulary.
 

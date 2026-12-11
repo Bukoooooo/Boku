@@ -55,25 +55,6 @@ The paper describes a freely available database with morphological variables for
 
 The Fixie dataset explicitly says analyses sourced only from MorphoLex-EN were excluded. This is an important separation: Fixie's stated CC BY-SA 3.0 terms do not make MorphoLex itself commercially reusable.
 
-## 3. Decision
-
-| Dataset | License | Independence from Boku's MorphyNet | Recommended role |
-|---|---|---|---|
-| Fixie English Morpheme Segmentation Lexicon | CC BY-SA 3.0 | No; derived from MorphyNet | Review-only segmentation and affix glossary cross-check |
-| MorphoLex-EN | CC BY-NC-SA 4.0 | Separate research database, but non-commercial | Non-commercial research reference only; exclude from production |
-
-Neither dataset changes Boku's production vocabulary, metadata, family graph, or WordCard. No human approvals or production edges are created by this audit.
-
-## 4. WordCard display boundary
-
-Keep three different concepts separate in both the data model and interface:
-
-- **Syllables:** phonological units, backed by pronunciation evidence such as CMUdict. Their count and boundaries must not be inferred from spelling morphology.
-- **Morphemes:** meaningful morphological constituents such as prefixes, roots, and suffixes. They can cross syllable boundaries or have spelling alternations.
-- **Visual chunks:** Boku's learner-facing spelling groupings. These are a custom teaching aid, not linguistic syllables or morphemes.
-
-If Boku later uses Fixie segmentation as a candidate source, store it in a distinct morphology field with source/version and review status. Never overwrite authentic syllable data or silently relabel morpheme segmentation as syllabification.
-
 ## 3. CatVar 2.1: English categorial-variation clusters
 
 Sources:
@@ -109,4 +90,24 @@ The official CatVar web page advertises different aggregate counts (63,146 clust
 CatVar 2.1 is licensed under the Open Software License 1.1 (OSL-1.1), not a permissive dictionary-data licence. OSL-1.1 requires distributed copies and derivative works to use OSL-1.1. Its external-deployment clause treats network deployment of a derivative work as distribution. Therefore embedding CatVar-derived clusters in Boku's public PWA could impose OSL-1.1 licensing on the derivative data/application component. The licence also does not grant third-party rights beyond those the CatVar licensor controls; its source list includes Brown Corpus and LDOCE among other inputs.
 
 **Decision:** research-only candidate discovery. Do not copy CatVar clusters or derived family links into Boku's production data or public PWA unless the project explicitly accepts OSL-1.1 obligations and the underlying third-party source rights are separately cleared. If used for private review, preserve the source signatures and independently verify each proposed Boku relationship.
+
+## 4. Decision
+
+| Dataset | License | Independence from Boku's MorphyNet | Recommended role |
+|---|---|---|---|
+| Fixie English Morpheme Segmentation Lexicon | CC BY-SA 3.0 | No; derived from MorphyNet | Review-only segmentation and affix glossary cross-check |
+| MorphoLex-EN | CC BY-NC-SA 4.0 | Separate research database, but non-commercial | Non-commercial research reference only; exclude from production |
+| CatVar 2.1 | OSL-1.1 | Mixed older sources; not independent for every relation | Private candidate discovery only; no public PWA import without accepting OSL and clearing source rights |
+
+Neither dataset changes Boku's production vocabulary, metadata, family graph, or WordCard. No human approvals or production edges are created by this audit.
+
+## 5. WordCard display boundary
+
+Keep three different concepts separate in both the data model and interface:
+
+- **Syllables:** phonological units, backed by pronunciation evidence such as CMUdict. Their count and boundaries must not be inferred from spelling morphology.
+- **Morphemes:** meaningful morphological constituents such as prefixes, roots, and suffixes. They can cross syllable boundaries or have spelling alternations.
+- **Visual chunks:** Boku's learner-facing spelling groupings. These are a custom teaching aid, not linguistic syllables or morphemes.
+
+If Boku later uses Fixie segmentation as a candidate source, store it in a distinct morphology field with source/version and review status. Never overwrite authentic syllable data or silently relabel morpheme segmentation as syllabification.
 

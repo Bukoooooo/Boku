@@ -199,3 +199,12 @@ The sample is a review instrument, not a quality estimate, but its examples show
 - The five P1/quarantined-only pairs are `till ↔ until`, `butt ↔ abut`, `gather ↔ together`, `afford ↔ forth`, and `internet ↔ network`. Their corresponding MorphyNet records remain in cross-cluster or intra-cluster quarantine and must not be promoted because they appear in Boku.
 
 These are individual sample observations only, not conclusions about all 47,017 eligible pairs. They reinforce the need for POS/sense adjudication, inflection separation, and quarantine preservation.
+
+
+#### Follow-up on the quarantined `network ↔ internet` sample pair
+
+Unlike the other quarantined examples, the **network/internet** pair has a plausible documented historical relationship. Etymonline records *internet* as a shortening of *internetwork/inter-network*, formed from `inter-` + `network`; the term *internetwork* was used from 1972 and *internet* from 1974 as its short form. RFC 675 (1974) is an early primary technical document using “Internet” in this context:
+- https://www.etymonline.com/word/internet
+- https://www.rfc-editor.org/rfc/rfc675
+
+This supports a **layered historical path** `network → internetwork → internet`, not necessarily a simple direct `network → internet` prefixation edge. If Boku does not include `internetwork` as an intermediate lexical node, preserve the pair as a historical/related-term candidate rather than flattening it. The MorphyNet edge remains quarantined until a human review resolves the exact formation path and relation type.

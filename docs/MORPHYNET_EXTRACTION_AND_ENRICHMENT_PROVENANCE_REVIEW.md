@@ -1,0 +1,56 @@
+# MorphyNet Extraction and Enrichment Provenance Review
+
+**Date:** 2026-12-11  
+**Branch:** `research/word-family-expansion-2026-12-09`  
+**Status:** research protocol and source-method clarification only. No source row, proposal decision, family edge, or learner-facing record is changed.
+
+## Purpose
+
+The current boundary review has strong row-level fidelity checks against the pinned English TSV, but source-row fidelity is not the same as recovering the original Wiktionary evidence or the method that produced a row. This memo records what the primary MorphyNet paper says about those stages and how that changes the next audit.
+
+## Primary-source findings
+
+The 2021 MorphyNet paper describes a four-stage pipeline: Wiktionary filtering, extraction, enrichment, and resource generation. Its derivation extraction rules parse morphology-template usages from Wiktionary etymology sections. The paper's example for *accusation* is the explicit template `{{suffix|en|accuse|ation}}`, yielding the immediate-base relation *accuse → accusation*.
+
+Crucially, derivational enrichment is a separate process. It can infer a derivational relation in one language when corresponding source word, target word, and affix are cognate with a relation explicitly present in another language. The paper gives a Portuguese example inferred from an English cognate relation. It reports a 25.6% increase in derivations across MorphyNet overall, with the smallest language-level increase being English at 3% and the largest Spanish at 57%.
+
+The paper also describes the derivational record's source word as the immediate source word that produced the target. This supports treating source lemma, target lemma, POS, morpheme, and affix type as meaningful source fields rather than arbitrary segmentation hints.
+
+Sources:
+- Batsuren, Bella & Giunchiglia (2021), *MorphyNet: a Large Multilingual Database of Derivational and Inflectional Morphology*, Sections 3.1–3.2 and 4: https://aclanthology.org/2021.sigmorphon-1.5/
+- Public MorphyNet repository and published English TSV: https://github.com/kbatsuren/MorphyNet
+- MorphyNet paper's cited extraction-tool repository: https://github.com/kbatsuren/WiktConv
+
+## Implications for Boku's anomaly audit
+
+1. **Do not assume every English TSV row has a one-to-one English Wiktionary morphology-template citation.** A row may originate in direct extraction or in cross-lingual derivational enrichment. The paper reports that English derivation enrichment is comparatively small (3%), but it is not zero.
+2. **Do not treat the paper's reported >98% manually evaluated precision as a guarantee for an individual row.** It is a dataset-level evaluation statement, not a per-edge certificate and not a resolution of the known placeholder/concatenation anomalies.
+3. **Keep source-row verification and linguistic verification separate.** Matching the pinned TSV proves that Boku preserved the published row. It does not identify the underlying Wiktionary revision, extraction template, enrichment path, sense, or immediate-base evidence.
+4. **Do not replace literal `prefix` or concatenated-looking source strings with stripped candidate bases.** Target morphology can be independently clear while the original source row remains malformed or untraceable.
+5. **A valid candidate relationship may need a different relation class.** Combining forms, technical coinages, blends, clipping, historical forms, and analogy must not be flattened into ordinary prefixation.
+
+## Recommended next audit: row-level origin tracing
+
+For each affected MorphyNet row, seek the following evidence in this order:
+
+1. Confirm the exact six-field row and physical line number against the pinned TSV SHA-256 already recorded in Boku's source audit.
+2. Determine whether the row is directly extractable from an English Wiktionary etymology morphology template, including the exact page revision and template arguments.
+3. If no direct English template is present, test whether the row is consistent with the paper's cross-lingual enrichment mechanism. Record the cognate source relation, cognate target relation, and affix correspondence separately; do not infer them from surface resemblance.
+4. Inspect the extractor/enrichment implementation and release history where accessible. The paper points to WiktConv as the extraction tool; the repository's current accessibility and version correspondence still need confirmation.
+5. Assign an origin status such as `DIRECT_WIKTIONARY_EXTRACTION`, `CROSS_LINGUAL_ENRICHMENT_CANDIDATE`, `SOURCE_ROW_ANOMALY`, or `ORIGIN_UNRESOLVED`. These are provenance labels only, not linguistic decisions.
+6. Keep raw source values and POS codes immutable. Any candidate reconstruction belongs in a separate overlay with its own evidence and review state.
+
+## Priority application
+
+- The 16 current P4 unknown-POS concatenation records should be audited for direct-template versus enrichment origin before any candidate source string is reconstructed.
+- The 11 current P4 literal-`prefix` records need the same origin tracing. The existing audit already shows that a blanket replacement would damage legitimate suffix-type records and that some same-target counterparts have POS mismatches.
+- The five exact-match counterpart records (petrodollar, unisex, revamp, outstrip, and forehold noun) are strong same-file corroboration, but they are not independent source provenance and do not by themselves authorize source-row repair.
+- The two `twain` proposals remain historical constituent/POS problems, not simple source-string repair cases.
+
+## Current status and safeguards
+
+- Current run #887 proposal partition: P1 30, P2 115, P3 14, P4 29 (188 total).
+- The run #1017 interpretation sidecar links 188/188 proposals to research notes; all remain `E0_UNRESOLVED` in that sidecar because note linkage is not independent formation verification.
+- All 188 human decisions remain pending; approvals 0; rejections 0.
+- No raw TSV rows, POS fields, source annotations, decision ledger entries, family edges, production vocabulary, application files, or `main` content are changed by this memo.
+- The extraction-tool code and per-row origin provenance have **not** yet been verified in this pass. Do not mark any row as direct extraction or cross-lingual enrichment without that evidence.

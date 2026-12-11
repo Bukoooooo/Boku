@@ -509,3 +509,11 @@
 
 - #1145 used `voberoi/pysyllables` commit `e1950ac306975f5d197bca7ad5ed9b0c680b0fb2` and CMUdict `cmudict-0.7b` commit `042e84a2afdae37ab91723dd552dc52aa5616a28`.
 - The pysyllables table uses the first pronunciation only; the Boku audit separately evaluates all CMUdict pronunciation variants and flags count differences for review.
+
+
+### OEWN exact-sense evidence added to anchor review sample
+
+- Moved the sample step after the exact Linguabase/OEWN pair join.
+- Sample rows now retain OEWN derivation, pertainym, participle, and other relation counts, A→B/B→A derivation diagnostics, and source/target sense-ID pairs.
+- The sample builder validates relation-count/provenance reconciliation and requires OEWN decisions to remain pending and unapproved.
+- OEWN direction remains a source diagnostic only; it does not make Linguabase membership directional or approved.

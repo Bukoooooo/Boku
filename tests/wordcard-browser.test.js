@@ -36,9 +36,7 @@ async function createApp(storage = {}) {
   await new Promise(resolve => {
     const started = Date.now();
     const poll = () => {
-      const total = dom.window.document.querySelector('#summary')?.textContent || '';
-      const count = Number((total.match(/([\d,]+) total/) || [])[1]?.replace(/,/g, '') || 0);
-      if (count >= 10000 && dom.window.document.querySelector('#wordList .word-card')) return resolve();
+      if (dom.window.document.querySelector('#featuredWordCard .word-card')) return resolve();
       if (Date.now() - started > 5000) return resolve();
       setTimeout(poll, 20);
     };
@@ -52,9 +50,9 @@ test('favourites toggle in the selected card, persist by word, and filter correc
   const search = document.querySelector('#search');
   search.value = 'beautiful';
   search.dispatchEvent(new window.Event('input', { bubbles: true }));
-  const browseCard = document.querySelector('#wordList .word-card');
-  const word = browseCard.querySelector('.word').textContent.trim().toLowerCase();
-  browseCard.querySelector('[data-fav]').click();
+  const featuredCard = document.querySelector('#featuredWordCard .word-card');
+  const word = featuredCard.querySelector('.word').textContent.trim().toLowerCase();
+  featuredCard.querySelector('[data-fav]').click();
   let saved = JSON.parse(window.localStorage.getItem('simpleSpellingList.v1'));
   assert.ok(saved.favorites.includes(word));
   assert.equal(document.querySelector('#featuredWordCard [data-fav]').getAttribute('aria-pressed'), 'true');

@@ -10,8 +10,8 @@
     {
       "family_id": "separate",
       "etymological_base": "Latin separare",
-      "interpretation": "Separate and separation trace to Latin separare; separable also derives from separare, while separately is formed from separate plus -ly.",
-      "review_recommendation": "A shared Latin-base family is supported. Preserve the distinct English suffix and prefix branches rather than linking every member directly to separate.",
+      "interpretation": "Separate and separation trace to Latin separare via French; separable and inseparable entered through Latin/French borrowing pathways. The full curated group mixes English derivation (separately, separateness, separatism, separatist, separatory, separatistic, separably, separableness, separatively), historical borrowing (separation, separable, inseparable, separator, separative, separatrix), and inflectional/participial forms (separates, separated, separating, separations, separatists, separators, separationists, separatenesses). Some technical forms and immediate bases remain unresolved.",
+      "review_recommendation": "Do not display all 30 curated forms as equal direct derivatives. Preserve immediate bases and distinguish derivation, borrowing, inflection, participles, compounds, and technical/rare forms. Keep uncertain forms such as separability, inseparability, separativeness, and separationism pending lexical-source review. All decisions remain pending.",
       "human_decision": "pending",
       "sources": [
         {
@@ -28,6 +28,81 @@
           "source_name": "Online Etymology Dictionary: separable",
           "url": "https://www.etymonline.com/word/separable",
           "claim": "Separable derives from Latin separabilis, from separare."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: separately",
+          "url": "https://www.etymonline.com/word/separately",
+          "claim": "Separately is separate + -ly."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: separatism",
+          "url": "https://www.etymonline.com/word/separatism",
+          "claim": "Separatism is formed from separate + -ism."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: separatist",
+          "url": "https://www.etymonline.com/word/separatist",
+          "claim": "Separatist is formed from separate + -ist."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: separator",
+          "url": "https://www.etymonline.com/word/separator",
+          "claim": "Separator derives from Latin separator, agent noun from separare."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: separatrix",
+          "url": "https://www.etymonline.com/word/separatrix",
+          "claim": "Separatrix is a Latin feminine agent noun from separare, used as a technical term."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: separationist",
+          "url": "https://www.etymonline.com/word/separationist",
+          "claim": "Separationist is based on separation + -ist."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: separationism",
+          "url": "https://www.etymonline.com/word/separationism",
+          "claim": "Separationism is a political/ideological formation in the separation family; exact immediate base requires review."
+        },
+        {
+          "source_name": "Wiktionary: separably",
+          "url": "https://en.wiktionary.org/wiki/separably",
+          "claim": "Separably is separable + -ly."
+        },
+        {
+          "source_name": "Wiktionary: separableness",
+          "url": "https://en.wiktionary.org/wiki/separableness",
+          "claim": "Separableness is separable + -ness."
+        },
+        {
+          "source_name": "Wiktionary: separatively",
+          "url": "https://en.wiktionary.org/wiki/separatively",
+          "claim": "Separatively is separative + -ly; rare."
+        },
+        {
+          "source_name": "Wiktionary: separatory",
+          "url": "https://en.wiktionary.org/wiki/separatory",
+          "claim": "Separatory is separate + -ory; it also has an obsolete/technical noun use."
+        },
+        {
+          "source_name": "Wiktionary: separatistic",
+          "url": "https://en.wiktionary.org/wiki/separatistic",
+          "claim": "Separatistic is separatist + -ic."
+        },
+        {
+          "source_name": "Wiktionary: separative",
+          "url": "https://en.wiktionary.org/wiki/separative",
+          "claim": "Separative derives from Latin separativus."
+        },
+        {
+          "source_name": "Wiktionary: separability",
+          "url": "https://en.wiktionary.org/wiki/separability",
+          "claim": "Separability is a noun meaning the property of being separable; exact immediate segmentation not specified in entry."
+        },
+        {
+          "source_name": "Wiktionary: separateness",
+          "url": "https://en.wiktionary.org/wiki/separateness",
+          "claim": "Separateness is separate + -ness; separatenesses is its plural."
         }
       ]
     },

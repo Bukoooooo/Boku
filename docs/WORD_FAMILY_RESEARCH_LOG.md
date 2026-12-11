@@ -351,3 +351,12 @@
 - A published dissertation reports a 10,444-word phonetic syllabification dictionary based on Fisher/Kahn onset-maximization principles, attested consonant clusters, and no ambisyllabicity, with some manual corrections.
 - The underlying Buckeye Corpus is publisher-designated noncommercial, requires registration, and cannot be hosted for unrestricted public access. Do not import ViC/Buckeye-derived records into Boku's public or potentially commercial dataset without separate permission.
 - The method remains a useful literature reference for a phonetic syllabification candidate algorithm; it is not a written syllable division source.
+
+
+## 2026-12-11: Follow-up source checks for P2 acceptance-review candidates
+
+- Extended `docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md` with independent-source follow-up for selected current candidates.
+- Scholarly linguistic discussion supports `decruit/recruit` as a contrastive `de-` formation. Specialist audiology literature independently confirms a separate technical `decruitment` sense contrasted with loudness recruitment; keep this separate from the business workforce-reduction sense.
+- Found a distinct acronym use of `adspection` meaning “advice and inspection.” This is not evidence for the separate rare lexical analysis `ad-` + `inspection`; that formation still lacks independent corroboration and remains E2/pending.
+- For `retrodict` and `chronoportation`, published examples support attested usage, but explicit etymological segmentation remains primarily community-dictionary sourced. Keep register and coinage context and do not promote these edges automatically.
+- No preassessment, decision ledger, family boundary, production edge, or vocabulary record was approved or changed.

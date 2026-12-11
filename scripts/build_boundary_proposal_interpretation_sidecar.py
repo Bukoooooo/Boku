@@ -47,9 +47,9 @@ def _normal_pair(value):
 
 
 def _plain_markdown(text):
-    text = re.sub(r"\\[([^\\]]+)\\]\\((https?://[^)]+)\\)", r"\\1", text)
+    text = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r"\1", text)
     text = re.sub(r"`([^`]+)`", r"\\1", text)
-    return re.sub(r"\\s+", " ", text).strip()
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def read_research_notes(paths):
@@ -66,7 +66,7 @@ def read_research_notes(paths):
             if not pair:
                 continue
             links = [{"label": label.strip(), "url": url.strip()} for label, url in
-                     re.findall(r"\\[([^\\]]+)\\]\\((https?://[^)]+)\\)", line)]
+                     re.findall(r"\[([^\]]+)\]\((https?://[^)]+)\)", line)]
             cells = [_plain_markdown(cell) for cell in line.strip().strip("|").split("|")]
             summary = " | ".join(cells[1:])[:1400]
             record = {

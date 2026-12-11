@@ -76,6 +76,7 @@
         baseWord: source.root || meta.root || null,
         baseWordVerification: source.rootVerification || 'unverified',
         segments: Array.isArray(morphology.segments) ? morphology.segments.slice() : [],
+        likelySegments: Array.isArray(morphology.likelySegments) ? morphology.likelySegments.slice() : [],
         verification: morphology.verification || 'pending',
         sources: Array.isArray(morphology.sources) ? morphology.sources.slice() : []
       },
@@ -130,9 +131,17 @@
   }
 
   function verifiedSegments(record) {
+    return validSegments(record, record.morphology.segments, 'verified');
+  }
+
+  function likelySegments(record) {
+    return validSegments(record, record.morphology.likelySegments, 'likely');
+  }
+
+  function validSegments(record, source, verification) {
     var spelling = record.spelling.toLocaleLowerCase('en-US');
-    return record.morphology.segments.filter(function (segment) {
-      if (!segment || segment.verification !== 'verified') return false;
+    return (Array.isArray(source) ? source : []).filter(function (segment) {
+      if (!segment || segment.verification !== verification) return false;
       var start = Number(segment.start);
       var end = Number(segment.end);
       var text = String(segment.text || '');
@@ -143,10 +152,20 @@
     });
   }
 
+  function displaySegments(record) {
+    var verified = verifiedSegments(record);
+    var candidates = likelySegments(record);
+    return verified.concat(candidates.filter(function (candidate) {
+      return !verified.some(function (part) {
+        return candidate.start < part.end && candidate.end > part.start;
+      });
+    })).sort(function (a, b) { return a.start - b.start; });
+  }
+
   function render(record, options) {
     var opts = options || {};
     var spelling = record.displaySpelling;
-    var parts = verifiedSegments(record);
+    var parts = displaySegments(record);
     var showParts = Boolean(opts.showParts && parts.length);
     var wordHtml = esc(spelling);
 
@@ -156,7 +175,7 @@
       parts.slice().sort(function (a, b) { return a.start - b.start; }).forEach(function (part) {
         if (part.start < cursor) return;
         pieces.push(esc(spelling.slice(cursor, part.start)));
-        pieces.push('<span class="word-part-' + part.type + '" data-part-audio="' + esc(part.text) + '" title="Verified ' + part.type + ': ' + esc(part.text) + '">' + esc(spelling.slice(part.start, part.end)) + '</span>');
+        pieces.push('<span class="word-part-' + part.type + '" data-part-audio="' + esc(part.text) + '" title="' + (part.verification === 'verified' ? 'Verified ' : 'Likely ') + part.type + ': ' + esc(part.text) + '">' + esc(spelling.slice(part.start, part.end)) + '</span>');
         cursor = part.end;
       });
       pieces.push(esc(spelling.slice(cursor)));
@@ -175,9 +194,7 @@
     var chunks = record.visualChunks.items.map(esc).join(' – ');
     var family = opts.familyHtml || '';
     var groupLabel = record.legacy.pendingFamily ? 'Family word · details pending' : (record.legacy.custom ? 'Your word' : 'Group ' + esc(record.legacy.group));
-    var partControl = parts.length
-      ? '<span class="part-toggle" role="button" tabindex="0" data-parts-toggle="' + esc(record.id) + '" aria-label="Toggle prefix and suffix highlighting" aria-pressed="' + String(showParts) + '" title="Toggle verified prefix and suffix highlighting">P/S</span>'
-      : '';
+    var partControl = '<span class="part-toggle" role="button" tabindex="0" data-parts-toggle="' + esc(record.id) + '" aria-label="Toggle likely prefix and suffix highlighting" aria-pressed="' + String(showParts) + '" title="' + (parts.length ? 'Toggle likely prefix and suffix highlighting' : 'No likely prefix or suffix detected yet') + '">P/S</span>';
 
     var pendingNotice = record.legacy.pendingFamily ? '<p class="word-pending-note">This word is connected to the family, but its vocabulary entry has not been added or verified yet.</p>' : '';
     var chunkEdit = record.legacy.pendingFamily ? '<button class="chunk-edit" type="button" disabled title="Chunk editing is unavailable until this word has a vocabulary record">✎</button>' : '<button class="chunk-edit" data-edit="' + esc(record.id) + '" title="Edit visual spelling chunks" aria-label="Edit chunks for ' + esc(spelling) + '">✎</button>';
@@ -202,6 +219,8 @@
     createRecord: createRecord,
     render: render,
     verifiedSegments: verifiedSegments,
+    likelySegments: likelySegments,
+    displaySegments: displaySegments,
     favoriteKey: favoriteKey,
     migrateFavorites: migrateFavorites,
     toggleFavorite: toggleFavorite

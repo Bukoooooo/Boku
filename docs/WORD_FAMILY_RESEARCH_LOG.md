@@ -652,3 +652,21 @@
 - Kept *devaluation* and *revaluation* as candidate prefixal formations from *valuation*, and left the noun-to-verb history of *value* unresolved between conversion and Anglo-French borrowing.
 - Research-only. No graph edges, seeds, human decisions, approvals, or production data changed.
 - Sources: Online Etymology Dictionary entries for value, valuable, valuation, evaluate, evaluation, devaluation, and revaluation (accessed 2026-12-12).
+
+
+## 2026-12-12: Possible / possibility / impossible family case study
+
+- Added [POSSIBLE_POSSIBILITY_IMPOSSIBLE_FAMILY_CASE_STUDY_2026-12-12.md](POSSIBLE_POSSIBILITY_IMPOSSIBLE_FAMILY_CASE_STUDY_2026-12-12.md).
+- Distinguished the French/Latin borrowing histories of *possible*, *possibility*, and *impossible* from the clear English adverb formation *possible → possibly*.
+- Preserved the source's alternative for *impossibility* (English *impossible + -ity* versus a French model), and kept *potential* in a shared Latin-root layer rather than making it a derivative of *possible*.
+- Research-only. No graph edges, seeds, human decisions, approvals, or production data changed.
+- Sources: Online Etymology Dictionary entries for possible, possibly, possibility, impossible, impossibility, potential, and potentially (accessed 2026-12-12).
+
+## 2026-12-12: Employ / employment / employee family case study
+
+- Added [EMPLOY_EMPLOYMENT_EMPLOYEE_FAMILY_CASE_STUDY_2026-12-12.md](EMPLOY_EMPLOYMENT_EMPLOYEE_FAMILY_CASE_STUDY_2026-12-12.md).
+- Identified *employment* as an English *employ + -ment* formation and *employer* as an agent noun from *employ*.
+- Distinguished English *employee* (formed on the model of French *employé*) from the French-borrowed *employé* itself.
+- Documented *unemployed* as un- plus the past participle, with no assumed intermediate verb *unemploy*; *unemployment*, *underemployment*, and *misemployment* are noun-based prefixal formations from *employment*.
+- Research-only. No graph edges, seeds, human decisions, approvals, or production data changed.
+- Sources: Online Etymology Dictionary entries for employ, employment, employer, employee, employé, unemployed, unemployment, underemployment, and misemployment (accessed 2026-12-12).

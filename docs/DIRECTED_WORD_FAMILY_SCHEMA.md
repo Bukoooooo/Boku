@@ -97,6 +97,40 @@ Case-folding is only a candidate-matching aid. Preserve original spelling, capit
 
 For WordCard display, the default family area should show accepted direct derivations. Inflections belong in the forms area, compounds and shared-root relatives should be separately labelled, and synonyms/antonyms belong in the separate word-relations area. No review queue or cross-source match is itself an approval.
 
+
+### 3.2 Relation subtypes exposed by the 55-family source audit
+
+The case studies show that a single generic `derivation` label is not sufficiently informative for research review. The implementation can retain a broad top-level `relation_kind`, but should add a controlled `formation_subtype` (or equivalent) when evidence supports it. Proposed subtypes:
+
+| Formation subtype | Example | Required distinction |
+|---|---|---|
+| `suffixation` | `happy#adjective → happiness#noun` | Record the immediate base, POS change, and exact suffix. |
+| `prefixation` | `happy#adjective → unhappy#adjective` | Record the immediate base and prefix; do not infer from spelling alone. |
+| `backformation` | `devaluation#noun → devalue#verb`; possible `prediction#noun → predict#verb` | Direction is opposite to what surface spelling may suggest. Preserve source disagreement. |
+| `conversion` | noun/verb uses of `play`, `work`, `read`, or `use` | Require POS-specific nodes and evidence for direction. |
+| `agent_noun` | `write#verb → writer#noun`; `run#verb → runner#noun` | Distinguish the agent role from other -er words. |
+| `recipient_noun` | `train#verb → trainee#noun` | Distinguish recipient/passive participant from agent noun. |
+| `verbal_noun` | `perform#verb → performance#noun`; `train#verb → training#noun` | Do not confuse with inflectional participles or borrowed action nouns. |
+| `participial_form` | `write#verb → written`; `develop#verb → underdeveloped` | Keep inflectional form separate from lexicalized participial adjective. |
+| `prefix_plus_participle` | `move#verb → unmoved#adjective`; `write#verb → unwritten#adjective` | Preserve both the prefix and participial formation; do not treat as a simple adjective derivation. |
+| `compound` | `play + mate → playmate`; `work + man → workman` | Preserve both constituents; not affixation. |
+| `blend` | `work + alcoholic → workaholic` | Preserve blend source and analogical model. |
+| `loan_translation` | Old English `underwrite`, modeled on Latin `subscribere` | Record the English morphemes and the source-language model separately. |
+| `analogical_formation` | `belief` spelling influenced by `believe` | A spelling/formation note is not automatically a direct derivational edge. |
+
+Historical borrowing should remain a separately labelled relation layer, not be presented as productive English derivation. Examples include `creation`, `creator`, `education`, `educator`, `connection`, `movement`, `decision`, `possibility`, `information`, and `formation`. A source may show that two English words share a Latin base without showing that one English lemma was formed from the other.
+
+The source audit also repeatedly found that a target's immediate base differs from the family anchor. Examples:
+
+- `readable → readability`, not `read → readability`.
+- `connective → connectivity`, not `connect → connectivity`.
+- `manageable → manageability`, not `manage → manageability`.
+- `education → educational`, not `educate → educational`.
+- `unhappy → unhappiness`, not `happy → unhappiness`.
+- `successful → unsuccessful`, then `unsuccessful → unsuccessfully`.
+
+Therefore, the edge model should retain the exact immediate base and avoid generating a flattened all-to-anchor family tree. The subtype proposal is a design recommendation only; it does not change the current graph schema or approve any candidate edges.
+
 ## 4. Family boundaries are explicit records
 
 A family is a reviewed collection of lexical nodes and accepted paths, not an automatic connected component.

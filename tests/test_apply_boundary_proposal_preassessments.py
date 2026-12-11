@@ -76,7 +76,7 @@ class BoundaryProposalPreassessmentTests(unittest.TestCase):
 
     def test_unknown_proposal_id_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "unknown proposal IDs"):
-            apply_preassessments(sample_sidecar(), {"edge:missing": sample_preassessment()})
+            apply_preassessments(sample_sidecar(), {"edge:missing": {**sample_preassessment(), "edge_id": "edge:missing"}})
 
     def test_preassessment_requires_matching_linked_evidence_note(self):
         preassessment = sample_preassessment()

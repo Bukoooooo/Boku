@@ -916,3 +916,12 @@
 - Preserved both source-supported analyses of *unhappily*: un- + happily, or unhappy + -ly.
 - Distinguished English *employee* (employ + -ee, modeled on French employé) from the French-borrowed noun *employé*, and retained *employer* as a separate agent-noun branch.
 - All affected human decisions remain pending; no graph edges or production data changed.
+
+
+## 2026-12-12: Expanded form / conform / inform / reform source audit
+
+- Reworked [FORM_FORMAL_FORMATION_FAMILY_CASE_STUDY_2026-12-12.md](FORM_FORMAL_FORMATION_FAMILY_CASE_STUDY_2026-12-12.md) with direct evidence for conform, conformity, conformable, conformist, conformism, conformation, reform, reformation, reformer, reformist, re-formation, inform, information, informative, informational, misinform, and misinformation.
+- Distinguished French/Latin borrowing histories from English formations: *conformable*, *conformist*, *conformism*, *reformer*, *reformist*, *misinform*, *misinformation*, and *informational* have supported English formation paths; *conformity*, *conformation*, *information*, *reformation*, and *informative* have separate borrowing histories.
+- Kept the hyphenated *re-formation* distinct from *reformation*. Updated the primary source-evidence ledger without changing human decisions.
+- No graph edges, seeds, approvals, or production data changed.
+- Sources: Online Etymology Dictionary entries linked in the updated form-family case study (accessed 2026-12-12).

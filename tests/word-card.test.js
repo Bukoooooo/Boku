@@ -206,3 +206,11 @@ test('WordCard actions use delegated listeners and check answers inside the clic
   assert.match(html, /container\.dataset\.wordCardActionsBound==='true'/);
   assert.match(html, /favorites\.has\(BokuWordCard\.favoriteKey\(w\.word\)\)/);
 });
+
+test('migrates favourites safely when the word array contains sparse slots', () => {
+  const words = [];
+  words[0] = { id: 's0', word: 'starter' };
+  words[2] = { id: 'v2', word: 'just' };
+  const favorites = WordCard.migrateFavorites(['v2'], words);
+  assert.deepEqual(Array.from(favorites), ['just']);
+});

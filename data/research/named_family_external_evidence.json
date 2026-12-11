@@ -155,8 +155,8 @@
     {
       "family_id": "connect",
       "etymological_base": "Latin conectere, from assimilated com- (together) + nectere (bind, tie)",
-      "interpretation": "Connect derives from Latin conectere. Connection entered through Old French from Latin connexionem, while connective is formed from connect + -ive and connectivity from connective + -ity. Disconnect is dis- + connect and reconnect is re- + connect. These histories support a shared historical base but not a flat set of direct English derivation edges.",
-      "review_recommendation": "Use connect as a central modern English anchor for transparent derivatives, while retaining connection as a historical borrowing branch and preserving the distinct prefix/suffix paths for disconnect, reconnect, connective, and connectivity. All graph edges remain individually pending.",
+      "interpretation": "Connect entered from Latin conectere. Connection entered through Old French from Latin connexionem. Connective is connect + -ive and connectivity is connective + -ity. Reconnect is re- + connect. Disconnect is dis- + connect in form, but Etymonline notes it may be a back-formation from disconnection; disconnection itself is dis- + connection. Preserve the direction uncertainty and the distinct borrowing history of connection.",
+      "review_recommendation": "Use connect as a central modern English anchor for transparent derivatives, while retaining connection as a historical borrowing branch. Keep disconnect's possible back-formation direction unresolved; do not assume it is straightforwardly derived from connect. All graph edges remain individually pending.",
       "human_decision": "pending",
       "sources": [
         {
@@ -183,6 +183,11 @@
           "source_name": "Online Etymology Dictionary: reconnect",
           "url": "https://www.etymonline.com/word/reconnect",
           "claim": "Reconnect is formed from re- + connect."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: disconnection",
+          "url": "https://www.etymonline.com/word/disconnection",
+          "claim": "Disconnection is dis- + connection; connection itself entered through Old French/Latin."
         }
       ]
     },
@@ -385,8 +390,8 @@
     {
       "family_id": "happy",
       "etymological_base": "Middle English hap (chance, fortune), from Old Norse happ, plus English -y",
-      "interpretation": "Happy originally meant lucky or favored by fortune, from hap + -y. Happily is happy + -ly; happiness is happy + -ness; unhappy is un- + happy; unhappily is un- + happily; unhappiness is unhappy + -ness. The forms have transparent English branches from the adjective happy.",
-      "review_recommendation": "Use happy as the English anchor for its suffixal and prefixal derivatives. Keep the historical hap base as etymological context, not as a direct English derivation edge, and preserve the distinct -ly and -ness branches.",
+      "interpretation": "Happy originally meant lucky or favored by fortune, from hap + -y. Happily is happy + -ly; happiness is happy + -ness; unhappy is un- + happy; unhappiness is unhappy + -ness. Unhappily has two source-supported analyses: un- + happily or unhappy + -ly. Preserve both immediate-base possibilities.",
+      "review_recommendation": "Use happy as the English anchor for its suffixal and prefixal derivatives. Keep hap as etymological context, not a direct modern English derivation edge, and preserve both possible analyses of unhappily. All decisions remain pending.",
       "human_decision": "pending",
       "sources": [
         {
@@ -408,6 +413,11 @@
           "source_name": "Online Etymology Dictionary: unhappy",
           "url": "https://www.etymonline.com/word/unhappy",
           "claim": "Unhappy is formed from un- + happy; unhappily is related through un- + happily."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: unhappily",
+          "url": "https://www.etymonline.com/word/unhappily",
+          "claim": "Unhappily is from un- + happily or from unhappy + -ly; preserve both immediate-base analyses."
         }
       ]
     },
@@ -512,8 +522,8 @@
     {
       "family_id": "employ",
       "etymological_base": "Old French emploiier/employer, from Latin implicare (enfold, involve)",
-      "interpretation": "Employ entered through Old French emploiier/employer from Latin implicare. Employment is employ + -ment; employee is employ + -ee; employable is employ + -able; unemployment adds un- to employment; reemployment adds re- to employment. Employer and employability follow separate English suffixal branches.",
-      "review_recommendation": "Use employ as the modern English anchor for transparent English derivatives, while retaining the older French/Latin borrowing history. Keep the employee -ee branch distinct from the employer -er branch and preserve the prefixal paths for unemployment and reemployment.",
+      "interpretation": "Employ entered through Old French emploiier from Latin implicare. Employment is employ + -ment; employer is an agent noun from employ; employee is employ + -ee, formed on the model of French employé; employé itself is a French borrowing, noun use of the past participle of employer. Employable is listed as a related form and needs its own direct formation check. Unemployment is un- + employment; reemployment is re- + employment.",
+      "review_recommendation": "Use employ as the modern English anchor for transparent derivatives, while retaining the older French/Latin borrowing history. Keep employee's -ee branch distinct from the French-borrowed employé and the employer -er branch. Preserve noun-based prefixal paths for unemployment and reemployment.",
       "human_decision": "pending",
       "sources": [
         {
@@ -555,6 +565,11 @@
           "source_name": "Online Etymology Dictionary: misemployment",
           "url": "https://www.etymonline.com/word/misemployment",
           "claim": "Misemployment is mis- + employment."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: employe",
+          "url": "https://www.etymonline.com/word/employe",
+          "claim": "Employé is a French borrowing, noun use of the past participle of employer."
         }
       ]
     },

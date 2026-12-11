@@ -136,6 +136,44 @@
     {
       "if": {
         "properties": {
+          "decision": {
+            "const": "accept"
+          }
+        },
+        "required": [
+          "decision"
+        ]
+      },
+      "then": {
+        "properties": {
+          "boundary_rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reviewer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reviewed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "display_default": {
+            "const": false
+          },
+          "learner_facing_review_status": {
+            "const": "pending"
+          }
+        },
+        "required": [
+          "reviewer",
+          "reviewed_at"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
           "membership_basis": {
             "enum": [
               "shared_etymological_base",

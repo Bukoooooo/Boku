@@ -583,3 +583,11 @@
 - Inspected all 13 records triaged as likely inflectional/non-derivational: one irregular participle (`forgive → forgiven`), ten negative contractions with `-n't`, one historical irregular/lexicalized modal relation (`owe → ought`), and one archaic person/number inflection (`shall → shalt`). They remain pending human review.
 - Inspected the sole likely-wrong-analysis case: `abduce → abduct` with proposed `-t`. The cited etymology suggests `abduct` is probably a back-formation from `abduction`; historical relatedness does not support the proposed directed suffix analysis.
 - The 8,185 likely-formation and 2,626 sense-review labels remain automated triage only. All 12,688 human decisions remain pending; no approvals or production data changed.
+
+
+## 2026-12-12: Beauty and happy morphology case studies
+
+- Added [WORD_FAMILY_MORPHOLOGY_CASE_STUDIES_2026-12-12.md](WORD_FAMILY_MORPHOLOGY_CASE_STUDIES_2026-12-12.md), independently checking two seed families against Etymonline and Wiktionary.
+- For `beauty`, direct formations include `beautiful`, `beautify`, and `beauteous`; POS-changing adverbs should be attached to their immediate adjectives. `beautification` has competing immediate-base analyses (beauty + -fication vs beautify + -ication), so the parent edge is left unresolved.
+- For `happy`, `happy → unhappy`, `happy → happily`, and `happy → happiness` are distinct patterns. Etymonline explicitly allows two analyses for `unhappily` (un- + happily or unhappy + -ly), so the immediate base remains ambiguous.
+- No edge or family decisions were made. The cases reinforce explicit relation typing, POS preservation, and non-automatic handling of competing segmentations.

@@ -74,6 +74,31 @@ These are source candidate counts only. They do not establish that the endpoints
 
 These examples show that the unanchored pool contains potentially useful technical and academic vocabulary, not merely random fragments. They are still exploratory connected components. Each directed relationship and each proposed family boundary requires separate validation.
 
+
+## Initial lexical-list evidence from SCOWL
+
+A first-pass exact lowercase-headword comparison was run against the pinned SCOWL/ESDB US list from the same workflow source revision (`fb126c0b3666c73ee6e2e76a0302c3725cca0ac7`; SHA-256 `148a0f38631a989759b7852b35d274185c865084cd7c3b656e36200e3a6dd43a`). The comparison uses the same conservative lowercase word-form filter as the candidate validator.
+
+- SCOWL lowercase headwords after filtering: **88,175**.
+- Unanchored component words with an exact SCOWL match: **19,184** (about **15.4%**).
+- Unanchored MorphyNet edges whose source and target both have SCOWL matches: **6,653** (about **7.1%**).
+- Unanchored components with at least 50% of their members matched in SCOWL: **6,079**.
+- Unanchored components with at least 80% matched: **395**.
+
+This is lexical-list evidence only. SCOWL is not a comprehensive technical dictionary, so a missing match is not a rejection. The large unanchored scientific neighborhoods may be underrepresented in a general US English word list. The next audit should combine SCOWL with WordNet POS/sense evidence and independent dictionary checks before prioritizing learner-facing candidates.
+
+Examples of unanchored components with relatively useful SCOWL coverage include:
+- `merry`: 11 of 19 component words.
+- `guile`: 10 of 20.
+- `daunt`: 9 of 17.
+- `nausea`: 8 of 10.
+- `tact`: 8 of 10.
+- `obtrusive`: 8 of 16.
+- `scrupulous`: 8 of 18.
+- `reverent`: 8 of 18.
+
+These are priority leads for a later member-by-member review, not approvals.
+
 ## What this changes for Boku research
 
 1. The existing Boku-anchored graph remains appropriate for improving relationships around words already present in Boku.

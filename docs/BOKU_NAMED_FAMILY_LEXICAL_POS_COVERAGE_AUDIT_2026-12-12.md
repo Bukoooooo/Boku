@@ -77,6 +77,53 @@ These 28 forms occur in `word-families.json` but not in `vocabulary.json`. Their
 | manage | `manager`, `mismanage`, `manageable` |
 | write | `rewrite` |
 
+## Full curated-family vocabulary coverage
+
+A second comparison across all 40 curated groups in `word-families.json` finds:
+
+- **254 unique curated words** across the 40 groups.
+- **188 / 254** are present in active `vocabulary.json`.
+- **66 / 254** are absent from active vocabulary.
+- Of those 66 absent words, **5** still have POS metadata entries: `differ#verb`, `rely#verb`, `wonderful#adjective`, `knowledge#noun`, and `knowledgeable#adjective`. The other 61 have no POS metadata entry.
+
+| Curated family | Words absent from active vocabulary |
+|---|---|
+| act | `reactivate` |
+| beauty | `beautify`, `beautification` |
+| care | `carelessly`, `carelessness` |
+| create | `creatively`, `recreate`, `recreation` |
+| differ | `differ` |
+| employ | `employ` |
+| help | `helpfully`, `helplessly`, `helper` |
+| hope | `hopeful`, `hopelessly` |
+| inform | `informative`, `uninformed`, `misinformation` |
+| kind | `unkind` |
+| manage | `manageable`, `manager`, `mismanage` |
+| move | `movable`, `immovable` |
+| nation | `nationally`, `internationally` |
+| perform | `performer`, `performing` |
+| possible | `impossibly` |
+| predict | `predictably`, `unpredictably` |
+| rely | `rely`, `reliably`, `reliability`, `unreliable`, `unreliability` |
+| responsible | `responsibly`, `irresponsibly` |
+| succeed | `unsuccessfully` |
+| use | `usefully`, `uselessly`, `reuse`, `reuseable`, `reusable` |
+| vary | `various` |
+| wonder | `wonderful`, `wonderfully`, `wonderment` |
+| friend | `friendliness`, `unfriendly` |
+| comfort | `uncomfortably` |
+| decide | `indecisive`, `indecision` |
+| accept | `unacceptably` |
+| apply | `inapplicable` |
+| believe | `believable`, `unbelievable`, `believably` |
+| explain | `explained` |
+| know | `knowledge`, `knowledgeable`, `unknowingly` |
+| science | `scientifically` |
+| train | `trainee` |
+| write | `rewrite`, `rewriting` |
+
+The 66-word list is a membership-versus-vocabulary integrity check, not a recommendation to add every item. Some entries are adverbs, participles, inflections, compounds, or source-specific forms; each needs POS and lexical review.
+
 ## Interpretation
 
 1. **POS coverage is not the current bottleneck for existing seed lemmas.** Every expected lemma already present in the Boku vocabulary has POS metadata. This does not guarantee that the POS inventory is complete or sense-specific enough for every derivational decision.

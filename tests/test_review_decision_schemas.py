@@ -111,6 +111,7 @@ class ReviewDecisionSchemaTests(unittest.TestCase):
         record["display_default"] = True
         self.assertTrue(self.errors(self.edge_schema, record))
         record["learner_facing_review_status"] = "approved"
+        self.assertTrue(self.errors(self.edge_schema, record))
         record["learner_facing_reviewer"] = "independent-reviewer"
         record["learner_facing_reviewed_at"] = "2026-12-11T13:00:00Z"
         self.assertEqual(self.errors(self.edge_schema, record), [])

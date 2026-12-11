@@ -36,7 +36,7 @@
    const matches=topicMatches(topic).filter(w=>!query||w.word.toLowerCase().includes(query));
    root.innerHTML='<div class="topic-word-heading"><h3>'+esc(topic.name)+'</h3><button type="button" id="topicBack">← All topics</button></div><p class="lesson-intro">'+esc(topic.description)+'</p><p class="summary">'+matches.length+' matching words currently in Boku</p><div class="browse-word-grid">'+matches.map(w=>'<button type="button" class="browse-word-tile" data-topic-word="'+esc(w.word)+'">'+esc(displayWord(w.word))+'</button>').join('')+'</div>'+(matches.length?'':'<p class="topic-empty">No matching words are currently in the dictionary. More vocabulary can be added to this topic as Boku grows.</p>');
    document.getElementById('topicBack').onclick=()=>{activeTopic=null;document.getElementById('topicSearch').value='';renderTopics()};
-   root.querySelectorAll('[data-topic-word]').forEach(button=>button.onclick=()=>{const record=allWords().find(w=>w.word.toLowerCase()===button.dataset.topicWord.toLowerCase());if(record){showMainTab('words');openWordCard(record,true)}});
+   root.querySelectorAll('[data-topic-word]').forEach(button=>button.onclick=()=>{showMainTab('words');openWordCard(button.dataset.topicWord,true)});
    return;
   }
   const visible=topicData.filter(t=>(t.name+' '+t.description+' '+t.words.join(' ')).toLowerCase().includes(query));
@@ -68,7 +68,7 @@
   const jump='<nav class="browse-alphabet" aria-label="Choose starting letter">'+alphabet.map(letter=>'<button type="button" data-letter="'+letter+'" class="'+(letter===activeLetter&&!query?'active':'')+'" '+(lettersPresent.has(letter)?'':'disabled')+'>'+letter+'</button>').join('')+'</nav>';
   const root=document.getElementById('wordList');
   root.innerHTML=jump+(pageItems.length?pageItems.map(w=>'<button type="button" class="browse-word-tile" data-browse-word="'+esc(w.word)+'">'+esc(displayWord(w.word))+'</button>').join(''):'<p class="muted">No words match this letter or filter.</p>');
-  root.querySelectorAll('[data-browse-word]').forEach(button=>button.onclick=()=>{const record=allWords().find(w=>w.word.toLowerCase()===button.dataset.browseWord.toLowerCase());if(record)openWordCard(record,true)});
+  root.querySelectorAll('[data-browse-word]').forEach(button=>button.onclick=()=>openWordCard(button.dataset.browseWord,true));
   root.querySelectorAll('[data-letter]').forEach(button=>button.onclick=()=>{activeLetter=button.dataset.letter;document.getElementById('search').value='';document.getElementById('wordPagination').dataset.page='0';render()});
   const pagination=document.getElementById('wordPagination');
   pagination.classList.toggle('hidden',shown.length<=BROWSE_PAGE_SIZE);

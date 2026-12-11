@@ -52,8 +52,9 @@ For comparison, the Boku-anchored portion contains 22,191 such edges across 22,0
 
 The source-level totals for the ten pilot affixes are therefore:
 - 35,134 MorphyNet edge records across the full source.
-- 22,191 in Boku-anchored components.
-- 12,943 in unanchored components.
+- 22,191 in Boku-anchored components, across 21,860 target lemmas.
+- 12,943 in unanchored components, across 12,895 target lemmas.
+- 34,755 distinct target lemmas across the full source.
 
 These are source candidate counts only. They do not establish that the endpoints are valid English lexical entries, that the edge is a true direct derivation, or that the word is useful to Boku learners.
 

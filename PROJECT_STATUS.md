@@ -985,3 +985,13 @@ Next work continues with evidence-backed review of the remaining high-signal aff
 - The till/until record has a POS mismatch: the relevant constituent is prepositional, not the proposed noun. The twain/between record is a historical relationship through Old English `betweonum`, not a direct modern `twain` → `between` derivation.
 - External references support target analyses but do not recover the missing generic MorphyNet `prefix` source lemma. No edge is approved or rejected. All 188 proposal evidence levels and all human decision fields remain unchanged.
 - No raw source rows, production data, learner-facing vocabulary, application files, or `main` branch content were modified.
+
+## 2026-12-11: MorphyNet literal source-field audit
+
+- Scanned the public English derivational TSV (225,131 non-empty rows) and found 27 rows whose source-word field is literally `prefix`, spanning 26 target words.
+- Separated 16 prefix-type rows with unrelated targets from 11 suffix-type rows where `prefix` can be a genuine lexical source (e.g. `prefix → prefixal`). This prevents a dangerous blanket cleanup rule.
+- For the 16 affected boundary records, found 9 same-target/same-affix non-placeholder counterpart records for 8 targets: `asweat`, `petrodollar`, `unisex`, `revamp`, `outstrip`, `forehold` (noun and verb placeholder rows share one noun counterpart), `megadiverse`, and `amain`.
+- Five counterpart records match target, affix, and both POS fields exactly (petrodollar, unisex, revamp, outstrip, forehold noun); two have source-POS differences (asweat, megadiverse); two have target-POS differences (amain, forehold verb). Counterpart rows are candidate evidence, not automatic corrections.
+- Also found `round → around` alongside malformed `roundaround → around`, and `til → until` alongside `till → until`; these alternatives require separate historical/POS review.
+- Added `docs/MORPHYNET_LITERAL_PREFIX_SOURCE_FIELD_AUDIT.md` with all counts, row numbers, field values, method, and decision safeguards.
+- Updated the boundary anomaly report's follow-up tasks. No raw TSV, Boku source row, graph edge, decision ledger, approval/rejection, production data, learner-facing vocabulary, application file, or `main` branch content was changed.

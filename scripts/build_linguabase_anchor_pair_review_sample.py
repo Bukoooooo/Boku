@@ -85,13 +85,27 @@ def validate_row(row):
     records = json.loads(row["source_membership_records_json"])
     if not isinstance(records, list) or len(records) != count:
         raise ValueError("source_membership_records_json count does not match membership_rows")
-    if row["morphynet_evidence_status"] not in {
+    status = row["morphynet_evidence_status"]
+    if status not in {
         "active_morphynet_pair_corroboration",
         "quarantined_morphynet_match_only",
         "mixed_active_and_quarantined_morphynet_evidence",
         "no_morphynet_pair_match",
     }:
-        raise ValueError(f"Unknown MorphyNet evidence status: {row['morphynet_evidence_status']!r}")
+        raise ValueError(f"Unknown MorphyNet evidence status: {status!r}")
+    active = as_int(row, "active_morphynet_rows")
+    quarantined = as_int(row, "quarantined_morphynet_rows")
+    consistent = {
+        "active_morphynet_pair_corroboration": active > 0 and quarantined == 0,
+        "quarantined_morphynet_match_only": active == 0 and quarantined > 0,
+        "mixed_active_and_quarantined_morphynet_evidence": active > 0 and quarantined > 0,
+        "no_morphynet_pair_match": active == 0 and quarantined == 0,
+    }[status]
+    if not consistent:
+        raise ValueError(
+            f"MorphyNet evidence status/count mismatch: {status!r}, "
+            f"active={active}, quarantined={quarantined}"
+        )
 
 
 def build(args):

@@ -76,6 +76,19 @@ test('highlights only explicitly verified morphology when enabled', () => {
   assert.equal(disabled.includes('word-part-suffix'), false);
 });
 
+test('renders incomplete family members as explicit pending WordCards', () => {
+  const record = WordCard.createRecord('beautification', {}, {
+    id: 'pending-family-beautification',
+    word: 'beautification',
+    chunks: ['beautification'],
+    pendingFamily: true
+  });
+  const html = WordCard.render(record);
+  assert.match(html, /Family word · details pending/);
+  assert.match(html, /has not been added or verified yet/);
+  assert.match(html, /chunk-edit[^>]*disabled/);
+});
+
 test('supports multiple meanings without requiring them for legacy words', () => {
   const record = WordCard.createRecord('light', {}, {
     id: 'v5',
@@ -101,6 +114,17 @@ test('escapes word and definition content before rendering', () => {
   assert.equal(html.includes('<script>'), false);
   assert.match(html, /&lt;script&gt;/);
   assert.match(html, /&lt;img/);
+});
+
+test('provides a permanent selected-word display and routes family clicks to it', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(html, /id="featuredWordCard"/);
+  assert.match(html, /function renderSelectedWord\(/);
+  assert.match(html, /function openFamilyWord\(target,fromBrowseList\)/);
+  assert.match(html, /renderSelectedWord\(\);/);
+  assert.match(html, /openFamilyWord\(button\.dataset\.familyWord,container\.id==='wordList'\)/);
+  assert.doesNotMatch(html, /card\?\.scrollIntoView\(\{behavior:'smooth',block:'center'\}\)/);
+  assert.match(html, /data-family-word=/);
 });
 
 test('all inline scripts in index.html remain syntactically valid', () => {

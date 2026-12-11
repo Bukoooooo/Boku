@@ -44,7 +44,7 @@
   root.querySelectorAll('[data-topic-id]').forEach(button=>button.onclick=()=>{activeTopic=button.dataset.topicId;document.getElementById('topicSearch').value='';renderTopics()});
  }
  let activeLetter='A';
- const BROWSE_PAGE_SIZE=100;
+ const BROWSE_PAGE_SIZE=50;
  function renderAlphabeticalBrowse(){
   if(typeof wordView==='undefined'||wordView!=='browse')return;
   const query=document.getElementById('search').value.trim().toLowerCase();

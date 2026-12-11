@@ -228,3 +228,12 @@ Sources:
 - *Afford/forth*: https://www.etymonline.com/word/afford and https://www.etymonline.com/word/forth
 
 These cases support preserving historical and cognate relationships in a separate relation layer, while keeping them out of a direct derivational family graph unless the exact formation path, POS, and sense are established.
+
+
+#### False-similarity example: `inveterate ↔ venerate`
+
+The sample's Linguabase membership row links *inveterate* and *venerate*, but independent etymologies show unrelated roots:
+- *Inveterate* comes from Latin `inveteratus`, from `inveterare` (“become old”), built on `vetus/veteris` (“old”): https://www.etymonline.com/word/inveterate
+- *Venerate* comes from Latin `venerari` (“revere, worship”), from `venus/veneris` (“love, desire”): https://www.etymonline.com/word/venerate
+
+The resemblance is orthographic, not a shared derivational or etymological family. This is a concrete example of why Linguabase membership cannot be surfaced directly as a WordCard family link.

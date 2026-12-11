@@ -128,11 +128,31 @@ def build(proposal_doc, audit_doc, shape_doc, research_notes=None):
         proposal, audit, shape = proposals[edge_id], audits[edge_id], shapes[edge_id]
         anomaly = _source_anomaly(proposal, audit, shape)
         shape_category = shape.get("shape_category", "unclassified")
-        source_key = ((proposal.get("source") or {}).get("lemma", "").casefold(),
-                      ((proposal.get("source") or {}).get("pos") or "").casefold())
-        target_key = ((proposal.get("target") or {}).get("lemma", "").casefold(),
-                      ((proposal.get("target") or {}).get("pos") or "").casefold())
-        linked_notes = note_index.get((source_key, target_key), [])
+        relationship = proposal.get("relationship", {})
+        raw_rows = audit.get("source_rows", [])
+        note_keys = set()
+        for raw_row in raw_rows:
+            raw = raw_row.get("source_record", {})
+            source_lemma = raw.get("source_lemma")
+            source_pos = raw.get("source_pos")
+            target_lemma = raw.get("target_lemma")
+            target_pos = relationship.get("target_pos") or raw.get("target_pos")
+            if source_lemma and source_pos and target_lemma and target_pos:
+                note_keys.add((
+                    (source_lemma.casefold(), source_pos.casefold()),
+                    (target_lemma.casefold(), target_pos.casefold()),
+                ))
+        if not note_keys:
+            source = proposal.get("source") or {}
+            target = proposal.get("target") or {}
+            source_lemma = source.get("lemma") or source.get("display_lemma")
+            target_lemma = target.get("lemma") or target.get("display_lemma")
+            source_pos = relationship.get("source_pos") or source.get("pos")
+            target_pos = relationship.get("target_pos") or target.get("pos")
+            if source_lemma and source_pos and target_lemma and target_pos:
+                note_keys.add(((source_lemma.casefold(), source_pos.casefold()),
+                               (target_lemma.casefold(), target_pos.casefold())))
+        linked_notes = [note for key in sorted(note_keys) for note in note_index.get(key, [])]
         if linked_notes:
             matched_note_count += 1
         else:

@@ -132,3 +132,37 @@ This source is valuable for proposing family-group membership and vocabulary cov
 - Workflow artifact: https://github.com/Bukoooooo/Boku/actions/runs/48696184121
 
 This report creates no human decisions, family approvals, or production memberships.
+
+
+## MorphyNet source-base anomalies and boundary-proposal audit
+
+A separate source-row audit identifies 35 MorphyNet source-base anomalies:
+- 19 records where the recorded source lemma appears to concatenate a candidate base with the target lemma.
+- 16 records using a generic source placeholder labelled prefix rather than a lexical base.
+- 30 reconstructed candidate bases have an OEWN lexical entry.
+- 5 reconstructed candidate bases have no OEWN lexical entry.
+- 0 of the malformed recorded source-lemma strings are themselves attested as OEWN lexical entries.
+- 19 records have both original POS codes unknown.
+- All 35 decisions remain pending; 0 approvals.
+
+Examples include:
+- roundaround → around, prefix a, candidate base round.
+- wayunderway → underway, prefix under, candidate base way.
+- electronantielectron → antielectron, prefix anti, candidate base electron.
+- criticismautocriticism → autocriticism, prefix auto, candidate base criticism.
+- metabolicphotometabolic → photometabolic, prefix photo, candidate base metabolic.
+- Generic placeholder rows include prefix → unisex, prefix uni, candidate base sex, and prefix → outstrip, prefix out, candidate base strip.
+
+The candidate base reconstructed by removing a prefix from a target is only a hypothesis. It must not replace the malformed source lemma automatically. Keep the raw TSV row, source row ID, recorded source lemma, reconstructed candidate base, and POS evidence side by side for human review. Some apparent prefixes are combining forms or technical bound forms rather than ordinary English prefixes.
+
+The 188 component-boundary proposals also remain entirely unapproved:
+- 146 source components have split-boundary dossiers.
+- 188 boundary proposals are pending.
+- 150 proposals match exact MorphyNet source rows, 4 use normalized matches, 18 require POS enrichment review, and 16 have unresolved placeholder endpoints.
+- 0 proposals have an exact OEWN derivation-pair match.
+- The component priority tiers contain 30 P1 proposals with both endpoints exact-POS attested, 104 P2 proposals with one endpoint exact-POS attested, 14 P3 proposals with neither endpoint exact-POS attested, and 40 P4 proposals with an unresolved endpoint or POS.
+- No human decisions or production approvals have been created.
+
+Even the P1 proposals are only review priorities. Exact lexical attestation of both endpoints does not establish that the proposed affix or immediate-base relationship is correct. Several proposals are obvious near-base or root-overlap traps, including bush → rebuke, inflate → deflate, and interpolate → extrapolate. These must not be accepted from string-shape triage alone.
+
+The 188 proposals are useful as a bounded review queue, but none should enter the WordCard family panel without the endpoint, relationship, sense, and learner-utility gates in the approval rubric.

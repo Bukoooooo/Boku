@@ -649,8 +649,8 @@
     {
       "family_id": "form",
       "etymological_base": "Latin forma (shape, figure, form)",
-      "interpretation": "Form entered through Old French and Latin forma. Formal derives from Latin formalis from forma; formation has its own Latin noun history; transform derives from Latin transformare; information derives from Latin informare (in- + forma). Modern English branches include formalize/formalization, reform/reformation, conformity, and informative/misinformation. The shared historical base does not imply direct modern English edges between every member.",
-      "review_recommendation": "Use form as a shared historical root with separate English prefix and suffix branches. Preserve the distinct borrowing histories of formation and information and do not flatten transform, reform, and conform into one direct derivation chain.",
+      "interpretation": "Form entered through Old French and Latin forma/formare. Formal derives from Latin formalis; formation is a borrowing from Latin formatio; formative from Latin format-; transform and reform entered through French/Latin verbs built on transformare/reformare. Conform and inform also entered through French/Latin forms of conformare/informare. Conformity, conformation, information, and reformation have separate French/Latin noun histories. Later English derivatives include conformable, conformist, conformism, reformer, reformist, misinform, misinformation, informational, and formalize/formalization. Informative is a Medieval Latin borrowing, not an English inform + -ative formation. The hyphenated re-formation is a distinct English re- + formation construction.",
+      "review_recommendation": "Use form as a shared historical root with separate French/Latin borrowing branches and English prefix/suffix branches. Keep conform, inform, and reform's Latin prefix structure distinct from productive English prefixation; retain the direct English derivatives from those verbs and nouns only where individually evidenced. Distinguish re-formation from reformation. All decisions remain pending.",
       "human_decision": "pending",
       "sources": [
         {
@@ -672,6 +672,86 @@
           "source_name": "Online Etymology Dictionary: information",
           "url": "https://www.etymonline.com/word/information",
           "claim": "Information derives from Latin informatio/informare, formed from in- + forma."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: conform",
+          "url": "https://www.etymonline.com/word/conform",
+          "claim": "Conform entered through Old French from Latin conformare (com- + formare)."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: conformity",
+          "url": "https://www.etymonline.com/word/conformity",
+          "claim": "Conformity entered through Old French and Late Latin conformitas."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: conformable",
+          "url": "https://www.etymonline.com/word/conformable",
+          "claim": "Conformable is conform + -able."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: conformist",
+          "url": "https://www.etymonline.com/word/conformist",
+          "claim": "Conformist is conform + -ist."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: conformism",
+          "url": "https://www.etymonline.com/word/conformism",
+          "claim": "Conformism is conform + -ism."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: conformation",
+          "url": "https://www.etymonline.com/word/conformation",
+          "claim": "Conformation entered from Latin conformatio, a noun of action from conformare."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: reform",
+          "url": "https://www.etymonline.com/word/reform",
+          "claim": "Reform entered through Old French and Latin reformare (re- + formare)."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: reformation",
+          "url": "https://www.etymonline.com/word/reformation",
+          "claim": "Reformation entered through Old French/Latin reformatio from reformare."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: reformer",
+          "url": "https://www.etymonline.com/word/reformer",
+          "claim": "Reformer is an agent noun from the English verb reform."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: reformist",
+          "url": "https://www.etymonline.com/word/reformist",
+          "claim": "Reformist is reform + -ist."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: re-formation",
+          "url": "https://www.etymonline.com/word/re-formation",
+          "claim": "Re-formation is re- + formation, distinct from reformation."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: inform",
+          "url": "https://www.etymonline.com/word/inform",
+          "claim": "Inform entered through Old French and Latin informare (in- + formare)."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: informative",
+          "url": "https://www.etymonline.com/word/informative",
+          "claim": "Informative entered from Medieval Latin informativus, from informatus, the past participle of informare."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: informational",
+          "url": "https://www.etymonline.com/word/informational",
+          "claim": "Informational is information + -al."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: misinform",
+          "url": "https://www.etymonline.com/word/misinform",
+          "claim": "Misinform is mis- + inform."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: misinformation",
+          "url": "https://www.etymonline.com/word/misinformation",
+          "claim": "Misinformation is mis- + information."
         }
       ]
     },

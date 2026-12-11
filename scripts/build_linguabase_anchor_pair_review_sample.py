@@ -227,6 +227,7 @@ def build(args):
         "review_sample_rank", "review_tier", "review_stratum", "selection_hash",
         "morphynet_edge_records_json", "morphynet_graph_edge_count",
         "morphynet_graph_connected_edge_count", "morphynet_graph_nonconnected_edge_count",
+        "morphynet_graph_evidence_consistency",
         "review_status", "human_decision", "approved",
     ]))
     # The source pair audit already carries pending/false fields. Keep them
@@ -239,6 +240,23 @@ def build(args):
             key = pair_key(row)
             graph_edges = graph_edges_by_pair.get(key, [])
             connected_count = sum(edge.get("partition_status") == "connected" for edge in graph_edges)
+            nonconnected_count = len(graph_edges) - connected_count
+            status = row["morphynet_evidence_status"]
+            expected_connected = status in {
+                "active_morphynet_pair_corroboration",
+                "mixed_active_and_quarantined_morphynet_evidence",
+            }
+            expected_nonconnected = status in {
+                "quarantined_morphynet_match_only",
+                "mixed_active_and_quarantined_morphynet_evidence",
+            }
+            graph_consistency = (
+                "consistent"
+                if (connected_count > 0) == expected_connected
+                and (nonconnected_count > 0) == expected_nonconnected
+                else "mismatch"
+            )
+            stats["selected_pairs_with_graph_status_mismatch"] += int(graph_consistency == "mismatch")
             out.update({
                 "review_sample_rank": rank,
                 "review_tier": row["_sample_tier"],
@@ -247,7 +265,8 @@ def build(args):
                 "morphynet_edge_records_json": json.dumps(graph_edges, ensure_ascii=False, separators=(",", ":")),
                 "morphynet_graph_edge_count": len(graph_edges),
                 "morphynet_graph_connected_edge_count": connected_count,
-                "morphynet_graph_nonconnected_edge_count": len(graph_edges) - connected_count,
+                "morphynet_graph_nonconnected_edge_count": nonconnected_count,
+                "morphynet_graph_evidence_consistency": graph_consistency,
                 "review_status": "pending_human_review",
                 "human_decision": "pending",
                 "approved": "false",
@@ -277,6 +296,7 @@ def build(args):
             "selected_pairs_with_morphynet_edges": sum(bool(graph_edges_by_pair.get(pair_key(row))) for row in selected),
             "selected_pairs_without_morphynet_edges": sum(not graph_edges_by_pair.get(pair_key(row)) for row in selected),
             "edge_details_include_exact_pos_and_review_partition": True,
+            "selected_pair_status_consistency_mismatches": stats["selected_pairs_with_graph_status_mismatch"],
         },
         "selection": {
             "seed": args.seed,
@@ -332,6 +352,7 @@ def build(args):
         "- Linguabase relations remain undirected; no derivational direction or relation type is inferred.",
         "- Active MorphyNet pair corroboration is a review signal, not an approval.",
         "- Matching MorphyNet graph edges are attached with exact source/target POS, morpheme, partition, and review reasons.",
+        "- Pair-level MorphyNet status is cross-checked against the attached graph edges; any mismatch is flagged in the sample row and summary.",
         "- Source membership IDs, original orientations, and provenance records are retained.",
         "- Multiword and affix-like pairs are excluded from this WordCard-focused sample but remain in the full research queue.",
         "- Every selected pair remains pending human review; no production approval is created.", "",

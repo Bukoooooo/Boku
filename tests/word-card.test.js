@@ -58,7 +58,7 @@ test('highlights only explicitly verified morphology when enabled', () => {
     morphology: {
       verification: 'verified',
       segments: [{
-        type: 'suffix', text: 'ful', start: 5, end: 8, verification: 'verified'
+        type: 'suffix', text: 'ful', start: 6, end: 9, verification: 'verified'
       }]
     }
   }, {

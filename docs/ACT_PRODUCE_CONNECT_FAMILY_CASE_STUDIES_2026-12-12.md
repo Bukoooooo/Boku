@@ -23,8 +23,10 @@ Seed forms: act, action, active, actively, activity, actor, activate, activation
 - `actively` is transparently recorded as `active + -ly`; this is a strong English derivation candidate.
 - `activate` is recorded from the 1620s as `active + -ate`; `activation` is a noun of action from `activate`. These are good directed English formation candidates.
 - `actor` is historically Latin `actor`, an agent noun from `agere`. Do not force it to be a modern English `act + -or` formation without a source that supports that immediate parent.
+- `acted` is the regular past tense and past participle of `act`; it belongs in the inflectional layer, with any lexicalized adjective sense kept separate.
 - `acting` is the present participle/adjective and verbal noun from `act` (verb), not a separate suffixal derivative.
 - `actionable` is explicitly `action + -able`, so its immediate base is the borrowed noun `action`, not the verb `act`.
+- `reactivate` is explicitly re- + activate, so its immediate base is `activate`, not directly `act`.
 
 ### Candidate relation map
 
@@ -39,8 +41,10 @@ Seed forms: act, action, active, actively, activity, actor, activate, activation
 | actor | noun | Latin *actor* | Borrowing; shared root |
 | activate | verb | active | Strong English -ate candidate |
 | activation | noun | activate | Strong English noun-of-action candidate |
+| acted | past tense/participle/adjective | act (verb) | Inflectional form; lexicalized adjective sense needs separate POS/sense record |
 | acting | participle/adjective/noun | act (verb) | Inflectional participle, participial adjective, and verbal noun; keep POS/senses separate |
 | actionable | adjective | action (noun) | Explicit action + -able, not act + -able |
+| reactivate | verb | activate (verb) | Explicit re- + activate, not re- + act |
 
 ### Implications
 
@@ -55,6 +59,7 @@ Sources:
 - [activation](https://www.etymonline.com/word/activation)
 - [acting](https://www.etymonline.com/word/acting)
 - [actionable](https://www.etymonline.com/word/actionable)
+- [reactivate](https://www.etymonline.com/word/reactivate)
 - Ernest Weekley, *An Etymological Dictionary of Modern English*, entry “act” (historical source consulted for the wider set of derivatives).
 
 ---

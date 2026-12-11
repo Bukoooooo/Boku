@@ -1055,3 +1055,10 @@
 - Added [BOKU_METADATA_ONLY_CURATED_WORD_REVIEW_QUEUE_2026-12-12.md](BOKU_METADATA_ONLY_CURATED_WORD_REVIEW_QUEUE_2026-12-12.md) for the five curated forms that have POS/syllable metadata but no active vocabulary row: differ, rely, wonderful, knowledge, and knowledgeable.
 - Recorded their POS, syllable counts, family membership, and lexical-source cautions.
 - Their presence in metadata does not prove accidental deletion. Repository history and vocabulary inclusion policy must be checked before any restoration. No active vocabulary or metadata changed.
+
+
+## 2026-12-12: Git-history check for metadata-only curated words
+
+- Checked historical `vocabulary.json` snapshots from the initial 5,000-word import through later expansion commits. `differ`, `rely`, `wonderful`, `knowledge`, and `knowledgeable` were already absent in the earliest checked snapshot and were not recently deleted.
+- Identified the separate metadata expansion commit `745ae01e66` (“Expand dictionary word classes with WordNet lexical entries”), consistent with `word-metadata.json` being a WordNet-derived superset rather than a strict mirror of active vocabulary.
+- Updated the metadata-only review queue to treat these as inclusion candidates, not recovery of deleted rows. No active vocabulary or metadata changed.

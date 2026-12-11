@@ -456,3 +456,15 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - All 11 entries retain `human_decision=pending`, `edge_approved=false`, and `production_approved=false`. Total ledger is now 330 entries. Added `docs/COMBINING_FORM_NEW_EDGES_1083_ASSESSMENT.md`.
 - Expected compiled preliminary counts after successful validation: 318 likely valid, 12 needs sense review, 0 pending; all 330 human decisions pending, 0 approved. Await workflow verification.
 
+
+
+## 2026-12-11 | Classified-affix boundary review: 20 preassessment flags
+
+- The #1083 classified-affix queue contains 12,693 edges; its research decision ledger was empty. Reviewed all 20 generated `likely_inflectional_or_non_derivational` flags and added evidence-linked preliminary assessments.
+- 18 are confirmed as inflectional or grammatical forms: five adjective comparatives (`droller`, `honester`, `joyfuller`, `painfuller`, `saucier`), the past participle `forgiven`, ten negative contractions (`couldn't`, `didn't`, `doesn't`, `hadn't`, `hasn't`, `oughtn't`, `shan't`, `shouldn't`, `wasn't`, `wouldn't`), and archaic `shalt`.
+- `hark → hearken` was re-routed to `needs_sense_review`: historical relation is supported, but direction/segmentation is uncertain.
+- `abduce → abduct` was re-routed to `likely_wrong_analysis`: the target is likely a back-formation from `abduction`, not `abduce + -t`.
+- `owe → ought` is an old past form of `owe`, now detached as a modal; retained as likely inflectional/non-derivational.
+- Added 20 records to `data/research/classified_affix_edge_decisions.json`, all with human decisions pending, no edge approvals, and no production approvals. Added `docs/CLASSIFIED_AFFIX_20_BOUNDARY_CASES.md`.
+- This creates a preliminary review sample only; the remaining 12,673 classified-affix edges are still pending unless already covered by future evidence work.
+

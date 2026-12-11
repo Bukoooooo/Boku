@@ -982,3 +982,11 @@
 - Found 254 unique curated words: 188 present in active vocabulary and 66 absent. Five of the 66 absent words still have POS metadata (`differ`, `rely`, `wonderful`, `knowledge`, `knowledgeable`); 61 have no POS metadata.
 - Added the full per-family list of 66 absent curated words. These remain integrity/review findings, not automatic import recommendations.
 - No active vocabulary, metadata, curated family, graph, or human decision data changed.
+
+
+## 2026-12-12: Metadata-only vocabulary integrity check
+
+- Compared all keys in `word-metadata.json` with active `vocabulary.json`.
+- Found 11,422 metadata records versus 10,865 active vocabulary rows. All active vocabulary words have metadata, but 557 metadata-only records are absent from active vocabulary.
+- Five of the 66 curated-family missing words have POS metadata already (`differ`, `rely`, `wonderful`, `knowledge`, `knowledgeable`); 61 have neither vocabulary rows nor metadata.
+- Documented this as a superset/integrity finding, not a deletion or import recommendation. No active data changed.

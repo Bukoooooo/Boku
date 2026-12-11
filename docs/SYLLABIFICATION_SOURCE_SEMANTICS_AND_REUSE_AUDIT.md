@@ -172,3 +172,20 @@ Two additional sources are useful for research but should not be conflated:
 
 Hunspell patterns may be a practical, permissively licensed orthographic-break baseline, but they must be audited for dictionary syllable semantics before Boku treats their output as syllables. They should never be substituted for pronunciation-aware phonetic syllabification.
 
+
+
+## 8. IPA-dict: useful pronunciation coverage, not a syllable-boundary source
+
+**Repository:** https://github.com/open-dict-data/ipa-dict  
+**Declared repository licence:** MIT, with explicit exceptions for third-party datasets.
+
+The project publishes IPA wordlists for both `en_US` (General American) and `en_UK` (Received Pronunciation), among other language varieties. Its README says the entries combine manual and semi-automatic work, multiple possible pronunciations are retained where available, and inflected forms may have separate entries.
+
+The English data has important lineage distinctions:
+- `en_US` is based on a modified CMUdict-to-IPA conversion, with stress markers added using the syllabify project. It is therefore not an independent pronunciation corroboration of CMUdict.
+- `en_UK` is derived from `ipacards`, which the IPA-dict README identifies as GPL-3.0. Do not assume the repository-wide MIT statement overrides that upstream licence for this subset.
+- The repository explicitly says third-party datasets retain their original licences.
+
+**Decision:** IPA-dict is a possible separately versioned pronunciation reference for comparing US and UK forms, subject to subset-specific licence and provenance handling. It does not supply the written syllable divisions needed by WordCard and must not be treated as a syllabification dataset or as independent corroboration for its CMUdict-derived US entries.
+
+Source: https://github.com/open-dict-data/ipa-dict

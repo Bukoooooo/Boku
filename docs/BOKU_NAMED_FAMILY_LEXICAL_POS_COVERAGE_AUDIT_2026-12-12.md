@@ -124,6 +124,12 @@ A second comparison across all 40 curated groups in `word-families.json` finds:
 
 The 66-word list is a membership-versus-vocabulary integrity check, not a recommendation to add every item. Some entries are adverbs, participles, inflections, compounds, or source-specific forms; each needs POS and lexical review.
 
+## Metadata-only records
+
+The same snapshot contains **11,422** non-source entries in `word-metadata.json` versus **10,865** rows in `vocabulary.json`. Every active vocabulary word has a metadata entry, but **557 metadata keys are absent from active vocabulary**. This confirms that the metadata file is a superset rather than a strict one-to-one mirror of the vocabulary. Among the 66 curated words absent from active vocabulary, five already have POS metadata: `differ#verb`, `rely#verb`, `wonderful#adjective`, `knowledge#noun`, and `knowledgeable#adjective`. The remaining 61 have neither active vocabulary rows nor metadata records.
+
+These 557 metadata-only records may be retained for research or other project purposes; this audit does not classify them as errors or delete candidates. The source metadata attributes POS to Princeton WordNet 3.1 (with manual tagging for common function words), but it does not explain why the metadata inventory exceeds the active vocabulary.
+
 ## Interpretation
 
 1. **POS coverage is not the current bottleneck for existing seed lemmas.** Every expected lemma already present in the Boku vocabulary has POS metadata. This does not guarantee that the POS inventory is complete or sense-specific enough for every derivational decision.

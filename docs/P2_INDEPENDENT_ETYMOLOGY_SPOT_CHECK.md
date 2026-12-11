@@ -226,3 +226,13 @@ The English veterinary term is attested in a government terminology record, but 
 The 2014 scholarly discussion cited above explicitly uses **to recruit / to decruit** as a contrastive verb pair. The proposed record, however, annotates the source as **recruit#noun** and the target as **decruit#verb**. The formation evidence therefore supports a verb-to-verb candidate, not the exact noun-to-verb edge recorded in the proposal.
 
 **Revised interpretation:** Keep the exact source row pending for POS mismatch review. Do not silently change the source POS. A separate `recruit#verb → decruit#verb` proposal may be considered only if that verb node and its sense are independently attested in the relevant source and Boku vocabulary.
+
+
+### `recruitment#noun → decruitment#noun`: business-sense corroboration
+
+Independent human-resources sources use **recruitment** and **decruitment** as paired organizational processes. A Robbins and Coulter management textbook defines decruitment as reducing a surplus workforce and contrasts it with recruitment; a 2017 literature review is specifically titled *The Effect of De-Cruitment on Organizational Succession Planning*:
+- https://www.muslimuniversity.edu.af/uploads/library/Stephen%20P.%20Robbins%2C%20Mary%20Coulter%20-%20Management-Pearson%20%282017%29%20%281%29_873.pdf#page=425
+- https://ijeponline.com/index.php/journal/article/view/114
+- https://www.gau.edu.ge/storage/app/media/GAU%20Research%20Books%20and%20Documents/Essentials%20Of%20Business%20Administration_1.pdf#page=223
+
+This independently corroborates the business sense and the contrast with recruitment. It supports a coined `de-` formation for the workforce-reduction sense. The audiology sense remains a separate technical sense with its own history and must not be merged into the business definition or treated as evidence for the business formation.

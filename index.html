@@ -241,6 +241,43 @@ header .header-nav #addToggle{margin-left:auto}
 .add-word-card .small{display:block;margin-top:6px;color:var(--muted)}.add-word-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:16px;margin-top:4px}.add-word-footer #addFeedback{flex:1}.add-word-footer>div{display:flex;gap:8px;flex-shrink:0}
 body.add-word-open{overflow:hidden}
 @media(max-width:620px){.add-word-window{padding:0}.add-word-dialog{width:100%;height:100%;max-height:100%;border-radius:0;padding:18px 14px}.add-word-card{padding:16px}.add-card-grid{grid-template-columns:1fr;gap:0}.add-word-footer{align-items:stretch;flex-direction:column}.add-word-footer>div{justify-content:flex-end}.add-word-top h2{font-size:21px}}
+
+/* Refined compact header navigation: wrap cleanly and keep Add Word visible. */
+header .header-inner{max-width:1480px}
+header .header-nav{max-width:1120px;margin:14px auto 0;padding:12px 0 0}
+header .header-nav .navtabs-main{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px;overflow:visible}
+header .header-nav button{flex:0 1 auto;min-width:0;white-space:nowrap;font-size:12px;min-height:34px;padding:7px 10px}
+header .header-nav #tabCheat{order:0;max-width:none;margin:0}
+header .header-nav #addToggle{margin-left:0;font-weight:750;border-color:var(--accent)}
+header .header-word-search{width:min(420px,100%);margin:12px auto 0}
+@media(max-width:700px){
+ header{padding-left:12px;padding-right:12px}
+ header .header-nav{width:100%;padding-top:10px}
+ header .header-nav .navtabs-main{justify-content:center;gap:6px}
+ header .header-nav button{font-size:11px;min-height:32px;padding:6px 8px}
+ header .header-nav #addToggle{margin:0}
+ header .header-word-search{width:100%;max-width:420px;margin:10px auto 0}
+}
+/* Browse: horizontal alphabet selector and compact paged word tiles. */
+.browse-alphabet{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:3px;overflow-x:auto;overscroll-behavior-x:contain;padding:8px;margin:12px 0;background:var(--panel);border:1px solid var(--line);border-radius:12px;scrollbar-width:thin}
+.browse-alphabet button{flex:1 0 30px;min-width:30px;min-height:34px;padding:4px 5px;font-size:12px;font-weight:800}
+.browse-alphabet button.active{background:var(--accent);border-color:var(--accent);color:#101a32}
+.browse-word-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;margin:12px 0 18px}
+.browse-word-tile{justify-content:center;text-align:center;min-height:43px;padding:8px 10px}
+#wordPagination.pagination{display:flex!important;align-items:center;justify-content:center;gap:12px;margin:14px 0;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+#wordPagination button{min-height:36px;padding:6px 12px;font-size:13px}
+#wordPagination button:disabled{opacity:.4;cursor:default}
+#pageInfo{min-width:100px;text-align:center}
+#wordPagination.hidden{display:none!important}
+@media(max-width:600px){
+ .browse-alphabet{justify-content:flex-start;gap:4px;padding:7px}
+ .browse-alphabet button{flex:0 0 31px}
+ .browse-word-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .browse-word-tile{font-size:13px;min-height:40px;padding:7px 6px}
+ #wordPagination.pagination{gap:8px;padding:8px}
+ #wordPagination button{font-size:12px;padding:6px 9px}
+}
+
 </style></head>
 <body>
 <header><div class="header-inner"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>

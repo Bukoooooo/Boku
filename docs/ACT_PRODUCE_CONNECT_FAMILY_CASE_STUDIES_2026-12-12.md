@@ -23,6 +23,8 @@ Seed forms: act, action, active, actively, activity, actor, activate, activation
 - `actively` is transparently recorded as `active + -ly`; this is a strong English derivation candidate.
 - `activate` is recorded from the 1620s as `active + -ate`; `activation` is a noun of action from `activate`. These are good directed English formation candidates.
 - `actor` is historically Latin `actor`, an agent noun from `agere`. Do not force it to be a modern English `act + -or` formation without a source that supports that immediate parent.
+- `acting` is the present participle/adjective and verbal noun from `act` (verb), not a separate suffixal derivative.
+- `actionable` is explicitly `action + -able`, so its immediate base is the borrowed noun `action`, not the verb `act`.
 
 ### Candidate relation map
 
@@ -37,6 +39,8 @@ Seed forms: act, action, active, actively, activity, actor, activate, activation
 | actor | noun | Latin *actor* | Borrowing; shared root |
 | activate | verb | active | Strong English -ate candidate |
 | activation | noun | activate | Strong English noun-of-action candidate |
+| acting | participle/adjective/noun | act (verb) | Inflectional participle, participial adjective, and verbal noun; keep POS/senses separate |
+| actionable | adjective | action (noun) | Explicit action + -able, not act + -able |
 
 ### Implications
 
@@ -49,6 +53,8 @@ Sources:
 - [activity](https://www.etymonline.com/word/activity)
 - [activate](https://www.etymonline.com/word/activate)
 - [activation](https://www.etymonline.com/word/activation)
+- [acting](https://www.etymonline.com/word/acting)
+- [actionable](https://www.etymonline.com/word/actionable)
 - Ernest Weekley, *An Etymological Dictionary of Modern English*, entry “act” (historical source consulted for the wider set of derivatives).
 
 ---
@@ -66,8 +72,9 @@ Seed forms: produce, producer, product, production, productive, productivity, re
 - `productive` entered from French and Medieval Latin `productivus`, based on the Latin participial stem. Its historical pathway is borrowing, even though modern speakers can recognize the relationship to produce/product.
 - `productivity` is explicitly recorded from `productive + -ity`; this is a strong English derivation candidate.
 - `reproduce` is an English `re- + produce` formation, recorded from the early 17th century.
-- `reproduction` should be checked as a noun from `reproduce` in the project's lexical sources before fixing the immediate parent. Its spelling and semantic transparency alone are insufficient for a final edge decision.
-- `reproducible` is a plausible English adjective from `reproduce + -ible`; confirm its source row, POS, and sense before accepting the edge.
+- `reproduction` is explicitly a noun of action from `reproduce`.
+- `reproducible` is explicitly `reproduce + -ible` in Wiktionary; this is a source-supported adjective formation. Etymonline separately records the spelling variant `reproduceable` as `reproduce + -able`, and `reproductible` as `reproduction + -able`; keep these spellings and pathways distinct.
+- `reproductive` is explicitly `reproduce + -ive`.
 
 ### Candidate relation map
 
@@ -79,8 +86,11 @@ Seed forms: produce, producer, product, production, productive, productivity, re
 | productive | adjective | Latin *productivus* via French/Medieval Latin | Borrowing; shared historical stem |
 | productivity | noun | productive | Strong English -ity candidate |
 | reproduce | verb | produce | Strong English re- prefix candidate |
-| reproduction | noun | unresolved pending lexical-source check | Candidate only |
-| reproducible | adjective | reproduce | Candidate only pending source/POS/sense check |
+| reproduction | noun | reproduce (verb) | Explicit noun of action |
+| reproducible | adjective | reproduce (verb) | Wiktionary explicitly gives reproduce + -ible |
+| reproduceable | adjective | reproduce (verb) | Etymonline spelling variant, reproduce + -able |
+| reproductible | adjective | reproduction (noun) | Etymonline gives reproduction + -able |
+| reproductive | adjective | reproduce (verb) | Explicit reproduce + -ive |
 
 ### Implications
 
@@ -94,6 +104,11 @@ Sources:
 - [productive](https://www.etymonline.com/word/productive)
 - [productivity](https://www.etymonline.com/word/productivity)
 - [reproduce](https://www.etymonline.com/word/reproduce)
+- [reproduction](https://www.etymonline.com/word/reproduction)
+- [reproduceable](https://www.etymonline.com/word/reproduceable)
+- [reproductible](https://www.etymonline.com/word/reproductible)
+- [reproductive](https://www.etymonline.com/word/reproductive)
+- [reproducible](https://en.wiktionary.org/wiki/reproducible)
 
 ---
 
@@ -111,9 +126,9 @@ Seed forms: connect, connection, connective, connectivity, connector, disconnect
 - `disconnect` is recorded from `dis- + connect`, but Etymonline notes it may be a back-formation from `disconnection`. Preserve that historical uncertainty and do not assume direction without source-row evidence.
 - `disconnection` is recorded as `dis- + connection`; its immediate base is the noun `connection`, not necessarily the verb `disconnect`.
 - `reconnect` is explicitly `re- + connect`; strong English derivation candidate.
-- `reconnection` should be checked as a noun from `reconnect` in lexical sources; do not assume its exact immediate base from spelling alone.
-- `connectable` is a plausible English `connect + -able` formation; confirm the source/POS/sense row.
-- `unconnected` is related to `connect`, but may be analyzed as prefixation, participial/adjectival formation, or a lexicalized adjective depending on sense. Keep its immediate parent and POS-specific analysis under review.
+- `reconnection` is explicitly `re- + connection` in Wiktionary, not necessarily a noun formed from the verb `reconnect`. Keep it as a noun-based prefixal branch.
+- `connectable` is explicitly `connect + -able` in Wiktionary.
+- `unconnected` is explicitly `un- +` the past participle of `connect`; preserve the participial relation type.
 
 ### Candidate relation map
 
@@ -126,13 +141,13 @@ Seed forms: connect, connection, connective, connectivity, connector, disconnect
 | disconnect | verb | dis- + connect, with possible back-formation from disconnection | Direction requires review |
 | disconnection | noun | connection | Strong prefixal noun candidate; source history says dis- + connection |
 | reconnect | verb | connect | Strong English re- candidate |
-| reconnection | noun | unresolved pending lexical-source check | Candidate only |
-| connectable | adjective | connect | Candidate; verify source/POS/sense |
-| unconnected | adjective/participle | unresolved | Keep POS and immediate parent under review |
+| reconnection | noun | connection#noun | Wiktionary explicitly gives re- + connection |
+| connectable | adjective | connect#verb | Wiktionary explicitly gives connect + -able |
+| unconnected | adjective/participle | connect#verb participle | Etymonline explicitly gives un- + past participle |
 
 ### Implications
 
-The family needs a branching, typed structure. The historical borrowing `connection` should not be forced as a child of the English verb `connect`; the later spelling influence is not the same as derivation. Likewise, the possible back-formation in `disconnect` means direction cannot be settled by prefix recognition alone. The clearest English derivations are `connect → connective → connectivity`, `connect → connector`, and `connect → reconnect`. Other candidate edges require source-row and sense review.
+The family needs a branching, typed structure. The historical borrowing `connection` should not be forced as a child of the English verb `connect`; the later spelling influence is not the same as derivation. Likewise, the possible back-formation in `disconnect` means direction cannot be settled by prefix recognition alone. The clearest English derivations are `connect → connective → connectivity`, `connect → connector`, `connect → reconnect`, and `connect → connectable`. `Reconnection` branches from the noun `connection` via re-, while `unconnected` is un- + the verb's past participle. Other candidate edges require source-row and sense review.
 
 Sources:
 - Online Etymology Dictionary, [connect](https://www.etymonline.com/word/connect)
@@ -143,6 +158,9 @@ Sources:
 - [disconnect](https://www.etymonline.com/word/disconnect)
 - [disconnection](https://www.etymonline.com/word/disconnection)
 - [reconnect](https://www.etymonline.com/word/reconnect)
+- [unconnected](https://www.etymonline.com/word/unconnected)
+- [reconnection](https://en.wiktionary.org/wiki/reconnection)
+- [connectable](https://en.wiktionary.org/wiki/connectable)
 
 ---
 

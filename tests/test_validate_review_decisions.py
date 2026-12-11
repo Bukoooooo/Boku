@@ -37,6 +37,7 @@ class ArtifactAwareReviewValidatorTests(unittest.TestCase):
             "policy": {"review_only": True, "automatic_family_approval": False},
             "nodes": [
                 {"node_id": "node:walk", "lemma": "walk", "pos": "verb"},
+                {"node_id": "node:stroll", "lemma": "stroll", "pos": "verb"},
                 {"node_id": "node:walker", "lemma": "walker", "pos": "noun"},
             ],
             "edges": [{
@@ -69,7 +70,7 @@ class ArtifactAwareReviewValidatorTests(unittest.TestCase):
         values = {
             "graph": self.graph if graph is None else graph,
             "manifest": self.manifest if manifest is None else manifest,
-            "edge": [self.edge if edge is None else edge],
+            "edge": ([self.edge] if edge is None else (edge if isinstance(edge, list) else [edge])),
             "membership": [self.membership if membership is None else membership],
         }
         for key, value in values.items():
@@ -154,6 +155,45 @@ class ArtifactAwareReviewValidatorTests(unittest.TestCase):
         report = json.loads(paths["out"].read_text(encoding="utf-8"))
         self.assertEqual(result.returncode, 1)
         self.assertTrue(any("record is not an object" in item for item in report["errors"]))
+
+    def test_membership_rejects_unrelated_accepted_edge(self):
+        edge = dict(self.edge)
+        edge["source_node_id"] = "node:stroll"
+        edge["source_lemma"] = "stroll"
+        result, report = self.run_validator(edge=edge)
+        self.assertEqual(result.returncode, 1)
+        self.assertTrue(any("do not form a directed path" in item for item in report["errors"]))
+
+    def test_multi_parent_membership_accepts_path_from_either_anchor(self):
+        second_edge = dict(self.edge)
+        second_edge.update({
+            "decision_id": "decision-edge-2",
+            "edge_id": "edge:" + "e" * 20,
+            "source_node_id": "node:stroll",
+            "source_lemma": "stroll",
+        })
+        graph = dict(self.graph)
+        graph["edges"] = list(self.graph["edges"]) + [{
+            "edge_id": second_edge["edge_id"],
+            "source_node_id": "node:stroll",
+            "target_node_id": "node:walker",
+            "source_lemma": "stroll",
+            "target_lemma": "walker",
+            "source_pos": "verb",
+            "target_pos": "noun",
+            "source_evidence": {
+                "source_rows": [46],
+                "source_sha256": "c" * 64,
+                "license": "CC BY-SA 3.0",
+            },
+        }]
+        second_edge["source_rows"] = [46]
+        membership = dict(self.membership)
+        membership["anchor_node_ids"] = ["node:walk", "node:stroll"]
+        membership["accepted_edge_ids"] = [self.edge["edge_id"], second_edge["edge_id"]]
+        result, report = self.run_validator(edge=[self.edge, second_edge], membership=membership, graph=graph)
+        self.assertEqual(result.returncode, 0, report["errors"])
+        self.assertTrue(report["valid"])
 
     def test_stale_anchor_fails_closed(self):
         membership = dict(self.membership)

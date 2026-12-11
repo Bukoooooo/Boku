@@ -191,12 +191,49 @@ def main():
         for anchor_id in record.get("anchor_node_ids", []):
             if anchor_id not in graph_nodes:
                 errors.append("%s: stale anchor_node_id %s" % (label, anchor_id))
-        for edge_id in record.get("accepted_edge_ids", []):
-            if edge_id not in graph_edges:
+        membership_edge_ids = record.get("accepted_edge_ids", [])
+        membership_edges = []
+        for edge_id in membership_edge_ids:
+            source_edge = graph_edges.get(edge_id)
+            if source_edge is None:
                 errors.append("%s: accepted_edge_id %s is absent from graph" % (label, edge_id))
+                continue
             decision = edge_by_id.get(edge_id)
             if not decision or decision.get("decision") != "accept":
                 errors.append("%s: accepted_edge_id %s lacks an independently accepted edge decision" % (label, edge_id))
+                continue
+            membership_edges.append(source_edge)
+
+        # A derivational membership must be connected to one of its declared
+        # anchors by a directed path made only from the edge IDs cited here.
+        # This prevents unrelated accepted edges from being used as a family
+        # membership justification. Shared-root-only memberships rely on
+        # etymological evidence instead and do not fabricate a directed path.
+        if record.get("membership_basis") in ("derivational_network", "mixed"):
+            adjacency = {}
+            for source_edge in membership_edges:
+                adjacency.setdefault(source_edge.get("source_node_id"), []).append(
+                    source_edge.get("target_node_id")
+                )
+            target_id = record.get("node_id")
+            reachable = set()
+            frontier = list(record.get("anchor_node_ids", []))
+            while frontier:
+                current = frontier.pop()
+                if current == target_id:
+                    break
+                if current in reachable:
+                    continue
+                reachable.add(current)
+                frontier.extend(
+                    neighbor for neighbor in adjacency.get(current, [])
+                    if neighbor not in reachable
+                )
+            else:
+                errors.append(
+                    "%s: accepted_edge_ids do not form a directed path from any anchor to member %s"
+                    % (label, target_id)
+                )
 
     counts = {
         "graph_edges": len(graph_edges),

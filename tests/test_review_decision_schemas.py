@@ -141,6 +141,23 @@ class ReviewDecisionSchemaTests(unittest.TestCase):
         record["accepted_edge_ids"] = ["edge:" + "d" * 20]
         self.assertEqual(self.errors(self.membership_schema, record), [])
 
+
+    def test_mixed_membership_requires_both_edge_and_etymological_evidence(self):
+        record = membership_record()
+        record["membership_basis"] = "mixed"
+        record["accepted_edge_ids"] = []
+        self.assertTrue(self.errors(self.membership_schema, record))
+        record["accepted_edge_ids"] = ["edge:" + "d" * 20]
+        record["etymological_evidence_refs"] = []
+        self.assertTrue(self.errors(self.membership_schema, record))
+        record["etymological_evidence_refs"] = list(EVIDENCE)
+        self.assertEqual(self.errors(self.membership_schema, record), [])
+
+    def test_shared_root_only_cannot_be_accepted_as_directed_edge(self):
+        record = edge_record()
+        record["immediate_base_status"] = "shared_root_only"
+        self.assertTrue(self.errors(self.edge_schema, record))
+
     def test_learner_facing_rejection_requires_its_own_review_record(self):
         record = edge_record()
         record["decision"] = "reject"

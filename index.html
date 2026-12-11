@@ -243,15 +243,20 @@ header .header-nav #addToggle{margin-left:auto}
  </nav>
 
 <section id="addPanel" class="add-panel hidden">
- <h3>Add a word to your list</h3>
+ <h3>Add a new WordCard</h3>
+ <p class="lesson-intro">Enter the word details separately. Real syllables follow pronunciation. Your visual chunks are your own learning aid and do not need to match the syllables.</p>
  <div class="add-grid">
-  <div><label for="newWord">Word</label><input id="newWord" type="text" placeholder="e.g. extraordinary"></div>
-  <div><label for="newChunks">Your chunks, separated by |</label><input id="newChunks" type="text" placeholder="Ex|tra|or|di|nary"></div>
-  <div><label for="newRoot">Root / base word</label><input id="newRoot" type="text" placeholder="e.g. differ"></div>
+  <div><label for="newWord">Word *</label><input id="newWord" type="text" placeholder="e.g. beautiful" autocomplete="off"></div>
+  <div><label for="newPos">Part of speech</label><input id="newPos" type="text" placeholder="e.g. adjective"></div>
+  <div><label for="newDef">Definition</label><input id="newDef" type="text" placeholder="Meaning of the word"></div>
+  <div><label for="newExample">Example sentence</label><input id="newExample" type="text" placeholder="Write a sentence using the word"></div>
+  <div><label for="newIPA">Pronunciation (IPA, optional)</label><input id="newIPA" type="text" placeholder="e.g. /ˈbjuː.tɪ.fəl/"></div>
+  <div><label for="newSyllables">Authentic syllable division</label><input id="newSyllables" type="text" placeholder="e.g. beau-ti-ful"><span class="small">Use hyphens between spoken syllables. Leave blank if unsure.</span></div>
+  <div><label for="newChunks">Your visual chunks *</label><input id="newChunks" type="text" placeholder="e.g. Bea|Uti|Ful"><span class="small">Your custom learning chunks, separated by |. These are not syllables.</span></div>
+  <div><label for="newRoot">Root / base word (optional)</label><input id="newRoot" type="text" placeholder="e.g. differ"></div>
   <div><label for="newRootExample">Example using the root (optional)</label><input id="newRootExample" type="text" placeholder="e.g. I beg to differ."></div>
-  <div><label for="newDef">Definition (optional)</label><input id="newDef" type="text" placeholder="Meaning of the word"></div>
  </div>
- <div class="actions"><button id="saveNew" class="primary">Add to list</button><button id="cancelAdd">Cancel</button><span id="addFeedback" class="small"></span></div>
+ <div class="actions"><button id="saveNew" class="primary">Add to list</button><button id="cancelAdd">Cancel</button><span id="addFeedback" class="small" role="status"></span></div>
 </section>
 <div id="wordList"></div>
 </section>
@@ -2710,7 +2715,7 @@ function wordCardPartsEnabled(word){
 }
 function renderWordCard(w){
  const key=normalizeWordKey(w.word);
- const metadata=getWordMetadata(w.word);
+ const metadata={...getWordMetadata(w.word),...(w.metadata||{})};
  const record=BokuWordCard.createRecord(w.word,metadata,{
   ...w,
   familyGroupIds:familyIdsForWord(w.word),
@@ -2935,7 +2940,40 @@ document.addEventListener('click',event=>{if(!$('headerWordSearchWrap').contains
 $('theme').onchange=()=>document.body.classList.toggle('light',$('theme').value==='light');
 $('brightness').oninput=()=>{$('brightLabel').textContent=$('brightness').value+'%';document.body.style.filter=`brightness(${$('brightness').value/100})`};
 $('addToggle').onclick=()=>{showWordBrowse();$('addPanel').classList.toggle('hidden');};$('cancelAdd').onclick=()=>$('addPanel').classList.add('hidden');
-$('saveNew').onclick=()=>{const word=$('newWord').value.trim(),chunks=$('newChunks').value.split('|').map(x=>x.trim()).filter(Boolean),definition=$('newDef').value.trim(),root=$('newRoot').value.trim()||word,rootExample=$('newRootExample').value.trim();const fb=$('addFeedback');if(!word||!chunks.length){fb.textContent='Enter a word and its chunks.';return}if(!/^[A-Za-z][A-Za-z'-]*$/.test(word)||chunks.join('').toLowerCase()!==word.toLowerCase()){fb.textContent='Check the word and make sure the chunks join to spell it exactly.';return}if(words.some(w=>w.word.toLowerCase()===word.toLowerCase())){fb.textContent='That word is already on the list.';return}custom.push({word,definition,chunks,root,rootExample,group:0});persist();location.reload()};
+$('saveNew').onclick=()=>{
+ const word=$('newWord').value.trim();
+ const chunks=$('newChunks').value.split('|').map(x=>x.trim()).filter(Boolean);
+ const definition=$('newDef').value.trim();
+ const example=$('newExample').value.trim();
+ const pos=$('newPos').value.trim().toLowerCase().split(',').map(x=>x.trim()).filter(Boolean);
+ const ipa=$('newIPA').value.trim();
+ const syllableText=$('newSyllables').value.trim();
+ const syllableDivision=syllableText?syllableText.split('-').map(x=>x.trim()).filter(Boolean):[];
+ const root=$('newRoot').value.trim();
+ const rootExample=$('newRootExample').value.trim();
+ const fb=$('addFeedback');
+ if(!word||!chunks.length){fb.textContent='Enter a word and your visual chunks.';return}
+ if(!/^[A-Za-z][A-Za-z'-]*$/.test(word)||chunks.join('').toLowerCase()!==word.toLowerCase()){fb.textContent='Check the word and make sure your visual chunks join to spell it exactly.';return}
+ if(syllableText&&(!/^[A-Za-z][A-Za-z'-]*(?:-[A-Za-z][A-Za-z'-]*)*$/.test(syllableText)||syllableDivision.join('').toLowerCase()!==word.toLowerCase())){fb.textContent='Check the syllable division. Its parts must join to spell the word exactly.';return}
+ if(words.some(w=>w.word.toLowerCase()===word.toLowerCase())){fb.textContent='That word is already on the list.';return}
+ const metadata={
+  pos,
+  posVerification:'user-entered-pending',
+  ipa:ipa||null,
+  pronunciationVerification:'pending',
+  syllables:syllableDivision.length||null,
+  syllableDivision:syllableDivision.length?syllableDivision:null,
+  syllableVerification:'pending',
+  syllableSource:syllableDivision.length?'user-entered-pending':null
+ };
+ custom.push({
+  word,definition,chunks,root:root||word,rootExample,group:0,custom:true,
+  meanings:definition?[{definition,examples:example?[example]:[],verification:'pending',sources:[]}]:[],
+  metadata
+ });
+ persist();
+ location.reload();
+};
 
 const morphs=[
 ['prefix','un-','not; the opposite of','unknown, unclear, untidy, unlock, unsafe, unusual','Often added to adjectives.'],['prefix','re-','again; back','reread, replay, refill, rebuild, reconsider, reorganize','The spelling of the base word usually stays the same.'],['prefix','pre-','before','prepay, preschool, pretest, precaution, prearrange, preselect','Think of something happening earlier.'],['prefix','dis-','not; opposite; apart','disappear, disapprove, disobey, disarm, disadvantage, disqualify','Meaning depends on the word.'],['prefix','mis-','wrongly; badly','mislead, misbehave, misjudge, misinform, misinterpret, miscalculate','The prefix means something is done incorrectly.'],['prefix','non-','not; absence of','nonfiction, nonessential, nonviolent, nonresident, nonpayment, nonverbal','Usually keeps its hyphen-free form in common words.'],['prefix','over-','too much; above','overheat, overestimate, overcharge, overwork, overuse, overconfident','Can indicate excess or position.'],['prefix','under-','too little; below','underestimate, undercook, underdeveloped, underweight, underpaid, underground','Can indicate insufficient amount or lower position.'],['prefix','pro-','forward; in favour of; before','proactive, prolong, propel, progress, promote, prologue','Often suggests movement forward or support for something.'],['prefix','post-','after','postpone, postdate, postnatal, postscript, postwar, postproduction','Means after an event or stage.'],['prefix','inter-','between; among','interact, interconnect, interdependent, intercontinental, intermission, interview','Often connects groups or things.'],['prefix','intra-','within','intracellular, intranet, intrapersonal, intrastate, intramuscular, intraregional','Do not confuse intra- (within) with inter- (between).'],['prefix','sub-','under; below; secondary','substandard, submerge, subsection, subdivide, subheading, subzero','Often keeps the spelling of the root.'],['prefix','super-','above; beyond; very','supervise, superior, supercharge, superpower, superimpose, supersensitive','Meaning varies by word.'],['prefix','trans-','across; beyond; change','transatlantic, translate, transmit, transplant, transition, translucent','Often signals movement or change.'],['prefix','anti-','against; opposed to','anticlockwise, antiwar, anti-inflammatory, antisocial, antifreeze, anti-aging','Usually joins directly to the root.'],['prefix','auto-','self; by itself','autograph, autonomy, autopilot, autosave, autoimmune, autobiography','Think of self or independent action.'],['prefix','bi-','two; twice','bilingual, bimonthly, bilateral, binoculars, bipartisan, bipedal','Be careful: biweekly can mean every two weeks or twice a week.'],['prefix','co-','together; jointly','cooperate, coordinate, coexist, cofounder, coworker, coauthor','A hyphen may be used when it improves clarity.'],['prefix','de-','reverse; remove; reduce','decompose, dehydrate, deflate, decentralize, demotivate, decode','Often indicates removal or reversal.'],['prefix','en-/em-','cause to become; put into','encourage, enlarge, enrich, empower, embody, embed','The form often adjusts to the sound or spelling of the root.'],['prefix','ex-','former; out of','exclude, exhale, export, extract, exclaim, excommunicate','Meanings differ; ex- for former is commonly hyphenated.'],['prefix','im-/in-/il-/ir-','not; opposite of','impatient, imperfect, inaccurate, incapable, illogical, irresponsible','The negative form changes to fit the following sound: im-, il-, ir-.'],['prefix','semi-','half; partly','semicircle, semicolon, semidetached, semiautomatic, semiannual, semisweet','Means partly or half.'],['prefix','multi-','many; multiple','multilingual, multicolored, multinational, multipurpose, multiplication, multistory','A useful clue for words involving many parts.'],['prefix','micro-','small','microphone, microprocessor, microclimate, microeconomics, microbe, microfiction','Often appears in science and technology.'],['prefix','tele-','distance; far away','telegraph, telecommunication, teleconference, telephoto, telemarketing, telemedicine','Often relates to communication or viewing at a distance.'],['prefix','fore-','before; in front','forewarn, foretell, foreword, forethought, foreknowledge, foreground','Can refer to anticipation or front position.'],

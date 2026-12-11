@@ -52,9 +52,15 @@
 | transform | verb | Latin transformare via Old French | Borrowing/history relation |
 | transformation | noun | Latin transformatio via French/Church Latin | Borrowing/history relation |
 | transformative | adjective | transform#verb | Candidate; verify exact entry/POS |
-| conform#verb → conformable#adjective, conform#verb → conformist#noun, conform#verb → conformism#noun | mixed | English suffixal derivatives from borrowed verb | Keep separate from Latin borrowing conformation and French/Latin conformity |
-| reform#verb → reformer#noun, reform#verb → reformist#noun | noun | English agent/affiliation derivatives from borrowed verb | Candidate directed branches |
-| inform#verb → misinform#verb; information#noun → misinformation#noun; information#noun → informational#adjective | mixed | English prefix/suffix formations | Keep informative as a Medieval Latin borrowing, not an English inform + -ative derivative |
+| conformable | adjective | conform#verb | Explicit conform + -able |
+| conformist | noun | conform#verb | Explicit conform + -ist |
+| conformism | noun | conform#verb | Explicit conform + -ism |
+| reformer | noun | reform#verb | Explicit agent noun |
+| reformist | noun | reform#verb | Explicit reform + -ist |
+| re-formation | noun | formation#noun | Explicit re- + formation; distinct from reformation |
+| misinform | verb | inform#verb | Explicit mis- + inform |
+| misinformation | noun | information#noun | Explicit mis- + information |
+| informational | adjective | information#noun | Explicit information + -al |
 
 ## Research conclusions
 

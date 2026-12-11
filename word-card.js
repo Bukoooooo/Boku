@@ -75,7 +75,8 @@
         baseWord: source.root || meta.root || null,
         baseWordVerification: source.rootVerification || 'unverified',
         segments: Array.isArray(morphology.segments) ? morphology.segments.slice() : [],
-        verification: morphology.verification || 'pending'
+        verification: morphology.verification || 'pending',
+        sources: Array.isArray(morphology.sources) ? morphology.sources.slice() : []
       },
       relationships: {
         familyGroupIds: Array.isArray(source.familyGroupIds) ? source.familyGroupIds.slice() : []

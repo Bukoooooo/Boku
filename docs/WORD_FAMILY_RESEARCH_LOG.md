@@ -1062,3 +1062,10 @@
 - Checked historical `vocabulary.json` snapshots from the initial 5,000-word import through later expansion commits. `differ`, `rely`, `wonderful`, `knowledge`, and `knowledgeable` were already absent in the earliest checked snapshot and were not recently deleted.
 - Identified the separate metadata expansion commit `745ae01e66` (“Expand dictionary word classes with WordNet lexical entries”), consistent with `word-metadata.json` being a WordNet-derived superset rather than a strict mirror of active vocabulary.
 - Updated the metadata-only review queue to treat these as inclusion candidates, not recovery of deleted rows. No active vocabulary or metadata changed.
+
+
+## 2026-12-12: Directed graph schema refinement from 55-family audit
+
+- Extended [DIRECTED_WORD_FAMILY_SCHEMA.md](DIRECTED_WORD_FAMILY_SCHEMA.md) with proposed formation subtypes surfaced by the 55-family research: suffixation, prefixation, back-formation, conversion, agent/recipient noun, verbal noun, participial form, prefix-plus-participle, compound, blend, loan translation, and analogical formation.
+- Added examples showing why historical borrowing must remain separate from productive English derivation and why exact immediate bases must be preserved rather than flattening every relationship to the family anchor.
+- This is a schema-design recommendation only. No production schema, graph records, scripts, edges, or approvals changed.

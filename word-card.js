@@ -112,7 +112,7 @@
     (Array.isArray(values) ? values : []).forEach(function (value) {
       var raw = String(value == null ? '' : value).trim();
       if (!raw) return;
-      var match = (Array.isArray(words) ? words : []).find(function (word) {
+      var match = (Array.isArray(words) ? words : []).filter(Boolean).find(function (word) {
         return String(word.id) === raw || favoriteKey(word.word) === favoriteKey(raw);
       });
       if (match) migrated.add(favoriteKey(match.word));

@@ -555,3 +555,10 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 
 
 - Resolved the sole unmatched boundary-note link in the #1138 sidecar audit: `could → chud` has raw MorphyNet POS codes `V/U`, while the proposal review layer assigns the target POS `verb`. Bound its preassessment by exact proposal ID, recorded both raw POS codes separately, and aligned the note's pair label with the review-layer endpoint POS. The raw source row remains unchanged.
+
+
+## 2026-12-11 | External morphology dataset reuse audit
+
+- Reviewed Fixie's 8,740-word English morpheme segmentation lexicon. It derives from MorphyNet, includes inflectional forms (for example, `teachers = teach + -er + -s`), lacks per-word directed family relations/POS, and does not expose per-record confidence. Recommended review-only use for segmentation and affix-glossary cross-checks, never as independent edge evidence or automatic family import. Its stated licence is CC BY-SA 3.0 with attribution and share-alike conditions.
+- Verified MorphoLex-EN's repository licence is CC BY-NC-SA 4.0. Although its paper describes morphological variables for 68,624 English words, its non-commercial restriction makes it unsuitable for commercial Boku redistribution. Fixie states it excludes analyses sourced only from MorphoLex-EN.
+- Added `docs/EXTERNAL_ENGLISH_MORPHOLOGY_DATASET_REUSE_AUDIT.md`. No data or production metadata changed.

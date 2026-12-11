@@ -187,3 +187,15 @@ For each selected pair, reviewers should record:
 5. **Layering:** Does the apparent relationship require an intermediate form (for example, a participle or a derived base)? Do not flatten a multi-step path into a false direct edge.
 6. **Evidence independence:** Record independent dictionary/academic sources. MorphyNet pair matches are useful corroboration, not proof and not assumed statistically independent.
 7. **Decision provenance:** Record reviewer, date, source URLs/editions, exact sense/POS, and rationale in the separate human decision ledger. Never treat a sample row, preassessment, or automated score as approval.
+
+
+### Spot-check observations from the deterministic sample
+
+The sample is a review instrument, not a quality estimate, but its examples show why endpoint membership and cross-source matching cannot be treated as approvals:
+
+- Active MorphyNet matches include `great ↔ greater` with adjective→adjective and adjective→noun records. The adjective comparative reading of *greater* is inflectional, so exact POS and sense must be checked.
+- Active MorphyNet matches include `bite ↔ biting` with a noun→verb record. The common *biting* verb form may be an inflectional participle; the matching record does not by itself establish a derivational family edge.
+- P1/no-MorphyNet examples include pairs such as `condensation ↔ density`, `dentistry ↔ periodontal`, and `inveterate ↔ venerate`. These may reflect broad family/semantic/etymological association rather than direct derivation.
+- The five P1/quarantined-only pairs are `till ↔ until`, `butt ↔ abut`, `gather ↔ together`, `afford ↔ forth`, and `internet ↔ network`. Their corresponding MorphyNet records remain in cross-cluster or intra-cluster quarantine and must not be promoted because they appear in Boku.
+
+These are individual sample observations only, not conclusions about all 47,017 eligible pairs. They reinforce the need for POS/sense adjudication, inflection separation, and quarantine preservation.

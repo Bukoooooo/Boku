@@ -572,3 +572,5 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 
 
 - Refined MorphyNet provenance calibration: the paper's 3% English enrichment is an increase over its 2021 snapshot (Table 3: 200,365 derivational entries), not the percentage of rows in the later pinned TSV. The Boku-pinned repository README reports 225,131 English derivational forms; the English TSV was changed in 2021-08-25 commit `f6cecb96a8bda785542f1c620462f0f4ca45ba86` (“coverage upgrade on English derivations”; 50,394 additions, 11,542 deletions). The current TSV has no per-row extraction/enrichment origin or CogNet evidence fields, so exact enriched rows cannot be identified from it. The paper's WiktConv extractor URL is currently inaccessible. Updated `docs/MORPHYNET_EXTRACTION_AND_ENRICHMENT_PROVENANCE_REVIEW.md` to prevent applying the historical 3% rate to the current file.
+
+- Confirmed the repository root currently has no `LICENSE` file. Boku's project-level licensing remains unspecified; do not import or redistribute adapted CC BY-SA or OSL-licensed morphology datasets until the intended project licence and compatibility are deliberately resolved.

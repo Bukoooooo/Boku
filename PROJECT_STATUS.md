@@ -1003,3 +1003,11 @@ Next work continues with evidence-backed review of the remaining high-signal aff
 - Additional formation distinctions: heterodont is hetero- + -odont (combining forms); dioxin is di- + oxy(gen) + -in (technical formation); befezzed is layered via immediate base *fezzed*; telenursing is a technical tele- + nursing construction.
 - These sources verify target formation but do not fix the original MorphyNet source fields. All affected proposal edges remain pending.
 - No source rows, family edges, decision fields, production vocabulary, application files, or `main` branch content were modified.
+
+
+## 2026-12-11: P3 technical and boundary verification batch 2
+
+- Added `docs/P3_TECHNICAL_AND_BOUNDARY_VERIFICATION_BATCH_2.md`.
+- Independent lexical evidence now explicitly supports `ductal → panantigen` (Wiktionary: `para- + ductal`), `epigenomic → pharmacoepigenome` (Wiktionary: `pharmaco- + epigenomic`, retaining the adjective-to-noun POS transition), and `translocon → dislocon` (Wiktionary: `dis- + translocon`, with specialist literature explaining the ERAD naming contrast).
+- These findings supersede the corresponding unresolved/partial descriptions in the earlier P3 spot-check, but do not change any proposal decision or source annotation.
+- No approvals, rejections, family edges, production vocabulary, application files, or `main` changes were made. All 188 boundary proposals remain pending.

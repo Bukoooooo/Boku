@@ -380,3 +380,15 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Of the 16 current generic literal-`prefix` source records, 4 exact rows predate the upgrade (`asweat`, `dioxin`, `preformative`, `befezzed`); 12 first appear in the revised file (including both `forehold` POS rows).
 - Target-specific comparison also exposed material POS/source shifts for `between`, `atween`, `anent`, `antielectron`, `forehold`, `telenursing`, `unforget`, `amain`, `palaeoheterodont`, and `aroundness`. Preserve as a separate POS-history review; do not auto-normalize.
 - The commit establishes release-level appearance only. It does not prove cross-lingual enrichment for any particular row. No raw MorphyNet/Boku rows, POS, decisions, family edges, app files, or `main` changed. Approvals/rejections remain 0/0; all 188 proposals remain pending.
+
+
+## 2026-12-11 | Successful workflow #1083 post-run audit and proposal reconciliation
+
+- Workflow #1083 (run ID `48756297163`, source commit `299043b7b8cb9b09808a3a47daf2075166b174d2`) completed successfully; downloaded and inspected artifact `16509815774`.
+- Current boundary proposal population is 195, not the 188 in the earlier #887 checkpoint. OEWN exact-POS endpoint profile is 30 both / 117 one / 48 neither; 19 proposals have placeholder endpoints; zero exact directed OEWN derivation-pair matches. All 195 remain pending and E0.
+- The interpretation sidecar linked 188 proposals to existing notes and surfaced seven unmatched proposals. Added a dedicated evidence-routing memo at `docs/POST_RUN_1083_AUDIT_AND_NEW_BOUNDARY_PROPOSALS.md`, preserving exact proposed spellings/POS and distinguishing historical contractions, analogical formation, technical constituents, and unresolved cases. Preliminary source leads are not adjudications.
+- Completed artifact-level checks: exploratory graph 6,936 clusters, 153 split components, 209 quarantined prefix edges; POS audit 13,370 flagged nodes and 56,134 flagged edges; named-family audit 31 families / 332 expected lemmas / 328 found / 4 absent, with 3 families spanning multiple clusters; anchor connectivity audit 715 pairs, 214 disconnected, 465 cuts <=3 edges; alternate directed paths found for 6 of 14 quarantined edges.
+- The four missing expected forms are `disorganized`, `underdeveloped`, `redeveloped`, and `mismanaged`. These remain vocabulary/coverage investigation items, not automatic additions.
+- The approved learner-facing graph remains empty (0 approved families, 0 accepted edges). The sidecar created 0 human adjudications and 0 production edges. No production vocabulary, metadata, app runtime, curated family data, or `main` branch changes.
+- Next: create individual research notes for the seven unmatched proposals; verify the reason the proposal population expanded from 188 to 195; investigate the three multi-cluster named families and four missing expected forms; preserve all pending states.
+

@@ -6,7 +6,7 @@
 
 ## Coverage status
 
-The 31 named-family seed groups now have an associated case-study or boundary-research note. This means each group has received an initial source-led historical/morphological review; it does **not** mean every individual lemma, POS, sense, immediate base, or graph edge has been fully validated.
+The 31 named-family seed groups now have an associated case-study or boundary-research note. The 40 curated `word-families.json` groups are a different set: 16 anchors overlap with the 31 named seeds, leaving 24 curated-only families. Five of those curated-only families (entrepreneur, hope, kind, perform, predict) now have a separate case-study note; 19 curated-only families still need source-led review. See [curated-family extension case studies](CURATED_FAMILY_EXTENSION_CASE_STUDIES_2026-12-12.md). This means each group has received an initial source-led historical/morphological review; it does **not** mean every individual lemma, POS, sense, immediate base, or graph edge has been fully validated.
 
 The primary ledger remains `data/research/named_family_external_evidence.json`. It contains 31 evidence-note groups. Every `human_decision` remains `pending`. The notes distinguish English derivation, inflection/participial forms, historical borrowing, shared etymological roots, compounds, blends, and semantic/lexical relatedness.
 

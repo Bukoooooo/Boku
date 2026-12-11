@@ -1034,3 +1034,14 @@ Next work continues with evidence-backed review of the remaining high-signal aff
 - Rechecked the full 2021 paper. Derivation enrichment infers a missing language-A relation only when source, target, and affix are cognate with an attested derivation in language B; CogNet supplies the cognate links.
 - English derivation coverage increase from enrichment is 3%. Manual evaluation precision was 98.9% overall and 99.5% for English, based on 1,000 records per language in five languages, half derivational. This does not validate individual anomalous rows.
 - The provenance memo and research log now state these exact details. WiktConv code/version and per-row origins remain unverified.
+
+
+## 2026-12-11 | MorphyNet English TSV upstream history audit
+
+- Added `docs/MORPHYNET_ENGLISH_TSV_HISTORY_AUDIT.md` after inspecting the upstream GitHub path-specific commit history for `eng/eng.derivational.v1.tsv`.
+- Verified the file was first added on 2021-08-05 (commit `b4293fb68c540644e3963f03a9f122d00bd00012`) and last modified on 2021-08-25 by the “coverage upgrade” commit `f6cecb96a8bda785542f1c620462f0f4ca45ba86` (50,394 additions; 11,542 deletions). The Boku-pinned 2023-04-02 commit changes the README, not this TSV; no later TSV edit appears in path history.
+- Directly checked the `afferentbaroafferent → baroafferent` row at the pinned 2023 snapshot and the 2021-08-25 file commit. All six TSV fields match. This proves persistence across those snapshots, not the record's first appearance.
+- Important: physical line numbers are not stable across the major 2021 file update. At line 181,953 the initial 2021-08-05 file has a different record, so same-line comparison cannot establish whether the anomaly existed before the coverage upgrade. A content-level full-file diff is required.
+- The paper-cited WiktConv repository lookup at the author's GitHub namespace returned 404. Record only that the code/version was not verified at that endpoint, not that the tool never existed.
+- No Wiktionary revision/template invocation or direct-extraction versus enrichment origin was recovered. Do not label the record as enriched based on the “coverage upgrade” commit message.
+- No raw source row, POS, human decision, family edge, learner-facing data, app file, or `main` changed. All 188 proposals remain pending; approvals 0, rejections 0.

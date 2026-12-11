@@ -415,3 +415,11 @@
 - Added priority-tier counts to `docs/LINGUABASE_WORD_FAMILY_SEMANTICS_AND_REUSE_GATE.md`.
 - The queue contains 39,007 P1 source rows with both endpoints in Boku and 40,077 P2 rows with one Boku endpoint plus active MorphyNet pair corroboration. The remaining 4.17 million rows are lower-priority discovery strata.
 - These are source-row counts, not distinct approved edges. P1/P2 still require sense, relation-type, multiword, affix-like, and provenance checks. Cross-source matches are not human approval or assumed independent evidence.
+
+
+## 2026-12-11: Clean Linguabase P1/P2 anchor batch quantified
+
+- Scanned the #1144 priority queue and deduplicated P1/P2 by sorted casefolded endpoint pair.
+- 79,084 P1/P2 source rows reduce to 47,543 unique pairs: 25,313 P1 and 22,230 P2.
+- All P1/P2 rows have zero multiword-endpoint and zero affix-like-endpoint flags. The first-review set is therefore word-level at the endpoint-shape level.
+- The set still requires sense and relation-type adjudication; no pair was approved.

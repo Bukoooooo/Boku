@@ -1,6 +1,6 @@
 # Linguabase anchor-pair sample: relationship-type spot checks
 
-<badge>Research only</badge>
+**Status: research only.**
 
 ## Scope and safeguards
 

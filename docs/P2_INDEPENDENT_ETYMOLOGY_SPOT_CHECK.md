@@ -219,3 +219,10 @@ A stronger source check changes the interpretation of this case. Latin dictionar
 The English veterinary term is attested in a government terminology record, but the exact route into English (direct Latin borrowing, German veterinary terminology, or later English re-formation) is not settled by that record. The separate Commonwealth acronym use (“advice and inspection”) is unrelated.
 
 **Revised interpretation:** The proposed English `inspection → adspection` direction is not established. The strongest supported relationship is a shared Latin `specio` root with parallel `in-` and `ad-` formations. Treat this as a shared-etymological-base candidate, not a direct derivational edge, unless a source establishes a later English formation from *inspection*.
+
+
+### `recruit#noun → decruit#verb`: source-POS mismatch
+
+The 2014 scholarly discussion cited above explicitly uses **to recruit / to decruit** as a contrastive verb pair. The proposed record, however, annotates the source as **recruit#noun** and the target as **decruit#verb**. The formation evidence therefore supports a verb-to-verb candidate, not the exact noun-to-verb edge recorded in the proposal.
+
+**Revised interpretation:** Keep the exact source row pending for POS mismatch review. Do not silently change the source POS. A separate `recruit#verb → decruit#verb` proposal may be considered only if that verb node and its sense are independently attested in the relevant source and Boku vocabulary.

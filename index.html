@@ -2513,7 +2513,7 @@ function rebuildWordFamilyIndex(){
    wordFamilyMemberships.set(key,memberships);
   });
  });
- const records=new Map(words.map(item=>[normalizeWordKey(item.word),item]));
+ const records=new Map(words.filter(Boolean).map(item=>[normalizeWordKey(item.word),item]));
  let missingRecords=0,inconsistentMemberships=0;
  for(const [key,ids] of wordFamilyMemberships){
   if(!records.has(key))missingRecords++;
@@ -2566,7 +2566,7 @@ function renderWordFamily(word){
   });
  });
  if(!related.size)return '';
- const records=new Map(words.map(item=>[normalizeWordKey(item.word),item]));
+ const records=new Map(words.filter(Boolean).map(item=>[normalizeWordKey(item.word),item]));
  const links=[...related.entries()].map(([memberKey,sourceName])=>{
   const record=records.get(memberKey);
   const label=displayWord(record?.word||sourceName);

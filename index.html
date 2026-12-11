@@ -15,10 +15,10 @@
 :root{--bg:#17191e;--panel:#22252c;--panel2:#2c3039;--text:#f4f5f8;--muted:#aeb5c2;--line:#414754;--accent:#a9c0ff;--good:#8ee0a8;--bad:#ff9c9c}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,Segoe UI,sans-serif}
 body.light{--bg:#eef0f4;--panel:#fff;--panel2:#e6e9ef;--text:#20242c;--muted:#626b79;--line:#d1d6df;--accent:#315fbe;--good:#16733b;--bad:#b42318}
-header{background:var(--panel);border-bottom:1px solid var(--line);padding:22px max(18px,calc((100vw - 1000px)/2))}
-.header-inner{max-width:1000px;margin:0 auto}.brand-home{display:inline-block;color:inherit;text-decoration:none;border-radius:12px}.brand-home:focus-visible{outline:2px solid var(--accent);outline-offset:5px}.brand{display:flex;align-items:center;gap:14px}.brand img{width:76px;height:76px;object-fit:contain;flex-shrink:0}.settings-toggle{display:block;margin:10px 0 0 auto;padding:7px 12px;font-size:14px}.header-controls{display:grid;grid-template-columns:repeat(3,minmax(0,220px));justify-content:center;align-items:end;gap:14px;margin:14px auto 0;padding:14px 0 2px;border-top:1px solid var(--line);max-width:720px}.header-controls .field{min-width:0;gap:7px;text-align:center}.header-controls input[type=range]{width:100%;padding:0;min-height:28px;margin:0 auto}.header-controls select{width:100%;min-width:0}.header-controls label{display:block;font-size:13px;color:var(--muted);text-align:center}
+header{background:var(--panel);border-bottom:1px solid var(--line);padding:22px max(18px,calc((100vw - 1440px)/2))}
+.header-inner{max-width:1440px;margin:0 auto}.brand-home{display:inline-block;color:inherit;text-decoration:none;border-radius:12px}.brand-home:focus-visible{outline:2px solid var(--accent);outline-offset:5px}.brand{display:flex;align-items:center;gap:14px}.brand img{width:76px;height:76px;object-fit:contain;flex-shrink:0}.settings-toggle{display:block;margin:10px 0 0 auto;padding:7px 12px;font-size:14px}.header-controls{display:grid;grid-template-columns:repeat(3,minmax(0,220px));justify-content:center;align-items:end;gap:14px;margin:14px auto 0;padding:14px 0 2px;border-top:1px solid var(--line);max-width:720px}.header-controls .field{min-width:0;gap:7px;text-align:center}.header-controls input[type=range]{width:100%;padding:0;min-height:28px;margin:0 auto}.header-controls select{width:100%;min-width:0}.header-controls label{display:block;font-size:13px;color:var(--muted);text-align:center}
 h1{margin:0;font-size:clamp(25px,4vw,34px)}header p{margin:3px 0;color:var(--muted)}
-main{max-width:1000px;margin:22px auto;padding:0 16px 60px}
+main{max-width:1480px;margin:22px auto;padding:0 24px 60px}
 button,input,select{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
 button{cursor:pointer}button:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:#101a32;border-color:var(--accent);font-weight:700}
 input[type=text]{min-width:0}input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -32,7 +32,7 @@ input[type=text]{min-width:0}input:focus,select:focus,button:focus-visible{outli
 .featured-word-panel .word-card{margin:0;border-color:var(--accent)}
 .word-open{display:inline-flex;align-items:center;min-width:0;padding:0;border:0;border-radius:4px;background:transparent;color:inherit;text-align:left;line-height:inherit;cursor:pointer;touch-action:manipulation}
 .word-open:hover{border:0;color:var(--accent)}.word-open:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.word-browse-panel{margin-top:14px}.word-history-panel{margin:12px 0 22px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.word-browse-panel{margin-top:14px}.home-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start}.home-primary{min-width:0}.home-explore{position:sticky;top:18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}.home-explore h2{font-size:15px;margin:0 0 5px}.home-explore p{font-size:13px;color:var(--muted);margin:0 0 12px}.home-explore button{display:block;width:100%;text-align:left;margin:7px 0}.browse-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 12px}.browse-heading h2{font-size:22px;margin:0}.browse-heading button{white-space:nowrap}@media(max-width:900px){.home-layout{grid-template-columns:minmax(0,1fr)}.home-explore{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.home-explore h2,.home-explore p{grid-column:1/-1}.home-explore button{margin:0}}@media(max-width:560px){main{padding-left:12px;padding-right:12px}.home-explore{grid-template-columns:1fr}}.word-history-panel{margin:12px 0 22px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
 .word-history-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 8px}
 .word-history-heading strong{font-size:14px;letter-spacing:.2px}.word-history-heading span{font-size:12px;color:var(--muted)}
 .word-history-list{display:grid;gap:10px}.word-history-list .word-card{margin:0}
@@ -149,15 +149,15 @@ header .header-nav #addToggle{margin-left:auto}
  <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="light">Bright</option></select></div>
  <div class="field"><label for="brightness">Brightness · <span id="brightLabel">100%</span></label><input id="brightness" type="range" min="65" max="125" value="100"></div>
  <div class="field setting-check"><label for="highlightPartsDefault">Highlight verified Prefix / Suffix by default</label><input id="highlightPartsDefault" type="checkbox"></div>
- </section><div class="navtabs header-nav"><div class="navtabs-main"><button id="tabWords" class="active">Vocabulary Practice</button><button id="tabBuild">Prefixes &amp; Suffixes</button><button id="tabPartPractice">Suffix and Prefix Practice List</button><button id="tabTransform">Spelling Transformations</button><button id="tabCheat">Spelling Rules and Explanations</button><button id="addToggle" type="button">＋ Add Word</button></div></div></div></header>
+ </section><div class="navtabs header-nav"><div class="navtabs-main"><button id="tabWords" class="active">Home</button><button id="tabBrowse" type="button">Browse</button><button id="tabBuild">Prefixes &amp; Suffixes</button><button id="tabPartPractice">Suffix and Prefix Practice List</button><button id="tabTransform">Spelling Transformations</button><button id="tabCheat">Spelling Rules and Explanations</button><button id="addToggle" type="button">＋ Add Word</button></div></div></div></header>
 <main>
-<section class="toolbar separated" id="wordToolbar">
+<section class="toolbar separated hidden" id="wordToolbar">
  <div class="field"><label for="filter">Filter list</label><select id="filter"><option value="all">All words</option><option value="favorites">★ Favorites</option><option value="1">Group 1 · Foundations</option><option value="2">Group 2 · Everyday</option><option value="3">Group 3 · Challenging</option><option value="4">Group 4 · Advanced</option><option value="5">Group 5 · Expert</option><option value="custom">My added words</option></select></div>
  <div class="field"><label for="search">Search words</label><input id="search" type="text" placeholder="Find a word..."></div>
 </section>
 
 <section id="wordSection">
-<section id="featuredWordPanel" class="featured-word-panel" aria-label="Selected word">
+<div id="wordHomeView" class="home-layout"><div class="home-primary"><section id="featuredWordPanel" class="featured-word-panel" aria-label="Selected word">
  <div class="featured-word-heading"><strong>Your active WordCard</strong><span id="featuredWordHint">Your active WordCard</span></div>
  <div id="featuredWordCard" aria-live="polite"></div>
 </section>
@@ -165,8 +165,8 @@ header .header-nav #addToggle{margin-left:auto}
  <div class="word-history-heading"><strong>Viewing History</strong><span id="wordHistoryHint">Previous WordCards appear here</span></div>
  <div id="wordHistoryList" class="word-history-list"><p class="word-history-empty">Words you open will appear here, newest first.</p></div>
 </section>
-<section id="wordBrowsePanel" class="word-browse-panel hidden" aria-label="Word search and category results">
-<div class="summary" id="summary"></div>
+</div><aside class="home-explore" aria-label="Explore vocabulary"><h2>Explore vocabulary</h2><p>Jump straight to a word group or your saved words.</p><button type="button" data-home-category="1">Foundations</button><button type="button" data-home-category="2">Everyday</button><button type="button" data-home-category="3">Challenging</button><button type="button" data-home-category="4">Advanced</button><button type="button" data-home-category="5">Expert</button><button type="button" data-home-category="favorites">★ Favorites</button><button type="button" data-home-category="custom">My added words</button></aside></div><section id="wordBrowsePanel" class="word-browse-panel hidden" aria-label="Word search and category results">
+<div class="browse-heading"><h2 id="browseTitle">Browse words</h2><button type="button" id="browseHome">← Back to Home</button></div><div class="summary" id="summary"></div>
  <nav id="wordPagination" class="pagination" aria-label="Vocabulary pages">
   <button id="prevPage" type="button">← Previous</button>
   <span id="pageInfo" class="small" aria-live="polite"></span>
@@ -2705,34 +2705,23 @@ function openWordCard(target,fromBrowseList){
  persist();
  renderSelectedWord();
  renderWordHistory();
- if(fromBrowseList)$('featuredWordPanel').scrollIntoView({behavior:'smooth',block:'start'});
+ if(fromBrowseList)showWordHome();
 }
 function openFamilyWord(target,fromBrowseList){openWordCard(target,fromBrowseList);}
+let wordView='home';
+function showWordHome(){wordView='home';$('wordHomeView').classList.remove('hidden');$('wordToolbar').classList.add('hidden');$('wordBrowsePanel').classList.add('hidden');$('tabWords').classList.add('active');$('tabBrowse').classList.remove('active');window.scrollTo({top:0,behavior:'smooth'});}
+function showWordBrowse(){wordView='browse';$('wordHomeView').classList.add('hidden');$('wordToolbar').classList.remove('hidden');$('wordBrowsePanel').classList.remove('hidden');$('tabWords').classList.remove('active');$('tabBrowse').classList.add('active');render();window.scrollTo({top:0,behavior:'smooth'});}
 function render(){
- const q=$('search').value.trim().toLowerCase(),f=$('filter').value;
- const browsing=Boolean(q)||f!=='all';
- $('wordBrowsePanel').classList.toggle('hidden',!browsing);
+ const q=$('search').value.trim().toLowerCase(),f=$('filter').value,browsing=wordView==='browse';$('wordBrowsePanel').classList.toggle('hidden',!browsing);
  if(browsing){
   const list=words.filter(w=>(!q||w.word.toLowerCase().includes(q))&&(f==='all'||(f==='favorites'?favorites.has(BokuWordCard.favoriteKey(w.word)):(f==='custom'?w.custom:!w.custom&&w.group===+f))));
-  const pageCount=Math.max(1,Math.ceil(list.length/WORDS_PER_PAGE));
-  currentPage=Math.min(currentPage,pageCount-1);
-  const start=currentPage*WORDS_PER_PAGE,end=Math.min(start+WORDS_PER_PAGE,list.length);
-  const pageItems=list.slice(start,end);
-  $('summary').textContent=list.length
-   ? `Showing ${start+1}–${end} of ${list.length.toLocaleString()} matching words · ${words.length.toLocaleString()} total · ${favorites.size} favorites`
-   : `No matching words · ${words.length.toLocaleString()} total · ${favorites.size} favorites`;
-  $('wordList').innerHTML=pageItems.map(renderWordCard).join('')||'<p class="muted">No words match this filter.</p>';
-  $('pageInfo').textContent=`Page ${currentPage+1} of ${pageCount}`;
-  $('prevPage').disabled=currentPage===0;
-  $('nextPage').disabled=currentPage>=pageCount-1;
-  bindWordCardActions($('wordList'));
- }else{
-  $('summary').textContent='';
-  $('wordList').innerHTML='';
-  $('pageInfo').textContent='';
- }
- renderSelectedWord();
- renderWordHistory();
+  const pageCount=Math.max(1,Math.ceil(list.length/WORDS_PER_PAGE));currentPage=Math.min(currentPage,pageCount-1);
+  const start=currentPage*WORDS_PER_PAGE,end=Math.min(start+WORDS_PER_PAGE,list.length),pageItems=list.slice(start,end),names={all:'All words',favorites:'Favorites',custom:'My added words',1:'Foundations',2:'Everyday',3:'Challenging',4:'Advanced',5:'Expert'};
+  $('browseTitle').textContent=q?'Search results for "'+$('search').value.trim()+'"':(f==='all'?'Browse all words':'Category: '+names[f]);
+  $('summary').textContent=list.length?`Showing ${start+1}–${end} of ${list.length.toLocaleString()} matching words · ${words.length.toLocaleString()} total · ${favorites.size} favorites`:`No matching words · ${words.length.toLocaleString()} total · ${favorites.size} favorites`;
+  $('wordList').innerHTML=pageItems.map(renderWordCard).join('')||'<p class="muted">No words match this filter.</p>';$('pageInfo').textContent=`Page ${currentPage+1} of ${pageCount}`;$('prevPage').disabled=currentPage===0;$('nextPage').disabled=currentPage>=pageCount-1;bindWordCardActions($('wordList'));
+ }else{$('summary').textContent='';$('wordList').innerHTML='';$('pageInfo').textContent=''}
+ renderSelectedWord();renderWordHistory();
 }
 function bindWordCardActions(container){
  if(!container)return;
@@ -2810,13 +2799,13 @@ function check(id,card){
  persist()
 }
 function editChunks(id){const w=resolveWordRecord(id);if(!w||w.pendingFamily)return;const current=w.chunks.join('|');const answer=prompt(`Edit the chunks for "${w.word}". Separate chunks with |\\nExample: Bea|Uti|Ful`,current);if(answer===null)return;const parts=answer.split('|').map(x=>x.trim()).filter(Boolean);if(!parts.length||parts.join('').toLowerCase()!==w.word.toLowerCase()){alert('The chunks must join together to spell the word exactly.');return}if(w.custom){const item=custom.find(x=>x.word===w.word);item.chunks=parts}else{chunkEdits[w.word]=parts.join('|')}persist();location.reload()}
-$('search').oninput=()=>{currentPage=0;render()};$('filter').onchange=()=>{currentPage=0;render()};
+$('search').oninput=()=>{currentPage=0;if($('search').value.trim()&&wordView!=='browse')showWordBrowse();else render()};$('filter').onchange=()=>{currentPage=0;if($('filter').value!=='all'&&wordView!=='browse')showWordBrowse();else render()};$('tabBrowse').onclick=showWordBrowse;$('browseHome').onclick=showWordHome;document.querySelectorAll('[data-home-category]').forEach(b=>b.onclick=()=>{$('filter').value=b.dataset.homeCategory;$('search').value='';currentPage=0;showWordBrowse()});
 $('settingsToggle').onclick=()=>{const panel=$('headerControls'),opening=panel.classList.contains('hidden');panel.classList.toggle('hidden',!opening);$('settingsToggle').setAttribute('aria-expanded',String(opening));};
 
 
 $('theme').onchange=()=>document.body.classList.toggle('light',$('theme').value==='light');
 $('brightness').oninput=()=>{$('brightLabel').textContent=$('brightness').value+'%';document.body.style.filter=`brightness(${$('brightness').value/100})`};
-$('addToggle').onclick=()=>{$('wordBrowsePanel').classList.remove('hidden');$('addPanel').classList.toggle('hidden');};$('cancelAdd').onclick=()=>$('addPanel').classList.add('hidden');
+$('addToggle').onclick=()=>{showWordBrowse();$('addPanel').classList.toggle('hidden');};$('cancelAdd').onclick=()=>$('addPanel').classList.add('hidden');
 $('saveNew').onclick=()=>{const word=$('newWord').value.trim(),chunks=$('newChunks').value.split('|').map(x=>x.trim()).filter(Boolean),definition=$('newDef').value.trim(),root=$('newRoot').value.trim()||word,rootExample=$('newRootExample').value.trim();const fb=$('addFeedback');if(!word||!chunks.length){fb.textContent='Enter a word and its chunks.';return}if(!/^[A-Za-z][A-Za-z'-]*$/.test(word)||chunks.join('').toLowerCase()!==word.toLowerCase()){fb.textContent='Check the word and make sure the chunks join to spell it exactly.';return}if(words.some(w=>w.word.toLowerCase()===word.toLowerCase())){fb.textContent='That word is already on the list.';return}custom.push({word,definition,chunks,root,rootExample,group:0});persist();location.reload()};
 
 const morphs=[
@@ -2991,7 +2980,7 @@ $('rules').innerHTML=rules.map(r=>`<article class="rule"><strong>${esc(r[0])}</s
 let qi=0;const questions=[['Which prefix means “again”?','re-','re- means again or back. Example: rewrite.'],['Which suffix means “without”?','-less','-less means lacking or without. Example: careless.'],['Complete the noun: different → differ____','ence','The noun is difference, ending in -ence.'],['Which spelling is correct?','hopefully','Hopeful + ly becomes hopefully, with two Ls in -fully.'],['Choose the correct form: happy + ness','happiness','Change consonant + y to i before -ness: happiness.'],['Which prefix means “before”?','pre-','pre- means before. Example: preview.'],['Complete the adjective: read + ____','able','Readable means able to be read.'],['Which ending forms the adverb from personal?','-ally','personal + ly becomes personally, ending in -ally.'],['Which word is spelled correctly?','running','Run doubles its final n before -ing: running.'],['Which prefix means “between”?','inter-','inter- means between or among. Example: international.']];
 function showMorphQ(){const q=questions[qi%questions.length];$('morphQuestion').textContent=q[0];$('morphAnswer').value='';$('morphFeedback').textContent='';$('morphFeedback').className='feedback'}
 $('morphCheck').onclick=()=>{const q=questions[qi%questions.length],v=$('morphAnswer').value.trim().toLowerCase();const ok=v===q[1].toLowerCase();$('morphFeedback').textContent=ok?'✓ Correct! '+q[2]:'Not quite. Correct answer: '+q[1]+'. '+q[2];$('morphFeedback').className='feedback '+(ok?'correct':'incorrect')};$('morphNext').onclick=()=>{qi++;showMorphQ()};$('morphAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')$('morphCheck').click()});showMorphQ();
-function showMainTab(which){$('wordSection').classList.toggle('hidden',which!=='words');$('buildSection').classList.toggle('hidden',which!=='build');$('partPracticeSection').classList.toggle('hidden',which!=='practice');$('transformSection').classList.toggle('hidden',which!=='transform');$('cheatSection').classList.toggle('hidden',which!=='cheat');$('tabWords').classList.toggle('active',which==='words');$('tabBuild').classList.toggle('active',which==='build');$('tabPartPractice').classList.toggle('active',which==='practice');$('tabTransform').classList.toggle('active',which==='transform');$('tabCheat').classList.toggle('active',which==='cheat');if(which==='build')renderMorph();if(which==='practice')renderPracticeCategories()}$('tabWords').onclick=()=>showMainTab('words');$('homeLogo').onclick=e=>{e.preventDefault();showMainTab('words');window.scrollTo({top:0,behavior:'smooth'});};$('tabBuild').onclick=()=>showMainTab('build');$('tabPartPractice').onclick=()=>showMainTab('practice');$('tabTransform').onclick=()=>showMainTab('transform');$('tabCheat').onclick=()=>showMainTab('cheat');$('morphSearch').oninput=renderMorph;$('morphType').onchange=renderMorph;
+function showMainTab(which){$('wordSection').classList.toggle('hidden',which!=='words');$('buildSection').classList.toggle('hidden',which!=='build');$('partPracticeSection').classList.toggle('hidden',which!=='practice');$('transformSection').classList.toggle('hidden',which!=='transform');$('cheatSection').classList.toggle('hidden',which!=='cheat');$('tabWords').classList.toggle('active',which==='words');$('tabBuild').classList.toggle('active',which==='build');$('tabPartPractice').classList.toggle('active',which==='practice');$('tabTransform').classList.toggle('active',which==='transform');$('tabCheat').classList.toggle('active',which==='cheat');if(which==='build')renderMorph();if(which==='practice')renderPracticeCategories()}$('tabWords').onclick=()=>{showMainTab('words');showWordHome()};$('homeLogo').onclick=e=>{e.preventDefault();showMainTab('words');showWordHome()};$('tabBuild').onclick=()=>showMainTab('build');$('tabPartPractice').onclick=()=>showMainTab('practice');$('tabTransform').onclick=()=>showMainTab('transform');$('tabCheat').onclick=()=>showMainTab('cheat');$('morphSearch').oninput=renderMorph;$('morphType').onchange=renderMorph;
 
 
 const changeQuestions=[
@@ -3020,7 +3009,7 @@ $('highlightPartsDefault').onchange=()=>{
  persist();
  render();
 };
-render();
+showWordHome();render();
 loadVocabulary();
 loadWordMetadata();
 loadWordFamilies();

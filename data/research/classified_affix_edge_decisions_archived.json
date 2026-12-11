@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "policy": {
+    "research_only": true,
+    "production_approved": false,
+    "reason": "These source edges are now excluded from the clean classified-affix queue because graph validation flags them for separate inflection/comparative review. They remain preserved here with all original evidence and pending human decisions.",
+    "no_decisions_changed": true
+  },
+  "archived_entries": [
+    {
+      "edge_id": "edge:b0c0af90c478d7662373",
+      "affix_id": "suffix:er",
+      "source": "droll",
+      "target": "droller",
+      "source_rows": [
+        40945
+      ],
+      "preliminary_assessment": "likely_inflectional_or_non_derivational",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Droller is the comparative form of the adjective droll, not a new derivational lexeme. Cambridge marks droll as an adjective taking -er/-est; dictionary-derived entries explicitly identify droller as its comparative.",
+      "assessment_sources": [
+        {
+          "name": "Cambridge Dictionary, droll",
+          "url": "https://dictionary.cambridge.org/dictionary/english/droll"
+        },
+        {
+          "name": "Wiktionary, droller",
+          "url": "https://en.wiktionary.org/wiki/droller"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:356402b8bda155b16d1a",
+      "affix_id": "suffix:er",
+      "source": "honest",
+      "target": "honester",
+      "source_rows": [
+        38804
+      ],
+      "preliminary_assessment": "likely_inflectional_or_non_derivational",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Honester is an older/nonstandard comparative form of honest, equivalent to more honest. Shakespeare's Words records it as a historical comparative, and Wiktionary labels it dated/nonstandard comparative.",
+      "assessment_sources": [
+        {
+          "name": "Shakespeare's Words, comparative forms",
+          "url": "https://www.shakespeareswords.com/Public/LanguageCompanion/ThemesAndTopics.aspx?TopicId=8"
+        },
+        {
+          "name": "Wiktionary, honester",
+          "url": "https://en.wiktionary.org/wiki/honester"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:f8775fdae1225d7047a9",
+      "affix_id": "suffix:er",
+      "source": "joyful",
+      "target": "joyfuller",
+      "source_rows": [
+        92890
+      ],
+      "preliminary_assessment": "likely_inflectional_or_non_derivational",
+      "assessment_confidence": "medium",
+      "assessment_rationale": "Joyfuller is recorded as a comparative form of joyful. It is an inflectional degree form, not a new derivational family member; the -er form is uncommon and should be marked as a variant rather than a core vocabulary item.",
+      "assessment_sources": [
+        {
+          "name": "Merriam-Webster Scrabble Word Finder, joyful",
+          "url": "https://scrabble.merriam.com/finder/joyfuller"
+        },
+        {
+          "name": "Cambridge University Press, adjective comparison examples",
+          "url": "https://www.cambridge.org/core/services/aop-file-manager/file/5bd889b86431f1de07115e6f/211-Adjective-comparisons.pdf"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:fb07ca0d9c7ffe1da3cd",
+      "affix_id": "suffix:er",
+      "source": "painful",
+      "target": "painfuller",
+      "source_rows": [
+        92892
+      ],
+      "preliminary_assessment": "likely_inflectional_or_non_derivational",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Painfuller is explicitly listed as a comparative form of painful (alongside more painful). Comparative degree is inflectional, not a derivational family edge.",
+      "assessment_sources": [
+        {
+          "name": "Wiktionary-derived English entry, painful",
+          "url": "https://www.olps.co.za/kiwix/content/wiktionary_en_all_nopic_2024-05/A/painful"
+        },
+        {
+          "name": "Cambridge University Press, adjective comparison examples",
+          "url": "https://www.cambridge.org/core/services/aop-file-manager/file/5bd889b86431f1de07115e6f/211-Adjective-comparisons.pdf"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    },
+    {
+      "edge_id": "edge:8c2ec49dfbae26696ce9",
+      "affix_id": "suffix:er",
+      "source": "saucy",
+      "target": "saucier",
+      "source_rows": [
+        10127
+      ],
+      "preliminary_assessment": "likely_inflectional_or_non_derivational",
+      "assessment_confidence": "high",
+      "assessment_rationale": "Oxford and Collins explicitly identify saucier as the comparative form of saucy. This is adjective degree inflection, not derivation.",
+      "assessment_sources": [
+        {
+          "name": "Oxford Advanced Learner's Dictionary, saucy",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/saucy"
+        },
+        {
+          "name": "Collins English Dictionary, saucy",
+          "url": "https://www.collinsdictionary.com/us/dictionary/english/saucy"
+        }
+      ],
+      "human_review_status": "pending",
+      "human_decision": "pending",
+      "human_reviewer": null,
+      "human_review_date": null,
+      "human_notes": "",
+      "edge_approved": false,
+      "production_approved": false
+    }
+  ]
+}

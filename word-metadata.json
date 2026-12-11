@@ -8,7 +8,8 @@
     "syllables": 1,
     "pos": [
       "noun",
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "know": {
@@ -45,7 +46,8 @@
     "syllables": 2,
     "pos": [
       "adjective",
-      "adverb"
+      "adverb",
+      "preposition"
     ]
   },
   "come": {
@@ -68,7 +70,8 @@
     "syllables": 1,
     "pos": [
       "noun",
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "want": {
@@ -343,7 +346,9 @@
     "syllables": 1,
     "pos": [
       "adjective",
-      "noun"
+      "noun",
+      "verb",
+      "auxiliary verb"
     ]
   },
   "other": {
@@ -377,7 +382,8 @@
     "syllables": 2,
     "pos": [
       "adjective",
-      "adverb"
+      "adverb",
+      "preposition"
     ]
   },
   "talk": {
@@ -576,7 +582,9 @@
   "being": {
     "syllables": 2,
     "pos": [
-      "noun"
+      "noun",
+      "verb",
+      "auxiliary verb"
     ]
   },
   "stay": {
@@ -621,7 +629,9 @@
   "might": {
     "syllables": 1,
     "pos": [
-      "noun"
+      "noun",
+      "verb",
+      "auxiliary verb"
     ]
   },
   "three": {
@@ -919,7 +929,8 @@
     "syllables": 1,
     "pos": [
       "noun",
-      "verb"
+      "verb",
+      "conjunction"
     ]
   },
   "wife": {
@@ -1221,7 +1232,8 @@
     "syllables": 2,
     "pos": [
       "adjective",
-      "adverb"
+      "adverb",
+      "preposition"
     ]
   },
   "death": {
@@ -1550,7 +1562,8 @@
     "syllables": 1,
     "pos": [
       "adverb",
-      "verb"
+      "verb",
+      "conjunction"
     ]
   },
   "sister": {
@@ -1569,7 +1582,8 @@
   "between": {
     "syllables": 2,
     "pos": [
-      "adverb"
+      "adverb",
+      "preposition"
     ]
   },
   "child": {
@@ -5256,7 +5270,8 @@
     "pos": [
       "adjective",
       "adverb",
-      "noun"
+      "noun",
+      "preposition"
     ]
   },
   "hiding": {
@@ -9016,7 +9031,8 @@
   "below": {
     "syllables": 2,
     "pos": [
-      "adverb"
+      "adverb",
+      "preposition"
     ]
   },
   "shopping": {
@@ -34285,7 +34301,9 @@
   "are": {
     "syllables": 1,
     "pos": [
-      "noun"
+      "noun",
+      "verb",
+      "auxiliary verb"
     ]
   },
   "argentina": {
@@ -35436,7 +35454,8 @@
     "syllables": 1,
     "pos": [
       "noun",
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "canon": {
@@ -42867,7 +42886,9 @@
   "may": {
     "syllables": 1,
     "pos": [
-      "noun"
+      "noun",
+      "verb",
+      "auxiliary verb"
     ]
   },
   "maine": {
@@ -49295,7 +49316,8 @@
     "syllables": 1,
     "pos": [
       "adjective",
-      "adverb"
+      "adverb",
+      "preposition"
     ]
   },
   "tie": {
@@ -50324,7 +50346,8 @@
   "why": {
     "syllables": 1,
     "pos": [
-      "noun"
+      "noun",
+      "adverb"
     ]
   },
   "whispered": {
@@ -50468,13 +50491,15 @@
     "syllables": 1,
     "pos": [
       "adverb",
-      "noun"
+      "noun",
+      "interjection"
     ]
   },
   "yet": {
     "syllables": 1,
     "pos": [
-      "adverb"
+      "adverb",
+      "conjunction"
     ]
   },
   "yield": {
@@ -62022,7 +62047,8 @@
   "does": {
     "syllables": 1,
     "pos": [
-      "verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "something": {
@@ -62046,14 +62072,14 @@
   "which": {
     "syllables": 1,
     "pos": [
-      "pronoun",
       "determiner"
     ]
   },
   "would": {
     "syllables": 1,
     "pos": [
-      "modal verb"
+      "verb",
+      "auxiliary verb"
     ]
   },
   "favourite": {
@@ -66788,7 +66814,6 @@
   "until": {
     "syllables": 2,
     "pos": [
-      "preposition",
       "conjunction"
     ]
   },
@@ -71737,6 +71762,469 @@
   "vouch": {
     "pos": [
       "noun"
+    ]
+  },
+  "a": {
+    "syllables": 1,
+    "pos": [
+      "article"
+    ]
+  },
+  "an": {
+    "syllables": 1,
+    "pos": [
+      "article"
+    ]
+  },
+  "the": {
+    "syllables": 1,
+    "pos": [
+      "article"
+    ]
+  },
+  "i": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "he": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "she": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "it": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "we": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "you": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "me": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "him": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "her": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "us": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "them": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "my": {
+    "syllables": 1,
+    "pos": [
+      "determiner"
+    ]
+  },
+  "your": {
+    "syllables": 1,
+    "pos": [
+      "determiner"
+    ]
+  },
+  "his": {
+    "syllables": 1,
+    "pos": [
+      "determiner"
+    ]
+  },
+  "its": {
+    "syllables": 1,
+    "pos": [
+      "determiner"
+    ]
+  },
+  "our": {
+    "syllables": 1,
+    "pos": [
+      "determiner"
+    ]
+  },
+  "hers": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "ours": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "yours": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "theirs": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "those": {
+    "syllables": 1,
+    "pos": [
+      "determiner"
+    ]
+  },
+  "these": {
+    "syllables": 1,
+    "pos": [
+      "determiner"
+    ]
+  },
+  "this": {
+    "syllables": 1,
+    "pos": [
+      "determiner"
+    ]
+  },
+  "that": {
+    "syllables": 1,
+    "pos": [
+      "determiner"
+    ]
+  },
+  "who": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "whom": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "whose": {
+    "syllables": 1,
+    "pos": [
+      "determiner"
+    ]
+  },
+  "what": {
+    "syllables": 1,
+    "pos": [
+      "pronoun"
+    ]
+  },
+  "where": {
+    "syllables": 1,
+    "pos": [
+      "adverb"
+    ]
+  },
+  "when": {
+    "syllables": 1,
+    "pos": [
+      "adverb"
+    ]
+  },
+  "how": {
+    "syllables": 1,
+    "pos": [
+      "adverb"
+    ]
+  },
+  "of": {
+    "syllables": 1,
+    "pos": [
+      "preposition"
+    ]
+  },
+  "to": {
+    "syllables": 1,
+    "pos": [
+      "preposition"
+    ]
+  },
+  "in": {
+    "syllables": 1,
+    "pos": [
+      "preposition"
+    ]
+  },
+  "on": {
+    "syllables": 1,
+    "pos": [
+      "preposition"
+    ]
+  },
+  "at": {
+    "syllables": 1,
+    "pos": [
+      "preposition"
+    ]
+  },
+  "by": {
+    "syllables": 1,
+    "pos": [
+      "preposition"
+    ]
+  },
+  "for": {
+    "syllables": 1,
+    "pos": [
+      "preposition"
+    ]
+  },
+  "from": {
+    "syllables": 1,
+    "pos": [
+      "preposition"
+    ]
+  },
+  "with": {
+    "syllables": 1,
+    "pos": [
+      "preposition"
+    ]
+  },
+  "without": {
+    "syllables": 2,
+    "pos": [
+      "preposition"
+    ]
+  },
+  "during": {
+    "syllables": 2,
+    "pos": [
+      "preposition"
+    ]
+  },
+  "before": {
+    "syllables": 2,
+    "pos": [
+      "preposition"
+    ]
+  },
+  "if": {
+    "syllables": 1,
+    "pos": [
+      "conjunction"
+    ]
+  },
+  "unless": {
+    "syllables": 2,
+    "pos": [
+      "conjunction"
+    ]
+  },
+  "since": {
+    "syllables": 1,
+    "pos": [
+      "conjunction"
+    ]
+  },
+  "and": {
+    "syllables": 1,
+    "pos": [
+      "conjunction"
+    ]
+  },
+  "but": {
+    "syllables": 1,
+    "pos": [
+      "conjunction"
+    ]
+  },
+  "or": {
+    "syllables": 1,
+    "pos": [
+      "conjunction"
+    ]
+  },
+  "nor": {
+    "syllables": 1,
+    "pos": [
+      "conjunction"
+    ]
+  },
+  "so": {
+    "syllables": 1,
+    "pos": [
+      "conjunction"
+    ]
+  },
+  "as": {
+    "syllables": 1,
+    "pos": [
+      "conjunction"
+    ]
+  },
+  "is": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "am": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "was": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "were": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "be": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "been": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "do": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "did": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "has": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "had": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "could": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "shall": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "should": {
+    "syllables": 1,
+    "pos": [
+      "verb",
+      "auxiliary verb"
+    ]
+  },
+  "too": {
+    "syllables": 1,
+    "pos": [
+      "adverb"
+    ]
+  },
+  "also": {
+    "syllables": 2,
+    "pos": [
+      "adverb"
+    ]
+  },
+  "almost": {
+    "syllables": 2,
+    "pos": [
+      "adverb"
+    ]
+  },
+  "maybe": {
+    "syllables": 2,
+    "pos": [
+      "adverb"
+    ]
+  },
+  "perhaps": {
+    "syllables": 2,
+    "pos": [
+      "adverb"
+    ]
+  },
+  "up": {
+    "syllables": 1,
+    "pos": [
+      "adverb"
+    ]
+  },
+  "no": {
+    "syllables": 1,
+    "pos": [
+      "determiner"
     ]
   }
 }

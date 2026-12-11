@@ -99,6 +99,8 @@ class LinguabaseAnchorPairReviewSampleTests(unittest.TestCase):
             "validation": {"status": "review_required", "review_reasons": ["test review"]},
             "source_evidence": {
                 "dataset": "MorphyNet fixture",
+                "source_name": "MorphyNet fixture",
+                "license": "CC BY-SA 3.0",
                 "source_url": "https://example.org/morphynet",
                 "source_sha256": "a" * 64,
                 "source_rows": [1],
@@ -179,6 +181,8 @@ class LinguabaseAnchorPairReviewSampleTests(unittest.TestCase):
         self.assertEqual(alpha_edges[0]["target_pos"], "adjective")
         self.assertEqual(alpha_edges[0]["partition_status"], "connected")
         self.assertEqual(alpha_edges[0]["source_dataset"], "MorphyNet fixture")
+        self.assertEqual(alpha_edges[0]["source_name"], "MorphyNet fixture")
+        self.assertEqual(alpha_edges[0]["source_license"], "CC BY-SA 3.0")
         self.assertEqual(alpha_edges[0]["source_rows"], [1])
         self.assertFalse(alpha_edges[0]["approved"])
         gamma_edges = json.loads(by_pair[("delta", "gamma")]["morphynet_edge_records_json"])

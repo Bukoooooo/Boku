@@ -171,6 +171,8 @@ def load_selected_graph_edges(graph_path, selected):
             "validation_status": validation.get("status"),
             "review_reasons": validation.get("review_reasons", []),
             "source_dataset": evidence.get("dataset"),
+            "source_name": evidence.get("source_name"),
+            "source_license": evidence.get("license"),
             "source_url": evidence.get("source_url"),
             "source_sha256": evidence.get("source_sha256"),
             "source_rows": evidence.get("source_rows", []),

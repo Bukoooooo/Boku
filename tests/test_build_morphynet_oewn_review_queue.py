@@ -10,12 +10,12 @@ from build_morphynet_oewn_review_queue import build
 class MorphyNetOewnReviewQueueTests(unittest.TestCase):
     def test_complete_exported_graph_coverage_and_three_review_tiers(self):
         graph = {"edges": [
-            {"edge_id":"e1","relation_kind":"derivation","source_lemma":"root","source_pos":"noun","target_lemma":"rooted","target_pos":"adjective","approved":False,"source_evidence":{"rows":[1]},"validation":{"status":"lexically_supported_candidate","review_required":False,"review_reasons":[]}},
-            {"edge_id":"e2","relation_kind":"derivation","source_lemma":"plain","source_pos":"noun","target_lemma":"plainly","target_pos":"adverb","validation":{"status":"review_required","review_required":True,"review_reasons":["endpoint_pos_evidence_needs_review"]}},
-            {"edge_id":"e3","relation_kind":"derivation","source_lemma":"unknown","source_pos":"unknown","target_lemma":"thing","target_pos":"noun"},
+            {"edge_id":"e1","relation_kind":"derivation","source_lemma":"root","source_pos":"noun","source_pos_original":"noun","source_pos_resolution":"source_annotation","target_lemma":"rooted","target_pos":"adjective","target_pos_original":"adjective","target_pos_resolution":"source_annotation","approved":False,"source_evidence":{"rows":[1]},"validation":{"status":"lexically_supported_candidate","review_required":False,"review_reasons":[]}},
+            {"edge_id":"e2","relation_kind":"derivation","source_lemma":"plain","source_pos":"noun","source_pos_original":"noun","source_pos_resolution":"source_annotation","target_lemma":"plainly","target_pos":"adverb","target_pos_original":"adverb","target_pos_resolution":"source_annotation","validation":{"status":"review_required","review_required":True,"review_reasons":["endpoint_pos_evidence_needs_review"]}},
+            {"edge_id":"e3","relation_kind":"derivation","source_lemma":"unknown","source_pos":"unknown","source_pos_original":"unknown","source_pos_resolution":"no_pos_evidence","target_lemma":"thing","target_pos":"noun","target_pos_original":"noun","target_pos_resolution":"source_annotation"},
             {"edge_id":"semantic","relation_kind":"semantic","source_lemma":"x","source_pos":"noun","target_lemma":"y","target_pos":"noun"},
         ]}
-        overlap = {"matches":[{"edge_id":"e1","source_lemma":"ROOT","source_pos":"noun","target_lemma":"rooted","target_pos":"adjective","oewn_derivation_records":[{"sense":"s1"},{"sense":"s2"}]}]}
+        overlap = {"matches":[{"edge_id":"e1","source_lemma":"ROOT","source_pos":"noun","target_lemma":"rooted","target_pos":"adjective","oewn_derivation_records":[{"sense":"s1","target_resolved":"true"},{"sense":"s2","target_resolved":"true"}]}]}
         result = build(graph, overlap)
         self.assertEqual(len(result["records"]), 3)
         self.assertTrue(result["policy"]["complete_exported_graph_derivation_edge_coverage"])
@@ -26,6 +26,10 @@ class MorphyNetOewnReviewQueueTests(unittest.TestCase):
         self.assertEqual(result["stats"]["T3_unresolved_lemma_or_pos"], 1)
         self.assertEqual(result["stats"]["oewn_records_attached"], 2)
         self.assertEqual(result["records"][0]["morphynet_validation_status"], "lexically_supported_candidate")
+        self.assertEqual(result["records"][0]["pos_provenance_status"], "both_source_annotations")
+        self.assertEqual(result["records"][0]["oewn_sense_resolution_status"], "all_target_senses_resolved")
+        self.assertEqual(result["records"][0]["oewn_resolved_target_sense_record_count"], 2)
+        self.assertEqual(result["records"][0]["oewn_unresolved_target_sense_record_count"], 0)
         self.assertFalse(result["records"][0]["morphynet_validation_review_required"])
         self.assertEqual(result["records"][1]["morphynet_validation_status"], "review_required")
         self.assertTrue(result["records"][1]["morphynet_validation_review_required"])
@@ -66,6 +70,31 @@ class MorphyNetOewnReviewQueueTests(unittest.TestCase):
         self.assertEqual(result["stats"]["edges_with_placeholder_endpoint"], 1)
         self.assertEqual(record["human_decision"], "pending")
         self.assertFalse(record["production_approved"])
+
+    def test_member_pos_fallback_and_unresolved_oewn_target_are_not_overstated(self):
+        graph = {"edges": [{
+            "edge_id": "fallback", "relation_kind": "derivation",
+            "source_lemma": "root", "source_pos": "noun",
+            "source_pos_original": "unknown",
+            "source_pos_resolution": "single_member_pos_fallback",
+            "target_lemma": "rooted", "target_pos": "adjective",
+            "target_pos_original": "adjective",
+            "target_pos_resolution": "source_annotation",
+        }]}
+        overlap = {"matches": [{
+            "edge_id": "fallback", "source_lemma": "root", "source_pos": "noun",
+            "target_lemma": "rooted", "target_pos": "adjective",
+            "oewn_derivation_records": [{"target_resolved": "false"}],
+        }]}
+        result = build(graph, overlap)
+        record = result["records"][0]
+        self.assertEqual(record["cross_source_review_tier"], "T1_exact_directed_oewn_corroboration")
+        self.assertEqual(record["source_endpoint_resolution"], "single_member_pos_fallback")
+        self.assertEqual(record["pos_provenance_status"], "member_pos_fallback_present")
+        self.assertEqual(record["oewn_sense_resolution_status"], "unresolved_target_senses_only")
+        self.assertEqual(record["oewn_resolved_target_sense_record_count"], 0)
+        self.assertEqual(record["oewn_unresolved_target_sense_record_count"], 1)
+        self.assertEqual(result["stats"]["edges_with_unresolved_oewn_targets_only"], 1)
 
     def test_pair_mismatch_is_rejected(self):
         graph = {"edges":[{"edge_id":"e1","relation_kind":"derivation","source_lemma":"root","source_pos":"noun","target_lemma":"rooted","target_pos":"adjective"}]}

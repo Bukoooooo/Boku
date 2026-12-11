@@ -25,7 +25,22 @@ def endpoint_resolution(nodes, edge, side):
     pos = edge.get(f"{side}_pos")
     if not lemma or not pos or pos == "unknown":
         return "missing_lemma_or_pos"
-    return "resolved_source_annotation"
+    resolution = edge.get(f"{side}_pos_resolution")
+    if resolution == "source_annotation":
+        return "source_annotation"
+    if resolution == "single_member_pos_fallback":
+        return "single_member_pos_fallback"
+    if resolution == "ambiguous_member_pos":
+        return "ambiguous_member_pos"
+    if resolution == "no_pos_evidence":
+        return "no_pos_evidence"
+    return "resolution_unspecified"
+
+
+UNRESOLVED_ENDPOINT_RESOLUTIONS = {
+    "missing_graph_node", "placeholder_node", "missing_lemma_or_pos",
+    "ambiguous_member_pos", "no_pos_evidence",
+}
 
 
 def build(graph, overlap):
@@ -65,8 +80,8 @@ def build(graph, overlap):
         source_resolution = endpoint_resolution(nodes, edge, "source")
         target_resolution = endpoint_resolution(nodes, edge, "target")
         unresolved = (
-            source_resolution != "resolved_source_annotation"
-            or target_resolution != "resolved_source_annotation"
+            source_resolution in UNRESOLVED_ENDPOINT_RESOLUTIONS
+            or target_resolution in UNRESOLVED_ENDPOINT_RESOLUTIONS
         )
         if unresolved:
             tier = "T3_unresolved_lemma_or_pos"
@@ -75,10 +90,35 @@ def build(graph, overlap):
         else:
             tier = "T2_no_exact_oewn_pair_match"
         oewn_records = match.get("oewn_derivation_records", []) if match else []
+        oewn_resolved = sum(
+            str(record.get("target_resolved", "")).strip().lower() == "true"
+            for record in oewn_records
+        )
+        oewn_unresolved = len(oewn_records) - oewn_resolved
+        if not oewn_records:
+            oewn_sense_resolution = "no_oewn_match"
+        elif oewn_resolved == len(oewn_records):
+            oewn_sense_resolution = "all_target_senses_resolved"
+        elif oewn_resolved == 0:
+            oewn_sense_resolution = "unresolved_target_senses_only"
+        else:
+            oewn_sense_resolution = "mixed_target_sense_resolution"
+
+        if source_resolution in UNRESOLVED_ENDPOINT_RESOLUTIONS or target_resolution in UNRESOLVED_ENDPOINT_RESOLUTIONS:
+            pos_provenance = "unresolved_or_ambiguous"
+        elif "single_member_pos_fallback" in {source_resolution, target_resolution}:
+            pos_provenance = "member_pos_fallback_present"
+        elif source_resolution == target_resolution == "source_annotation":
+            pos_provenance = "both_source_annotations"
+        else:
+            pos_provenance = "resolution_unspecified"
+
         if match and unresolved:
             match_status = "exact_pair_record_present_but_endpoint_unresolved"
+        elif match and oewn_resolved == 0:
+            match_status = "exact_lemma_pos_pair_match_unresolved_oewn_target_only"
         elif match:
-            match_status = "exact_lemma_pos_pair_match"
+            match_status = "exact_lemma_pos_pair_match_with_resolved_oewn_target"
         else:
             match_status = "no_exact_pair_match"
         record = {
@@ -87,8 +127,12 @@ def build(graph, overlap):
             "target_node_id": edge.get("target_node_id"),
             "source_lemma": edge.get("source_lemma"),
             "source_pos": edge.get("source_pos"),
+            "source_pos_original": edge.get("source_pos_original"),
+            "source_pos_resolution": edge.get("source_pos_resolution"),
             "target_lemma": edge.get("target_lemma"),
             "target_pos": edge.get("target_pos"),
+            "target_pos_original": edge.get("target_pos_original"),
+            "target_pos_resolution": edge.get("target_pos_resolution"),
             "morpheme": edge.get("morpheme"),
             "morpheme_type": edge.get("morpheme_type"),
             "graph_review_status": edge.get("review_status"),
@@ -99,9 +143,13 @@ def build(graph, overlap):
             "source_evidence": edge.get("source_evidence"),
             "source_endpoint_resolution": source_resolution,
             "target_endpoint_resolution": target_resolution,
+            "pos_provenance_status": pos_provenance,
             "cross_source_match_status": match_status,
             "cross_source_review_tier": tier,
             "oewn_derivation_record_count": len(oewn_records),
+            "oewn_resolved_target_sense_record_count": oewn_resolved,
+            "oewn_unresolved_target_sense_record_count": oewn_unresolved,
+            "oewn_sense_resolution_status": oewn_sense_resolution,
             "oewn_derivation_records": oewn_records,
             "human_decision": "pending",
             "production_approved": False,
@@ -119,6 +167,12 @@ def build(graph, overlap):
         )
         stats["edges_with_unresolved_endpoint"] += int(unresolved)
         stats["oewn_records_attached"] += len(oewn_records)
+        stats["oewn_resolved_target_sense_records"] += oewn_resolved
+        stats["oewn_unresolved_target_sense_records"] += oewn_unresolved
+        stats["edges_with_unresolved_oewn_target_sense_records"] += int(oewn_unresolved > 0)
+        stats["edges_with_unresolved_oewn_targets_only"] += int(bool(oewn_records) and oewn_resolved == 0)
+        stats[f"pos_provenance:{pos_provenance}"] += 1
+        stats[f"oewn_sense_resolution:{oewn_sense_resolution}"] += 1
 
     if by_id:
         raise ValueError(f"Overlap contains edge IDs absent from graph: {sorted(by_id)[:5]}")
@@ -143,13 +197,16 @@ def build(graph, overlap):
             "oewn_derivation_is_symmetric_and_direction_neutral": True,
             "oewn_cannot_establish_base_to_derived_direction": True,
             "no_direction_or_pos_inference": True,
+            "pos_resolution_provenance_preserved": True,
+            "member_pos_fallback_is_not_source_annotation": True,
+            "oewn_target_sense_resolution_preserved": True,
             "explicit_placeholder_nodes_are_not_treated_as_lexical_endpoints": True,
             "unmatched_edges_are_not_rejected": True,
             "all_human_decisions_remain_pending": True,
             "production_approvals_added": 0,
         },
         "tier_definitions": {
-            "T1_exact_directed_oewn_corroboration": "Legacy tier key: exact lemma-and-POS pair occurs in MorphyNet and OEWN derivational-relatedness records. OEWN's relation is symmetric and does not corroborate base-to-derived direction.",
+            "T1_exact_directed_oewn_corroboration": "Exact lemma-and-POS pair occurs in MorphyNet and OEWN derivational-relatedness records. Inspect endpoint POS provenance and OEWN target-sense resolution; OEWN's relation is symmetric and does not corroborate base-to-derived direction.",
             "T2_no_exact_oewn_pair_match": "Resolved MorphyNet pair has no exact lemma-and-POS pair match in OEWN; this is not negative evidence.",
             "T3_unresolved_lemma_or_pos": "One or more endpoint lemma/POS fields are unresolved, or a graph endpoint is an explicit non-lexical placeholder.",
         },
@@ -183,6 +240,9 @@ def main():
         f"- T2 resolved pair without exact OEWN lemma/POS-pair match: **{s['T2_no_exact_oewn_pair_match']:,}**",
         f"- T3 unresolved lemma/POS: **{s['T3_unresolved_lemma_or_pos']:,}**",
         f"- OEWN relation records attached: **{s['oewn_records_attached']:,}**",
+        f"- OEWN target-sense records resolved: **{s['oewn_resolved_target_sense_records']:,}**",
+        f"- OEWN target-sense records unresolved: **{s['oewn_unresolved_target_sense_records']:,}**",
+        f"- Edges with one or more member-POS fallbacks: **{s.get('pos_provenance:member_pos_fallback_present', 0):,}**",
         "", "T2 is not a rejection category. MorphyNet source direction and POS are preserved exactly. OEWN derivational relatedness is symmetric and supplies no base-to-derived direction. Every record remains pending; no production approval is created.", "",
     ]
     args.report.parent.mkdir(parents=True, exist_ok=True)

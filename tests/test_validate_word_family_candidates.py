@@ -24,6 +24,8 @@ class CrossSourceValidationTest(unittest.TestCase):
                     {"word": "unaccountable", "status": "source_attested_not_in_boku", "pos": ["adjective"]},
                     {"word": "accelerate", "status": "source_attested_not_in_boku", "pos": ["verb"]},
                     {"word": "decelerate", "status": "source_attested_not_in_boku", "pos": ["verb"]},
+                    {"word": "great", "status": "source_attested_not_in_boku", "pos": ["adjective"]},
+                    {"word": "greater", "status": "source_attested_not_in_boku", "pos": ["adjective"]},
                 ],
                 "relationships": [
                     {"source": "walk", "target": "walker", "source_pos": "verb",
@@ -36,6 +38,8 @@ class CrossSourceValidationTest(unittest.TestCase):
                      "target_pos": "adjective", "morpheme": "un", "type": "prefix"},
                     {"source": "accelerate", "target": "decelerate", "source_pos": "verb",
                      "target_pos": "verb", "morpheme": "de", "type": "prefix"},
+                    {"source": "great", "target": "greater", "source_pos": "adjective",
+                     "target_pos": "adjective", "morpheme": "er", "type": "suffix"},
                 ],
             }]}
             (root / "candidates.json").write_text(json.dumps(candidates), encoding="utf-8")
@@ -72,6 +76,10 @@ class CrossSourceValidationTest(unittest.TestCase):
                           edges["walker"]["review_reasons"])
             self.assertIn("possible_inflectional_or_comparative_suffix_needs_review",
                           edges["walked"]["review_reasons"])
+            self.assertIn("possible_inflectional_or_comparative_suffix_needs_review",
+                          edges["greater"]["review_reasons"])
+            self.assertNotIn("possible_inflectional_or_comparative_suffix_needs_review",
+                             edges["walker"]["review_reasons"])
             self.assertIn("prefix_relation_base_not_found_in_target",
                           edges["petrodollar"]["review_reasons"])
             self.assertNotIn("prefix_relation_base_not_found_in_target",

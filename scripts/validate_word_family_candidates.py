@@ -175,7 +175,15 @@ def main():
                 target_member.get("validation_status") == "no_external_source_match"
             ):
                 reasons.append("endpoint_lacks_external_lexical_support")
-            if edge.get("type") == "suffix" and norm(edge.get("morpheme", "")) in POSSIBLE_INFLECTIONAL_SUFFIXES:
+            morpheme = norm(edge.get("morpheme", ""))
+            possible_comparative_er = (
+                edge.get("type") == "suffix" and morpheme == "er"
+                and norm(edge.get("source_pos", "")) == "adjective"
+                and norm(edge.get("target_pos", "")) == "adjective"
+            )
+            if edge.get("type") == "suffix" and (
+                morpheme in POSSIBLE_INFLECTIONAL_SUFFIXES or possible_comparative_er
+            ):
                 reasons.append("possible_inflectional_or_comparative_suffix_needs_review")
             if edge.get("type") == "prefix":
                 base_form = source.replace("-", "")

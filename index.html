@@ -30,6 +30,13 @@ input[type=text]{min-width:0}input:focus,select:focus,button:focus-visible{outli
 .featured-word-heading strong{font-size:14px;letter-spacing:.2px}
 .featured-word-heading span{font-size:12px;color:var(--muted)}
 .featured-word-panel .word-card{margin:0;border-color:var(--accent)}
+.word-open{display:inline-flex;align-items:center;min-width:0;padding:0;border:0;border-radius:4px;background:transparent;color:inherit;text-align:left;line-height:inherit;cursor:pointer;touch-action:manipulation}
+.word-open:hover{border:0;color:var(--accent)}.word-open:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.word-history-panel{margin:12px 0 22px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.word-history-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 8px}
+.word-history-heading strong{font-size:14px;letter-spacing:.2px}.word-history-heading span{font-size:12px;color:var(--muted)}
+.word-history-list{display:grid;gap:10px}.word-history-list .word-card{margin:0}
+.word-history-empty{margin:2px;color:var(--muted);font-size:13px}
 .word-pending-note{margin:10px 2px;padding:9px 11px;border-radius:9px;background:var(--panel2);color:var(--muted);font-size:13px}
 .family-link{cursor:pointer}
 .family-pending{color:var(--muted);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:pointer}
@@ -153,6 +160,10 @@ header .header-nav #addToggle{margin-left:auto}
 <section id="featuredWordPanel" class="featured-word-panel" aria-label="Selected word">
  <div class="featured-word-heading"><strong>Selected Word</strong><span id="featuredWordHint">Your active WordCard</span></div>
  <div id="featuredWordCard" aria-live="polite"></div>
+</section>
+<section id="wordHistoryPanel" class="word-history-panel" aria-label="Recently viewed words">
+ <div class="word-history-heading"><strong>Viewing History</strong><span id="wordHistoryHint">Previous WordCards appear here</span></div>
+ <div id="wordHistoryList" class="word-history-list"><p class="word-history-empty">Words you open will appear here, newest first.</p></div>
 </section>
 <div class="summary" id="summary"></div>
  <nav id="wordPagination" class="pagination" aria-label="Vocabulary pages">
@@ -2435,9 +2446,11 @@ let selectedPendingWord=saved.selectedPendingWord?{
 }:null;
 if(selectedPendingWord)pendingFamilyRecords.set(normalizeWordKey(selectedPendingWord.word),selectedPendingWord);
 let selectedWordId=saved.selectedWordId||selectedPendingWord?.id||words[0]?.id||null;
+let viewHistory=Array.isArray(saved.viewHistory)?saved.viewHistory.filter(value=>typeof value==="string").map(value=>normalizeWordKey(value)).filter(Boolean):[];
+const MAX_VIEW_HISTORY=50;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function persist(){localStorage.setItem(KEY,JSON.stringify({favorites:[...favorites],custom,chunkEdits,progress,partOverrides,highlightPartsDefault,selectedWordId,selectedPendingWord:selectedPendingWord?.word||null}))}
+function persist(){localStorage.setItem(KEY,JSON.stringify({favorites:[...favorites],custom,chunkEdits,progress,partOverrides,highlightPartsDefault,selectedWordId,selectedPendingWord:selectedPendingWord?.word||null,viewHistory}))}
 function wordParts(word){
  const lower=word.toLowerCase();
  const expand=(kind)=>morphs.filter(x=>x[0]===kind).flatMap(x=>x[1].split('/').map(v=>kind==='prefix'?v.trim().replace(/-$/,''):v.trim().replace(/^-/,''))).filter(Boolean);
@@ -2650,32 +2663,49 @@ function renderSelectedWord(){
  $('featuredWordHint').textContent=selected?.pendingFamily?'Family member · vocabulary details pending':'Your active WordCard';
  bindWordCardActions($('featuredWordCard'));
 }
+function findWordBySpelling(spelling){
+ const key=normalizeWordKey(spelling);
+ return words.find(item=>item&&normalizeWordKey(item.word)===key)||null;
+}
+function getOrCreateHistoryWord(spelling){
+ const existing=findWordBySpelling(spelling);
+ if(existing)return existing;
+ const key=normalizeWordKey(spelling);
+ if(!key||!/^[a-z][a-z'-]*$/i.test(String(spelling||'')))return null;
+ if(!pendingFamilyRecords.has(key))pendingFamilyRecords.set(key,{id:'pending-family-'+key,word:String(spelling).trim(),group:0,definition:'',chunks:[String(spelling).trim()],root:String(spelling).trim(),rootExample:'',custom:false,pendingFamily:true});
+ return pendingFamilyRecords.get(key);
+}
+function renderWordHistory(){
+ const list=$('wordHistoryList');
+ const active=getSelectedWord();
+ const activeKey=active?normalizeWordKey(active.word):'';
+ viewHistory=viewHistory.filter((value,index,array)=>value&&value!==activeKey&&array.indexOf(value)===index);
+ const entries=viewHistory.map(getOrCreateHistoryWord).filter(Boolean);
+ list.innerHTML=entries.length?entries.map(renderWordCard).join(''):'<p class="word-history-empty">Words you open will appear here, newest first.</p>';
+ $('wordHistoryHint').textContent=entries.length?entries.length+' previous WordCard'+(entries.length===1?'':'s'):'Previous WordCards appear here';
+ bindWordCardActions(list);
+}
 function resolveWordRecord(id){
  return words.find(item=>item&&item.id===id)||((selectedPendingWord&&selectedPendingWord.id===id)?selectedPendingWord:null);
 }
-function openFamilyWord(target,fromBrowseList){
- const key=normalizeWordKey(target);
- if(!key)return;
- const existing=words.find(item=>item&&normalizeWordKey(item.word)===key);
- if(existing){
-  selectedWordId=existing.id;
-  selectedPendingWord=null;
- }else{
-  if(!/^[a-z][a-z'-]*$/i.test(String(target||'')))return;
-  if(!pendingFamilyRecords.has(key)){
-   pendingFamilyRecords.set(key,{
-    id:'pending-family-'+key,word:String(target).trim(),group:0,definition:'',
-    chunks:[String(target).trim()],root:String(target).trim(),rootExample:'',
-    custom:false,pendingFamily:true
-   });
-  }
-  selectedPendingWord=pendingFamilyRecords.get(key);
-  selectedWordId=selectedPendingWord.id;
+function openWordCard(target,fromBrowseList){
+ const next=getOrCreateHistoryWord(target);
+ if(!next)return;
+ const current=getSelectedWord();
+ const nextKey=normalizeWordKey(next.word);
+ if(current&&normalizeWordKey(current.word)!==nextKey){
+  const currentKey=normalizeWordKey(current.word);
+  viewHistory=[currentKey,...viewHistory.filter(value=>value!==currentKey&&value!==nextKey)].slice(0,MAX_VIEW_HISTORY);
  }
+ selectedWordId=next.id;
+ selectedPendingWord=next.pendingFamily?next:null;
+ viewHistory=viewHistory.filter(value=>value!==nextKey);
  persist();
  renderSelectedWord();
+ renderWordHistory();
  if(fromBrowseList)$('featuredWordPanel').scrollIntoView({behavior:'smooth',block:'start'});
 }
+function openFamilyWord(target,fromBrowseList){openWordCard(target,fromBrowseList);}
 function render(){
  const q=$('search').value.trim().toLowerCase(),f=$('filter').value;
  const list=words.filter(w=>(!q||w.word.toLowerCase().includes(q))&&(f==='all'||(f==='favorites'?favorites.has(BokuWordCard.favoriteKey(w.word)):(f==='custom'?w.custom:!w.custom&&w.group===+f))));
@@ -2691,6 +2721,7 @@ function render(){
  $('prevPage').disabled=currentPage===0;
  $('nextPage').disabled=currentPage>=pageCount-1;
  renderSelectedWord();
+ renderWordHistory();
  bindWordCardActions($('wordList'));
 }
 function bindWordCardActions(container){
@@ -2718,7 +2749,7 @@ function bindWordCardActions(container){
  if(container.dataset.wordCardActionsBound==='true')return;
  container.dataset.wordCardActionsBound='true';
  container.addEventListener('click',event=>{
-  const target=event.target.closest('[data-audio],[data-part-audio],[data-fav],[data-check],[data-edit],[data-family-word]');
+  const target=event.target.closest('[data-audio],[data-part-audio],[data-open-word],[data-fav],[data-check],[data-edit],[data-family-word]');
   if(!target||!container.contains(target))return;
   if(target.hasAttribute('data-audio')){
    const word=resolveWordRecord(target.dataset.audio);
@@ -2726,6 +2757,7 @@ function bindWordCardActions(container){
    return;
   }
   if(target.hasAttribute('data-part-audio')){speak(target.dataset.partAudio);return;}
+  if(target.hasAttribute('data-open-word')){openWordCard(target.dataset.openWord,container.id==='wordList');return;}
   if(target.hasAttribute('data-fav')){
    const word=resolveWordRecord(target.dataset.fav);
    if(!word)return;

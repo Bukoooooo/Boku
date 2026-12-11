@@ -15,7 +15,7 @@
 | redevelop | verb | 1852, explicitly re- “again” + develop. | Strong English prefixal candidate develop#verb → redevelop#verb. |
 | redevelopment | noun | 1830, from re- + development. | Strong noun-based prefixal candidate development#noun → redevelopment#noun; attested earlier than redevelop. |
 | underdeveloped | adjective | 1892, from under + past participle of develop. | Typed prefix-plus-participle relation; distinguish inflectional participle from lexicalized adjective. |
-| undeveloped | adjective | Related form under *develop*; direct entry details not checked here. | Candidate un-/under-? Exact spelling and prefix must be verified; do not conflate with underdeveloped. |
+| undeveloped | adjective | 1736, from un- + past participle of develop. | Typed prefix-plus-participle formation, distinct from underdeveloped. |
 | redeveloped | adjective / participle | Related form under *redevelop*. | Past participle/adjective; keep separate from the verb lemma. |
 
 ## Candidate relation map
@@ -30,7 +30,7 @@
 | redevelopment | noun | development#noun | Explicit re- + development |
 | underdeveloped | adjective | develop#verb participle | Explicit under + past participle |
 | redeveloped | participle/adjective | redevelop#verb | Inflectional participle; lexicalization requires sense evidence |
-| undeveloped | adjective | unresolved | Verify exact source, prefix, and sense before classification |
+| undeveloped | adjective | develop#verb participle | Explicit un- + past participle; typed inflectional/participial relation |
 
 ## Research conclusions
 
@@ -38,7 +38,7 @@
 2. *Developmental* is formed from the noun *development*, not directly from *develop*. This creates a typed branching structure.
 3. *Redevelopment* is recorded as re- + *development* and predates the verb *redevelop*. Do not force the noun under the verb.
 4. *Underdeveloped* is explicitly under- plus a past participle. This is a lexicalized participial adjective candidate, not a new root lemma or a simple derivational suffix.
-5. Keep *undeveloped* distinct from *underdeveloped* until its exact lexical history, prefix, and senses are checked.
+5. *Undeveloped* is explicitly un- + past participle of *develop*, while *underdeveloped* is under- + past participle. These are distinct prefixal forms and must not be conflated.
 6. No graph edge is approved for production.
 
 ## Sources
@@ -52,3 +52,4 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [redevelop](https://www.etymonline.com/word/redevelop)
 - [redevelopment](https://www.etymonline.com/word/redevelopment)
 - [underdeveloped](https://www.etymonline.com/word/under-developed)
+- [undeveloped](https://www.etymonline.com/word/undeveloped)

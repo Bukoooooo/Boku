@@ -189,8 +189,8 @@
     {
       "family_id": "create",
       "etymological_base": "Latin creare (make, bring forth, produce)",
-      "interpretation": "Create derives from Latin creare. Creation is a borrowing from Latin creatio; creator derives from Latin creator; creative is create + -ive; creativity is creative + -ity. Recreate contains re- + create, while recreation has a separate historical path through Latin recreatio/recreare and carries a distinct refreshment sense.",
-      "review_recommendation": "Use create as a modern English anchor for transparent derivatives such as creative, creator, and recreate, but retain the older Latin borrowing paths for creation and recreation. Keep the two senses of recreation distinct and do not infer direct edges solely from shared spelling.",
+      "interpretation": "Create derives from Latin creare. Creation entered through French/Latin as a noun of action from creare; creator is a Latin agent-noun borrowing; creative is an English formation from create + -ive; creativity is creative + -ity. Recreate (create anew) contains English re- + create, while recreation has a separate historical path through Latin recreatio/recreare and a distinct refreshment sense. Keep the senses of recreate/recreation separate.",
+      "review_recommendation": "Use create as a modern English anchor for transparent derivatives such as creative and recreate. Retain creation and creator as historical borrowing branches; keep the two senses of recreation distinct. Do not classify creator as a simple English -or derivative or infer direct edges solely from shared spelling.",
       "human_decision": "pending",
       "sources": [
         {
@@ -267,7 +267,7 @@
     {
       "family_id": "educate",
       "etymological_base": "Latin educare (bring up, rear, educate), related to educere (lead out)",
-      "interpretation": "Educate derives from Latin educare. Education entered through French/Latin as a noun of action from educare; educator is a Latin agent noun; educative uses the Latin past-participial stem + -ive; educational is education + -al. Educable entered from French, and educability is educable + -ity. Uneducated is un- + the past participle; miseducate is mis- + educate. Re-educate is re- + educate.",
+      "interpretation": "Educate derives from Latin educare. Education entered through French/Latin as a noun of action from educare; educator is a Latin agent noun; educative uses the Latin past-participial stem + -ive; educational is education + -al. Educable entered from French, and educability is educable + -ity. Uneducated is un- + the past participle; miseducate is mis- + educate; re-educate is re- + educate.",
       "review_recommendation": "Keep education and educator in historical borrowing relations, distinct from English derivatives. Preserve the French-borrowed educable base and typed participial relations for educated/uneducated. No flat direct-edge chain; all decisions remain pending.",
       "human_decision": "pending",
       "sources": [
@@ -316,8 +316,8 @@
     {
       "family_id": "nation",
       "etymological_base": "Latin natio (birth, origin, kind, people), from natus, past participle of nasci (be born)",
-      "interpretation": "Nation derives from Old French nacion and Latin nationem. National derives from nation and/or French national; nationalize is national + -ize; nationalization is nationalize + -ation; nationalism derives through nationalist + -ism. International adds inter- to national, while denationalize adds de- to nationalize.",
-      "review_recommendation": "Use nation as the historical/modern anchor, but preserve the multiple English branches and layered prefix/suffix constructions. Nationalization, internationalism, and denationalization should not be flattened into direct nation-to-target edges.",
+      "interpretation": "Nation derives from Old French nacion and Latin nationem. National derives from nation and/or French national; nationalize is national + -ize; nationalization is nationalize + -ation. Nationalist is national + -ist and nationalism is nationalist + -ism. International is inter- + national; internationalism, internationalize, and internationalization are formed from international. Denationalize entered through French dénationaliser, with transparent de- + nationalize structure.",
+      "review_recommendation": "Use nation as the historical/modern anchor, but preserve multiple English branches and layered prefix/suffix constructions. Keep denationalize's French borrowing pathway distinct from its transparent prefixal analysis. Do not flatten internationalization, nationalism, or denationalization into direct nation-to-target edges.",
       "human_decision": "pending",
       "sources": [
         {
@@ -414,8 +414,8 @@
     {
       "family_id": "possible",
       "etymological_base": "Latin possibilis (that can be done), from posse (be able)",
-      "interpretation": "Possible entered through Old French from Latin possibilis, from posse. Possibly is possible + -ly; possibility is possible + -ity; impossible is in- (assimilated as im-) + possible; impossibly and impossibility add English suffixes to those branches. The root connection is historical, while the modern prefix and suffix paths remain distinct.",
-      "review_recommendation": "Use possible as the modern English anchor for transparent -ly and -ity derivatives. Keep impossible as a separate negative-prefix branch and do not flatten all forms into direct possible-to-target links.",
+      "interpretation": "Possible entered through Old French from Latin possibilis. Possibly is possible + -ly. Possibility entered through Old French from Latin possibilitas; it is not automatically a modern English possible + -ity formation. Impossible entered through Old French from Latin impossibilis, with Latin in- + possibilis; impossibility has a source-supported English -ity analysis but may also reflect a French model. Potential shares a deeper Latin background but is not a direct derivative of possible.",
+      "review_recommendation": "Use possible as the modern English anchor for the clear -ly branch. Keep possibility as a borrowing/history relation, and preserve the alternative French model for impossibility. Store the shared Latin root for potential separately. All decisions remain pending.",
       "human_decision": "pending",
       "sources": [
         {
@@ -585,8 +585,8 @@
     {
       "family_id": "move",
       "etymological_base": "Latin movere (move, set in motion), through Old French/Anglo-French",
-      "interpretation": "Move derives from Latin movere through Old French/Anglo-French. Movement is move + -ment; movable is a borrowing through Old French movable, later reinforced as move + -able; immovable adds im- to movable. Remove is a separate borrowing from Latin removere (re- + movere), and removal/removable derive through remove. These paths share the historical Latin base but are not all direct English derivations from move.",
-      "review_recommendation": "Represent move and its transparent English suffixal derivatives separately from the historical remove/removal branch. Preserve the re- and im- prefix paths and do not flatten the whole set into move-to-everything edges.",
+      "interpretation": "Move derives through Anglo-French/Old French from Latin movere. Movement entered from Old French movement and Medieval Latin movimentum from movere; do not automatically treat it as a native English move + -ment formation. Movable entered through Old French movable, with possible later English reanalysis; immovable is in- + movable. Remove is a separate borrowing from Latin removere (re- + movere), while removal is remove + -al and removable is remove + -able. Mover is an agent noun from move; unmoved is un- + the past participle.",
+      "review_recommendation": "Keep movement and movable's borrowing histories distinct from productive English suffixation. Preserve the separate remove → removal/removable branch, and type mover as an agent noun and unmoved as a prefix-plus-participle form. Do not flatten all forms into direct move-to-everything edges.",
       "human_decision": "pending",
       "sources": [
         {
@@ -697,8 +697,8 @@
     {
       "family_id": "care",
       "etymological_base": "Old English caru/cearu (sorrow, anxiety, concern), from Proto-Germanic *karō",
-      "interpretation": "Care is inherited from Old English caru/cearu. Careful is care + -ful; carefully is careful + -ly; careless is care + -less; carelessness is careless + -ness; caring and carer have their own English suffixal formations. The older meanings of care included sorrow and anxiety, while the modern senses include attention and concern.",
-      "review_recommendation": "Use care as the modern English anchor and preserve the separate -ful, -less, -ly, -ness, and -er branches. Do not collapse carefulness and carelessness into a single direct edge from care.",
+      "interpretation": "Care is inherited from Old English caru/cearu. Careful is care (noun) + -ful; carefully is careful + -ly; careless is care (noun) + -less; carelessness has an Old English formation from careless + -ness, while the modern negligence sense may be a fresh formation. Caring is a verbal noun and present-participle adjective from care (verb); uncaring is un- + caring. Carer remains pending direct lexical-source verification.",
+      "review_recommendation": "Use separate care noun and verb nodes. Preserve the -ful/-less branches from the noun and the verbal-noun/participle branch from the verb. Do not approve carer from spelling alone; it needs direct lexical evidence.",
       "human_decision": "pending",
       "sources": [
         {
@@ -819,8 +819,8 @@
     {
       "family_id": "organize",
       "etymological_base": "Latin organum (instrument, organ), through Medieval Latin organizare and Old French organiser",
-      "interpretation": "Organize entered through Old French organiser and Medieval Latin organizare, from Latin organum. Organization is a borrowing from Medieval Latin organizationem; organizer is an agent noun from organize; reorganize adds re- to organize; organizational derives from organization + -al. Preserve the older borrowing branch and the later transparent English derivatives.",
-      "review_recommendation": "Use organize as the modern English anchor for transparent derivatives such as organizer and reorganize, but preserve organization as a historical Latin borrowing branch. Keep the suffixal -al branch and prefixal re-/dis- branches distinct.",
+      "interpretation": "Organize entered through Old French organiser and Medieval Latin organizare from Latin organum. Organization is a borrowing from Medieval Latin organizationem; organizer is an agent noun from organize; reorganize is re- + organize. Disorganize entered through French désorganiser; disorganization is a noun of action/state from disorganize. Reorganization has alternative French-borrowing and native-formation pathways.",
+      "review_recommendation": "Use organize as the modern English anchor for transparent derivatives such as organizer and reorganize, but preserve organization as a historical Latin borrowing branch. Keep disorganize's French entry history and reorganization's competing pathways distinct.",
       "human_decision": "pending",
       "sources": [
         {
@@ -964,8 +964,8 @@
     {
       "family_id": "work",
       "etymological_base": "Old English weorc (work, deed) and wyrcan/wircan (work, make, perform), from Proto-Germanic",
-      "interpretation": "Work is inherited from Old English weorc and wyrcan/wircan. Worker is an agent noun from work; workable is work + -able; workability is workable + -ity; workman is work + man; workwoman is a parallel compound; overwork and underwork are prefixal/particle formations; workaholic is a later blend modeled on alcoholic.",
-      "review_recommendation": "Use work as the native English anchor, but preserve suffixal, prefixal, compound, and blend relations separately. Workman/workwoman and workaholic should not be treated as ordinary derivational suffix edges.",
+      "interpretation": "Work is inherited from Old English weorc and wyrcan/wircan. Worker is an agent noun from work (verb); workable is work (verb) + -able; workability is workable + -ity; workman is an Old English work + man compound. Overwork is a prefixal verb with later noun use; workaholic is a later blend modeled on alcoholic. Workwoman is a parallel compound candidate; workless and underwork require direct lexical verification.",
+      "review_recommendation": "Preserve suffixal, prefixal, compound, and blend relations separately. Do not treat workman/workwoman or workaholic as ordinary suffixal derivatives. Keep workless, underwork, and workwoman pending direct source/POS checks.",
       "human_decision": "pending",
       "sources": [
         {
@@ -988,8 +988,8 @@
     {
       "family_id": "run",
       "etymological_base": "Old English rinnan/irnan and ærnan/ear(n)an, related Germanic verbs for running and moving",
-      "interpretation": "Run is a merger of two related Old English verbs, one intransitive and one transitive. Runner is an agent noun; running is a participial/verbal-noun formation; rerun is re- + run; outrun is out- + run; overrun and underrun add their respective particles/prefixes. Preserve the irregular verb forms and do not treat them as separate lemmas.",
-      "review_recommendation": "Use run as the lexical anchor, keep runner and running as separate morphological relations, and preserve re-, out-, over-, and under- branches. Treat past-tense and participial forms as inflectional unless independently lexicalized.",
+      "interpretation": "Run reflects a merger of two related Old English verbs. Runner is an agent noun from run; running is an inflectional participle and verbal noun; rerun is re- + run; outrun and overrun have prefixal histories. Underrun is a seed form whose exact lexical entry and POS require direct verification. Preserve irregular inflectional forms separately.",
+      "review_recommendation": "Use run as the lexical anchor, keep runner and running as separate morphological relation types, and preserve supported re-, out-, and over- branches. Do not infer underrun from spelling without direct lexical evidence. Treat past-tense and participial forms as inflectional unless independently lexicalized.",
       "human_decision": "pending",
       "sources": [
         {
@@ -1017,8 +1017,8 @@
     {
       "family_id": "read",
       "etymological_base": "Old English rædan/gerædan (advise, counsel, interpret, read), from Proto-Germanic *redan",
-      "interpretation": "Read is inherited from Old English rædan/gerædan, originally with senses including advise, counsel, and interpret. Reader is an agent noun; readable is read + -able; readability is readable + -ity; unreadable adds un- to readable; misread and reread add mis- and re- to read. Reading is both a verbal noun and a lexical noun.",
-      "review_recommendation": "Use read as the native anchor but distinguish its irregular inflectional forms from lexicalized derivatives. Preserve the agent, adjective, abstract noun, and prefixal branches, and treat reading as a noun/gerund with POS-sensitive relations.",
+      "interpretation": "Read is inherited from Old English rædan/gerædan, originally with senses including advise, counsel, and interpret. Readable is read + -able; readability is readable + -ity; unreadable is un- + readable; misread and reread add mis- and re- to read. Reading is a verbal noun and lexical noun. Reader is an agent-noun candidate but remains pending direct source/POS verification in this research pass.",
+      "review_recommendation": "Use read as the native anchor but distinguish irregular inflection from lexicalized derivatives. Preserve the adjective, abstract noun, and prefixal branches, and treat reading as a noun/gerund with POS-sensitive relations. Verify reader against its own lexical entry before approval.",
       "human_decision": "pending",
       "sources": [
         {
@@ -1041,8 +1041,8 @@
     {
       "family_id": "write",
       "etymological_base": "Old English writan (score, outline, write), from Proto-Germanic *writanan",
-      "interpretation": "Write is inherited from Old English writan. Writer is an agent noun; writing is a verbal noun/participle; writable is write + -able; rewrite is re- + write; underwrite is under- + write; unwritten adds un- to the participial adjective. Preserve inflectional written separately from lexical derivations.",
-      "review_recommendation": "Use write as the native anchor, with distinct -er, -ing, and -able branches and separate prefixal formations. Do not confuse written with a derivational form; it is an irregular participle that may be lexicalized in adjective use.",
+      "interpretation": "Write is inherited from Old English writan. Writer is an Old English agent noun; writing is a verbal noun/participle; rewrite is re- + write; underwrite is Old English under- + write, a loan-translation of Latin subscribere; underwriter is an agent noun from underwrite; unwritten is un- + the past participle. Writable and writerly require direct lexical/POS verification.",
+      "review_recommendation": "Use write as the native anchor, with distinct agent, verbal-noun, and prefixal branches. Do not confuse written with a derivational form; it is an irregular participle that may be lexicalized in adjective use. Keep writable/writerly pending direct source checks.",
       "human_decision": "pending",
       "sources": [
         {
@@ -1080,8 +1080,8 @@
     {
       "family_id": "learn",
       "etymological_base": "Old English leornian (get knowledge, study, read), from Proto-Germanic *lisnojanan",
-      "interpretation": "Learn is inherited from Old English leornian. Learner is an agent noun; learning is a verbal noun/participle; learned is an irregular participial adjective; unlearn is un- + learn; relearn is re- + learn; learnable is learn + -able. Preserve the irregular past forms and the older sense of study/read.",
-      "review_recommendation": "Use learn as the native anchor and preserve agent, participial, adjective, and prefixal branches. Treat learned as a participial adjective and keep learnedness distinct from the inflectional past tense.",
+      "interpretation": "Learn is inherited from Old English leornian. Learning is a verbal noun; learned is a lexicalized past-participial adjective; learnable is learn + -able; unlearn is un- + learn. Unlearned has historical alternatives, including an older form related to the separate Old English verb læran/lere “teach.” Learner and relearn remain pending direct lexical/POS checks in this research pass.",
+      "review_recommendation": "Use learn as the native anchor and preserve agent, participial, adjective, and prefixal branches. Treat learned as a participial adjective and keep inflectional forms separate. Do not infer learner or relearn solely from spelling; verify direct lexical evidence.",
       "human_decision": "pending",
       "sources": [
         {

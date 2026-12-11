@@ -224,6 +224,22 @@ test('every listed WordCard word directly opens the active card and history stay
   reopened.dom.window.close();
 });
 
+test('homepage history shows three recent WordCards with an expandable full list', async () => {
+  const history = ['beautiful', 'beautifully', 'beauty', 'necessary', 'unnecessary'];
+  const { dom, document } = await createApp({ 'simpleSpellingList.v1': { viewHistory: history } });
+  const list = document.querySelector('#wordHistoryList');
+  const toggle = document.querySelector('#toggleWordHistory');
+  assert.equal(list.querySelectorAll('.word-card').length, 3, 'only the three most recent history entries should appear initially');
+  assert.ok(!toggle.classList.contains('hidden'), 'show-all control should appear when more than three entries exist');
+  assert.equal(toggle.textContent, 'Show all history');
+  toggle.click();
+  assert.equal(list.querySelectorAll('.word-card').length, 5, 'show-all should reveal the full history');
+  assert.equal(toggle.textContent, 'Show less');
+  toggle.click();
+  assert.equal(list.querySelectorAll('.word-card').length, 3, 'show-less should restore the compact homepage history');
+  dom.window.close();
+});
+
 test('homepage shows only the active WordCard and history until search or category browsing is requested', async () => {
   const { dom, window, document } = await createApp();
   const browse = document.querySelector('#wordBrowsePanel');

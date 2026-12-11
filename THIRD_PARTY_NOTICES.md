@@ -83,3 +83,20 @@ advertising or publicity pertaining to distribution of the software
 and/or database. Title to copyright in this software, database and
 any associated documentation shall at all times remain with
 Princeton University and LICENSEE agrees to preserve same.
+
+
+4. Google Books Ngram frequency wordlist
+The Boku frequency ordering uses a filtered selection from the `david47k/top-english-wordlists` compilation, which identifies Google Books Ngram English data set version 20120701 (years 1950-2012) as its source.
+Source: https://github.com/david47k/top-english-wordlists
+The compilation is licensed under Creative Commons Attribution 3.0 Unported (CC BY 3.0): https://creativecommons.org/licenses/by/3.0/ . Attribution: David47k, top-english-wordlists, based on Google Books Ngram English data set version 20120701. Boku uses a filtered selection of the source list.
+
+5. Dictionary definitions and related lexical fields
+The Boku README identifies `nightblade9/simple-english-dictionary` as the immediate data source. Its README says its data files are outputs from `tusharlock10/Dictionary`. The Tushar repository's `data_maker.py` imports `nltk.corpus.wordnet` and generates definitions, hypernym context, examples, synonyms, and antonyms from WordNet synsets. NLTK's `wordnet` corpus manifest identifies that corpus as WordNet 3.0.
+Sources:
+- https://github.com/nightblade9/simple-english-dictionary
+- https://github.com/nightblade9/simple-english-dictionary/blob/main/LICENSE
+- https://github.com/tusharlock10/Dictionary
+- https://github.com/tusharlock10/Dictionary/blob/master/data_maker.py
+- https://github.com/tusharlock10/Dictionary/blob/master/LICENSE
+- https://github.com/nltk/nltk_data/blob/gh-pages/packages/corpora/wordnet.xml
+The two GitHub repositories display MIT licences for their code/packaging. Those repository-level MIT notices do not replace the Princeton WordNet licence for the underlying WordNet-derived lexical data; see section 3 above. The exact NLTK corpus build snapshot used by the upstream generator is not pinned, so retain WordNet 3.0 as the identified data source while recording the exact extraction snapshot as unknown.

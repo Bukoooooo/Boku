@@ -51,3 +51,35 @@ The repository root currently has no `LICENSE` file. `THIRD_PARTY_NOTICES.md` re
 2. Audit the history of POS labels for any Brown/syllpos-derived values. If none remain, remove the legacy Brown notice; if any remain, document their exact scope and do not use them commercially without permission.
 3. Continue using WordNet 3.1 for POS metadata only with its existing Princeton notice.
 4. Do not add a repository-wide licence without the project owner's explicit choice.
+
+
+## Vocabulary frequency and dictionary-definition sources
+
+### Google Books Ngram wordlist
+
+Boku's README identifies `david47k/top-english-wordlists` as the source of word-frequency ordering. Its README says the compilation derives from Google Books Ngram English data set version 20120701, years 1950-2012, and is licensed CC BY 3.0. Boku uses a filtered selection. Attribution should name David47k and the Ngram dataset/version, link the CC BY 3.0 licence, and identify Boku's filtering.
+
+Sources:
+- https://github.com/david47k/top-english-wordlists
+- https://creativecommons.org/licenses/by/3.0/
+
+### Dictionary definitions and related lexical fields
+
+The Boku README points to `nightblade9/simple-english-dictionary`. That repository's README says its files are outputs from `tusharlock10/Dictionary`. Tushar's `data_maker.py` imports `nltk.corpus.wordnet` and builds meanings, hypernym context, examples, synonyms, and antonyms from WordNet synsets. NLTK's `wordnet` corpus manifest identifies the corpus as WordNet 3.0.
+
+The nightblade9 and Tushar repositories each display MIT licences for their own repositories/code. Those MIT notices do not supersede the underlying Princeton WordNet licence for the generated lexical data. The WordNet 3.0 licence is already reproduced in section 3 of `THIRD_PARTY_NOTICES.md`. The Tushar generator does not pin the NLTK corpus release or exact corpus snapshot, so the source lineage is WordNet 3.0 but the precise extraction snapshot remains unknown.
+
+Sources:
+- https://github.com/nightblade9/simple-english-dictionary
+- https://github.com/nightblade9/simple-english-dictionary/blob/main/LICENSE
+- https://github.com/tusharlock10/Dictionary
+- https://github.com/tusharlock10/Dictionary/blob/master/data_maker.py
+- https://github.com/tusharlock10/Dictionary/blob/master/LICENSE
+- https://github.com/nltk/nltk_data/blob/gh-pages/packages/corpora/wordnet.xml
+
+### Actions
+
+1. Preserve CC BY 3.0 attribution for the Google Books Ngram-derived frequency list and identify the filtered selection.
+2. Preserve the Princeton WordNet 3.0 notice for definitions and related lexical fields, separately from WordNet 3.1 POS metadata.
+3. Treat the exact NLTK WordNet snapshot used by the upstream definition generator as unpinned. Do not claim a precise build revision unless it can be recovered from historical source files or regenerated with a pinned NLTK corpus snapshot.
+4. Do not treat the wrapper repositories' MIT licences as replacing the WordNet data licence.

@@ -34,8 +34,8 @@
     {
       "family_id": "necessary",
       "etymological_base": "Latin necesse",
-      "interpretation": "Necessary derives from Latin necessarius via Old French; necessarily is necessary + -ly; unnecessary is un- + necessary. Necessity entered through Old French from Latin necessitas. Necessitate entered through Medieval Latin necessitatus from necessitare, itself from Latin necessitas. The forms share a Latin historical base, but necessity is not thereby the English immediate parent of necessitate.",
-      "review_recommendation": "Keep necessary → necessarily and necessary → unnecessary as distinct English derivational candidates. Keep necessity and necessitate linked through a shared Latin historical source, not a directed English necessity → necessitate edge. All decisions remain pending.",
+      "interpretation": "Necessary derives from Latin necessarius via Old French; necessarily is necessary + -ly; unnecessary is un- + necessary. Necessity entered through Old French from Latin necessitas. Necessitate entered through Medieval Latin necessitatus from necessitare, itself from Latin necessitas. MorphyNet contains a candidate necessity#noun → necessitate#verb edge with an -ate analysis, but etymological history does not establish that this is a direct modern English derivation; preserve it as a source-attributed candidate pending human adjudication.",
+      "review_recommendation": "Keep necessary → necessarily and necessary → unnecessary as distinct English derivational candidates. Preserve the MorphyNet necessity → necessitate candidate with its original source annotation, but keep it pending and do not present it as an accepted English derivation unless review establishes that interpretation. Shared Latin necessitas ancestry belongs in a separate historical relation layer. All decisions remain pending.",
       "human_decision": "pending",
       "sources": [
         {

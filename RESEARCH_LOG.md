@@ -445,3 +445,14 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Added `docs/CURATED_FAMILY_SEED_EDGE_AND_POS_AUDIT.md`. Recommendation: keep curated memberships as a separate reviewable family-membership layer, and exclude them from claims about directed derivational paths. Preserve the existing curated list as a discovery source; do not auto-promote or delete it.
 - No source rows, POS metadata, decisions, graph edges, production files, or `main` were modified.
 
+
+
+## 2026-12-11 | Combining-form queue expansion and 11 new preliminary assessments
+
+- Compared the 319-entry combining-form research ledger with the #1083 queue of 330 exact edge IDs. All 319 prior IDs remain; 11 new edge IDs were added.
+- Researched the 11 new edges and appended source-linked preliminary assessments to `data/research/combining_form_edge_decisions.json`: 5 likely valid combining-form compounds and 6 requiring sense/layer review.
+- The five direct candidates are `pathogenic → cytopathogenic`, `theism → monotheism`, `phoneme → morphophoneme`, `phonemic → morphophonemic`, and `phonemics → morphophonemics`.
+- The six retained for sense review are `theist → monotheist`, `theistic → monotheistic`, `theism → polytheism`, `theist → polytheist`, `theistic → polytheistic`, and `gnostic → telegnostic`. Their dictionary etymologies indicate layered formation or competing historical segmentation rather than a straightforward immediate base-to-target edge.
+- All 11 entries retain `human_decision=pending`, `edge_approved=false`, and `production_approved=false`. Total ledger is now 330 entries. Added `docs/COMBINING_FORM_NEW_EDGES_1083_ASSESSMENT.md`.
+- Expected compiled preliminary counts after successful validation: 318 likely valid, 12 needs sense review, 0 pending; all 330 human decisions pending, 0 approved. Await workflow verification.
+

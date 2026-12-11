@@ -1427,6 +1427,25 @@ body.layout-wireframe #topicsSection:not(.hidden),body.layout-wireframe #buildSe
  body.layout-wireframe #wordBrowsePanel #wordList .word-card .word{font-size:14px}
 }
 
+
+/* Three-panel Browse: keep the alphabet selector on its own full-width row. */
+body.layout-three-panel #wordToolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0 0 14px;padding:0;background:transparent;border:0}
+body.layout-three-panel #wordToolbar .field:first-child{display:none}
+body.layout-three-panel #wordToolbar .field{min-width:0;width:100%;padding:0}
+body.layout-three-panel #wordToolbar #search{width:100%;min-height:44px}
+body.layout-three-panel #wordBrowsePanel{width:100%;min-width:0;margin:14px 0 24px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:visible}
+body.layout-three-panel #wordBrowsePanel .browse-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+body.layout-three-panel #wordBrowsePanel .browse-heading h2{min-width:0;font-size:clamp(19px,2vw,24px)}
+body.layout-three-panel #wordBrowsePanel #wireframeCategory{flex:0 1 210px;min-width:150px;max-width:100%;min-height:42px}
+body.layout-three-panel #wordBrowsePanel .summary{margin:6px 2px 12px;line-height:1.45}
+body.layout-three-panel #wordBrowsePanel #wordList{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));align-content:start;gap:8px;width:100%;min-width:0;margin:0}
+body.layout-three-panel #wordBrowsePanel #wordList .browse-alphabet{grid-column:1/-1;width:100%;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 5px;padding:9px}
+body.layout-three-panel #wordBrowsePanel #wordList .browse-alphabet button{flex:0 0 34px;min-width:34px;min-height:34px;padding:4px}
+body.layout-three-panel #wordBrowsePanel #wordList .browse-word-tile{min-width:0;width:100%;min-height:42px;overflow-wrap:anywhere}
+body.layout-three-panel #wordBrowsePanel #wordList .browse-empty{grid-column:1/-1;margin:0;padding:16px;background:var(--panel2);border-radius:10px}
+@media(max-width:900px){body.layout-three-panel #wordBrowsePanel{padding:14px}body.layout-three-panel #wordBrowsePanel #wordList{grid-template-columns:repeat(auto-fill,minmax(135px,1fr))}}
+@media(max-width:600px){body.layout-three-panel #wordBrowsePanel .browse-heading{align-items:stretch}body.layout-three-panel #wordBrowsePanel #wireframeCategory{flex:1 1 100%;width:100%}body.layout-three-panel #wordBrowsePanel #wordList{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}}
+
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><button type="button" id="mobileHeaderSearch" class="mobile-header-search" aria-label="Search words"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span>Search</span></button></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>

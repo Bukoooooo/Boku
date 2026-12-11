@@ -1091,3 +1091,10 @@
 - Expanded the use-family case study with the curated forms `reuse`, `reusable`, and `reuseable`.
 - Confirmed *reuse* is re- + use in both verb and noun uses; *reusable* is re- + usable; *reuseable* is an alternative spelling of *reusable*, not a separate derivational lemma.
 - Updated the primary evidence ledger and kept all decisions pending. No vocabulary or graph data changed.
+
+
+## 2026-12-12: Completed move curated-group form coverage
+
+- Expanded the move-family case study to include the full curated group's remaining forms: *moved*, *remover*, and *unmoved*.
+- Classified *moved* as an inflectional past/participle form, *unmoved* as un- + past participle, and *remover* as a candidate agent noun still requiring direct lexical/POS evidence.
+- Updated the primary source ledger for the participial form; all human decisions remain pending. No active vocabulary or graph data changed.

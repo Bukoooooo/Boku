@@ -374,3 +374,14 @@
 - Updated the research-only `minibus#noun → midibus#noun` preassessment from `DIRECT_AFFIXATION` to `ANALOGICAL_OR_CONTRASTIVE`, based on the independent academic formation-shape evidence.
 - The record remains E3 and `candidate_for_acceptance_review`; it is not an approval. The unresolved question now explicitly asks whether the relation should be represented as a model-word/contrastive coinage rather than a direct derivational edge.
 - No human decision or production edge was created.
+
+
+## 2026-12-11: P1/P2 boundary preassessment consistency and etymology refinements
+
+- Added the missing `proposal_tier: P1` field to 30 P1 preassessment records so tier statistics no longer omit the entire P1 group.
+- Reclassified `inspection → adspection` from direct affixation to a shared-etymological-base candidate. Latin dictionaries attest parallel `adspectio` from `adspicio` and `inspectio` from `inspicio`, both sharing `specio`; the English veterinary borrowing route remains unresolved. The exact direct English edge is no longer recommended.
+- Changed the exact `recruit#noun → decruit#verb` proposal to a POS-mismatch review. Independent linguistic discussion supports the verb pair `recruit → decruit`, not the annotated noun-to-verb edge.
+- Changed the flattened `capsule → encapsulation` and `accompany → unaccompanied` proposals to rejection-review recommendations for the direct edges, while retaining their documented layered paths as possible family structures.
+- Downgraded `retrodict` and `chronoportation` to E2/insufficient evidence pending independent formation or coinage corroboration.
+- Refined `multiversity`'s next action to preserve its analogical/contrastive analysis and uncertainty about first-use attribution.
+- All changes are provisional research preassessments only. No human decision, approval, or production edge was created.

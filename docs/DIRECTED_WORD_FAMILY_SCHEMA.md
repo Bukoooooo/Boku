@@ -81,6 +81,8 @@ A single flat "related words" list is not sufficient. Store the relationship typ
 | Conversion | A noun used as a verb without an overt affix | Directed `conversion` edge only when the direction is evidenced. |
 | Compounding | `fire + wood → firewood` | Separate `compounding` relation, not affixation. Preserve each constituent. |
 | Inflection | `great → greater`, `clean → cleanest`, `bite → biting` | Separate inflection/form layer. Do not place comparative, plural, tense, or participle forms in the derivational family tree. |
+| Orthographic or allomorphic variant | British/American spelling variants or documented alternate forms | Store in a separate variant layer; do not present a spelling variant as a new derivational child. |
+| Analogical or contrastive formation | A form created by analogy with another word or pattern | Keep as a reviewed formation/evidence note. It is not automatically a derivational family edge. |
 | Sibling derivations | `like → unlike` and `likely → unlikely`; `correspond → correspondence` and `correspond → correspondingly` | Link each form to its supported common base. Do not create a direct sibling-to-sibling edge. |
 | Shared etymological base | `ecstasy / ecstatic`, `continuum / discontinuous`, `arrive / river` | Family-level `shared_etymological_base` membership only when the historical base is documented. Do not infer a direct English derivation or its direction. |
 | Borrowing or cognate relation | English forms descended from related forms in another language | Keep in a separately labelled historical/etymological layer. |

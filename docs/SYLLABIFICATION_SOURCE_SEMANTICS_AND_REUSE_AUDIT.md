@@ -244,3 +244,14 @@ The audit found no existing unresolved mismatches, no unverified values without 
 The 983 unambiguous values are research candidates only. Do not overwrite current metadata automatically. Resolve dialect and pronunciation policy first, manually review the eight variant words and 176 manual cases, and source the 45 existing estimates plus the two conflicting overrides. The audit is coverage/count evidence only; it does not provide orthographic syllable boundaries and does not generate Boku visual spelling chunks.
 
 **Artifact:** workflow #1145, artifact ID `16526005595`, `build/boku-syllable-coverage-audit.json` and `build/boku-syllable-coverage-audit.md`.
+
+
+## 11. CMUdict / pysyllables licensing clarification
+
+The syllable-count source used for the audit has two separate licensing layers:
+
+- The **pysyllables package code** is published under the MIT License. Its README says its bundled count table is generated from the CMU Pronouncing Dictionary by counting lexical stress markers: https://github.com/voberoi/pysyllables and https://pypi.org/project/pysyllables/
+- The **underlying CMU Pronouncing Dictionary data** is Carnegie Mellon University material. The current CMUdict repository supplies a BSD-2-Clause-style license requiring the copyright notice, conditions, and disclaimer to be retained in source redistributions and reproduced in binary-distribution documentation/materials: https://github.com/cmusphinx/cmudict/blob/master/LICENSE
+- CMU's README explicitly says research and commercial use are unrestricted and requests acknowledgement of the dictionary's origin when it is used or redistributed: https://github.com/cmusphinx/cmudict
+
+**Reuse decision:** The MIT license on the pysyllables code should not be treated as replacing the CMUdict terms for the derived syllable-count data. If Boku redistributes CMUdict-derived counts, preserve the CMU copyright/license notice and disclaimer and acknowledge Carnegie Mellon University. Keep the pinned source revision and checksums with the generated data. The current audit only reports coverage and does not import or overwrite Boku metadata.

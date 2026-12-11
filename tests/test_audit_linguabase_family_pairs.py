@@ -55,7 +55,8 @@ class LinguabaseFamilyPairAuditTests(unittest.TestCase):
             self.assertEqual(pair["morphynet_evidence_status"], "mixed_active_and_quarantined_morphynet_evidence")
             self.assertEqual(pair["directionality"], "undirected")
             self.assertEqual(pair["source_oriented_morphynet_headword_to_relative_rows"], "1")
-            self.assertEqual(pair["source_oriented_morphynet_relative_to_headword_rows"], "1")
+            self.assertEqual(pair["source_oriented_morphynet_relative_to_headword_rows"], "0")
+            self.assertEqual(pair["source_oriented_quarantined_morphynet_relative_to_headword_rows"], "1")
             self.assertEqual(pair["human_decision"], "pending")
             self.assertEqual(pair["approved"], "false")
             stats = json.loads(summary.read_text(encoding="utf-8"))["stats"]
@@ -80,7 +81,7 @@ class LinguabaseFamilyPairAuditTests(unittest.TestCase):
                 "headword_affix_like", "relative_affix_like",
             ]
             base = ["word", "words", "same-row", "1", "core", "no_morphynet_pair_match",
-                    "no_directed_pair_match", "no_directed_pair_match", "false", "false", "false", "false", "false", "false"]
+                    "no_directed_pair_match", "no_directed_pair_match", "no_directed_pair_match", "false", "false", "false", "false", "false", "false"]
             duplicate = ["word", "worded", "same-row", "1", "core", "no_morphynet_pair_match",
                          "no_directed_pair_match", "false", "false", "false", "false", "false", "false"]
             with gzip.open(source, "wt", encoding="utf-8", newline="") as fh:

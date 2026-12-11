@@ -106,7 +106,7 @@ class FamilyMembershipPriorityQueueTests(unittest.TestCase):
             with gzip.open(output, "rt", encoding="utf-8", newline="") as stream:
                 result = list(csv.DictReader(stream, delimiter="\t"))
             self.assertEqual(len(result), 4)
-            self.assertEqual([item["source_row_id"] for item in result], ["1", "2", "3"])
+            self.assertEqual([item["source_row_id"] for item in result], ["1", "2", "3", "4"])
             self.assertEqual(result[0]["undirected_pair_membership_count"], "2")
             self.assertEqual(result[1]["undirected_pair_membership_count"], "2")
             self.assertEqual(result[0]["has_affix_like_endpoint"], "true")

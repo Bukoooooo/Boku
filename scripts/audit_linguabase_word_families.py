@@ -291,7 +291,7 @@ def audit(args):
               "- The source relatives list mixes inflections, derivations, and etymological kin without POS or direction.",
               "- A MorphyNet pair match is cross-source corroboration, not automatic approval.",
               "- Active and quarantined MorphyNet pair matches and directions are recorded separately; a mixed pair remains explicitly mixed.",
-              "- Direction diagnostics are partitioned by graph status; quarantined directions never contribute to active-direction counts."
+              "- Direction diagnostics are partitioned by graph status; quarantined directions never contribute to active-direction counts.",
               "- Multi-word, capitalization, affix-like, missing-vocabulary, and ambiguous candidates remain reviewable records.",
               "- Every output membership retains its original source row number and remains pending."]
     args.report.parent.mkdir(parents=True, exist_ok=True)

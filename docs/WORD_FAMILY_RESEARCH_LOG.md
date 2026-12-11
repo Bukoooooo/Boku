@@ -882,3 +882,12 @@
 - Corrected the necessary-family interpretation to explicitly reject an unsupported direct English *necessity → necessitate* edge, and corrected the move-family note to treat *movement* as an Old French/Medieval Latin borrowing rather than a straightforward English *move + -ment* coinage.
 - Preserved all 31 `human_decision` fields as `pending`. No edge approvals, graph changes, seed changes, or production data were made.
 - The evidence ledger remains a source-backed research aid, not a human decision or approval file.
+
+
+## 2026-12-12: Refined differentiate and educate source coverage
+
+- Confirmed *undifferentiated* is un- + the past participle of *differentiate*, so it belongs in a typed participial/prefix relation rather than an unresolved adjective derivation.
+- Confirmed *educator* as a Latin agent noun from the past-participial stem of *educare*, *educative* as Latin participial stem + -ive, *educability* as *educable + -ity*, *uneducated* as un- + past participle, and *miseducate* as mis- + educate.
+- Updated both case studies and the primary external-evidence ledger while keeping all human decisions pending.
+- No graph edges, seeds, human decisions, approvals, or production data changed.
+- Sources: Online Etymology Dictionary entries for undifferentiated, differentiate, differentiation, educator, educative, educational, educability, uneducated, and miseducate (accessed 2026-12-12).

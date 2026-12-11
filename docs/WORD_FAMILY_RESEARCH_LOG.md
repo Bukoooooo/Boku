@@ -385,3 +385,10 @@
 - Downgraded `retrodict` and `chronoportation` to E2/insufficient evidence pending independent formation or coinage corroboration.
 - Refined `multiversity`'s next action to preserve its analogical/contrastive analysis and uncertainty about first-use attribution.
 - All changes are provisional research preassessments only. No human decision, approval, or production edge was created.
+
+
+## 2026-12-11: Decruitment business-sense corroboration
+
+- Added independent HRM textbook and literature-review sources to the P2 research note.
+- The workforce-reduction sense of `decruitment` is used as the organizational counterpart to recruitment in management textbooks and a 2017 succession-planning literature review. This strengthens the business-sense formation analysis.
+- The audiology use remains a separate technical sense with independent specialist history. The updated preassessment explicitly requires separate sense metadata and remains pending for human review.

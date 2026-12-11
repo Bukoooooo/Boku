@@ -3485,9 +3485,11 @@ if ('serviceWorker' in navigator) {
 <script>
 (function(){
  const bar=document.getElementById('mobileBottomNav');
+ const headerSearch=document.getElementById('mobileHeaderSearch');
  const panel=document.getElementById('mobileMorePanel');
  const more=document.getElementById('mobileMoreToggle');
  if(!bar||!panel||!more)return;
+ if(headerSearch)headerSearch.addEventListener('click',()=>{const browse=document.getElementById('tabBrowse');if(browse)browse.click();bar.querySelectorAll('button[data-target]').forEach(b=>b.classList.toggle('active',b.dataset.target==='tabBrowse'));more.classList.remove('active');closeMore();});
  function closeMore(){panel.classList.add('hidden');more.setAttribute('aria-expanded','false')}
  function activate(id){
   const target=document.getElementById(id);

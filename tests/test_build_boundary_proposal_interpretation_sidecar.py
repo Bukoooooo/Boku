@@ -1,11 +1,11 @@
 import copy
 import sys
 import unittest
-from pathlib import Path
+from pathlib import Path\nfrom tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_boundary_proposal_interpretation_sidecar import build
+from build_boundary_proposal_interpretation_sidecar import build, read_research_notes
 
 
 def fixture():
@@ -75,6 +75,22 @@ class InterpretationSidecarTests(unittest.TestCase):
         audit["records"].append(copy.deepcopy(audit["records"][0]))
         with self.assertRaises(ValueError):
             build(proposal, audit, shape)
+
+    def test_research_notes_link_by_exact_pair_and_keep_links_unverified(self):
+        proposal, audit, shape = fixture()
+        with TemporaryDirectory() as tmp:
+            note = Path(tmp) / "P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+            note.write_text(
+                "| `root#noun → unrooted#adjective` | [Etymology](https://example.test/word) confirms a formation. | Direct formation. |\\n",
+                encoding="utf-8",
+            )
+            notes = read_research_notes([note])
+            result = build(proposal, audit, shape, notes)
+        record = result["records"][0]
+        self.assertEqual(len(record["research_note_links"]), 1)
+        self.assertEqual(record["research_note_links"][0]["source_links_as_recorded"][0]["url"], "https://example.test/word")
+        self.assertFalse(record["research_note_links"][0]["source_links_independently_verified"])
+        self.assertEqual(result["stats"]["proposals_with_linked_research_notes"], 1)
 
     def test_source_row_snapshot_is_retained_verbatim(self):
         proposal, audit, shape = fixture()

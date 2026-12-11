@@ -409,3 +409,16 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - This establishes a genuine historical etymological component connection, but not necessarily a direct contemporary English `nim#verb → withername#noun` derivation. The exact MorphyNet row remains `nim\twithername\tV\tN\twither\tprefix`; preserve V→N and do not rewrite the source record.
 - Updated the #1083 seven-proposal audit memo. Recommended interpretation route: historical formation/shared etymological base, with POS-history caveat; still pending and no E-level or approval change entered.
 
+
+
+## 2026-12-11 | Seven-proposal follow-up source classification
+
+- Completed a second source pass on all seven proposals introduced by the expanded canonical vocabulary anchor set.
+- `shall → chell` and `could → chud` are documented West Country historical contractions, not ordinary derivational formations; preserve raw target POS U for both.
+- `enclave → exclave` has explicit historical dictionary evidence for formation by substituting `ex-` for `en-`, independently corroborated by Collins. Route as analogical/contrastive formation, not a routine productive prefix family link.
+- `logia → eulogy` is explained by Greek `eu + -logia` through Latin/Greek borrowing; evidence supports a combining constituent, not English `logia` as immediate lexical parent.
+- `nim → withername` has historical evidence for the `wither- + nim/nam` element relationship through Old Norse/Old English; the row's V→N annotation should not be read as proof of a direct modern English verb-to-noun edge.
+- `perturbative → nonpertubative` has a dictionary-derived entry for the exact spelling and an explicit `non- + perturbative` analysis, but the target spelling is nonstandard relative to `nonperturbative`; preserve exact source form and seek independent lexical verification.
+- `acridine → nitracrine` is supported as a technical chemical derivative/member of acridines by PubChem/ChEBI and peer-reviewed chemistry literature, but exact word-formation and learner-facing family status remain unresolved.
+- Expanded the #1083 audit memo with sources and interpretation routes. No formal E-level change, human decision, production edge, or approval was entered; the sidecar remains E0/pending for all 195.
+

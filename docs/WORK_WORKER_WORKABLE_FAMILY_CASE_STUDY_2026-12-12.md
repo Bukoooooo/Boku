@@ -17,7 +17,7 @@
 | unworkability | noun | Listed as a related form under *unworkable*. | Candidate unworkable#adjective → unworkability#noun; verify lexical/POS row. |
 | overwork | verb / noun | Verb from 1520s, over- + work (verb); noun from 1819, from the verb. | Prefixal verb plus later noun conversion. |
 | workaholic | noun | 1961, coined from work (noun) + second element abstracted from *alcoholic*. | Blending/analogical formation, not a normal suffix family edge. |
-| workman | noun | Seed form; exact source details not checked in this pass. | Compound work + man, not suffixal derivative. |
+| workman | noun | Middle English *werkman*, from Old English *weorcmsnn*, work + man. | Old English compound; not a suffixal derivative. |
 | workwoman | noun | Seed form; exact source details not checked in this pass. | Compound work + woman. |
 | workless | adjective | Seed form; direct lexical source not checked in this pass. | Candidate work + -less; hold pending source evidence. |
 | underwork | verb / noun | Seed form; direct source entry not checked in this pass. | Candidate prefixal form; hold pending source evidence. |
@@ -35,7 +35,8 @@
 | overwork#noun | noun | overwork#verb | Later noun use |
 | workaholic | noun | work#noun | Blend/analogical coinage |
 | working | participle/adjective | work#verb | Inflectional participle; lexicalized adjective senses separate |
-| workman / workwoman | noun | work + man/woman | Compounds |
+| workman | noun | Old English work + man | Explicit compound |
+| workwoman | noun | work + woman | Compound; exact historical entry not checked in this pass |
 | workless | adjective | work#noun | Candidate; source check required |
 | underwork | verb/noun | work | Candidate; source check required |
 
@@ -46,7 +47,7 @@
 3. *Unworkable* is explicitly un- + *workable*. The abstract noun *unworkability* should be attached to the adjective if the lexical record confirms it.
 4. *Overwork* is a prefixal verb and later noun; preserve POS-specific nodes.
 5. *Workaholic* is a playful blend modeled on *alcoholic*, not a normal derivation. Do not force it into an ordinary suffix rule.
-6. *Workman* and *workwoman* are compounds. The seed forms *workless* and *underwork* remain unverified in this pass.
+6. *Workman* is an Old English compound. *Workwoman* is transparently parallel but needs its own lexical check; *workless* and *underwork* remain unverified in this pass.
 7. No edge is approved for production.
 
 ## Sources
@@ -58,3 +59,4 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [workable](https://www.etymonline.com/word/workable)
 - [overwork](https://www.etymonline.com/word/overwork)
 - [workaholic](https://www.etymonline.com/word/workaholic)
+- [workman](https://www.etymonline.com/word/workman)

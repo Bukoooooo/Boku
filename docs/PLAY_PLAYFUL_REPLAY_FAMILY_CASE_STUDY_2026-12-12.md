@@ -9,7 +9,7 @@
 |---|---|---|---|
 | play | verb | Middle English *pleien*, from Old English *plegan/plegian*, from Proto-West Germanic. Ultimate etymology uncertain. | Inherited Germanic verb. |
 | play | noun | Middle English *pleie*, from Old English *plega*, from or related to the verb. | Separate noun node; base for noun-based adjectives. |
-| player | noun | Seed form; exact source entry not retrieved in this pass. | Candidate agent noun from play#verb; hold for direct lexical confirmation. |
+| player | noun | Old English *plegere*, agent noun from *play* (verb). | Strong inherited English agent-noun relation play#verb → player#noun. |
 | playful | adjective | Early 13th century, from play (noun) + -ful. | Strong candidate play#noun → playful#adjective. |
 | playfully | adverb | Listed as a related form under *playful*. | Candidate playful#adjective → playfully#adverb; verify direct lexical/POS record. |
 | playfulness | noun | Listed as a related form under *playful*. | Candidate playful#adjective → playfulness#noun; verify direct lexical/POS record. |
@@ -40,7 +40,7 @@
 2. *Playable* changed meaning: its earliest recorded sense “playful, sportive” is obsolete; the modern “capable of being played” sense is later. Preserve sense history.
 3. *Playmate* is a compound, not an *-er* or *-ful* derivative. *Player* needs direct source verification in this pass.
 4. *Replay* is transparently re- + play; the noun use is later than the verb. Do not merge noun and verb POS records.
-5. *Playfulness*, *playfully*, *playability*, and *replayable* remain candidates pending exact lexical/POS checks. No edge is approved for production.
+5. *Player* is an Old English agent noun from the verb *play*. *Playfulness*, *playfully*, *playability*, and *replayable* remain candidates pending exact lexical/POS checks. No edge is approved for production.
 
 ## Sources
 
@@ -51,3 +51,4 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [playable](https://www.etymonline.com/word/playable)
 - [replay](https://www.etymonline.com/word/replay)
 - [playmate](https://www.etymonline.com/word/playmate)
+- [player](https://www.etymonline.com/word/player)

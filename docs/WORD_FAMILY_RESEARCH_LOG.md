@@ -496,3 +496,10 @@
 - Other pairs are layered or sense-sensitive: `father#noun → fathered#verb`, `bite#noun → biting#verb`, and `James#noun → Jameson#noun`.
 - The sample also includes a plausible historical derivation `hand → handsome` and a historical/orthographic pair `dower → dowry`.
 - These are sample-specific observations. They confirm that active MorphyNet corroboration cannot replace POS, sense, inflection, and relation-type adjudication.
+
+
+### MorphyNet POS enrichment added to anchor review sample
+
+- The deterministic P1/P2 sample now joins selected pairs to the directed MorphyNet graph.
+- Each sampled row carries exact source/target lemma and POS, original POS annotation/resolution, morpheme type/label, graph partition/reason, validation review reasons, MorphyNet source row IDs, source checksum, and approval state.
+- The sample summary records the directed-graph checksum and selected-pair edge coverage. This makes POS and inflection review practical without treating Linguabase's undirected membership as directional.

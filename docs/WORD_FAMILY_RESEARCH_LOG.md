@@ -474,3 +474,9 @@
 
 - The sampled pair `inveterate ↔ venerate` is not a word family: *inveterate* comes from Latin `inveteratus` / `vetus` (“old”), while *venerate* comes from Latin `venerari` / `venus` (“revere, love, desire”).
 - This is an orthographic resemblance, not shared derivation or etymology. The example is recorded in the Linguabase semantics gate as a concrete no-auto-surfacing case.
+
+
+### Linguabase shared-root case: solid/solidarity
+
+- The sampled pair `solid/solidarity` is historically related through Latin `solidus`, but *solidarity* entered English from French `solidarité` via `solidaire` and `solide`.
+- This is a shared etymological base, not a direct English `solid → solidarity` derivation. Keep it out of the direct derivational graph unless a separate historical/cognate relation type is supported.

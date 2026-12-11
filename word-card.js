@@ -38,7 +38,8 @@
     }] : []);
 
     var chunks = Array.isArray(source.chunks) ? source.chunks.slice() : [spelling];
-    var pos = Array.isArray(meta.pos) ? meta.pos.slice() : [];
+    var posSource = Array.isArray(meta.pos) ? meta.pos : (Array.isArray(source.pos) ? source.pos : (Array.isArray(source.partsOfSpeech) ? source.partsOfSpeech : []));
+    var pos = posSource.map(function (item) { return String(item); }).filter(Boolean);
     var syllableCount = Number(meta.syllables) || null;
     var morphology = meta.morphology && typeof meta.morphology === 'object' ? meta.morphology : {};
 
@@ -148,7 +149,7 @@
     var chunks = record.visualChunks.items.map(esc).join(' – ');
     var family = opts.familyHtml || '';
     var groupLabel = record.legacy.pendingFamily ? 'Family word · details pending' : (record.legacy.custom ? 'Your word' : 'Group ' + esc(record.legacy.group));
-    var partControl = '<span class="part-toggle" role="button" tabindex="0" data-parts-toggle="' + esc(record.id) + '" aria-pressed="' + String(showParts) + '" aria-disabled="' + String(!parts.length) + '"' +
+    var partControl = '<span class="part-toggle" role="button" tabindex="0" data-parts-toggle="' + esc(record.id) + '" aria-label="Toggle prefix and suffix highlighting" aria-pressed="' + String(showParts) + '" aria-disabled="' + String(!parts.length) + '"' +
       ' title="' + (parts.length ? 'Toggle verified prefix and suffix highlighting' : 'No verified prefix or suffix data is available for this word yet') + '">i</span>';
 
     var pendingNotice = record.legacy.pendingFamily ? '<p class="word-pending-note">This word is connected to the family, but its vocabulary entry has not been added or verified yet.</p>' : '';

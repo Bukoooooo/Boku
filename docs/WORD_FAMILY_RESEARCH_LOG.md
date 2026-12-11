@@ -873,3 +873,12 @@
 - Kept *denationalize*'s French borrowing pathway distinct from its transparent de- + nationalize structure.
 - No graph edges, seeds, human decisions, approvals, or production data changed.
 - Sources: Online Etymology Dictionary entries for nation, national, nationalist, nationalism, nationality, international, internationalism, internationalize, internationalization, and denationalize (accessed 2026-12-12).
+
+
+## 2026-12-12: Expanded primary named-family source evidence ledger
+
+- Updated `data/research/named_family_external_evidence.json` with individually verified lexical source records for the necessary, value, nation, care, govern, play, run, work, write, develop, move, communicate, and employ families.
+- Added direct entry provenance for previously unresolved forms including *player*, *runner*, *workman*, *writer*, *rewrite*, *underwrite*, *underwriter*, *undeveloped*, *underdeveloped*, *mover*, *unmoved*, *removal*, *communicator*, *telecommunication*, *misgovern*, *uncaring*, *carelessness*, and several nation/value/employ derivatives.
+- Corrected the necessary-family interpretation to explicitly reject an unsupported direct English *necessity → necessitate* edge, and corrected the move-family note to treat *movement* as an Old French/Medieval Latin borrowing rather than a straightforward English *move + -ment* coinage.
+- Preserved all 31 `human_decision` fields as `pending`. No edge approvals, graph changes, seed changes, or production data were made.
+- The evidence ledger remains a source-backed research aid, not a human decision or approval file.

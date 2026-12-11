@@ -121,7 +121,7 @@ class InterpretationSidecarTests(unittest.TestCase):
             result = build(proposal, audit, shape, read_research_notes([note]))
         self.assertEqual(result["stats"]["proposals_with_linked_research_notes"], 1)
         self.assertEqual(result["records"][0]["research_note_links"][0]["recorded_pair"],
-                         "could#verb → chud#unknown")
+                         "could#verb → chud#verb")
         self.assertEqual(result["records"][0]["endpoints"]["target_pos_as_proposed"], "verb")
         self.assertEqual(result["records"][0]["source_snapshot"]["audit_source_rows"][0]["source_record"]["target_pos"], "unknown")
 

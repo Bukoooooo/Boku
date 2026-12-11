@@ -53,8 +53,7 @@ test('does not highlight guessed or unverified word parts', () => {
   const html = WordCard.render(record, { showParts: true });
   assert.equal(html.includes('word-part-prefix'), false);
   assert.equal(html.includes('word-part-suffix'), false);
-  assert.ok(html.includes('>i</span>'));
-  assert.match(html, /part-toggle[^>]*aria-disabled="true"/);
+  assert.equal(html.includes('part-toggle'), false, 'unverified words should not show a misleading morphology control');
 });
 
 test('highlights only explicitly verified morphology when enabled', () => {
@@ -147,7 +146,7 @@ test('renders visible part of speech and the compact speaker icon', () => {
   assert.match(html, /aria-label="Part of speech">Adjective/);
   assert.match(html, /data-audio="v7"/);
   assert.ok(html.includes('data:image/png;base64,'));
-  assert.ok(html.includes('>i</span>'));
+  assert.equal(html.includes('>i</span>'), false, 'the old information icon should not be rendered');
 });
 
 test('highlights only source-backed morphology records from the metadata dataset', () => {

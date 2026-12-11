@@ -219,6 +219,7 @@ def build(args):
             "filters": [
                 "P1: both endpoints already occur in Boku",
                 "P2: one Boku endpoint plus active MorphyNet pair corroboration",
+                "self-membership pairs excluded from this word-level sample",
                 "multiword endpoint pairs excluded from this word-level sample",
                 "affix-like endpoint pairs excluded from this word-level sample",
             ],
@@ -229,6 +230,8 @@ def build(args):
             "relation_type_not_inferred": True,
             "morphynet_corroboration_is_not_approval": True,
             "all_source_membership_provenance_preserved": True,
+            "self_membership_pairs_excluded_from_sample": True,
+            "self_memberships_remain_in_full_queue": True,
             "multiword_and_affix_like_rows_remain_in_full_queue": True,
             "sample_is_not_approval": True,
             "human_approvals": 0,

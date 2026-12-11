@@ -29,6 +29,14 @@ Sources:
 - https://github.com/nltk/nltk_data/blob/gh-pages/DATASET-LICENSES.md
 - https://listings.lib.msu.edu/public-corpora/cd421/manuals/brown/INDEX.HTM
 
+## WordNet 3.1 packaging and licence label
+
+The `moos/wordnet-db` README identifies its database files as WordNet 3.1. The repository's LICENSE file is headed `WordNet Release 3.0`, because that is the upstream Princeton licence text supplied with the package. Boku's use of WordNet 3.1 data with the Princeton WordNet licence notice is therefore not a version mismatch. The package wrapper's MIT licence is separate from the underlying WordNet database licence.
+
+Sources:
+- https://github.com/moos/wordnet-db
+- https://github.com/moos/wordnet-db/blob/master/LICENSE
+
 ## Repository-level licence boundary
 
 The repository root currently has no `LICENSE` file. `THIRD_PARTY_NOTICES.md` records selected third-party terms but does not declare a licence for Boku's own code or data. Do not infer an overall Boku licence or source compatibility from the repository being public. The project owner must make a separate licensing decision before adopting reciprocal, share-alike, or non-commercial datasets.

@@ -50,7 +50,7 @@ Current Boku provenance check:
 3. WordNet lexical part-of-speech data
 WordNet 3.1 lexical index data is distributed through the moos/wordnet-db project.
 Source: https://github.com/moos/wordnet-db
-The WordNet database is provided under the Princeton University WordNet license:
+The moos/wordnet-db README identifies the bundled database files as WordNet 3.1. Its LICENSE file is headed 'WordNet Release 3.0'; that is the heading of the upstream licence text, not the database version. The WordNet database is provided under the Princeton University WordNet license:
 
 WordNet Release 3.0
 

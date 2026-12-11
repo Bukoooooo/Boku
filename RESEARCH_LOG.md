@@ -515,3 +515,5 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Current Boku `word-metadata.json` declares WordNet 3.1 and manual tagging as POS sources, and no standalone syllpos/Brown wordlist directory exists. Brown is therefore treated as legacy/unverified provenance, not a confirmed current production dependency. No Brown data was imported or changed.
 - Added `docs/THIRD_PARTY_DATA_PROVENANCE_AND_LICENSE_REVIEW.md` and corrected the Brown wording in `THIRD_PARTY_NOTICES.md`. No application data or `main` branch changed.
 - Sources: https://github.com/cmusphinx/cmudict/blob/master/LICENSE ; https://github.com/voberoi/pysyllables ; https://github.com/mewo2/syllpos ; https://github.com/nltk/nltk_data/blob/gh-pages/packages/corpora/brown.xml ; https://listings.lib.msu.edu/public-corpora/cd421/manuals/brown/INDEX.HTM
+
+- Confirmed the WordNet 3.1/3.0 label distinction: moos/wordnet-db packages WordNet 3.1 data while its bundled Princeton licence file is titled WordNet Release 3.0. Kept the database version and licence-document version explicit in the notices.

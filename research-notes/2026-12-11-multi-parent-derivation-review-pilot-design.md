@@ -115,3 +115,12 @@ Do not proceed to bulk review or production export if:
 ## Next reproducible task
 
 Regenerate the current validation and multi-parent profile from the research branch, emit a deterministic stratified sample manifest with all incoming edge IDs, and verify the manifest against the exact source graph. Only then begin manual edge review. Keep all decisions pending until a reviewer explicitly records them.
+
+
+## 2026-12-11 sampling-unit clarification
+
+The executable pilot sample now treats the **target lemma/WordCard spelling** as the sampling unit, not an individual POS-specific graph node. If a spelling has multiple target nodes (for example, noun and verb analyses), the sample selects the spelling once and retains every incoming edge to every POS node.
+
+Target-level anomaly, POS-conflict, inflection, and competing-affix flags inspect all incoming edges, including non-pilot context edges. The clean/review-required sampling bucket, however, describes the ten pilot-affix edges only. Non-pilot context edges remain attached and their review-required/non-review-required counts are reported separately. This avoids treating a clean pilot edge as proof that every other incoming analysis for the same WordCard is clean.
+
+The lower-risk comparison stratum is only a no-higher-priority-flag comparison group. It is not a confidence rating or an approval.

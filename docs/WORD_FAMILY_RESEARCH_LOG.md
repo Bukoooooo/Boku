@@ -1013,3 +1013,11 @@
 - Key findings: *rely → reliable → reliability* with negative branch *unreliable*; *responsibility* from *responsible* and *irresponsible* as in- + responsible; *success* predates English *succeed* and is a Latin borrowing; *variety/various/variation/variable* have French/Latin borrowing histories; *wonderful* derives from wonder (noun) while *wonderment* derives from wonder (verb).
 - Twelve of the 24 curated-only family anchors now have case-study coverage (including differ and inform already documented elsewhere); twelve remain.
 - No curated membership, active vocabulary, metadata, graph edges, human decisions, or production data changed.
+
+
+## 2026-12-12: Third curated-only family extension batch
+
+- Added [CURATED_FAMILY_EXTENSION_CASE_STUDIES_3_2026-12-12.md](CURATED_FAMILY_EXTENSION_CASE_STUDIES_3_2026-12-12.md) for friend, comfort, depend, appear, accept, and apply.
+- Key findings: *friendly* and *friendship* are separate derivatives of friend; *comfortable* and *acceptable* entered through French/Latin rather than simple modern English suffixation; *dependable* is depend + -able while *dependent/dependence* have borrowing histories; *appearance* is borrowed while *disappear → disappearance* is an English branch; *application/applicant* have Latin histories while *applicable → inapplicable* is a typed English branch.
+- Eighteen of the 24 curated-only families now have source-led case-study coverage. Six remain: believe, explain, know, science, strong, and train.
+- No curated membership, active vocabulary, metadata, graph edges, human decisions, or production data changed.

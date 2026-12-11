@@ -1,0 +1,110 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const test = require('node:test');
+
+const root = path.resolve(__dirname, '..');
+const source = fs.readFileSync(path.join(root, 'word-card.js'), 'utf8');
+const context = { window: {} };
+vm.runInNewContext(source, context, { filename: 'word-card.js' });
+const WordCard = context.window.BokuWordCard;
+
+test('adapts legacy words into the canonical WordCard model', () => {
+  const record = WordCard.createRecord('beautiful', {
+    pos: ['adjective'],
+    syllables: 3
+  }, {
+    id: 'v1',
+    word: 'beautiful',
+    group: 1,
+    definition: 'Pleasing to the senses or mind.',
+    chunks: ['Bea', 'Uti', 'Ful']
+  });
+
+  assert.equal(record.schemaVersion, 1);
+  assert.equal(record.id, 'v1');
+  assert.equal(record.displaySpelling, 'Beautiful');
+  assert.deepEqual(Array.from(record.grammar.partsOfSpeech), ['adjective']);
+  assert.equal(record.syllables.count, 3);
+  assert.equal(record.syllables.division, null);
+  assert.deepEqual(Array.from(record.visualChunks.items), ['Bea', 'Uti', 'Ful']);
+  assert.equal(record.meanings[0].definition, 'Pleasing to the senses or mind.');
+});
+
+test('keeps visual chunks separate from authentic syllable data', () => {
+  const record = WordCard.createRecord('example', { syllables: 3 }, {
+    id: 'v2', word: 'example', chunks: ['Ex', 'Am', 'Ple']
+  });
+
+  assert.deepEqual(Array.from(record.visualChunks.items), ['Ex', 'Am', 'Ple']);
+  assert.equal(record.syllables.count, 3);
+  assert.equal(record.syllables.division, null);
+});
+
+test('does not highlight guessed or unverified word parts', () => {
+  const record = WordCard.createRecord('beautiful', {}, {
+    id: 'v3', word: 'beautiful', chunks: ['Bea', 'Uti', 'Ful']
+  });
+
+  const html = WordCard.render(record, { showParts: true });
+  assert.equal(html.includes('word-part-prefix'), false);
+  assert.equal(html.includes('word-part-suffix'), false);
+  assert.equal(html.includes('Prefix / Suffix'), false);
+});
+
+test('highlights only explicitly verified morphology when enabled', () => {
+  const record = WordCard.createRecord('beautiful', {
+    morphology: {
+      verification: 'verified',
+      segments: [{
+        type: 'suffix', text: 'ful', start: 5, end: 8, verification: 'verified'
+      }]
+    }
+  }, {
+    id: 'v4', word: 'beautiful', chunks: ['Bea', 'Uti', 'Ful']
+  });
+
+  const enabled = WordCard.render(record, { showParts: true });
+  const disabled = WordCard.render(record, { showParts: false });
+  assert.match(enabled, /word-part-suffix/);
+  assert.match(enabled, /Prefix \/ Suffix/);
+  assert.equal(disabled.includes('word-part-suffix'), false);
+});
+
+test('supports multiple meanings without requiring them for legacy words', () => {
+  const record = WordCard.createRecord('light', {}, {
+    id: 'v5',
+    word: 'light',
+    meanings: [
+      { definition: 'The natural agent that makes things visible.' },
+      { definition: 'Not heavy.' }
+    ]
+  });
+
+  const html = WordCard.render(record);
+  assert.match(html, /natural agent/);
+  assert.match(html, /Not heavy/);
+});
+
+test('escapes word and definition content before rendering', () => {
+  const record = WordCard.createRecord('<script>', {}, {
+    id: 'v6', word: '<script>', definition: '<img src=x onerror=alert(1)>',
+    chunks: ['<script>']
+  });
+
+  const html = WordCard.render(record);
+  assert.equal(html.includes('<script>'), false);
+  assert.match(html, /&lt;script&gt;/);
+  assert.match(html, /&lt;img/);
+});
+
+test('all inline scripts in index.html remain syntactically valid', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const scripts = Array.from(html.matchAll(/<script([^>]*)>([\\s\\S]*?)<\\/script>/gi));
+  assert.ok(scripts.length >= 2, 'expected application and service-worker scripts');
+  for (const match of scripts) {
+    if (/\\bsrc\\s*=/.test(match[1])) continue;
+    assert.doesNotThrow(() => new Function(match[2]), 'inline script should parse');
+  }
+});

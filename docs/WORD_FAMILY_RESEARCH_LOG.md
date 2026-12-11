@@ -343,3 +343,11 @@
 - Named-family edge-cut audit examined 715 anchor pairs. It found 206 one-edge cuts, 181 two-edge cuts, and 78 three-edge cuts at or below the configured threshold; 119 cases involve placeholder cut endpoints. These structural cuts prioritize review but do not prove a linguistic family boundary.
 - Quarantined-edge alternate-path audit reviewed 14 edges: 6 have 8 alternative directed paths, while 8 have none. No quarantined edge was promoted.
 - MorphyNet source-base anomaly audit found 35 candidates: 19 concatenation-like source anomalies and 16 generic prefix placeholders. Thirty candidate bases are OEWN-attested, five are not; all 35 remain pending.
+
+
+## 2026-12-11: ViC/Buckeye phonetic syllabification benchmark review
+
+- Added a ViC syllabified-dictionary assessment to `docs/SYLLABIFICATION_SOURCE_SEMANTICS_AND_REUSE_AUDIT.md`.
+- A published dissertation reports a 10,444-word phonetic syllabification dictionary based on Fisher/Kahn onset-maximization principles, attested consonant clusters, and no ambisyllabicity, with some manual corrections.
+- The underlying Buckeye Corpus is publisher-designated noncommercial, requires registration, and cannot be hosted for unrestricted public access. Do not import ViC/Buckeye-derived records into Boku's public or potentially commercial dataset without separate permission.
+- The method remains a useful literature reference for a phonetic syllabification candidate algorithm; it is not a written syllable division source.

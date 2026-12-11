@@ -52,3 +52,9 @@ Scope: public-source checks of the 19 proposals routed as `SOURCE_ANOMALY` in th
 3. Check whether source records for the technical and combining-form cases preserve intended morphological segmentation separately from lexical derivation.
 4. Retrieve the original Wiktionary entry/revision or extraction-code evidence for the counterpart cases before proposing any source-row reconciliation.
 5. Keep all cases pending until the proposal-level evidence and original source-row semantics are reconciled.
+
+## Follow-up update: previously unchecked targets
+
+The initial batch marked `unisex` and `amain` as not independently checked. Both have now been checked in `docs/MORPHYNET_PLACEHOLDER_TARGET_FORMATION_VERIFICATION_BATCH_2.md`:
+- `unisex`: Wiktionary supports uni- + sex, and MorphyNet has an exact same-target/same-affix/same-POS counterpart row `sex → unisex` (row 206968).
+- `amain`: Wiktionary supports a- + main for the adverb, but the counterpart TSV row `main → amain` is tagged as a verb. The POS conflict remains unresolved, and the verb has a separate Spanish etymology.

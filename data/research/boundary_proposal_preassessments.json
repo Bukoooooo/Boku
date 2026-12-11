@@ -569,7 +569,9 @@
       "formation_path": "de- + recruit; the target is explicitly analyzed as a coined prefixed verb.",
       "supporting_evidence": "The cited lexical entry explicitly analyzes decruit as de- + recruit.",
       "contrary_evidence": "The source noun-to-target verb POS transition needs careful annotation.",
-      "unresolved_questions": "Confirm the source noun sense and the target verb sense.",
+      "unresolved_questions": [
+        "Confirm the source noun sense and the target verb sense."
+      ],
       "next_research_action": "Review as a coined direct prefixal formation with a noun-to-verb POS transition.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -589,7 +591,9 @@
       "formation_path": "de- + recruitment.",
       "supporting_evidence": "The lexical entry explicitly analyzes decruitment as de- + recruitment.",
       "contrary_evidence": "A distinct technical audiology sense should not be merged with unrelated senses.",
-      "unresolved_questions": "Verify the audiology sense and preserve sense-specific metadata.",
+      "unresolved_questions": [
+        "Verify the audiology sense and preserve sense-specific metadata."
+      ],
       "next_research_action": "Review as a direct prefixal formation with a separate technical sense.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -609,7 +613,9 @@
       "formation_path": "mid- + minibus.",
       "supporting_evidence": "The lexical source explicitly analyzes midibus as mid- + minibus.",
       "contrary_evidence": "The term is specialized transport vocabulary.",
-      "unresolved_questions": "Preserve the vehicle-size sense and usage label.",
+      "unresolved_questions": [
+        "Preserve the vehicle-size sense and usage label."
+      ],
       "next_research_action": "Review as a direct coined prefixal formation.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -630,7 +636,9 @@
       "formation_path": "ex- + intelligence; coined as a contrastive term.",
       "supporting_evidence": "The cited source records the coinage by Ian Stewart and Jack Cohen in 1997 and explicitly gives ex- + intelligence.",
       "contrary_evidence": "The term is a coined theoretical contrast, not a general-purpose everyday derivative.",
-      "unresolved_questions": "Preserve the coined sense and attribution.",
+      "unresolved_questions": [
+        "Preserve the coined sense and attribution."
+      ],
       "next_research_action": "Review as a direct coined prefixal formation.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -650,7 +658,9 @@
       "formation_path": "retro- + predict.",
       "supporting_evidence": "The cited lexical evidence explicitly analyzes retrodict as retro- + predict.",
       "contrary_evidence": "The target is a specialized coined verb.",
-      "unresolved_questions": "Preserve the technical sense and register.",
+      "unresolved_questions": [
+        "Preserve the technical sense and register."
+      ],
       "next_research_action": "Review as a direct coined prefixal formation.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -670,7 +680,9 @@
       "formation_path": "A contrastive technical coinage formed by replacing the prefixal pattern in inclusion with trans-.",
       "supporting_evidence": "The source note documents transclusion as a coined term modeled on inclusion.",
       "contrary_evidence": "The formation is analogical/prefix-substitution, not ordinary addition of a prefix to the complete source.",
-      "unresolved_questions": "Decide whether contrastive prefix substitution belongs in a separate relation layer.",
+      "unresolved_questions": [
+        "Decide whether contrastive prefix substitution belongs in a separate relation layer."
+      ],
       "next_research_action": "Keep as an analogical technical relation, not a standard derivational edge.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -691,7 +703,9 @@
       "formation_path": "A coined form using prototype as a model and clipping/reanalyzing its initial element.",
       "supporting_evidence": "The source note records the coinage and its prototype model.",
       "contrary_evidence": "The target is not a routine prefixal derivative of the whole word prototype.",
-      "unresolved_questions": "Preserve the coined sense and determine whether the clipped model relation merits its own type.",
+      "unresolved_questions": [
+        "Preserve the coined sense and determine whether the clipped model relation merits its own type."
+      ],
       "next_research_action": "Keep as a coined clipped/analogical relation.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -711,7 +725,9 @@
       "formation_path": "Nanobody is a technical category name; antibody is a semantic/category comparison, not an established immediate morphological base.",
       "supporting_evidence": "The note documents nanobody as an attested technical term.",
       "contrary_evidence": "No reliable evidence establishes direct derivation from the complete word antibody.",
-      "unresolved_questions": "Check the exact coinage and whether antibody is only a semantic model.",
+      "unresolved_questions": [
+        "Check the exact coinage and whether antibody is only a semantic model."
+      ],
       "next_research_action": "Do not add a derivational edge; retain only a possible technical category relation.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -731,7 +747,9 @@
       "formation_path": "ad- + inspection, with a specialized coined sense.",
       "supporting_evidence": "The available lexical analysis explicitly identifies the prefixal formation.",
       "contrary_evidence": "The current evidence is largely Wiktionary-derived and needs stronger historical or specialist corroboration.",
-      "unresolved_questions": "Seek an independent historical dictionary or primary technical source.",
+      "unresolved_questions": [
+        "Seek an independent historical dictionary or primary technical source."
+      ],
       "next_research_action": "Keep in the acceptance-review queue pending stronger corroboration.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -752,7 +770,9 @@
       "formation_path": "The historical relationship is through an older Germanic form/element, not modern English forth + affix.",
       "supporting_evidence": "Historical lexical sources support a relationship through older forms.",
       "contrary_evidence": "The modern adjective forth is not the immediate base of afford.",
-      "unresolved_questions": "Resolve the exact Old English sense and POS pathway.",
+      "unresolved_questions": [
+        "Resolve the exact Old English sense and POS pathway."
+      ],
       "next_research_action": "Keep as a historical etymological relationship, not a direct family edge.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -774,7 +794,9 @@
       "formation_path": "A Scots dialectal adjective built through a participial intermediate and be- prefixation.",
       "supporting_evidence": "The note records the historical Scots form and its participial pathway.",
       "contrary_evidence": "The source sense is Scots 'weep', not the common modern English sense of greet; the target is dialectal and layered.",
-      "unresolved_questions": "Preserve dialect, sense, and participial intermediate.",
+      "unresolved_questions": [
+        "Preserve dialect, sense, and participial intermediate."
+      ],
       "next_research_action": "Keep as a historical dialectal layered relation, not a standard English derivative.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -796,7 +818,9 @@
       "formation_path": "The historical target is built through an inflected form of the verb sweat plus for-; the source proposal uses the noun sweat.",
       "supporting_evidence": "The note documents the historical inflected-base pathway.",
       "contrary_evidence": "The proposed noun-to-adjective edge is not a direct prefixation of the noun sweat.",
-      "unresolved_questions": "Verify the historical verb and participial form before representing the path.",
+      "unresolved_questions": [
+        "Verify the historical verb and participial form before representing the path."
+      ],
       "next_research_action": "Keep as an inflectional/historical relation, not a direct derivational edge.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -817,7 +841,9 @@
       "formation_path": "A clipped/contracted form from demi-reputation.",
       "supporting_evidence": "The source note documents the phrase-like intermediate and the target's historical sense.",
       "contrary_evidence": "The target is not a simple prefixal derivative of the complete noun reputation.",
-      "unresolved_questions": "Preserve the intermediate phrase and historical sense.",
+      "unresolved_questions": [
+        "Preserve the intermediate phrase and historical sense."
+      ],
       "next_research_action": "Keep as a clipping/lexicalization relation.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -838,7 +864,9 @@
       "formation_path": "A contrastive coinage/wordplay modeled on dismemberment.",
       "supporting_evidence": "The note records the target as a deliberate contrastive formation.",
       "contrary_evidence": "It is not a routine productive re- prefixation of the complete source.",
-      "unresolved_questions": "Preserve the playful/contrastive sense and usage context.",
+      "unresolved_questions": [
+        "Preserve the playful/contrastive sense and usage context."
+      ],
       "next_research_action": "Keep as a non-derivational wordplay relation.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -858,7 +886,9 @@
       "formation_path": "chrono- + teleportation.",
       "supporting_evidence": "The note explicitly documents the coined prefixal formation.",
       "contrary_evidence": "The target is specialized and coined.",
-      "unresolved_questions": "Preserve the technical/fantastical sense and coinage context.",
+      "unresolved_questions": [
+        "Preserve the technical/fantastical sense and coinage context."
+      ],
       "next_research_action": "Review as a direct coined prefixal formation.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -879,7 +909,9 @@
       "formation_path": "Meta- plus a clipped/reanalyzed constituent from universe, forming metaverse.",
       "supporting_evidence": "The note documents the coinage and the universe constituent.",
       "contrary_evidence": "The complete word universe is not preserved as a simple unmodified base.",
-      "unresolved_questions": "Preserve the clipping and coinage analysis.",
+      "unresolved_questions": [
+        "Preserve the clipping and coinage analysis."
+      ],
       "next_research_action": "Keep as a coined clipped-constituent relation.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -900,7 +932,9 @@
       "formation_path": "A blend of astro- and a clipped constituent from navigation.",
       "supporting_evidence": "The note documents the blend and its technical use.",
       "contrary_evidence": "The complete word navigation is not the direct base.",
-      "unresolved_questions": "Preserve the clipped blend and technical sense.",
+      "unresolved_questions": [
+        "Preserve the clipped blend and technical sense."
+      ],
       "next_research_action": "Keep as a blend/coinage relation.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -921,7 +955,9 @@
       "formation_path": "A historical phrase-based formation; the target is not simply a- + the modern verb char.",
       "supporting_evidence": "The note documents an older phrase/compound pathway.",
       "contrary_evidence": "The source POS and modern sense do not match the historical constituent.",
-      "unresolved_questions": "Preserve the historical phrase and POS transition.",
+      "unresolved_questions": [
+        "Preserve the historical phrase and POS transition."
+      ],
       "next_research_action": "Keep as a historical formation, not a direct derivational edge.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -939,7 +975,9 @@
       "formation_path": "The exact origin and source-to-target formation remain uncertain.",
       "supporting_evidence": "The note does not establish a reliable formation path.",
       "contrary_evidence": "No secure evidence links the complete modern noun one to the target.",
-      "unresolved_questions": "Find a primary historical or specialist source for the exact form.",
+      "unresolved_questions": [
+        "Find a primary historical or specialist source for the exact form."
+      ],
       "next_research_action": "Keep unresolved; do not infer a derivation from surface resemblance.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -960,7 +998,9 @@
       "formation_path": "A historical form related through be-worth and older spelling/word-formation patterns.",
       "supporting_evidence": "The note documents the historical intermediate and variant form.",
       "contrary_evidence": "The target is not a simple modern be- + worth derivative; preserve exact historical spelling and POS.",
-      "unresolved_questions": "Confirm the historical intermediate and its POS.",
+      "unresolved_questions": [
+        "Confirm the historical intermediate and its POS."
+      ],
       "next_research_action": "Keep as a historical variant/formation relation, not a direct modern edge.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -981,7 +1021,9 @@
       "formation_path": "Historical be- prefixation of atwind to form betwynde.",
       "supporting_evidence": "Independent historical lexical sources support the form and its prefixal structure.",
       "contrary_evidence": "The target is obsolete and must retain its historical register.",
-      "unresolved_questions": "Confirm exact source and target senses/POS in the pinned source record.",
+      "unresolved_questions": [
+        "Confirm exact source and target senses/POS in the pinned source record."
+      ],
       "next_research_action": "Review as a historical direct prefixal derivative with obsolete label.",
       "evidence_note_path": "docs/P3_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -1002,7 +1044,9 @@
       "formation_path": "A coined technical compound uses broadcast as a constituent, but the proposal's source adjective POS does not match the target noun.",
       "supporting_evidence": "The note supports the lexical formation and complete broadcast constituent.",
       "contrary_evidence": "The exact source sense/POS pairing is not established; broadcast is polyfunctional.",
-      "unresolved_questions": "Resolve the noun/verb/adjective sense of broadcast intended by the source row.",
+      "unresolved_questions": [
+        "Resolve the noun/verb/adjective sense of broadcast intended by the source row."
+      ],
       "next_research_action": "Keep pending source POS/sense resolution; do not merge senses automatically.",
       "evidence_note_path": "docs/P3_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -1023,7 +1067,9 @@
       "formation_path": "A toponymic calque/formation involving the Caucasus constituent and a trans- element.",
       "supporting_evidence": "Historical and geographic sources document the regional name and its constituent pathway.",
       "contrary_evidence": "This is a place-name calque, not an ordinary productive English derivation.",
-      "unresolved_questions": "Preserve the cross-language naming pathway and geographic sense.",
+      "unresolved_questions": [
+        "Preserve the cross-language naming pathway and geographic sense."
+      ],
       "next_research_action": "Keep as a toponymic/historical relation, separate from ordinary word families.",
       "evidence_note_path": "docs/P3_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -1044,7 +1090,9 @@
       "formation_path": "The target is cryo- + conserve; the proposal uses the inflected form conserved as its source.",
       "supporting_evidence": "The note documents the technical target and the conserve constituent.",
       "contrary_evidence": "The exact source lemma is a past participle, not the uninflected verb base.",
-      "unresolved_questions": "Verify whether the pinned row intended conserve rather than conserved; preserve raw source unchanged.",
+      "unresolved_questions": [
+        "Verify whether the pinned row intended conserve rather than conserved; preserve raw source unchanged."
+      ],
       "next_research_action": "Keep pending exact source normalization review; do not silently rewrite the edge.",
       "evidence_note_path": "docs/P3_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -1065,7 +1113,9 @@
       "formation_path": "A clipped technical coinage using a constituent/model from Doppler terminology.",
       "supporting_evidence": "The note documents the specialist term and its technical formation.",
       "contrary_evidence": "The complete word Doppler is not used as a simple affixal base.",
-      "unresolved_questions": "Preserve the technical sense and clipped formation.",
+      "unresolved_questions": [
+        "Preserve the technical sense and clipped formation."
+      ],
       "next_research_action": "Keep as a technical coinage relation, not ordinary derivation.",
       "evidence_note_path": "docs/P3_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -1086,7 +1136,9 @@
       "formation_path": "A historical participial adjective formed through an intermediate verb bedriten and be- prefixation.",
       "supporting_evidence": "The note documents the historical verb and participial pathway.",
       "contrary_evidence": "The proposed source is not the immediate base and the target is an adjective.",
-      "unresolved_questions": "Preserve the intermediate verb, participial layer, and obsolete/dialect status.",
+      "unresolved_questions": [
+        "Preserve the intermediate verb, participial layer, and obsolete/dialect status."
+      ],
       "next_research_action": "Keep as a layered historical relation, not a direct edge.",
       "evidence_note_path": "docs/P3_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -1104,7 +1156,9 @@
       "formation_path": "The exact proposed formation is not established by reliable lexical or specialist evidence.",
       "supporting_evidence": "No source located in the note confirms the exact edge.",
       "contrary_evidence": "The apparent semantic or technical relation is not enough to prove a derivation.",
-      "unresolved_questions": "Find a primary specialist source for the exact target and its morphology.",
+      "unresolved_questions": [
+        "Find a primary specialist source for the exact target and its morphology."
+      ],
       "next_research_action": "Keep unresolved; do not infer a family link.",
       "evidence_note_path": "docs/P3_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -1125,7 +1179,9 @@
       "formation_path": "The target appears to involve pharmaco- and epigenome, while the proposed source is the adjective epigenomic.",
       "supporting_evidence": "The note identifies the likely technical constituents but lacks an exact reliable source for the proposed edge.",
       "contrary_evidence": "The source adjective is not the immediate noun base and the exact target formation is unverified.",
-      "unresolved_questions": "Find primary technical attestation and determine whether epigenome, not epigenomic, is the intended base.",
+      "unresolved_questions": [
+        "Find primary technical attestation and determine whether epigenome, not epigenomic, is the intended base."
+      ],
       "next_research_action": "Keep unresolved pending exact lexical and POS evidence.",
       "evidence_note_path": "docs/P3_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -1146,7 +1202,9 @@
       "formation_path": "The target is co- + evaporate; the proposed source evaporated is the past form/participle of the immediate base evaporate.",
       "supporting_evidence": "The note supports coevaporate as a technical co- formation from evaporate.",
       "contrary_evidence": "The exact proposed source is inflected and should not be treated as the base lemma.",
-      "unresolved_questions": "If desired, create a separate candidate from evaporate after checking its source row; retain the original raw record.",
+      "unresolved_questions": [
+        "If desired, create a separate candidate from evaporate after checking its source row; retain the original raw record."
+      ],
       "next_research_action": "Reject or quarantine the exact evaporated → coevaporate edge; do not silently normalize.",
       "evidence_note_path": "docs/P3_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -1164,7 +1222,9 @@
       "formation_path": "Non-referenceable is formed from referenceable with non-, not from existing.",
       "supporting_evidence": "The note identifies referenceable as the actual morphological base.",
       "contrary_evidence": "No evidence supports existing as the base.",
-      "unresolved_questions": "None beyond preserving the exact source row.",
+      "unresolved_questions": [
+        "None beyond preserving the exact source row."
+      ],
       "next_research_action": "Route the proposed edge to rejection review.",
       "evidence_note_path": "docs/P3_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -1185,7 +1245,9 @@
       "formation_path": "Borophene is a technical blend/analogy formed with boron and the -phene element modeled on graphene.",
       "supporting_evidence": "Independent lexical and specialist sources document the technical coinage and its graphene model.",
       "contrary_evidence": "The whole word graphene is not simply prefixed or suffixed to create borophene.",
-      "unresolved_questions": "Preserve the specialist material-science sense and the clipped/model element.",
+      "unresolved_questions": [
+        "Preserve the specialist material-science sense and the clipped/model element."
+      ],
       "next_research_action": "Keep as a technical blend/analogical relation, not a direct family edge.",
       "evidence_note_path": "docs/P3_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -1206,7 +1268,9 @@
       "formation_path": "Cooccurrence is co- + occurrence; the proposed source spelling occurence is a misspelling of occurrence.",
       "supporting_evidence": "The note supports occurrence as the intended base of cooccurrence.",
       "contrary_evidence": "The exact source lemma occurence is not the correctly spelled base and must not be silently normalized.",
-      "unresolved_questions": "Check the pinned MorphyNet row and decide whether a corrected occurrence-based proposal should be created separately.",
+      "unresolved_questions": [
+        "Check the pinned MorphyNet row and decide whether a corrected occurrence-based proposal should be created separately."
+      ],
       "next_research_action": "Reject or quarantine the exact misspelled-source edge; preserve raw source data.",
       "evidence_note_path": "docs/P3_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -1227,7 +1291,9 @@
       "formation_path": "Historical be- prefixation of springe to form besprenge.",
       "supporting_evidence": "Independent historical dictionaries support the source and prefixed target.",
       "contrary_evidence": "The target is archaic/obsolete and should retain its historical register.",
-      "unresolved_questions": "Confirm the exact historical sense and source/target POS metadata.",
+      "unresolved_questions": [
+        "Confirm the exact historical sense and source/target POS metadata."
+      ],
       "next_research_action": "Review as a historical direct prefixal derivative with obsolete label.",
       "evidence_note_path": "docs/P3_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
@@ -1248,7 +1314,9 @@
       "formation_path": "A technical analogical coinage patterned on translocon with a contrasting prefix.",
       "supporting_evidence": "The note documents the technical terminology and contrastive model.",
       "contrary_evidence": "The formation is analogical/contrastive rather than ordinary direct derivation from the whole source.",
-      "unresolved_questions": "Determine whether the target is independently attested and whether the source is the model or a constituent.",
+      "unresolved_questions": [
+        "Determine whether the target is independently attested and whether the source is the model or a constituent."
+      ],
       "next_research_action": "Keep as a technical analogical relation, not an ordinary family edge.",
       "evidence_note_path": "docs/P3_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     }

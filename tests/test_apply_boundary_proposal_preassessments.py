@@ -6,6 +6,7 @@ from pathlib import Path
 from scripts.apply_boundary_proposal_preassessments import (
     apply_preassessments,
     load_preassessments,
+    preassessment_identity,
     validate_preassessment,
 )
 
@@ -17,6 +18,7 @@ def sample_sidecar():
         "records": [
             {
                 "proposal_id": "edge:one",
+                "endpoints": {"source_lemma": "sample", "source_pos_as_proposed": "noun", "target_lemma": "sampled", "target_pos_as_proposed": "verb"},
                 "research_note_links": [
                     {
                         "document": "docs/P1_NOTE.md",
@@ -104,6 +106,45 @@ class BoundaryProposalPreassessmentTests(unittest.TestCase):
             )
             with self.assertRaisesRegex(ValueError, "Duplicate preassessment edge_id"):
                 load_preassessments(path)
+
+    def test_exact_endpoint_pair_resolves_unique_proposal(self):
+        sidecar = sample_sidecar()
+        preassessment = sample_preassessment()
+        del preassessment["edge_id"]
+        preassessment.update({
+            "source_lemma": "sample",
+            "source_pos": "noun",
+            "target_lemma": "sampled",
+            "target_pos": "verb",
+        })
+        identity = preassessment_identity(preassessment)
+        result = apply_preassessments(sidecar, {identity: preassessment})
+        self.assertTrue(result["records"][0]["research_interpretation"]["preassessment_applied"])
+        self.assertEqual(result["stats"]["preassessment_identity_type_counts"], {"exact_endpoint_tuple": 1})
+
+    def test_ambiguous_endpoint_pair_is_rejected(self):
+        sidecar = sample_sidecar()
+        duplicate = dict(sidecar["records"][0])
+        duplicate["proposal_id"] = "edge:duplicate"
+        sidecar["records"].append(duplicate)
+        preassessment = sample_preassessment()
+        del preassessment["edge_id"]
+        preassessment.update({
+            "source_lemma": "sample",
+            "source_pos": "noun",
+            "target_lemma": "sampled",
+            "target_pos": "verb",
+        })
+        identity = preassessment_identity(preassessment)
+        with self.assertRaisesRegex(ValueError, "matched 2 proposals"):
+            apply_preassessments(sidecar, {identity: preassessment})
+
+    def test_pair_identity_requires_all_endpoint_fields(self):
+        preassessment = sample_preassessment()
+        del preassessment["edge_id"]
+        preassessment["source_lemma"] = "sample"
+        with self.assertRaisesRegex(ValueError, "edge_id or all four"):
+            preassessment_identity(preassessment)
 
     def test_unmatched_sidecar_records_remain_unchanged(self):
         sidecar = sample_sidecar()

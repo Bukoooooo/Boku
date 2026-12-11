@@ -83,6 +83,15 @@ P4 breakdown:
 - Integrated the generator, syntax check, tests, and artifact output into the research-branch workflow. Run #999 (ID `48677064311`) was queued at the time of this checkpoint. Generated sidecar counts and tests are not yet verified.
 - This implementation changes only research tooling and workflow configuration. No learner-facing data, source TSV, human decision ledger, production family edge, app runtime file, or `main` branch was changed.
 
+### Proposal-level evidence-note linkage
+
+- Extended the read-only interpretation sidecar to link the individual P1, P2, P3, and P4 research notes to proposals by the exact recorded source/target pair and POS.
+- The linkage uses the raw source-row snapshot where available, including literal placeholder and unknown-POS strings. It does not rewrite malformed source lemmas or replace source POS with overlay values.
+- Each linked note records its document and line, a short table-row summary, and URLs already present in that note. URLs are marked as recorded references, not independently verified by the linker.
+- The sidecar keeps all proposals at E0 in this pass. A linked research note is not itself an automatic evidence-level upgrade or a human decision.
+- Added a unit test for exact pair matching and preservation of unverified-source status.
+- Research workflow now passes six note documents to the sidecar. Latest CI verification is pending.
+
 ### Next research priority
 
 Build a read-only, deterministic proposal-level classification sidecar from the existing run #887 records and evidence notes. Preserve exact raw source data and keep interpretation hypotheses separate from human decision fields. Add tests proving the sidecar cannot mutate source rows, the human decision ledger, or production approvals. Report class/evidence counts only after every proposal has a grounded classification.

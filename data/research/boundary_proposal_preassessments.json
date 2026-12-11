@@ -1,0 +1,556 @@
+{
+  "schema_version": 1,
+  "policy": {
+    "research_only": true,
+    "provisional_recommendations_are_queue_destinations_not_decisions": true,
+    "no_human_decisions_or_approval_fields": true,
+    "all_proposals_require_human_review": true,
+    "source_note_links_are_preserved_in_the_interpretation_sidecar": true
+  },
+  "records": [
+    {
+      "edge_id": "edge:05fcf7b248f71c681a4f",
+      "primary_class": "UNRELATED_OR_FALSE",
+      "secondary_flags": [],
+      "evidence_level": "E2_FORMATION_ANALYSIS",
+      "evidence_direction": "against_proposed_relation",
+      "provisional_recommendation": "candidate_for_rejection_review",
+      "formation_path": "will derives from Old English willan, while chill derives from Old English ciele/cele; their historical roots are distinct.",
+      "supporting_evidence": "Independent etymologies show different Germanic and Indo-European origins.",
+      "contrary_evidence": "Only surface resemblance and the MorphyNet row connect them.",
+      "unresolved_questions": [
+        "No historical formation connecting these exact lemmas has been identified."
+      ],
+      "next_research_action": "Human rejection review; do not create a word-family edge.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:19632680c267d08e74b1",
+      "primary_class": "SHARED_ETYMOLOGICAL_BASE",
+      "secondary_flags": [
+        "HISTORICAL_FORMATION"
+      ],
+      "evidence_level": "E2_FORMATION_ANALYSIS",
+      "evidence_direction": "supports_historical_component_only",
+      "provisional_recommendation": "candidate_for_non_derivational_relation",
+      "formation_path": "Superfetation comes from Latin superfetare, super- plus fetare ('to breed'); the Latin stem is historically related to fetus.",
+      "supporting_evidence": "Dictionary.com records the Latin formation and points to fetus for the fetare element.",
+      "contrary_evidence": "The modern English noun fetus is not the immediate base of superfetation.",
+      "unresolved_questions": [
+        "Choose whether Boku should represent a shared Latin root without asserting direct English derivation."
+      ],
+      "next_research_action": "Keep as an etymological/root relationship, not a directed English derivational edge.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:19d6856e305997a7de38",
+      "primary_class": "COMPOUND_OR_BLEND",
+      "secondary_flags": [
+        "ANALOGICAL_OR_CONTRASTIVE"
+      ],
+      "evidence_level": "E2_FORMATION_ANALYSIS",
+      "evidence_direction": "conflicting_sources",
+      "provisional_recommendation": "insufficient_evidence",
+      "formation_path": "Wiktionary analyzes contraceptive as contra- plus conceptive; Etymonline instead derives it from the stem of contraception plus -ive.",
+      "supporting_evidence": "The sources document two competing analyses and the lexical form is attested.",
+      "contrary_evidence": "The proposed conceptive-to-contraceptive direction is not established consistently across sources.",
+      "unresolved_questions": [
+        "Resolve the competing immediate-parent analyses and check dated coinage evidence."
+      ],
+      "next_research_action": "Seek historical dictionary or primary coinage evidence before routing to acceptance or rejection.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:209b59aab5a03da67c4f",
+      "primary_class": "LAYERED_DERIVATION",
+      "secondary_flags": [
+        "DIRECT_AFFIXATION"
+      ],
+      "evidence_level": "E3_DIRECTIONAL_RELATION",
+      "evidence_direction": "supports_intermediate_path",
+      "provisional_recommendation": "candidate_for_acceptance_review",
+      "formation_path": "capsule → encapsulate (en- + capsule + -ate) → encapsulation (-ion).",
+      "supporting_evidence": "Etymonline identifies encapsulation as a noun from encapsulate; a morphology study documents the intermediate verb.",
+      "contrary_evidence": "The proposed capsule-to-encapsulation edge skips encapsulate and collapses multiple operations.",
+      "unresolved_questions": [
+        "Confirm the intermediate lemma/POS in Boku and preserve each morphological step."
+      ],
+      "next_research_action": "Review a layered path through encapsulate; do not accept the flattened direct edge.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:2f5c2494c0941ec172c1",
+      "primary_class": "HISTORICAL_FORMATION",
+      "secondary_flags": [
+        "REVERSE_DIRECTION",
+        "SENSE_OR_POS_MISMATCH"
+      ],
+      "evidence_level": "E3_DIRECTIONAL_RELATION",
+      "evidence_direction": "supports_reverse_direction",
+      "provisional_recommendation": "candidate_for_rejection_review",
+      "formation_path": "Aesthesia is reported as a back-formation from anaesthesia, not the base from which anaesthesia was formed.",
+      "supporting_evidence": "A St George's University Hospitals publication explicitly records the back-formation and dates anaesthesia earlier.",
+      "contrary_evidence": "The proposed direction aesthesia → anesthesia is reversed.",
+      "unresolved_questions": [
+        "Check whether any independent historical source contradicts the recorded direction."
+      ],
+      "next_research_action": "Route the proposed direction to rejection review; preserve the reverse historical relation separately if useful.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:3d5b69748b3ab2f8b340",
+      "primary_class": "SHARED_ETYMOLOGICAL_BASE",
+      "secondary_flags": [
+        "HISTORICAL_FORMATION"
+      ],
+      "evidence_level": "E2_FORMATION_ANALYSIS",
+      "evidence_direction": "uncertain_shared_root",
+      "provisional_recommendation": "insufficient_evidence",
+      "formation_path": "Regret comes through Old French regreter; its second element may be Germanic and compared with Old English grætan ('weep'). The modern greet entry has a distinct or uncertain history.",
+      "supporting_evidence": "Etymonline notes a possible Germanic connection and compares grætan.",
+      "contrary_evidence": "The connection to the exact modern lemma greet is uncertain; the dialectal 'weep' sense may have a different root.",
+      "unresolved_questions": [
+        "Determine whether the proposed greet sense is the same historical root as the element in regret."
+      ],
+      "next_research_action": "Seek historical dictionary evidence for the exact source sense before classifying the relationship.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:4210d5192b5a2f5f596d",
+      "primary_class": "COMPOUND_OR_BLEND",
+      "secondary_flags": [
+        "CLIPPED_CONSTITUENT",
+        "TECHNICAL_COINAGE"
+      ],
+      "evidence_level": "E3_DIRECTIONAL_RELATION",
+      "evidence_direction": "supports_constituent_not_whole_base",
+      "provisional_recommendation": "candidate_for_non_derivational_relation",
+      "formation_path": "Bionics combines bio- ('life') with a second element abstracted from electronic/electronics.",
+      "supporting_evidence": "Etymonline analyzes the term as bio- plus an element from electronic; a specialist Frontiers history discusses Jack Steele's coinage.",
+      "contrary_evidence": "The complete noun electronics is not the immediate base; the target uses a clipped constituent.",
+      "unresolved_questions": [
+        "Select a distinct technical coinage/blend relation type rather than ordinary prefixation."
+      ],
+      "next_research_action": "Keep as a clipped-constituent technical coinage relation, not a direct derivational edge.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:44c9c273c015f37fd963",
+      "primary_class": "ANALOGICAL_OR_CONTRASTIVE",
+      "secondary_flags": [
+        "PATTERN_EXTRACTION"
+      ],
+      "evidence_level": "E3_DIRECTIONAL_RELATION",
+      "evidence_direction": "supports_model_relationship",
+      "provisional_recommendation": "candidate_for_non_derivational_relation",
+      "formation_path": "Demote was coined with de- plus an ending abstracted from promote.",
+      "supporting_evidence": "Etymonline explicitly identifies promote as the model for the ending used in demote.",
+      "contrary_evidence": "The formation does not prefix de- to the complete word promote.",
+      "unresolved_questions": [
+        "Decide whether analogical pattern borrowing belongs in a separate related-word layer."
+      ],
+      "next_research_action": "Retain as an analogical model relationship, not ordinary whole-base prefixation.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:48bbc142818e31708135",
+      "primary_class": "SHARED_ETYMOLOGICAL_BASE",
+      "secondary_flags": [
+        "BORROWING",
+        "HISTORICAL_FORMATION"
+      ],
+      "evidence_level": "E2_FORMATION_ANALYSIS",
+      "evidence_direction": "supports_cognate_not_derivation",
+      "provisional_recommendation": "candidate_for_non_derivational_relation",
+      "formation_path": "English fress is borrowed from German fressen and/or Yiddish fresn; these trace to Proto-Germanic fra- + etan and are cognate with Old English fretan.",
+      "supporting_evidence": "Lexical and Germanic etymological sources document the borrowing and common historical root.",
+      "contrary_evidence": "Fress is not derived from the modern English verb eat; it is a borrowing/cognate.",
+      "unresolved_questions": [
+        "Decide whether Boku displays borrowed cognates separately from derivational families."
+      ],
+      "next_research_action": "Keep as a borrowing/shared-root relation only.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:4acae07a81081a9c80d2",
+      "primary_class": "HISTORICAL_FORMATION",
+      "secondary_flags": [
+        "SHARED_ETYMOLOGICAL_BASE"
+      ],
+      "evidence_level": "E2_FORMATION_ANALYSIS",
+      "evidence_direction": "supports_historical_ancestor_relation",
+      "provisional_recommendation": "candidate_for_non_derivational_relation",
+      "formation_path": "Old English fretan descends from Proto-Germanic fra- + etan ('eat up'); etan is the ancestor of modern eat.",
+      "supporting_evidence": "Etymonline documents fretan as a compound from fra- + etan and traces eat to etan.",
+      "contrary_evidence": "This is a historical formation from an ancestral stem, not a productive modern English for- + eat edge.",
+      "unresolved_questions": [
+        "Decide whether archaic historical derivatives are shown in a separate etymological layer."
+      ],
+      "next_research_action": "Keep as a historical formation/cognate relation, not a modern derivational edge.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:4d26701ead0dc792c43c",
+      "primary_class": "LAYERED_DERIVATION",
+      "secondary_flags": [
+        "BACKFORMATION",
+        "COMPOUND_OR_BLEND"
+      ],
+      "evidence_level": "E3_DIRECTIONAL_RELATION",
+      "evidence_direction": "supports_intermediate_path",
+      "provisional_recommendation": "candidate_for_non_derivational_relation",
+      "formation_path": "Self-destruct is self- + destruct; destruct itself is probably a back-formation from destruction.",
+      "supporting_evidence": "Etymonline explicitly gives self- + destruct and describes destruct as a back-formation from destruction.",
+      "contrary_evidence": "Destroy is not the immediate base of self-destruct; the proposed edge skips destruct and destruction.",
+      "unresolved_questions": [
+        "Check whether destruct and destruction are represented with the correct POS and senses."
+      ],
+      "next_research_action": "Keep the layered historical path; do not accept destroy → self-destruct as a direct edge.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:50eab61f01f490301647",
+      "primary_class": "COMPOUND_OR_BLEND",
+      "secondary_flags": [
+        "CLIPPED_CONSTITUENT",
+        "TECHNICAL_COINAGE"
+      ],
+      "evidence_level": "E3_DIRECTIONAL_RELATION",
+      "evidence_direction": "supports_clipped_component",
+      "provisional_recommendation": "candidate_for_non_derivational_relation",
+      "formation_path": "Lysozyme was coined from lyso- plus a suffix/constituent abstracted from enzyme.",
+      "supporting_evidence": "Etymonline and Collins describe the clipped enzyme element in the technical coinage.",
+      "contrary_evidence": "The whole noun enzyme is not simply prefixed by lyso-.",
+      "unresolved_questions": [
+        "Choose a separate clipped-constituent or technical coinage relation type."
+      ],
+      "next_research_action": "Keep as a technical clipped-constituent relation, not ordinary prefixation.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:59a4688247146cf87bd6",
+      "primary_class": "UNRELATED_OR_FALSE",
+      "secondary_flags": [],
+      "evidence_level": "E2_FORMATION_ANALYSIS",
+      "evidence_direction": "against_proposed_relation",
+      "provisional_recommendation": "candidate_for_rejection_review",
+      "formation_path": "Decompress is formed from de- + compress; compact has a separate Latin history.",
+      "supporting_evidence": "Etymonline traces decompress to compress and compact to Latin compactus; the proposed source is not its base.",
+      "contrary_evidence": "No direct lexical or historical derivation from compact to decompress is supported.",
+      "unresolved_questions": [
+        "None beyond checking the exact raw source row."
+      ],
+      "next_research_action": "Route to rejection review.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:61922b09ddeb8434d9d2",
+      "primary_class": "ANALOGICAL_OR_CONTRASTIVE",
+      "secondary_flags": [
+        "CLIPPED_CONSTITUENT",
+        "PATTERN_EXTRACTION"
+      ],
+      "evidence_level": "E3_DIRECTIONAL_RELATION",
+      "evidence_direction": "supports_model_relationship",
+      "provisional_recommendation": "candidate_for_non_derivational_relation",
+      "formation_path": "Extrapolate was coined from extra- plus an ending abstracted from interpolate.",
+      "supporting_evidence": "Etymonline explicitly describes extra- plus the ending from interpolate.",
+      "contrary_evidence": "The complete verb interpolate is not the base to which extra- is simply prefixed.",
+      "unresolved_questions": [
+        "Decide whether model-word/ending-borrowing relations belong in a separate related-word layer."
+      ],
+      "next_research_action": "Keep as analogical model-word formation, not direct prefixation.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:66b31d232ee0ac8cc19e",
+      "primary_class": "HISTORICAL_FORMATION",
+      "secondary_flags": [
+        "DIRECT_AFFIXATION",
+        "OBSOLETE_OR_ARCHAIC"
+      ],
+      "evidence_level": "E4_INDEPENDENT_CORROBORATION",
+      "evidence_direction": "supports_proposed_direction",
+      "provisional_recommendation": "candidate_for_acceptance_review",
+      "formation_path": "Old English ābyċġan is ā- + bycgan ('buy'); the historical verb survives as archaic aby.",
+      "supporting_evidence": "Bosworth-Toller and Webster's 1913 independently record the Old English prefixed form and its meaning.",
+      "contrary_evidence": "The form is obsolete/archaic and should not be presented as a productive modern derivative.",
+      "unresolved_questions": [
+        "Confirm the exact modern lemma and historical POS/register metadata."
+      ],
+      "next_research_action": "Review as a historical derivative with an explicit archaic label.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:66fbdc8bb5818fe463d7",
+      "primary_class": "HISTORICAL_FORMATION",
+      "secondary_flags": [
+        "REVERSE_DIRECTION",
+        "SHARED_ETYMOLOGICAL_BASE"
+      ],
+      "evidence_level": "E2_FORMATION_ANALYSIS",
+      "evidence_direction": "supports_shared_historical_source",
+      "provisional_recommendation": "candidate_for_non_derivational_relation",
+      "formation_path": "Stun is probably a shortening of Middle English astonen; astonish descends from Old French estoner.",
+      "supporting_evidence": "Etymonline explicitly connects stun with astonen and traces astonish to Old French estoner.",
+      "contrary_evidence": "The proposed stun → astonish direction is not an immediate derivation; stun is the shortened form.",
+      "unresolved_questions": [
+        "Decide whether the shared historical source is useful as an etymological relation."
+      ],
+      "next_research_action": "Keep as a historical relation, not a directed derivational edge.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:73fd9b978f7f9380f509",
+      "primary_class": "LAYERED_DERIVATION",
+      "secondary_flags": [
+        "BACKFORMATION",
+        "ANALOGICAL_OR_CONTRASTIVE"
+      ],
+      "evidence_level": "E3_DIRECTIONAL_RELATION",
+      "evidence_direction": "supports_intermediate_path",
+      "provisional_recommendation": "candidate_for_non_derivational_relation",
+      "formation_path": "Acceleration → deceleration (de- + (ac)celeration) → decelerate by back-formation.",
+      "supporting_evidence": "Etymonline states decelerate is probably a back-formation from deceleration and that deceleration was coined with de- plus (ac)celeration.",
+      "contrary_evidence": "The proposed accelerate → decelerate verb-to-verb edge skips the intermediate noun and back-formation.",
+      "unresolved_questions": [
+        "Determine whether the noun intermediate and back-formation can be represented in the graph."
+      ],
+      "next_research_action": "Keep as a layered analogical/back-formation path, not a direct verb edge.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:784a414fc0eebe4d8fa4",
+      "primary_class": "ANALOGICAL_OR_CONTRASTIVE",
+      "secondary_flags": [
+        "DIRECT_AFFIXATION",
+        "COINED_FORMATION"
+      ],
+      "evidence_level": "E3_DIRECTIONAL_RELATION",
+      "evidence_direction": "supports_proposed_direction",
+      "provisional_recommendation": "candidate_for_non_derivational_relation",
+      "formation_path": "Deflate was coined with de- based on the existing English verb inflate.",
+      "supporting_evidence": "Etymonline explicitly identifies deflate as an English coinage based on inflate.",
+      "contrary_evidence": "This is a deliberately analogical coinage, not an inherited Latin antonym or a fully ordinary productive family pattern.",
+      "unresolved_questions": [
+        "Decide whether coined analogical antonyms are represented in a separate relation type."
+      ],
+      "next_research_action": "Keep as an analogical coinage relationship.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:87b804fa0cdc47fa4dce",
+      "primary_class": "SHARED_ETYMOLOGICAL_BASE",
+      "secondary_flags": [
+        "HISTORICAL_FORMATION"
+      ],
+      "evidence_level": "E2_FORMATION_ANALYSIS",
+      "evidence_direction": "supports_shared_root_only",
+      "provisional_recommendation": "candidate_for_non_derivational_relation",
+      "formation_path": "Beleaguer comes from Dutch/Low German belegeren; leger ('bed, camp, lair') and English lair share Proto-Germanic *legraz.",
+      "supporting_evidence": "Etymonline traces both forms to the same Germanic root.",
+      "contrary_evidence": "Beleaguer is not formed from the modern English noun lair.",
+      "unresolved_questions": [
+        "Decide whether shared Germanic roots are shown separately from derivational families."
+      ],
+      "next_research_action": "Keep as a historical cognate/root relationship only.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:92b1b3315c6962773610",
+      "primary_class": "ANALOGICAL_OR_CONTRASTIVE",
+      "secondary_flags": [
+        "DIRECT_AFFIXATION",
+        "COINED_FORMATION"
+      ],
+      "evidence_level": "E3_DIRECTIONAL_RELATION",
+      "evidence_direction": "supports_model_relationship",
+      "provisional_recommendation": "candidate_for_non_derivational_relation",
+      "formation_path": "Implosion was modelled on explosion, using the assimilated form im- of in-.",
+      "supporting_evidence": "Etymonline explicitly dates the 1829 coinage and says it was modelled on explosion.",
+      "contrary_evidence": "The formation is analogical/contrastive rather than routine additive prefixation.",
+      "unresolved_questions": [
+        "Decide whether analogical model relations belong in a separate related-word layer."
+      ],
+      "next_research_action": "Keep as an analogical coinage relationship.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:9bdb6fe2122da1dad352",
+      "primary_class": "COMPOUND_OR_BLEND",
+      "secondary_flags": [
+        "CLIPPING",
+        "LAYERED_DERIVATION"
+      ],
+      "evidence_level": "E3_DIRECTIONAL_RELATION",
+      "evidence_direction": "supports_intermediate_path",
+      "provisional_recommendation": "candidate_for_non_derivational_relation",
+      "formation_path": "Co-ed is short for co-educational; the complete intermediate is co-educational, not educational alone.",
+      "supporting_evidence": "Etymonline explicitly identifies co-ed as short for co-educational.",
+      "contrary_evidence": "The source educational is only a constituent of the intermediate; the noun and adjective senses also differ.",
+      "unresolved_questions": [
+        "Preserve the intermediate co-educational and separate noun/adjective senses."
+      ],
+      "next_research_action": "Keep as a clipping/lexicalization relation, not direct prefixation of educational.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:a330664bc5bb2a4c9f9a",
+      "primary_class": "COMPOUND_OR_BLEND",
+      "secondary_flags": [
+        "CLIPPED_CONSTITUENT",
+        "ANALOGICAL_OR_CONTRASTIVE"
+      ],
+      "evidence_level": "E3_DIRECTIONAL_RELATION",
+      "evidence_direction": "supports_model_relationship",
+      "provisional_recommendation": "candidate_for_non_derivational_relation",
+      "formation_path": "Teleportation was coined from tele- plus the ending of transportation.",
+      "supporting_evidence": "Etymonline explicitly gives tele- plus the ending of transportation and attributes the coinage to Charles Fort.",
+      "contrary_evidence": "The full noun transportation is not the immediate base; only its ending is reused.",
+      "unresolved_questions": [
+        "Choose whether to retain model-word/clipped-ending relations in Boku's related-word layer."
+      ],
+      "next_research_action": "Keep as a clipped-constituent coinage relation.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:ab77e1995d4338586aab",
+      "primary_class": "SHARED_ETYMOLOGICAL_BASE",
+      "secondary_flags": [
+        "HISTORICAL_FORMATION"
+      ],
+      "evidence_level": "E2_FORMATION_ANALYSIS",
+      "evidence_direction": "supports_shared_root_only",
+      "provisional_recommendation": "candidate_for_non_derivational_relation",
+      "formation_path": "Abut comes from Old French aboter; butt comes from Anglo-French/Old French buter, both from a Germanic source.",
+      "supporting_evidence": "Etymonline compares abut and butt and traces their related forms to Germanic origins.",
+      "contrary_evidence": "The modern verb abut is not formed by adding a- to the English noun butt.",
+      "unresolved_questions": [
+        "Decide whether cognate roots are displayed separately from direct derivations."
+      ],
+      "next_research_action": "Keep as a shared historical root relation only.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:c2d6318a0ce3e504d26d",
+      "primary_class": "UNRELATED_OR_FALSE",
+      "secondary_flags": [],
+      "evidence_level": "E2_FORMATION_ANALYSIS",
+      "evidence_direction": "against_proposed_relation",
+      "provisional_recommendation": "candidate_for_rejection_review",
+      "formation_path": "Intensifier derives from intensify; bewilder has a separate history from be- + wilder.",
+      "supporting_evidence": "Dictionary and etymological entries document separate source histories.",
+      "contrary_evidence": "No supported direct or historical relationship between intensifier and bewilder was found.",
+      "unresolved_questions": [
+        "None beyond confirming source-row provenance."
+      ],
+      "next_research_action": "Route to rejection review.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:d16f0949b7bd37f0ff86",
+      "primary_class": "UNRELATED_OR_FALSE",
+      "secondary_flags": [],
+      "evidence_level": "E2_FORMATION_ANALYSIS",
+      "evidence_direction": "against_proposed_relation",
+      "provisional_recommendation": "candidate_for_rejection_review",
+      "formation_path": "Aught comes from Old English awiht; freight comes from Middle Dutch or Middle Low German vracht.",
+      "supporting_evidence": "Etymonline traces the two words to distinct origins.",
+      "contrary_evidence": "No shared source or derivational pathway is supported.",
+      "unresolved_questions": [
+        "None beyond confirming source-row provenance."
+      ],
+      "next_research_action": "Route to rejection review.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:d34db5650bc1255ea9cd",
+      "primary_class": "ANALOGICAL_OR_CONTRASTIVE",
+      "secondary_flags": [
+        "DIRECT_AFFIXATION",
+        "COINED_FORMATION"
+      ],
+      "evidence_level": "E4_INDEPENDENT_CORROBORATION",
+      "evidence_direction": "supports_proposed_direction",
+      "provisional_recommendation": "Multiversity is multi- + university, a coined formation using university as the base/model.",
+      "formation_path": "Collins explicitly gives multi- + university; Cambridge University Press discusses the coinage history.",
+      "supporting_evidence": "Sources differ on earliest coinage/popularization attribution, but the formation itself is supported.",
+      "contrary_evidence": [
+        "Resolve the competing coinage date/attribution if historical metadata is included."
+      ],
+      "unresolved_questions": "Review as a direct coined prefixal formation; retain date uncertainty.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:d6b814229333ce801b9a",
+      "primary_class": "SHARED_ETYMOLOGICAL_BASE",
+      "secondary_flags": [
+        "HISTORICAL_FORMATION"
+      ],
+      "evidence_level": "E2_FORMATION_ANALYSIS",
+      "evidence_direction": "supports_shared_root_only",
+      "provisional_recommendation": "candidate_for_non_derivational_relation",
+      "formation_path": "Rebuke comes through Old French rebuchier/buschier from busche ('wood'), from a West Germanic root also underlying bush.",
+      "supporting_evidence": "Etymonline and the Dictionary of the Older Scottish Tongue document the French/Germanic pathway.",
+      "contrary_evidence": "The modern English verb bush is not the immediate base of rebuke.",
+      "unresolved_questions": [
+        "Decide whether this root connection belongs in an etymology-only relation layer."
+      ],
+      "next_research_action": "Keep as a shared historical root relation only.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:ddb4f7f1074876dd9f21",
+      "primary_class": "HISTORICAL_FORMATION",
+      "secondary_flags": [
+        "SHARED_ETYMOLOGICAL_BASE"
+      ],
+      "evidence_level": "E2_FORMATION_ANALYSIS",
+      "evidence_direction": "supports_historical_ancestor_relation",
+      "provisional_recommendation": "candidate_for_non_derivational_relation",
+      "formation_path": "Together descends from Old English tōgædere (to + gædere), historically related to gather through a Germanic root.",
+      "supporting_evidence": "Etymonline and Wiktionary record the Old English form and its relationship to gather.",
+      "contrary_evidence": "This is not a modern English gather + to derivation.",
+      "unresolved_questions": [
+        "Decide whether Old English cognate/compound history is shown in a separate layer."
+      ],
+      "next_research_action": "Keep as a historical root/compound relation only.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:e69277d66c4b52b70493",
+      "primary_class": "UNRELATED_OR_FALSE",
+      "secondary_flags": [],
+      "evidence_level": "E2_FORMATION_ANALYSIS",
+      "evidence_direction": "against_proposed_relation",
+      "provisional_recommendation": "candidate_for_rejection_review",
+      "formation_path": "Complex derives through Latin complexus/complecti; multiplex is a separate Latin formation from multus + -plex.",
+      "supporting_evidence": "Etymonline traces the two formations independently; a shared -plex element does not establish a parent relation.",
+      "contrary_evidence": "The proposed complex → multiplex direction is not supported.",
+      "unresolved_questions": [
+        "None beyond confirming source-row provenance."
+      ],
+      "next_research_action": "Route to rejection review.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    },
+    {
+      "edge_id": "edge:ec1489bbee1e72c950bc",
+      "primary_class": "LAYERED_DERIVATION",
+      "secondary_flags": [
+        "INFLECTION_OR_VARIANT",
+        "DIRECT_AFFIXATION"
+      ],
+      "evidence_level": "E3_DIRECTIONAL_RELATION",
+      "evidence_direction": "supports_intermediate_path",
+      "provisional_recommendation": "candidate_for_acceptance_review",
+      "formation_path": "Accompany → accompanied (past participle) → unaccompanied (un- + participle).",
+      "supporting_evidence": "Etymonline explicitly analyzes unaccompanied as un- plus the past participle of accompany.",
+      "contrary_evidence": "The proposed bare verb-to-adjective edge skips the participial intermediate and mixes inflection with derivation.",
+      "unresolved_questions": [
+        "Decide how to represent the participial form without misclassifying it as a derivational lexeme."
+      ],
+      "next_research_action": "Review as a layered family path with an explicit inflectional intermediate.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+    }
+  ]
+}

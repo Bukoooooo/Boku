@@ -112,3 +112,15 @@ Official sources:
 - English DET documentation: https://universaldependencies.org/en/pos/DET.html
 - English PRON documentation: https://universaldependencies.org/en/pos/PRON.html
 - Universal POS overview: https://universaldependencies.org/u/pos/
+
+
+## UD 2.19 English-ESL release discrepancy and learner-corpus caution
+
+The current English overview lists 13 active English treebanks and labels English-ESL retired, but the official English-ESL treebank page now says "Download all treebanks: UD 2.19". Its page describes 5,124 learner-essay sentences and 97,681 words, with original and error-corrected versions, and reports manually annotated UPOS/XPOS and dependency relations. Crucially, the underlying text is not included; the page says it must be obtained separately and merged using a distributed script.
+
+This is a useful potential source for understanding learner-oriented annotation and error categories, but it is not presently a usable headword source because the word forms are withheld. Do not run the merge script or attempt to obtain the underlying FCE text as part of Boku research. The underlying corpus has separate access/licensing conditions. Use only the released annotation metadata if a concrete, rights-compliant research question justifies it.
+
+This also means the overview's count of 13 active treebanks and the release's English-ESL inclusion are not perfectly synchronized. Treat release-specific treebank inclusion as authoritative for the archive, and current overview status as a separate maintenance/status statement.
+
+Official source:
+- English-ESL treebank page: https://universaldependencies.org/treebanks/en_esl/

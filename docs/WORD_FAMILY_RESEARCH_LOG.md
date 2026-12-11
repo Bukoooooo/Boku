@@ -974,3 +974,11 @@
 - The MorphyNet record is preserved as a source-attributed candidate and remains pending; it is not presented as an accepted English derivation. The relationship may reflect a Latin formation pathway.
 - Clarified that the 148/332 active-vocabulary coverage figure is distinct from the earlier 328/332 exploratory-graph coverage figure. Graph presence does not imply dictionary inclusion or production approval.
 - No source edge, graph record, human decision, or production data was removed or approved.
+
+
+## 2026-12-12: Full curated-family vocabulary coverage audit
+
+- Extended the Boku lexical/POS coverage report to all 40 curated `word-families.json` groups, not only the 31 named-family research seeds.
+- Found 254 unique curated words: 188 present in active vocabulary and 66 absent. Five of the 66 absent words still have POS metadata (`differ`, `rely`, `wonderful`, `knowledge`, `knowledgeable`); 61 have no POS metadata.
+- Added the full per-family list of 66 absent curated words. These remain integrity/review findings, not automatic import recommendations.
+- No active vocabulary, metadata, curated family, graph, or human decision data changed.

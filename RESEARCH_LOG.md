@@ -349,3 +349,12 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Current dictionary evidence supports all five target formations. Important constraints: *outstrip* uses an obsolete sense of *strip*; *revamp* noun is layered from the verb; *forehold* noun and rare verb have distinct etymologies/POS; *petrodollar* uses technical combining form petro-.
 - This is formation evidence, not generation-time provenance. No historical Wiktionary revisions or exact WiktConv template invocations recovered; all five remain `ORIGIN_UNRESOLVED`.
 - No source TSV row, POS, proposal decision, family graph, learner-facing data, app file, or `main` changed. No approvals/rejections.
+
+
+## 2026-12-11 | MorphyNet paper-method precision correction
+
+- Rechecked the full paper PDF, Sections 3.1–3.3 and 5. The derivation-enrichment rule is explicit: infer a missing relation in language A only when source, target, and affix are cognate with an explicitly attested derivation in language B; CogNet provides cognate evidence.
+- The paper's 3% English figure is the derivation-enrichment increase for English, not a claim that any particular anomalous row is enriched.
+- Corrected evaluation detail: 1,000 records per language across five languages, half derivational; overall manual precision 98.9%, English 99.5%, range 98.2%–99.5%. This sample-level result is not row-level certification.
+- Updated `docs/MORPHYNET_EXTRACTION_AND_ENRICHMENT_PROVENANCE_REVIEW.md` to include the exact mechanism, extraction from recurring Wiktionary markdown/HTML patterns, and accurate evaluation figures.
+- WiktConv remains linked by the paper as the extraction tool, but code/version correspondence and row-level source provenance remain unverified.

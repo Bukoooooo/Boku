@@ -163,3 +163,21 @@ Recommended model:
 - Distinguish dependent possessives (my, your, his, her, its, our, their) from independent possessives (mine, yours, his, hers, ours, theirs) in the grammar metadata and explanation.
 
 This design lets Boku include the basic grammar words as first-class learner content while preserving linguistic correctness and keeping derivational-family browsing clean.
+
+
+## Conjunction and preposition ambiguity
+
+The English UD guidelines make another important point for the core grammar topic: the same spelling can belong to different grammatical categories depending on what it connects and how it functions.
+
+- CCONJ covers coordinating words such as and, or, but.
+- SCONJ covers subordinators such as complementizer that, whether, if, because, although, while, and clause-introducing uses of when, since, before.
+- Relative that and which are PRON when they fill a nominal role in the relative clause, not SCONJ.
+- Before/after and similar forms can be ADP when they take a nominal complement, or SCONJ when they introduce a subordinate clause. The English guidelines preserve the category and relation evidence rather than pretending the spelling uniquely determines POS.
+- ADP is the umbrella category for prepositions (and postpositions cross-linguistically). English examples include of, from, in, for, on, with, at, by, as, and to.
+
+For Boku, these distinctions should appear as usage notes or multiple POS/use labels on the same WordCard. They should not create duplicate headwords simply because a word can function as both a preposition and a conjunction. A useful practice exercise can ask learners to identify the role from a sentence, but sentence examples should be independently authored or rights-cleared.
+
+Official sources:
+- English SCONJ documentation: https://universaldependencies.org/en/pos/SCONJ.html
+- Universal CCONJ documentation: https://universaldependencies.org/u/pos/CCONJ.html
+- Universal ADP documentation: https://universaldependencies.org/u/pos/ADP.html

@@ -101,6 +101,8 @@ test('family navigation updates the permanent selected WordCard and keeps browsi
   const browseCard = document.querySelector('#wordList .word-card');
   const familyLink = [...browseCard.querySelectorAll('[data-family-word]')].find(node => node.dataset.familyWord.toLowerCase() === 'beautifully');
   assert.ok(familyLink, 'Beautiful should expose Beautifully in its family');
+  assert.equal(browseCard.querySelector('.word-family-label'), null, 'the unwanted Word family label should stay removed');
+  assert.equal(browseCard.querySelector('.word-family').textContent.trim().startsWith('Word family:'), false);
   familyLink.click();
   assert.equal(document.querySelector('#featuredWordCard .word').textContent.trim().toLowerCase(), 'beautifully');
   assert.ok(document.querySelector('#wordList .word-card'), 'the browsing list remains present');
@@ -165,26 +167,42 @@ test('the small Prefix / Suffix letter toggles verified highlighting in both Wor
   dom.window.close();
 });
 
-test('clicking a word opens it in the active WordCard and keeps previous cards in newest-first history', async () => {
+test('every listed WordCard word directly opens the active card and history stays newest first', async () => {
   const { dom, window, document } = await createApp();
   const search = document.querySelector('#search');
-  search.value = 'beautifully';
+  search.value = 'beautiful';
   search.dispatchEvent(new window.Event('input', { bubbles: true }));
-  const browseCard = [...document.querySelectorAll('#wordList .word-card')]
-    .find(card => card.querySelector('.word').textContent.trim().toLowerCase() === 'beautifully');
-  assert.ok(browseCard, 'Beautifully should be available in the search results');
-  browseCard.querySelector('[data-open-word]').click();
+  const browseCards = [...document.querySelectorAll('#wordList .word-card')];
+  const byName = name => browseCards.find(card => card.querySelector('.word').textContent.trim().toLowerCase() === name);
+  const beautiful = byName('beautiful');
+  const beautifully = byName('beautifully');
+  assert.ok(beautiful, 'Beautiful should be available in the listed results');
+  assert.ok(beautifully, 'Beautifully should be available in the listed results');
+
+  const clickWord = card => {
+    const wordButton = card.querySelector('.word-open[data-open-word]');
+    assert.ok(wordButton, 'the actual displayed word must be a clickable control');
+    wordButton.click();
+  };
+  clickWord(beautiful);
+  assert.equal(document.querySelector('#featuredWordCard .word').textContent.trim().toLowerCase(), 'beautiful');
+  clickWord(beautifully);
   assert.equal(document.querySelector('#featuredWordCard .word').textContent.trim().toLowerCase(), 'beautifully');
-  assert.equal(document.querySelector('#wordHistoryList .word').textContent.trim().toLowerCase(), 'beautiful', 'the previously active card should move below the active card');
+  assert.equal(document.querySelector('#wordHistoryList .word').textContent.trim().toLowerCase(), 'beautiful');
 
   const historyBeautiful = [...document.querySelectorAll('#wordHistoryList .word-open')]
     .find(node => node.dataset.openWord.toLowerCase() === 'beautiful');
-  assert.ok(historyBeautiful, 'history entries should use clickable WordCards');
+  assert.ok(historyBeautiful, 'history entries should also use clickable word headings');
   historyBeautiful.click();
   assert.equal(document.querySelector('#featuredWordCard .word').textContent.trim().toLowerCase(), 'beautiful');
   const saved = JSON.parse(window.localStorage.getItem('simpleSpellingList.v1'));
   assert.equal(saved.viewHistory[0], 'beautifully', 'reopening a history item should move the previous active card to the top');
   assert.equal(document.querySelector('#wordHistoryList .word').textContent.trim().toLowerCase(), 'beautifully');
+
+  const activeWord = document.querySelector('#featuredWordCard .word-open');
+  assert.ok(activeWord, 'the active WordCard heading itself remains clickable');
+  activeWord.click();
+  assert.equal(document.querySelector('#featuredWordCard .word').textContent.trim().toLowerCase(), 'beautiful');
 
   dom.window.close();
   const reopened = await createApp({ 'simpleSpellingList.v1': saved });

@@ -1258,12 +1258,98 @@ body.layout-focus .word-history-panel{max-width:760px;margin:24px auto 0;opacity
  body.layout-focus .word-history-panel{margin:14px 0}
 }
 
+
+/* Crypto-inspired dashboard layout for Boku. Uses the existing learning tools and navigation. */
+body.layout-crypto-dashboard{display:grid;grid-template-columns:238px minmax(0,1fr) 286px;grid-template-rows:100vh;align-items:start;min-height:100vh;padding:0;background:radial-gradient(ellipse at 68% -12%,rgba(29,190,151,.13),transparent 36%),#101719;color:#edf5f2;--bg:#101719;--panel:#172224;--panel2:#1d2b2c;--line:#2d4140;--accent:#69dfbd;--muted:#9cb2ad;--good:#8ee0bd}
+body.layout-crypto-dashboard header{grid-column:1;grid-row:1;position:sticky;top:0;height:100vh;overflow-y:auto;padding:25px 16px;border:0;border-right:1px solid rgba(120,170,157,.16);background:linear-gradient(180deg,#172323,#111a1b 72%,#101719);box-shadow:10px 0 40px rgba(0,0,0,.14)}
+body.layout-crypto-dashboard .header-inner{width:100%;max-width:none}
+body.layout-crypto-dashboard .brand{gap:9px}
+body.layout-crypto-dashboard .brand img{width:46px;height:46px}
+body.layout-crypto-dashboard .brand h1{font-size:21px;letter-spacing:-.5px}
+body.layout-crypto-dashboard header p{font-size:12px;line-height:1.5;margin:11px 0 17px;color:#9cb2ad}
+body.layout-crypto-dashboard .settings-toggle{width:100%;margin:10px 0;background:#203331;border-color:#35534d;color:#c9eee2}
+body.layout-crypto-dashboard .header-controls{grid-template-columns:1fr;max-width:none;gap:9px;padding:12px 0}
+body.layout-crypto-dashboard .header-nav{margin-top:13px;padding-top:14px;border-color:rgba(120,170,157,.16)}
+body.layout-crypto-dashboard .header-nav .navtabs-main{display:flex;flex-direction:column;align-items:stretch;gap:6px;overflow:visible}
+body.layout-crypto-dashboard .header-nav button{width:100%;min-height:40px;text-align:left;white-space:normal;padding:9px 11px;border:1px solid transparent;background:transparent;color:#a9bfba;font-size:12px;border-radius:10px}
+body.layout-crypto-dashboard .header-nav button:hover{background:#1d302e;color:#e9fff6;border-color:#29443e}
+body.layout-crypto-dashboard .header-nav button.active{background:linear-gradient(100deg,rgba(68,194,155,.2),rgba(68,194,155,.06));border-color:rgba(105,223,189,.2);color:#8de8ca;font-weight:750}
+body.layout-crypto-dashboard .header-nav #addToggle{margin:12px 0 0;background:#69dfbd;color:#10231f;border:0;font-weight:800;text-align:center}
+body.layout-crypto-dashboard .header-word-search{margin-top:14px}
+body.layout-crypto-dashboard .header-word-search input{width:100%;background:#111e1f;border-color:#2b4140}
+body.layout-crypto-dashboard main{grid-column:2;grid-row:1;min-width:0;width:100%;max-width:none;height:100vh;overflow-y:auto;margin:0;padding:30px clamp(18px,2.6vw,38px) 70px}
+body.layout-crypto-dashboard .layout-side-panel{display:none}
+body.layout-crypto-dashboard #cryptoDashboardRail{display:grid;grid-column:3;grid-row:1;position:sticky;top:0;height:100vh;overflow-y:auto;align-content:start;gap:13px;padding:25px 15px;background:rgba(19,31,31,.9);border-left:1px solid rgba(120,170,157,.16)}
+#cryptoDashboardHome{display:none}
+body.layout-crypto-dashboard #cryptoDashboardHome{display:block;margin:0 0 22px}
+.crypto-dash-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:22px}
+.crypto-dash-kicker{display:block;margin-bottom:6px;color:#72dabb;font-size:10px;font-weight:850;letter-spacing:1.8px;text-transform:uppercase}
+.crypto-dash-top h2{margin:0;font-size:clamp(25px,3vw,36px);line-height:1.12;letter-spacing:-1.1px}
+.crypto-dash-top p{margin:8px 0 0;color:#9cb2ad;font-size:13px}
+.crypto-dash-date{padding:8px 11px;border:1px solid #304543;border-radius:10px;background:#182627;color:#b6ccc6;font-size:11px;white-space:nowrap}
+.crypto-dash-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:15px}
+.crypto-dash-stat{position:relative;min-width:0;overflow:hidden;padding:16px;border:1px solid #2b4140;border-radius:15px;background:linear-gradient(145deg,#1d3030,#172323 78%);box-shadow:0 10px 25px rgba(0,0,0,.12)}
+.crypto-dash-stat:after{content:"";position:absolute;width:86px;height:86px;right:-34px;top:-37px;border-radius:50%;background:rgba(105,223,189,.08)}
+.crypto-dash-stat span{display:block;color:#9cb2ad;font-size:11px}
+.crypto-dash-stat strong{display:block;margin-top:7px;color:#effaf5;font-size:27px;line-height:1.1;letter-spacing:-.7px}
+.crypto-dash-stat small{display:block;margin-top:7px;color:#72dabb;font-size:10px}
+.crypto-dash-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(190px,.85fr);gap:12px}
+.crypto-dash-card{min-width:0;padding:16px;border:1px solid #2b4140;border-radius:15px;background:linear-gradient(145deg,#1b2a2b,#172122);box-shadow:0 10px 25px rgba(0,0,0,.1)}
+.crypto-dash-card h3{margin:0 0 5px;font-size:14px;color:#e8f4ef}
+.crypto-dash-card p{margin:0;color:#9cb2ad;font-size:11px;line-height:1.55}
+.crypto-dash-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:13px}
+.crypto-dash-actions button{min-width:0;min-height:42px;padding:8px 10px;border:1px solid #35504a;background:#203331;color:#c9eee2;text-align:left;font-size:11px}
+.crypto-dash-actions button:hover{background:#29433d;border-color:#69dfbd}
+.crypto-dash-bars{display:flex;align-items:flex-end;gap:8px;height:88px;margin:12px 0 2px;padding:0 4px}
+.crypto-dash-bars i{display:block;flex:1;min-width:0;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#6be0bd,#2d9279);opacity:.8}
+.crypto-dash-days{display:flex;justify-content:space-between;color:#78938b;font-size:9px}
+.crypto-rail-card{padding:15px;border:1px solid #2b4140;border-radius:14px;background:linear-gradient(145deg,#1b2a2b,#172122)}
+.crypto-rail-label{display:block;margin-bottom:7px;color:#72dabb;font-size:9px;font-weight:850;letter-spacing:1.5px}
+.crypto-rail-card h3{margin:0 0 7px;font-size:15px}
+.crypto-rail-card p{margin:0;color:#9cb2ad;font-size:11px;line-height:1.6}
+.crypto-rail-link{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:8px;padding:9px 10px;border:1px solid #304744;border-radius:9px;background:#1d302e;color:#c8e9df;text-align:left;font-size:11px}
+.crypto-rail-link:hover{border-color:#69dfbd}
+.crypto-rail-progress{height:7px;margin:12px 0 6px;overflow:hidden;border-radius:20px;background:#2b3c3b}
+.crypto-rail-progress span{display:block;width:68%;height:100%;border-radius:20px;background:linear-gradient(90deg,#48b997,#8ce8c8)}
+body.layout-crypto-dashboard .word-card,body.layout-crypto-dashboard .lesson-panel,body.layout-crypto-dashboard .add-panel{border-color:#2b4140;background:linear-gradient(145deg,#1b2a2b,#172122)}
+body.layout-crypto-dashboard .featured-word-panel,body.layout-crypto-dashboard .word-history-panel{border-color:#2b4140;background:#172323}
+body.layout-crypto-dashboard .toolbar{background:#172323;border-color:#2b4140}
+@media(max-width:1180px) and (min-width:901px){
+ body.layout-crypto-dashboard{grid-template-columns:205px minmax(0,1fr) 235px}
+ body.layout-crypto-dashboard main{padding:24px 18px 60px}
+ body.layout-crypto-dashboard .crypto-dash-stats{gap:8px}
+ body.layout-crypto-dashboard .crypto-dash-stat{padding:12px}
+}
+@media(max-width:900px){
+ body.layout-crypto-dashboard{display:block;min-height:100vh;padding:0;background:var(--bg)}
+ body.layout-crypto-dashboard header{position:relative;width:auto;height:auto;overflow:visible;padding:17px 16px 13px;border:0;border-bottom:1px solid var(--line)}
+ body.layout-crypto-dashboard .brand img{width:44px;height:44px}
+ body.layout-crypto-dashboard .header-nav{margin-top:9px;padding-top:8px}
+ body.layout-crypto-dashboard .header-nav .navtabs-main{flex-direction:row;flex-wrap:wrap;justify-content:flex-start}
+ body.layout-crypto-dashboard .header-nav button{width:auto;min-height:36px;text-align:center;padding:7px 9px}
+ body.layout-crypto-dashboard .header-nav #addToggle{margin:0}
+ body.layout-crypto-dashboard main{height:auto;overflow:visible;margin:0 auto;padding:20px 13px 55px}
+ body.layout-crypto-dashboard #cryptoDashboardRail{display:none}
+ .crypto-dash-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .crypto-dash-stat{padding:11px}
+ .crypto-dash-stat strong{font-size:22px}
+ .crypto-dash-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .crypto-dash-top{display:block;margin-bottom:16px}
+ .crypto-dash-date{display:inline-block;margin-top:12px}
+ .crypto-dash-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .crypto-dash-stat:last-child{grid-column:1/-1}
+ .crypto-dash-grid{gap:9px}
+ .crypto-dash-card{padding:13px}
+}
+
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><button type="button" id="mobileHeaderSearch" class="mobile-header-search" aria-label="Search words"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span>Search</span></button></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
 <button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="headerControls">⚙ Settings</button><section id="headerControls" class="header-controls hidden" aria-label="Audio and display settings">
  <div class="field"><label for="voice">Audio voice</label><select id="voice"><option value="">Default English voice</option></select></div>
- <div class="field"><label for="layout">Layout</label><select id="layout"><option value="top">Top navigation</option><option value="sidebar">Sidebar</option><option value="three-panel">Three-panel workspace</option></select></div>
+ <div class="field"><label for="layout">Layout</label><select id="layout"><option value="top">Top navigation</option><option value="sidebar">Sidebar</option><option value="three-panel">Three-panel workspace</option><option value="crypto-dashboard">Dashboard workspace</option></select></div>
  <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="multiverse">Multiverse</option><option value="hyperspace-graphite">Hyperspace Graphite</option><option value="midnight-purple">Midnight Purple</option><option value="ocean-blue">Ocean Blue</option><option value="portfolio-noir">Portfolio Noir</option><option value="darkroom">Darkroom</option></select></div>
  <div class="field"><label for="brightness">Brightness · <span id="brightLabel">100%</span></label><input id="brightness" type="range" min="65" max="125" value="100"></div>
  <div class="field setting-check"><label for="highlightPartsDefault">Highlight verified Prefix / Suffix by default</label><input id="highlightPartsDefault" type="checkbox"></div>
@@ -1274,6 +1360,18 @@ body.layout-focus .word-history-panel{max-width:760px;margin:24px auto 0;opacity
  <div id="headerWordSuggestions" class="header-word-suggestions hidden" role="listbox" aria-label="Matching dictionary words"></div>
 </div></div></div></header>
 <main>
+<section id="cryptoDashboardHome" aria-label="Boku dashboard overview">
+ <div class="crypto-dash-top"><div><span class="crypto-dash-kicker">BOKU · LEARNING OVERVIEW</span><h2>Your learning dashboard</h2><p>Your dictionary, practice tools and word history in one place.</p></div><span class="crypto-dash-date">YOUR WORKSPACE</span></div>
+ <div class="crypto-dash-stats">
+  <article class="crypto-dash-stat"><span>Dictionary words</span><strong id="dashboardWordCount">—</strong><small>WORDS IN YOUR LIBRARY</small></article>
+  <article class="crypto-dash-stat"><span>Saved words</span><strong id="dashboardFavoriteCount">—</strong><small>YOUR FAVOURITES</small></article>
+  <article class="crypto-dash-stat"><span>Recently viewed</span><strong id="dashboardHistoryCount">—</strong><small>WORDCARDS OPENED</small></article>
+ </div>
+ <div class="crypto-dash-grid">
+  <section class="crypto-dash-card"><h3>Continue learning</h3><p>Pick up with a word, explore a topic, or practise spelling patterns.</p><div class="crypto-dash-actions"><button type="button" data-layout-target="tabWords">⌂ Open WordCard</button><button type="button" data-layout-target="tabTopics">▦ Explore topics</button><button type="button" data-layout-target="tabBrowse">⌕ Browse dictionary</button><button type="button" data-layout-target="tabPartPractice">✎ Start practice</button></div></section>
+  <section class="crypto-dash-card"><h3>Your learning rhythm</h3><p>A simple visual space for your study activity. We can connect real practice history here later.</p><div class="crypto-dash-bars" aria-hidden="true"><i style="height:34%"></i><i style="height:52%"></i><i style="height:43%"></i><i style="height:76%"></i><i style="height:59%"></i><i style="height:88%"></i><i style="height:68%"></i></div><div class="crypto-dash-days"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div></section>
+ </div>
+</section>
 <section class="toolbar separated hidden" id="wordToolbar">
  <div class="field"><label for="filter">Filter list</label><select id="filter"><option value="all">All words</option><option value="favorites">★ Favorites</option><option value="1">Group 1 · Foundations</option><option value="2">Group 2 · Everyday</option><option value="3">Group 3 · Challenging</option><option value="4">Group 4 · Advanced</option><option value="5">Group 5 · Expert</option><option value="custom">My added words</option></select></div>
  <div class="field"><label for="search">Search words</label><input id="search" type="text" placeholder="Find a word..."></div>
@@ -1386,6 +1484,11 @@ body.layout-focus .word-history-panel{max-width:760px;margin:24px auto 0;opacity
  <div class="side-panel-card"><span class="side-panel-eyebrow">BOKU WORKSPACE</span><h2>Your learning desk</h2><p>Keep your dictionary, word discovery and practice tools close while you study.</p></div>
  <div class="side-panel-card"><h3>Quick access</h3><button type="button" data-layout-target="tabWords">⌂ Home</button><button type="button" data-layout-target="tabTopics">▦ Vocabulary topics</button><button type="button" data-layout-target="tabBrowse">⌕ Browse dictionary</button><button type="button" data-layout-target="tabPartPractice">✎ Prefix &amp; suffix practice</button></div>
  <div class="side-panel-card side-panel-tip"><h3>A useful routine</h3><p>Choose a word, study its chunks, listen to it, then type it from memory. Revisit its family when you want to explore related words.</p></div>
+</aside>
+<aside id="cryptoDashboardRail" aria-label="Dashboard side panel">
+ <section class="crypto-rail-card"><span class="crypto-rail-label">YOUR LIBRARY</span><h3>Build your vocabulary</h3><p>Explore new words and keep useful discoveries close at hand.</p><div class="crypto-rail-progress" aria-hidden="true"><span></span></div><p>Explore the dictionary at your own pace.</p><button type="button" class="crypto-rail-link" data-layout-target="tabBrowse">Open dictionary <span>↗</span></button></section>
+ <section class="crypto-rail-card"><span class="crypto-rail-label">WORD BUILDING</span><h3>Learn the structure</h3><p>Study prefixes, suffixes and spelling transformations to understand how words are built.</p><button type="button" class="crypto-rail-link" data-layout-target="tabBuild">Explore word parts <span>↗</span></button><button type="button" class="crypto-rail-link" data-layout-target="tabTransform">Spelling transformations <span>↗</span></button></section>
+ <section class="crypto-rail-card"><span class="crypto-rail-label">STUDY TIP</span><h3>Small steps add up</h3><p>Choose one word, study its chunks, listen to it, then spell it from memory. Revisit related words when you are ready.</p></section>
 </aside>
 <div id="addWordWindow" class="add-word-window hidden" role="dialog" aria-modal="true" aria-labelledby="addWordTitle">
  <div class="add-word-backdrop" data-close-add-word></div>
@@ -3785,6 +3888,7 @@ async function loadVocabulary(){
   persist();
   rebuildWordFamilyIndex();
   render();
+  updateDashboardStats();
   if(headerSearch.value.trim())renderHeaderSuggestions();
   console.info('Boku vocabulary loaded:',added,'new words from',entries.length,'source entries.');
  }catch(error){console.warn('Boku vocabulary expansion unavailable:',error)}
@@ -4061,7 +4165,7 @@ document.addEventListener('click',event=>{if(!$('headerWordSearchWrap').contains
 
 
 function applyTheme(value){['midnight-purple','ocean-blue','portfolio-noir','darkroom','multiverse','hyperspace-graphite'].forEach(name=>document.body.classList.toggle(name,value===name));const colors={'midnight-purple':'#191925','ocean-blue':'#172536','portfolio-noir':'#020203','darkroom':'#101010','multiverse':'#000000','hyperspace-graphite':'#111315'};const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=colors[value]||'#17191e';}
-function applyLayout(value){const allowed=['top','sidebar','three-panel'];const layout=allowed.includes(value)?value:'top';document.body.classList.remove('layout-sidebar','layout-sidebar-compact','layout-three-panel','layout-tabbed','layout-hybrid','layout-command-center','layout-modular-workspace','layout-focus','layout-floating');if(layout!=='top')document.body.classList.add('layout-'+layout);return layout;}
+function updateDashboardStats(){const wordCount=document.getElementById('dashboardWordCount'),favoriteCount=document.getElementById('dashboardFavoriteCount'),historyCount=document.getElementById('dashboardHistoryCount');if(wordCount)wordCount.textContent=typeof words!=='undefined'?words.length.toLocaleString():'—';if(favoriteCount)favoriteCount.textContent=typeof favorites!=='undefined'?favorites.size.toLocaleString():'—';if(historyCount)historyCount.textContent=typeof viewHistory!=='undefined'?viewHistory.length.toLocaleString():'—';}\nfunction applyLayout(value){const allowed=['top','sidebar','three-panel','crypto-dashboard'];const layout=allowed.includes(value)?value:'top';document.body.classList.remove('layout-sidebar','layout-sidebar-compact','layout-three-panel','layout-tabbed','layout-hybrid','layout-command-center','layout-modular-workspace','layout-focus','layout-floating','layout-crypto-dashboard');if(layout!=='top')document.body.classList.add('layout-'+layout);updateDashboardStats();return layout;}
 $('layout').value=applyLayout(saved.layout||'top');
 $('layout').onchange=()=>{const value=applyLayout($('layout').value);$('layout').value=value;persist();};
 
@@ -4322,7 +4426,7 @@ $('highlightPartsDefault').onchange=()=>{
  persist();
  render();
 };
-showWordHome();render();
+showWordHome();render();updateDashboardStats();
 loadVocabulary();
 loadWordMetadata();
 loadWordFamilies();

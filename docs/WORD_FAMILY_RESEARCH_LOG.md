@@ -392,3 +392,10 @@
 - Added independent HRM textbook and literature-review sources to the P2 research note.
 - The workforce-reduction sense of `decruitment` is used as the organizational counterpart to recruitment in management textbooks and a 2017 succession-planning literature review. This strengthens the business-sense formation analysis.
 - The audiology use remains a separate technical sense with independent specialist history. The updated preassessment explicitly requires separate sense metadata and remains pending for human review.
+
+
+## 2026-12-11: Midibus excluded from derivational-family recommendation
+
+- Refined the `minibus → midibus` preassessment recommendation to `candidate_for_non_derivational_relation`.
+- The independent evidence supports a wordplay/model-word relationship, not a settled productive morpheme boundary. Keep it as a related-term candidate and out of the derivational family graph unless Boku later adopts a distinct analogical-relation type.
+- No decision or approval was made.

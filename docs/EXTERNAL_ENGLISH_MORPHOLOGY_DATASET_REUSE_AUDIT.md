@@ -114,9 +114,10 @@ Decision: research-only comparison if Boku has authorized CELEX access and the u
 |---|---|---|---|
 | Fixie English Morpheme Segmentation Lexicon | CC BY-SA 3.0 | No; derived from MorphyNet | Review-only segmentation and affix glossary cross-check |
 | MorphoLex-EN | CC BY-NC-SA 4.0 | Separate research database, but non-commercial | Non-commercial research reference only; exclude from production |
-| CatVar 2.1 | OSL-1.1 | Mixed older sources; not independent for every relation | Private candidate discovery only; no public PWA import without accepting OSL and clearing source rights |\n| E-CELEX | CELEX/LDC user agreement | Expert-constructed English morphology; access and reuse restricted | Research-only if access agreement permits; no repository copy or public PWA import |
+| CatVar 2.1 | OSL-1.1 | Mixed older sources; not independent for every relation | Private candidate discovery only; no public PWA import without accepting OSL and clearing source rights |
+| E-CELEX | CELEX/LDC user agreement | Expert-constructed English morphology; access and reuse restricted | Research-only if access agreement permits; no repository copy or public PWA import |
 
-Neither dataset changes Boku's production vocabulary, metadata, family graph, or WordCard. No human approvals or production edges are created by this audit.
+None of these datasets changes Boku's production vocabulary, metadata, family graph, or WordCard. No human approvals or production edges are created by this audit.
 
 ## 6. WordCard display boundary
 

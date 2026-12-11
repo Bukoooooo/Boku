@@ -34,6 +34,17 @@ The index is POS-preserving and designed to let the website find candidate neigh
 
 All **17,503** neighborhoods remain pending. Approved candidate edges: **0**. Approved neighborhoods: **0**.
 
+## Example: the Beautiful / Beautifully navigation problem
+
+The #1190 index demonstrates the required lookup behavior:
+
+- `beautiful#adjective` belongs to the candidate neighborhoods anchored at `beautiful` and `beauty`.
+- `beautifully#adverb` belongs to the neighborhoods anchored at `beautiful`, `beautifully`, and `beauty`.
+- `beauty#noun` is the shared Boku anchor.
+- `beautify#verb` is a source-attested candidate member, not currently in Boku's vocabulary.
+
+Therefore, clicking `beautifully` can resolve its own POS-specific node and still find the same candidate neighborhoods that contain `beautiful` and `beauty`. The website should not depend on the clicked word being the original family anchor. These are candidate memberships only; their edges remain pending review.
+
 ## Recommended WordCard behavior
 
 1. Resolve a search to a POS-specific node. Never merge homographs or different parts of speech just because the spelling matches.

@@ -15,6 +15,7 @@ from pathlib import Path
 
 ACTIVE = "corroborated_by_active_morphynet_edge"
 QUARANTINED = "present_only_as_quarantined_morphynet_edge"
+MIXED = "present_as_active_and_quarantined_morphynet_edges"
 
 
 def pair_key(row):
@@ -27,7 +28,7 @@ def priority_for(row):
     left = row["headword_in_boku"].lower() == "true"
     right = row["relative_in_boku"].lower() == "true"
     status = row["morphynet_pair_status"]
-    active = status == ACTIVE
+    active = status in {ACTIVE, MIXED}
     if left and right:
         return "P1_both_endpoints_in_boku", 1
     if left or right:
@@ -90,8 +91,8 @@ def build_queue(args):
                 occurrences = db.execute(
                     "SELECT occurrences FROM pairs WHERE pair_key=?", (pair_key(row),)
                 ).fetchone()[0]
-                active = row["morphynet_pair_status"] == ACTIVE
-                quarantined = row["morphynet_pair_status"] == QUARANTINED
+                active = row["morphynet_pair_status"] in {ACTIVE, MIXED}
+                quarantined = row["morphynet_pair_status"] in {QUARANTINED, MIXED}
                 multiword = truth(row, "headword_is_multiword") or truth(row, "relative_is_multiword")
                 affix_like = truth(row, "headword_affix_like") or truth(row, "relative_affix_like")
                 stats[label] += 1

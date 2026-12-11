@@ -74,6 +74,12 @@ class BoundaryProposalPreassessmentTests(unittest.TestCase):
         self.assertEqual(result["stats"]["human_adjudications_created"], 0)
         self.assertEqual(result["stats"]["production_edges_created"], 0)
 
+    def test_unresolved_questions_must_be_a_list_of_strings(self):
+        preassessment = sample_preassessment()
+        preassessment["unresolved_questions"] = "This is a question, not a list."
+        with self.assertRaisesRegex(ValueError, "unresolved_questions must be a list of strings"):
+            validate_preassessment(preassessment)
+
     def test_unknown_proposal_id_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "unknown proposal ID"):
             apply_preassessments(sample_sidecar(), {"edge:missing": {**sample_preassessment(), "edge_id": "edge:missing"}})

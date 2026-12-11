@@ -16,6 +16,7 @@ from pathlib import Path
 
 ACTIVE = "corroborated_by_active_morphynet_edge"
 QUARANTINED = "present_only_as_quarantined_morphynet_edge"
+MIXED = "present_as_active_and_quarantined_morphynet_edges"
 DIRECTIONS = {
     "both_directions_in_morphynet": "morph_both",
     "headword_to_relative": "morph_forward",
@@ -36,7 +37,7 @@ def pair_key(row):
 def audit(args):
     required = {
         "headword", "relative", "source_row_id", "relative_position", "source_tier",
-        "morphynet_pair_status", "morphynet_direction", "headword_in_boku",
+        "morphynet_pair_status", "morphynet_direction", "morphynet_quarantined_direction", "headword_in_boku",
         "relative_in_boku", "headword_is_multiword", "relative_is_multiword",
         "headword_affix_like", "relative_affix_like",
     }
@@ -62,12 +63,16 @@ def audit(args):
                 boku_none_rows INTEGER NOT NULL, multiword_rows INTEGER NOT NULL,
                 affix_rows INTEGER NOT NULL, morph_both INTEGER NOT NULL,
                 morph_forward INTEGER NOT NULL, morph_reverse INTEGER NOT NULL,
-                morph_none INTEGER NOT NULL
+                morph_none INTEGER NOT NULL,
+                quarantined_morph_both INTEGER NOT NULL,
+                quarantined_morph_forward INTEGER NOT NULL,
+                quarantined_morph_reverse INTEGER NOT NULL,
+                quarantined_morph_none INTEGER NOT NULL
             )
         """)
         insert_sql = """
             INSERT INTO pairs VALUES (
-                ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+                ?, ?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
             )
             ON CONFLICT(pair_key) DO UPDATE SET
                 membership_rows=membership_rows+1,
@@ -86,7 +91,11 @@ def audit(args):
                 morph_both=morph_both+excluded.morph_both,
                 morph_forward=morph_forward+excluded.morph_forward,
                 morph_reverse=morph_reverse+excluded.morph_reverse,
-                morph_none=morph_none+excluded.morph_none
+                morph_none=morph_none+excluded.morph_none,
+                quarantined_morph_both=quarantined_morph_both+excluded.quarantined_morph_both,
+                quarantined_morph_forward=quarantined_morph_forward+excluded.quarantined_morph_forward,
+                quarantined_morph_reverse=quarantined_morph_reverse+excluded.quarantined_morph_reverse,
+                quarantined_morph_none=quarantined_morph_none+excluded.quarantined_morph_none
         """
         with gzip.open(args.input, "rt", encoding="utf-8", newline="") as source:
             reader = csv.DictReader(source, delimiter="\t")
@@ -106,18 +115,27 @@ def audit(args):
                     db.execute("INSERT INTO source_memberships VALUES (?, ?)", (source_row_id, relative_position))
                 except sqlite3.IntegrityError as exc:
                     raise ValueError(f"Duplicate source membership identity: {source_row_id!r}, {relative_position}") from exc
-                active = row["morphynet_pair_status"] == ACTIVE
-                quarantined = row["morphynet_pair_status"] == QUARANTINED
+                status = row["morphynet_pair_status"]
+                if status not in {ACTIVE, QUARANTINED, MIXED, "no_morphynet_pair_match"}:
+                    raise ValueError(f"Unknown MorphyNet pair status: {status!r}")
+                active = status in {ACTIVE, MIXED}
+                quarantined = status in {QUARANTINED, MIXED}
                 left, right = truth(row, "headword_in_boku"), truth(row, "relative_in_boku")
                 direction = row.get("morphynet_direction", "")
+                quarantined_direction = row.get("morphynet_quarantined_direction", "")
                 if direction not in DIRECTIONS:
-                    raise ValueError(f"Unknown MorphyNet direction label: {direction!r}")
+                    raise ValueError(f"Unknown active MorphyNet direction label: {direction!r}")
+                if quarantined_direction not in DIRECTIONS:
+                    raise ValueError(f"Unknown quarantined MorphyNet direction label: {quarantined_direction!r}")
                 db.execute(insert_sql, (
                     key, a, b, source_row_id,
                     source_row_id + ":" + str(relative_position),
                     json.dumps([{"source_row_id": source_row_id, "relative_position": relative_position,
                                  "headword": row["headword"], "relative": row["relative"],
-                                 "source_tier": row["source_tier"]}], ensure_ascii=False, separators=(",", ":")),
+                                 "source_tier": row["source_tier"],
+                                 "morphynet_pair_status": status,
+                                 "morphynet_active_direction": direction,
+                                 "morphynet_quarantined_direction": quarantined_direction}], ensure_ascii=False, separators=(",", ":")),
                     int(row["source_tier"] == "core"),
                     int(row["source_tier"] != "core"),
                     int(active), int(quarantined),
@@ -128,6 +146,10 @@ def audit(args):
                     int(direction == "headword_to_relative"),
                     int(direction == "relative_to_headword"),
                     int(direction == "no_directed_pair_match"),
+                    int(quarantined_direction == "both_directions_in_morphynet"),
+                    int(quarantined_direction == "headword_to_relative"),
+                    int(quarantined_direction == "relative_to_headword"),
+                    int(quarantined_direction == "no_directed_pair_match"),
                 ))
                 stats["source_membership_rows"] += 1
         db.commit()
@@ -147,6 +169,10 @@ def audit(args):
             "source_oriented_morphynet_headword_to_relative_rows",
             "source_oriented_morphynet_relative_to_headword_rows",
             "source_oriented_morphynet_no_directed_match_rows",
+            "source_oriented_quarantined_morphynet_both_direction_rows",
+            "source_oriented_quarantined_morphynet_headword_to_relative_rows",
+            "source_oriented_quarantined_morphynet_relative_to_headword_rows",
+            "source_oriented_quarantined_morphynet_no_directed_match_rows",
             "relation_semantics", "directionality", "human_decision", "approved",
         ]
         with gzip.open(args.output, "wt", encoding="utf-8", newline="") as target:
@@ -156,7 +182,8 @@ def audit(args):
             for record in cursor:
                 (_, a, b, count, ids, membership_refs, membership_records_json, core, full, active, quarantined,
                  both, one, none, multiword, affix, morph_both,
-                 morph_forward, morph_reverse, morph_none) = record
+                 morph_forward, morph_reverse, morph_none, quarantined_morph_both,
+                 quarantined_morph_forward, quarantined_morph_reverse, quarantined_morph_none) = record
                 membership_records = json.loads(membership_records_json)
                 if (count != len(ids.split("|")) or count != len(membership_refs.split("|"))
                         or count != len(membership_records)):
@@ -179,6 +206,9 @@ def audit(args):
                 stats["pairs_with_any_directed_morphynet_match"] += int(
                     morph_both + morph_forward + morph_reverse > 0
                 )
+                stats["pairs_with_any_quarantined_directed_morphynet_match"] += int(
+                    quarantined_morph_both + quarantined_morph_forward + quarantined_morph_reverse > 0
+                )
                 writer.writerow({
                     "endpoint_a_casefold": a, "endpoint_b_casefold": b,
                     "membership_rows": count, "source_row_ids": ids,
@@ -194,6 +224,10 @@ def audit(args):
                     "source_oriented_morphynet_headword_to_relative_rows": morph_forward,
                     "source_oriented_morphynet_relative_to_headword_rows": morph_reverse,
                     "source_oriented_morphynet_no_directed_match_rows": morph_none,
+                    "source_oriented_quarantined_morphynet_both_direction_rows": quarantined_morph_both,
+                    "source_oriented_quarantined_morphynet_headword_to_relative_rows": quarantined_morph_forward,
+                    "source_oriented_quarantined_morphynet_relative_to_headword_rows": quarantined_morph_reverse,
+                    "source_oriented_quarantined_morphynet_no_directed_match_rows": quarantined_morph_none,
                     "relation_semantics": "morphological_or_etymological_kin_unspecified",
                     "directionality": "undirected", "human_decision": "pending", "approved": "false",
                 })
@@ -207,7 +241,7 @@ def audit(args):
     stats["human_approvals"] = 0
     stats["production_approvals"] = 0
     summary = {
-        "schema_version": 3,
+        "schema_version": 4,
         "generated_by": "scripts/audit_linguabase_family_pairs.py",
         "source": "build/linguabase-family-membership-priority-queue.tsv.gz",
         "policy": {
@@ -219,6 +253,8 @@ def audit(args):
             "linguabase_relations_remain_undirected": True,
             "morphynet_match_is_corroboration_not_approval": True,
             "directed_morphynet_counts_are_source_row_oriented_diagnostics_only": True,
+            "active_and_quarantined_morphynet_directions_are_counted_separately": True,
+            "mixed_active_and_quarantined_pair_matches_are_preserved": True,
             "no_derivational_direction_inferred": True,
             "no_membership_approved": True,
         },
@@ -228,7 +264,7 @@ def audit(args):
     args.summary.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     lines = [
         "# Linguabase pair-level family evidence audit", "",
-        "Pairs are grouped by sorted, casefolded endpoints. All source row IDs, relative positions, original headword/relative spellings, source tiers, and membership counts are retained in row-level provenance records. MorphyNet matches are corroborating evidence only; its direction counts are diagnostics in the original Linguabase row orientation, not a direction assigned to the Linguabase relation. Linguabase relations remain undirected and may represent derivation, inflection, or etymological kinship. No pair is approved.", "",
+        "Pairs are grouped by sorted, casefolded endpoints. All source row IDs, relative positions, original headword/relative spellings, source tiers, and membership counts are retained in row-level provenance records. MorphyNet matches are corroborating evidence only; active and quarantined directions are counted separately as diagnostics in the original Linguabase row orientation, not as a direction assigned to the Linguabase relation. Mixed active/quarantined matches remain explicitly represented. Linguabase relations remain undirected and may represent derivation, inflection, or etymological kinship. No pair is approved.", "",
         "## Evidence states", "",
         "- Active MorphyNet pair corroboration",
         "- Quarantined MorphyNet match only",

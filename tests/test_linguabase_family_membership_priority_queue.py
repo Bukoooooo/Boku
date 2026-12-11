@@ -15,7 +15,7 @@ FIELDS = [
     "headword_in_vocabulary", "relative_in_vocabulary", "headword_in_core_vocabulary",
     "relative_in_core_vocabulary", "headword_is_multiword", "relative_is_multiword",
     "headword_affix_like", "relative_affix_like", "headword_in_boku",
-    "relative_in_boku", "morphynet_pair_status", "morphynet_direction",
+    "relative_in_boku", "morphynet_pair_status", "morphynet_direction", "morphynet_quarantined_direction",
     "candidate_relation_type", "directionality", "human_decision", "approved",
 ]
 
@@ -44,6 +44,7 @@ def row(row_id, head, relative, left=False, right=False, status="no_morphynet_pa
         "relative_in_boku": str(right).lower(),
         "morphynet_pair_status": status,
         "morphynet_direction": "no_directed_pair_match",
+        "morphynet_quarantined_direction": "no_directed_pair_match",
         "candidate_relation_type": "morphological_or_etymological_kin_unspecified",
         "directionality": "undirected",
         "human_decision": "pending",
@@ -70,6 +71,12 @@ class FamilyMembershipPriorityQueueTests(unittest.TestCase):
                          "P4_no_boku_endpoint_active_morphynet")
         self.assertEqual(priority_for(row("5", "a", "b", False, False))[0],
                          "P5_no_boku_endpoint_no_active_morphynet")
+        self.assertEqual(priority_for(row("6", "a", "b", True, False,
+                                          "present_as_active_and_quarantined_morphynet_edges"))[0],
+                         "P2_one_boku_endpoint_active_morphynet")
+        self.assertEqual(priority_for(row("7", "a", "b", False, False,
+                                          "present_as_active_and_quarantined_morphynet_edges"))[0],
+                         "P4_no_boku_endpoint_active_morphynet")
 
     def test_build_preserves_rows_and_provenance_and_flags(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -85,6 +92,8 @@ class FamilyMembershipPriorityQueueTests(unittest.TestCase):
                     "corroborated_by_active_morphynet_edge", right_mwe=True),
                 row("3", "develop", "redevelop", False, False,
                     "present_only_as_quarantined_morphynet_edge"),
+                row("4", "act", "action", True, False,
+                    "present_as_active_and_quarantined_morphynet_edges"),
             ]
             with gzip.open(source, "wt", encoding="utf-8", newline="") as stream:
                 writer = csv.DictWriter(stream, fieldnames=FIELDS, delimiter="\t",
@@ -96,16 +105,18 @@ class FamilyMembershipPriorityQueueTests(unittest.TestCase):
             build_queue(args)
             with gzip.open(output, "rt", encoding="utf-8", newline="") as stream:
                 result = list(csv.DictReader(stream, delimiter="\t"))
-            self.assertEqual(len(result), 3)
+            self.assertEqual(len(result), 4)
             self.assertEqual([item["source_row_id"] for item in result], ["1", "2", "3"])
             self.assertEqual(result[0]["undirected_pair_membership_count"], "2")
             self.assertEqual(result[1]["undirected_pair_membership_count"], "2")
             self.assertEqual(result[0]["has_affix_like_endpoint"], "true")
             self.assertEqual(result[1]["requires_multiword_review"], "true")
             self.assertEqual(result[2]["has_quarantined_morphynet_match"], "true")
+            self.assertEqual(result[3]["has_active_morphynet_corroboration"], "true")
+            self.assertEqual(result[3]["has_quarantined_morphynet_match"], "true")
             data = json.loads(summary.read_text(encoding="utf-8"))
-            self.assertEqual(data["stats"]["source_membership_rows"], 3)
-            self.assertEqual(data["stats"]["unique_undirected_pairs"], 2)
+            self.assertEqual(data["stats"]["source_membership_rows"], 4)
+            self.assertEqual(data["stats"]["unique_undirected_pairs"], 3)
             self.assertEqual(data["stats"]["duplicate_pair_membership_rows"], 1)
             self.assertEqual(data["stats"]["human_approvals"], 0)
             self.assertTrue(data["policy"]["relations_remain_undirected"])

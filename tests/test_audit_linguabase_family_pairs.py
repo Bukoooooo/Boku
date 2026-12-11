@@ -19,14 +19,14 @@ class LinguabaseFamilyPairAuditTests(unittest.TestCase):
             report = root / "report.md"
             fields = [
                 "headword", "relative", "source_row_id", "relative_position", "source_tier",
-                "morphynet_pair_status", "morphynet_direction", "headword_in_boku", "relative_in_boku",
+                "morphynet_pair_status", "morphynet_direction", "morphynet_quarantined_direction", "headword_in_boku", "relative_in_boku",
                 "headword_is_multiword", "relative_is_multiword",
                 "headword_affix_like", "relative_affix_like",
             ]
             rows = [
-                ["Separate", "separately", "row-1", "1", "core", ACTIVE, "headword_to_relative", "true", "false", "false", "false", "false", "false"],
-                ["SEPARATELY", "separate", "row-2", "2", "full", QUARANTINED, "relative_to_headword", "false", "true", "false", "false", "false", "false"],
-                ["cat", "cats", "row-3", "1", "core", "no_morphynet_pair_match", "no_directed_pair_match", "true", "false", "false", "false", "false", "false"],
+                ["Separate", "separately", "row-1", "1", "core", ACTIVE, "headword_to_relative", "no_directed_pair_match", "true", "false", "false", "false", "false", "false"],
+                ["SEPARATELY", "separate", "row-2", "2", "full", QUARANTINED, "no_directed_pair_match", "relative_to_headword", "false", "true", "false", "false", "false", "false"],
+                ["cat", "cats", "row-3", "1", "core", "no_morphynet_pair_match", "no_directed_pair_match", "no_directed_pair_match", "true", "false", "false", "false", "false", "false"],
             ]
             with gzip.open(source, "wt", encoding="utf-8", newline="") as fh:
                 writer = csv.writer(fh, delimiter="\t")
@@ -44,9 +44,13 @@ class LinguabaseFamilyPairAuditTests(unittest.TestCase):
             membership_records = json.loads(pair["source_membership_records_json"])
             self.assertEqual(membership_records, [
                 {"source_row_id": "row-1", "relative_position": 1, "headword": "Separate",
-                 "relative": "separately", "source_tier": "core"},
+                 "relative": "separately", "source_tier": "core", "morphynet_pair_status": ACTIVE,
+                 "morphynet_active_direction": "headword_to_relative",
+                 "morphynet_quarantined_direction": "no_directed_pair_match"},
                 {"source_row_id": "row-2", "relative_position": 2, "headword": "SEPARATELY",
-                 "relative": "separate", "source_tier": "full"},
+                 "relative": "separate", "source_tier": "full", "morphynet_pair_status": QUARANTINED,
+                 "morphynet_active_direction": "no_directed_pair_match",
+                 "morphynet_quarantined_direction": "relative_to_headword"},
             ])
             self.assertEqual(pair["morphynet_evidence_status"], "mixed_active_and_quarantined_morphynet_evidence")
             self.assertEqual(pair["directionality"], "undirected")
@@ -63,6 +67,7 @@ class LinguabaseFamilyPairAuditTests(unittest.TestCase):
             self.assertEqual(stats["duplicate_membership_rows"], 1)
             self.assertEqual(stats["human_approvals"], 0)
             self.assertEqual(stats["pairs_with_any_directed_morphynet_match"], 1)
+            self.assertEqual(stats["pairs_with_any_quarantined_directed_morphynet_match"], 1)
 
     def test_rejects_duplicate_source_membership_identity(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -70,12 +75,12 @@ class LinguabaseFamilyPairAuditTests(unittest.TestCase):
             source = root / "input.tsv.gz"
             fields = [
                 "headword", "relative", "source_row_id", "relative_position", "source_tier",
-                "morphynet_pair_status", "morphynet_direction", "headword_in_boku", "relative_in_boku",
+                "morphynet_pair_status", "morphynet_direction", "morphynet_quarantined_direction", "headword_in_boku", "relative_in_boku",
                 "headword_is_multiword", "relative_is_multiword",
                 "headword_affix_like", "relative_affix_like",
             ]
             base = ["word", "words", "same-row", "1", "core", "no_morphynet_pair_match",
-                    "no_directed_pair_match", "false", "false", "false", "false", "false", "false"]
+                    "no_directed_pair_match", "no_directed_pair_match", "false", "false", "false", "false", "false", "false"]
             duplicate = ["word", "worded", "same-row", "1", "core", "no_morphynet_pair_match",
                          "no_directed_pair_match", "false", "false", "false", "false", "false", "false"]
             with gzip.open(source, "wt", encoding="utf-8", newline="") as fh:

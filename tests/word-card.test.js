@@ -53,8 +53,8 @@ test('does not highlight guessed or unverified word parts', () => {
   const html = WordCard.render(record, { showParts: true });
   assert.equal(html.includes('word-part-prefix'), false);
   assert.equal(html.includes('word-part-suffix'), false);
-  assert.ok(html.includes('Prefix / Suffix</button>'));
-  assert.match(html, /part-toggle[^>]*disabled/);
+  assert.ok(html.includes('>i</span>'));
+  assert.match(html, /part-toggle[^>]*aria-disabled="true"/);
 });
 
 test('highlights only explicitly verified morphology when enabled', () => {
@@ -137,4 +137,28 @@ test('all inline scripts in index.html remain syntactically valid', () => {
     if (/\bsrc\s*=/.test(match[1])) continue;
     assert.doesNotThrow(() => new Function(match[2]), 'inline script should parse');
   }
+});
+
+test('renders visible part of speech and the compact speaker icon', () => {
+  const record = WordCard.createRecord('beautiful', { pos: ['adjective'] }, {
+    id: 'v7', word: 'beautiful', chunks: ['Bea', 'Uti', 'Ful']
+  });
+  const html = WordCard.render(record);
+  assert.match(html, /aria-label="Part of speech">Adjective/);
+  assert.match(html, /data-audio="v7"/);
+  assert.match(html, /data:image\\/png;base64,/);
+  assert.match(html, />i<\\/span>/);
+});
+
+test('highlights only source-backed morphology records from the metadata dataset', () => {
+  const metadata = JSON.parse(fs.readFileSync(path.join(root, 'word-metadata.json'), 'utf8'));
+  const beautiful = WordCard.createRecord('beautiful', metadata.beautiful, {
+    id: 'v8', word: 'beautiful', chunks: ['Bea', 'Uti', 'Ful']
+  });
+  const beautifully = WordCard.createRecord('beautifully', metadata.beautifully, {
+    id: 'v9', word: 'beautifully', chunks: ['Beau', 'Ti', 'Ful', 'Ly']
+  });
+  assert.match(WordCard.render(beautiful, { showParts: true }), /word-part-suffix/);
+  const adverbHtml = WordCard.render(beautifully, { showParts: true });
+  assert.equal((adverbHtml.match(/word-part-suffix/g) || []).length, 2);
 });

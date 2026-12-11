@@ -966,3 +966,11 @@
 - Added [BOKU_CURATED_FAMILY_MISSING_WORD_REVIEW_QUEUE_2026-12-12.md](BOKU_CURATED_FAMILY_MISSING_WORD_REVIEW_QUEUE_2026-12-12.md), isolating the 28 expected named-family forms that are absent from active vocabulary but already occur in curated family membership groups.
 - Added expected POS and source/formation cautions for each word, including homograph splits, borrowing histories, ambiguous immediate bases, and noun-versus-verb nodes.
 - The queue is for prioritized human lexical review only. No entries were added to `vocabulary.json`, `word-metadata.json`, or `word-families.json`; no graph edges or human decisions changed.
+
+
+## 2026-12-12: Reconcile MorphyNet candidate direction for necessity → necessitate
+
+- Clarified the named-family boundary note and directed graph schema: MorphyNet contains a candidate `necessity#noun → necessitate#verb` edge with an `-ate` analysis, but Etymonline traces English *necessitate* through Medieval Latin *necessitatus/necessitare* from Latin *necessitas*, while English *necessity* entered through Old French/Latin.
+- The MorphyNet record is preserved as a source-attributed candidate and remains pending; it is not presented as an accepted English derivation. The relationship may reflect a Latin formation pathway.
+- Clarified that the 148/332 active-vocabulary coverage figure is distinct from the earlier 328/332 exploratory-graph coverage figure. Graph presence does not imply dictionary inclusion or production approval.
+- No source edge, graph record, human decision, or production data was removed or approved.

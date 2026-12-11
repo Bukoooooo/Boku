@@ -44,15 +44,18 @@ For each affected MorphyNet row, seek the following evidence in this order:
 
 ## Priority application
 
-- The 16 current P4 unknown-POS concatenation records should be audited for direct-template versus enrichment origin before any candidate source string is reconstructed.
-- The 11 current P4 literal-`prefix` records need the same origin tracing. The existing audit already shows that a blanket replacement would damage legitimate suffix-type records and that some same-target counterparts have POS mismatches.
+The following counts and examples refer to the historical #887, 188-proposal checkpoint, not the expanded #1083 batch:
+
+- The 16 P4 unknown-POS concatenation records should be audited for direct-template versus enrichment origin before any candidate source string is reconstructed.
+- The 11 P4 literal-`prefix` records need the same origin tracing. The existing audit already shows that a blanket replacement would damage legitimate suffix-type records and that some same-target counterparts have POS mismatches.
 - The five exact-match counterpart records (petrodollar, unisex, revamp, outstrip, and forehold noun) are strong same-file corroboration, but they are not independent source provenance and do not by themselves authorize source-row repair.
 - The two `twain` proposals remain historical constituent/POS problems, not simple source-string repair cases.
 
 ## Current status and safeguards
 
-- Current run #887 proposal partition: P1 30, P2 115, P3 14, P4 29 (188 total).
-- The run #1017 interpretation sidecar links 188/188 proposals to research notes; all remain `E0_UNRESOLVED` in that sidecar because note linkage is not independent formation verification.
-- All 188 human decisions remain pending; approvals 0; rejections 0.
-- No raw TSV rows, POS fields, source annotations, decision ledger entries, family edges, production vocabulary, application files, or `main` content are changed by this memo.
+- Historical #887 proposal partition: P1 30, P2 115, P3 14, P4 29 (188 total).
+- Expanded #1083 proposal population: 195 total; 19 placeholder-endpoint cases; source-row audit reports 0 substantive field mismatches and 0 unverified proposals. The expanded batch is described in `docs/POST_RUN_1083_AUDIT_AND_NEW_BOUNDARY_PROPOSALS.md`.
+- The #1017 sidecar's 188/188 note-link result is a historical checkpoint. The later #1138 run linked 194/195 proposals; the sole unmatched `could → chud` note has now been aligned to the review-layer POS overlay while preserving raw MorphyNet POS codes `V/U`, and is queued for verification in workflow #1144.
+- The structured preassessment file contains 71 provisional records. They are research interpretations only; all human decisions remain pending, with approvals 0, rejections 0, and production approvals 0.
+- No raw TSV rows, source POS fields, source annotations, decision ledger entries, family edges, production vocabulary, application files, or `main` content are changed by this memo.
 - The extraction-tool code and per-row origin provenance have **not** yet been verified in this pass. Do not mark any row as direct extraction or cross-lingual enrichment without that evidence. The paper's exact derivational enrichment mechanism is documented above; it is distinct from its separate inflection-enrichment mechanism.

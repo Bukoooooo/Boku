@@ -117,7 +117,7 @@ Decision: research-only comparison if Boku has authorized CELEX access and the u
 | CatVar 2.1 | OSL-1.1 | Mixed older sources; not independent for every relation | Private candidate discovery only; no public PWA import without accepting OSL and clearing source rights |
 | E-CELEX | CELEX/LDC user agreement | Expert-constructed English morphology; access and reuse restricted | Research-only if access agreement permits; no repository copy or public PWA import |
 
-None of these datasets changes Boku's production vocabulary, metadata, family graph, or WordCard. No human approvals or production edges are created by this audit.
+None of these datasets changes Boku's production vocabulary, metadata, family graph, or WordCard. No human approvals or production edges are created by this audit. The current repository root has no `LICENSE` file, so Boku's own project-level licensing and compatibility with reciprocal licences remain unresolved; do not redistribute adapted share-alike or OSL-licensed material until that is deliberately decided.
 
 ## 6. WordCard display boundary
 

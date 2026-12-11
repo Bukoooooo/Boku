@@ -803,3 +803,29 @@
 - Kept learner and relearn pending direct source/POS checks and unlearnt in the inflectional layer.
 - Research-only; no graph edges, seeds, human decisions, approvals, or production data changed.
 - Sources: Online Etymology Dictionary entries for learn, learning, learned, learnable, unlearn, unlearned, and learnt (accessed 2026-12-12).
+
+
+## 2026-12-12: Nation / national / international family case study
+
+- Added [NATION_NATIONAL_INTERNATIONAL_FAMILY_CASE_STUDY_2026-12-12.md](NATION_NATIONAL_INTERNATIONAL_FAMILY_CASE_STUDY_2026-12-12.md).
+- Preserved the dual French-borrowing and English nation + -al account for *national*.
+- Identified *nationalize → nationalization*, *national → international*, and *national → multinational* as supported branches; left -ism/-ist/-istic and denationalize forms pending direct source checks.
+- Research-only; no graph edges, seeds, human decisions, approvals, or production data changed.
+- Sources: Online Etymology Dictionary entries for nationalize, nationalization, national, international, and multinational (accessed 2026-12-12).
+
+## 2026-12-12: Decide / decision / decisive family case study
+
+- Added [DECIDE_DECISION_DECISIVE_FAMILY_CASE_STUDY_2026-12-12.md](DECIDE_DECISION_DECISIVE_FAMILY_CASE_STUDY_2026-12-12.md).
+- Distinguished *decision* as an older French/Latin borrowing from *decide* and *decisive* as a Medieval Latin-derived adjective.
+- Documented *indecisive* as in- + decisive, *indecision* as in- + decision with a French-model alternative, and *undecided* as un- + past participle.
+- Kept adjective/participle POS distinctions and candidate adverb/noun derivatives pending exact lexical-row checks.
+- Research-only; no graph edges, seeds, human decisions, approvals, or production data changed.
+- Sources: Online Etymology Dictionary entries for decide, decision, decisive, indecisive, undecided, indecision, and undecisive (accessed 2026-12-12).
+
+## 2026-12-12: Form / formal / formation family case study
+
+- Added [FORM_FORMAL_FORMATION_FAMILY_CASE_STUDY_2026-12-12.md](FORM_FORMAL_FORMATION_FAMILY_CASE_STUDY_2026-12-12.md).
+- Distinguished French/Latin borrowing histories for *form*, *formal*, *formation*, *formative*, *reformation*, *transform*, and *transformation* from English formations such as *formal → formally* and *formal → formalize*.
+- Flagged the broad *form/conform/inform/transform* seed cluster as a false-edge risk: shared spelling and Latin roots do not prove direct modern English derivation.
+- Left multiple seed forms pending exact source/POS/sense checks; no graph edges or approvals changed.
+- Sources: Online Etymology Dictionary entries for form, formal, formally, formalize, formation, formative, reformation, and transform (accessed 2026-12-12).

@@ -528,3 +528,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 
 - Completed a reproducible syllable-count alignment against pinned pysyllables snapshot e1950ac306975f5d197bca7ad5ed9b0c680b0fb2 / blob bc56e6c7bcdf9d642fe0db789b68e67e257fea07: 10,187 of 10,191 shared words match exactly; 64 absent words are all flagged estimates. The two unflagged differences (our, ours) have valid one-syllable alternate CMUdict pronunciations; two other differences are already flagged estimates. No syllable values changed.
 - Traced pysyllables to CMUdict 0.7b via Alexir/CMUdict; its download script uses an unpinned master URL. Recorded the audited CMUdict file commit 042e84a2afdae37ab91723dd552dc52aa5616a28 and corrected the notice link. The exact original import revision remains unknown.
+
+
+## 2026-12-11 | Boundary preassessment evidence-level calibration
+
+- Audited all five records labelled E4 against the adjudication framework's requirement for independent corroboration of the exact directional formation.
+- Downgraded `atwind → betwynde` and `university → multiversity` from E4 to E3. For the first, Word.ws is adapted from Wiktionary and the separate Anglo-Saxon source attests the source form, not the target formation. For the second, Collins explicitly gives multi- + university, while Cambridge independently documents coinage/context but does not independently establish the morphological base analysis.
+- Retained E4 for `aby`, `borophene`, and `besprenge`, where the cited historical/technical sources provide independent corroboration of the formation or model relation.
+- Added `docs/BOUNDARY_PREASSESSMENT_EVIDENCE_LEVEL_CALIBRATION.md`. All 71 records remain provisional; human decisions and production approvals remain unchanged.

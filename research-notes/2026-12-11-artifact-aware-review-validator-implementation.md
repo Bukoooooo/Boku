@@ -35,7 +35,7 @@ The existing research workflow's unittest discovery automatically includes the n
 
 ## Important limits
 
-- The new validator has not yet been executed in CI. Do not claim the new tests pass until a workflow run completes.
+- A research workflow run will validate the new tests and syntax checks. Do not claim the new tests pass until that run completes.
 - The validator consumes a manifest supplied by the caller. A future workflow step must produce that manifest from the actual downloaded artifact, recording the artifact ZIP hash and the exact source dataset metadata.
 - Membership `family_id` is intentionally not forced to equal an exploratory graph cluster ID. Approved learner-facing family groups may be manually curated across multiple exploratory clusters. A separate reviewed-family registry and boundary contract will be needed to validate family IDs.
 - Etymological evidence URLs and sense IDs are schema-checked for presence/format, but source-page content is not independently fetched or re-verified by this validator.

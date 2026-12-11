@@ -162,6 +162,7 @@ class LinguabaseAnchorPairReviewSampleTests(unittest.TestCase):
         self.assertEqual(len(eta_edges), 2)
         self.assertEqual(by_pair[("eta", "theta")]["morphynet_graph_connected_edge_count"], "1")
         self.assertEqual(by_pair[("eta", "theta")]["morphynet_graph_nonconnected_edge_count"], "1")
+        self.assertTrue(all(row["morphynet_graph_evidence_consistency"] == "consistent" for row in selected))
         self.assertEqual(summary["stats"]["multiword_p1_p2_pairs_excluded"], 1)
         self.assertEqual(summary["stats"]["affix_like_p1_p2_pairs_excluded"], 1)
         self.assertEqual(summary["stats"]["non_p1_p2_pairs_excluded"], 3)
@@ -174,6 +175,7 @@ class LinguabaseAnchorPairReviewSampleTests(unittest.TestCase):
         self.assertEqual(summary["graph"]["total_graph_edge_count"], 4)
         self.assertEqual(summary["graph"]["selected_pairs_with_morphynet_edges"], 3)
         self.assertEqual(summary["graph"]["selected_pairs_without_morphynet_edges"], 1)
+        self.assertEqual(summary["graph"]["selected_pair_status_consistency_mismatches"], 0)
         self.assertEqual(summary["source"]["input_unique_pair_count"], 10)
         self.assertIn("not an approved family graph", report)
 

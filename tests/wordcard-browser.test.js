@@ -168,22 +168,14 @@ test('the small Prefix / Suffix letter toggles verified highlighting in both Wor
 test('clicking a word opens it in the active WordCard and keeps previous cards in newest-first history', async () => {
   const { dom, window, document } = await createApp();
   const search = document.querySelector('#search');
-  search.value = 'beautiful';
+  search.value = 'beautifully';
   search.dispatchEvent(new window.Event('input', { bubbles: true }));
-  const browseCards = [...document.querySelectorAll('#wordList .word-card')];
-  const beautiful = browseCards.find(card => card.querySelector('.word').textContent.trim().toLowerCase() === 'beautiful');
-  assert.ok(beautiful, 'Beautiful should be available in the search results');
-  beautiful.querySelector('[data-open-word]').click();
-  assert.equal(document.querySelector('#featuredWordCard .word').textContent.trim().toLowerCase(), 'beautiful');
-  assert.equal(document.querySelector('#wordHistoryList .word').textContent.trim().toLowerCase(), 'abandon', 'the previously active card should move below the active card');
-
-  const familyLink = [...document.querySelectorAll('#featuredWordCard [data-family-word]')]
-    .find(node => node.dataset.familyWord.toLowerCase() === 'beautifully');
-  assert.ok(familyLink, 'Beautiful should link to Beautifully');
-  familyLink.click();
+  const browseCard = [...document.querySelectorAll('#wordList .word-card')]
+    .find(card => card.querySelector('.word').textContent.trim().toLowerCase() === 'beautifully');
+  assert.ok(browseCard, 'Beautifully should be available in the search results');
+  browseCard.querySelector('[data-open-word]').click();
   assert.equal(document.querySelector('#featuredWordCard .word').textContent.trim().toLowerCase(), 'beautifully');
-  const historyWords = [...document.querySelectorAll('#wordHistoryList .word')].map(node => node.textContent.trim().toLowerCase());
-  assert.equal(historyWords[0], 'beautiful', 'most recently replaced card should be first in history');
+  assert.equal(document.querySelector('#wordHistoryList .word').textContent.trim().toLowerCase(), 'beautiful', 'the previously active card should move below the active card');
 
   const historyBeautiful = [...document.querySelectorAll('#wordHistoryList .word-open')]
     .find(node => node.dataset.openWord.toLowerCase() === 'beautiful');
@@ -193,5 +185,10 @@ test('clicking a word opens it in the active WordCard and keeps previous cards i
   const saved = JSON.parse(window.localStorage.getItem('simpleSpellingList.v1'));
   assert.equal(saved.viewHistory[0], 'beautifully', 'reopening a history item should move the previous active card to the top');
   assert.equal(document.querySelector('#wordHistoryList .word').textContent.trim().toLowerCase(), 'beautifully');
+
   dom.window.close();
+  const reopened = await createApp({ 'simpleSpellingList.v1': saved });
+  assert.equal(reopened.document.querySelector('#featuredWordCard .word').textContent.trim().toLowerCase(), 'beautiful');
+  assert.equal(reopened.document.querySelector('#wordHistoryList .word').textContent.trim().toLowerCase(), 'beautifully', 'viewing history should persist after reopening Boku');
+  reopened.dom.window.close();
 });

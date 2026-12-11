@@ -1042,12 +1042,86 @@ body.multiverse #mobileSettingsPage #headerControls .field{background:linear-gra
  body.multiverse .word-card,body.multiverse .lesson-panel{border-radius:4px}
 }
 
+
+/* Hyperspace Graphite: full-height sidebar, bold sections and restrained graphite lighting. */
+body.hyperspace-graphite{
+ --bg:#111315;--panel:#1b1e22;--panel2:#252a30;--text:#f1f3f5;--muted:#aab1ba;--line:#3a4149;--accent:#8fc8c2;--good:#8ee0a8;--bad:#ff9c9c;
+ background:linear-gradient(135deg,#101214 0%,#1a1e22 48%,#111519 100%);background-attachment:fixed;
+}
+body.hyperspace-graphite:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.7;background:radial-gradient(ellipse at 78% 8%,rgba(137,154,165,.13),transparent 35%),radial-gradient(ellipse at 28% 78%,rgba(79,135,139,.10),transparent 38%),linear-gradient(120deg,transparent 48%,rgba(255,255,255,.018) 49%,transparent 50%)}
+body.hyperspace-graphite button.primary,body.hyperspace-graphite .navtabs button.active{background:linear-gradient(120deg,#a9c5c3,#729b9b);border-color:#a9c5c3;color:#101719;box-shadow:0 7px 22px rgba(95,151,151,.16)}
+body.hyperspace-graphite button:hover{border-color:#9bb8b8}
+body.hyperspace-graphite input,body.hyperspace-graphite select{background:#15191d;border-color:#424a52}
+body.hyperspace-graphite input:focus,body.hyperspace-graphite select:focus,body.hyperspace-graphite button:focus-visible{outline-color:#9bb8b8}
+body.hyperspace-graphite header{background:linear-gradient(160deg,#202428,#15181b 58%,#252b30);border:0;border-right:1px solid rgba(205,215,220,.16);box-shadow:12px 0 36px rgba(0,0,0,.22)}
+body.hyperspace-graphite .brand img{filter:grayscale(.75) contrast(1.12);width:58px;height:58px}
+body.hyperspace-graphite header p{color:#aeb7bd;font-size:13px}
+body.hyperspace-graphite .header-nav{border-color:rgba(220,228,232,.14)}
+body.hyperspace-graphite .navtabs button,body.hyperspace-graphite header .header-nav button{background:rgba(255,255,255,.035);border-color:rgba(220,228,232,.13);color:#dce1e4;border-radius:8px;box-shadow:none}
+body.hyperspace-graphite .header-nav button.active{color:#101719}
+body.hyperspace-graphite .toolbar,body.hyperspace-graphite .toolbar.separated .field,body.hyperspace-graphite .word-history-panel,body.hyperspace-graphite .lesson-panel,body.hyperspace-graphite .add-panel,body.hyperspace-graphite .home-explore{background:linear-gradient(145deg,rgba(34,39,44,.96),rgba(23,27,31,.98));border:1px solid rgba(220,228,232,.13);border-radius:12px;box-shadow:0 16px 36px rgba(0,0,0,.18)}
+body.hyperspace-graphite .word-card{background:linear-gradient(145deg,#252a30,#191d21);border:1px solid rgba(180,198,202,.20);border-radius:12px;box-shadow:0 18px 42px rgba(0,0,0,.24)}
+body.hyperspace-graphite .featured-word-panel{background:transparent;border:0}
+body.hyperspace-graphite .featured-word-heading strong,body.hyperspace-graphite .browse-letter-heading{color:#a9c5c3}
+body.hyperspace-graphite .chunks,body.hyperspace-graphite .word-open:hover,body.hyperspace-graphite .family-link{color:#a9c5c3}
+body.hyperspace-graphite .definition,body.hyperspace-graphite .word-meta,body.hyperspace-graphite .summary{color:#b1bac1}
+body.hyperspace-graphite .tag{border-color:#505960;background:#252b30}
+body.hyperspace-graphite .browse-alphabet{background:#1b2024;border-color:#414a50}
+body.hyperspace-graphite .browse-word-tile,body.hyperspace-graphite .topic-card{background:linear-gradient(135deg,#343b41,#20262b 78%);border:1px solid rgba(225,232,235,.13);border-radius:9px;box-shadow:inset 0 1px rgba(255,255,255,.035);transition:transform .2s ease,border-color .2s ease,filter .2s ease}
+body.hyperspace-graphite .browse-word-tile:nth-of-type(4n+2),body.hyperspace-graphite .topic-card:nth-child(4n+2){background:linear-gradient(135deg,#304044,#20282c 78%)}
+body.hyperspace-graphite .browse-word-tile:nth-of-type(4n+3),body.hyperspace-graphite .topic-card:nth-child(4n+3){background:linear-gradient(135deg,#3b3e43,#202327 78%)}
+body.hyperspace-graphite .browse-word-tile:nth-of-type(4n),body.hyperspace-graphite .topic-card:nth-child(4n){background:linear-gradient(135deg,#35404a,#20272d 78%)}
+body.hyperspace-graphite .browse-word-tile:hover,body.hyperspace-graphite .topic-card:hover{transform:translateY(-3px);border-color:#91b4b3;filter:brightness(1.12)}
+body.hyperspace-graphite .topic-card strong{color:#f3f5f6}
+body.hyperspace-graphite .topic-card small{color:#a9c5c3}
+body.hyperspace-graphite .morph-card,body.hyperspace-graphite .practice-row,body.hyperspace-graphite .rule,body.hyperspace-graphite .lesson-quiz{background:linear-gradient(145deg,#282e33,#1a1f23);border:1px solid rgba(220,228,232,.13);border-radius:10px}
+body.hyperspace-graphite .part-legend{background:#20262b;border:1px solid #414a50;border-radius:9px}
+body.hyperspace-graphite .answer-input-wrap input,body.hyperspace-graphite .practice-entry input{background:#111519}
+body.hyperspace-graphite .answer-input-wrap .answer-check.primary{background:#a9c5c3;border-color:#a9c5c3;color:#101719}
+body.hyperspace-graphite .mobile-bottom-nav,body.hyperspace-graphite .mobile-more-panel{background:rgba(17,20,23,.97);border-color:rgba(220,228,232,.17);box-shadow:0 -10px 30px rgba(0,0,0,.4)}
+body.hyperspace-graphite .mobile-bottom-nav button.active{color:#a9c5c3}
+body.hyperspace-graphite .mobile-more-panel button{background:#252b30;border-color:#424a50}
+body.hyperspace-graphite .header-controls,body.hyperspace-graphite .word-family{border-color:rgba(220,228,232,.15)}
+body.hyperspace-graphite .word-pending-note{background:rgba(143,200,194,.08);border-color:rgba(143,200,194,.25)}
+body.hyperspace-graphite #mobileSettingsPage{background:linear-gradient(145deg,#111519,#252b30)}
+body.hyperspace-graphite #mobileSettingsPage .mobile-settings-header{background:#1b2024;border-bottom:1px solid #414a50}
+@media(min-width:901px){
+ body.hyperspace-graphite{padding-left:276px}
+ body.hyperspace-graphite header{position:fixed;z-index:40;left:0;top:0;bottom:0;width:276px;height:100vh;overflow-y:auto;padding:28px 19px 24px}
+ body.hyperspace-graphite .header-inner{width:100%;max-width:none}
+ body.hyperspace-graphite .brand{align-items:center;gap:10px}
+ body.hyperspace-graphite .brand h1{font-size:25px}
+ body.hyperspace-graphite header p{margin:14px 2px 18px}
+ body.hyperspace-graphite .settings-toggle{margin:12px 0;width:100%}
+ body.hyperspace-graphite .header-controls{grid-template-columns:1fr;max-width:none;gap:10px}
+ body.hyperspace-graphite .header-nav{margin:16px 0 0;padding:14px 0 0;border-top:1px solid rgba(220,228,232,.14)}
+ body.hyperspace-graphite .header-nav .navtabs-main{display:flex;flex-direction:column;align-items:stretch;gap:7px;overflow:visible}
+ body.hyperspace-graphite .header-nav button{width:100%;min-height:42px;text-align:left;white-space:normal;padding:10px 12px}
+ body.hyperspace-graphite .header-nav #addToggle{margin:6px 0 0}
+ body.hyperspace-graphite .header-word-search{margin-top:16px}
+ body.hyperspace-graphite main{max-width:1500px;margin:0 auto;padding:34px 34px 70px}
+}
+@media(max-width:900px){
+ body.hyperspace-graphite{padding-left:0}
+ body.hyperspace-graphite header{position:relative;width:auto;height:auto;overflow:visible;padding:18px 16px 14px}
+ body.hyperspace-graphite main{margin:12px auto;padding:0 12px 40px}
+ body.hyperspace-graphite .header-nav .navtabs-main{flex-direction:row}
+}
+@media(max-width:600px){
+ body.hyperspace-graphite header{background:linear-gradient(155deg,#202428,#14181b 70%,#293238)}
+ body.hyperspace-graphite .browse-word-grid,body.hyperspace-graphite .browse-letter-group{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ body.hyperspace-graphite .browse-word-tile{min-height:58px;padding:11px 10px;font-size:12px}
+ body.hyperspace-graphite .topic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ body.hyperspace-graphite .topic-card{min-height:126px;padding:12px}
+ body.hyperspace-graphite .word-card,body.hyperspace-graphite .lesson-panel{border-radius:10px}
+}
+
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><button type="button" id="mobileHeaderSearch" class="mobile-header-search" aria-label="Search words"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span>Search</span></button></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
 <button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="headerControls">⚙ Settings</button><section id="headerControls" class="header-controls hidden" aria-label="Audio and display settings">
  <div class="field"><label for="voice">Audio voice</label><select id="voice"><option value="">Default English voice</option></select></div>
- <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="multiverse">Multiverse</option><option value="midnight-purple">Midnight Purple</option><option value="ocean-blue">Ocean Blue</option><option value="portfolio-noir">Portfolio Noir</option><option value="darkroom">Darkroom</option></select></div>
+ <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="multiverse">Multiverse</option><option value="hyperspace-graphite">Hyperspace Graphite</option><option value="midnight-purple">Midnight Purple</option><option value="ocean-blue">Ocean Blue</option><option value="portfolio-noir">Portfolio Noir</option><option value="darkroom">Darkroom</option></select></div>
  <div class="field"><label for="brightness">Brightness · <span id="brightLabel">100%</span></label><input id="brightness" type="range" min="65" max="125" value="100"></div>
  <div class="field setting-check"><label for="highlightPartsDefault">Highlight verified Prefix / Suffix by default</label><input id="highlightPartsDefault" type="checkbox"></div>
  </section><div class="navtabs header-nav"><div class="navtabs-main"><button id="tabWords" class="active">Home</button><button id="tabTopics" type="button">Vocabulary Topics</button><button id="tabBrowse" type="button">Browse</button><button id="tabBuild">Prefixes &amp; Suffixes</button><button id="tabPartPractice">Suffix and Prefix Practice List</button><button id="tabTransform">Spelling Transformations</button><button id="tabCheat">Spelling Rules and Explanations</button><button id="addToggle" type="button">＋ Add Word</button></div>
@@ -3838,7 +3912,7 @@ document.addEventListener('click',event=>{if(!$('headerWordSearchWrap').contains
 
 
 
-function applyTheme(value){['midnight-purple','ocean-blue','portfolio-noir','darkroom','multiverse'].forEach(name=>document.body.classList.toggle(name,value===name));const colors={'midnight-purple':'#191925','ocean-blue':'#172536','portfolio-noir':'#020203','darkroom':'#101010','multiverse':'#000000'};const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=colors[value]||'#17191e';}
+function applyTheme(value){['midnight-purple','ocean-blue','portfolio-noir','darkroom','multiverse','hyperspace-graphite'].forEach(name=>document.body.classList.toggle(name,value===name));const colors={'midnight-purple':'#191925','ocean-blue':'#172536','portfolio-noir':'#020203','darkroom':'#101010','multiverse':'#000000','hyperspace-graphite':'#111315'};const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=colors[value]||'#17191e';}
 $('theme').onchange=()=>{applyTheme($('theme').value);persist();};
 $('brightness').oninput=()=>{$('brightLabel').textContent=$('brightness').value+'%';document.body.style.filter=`brightness(${$('brightness').value/100})`};
 function openAddWordWindow(){
@@ -4083,7 +4157,7 @@ function showChangeQuestion(){const q=changeQuestions[changeIndex%changeQuestion
 $('changeCheck').onclick=()=>{const q=changeQuestions[changeIndex%changeQuestions.length],v=$('changeAnswer').value.trim().toLowerCase();if(!v){$('changeFeedback').textContent='Type your answer first.';$('changeFeedback').className='feedback';return}const ok=v===q[1];$('changeFeedback').textContent=ok?'✓ Correct! '+q[2]:'Not quite. The correct spelling is '+q[1]+'. '+q[2];$('changeFeedback').className='feedback '+(ok?'correct':'incorrect');changeChecked=true};
 $('changeNext').onclick=()=>{changeIndex++;showChangeQuestion()};$('changeHear').onclick=()=>speak(changeQuestions[changeIndex%changeQuestions.length][1]);$('changeAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')$('changeCheck').click()});showChangeQuestion();
 
-$('theme').value=['dark','multiverse','midnight-purple','ocean-blue','portfolio-noir','darkroom'].includes(saved.theme)?saved.theme:'dark';
+$('theme').value=['dark','multiverse','hyperspace-graphite','midnight-purple','ocean-blue','portfolio-noir','darkroom'].includes(saved.theme)?saved.theme:'dark';
 applyTheme($('theme').value);
 $('highlightPartsDefault').checked=highlightPartsDefault;
 $('highlightPartsDefault').onchange=()=>{

@@ -48,7 +48,7 @@ def _normal_pair(value):
 
 def _plain_markdown(text):
     text = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r"\1", text)
-    text = re.sub(r"`([^`]+)`", r"\\1", text)
+    text = re.sub(r"`([^`]+)`", r"\1", text)
     return re.sub(r"\s+", " ", text).strip()
 
 

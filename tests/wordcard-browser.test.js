@@ -236,6 +236,8 @@ test('homepage shows only the active WordCard and history until search or catego
   filter.value = '1';
   filter.dispatchEvent(new window.Event('change', { bubbles: true }));
   assert.ok(!browse.classList.contains('hidden'), 'choosing a category should reveal the browse results');
+  assert.ok(document.querySelector('#wordHomeView').classList.contains('hidden'), 'category browsing must replace the homepage rather than appear below it');
+  assert.equal(document.querySelector('#browseTitle').textContent, 'Category: Foundations', 'the browse view must identify the selected category');
   const listedWord = document.querySelector('#wordList .word-open');
   assert.ok(listedWord, 'category results must render clickable word headings');
   const selectedBefore = document.querySelector('#featuredWordCard .word').textContent.trim().toLowerCase();
@@ -243,6 +245,8 @@ test('homepage shows only the active WordCard and history until search or catego
   listedWord.click();
   const selectedAfter = document.querySelector('#featuredWordCard .word').textContent.trim().toLowerCase();
   assert.equal(selectedAfter, targetWord, 'clicking a category word must replace the active WordCard');
+  assert.ok(!document.querySelector('#wordHomeView').classList.contains('hidden'), 'opening a listed word should return to the homepage');
+  assert.ok(browse.classList.contains('hidden'), 'the results view should close after opening a word');
   if (selectedBefore !== selectedAfter) {
     assert.equal(document.querySelector('#wordHistoryList .word').textContent.trim().toLowerCase(), selectedBefore);
   }

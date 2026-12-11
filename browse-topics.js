@@ -2,6 +2,7 @@
 (function(){
  const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
  const topicData=[
+  ['core-english','Core English & Grammar','The essential words that hold English together: articles, pronouns, determiners, prepositions, conjunctions, auxiliary verbs, and everyday grammar words.','a an the i he she it we they you me him her us them my your his its our their hers ours yours theirs those these this that who whom whose which what where when why how of to in on at by for from with without about under between through during before after above below because although though if unless while until since and but or nor so yet as is am are was were be been being do does did have has had can could may might must shall should would will not too very just also here there again then now always often sometimes never ever already almost maybe perhaps together away up out off down back well yes no mine all any each every either neither both few many much more most some several none one two another other such same'],
   ['art','Art & Design','Words for visual art, creative work, and design.','abstract aesthetic anatomy canvas charcoal composition contour contrast creative design drawing exhibit gallery genre illustration landscape medium palette perspective portrait sculpture sketch texture visual watercolor'],
   ['law','Law & Justice','Language used in courts, legal systems, and public justice.','acquit appeal attorney authority case charge claim clause contract court crime criminal defendant evidence felony guilty judge jury justice lawful legislation legal liability liable litigation offense plaintiff prosecution regulation sentence statute verdict warrant witness'],
   ['sailing','Sailing & Navigation','Terms for boats, sailing, the sea, and finding a route.','aboard anchor anchorage astern bow cabin captain compass crew deck dock harbor helm knot mast nautical navigate navigation offshore port sail sailor sea starboard stern vessel voyage'],
@@ -17,7 +18,7 @@
  ].map(([id,name,description,list])=>({id,name,description,words:list.split(' ')}));
  let activeTopic=null;
  function allWords(){return Array.isArray(words)?words.filter(w=>w&&w.word):[]}
- function topicMatches(topic){const wanted=new Set(topic.words);return allWords().filter(w=>wanted.has(w.word.toLowerCase())).sort((a,b)=>a.word.localeCompare(b.word,'en'))}
+ function topicMatches(topic){const wanted=new Set(topic.words);return allWords().filter(w=>{const key=w.word.toLowerCase();if(wanted.has(key))return true;if(topic.id!=='core-english')return false;const pos=getWordMetadata(w.word).pos||[];return pos.some(p=>['article','determiner','pronoun','preposition','conjunction','auxiliary verb','interjection'].includes(String(p).toLowerCase()));}).sort((a,b)=>a.word.localeCompare(b.word,'en'))}
  function showTopics(){
   document.getElementById('wordSection').classList.add('hidden');
   document.getElementById('wordToolbar').classList.add('hidden');

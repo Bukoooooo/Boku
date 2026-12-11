@@ -293,3 +293,12 @@
 - Confirmed CMUdict/pysyllables are count/pronunciation evidence, not orthographic syllable-boundary data. Keep pronunciation variants and count conflicts explicit.
 - The existing 10,865-word coverage audit remains unchanged: 9,698 have counts, 983 missing words have unambiguous count candidates, 8 require pronunciation-variant review, and 176 require manual pronunciation research.
 - No syllable values, production metadata, approvals, or application files were changed. No changes to `main`.
+
+
+## 2026-12-11: Syllabification algorithm and orthographic-pattern review
+
+- Extended `docs/SYLLABIFICATION_SOURCE_SEMANTICS_AND_REUSE_AUDIT.md` with Syllabificator, NLTK's Legality Principle, and Hunspell US English hyphenation patterns.
+- Syllabificator reports English word error rates of 3.64% for its CRF and 1.21% for its neural model on its own stated split, but its task is phonetic syllabification rather than written dictionary division. The code is GPL-3.0; model-weight licensing and full training-data lineage are not separately established in the README. Keep it as a benchmark only.
+- Do not infer that the English model was trained on CELEX merely because the repository contains a CELEX-named file and lists CELEX among Dutch evaluation datasets.
+- Hunspell US English hyphenation patterns are BSD-style licensed, but line-breaking hyphenation is not automatically equivalent to phonetic syllabification or learner-facing spelling chunks. It is a possible orthographic baseline only after semantic validation.
+- No third-party code, model weights, data, syllable values, production metadata, or approvals were imported or changed.

@@ -1029,3 +1029,12 @@
 - Key findings: *belief* has an older Germanic noun history and spelling shaped by analogy with *believe*; *explanation* and *explanatory* have Latin/French histories; *knowledge* has an obscure second element and should not be segmented as know + -ledge; *strength* is an inherited Germanic abstract noun; *scientist* is an English hybrid coinage from Latin scientia; *trainer* and *trainee* are distinct agent/recipient formations from train.
 - All 24 curated-only family anchors now have source-led case-study coverage, either in the original named-family studies or the four extension batches.
 - This completes initial research coverage of all 31 named-family seeds and all 40 curated family anchors. It does not complete individual lexical/POS validation or human adjudication. No curated membership, active vocabulary, metadata, graph edges, human decisions, approvals, or production data changed.
+
+
+## 2026-12-12: Structured evidence ledger for curated-only families
+
+- Added `data/research/curated_family_extension_evidence.json` with 24 family-specific evidence notes and 98 source records for the curated-only groups.
+- The 24 notes cover entrepreneur, hope, kind, perform, predict, rely, responsible, succeed, vary, wonder, friend, comfort, depend, appear, accept, apply, believe, explain, know, science, strong, train, differ, and inform.
+- All 24 `human_decision` fields are `pending`; the file explicitly states that it is research-only and not a production import or approval ledger.
+- The combined named-family and curated-only research coverage now comprises 55 family-specific anchors, while individual lexical/POS validation and human adjudication remain open.
+- No curated membership, active vocabulary, POS metadata, morphology metadata, graph edges, human decisions, approvals, or production data changed.

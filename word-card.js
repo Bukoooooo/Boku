@@ -95,7 +95,8 @@
       },
       legacy: {
         group: source.group,
-        custom: Boolean(source.custom)
+        custom: Boolean(source.custom),
+        pendingFamily: Boolean(source.pendingFamily)
       }
     };
   }

@@ -641,7 +641,7 @@
       ],
       "evidence_level": "E3_DIRECTIONAL_RELATION",
       "evidence_direction": "supports_proposed_direction",
-      "provisional_recommendation": "candidate_for_acceptance_review",
+      "provisional_recommendation": "candidate_for_non_derivational_relation",
       "formation_path": "midibus was coined as wordplay on minibus, with mid-/midi- evoking an intermediate-size bus; a canonical mid- + minibus morpheme boundary is not independently established.",
       "supporting_evidence": "A German-language academic discussion describes midibus as wordplay based on minibus and midway; a 2003 design paper describes it as a new vehicle class between minibus and full-size bus. The lexical source separately gives mid- + minibus.",
       "contrary_evidence": "The explicit mid- + minibus segmentation is not independently corroborated; the academic evidence supports a model-word/contrastive coinage rather than routine additive prefixation.",
@@ -649,7 +649,7 @@
         "Confirm whether the best learner-facing relation is an analogical/model-word link rather than a direct derivational edge.",
         "Preserve the specialized vehicle-size sense and avoid implying a settled morpheme boundary."
       ],
-      "next_research_action": "Review as a coined analogical/contrastive relation using minibus as a model; do not treat it as routine prefixation.",
+      "next_research_action": "Keep as an analogical/model-word relation for related-terms research; do not include it as a derivational family edge unless Boku explicitly adopts analogical links as a separate relation type.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
     {

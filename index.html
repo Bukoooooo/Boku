@@ -2771,7 +2771,7 @@ function inferLikelyWordParts(spelling){
    if(type==='suffix'){
     if(/i$/.test(stem))stemForms.push(stem.slice(0,-1)+'y');
     if(/[^aeiou]e$/.test(stem))stemForms.push(stem.slice(0,-1));
-    if(stem.length>2&&/(.)\\1$/.test(stem))stemForms.push(stem.slice(0,-1));
+    if(stem.length>2&&/(.)\1$/.test(stem))stemForms.push(stem.slice(0,-1));
    }
    if(!exampleMatch&&!stemForms.some(base=>dictionary.has(base)))return;
    candidates.push({type,text:word.slice(start,end),start,end,verification:'likely',source:exampleMatch?'affix-lesson-example':'dictionary-base-match'});

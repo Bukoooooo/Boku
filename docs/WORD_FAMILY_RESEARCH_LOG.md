@@ -934,3 +934,11 @@
 - Confirmed *reproduction* from *reproduce*, *reproductive* from *reproduce + -ive*, and separated the distinct spellings/bases *reproducible* (Wiktionary: reproduce + -ible), *reproduceable* (Etymonline: reproduce + -able), and *reproductible* (Etymonline: reproduction + -able).
 - Confirmed *reconnection* as re- + *connection*, not automatically from *reconnect*; *connectable* is connect + -able; *unconnected* is un- + the past participle of connect.
 - All 31 human decisions remain pending. No graph edges, approvals, or production data changed.
+
+
+## 2026-12-12: Named-family coverage index and next validation queue
+
+- Added [NAMED_FAMILY_RESEARCH_COVERAGE_AND_NEXT_AUDIT_2026-12-12.md](NAMED_FAMILY_RESEARCH_COVERAGE_AND_NEXT_AUDIT_2026-12-12.md), mapping all 31 named-family seed groups to their case-study notes.
+- The index explicitly distinguishes initial research coverage from full lexical-row validation and human adjudication.
+- Added a prioritized queue of remaining POS, sense, immediate-base, and source checks, including ambiguous or source-conflicted forms.
+- The evidence ledger remains at 31 pending human decisions; no edge approvals, graph changes, seed changes, or production data were made.

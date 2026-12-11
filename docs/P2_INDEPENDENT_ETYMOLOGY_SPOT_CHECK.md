@@ -165,3 +165,35 @@ The graph should support separate reviewed relation kinds for ordinary affixatio
 The linked Wiktionary pages are community-edited and available under CC BY-SA 4.0. This document links to them and summarizes findings in original wording; it does not copy their definitions. Specialist journal sources are cited for the technical *nanobody* term. Any later reuse of source text must follow the relevant source licence and attribution requirements.
 
 **Decision status:** all 115 P2 proposals in the run #887 exact-one-endpoint-attested tier remain pending. No source rows, approvals, family membership, learner-facing data, production files, or `main` branch changes are made by this review.
+
+
+## 2026-12-11 follow-up: current acceptance-review subset
+
+This follow-up adds independent source checks for selected current preassessment candidates. It does not approve or reject any edge.
+
+### `recruit#noun → decruit#verb` and `recruitment#noun → decruitment#noun`
+
+A scholarly discussion of English neologism formation explicitly uses **decruit/recruit** as an antonymic pair formed with `de-`, supporting the contrastive formation pattern rather than mere substring similarity: https://digitalna.ff.uns.ac.rs/sites/default/files/db/books/978-86-6065-276-0.pdf#page=478
+
+The spelling **decruitment** has a separate technical audiology history. Specialist literature discusses decruitment in contrast to loudness recruitment, including a 2018 *Journal of the American Academy of Audiology* review that traces the term to earlier studies, and historical papers from 1965 and 1989:
+- https://www.thieme-connect.com/products/ejournals/pdf/10.3766/jaaa.16060.pdf#page=3
+- https://pubmed.ncbi.nlm.nih.gov/5834667/
+- https://pubmed.ncbi.nlm.nih.gov/2631313/
+
+**Interpretation:** The workforce-reduction sense is a plausible `de-` + `recruitment` contrastive formation. The audiology sense must remain separately sense-tagged; its specialist literature establishes a technical contrast with recruitment but does not license merging it with the business sense. Keep both proposals pending until exact source and target senses/POS are confirmed.
+
+### `inspection#noun → adspection#noun`
+
+The available lexical analysis derives the rare word from `ad-` + `inspection`, but the supporting etymology surfaced in this pass is Wiktionary-derived rather than independently corroborated. A separate Commonwealth training resource uses **adspection** as an acronym for “advice and inspection,” a different formation and sense:
+- Prefix entry: https://en.wiktionary.org/wiki/Appendix:English_prefixes
+- Separate acronym use: https://www.thecommonwealth-ilibrary.org/index.php/comsec/catalog/download/473/473/4193?inline=1#page=4
+
+**Interpretation:** Do not treat the acronym as evidence for the `ad-` + `inspection` analysis. Keep this candidate at E2 and pending until an independent historical dictionary or specialist source verifies the exact lexical sense and formation.
+
+### `predict#verb → retrodict#verb` and `teleportation#noun → chronoportation#noun`
+
+The sources located in this follow-up confirm attested use and the stated formations, but the explicit etymological segmentation still comes primarily from community-edited dictionary entries:
+- *Retrodict* is analysed as `retro-` + `predict`; a 2013 *Wall Street Journal* quotation documents use in climate-model discussion: https://en.wiktionary.org/wiki/retrodict
+- *Chronoportation* is analysed as `chrono-` + `teleportation`; published examples date to 1961 and 1988, but the explicit formation analysis is still Wiktionary-derived: https://en.wiktionary.org/wiki/chronoportation
+
+**Interpretation:** Both are plausible coined technical/fictional formations, but retain their specialized register and keep the current decisions pending until a primary coinage source or independent historical dictionary corroborates the segmentation.

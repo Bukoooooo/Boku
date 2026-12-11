@@ -735,8 +735,8 @@
     {
       "family_id": "move",
       "etymological_base": "Latin movere (move, set in motion), through Old French/Anglo-French",
-      "interpretation": "Move derives through Anglo-French/Old French from Latin movere. Movement entered from Old French movement and Medieval Latin movimentum from movere; do not automatically treat it as a native English move + -ment formation. Movable entered through Old French movable, with possible later English reanalysis; immovable is in- + movable. Remove is a separate borrowing from Latin removere (re- + movere), while removal is remove + -al and removable is remove + -able. Mover is an agent noun from move; unmoved is un- + the past participle.",
-      "review_recommendation": "Keep movement and movable's borrowing histories distinct from productive English suffixation. Preserve the separate remove → removal/removable branch, and type mover as an agent noun and unmoved as a prefix-plus-participle form. Do not flatten all forms into direct move-to-everything edges.",
+      "interpretation": "Move derives through Anglo-French/Old French from Latin movere. Movement entered from Old French movement and Medieval Latin movimentum from movere; do not automatically treat it as a native English move + -ment formation. Movable entered through Old French movable, with possible later English reanalysis; immovable is in- + movable. Remove is a separate borrowing from Latin removere (re- + movere), while removal is remove + -al and removable is remove + -able. Mover is an agent noun from move; unmoved is un- + the past participle. Moved is the past tense and past participle of move; unmoved is un- + the past participle. Remover remains a curated candidate without direct source/POS verification in this pass.",
+      "review_recommendation": "Keep movement and movable's borrowing histories distinct from productive English suffixation. Preserve the separate remove → removal/removable branch, and type mover as an agent noun and unmoved as a prefix-plus-participle form. Do not flatten all forms into direct move-to-everything edges. Keep moved and unmoved in typed inflectional/participial layers; do not approve remover without direct lexical evidence.",
       "human_decision": "pending",
       "sources": [
         {
@@ -778,6 +778,11 @@
           "source_name": "Online Etymology Dictionary: removal",
           "url": "https://www.etymonline.com/word/removal",
           "claim": "Removal is remove + -al."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: moved",
+          "url": "https://www.etymonline.com/word/moved",
+          "claim": "Moved is the past tense and past participle of move; adjective uses are sense-specific."
         }
       ]
     },

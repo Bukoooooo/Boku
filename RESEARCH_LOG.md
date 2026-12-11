@@ -340,3 +340,12 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Dataset-level manual precision (>98%, as stated in the paper abstract) is not an individual-edge guarantee and does not resolve known anomalous rows.
 - Next: trace the 16 current P4 unknown-POS concatenation rows and 11 generic-prefix rows against exact Wiktionary revisions/templates and, where relevant, the cross-lingual enrichment path. Inspect WiktConv implementation/version if accessible.
 - No raw source rows, POS fields, human decisions, family edges, learner-facing data, app files, or `main` content changed. All 188 proposals remain pending; approvals 0; rejections 0.
+
+
+## 2026-12-11 | P4 five-counterpart formation verification
+
+- Added `docs/MORPHYNET_P4_FIVE_COUNTERPART_FORMATION_VERIFICATION.md`.
+- Independently checked five same-target/same-affix candidate counterparts: `dollar → petrodollar`, `sex → unisex`, `vamp → revamp`, `strip → outstrip`, and `hold → forehold` (nautical noun).
+- Current dictionary evidence supports all five target formations. Important constraints: *outstrip* uses an obsolete sense of *strip*; *revamp* noun is layered from the verb; *forehold* noun and rare verb have distinct etymologies/POS; *petrodollar* uses technical combining form petro-.
+- This is formation evidence, not generation-time provenance. No historical Wiktionary revisions or exact WiktConv template invocations recovered; all five remain `ORIGIN_UNRESOLVED`.
+- No source TSV row, POS, proposal decision, family graph, learner-facing data, app file, or `main` changed. No approvals/rejections.

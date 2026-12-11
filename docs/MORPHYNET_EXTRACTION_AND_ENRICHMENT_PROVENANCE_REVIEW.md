@@ -10,11 +10,13 @@ The current boundary review has strong row-level fidelity checks against the pin
 
 ## Primary-source findings
 
-The 2021 MorphyNet paper describes a four-stage pipeline: Wiktionary filtering, extraction, enrichment, and resource generation. Its derivation extraction rules parse morphology-template usages from Wiktionary etymology sections. The paper's example for *accusation* is the explicit template `{{suffix|en|accuse|ation}}`, yielding the immediate-base relation *accuse → accusation*.
+The 2021 MorphyNet paper describes a four-stage pipeline: Wiktionary filtering, extraction, enrichment, and resource generation. Its derivation extraction rules parse morphology-template usages from Wiktionary etymology sections. The paper's example for *accusation* is the explicit template `{{suffix|en|accuse|ation}}`, yielding the immediate-base relation *accuse → accusation*. Extraction rules are hand-crafted and target recurring patterns in Wiktionary source markdown and rendered HTML.
 
 Crucially, derivational enrichment is a separate process. It can infer a derivational relation in one language when corresponding source word, target word, and affix are cognate with a relation explicitly present in another language. The paper gives a Portuguese example inferred from an English cognate relation. It reports a 25.6% increase in derivations across MorphyNet overall, with the smallest language-level increase being English at 3% and the largest Spanish at 57%.
 
-The paper also describes the derivational record's source word as the immediate source word that produced the target. This supports treating source lemma, target lemma, POS, morpheme, and affix type as meaningful source fields rather than arbitrary segmentation hints.
+The paper's derivation-enrichment formula is specific: if a derivation is absent in language A, but corresponding source words, target words, and affixes are cognate with an explicitly attested derivation in language B, infer the A-language derivation. CogNet supplies cognate evidence. The paper reports a 25.6% total increase in derivations, with English the lowest at 3% and Spanish the highest at 57%. The paper also describes MorphyNet's derivational record as including the immediate source word and affix. These fields are meaningful source annotations, not arbitrary segmentation hints.
+
+The paper's manual evaluation used 1,000 randomly selected records per language in five languages, split evenly between inflectional and derivational entries. Experts checked source-target pairs, morphemes, inflectional features, and derivational POS. Overall precision was 98.9%; the per-language range was 98.2%–99.5%, with English at 99.5%. This is strong sample-level evidence for the resource as a whole, but it is not a certificate for any individual row or for the particular anomaly subset under review.
 
 Sources:
 - Batsuren, Bella & Giunchiglia (2021), *MorphyNet: a Large Multilingual Database of Derivational and Inflectional Morphology*, Sections 3.1–3.2 and 4: https://aclanthology.org/2021.sigmorphon-1.5/
@@ -24,7 +26,7 @@ Sources:
 ## Implications for Boku's anomaly audit
 
 1. **Do not assume every English TSV row has a one-to-one English Wiktionary morphology-template citation.** A row may originate in direct extraction or in cross-lingual derivational enrichment. The paper reports that English derivation enrichment is comparatively small (3%), but it is not zero.
-2. **Do not treat the paper's reported >98% manually evaluated precision as a guarantee for an individual row.** It is a dataset-level evaluation statement, not a per-edge certificate and not a resolution of the known placeholder/concatenation anomalies.
+2. **Do not treat the paper's 98.9% overall manual precision (99.5% for English) as a guarantee for an individual row.** The evaluation sampled 500 derivational entries per language in five languages; it was not a targeted audit of Boku's placeholder/concatenation anomalies.
 3. **Keep source-row verification and linguistic verification separate.** Matching the pinned TSV proves that Boku preserved the published row. It does not identify the underlying Wiktionary revision, extraction template, enrichment path, sense, or immediate-base evidence.
 4. **Do not replace literal `prefix` or concatenated-looking source strings with stripped candidate bases.** Target morphology can be independently clear while the original source row remains malformed or untraceable.
 5. **A valid candidate relationship may need a different relation class.** Combining forms, technical coinages, blends, clipping, historical forms, and analogy must not be flattened into ordinary prefixation.
@@ -53,4 +55,4 @@ For each affected MorphyNet row, seek the following evidence in this order:
 - The run #1017 interpretation sidecar links 188/188 proposals to research notes; all remain `E0_UNRESOLVED` in that sidecar because note linkage is not independent formation verification.
 - All 188 human decisions remain pending; approvals 0; rejections 0.
 - No raw TSV rows, POS fields, source annotations, decision ledger entries, family edges, production vocabulary, application files, or `main` content are changed by this memo.
-- The extraction-tool code and per-row origin provenance have **not** yet been verified in this pass. Do not mark any row as direct extraction or cross-lingual enrichment without that evidence.
+- The extraction-tool code and per-row origin provenance have **not** yet been verified in this pass. Do not mark any row as direct extraction or cross-lingual enrichment without that evidence. The paper's exact derivational enrichment mechanism is documented above; it is distinct from its separate inflection-enrichment mechanism.

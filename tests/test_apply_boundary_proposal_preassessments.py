@@ -53,21 +53,17 @@ def sample_preassessment():
     }
 
 
-class BoundaryPreassessmentApplierTests(unittest.TestCase):
+class BoundaryProposalPreassessmentTests(unittest.TestCase):
     def test_applies_preassessment_and_preserves_linked_sources(self):
-        sidecar = sample_sidecar()
-        result = apply_preassessments(sidecar, {"edge:one": sample_preassessment()})
+        result = apply_preassessments(sample_sidecar(), {"edge:one": sample_preassessment()})
         record = result["records"][0]
         interpretation = record["research_interpretation"]
 
         self.assertEqual(interpretation["primary_class"], "ANALOGICAL_OR_CONTRASTIVE")
         self.assertEqual(interpretation["evidence_level"], "E3_DIRECTIONAL_RELATION")
-        self.assertEqual(
-            interpretation["provisional_recommendation"],
-            "candidate_for_non_derivational_relation",
-        )
-        self.assertIs(interpretation["preassessment_applied"], True)
-        self.assertIs(interpretation["not_a_decision"], True)
+        self.assertEqual(interpretation["provisional_recommendation"], "candidate_for_non_derivational_relation")
+        self.assertTrue(interpretation["preassessment_applied"])
+        self.assertTrue(interpretation["not_a_decision"])
         self.assertEqual(
             interpretation["evidence_sources_linked_from_note"][0]["url"],
             "https://example.org/source",
@@ -81,11 +77,10 @@ class BoundaryPreassessmentApplierTests(unittest.TestCase):
             apply_preassessments(sample_sidecar(), {"edge:missing": sample_preassessment()})
 
     def test_preassessment_requires_matching_linked_evidence_note(self):
-        sidecar = sample_sidecar()
         preassessment = sample_preassessment()
         preassessment["evidence_note_path"] = "docs/OTHER.md"
         with self.assertRaisesRegex(ValueError, "No linked evidence note"):
-            apply_preassessments(sidecar, {"edge:one": preassessment})
+            apply_preassessments(sample_sidecar(), {"edge:one": preassessment})
 
     def test_source_anomaly_cannot_receive_preassessment(self):
         sidecar = sample_sidecar()
@@ -124,14 +119,8 @@ class BoundaryPreassessmentApplierTests(unittest.TestCase):
             }
         )
         result = apply_preassessments(sidecar, {"edge:one": sample_preassessment()})
-        self.assertEqual(
-            result["records"][1]["research_interpretation"]["evidence_level"],
-            "E0_UNRESOLVED",
-        )
-        self.assertNotIn(
-            "provisional_recommendation",
-            result["records"][1]["research_interpretation"],
-        )
+        self.assertEqual(result["records"][1]["research_interpretation"]["evidence_level"], "E0_UNRESOLVED")
+        self.assertNotIn("provisional_recommendation", result["records"][1]["research_interpretation"])
 
 
 if __name__ == "__main__":

@@ -23,7 +23,9 @@
     "semantic_status",
     "lexical_evidence_refs",
     "decision",
-    "display_default"
+    "display_default",
+    "learner_facing_review_status",
+    "production_approved"
   ],
   "properties": {
     "schema_version": {
@@ -137,63 +139,20 @@
     },
     "second_review": {
       "$ref": "#/$defs/secondReview"
+    },
+    "learner_facing_review_status": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending"
+    },
+    "production_approved": {
+      "const": false
     }
   },
   "allOf": [
-    {
-      "if": {
-        "properties": {
-          "decision": {
-            "const": "accept"
-          }
-        },
-        "required": [
-          "decision"
-        ]
-      },
-      "then": {
-        "properties": {
-          "immediate_base_status": {
-            "enum": [
-              "direct",
-              "layered_intermediate"
-            ]
-          },
-          "morphology_status": {
-            "enum": [
-              "derivation",
-              "lexicalized_form"
-            ]
-          },
-          "semantic_status": {
-            "const": "meaning_preserved_or_predictable"
-          },
-          "lexical_evidence_refs": {
-            "minItems": 1
-          },
-          "rationale": {
-            "type": "string",
-            "minLength": 1
-          },
-          "reviewer": {
-            "type": "string",
-            "minLength": 1
-          },
-          "reviewed_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "display_default": {
-            "const": false
-          }
-        },
-        "required": [
-          "rationale",
-          "reviewer",
-          "reviewed_at"
-        ]
-      }
-    },
     {
       "if": {
         "properties": {
@@ -248,6 +207,59 @@
       "then": {
         "properties": {
           "display_default": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "display_default": {
+            "const": true
+          }
+        },
+        "required": [
+          "display_default"
+        ]
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "const": "accept"
+          },
+          "learner_facing_review_status": {
+            "const": "approved"
+          }
+        },
+        "required": [
+          "decision",
+          "learner_facing_review_status"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "enum": [
+              "pending",
+              "reject",
+              "quarantine",
+              "needs_sense_split"
+            ]
+          }
+        },
+        "required": [
+          "decision"
+        ]
+      },
+      "then": {
+        "properties": {
+          "display_default": {
+            "const": false
+          },
+          "production_approved": {
             "const": false
           }
         }

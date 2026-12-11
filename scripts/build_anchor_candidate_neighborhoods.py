@@ -286,7 +286,7 @@ def main():
               "| Node | POS | Clusters | Incoming | Outgoing | Cycle edges | Edge warnings | Validation |",
               "|---|---|---|---:|---:|---:|---|---|"]
     for item in result["uncovered_source_nodes"]:
-        lines.append("| {} | {} | {} | {} | {} | {} |".format(
+        lines.append("| {} | {} | {} | {} | {} | {} | {} | {} |".format(
             item["lemma"], item["pos"], ", ".join(item["cluster_ids"]),
             len(item["incoming_within_cluster_edge_ids"]), len(item["outgoing_within_cluster_edge_ids"]),
             len(item["cycle_edge_ids"]), ", ".join(item["edge_review_reason_counts"].keys()) or "none",

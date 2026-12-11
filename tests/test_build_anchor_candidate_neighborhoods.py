@@ -1,10 +1,13 @@
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_anchor_candidate_neighborhoods import build
+from build_anchor_candidate_neighborhoods import build, main
 
 
 class AnchorCandidateNeighborhoodTests(unittest.TestCase):
@@ -87,6 +90,26 @@ class AnchorCandidateNeighborhoodTests(unittest.TestCase):
         self.assertEqual(roots["newroot#noun"]["selection_basis"], "zero_incoming_within_cluster_edges_in_this_source_snapshot")
         self.assertFalse(roots["newroot#noun"]["approved"])
         self.assertEqual(out["source_root_validation_status_counts"]["unknown"], 1)
+
+    def test_main_renders_all_uncovered_source_columns(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            graph_path = root / "graph.json"
+            output_path = root / "out.json"
+            report_path = root / "report.md"
+            graph_path.write_text(json.dumps(self.graph()), encoding="utf-8")
+            with patch("sys.argv", [
+                "build_anchor_candidate_neighborhoods",
+                "--graph", str(graph_path),
+                "--out-json", str(output_path),
+                "--report", str(report_path),
+            ]):
+                main()
+            report = report_path.read_text(encoding="utf-8")
+            self.assertIn(
+                "| cyclea | noun | cluster:3:0 | 1 | 1 | 2 | none | unknown |",
+                report,
+            )
 
     def test_cycle_only_source_nodes_are_reported_as_uncovered(self):
         out = build(self.graph())

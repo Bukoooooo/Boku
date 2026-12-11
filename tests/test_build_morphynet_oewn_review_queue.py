@@ -10,8 +10,8 @@ from build_morphynet_oewn_review_queue import build
 class MorphyNetOewnReviewQueueTests(unittest.TestCase):
     def test_complete_coverage_and_three_review_tiers(self):
         graph = {"edges": [
-            {"edge_id":"e1","relation_kind":"derivation","source_lemma":"root","source_pos":"noun","target_lemma":"rooted","target_pos":"adjective","approved":False,"source_evidence":{"rows":[1]}},
-            {"edge_id":"e2","relation_kind":"derivation","source_lemma":"plain","source_pos":"noun","target_lemma":"plainly","target_pos":"adverb"},
+            {"edge_id":"e1","relation_kind":"derivation","source_lemma":"root","source_pos":"noun","target_lemma":"rooted","target_pos":"adjective","approved":False,"source_evidence":{"rows":[1]},"validation":{"status":"lexically_supported_candidate","review_required":False,"review_reasons":[]}},
+            {"edge_id":"e2","relation_kind":"derivation","source_lemma":"plain","source_pos":"noun","target_lemma":"plainly","target_pos":"adverb","validation":{"status":"review_required","review_required":True,"review_reasons":["endpoint_pos_evidence_needs_review"]}},
             {"edge_id":"e3","relation_kind":"derivation","source_lemma":"unknown","source_pos":"unknown","target_lemma":"thing","target_pos":"noun"},
             {"edge_id":"semantic","relation_kind":"semantic","source_lemma":"x","source_pos":"noun","target_lemma":"y","target_pos":"noun"},
         ]}
@@ -22,6 +22,13 @@ class MorphyNetOewnReviewQueueTests(unittest.TestCase):
         self.assertEqual(result["stats"]["T2_no_exact_oewn_pair_match"], 1)
         self.assertEqual(result["stats"]["T3_unresolved_lemma_or_pos"], 1)
         self.assertEqual(result["stats"]["oewn_records_attached"], 2)
+        self.assertEqual(result["records"][0]["morphynet_validation_status"], "lexically_supported_candidate")
+        self.assertFalse(result["records"][0]["morphynet_validation_review_required"])
+        self.assertEqual(result["records"][1]["morphynet_validation_status"], "review_required")
+        self.assertTrue(result["records"][1]["morphynet_validation_review_required"])
+        self.assertEqual(result["records"][1]["morphynet_validation_review_reasons"], ["endpoint_pos_evidence_needs_review"])
+        self.assertEqual(result["stats"]["morphynet_validation_status:lexically_supported_candidate"], 1)
+        self.assertEqual(result["stats"]["morphynet_validation_status:review_required"], 1)
         self.assertFalse(result["records"][0]["production_approved"])
         self.assertEqual(result["records"][0]["human_decision"], "pending")
 

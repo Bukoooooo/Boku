@@ -990,3 +990,10 @@
 - Found 11,422 metadata records versus 10,865 active vocabulary rows. All active vocabulary words have metadata, but 557 metadata-only records are absent from active vocabulary.
 - Five of the 66 curated-family missing words have POS metadata already (`differ`, `rely`, `wonderful`, `knowledge`, `knowledgeable`); 61 have neither vocabulary rows nor metadata.
 - Documented this as a superset/integrity finding, not a deletion or import recommendation. No active data changed.
+
+
+## 2026-12-12: Full morphology metadata coverage check
+
+- Scanned all 11,422 entries in `word-metadata.json`; only two have a morphology object marked verified: `beautiful` and `beautifully`.
+- Added the full-dataset statistic to the Boku lexical/POS coverage report and the named-family coverage index.
+- This confirms that the source-backed family case studies are not yet represented as per-word verified morphology segments in the active metadata. No morphology metadata was generated or imported automatically.

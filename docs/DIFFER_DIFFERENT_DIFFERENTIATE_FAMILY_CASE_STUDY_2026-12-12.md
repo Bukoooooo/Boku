@@ -20,7 +20,7 @@ The family includes forms from Latin *differre*, but several central English wor
 | differentiated | adjective / participle | Listed as a related form under *differentiate*. | Candidate participial/adjectival relation; distinguish verb inflection from lexicalized adjective. |
 | differential | adjective / noun | 1640s, from Medieval Latin *differentialis*, from Latin *differentia*. | Borrowed Latin-derived form, not automatically an English derivative of *difference*. |
 | indifferent | adjective | Late 14th century, from Old French or Latin *indifferentem*, “not differing.” | Borrowing with Latin prefixal structure; not necessarily a modern English prefixation. |
-| undifferentiated | adjective | Listed as a related form under *differentiate*. | Candidate negative-prefix formation from a participial/adjectival base; preserve ambiguity and POS. |
+| undifferentiated | adjective | 1862, un- + past participle of differentiate. | Explicit prefix-plus-participle formation from differentiate; preserve the participial relation type. |
 
 ## Candidate relation map
 
@@ -29,7 +29,7 @@ The family includes forms from Latin *differre*, but several central English wor
 | differently | adverb | different#adjective | Candidate English -ly formation; verify lexical record |
 | differentiation | noun | differentiate#verb | Explicit noun of action |
 | differentiated | adjective | differentiate#verb | Participial/adjectival; distinguish inflection from lexicalized adjective |
-| undifferentiated | adjective | differentiated / differentiate | Prefix-plus-participle analysis; immediate base and type need review |
+| undifferentiated | adjective | differentiate#verb participle | Explicit un- + past participle of differentiate |
 | different | adjective | Latin differens / Old French different | Borrowing/history relation, not an approved English suffix edge |
 | difference | noun | Latin differentia via Old French | Borrowing/history relation |
 | differentiate | verb | Medieval Latin differentiare | Borrowing/history relation; English internal segmentation not established here |
@@ -43,6 +43,7 @@ The family includes forms from Latin *differre*, but several central English wor
 3. *Differentiation* is explicitly a noun of action from *differentiate*, making this the strongest directed candidate in this set.
 4. *Differently* is a plausible adjective-to-adverb formation, but the exact Boku lexical/POS record should be checked before any decision.
 5. *Differential* and *indifferent* have Latin/Medieval Latin histories. Keep them in historical/etymological relations unless separate evidence supports modern English derivation.
+6. *Undifferentiated* is explicitly un- + the past participle of *differentiate*. It is a participial adjective, not a simple adjective formed from *different*.
 6. Keep inflectional participles separate from lexicalized adjectives. No relationship in this note is approved for production.
 
 ## Sources
@@ -56,5 +57,6 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [differentiation](https://www.etymonline.com/word/differentiation)
 - [differential](https://www.etymonline.com/word/differential)
 - [indifferent](https://www.etymonline.com/word/indifferent)
+- [undifferentiated](https://www.etymonline.com/word/undifferentiated)
 
 Cross-check: Walter W. Skeat, *An Etymological Dictionary of the English Language*, entry “differ” and related forms, via the scanned dictionary excerpt surfaced in research search. Skeat likewise distinguishes the borrowing of *different* and *difference* from later formations.

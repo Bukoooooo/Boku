@@ -316,7 +316,10 @@
       "if": {
         "properties": {
           "learner_facing_review_status": {
-            "const": "approved"
+            "enum": [
+              "approved",
+              "rejected"
+            ]
           }
         },
         "required": [
@@ -332,12 +335,57 @@
           "learner_facing_reviewed_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "decision": {
+            "const": "accept"
           }
         },
         "required": [
+          "decision",
           "learner_facing_reviewer",
           "learner_facing_reviewed_at"
         ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "membership_basis": {
+            "const": "derivational_network"
+          }
+        },
+        "required": [
+          "membership_basis"
+        ]
+      },
+      "then": {
+        "properties": {
+          "accepted_edge_ids": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "membership_basis": {
+            "const": "mixed"
+          }
+        },
+        "required": [
+          "membership_basis"
+        ]
+      },
+      "then": {
+        "properties": {
+          "accepted_edge_ids": {
+            "minItems": 1
+          },
+          "etymological_evidence_refs": {
+            "minItems": 1
+          }
+        }
       }
     }
   ],

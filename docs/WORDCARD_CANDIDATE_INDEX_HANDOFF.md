@@ -43,6 +43,7 @@ The #1190 index demonstrates the required lookup behavior:
 - The candidate edge `beautiful#adjective → beautifully#adverb` uses suffix `-ly` and has no current validation warnings. The separate curated-seed edge `beauty#noun → beautifully#adverb` is still marked `curated_seed_requires_manual_review`; it must not be displayed as a confirmed direct derivation.
 - `beauty#noun` is the shared Boku anchor.
 - `beautify#verb` is a source-attested candidate member, not currently in Boku's vocabulary.
+- The neighborhood anchored at `beautifully#adverb` currently has zero candidate edges. The useful family memberships are inherited through the `beautiful` and `beauty` neighborhoods, so the UI should skip empty neighborhoods and still resolve non-empty memberships for the clicked word.
 
 Therefore, clicking `beautifully` can resolve its own POS-specific node and still find the same candidate neighborhoods that contain `beautiful` and `beauty`. The website should not depend on the clicked word being the original family anchor. These are candidate memberships only; their edges remain pending review.
 

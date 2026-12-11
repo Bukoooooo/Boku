@@ -28,7 +28,7 @@ input[type=text]{min-width:0}input:focus,select:focus,button:focus-visible{outli
 .summary{color:var(--muted);font-size:13px;margin:10px 2px}
 .word-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin:12px 0}
 .word-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.word{font-size:26px;font-weight:750;letter-spacing:.2px}.word-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-7px 0 8px 2px;color:var(--muted);font-size:12px;line-height:1.35}.word-meta .pos{color:var(--text);font-weight:650}.word-meta .syllable-count{color:var(--muted)}.word-listen{font-size:14px;padding:5px 10px;min-height:36px;white-space:nowrap}.word-part-prefix{cursor:pointer;color:#3988e8;text-decoration:underline;text-decoration-color:#3988e8;text-decoration-thickness:2px;text-underline-offset:4px}.word-part-suffix{cursor:pointer;color:#e05252;text-decoration:underline;text-decoration-color:#e05252;text-decoration-thickness:2px;text-underline-offset:4px}.part-legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:8px 2px 12px;padding:10px 12px;background:var(--panel2);border-radius:10px;font-size:13px;color:var(--muted)}.part-legend strong{font-size:14px}.part-legend .blue{color:#3988e8;font-weight:800}.part-legend .red{color:#e05252;font-weight:800}
+.word{font-size:26px;font-weight:750;letter-spacing:.2px}.word-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-7px 0 8px 2px;color:var(--muted);font-size:12px;line-height:1.35}.word-meta .pos{color:var(--text);font-weight:650}.word-meta .syllable-count{color:var(--muted)}.part-toggle{font:inherit;font-size:11px;line-height:1.2;min-height:25px;padding:3px 7px;border-radius:7px}.setting-check{display:flex;align-items:center;gap:10px}.setting-check label{flex:1}.setting-check input{width:20px;height:20px;min-height:20px;accent-color:var(--accent)}.word-listen{font-size:14px;padding:5px 10px;min-height:36px;white-space:nowrap}.word-part-prefix{cursor:pointer;color:#3988e8;text-decoration:underline;text-decoration-color:#3988e8;text-decoration-thickness:2px;text-underline-offset:4px}.word-part-suffix{cursor:pointer;color:#e05252;text-decoration:underline;text-decoration-color:#e05252;text-decoration-thickness:2px;text-underline-offset:4px}.part-legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:8px 2px 12px;padding:10px 12px;background:var(--panel2);border-radius:10px;font-size:13px;color:var(--muted)}.part-legend strong{font-size:14px}.part-legend .blue{color:#3988e8;font-weight:800}.part-legend .red{color:#e05252;font-weight:800}
 .chunks{color:var(--accent);font-size:19px;font-weight:700;margin:3px 0 12px;overflow-wrap:anywhere}
 .chunks-row{display:flex;align-items:center;gap:8px;margin:3px 0 12px}.chunks-row .chunks{flex:1;min-width:0;margin:0}.chunk-edit{flex:0 0 auto;width:34px;height:34px;padding:0;display:grid;place-items:center;font-size:19px;line-height:1;border-radius:9px;color:var(--muted)}.chunk-edit:hover{color:var(--text);border-color:var(--accent)}
 .definition{color:var(--muted);margin:0 0 12px}
@@ -109,7 +109,7 @@ main{width:100%;}
  <div class="field"><label for="voice">Audio voice</label><select id="voice"><option value="">Default English voice</option></select></div>
  <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="light">Bright</option></select></div>
  <div class="field"><label for="brightness">Brightness · <span id="brightLabel">100%</span></label><input id="brightness" type="range" min="65" max="125" value="100"></div>
- 
+ <div class="field setting-check"><label for="highlightPartsDefault">Prefix / Suffix highlighting by default</label><input id="highlightPartsDefault" type="checkbox"></div>
  </section></div></header>
 <main>
 <section class="toolbar separated" id="wordToolbar">
@@ -212,6 +212,7 @@ main{width:100%;}
  </div>
 </section>
 </main>
+<script src="./word-card.js"></script>
 <script>
 const starter = [
 ["Beautiful",1,"Very pleasing to look at or hear.","Bea|Uti|Ful"],["Different",1,"Not the same as another thing; unlike it.","Differ|Ent"],["Because",1,"For the reason that; used to explain why.","Be|Cause"],["Definitely",1,"Without doubt; certainly.","Def|i|nite|ly"],["Separate",1,"Not joined or connected; kept apart.","Sep|a|rate"],["Necessary",1,"Needed or required; essential.","Nec|es|sary"],["Enough",1,"As much or as many as needed.","E|nough"],["Thought",1,"An idea or opinion produced by thinking.","Thought"],["Through",1,"From one side or end to the other.","Through"],["Although",1,"In spite of the fact that.","Al|though"],["Believe",1,"To accept that something is true.","Be|lieve"],["Receive",1,"To get or be given something.","Re|ceive"],["Friend",1,"A person you know and like.","Friend"],["Weird",1,"Very strange or unusual.","Weird"],["Business",1,"The activity of buying, selling, or providing services.","Busi|ness"],["People",1,"Human beings in general or a group of persons.","Peo|ple"],["Always",1,"At all times; on every occasion.","Al|ways"],["Until",1,"Up to the time when something happens.","Un|til"],["Probably",1,"Very likely, but not completely certain.","Prob|a|bly"],["Really",1,"In fact; genuinely or truly.","Real|ly"],
@@ -2380,6 +2381,8 @@ const favorites=new Set(saved.favorites||[]);
 const custom=saved.custom||[];
 const chunkEdits=saved.chunkEdits||{};
 const progress=saved.progress||{};
+const partOverrides=saved.partOverrides||{};
+let highlightPartsDefault=Boolean(saved.highlightPartsDefault);
 
 
 const rootInfo={different:['differ','I beg to differ.'],difference:['differ','We differ on this point.'],differentiate:['differ','The two ideas differ.'],differently:['differ','People differ in their opinions.'],importance:['important','This task is important.'],important:['important','This task is important.'],appearance:['appear','The stars appear at night.'],appear:['appear','The stars appear at night.'],confidence:['confident','She feels confident.'],confident:['confident','She feels confident.'],assistance:['assist','Can you assist me?'],assistant:['assist','I assist my teacher.'],patience:['patient','The patient waited calmly.'],patient:['patient','The patient waited calmly.'],performance:['perform','They perform on stage.'],performer:['perform','They perform on stage.'],experience:['experience','I experience new things when I travel.'],experienced:['experience','I experience new things when I travel.'],guidance:['guide','The guide showed us the way.'],guideline:['guide','The guide showed us the way.'],evidence:['evident','The answer is evident.'],allowance:['allow','Please allow me to explain.'],convenience:['convenient','This time is convenient.'],convenient:['convenient','This time is convenient.'],distance:['distant','The mountains look distant.'],distant:['distance','The distance is short.'],presence:['present','She is present today.'],present:['present','I present my idea.'],significance:['significant','This change is significant.'],significant:['signify','These marks signify progress.'],finance:['finance','She works in finance.'],romance:['romance','The novel tells a romance.'],nuisance:['nuisance','The noise is a nuisance.'],entrance:['enter','Please enter the room.'],insurance:['insure','You should insure the car.'],occurrence:['occur','Mistakes occur sometimes.'],maintenance:['maintain','We maintain the garden.'],independent:['depend','You can depend on yourself.'],independence:['depend','You can depend on yourself.'],successful:['succeed','I hope you succeed.'],success:['succeed','I hope you succeed.'],unnecessary:['necessary','This step is necessary.'],responsibility:['responsible','Be responsible for your work.'],responsible:['respond','Please respond to the question.'],achievement:['achieve','I want to achieve my goal.'],acknowledgment:['acknowledge','I acknowledge your effort.'],interpretation:['interpret','How do you interpret this sentence?'],inconvenience:['convenient','This time is convenient.'],acquaintance:['acquaint','I acquaint myself with new ideas.'],unprecedented:['precedent','There is no precedent for this.'],perseverance:['persevere','You must persevere.'],pronunciation:['pronounce','Please pronounce the word clearly.'],convenient:['convenient','This time is convenient.'],existence:['exist','Do ghosts exist?'],vulnerable:['vulnerability','The child showed vulnerability.'],irresistible:['resist','I resist the temptation.'],incomprehensible:['comprehend','I comprehend the explanation.'],conscientious:['conscience','Listen to your conscience.'],consciousness:['conscious','She is conscious and alert.'],extraordinary:['ordinary','This is an ordinary day.'],immediately:['immediate','We need an immediate response.'],accidentally:['accident','That was an accident.'],interesting:['interest','I have an interest in history.'],interested:['interest','I have an interest in history.'],successful:['succeed','I hope you succeed.'],beautiful:['beauty','The beauty of the view amazed me.'],beautifully:['beauty','The beauty of the view amazed me.'],necessary:['necessary','This step is necessary.'],unnecessary:['necessary','This step is necessary.'],separate:['separate','Keep the two groups separate.'],separately:['separate','Keep the two groups separate.'],believe:['belief','I believe you.'],belief:['believe','I believe you.'],receive:['receive','I receive letters.'],friendship:['friend','My friend called me.'],friendly:['friend','My friend called me.'],business:['busy','I am busy today.'],probably:['probable','That is probable.'],really:['real','This is real.'],environment:['environ','The trees surround the house.'],government:['govern','They govern the country.'],knowledge:['know','I know the answer.'],language:['language','English is a language.'],beginning:['begin','We begin now.'],immediately:['immediate','We need an immediate response.'],familiar:['familiar','Her voice sounds familiar.'],successful:['succeed','I hope you succeed.'],indispensable:['dispense','Please dispense the medicine carefully.'],simultaneously:['simultaneous','The events were simultaneous.'],exhilarating:['exhilarate','The ride can exhilarate you.'],magnificent:['magnificence','The magnificence of the palace amazed us.'],meticulous:['meticulous','She is meticulous about details.']};
@@ -2387,7 +2390,7 @@ const words=starter.map((r,i)=>{const info=rootInfo[r[0].toLowerCase()]||[r[0].t
 custom.forEach((r,i)=>words.push({...r,root:r.root||r.word,rootExample:r.rootExample||'',id:'c'+i,custom:true,group:0}));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function persist(){localStorage.setItem(KEY,JSON.stringify({favorites:[...favorites],custom,chunkEdits,progress}))}
+function persist(){localStorage.setItem(KEY,JSON.stringify({favorites:[...favorites],custom,chunkEdits,progress,partOverrides,highlightPartsDefault}))}
 function wordParts(word){
  const lower=word.toLowerCase();
  const expand=(kind)=>morphs.filter(x=>x[0]===kind).flatMap(x=>x[1].split('/').map(v=>kind==='prefix'?v.trim().replace(/-$/,''):v.trim().replace(/^-/,''))).filter(Boolean);
@@ -2481,18 +2484,22 @@ function displayWord(word){
  const value=String(word||'').trim();
  return value?value.charAt(0).toLocaleUpperCase('en-US')+value.slice(1):'';
 }
+function wordCardPartsEnabled(word){
+ return Object.prototype.hasOwnProperty.call(partOverrides,word.id)
+  ? Boolean(partOverrides[word.id])
+  : highlightPartsDefault;
+}
 function renderWordCard(w){
  const key=w.word.toLowerCase();
- const meta=wordMetadata[key]||{};
- return `<article class="word-card" data-id="${esc(w.id)}">
-  <div class="word-head"><div class="word">${highlightWord(displayWord(w.word))}</div><button class="word-listen" data-audio="${esc(w.id)}" title="Listen to this word" aria-label="Listen to ${esc(displayWord(w.word))}">🔊 Listen</button><span class="tag">${w.custom?'Your word':'Group '+w.group}</span><button class="star ${favorites.has(w.id)?'on':''}" data-fav="${esc(w.id)}" title="Add to favorites" aria-label="Toggle favorite">${favorites.has(w.id)?'★':'☆'}</button></div>
-  <div class="word-meta">${meta.pos?.length?`<span class="pos">${meta.pos.map(p=>p[0].toUpperCase()+p.slice(1)).join(' · ')}</span>`:''}${meta.syllables?`<span class="syllable-count">${meta.syllablesEstimated?'~':''}${meta.syllables} ${meta.syllables===1?'syllable':'syllables'}</span>`:''}</div>
-  <div class="chunks-row"><div class="chunks">${w.chunks.map(esc).join(' – ')}</div><button class="chunk-edit" data-edit="${esc(w.id)}" title="Edit chunks" aria-label="Edit chunks for ${esc(displayWord(w.word))}">✎</button></div>
-  ${w.definition?`<p class="definition">${esc(w.definition)}</p>`:''}
-  <div class="answer-row"><input type="text" data-answer="${esc(w.id)}" placeholder="Type the word here..." autocomplete="off" spellcheck="false"><button class="primary" data-check="${esc(w.id)}">Check spelling</button></div>
-  <div class="feedback" data-feedback="${esc(w.id)}">${progress[w.id]||''}</div>
-  ${renderWordFamily(w)}
-  </article>`;
+ const record=BokuWordCard.createRecord(w.word,wordMetadata[key]||{},{
+  ...w,
+  favorite:favorites.has(w.id),
+  progress:progress[w.id]||''
+ });
+ return BokuWordCard.render(record,{
+  showParts:wordCardPartsEnabled(w),
+  familyHtml:renderWordFamily(w)
+ });
 }
 function openFamilyWord(target){
  const key=String(target||'').toLowerCase();
@@ -2526,6 +2533,14 @@ function render(){
  $('wordList').querySelectorAll('[data-answer]').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')check(i.dataset.answer)}));
  $('wordList').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editChunks(b.dataset.edit));
  $('wordList').querySelectorAll('[data-family-word]').forEach(b=>b.onclick=()=>openFamilyWord(b.dataset.familyWord));
+ $('wordList').querySelectorAll('[data-parts-toggle]').forEach(b=>b.onclick=()=>{
+  const id=b.dataset.partsToggle;
+  const word=words.find(item=>item.id===id);
+  if(!word)return;
+  partOverrides[id]=!wordCardPartsEnabled(word);
+  persist();
+  render();
+ });
 
 }
 $('prevPage').onclick=()=>{if(currentPage>0){currentPage--;render();$('wordSection').scrollIntoView({behavior:'smooth',block:'start'})}};
@@ -2742,6 +2757,12 @@ $('changeCheck').onclick=()=>{const q=changeQuestions[changeIndex%changeQuestion
 $('changeNext').onclick=()=>{changeIndex++;showChangeQuestion()};$('changeHear').onclick=()=>speak(changeQuestions[changeIndex%changeQuestions.length][1]);$('changeAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')$('changeCheck').click()});showChangeQuestion();
 
 $('theme').value='dark';
+$('highlightPartsDefault').checked=highlightPartsDefault;
+$('highlightPartsDefault').onchange=()=>{
+ highlightPartsDefault=$('highlightPartsDefault').checked;
+ persist();
+ render();
+};
 render();
 loadVocabulary();
 loadWordMetadata();

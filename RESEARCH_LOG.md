@@ -544,3 +544,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Reclassified the existing `logia → eulogy` preassessment as `COMBINING_FORM`, because the relation is through the Greek constituent `-logia`, not the standalone English noun as an immediate base. Reclassified `co-ed`, `teleportation`, `pretotype`, `demirep`, and `metaverse` under `CLIPPING_OR_BACKFORMATION` to reflect their documented shortening/clipping pathways.
 - Updated the framework to distinguish its historical #887 188-proposal baseline from the expanded #1083 population of 195. Added a regression test requiring the validator's class vocabulary to match the framework.
 - All 71 structured preassessments remain provisional. No human decision, approval, rejection, production edge, vocabulary entry, metadata, or `main` change was created.
+
+
+## 2026-12-11 | Missing syllable metadata coverage audit
+
+- Compared all 10,865 vocabulary words against word-metadata.json, pinned pysyllables snapshot e1950ac306975f5d197bca7ad5ed9b0c680b0fb2 (blob bc56e6c7bcdf9d642fe0db789b68e67e257fea07), and CMUdict 0.7b snapshot 042e84a2afdae37ab91723dd552dc52aa5616a28 (blob 7efeb18b5bd77083f7b0db67f9133f3fbac453eb).
+- 9,698 vocabulary words have syllable metadata; 1,167 are missing it. Of the missing words, 991 have pysyllables counts: 983 are unambiguous across all CMUdict pronunciation variants, and 8 have different syllable counts across variants. 176 are absent from both sources and need manual pronunciation research.
+- Existing values: 9,649 exact matches, 45 estimated entries absent from source (already flagged), 2 estimated overrides, and 2 valid one-syllable alternate pronunciations (our/ours). No syllable counts changed.
+- Added a reproducible research audit script, tests, pinned-source workflow downloads, and a coverage report. All proposed counts remain unapproved and production metadata is unchanged.

@@ -1193,12 +1193,77 @@ body.layout-hybrid .header-inner{max-width:1500px}
  body.layout-tabbed .header-nav .navtabs-main{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}
 }
 
+
+/* Three new workspace experiments: Command Centre, Modular Workspace, and Focus Mode. */
+body.layout-command-center{display:grid;grid-template-columns:minmax(0,1fr) 310px;grid-template-rows:auto 1fr;align-items:start;min-height:100vh}
+body.layout-command-center header{grid-column:1/-1;grid-row:1;position:relative;z-index:20;padding:18px 28px 14px;background:linear-gradient(110deg,var(--panel),var(--bg));border-bottom:1px solid var(--line)}
+body.layout-command-center .header-inner{max-width:1500px}
+body.layout-command-center .header-nav{margin-top:12px}
+body.layout-command-center main{grid-column:1;grid-row:2;min-width:0;width:100%;max-width:none;margin:0;padding:26px clamp(18px,3vw,44px) 70px}
+body.layout-command-center .layout-side-panel{display:grid;grid-column:2;grid-row:2;position:sticky;top:0;height:calc(100vh - 0px);overflow-y:auto;align-content:start;gap:13px;padding:22px 16px;background:color-mix(in srgb,var(--panel) 88%,transparent);border-left:1px solid var(--line)}
+body.layout-command-center .home-primary{max-width:1100px}
+body.layout-command-center .side-panel-card:first-child{background:linear-gradient(145deg,var(--panel2),var(--panel))}
+body.layout-modular-workspace{display:grid;grid-template-columns:244px minmax(420px,1fr) 310px;grid-template-rows:100vh;align-items:start;min-height:100vh;padding:0}
+body.layout-modular-workspace header{grid-column:1;grid-row:1;position:sticky;top:0;height:100vh;overflow-y:auto;padding:24px 15px;background:linear-gradient(160deg,var(--panel),var(--bg));border:0;border-right:1px solid var(--line)}
+body.layout-modular-workspace .header-inner{width:100%;max-width:none}
+body.layout-modular-workspace .brand{gap:8px}
+body.layout-modular-workspace .brand img{width:48px;height:48px}
+body.layout-modular-workspace .brand h1{font-size:22px}
+body.layout-modular-workspace header p{font-size:12px;margin:10px 0}
+body.layout-modular-workspace .settings-toggle{width:100%;margin:10px 0}
+body.layout-modular-workspace .header-controls{grid-template-columns:1fr;max-width:none;gap:8px}
+body.layout-modular-workspace .header-nav{margin-top:12px;padding-top:12px}
+body.layout-modular-workspace .header-nav .navtabs-main{display:flex;flex-direction:column;align-items:stretch;gap:6px;overflow:visible}
+body.layout-modular-workspace .header-nav button{width:100%;min-height:38px;text-align:left;white-space:normal;padding:8px 9px;font-size:12px}
+body.layout-modular-workspace .header-word-search{margin-top:12px}
+body.layout-modular-workspace main{grid-column:2;grid-row:1;min-width:0;width:100%;max-width:none;margin:0;padding:25px 20px 70px}
+body.layout-modular-workspace .home-layout{display:block}
+body.layout-modular-workspace .home-primary{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,.8fr);align-items:start;gap:14px;max-width:none}
+body.layout-modular-workspace .featured-word-panel,body.layout-modular-workspace .word-history-panel{margin:0;min-width:0}
+body.layout-modular-workspace .word-history-list{max-height:70vh;overflow:auto}
+body.layout-modular-workspace .layout-side-panel{display:grid;grid-column:3;grid-row:1;position:sticky;top:0;height:100vh;overflow-y:auto;align-content:start;gap:12px;padding:20px 14px;background:color-mix(in srgb,var(--panel) 86%,transparent);border-left:1px solid var(--line)}
+body.layout-modular-workspace .side-panel-card{border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+body.layout-focus header{position:sticky;top:0;z-index:30;padding:12px 22px;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+body.layout-focus .header-inner{max-width:1100px;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:20px}
+body.layout-focus .brand img{width:46px;height:46px}
+body.layout-focus .brand h1{font-size:22px}
+body.layout-focus header p,body.layout-focus .header-nav,body.layout-focus .sidebar-collapse-toggle,body.layout-focus .layout-side-panel{display:none!important}
+body.layout-focus .settings-toggle{margin:0 0 0 auto;grid-column:2;grid-row:1;justify-self:end}
+body.layout-focus .header-controls{grid-column:1/-1;width:100%;max-width:760px}
+body.layout-focus main{max-width:980px;margin:30px auto;padding:0 24px 90px}
+body.layout-focus .featured-word-panel{padding:24px;background:linear-gradient(145deg,var(--panel2),var(--panel));border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 20px 60px rgba(0,0,0,.22)}
+body.layout-focus .featured-word-heading{margin-bottom:14px}
+body.layout-focus .featured-word-heading strong{font-size:15px;letter-spacing:.4px}
+body.layout-focus .featured-word-panel .word-card{padding:26px;border-radius:18px}
+body.layout-focus .word-history-panel{max-width:760px;margin:24px auto 0;opacity:.78}
+@media(max-width:1100px) and (min-width:901px){
+ body.layout-modular-workspace{grid-template-columns:210px minmax(0,1fr)}
+ body.layout-modular-workspace .layout-side-panel{display:none}
+ body.layout-modular-workspace .home-primary{grid-template-columns:1fr}
+}
+@media(max-width:900px){
+ body.layout-command-center{display:block}
+ body.layout-command-center header{position:relative;padding:18px 16px 14px}
+ body.layout-command-center main{margin:12px auto;padding:0 12px 40px}
+ body.layout-command-center .layout-side-panel{display:none}
+ body.layout-modular-workspace{display:block;padding:0}
+ body.layout-modular-workspace header{position:relative;width:auto;height:auto;overflow:visible;padding:18px 16px 14px}
+ body.layout-modular-workspace main{margin:12px auto;padding:0 12px 40px}
+ body.layout-modular-workspace .home-primary{display:block}
+ body.layout-modular-workspace .featured-word-panel,body.layout-modular-workspace .word-history-panel{margin:10px 0}
+ body.layout-modular-workspace .layout-side-panel{display:none}
+ body.layout-focus main{margin:14px auto;padding:0 12px 50px}
+ body.layout-focus .featured-word-panel{padding:13px}
+ body.layout-focus .featured-word-panel .word-card{padding:14px}
+ body.layout-focus .word-history-panel{margin:14px 0}
+}
+
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><button type="button" id="mobileHeaderSearch" class="mobile-header-search" aria-label="Search words"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span>Search</span></button></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
 <button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="headerControls">⚙ Settings</button><section id="headerControls" class="header-controls hidden" aria-label="Audio and display settings">
  <div class="field"><label for="voice">Audio voice</label><select id="voice"><option value="">Default English voice</option></select></div>
- <div class="field"><label for="layout">Layout</label><select id="layout"><option value="top">Top navigation</option><option value="sidebar">Sidebar</option><option value="sidebar-compact">Collapsible sidebar</option><option value="three-panel">Three-panel workspace</option><option value="tabbed">Tabbed workspace</option><option value="hybrid">Hybrid navigation</option></select></div>
+ <div class="field"><label for="layout">Layout</label><select id="layout"><option value="top">Top navigation</option><option value="sidebar">Sidebar</option><option value="sidebar-compact">Collapsible sidebar</option><option value="three-panel">Three-panel workspace</option><option value="tabbed">Tabbed workspace</option><option value="hybrid">Hybrid navigation</option><option value="command-center">Command Centre</option><option value="modular-workspace">Modular Workspace</option><option value="focus">Focus Mode</option></select></div>
  <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="multiverse">Multiverse</option><option value="hyperspace-graphite">Hyperspace Graphite</option><option value="midnight-purple">Midnight Purple</option><option value="ocean-blue">Ocean Blue</option><option value="portfolio-noir">Portfolio Noir</option><option value="darkroom">Darkroom</option></select></div>
  <div class="field"><label for="brightness">Brightness · <span id="brightLabel">100%</span></label><input id="brightness" type="range" min="65" max="125" value="100"></div>
  <div class="field setting-check"><label for="highlightPartsDefault">Highlight verified Prefix / Suffix by default</label><input id="highlightPartsDefault" type="checkbox"></div>
@@ -3996,7 +4061,7 @@ document.addEventListener('click',event=>{if(!$('headerWordSearchWrap').contains
 
 
 function applyTheme(value){['midnight-purple','ocean-blue','portfolio-noir','darkroom','multiverse','hyperspace-graphite'].forEach(name=>document.body.classList.toggle(name,value===name));const colors={'midnight-purple':'#191925','ocean-blue':'#172536','portfolio-noir':'#020203','darkroom':'#101010','multiverse':'#000000','hyperspace-graphite':'#111315'};const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=colors[value]||'#17191e';}
-function applyLayout(value){const allowed=['top','sidebar','sidebar-compact','three-panel','tabbed','hybrid'];const layout=allowed.includes(value)?value:'top';document.body.classList.remove('layout-sidebar','layout-sidebar-compact','layout-three-panel','layout-tabbed','layout-hybrid','layout-floating');if(layout!=='top')document.body.classList.add('layout-'+layout);const toggle=$('sidebarCollapseToggle');if(toggle){toggle.setAttribute('aria-pressed',String(layout==='sidebar-compact'));toggle.setAttribute('aria-label',layout==='sidebar-compact'?'Expand sidebar':'Collapse sidebar');}return layout;}
+function applyLayout(value){const allowed=['top','sidebar','sidebar-compact','three-panel','tabbed','hybrid','command-center','modular-workspace','focus'];const layout=allowed.includes(value)?value:'top';document.body.classList.remove('layout-sidebar','layout-sidebar-compact','layout-three-panel','layout-tabbed','layout-hybrid','layout-floating');if(layout!=='top')document.body.classList.add('layout-'+layout);const toggle=$('sidebarCollapseToggle');if(toggle){toggle.setAttribute('aria-pressed',String(layout==='sidebar-compact'));toggle.setAttribute('aria-label',layout==='sidebar-compact'?'Expand sidebar':'Collapse sidebar');}return layout;}
 $('layout').value=applyLayout(saved.layout||'top');
 $('layout').onchange=()=>{const value=applyLayout($('layout').value);$('layout').value=value;persist();};
 $('sidebarCollapseToggle').onclick=()=>{const next=document.body.classList.contains('layout-sidebar-compact')?'sidebar':'sidebar-compact';$('layout').value=applyLayout(next);persist();};

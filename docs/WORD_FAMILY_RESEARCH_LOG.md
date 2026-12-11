@@ -1048,3 +1048,10 @@
 - Combined source-record count across both ledgers: 299. Every human decision remains pending.
 - Confirmed all four curated-family extension case-study documents and the coverage/lexical audit documents exist on the research branch.
 - No vocabulary, POS metadata, morphology metadata, family membership, graph edges, human decisions, approvals, or production data changed.
+
+
+## 2026-12-12: Metadata-only curated-word review queue
+
+- Added [BOKU_METADATA_ONLY_CURATED_WORD_REVIEW_QUEUE_2026-12-12.md](BOKU_METADATA_ONLY_CURATED_WORD_REVIEW_QUEUE_2026-12-12.md) for the five curated forms that have POS/syllable metadata but no active vocabulary row: differ, rely, wonderful, knowledge, and knowledgeable.
+- Recorded their POS, syllable counts, family membership, and lexical-source cautions.
+- Their presence in metadata does not prove accidental deletion. Repository history and vocabulary inclusion policy must be checked before any restoration. No active vocabulary or metadata changed.

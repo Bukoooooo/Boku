@@ -591,3 +591,14 @@
 - For `beauty`, direct formations include `beautiful`, `beautify`, and `beauteous`; POS-changing adverbs should be attached to their immediate adjectives. `beautification` has competing immediate-base analyses (beauty + -fication vs beautify + -ication), so the parent edge is left unresolved.
 - For `happy`, `happy → unhappy`, `happy → happily`, and `happy → happiness` are distinct patterns. Etymonline explicitly allows two analyses for `unhappily` (un- + happily or unhappy + -ly), so the immediate base remains ambiguous.
 - No edge or family decisions were made. The cases reinforce explicit relation typing, POS preservation, and non-automatic handling of competing segmentations.
+
+
+## 2026-12-12: Separate / separable / inseparable family boundary case study
+
+- Added `docs/SEPARATE_FAMILY_BOUNDARY_CASE_STUDY_2026-12-12.md`.
+- Audited the eight expected forms in the named-family seed: separate, separately, separation, separable, inseparable, inseparably, separability, and inseparability.
+- Distinguished English derivation candidates (`separate#adjective → separately#adverb`, `inseparable#adjective → inseparably#adverb`) from forms whose recorded history is borrowing from Latin or Old French (`separation`, `separable`, `inseparable`, `inseparability`).
+- Kept the immediate parent of `separability` unresolved because the consulted source only lists it as a related form and does not establish its precise formation pathway.
+- Documented why present-day segmentability (`in- + separable`, `separable + -ity`) must not silently overwrite historical borrowing evidence.
+- This is research interpretation only. No graph edges, seed forms, human decisions, approvals, or production data were changed.
+- Sources: Online Etymology Dictionary entries for separate, separation, separable, inseparable, and inseparability (accessed 2026-12-12).

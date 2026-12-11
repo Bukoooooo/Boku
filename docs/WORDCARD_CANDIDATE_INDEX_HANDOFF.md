@@ -57,8 +57,8 @@ Implementation detail: when a user opens a word card, resolve the clicked POS-sp
 4. Use the edge index to show the proposed relation, affix, source POS, target POS, source provenance, and validation warnings.
 5. Do not present a candidate edge as a confirmed family member unless its human decision and the relevant family boundary are explicitly approved. At present, no such approvals exist.
 6. Do not flatten all members from overlapping neighborhoods into one unlabelled list. Preserve edge direction and relationship paths. For example, `beautifully` has a direct candidate base `beautiful` via `-ly`, while `beauty` is a broader family anchor through `beautiful`.
-6. Keep the semantic word-relations database separate. Synonyms, antonyms, hypernyms, hyponyms, and pertainyms do not belong in the derivational family panel merely because a source lists them as relatives.
-7. Keep the index as a research artifact until the review and licensing gates are completed. Do not copy it into the live vocabulary or production family data.
+7. Keep the semantic word-relations database separate. Synonyms, antonyms, hypernyms, hyponyms, and pertainyms do not belong in the derivational family panel merely because a source lists them as relatives.
+8. Keep the index as a research artifact until the review and licensing gates are completed. Do not copy it into the live vocabulary or production family data.
 
 ## Important limitation
 

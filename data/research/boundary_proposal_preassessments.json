@@ -22,7 +22,8 @@
         "No historical formation connecting these exact lemmas has been identified."
       ],
       "next_research_action": "Human rejection review; do not create a word-family edge.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:19632680c267d08e74b1",
@@ -40,7 +41,8 @@
         "Choose whether Boku should represent a shared Latin root without asserting direct English derivation."
       ],
       "next_research_action": "Keep as an etymological/root relationship, not a directed English derivational edge.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:19d6856e305997a7de38",
@@ -58,7 +60,8 @@
         "Resolve the competing immediate-parent analyses and check dated coinage evidence."
       ],
       "next_research_action": "Seek historical dictionary or primary coinage evidence before routing to acceptance or rejection.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:209b59aab5a03da67c4f",
@@ -68,15 +71,16 @@
       ],
       "evidence_level": "E3_DIRECTIONAL_RELATION",
       "evidence_direction": "supports_intermediate_path",
-      "provisional_recommendation": "candidate_for_acceptance_review",
+      "provisional_recommendation": "candidate_for_rejection_review",
       "formation_path": "capsule → encapsulate (en- + capsule + -ate) → encapsulation (-ion).",
       "supporting_evidence": "Etymonline identifies encapsulation as a noun from encapsulate; a morphology study documents the intermediate verb.",
       "contrary_evidence": "The proposed capsule-to-encapsulation edge skips encapsulate and collapses multiple operations.",
       "unresolved_questions": [
         "Confirm the intermediate lemma/POS in Boku and preserve each morphological step."
       ],
-      "next_research_action": "Review a layered path through encapsulate; do not accept the flattened direct edge.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "next_research_action": "Do not accept the flattened direct edge. Review or create the explicitly documented layered path through the intermediate form; preserve any inflectional step separately.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:2f5c2494c0941ec172c1",
@@ -95,7 +99,8 @@
         "Check whether any independent historical source contradicts the recorded direction."
       ],
       "next_research_action": "Route the proposed direction to rejection review; preserve the reverse historical relation separately if useful.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:3d5b69748b3ab2f8b340",
@@ -113,7 +118,8 @@
         "Determine whether the proposed greet sense is the same historical root as the element in regret."
       ],
       "next_research_action": "Seek historical dictionary evidence for the exact source sense before classifying the relationship.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:4210d5192b5a2f5f596d",
@@ -132,7 +138,8 @@
         "Select a distinct technical coinage/blend relation type rather than ordinary prefixation."
       ],
       "next_research_action": "Keep as a clipped-constituent technical coinage relation, not a direct derivational edge.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:44c9c273c015f37fd963",
@@ -150,7 +157,8 @@
         "Decide whether analogical pattern borrowing belongs in a separate related-word layer."
       ],
       "next_research_action": "Retain as an analogical model relationship, not ordinary whole-base prefixation.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:48bbc142818e31708135",
@@ -169,7 +177,8 @@
         "Decide whether Boku displays borrowed cognates separately from derivational families."
       ],
       "next_research_action": "Keep as a borrowing/shared-root relation only.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:4acae07a81081a9c80d2",
@@ -187,7 +196,8 @@
         "Decide whether archaic historical derivatives are shown in a separate etymological layer."
       ],
       "next_research_action": "Keep as a historical formation/cognate relation, not a modern derivational edge.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:4d26701ead0dc792c43c",
@@ -206,7 +216,8 @@
         "Check whether destruct and destruction are represented with the correct POS and senses."
       ],
       "next_research_action": "Keep the layered historical path; do not accept destroy → self-destruct as a direct edge.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:50eab61f01f490301647",
@@ -225,7 +236,8 @@
         "Choose a separate clipped-constituent or technical coinage relation type."
       ],
       "next_research_action": "Keep as a technical clipped-constituent relation, not ordinary prefixation.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:59a4688247146cf87bd6",
@@ -241,7 +253,8 @@
         "None beyond checking the exact raw source row."
       ],
       "next_research_action": "Route to rejection review.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:61922b09ddeb8434d9d2",
@@ -260,7 +273,8 @@
         "Decide whether model-word/ending-borrowing relations belong in a separate related-word layer."
       ],
       "next_research_action": "Keep as analogical model-word formation, not direct prefixation.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:66b31d232ee0ac8cc19e",
@@ -279,7 +293,8 @@
         "Confirm the exact modern lemma and historical POS/register metadata."
       ],
       "next_research_action": "Review as a historical derivative with an explicit archaic label.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:66fbdc8bb5818fe463d7",
@@ -298,7 +313,8 @@
         "Decide whether the shared historical source is useful as an etymological relation."
       ],
       "next_research_action": "Keep as a historical relation, not a directed derivational edge.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:73fd9b978f7f9380f509",
@@ -317,7 +333,8 @@
         "Determine whether the noun intermediate and back-formation can be represented in the graph."
       ],
       "next_research_action": "Keep as a layered analogical/back-formation path, not a direct verb edge.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:784a414fc0eebe4d8fa4",
@@ -336,7 +353,8 @@
         "Decide whether coined analogical antonyms are represented in a separate relation type."
       ],
       "next_research_action": "Keep as an analogical coinage relationship.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:87b804fa0cdc47fa4dce",
@@ -354,7 +372,8 @@
         "Decide whether shared Germanic roots are shown separately from derivational families."
       ],
       "next_research_action": "Keep as a historical cognate/root relationship only.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:92b1b3315c6962773610",
@@ -373,7 +392,8 @@
         "Decide whether analogical model relations belong in a separate related-word layer."
       ],
       "next_research_action": "Keep as an analogical coinage relationship.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:9bdb6fe2122da1dad352",
@@ -392,7 +412,8 @@
         "Preserve the intermediate co-educational and separate noun/adjective senses."
       ],
       "next_research_action": "Keep as a clipping/lexicalization relation, not direct prefixation of educational.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:a330664bc5bb2a4c9f9a",
@@ -411,7 +432,8 @@
         "Choose whether to retain model-word/clipped-ending relations in Boku's related-word layer."
       ],
       "next_research_action": "Keep as a clipped-constituent coinage relation.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:ab77e1995d4338586aab",
@@ -429,7 +451,8 @@
         "Decide whether cognate roots are displayed separately from direct derivations."
       ],
       "next_research_action": "Keep as a shared historical root relation only.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:c2d6318a0ce3e504d26d",
@@ -445,7 +468,8 @@
         "None beyond confirming source-row provenance."
       ],
       "next_research_action": "Route to rejection review.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:d16f0949b7bd37f0ff86",
@@ -461,7 +485,8 @@
         "None beyond confirming source-row provenance."
       ],
       "next_research_action": "Route to rejection review.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:d34db5650bc1255ea9cd",
@@ -480,7 +505,8 @@
         "Resolve the competing coinage date/attribution if historical metadata is included."
       ],
       "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
-      "next_research_action": "Review as a direct coined prefixal formation; retain date uncertainty."
+      "next_research_action": "Review as a coined contrastive/analogical prefixal formation; preserve the competing coinage-date attribution and do not overstate a settled first-use date.",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:d6b814229333ce801b9a",
@@ -498,7 +524,8 @@
         "Decide whether this root connection belongs in an etymology-only relation layer."
       ],
       "next_research_action": "Keep as a shared historical root relation only.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:ddb4f7f1074876dd9f21",
@@ -516,7 +543,8 @@
         "Decide whether Old English cognate/compound history is shown in a separate layer."
       ],
       "next_research_action": "Keep as a historical root/compound relation only.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:e69277d66c4b52b70493",
@@ -532,7 +560,8 @@
         "None beyond confirming source-row provenance."
       ],
       "next_research_action": "Route to rejection review.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "edge_id": "edge:ec1489bbee1e72c950bc",
@@ -543,15 +572,16 @@
       ],
       "evidence_level": "E3_DIRECTIONAL_RELATION",
       "evidence_direction": "supports_intermediate_path",
-      "provisional_recommendation": "candidate_for_acceptance_review",
+      "provisional_recommendation": "candidate_for_rejection_review",
       "formation_path": "Accompany → accompanied (past participle) → unaccompanied (un- + participle).",
       "supporting_evidence": "Etymonline explicitly analyzes unaccompanied as un- plus the past participle of accompany.",
       "contrary_evidence": "The proposed bare verb-to-adjective edge skips the participial intermediate and mixes inflection with derivation.",
       "unresolved_questions": [
         "Decide how to represent the participial form without misclassifying it as a derivational lexeme."
       ],
-      "next_research_action": "Review as a layered family path with an explicit inflectional intermediate.",
-      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
+      "next_research_action": "Do not accept the flattened direct edge. Review or create the explicitly documented layered path through the intermediate form; preserve any inflectional step separately.",
+      "evidence_note_path": "docs/P1_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md",
+      "proposal_tier": "P1"
     },
     {
       "source_lemma": "recruit",
@@ -559,20 +589,21 @@
       "target_lemma": "decruit",
       "target_pos": "verb",
       "proposal_tier": "P2",
-      "primary_class": "DIRECT_AFFIXATION",
+      "primary_class": "SENSE_OR_POS_MISMATCH",
       "secondary_flags": [
         "COINED_FORMATION"
       ],
       "evidence_level": "E3_DIRECTIONAL_RELATION",
       "evidence_direction": "supports_proposed_direction",
-      "provisional_recommendation": "candidate_for_acceptance_review",
+      "provisional_recommendation": "candidate_for_rejection_review",
       "formation_path": "de- + recruit; the target is explicitly analyzed as a coined prefixed verb.",
       "supporting_evidence": "The cited lexical entry explicitly analyzes decruit as de- + recruit.",
-      "contrary_evidence": "The source noun-to-target verb POS transition needs careful annotation.",
+      "contrary_evidence": "Independent academic usage pairs the verbs to recruit and to decruit as a contrastive de- formation. The proposal annotates recruit as a noun and decruit as a verb, so the exact noun-to-verb edge does not match the documented immediate base.",
       "unresolved_questions": [
-        "Confirm the source noun sense and the target verb sense."
+        "Verify whether a recruit#verb node is available in the source graph and Boku vocabulary.",
+        "Do not silently remap the proposed noun source to a verb source."
       ],
-      "next_research_action": "Review as a coined direct prefixal formation with a noun-to-verb POS transition.",
+      "next_research_action": "Reject or hold the exact noun-to-verb proposal for POS mismatch; consider a separately evidenced recruit#verb -> decruit#verb proposal only if the verb source node is attested.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
     {
@@ -653,16 +684,16 @@
       "secondary_flags": [
         "COINED_FORMATION"
       ],
-      "evidence_level": "E3_DIRECTIONAL_RELATION",
+      "evidence_level": "E2_FORMATION_ANALYSIS",
       "evidence_direction": "supports_proposed_direction",
-      "provisional_recommendation": "candidate_for_acceptance_review",
+      "provisional_recommendation": "insufficient_evidence",
       "formation_path": "retro- + predict.",
       "supporting_evidence": "The cited lexical evidence explicitly analyzes retrodict as retro- + predict.",
-      "contrary_evidence": "The target is a specialized coined verb.",
+      "contrary_evidence": "The target is a specialized coined verb. Published examples support attested use, but explicit etymological segmentation currently relies primarily on community-edited dictionary analysis; independent coinage/formation corroboration was not located in the follow-up pass.",
       "unresolved_questions": [
         "Preserve the technical sense and register."
       ],
-      "next_research_action": "Review as a direct coined prefixal formation.",
+      "next_research_action": "Keep pending until a primary coinage source or independent historical dictionary corroborates the segmentation and specialized sense.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
     {
@@ -738,20 +769,21 @@
       "target_lemma": "adspection",
       "target_pos": "noun",
       "proposal_tier": "P2",
-      "primary_class": "DIRECT_AFFIXATION",
+      "primary_class": "SHARED_ETYMOLOGICAL_BASE",
       "secondary_flags": [
         "SPECIALIZED_SENSE"
       ],
-      "evidence_level": "E2_FORMATION_ANALYSIS",
-      "evidence_direction": "supports_proposed_direction",
-      "provisional_recommendation": "candidate_for_acceptance_review",
-      "formation_path": "ad- + inspection, with a specialized coined sense.",
-      "supporting_evidence": "The available lexical analysis explicitly identifies the prefixal formation.",
-      "contrary_evidence": "The current evidence is largely Wiktionary-derived and needs stronger historical or specialist corroboration.",
+      "evidence_level": "E4_INDEPENDENT_CORROBORATION",
+      "evidence_direction": "does_not_support_proposed_direction; parallel Latin formations share the specio root",
+      "provisional_recommendation": "candidate_for_non_derivational_relation",
+      "formation_path": "Latin adspectio derives from adspicio/adspicere, while Latin inspectio derives from inspicio/inspicere; both are parallel formations from the specio ('look') root with different preverbs.",
+      "supporting_evidence": "Latin dictionaries independently record adspectio from adspicio and inspectio from inspicio; a Canadian government terminology record attests the veterinary English term adspection. The exact English borrowing route remains unresolved.",
+      "contrary_evidence": "The proposed English inspection -> adspection direction is not established. The Wiktionary surface analysis ad- + inspection is not independently corroborated as the English formation route; the Latin forms are parallel, not one derived from the other.",
       "unresolved_questions": [
-        "Seek an independent historical dictionary or primary technical source."
+        "Determine whether the English veterinary term was borrowed from Latin adspectio or German Adspektion, or re-formed in English.",
+        "Do not present inspection as the immediate derivational base without an explicit historical source."
       ],
-      "next_research_action": "Keep in the acceptance-review queue pending stronger corroboration.",
+      "next_research_action": "Treat as a shared-etymological-base candidate, not a direct derivational edge, unless a source establishes a later English formation from inspection.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
     {
@@ -881,16 +913,16 @@
       "secondary_flags": [
         "COINED_FORMATION"
       ],
-      "evidence_level": "E3_DIRECTIONAL_RELATION",
+      "evidence_level": "E2_FORMATION_ANALYSIS",
       "evidence_direction": "supports_proposed_direction",
-      "provisional_recommendation": "candidate_for_acceptance_review",
+      "provisional_recommendation": "insufficient_evidence",
       "formation_path": "chrono- + teleportation.",
       "supporting_evidence": "The note explicitly documents the coined prefixal formation.",
-      "contrary_evidence": "The target is specialized and coined.",
+      "contrary_evidence": "The target is specialized and coined. Published examples support attested use, but explicit etymological segmentation currently relies primarily on community-edited dictionary analysis; independent coinage/formation corroboration was not located in the follow-up pass.",
       "unresolved_questions": [
         "Preserve the technical/fantastical sense and coinage context."
       ],
-      "next_research_action": "Review as a direct coined prefixal formation.",
+      "next_research_action": "Keep pending until a primary coinage source or independent historical dictionary corroborates the segmentation and specialized sense.",
       "evidence_note_path": "docs/P2_INDEPENDENT_ETYMOLOGY_SPOT_CHECK.md"
     },
     {

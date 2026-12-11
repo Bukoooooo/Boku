@@ -925,3 +925,12 @@
 - Kept the hyphenated *re-formation* distinct from *reformation*. Updated the primary source-evidence ledger without changing human decisions.
 - No graph edges, seeds, approvals, or production data changed.
 - Sources: Online Etymology Dictionary entries linked in the updated form-family case study (accessed 2026-12-12).
+
+
+## 2026-12-12: Exact pathway updates for act / produce / connect
+
+- Updated the combined case study and primary evidence ledger with direct source checks.
+- Added *acting* as a typed participial/gerund form and *actionable* as action + -able, based on the noun *action*, not the verb *act*.
+- Confirmed *reproduction* from *reproduce*, *reproductive* from *reproduce + -ive*, and separated the distinct spellings/bases *reproducible* (Wiktionary: reproduce + -ible), *reproduceable* (Etymonline: reproduce + -able), and *reproductible* (Etymonline: reproduction + -able).
+- Confirmed *reconnection* as re- + *connection*, not automatically from *reconnect*; *connectable* is connect + -able; *unconnected* is un- + the past participle of connect.
+- All 31 human decisions remain pending. No graph edges, approvals, or production data changed.

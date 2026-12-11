@@ -30,6 +30,7 @@ Underlying CMUdict data:
 - Upstream licence: https://github.com/cmusphinx/cmudict/blob/master/LICENSE
 - CMUdict's upstream README states that research and commercial use are unrestricted and requests acknowledgement of the dictionary's origin.
 - CMUdict has its own BSD 3-Clause licence. The pysyllables MIT licence does not replace the underlying CMUdict terms. Any distribution containing CMUdict-derived syllable-count data must retain the CMUdict copyright notice, licence conditions, disclaimer, and requested acknowledgement. Include the upstream CMUdict LICENSE text with the distribution.
+- The exact CMUdict revision/checksum used to generate the currently committed syllable counts is not recorded in word-metadata.json. Treat the existing values as source-name-attributed but not revision-pinned; pin the source commit and checksum before any future regeneration.
 
 2. Brown Corpus / syllpos legacy provenance note
 The syllpos README says its wordlists are taken from the Brown University Standard Corpus of Present-Day American English and that syllable counts are taken from CMUdict:

@@ -517,3 +517,5 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Sources: https://github.com/cmusphinx/cmudict/blob/master/LICENSE ; https://github.com/voberoi/pysyllables ; https://github.com/mewo2/syllpos ; https://github.com/nltk/nltk_data/blob/gh-pages/packages/corpora/brown.xml ; https://listings.lib.msu.edu/public-corpora/cd421/manuals/brown/INDEX.HTM
 
 - Confirmed the WordNet 3.1/3.0 label distinction: moos/wordnet-db packages WordNet 3.1 data while its bundled Princeton licence file is titled WordNet Release 3.0. Kept the database version and licence-document version explicit in the notices.
+
+- Recorded a CMUdict reproducibility gap: current word-metadata.json names the source but does not pin its exact revision/checksum. Future syllable-count regeneration must use a pinned CMUdict commit and preserve manually estimated values; no current metadata was regenerated.

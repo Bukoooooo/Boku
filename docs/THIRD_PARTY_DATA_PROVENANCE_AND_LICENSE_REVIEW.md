@@ -14,6 +14,10 @@ Sources:
 - https://github.com/cmusphinx/cmudict
 - https://github.com/cmusphinx/cmudict/blob/master/LICENSE
 
+## CMUdict reproducibility gap
+
+The current `word-metadata.json` names CMUdict as the syllable-count source but does not record the exact upstream commit, release, or checksum used to create the committed counts. The current third-party notice points to the moving upstream repository rather than a pinned revision. This is a provenance/reproducibility gap, not evidence that the data is invalid. Before refreshing any syllable counts, identify the historical snapshot if possible; otherwise regenerate from a deliberately pinned CMUdict commit, record its checksum and the derivation method, preserve manually estimated entries, and review differences before replacing the current metadata.
+
 ## Brown Corpus and syllpos
 
 - The `syllpos` README explicitly says its wordlists are taken from the Brown Corpus; it uses CMUdict for syllable counts.

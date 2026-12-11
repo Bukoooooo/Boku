@@ -2895,7 +2895,7 @@ function bindWordCardActions(container){
    const word=resolveWordRecord(control.dataset.partsToggle);
    if(!word)return;
    const record=BokuWordCard.createRecord(word.word,getWordMetadata(word.word),{...word});
-   if(!BokuWordCard.displaySegments(record).length)return;
+   if(!BokuWordCard.verifiedSegments(record).length&&!inferLikelyWordParts(word.word).length)return;
    partOverrides[word.id]=!wordCardPartsEnabled(word);
    persist();
    render();

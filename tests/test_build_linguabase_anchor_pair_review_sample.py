@@ -255,6 +255,23 @@ class LinguabaseAnchorPairReviewSampleTests(unittest.TestCase):
                     seed="seed", sample_per_stratum=1,
                 ))
 
+
+    def test_non_pending_oewn_decision_is_rejected(self):
+        row = self.row("alpha", "beta", both=1, evidence="no_morphynet_pair_match")
+        row["oewn_evidence_approved"] = "true"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "input.tsv.gz"
+            graph = root / "graph.json"
+            self.write_input(source, [row])
+            self.write_graph(graph)
+            with self.assertRaisesRegex(ValueError, "non-pending OEWN decision"):
+                build(SimpleNamespace(
+                    input=source, graph=graph, output=root / "out.tsv.gz",
+                    summary=root / "summary.json", report=root / "report.md",
+                    seed="seed", sample_per_stratum=1,
+                ))
+
     def test_non_pending_or_directional_input_is_rejected(self):
         row = self.row("alpha", "beta", both=1, evidence="no_morphynet_pair_match")
         row["approved"] = "true"

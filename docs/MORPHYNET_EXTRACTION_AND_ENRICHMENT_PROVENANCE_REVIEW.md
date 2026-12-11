@@ -23,6 +23,14 @@ Sources:
 - Public MorphyNet repository and published English TSV: https://github.com/kbatsuren/MorphyNet
 - MorphyNet paper's cited extraction-tool repository: https://github.com/kbatsuren/WiktConv
 
+### Version boundary and provenance gap
+
+The 3% English figure is a **reported increase in derivation count from the 2021 paper's snapshot**, not a claim that 3% of rows in today's pinned TSV are enriched. The paper's Table 3 reports 200,365 English derivational entries. The MorphyNet repository README at Boku's pinned revision `378144f64df58c78db5245af19d16a511ccecf3a` reports 225,131 English derivational forms. The English TSV was subsequently changed in commit `f6cecb96a8bda785542f1c620462f0f4ca45ba86` (2021-08-25, message “coverage upgrade on English derivations”), with 50,394 additions and 11,542 deletions. The paper's 3% enrichment figure must not be multiplied by the later 225,131-row count to estimate enriched rows.
+
+The published TSV schema records the language, source lemma, target lemma, source POS, target POS, morpheme, and relation type, but it does not expose a row-level `direct_extraction` versus `cross_lingual_enrichment` origin flag, a Wiktionary page revision, or the CogNet evidence pair used for an inferred row. Consequently, the exact number and identities of enriched rows in the later English TSV cannot be reconstructed from the TSV alone. The extraction-tool URL cited by the paper (`https://github.com/kbatsuren/WiktConv`) is currently inaccessible through the GitHub API and web retrieval; the pinned MorphyNet repository itself contains the data but not the extractor source at that revision.
+
+For Boku, preserve this as a dataset-level provenance limitation. Do not label an individual row as enriched or directly extracted without row-level evidence. The 2021 English 3% figure is useful context only, not a row classifier.
+
 ## Implications for Boku's anomaly audit
 
 1. **Do not assume every English TSV row has a one-to-one English Wiktionary morphology-template citation.** A row may originate in direct extraction or in cross-lingual derivational enrichment. The paper reports that English derivation enrichment is comparatively small (3%), but it is not zero.

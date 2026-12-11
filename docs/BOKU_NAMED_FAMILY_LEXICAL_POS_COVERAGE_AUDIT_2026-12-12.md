@@ -10,7 +10,8 @@
 The 31 named-family seed groups contain **332 expected lemmas**, all unique across the seed file. Compared directly against the current Boku `vocabulary.json`:
 
 - **148 / 332** expected lemmas are present in Boku.
-- **184 / 332** expected lemmas are absent from Boku.
+- **184 / 332** expected lemmas are absent from the active vocabulary.
+- Of those 184 missing forms, **28** are nevertheless present in the 40-group curated `word-families.json` membership file; **156** are absent from both the active vocabulary and curated family memberships.
 - All **148 present lemmas** have a non-empty POS list in `word-metadata.json`.
 - Only **2** present lemmas have morphology metadata explicitly marked `verification: verified`: `beautiful` and `beautifully`.
 - No duplicate expected lemmas occur across the 31 seed groups.
@@ -53,12 +54,33 @@ This is a Boku vocabulary coverage measurement, not a claim that the 184 absent 
 | write | 9 | 3 | 6 | 0 | `writable`, `rewrite`, `writerly`, `underwrite`, `underwriting`, `unwritten` |
 | learn | 9 | 3 | 6 | 0 | `learned`, `learnedness`, `unlearn`, `relearn`, `unlearned`, `learnable` |
 
+## Missing forms already present in curated family membership
+
+These 28 forms occur in `word-families.json` but not in `vocabulary.json`. Their presence in a curated family group is not proof that they are valid direct derivatives or ready for import.
+
+| Family | Curated but absent from vocabulary |
+|---|---|
+| beauty | `beautify`, `beautification` |
+| create | `creatively`, `recreate`, `recreation` |
+| different | `differ` |
+| nation | `nationally`, `internationally` |
+| possible | `impossibly` |
+| employ | `employ` |
+| decide | `indecisive` |
+| move | `movable`, `immovable` |
+| form | `informative`, `misinformation` |
+| use | `usefully`, `uselessly`, `reuse`, `reusable` |
+| care | `carelessly`, `carelessness` |
+| help | `helpfully`, `helplessly`, `helper` |
+| manage | `manager`, `mismanage`, `manageable` |
+| write | `rewrite` |
+
 ## Interpretation
 
 1. **POS coverage is not the current bottleneck for existing seed lemmas.** Every expected lemma already present in the Boku vocabulary has POS metadata. This does not guarantee that the POS inventory is complete or sense-specific enough for every derivational decision.
 2. **Morphology metadata coverage is very limited.** Only *beautiful* and *beautifully* have explicitly verified morphology segment metadata among these present named-family lemmas. The case-study notes describe candidate relationships, but they do not themselves populate Boku's production morphology metadata.
 3. **The missing-word list is a research queue, not an import queue.** Before adding any absent word, check its lexical status, POS, sense, spelling variant, licensing/provenance, and whether it is a lemma, inflectional form, participle, compound, or borrowing.
-4. **The audit intentionally does not infer family completeness from the curated `word-families.json` groups.** A curated group is a membership suggestion and may include words absent from the active vocabulary; it does not authorize automatic import or direct parent-child edges.
+4. **The audit intentionally does not infer family completeness from the curated `word-families.json` groups.** A curated group is a membership suggestion and may include words absent from the active vocabulary; it does not authorize automatic import or direct parent-child edges. The 28 overlaps above are useful review candidates, not import approvals.
 5. **No automatic changes are recommended from this report.** Candidate imports should be staged in a review artifact with source evidence and human decisions, then validated before any production vocabulary or metadata update.
 
 ## Reproducibility notes

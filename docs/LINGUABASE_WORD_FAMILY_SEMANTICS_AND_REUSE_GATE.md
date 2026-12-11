@@ -124,3 +124,18 @@ The current audit deliberately preserves these rows and flags them rather than d
 - unresolved or quarantined evidence.
 
 No family membership is approved by these counts or by a MorphyNet/OEWN match. The output remains a review dataset only.
+
+
+### Existing-Boku anchor priority tiers
+
+The generated membership priority queue preserves all 4,251,838 source rows and assigns these review-only tiers:
+
+| Tier | Source rows | Meaning |
+|---|---:|---|
+| P1 | 39,007 | Both endpoints already occur in Boku |
+| P2 | 40,077 | One Boku endpoint plus active MorphyNet pair corroboration |
+| P3 | 1,346,611 | One Boku endpoint, no active MorphyNet pair corroboration |
+| P4 | 12,918 | No Boku endpoint, active MorphyNet pair corroboration |
+| P5 | 2,813,225 | No Boku endpoint and no active MorphyNet pair corroboration |
+
+There are 59,811 membership rows with active MorphyNet pair corroboration and 50 rows with quarantined-only MorphyNet matches. These counts are row counts, not distinct approved edges. P1/P2 are useful first-review strata, but still require sense, relation-type, multiword, affix-like, and provenance checks. MorphyNet corroboration is not human approval and is not assumed to be statistically independent of Linguabase.

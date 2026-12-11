@@ -2407,7 +2407,8 @@ const starter = [
 const KEY='simpleSpellingList.v1';
 let saved={};
 try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-const favorites=new Set(saved.favorites||[]);
+const savedFavoriteValues=Array.isArray(saved.favorites)?saved.favorites:[];
+let favorites=new Set();
 const custom=saved.custom||[];
 const chunkEdits=saved.chunkEdits||{};
 const progress=saved.progress||{};
@@ -2418,6 +2419,7 @@ let highlightPartsDefault=Boolean(saved.highlightPartsDefault);
 const rootInfo={different:['differ','I beg to differ.'],difference:['differ','We differ on this point.'],differentiate:['differ','The two ideas differ.'],differently:['differ','People differ in their opinions.'],importance:['important','This task is important.'],important:['important','This task is important.'],appearance:['appear','The stars appear at night.'],appear:['appear','The stars appear at night.'],confidence:['confident','She feels confident.'],confident:['confident','She feels confident.'],assistance:['assist','Can you assist me?'],assistant:['assist','I assist my teacher.'],patience:['patient','The patient waited calmly.'],patient:['patient','The patient waited calmly.'],performance:['perform','They perform on stage.'],performer:['perform','They perform on stage.'],experience:['experience','I experience new things when I travel.'],experienced:['experience','I experience new things when I travel.'],guidance:['guide','The guide showed us the way.'],guideline:['guide','The guide showed us the way.'],evidence:['evident','The answer is evident.'],allowance:['allow','Please allow me to explain.'],convenience:['convenient','This time is convenient.'],convenient:['convenient','This time is convenient.'],distance:['distant','The mountains look distant.'],distant:['distance','The distance is short.'],presence:['present','She is present today.'],present:['present','I present my idea.'],significance:['significant','This change is significant.'],significant:['signify','These marks signify progress.'],finance:['finance','She works in finance.'],romance:['romance','The novel tells a romance.'],nuisance:['nuisance','The noise is a nuisance.'],entrance:['enter','Please enter the room.'],insurance:['insure','You should insure the car.'],occurrence:['occur','Mistakes occur sometimes.'],maintenance:['maintain','We maintain the garden.'],independent:['depend','You can depend on yourself.'],independence:['depend','You can depend on yourself.'],successful:['succeed','I hope you succeed.'],success:['succeed','I hope you succeed.'],unnecessary:['necessary','This step is necessary.'],responsibility:['responsible','Be responsible for your work.'],responsible:['respond','Please respond to the question.'],achievement:['achieve','I want to achieve my goal.'],acknowledgment:['acknowledge','I acknowledge your effort.'],interpretation:['interpret','How do you interpret this sentence?'],inconvenience:['convenient','This time is convenient.'],acquaintance:['acquaint','I acquaint myself with new ideas.'],unprecedented:['precedent','There is no precedent for this.'],perseverance:['persevere','You must persevere.'],pronunciation:['pronounce','Please pronounce the word clearly.'],convenient:['convenient','This time is convenient.'],existence:['exist','Do ghosts exist?'],vulnerable:['vulnerability','The child showed vulnerability.'],irresistible:['resist','I resist the temptation.'],incomprehensible:['comprehend','I comprehend the explanation.'],conscientious:['conscience','Listen to your conscience.'],consciousness:['conscious','She is conscious and alert.'],extraordinary:['ordinary','This is an ordinary day.'],immediately:['immediate','We need an immediate response.'],accidentally:['accident','That was an accident.'],interesting:['interest','I have an interest in history.'],interested:['interest','I have an interest in history.'],successful:['succeed','I hope you succeed.'],beautiful:['beauty','The beauty of the view amazed me.'],beautifully:['beauty','The beauty of the view amazed me.'],necessary:['necessary','This step is necessary.'],unnecessary:['necessary','This step is necessary.'],separate:['separate','Keep the two groups separate.'],separately:['separate','Keep the two groups separate.'],believe:['belief','I believe you.'],belief:['believe','I believe you.'],receive:['receive','I receive letters.'],friendship:['friend','My friend called me.'],friendly:['friend','My friend called me.'],business:['busy','I am busy today.'],probably:['probable','That is probable.'],really:['real','This is real.'],environment:['environ','The trees surround the house.'],government:['govern','They govern the country.'],knowledge:['know','I know the answer.'],language:['language','English is a language.'],beginning:['begin','We begin now.'],immediately:['immediate','We need an immediate response.'],familiar:['familiar','Her voice sounds familiar.'],successful:['succeed','I hope you succeed.'],indispensable:['dispense','Please dispense the medicine carefully.'],simultaneously:['simultaneous','The events were simultaneous.'],exhilarating:['exhilarate','The ride can exhilarate you.'],magnificent:['magnificence','The magnificence of the palace amazed us.'],meticulous:['meticulous','She is meticulous about details.']};
 const words=starter.map((r,i)=>{const info=rootInfo[r[0].toLowerCase()]||[r[0].toLowerCase(),''];return {id:'s'+i,word:r[0],group:r[1],definition:r[2],chunks:(chunkEdits[r[0]]||r[3]).split('|'),root:info[0],rootExample:info[1],custom:false}});
 custom.forEach((r,i)=>words.push({...r,root:r.root||r.word,rootExample:r.rootExample||'',id:'c'+i,custom:true,group:0}));
+favorites=BokuWordCard.migrateFavorites(savedFavoriteValues,words);
 const pendingFamilyRecords=new Map();
 let selectedPendingWord=saved.selectedPendingWord?{
  id:'pending-family-'+String(saved.selectedPendingWord).trim().toLocaleLowerCase('en-US'),
@@ -2616,7 +2618,7 @@ function renderWordCard(w){
  const record=BokuWordCard.createRecord(w.word,metadata,{
   ...w,
   familyGroupIds:familyIdsForWord(w.word),
-  favorite:favorites.has(w.id),
+  favorite:favorites.has(BokuWordCard.favoriteKey(w.word)),
   progress:progress[w.id]||'',
   pendingFamily:Boolean(w.pendingFamily)
  });
@@ -2665,7 +2667,7 @@ function openFamilyWord(target,fromBrowseList){
 }
 function render(){
  const q=$('search').value.trim().toLowerCase(),f=$('filter').value;
- const list=words.filter(w=>(!q||w.word.toLowerCase().includes(q))&&(f==='all'||(f==='favorites'?favorites.has(w.id):(f==='custom'?w.custom:!w.custom&&w.group===+f))));
+ const list=words.filter(w=>(!q||w.word.toLowerCase().includes(q))&&(f==='all'||(f==='favorites'?favorites.has(BokuWordCard.favoriteKey(w.word)):(f==='custom'?w.custom:!w.custom&&w.group===+f))));
  const pageCount=Math.max(1,Math.ceil(list.length/WORDS_PER_PAGE));
  currentPage=Math.min(currentPage,pageCount-1);
  const start=currentPage*WORDS_PER_PAGE,end=Math.min(start+WORDS_PER_PAGE,list.length);
@@ -2681,43 +2683,60 @@ function render(){
  bindWordCardActions($('wordList'));
 }
 function bindWordCardActions(container){
- if(!container)return;
- container.querySelectorAll('[data-audio]').forEach(button=>button.onclick=()=>{
-  const word=resolveWordRecord(button.dataset.audio);
-  if(word)speak(word.word);
- });
- container.querySelectorAll('[data-part-audio]').forEach(part=>part.onclick=()=>speak(part.dataset.partAudio));
- container.querySelectorAll('[data-fav]').forEach(button=>button.onclick=()=>{
-  const id=button.dataset.fav;
-  favorites.has(id)?favorites.delete(id):favorites.add(id);
-  persist();
-  render();
- });
- container.querySelectorAll('[data-check]').forEach(button=>button.onclick=()=>check(button.dataset.check));
- container.querySelectorAll('[data-answer]').forEach(input=>input.addEventListener('keydown',event=>{
-  if(event.key==='Enter')check(input.dataset.answer);
- }));
- container.querySelectorAll('[data-edit]').forEach(button=>button.onclick=()=>editChunks(button.dataset.edit));
- container.querySelectorAll('[data-family-word]').forEach(button=>button.onclick=()=>{
-  openFamilyWord(button.dataset.familyWord,container.id==='wordList');
- });
- container.querySelectorAll('[data-parts-toggle]').forEach(control=>{
-  const toggle=()=>{
-   const id=control.dataset.partsToggle;
-   const word=resolveWordRecord(id);
-   if(!word||!BokuWordCard.verifiedSegments(BokuWordCard.createRecord(word.word,getWordMetadata(word.word),{...word})).length)return;
-   partOverrides[id]=!wordCardPartsEnabled(word);
+ if(!container||container.dataset.wordCardActionsBound==='true')return;
+ container.dataset.wordCardActionsBound='true';
+ container.addEventListener('click',event=>{
+  const target=event.target.closest('[data-audio],[data-part-audio],[data-fav],[data-check],[data-edit],[data-family-word],[data-parts-toggle]');
+  if(!target||!container.contains(target))return;
+  if(target.hasAttribute('data-audio')){
+   const word=resolveWordRecord(target.dataset.audio);
+   if(word)speak(word.word);
+   return;
+  }
+  if(target.hasAttribute('data-part-audio')){speak(target.dataset.partAudio);return;}
+  if(target.hasAttribute('data-fav')){
+   const word=resolveWordRecord(target.dataset.fav);
+   if(!word)return;
+   BokuWordCard.toggleFavorite(favorites,word.word);
    persist();
    render();
-  };
-  control.onclick=toggle;
-  control.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();toggle();}};
+   return;
+  }
+  if(target.hasAttribute('data-check')){check(target.dataset.check,target.closest('.word-card'));return;}
+  if(target.hasAttribute('data-edit')){editChunks(target.dataset.edit);return;}
+  if(target.hasAttribute('data-family-word')){
+   openFamilyWord(target.dataset.familyWord,container.id==='wordList');
+   return;
+  }
+  if(target.hasAttribute('data-parts-toggle')){
+   const word=resolveWordRecord(target.dataset.partsToggle);
+   if(!word||!BokuWordCard.verifiedSegments(BokuWordCard.createRecord(word.word,getWordMetadata(word.word),{...word})).length)return;
+   partOverrides[word.id]=!wordCardPartsEnabled(word);
+   persist();
+   render();
+  }
+ });
+ container.addEventListener('keydown',event=>{
+  if(event.key!=='Enter'&&event.key!==' ')return;
+  const control=event.target.closest('[data-parts-toggle]');
+  if(control&&container.contains(control)){
+   event.preventDefault();
+   control.click();
+   return;
+  }
+  if(event.key==='Enter'){
+   const answer=event.target.closest('[data-answer]');
+   if(answer&&container.contains(answer))check(answer.dataset.answer,answer.closest('.word-card'));
+  }
  });
 }
 $('prevPage').onclick=()=>{if(currentPage>0){currentPage--;render();$('wordSection').scrollIntoView({behavior:'smooth',block:'start'})}};
 $('nextPage').onclick=()=>{currentPage++;render();$('wordSection').scrollIntoView({behavior:'smooth',block:'start'})};
-function check(id){
- const w=resolveWordRecord(id),input=document.querySelector(`[data-answer="${CSS.escape(id)}"]`),fb=document.querySelector(`[data-feedback="${CSS.escape(id)}"]`);
+function check(id,card){
+ const w=resolveWordRecord(id);
+ const scope=card||document;
+ const input=scope.querySelector('[data-answer="'+id.replace(/"/g,'\\"')+'"]');
+ const fb=scope.querySelector('[data-feedback="'+id.replace(/"/g,'\\"')+'"]');
  if(!w||!input||!fb)return;
  if(!input.value.trim()){fb.textContent='Type your answer first.';fb.className='feedback incorrect';return}
  const escaped=w.word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');

@@ -5,6 +5,7 @@
 ## Generated artifact
 
 The index is `build/word-family-candidate-index.json` inside the #1190 workflow artifact (artifact ID `16529158756`). Schema version: **3**.
+A smaller loss-preserving representation is also generated as `build/word-family-candidate-index.compact.json.gz`. It uses `format=array_rows_v3`, with explicit `node_fields`, `neighborhood_fields`, and `edge_fields` arrays, retains `lemma_index` and all candidate-neighborhood references, and stores repeated source metadata in a source registry while preserving source-row IDs on edges. Its integrity validation checks every node/neighborhood/edge reference and confirms all decisions remain pending and unapproved. This compact gzip form is the better candidate for a future website data bundle after the review and licensing gates are resolved.
 
 The index is POS-preserving and designed to let the website find candidate neighborhoods without flattening all words into one family.
 

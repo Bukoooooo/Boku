@@ -145,12 +145,12 @@
     }).join('');
     var chunks = record.visualChunks.items.map(esc).join(' – ');
     var family = opts.familyHtml || '';
-    var groupLabel = record.legacy.custom ? 'Your word' : 'Group ' + esc(record.legacy.group);
+    var groupLabel = record.legacy.pendingFamily ? 'Family word · details pending' : (record.legacy.custom ? 'Your word' : 'Group ' + esc(record.legacy.group));
     var partControl = '<button type="button" class="part-toggle" data-parts-toggle="' + esc(record.id) + '" aria-pressed="' + String(showParts) + '"' +
       (parts.length ? '' : ' disabled') +
       ' title="' + (parts.length ? 'Toggle verified prefix and suffix highlighting' : 'No verified prefix or suffix data is available for this word yet') + '">Prefix / Suffix</button>';
 
-    return '<article class="word-card" data-id="' + esc(record.id) + '" data-word-card-version="1">' +
+    var pendingNotice = record.legacy.pendingFamily ? '<p class="word-pending-note">This word is connected to the family, but its vocabulary entry has not been added or verified yet.</p>' : '';\n    var chunkEdit = record.legacy.pendingFamily ? '<button class="chunk-edit" type="button" disabled title="Chunk editing is unavailable until this word has a vocabulary record">✎</button>' : '<button class="chunk-edit" data-edit="' + esc(record.id) + '" title="Edit visual spelling chunks" aria-label="Edit chunks for ' + esc(spelling) + '">✎</button>';\n\n    return '<article class="word-card" data-id="' + esc(record.id) + '" data-word-card-version="1">' +
       '<div class="word-head"><div class="word">' + wordHtml + '</div>' +
       '<button class="word-listen" data-audio="' + esc(record.id) + '" title="Listen to this word" aria-label="Listen to ' + esc(spelling) + '">🔊 Listen</button>' +
       '<span class="tag">' + groupLabel + '</span>' +

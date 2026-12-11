@@ -83,3 +83,20 @@ This is consistent with the canonical Boku vocabulary snapshot changing between 
 - The graph audit consequently rises from 146 to 153 split source components and from 188 to 195 cross-cluster boundary proposals.
 
 Thus the seven additional proposals are a coverage consequence of the updated canonical vocabulary anchoring more MorphyNet components, not seven new MorphyNet source rows or an accidental duplication. The exact same seven IDs appear as the seven additional split components. The generator/source data remain pinned to the same MorphyNet source snapshot. This is a diagnostic explanation from the paired artifacts and pinned input commits, not evidence that any new edge is linguistically valid.
+
+
+## Exact raw MorphyNet source-row snapshots for the seven additions
+
+The run #1083 source-row audit reports 0 field mismatches and 0 unverified proposals. The exact original row strings and POS codes are:
+
+| Row | Exact raw TSV row | Audit status |
+|---:|---|---|
+| 9875 | `shall\tchell\tV\tU\tch\tprefix` | exact six-field match |
+| 62895 | `perturbative\tnonpertubative\tJ\tJ\tnon\tprefix` | exact six-field match |
+| 78118 | `nim\twithername\tV\tN\twither\tprefix` | exact six-field match |
+| 7030 | `enclave\texclave\tN\tN\tex\tprefix` | exact six-field match |
+| 4763 | `logia\teulogy\tN\tN\teu\tprefix` | exact six-field match |
+| 109809 | `could\tchud\tV\tU\tch\tprefix` | raw target POS is unknown; overlay enrichment is separately flagged |
+| 109947 | `acridine\tnitracrine\tN\tN\tnitr\tprefix` | exact six-field match |
+
+Do not replace `nonpertubative` with `nonperturbative`, infer a POS for `chell` or `chud`, or reconstruct `withername` from its spelling. The `could → chud` overlay's verb assignment is a review-layer POS enrichment; the original TSV target code remains `U`. For all seven, preserve the six raw fields as shown and store any later lexical interpretation separately.

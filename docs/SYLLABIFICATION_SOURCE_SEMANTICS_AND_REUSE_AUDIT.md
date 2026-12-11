@@ -139,3 +139,36 @@ Keep Boku's learner-oriented visual spelling chunks in a separate field and UI t
 | Wolfram Syllabified English Words | Paired written and phonetic divisions, >74k words | No bulk reuse without separate permission/licence |
 | RhymeNet | Large phonetic and written boundary comparison set | No redistribution without author permission and upstream rights review |
 | Boku-generated candidates | Potentially tailored to Boku's chosen educational convention | Research-only until independently reviewed |
+
+
+## 6. Syllabificator: algorithm benchmark, not a ready-to-import source
+
+**Repository:** https://github.com/guslatho/syllabificator  
+**Licence displayed by GitHub:** GPL-3.0.
+
+The project implements multiple English/Dutch syllabification approaches, including:
+- a Conditional Random Field (CRF) replication of Trogkanis and Elkan (2010);
+- a neural-network approach;
+- older rule/lookup algorithms, some of which are not available for English.
+
+Its README explicitly says the tool divides words according to phonetic pronunciation, which differs from spelling-convention division. For English, the README reports word error rates of 3.64% for CRF and 1.21% for its neural model on the stated 99.5/0.5% split. It separately quotes the 2010 paper's 96.33% English word accuracy for the CRF. These are project-reported benchmark figures, not independent validation on Boku vocabulary or on Boku's desired learner-facing orthographic convention.
+
+### Reuse and provenance cautions
+
+- The repository's code is GPL-3.0. Do not copy or embed its implementation into Boku unless the project owner has explicitly chosen a compatible licensing strategy.
+- The repository contains model weight files as well as code. The README does not provide a clearly separate licence and complete training-data provenance for every model asset. Do not assume the repository's code licence alone resolves model-weight or training-data rights.
+- The repository includes a CELEX-named data file and lists CELEX among Dutch evaluation datasets. This does **not** establish that the English model was trained on CELEX; the exact training/evaluation lineage of each model remains to be checked.
+- The README says English word inputs longer than 22 characters are not supported by the neural model. It also notes limitations for special characters.
+- The task is phonetic syllabification, not orthographic syllable division or Boku's visual spelling chunks.
+
+**Decision:** Keep Syllabificator as an algorithmic benchmark and literature lead only. Do not import its code, model weights, or data. If Boku later needs a syllabifier, independently implement a selected method or obtain an appropriately licensed implementation, then evaluate it against a separately licensed gold-standard sample that matches the intended output type.
+
+## 7. Open algorithm and orthographic-pattern leads
+
+Two additional sources are useful for research but should not be conflated:
+
+- **NLTK's Legality Principle documentation** describes syllable onset/coda legality and onset maximization. It is a linguistic algorithmic principle, not a word-by-word syllabification gold dataset: https://www.nltk.org/api/nltk.tokenize.legality_principle.html
+- **Hunspell's US English hyphenation patterns** are BSD-style licensed with copying, redistribution, and modification permitted while retaining the notices. They are designed for line-breaking/hyphenation, however, not guaranteed to encode phonetic syllabification or a learner's preferred spelling chunks: https://github.com/hunspell/hyphen/blob/master/README_hyph_en_US.txt
+
+Hunspell patterns may be a practical, permissively licensed orthographic-break baseline, but they must be audited for dictionary syllable semantics before Boku treats their output as syllables. They should never be substituted for pronunciation-aware phonetic syllabification.
+

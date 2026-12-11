@@ -29,7 +29,7 @@ The manifest shape expected by the validator is a flat artifact identity (branch
 
 ## Tests and workflow wiring
 
-Added `tests/test_validate_review_decisions.py` with six subprocess fixture tests covering a valid edge/membership pair, exact source-row mismatch, stale edge ID, artifact hash mismatch, membership referencing a pending edge, and stale anchor node.
+Added `tests/test_validate_review_decisions.py` with eight subprocess fixture tests covering a valid edge/membership pair, exact source-row mismatch, stale edge ID, artifact hash mismatch, membership referencing a pending edge, and stale anchor node, missing graph endpoints, and malformed decision records.
 
 The existing research workflow's unittest discovery automatically includes the new test file. The validator was also added to the workflow's Python syntax-check command. The schema validator dependency remains pinned at `jsonschema==4.23.0`.
 

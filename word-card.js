@@ -208,7 +208,7 @@
       pendingNotice +
       '<div class="chunks-row"><div class="chunks">' + chunks + '</div>' + chunkEdit + '</div>' +
       meanings +
-      '<div class="answer-row"><input type="text" data-answer="' + esc(record.id) + '" placeholder="Type the word here..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button class="primary" data-check="' + esc(record.id) + '">Check spelling</button></div>' +
+      '<div class="answer-row"><div class="answer-input-wrap"><input type="text" data-answer="' + esc(record.id) + '" placeholder="Type the word here..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button type="button" class="primary answer-check" data-check="' + esc(record.id) + '" title="Check spelling" aria-label="Check spelling">✓</button></div></div>' +
       '<div class="feedback" data-feedback="' + esc(record.id) + '">' + esc(record.learning.progress) + '</div>' +
       family +
       '</article>';

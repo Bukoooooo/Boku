@@ -279,7 +279,7 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Primary classes are intentionally conservative: explicit placeholder/source-integrity problems route to `SOURCE_ANOMALY`; all remaining proposals stay `UNRESOLVED`. Existing shape diagnostics can suggest candidate review classes, but do not establish a linguistic conclusion.
 - Evidence level remains `E0_UNRESOLVED` for every proposal in this first pass. This is deliberate: local notes and automated shape/POS hints are not substitutes for cited formation evidence establishing the exact direction and base.
 - Added focused unit tests for read-only behavior, no decision-field leakage, source-row preservation, placeholder routing, and exact input-ID reconciliation.
-- Integrated the script into the research workflow and artifact upload. Workflow run #999 (ID `48677064311`) was queued; test and generated-output verification remain pending.
+- Integrated the script into the research workflow and artifact upload. Workflow run #1010 (ID `48678814885`) for the latest code/test revision remains queued; test and generated-output verification remain pending.
 - No human decision ledger, production family edge, vocabulary, metadata, app runtime, or `main` branch was modified.
 
 ## 2026-12-11: Proposal-level research-note linkage

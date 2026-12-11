@@ -1,7 +1,8 @@
-const CACHE_NAME = 'spelling-trainer-v52';
+const CACHE_NAME = 'spelling-trainer-v53';
 const APP_FILES = [
   './',
   './index.html',
+  './word-card.js',
   './vocabulary.json',
   './word-metadata.json',
   './word-families.json',

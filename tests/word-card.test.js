@@ -101,10 +101,10 @@ test('escapes word and definition content before rendering', () => {
 
 test('all inline scripts in index.html remain syntactically valid', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  const scripts = Array.from(html.matchAll(/<script([^>]*)>([\\s\\S]*?)<\\/script>/gi));
+  const scripts = Array.from(html.matchAll(/<script([^>]*)>([\s\S]*?)<\\/script>/gi));
   assert.ok(scripts.length >= 2, 'expected application and service-worker scripts');
   for (const match of scripts) {
-    if (/\\bsrc\\s*=/.test(match[1])) continue;
+    if (/\bsrc\s*=/.test(match[1])) continue;
     assert.doesNotThrow(() => new Function(match[2]), 'inline script should parse');
   }
 });

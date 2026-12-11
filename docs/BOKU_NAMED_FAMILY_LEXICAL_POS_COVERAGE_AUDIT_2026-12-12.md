@@ -1,0 +1,67 @@
+# Boku named-family lexical and POS coverage audit
+
+**Date:** 2026-12-12  
+**Branch:** `research/word-family-expansion-2026-12-09`  
+**Inputs:** `data/research/named_family_audit_seeds.json`, `vocabulary.json`, and `word-metadata.json`.  
+**Status:** Read-only diagnostic. No vocabulary rows, POS metadata, morphology metadata, family seeds, graph edges, human decisions, or production data were changed.
+
+## Summary
+
+The 31 named-family seed groups contain **332 expected lemmas**, all unique across the seed file. Compared directly against the current Boku `vocabulary.json`:
+
+- **148 / 332** expected lemmas are present in Boku.
+- **184 / 332** expected lemmas are absent from Boku.
+- All **148 present lemmas** have a non-empty POS list in `word-metadata.json`.
+- Only **2** present lemmas have morphology metadata explicitly marked `verification: verified`: `beautiful` and `beautifully`.
+- No duplicate expected lemmas occur across the 31 seed groups.
+
+This is a Boku vocabulary coverage measurement, not a claim that the 184 absent forms should all be imported. Some are valid derivational candidates, some are participles or inflections, some are historical borrowings, some have ambiguous immediate bases, and some still need sense/POS review.
+
+## Per-family coverage
+
+| Family | Expected | In Boku | Missing | Verified morphology metadata | Missing expected lemmas |
+|---|---:|---:|---:|---:|---|
+| separate | 8 | 8 | 0 | 0 | None |
+| necessary | 8 | 4 | 4 | 0 | `necessitate`, `necessitous`, `necessitously`, `unnecessariness` |
+| beauty | 7 | 3 | 4 | 2 | `beautify`, `beautification`, `beautician`, `beauteous` |
+| act | 8 | 8 | 0 | 0 | None |
+| produce | 9 | 8 | 1 | 0 | `reproducible` |
+| connect | 11 | 4 | 7 | 0 | `connector`, `disconnect`, `disconnection`, `reconnect`, `reconnection`, `connectable`, `unconnected` |
+| create | 15 | 6 | 9 | 0 | `creatively`, `recreate`, `recreation`, `recreationally`, `uncreative`, `uncreatively`, `uncreativeness`, `creationism`, `creationist` |
+| different | 13 | 8 | 5 | 0 | `differ`, `differentiator`, `differentially`, `differentiable`, `indifferently` |
+| educate | 13 | 4 | 9 | 0 | `educationally`, `educative`, `educability`, `educable`, `uneducated`, `miseducation`, `miseducate`, `reeducate`, `reeducation` |
+| nation | 18 | 5 | 13 | 0 | `nationally`, `nationalistic`, `nationalize`, `nationalization`, `internationally`, `internationalism`, `internationalist`, `internationalize`, `internationalization`, `multinational`, `multinationally`, `denationalize`, `denationalization` |
+| happy | 6 | 4 | 2 | 0 | `unhappily`, `unhappiness` |
+| possible | 8 | 4 | 4 | 0 | `impossibly`, `impossibility`, `possibleness`, `impossibleness` |
+| value | 13 | 6 | 7 | 0 | `valuably`, `evaluator`, `invaluable`, `devalue`, `overvalue`, `undervalue`, `valueless` |
+| employ | 10 | 5 | 5 | 0 | `employ`, `employable`, `unemployable`, `employability`, `reemployment` |
+| decide | 10 | 4 | 6 | 0 | `decisiveness`, `indecisive`, `indecisively`, `indecisiveness`, `undecided`, `decisional` |
+| move | 11 | 4 | 7 | 0 | `movable`, `immovable`, `mover`, `removable`, `removalist`, `immovability`, `unmoved` |
+| form | 20 | 14 | 6 | 0 | `formalize`, `formalization`, `transformative`, `conformist`, `informative`, `misinformation` |
+| use | 17 | 5 | 12 | 0 | `usefully`, `usefulness`, `uselessly`, `uselessness`, `usable`, `usability`, `unusable`, `misuse`, `reuse`, `reusable`, `reusability`, `disuse` |
+| care | 10 | 5 | 5 | 0 | `carefulness`, `carelessly`, `carelessness`, `uncaring`, `carer` |
+| help | 11 | 3 | 8 | 0 | `helpfully`, `helpfulness`, `helplessly`, `helplessness`, `helper`, `unhelpful`, `unhelpfully`, `unhelpfulness` |
+| govern | 9 | 4 | 5 | 0 | `governance`, `governable`, `ungovernable`, `misgovern`, `misgovernment` |
+| organize | 10 | 5 | 5 | 0 | `organizationally`, `organizer`, `reorganize`, `disorganized`, `disorganization` |
+| communicate | 9 | 3 | 6 | 0 | `communicator`, `communicatively`, `miscommunication`, `telecommunication`, `telecommunicate`, `telecommunicator` |
+| develop | 10 | 4 | 6 | 0 | `developmentally`, `underdeveloped`, `undeveloped`, `redevelop`, `redevelopment`, `redeveloped` |
+| manage | 11 | 3 | 8 | 0 | `manager`, `managerially`, `mismanage`, `mismanagement`, `manageable`, `unmanageable`, `manageability`, `mismanaged` |
+| play | 9 | 2 | 7 | 0 | `playful`, `playfulness`, `playfully`, `playmate`, `replay`, `replayable`, `playability` |
+| work | 12 | 3 | 9 | 0 | `workable`, `workability`, `workman`, `workwoman`, `overwork`, `underwork`, `workless`, `unworkable`, `workaholic` |
+| run | 8 | 3 | 5 | 0 | `overrun`, `rerun`, `runny`, `outrun`, `underrun` |
+| read | 10 | 3 | 7 | 0 | `readable`, `readability`, `unread`, `unreadable`, `reread`, `misread`, `readably` |
+| write | 9 | 3 | 6 | 0 | `writable`, `rewrite`, `writerly`, `underwrite`, `underwriting`, `unwritten` |
+| learn | 9 | 3 | 6 | 0 | `learned`, `learnedness`, `unlearn`, `relearn`, `unlearned`, `learnable` |
+
+## Interpretation
+
+1. **POS coverage is not the current bottleneck for existing seed lemmas.** Every expected lemma already present in the Boku vocabulary has POS metadata. This does not guarantee that the POS inventory is complete or sense-specific enough for every derivational decision.
+2. **Morphology metadata coverage is very limited.** Only *beautiful* and *beautifully* have explicitly verified morphology segment metadata among these present named-family lemmas. The case-study notes describe candidate relationships, but they do not themselves populate Boku's production morphology metadata.
+3. **The missing-word list is a research queue, not an import queue.** Before adding any absent word, check its lexical status, POS, sense, spelling variant, licensing/provenance, and whether it is a lemma, inflectional form, participle, compound, or borrowing.
+4. **The audit intentionally does not infer family completeness from the curated `word-families.json` groups.** A curated group is a membership suggestion and may include words absent from the active vocabulary; it does not authorize automatic import or direct parent-child edges.
+5. **No automatic changes are recommended from this report.** Candidate imports should be staged in a review artifact with source evidence and human decisions, then validated before any production vocabulary or metadata update.
+
+## Reproducibility notes
+
+The calculation used exact case-insensitive membership against the first field of each row in `vocabulary.json`. POS coverage was checked by looking up each present lemma's `pos` array in `word-metadata.json`. Morphology coverage counted only entries whose morphology object had `verification = verified`. The seed groups' 332 expected lemmas were unique, so the per-family totals sum directly to the overall total.
+

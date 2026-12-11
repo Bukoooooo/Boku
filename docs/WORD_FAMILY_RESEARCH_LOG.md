@@ -452,3 +452,10 @@
 - The deterministic sample includes active MorphyNet matches such as `great ↔ greater` (adjective comparative ambiguity) and `bite ↔ biting` (possible participial/inflectional ambiguity). These require exact POS/sense review despite active pair corroboration.
 - The five P1/quarantined-only pairs are `till/until`, `butt/abut`, `gather/together`, `afford/forth`, and `internet/network`; their MorphyNet records remain quarantined.
 - These are individual sample observations, not dataset-wide error estimates. They reinforce the no-auto-approval and inflection-separation rules.
+
+
+### Quarantined network/internet pair: layered historical formation
+
+- Follow-up research found a documented historical relation: *internet* is a shortening of *internetwork/inter-network*, formed from `inter-` + `network`, with early technical use from the 1970s.
+- This supports a possible `network → internetwork → internet` path, not necessarily the direct `network → internet` edge currently quarantined.
+- Keep the MorphyNet edge quarantined pending human review of the intermediate form and relation type; do not promote it automatically.

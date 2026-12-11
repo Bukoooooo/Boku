@@ -997,3 +997,11 @@
 - Scanned all 11,422 entries in `word-metadata.json`; only two have a morphology object marked verified: `beautiful` and `beautifully`.
 - Added the full-dataset statistic to the Boku lexical/POS coverage report and the named-family coverage index.
 - This confirms that the source-backed family case studies are not yet represented as per-word verified morphology segments in the active metadata. No morphology metadata was generated or imported automatically.
+
+
+## 2026-12-12: Curated-only family extension research
+
+- Compared the 31 named-family audit seeds with the 40 curated `word-families.json` groups: 16 anchors overlap, leaving 24 curated-only families.
+- Added [CURATED_FAMILY_EXTENSION_CASE_STUDIES_2026-12-12.md](CURATED_FAMILY_EXTENSION_CASE_STUDIES_2026-12-12.md) for five curated-only groups: entrepreneur, hope, kind, perform, and predict.
+- Key findings include *entrepreneurial* as entrepreneur + -ial; *hopeful/hopefully* and *hopeless/hopelessly* as separate noun-based branches; POS-sensitive adjective/adverb histories for *kindly*; *performance* and *performer* as separate derivatives of perform; and *prediction* predating English *predict*, which may be a back-formation.
+- Nineteen curated-only groups remain for source-led review. No curated memberships, active vocabulary, metadata, graph edges, human decisions, or production data changed.

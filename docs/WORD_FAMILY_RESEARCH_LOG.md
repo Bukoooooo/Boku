@@ -908,3 +908,11 @@
 - Updated seven case studies and the primary external-evidence ledger. Etymonline and Wiktionary sources remain separately identified; no source claims were silently attributed to the wrong dictionary.
 - Kept POS and sense distinctions, particularly the multiple verb/noun senses of *underwork* and *underrun*.
 - All 31 family human decisions remain pending. No graph edges, seed memberships, approvals, or production data changed.
+
+
+## 2026-12-12: Clarified ambiguous connect, happy, and employ pathways
+
+- Corrected the primary evidence ledger to preserve Etymonline's warning that *disconnect* may be a back-formation from *disconnection*, rather than assuming a simple directed dis- + connect history.
+- Preserved both source-supported analyses of *unhappily*: un- + happily, or unhappy + -ly.
+- Distinguished English *employee* (employ + -ee, modeled on French employé) from the French-borrowed noun *employé*, and retained *employer* as a separate agent-noun branch.
+- All affected human decisions remain pending; no graph edges or production data changed.

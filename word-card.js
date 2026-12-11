@@ -103,6 +103,32 @@
     };
   }
 
+  function favoriteKey(word) {
+    return String(word == null ? '' : word).trim().toLocaleLowerCase('en-US');
+  }
+
+  function migrateFavorites(values, words) {
+    var migrated = new Set();
+    (Array.isArray(values) ? values : []).forEach(function (value) {
+      var raw = String(value == null ? '' : value).trim();
+      if (!raw) return;
+      var match = (Array.isArray(words) ? words : []).find(function (word) {
+        return String(word.id) === raw || favoriteKey(word.word) === favoriteKey(raw);
+      });
+      if (match) migrated.add(favoriteKey(match.word));
+      else if (/^[a-z][a-z'-]*$/i.test(raw)) migrated.add(favoriteKey(raw));
+    });
+    return migrated;
+  }
+
+  function toggleFavorite(favorites, word) {
+    var key = favoriteKey(word);
+    if (!key) return false;
+    if (favorites.has(key)) favorites.delete(key);
+    else favorites.add(key);
+    return favorites.has(key);
+  }
+
   function verifiedSegments(record) {
     var spelling = record.spelling.toLocaleLowerCase('en-US');
     return record.morphology.segments.filter(function (segment) {
@@ -159,7 +185,7 @@
       '<div class="word-head"><div class="word">' + wordHtml + '</div>' +
       '<button class="word-listen" type="button" data-audio="' + esc(record.id) + '" title="Listen to this word" aria-label="Listen to ' + esc(spelling) + '"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADo0lEQVR42u2bPagcdRTFf2d2xA9SaCNIVCzT2QjiB0RJGrFQ0BTaKFgoIoIWNqJYWKiNBoJIIGhIIfgqwcJGtFJT2KSxsdBXiB8ISkDUzMyxyB1yWZ/v7c7u2zc7Oxf+/IfZ2Zk5Z869/88La2y2J+n4Odvbtivbv9p+Oc4XtsXQzHYZ9SHb7/uKNen4tWmihgBcCfztti8E2CqBr6Ncsn24/d8QwBfp+EnbFwPwJf/X6qiPDkIF6atfbftUAlp5Z6tDEbsSUK6D5IGJpMr2EeAD4E6gBgpgty+7p+yLdZB8gD8BfBngqwC+sF8XfZa8pAaQ7beAj4Ab4ssvTbllj8FXtm8BzgL3zyj59VZANHFFgH8QOB/glyb53hJgeyLJkhrbrwKfADctW/K9dIEk+RuB08BDQBM/72v7XR605IFW8kejibstJL+Sdyt6IPna9gvAZ6sGf2AKSJK/HngXeAxwyH6l71R2kOzcJsn5HgH+DuAccCRF+ZUrspxVroCjY7Joz66w/RTwDnDNqiU/NwHRLteZiA7tcRPBrrZ9D/BeOn+ggbicAXxj+1HgGeDWWQcZ7S3i2kckXYhz1wZw73cTtxABEaVr288DJxd8znXTakjtfP8IiEBV274ZeCNetukQpFoF9ALsPAqYRHC6KyTbtTvaJV6s1Pb6ogoQg7VZJK1NJ4CRgJGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgE0jYKOnxHo/qbmo/d9Mbx31eeCfuK6i27R4sXYKkORYGNkGXorryqjnKe22Fq2bAoiFkULSSds/As8Ch9ufZ7z/VcChUFEmvelLbNl1sSPWBQtJW8BWh8XRkssrwBfbpTbgz6S85qBdZM+HBwmTdpVYUhP1LOVvSX+0/4nl8a+Ap4G/4vlV7/sBLfDYxjZ3yWQCjaTTwL3AtynAurcE5ODYpewQYEtJ3wB3Ax8mV2x6TcCyLLbITCT9Lulx4MXUZFaDJyC1Mgoi3gaOA98nlxj+WCBtkyslfc7lneAfBwnNKlyiF7205BK/SHoYeCV1puqNGA0mlygkvQ48APzElc0awx8Op83SpaRPwyW+SC7hQROwg0tsA8eAN+Ndtd8u0SvLSY+2T9j+bZcssU5ZY70eqrY7U8MltsIlvg6XqJfhEr2fEou4UAUJ3wH3AafSULvemNmsqcTJJzYqcTIBnyd1thpU6uwUETl5+szGJE9PkTCdPv9DfPWfZ02f/xeyLkAKP/9kXwAAAABJRU5ErkJggg==" alt="" aria-hidden="true"></button>' +
       '<span class="tag">' + groupLabel + '</span>' +
-      '<button class="star ' + (record.learning.favorite ? 'on' : '') + '" data-fav="' + esc(record.id) + '" title="Add to favorites" aria-label="Toggle favorite">' + (record.learning.favorite ? '★' : '☆') + '</button></div>' +
+      '<button class="star ' + (record.learning.favorite ? 'on' : '') + '" data-fav="' + esc(record.id) + '" title="' + (record.learning.favorite ? 'Remove from favorites' : 'Add to favorites') + '" aria-label="' + (record.learning.favorite ? 'Remove from favorites' : 'Add to favorites') + '" aria-pressed="' + String(record.learning.favorite) + '">' + (record.learning.favorite ? '★' : '☆') + '</button></div>' +
       '<div class="word-meta">' + pos + syllable + partControl + '</div>' +
       pendingNotice +
       '<div class="chunks-row"><div class="chunks">' + chunks + '</div>' + chunkEdit + '</div>' +
@@ -174,6 +200,9 @@
     schemaVersion: 1,
     createRecord: createRecord,
     render: render,
-    verifiedSegments: verifiedSegments
+    verifiedSegments: verifiedSegments,
+    favoriteKey: favoriteKey,
+    migrateFavorites: migrateFavorites,
+    toggleFavorite: toggleFavorite
   });
 })(window);

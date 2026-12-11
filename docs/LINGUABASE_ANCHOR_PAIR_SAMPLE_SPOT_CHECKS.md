@@ -43,6 +43,23 @@ The sample preserves original Linguabase row IDs and endpoint orientation. Where
 | `lighter / sunlight` (core row 191413) | The pair is sense-ambiguous. `Sunlight` uses `light` meaning illumination; `lighter` can be the comparative of `light` meaning not heavy, or a noun related to the verb `light` ("ignite"). These senses should not be collapsed. See [Etymonline: light](https://www.etymonline.com/word/light), [lighter](https://www.etymonline.com/word/lighter), [sunlight](https://www.etymonline.com/word/sunlight), and [Grammarphobia on the two senses of light](https://grammarphobia.com/blog/2018/01/light.html). | No family edge without sense-level evidence. Treat as a homonym/sense trap. |
 | `den / density` (core row 103769) | `Den` descends from Old English `denn`; `density` comes from Latin `densus`. The resemblance is not shared derivation. See [Etymonline: den](https://www.etymonline.com/word/den) and [density](https://www.etymonline.com/word/density). | False similarity. Do not create a family relation. |
 
+## Semantic relations mixed into the family candidates
+
+The sample also contains pairs whose OEWN evidence is semantic or lexical rather than derivational. These are direct examples of why the separate word-relations layer is necessary.
+
+| Pair and Linguabase rows | OEWN evidence | Boku treatment |
+|---|---|---|
+| `disobedience / obedience` (core rows 108873, 222988) | Four OEWN sense-relation records, all `antonym`. | Antonym relation in the separate word-relations database, not a word-family edge. |
+| `capable / incapable` (core rows 69637, 174257) | Four OEWN sense-relation records, all `antonym`. | Antonym relation in the separate word-relations database. |
+| `glorious / inglorious` (core rows 149841, 176051) | Two OEWN sense-relation records, both `antonym`. | Antonym relation, not a derivational family edge. |
+| `detected / undetected` (core rows 105334, 335787) | Two OEWN sense-relation records, both `antonym`. | Antonym relation, not a derivational family edge. |
+| `formal / formally` (core rows 140182, 140260) | Two OEWN `pertainym` records. | Keep the adverb/adjective lexical relation distinct from direct derivational evidence. |
+| `precise / precisely` (core rows 248349, 248351) | One OEWN `pertainym` record. | Separate pertainym evidence from a reviewed `-ly` derivation. |
+| `technical / technology` (core rows 317880, 317999) | Two OEWN `pertainym` records. | Related lexical forms, but not a direct derivational edge without separate evidence. |
+| `friction / frictionless` (core rows 142239, 142245) | One OEWN `pertainym` record. | The surface `-less` formation may be reviewed separately; the OEWN relation itself is not a derivation approval. |
+
+The 155-pair sample had **44** pairs with any exact OEWN relation evidence. Across those pairs, there were **33** derivation-evidence pairs, **11** pertainym-evidence pairs, **20** pairs with other sense relations, and **0** participle-evidence pairs. These categories overlap. The four antonym examples above alone account for multiple non-family sense relations.
+
 ## Design implications
 
 1. Keep derivation, inflection, compounding, shared etymological roots, and semantic relations in separate layers.

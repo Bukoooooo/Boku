@@ -1,7 +1,8 @@
 import copy
 import sys
 import unittest
-from pathlib import Path\nfrom tempfile import TemporaryDirectory
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))

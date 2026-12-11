@@ -139,3 +139,15 @@ The generated membership priority queue preserves all 4,251,838 source rows and 
 | P5 | 2,813,225 | No Boku endpoint and no active MorphyNet pair corroboration |
 
 There are 59,811 membership rows with active MorphyNet pair corroboration and 50 rows with quarantined-only MorphyNet matches. These counts are row counts, not distinct approved edges. P1/P2 are useful first-review strata, but still require sense, relation-type, multiword, affix-like, and provenance checks. MorphyNet corroboration is not human approval and is not assumed to be statistically independent of Linguabase.
+
+
+### P1/P2 single-word anchor batch
+
+A row-level scan of the #1144 priority queue grouped endpoints using the same sorted casefolded pair key as the pair audit:
+
+- 79,084 P1/P2 source rows reduce to **47,543 unique undirected pairs**.
+- P1 contributes **25,313 unique pairs**; P2 contributes **22,230 unique pairs**.
+- The 79,084 rows contain 31,541 repeated membership rows beyond the first occurrence of each unique pair.
+- All P1/P2 rows have **zero multiword-endpoint flags and zero affix-like-endpoint flags**.
+
+This makes the 47,543 unique P1/P2 pairs the cleanest first human-review batch for Boku's existing vocabulary. It is still only a prioritized review set: sense matching, relationship semantics, evidence independence, and explicit human adjudication remain required. No pair is approved.

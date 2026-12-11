@@ -122,7 +122,7 @@ test('provides a permanent selected-word display and routes family clicks to it'
   assert.match(html, /function renderSelectedWord\(/);
   assert.match(html, /function openFamilyWord\(target,fromBrowseList\)/);
   assert.match(html, /renderSelectedWord\(\);/);
-  assert.match(html, /openFamilyWord\(button\.dataset\.familyWord,container\.id==='wordList'\)/);
+  assert.match(html, /openFamilyWord\(target\.dataset\.familyWord,container\.id==='wordList'\)/);
   assert.doesNotMatch(html, /card\?\.scrollIntoView\(\{behavior:'smooth',block:'center'\}\)/);
   assert.match(html, /data-family-word=/);
   assert.ok(html.includes('let selectedPendingWord=saved.selectedPendingWord?{'));
@@ -203,6 +203,6 @@ test('WordCard actions use delegated listeners and check answers inside the clic
   assert.match(html, /container\.addEventListener\('click'/);
   assert.match(html, /check\(target\.dataset\.check,target\.closest\('\.word-card'\)\)/);
   assert.match(html, /check\(answer\.dataset\.answer,answer\.closest\('\.word-card'\)\)/);
-  assert.match(html, /data\.wordCardActionsBound==='true'/);
+  assert.match(html, /container\.dataset\.wordCardActionsBound==='true'/);
   assert.match(html, /favorites\.has\(BokuWordCard\.favoriteKey\(w\.word\)\)/);
 });

@@ -776,3 +776,30 @@
 - Identified *rerun*, *overrun*, and *outrun* as prefixal formations while keeping runner, runny, and underrun pending direct lexical/POS verification.
 - Research-only; no graph edges, seeds, human decisions, approvals, or production data changed.
 - Sources: Online Etymology Dictionary entries for run, rerun, overrun, and outrun (accessed 2026-12-12).
+
+
+## 2026-12-12: Read / readable / reread family case study
+
+- Added [READ_READABLE_READER_FAMILY_CASE_STUDY_2026-12-12.md](READ_READABLE_READER_FAMILY_CASE_STUDY_2026-12-12.md).
+- Identified *readable* as read + -able, *readability* as readable + -ity, and *unreadable* as un- + readable.
+- Distinguished verbal-noun *reading*, later noun *read*, and irregular past-tense *read* from derivational forms. Documented *reread* and *misread* as prefixal verbs with historical sense shifts.
+- Kept reader and unread pending direct lexical/POS verification. Research-only; no graph edges or approvals changed.
+- Sources: Online Etymology Dictionary entries for read, readable, readability, reading, reread, misread, and unreadable (accessed 2026-12-12).
+
+## 2026-12-12: Write / writer / rewrite family case study
+
+- Added [WRITE_WRITER_REWRITE_FAMILY_CASE_STUDY_2026-12-12.md](WRITE_WRITER_REWRITE_FAMILY_CASE_STUDY_2026-12-12.md).
+- Documented the irregular *write/wrote/written* paradigm and distinguished inflectional/participial forms from derivation.
+- Identified *overwrite* as a clear over- + write formation and *unwritten* as un- + past participle; treated handwritten as a compound participial form.
+- Kept writer, writable, rewrite, underwrite, writerly, and underwriting pending direct lexical/POS checks where this pass lacked exact source entries.
+- Research-only; no graph edges, seeds, human decisions, approvals, or production data changed.
+- Sources: Online Etymology Dictionary entries for write and unwritten (accessed 2026-12-12).
+
+## 2026-12-12: Learn / learner / learning family case study
+
+- Added [LEARN_LEARNER_LEARNING_FAMILY_CASE_STUDY_2026-12-12.md](LEARN_LEARNER_LEARNING_FAMILY_CASE_STUDY_2026-12-12.md).
+- Identified *learning* as a verbal noun, *learned* as a lexicalized past-participial adjective, *learnable* as learn + -able, and *unlearn* as a reversative un- formation.
+- Preserved the historical ambiguity of *unlearned*, including older forms related to the separate verb *lere* “teach.”
+- Kept learner and relearn pending direct source/POS checks and unlearnt in the inflectional layer.
+- Research-only; no graph edges, seeds, human decisions, approvals, or production data changed.
+- Sources: Online Etymology Dictionary entries for learn, learning, learned, learnable, unlearn, unlearned, and learnt (accessed 2026-12-12).

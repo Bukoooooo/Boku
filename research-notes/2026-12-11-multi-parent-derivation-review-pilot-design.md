@@ -119,8 +119,8 @@ Regenerate the current validation and multi-parent profile from the research bra
 
 ## 2026-12-11 sampling-unit clarification
 
-The executable pilot sample now treats the **target lemma/WordCard spelling** as the sampling unit, not an individual POS-specific graph node. If a spelling has multiple target nodes (for example, noun and verb analyses), the sample selects the spelling once and retains every incoming edge to every POS node.
+The pilot sampling contract treats the **target lemma/WordCard spelling** as the sampling unit, not an individual POS-specific graph node. The current sample implementation already groups all POS-specific target nodes under one spelling. If a spelling has multiple target nodes (for example, noun and verb analyses), the sample selects the spelling once and retains every incoming edge to every POS node.
 
-Target-level anomaly, POS-conflict, inflection, and competing-affix flags inspect all incoming edges, including non-pilot context edges. The clean/review-required sampling bucket, however, describes the ten pilot-affix edges only. Non-pilot context edges remain attached and their review-required/non-review-required counts are reported separately. This avoids treating a clean pilot edge as proof that every other incoming analysis for the same WordCard is clean.
+In the next sample revision, target-level anomaly, POS-conflict, inflection, and competing-affix flags will inspect all incoming edges, including non-pilot context edges. The clean/review-required sampling bucket will continue to describe the ten pilot-affix edges only. Non-pilot context edges remain attached and their review-required/non-review-required counts are reported separately. This avoids treating a clean pilot edge as proof that every other incoming analysis for the same WordCard is clean.
 
 The lower-risk comparison stratum is only a no-higher-priority-flag comparison group. It is not a confidence rating or an approval.

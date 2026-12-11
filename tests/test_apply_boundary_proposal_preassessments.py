@@ -83,17 +83,17 @@ class BoundaryProposalPreassessmentTests(unittest.TestCase):
     def test_exact_endpoint_pair_preserves_raw_unknown_pos_label(self):
         sidecar = sample_sidecar()
         sidecar["records"][0]["endpoints"] = {
-            "source_lemma": "shall",
+            "source_lemma": "could",
             "source_pos_as_proposed": "verb",
-            "target_lemma": "chell",
+            "target_lemma": "chud",
             "target_pos_as_proposed": "U",
         }
         preassessment = sample_preassessment()
         del preassessment["edge_id"]
         preassessment.update({
-            "source_lemma": "shall",
+            "source_lemma": "could",
             "source_pos": "verb",
-            "target_lemma": "chell",
+            "target_lemma": "chud",
             "target_pos": "U",
         })
         result = apply_preassessments(sidecar, {preassessment_identity(preassessment): preassessment})

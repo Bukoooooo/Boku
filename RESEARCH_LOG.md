@@ -505,4 +505,4 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Additional licensing boundary noted: the repository root currently has no `LICENSE` file. `THIRD_PARTY_NOTICES.md` covers selected third-party sources but does not declare a licence for Boku's own code or data. No overall licence or compatibility with reciprocal/share-alike datasets is assumed; the project owner must decide separately.
 
 
-- Workflow #1131 passed the schema-list validation but exposed a second exact-identity issue: two UNLINKED contraction preassessments had normalized the raw target POS `U` to `unknown`. Restored the source label `U` for `shall → chell` and `could → chud`, and added a regression test requiring exact raw-POS preservation.
+- Workflow #1131 passed the schema-list validation but exposed a second exact-identity issue: the `could → chud` proposal preserves raw target POS `U`, while the preassessment had `unknown`. Corrected only that tuple to `U`; `shall → chell` remains `unknown` because that is the exact POS label in its generated proposal. Added a regression test requiring exact raw-POS preservation.

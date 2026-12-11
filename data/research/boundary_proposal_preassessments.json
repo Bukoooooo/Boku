@@ -1324,7 +1324,7 @@
       "source_lemma": "shall",
       "source_pos": "verb",
       "target_lemma": "chell",
-      "target_pos": "U",
+      "target_pos": "unknown",
       "proposal_tier": "UNLINKED",
       "primary_class": "HISTORICAL_FORMATION",
       "secondary_flags": [

@@ -25,6 +25,15 @@ input[type=text]{min-width:0}input:focus,select:focus,button:focus-visible{outli
 .toolbar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:15px;display:flex;gap:12px;align-items:end;flex-wrap:wrap}.toolbar.separated{display:grid;grid-template-columns:1fr 1fr;background:transparent;border:0;padding:0;gap:12px}.toolbar.separated .field{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
 .field{display:grid;gap:4px;flex:1;min-width:150px}label,.muted,.small{color:var(--muted)}label{font-size:13px}
 #search{width:100%}.toolbar input[type=range]{width:100%}
+.featured-word-panel{margin:14px 0 22px;padding:14px;background:var(--panel2);border:1px solid var(--line);border-radius:16px}
+.featured-word-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 8px}
+.featured-word-heading strong{font-size:14px;letter-spacing:.2px}
+.featured-word-heading span{font-size:12px;color:var(--muted)}
+.featured-word-panel .word-card{margin:0;border-color:var(--accent)}
+.word-pending-note{margin:10px 2px;padding:9px 11px;border-radius:9px;background:var(--panel2);color:var(--muted);font-size:13px}
+.family-link{cursor:pointer}
+.family-pending{color:var(--muted);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:pointer}
+.word-pending-note{border:1px dashed var(--line)}
 .summary{color:var(--muted);font-size:13px;margin:10px 2px}
 .word-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin:12px 0}
 .word-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -118,6 +127,10 @@ main{width:100%;}
 </section>
 <div class="navtabs"><div class="navtabs-main"><button id="tabWords" class="active">Vocabulary Practice</button><button id="tabBuild">Prefixes & Suffixes</button><button id="tabPartPractice">Suffix and Prefix Practice List</button><button id="tabTransform">Spelling Transformations</button><button id="addToggle" type="button">＋ Add Word</button></div><button id="tabCheat">Spelling Rules and Explanations</button></div>
 <section id="wordSection">
+<section id="featuredWordPanel" class="featured-word-panel" aria-label="Selected word">
+ <div class="featured-word-heading"><strong>Selected Word</strong><span id="featuredWordHint">Your active WordCard</span></div>
+ <div id="featuredWordCard" aria-live="polite"></div>
+</section>
 <div class="summary" id="summary"></div>
  <nav id="wordPagination" class="pagination" aria-label="Vocabulary pages">
   <button id="prevPage" type="button">← Previous</button>
@@ -2388,9 +2401,12 @@ let highlightPartsDefault=Boolean(saved.highlightPartsDefault);
 const rootInfo={different:['differ','I beg to differ.'],difference:['differ','We differ on this point.'],differentiate:['differ','The two ideas differ.'],differently:['differ','People differ in their opinions.'],importance:['important','This task is important.'],important:['important','This task is important.'],appearance:['appear','The stars appear at night.'],appear:['appear','The stars appear at night.'],confidence:['confident','She feels confident.'],confident:['confident','She feels confident.'],assistance:['assist','Can you assist me?'],assistant:['assist','I assist my teacher.'],patience:['patient','The patient waited calmly.'],patient:['patient','The patient waited calmly.'],performance:['perform','They perform on stage.'],performer:['perform','They perform on stage.'],experience:['experience','I experience new things when I travel.'],experienced:['experience','I experience new things when I travel.'],guidance:['guide','The guide showed us the way.'],guideline:['guide','The guide showed us the way.'],evidence:['evident','The answer is evident.'],allowance:['allow','Please allow me to explain.'],convenience:['convenient','This time is convenient.'],convenient:['convenient','This time is convenient.'],distance:['distant','The mountains look distant.'],distant:['distance','The distance is short.'],presence:['present','She is present today.'],present:['present','I present my idea.'],significance:['significant','This change is significant.'],significant:['signify','These marks signify progress.'],finance:['finance','She works in finance.'],romance:['romance','The novel tells a romance.'],nuisance:['nuisance','The noise is a nuisance.'],entrance:['enter','Please enter the room.'],insurance:['insure','You should insure the car.'],occurrence:['occur','Mistakes occur sometimes.'],maintenance:['maintain','We maintain the garden.'],independent:['depend','You can depend on yourself.'],independence:['depend','You can depend on yourself.'],successful:['succeed','I hope you succeed.'],success:['succeed','I hope you succeed.'],unnecessary:['necessary','This step is necessary.'],responsibility:['responsible','Be responsible for your work.'],responsible:['respond','Please respond to the question.'],achievement:['achieve','I want to achieve my goal.'],acknowledgment:['acknowledge','I acknowledge your effort.'],interpretation:['interpret','How do you interpret this sentence?'],inconvenience:['convenient','This time is convenient.'],acquaintance:['acquaint','I acquaint myself with new ideas.'],unprecedented:['precedent','There is no precedent for this.'],perseverance:['persevere','You must persevere.'],pronunciation:['pronounce','Please pronounce the word clearly.'],convenient:['convenient','This time is convenient.'],existence:['exist','Do ghosts exist?'],vulnerable:['vulnerability','The child showed vulnerability.'],irresistible:['resist','I resist the temptation.'],incomprehensible:['comprehend','I comprehend the explanation.'],conscientious:['conscience','Listen to your conscience.'],consciousness:['conscious','She is conscious and alert.'],extraordinary:['ordinary','This is an ordinary day.'],immediately:['immediate','We need an immediate response.'],accidentally:['accident','That was an accident.'],interesting:['interest','I have an interest in history.'],interested:['interest','I have an interest in history.'],successful:['succeed','I hope you succeed.'],beautiful:['beauty','The beauty of the view amazed me.'],beautifully:['beauty','The beauty of the view amazed me.'],necessary:['necessary','This step is necessary.'],unnecessary:['necessary','This step is necessary.'],separate:['separate','Keep the two groups separate.'],separately:['separate','Keep the two groups separate.'],believe:['belief','I believe you.'],belief:['believe','I believe you.'],receive:['receive','I receive letters.'],friendship:['friend','My friend called me.'],friendly:['friend','My friend called me.'],business:['busy','I am busy today.'],probably:['probable','That is probable.'],really:['real','This is real.'],environment:['environ','The trees surround the house.'],government:['govern','They govern the country.'],knowledge:['know','I know the answer.'],language:['language','English is a language.'],beginning:['begin','We begin now.'],immediately:['immediate','We need an immediate response.'],familiar:['familiar','Her voice sounds familiar.'],successful:['succeed','I hope you succeed.'],indispensable:['dispense','Please dispense the medicine carefully.'],simultaneously:['simultaneous','The events were simultaneous.'],exhilarating:['exhilarate','The ride can exhilarate you.'],magnificent:['magnificence','The magnificence of the palace amazed us.'],meticulous:['meticulous','She is meticulous about details.']};
 const words=starter.map((r,i)=>{const info=rootInfo[r[0].toLowerCase()]||[r[0].toLowerCase(),''];return {id:'s'+i,word:r[0],group:r[1],definition:r[2],chunks:(chunkEdits[r[0]]||r[3]).split('|'),root:info[0],rootExample:info[1],custom:false}});
 custom.forEach((r,i)=>words.push({...r,root:r.root||r.word,rootExample:r.rootExample||'',id:'c'+i,custom:true,group:0}));
+let selectedWordId=saved.selectedWordId||words[0]?.id||null;
+let selectedPendingWord=null;
+const pendingFamilyRecords=new Map();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function persist(){localStorage.setItem(KEY,JSON.stringify({favorites:[...favorites],custom,chunkEdits,progress,partOverrides,highlightPartsDefault}))}
+function persist(){localStorage.setItem(KEY,JSON.stringify({favorites:[...favorites],custom,chunkEdits,progress,partOverrides,highlightPartsDefault,selectedWordId}))}
 function wordParts(word){
  const lower=word.toLowerCase();
  const expand=(kind)=>morphs.filter(x=>x[0]===kind).flatMap(x=>x[1].split('/').map(v=>kind==='prefix'?v.trim().replace(/-$/,''):v.trim().replace(/^-/,''))).filter(Boolean);
@@ -2507,8 +2523,8 @@ function renderWordFamily(word){
  const links=[...related.entries()].map(([memberKey,sourceName])=>{
   const record=records.get(memberKey);
   const label=displayWord(record?.word||sourceName);
-  if(!record)return '<span class="family-pending" aria-disabled="true" title="This family member does not have a WordCard record yet">'+esc(label)+'</span>';
-  return '<button type="button" class="family-link" data-family-word="'+esc(record.word)+'" title="Open '+esc(label)+' as a full vocabulary card">'+esc(label)+'</button>';
+  const targetSpelling=record?record.word:sourceName;
+  return '<button type="button" class="family-link'+(record?'':' family-pending')+'" data-family-word="'+esc(targetSpelling)+'" title="'+(record?'Open '+esc(label)+' as the selected WordCard':'Open an incomplete WordCard for '+esc(label))+'">'+esc(label)+'</button>';
  });
  return '<div class="word-family" aria-label="Word family"><span class="word-family-label">Word family:</span>'+links.map((link,index)=>(index?'<span class="family-separator">·</span>':'')+link).join(' ')+'</div>';
 }
@@ -2550,28 +2566,56 @@ function wordCardPartsEnabled(word){
   : highlightPartsDefault;
 }
 function renderWordCard(w){
- const key=w.word.toLowerCase();
+ const key=normalizeWordKey(w.word);
  const record=BokuWordCard.createRecord(w.word,wordMetadata[key]||{},{
   ...w,
   familyGroupIds:familyIdsForWord(w.word),
   favorite:favorites.has(w.id),
-  progress:progress[w.id]||''
+  progress:progress[w.id]||'',
+  pendingFamily:Boolean(w.pendingFamily)
  });
  return BokuWordCard.render(record,{
   showParts:wordCardPartsEnabled(w),
   familyHtml:renderWordFamily(w)
  });
 }
-function openFamilyWord(target){
- const key=String(target||'').toLowerCase();
- const index=words.findIndex(item=>item.word.toLowerCase()===key);
- if(index<0)return;
- $('search').value='';
- $('filter').value='all';
- currentPage=Math.floor(index/WORDS_PER_PAGE);
- render();
- const card=$('wordList').querySelector('[data-id="'+CSS.escape(words[index].id)+'"]');
- card?.scrollIntoView({behavior:'smooth',block:'center'});
+function getSelectedWord(){
+ if(selectedPendingWord)return selectedPendingWord;
+ return words.find(item=>item.id===selectedWordId)||words[0]||null;
+}
+function renderSelectedWord(){
+ const selected=getSelectedWord();
+ $('featuredWordCard').innerHTML=selected
+  ? renderWordCard(selected)
+  : '<p class="muted">Choose a word from the vocabulary list to begin.</p>';
+ $('featuredWordHint').textContent=selected?.pendingFamily?'Family member · vocabulary details pending':'Your active WordCard';
+ bindWordCardActions($('featuredWordCard'));
+}
+function resolveWordRecord(id){
+ return words.find(item=>item.id===id)||((selectedPendingWord&&selectedPendingWord.id===id)?selectedPendingWord:null);
+}
+function openFamilyWord(target,fromBrowseList){
+ const key=normalizeWordKey(target);
+ if(!key)return;
+ const existing=words.find(item=>normalizeWordKey(item.word)===key);
+ if(existing){
+  selectedWordId=existing.id;
+  selectedPendingWord=null;
+ }else{
+  if(!/^[a-z][a-z'-]*$/i.test(String(target||'')))return;
+  if(!pendingFamilyRecords.has(key)){
+   pendingFamilyRecords.set(key,{
+    id:'pending-family-'+key,word:String(target).trim(),group:0,definition:'',
+    chunks:[String(target).trim()],root:String(target).trim(),rootExample:'',
+    custom:false,pendingFamily:true
+   });
+  }
+  selectedPendingWord=pendingFamilyRecords.get(key);
+  selectedWordId=selectedPendingWord.id;
+ }
+ persist();
+ renderSelectedWord();
+ if(fromBrowseList)$('featuredWordPanel').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function render(){
  const q=$('search').value.trim().toLowerCase(),f=$('filter').value;
@@ -2587,27 +2631,44 @@ function render(){
  $('pageInfo').textContent=`Page ${currentPage+1} of ${pageCount}`;
  $('prevPage').disabled=currentPage===0;
  $('nextPage').disabled=currentPage>=pageCount-1;
- $('wordList').querySelectorAll('[data-audio]').forEach(b=>b.onclick=()=>speak(words.find(w=>w.id===b.dataset.audio).word));
- $('wordList').querySelectorAll('[data-part-audio]').forEach(part=>part.onclick=()=>speak(part.dataset.partAudio));
- $('wordList').querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const id=b.dataset.fav;favorites.has(id)?favorites.delete(id):favorites.add(id);persist();render()});
- $('wordList').querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>check(b.dataset.check));
- $('wordList').querySelectorAll('[data-answer]').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')check(i.dataset.answer)}));
- $('wordList').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editChunks(b.dataset.edit));
- $('wordList').querySelectorAll('[data-family-word]').forEach(b=>b.onclick=()=>openFamilyWord(b.dataset.familyWord));
- $('wordList').querySelectorAll('[data-parts-toggle]').forEach(b=>b.onclick=()=>{
-  const id=b.dataset.partsToggle;
-  const word=words.find(item=>item.id===id);
+ renderSelectedWord();
+ bindWordCardActions($('wordList'));
+}
+function bindWordCardActions(container){
+ if(!container)return;
+ container.querySelectorAll('[data-audio]').forEach(button=>button.onclick=()=>{
+  const word=resolveWordRecord(button.dataset.audio);
+  if(word)speak(word.word);
+ });
+ container.querySelectorAll('[data-part-audio]').forEach(part=>part.onclick=()=>speak(part.dataset.partAudio));
+ container.querySelectorAll('[data-fav]').forEach(button=>button.onclick=()=>{
+  const id=button.dataset.fav;
+  favorites.has(id)?favorites.delete(id):favorites.add(id);
+  persist();
+  render();
+ });
+ container.querySelectorAll('[data-check]').forEach(button=>button.onclick=()=>check(button.dataset.check));
+ container.querySelectorAll('[data-answer]').forEach(input=>input.addEventListener('keydown',event=>{
+  if(event.key==='Enter')check(input.dataset.answer);
+ }));
+ container.querySelectorAll('[data-edit]').forEach(button=>button.onclick=()=>editChunks(button.dataset.edit));
+ container.querySelectorAll('[data-family-word]').forEach(button=>button.onclick=()=>{
+  openFamilyWord(button.dataset.familyWord,container.id==='wordList');
+ });
+ container.querySelectorAll('[data-parts-toggle]').forEach(button=>button.onclick=()=>{
+  const id=button.dataset.partsToggle;
+  const word=resolveWordRecord(id);
   if(!word)return;
   partOverrides[id]=!wordCardPartsEnabled(word);
   persist();
   render();
  });
-
 }
 $('prevPage').onclick=()=>{if(currentPage>0){currentPage--;render();$('wordSection').scrollIntoView({behavior:'smooth',block:'start'})}};
 $('nextPage').onclick=()=>{currentPage++;render();$('wordSection').scrollIntoView({behavior:'smooth',block:'start'})};
 function check(id){
- const w=words.find(x=>x.id===id),input=document.querySelector(`[data-answer="${CSS.escape(id)}"]`),fb=document.querySelector(`[data-feedback="${CSS.escape(id)}"]`);
+ const w=resolveWordRecord(id),input=document.querySelector(`[data-answer="${CSS.escape(id)}"]`),fb=document.querySelector(`[data-feedback="${CSS.escape(id)}"]`);
+ if(!w||!input||!fb)return;
  if(!input.value.trim()){fb.textContent='Type your answer first.';fb.className='feedback incorrect';return}
  const escaped=w.word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  const found=new RegExp('(^|[^A-Za-z])'+escaped+'(?=$|[^A-Za-z])','i').test(input.value);
@@ -2615,7 +2676,7 @@ function check(id){
  else{fb.textContent='Not quite. Make sure the complete word appears with the correct spelling.';fb.className='feedback incorrect';progress[id]='';}
  persist()
 }
-function editChunks(id){const w=words.find(x=>x.id===id);const current=w.chunks.join('|');const answer=prompt(`Edit the chunks for "${w.word}". Separate chunks with |\\nExample: Bea|Uti|Ful`,current);if(answer===null)return;const parts=answer.split('|').map(x=>x.trim()).filter(Boolean);if(!parts.length||parts.join('').toLowerCase()!==w.word.toLowerCase()){alert('The chunks must join together to spell the word exactly.');return}if(w.custom){const item=custom.find(x=>x.word===w.word);item.chunks=parts}else{chunkEdits[w.word]=parts.join('|')}persist();location.reload()}
+function editChunks(id){const w=resolveWordRecord(id);if(!w||w.pendingFamily)return;const current=w.chunks.join('|');const answer=prompt(`Edit the chunks for "${w.word}". Separate chunks with |\\nExample: Bea|Uti|Ful`,current);if(answer===null)return;const parts=answer.split('|').map(x=>x.trim()).filter(Boolean);if(!parts.length||parts.join('').toLowerCase()!==w.word.toLowerCase()){alert('The chunks must join together to spell the word exactly.');return}if(w.custom){const item=custom.find(x=>x.word===w.word);item.chunks=parts}else{chunkEdits[w.word]=parts.join('|')}persist();location.reload()}
 $('search').oninput=()=>{currentPage=0;render()};$('filter').onchange=()=>{currentPage=0;render()};
 $('settingsToggle').onclick=()=>{const panel=$('headerControls'),opening=panel.classList.contains('hidden');panel.classList.toggle('hidden',!opening);$('settingsToggle').setAttribute('aria-expanded',String(opening));};
 

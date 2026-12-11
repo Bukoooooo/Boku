@@ -69,10 +69,12 @@ test('legacy vocabulary favourite IDs are migrated after asynchronous vocabulary
   const targetIndex = vocab.findIndex(row => row[0] && row[0].toLowerCase() === 'just');
   assert.notEqual(targetIndex, -1);
   const { dom, window, document } = await createApp({ 'simpleSpellingList.v1': { favorites: ['v' + targetIndex] } });
+  const savedAfterLoad = JSON.parse(window.localStorage.getItem('simpleSpellingList.v1'));
+  assert.ok(savedAfterLoad.favorites.includes('just'), 'migration did not persist: ' + JSON.stringify(savedAfterLoad.favorites) + ' | ' + document.querySelector('#summary').textContent);
   const filter = document.querySelector('#filter');
   filter.value = 'favorites';
   filter.dispatchEvent(new window.Event('change', { bubbles: true }));
-  assert.ok([...document.querySelectorAll('#wordList .word-card .word')].some(node => node.textContent.trim().toLowerCase() === 'just'));
+  assert.ok([...document.querySelectorAll('#wordList .word-card .word')].some(node => node.textContent.trim().toLowerCase() === 'just'), 'favourite filter did not show migrated word: ' + document.querySelector('#summary').textContent);
   assert.ok(JSON.parse(window.localStorage.getItem('simpleSpellingList.v1')).favorites.includes('just'));
   dom.window.close();
 });

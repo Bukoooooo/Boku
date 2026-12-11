@@ -416,6 +416,9 @@ header .header-word-search input{width:100%}
  header .header-word-search{display:none}
 }
 @media(min-width:601px){.mobile-header-search{display:none}}
+
+/* Focused Prefix and Suffix practice selection */
+.practice-back-row{display:flex;justify-content:flex-start;margin:0 0 10px}.practice-back-row button{min-height:38px;padding:7px 12px;font-size:14px}.practice-progress{margin:4px 0 10px}.practice-progress .tag{display:inline-block;margin-bottom:5px}#practiceCategoryGrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:7px}#practiceCategoryGrid .practice-category-card{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;min-width:0;min-height:54px;padding:9px 12px;text-align:left;cursor:pointer}#practiceCategoryGrid .practice-category-card .morph-form{font-size:18px;line-height:1.2;overflow-wrap:anywhere}#practiceCategoryGrid .practice-category-card .tag{flex:0 0 auto;font-size:11px;padding:3px 7px}@media(max-width:600px){#practiceCategoryGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#practiceCategoryGrid .practice-category-card{min-height:48px;padding:8px 9px;gap:6px}#practiceCategoryGrid .practice-category-card .morph-form{font-size:16px}#practiceCategoryGrid .practice-category-card .tag{font-size:10px;padding:2px 6px}}
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><button type="button" id="mobileHeaderSearch" class="mobile-header-search" aria-label="Search words"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span>Search</span></button></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
@@ -515,7 +518,8 @@ header .header-word-search input{width:100%}
   </div>
   <div id="practiceCategoryGrid" class="morph-grid" aria-label="Choose a prefix or suffix"></div>
   <div id="practiceWork" class="lesson-quiz hidden">
-   <div class="actions" style="justify-content:space-between;align-items:center"><div><div class="tag" id="partPracticeProgress">Choose a word part</div><strong id="practiceSelectedPart"></strong></div><button id="practiceBack">← All word parts</button></div>
+   <div class="practice-back-row"><button id="practiceBack">← All word parts</button></div>
+   <div class="actions practice-progress"><div><div class="tag" id="partPracticeProgress">Choose a word part</div><strong id="practiceSelectedPart"></strong></div></div>
    <p class="lesson-intro" id="partPracticePrompt">Type the complete word for every base word below.</p>
    <div class="small" id="partPracticeScore">Words correct: 0 · Checked: 0</div>
    <div id="practiceWordList" class="practice-list"></div>
@@ -3369,7 +3373,7 @@ function buildPracticeItems(group){
 function renderPracticeCategories(){
  const kind=$('practiceKind').value,q=$('practiceSearch').value.trim().toLowerCase();
  const groups=practiceGroups().filter(g=>(kind==='all'||g.kind===kind)&&(!q||(g.label+' '+g.records.map(x=>x[2]+' '+x[3]).join(' ')).toLowerCase().includes(q)));
- $('practiceCategoryGrid').innerHTML=groups.map(g=>{const count=buildPracticeItems(g).length;return `<button type="button" class="morph-card" data-practice-group="${esc(g.id)}" style="text-align:left;cursor:pointer"><div class="morph-form">${esc(g.label)}</div><div class="tag">${g.kind==='prefix'?'Prefix':'Suffix'}</div><div class="morph-meaning">${esc(g.description)}</div><div class="morph-note">${count} practice words · Click to practise</div></button>`}).join('')||'<p class="muted">No matching word parts.</p>';
+ $('practiceCategoryGrid').innerHTML=groups.map(g=>`<button type="button" class="morph-card practice-category-card" data-practice-group="${esc(g.id)}"><span class="morph-form">${esc(g.label)}</span><span class="tag">${g.kind==='prefix'?'Prefix':'Suffix'}</span></button>`).join('')||'<p class="muted">No matching word parts.</p>';
  $('practiceCategoryGrid').querySelectorAll('[data-practice-group]').forEach(b=>b.onclick=()=>startPracticeGroup(b.dataset.practiceGroup));
 }
 function startPracticeGroup(id){

@@ -2751,10 +2751,6 @@ let morphologyDictionaryCache={size:-1,words:null};
 function inferLikelyWordParts(spelling){
  const word=String(spelling||'').toLocaleLowerCase('en-US');
  if(!/^[a-z]+$/.test(word))return [];
- if(!morphologyDictionaryCache.words||morphologyDictionaryCache.size!==words.length){
-  morphologyDictionaryCache={size:words.length,words:new Set(words.map(item=>normalizeWordKey(item.word)).filter(Boolean))};
- }
- const dictionary=morphologyDictionaryCache.words;
  const candidates=[];
  const rows=Array.isArray(morphs)?morphs:[];
  rows.forEach(row=>{
@@ -2765,19 +2761,13 @@ function inferLikelyWordParts(spelling){
    const start=type==='prefix'?0:word.length-affix.length;
    const end=type==='prefix'?affix.length:word.length;
    if(start<0||word.slice(start,end)!==affix||word.length-affix.length<3)return;
-   const stem=type==='prefix'?word.slice(affix.length):word.slice(0,-affix.length);
    const exampleMatch=examples.includes(word);
-   const stemForms=[stem];
-   if(type==='suffix'){
-    if(/i$/.test(stem))stemForms.push(stem.slice(0,-1)+'y');
-    if(/[^aeiou]e$/.test(stem))stemForms.push(stem.slice(0,-1));
-    if(stem.length>2&&/(.)\1$/.test(stem))stemForms.push(stem.slice(0,-1));
-   }
-   if(!exampleMatch&&!stemForms.some(base=>dictionary.has(base)))return;
-   candidates.push({type,text:word.slice(start,end),start,end,verification:'likely',source:exampleMatch?'affix-lesson-example':'dictionary-base-match'});
+   candidates.push({type,text:word.slice(start,end),start,end,verification:'likely',source:exampleMatch?'affix-lesson-example':'affix-pattern'});
   });
  });
- // Prefer the longest plausible affix at each edge and never overlap.
+ // Do not require the base word to exist in Boku. Derived words can be
+ // analysed even when their roots have not been added to the vocabulary.
+ // These are provisional pattern matches, not verified morphology.
  const verified=(getWordMetadata(spelling).morphology||{}).segments||[];
  const occupied=verified.filter(part=>part&&part.verification==='verified').map(part=>[Number(part.start),Number(part.end)]);
  const unique=[];

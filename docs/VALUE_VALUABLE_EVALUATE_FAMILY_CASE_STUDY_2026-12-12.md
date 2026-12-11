@@ -32,6 +32,11 @@ The words *value*, *valuation*, *evaluation*, and *evaluate* look like a straigh
 | evaluative | adjective | evaluate#verb | Explicit English evaluate + -ive |
 | re-evaluate | verb | evaluate#verb | Explicit English re- prefixation |
 | devaluation | noun | valuation#noun | Explicit de- + valuation |
+| devalue | verb | devaluation#noun | Back-formation, not simple de- + value |
+| overvalue | verb | value#verb | Explicit over- + value |
+| undervalue | verb | value#verb | Explicit under + value |
+| valueless | adjective | value#noun | Explicit value + -less |
+| invaluable | adjective | value#verb or valuable#adjective | Two sense-specific formations; preserve both analyses |
 | revaluation | noun | valuation#noun | Explicit re- + valuation |
 | valuation | noun | French valuation / Old French valoir | Borrowing; predates English evaluate |
 | evaluation | noun | French évaluation / évaluer | Borrowing; predates English evaluate |
@@ -40,11 +45,12 @@ The words *value*, *valuation*, *evaluation*, and *evaluate* look like a straigh
 
 ## Research conclusions
 
-1. The strongest English derivations in this set are *value → valuable*, *evaluate → evaluative*, and *evaluate → re-evaluate*.
+1. The strongest English derivations in this set are *value#verb → valuable*, *value#noun → valueless*, *evaluate → evaluative*, *evaluate → re-evaluate*, *overvalue*, and *undervalue*.
 2. *Evaluation* historically predates English *evaluate*. Its French origin means the apparent English suffix sequence is misleading as a historical claim.
 3. *Valuation* is also a French borrowing and predates *evaluate*. *Revaluation* and *devaluation* are best treated as prefixal formations from the noun *valuation*.
 4. The noun *value* predates the verb. Noun-to-verb conversion is plausible, but the source also allows borrowing from Anglo-French *valuer*, so retain that uncertainty.
-5. A useful database may store both historical formation and present-day morphological relations, but these must be separate relation layers with source, date, POS, sense, and direction.
+5. *Devalue* is a back-formation from *devaluation*, not simply de- + *value*. *Invaluable* requires two sense-specific analyses: the older “too valuable to estimate” formation from the verb, and the later “worthless” sense from in- + *valuable*.
+6. A useful database may store both historical formation and present-day morphological relations, but these must be separate relation layers with source, date, POS, sense, and direction.
 6. This case study is research-only. No candidate edge is approved for production.
 
 ## Sources
@@ -58,5 +64,10 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [evaluation](https://www.etymonline.com/word/evaluation)
 - [devaluation](https://www.etymonline.com/word/devaluation)
 - [revaluation](https://www.etymonline.com/word/revaluation)
+- [invaluable](https://www.etymonline.com/word/invaluable)
+- [valueless](https://www.etymonline.com/word/valueless)
+- [overvalue](https://www.etymonline.com/word/overvalue)
+- [undervalue](https://www.etymonline.com/word/undervalue)
+- [devalue](https://www.etymonline.com/word/devalue)
 
 The entry for *evaluate* explicitly preserves the alternative back-formation/borrowing explanation. That uncertainty is retained here rather than resolved by spelling.

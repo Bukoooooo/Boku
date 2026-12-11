@@ -65,14 +65,14 @@ test('favourites toggle in the selected card, persist by word, and filter correc
 
 test('legacy vocabulary favourite IDs are migrated after asynchronous vocabulary loading', async () => {
   const vocab = JSON.parse(fs.readFileSync(path.join(root, 'vocabulary.json'), 'utf8'));
-  const targetIndex = vocab.findIndex(row => row[0] && row[0].toLowerCase() === 'beautiful');
+  const targetIndex = vocab.findIndex(row => row[0] && row[0].toLowerCase() === 'just');
   assert.notEqual(targetIndex, -1);
   const { dom, window, document } = await createApp({ 'simpleSpellingList.v1': { favorites: ['v' + targetIndex] } });
   const filter = document.querySelector('#filter');
   filter.value = 'favorites';
   filter.dispatchEvent(new window.Event('change', { bubbles: true }));
-  assert.ok([...document.querySelectorAll('#wordList .word-card .word')].some(node => node.textContent.trim().toLowerCase() === 'beautiful'));
-  assert.ok(JSON.parse(window.localStorage.getItem('simpleSpellingList.v1')).favorites.includes('beautiful'));
+  assert.ok([...document.querySelectorAll('#wordList .word-card .word')].some(node => node.textContent.trim().toLowerCase() === 'just'));
+  assert.ok(JSON.parse(window.localStorage.getItem('simpleSpellingList.v1')).favorites.includes('just'));
   dom.window.close();
 });
 

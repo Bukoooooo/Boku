@@ -16,6 +16,7 @@ async function createApp(storage = {}) {
     runScripts: 'dangerously',
     pretendToBeVisual: true,
     beforeParse(window) {
+      Object.entries(storage).forEach(([key, value]) => window.localStorage.setItem(key, JSON.stringify(value)));
       Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: speech });
       window.SpeechSynthesisUtterance = function (text) { this.text = text; };
       window.fetch = async (url) => {
@@ -29,7 +30,6 @@ async function createApp(storage = {}) {
       window.alert = () => {};
     }
   });
-  Object.entries(storage).forEach(([key, value]) => dom.window.localStorage.setItem(key, JSON.stringify(value)));
   await new Promise(resolve => dom.window.addEventListener('load', resolve, { once: true }));
   await new Promise(resolve => {
     const started = Date.now();

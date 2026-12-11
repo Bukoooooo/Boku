@@ -1005,3 +1005,11 @@
 - Added [CURATED_FAMILY_EXTENSION_CASE_STUDIES_2026-12-12.md](CURATED_FAMILY_EXTENSION_CASE_STUDIES_2026-12-12.md) for five curated-only groups: entrepreneur, hope, kind, perform, and predict.
 - Key findings include *entrepreneurial* as entrepreneur + -ial; *hopeful/hopefully* and *hopeless/hopelessly* as separate noun-based branches; POS-sensitive adjective/adverb histories for *kindly*; *performance* and *performer* as separate derivatives of perform; and *prediction* predating English *predict*, which may be a back-formation.
 - Nineteen curated-only groups remain for source-led review. No curated memberships, active vocabulary, metadata, graph edges, human decisions, or production data changed.
+
+
+## 2026-12-12: Second curated-only family extension batch
+
+- Added [CURATED_FAMILY_EXTENSION_CASE_STUDIES_2_2026-12-12.md](CURATED_FAMILY_EXTENSION_CASE_STUDIES_2_2026-12-12.md) for rely, responsible, succeed, vary, and wonder.
+- Key findings: *rely → reliable → reliability* with negative branch *unreliable*; *responsibility* from *responsible* and *irresponsible* as in- + responsible; *success* predates English *succeed* and is a Latin borrowing; *variety/various/variation/variable* have French/Latin borrowing histories; *wonderful* derives from wonder (noun) while *wonderment* derives from wonder (verb).
+- Twelve of the 24 curated-only family anchors now have case-study coverage (including differ and inform already documented elsewhere); twelve remain.
+- No curated membership, active vocabulary, metadata, graph edges, human decisions, or production data changed.

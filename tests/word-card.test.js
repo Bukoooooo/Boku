@@ -60,7 +60,7 @@ test('renders likely morphology candidates separately from verified segments', (
   const record = WordCard.createRecord('happiness', {
     morphology: {
       likelySegments: [{
-        type: 'suffix', text: 'ness', start: 6, end: 10,
+        type: 'suffix', text: 'ness', start: 5, end: 9,
         verification: 'likely', source: 'dictionary-base-match'
       }]
     }

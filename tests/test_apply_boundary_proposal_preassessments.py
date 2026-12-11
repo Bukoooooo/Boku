@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from scripts.apply_boundary_proposal_preassessments import (
+    ALLOWED_CLASSES,
     apply_preassessments,
     load_preassessments,
     preassessment_identity,
@@ -56,6 +57,28 @@ def sample_preassessment():
 
 
 class BoundaryProposalPreassessmentTests(unittest.TestCase):
+    def test_primary_class_vocabulary_matches_the_review_framework(self):
+        expected = {
+            "DIRECT_AFFIXATION",
+            "LAYERED_DERIVATION",
+            "COMBINING_FORM",
+            "COMPOUND_OR_BLEND",
+            "CLIPPING_OR_BACKFORMATION",
+            "ANALOGICAL_OR_CONTRASTIVE",
+            "HISTORICAL_FORMATION",
+            "SHARED_ETYMOLOGICAL_BASE",
+            "INFLECTION_OR_VARIANT",
+            "SENSE_OR_POS_MISMATCH",
+            "SOURCE_ANOMALY",
+            "UNRELATED_OR_FALSE",
+            "UNRESOLVED",
+        }
+        self.assertEqual(ALLOWED_CLASSES, expected)
+        for primary_class in expected:
+            preassessment = sample_preassessment()
+            preassessment["primary_class"] = primary_class
+            validate_preassessment(preassessment)
+
     def test_applies_preassessment_and_preserves_linked_sources(self):
         result = apply_preassessments(sample_sidecar(), {"edge:one": sample_preassessment()})
         record = result["records"][0]

@@ -2,12 +2,13 @@
 
 **Status:** research protocol only. This document creates no accept/reject decisions.  
 **Current source snapshot:** MorphyNet English derivational TSV pinned at commit `378144f64df58c78db5245af19d16a511ccecf3a`, SHA-256 `5920edacc1888b14464fc5cd96beea0a721221d56d1dc0e49de22f4c7c537c50`.  
-**Current proposal batch:** workflow #887, artifact `16426052095`, 188 cross-cluster boundary proposals.  
+**Original protocol baseline:** workflow #887, artifact `16426052095`, 188 cross-cluster boundary proposals.  
+**Latest reconciled proposal batch:** workflow #1083, artifact `16509815774`, 195 proposals; see `docs/POST_RUN_1083_AUDIT_AND_NEW_BOUNDARY_PROPOSALS.md`. The tier counts below are explicitly retained as the historical #887 baseline.  
 **Branch:** `research/word-family-expansion-2026-12-09`.
 
 ## Purpose and limits
 
-This protocol turns existing source-integrity audits, endpoint-attestation tiers, POS/sense evidence, and individual research notes into a consistent human-review process. It does not adjudicate any of the 188 proposals, modify the source graph, create family membership, or authorize learner-facing output.
+This protocol turns existing source-integrity audits, endpoint-attestation tiers, POS/sense evidence, and individual research notes into a consistent human-review process. It does not adjudicate any proposal, modify the source graph, create family membership, or authorize learner-facing output.
 
 Important distinctions:
 
@@ -21,7 +22,7 @@ Success at one layer does not imply success at the next. In particular, a perfec
 
 ## 1. Relationship interpretation classes
 
-Each proposal should receive one primary *research interpretation* and any applicable secondary flags. These are hypotheses for routing, not approval states.
+Each proposal should receive one primary *research interpretation* and any applicable secondary flags. The controlled primary-class vocabulary contains 13 classes. These are hypotheses for routing, not approval states.
 
 | Code | Interpretation | What would support it | What must not be inferred |
 |---|---|---|---|
@@ -36,7 +37,7 @@ Each proposal should receive one primary *research interpretation* and any appli
 | `INFLECTION_OR_VARIANT` | Difference is grammatical inflection, number, comparison, spelling, or lexical variant rather than derivation | Lexical/grammatical sources identify the relevant paradigm or variant | Importing it into a derivational tree |
 | `SENSE_OR_POS_MISMATCH` | Source and target senses or POS do not support the proposed analysis | Sense-level dictionary evidence and source POS audit | Treating lemma-level gloss similarity as proof |
 | `SOURCE_ANOMALY` | Raw source endpoint is a placeholder, concatenated string, unresolved node, or other source-integrity issue | Exact raw source row and pinned source file | Splitting, correcting, or replacing the source string without provenance |
-| `UNRESOLVED` | Available evidence does not establish a defensible formation or direction | Explicitly record the missing evidence and next source needed | Filling gaps with spelling similarity, guesswork, or automated confidence |
+| `UNRELATED_OR_FALSE` | Available positive evidence indicates the proposed source and target are unrelated or that the candidate edge is a false analysis | Independently documented, incompatible formation histories or an attested different base for the target | Treating a missing dictionary match or lack of evidence as proof of unrelatedness |\n| `UNRESOLVED` | Available evidence does not establish a defensible formation or direction | Explicitly record the missing evidence and next source needed | Filling gaps with spelling similarity, guesswork, or automated confidence |
 
 A proposal may need multiple flags. For example, a technical coinage can be both `COMBINING_FORM` and `ANALOGICAL_OR_CONTRASTIVE`; a historical participial formation can be both `HISTORICAL_FORMATION` and `LAYERED_DERIVATION`. Do not force mixed formations into one oversimplified class.
 
@@ -112,9 +113,9 @@ Only after individual edges have human decisions should family membership be con
 
 The compiler may emit only explicitly approved family boundaries and individually accepted directed edges. Preserve alternate parents and cross-links. Block cycles, unresolved endpoints, unsupported POS nodes, and unapproved edges rather than silently repairing them.
 
-## 6. Review priority for the current 188-proposal batch
+## 6. Review priority for the historical #887 baseline batch (188 proposals)
 
-Current run #887 workload tiers are:
+The original run #887 workload tiers were:
 
 | Tier | Count | What the tier establishes | Review priority |
 |---|---:|---|---|
@@ -130,7 +131,7 @@ Existing individual research coverage:
 - P2: 115/115 individual etymology notes.
 - P3: 14/14 individual etymology notes.
 - P4: 29/29 individual source-resolution/diagnostic case studies.
-- Total: 188/188 have a research or diagnostic record. This is not adjudication coverage.
+- Historical #887 baseline: 188/188 had a research or diagnostic record. This is not adjudication coverage and does not describe the expanded #1083 batch.
 
 The P1 and P2 notes already identify multiple formation classes, including direct coined affixation, layered derivation, combining-form construction, clipping/blending, historical formation, shared-root relation, analogy, and unresolved cases. The next pass should normalize those observations into a structured review sidecar while retaining each source note and citation. P3/P4 should remain endpoint/source-resolution-first until lexical identity and POS are sufficiently grounded.
 
@@ -147,7 +148,7 @@ Every future batch report must state separately:
 - Number unresolved for source identity, POS, sense, or historical direction.
 - Number of actual human approvals/rejections, taken only from the human decision ledger.
 
-Never collapse these into a single “completed” or “accuracy” percentage. In particular, `188/188 documented` must not be described as `188/188 verified` or `188/188 approved`.
+Never collapse these into a single “completed” or “accuracy” percentage. In particular, `188/188 documented` in the #887 baseline must not be described as `188/188 verified` or `188/188 approved`.
 
 ## 8. Current safety baseline
 

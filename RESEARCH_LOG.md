@@ -536,3 +536,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Downgraded `atwind → betwynde` and `university → multiversity` from E4 to E3. For the first, Word.ws is adapted from Wiktionary and the separate Anglo-Saxon source attests the source form, not the target formation. For the second, Collins explicitly gives multi- + university, while Cambridge independently documents coinage/context but does not independently establish the morphological base analysis.
 - Retained E4 for `aby`, `borophene`, and `besprenge`, where the cited historical/technical sources provide independent corroboration of the formation or model relation.
 - Added `docs/BOUNDARY_PREASSESSMENT_EVIDENCE_LEVEL_CALIBRATION.md`. All 71 records remain provisional; human decisions and production approvals remain unchanged.
+
+
+## 2026-12-11 | Boundary interpretation taxonomy alignment
+
+- Reconciled the structured-preassessment validator with the 13 primary interpretation classes in the review framework. Added validator support for `COMBINING_FORM` and `CLIPPING_OR_BACKFORMATION`, and documented `UNRELATED_OR_FALSE` as distinct from `UNRESOLVED` (absence of evidence is not evidence of unrelatedness).
+- Reclassified the existing `logia → eulogy` preassessment as `COMBINING_FORM`, because the relation is through the Greek constituent `-logia`, not the standalone English noun as an immediate base. Reclassified `co-ed`, `teleportation`, `pretotype`, `demirep`, and `metaverse` under `CLIPPING_OR_BACKFORMATION` to reflect their documented shortening/clipping pathways.
+- Updated the framework to distinguish its historical #887 188-proposal baseline from the expanded #1083 population of 195. Added a regression test requiring the validator's class vocabulary to match the framework.
+- All 71 structured preassessments remain provisional. No human decision, approval, rejection, production edge, vocabulary entry, metadata, or `main` change was created.

@@ -622,3 +622,14 @@
 - Left `procreate` direction unresolved because the source describes it as a possible back-formation from `procreation` or a borrowing from Latin; `procreative` is a clearer English `-ive` candidate.
 - Preserved POS and sense distinctions throughout. This is research-only: no named-family seeds, graph edges, human decisions, approvals, or production data were changed.
 - Sources: Online Etymology Dictionary entries for create, creation, creative, creator, creature, recreate, recreation, procreate, procreation, and procreative; cross-check against Skeat's etymological dictionary as surfaced in the research search (accessed 2026-12-12).
+
+
+## 2026-12-12: Educate / education family case study
+
+- Added [EDUCATE_EDUCATION_FAMILY_CASE_STUDY_2026-12-12.md](EDUCATE_EDUCATION_FAMILY_CASE_STUDY_2026-12-12.md).
+- Distinguished the historical French/Latin borrowing of `education` and Latin borrowing of `educator` from later English formations; spelling alone does not establish modern English `-ation` or `-or` derivation.
+- Identified clear English formation candidates: `educate → re-educate`, `educate → miseducate`, `education → educational`, and `educational → educationally` (the last pending lexical-row verification).
+- Kept `educative` stem-based (Latin participial stem + English `-ive`), `educable` as a French borrowing, and `uneducated` as a typed prefix-plus-participle analysis.
+- Kept `educe` in a shared Latin etymological layer, not as a child of English `educate`.
+- This is research-only. No graph edges, named-family seeds, human decisions, approvals, or production data were changed.
+- Sources: Online Etymology Dictionary entries for educate, education, educated, educator, educative, educational, re-educate, uneducated, and miseducate (accessed 2026-12-12).

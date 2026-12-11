@@ -65,9 +65,25 @@ Admit BAWF as a **review-only supplemental source**, with these constraints:
 
 BAWF's greatest value to Boku is breadth and learner-oriented metadata, not automatic derivational truth. Its baseword/root/affix suggestions can expand the discovery queue, while its frequency, familiarity, and grade-related fields may help prioritize vocabulary. The evidence model must preserve field-level provenance and shared-source dependencies so BAWF is never mistaken for an independent validation of a MorphyNet relationship.
 
+## 6. Additional model, WordCard, and upstream-license constraints
+
+The full methods section of the 2026 paper clarifies several points that matter for Boku:
+
+- The GPT-4.1 fine-tuning set contains 6,000 MorphoLex words: 1,000 compounds, 2,000 prefixed words, 2,000 suffixed words, and 1,000 simplex words. The paper reports 73% exact overall agreement with MorphoLex on the 65,900-word overlap. When training-set words are excluded, agreement remains approximately 72% overall, 82% for basewords, and 79% for roots. This is useful evidence of out-of-training generalization, but it does not make BAWF an independent human source or a second independent etymological authority.
+- The authors instructed the model not to code inflections. BAWF therefore cannot replace Boku's separate inflection/conjugation and grammar data.
+- The paper states that BAWF prefixes and suffixes are attached to roots, not basewords, following MorphoLex. A BAWF affix parse must not be converted automatically into a direct baseword-to-derived-word edge.
+- The public BAWF column key reviewed for this audit does not document a dedicated part-of-speech field. Verify POS independently before using a BAWF candidate in a WordCard.
+- The current MorphoLex-en repository's `LICENSE.md` declares **CC BY-NC-SA 4.0**, not merely an unrestricted attribution license. The BAWF paper confirms use of MorphoLex as fine-tuning material but does not establish the exact historical MorphoLex snapshot or resolve the rights status of model-generated outputs. This is a provenance/permission question, not proof that BAWF outputs are legally derivative.
+- BAWF's `ALTBASE_Batsuren et al _2021` field is explicitly sourced from MorphyNet, whose source license is CC BY-SA 3.0. Those rows are both non-independent for evidence purposes and require their MorphyNet provenance/licensing conditions to be retained.
+
+**Integration rule:** BAWF can help discover candidate vocabulary and prioritize learner-relevant words. Do not treat its parses as WordCard-ready morphology, do not use its affix slots as direct family edges, and do not redistribute MorphoLex- or MorphyNet-derived fields until their exact source and licensing obligations are resolved.
+
 ## References
 
 - BAWF V1 database and live column definitions: https://cgg-projects.github.io/BAWF_V1/
 - Green, Hiebert, and Coxhead (2026), *Patterns of morphology in children's print*: https://doi.org/10.3389/fpsyg.2026.1985734
 - BAWF V1 repository snapshot: https://github.com/CGG-PROJECTS/BAWF_V1/tree/be24901b2083e7662bef5a1e53588f5d5a12e24f
+- BAWF V1 repository README/license declaration: https://github.com/CGG-PROJECTS/BAWF_V1/tree/be24901b2083e7662bef5a1e53588f5d5a12e24f
+- MorphoLex-en current repository license (CC BY-NC-SA 4.0): https://github.com/hugomailhot/MorphoLex-en/blob/master/LICENSE.md
+- MorphyNet project/license reference: https://github.com/kbatsuren/MorphyNet
 - Creative Commons BY 4.0 deed: https://creativecommons.org/licenses/by/4.0/

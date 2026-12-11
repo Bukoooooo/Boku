@@ -28,6 +28,60 @@ SHAPE_HINTS = {
 }
 
 
+
+import re
+
+
+def _normal_pair(value):
+    parts = [part.strip() for part in value.split("→", 1)]
+    if len(parts) != 2:
+        return None
+    def endpoint(text):
+        text = text.strip().strip("`").strip()
+        if "#" not in text:
+            return None
+        lemma, pos = text.rsplit("#", 1)
+        return (lemma.strip().casefold(), pos.strip().casefold())
+    left, right = endpoint(parts[0]), endpoint(parts[1])
+    return (left, right) if left and right else None
+
+
+def _plain_markdown(text):
+    text = re.sub(r"\\[([^\\]]+)\\]\\((https?://[^)]+)\\)", r"\\1", text)
+    text = re.sub(r"`([^`]+)`", r"\\1", text)
+    return re.sub(r"\\s+", " ", text).strip()
+
+
+def read_research_notes(paths):
+    notes = {}
+    unmatched = []
+    for path in paths:
+        kind = path.name.replace(".md", "")
+        for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if not line.lstrip().startswith("|") or "→" not in line:
+                continue
+            code_spans = re.findall(r"`([^`]+)`", line)
+            pair_text = next((span for span in code_spans if "→" in span and "#" in span), None)
+            pair = _normal_pair(pair_text) if pair_text else None
+            if not pair:
+                continue
+            links = [{"label": label.strip(), "url": url.strip()} for label, url in
+                     re.findall(r"\\[([^\\]]+)\\]\\((https?://[^)]+)\\)", line)]
+            cells = [_plain_markdown(cell) for cell in line.strip().strip("|").split("|")]
+            summary = " | ".join(cells[1:])[:1400]
+            record = {
+                "document": path.as_posix(),
+                "line": line_number,
+                "note_kind": kind,
+                "recorded_pair": pair_text,
+                "summary": summary,
+                "source_links_as_recorded": links,
+                "source_links_independently_verified": False,
+            }
+            notes.setdefault(pair, []).append(record)
+    return notes
+
+
 def _index(records, label):
     result = {}
     for item in records:
@@ -53,7 +107,7 @@ def _source_anomaly(proposal, audit, shape):
     )
 
 
-def build(proposal_doc, audit_doc, shape_doc):
+def build(proposal_doc, audit_doc, shape_doc, research_notes=None):
     proposals = _index(proposal_doc.get("proposals", []), "proposals")
     audits = _index(audit_doc.get("records", []), "source-row audit")
     shapes = _index(shape_doc.get("records", []), "shape diagnostics")
@@ -67,10 +121,22 @@ def build(proposal_doc, audit_doc, shape_doc):
         )
 
     records = []
+    note_index = research_notes or {}
+    matched_note_count = 0
+    unmatched_note_proposals = []
     for edge_id in sorted(ids):
         proposal, audit, shape = proposals[edge_id], audits[edge_id], shapes[edge_id]
         anomaly = _source_anomaly(proposal, audit, shape)
         shape_category = shape.get("shape_category", "unclassified")
+        source_key = ((proposal.get("source") or {}).get("lemma", "").casefold(),
+                      ((proposal.get("source") or {}).get("pos") or "").casefold())
+        target_key = ((proposal.get("target") or {}).get("lemma", "").casefold(),
+                      ((proposal.get("target") or {}).get("pos") or "").casefold())
+        linked_notes = note_index.get((source_key, target_key), [])
+        if linked_notes:
+            matched_note_count += 1
+        else:
+            unmatched_note_proposals.append(edge_id)
         candidates = SHAPE_HINTS.get(shape_category, ["UNRESOLVED"])
         if anomaly:
             candidates = ["SOURCE_ANOMALY"]
@@ -93,6 +159,7 @@ def build(proposal_doc, audit_doc, shape_doc):
                 "audit_verification_status": audit.get("verification_status"),
                 "audit_source_rows": audit.get("source_rows", []),
             },
+            "research_note_links": linked_notes,
             "diagnostic_snapshot": {
                 "component_priority": audit.get("component_priority"),
                 "triage_label": shape.get("triage_label"),
@@ -133,6 +200,9 @@ def build(proposal_doc, audit_doc, shape_doc):
         },
         "stats": {
             "proposal_count": len(records),
+            "proposals_with_linked_research_notes": matched_note_count,
+            "proposals_without_linked_research_notes": len(unmatched_note_proposals),
+            "unmatched_proposal_ids": unmatched_note_proposals,
             "source_anomaly_routing_count": sum(
                 r["research_interpretation"]["primary_class"] == "SOURCE_ANOMALY"
                 for r in records
@@ -157,6 +227,7 @@ def main():
     parser.add_argument("--proposals", type=Path, required=True)
     parser.add_argument("--source-audit", type=Path, required=True)
     parser.add_argument("--shape-diagnostics", type=Path, required=True)
+    parser.add_argument("--research-note", type=Path, action="append", default=[])
     parser.add_argument("--out-json", type=Path, default=Path(
         "build/word-family-boundary-interpretation-sidecar.json"
     ))
@@ -165,6 +236,7 @@ def main():
         json.loads(args.proposals.read_text(encoding="utf-8")),
         json.loads(args.source_audit.read_text(encoding="utf-8")),
         json.loads(args.shape_diagnostics.read_text(encoding="utf-8")),
+        read_research_notes(args.research_note),
     )
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
     args.out_json.write_text(

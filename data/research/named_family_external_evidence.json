@@ -228,8 +228,8 @@
     {
       "family_id": "different",
       "etymological_base": "Latin differre (dis- apart + ferre carry), with the stem different-",
-      "interpretation": "Differ derives from Latin differre. Difference derives from Latin differentia; different is related to the Latin present participle differentem; differentiate comes through Medieval Latin differentiare; differential derives from differentia. Indifferent and indifference have additional prefixal and borrowing histories.",
-      "review_recommendation": "Keep the differ/different/difference network connected through documented historical and modern derivational pathways, but preserve the separate Latin borrowing and English suffix branches. Do not assume every member is directly derived from different.",
+      "interpretation": "Differ derives from Old French differer and Latin differre. Different and difference entered through Old French/Latin histories; differentiate derives through Medieval Latin differentiare from Latin differentia; differentiation is a noun of action from differentiate. Undifferentiated is un- + the past participle of differentiate. Differential and indifferent have separate Latin/Medieval Latin histories. Do not infer direct English suffixation from differ to different or difference.",
+      "review_recommendation": "Preserve different and difference as borrowing/history-linked forms; retain differentiation from differentiate and undifferentiated as a typed prefix-plus-participle form. Keep POS and relation types distinct. All decisions remain pending.",
       "human_decision": "pending",
       "sources": [
         {
@@ -246,14 +246,29 @@
           "source_name": "Online Etymology Dictionary: differential",
           "url": "https://www.etymonline.com/word/differential",
           "claim": "Differential derives from Medieval Latin differentialis, from Latin differentia."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: differ",
+          "url": "https://www.etymonline.com/word/differ",
+          "claim": "Differ derives from Old French differer and Latin differre."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: differentiation",
+          "url": "https://www.etymonline.com/word/differentiation",
+          "claim": "Differentiation is a noun of action from differentiate."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: undifferentiated",
+          "url": "https://www.etymonline.com/word/undifferentiated",
+          "claim": "Undifferentiated is un- + the past participle of differentiate."
         }
       ]
     },
     {
       "family_id": "educate",
       "etymological_base": "Latin educare (bring up, rear, educate), related to educere (lead out)",
-      "interpretation": "Educate derives from Latin educare. Education is a borrowing from Latin educationem, a noun of action from educare. Educational is formed from education + -al; educative and educator have distinct Latin/English formation histories. Re-education and miseducation add English prefixes to the education base.",
-      "review_recommendation": "Treat educate and education as historically related but not as a simple modern English verb-to-noun pair. Preserve the separate Latin borrowing path and the transparent English prefix/suffix branches for educational, miseducation, and reeducation.",
+      "interpretation": "Educate derives from Latin educare. Education entered through French/Latin as a noun of action from educare; educator is a Latin agent noun; educative uses the Latin past-participial stem + -ive; educational is education + -al. Educable entered from French, and educability is educable + -ity. Uneducated is un- + the past participle; miseducate is mis- + educate. Re-educate is re- + educate.",
+      "review_recommendation": "Keep education and educator in historical borrowing relations, distinct from English derivatives. Preserve the French-borrowed educable base and typed participial relations for educated/uneducated. No flat direct-edge chain; all decisions remain pending.",
       "human_decision": "pending",
       "sources": [
         {
@@ -270,6 +285,31 @@
           "source_name": "Online Etymology Dictionary: educational",
           "url": "https://www.etymonline.com/word/educational",
           "claim": "Educational is formed from education + -al."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: educator",
+          "url": "https://www.etymonline.com/word/educator",
+          "claim": "Educator is a Latin agent noun from the past-participial stem of educare."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: educative",
+          "url": "https://www.etymonline.com/word/educative",
+          "claim": "Educative is formed from the Latin past-participial stem educat- + -ive."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: educability",
+          "url": "https://www.etymonline.com/word/educability",
+          "claim": "Educability is formed from educable + -ity."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: uneducated",
+          "url": "https://www.etymonline.com/word/uneducated",
+          "claim": "Uneducated is un- + the past participle of educate."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: miseducate",
+          "url": "https://www.etymonline.com/word/miseducate",
+          "claim": "Miseducate is mis- + educate."
         }
       ]
     },

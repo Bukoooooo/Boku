@@ -72,11 +72,12 @@ The pinned GitHub file `catvar21.signed` has blob SHA `7d3c11b6e71425a35a1fba555
 - 51,972 clusters.
 - 82,675 unique word-plus-POS lexemes.
 - 13,368 non-singleton clusters.
+- 77,532 implied pairwise links when every member of each non-singleton cluster is paired with every other member (a cluster-to-edge expansion, not 77,532 directed derivations).
 - 4 POS tags: noun, adjective, adverb, verb.
 - Boku vocabulary overlap: 10,458 of 10,865 word spellings.
 - 7,577 CatVar clusters contain at least one Boku vocabulary word; 3,853 contain at least two Boku words; 3,281 are fully contained in Boku's vocabulary.
 
-The official CatVar web page advertises different aggregate counts (63,146 clusters and 109,807 words), while the GitHub 2.1 README and file describe 51,972 clusters and 82,676 word/POS entries (82,675 unique). The count discrepancy likely reflects different versions or counting conventions. The pinned GitHub file above is the reproducible snapshot used for the overlap calculation; do not mix its counts with the website's totals.
+The official CatVar web page advertises different aggregate counts (63,146 clusters and 109,807 words), while the GitHub 2.1 README/file describe 51,972 clusters and 82,676 word/POS entries (82,675 unique). The 2018 resource review reports 77,532 relations and 13,368 non-singleton families, matching the pairwise expansion of the pinned GitHub clusters. UDer 1.1 reports a harmonized CatVar representation with 24,628 relations and 58,047 families. These totals describe different releases or harmonization/counting conventions and must not be mixed. The pinned GitHub file above is the reproducible snapshot used for the overlap calculation.
 
 ### Structure and provenance limitations
 

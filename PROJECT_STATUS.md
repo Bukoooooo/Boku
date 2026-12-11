@@ -965,3 +965,13 @@ Next work continues with evidence-backed review of the remaining high-signal aff
 - The independent P2 etymology sample now documents 27 selected cases out of 104. New findings cover synaptocrine (synapto- + endocrine), polytrode (poly- + electrode), toponome (Greek place + law, not genome), and ammonioborite (a mineral name referring to ammonium and borate composition).
 - The evidence distinguishes direct technical formations from independent classical-root construction and composition-based naming. No automated acceptance or rejection is made.
 - All 104 P2 proposals remain pending. No source rows, approvals, rejections, family memberships, learner-facing data, production files, human decision ledger, or main branch changes were made.
+
+
+## 2026-12-11: Boundary interpretation sidecar CI validation
+
+- Workflow #1017 (run ID `48683485845`, commit `393a4fbdbcb0dae0cd1067defd88fdf236573a34`) completed successfully: 53/53 steps, zero failed steps.
+- Downloaded and inspected artifact `16474545393`. The generated `build/word-family-boundary-interpretation-sidecar.json` contains all 188 proposals and links 188/188 research-note records; zero proposals are unmatched.
+- The sidecar classifies 19 proposals as `SOURCE_ANOMALY` and 169 as `UNRESOLVED`. All 188 remain `E0_UNRESOLVED`. This is diagnostic routing, not linguistic adjudication.
+- Source-row audit statuses remain 150 exact matches, 4 normalized matches, 18 POS-enrichment reviews, and 16 placeholder-endpoint unresolved records; zero substantive field mismatches and zero unverified proposals. Preserve original POS codes and overlay annotations separately.
+- Every linked note's recorded source URLs remain explicitly marked `source_links_independently_verified: false`. Note linkage confirms retrieval and pair matching, not that each cited page currently supports the claim.
+- No approvals, rejections, production family edges, learner-facing vocabulary, application files, or `main` changes were created.

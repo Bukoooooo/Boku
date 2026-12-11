@@ -18,10 +18,17 @@ class LinguabaseAnchorPairReviewSampleTests(unittest.TestCase):
         "boku_both_endpoint_rows", "boku_one_endpoint_rows", "boku_no_endpoint_rows",
         "multiword_endpoint_rows", "affix_like_endpoint_rows",
         "directionality", "relation_semantics", "human_decision", "approved",
+        "oewn_exact_derivation_rows", "oewn_exact_pertainym_rows",
+        "oewn_exact_participle_rows", "oewn_exact_other_sense_relation_rows",
+        "oewn_derivation_a_to_b_rows", "oewn_derivation_b_to_a_rows",
+        "oewn_exact_relation_source_sense_pairs", "oewn_exact_relation_evidence_status",
+        "oewn_evidence_decision", "oewn_evidence_approved",
     ]
 
     def row(self, a, b, *, both=0, one=0, none=0, active=0, quarantined=0,
-            evidence="no_morphynet_pair_match", multiword=0, affix=0, row_id="row"):
+            evidence="no_morphynet_pair_match", multiword=0, affix=0, row_id="row",
+            oewn_derivation=0, oewn_pertainym=0, oewn_participle=0, oewn_other=0,
+            oewn_a_to_b=0, oewn_b_to_a=0, oewn_sense_pairs=""):
         endpoint_a, endpoint_b = sorted((a.casefold(), b.casefold()))
         return {
             "endpoint_a_casefold": endpoint_a,
@@ -47,6 +54,20 @@ class LinguabaseAnchorPairReviewSampleTests(unittest.TestCase):
             "relation_semantics": "morphological_or_etymological_kin_unspecified",
             "human_decision": "pending",
             "approved": "false",
+            "oewn_exact_derivation_rows": str(oewn_derivation),
+            "oewn_exact_pertainym_rows": str(oewn_pertainym),
+            "oewn_exact_participle_rows": str(oewn_participle),
+            "oewn_exact_other_sense_relation_rows": str(oewn_other),
+            "oewn_derivation_a_to_b_rows": str(oewn_a_to_b),
+            "oewn_derivation_b_to_a_rows": str(oewn_b_to_a),
+            "oewn_exact_relation_source_sense_pairs": oewn_sense_pairs,
+            "oewn_exact_relation_evidence_status": (
+                "exact_oewn_sense_relation_match"
+                if any((oewn_derivation, oewn_pertainym, oewn_participle, oewn_other))
+                else "no_exact_oewn_sense_relation_match"
+            ),
+            "oewn_evidence_decision": "pending",
+            "oewn_evidence_approved": "false",
         }
 
     def write_input(self, path, rows):
@@ -104,13 +125,17 @@ class LinguabaseAnchorPairReviewSampleTests(unittest.TestCase):
     def test_samples_only_word_level_p1_p2_pairs_and_preserves_provenance(self):
         rows = [
             self.row("alpha", "beta", both=1, active=1,
-                     evidence="active_morphynet_pair_corroboration", row_id="p1-active"),
+                     evidence="active_morphynet_pair_corroboration", row_id="p1-active",
+                     oewn_derivation=1, oewn_a_to_b=1, oewn_sense_pairs="s1>s2"),
             self.row("gamma", "delta", both=1,
                      evidence="no_morphynet_pair_match", row_id="p1-none"),
             self.row("epsilon", "zeta", one=1, active=1,
-                     evidence="active_morphynet_pair_corroboration", row_id="p2-active"),
+                     evidence="active_morphynet_pair_corroboration", row_id="p2-active",
+                     oewn_pertainym=1, oewn_sense_pairs="s3>s4"),
             self.row("eta", "theta", one=1, active=1, quarantined=1,
-                     evidence="mixed_active_and_quarantined_morphynet_evidence", row_id="p2-mixed"),
+                     evidence="mixed_active_and_quarantined_morphynet_evidence", row_id="p2-mixed",
+                     oewn_derivation=2, oewn_a_to_b=1, oewn_b_to_a=1,
+                     oewn_sense_pairs="s5>s6|s6>s5"),
             self.row("iota", "kappa", one=1,
                      evidence="no_morphynet_pair_match", row_id="p3"),
             self.row("lambda", "mu", none=1, active=1,
@@ -176,6 +201,10 @@ class LinguabaseAnchorPairReviewSampleTests(unittest.TestCase):
         self.assertEqual(summary["graph"]["selected_pairs_with_morphynet_edges"], 3)
         self.assertEqual(summary["graph"]["selected_pairs_without_morphynet_edges"], 1)
         self.assertEqual(summary["graph"]["selected_pair_status_consistency_mismatches"], 0)
+        self.assertEqual(summary["oewn"]["selected_pairs_with_exact_relation"], 3)
+        self.assertEqual(summary["oewn"]["selected_pairs_with_derivation"], 2)
+        self.assertEqual(summary["oewn"]["selected_pairs_with_pertainym"], 1)
+        self.assertEqual(summary["oewn"]["selected_pairs_with_derivation_both_directions"], 1)
         self.assertEqual(summary["source"]["input_unique_pair_count"], 10)
         self.assertIn("not an approved family graph", report)
 

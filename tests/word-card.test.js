@@ -125,6 +125,8 @@ test('provides a permanent selected-word display and routes family clicks to it'
   assert.match(html, /openFamilyWord\(button\.dataset\.familyWord,container\.id==='wordList'\)/);
   assert.doesNotMatch(html, /card\?\.scrollIntoView\(\{behavior:'smooth',block:'center'\}\)/);
   assert.match(html, /data-family-word=/);
+  assert.match(html, /selectedPendingWord:saved\.selectedPendingWord\?\{/);
+  assert.match(html, /selectedPendingWord:selectedPendingWord\?\.word\|\|null/);
 });
 
 test('all inline scripts in index.html remain syntactically valid', () => {

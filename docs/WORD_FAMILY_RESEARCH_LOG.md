@@ -429,3 +429,12 @@
 
 - The 47,543 unique P1/P2 pairs comprise 22,104 P1 pairs with no MorphyNet match, 3,204 P1 pairs with active MorphyNet corroboration, 5 P1 pairs with quarantined-only matches, and 22,230 P2 pairs with active corroboration.
 - There are no mixed-evidence P1/P2 pairs in this audit. A 50-per-stratum deterministic sample will therefore contain 155 pairs, including all five quarantined-only P1 cases.
+
+
+## 2026-12-11: Workflow #1145 completed successfully; syllable artifact verified
+
+- Workflow #1145 completed successfully. Its artifact now includes both `build/boku-syllable-coverage-audit.json` and `build/boku-syllable-coverage-audit.md`.
+- The 10,865-word audit confirms 9,698 existing syllable values, 9,649 exact source matches, 1,167 missing values, 983 unambiguous source candidates, 8 pronunciation-variant reviews, and 176 manual pronunciation reviews.
+- It also surfaced 45 existing estimated counts without source, two estimated overrides that disagree with source counts (`entrepreneurialism` 7 vs 8; `separatism` 4 vs 5), and two alternative-pronunciation values (`our`, `ours`). No current value was changed.
+- The eight variant-review words are `conciliatory`, `dour`, `forte`, `maverick`, `oeuvre`, `quandary`, `retiring`, and `segue`.
+- Artifact ID: `16526005595`. Full interpretation and decision gate are in `docs/SYLLABIFICATION_SOURCE_SEMANTICS_AND_REUSE_AUDIT.md`.

@@ -146,8 +146,8 @@ test('renders visible part of speech and the compact speaker icon', () => {
   const html = WordCard.render(record);
   assert.match(html, /aria-label="Part of speech">Adjective/);
   assert.match(html, /data-audio="v7"/);
-  assert.match(html, /data:image\\/png;base64,/);
-  assert.match(html, />i<\\/span>/);
+  assert.ok(html.includes('data:image/png;base64,'));
+  assert.ok(html.includes('>i</span>'));
 });
 
 test('highlights only source-backed morphology records from the metadata dataset', () => {

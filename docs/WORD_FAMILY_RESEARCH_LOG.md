@@ -633,3 +633,22 @@
 - Kept `educe` in a shared Latin etymological layer, not as a child of English `educate`.
 - This is research-only. No graph edges, named-family seeds, human decisions, approvals, or production data were changed.
 - Sources: Online Etymology Dictionary entries for educate, education, educated, educator, educative, educational, re-educate, uneducated, and miseducate (accessed 2026-12-12).
+
+
+## 2026-12-12: Differ / different / differentiate family case study
+
+- Added [DIFFER_DIFFERENT_DIFFERENTIATE_FAMILY_CASE_STUDY_2026-12-12.md](DIFFER_DIFFERENT_DIFFERENTIATE_FAMILY_CASE_STUDY_2026-12-12.md).
+- Distinguished *different* and *difference* as historical French/Latin borrowings from later English derivation; their spelling relationship to *differ* does not establish modern English suffixation.
+- Documented *differentiate* as Medieval Latin-derived and *differentiation* as a noun of action from *differentiate*. Kept *differently* as a candidate adjective-to-adverb formation pending lexical-row verification.
+- Kept *differential* and *indifferent* in historical/etymological relations unless further evidence supports English derivation. Participial forms remain typed separately from lexicalized adjectives.
+- Research-only. No graph edges, seeds, human decisions, approvals, or production data changed.
+- Sources: Online Etymology Dictionary entries for differ, different, difference, differentiate, differentiation, differential, and indifferent; Skeat cross-check (accessed 2026-12-12).
+
+## 2026-12-12: Value / valuable / evaluate family case study
+
+- Added [VALUE_VALUABLE_EVALUATE_FAMILY_CASE_STUDY_2026-12-12.md](VALUE_VALUABLE_EVALUATE_FAMILY_CASE_STUDY_2026-12-12.md).
+- Identified *value → valuable*, *evaluate → evaluative*, and *evaluate → re-evaluate* as the clearest English formation candidates.
+- Documented that *evaluation* predates English *evaluate* and entered through French; *evaluate* may be a back-formation from *evaluation* or from French *évaluer*. Likewise, *valuation* is a French borrowing and predates English *evaluate*.
+- Kept *devaluation* and *revaluation* as candidate prefixal formations from *valuation*, and left the noun-to-verb history of *value* unresolved between conversion and Anglo-French borrowing.
+- Research-only. No graph edges, seeds, human decisions, approvals, or production data changed.
+- Sources: Online Etymology Dictionary entries for value, valuable, valuation, evaluate, evaluation, devaluation, and revaluation (accessed 2026-12-12).

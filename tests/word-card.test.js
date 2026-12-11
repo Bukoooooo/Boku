@@ -19,7 +19,8 @@ test('adapts legacy words into the canonical WordCard model', () => {
     word: 'beautiful',
     group: 1,
     definition: 'Pleasing to the senses or mind.',
-    chunks: ['Bea', 'Uti', 'Ful']
+    chunks: ['Bea', 'Uti', 'Ful'],
+    familyGroupIds: ['family-beauty']
   });
 
   assert.equal(record.schemaVersion, 1);
@@ -31,6 +32,7 @@ test('adapts legacy words into the canonical WordCard model', () => {
   assert.equal(record.syllables.division, null);
   assert.deepEqual(Array.from(record.visualChunks.items), ['Bea', 'Uti', 'Ful']);
   assert.equal(record.meanings[0].definition, 'Pleasing to the senses or mind.');
+  assert.deepEqual(Array.from(record.relationships.familyGroupIds), ['family-beauty']);
 });
 
 test('keeps visual chunks separate from authentic syllable data', () => {

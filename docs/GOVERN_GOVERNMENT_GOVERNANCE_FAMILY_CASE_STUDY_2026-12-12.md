@@ -17,7 +17,7 @@
 | governmental | adjective | 1744, from *government + -al*. | Strong candidate government#noun → governmental#adjective. |
 | governmentally | adverb | Listed as a related form under *governmental*. | Candidate governmental#adjective → governmentally#adverb; verify lexical/POS row. |
 | misgovernance | noun | Late 14th century, from mis- + governance. | Prefixal formation from the borrowed noun *governance*, not from a modern English verb *misgovern* by default. |
-| misgovern | verb | Listed among related forms under *govern*; exact entry history should be checked. | Candidate govern#verb → misgovern#verb; keep pending direct source/POS verification. |
+| misgovern | verb | c. 1400, from mis- “badly, wrongly” + govern. | Explicit prefixal candidate govern#verb → misgovern#verb. |
 
 ## Candidate relation map
 
@@ -32,7 +32,7 @@
 | governance | noun | Old French governance | Borrowing, not automatic English -ance |
 | governor | noun | Old French governeor / Latin gubernator | Borrowing, not automatic English -or |
 | misgovernance | noun | governance#noun | Explicit mis- + governance |
-| misgovern | verb | govern#verb | Candidate; verify exact entry before accepting |
+| misgovern | verb | govern#verb | Explicit mis- + govern |
 
 ## Research conclusions
 
@@ -52,3 +52,5 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [governmental](https://www.etymonline.com/word/governmental)
 - [governor](https://www.etymonline.com/word/governor)
 - [misgovernance](https://www.etymonline.com/word/misgovernance)
+- [misgovern](https://www.etymonline.com/word/misgovern)
+- [ungovernable](https://www.etymonline.com/word/ungovernable)

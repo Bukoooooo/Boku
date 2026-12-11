@@ -72,7 +72,7 @@ test('highlights only explicitly verified morphology when enabled', () => {
   const enabled = WordCard.render(record, { showParts: true });
   const disabled = WordCard.render(record, { showParts: false });
   assert.match(enabled, /word-part-suffix/);
-  assert.match(enabled, /Prefix \/ Suffix/);
+  assert.ok(enabled.includes('role="button"'));
   assert.equal(disabled.includes('word-part-suffix'), false);
 });
 

@@ -377,6 +377,23 @@ header .header-word-search input{width:100%}
   }
 }
 
+
+/* Mobile app-style bottom navigation */
+.mobile-bottom-nav,.mobile-more-panel{display:none}
+@media(max-width:600px){
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ header .header-nav{display:none!important}
+ #settingsToggle{display:none!important}
+ .mobile-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:1000;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:7px 6px calc(7px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.18)}
+ .mobile-bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:52px;padding:5px 2px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:10px;line-height:1.15;white-space:nowrap}
+ .mobile-bottom-nav button .nav-icon{font-size:19px;line-height:1.1}
+ .mobile-bottom-nav button.active{background:var(--panel2);color:var(--accent);font-weight:800}
+ .mobile-more-panel{position:fixed;left:10px;right:10px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:1001;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 36px rgba(0,0,0,.35)}
+ .mobile-more-panel.hidden{display:none!important}
+ .mobile-more-panel button{min-height:46px;padding:9px 10px;text-align:left;font-size:13px}
+ .mobile-more-panel button.primary{background:var(--accent);color:#101a32}
+ .mobile-more-panel .more-settings{grid-column:1/-1}
+}
 </style></head>
 <body>
 <header><div class="header-inner"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
@@ -3428,4 +3445,61 @@ if ('serviceWorker' in navigator) {
 </script>
 
 <script src="./browse-topics.js"></script>
+
+<nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile navigation">
+ <button type="button" data-target="tabWords" class="active" aria-label="Home"><span class="nav-icon">⌂</span><span>Home</span></button>
+ <button type="button" data-target="tabTopics" aria-label="Vocabulary Topics"><span class="nav-icon">▦</span><span>Topics</span></button>
+ <button type="button" data-target="tabBrowse" aria-label="Browse"><span class="nav-icon">⌕</span><span>Browse</span></button>
+ <button type="button" data-target="tabPartPractice" aria-label="Suffix and Prefix Practice List"><span class="nav-icon">✎</span><span>Practice</span></button>
+ <button type="button" id="mobileMoreToggle" aria-expanded="false" aria-controls="mobileMorePanel"><span class="nav-icon">☰</span><span>More</span></button>
+</nav>
+<div class="mobile-more-panel hidden" id="mobileMorePanel" aria-label="More navigation">
+ <button type="button" data-target="settingsToggle" class="more-settings">⚙ Settings</button>
+ <button type="button" data-target="tabBuild">Prefixes &amp; Suffixes</button>
+ <button type="button" data-target="tabTransform">Spelling Transformations</button>
+ <button type="button" data-target="tabCheat">Spelling Rules and Explanations</button>
+ <button type="button" data-target="addToggle" class="primary">＋ Add Word</button>
+</div>
+<script>
+(function(){
+ const bar=document.getElementById('mobileBottomNav');
+ const panel=document.getElementById('mobileMorePanel');
+ const more=document.getElementById('mobileMoreToggle');
+ if(!bar||!panel||!more)return;
+ function closeMore(){panel.classList.add('hidden');more.setAttribute('aria-expanded','false')}
+ function activate(id){
+  const target=document.getElementById(id);
+  if(!target)return;
+  closeMore();
+  target.click();
+  if(['tabWords','tabTopics','tabBrowse','tabPartPractice'].includes(id)){
+   bar.querySelectorAll('button[data-target]').forEach(b=>b.classList.toggle('active',b.dataset.target===id));
+   more.classList.remove('active');
+  }else if(id!=='settingsToggle'){
+   bar.querySelectorAll('button[data-target]').forEach(b=>b.classList.remove('active'));
+   more.classList.add('active');
+  }
+ }
+ bar.querySelectorAll('button[data-target]').forEach(b=>b.addEventListener('click',()=>activate(b.dataset.target)));
+ panel.querySelectorAll('button[data-target]').forEach(b=>b.addEventListener('click',()=>activate(b.dataset.target)));
+ more.addEventListener('click',()=>{
+  const opening=panel.classList.contains('hidden');
+  panel.classList.toggle('hidden',!opening);
+  more.setAttribute('aria-expanded',String(opening));
+  more.classList.toggle('active',opening);
+ });
+ document.addEventListener('click',e=>{
+  if(!panel.contains(e.target)&&!bar.contains(e.target))closeMore();
+ });
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMore()});
+ ['tabWords','tabTopics','tabBrowse','tabPartPractice'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)el.addEventListener('click',()=>{
+   bar.querySelectorAll('button[data-target]').forEach(b=>b.classList.toggle('active',b.dataset.target===id));
+   more.classList.remove('active');
+  });
+ });
+})();
+</script>
+
 </body></html>

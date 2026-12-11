@@ -10,7 +10,7 @@ The 31 named-family seed groups now have an associated case-study or boundary-re
 
 The primary ledger remains `data/research/named_family_external_evidence.json`. It contains 31 evidence-note groups. Every `human_decision` remains `pending`. The notes distinguish English derivation, inflection/participial forms, historical borrowing, shared etymological roots, compounds, blends, and semantic/lexical relatedness.
 
-A separate direct audit of the active Boku vocabulary found **148 of 332** expected named-family lemmas present and **184 absent**. All 148 present forms have POS metadata, but only two have morphology metadata marked verified (*beautiful*, *beautifully*). See [Boku named-family lexical and POS coverage audit](BOKU_NAMED_FAMILY_LEXICAL_POS_COVERAGE_AUDIT_2026-12-12.md). This is a coverage diagnostic, not an import recommendation.
+A separate direct audit of the active Boku vocabulary found **148 of 332** expected named-family lemmas present and **184 absent**. Of the 184 missing forms, 28 occur in curated `word-families.json` membership groups and 156 occur in neither the active vocabulary nor those curated groups. All 148 present forms have POS metadata, but only two have morphology metadata marked verified (*beautiful*, *beautifully*). See [Boku named-family lexical and POS coverage audit](BOKU_NAMED_FAMILY_LEXICAL_POS_COVERAGE_AUDIT_2026-12-12.md). This is a coverage diagnostic, not an import recommendation.
 
 ## Case-study index
 

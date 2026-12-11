@@ -64,6 +64,27 @@ class AffixReviewSampleTests(unittest.TestCase):
         self.assertEqual(profile["target_node_ids"], ["sameword#noun", "sameword#verb"])
         self.assertEqual(profile["target_pos"], ["noun", "verb"])
         self.assertEqual(set(profile["all_incoming_edge_ids"]), {"e1", "e2"})
+        self.assertEqual(payload["stats"]["candidate_target_node_count"], 2)
+        self.assertEqual(payload["stats"]["sampled_target_node_count"], 2)
+
+    def test_context_edge_pos_conflict_flags_the_wordcard_but_not_pilot_bucket(self):
+        pilot = edge("e1", "word", "sameword", "prefix", "un")
+        context = edge("e2", "same", "sameword", "suffix", "ly",
+                       status="review_required", review_required=True,
+                       reasons=["endpoint_pos_evidence_needs_review"])
+        payload = build_sample([pilot, context])
+        profile = payload["targets"][0]
+        self.assertEqual(profile["primary_stratum"], "pos_or_morphology_conflict")
+        self.assertEqual(profile["validation_bucket"], "clean_candidate")
+        self.assertEqual(profile["validation_bucket_scope"], "pilot_affix_edges_only")
+
+    def test_context_affix_creates_competing_segmentation_flag(self):
+        pilot = edge("e1", "word", "sameword", "prefix", "un")
+        context = edge("e2", "same", "sameword", "suffix", "ly")
+        payload = build_sample([pilot, context])
+        profile = payload["targets"][0]
+        self.assertEqual(profile["primary_stratum"], "competing_affix_segmentations")
+        self.assertEqual(profile["all_incoming_affixes"], ["prefix:un", "suffix:ly"])
 
     def test_clean_and_review_required_are_separate_buckets(self):
         rows = [

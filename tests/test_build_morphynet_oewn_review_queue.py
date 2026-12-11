@@ -8,7 +8,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from build_morphynet_oewn_review_queue import build
 
 class MorphyNetOewnReviewQueueTests(unittest.TestCase):
-    def test_complete_coverage_and_three_review_tiers(self):
+    def test_complete_exported_graph_coverage_and_three_review_tiers(self):
         graph = {"edges": [
             {"edge_id":"e1","relation_kind":"derivation","source_lemma":"root","source_pos":"noun","target_lemma":"rooted","target_pos":"adjective","approved":False,"source_evidence":{"rows":[1]},"validation":{"status":"lexically_supported_candidate","review_required":False,"review_reasons":[]}},
             {"edge_id":"e2","relation_kind":"derivation","source_lemma":"plain","source_pos":"noun","target_lemma":"plainly","target_pos":"adverb","validation":{"status":"review_required","review_required":True,"review_reasons":["endpoint_pos_evidence_needs_review"]}},
@@ -18,6 +18,9 @@ class MorphyNetOewnReviewQueueTests(unittest.TestCase):
         overlap = {"matches":[{"edge_id":"e1","source_lemma":"ROOT","source_pos":"noun","target_lemma":"rooted","target_pos":"adjective","oewn_derivation_records":[{"sense":"s1"},{"sense":"s2"}]}]}
         result = build(graph, overlap)
         self.assertEqual(len(result["records"]), 3)
+        self.assertTrue(result["policy"]["complete_exported_graph_derivation_edge_coverage"])
+        self.assertFalse(result["policy"]["complete_morphynet_source_dataset_coverage"])
+        self.assertIn("Boku-anchored", result["policy"]["source_graph_scope"])
         self.assertEqual(result["stats"]["T1_exact_directed_oewn_corroboration"], 1)
         self.assertEqual(result["stats"]["T2_no_exact_oewn_pair_match"], 1)
         self.assertEqual(result["stats"]["T3_unresolved_lemma_or_pos"], 1)

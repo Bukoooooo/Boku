@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a complete MorphyNet derivation review queue enriched by exact OEWN overlap."""
+"""Build a complete review queue for the Boku-anchored MorphyNet graph, enriched by OEWN overlap."""
 import argparse
 import gzip
 import json
@@ -135,7 +135,9 @@ def build(graph, overlap):
         "schema_version": 1,
         "generated_by": "scripts/build_morphynet_oewn_review_queue.py",
         "policy": {
-            "complete_derivation_edge_coverage": True,
+            "complete_exported_graph_derivation_edge_coverage": True,
+            "complete_morphynet_source_dataset_coverage": False,
+            "source_graph_scope": "Boku-anchored exported components only; unanchored MorphyNet source components are excluded",
             "morphynet_validation_status_and_review_reasons_preserved": True,
             "cross_source_match_is_not_approval": True,
             "oewn_derivation_is_symmetric_and_direction_neutral": True,
@@ -174,9 +176,9 @@ def main():
     args.summary.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     s = result["stats"]
     lines = [
-        "# MorphyNet / OEWN derivation review queue", "",
-        "Complete review queue for every MorphyNet derivation edge. OEWN overlap corroborates a lemma/POS relationship pair only; its symmetric relation does not establish base-to-derived direction, approve an edge, or establish sense equivalence.", "",
-        f"- Total derivation edges: **{s['morphynet_derivation_edges']:,}**",
+        "# Boku-anchored MorphyNet / OEWN derivation review queue", "",
+        "Complete review queue for every MorphyNet derivation edge in the exported Boku-anchored graph. It does not include source components without an existing Boku-vocabulary or curated-family anchor. OEWN overlap corroborates a lemma/POS relationship pair only; its symmetric relation does not establish base-to-derived direction, approve an edge, or establish sense equivalence.", "",
+        f"- Boku-anchored graph derivation edges: **{s['morphynet_derivation_edges']:,}**",
         f"- T1 exact OEWN lemma/POS-pair corroboration: **{s['T1_exact_directed_oewn_corroboration']:,}**",
         f"- T2 resolved pair without exact OEWN lemma/POS-pair match: **{s['T2_no_exact_oewn_pair_match']:,}**",
         f"- T3 unresolved lemma/POS: **{s['T3_unresolved_lemma_or_pos']:,}**",

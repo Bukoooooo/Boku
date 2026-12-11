@@ -49,14 +49,14 @@ def affix_id(edge):
 def target_profile(target_lemma, all_edges, pilot_edges):
     reasons = {
         reason
-        for edge in pilot_edges
+        for edge in all_edges
         for reason in edge.get("morphynet_validation_review_reasons", [])
     }
     unresolved = any(
         edge.get("cross_source_review_tier") == "T3_unresolved_lemma_or_pos"
         or edge.get("source_endpoint_resolution") != "resolved_source_annotation"
         or edge.get("target_endpoint_resolution") != "resolved_source_annotation"
-        for edge in pilot_edges
+        for edge in all_edges
     )
     anomaly = unresolved or any(
         any(part in reason for part in ANOMALY_REASON_PARTS)
@@ -69,16 +69,22 @@ def target_profile(target_lemma, all_edges, pilot_edges):
         for edge in all_edges
     )
     affixes = sorted({affix_id(edge) for edge in pilot_edges if affix_id(edge)})
+    all_affixes = sorted({affix_id(edge) for edge in all_edges if affix_id(edge)})
     parents = sorted({edge.get("source_node_id") for edge in pilot_edges if edge.get("source_node_id")})
+    parents_by_affix = defaultdict(set)
+    for edge in pilot_edges:
+        if affix_id(edge) and edge.get("source_node_id"):
+            parents_by_affix[affix_id(edge)].add(edge["source_node_id"])
+    same_affix_multiple_parents = any(len(values) > 1 for values in parents_by_affix.values())
     if anomaly:
         primary = "source_or_endpoint_anomaly"
     elif pos_conflict:
         primary = "pos_or_morphology_conflict"
     elif inflection_flag:
         primary = "inflection_boundary_flag"
-    elif len(affixes) > 1:
+    elif len(all_affixes) > 1:
         primary = "competing_affix_segmentations"
-    elif len(parents) > 1:
+    elif same_affix_multiple_parents:
         primary = "same_affix_multiple_parents"
     else:
         primary = "lower_risk_comparison"
@@ -95,11 +101,14 @@ def target_profile(target_lemma, all_edges, pilot_edges):
         "target_pos": sorted({edge.get("target_pos") for edge in all_edges if edge.get("target_pos")}),
         "primary_stratum": primary,
         "validation_bucket": bucket,
+        "validation_bucket_scope": "pilot_affix_edges_only",
+        "all_incoming_affixes": all_affixes,
         "secondary_flags": {
             "source_or_endpoint_anomaly": anomaly,
             "pos_or_morphology_conflict": pos_conflict,
             "inflection_boundary_flag": inflection_flag,
-            "competing_affix_segmentations": len(affixes) > 1,
+            "competing_affix_segmentations": len(all_affixes) > 1,
+            "same_affix_multiple_parents": same_affix_multiple_parents,
             "multiple_pilot_parents": len(parents) > 1,
         },
         "pilot_affixes": affixes,
@@ -199,12 +208,15 @@ def build_sample(records, seed="boku-affix-pilot-2026-12-11-v1", sample_per_stra
             "seed": seed,
             "sample_per_populated_stratum_and_validation_bucket": sample_per_stratum,
             "sampling_unit": "target lemma across all POS-specific graph nodes",
+            "validation_bucket_basis": "pilot-affix edges only; non-pilot incoming edges are retained and separately counted",
             "pilot_affixes": sorted(PILOT_AFFIXES),
             "strata": strata_manifest,
         },
         "stats": {
             "candidate_target_count": len(profiles),
+            "candidate_target_node_count": sum(len(profile["target_node_ids"]) for profile in profiles.values()),
             "sampled_target_count": len(selected),
+            "sampled_target_node_count": sum(len(profile["target_node_ids"]) for profile in selected_profiles),
             "sampled_incoming_edge_count": len(selected_edges),
             "sampled_pilot_edge_count": counts["pilot_edges"],
             "sampled_other_incoming_edge_count": counts["other_incoming_edges"],
@@ -230,13 +242,16 @@ def render_report(payload):
         "",
         "- Source scope: complete Boku-anchored exported graph only, not all MorphyNet source components",
         f"- Candidate target lemmas in pilot: **{payload['stats']['candidate_target_count']:,}**",
+        f"- Candidate POS-specific target nodes: **{payload['stats']['candidate_target_node_count']:,}**",
         f"- Sampled target lemmas: **{payload['stats']['sampled_target_count']:,}**",
+        f"- Sampled POS-specific target nodes: **{payload['stats']['sampled_target_node_count']:,}**",
         f"- All incoming derivation edges retained across POS: **{payload['stats']['sampled_incoming_edge_count']:,}**",
         f"- Pilot-affix edges: **{payload['stats']['sampled_pilot_edge_count']:,}**",
         f"- Other incoming edges retained for context: **{payload['stats']['sampled_other_incoming_edge_count']:,}**",
         f"- Review-required edges in sample: **{payload['stats']['sampled_review_required_edge_count']:,}**",
         f"- Non-review-required edges in sample: **{payload['stats']['sampled_non_review_required_edge_count']:,}**",
         f"- Pilot edges split: **{payload['stats']['sampled_pilot_review_required_edge_count']:,}** review-required, **{payload['stats']['sampled_pilot_non_review_required_edge_count']:,}** clean candidates",
+        f"- Context edges split: **{payload['stats']['sampled_other_review_required_edge_count']:,}** review-required, **{payload['stats']['sampled_other_non_review_required_edge_count']:,}** non-review-required",
         f"- Seed: `{payload['sampling']['seed']}`",
         f"- Sample size: {payload['sampling']['sample_per_populated_stratum_and_validation_bucket']} target lemmas per populated stratum and validation bucket",
         "",
@@ -254,8 +269,8 @@ def render_report(payload):
         "",
         "## Sampling safeguards",
         "",
-        "- Targets, not isolated edges, are sampled so every incoming MorphyNet derivation path for a selected target can be reviewed together.",
-        "- Clean lexical-support candidates and review-required targets are separate sampling buckets.",
+        "- A spelling is sampled once across its POS-specific graph nodes, so every incoming MorphyNet derivation path for the WordCard is reviewed together.",
+        "- Clean lexical-support candidates and review-required targets are separate buckets for pilot-affix edges only; context edges may have separate review requirements.",
         "- A spelling is sampled once across its POS-specific graph nodes, so competing POS analyses are reviewed together.",
         "- Secondary flags are retained even when one primary stratum is assigned by precedence.",
         "- The lower-risk comparison stratum means only that no higher-priority flag fired; it is not an approval or confidence rating.",

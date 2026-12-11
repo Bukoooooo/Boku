@@ -302,3 +302,12 @@
 - Do not infer that the English model was trained on CELEX merely because the repository contains a CELEX-named file and lists CELEX among Dutch evaluation datasets.
 - Hunspell US English hyphenation patterns are BSD-style licensed, but line-breaking hyphenation is not automatically equivalent to phonetic syllabification or learner-facing spelling chunks. It is a possible orthographic baseline only after semantic validation.
 - No third-party code, model weights, data, syllable values, production metadata, or approvals were imported or changed.
+
+
+## 2026-12-11: IPA pronunciation source lineage review
+
+- Added an IPA-dict assessment to `docs/SYLLABIFICATION_SOURCE_SEMANTICS_AND_REUSE_AUDIT.md`.
+- IPA-dict provides separate en_US (General American) and en_UK (Received Pronunciation) IPA wordlists and may be useful as a dialect-aware pronunciation reference.
+- The en_US data is derived from CMUdict through a CMUdict-to-IPA conversion and is not independent corroboration of CMUdict. The en_UK data is derived from ipacards, identified by IPA-dict as GPL-3.0; the repository-wide MIT licence does not override third-party dataset licences.
+- IPA-dict supplies pronunciation transcriptions, not orthographic syllable boundaries. It is not a replacement for a syllabification dataset.
+- No pronunciation data was imported; no Boku vocabulary, production metadata, or application files changed.

@@ -35,7 +35,7 @@ async function createApp(storage = {}) {
     const started = Date.now();
     const poll = () => {
       const total = dom.window.document.querySelector('#summary')?.textContent || '';
-      const count = Number((total.match(/([\\d,]+) total/) || [])[1]?.replace(/,/g, '') || 0);
+      const count = Number((total.match(/([\d,]+) total/) || [])[1]?.replace(/,/g, '') || 0);
       if (count >= 10000 && dom.window.document.querySelector('#wordList .word-card')) return resolve();
       if (Date.now() - started > 5000) return resolve();
       setTimeout(poll, 20);

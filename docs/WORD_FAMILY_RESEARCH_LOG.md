@@ -951,3 +951,11 @@
 - This is a read-only coverage diagnostic. Missing forms are not automatic import recommendations; each still requires lexical status, POS/sense, provenance, licensing, and relation-type review.
 - Updated the named-family coverage index to include this distinction between research coverage and active Boku vocabulary coverage.
 - No vocabulary, metadata, family seeds, graph edges, human decisions, or production data changed.
+
+
+## 2026-12-12: Cross-check named-family gaps against curated family memberships
+
+- Compared the 184 named-family seed lemmas absent from active `vocabulary.json` against all 40 groups in `word-families.json`.
+- Found 28 missing active-vocabulary forms already present in curated family membership groups; 156 are absent from both active vocabulary and curated family membership.
+- Added the overlap list to the Boku lexical/POS coverage audit and updated the coverage index. These overlaps are review candidates only, not approvals or import instructions.
+- No vocabulary, family membership, metadata, graph, human decision, or production data changed.

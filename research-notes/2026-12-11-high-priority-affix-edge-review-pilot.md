@@ -87,8 +87,8 @@ The previous workflow artifact is a historical checkpoint and may expire. Before
 - No candidate is approved solely by lexical attestation or surface concatenation.
 - Only explicitly reviewed and approved edges become WordCard-eligible.
 
-## Current limitation
+## Execution update
 
-The source-affix inventories are present in the research branch, but the inspected affix records all remain pending at the edge level. The previous workflow artifact used for detailed candidate counts is a historical artifact. This report therefore defines the pilot and its tests but does not claim a current edge-level sample has been executed.
+The ten-affix pilot has now been sampled from the complete derivation review queue produced by successful workflow run #1066. The reproducible target-centred sample, current population counts, sampling strata, and provenance are documented in [the sample execution report](2026-12-11-affix-review-sample-execution.md). The sample is a review workload only. No human decisions or approvals have been made.
 
 No application data, `main`, or live deployment was changed.

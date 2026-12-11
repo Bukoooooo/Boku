@@ -2596,6 +2596,11 @@ async function loadVocabulary(){
    });
    added++;
   });
+  // Re-run migration after the complete vocabulary is present. Legacy favourites
+  // may reference v-index IDs that do not exist until this asynchronous load finishes.
+  favorites=BokuWordCard.migrateFavorites([...favorites,...savedFavoriteValues],words);
+  savedFavoriteValues.length=0;
+  persist();
   rebuildWordFamilyIndex();
   render();
   console.info('Boku vocabulary loaded:',added,'new words from',entries.length,'source entries.');

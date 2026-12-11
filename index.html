@@ -4262,7 +4262,7 @@ function showChangeQuestion(){const q=changeQuestions[changeIndex%changeQuestion
 $('changeCheck').onclick=()=>{const q=changeQuestions[changeIndex%changeQuestions.length],v=$('changeAnswer').value.trim().toLowerCase();if(!v){$('changeFeedback').textContent='Type your answer first.';$('changeFeedback').className='feedback';return}const ok=v===q[1];$('changeFeedback').textContent=ok?'✓ Correct! '+q[2]:'Not quite. The correct spelling is '+q[1]+'. '+q[2];$('changeFeedback').className='feedback '+(ok?'correct':'incorrect');changeChecked=true};
 $('changeNext').onclick=()=>{changeIndex++;showChangeQuestion()};$('changeHear').onclick=()=>speak(changeQuestions[changeIndex%changeQuestions.length][1]);$('changeAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')$('changeCheck').click()});showChangeQuestion();
 
-$('theme').value=['dark','multiverse','hyperspace-graphite','midnight-purple','ocean-blue','portfolio-noir','darkroom'].includes(saved.theme)?saved.theme:'dark';
+$('theme').value=['dark','multiverse','hyperspace-graphite','midnight-purple','ocean-blue','portfolio-noir','darkroom','floating-teal'].includes(saved.theme)?saved.theme:'dark';
 applyTheme($('theme').value);
 $('layout').value=applyLayout(saved.layout||'top');
 $('highlightPartsDefault').checked=highlightPartsDefault;

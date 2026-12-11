@@ -20,7 +20,7 @@ PILOT_AFFIXES = {
 }
 INFLECTIONAL_SUFFIXES = {"ed", "es", "est", "ing", "s"}
 POS_REASONS = {"endpoint_pos_evidence_needs_review", "edge_pos_not_supported_by_wordnet"}
-ANOMALY_REASON_PARTS = ("placeholder", "source_base", "source_row", "missing_endpoint")
+ANOMALY_REASON_PARTS = ("placeholder", "source_base", "source_row", "missing_endpoint", "base_not_found")
 
 
 def sha256_file(path):
@@ -46,7 +46,7 @@ def affix_id(edge):
     return f"{kind}:{morpheme}" if kind and morpheme else None
 
 
-def target_profile(target_id, all_edges, pilot_edges):
+def target_profile(target_lemma, all_edges, pilot_edges):
     reasons = {
         reason
         for edge in pilot_edges
@@ -90,9 +90,9 @@ def target_profile(target_id, all_edges, pilot_edges):
     )
     bucket = "clean_candidate" if clean_candidate else "review_required"
     return {
-        "target_node_id": target_id,
-        "target_lemma": pilot_edges[0].get("target_lemma"),
-        "target_pos": pilot_edges[0].get("target_pos"),
+        "target_lemma": target_lemma,
+        "target_node_ids": sorted({edge["target_node_id"] for edge in all_edges if edge.get("target_node_id")}),
+        "target_pos": sorted({edge.get("target_pos") for edge in all_edges if edge.get("target_pos")}),
         "primary_stratum": primary,
         "validation_bucket": bucket,
         "secondary_flags": {
@@ -117,34 +117,34 @@ def build_sample(records, seed="boku-affix-pilot-2026-12-11-v1", sample_per_stra
     seen_edge_ids = set()
     for edge in records:
         edge_id = edge.get("edge_id")
-        target_id = edge.get("target_node_id")
+        target_lemma = edge.get("target_lemma")
         if not edge_id or edge_id in seen_edge_ids:
             raise ValueError(f"Missing or duplicate edge_id: {edge_id!r}")
-        if not target_id:
-            raise ValueError(f"Edge {edge_id} has no target_node_id")
+        if not target_lemma:
+            raise ValueError(f"Edge {edge_id} has no target_lemma")
         seen_edge_ids.add(edge_id)
-        by_target[target_id].append(edge)
+        by_target[target_lemma].append(edge)
 
     profiles = {}
     strata = defaultdict(list)
-    for target_id, incoming in by_target.items():
+    for target_lemma, incoming in by_target.items():
         pilot_edges = [edge for edge in incoming if affix_id(edge) in PILOT_AFFIXES]
         if not pilot_edges:
             continue
-        profile = target_profile(target_id, incoming, pilot_edges)
-        profiles[target_id] = profile
-        strata[(profile["primary_stratum"], profile["validation_bucket"])].append(target_id)
+        profile = target_profile(target_lemma, incoming, pilot_edges)
+        profiles[target_lemma] = profile
+        strata[(profile["primary_stratum"], profile["validation_bucket"])].append(target_lemma)
 
     selected = set()
     strata_manifest = []
-    for (stratum, bucket), target_ids in sorted(strata.items()):
+    for (stratum, bucket), target_lemmas in sorted(strata.items()):
         ranked = sorted(
-            target_ids,
-            key=lambda target_id: (
+            target_lemmas,
+            key=lambda target_lemma: (
                 hashlib.sha256(
-                    f"{seed}\0{stratum}\0{bucket}\0{target_id}".encode("utf-8")
+                    f"{seed}\0{stratum}\0{bucket}\0{target_lemma}".encode("utf-8")
                 ).hexdigest(),
-                target_id,
+                target_lemma,
             ),
         )
         chosen = ranked[:sample_per_stratum]
@@ -152,15 +152,15 @@ def build_sample(records, seed="boku-affix-pilot-2026-12-11-v1", sample_per_stra
         strata_manifest.append({
             "stratum": stratum,
             "validation_bucket": bucket,
-            "population_targets": len(target_ids),
+            "population_targets": len(target_lemmas),
             "sampled_targets": len(chosen),
-            "target_node_ids": chosen,
+            "target_lemmas": chosen,
         })
 
-    selected_profiles = [profiles[target_id] for target_id in sorted(selected)]
+    selected_profiles = [profiles[target_lemma] for target_lemma in sorted(selected)]
     selected_edges = []
-    for target_id in sorted(selected):
-        for edge in sorted(by_target[target_id], key=lambda item: item["edge_id"]):
+    for target_lemma in sorted(selected):
+        for edge in sorted(by_target[target_lemma], key=lambda item: item["edge_id"]):
             selected_edges.append({
                 "in_pilot_affix_scope": affix_id(edge) in PILOT_AFFIXES,
                 "edge": edge,
@@ -184,8 +184,12 @@ def build_sample(records, seed="boku-affix-pilot-2026-12-11-v1", sample_per_stra
         "generated_by": "scripts/build_affix_review_sample.py",
         "policy": {
             "research_only": True,
+            "source_scope": "complete Boku-anchored exported graph only; not the full MorphyNet source dataset",
+            "complete_exported_graph_derivation_edge_coverage": True,
+            "complete_morphynet_source_dataset_coverage": False,
+            "stratum_labels_are_not_confidence_ratings": True,
             "sample_is_not_approval": True,
-            "all_incoming_derivation_edges_for_selected_targets_preserved": True,
+            "all_incoming_derivation_edges_for_selected_target_lemmas_preserved_across_pos": True,
             "clean_and_review_required_populations_sampled_separately": True,
             "human_decisions_added": 0,
             "edge_approvals_added": 0,
@@ -194,6 +198,7 @@ def build_sample(records, seed="boku-affix-pilot-2026-12-11-v1", sample_per_stra
         "sampling": {
             "seed": seed,
             "sample_per_populated_stratum_and_validation_bucket": sample_per_stratum,
+            "sampling_unit": "target lemma across all POS-specific graph nodes",
             "pilot_affixes": sorted(PILOT_AFFIXES),
             "strata": strata_manifest,
         },
@@ -223,16 +228,17 @@ def render_report(payload):
         "",
         "Research-only sample manifest. No human decisions or approvals are created.",
         "",
-        f"- Candidate targets in pilot: **{payload['stats']['candidate_target_count']:,}**",
-        f"- Sampled targets: **{payload['stats']['sampled_target_count']:,}**",
-        f"- All incoming derivation edges retained: **{payload['stats']['sampled_incoming_edge_count']:,}**",
+        "- Source scope: complete Boku-anchored exported graph only, not all MorphyNet source components",
+        f"- Candidate target lemmas in pilot: **{payload['stats']['candidate_target_count']:,}**",
+        f"- Sampled target lemmas: **{payload['stats']['sampled_target_count']:,}**",
+        f"- All incoming derivation edges retained across POS: **{payload['stats']['sampled_incoming_edge_count']:,}**",
         f"- Pilot-affix edges: **{payload['stats']['sampled_pilot_edge_count']:,}**",
         f"- Other incoming edges retained for context: **{payload['stats']['sampled_other_incoming_edge_count']:,}**",
         f"- Review-required edges in sample: **{payload['stats']['sampled_review_required_edge_count']:,}**",
         f"- Non-review-required edges in sample: **{payload['stats']['sampled_non_review_required_edge_count']:,}**",
         f"- Pilot edges split: **{payload['stats']['sampled_pilot_review_required_edge_count']:,}** review-required, **{payload['stats']['sampled_pilot_non_review_required_edge_count']:,}** clean candidates",
         f"- Seed: `{payload['sampling']['seed']}`",
-        f"- Sample size: {payload['sampling']['sample_per_populated_stratum_and_validation_bucket']} targets per populated stratum and validation bucket",
+        f"- Sample size: {payload['sampling']['sample_per_populated_stratum_and_validation_bucket']} target lemmas per populated stratum and validation bucket",
         "",
         "## Strata",
         "",
@@ -250,7 +256,9 @@ def render_report(payload):
         "",
         "- Targets, not isolated edges, are sampled so every incoming MorphyNet derivation path for a selected target can be reviewed together.",
         "- Clean lexical-support candidates and review-required targets are separate sampling buckets.",
+        "- A spelling is sampled once across its POS-specific graph nodes, so competing POS analyses are reviewed together.",
         "- Secondary flags are retained even when one primary stratum is assigned by precedence.",
+        "- The lower-risk comparison stratum means only that no higher-priority flag fired; it is not an approval or confidence rating.",
         "- All selected-target incoming edge IDs and source-row evidence remain attached.",
         "- OEWN matches are pair-relatedness evidence only; they do not validate direction or sense.",
         "- This sample is a workload-selection aid, not an approval list.",
@@ -261,7 +269,7 @@ def render_report(payload):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--queue", type=Path, required=True, help="Complete MorphyNet/OEWN JSONL.GZ review queue")
+    parser.add_argument("--queue", type=Path, required=True, help="Complete Boku-anchored MorphyNet/OEWN JSONL.GZ review queue")
     parser.add_argument("--seed", default="boku-affix-pilot-2026-12-11-v1")
     parser.add_argument("--sample-per-stratum", type=int, default=20)
     parser.add_argument("--out-json", type=Path, required=True)
@@ -272,6 +280,7 @@ def main():
     payload = build_sample(records, seed=args.seed, sample_per_stratum=args.sample_per_stratum)
     payload["source"] = {
         "queue_filename": args.queue.name,
+        "coverage_scope": "Boku-anchored exported graph only; unanchored source components are outside this queue",
         "queue_sha256": sha256_file(args.queue),
         "queue_record_count": len(records),
     }

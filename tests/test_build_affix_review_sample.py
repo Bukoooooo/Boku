@@ -39,11 +39,12 @@ class AffixReviewSampleTests(unittest.TestCase):
                  reasons=["endpoint_lacks_external_lexical_support"]),
         ]
         payload = build_sample(rows, sample_per_stratum=20)
-        selected = {item["target_node_id"]: item for item in payload["targets"]}
-        self.assertIn("replayable#noun", selected)
-        self.assertEqual(set(selected["replayable#noun"]["all_incoming_edge_ids"]), {"e1", "e2"})
+        selected = {item["target_lemma"]: item for item in payload["targets"]}
+        self.assertIn("replayable", selected)
+        self.assertEqual(set(selected["replayable"]["all_incoming_edge_ids"]), {"e1", "e2"})
+        self.assertEqual(selected["replayable"]["target_node_ids"], ["replayable#noun"])
         selected_edges = [item for item in payload["incoming_edges"]
-                          if item["edge"]["target_node_id"] == "replayable#noun"]
+                          if item["edge"]["target_lemma"] == "replayable"]
         self.assertEqual(len(selected_edges), 2)
         self.assertTrue(all(item["in_pilot_affix_scope"] for item in selected_edges))
         self.assertFalse(payload["policy"]["production_approved"])
@@ -51,6 +52,18 @@ class AffixReviewSampleTests(unittest.TestCase):
             [item["edge"]["source_evidence"]["source_rows"] for item in selected_edges],
             [[1], [2]],
         )
+
+    def test_target_sampling_groups_all_pos_nodes_for_one_wordcard(self):
+        pilot = edge("e1", "word", "sameword", "prefix", "un")
+        other = edge("e2", "same", "sameword", "suffix", "ly")
+        other["target_node_id"] = "sameword#verb"
+        other["target_pos"] = "verb"
+        payload = build_sample([pilot, other])
+        profile = payload["targets"][0]
+        self.assertEqual(profile["target_lemma"], "sameword")
+        self.assertEqual(profile["target_node_ids"], ["sameword#noun", "sameword#verb"])
+        self.assertEqual(profile["target_pos"], ["noun", "verb"])
+        self.assertEqual(set(profile["all_incoming_edge_ids"]), {"e1", "e2"})
 
     def test_clean_and_review_required_are_separate_buckets(self):
         rows = [
@@ -78,6 +91,13 @@ class AffixReviewSampleTests(unittest.TestCase):
         self.assertEqual(profile["pilot_parent_node_ids"], ["kind#noun", "kindly#noun"])
         self.assertEqual(payload["stats"]["sampled_target_count"], 1)
         self.assertEqual(payload["stats"]["sampled_incoming_edge_count"], 2)
+
+    def test_unresolved_base_shape_reason_is_anomaly(self):
+        row = edge("e1", "crticial", "uncritical", "prefix", "un",
+                   status="review_required", review_required=True,
+                   reasons=["prefix_relation_base_not_found_in_target"])
+        payload = build_sample([row])
+        self.assertEqual(payload["targets"][0]["primary_stratum"], "source_or_endpoint_anomaly")
 
     def test_source_anomaly_takes_precedence_and_is_flagged(self):
         row = edge("e1", "pre", "preword", "prefix", "pre",
@@ -119,7 +139,7 @@ class AffixReviewSampleTests(unittest.TestCase):
         ]
         payload = build_sample(rows)
         profile = next(item for item in payload["targets"]
-                       if item["target_node_id"] == "unkind#noun")
+                       if item["target_lemma"] == "unkind")
         self.assertIn("e3", profile["all_incoming_edge_ids"])
         retained = [item for item in payload["incoming_edges"]
                     if item["edge"]["edge_id"] == "e3"]

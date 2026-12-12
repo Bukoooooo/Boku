@@ -208,22 +208,26 @@
       "cautions": [
         "segment_roles is null in the supplied split schema; role-like labels are in segment_pos.",
         "Coverage is skewed toward documented lexemes; historical/etymological segmentation may occur.",
-        "The extra val file is not part of the official v7 train/validation/test split set: it has only word/segments columns, 28,398 rows, and 26,283 rows are not exact word+segmentation matches to any official split. Keep it excluded pending source provenance."
+        "The extra val file is not part of the official v7 train/validation/test split set: it has only word/segments columns, 28,398 rows, and 26,283 rows are not exact word+segmentation matches to any official split. Keep it excluded pending source provenance.",
+        "The extra private val file (SHA-256 83324245b4bd2ff75a322132a7b2cc0a9b1de7f7ae365528827d0c5f0a71ffdb; 28,398 rows; columns only word/segments) is not an official split duplicate: 2,115 exact word+segmentation rows match official splits, 25,272 shared words have no exact segmentation match, and 997 unique words are absent from official splits. It has no segment_roles/segment_pos/source/subcategory metadata and remains excluded pending provenance."
       ],
       "normalization_coverage": {
-        "official_train_rows": 291315,
-        "official_validation_rows": 36417,
-        "official_test_rows": 36421,
-        "official_total_rows": 364153,
-        "extra_val_path": "MorphoSeg-English/MorphoSeg English/val-00000-of-00001.parquet",
-        "extra_val_size_bytes": 555527,
-        "extra_val_sha256": "83324245b4bd2ff75a322132a7b2cc0a9b1de7f7ae365528827d0c5f0a71ffdb",
-        "extra_val_rows": 28398,
-        "extra_val_unique_words": 28388,
-        "extra_val_exact_row_segmentation_matches_official_splits": 2115,
-        "extra_val_rows_not_in_any_official_split": 26283,
-        "extra_val_unique_words_absent_from_official_splits": 997,
-        "shared_words_without_exact_segmentation_match": 25272
+        "official_splits": {
+          "train_rows": 291315,
+          "validation_rows": 36417,
+          "test_rows": 36421,
+          "total_rows": 364153,
+          "verified_upstream_v7": true
+        },
+        "extra_val": {
+          "rows": 28398,
+          "unique_words": 28388,
+          "exact_word_segmentation_rows_matching_official": 2115,
+          "shared_words_with_no_exact_segmentation_match": 25272,
+          "unique_words_absent_from_official": 997,
+          "raw_rows_exported": false,
+          "status": "excluded_pending_provenance"
+        }
       }
     },
     {

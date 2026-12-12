@@ -669,3 +669,26 @@ The file is not a duplicate of an official split and is not demonstrably from th
 ## MorphoSeg extra val file comparison resolved as non-official
 
 The private HF snapshot contains an additional file `MorphoSeg-English/MorphoSeg English/val-00000-of-00001.parquet` (555,527 bytes, SHA-256 `83324245b4bd2ff75a322132a7b2cc0a9b1de7f7ae365528827d0c5f0a71ffdb`). It has 28,398 rows and only `word` and `segments` columns, unlike the official v7 splits with role/source metadata. Compared using common columns, only 2,115 row+segmentation pairs match the official train/validation/test union; 26,283 rows do not. Of 28,388 unique words, 997 are absent from official splits and 25,272 shared words have no exact segmentation match. The file is therefore not a duplicate or a simple subset of the official v7 splits. Keep it excluded until its separate source/release is identified.
+
+
+## General normalization preview verified (2026-12-13)
+
+Run `49038572284` completed successfully. The aggregate artifact reports **771,594 candidate assertions** for 10,993 target words. The schema validation step, per-assertion validation and artifact upload all passed. No assertion JSONL was written; no candidate was approved or imported.
+
+| Source / assertion kind | Count |
+|---|---:|
+| Linguabase family candidates (core target anchors) | 169,180 |
+| MorphyNet derivations | 92,107 |
+| UniMorph derivations | 92,106 |
+| UniMorph inflections | 33,545 |
+| UniMorph segmentations | 33,496 |
+| Open English WordNet definitions | 39,984 |
+| Open English WordNet semantic relations | 254,352 |
+| Linguabase definitions (core plus unique full fallback) | 9,629 |
+| MorphoSeg segmentations | 9,550 |
+| Fixie segmentations | 2,871 |
+| CatVar family candidates | 13,249 |
+
+Other emitted assertion groups: Fixie morpheme entries 6,260; MorphoSeg morpheme entries 13,611; MorphyNet morpheme entries 1,654. MorphyNet and UniMorph derivation counts share lineage and must not be treated as independent corroboration. The corrected Linguabase scope filter skipped 345,891 external-anchor rows and emitted only 169,180 target-anchor edges.
+
+Issue counts: 2,639 core definition rows and 117 full-fallback rows withheld due to duplicate word keys; 524 Linguabase self-relations excluded; two malformed UniMorph segmentation rows queued. The review queue contains 2,758 locator/hash-only items (2,639 core definition rows, 117 fallback rows, two malformed UniMorph rows), with no lexical forms or source payloads.

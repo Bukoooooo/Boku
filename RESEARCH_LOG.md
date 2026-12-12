@@ -1363,3 +1363,16 @@ Added `docs/WEAR_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 77 candidates.
 ## 2026-12-12: tear-family lexical and POS audit
 
 Added `docs/TEAR_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 64 candidates. Two active: `tear`, `torn`; both have POS metadata. No metadata-only candidates. Report separates the ripping verb from the crying-tear noun and their separate derivatives. No production changes.
+
+
+## 2026-12-12: bear-family lexical and POS audit
+
+Added `docs/BEAR_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 89 candidates. Five active: `bear`, `bore`, `born`, `bearing`, `bearer`; all have POS metadata. `forbearance` is metadata-only. Report distinguishes born/borne and the animal noun bear from the verb. No production changes.
+
+## 2026-12-12: bite-family lexical and POS audit
+
+Added `docs/BITE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 55 candidates. Three active: `bite`, `bit`, `biting`; all have POS metadata. No metadata-only candidates. Report distinguishes irregular inflection, bit noun senses, biter and compounds. No production changes.
+
+## 2026-12-12: blow-family lexical and POS audit
+
+Added `docs/BLOW_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 94 candidates. Three active: `blow`, `blown`, `blowing`; all have POS metadata. No metadata-only candidates. Report distinguishes the two Old English blow verbs (air movement vs blossom) and their overlapping forms. No production changes.

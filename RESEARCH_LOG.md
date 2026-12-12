@@ -978,3 +978,8 @@ Added `docs/EDUCATE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Four of thi
 ## 2026-12-12: Nation family lexical/POS audit
 
 Added `docs/NATION_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Six of fifteen seed forms are active with POS metadata. The report distinguishes the historical Old French/Latin borrowing `nation`, the `national` derivative branch, Bentham's `international` coinage, and the `nationalize` / `denationalize` branches. POS and sense distinctions are retained; no production data or `main` changes.
+
+
+## 2026-12-12: Connect family lexical/POS audit
+
+Added `docs/CONNECT_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Six of fifteen unique forms are active with POS metadata. The report distinguishes the Latin/Old French history of `connect` and `connection` from English suffixal and prefixal formations, preserves `connective → connectivity`, and keeps participles separate from lexicalized adjectives. No production data or `main` changes.

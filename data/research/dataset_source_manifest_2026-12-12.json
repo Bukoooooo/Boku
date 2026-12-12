@@ -121,7 +121,8 @@
         "The upstream vocabulary README defines word as the primary key for the release, but 1,307 Boku-targeted core headwords are duplicated in vocabulary and the same duplicate set recurs in associations, senses and scores_labels. This violates the documented key contract and can multiply joins; affected rows remain quarantined.",
         "The word_families README says core is additionally cleaned using string-similarity filtering and is higher-quality than full; full is a merged superset and may retain look-alike relatives not reached by the audit. Prefer core for precision; keep full as an explicit exploratory option.",
         "The default Boku family expansion adapter now uses the cleaned core tier and Boku target anchors only; inbound edges from external anchors and the lower-precision full tier require explicit exploratory options.",
-        "Extended duplicate audit: sense_associations has 2,112 duplicated (word,sense) keys (4,255 rows; all lists conflict) and 4,863 unmatched sense labels; topics has 2,842 repeated (headword,sense) keys (9,921 rows, up to 63 per key), whose multiple source-topic variants must be preserved separately, not merged."
+        "Extended duplicate audit: sense_associations has 2,112 duplicated (word,sense) keys (4,255 rows; all lists conflict) and 4,863 unmatched sense labels; topics has 2,842 repeated (headword,sense) keys (9,921 rows, up to 63 per key), whose multiple source-topic variants must be preserved separately, not merged.",
+        "Definitions.core and definitions.full differ for 4,785 shared target words. The normalizer defaults to unique core rows, with full used only for 42 full-only words having exactly one row; 1,307 duplicate core keys and 57 duplicate full-only keys remain review-only."
       ],
       "normalization_coverage": {
         "normalized_features": [
@@ -148,7 +149,15 @@
         "full_target_anchor_edges_optional": 297887,
         "core_unique_new_candidate_forms_hashed": 71493,
         "core_unique_existing_target_relative_forms_hashed": 8385,
-        "full_unique_new_candidate_forms_hashed_optional": 115632
+        "full_unique_new_candidate_forms_hashed_optional": 115632,
+        "definition_default_tier": "core_with_full_fallback",
+        "definition_core_unique_target_words": 9587,
+        "definition_core_duplicate_keys": 1307,
+        "definition_core_duplicate_conflicting_keys": 1289,
+        "definition_full_only_target_words": 99,
+        "definition_full_only_unique_fallback_words": 42,
+        "definition_full_only_duplicate_keys": 57,
+        "definition_expected_unique_output_words": 9629
       }
     },
     {

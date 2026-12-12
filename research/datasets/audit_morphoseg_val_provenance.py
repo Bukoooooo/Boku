@@ -78,6 +78,26 @@ split_paths = {
                 if re.search(rf"/{name}-[^/]+\.parquet$", path.casefold())), None)
     for name in ("train", "validation", "test")
 }
+readme_path = next((path for path in morpho if Path(path).name.casefold()=="readme.md"),None)
+tracked_paths = [p for p in [*split_paths.values(),*val_paths,readme_path] if p]
+file_history = {}
+for info in api.get_paths_info(repo_id=REPO,paths=tracked_paths,repo_type="dataset",
+                               revision=REVISION,token=TOKEN):
+    commit=getattr(info,"last_commit",None)
+    file_history[info.path]={
+      "last_commit_id":getattr(commit,"commit_id",None) or getattr(commit,"oid",None),
+      "last_commit_date":str(getattr(commit,"created_at",None) or getattr(commit,"date",None))
+        if commit else None
+    }
+readme_mentions = {"readme_path":readme_path,"mentions_extra_val_filename":False,
+                   "mentions_val_split_word":False}
+if readme_path:
+    readme_local=hf_hub_download(repo_id=REPO,repo_type="dataset",filename=readme_path,
+      revision=REVISION,token=TOKEN)
+    readme_text=Path(readme_local).read_text(encoding="utf-8",errors="replace")
+    readme_mentions["mentions_extra_val_filename"]=bool(re.search(
+      r"val-00000-of-00001\\.parquet|(?:^|[/\\s])val\\.parquet(?:$|[/\\s])",readme_text,re.I))
+    readme_mentions["mentions_val_split_word"]=bool(re.search(r"\\bval\\b",readme_text,re.I))
 
 results = []
 split_cache = {}
@@ -194,6 +214,7 @@ report = {
     "generated_at_utc": datetime.now(timezone.utc).isoformat(),
     "source_revision": REVISION, "morphoseg_files": sorted(morpho),
     "official_splits": split_paths, "extra_val_candidates": len(val_paths),
+    "file_history": file_history, "readme_mentions": readme_mentions,
     "file_results": results, "raw_lexical_rows_exported": False,
     "interpretation": "File metadata, hashes, schemas and exact row-hash overlap counts only. "
                       "Where schemas differ, comparisons use only common columns with matching types. "

@@ -1311,3 +1311,16 @@ Added `docs/LEARN_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 56 candidates
 ## 2026-12-12: catch-family lexical and POS audit
 
 Added `docs/CATCH_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 61 candidates. Two active: `catch`, `catching`; both have POS metadata. `caught` is metadata-only with verb/adjective POS. Report covers French/Latin origin, irregular caught form, catcher agent noun, and compound lookalikes. No production changes.
+
+
+## 2026-12-12: choose-family lexical and POS audit
+
+Added `docs/CHOOSE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 53 candidates. Three active: `choose`, `chosen`, `choice`; all have POS metadata. Report distinguishes irregular choose/chose/chosen inflection from the historical, only remotely related choice noun/adjective branch. No production changes.
+
+## 2026-12-12: throw-family lexical and POS audit
+
+Added `docs/THROW_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 60 candidates. Two active: `throw`, `thrown`; both have POS metadata. Report distinguishes throw/threw/thrown inflection, agent noun thrower, and phrase-derived compounds. No production changes.
+
+## 2026-12-12: fly-family lexical and POS audit
+
+Added `docs/FLY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 77 candidates. Three active: `fly`, `flies`, `flying`; all have POS metadata. No metadata-only candidates. Report disambiguates the two historical verbs fly (soar/flee) and the insect noun, with distinct modern paradigms. No production changes.

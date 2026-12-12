@@ -928,3 +928,8 @@ Added `docs/GOVERN_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Exact Boku r
 ## 2026-12-12: Write family lexical/POS audit
 
 Added `docs/WRITE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Exact Boku reconciliation finds *write*, *writer*, *writing*, and *written* active with POS metadata; *rewrite* and *rewriting* are absent. Research distinguishes the inherited verb, historical agent noun, lexicalized verbal noun, participial inflection, and *re- + write* derivative. No production data or `main` changes.
+
+
+## 2026-12-12: Read family lexical/POS audit
+
+Added `docs/READ_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Exact Boku reconciliation finds *read*, *reader*, and *reading* active with POS metadata; *readable*, *unreadable*, and *reread* are absent. Research preserves noun/verb distinctions, historical formation of *reader*, lexicalized noun *reading*, and transparent derivational pathways for *readable*, *unreadable*, *readability*, *reread*, and *misread*. No production data or `main` changes.

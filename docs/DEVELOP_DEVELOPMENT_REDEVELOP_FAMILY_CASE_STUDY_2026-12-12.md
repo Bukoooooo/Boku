@@ -11,7 +11,7 @@
 | development | noun | 1756, from develop + -ment. | Explicit English derivation from the verb. |
 | developer | noun | 1833, agent noun from develop. | Explicit English agent noun. |
 | developmental | adjective | 1830, from development + -al. | Explicit noun-to-adjective formation. |
-| developmentally | adverb | Seed form; not directly checked in this pass. | Candidate developmental#adjective → developmentally#adverb; hold pending source/POS verification. |
+| developmentally | adverb | Wiktionary explicitly gives developmental + -ly. | Direct developmental#adjective → developmentally#adverb. |
 | redevelop | verb | 1852, explicitly re- “again” + develop. | Strong English prefixal candidate develop#verb → redevelop#verb. |
 | redevelopment | noun | 1830, from re- + development. | Strong noun-based prefixal candidate development#noun → redevelopment#noun; attested earlier than redevelop. |
 | underdeveloped | adjective | 1892, from under + past participle of develop. | Typed prefix-plus-participle relation; distinguish inflectional participle from lexicalized adjective. |
@@ -53,3 +53,4 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [redevelopment](https://www.etymonline.com/word/redevelopment)
 - [underdeveloped](https://www.etymonline.com/word/under-developed)
 - [undeveloped](https://www.etymonline.com/word/undeveloped)
+- [developmentally](https://en.wiktionary.org/wiki/developmentally)

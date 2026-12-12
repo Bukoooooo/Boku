@@ -1779,3 +1779,16 @@ Added `docs/COLD_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 168 candidates
 ## 2026-12-12: warm-family lexical and POS audit
 
 Added `docs/WARM_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 101 candidates. Three active: `warm`, `warmth`, `warming`; all have POS metadata. Report distinguishes Old English wearm, warmth's inherited -th formation, warm/war ming verb, and compounds. No production changes.
+
+
+## 2026-12-12: start-family lexical and POS audit
+
+Added `docs/START_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 111 candidates. Three active: `start`, `starting`, `startled`; all have POS metadata. No metadata-only candidates. Report records Old English/Proto-Germanic leap sense, startup from start up, and startle as a frequentative branch. No production changes.
+
+## 2026-12-12: stop-family lexical and POS audit
+
+Added `docs/STOP_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 105 candidates. Three active: `stop`, `stopped`, `stopping`; all have POS metadata. No metadata-only candidates. Report records West Germanic/possible Vulgar Latin origin, stopper as absent agent noun, stopover phrase noun and compounds. No production changes.
+
+## 2026-12-12: continue-family lexical and POS audit
+
+Added `docs/CONTINUE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 88 candidates. Seven active: `continue`, `continued`, `continuing`, `continuously`, `continuous`, `continuity`, `continuance`; all have POS metadata. No metadata-only candidates. Report distinguishes Latin continuare/continuus and French/Latin noun/adjective borrowings from productive suffixation. No production changes.

@@ -346,3 +346,6 @@ Linguabase semantic normalization run 49039638506 passed with 0 schema failures 
 
 
 The corrected CSV member parser passed on all 72,802 categories rows: 3,623,325 full member entries parsed, every parsed count matched n_members, and the review queue was empty. The full category member field contains 679,490 occurrences of Boku target words spanning 10,745 unique target words. members_core and members_loose also parsed on all rows (1,329,096 and 1,353,059 entries respectively), but their target coverage remains withheld until subset reconciliation. A follow-up run now adds opposite_pairs topic_a_members/topic_b_members to target coverage scanning.
+
+
+The follow-up grouping audit also validated all 5,443,845 category-antonym rating tokens across opposite_names and opposite_members as integers 1–7, with zero malformed tokens. After stripping the documented :rating suffix, opposite_members contains 793,609 Boku-target occurrences across 10,513 unique target words. In opposite_pairs, topic_a_members contains 835,118 target occurrences across 10,846 unique words, and topic_b_members contains 894,295 occurrences across 10,779 unique words. The grouping audit review queue remains empty.

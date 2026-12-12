@@ -708,7 +708,7 @@ def main():
         "assertion_jsonl_written":bool(out_path),
         "schema_validation":"every emitted assertion is checked against dataset-assertion.schema.json",
         "automatic_approval":False,
-        "blocked_sources":{"etymology_db":"The actual etymology relationship export is absent from the private repository.",
+        "blocked_sources":{"etymology_db":"Handled by the separate upstream-verified Etymology-DB normalization preview workflow; not yet merged into the general private-HF normalizer.",
                            "open_english_wordnet":"Sense-linked definitions and synset semantic relations are parsed; sense-level assertions remain unreviewed."},
         "note":"Aggregate-only by default. Assertions are unreviewed candidates and are not imported into Boku production data."
     }

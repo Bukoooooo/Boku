@@ -1358,3 +1358,12 @@
 - Verified *beautify* as a verb from *beauty + -fy*, *beauteous* as a literary adjective from *beauty + -ous*, and *beautician* as a professional noun with a *technician*-modeled ending.
 - Preserved competing source analyses for *beautification* rather than forcing a single immediate-base edge.
 - No vocabulary, POS metadata, family membership, graph edge, human decision, or production data changed.
+
+
+## 2026-12-12: Create-family recreate/procreate sense and direction follow-up
+
+- Added [CREATE_RECREATE_PROCREATE_SENSE_DIRECTION_FOLLOWUP_2026-12-12.md](CREATE_RECREATE_PROCREATE_SENSE_DIRECTION_FOLLOWUP_2026-12-12.md).
+- Separated the refresh/restore and create-anew senses of *recreate*, including the historical possibility of reanalysis, and distinguished the leisure/refreshment noun *recreation* from *re-creation* meaning a new creation.
+- Confirmed *recreational* is based on the leisure/refreshment noun *recreation*, with *recreationally* as a related adverb candidate.
+- Preserved the unresolved *procreate* pathway (possible back-formation from *procreation* or Latin-derived form); retained the supported *procreate → procreative* candidate.
+- Research-only. No vocabulary, POS metadata, morphology annotations, family memberships, graph edges, approvals, or production data changed.

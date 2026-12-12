@@ -16070,7 +16070,8 @@
       "adverb",
       "noun",
       "verb"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "miami": {
     "syllables": 3,
@@ -18012,7 +18013,8 @@
     "pos": [
       "adjective",
       "noun"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "potato": {
     "syllables": 3,
@@ -18751,7 +18753,8 @@
     "pos": [
       "adjective",
       "verb"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "economy": {
     "syllables": 4,
@@ -19440,7 +19443,8 @@
       "adjective",
       "noun",
       "verb"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "aircraft": {
     "syllables": 2,
@@ -26422,7 +26426,8 @@
     "pos": [
       "noun",
       "verb"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "choke": {
     "syllables": 1,
@@ -28488,7 +28493,8 @@
     "syllables": 3,
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "mint": {
     "syllables": 1,
@@ -31437,7 +31443,8 @@
     "pos": [
       "noun",
       "verb"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "tang": {
     "syllables": 1,
@@ -32119,7 +32126,8 @@
     "syllables": 1,
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "medieval": {
     "syllables": 3,
@@ -34139,7 +34147,8 @@
     "syllables": 4,
     "pos": [
       "noun"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "appealing": {
     "syllables": 3,
@@ -34188,7 +34197,8 @@
     "syllables": 4,
     "pos": [
       "noun"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "approach": {
     "syllables": 2,
@@ -37456,7 +37466,8 @@
     "syllables": 3,
     "pos": [
       "noun"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "default": {
     "syllables": 2,
@@ -38161,7 +38172,8 @@
     "syllables": 4,
     "pos": [
       "noun"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "dispute": {
     "syllables": 2,
@@ -39976,7 +39988,8 @@
     "syllables": 4,
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "formulate": {
     "syllables": 3,
@@ -41539,7 +41552,8 @@
     "syllables": 3,
     "pos": [
       "noun"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "inferior": {
     "syllables": 4,
@@ -42902,7 +42916,8 @@
     "syllables": 2,
     "pos": [
       "noun"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "mainstream": {
     "syllables": 2,
@@ -43282,7 +43297,8 @@
     "pos": [
       "adjective",
       "noun"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "melbourne": {
     "syllables": 2,
@@ -46757,7 +46773,8 @@
     "syllables": 3,
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "remainder": {
     "syllables": 3,
@@ -47476,7 +47493,8 @@
     "syllables": 3,
     "pos": [
       "noun"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "sculpture": {
     "syllables": 2,
@@ -51581,7 +51599,8 @@
     "syllables": 4,
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "ammonium": {
     "syllables": 4,
@@ -52213,13 +52232,15 @@
     "syllables": 2,
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "arduous": {
     "syllables": 3,
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "argentine": {
     "syllables": 3,
@@ -52753,7 +52774,8 @@
     "syllables": 2,
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "authentication": {
     "syllables": 5,
@@ -53338,7 +53360,8 @@
     "syllables": 4,
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "bengali": {
     "syllables": 3,
@@ -56127,7 +56150,8 @@
     "pos": [
       "noun",
       "verb"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "conjugate": {
     "syllables": 3,
@@ -56674,7 +56698,8 @@
     "pos": [
       "noun",
       "verb"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "counteract": {
     "syllables": 3,
@@ -56722,7 +56747,8 @@
     "syllables": 1,
     "pos": [
       "noun"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "covert": {
     "syllables": 2,
@@ -57555,7 +57581,8 @@
     "pos": [
       "adjective",
       "verb"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "desperation": {
     "syllables": 4,
@@ -57574,7 +57601,8 @@
     "syllables": 3,
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "destroyer": {
     "syllables": 3,
@@ -58825,7 +58853,8 @@
     "pos": [
       "adjective",
       "noun"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "eclectic": {
     "syllables": 3,
@@ -59065,7 +59094,8 @@
     "syllables": 3,
     "pos": [
       "noun"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "eloquent": {
     "syllables": 3,
@@ -59077,7 +59107,8 @@
     "syllables": 3,
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "embargo": {
     "syllables": 3,
@@ -59276,7 +59307,8 @@
     "pos": [
       "noun",
       "verb"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "endemic": {
     "syllables": 3,
@@ -59951,7 +59983,8 @@
     "syllables": 3,
     "pos": [
       "noun"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "excused": {
     "syllables": 2,
@@ -60393,7 +60426,8 @@
     "syllables": 2,
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "feeder": {
     "syllables": 2,
@@ -60447,7 +60481,8 @@
     "syllables": 2,
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "feudalism": {
     "syllables": 4,
@@ -61079,7 +61114,8 @@
     "syllables": 2,
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "fraternal": {
     "syllables": 3,
@@ -61956,7 +61992,8 @@
     "pos": [
       "adjective",
       "noun"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "grounding": {
     "syllables": 2,
@@ -63099,7 +63136,8 @@
     "syllables": 2,
     "pos": [
       "noun"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "abrasive": {
     "syllables": 3,
@@ -63384,7 +63422,9 @@
   "avarice": {
     "pos": [
       "noun"
-    ]
+    ],
+    "syllables": 3,
+    "syllablesEstimated": true
   },
   "averse": {
     "syllables": 2,
@@ -63953,7 +63993,8 @@
     "syllables": 2,
     "pos": [
       "verb"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "disclaim": {
     "syllables": 2,
@@ -63977,7 +64018,8 @@
     "syllables": 2,
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "dismantle": {
     "syllables": 3,
@@ -64519,7 +64561,8 @@
     "pos": [
       "noun",
       "adjective"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "halcyon": {
     "pos": [
@@ -64534,14 +64577,17 @@
   "haughty": {
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllables": 2,
+    "syllablesEstimated": true
   },
   "heed": {
     "syllables": 1,
     "pos": [
       "noun",
       "verb"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "heinous": {
     "syllables": 2,
@@ -64768,7 +64814,9 @@
   "indignant": {
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllables": 3,
+    "syllablesEstimated": true
   },
   "inept": {
     "syllables": 2,
@@ -64863,7 +64911,8 @@
     "syllables": 3,
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "insular": {
     "pos": [
@@ -65309,7 +65358,9 @@
   "ominous": {
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllables": 3,
+    "syllablesEstimated": true
   },
   "omnipotent": {
     "pos": [
@@ -65427,7 +65478,8 @@
     "syllables": 3,
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "permeate": {
     "syllables": 3,
@@ -65872,7 +65924,8 @@
     "syllables": 3,
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "resonant": {
     "syllables": 3,
@@ -65885,7 +65938,8 @@
     "pos": [
       "noun",
       "verb"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "restitution": {
     "syllables": 4,
@@ -66111,7 +66165,9 @@
   "sublime": {
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllables": 2,
+    "syllablesEstimated": true
   },
   "submissive": {
     "syllables": 3,
@@ -66190,7 +66246,9 @@
   "taciturn": {
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllables": 3,
+    "syllablesEstimated": true
   },
   "tantamount": {
     "pos": [
@@ -66328,7 +66386,8 @@
     "syllables": 4,
     "pos": [
       "noun"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "trite": {
     "pos": [
@@ -66497,7 +66556,8 @@
     "syllables": 3,
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "vilify": {
     "pos": [
@@ -66540,7 +66600,9 @@
   "vivacious": {
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllables": 3,
+    "syllablesEstimated": true
   },
   "voluminous": {
     "syllables": 4,
@@ -66551,7 +66613,9 @@
   "voracious": {
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllables": 3,
+    "syllablesEstimated": true
   },
   "wanton": {
     "syllables": 2,
@@ -68713,7 +68777,9 @@
   "miserly": {
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllables": 3,
+    "syllablesEstimated": true
   },
   "epicurean": {
     "pos": [
@@ -69023,7 +69089,9 @@
   "leviathan": {
     "pos": [
       "noun"
-    ]
+    ],
+    "syllables": 4,
+    "syllablesEstimated": true
   },
   "pestilence": {
     "pos": [
@@ -69258,7 +69326,9 @@
   "maelstrom": {
     "pos": [
       "noun"
-    ]
+    ],
+    "syllables": 2,
+    "syllablesEstimated": true
   },
   "mecca": {
     "pos": [
@@ -69748,7 +69818,9 @@
   "perplexed": {
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllables": 2,
+    "syllablesEstimated": true
   },
   "poised": {
     "pos": [
@@ -69873,7 +69945,9 @@
   "shrewd": {
     "pos": [
       "adjective"
-    ]
+    ],
+    "syllables": 1,
+    "syllablesEstimated": true
   },
   "benediction": {
     "pos": [
@@ -69883,7 +69957,9 @@
   "benefactor": {
     "pos": [
       "noun"
-    ]
+    ],
+    "syllables": 4,
+    "syllablesEstimated": true
   },
   "malady": {
     "pos": [

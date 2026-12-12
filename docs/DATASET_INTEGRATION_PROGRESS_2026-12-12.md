@@ -69,3 +69,8 @@ The README audit distinguishes four resource classes: axis-rated word antonyms; 
 
 
 Linguabase safety-label documentation is now understood: sensitivity is scored 1–5 with 5 meaning less sensitive/safer; content rating is G/PG/PG-13/R/X/NR; some late-added phrases have only content ratings and null remaining scores. All scores are model estimates. Missing labels must not be treated as safe. A target-scoped aggregate audit is running to measure actual Boku coverage and distributions.
+
+
+## Linguabase data-quality blocker
+
+Target-scoped semantic scans found 10,894 unique target words with core associations/senses/safety labels and 10,793 with antonym rows. Sense-association labels matched the word's sense inventory in 68,305 of 73,168 target rows (93.35%), below the README's 99% overall figure. More importantly, the same 1,307 target headwords are duplicated in the Linguabase vocabulary, associations, senses and scores_labels core tables. All duplicated vocabulary and association keys have conflicting payloads; senses and safety labels also have many conflicts. Antonym keys are duplicated for 756 of those words. These rows must be retained and reconciled by source row, not arbitrarily collapsed.

@@ -938,3 +938,8 @@ Added `docs/READ_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Exact Boku rec
 ## 2026-12-12: Separate family lexical/POS audit
 
 Added `docs/SEPARATE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Exact Boku reconciliation finds all eight curated spellings (*separate*, *separately*, *separation*, *separable*, *inseparable*, *inseparably*, *separability*, *inseparability*) active with POS metadata. Research preserves historical Latin/Old French borrowing paths and separates English suffix formations from inherited or borrowed forms. No production data or `main` changes.
+
+
+## 2026-12-12: Necessary family lexical/POS audit
+
+Added `docs/NECESSARY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Exact Boku reconciliation finds *necessary*, *necessarily*, *unnecessary*, and *necessity* active with POS metadata; *necessitate*, *necessitous*, *necessitously*, and *unnecessariness* are absent. Research distinguishes Latin/French borrowings from modern English suffix and prefix formations, and keeps inflections separate. No production data or `main` changes.

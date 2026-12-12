@@ -1231,3 +1231,11 @@
 - Wiktionary explicitly analyzes *learnability* as learn + -ability, not learnable + -ity. Updated the immediate-base analysis accordingly.
 - Verified *learnedness* = learned + -ness and *learnedly* = learned + -ly.
 - Updated the learn-family case study and primary evidence ledger. All human decisions remain pending.
+
+
+## 2026-12-12: Play / work lexical and POS spot-check
+
+- Added [PLAY_WORK_LEXICAL_POS_SPOT_CHECK_2026-12-12.md](PLAY_WORK_LEXICAL_POS_SPOT_CHECK_2026-12-12.md).
+- Confirmed *playfully* = playful + -ly and *playfulness* = playful + -ness. Preserved two Wiktionary analyses for *playability* (play + -ability or playable + -ity).
+- Confirmed *workability* = work + -ability, *workableness* = workable + -ness, and *workably* = workable + -ly. Also confirmed *workwoman* = work + -woman, *workless* = work + -less, and *worklessness* = workless + -ness.
+- Added source rows to the primary named-family evidence ledger. All human decisions remain pending; no graph edges, seed memberships, or production data changed.

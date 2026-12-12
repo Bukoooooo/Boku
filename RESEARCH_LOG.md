@@ -1840,3 +1840,16 @@ Added `docs/DRINK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 110 candidate
 ## 2026-12-12: cook-family lexical and POS audit
 
 Added `docs/COOK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 116 candidates. Three active: `cook`, `cooked`, `cooking`; all have POS metadata. No metadata-only candidates. Report records Latin coquus origin, noun-to-verb development, cooker as absent agent/instrument noun, cookery and compounds. No production changes.
+
+
+## 2026-12-12: sleep-family lexical and POS audit
+
+Added `docs/SLEEP_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 112 candidates. Three active: `sleep`, `sleeping`, `sleepy`; all have POS metadata. Report records Old English slæpan/slæp, slept paradigm, sleeper agent noun, sleepy/sleepless branches and compounds. No production changes.
+
+## 2026-12-12: wake-family lexical and POS audit
+
+Added `docs/WAKE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 102 candidates. Two active: `wake`, `waking`; both have POS metadata. Report distinguishes the Old English verb merger, woke/woken forms, wakeful branch, and ship's wake as a separate borrowing. No production changes.
+
+## 2026-12-12: dream-family lexical and POS audit
+
+Added `docs/DREAM_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 120 candidates. Three active: `dream`, `dreamed`, `dreamer`; all have POS metadata. Report records the Old English dream “joy/music” sense and Middle English sleep-vision shift, dream/dreamt variants, dreamer agent noun, and compound branches. No production changes.

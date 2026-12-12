@@ -1017,3 +1017,11 @@ Added `docs/EMPLOY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Six of fifte
 - Active: `communicate` (verb), `communication` (noun), `communicative` (adjective); all have POS metadata. Seventeen checked forms are absent from both active vocabulary and metadata.
 - Preserved the historical French/Latin borrowings and separated them from English derivatives `communicatively` and `communicativeness`, and prefixal `telecommunicate`. `communicator` retains competing historical/reanalysis accounts; `telecommunicator` and other unsupported candidates remain pending.
 - No vocabulary, metadata, memberships, graph edges, human decisions, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Manage-family lexical/POS audit
+
+- Added `docs/MANAGE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` with twenty-one exact vocabulary/POS checks and source-led immediate-base distinctions.
+- Active: `manage` (verb), `management` (noun), `managerial` (adjective); all have POS metadata. Eighteen checked spellings are absent from both active vocabulary and metadata.
+- Preserved the layered manager/managerial and manageable/manageability branches, distinguished `mismanagement` from `mismanage`, and flagged active `managerial` with absent immediate-base candidate `manager`.
+- No vocabulary, metadata, memberships, graph edges, human decisions, approvals, production data, or `main` changes.

@@ -64,10 +64,13 @@ def audit(name,path,key_columns,value_columns):
         elif all(not isinstance(rows[0]["payload"].get(f),list) for f in diff): classes["scalar_only_conflict"]+=1
         else: classes["mixed_conflict"]+=1
         group_hash=digest({"table":name,"key_columns":key_columns,"key":key,"row_hashes":sorted(r["row_hash"] for r in rows)})
+        reason=("Multiple topic-group records share a headword/sense key; preserve each source row as a separate group candidate and do not collapse by headword/sense."
+                if name=="topics" else
+                "Duplicate payload group retained; inspect private source rows before reconciliation.")
         for r in rows:
             queue.append({"dataset_id":"linguabase","source_file":path,"source_record_locator":f"row:{r['row']}",
               "source_record_hash":r["row_hash"],"duplicate_group_hash":group_hash,
-              "reason":"Duplicate payload group retained; inspect private source rows before reconciliation.","status":"needs_review"})
+              "reason":reason,"status":"needs_review"})
     return {"target_rows":target_rows,"unique_target_keys":len(groups),"duplicate_keys":len(dup),
       "duplicate_rows":sum(len(v) for v in dup.values()),"duplicate_rows_beyond_first":sum(len(v)-1 for v in dup.values()),
       "max_rows_per_key":max((len(v) for v in dup.values()),default=1),"conflict_classes":dict(sorted(classes.items())),
@@ -81,6 +84,7 @@ def main():
     report={"generated_at_utc":datetime.now(timezone.utc).isoformat(),"source_revision":revision,
       "target_word_count":len(targets),"tables":reports,"review_queue_items":len(queue),
       "raw_lexical_forms_or_payloads_exported":False,
+      "table_notes":{"topics":"Repeated (headword,sense) keys can represent distinct topic-group records, not duplicate copies. Preserve each source row and group payload; do not collapse by headword/sense."},
       "interpretation":"Field-difference metrics do not establish which row is correct or authorize merging."}
     out=Path("linguabase-duplicate-payload-audit"); out.mkdir(exist_ok=True)
     (out/"duplicate-payload-audit.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")

@@ -1350,3 +1350,16 @@ Added `docs/LIE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 82 candidates. 
 ## 2026-12-12: lead-family lexical and POS audit
 
 Added `docs/LEAD_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 93 candidates. Four active: `lead`, `leading`, `leader`, `leadership`; all have POS metadata. `misleading` is metadata-only (adjective). Report separates lead (guide) from lead (metal), with pronunciation/sense distinctions and the leader/leadership derivation chain. No production changes.
+
+
+## 2026-12-12: hear-family lexical and POS audit
+
+Added `docs/HEAR_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 57 candidates. Three active: `hear`, `heard`, `hearing`; all have POS metadata. No metadata-only candidates. Report distinguishes the irregular paradigm, hearing verbal noun, overhear/mishear prefixes, and compounds. No production changes.
+
+## 2026-12-12: wear-family lexical and POS audit
+
+Added `docs/WEAR_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 77 candidates. Three active: `wear`, `worn`, `underwear`; all have POS metadata. No metadata-only candidates. Report distinguishes wear/wore/worn, wearable, underwear compound and wearwear compounds. No production changes.
+
+## 2026-12-12: tear-family lexical and POS audit
+
+Added `docs/TEAR_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 64 candidates. Two active: `tear`, `torn`; both have POS metadata. No metadata-only candidates. Report separates the ripping verb from the crying-tear noun and their separate derivatives. No production changes.

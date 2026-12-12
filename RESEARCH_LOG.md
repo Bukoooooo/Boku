@@ -1218,3 +1218,8 @@ Added `docs/RUN_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 79 unique candi
 ## 2026-12-12: put-family lexical and POS audit
 
 Added `docs/PUT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 86 unique candidates against the research snapshots. Active entries: `put`, `putative`, `input`, `output`, `reputation`, `disreputable`, `computer`, `impute`, `deputy`; all have POS metadata. No metadata-only candidates. The report separates direct derivations, inflections, compounds, and historical lookalikes. Research-only; no production vocabulary, metadata, family edges, approvals, or `main` changes.
+
+
+## 2026-12-12: hold-family lexical and POS audit
+
+Added `docs/HOLD_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Audited 64 candidates. Active: `hold`, `held`, `holder`, `behold`, `threshold`; all have POS metadata. Metadata-only: `uphold`. Report distinguishes inflections, direct derivations, compounds, homonyms, and false positives. Research-only, no production data or `main` changes.

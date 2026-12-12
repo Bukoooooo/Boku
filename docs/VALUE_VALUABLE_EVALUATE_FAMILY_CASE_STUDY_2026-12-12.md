@@ -71,3 +71,12 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [devalue](https://www.etymonline.com/word/devalue)
 
 The entry for *evaluate* explicitly preserves the alternative back-formation/borrowing explanation. That uncertainty is retained here rather than resolved by spelling.
+
+
+## Additional named-seed form
+
+| Form | POS | Evidence / immediate base | Treatment |
+|---|---|---|---|
+| evaluator | noun | Wiktionary records the agent/instrument noun in the evaluate family. | Candidate evaluate#verb → evaluator#noun; verify exact sense and source tier. |
+
+Source: [evaluator](https://en.wiktionary.org/wiki/evaluator).

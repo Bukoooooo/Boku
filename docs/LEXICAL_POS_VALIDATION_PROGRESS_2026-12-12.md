@@ -42,6 +42,7 @@
 | Succeed curated family | `SUCCEED_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 | Vary curated family | `VARY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 | Wonder curated family | `WONDER_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
+| Science / strong / train families | `SCIENCE_STRONG_TRAIN_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 
 The reports above address the high-priority examples in `NAMED_FAMILY_RESEARCH_COVERAGE_AND_NEXT_AUDIT_2026-12-12.md`. They are targeted checks, not a claim that every member of every named family has been exhaustively reviewed.
 
@@ -148,3 +149,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Wonder curated-family follow-up
 
 `WONDER_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` verifies the four curated forms and related variants. It preserves the noun/verb distinction for *wonder*, the historical *wonder + -ful* formation, *wonderment* from the verb plus *-ment*, and the mixed/uncertain history of *wondrous*. Exact Boku lookup finds only *wonder* active; *wonderful* has adjective metadata but no active vocabulary row, while *wonderfully* and *wonderment* are absent from both. No words, metadata, edges, approvals, production data, or `main` changes.
+
+
+## Science / strong / train family follow-up
+
+`SCIENCE_STRONG_TRAIN_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` adds three family audits beyond the 31 named-seed ledger. It preserves *science/scientific* as French/Latin borrowings, records competing immediate-base analyses for *scientist*, treats *strength* as a same-root historical noun related to *strong* and *strengthen* as *strength + -en*, and distinguishes *trainer* (agent) from *trainee* (recipient). Exact Boku reconciliation confirms all active rows in the check have POS metadata; absent forms remain research-only. No words, metadata, memberships, edges, approvals, production data, or `main` changes.

@@ -1041,3 +1041,11 @@ Added `docs/EMPLOY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Six of fifte
 - Active: `play` (noun/verb), `player` (noun), `playing` (noun/verb), and `played` (adjective/verb); all have POS metadata. Ten are absent from both active vocabulary and metadata.
 - Preserved the noun-based `play → playful` branch, verb-based `play → playable/player/replay` branch, competing `playability` analyses, and compound `playmate`.
 - No vocabulary, metadata, memberships, graph edges, human decisions, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Work-family lexical/POS audit
+
+- Added `docs/WORK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` with twenty-six exact vocabulary/POS checks and source-led immediate-base distinctions.
+- Active: `work` (noun/verb), `worker` (noun), `workplace` (noun), `working` (adjective/noun/verb), and `workshop` (noun); all have POS metadata. Twenty-one are absent from both active vocabulary and metadata.
+- Preserved the direct `work + -ability` analysis of `workability`, the `un- + workability` path for `unworkability`, and the distinctions among compounds, blends, prefixal forms, and inflections.
+- No vocabulary, metadata, memberships, graph edges, human decisions, approvals, production data, or `main` changes.

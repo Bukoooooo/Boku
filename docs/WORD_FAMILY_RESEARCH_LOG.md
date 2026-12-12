@@ -1297,3 +1297,11 @@
 
 - Wiktionary explicitly analyzes *unhelpfulness* as unhelpful + -ness, so its immediate base is the adjective *unhelpful*, not directly *help*.
 - Added the source record to the help-family evidence ledger. All decisions remain pending.
+
+
+## 2026-12-12: Resolved produce/connect immediate-base corrections
+
+- Wiktionary confirms *reproduction* = re- + production (noun), not reproduce + -tion; *reproducible* = reproduce + -ible.
+- *Reconnection* = re- + connection (noun), not reconnect + -ion; *connectable* = connect + -able; *unconnected* = un- + connected.
+- Updated the combined produce/connect case study and primary evidence ledger. These corrections preserve immediate bases and distinguish participial forms from direct verb derivatives.
+- All human decisions remain pending; no graph or vocabulary data changed.

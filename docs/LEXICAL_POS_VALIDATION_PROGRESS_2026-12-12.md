@@ -322,3 +322,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Stand / understand / withstand family audit
 
 `STAND_UNDERSTAND_WITHSTAND_LEXICAL_POS_AUDIT_2026-12-12.md` checks 44 unique spellings against the active dataset: 10 active entries, all with POS metadata; 34 absent. `withstand` is a metadata-only verb record, not an active vocabulary row. The audit distinguishes irregular inflection, inherited compounds, `mis-` derivation, lexicalized `outstanding`, the disputed etymology of `standard`, and borrowed `stance` as an ultimate cognate rather than a modern English derivative. No data or graph changes were made.
+
+
+## Hold / behold / withhold / uphold family audit
+
+`HOLD_BEHOLD_WITHHOLD_UPHOLD_LEXICAL_POS_AUDIT_2026-12-12.md` checks 49 unique spellings: five active vocabulary rows, four family entries plus the unrelated control `threshold`; all five have POS metadata. Forty-four forms are absent from active vocabulary. `uphold` is metadata-only (verb). The audit separates irregular inflections, inherited/prefixal compounds, agent nouns, the historical path from `upholdester` to `upholster`, and the false family resemblance in `threshold`. No data or graph changes were made.

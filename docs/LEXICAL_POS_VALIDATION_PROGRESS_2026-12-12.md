@@ -287,3 +287,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Work-family lexical/POS audit
 
 `WORK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks twenty-six spellings against exact active vocabulary/POS metadata. Five (`work`, `worker`, `workplace`, `working`, `workshop`) are active and all five have POS metadata; twenty-one are absent from both vocabulary and metadata. The report distinguishes noun/verb bases, `workability`'s direct `work + -ability` analysis, `unworkability`'s `un- + workability` analysis, compounds, blends, and participial forms. No production data or `main` changes.
+
+
+## Think curated-family follow-up
+
+`THINK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` audits 25 spellings across the think/thought family. Exact Boku reconciliation finds four active forms (`think`, `thought`, `thinking`, `thoughtful`), all with POS metadata; 21 checked spellings are absent from both active vocabulary and metadata. The report distinguishes the irregular `thought` form and noun, layered thought-based adjective branches, prefixal `rethink` / `overthink`, participial forms, compounds, and the remote historical relationship to `thank` without creating a direct modern derivation edge. No production data or `main` changes.

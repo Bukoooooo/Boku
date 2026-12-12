@@ -135,10 +135,11 @@ def flag_review(dataset, path, row_no, raw, reason):
 
 def emit(assertion):
     aid = assertion["assertion_id"]
-    if aid in seen_ids:
-        issues["duplicate_assertion_id"] += 1
-        return
-    seen_ids.add(aid)
+    if out_handle:
+        if aid in seen_ids:
+            issues["duplicate_assertion_id"] += 1
+            return
+        seen_ids.add(aid)
     counts[assertion["source"]["dataset_id"] + ":" + assertion["assertion_kind"]] += 1
     if out_handle:
         out_handle.write(json.dumps(assertion, ensure_ascii=False) + "\n")
@@ -426,6 +427,62 @@ def open_wordnet_definitions():
                                        "examples":record.get("example",[]),"ili":record.get("ili","")},
                         pos_tags=[pos],subject_source_pos=[pos],licence_key="oewn"))
 
+
+def linguabase_family_candidates():
+    path="Linguabase/word_families/word_families.full.parquet"
+    pf=pq.ParquetFile(getfile(path))
+    row_no=0
+    for batch in pf.iter_batches(batch_size=10000,columns=["word","relatives"]):
+        cols=batch.to_pydict()
+        for word,relatives in zip(cols["word"],cols["relatives"]):
+            row_no+=1
+            if not word or not relatives:
+                continue
+            for relative_index,relative in enumerate(relatives):
+                if not relative or norm(relative)==norm(word):
+                    if relative and norm(relative)==norm(word):
+                        issues["linguabase_family_self_relation"]+=1
+                    continue
+                raw=json.dumps([word,relative],ensure_ascii=False)
+                emit(make_assertion("linguabase",path,
+                    f"{row_no}:relative:{relative_index}",raw,"family_candidate",word,
+                    object_form=relative,
+                    relation={"relation_type":"linguabase_broad_family_untyped","direction":"symmetric"},
+                    source_fields={"word":word,"relative":relative},
+                    warnings=["Linguabase family relatives mix inflection, derivation and etymological kin; relation type is intentionally untyped."],
+                    licence_key="linguabase"))
+
+def catvar_family_candidates():
+    for path in ["CatVar/catvar-master/catvar21.signed",
+                 "CatVar/catvar-master/catvar2.prep.signed"]:
+        with open(getfile(path),encoding="utf-8",errors="replace") as h:
+            for row_no,line in enumerate(h,1):
+                members=[]
+                for token in [x.strip() for x in line.strip().split("#") if x.strip()]:
+                    if "_" not in token or "%" not in token:
+                        continue
+                    word,tail=token.rsplit("_",1)
+                    pos=tail.split("%",1)[0]
+                    if word.strip():
+                        members.append((word.strip(),pos.strip()))
+                if len(members)<2:
+                    continue
+                anchor,anchor_pos=members[0]
+                for member_index,(word,pos) in enumerate(members[1:],1):
+                    if norm(anchor)==norm(word):
+                        continue
+                    raw=line.rstrip("\n")
+                    emit(make_assertion("catvar",path,
+                        f"{row_no}:member:{member_index}",raw,"family_candidate",anchor,
+                        object_form=word,
+                        relation={"relation_type":"catvar_cluster_membership","direction":"symmetric"},
+                        source_fields={"cluster_member_count":len(members),"anchor_pos":anchor_pos,
+                                       "member_pos":pos,"cluster_row":row_no},
+                        pos_tags=[anchor_pos,pos],subject_source_pos=[anchor_pos],
+                        object_source_pos=[pos],
+                        warnings=["CatVar cluster membership is a POS/lexical-family candidate, not a guaranteed derivational edge."],
+                        licence_key="catvar"))
+
 def main():
     morphynet()
     unimorph_inflections()
@@ -435,6 +492,8 @@ def main():
     morphoseg()
     linguabase_definitions()
     open_wordnet_definitions()
+    linguabase_family_candidates()
+    catvar_family_candidates()
     if out_handle:
         out_handle.close()
     report = {

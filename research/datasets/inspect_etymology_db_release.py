@@ -45,9 +45,9 @@ def attempt_download(url, tmp):
     if magic!=b"PAR1" and size<2_000_000:
         tmp.seek(0); body=tmp.read().decode("utf-8",errors="replace")
         title=re.search(r"<title[^>]*>(.*?)</title>",body,re.I|re.S)
-        meta["html_title"]=html.unescape(re.sub(r"\\s+"," ",title.group(1)).strip())[:180] if title else None
+        meta["html_title"]=html.unescape(re.sub(r"\s+"," ",title.group(1)).strip())[:180] if title else None
         meta["contains_download_url"]=bool(re.search(r"downloadUrl|download_url",body,re.I))
-        found=re.findall(r'"(?:downloadUrl|download_url)"\\s*:\\s*"([^"]+)"',body,re.I)
+        found=re.findall(r'"(?:downloadUrl|download_url)"\s*:\s*"([^"]+)"',body,re.I)
         meta["embedded_download_candidates"]=len(found)
         meta["_candidates"]=[html.unescape(x).replace("\\u0026","&").replace("\\/", "/") for x in found[:5]]
     response.close()

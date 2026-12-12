@@ -282,3 +282,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Play-family lexical/POS audit
 
 `PLAY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks fourteen spellings against exact active vocabulary/POS metadata. Four (`play`, `player`, `playing`, `played`) are active with POS metadata; ten are absent from both vocabulary and metadata. The report preserves noun/verb distinctions, the separate bases for `playful` and `playable`, the competing `playability` analyses, and the compound status of `playmate`. No production data or `main` changes.
+
+
+## Work-family lexical/POS audit
+
+`WORK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks twenty-six spellings against exact active vocabulary/POS metadata. Six (`work`, `worker`, `workplace`, `working`, `workshop`, plus? ) are active and all have POS metadata; twenty are absent from both vocabulary and metadata. The report distinguishes noun/verb bases, `workability`'s direct `work + -ability` analysis, `unworkability`'s `un- + workability` analysis, compounds, blends, and participial forms. No production data or `main` changes.

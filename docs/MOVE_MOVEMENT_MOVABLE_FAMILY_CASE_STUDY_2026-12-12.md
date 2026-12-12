@@ -75,3 +75,11 @@ Online Etymology Dictionary, accessed 2026-12-12:
 | removalist | noun | Wiktionary explicitly analyzes removal + -ist; regional senses include a person/company specializing in household removals. | Clear derivative of removal#noun, with regional/technical usage labels. |
 
 Source: [removalist](https://en.wiktionary.org/wiki/removalist).
+
+
+## 2026-12-12 lexical/POS follow-up
+
+- Wiktionary explicitly analyzes **movability** as *move + -ability* (noun), although the adjective **movable** has an Old French borrowing history and a surface English reanalysis. Preserve both the historical pathway and the modern morphological analysis rather than overwriting one with the other. [movability](https://en.wiktionary.org/wiki/movability) · [movable](https://en.wiktionary.org/wiki/movable)
+- **Immovably** is explicitly *immovable + -ly* (adverb); **immovability** is *immovable + -ity* (noun). [immovably](https://en.wiktionary.org/wiki/immovably) · [immovability](https://www.etymonline.com/word/immovability)
+- **Unmovably** is explicitly *unmovable + -ly* (adverb), and **unmovable** has separate physical and figurative adjective senses. Do not collapse *unmovable* and *immovable* into one lexical item solely because they are near-synonyms. [unmovably](https://en.wiktionary.org/wiki/unmovably) · [unmovable](https://en.wiktionary.org/wiki/unmovable)
+- These checks clarify immediate bases and POS but do not approve any edge. The distinct historical borrowing and English reanalysis layers remain important.

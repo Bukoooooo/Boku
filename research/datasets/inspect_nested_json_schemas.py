@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Inspect nested JSON object shapes without emitting lexical keys or record values."""
+from __future__ import annotations
+import json, os
+from collections import Counter
+from pathlib import Path
+from huggingface_hub import hf_hub_download, HfApi
+
+REPO="Gwizdo/Boku-Datasets"
+TOKEN=os.environ.get("HF_TOKEN")
+if not TOKEN:
+    raise SystemExit("HF_TOKEN is not configured.")
+api=HfApi(token=TOKEN)
+revision=api.dataset_info(REPO).sha
+
+def local(path):
+    return hf_hub_download(repo_id=REPO,repo_type="dataset",filename=path,
+                           revision=revision,token=TOKEN)
+
+def type_name(x):
+    if x is None: return "null"
+    if isinstance(x,bool): return "boolean"
+    if isinstance(x,int): return "integer"
+    if isinstance(x,float): return "number"
+    if isinstance(x,str): return "string"
+    if isinstance(x,list): return "array"
+    if isinstance(x,dict): return "object"
+    return type(x).__name__
+
+def shape(value,depth=0):
+    result={"type":type_name(value)}
+    if isinstance(value,dict):
+        result["key_count"]=len(value)
+        result["value_type_counts"]=dict(Counter(type_name(v) for v in value.values()))
+        if value and depth<5:
+            child=next((v for v in value.values() if v is not None),None)
+            if child is not None:
+                result["representative_child_shape"]=shape(child,depth+1)
+    elif isinstance(value,list):
+        result["length"]=len(value)
+        result["element_type_counts"]=dict(Counter(type_name(v) for v in value))
+        if value and depth<5:
+            result["representative_element_shape"]=shape(value[0],depth+1)
+    return result
+
+def inspect_lexicon(path):
+    obj=json.load(open(local(path),encoding="utf-8"))
+    out={"path":path,"top_level_keys":sorted(k for k in obj if k in {"m","w","k","x","v","version"}),
+         "top_level_value_types":{k:type_name(v) for k,v in obj.items() if k in {"m","w","k","x","v","version"}}}
+    for key in ("m","w"):
+        value=obj.get(key)
+        if isinstance(value,list):
+            out[key]={"length":len(value),"record_shape":shape(value[0]) if value else None}
+    return out
+
+def inspect_wordnet():
+    root="Open-English-WordNet/"
+    paths=list(api.list_repo_tree(repo_id=REPO,repo_type="dataset",revision=revision,recursive=True))
+    entries=next((x.path for x in paths if x.path.startswith(root+"entries-") and x.path.endswith(".json")),None)
+    category=next((x.path for x in paths if x.path.startswith(root) and x.path.endswith(".json")
+                   and not x.path.split("/")[-1].startswith("entries-")
+                   and x.path.split("/")[-1] not in {"frames.json","metadata.json"}),None)
+    out={}
+    if entries:
+        obj=json.load(open(local(entries),encoding="utf-8"))
+        first=next(iter(obj.values()),{})
+        out["entries"]={"path":entries,"top_level_lemma_count":len(obj),
+                        "representative_entry_shape":shape(first)}
+    if category:
+        obj=json.load(open(local(category),encoding="utf-8"))
+        first=next(iter(obj.values()),{})
+        out["synsets"]={"path":category,"top_level_synset_count":len(obj),
+                        "representative_synset_shape":shape(first)}
+    return out
+
+reports={
+    "source_revision":revision,
+    "fixie_lexicon":inspect_lexicon("English-Morpheme-Segmentation/English Morpheme Segmentation Dataset/morphology-lexicon.json"),
+    "open_english_wordnet":inspect_wordnet(),
+    "privacy":"No word forms, synset IDs, or record values are emitted; only structural types and field counts."
+}
+Path("dataset-audit").mkdir(exist_ok=True)
+Path("dataset-audit/nested-json-schemas.json").write_text(json.dumps(reports,indent=2)+"\n",encoding="utf-8")
+print("Inspected nested JSON schemas without exporting lexical record values.")

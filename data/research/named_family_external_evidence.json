@@ -1461,6 +1461,46 @@
           "source_name": "Wiktionary: reusable",
           "url": "https://en.wiktionary.org/wiki/reusable",
           "claim": "Reusable is formed from reuse + -able."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: usefulness",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/usefulness",
+          "claim": "Confirms usefulness is an uncountable noun meaning the quality or fact of being useful."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: uselessness",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/uselessness",
+          "claim": "Confirms uselessness is an uncountable noun and lists uselessly as a nearby adverb."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: useless",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/useless",
+          "claim": "Confirms useless is an adjective and identifies the adverb uselessly and noun uselessness."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: usable",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/usable",
+          "claim": "Confirms usable is an adjective meaning capable of being used."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: unusable",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/unusable",
+          "claim": "Confirms unusable is an adjective meaning unable to be used."
+        },
+        {
+          "source_name": "Cambridge Dictionary: usability",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/usability",
+          "claim": "Confirms usability is an uncountable noun."
+        },
+        {
+          "source_name": "Oxford Advanced American Dictionary: useful",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/american_english/useful",
+          "claim": "Confirms useful adjective POS and useful adverb derivation usefully."
+        },
+        {
+          "source_name": "Cambridge English Vocabulary Profile / B2-C2 word-family list: use",
+          "url": "https://cambridge.buckcenter.edu.ec/wp-content/uploads/2021/02/Level-C2-Word-List.pdf",
+          "claim": "Lists use, user, misuse, usefulness, useful, and useless in the same word-family teaching set; corroborates POS grouping but not direct etymological parentage."
         }
       ]
     },

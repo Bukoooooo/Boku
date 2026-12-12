@@ -203,7 +203,7 @@ The legacy word-family workflow has been changed to manual dispatch only so data
 
 ## 8. Licensing and attribution audit
 
-All three datasets declare or are reported under **Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)**. This is a usable common licence family for research and redistribution if the terms are followed, but it creates attribution and share-alike obligations for adapted dataset material. Before distributing a combined dataset, preserve notices, cite every source, link the licence, identify modifications, and ensure adapted material is made available under the applicable share-alike terms. Do not add downstream restrictions that conflict with the licence.
+All three datasets declare or are reported under **Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)**. The licence permits commercial reuse, but requires appropriate attribution, a link to the licence, notice of modifications, preservation of relevant notices, and ShareAlike for adaptations. It also prohibits additional legal or technological restrictions that prevent recipients from exercising the licensed rights. CC BY-SA 3.0 distinguishes a collection from an adaptation: a collection of separate works is not automatically an adaptation, while an adaptation of a source must be distributed under the same or an allowed compatible ShareAlike licence. Whether Boku's proposed integrated database is a collection, adaptation, or a mixture of separately licensed components must be reviewed rather than assumed. Before distributing any combined dataset, preserve notices, cite every source, link the licence, identify modifications, and ensure each adapted component is licensed appropriately. Do not add downstream restrictions that conflict with the licence.
 
 ### Required source credits
 
@@ -215,7 +215,7 @@ All three datasets declare or are reported under **Creative Commons Attribution-
 
 The Boku repository has no root LICENSE file. Its THIRD_PARTY_NOTICES.md records separate terms for other included sources, including Princeton WordNet, CMUdict, and CC BY 3.0 Google Books Ngram-derived data. A public repository does not itself establish a licence for Boku's own code or combined data. The three uploaded datasets' shared CC BY-SA 3.0 declaration does not settle how a combined Boku release should handle its other data sources. Keep the integration in a research-only sidecar and require a final licensing decision before public redistribution or deployment.
 
-This is a source audit, not legal advice. The exact upstream Zenodo record metadata and all applicable rights should be rechecked at release time.
+This is a source audit, not legal advice. The exact upstream Zenodo record metadata and all applicable rights should be rechecked at release time. See the official [CC BY-SA 3.0 deed](https://creativecommons.org/licenses/by-sa/3.0/deed.en) and [legal code](https://creativecommons.org/licenses/by-sa/3.0/legalcode.en).
 
 ## 9. Recommended normalized integration model
 

@@ -547,3 +547,20 @@ The expanded field-level audit now covers `sense_associations.core` and `topics.
 - The topics table has 301,357 good and 69,030 maybe verdicts across target-relevant rows; content ratings include 8 X, 2,909 R, 37,463 PG-13, 75,206 PG and 254,800 G, plus one unlisted E10+ value. Do not silently interpret E10+ or expose content-rated topic material without an explicit audience policy.
 
 No lexical forms or payloads were exported. The review queue remains locator/hash-only.
+
+
+## Expanded Linguabase duplicate payload audit (2026-12-12)
+
+The successful expanded audit (run `49036492837`) covers seven core/full table families and produces a **27,185-row locator/hash-only review queue**, superseding the earlier 13,009-row queue. The queue is the sum of source rows in duplicate-key groups, not a count of unique duplicate keys.
+
+| Table | Duplicate keys | Rows in duplicate groups | Main conflict |
+|---|---:|---:|---|
+| vocabulary | 1,307 | 2,639 | core rank, familiarity rank and familiarity score |
+| associations | 1,307 | 2,639 | ranked associate lists |
+| senses | 1,307 | 2,639 | sense-label lists (1,305 conflicting groups, 2 identical) |
+| scores_labels | 1,307 | 2,639 | 17 scalar audience/semantic fields (1,284 conflicting groups, 23 identical) |
+| antonyms | 1,221 | 2,453 | opposite lists (1,216 conflicting groups, 5 identical) |
+| sense_associations | 2,112 | 4,255 | ranked per-sense associate lists |
+| topics | 2,842 | 9,921 | descriptions, members and multiple metadata fields |
+
+The audit covers 10,993 target words and reports no raw lexical forms or payloads. Duplicate rows are not collapsed, list values are not unioned, and no row is selected as authoritative. The topics table has especially high multiplicity (up to 63 rows per duplicated headword-sense key), so topic-origin distinctions must be retained. The expanded queue replaces the older 13,009-item summary for future planning; the earlier figure remains historically accurate for the five-table audit only.

@@ -57,6 +57,8 @@ try:
             reltypes=Counter(); languages=Counter(); related_languages=Counter()
             target_rows=0; target_terms=set(); target_relation_types=Counter()
             target_related_english=0; target_related_boku=0
+            related_target_rows=0; related_target_only_rows=0
+            related_target_only_languages=Counter(); related_target_only_types=Counter()
             null_related=0; group_rows=0; parent_rows=0
             term_ids_by_target={}; exact_ids_by_form={}; all_english_id_to_terms={}
             target_surface_forms={}; all_group_tags=set()
@@ -78,7 +80,15 @@ try:
                         if word in target:
                             term_ids_by_target.setdefault(word,set()).add(tid)
                             target_surface_forms.setdefault(word,set()).add(str(term))
-                    if norm(lang)=="english" and word in target:
+                    subject_is_target=(norm(lang)=="english" and word in target)
+                    related_is_target=(norm(related_lang)=="english" and norm(related_term) in target)
+                    if related_is_target:
+                        related_target_rows+=1
+                        if not subject_is_target:
+                            related_target_only_rows+=1
+                            related_target_only_languages[str(lang or "null")]+=1
+                            related_target_only_types[str(reltype or "null")]+=1
+                    if subject_is_target:
                         target_rows+=1; target_terms.add(word)
                         target_relation_types[str(reltype or "null")] += 1
                         if related_term is None: null_related+=1
@@ -144,6 +154,11 @@ try:
                 "target_rows_with_null_related_term":null_related,
                 "target_rows_with_english_related_term":target_related_english,
                 "target_rows_linking_to_another_boku_word":target_related_boku,
+                "rows_with_boku_word_as_related_english_endpoint":related_target_rows,
+                "related_endpoint_only_rows_subject_not_boku_english":related_target_only_rows,
+                "rows_with_either_endpoint_in_boku_english_scope":target_rows+related_target_only_rows,
+                "related_endpoint_only_subject_language_counts":dict(sorted(related_target_only_languages.items())),
+                "related_endpoint_only_relation_type_counts":dict(sorted(related_target_only_types.items())),
                 "target_rows_with_group_tag":group_rows,
                 "target_rows_with_parent_tag":parent_rows}
             report["graph_integrity"]={

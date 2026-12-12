@@ -208,6 +208,9 @@ def emit(assertion):
         seen_ids.add(aid)
     counts[assertion["source"]["dataset_id"] + ":" + assertion["assertion_kind"]] += 1
     if out_handle:
+        if assertion["source"]["dataset_id"]=="catvar" and os.environ.get("ALLOW_OSL_CATVAR_EXPORT","0")!="1":
+            issues["catvar_assertions_withheld_from_jsonl_pending_osl_review"]+=1
+            return
         out_handle.write(json.dumps(assertion, ensure_ascii=False) + "\n")
 
 def morphynet():

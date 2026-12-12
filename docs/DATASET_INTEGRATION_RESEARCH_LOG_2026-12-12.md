@@ -491,3 +491,8 @@ A second aggregate-only pass measured which fields differ across the 13,009 queu
 - Antonyms: 1,216 of 1,221 duplicate (word, axis) groups have different opposite lists; 1,109 have a nonempty intersection, with 5,999 shared and 27,729 union items. Preserve axis and per-row ratings/order; no list merge is approved.
 
 The second audit exported only aggregate field-difference counts and a locator/hash-only queue, no words or payloads. It does not identify which row is correct. The 13,009 review rows remain unresolved and all Linguabase semantic adapters remain blocked from production use.
+
+
+## Etymology-DB adapter validation correction
+
+The first full normalization attempt passed adapter fixture/schema tests and verified the source download hash, then found 53 source rows whose empty-string endpoint values violated the lexeme non-empty constraint. The adapter was corrected to distinguish blank endpoints from structural group nodes: empty non-structural related endpoints and missing subject forms are now locator/hash-only review items, while only known `group_*` rows with a group tag remain structural nodes. The fixture suite now covers the blank-related-endpoint case. The corrected workflow is running; do not count Etymology normalization as passed until its aggregate artifact is inspected.

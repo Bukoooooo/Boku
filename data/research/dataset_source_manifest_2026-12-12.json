@@ -19,10 +19,10 @@
         "pos_changing_family_candidates",
         "lexical_family_candidates"
       ],
-      "status": "available",
+      "status": "research_only_licence_review_pending",
       "cautions": [
         "Clusters are candidate lexical families, not guaranteed derivational edges.",
-        "Review OSL-1.1 redistribution obligations separately."
+        "Do not include CatVar-derived assertions in public Boku exports until OSL-1.1 applicability and compatibility with other source partitions are reviewed."
       ]
     },
     {

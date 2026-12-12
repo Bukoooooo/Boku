@@ -168,6 +168,7 @@ def emit(assertion):
 
 def morphynet():
     path = "MorphyNet/MorphyNet/eng.derivational.v1.tsv"
+    affix_rows={}
     with open(getfile(path), encoding="utf-8", errors="replace", newline="") as h:
         for row_no, row in enumerate(csv.reader(h, delimiter="\t"), 1):
             if len(row) != 6:
@@ -186,6 +187,15 @@ def morphynet():
                 pos_tags=[base_pos,derived_pos],
                 subject_source_pos=[base_pos], object_source_pos=[derived_pos],
                 warnings=["MorphyNet is a derivation candidate source; lexicalized and historical cases require validation."]))
+            if typ in {"prefix","suffix"} and affix:
+                affix_rows.setdefault((typ,affix),(row_no,"\t".join(row),base_pos,derived_pos))
+    for (role,affix),(row_no,raw,base_pos,derived_pos) in affix_rows.items():
+        emit(make_assertion("morphynet",path,f"{row_no}:affix:{role}:{affix}",raw,
+            "morpheme_entry",affix,
+            morpheme={"role":role,"canonical_form":norm(affix),"affix_class":role},
+            source_fields={"affix":affix,"type":role,"base_pos":base_pos,"derived_pos":derived_pos},
+            pos_tags=[base_pos,derived_pos],
+            warnings=["Affix form is source-attested but has no learner-facing gloss in MorphyNet."]))
 
 def unimorph_inflections():
     path = "UniMorph/eng-master/eng"
@@ -372,6 +382,25 @@ def morphoseg():
                                    "source":cols.get("source",[None]*len(cols["word"]))[i],
                                    "subcategory":cols.get("subcategory",[None]*len(cols["word"]))[i]},
                     morphology_tags=[str(x) for x in roles if x], licence_key="morphoseg"))
+                raw=json.dumps([word,segs,roles,original,
+                                cols.get("source",[None]*len(cols["word"]))[i],
+                                cols.get("subcategory",[None]*len(cols["word"]))[i]],ensure_ascii=False)
+                for j,part in enumerate(segs):
+                    source_role=str(roles[j]) if j<len(roles) and roles[j] else ""
+                    role=role_map.get(source_role.casefold(),"unknown")
+                    if role=="unknown":
+                        continue
+                    canonical_role="root" if role in {"base","root"} else role
+                    morpheme_form=original[j] if j<len(original) and original[j] else part
+                    emit(make_assertion("morphoseg",path,f"{row_no}:morpheme:{j}",raw,
+                        "morpheme_entry",morpheme_form,
+                        morpheme={"role":canonical_role,"canonical_form":norm(morpheme_form)},
+                        source_fields={"word":word,"surface_segment":part,
+                                       "original_segment":morpheme_form,"source_role":source_role,
+                                       "subcategory":cols.get("subcategory",[None]*len(cols["word"]))[i]},
+                        morphology_tags=[source_role],
+                        warnings=["MorphoSeg role labels are source annotations; root/affix status requires review."],
+                        licence_key="morphoseg"))
 
 def linguabase_definitions():
     path = "Linguabase/definitions/definitions.full.parquet"

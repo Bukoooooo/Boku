@@ -1188,3 +1188,8 @@ Added `docs/SEE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` covering 98 unique spell
 - Report: `docs/KNOW_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`.
 - Report commit: `017f31f288d831a8e31e5974a36c962222288592`.
 - No vocabulary, metadata, graph edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12: Think-family lexical and POS audit
+
+Recorded the existing `docs/THINK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Its focused 25-form reconciliation found four active entries (`think`, `thought`, `thinking`, `thoughtful`), all with POS metadata, and 21 absent from both vocabulary and metadata. The report distinguishes the historical convergence of Old English `þencan` and `þyncan`, the irregular `thought` paradigm, layered thought-based derivatives, prefixal verbs, compounds, and remote cognacy with `thank` from direct modern derivation. No vocabulary, metadata, family memberships, graph edges, approvals, production data, or `main` changes.

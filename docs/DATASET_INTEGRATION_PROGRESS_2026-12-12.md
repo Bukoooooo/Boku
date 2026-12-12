@@ -106,7 +106,7 @@ Etymology-DB target scope now includes either endpoint: 92,374 rows have a Boku 
 
 The upstream audit counted both directions of Boku English endpoint participation. There are 92,374 rows with a Boku English target as subject and 244,568 rows with a Boku English target as related endpoint; 6,475 rows have both endpoints in Boku scope. The union is 330,467 source rows. The adapter therefore uses either-endpoint scope and retains the source subject/object orientation and exact language labels, including non-English subject terms whose related endpoint is a Boku English word.
 
-A separate aggregate-only adapter and workflow were added. The adapter verifies the upstream Parquet byte count and SHA-256 before parsing, preserves exact relation labels, IDs, language labels, nested group tags and row provenance, treats only `cognate_of`, `doublet_with` and `etymologically_related_to` as symmetric, and keeps `group_*` null-endpoint rows as structural nodes rather than ordinary lexical edges. The 112 unresolved related endpoint IDs remain conflict/insufficient-evidence review candidates. No raw source file is committed and no production data is changed. Awaiting dedicated workflow result.
+A separate aggregate-only adapter and workflow were added. The adapter verifies the upstream Parquet byte count and SHA-256 before parsing, preserves exact relation labels, IDs, language labels, nested group tags and row provenance, treats only `cognate_of`, `doublet_with` and `etymologically_related_to` as symmetric, and keeps `group_*` null-endpoint rows as structural nodes rather than ordinary lexical edges. The 112 unresolved related endpoint IDs remain conflict/insufficient-evidence review candidates. No raw source file is committed and no production data is changed. Dedicated workflow result re-verified in run `49036901735`: 330,467 candidates, zero schema failures, 9,319 review-only rows.
 
 
 ## Linguabase duplicate payload analysis
@@ -193,3 +193,10 @@ The successful expanded audit (run `49036492837`) covers seven core/full table f
 | topics | 2,842 | 9,921 | descriptions, members and multiple metadata fields |
 
 The audit covers 10,993 target words and reports no raw lexical forms or payloads. Duplicate rows are not collapsed, list values are not unioned, and no row is selected as authoritative. The topics table has especially high multiplicity (up to 63 rows per duplicated headword-sense key), so topic-origin distinctions must be retained. The expanded queue replaces the older 13,009-item summary for future planning; the earlier figure remains historically accurate for the five-table audit only.
+
+
+## Etymology-DB normalization re-run verified (2026-12-13)
+
+Run `49036901735` completed successfully and its artifact was downloaded and inspected. It confirms **330,467 candidate assertions**, **zero schema failures**, aggregate-only output, and **9,319 locator/hash-only review items**. The queue breakdown is 7,077 related Boku English endpoints with no matching English subject record, 2,189 absent/inconsistent related-term IDs, and 53 empty non-structural related terms. The queue was checked for privacy: it contains only source file, row locator, row hash, reason and status, with no lexical forms or source payloads.
+
+The upstream release audit counts 30 distinct relation labels in the full 4.22-million-row source. The Boku-scoped normalization artifact emits 29 relation labels across its 330,467 candidate assertions; the difference is scope, not a failed parse. The report preserves all observed in-scope labels, including the structural `group_*` nodes. Only `cognate_of`, `doublet_with` and `etymologically_related_to` are treated as symmetric; other non-structural relations retain source direction. No candidates are approved automatically.

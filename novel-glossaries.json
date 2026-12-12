@@ -771,62 +771,111 @@
       "sourceUrl": "https://www.gutenberg.org/ebooks/994",
       "sourceLabel": "Read the public-domain play at Project Gutenberg",
       "rights": "public-domain-us",
-      "description": "A short Irish coastal tragedy with vocabulary connected to island life, the sea, and mourning.",
+      "description": "A short Irish coastal tragedy. This glossary prioritizes words and cultural terms that actually appear in the play.",
       "entries": [
         {
-          "word": "currach",
-          "definition": "A small traditional Irish boat, often made with a light frame and covering.",
-          "context": "A culturally specific term connected with travel and fishing around the Irish coast.",
+          "word": "curagh",
+          "definition": "A small, light boat traditionally used around the west coast of Ireland.",
+          "context": "Maurya recalls a family member lost when a curagh overturned.",
           "syllables": 2,
           "pos": "noun"
         },
         {
-          "word": "keen",
-          "definition": "A traditional lament for the dead; also, to lament.",
-          "context": "In Irish mourning traditions, a keen is a vocal expression of grief.",
-          "syllables": 1,
-          "pos": "noun / verb"
+          "word": "hooker",
+          "definition": "A traditional one-masted sailing and fishing boat used on Ireland's west coast.",
+          "context": "A hooker is seen tacking near the coast as the characters watch the sea.",
+          "syllables": 2,
+          "pos": "noun"
         },
         {
-          "word": "lough",
-          "definition": "An Irish word for a lake or a sea inlet.",
-          "context": "A regional geographical term used in Ireland.",
+          "word": "tacking",
+          "definition": "Sailing by changing direction in relation to the wind.",
+          "context": "Describes the hooker's movement as it navigates the coastal wind.",
+          "syllables": 2,
+          "pos": "verb / noun"
+        },
+        {
+          "word": "keen",
+          "definition": "To wail or lament for someone who has died; also, the lament itself.",
+          "context": "The women keen as they mourn the dead.",
+          "syllables": 1,
+          "pos": "verb / noun"
+        },
+        {
+          "word": "lamentation",
+          "definition": "An open expression of grief or sorrow.",
+          "context": "Cathleen uses the word when speaking about mourning.",
+          "syllables": 4,
+          "pos": "noun"
+        },
+        {
+          "word": "destitute",
+          "definition": "Extremely poor and without the basic things needed to live.",
+          "context": "The young priest reassures the family about being left without support.",
+          "syllables": 3,
+          "pos": "adjective"
+        },
+        {
+          "word": "middling",
+          "definition": "Moderate or average; neither very good nor very bad.",
+          "context": "Nora uses it to describe the roughness of the sea.",
+          "syllables": 2,
+          "pos": "adjective / adverb"
+        },
+        {
+          "word": "turf",
+          "definition": "Peat cut from the ground and dried for use as fuel.",
+          "context": "The family uses turf to keep the cottage fire going.",
           "syllables": 1,
           "pos": "noun"
         },
         {
           "word": "kelp",
-          "definition": "Large brown seaweed found along rocky shores.",
-          "context": "A coastal natural feature associated with shorelines.",
+          "definition": "Large brown seaweed that grows in the sea, especially near rocky coasts.",
+          "context": "Kelp is part of the coastal work and livelihood described in the play.",
           "syllables": 1,
           "pos": "noun"
         },
         {
-          "word": "turf",
-          "definition": "Peat cut from the ground and dried for use as fuel.",
-          "context": "A traditional fuel in rural Irish life.",
-          "syllables": 1,
-          "pos": "noun"
-        },
-        {
-          "word": "mainland",
-          "definition": "The principal landmass, contrasted with nearby islands.",
-          "context": "Important when characters travel between islands and the larger land.",
+          "word": "poteen",
+          "definition": "A strong traditional Irish spirit, historically often distilled illicitly.",
+          "context": "Mentioned as part of the island's local life and trade.",
           "syllables": 2,
           "pos": "noun"
         },
         {
+          "word": "perished",
+          "definition": "Was damaged or destroyed; in other contexts, died.",
+          "context": "Describes rope/string ruined by exposure to salt water.",
+          "syllables": 2,
+          "pos": "verb / adjective"
+        },
+        {
           "word": "plank",
           "definition": "A long, flat, thick piece of timber.",
-          "context": "A practical nautical and building word.",
+          "context": "A plank is used when the bodies of drowned men are brought home.",
           "syllables": 1,
           "pos": "noun"
         },
         {
-          "word": "shore",
-          "definition": "The land along the edge of a sea, lake, or other body of water.",
-          "context": "A key setting word for a community shaped by the sea.",
+          "word": "surf",
+          "definition": "The mass or sound of waves breaking against the shore.",
+          "context": "The characters watch and listen to the surf around the island.",
           "syllables": 1,
+          "pos": "noun / verb"
+        },
+        {
+          "word": "querulously",
+          "definition": "In a complaining, irritable, or fretful manner.",
+          "context": "Describes Maurya's tone when she questions the girls.",
+          "syllables": 4,
+          "pos": "adverb"
+        },
+        {
+          "word": "Samhain",
+          "definition": "An ancient Gaelic seasonal festival marking the beginning of winter.",
+          "context": "The play refers to the long nights after Samhain.",
+          "syllables": 2,
           "pos": "noun"
         }
       ]

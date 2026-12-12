@@ -1623,3 +1623,16 @@ Added `docs/HELP_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 79 candidates.
 ## 2026-12-12: hope-family lexical and POS audit
 
 Added `docs/HOPE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 65 candidates. Three active: `hope`, `hopefully`, `hopeless`; all have POS metadata. Report records hope/hopa, hopeful -> hopefully, hopeless branches, and compound expressions. No production changes.
+
+
+## 2026-12-12: play-family lexical and POS audit
+
+Added `docs/PLAY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 175 candidates. Five active: `play`, `played`, `playing`, `player`, `playground`; all have POS metadata. Report records Old English plegan, player agent noun, suffixal playable/playful, and compounds including playwright (play + wright). No production changes.
+
+## 2026-12-12: move-family lexical and POS audit
+
+Added `docs/MOVE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 110 candidates. Four active: `move`, `moved`, `moving`, `movement`; all have POS metadata. Report distinguishes the Latin movere route, movable variants, movement as a borrowed/related noun branch, and compounds. No production changes.
+
+## 2026-12-12: change-family lexical and POS audit
+
+Added `docs/CHANGE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 79 candidates. Three active: `change`, `changed`, `changing`; all have POS metadata. No metadata-only candidates. Report records Old French/Late Latin history, changeable/changeless derivation and compounds. No production changes.

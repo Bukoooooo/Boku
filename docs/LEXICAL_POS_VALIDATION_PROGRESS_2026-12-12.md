@@ -44,6 +44,7 @@
 | Wonder curated family | `WONDER_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 | Science / strong / train families | `SCIENCE_STRONG_TRAIN_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 | Friend / comfort curated families | `FRIEND_COMFORT_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
+| Accept / apply curated families | `ACCEPT_APPLY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 
 The reports above address the high-priority examples in `NAMED_FAMILY_RESEARCH_COVERAGE_AND_NEXT_AUDIT_2026-12-12.md`. They are targeted checks, not a claim that every member of every named family has been exhaustively reviewed.
 
@@ -160,3 +161,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Friend / comfort curated-family follow-up
 
 `FRIEND_COMFORT_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` verifies ten curated forms across two families. It preserves *friendly* as an adjective formed with adjectival *-ly*, distinguishes *friendliness* and *unfriendly* as layered formations, and treats *comfortable* as an Anglo-French borrowing rather than a fresh English *comfort + -able* coinage. Exact Boku lookup finds seven of ten curated forms active, all with POS metadata; *friendliness*, *unfriendly*, and *uncomfortably* are absent. No words, metadata, edges, approvals, production data, or `main` changes.
+
+
+## Accept / apply curated-family follow-up
+
+`ACCEPT_APPLY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` verifies ten curated forms across two families. It preserves the borrowed French/Latin formations of *accept*, *acceptable*, *acceptance*, *apply*, *application*, and *applicant*, and records the clear layered paths *un- + acceptable* and *in- + applicable*. Exact Boku lookup finds eight of ten curated forms active, all with POS metadata; *unacceptably* and *inapplicable* are absent. No words, metadata, edges, approvals, production data, or `main` changes.

@@ -33,7 +33,8 @@
         "semantic_relation",
         "pos_assertion",
         "family_candidate",
-        "morpheme_entry"
+        "morpheme_entry",
+        "sense_label"
       ]
     },
     "source": {
@@ -315,6 +316,26 @@
           "type": "string"
         }
       }
+    },
+    "sense_label": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ordinal": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_language": {
+          "type": "string"
+        }
+      }
     }
   },
   "$defs": {
@@ -493,6 +514,23 @@
       "then": {
         "required": [
           "morpheme"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "assertion_kind": {
+            "const": "sense_label"
+          }
+        },
+        "required": [
+          "assertion_kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "sense_label"
         ]
       }
     }

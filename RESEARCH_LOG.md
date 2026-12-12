@@ -702,3 +702,10 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Reconfirmed 332/332 named lemmas (148 present, 184 absent), 254/254 curated lemmas (188 present, 66 absent), and 483 unique combined spellings (261 active, 222 absent).
 - Reconfirmed five metadata-only words in the 483-word union (`differ`, `rely`, `wonderful`, `knowledge`, `knowledgeable`); zero active union words lack metadata; the full metadata file has 557 metadata-only entries; only two morphology records are marked verified.
 - Compared all 483 joined rows to the existing machine audit, including family membership, active status, metadata presence, and exact POS labels: **zero differences**. No vocabulary, metadata, graph, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Produce-family reproductive lexical/POS spot-check
+
+- Added `docs/PRODUCE_FAMILY_REPRODUCTIVE_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` for `reproductive`, `reproductively`, `reproduction`, `reproductible`, `reproducibility`, `reproducible`, and `reproduceable`.
+- Preserved the two immediate-base analyses for `reproduction` (re- + production versus noun of action from reproduce), the adjective/adverb chain `reproductive → reproductively`, and the distinct `reproductible` / `reproduceable` analyses.
+- Exact Boku lookup: `reproduction#noun` and `reproduce#verb` are present; the other checked forms are absent from active vocabulary and POS metadata. Updated the lexical validation handoff to close this targeted follow-up. No entries, edges, approvals, production data, or `main` changes.

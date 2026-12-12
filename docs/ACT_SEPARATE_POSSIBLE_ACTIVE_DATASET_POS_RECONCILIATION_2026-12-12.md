@@ -9,8 +9,6 @@
 
 ### Act
 
-<text></text>
-
 | Lemma | Active vocabulary | Boku POS |
 |---|---|---|
 | act | Present | noun, verb |

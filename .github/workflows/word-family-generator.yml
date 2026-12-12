@@ -1,22 +1,8 @@
 name: Word-family generator and validator
 # Boundary diagnostics v3: precise POS routing and MorphyNet source-base anomaly audit
 
+# Automatic word-family investigations are paused during the dataset-integration pivot.
 on:
-  push:
-    branches:
-      - research/word-family-expansion-2026-12-09
-    paths:
-      - ".github/workflows/word-family-generator.yml"
-      - "scripts/**"
-      - "tests/**"
-      - "data/**"
-      - "word-families.json"
-      - "docs/P1_*.md"
-      - "docs/P2_*.md"
-      - "docs/P3_*.md"
-      - "docs/P4_*.md"
-      - "docs/**"
-      - "docs/UNLINKED_BOUNDARY_PROPOSAL_REVIEW.md"
   workflow_dispatch:
 
 concurrency:

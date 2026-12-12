@@ -657,3 +657,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Confirmed adjective-mediated immediate bases for `communicatively`, `developmentally`, and `managerially`; confirmed `telecommunicate` as `tele- + communicate` and `telecommunicator` as `tele- + communicator`.
 - Kept the borrowed/compositional history of `telecommunication` separate from the English verb and preserved the two telecommunicator senses.
 - All five targets are absent from active Boku vocabulary and POS metadata in the coverage snapshot. No entries, POS records, edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Connect / produce lexical/POS spot-check
+
+- Added `docs/CONNECT_PRODUCE_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` for `connectable`, `reconnection`, and `reproducible`.
+- Confirmed `connectable` as `connect + -able`, `reconnection` as `re- + connection` (distinct from `reconnect = re- + connect`), and `reproducible` as `reproduce + -ible` with adjective and noun uses.
+- Preserved the separate spellings/analyses `connectible` and `reproduceable` rather than normalizing suffix variants.
+- All three targets are absent from active Boku vocabulary and POS metadata in the coverage snapshot; `reproduce#verb` is present. No words, POS records, edges, approvals, production data, or `main` changes.

@@ -33,6 +33,8 @@ def role_fixie(value):
 
 def role_morphoseg(value):
     value = norm(value)
+    if not value:
+        return "missing"
     return {"base": "root", "root": "root", "prefix": "prefix",
             "suffix": "suffix", "interfix": "interfix"}.get(value, "other")
 
@@ -90,7 +92,9 @@ morpho_role_patterns = Counter()
 morpho_role_counts = Counter()
 morpho_raw_role_counts = Counter()
 morpho_target_rows = 0
-morpho_missing_roles = 0
+morpho_rows_without_role_array = 0
+morpho_rows_with_missing_role_labels = 0
+morpho_missing_role_cells = 0
 morpho_role_length_mismatch = 0
 morpho_segment_length_distribution = Counter()
 morpho_files = {}
@@ -113,8 +117,12 @@ for split, path in morpho_paths.items():
             roles = tuple(role_morphoseg(x) for x in raw_roles)
             for raw_role in raw_roles:
                 morpho_raw_role_counts[norm(raw_role) or "[blank]"] += 1
-            if not roles:
-                morpho_missing_roles += 1
+            if not raw_roles:
+                morpho_rows_without_role_array += 1
+            missing_cells = sum(role == "missing" for role in roles)
+            if missing_cells:
+                morpho_rows_with_missing_role_labels += 1
+                morpho_missing_role_cells += missing_cells
             if len(roles) != len(segments):
                 morpho_role_length_mismatch += 1
             morpho_role_patterns["+".join(roles) if roles else "[missing]"] += 1
@@ -170,6 +178,8 @@ for word, rows in morpho_by_word.items():
         queue_word(word, "multiple_morphoseg_analyses_for_target_word")
     if any(len(row["roles"]) != len(row["segments"]) for row in rows):
         queue_word(word, "morphoseg_segment_pos_length_mismatch")
+    if any("missing" in row["roles"] for row in rows):
+        queue_word(word, "morphoseg_missing_segment_pos_label")
 
 for word in shared_words:
     fixie_rows = fixie_by_word[word]
@@ -186,7 +196,9 @@ for word in shared_words:
             matched_pairs += 1
             exact_surface_pairs += 1
             exact_words.add(word)
-            if not frow["roles"] or len(frow["roles"]) != len(frow["surface"]) or len(mrow["roles"]) != len(mrow["segments"]):
+            if (not frow["roles"] or len(frow["roles"]) != len(frow["surface"])
+                    or len(mrow["roles"]) != len(mrow["segments"])
+                    or "missing" in mrow["roles"]):
                 role_unresolved_pairs += 1
                 queue_word(word, "role_alignment_unresolved_on_exact_surface_match")
                 continue
@@ -227,7 +239,9 @@ report = {
     },
     "morphoseg": {
         "official_splits": morpho_files, "target_rows": morpho_target_rows,
-        "unique_target_words": len(morpho_words), "rows_without_segment_pos": morpho_missing_roles,
+        "unique_target_words": len(morpho_words), "rows_without_segment_pos_array": morpho_rows_without_role_array,
+        "rows_with_missing_segment_pos_labels": morpho_rows_with_missing_role_labels,
+        "missing_segment_pos_label_count": morpho_missing_role_cells,
         "segment_pos_length_mismatch_rows": morpho_role_length_mismatch,
         "words_with_multiple_rows": sum(count for multiplicity, count in morpho_multiplicity.items() if multiplicity > 1),
         "max_rows_per_word": max(morpho_multiplicity, default=0),

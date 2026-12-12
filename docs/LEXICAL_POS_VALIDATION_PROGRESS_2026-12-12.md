@@ -543,3 +543,8 @@ Three follow-ups add dictionary POS corroboration and refine the immediate-base 
 ## Run-family Oxford/Cambridge POS follow-up
 
 `RUN_FAMILY_OXFORD_CAMBRIDGE_POS_AND_IRREGULAR_PARADIGM_FOLLOWUP_2026-12-12.md` corroborates run's noun/verb uses, runner, running's multiple POS, rerun/overrun noun and verb uses, and outrun's verb paradigm. It preserves irregular inflection and compound boundaries. No vocabulary, metadata, memberships, edges, approvals, or production data changed.
+
+
+## Generated named-family graph gaps and participle boundary review
+
+`NAMED_FAMILY_GRAPH_GAPS_AND_PARTICIPLE_BOUNDARIES_2026-12-12.md` records the completed run #1291 named-family audit: 328 of 332 expected spellings were found in the exploratory graph; the four absent spellings are `disorganized`, `underdeveloped`, `redeveloped`, and `mismanaged`. Exact Boku coverage lookup confirms all four are absent from active vocabulary and POS metadata. Oxford/Cambridge evidence distinguishes the lexical adjectives `disorganized` and `underdeveloped` from the inflectional participles `redeveloped` and `mismanaged`. The note also records the three multi-cluster named families (`necessary`, `form`, `develop`) without recommending automatic cluster merges. No words, metadata, memberships, edges, or approvals changed.

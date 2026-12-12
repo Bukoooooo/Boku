@@ -4,13 +4,14 @@ from __future__ import annotations
 import json, os
 from collections import Counter
 from pathlib import Path
-from huggingface_hub import hf_hub_download
+from huggingface_hub import hf_hub_download, HfApi
 
 REPO="Gwizdo/Boku-Datasets"
 REVISION="7251b0194967b607fb8126efce2d09b7c068e7ca"
 TOKEN=os.environ.get("HF_TOKEN")
 if not TOKEN:
     raise SystemExit("HF_TOKEN is not configured.")
+api=HfApi(token=TOKEN)
 revision=REVISION
 
 def local(path):

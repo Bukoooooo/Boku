@@ -227,3 +227,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Create curated-family audit
 
 `CREATE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks all fifteen seed spellings. Six are active with POS metadata; nine are absent. Research distinguishes the borrowed `create`/`creation`/`creator` history from English derivations such as `create → creative → creatively` and `creative → creativity`. It separately records the older "refresh/leisure" history of `recreation` and the distinct `re-create` "create anew" verb, and flags active `recreational` as missing its immediate base `recreation` in Boku. No production data or `main` changes.
+
+
+## Educate curated-family audit
+
+`EDUCATE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks all thirteen seed spellings. Four (`educate`, `education`, `educational`, `educator`) are active with POS metadata; nine are absent. The report distinguishes French/Latin borrowings from later English derivatives, identifies `education → educational → educationally`, and preserves the participial base in `uneducated`. It also records the English `mis-` and `re-` verb branches without approving graph edges. No production data or `main` changes.

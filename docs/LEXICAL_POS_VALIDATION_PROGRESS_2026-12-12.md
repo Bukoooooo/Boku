@@ -267,3 +267,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Communicate-family lexical/POS audit
 
 `COMMUNICATE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks twenty forms against exact active vocabulary/POS metadata. Three (`communicate`, `communication`, `communicative`) are active and all have POS metadata; seventeen are absent from both vocabulary and metadata. The report preserves the French/Latin borrowing history of `communication`, `communicative`, `communicable`, and `telecommunication`; records `communicatively` and `communicativeness` as English derivatives of `communicative`; distinguishes `communicant` from `communicator`; and leaves `communicator`'s competing analyses plus `telecommunicator` and several prefixal candidates unresolved. No production data or `main` changes.
+
+
+## Manage-family lexical/POS audit
+
+`MANAGE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks twenty-one forms against exact active vocabulary/POS metadata. Three (`manage`, `management`, `managerial`) are active and all have POS metadata; eighteen are absent from both vocabulary and metadata. The audit documents the layered chains `manage → manager → managerial → managerially/managerialism` and `manage → manageable → manageability/unmanageable`, keeps `mismanagement` based on `management`, and flags the active `managerial` row whose immediate base `manager` is absent from Boku. No production data or `main` changes.

@@ -587,3 +587,10 @@ The first semantic adapter emits only sense labels, ranked associations, axis-sp
 ## Workflow reliability adjustment (2026-12-13)
 
 The general dataset, Etymology-DB and Linguabase semantic normalization workflows previously used `cancel-in-progress: true`. New research-branch pushes could therefore cancel a long-running normalization even when the active job was healthy. All three concurrency groups now use `cancel-in-progress: false`: an active preview is allowed to finish, and a newer run can wait in the pending slot. This change affects workflow scheduling only; it does not change source parsing or candidate data. Earlier cancelled runs must not be counted as successful previews.
+
+
+## Etymology-DB normalization re-run verified (2026-12-13)
+
+Run `49036901735` completed successfully and its artifact was downloaded and inspected. It confirms **330,467 candidate assertions**, **zero schema failures**, aggregate-only output, and **9,319 locator/hash-only review items**. The queue breakdown is 7,077 related Boku English endpoints with no matching English subject record, 2,189 absent/inconsistent related-term IDs, and 53 empty non-structural related terms. The queue was checked for privacy: it contains only source file, row locator, row hash, reason and status, with no lexical forms or source payloads.
+
+The upstream release audit counts 30 distinct relation labels in the full 4.22-million-row source. The Boku-scoped normalization artifact emits 29 relation labels across its 330,467 candidate assertions; the difference is scope, not a failed parse. The report preserves all observed in-scope labels, including the structural `group_*` nodes. Only `cognate_of`, `doublet_with` and `etymologically_related_to` are treated as symmetric; other non-structural relations retain source direction. No candidates are approved automatically.

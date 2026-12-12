@@ -743,3 +743,10 @@ The research branch currently compares as 331 commits ahead and one behind main.
 ## Open English WordNet relation-target coverage verified (2026-12-13)
 
 The final general normalization run `49039902871` completed successfully with 771,594 candidate assertions and the same aggregate counts as the prior preview. It explicitly counted 131,098 OEWN relation-target references: all 131,098 resolved to a synset with lexical sense records, with zero missing targets. Within Boku scope, 256,471 sense-linked relation pairs were examined; 2,119 same-lemma pairs were intentionally skipped, leaving 254,352 semantic-relation assertions. The 104,506 out-of-scope sense pairs were not emitted. No OEWN missing-target review items were generated.
+
+
+## Pinned-source reproducibility audit and WordNet relation verification (2026-12-13)
+
+Several audit scripts had been reading the current Hugging Face dataset HEAD or the repository default revision, while the integration manifest and normalized assertions were pinned to 7251b0194967b607fb8126efce2d09b7c068e7ca. Updated the coverage comparison, nested JSON schema inspection, MorphyNet/UniMorph relation audit, Linguabase semantic-table audit, duplicate-headword audit, duplicate-payload audit and family-tier audit to use the exact reviewed revision. Inventory scripts intentionally continue to discover and record current HEAD because that is their purpose. A first nested-JSON rerun failed because the script still calls HfApi.list_repo_tree; restored the API client while retaining the pinned revision, and workflow run 49041006221 passed.
+
+General normalization run 49039902871 passed at source revision 7251b0194967b607fb8126efce2d09b7c068e7ca. It emitted 771,594 schema-valid candidate assertions for 10,993 target words. Open English WordNet relation audit metrics: 131,098 targets seen, 131,098 resolved, zero missing; 256,471 in-scope relation sense-pairs; 2,119 same-lemma pairs skipped; 254,352 semantic-relation assertions emitted. The exact WordNet release is 2025-edition, verified by all 73 JSON file hashes and all record payloads.

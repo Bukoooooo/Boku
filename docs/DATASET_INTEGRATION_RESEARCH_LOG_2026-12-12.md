@@ -496,3 +496,8 @@ The second audit exported only aggregate field-difference counts and a locator/h
 ## Etymology-DB adapter validation correction
 
 The first full normalization attempt passed adapter fixture/schema tests and verified the source download hash, then found 53 source rows whose empty-string endpoint values violated the lexeme non-empty constraint. The adapter was corrected to distinguish blank endpoints from structural group nodes: empty non-structural related endpoints and missing subject forms are now locator/hash-only review items, while only known `group_*` rows with a group tag remain structural nodes. The fixture suite now covers the blank-related-endpoint case. The corrected workflow is running; do not count Etymology normalization as passed until its aggregate artifact is inspected.
+
+
+### Linguabase duplicate keys violate the documented primary-key contract
+
+The upstream `Linguabase/vocabulary/README.md` explicitly calls `word` the primary key for the release and says every word-keyed table joins to vocabulary on that key. The observed 1,307 duplicate target headwords in the core vocabulary therefore violate the documented primary-key contract, not merely an adapter preference. The same exact duplicate-headword set appears in vocabulary, associations, senses and scores_labels. Until upstream explains or corrects the repeated keys, naive joins can multiply rows and produce conflicting rankings, associations, senses and safety labels. Keep the affected keys and every source row quarantined from automatic semantic joins.

@@ -902,6 +902,26 @@
           "source_name": "Oxford Advanced Learner's Dictionary: impossible",
           "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/impossible",
           "claim": "Confirms adjective POS and word-family association with possible."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: impossibility",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/impossibility",
+          "claim": "Confirms impossibility is a noun with countable and uncountable senses, and gives impossible as its nearby related word."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: impossible",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/impossible",
+          "claim": "Lists possible, possibly, possibility and their negative counterparts as a word family; records impossible as adjective and substantivized the impossible as noun."
+        },
+        {
+          "source_name": "Cambridge Dictionary: impossibility",
+          "url": "https://dictionary.cambridge.org/dictionary/english/impossibility",
+          "claim": "Independently confirms impossibility as a countable or uncountable noun."
+        },
+        {
+          "source_name": "Cambridge Learner's Dictionary: impossible",
+          "url": "https://dictionary.cambridge.org/us/dictionary/learner-english/impossible",
+          "claim": "Confirms impossible as adjective and the impossible as a noun expression; links impossibility as a noun."
         }
       ]
     },

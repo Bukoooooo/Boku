@@ -1714,3 +1714,16 @@ Added `docs/COST_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 111 candidates
 ## 2026-12-12: price-family lexical and POS audit
 
 Added `docs/PRICE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 125 candidates. Two active: `price`, `pricing`; both have POS metadata. No metadata-only candidates. Report records Old French/Latin pretium origin, noun-to-verb development, priceless/pricey and compounds, with praise/prize as related doublets. No production changes.
+
+
+## 2026-12-12: save-family lexical and POS audit
+
+Added `docs/SAVE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 127 candidates. Four active: `save`, `saved`, `saving`, `savings`; all have POS metadata. Report distinguishes save (rescue/keep) from save (except), records Old French sauver/Latin salvus, saver and savings branches, and excludes safeguard from direct derivation. No production changes.
+
+## 2026-12-12: waste-family lexical and POS audit
+
+Added `docs/WASTE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 112 candidates. Only `waste` is active and has POS metadata. No metadata-only candidates. Report records Anglo-French/Latin vastare origin, wasteful/wastage/wastrel derivations and compounds. No production changes.
+
+## 2026-12-12: spare-family lexical and POS audit
+
+Added `docs/SPARE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 92 candidates. Only `spare` is active and has POS metadata. No metadata-only candidates. Report records Old English sparian, sparing/sparingly/unsparing branches, and spare noun/compound forms. No production changes.

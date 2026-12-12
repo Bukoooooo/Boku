@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Aggregate-only data-quality audit for Linguabase semantic tables."""
 from __future__ import annotations
-import json, os
+import hashlib, json, os
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -36,13 +36,24 @@ def scan(path, columns, batch_size=2000):
 def target_list_audit(path, key_col, list_col, *, rated=False, axis_col=None):
     counts = Counter()
     unique_edges = set()
+    unique_words = set()
+    seen_keys = {}
     for data, metrics in scan(path, [key_col, list_col] + ([axis_col] if axis_col else [])):
         for i, key in enumerate(data[key_col]):
             word = norm(key)
             if word not in TARGET:
                 continue
             metrics["target_rows"] += 1
+            unique_words.add(word)
             values = data[list_col][i] or []
+            key = (word, norm(data[axis_col][i]) if axis_col else "")
+            signature = hashlib.sha256(json.dumps(values, ensure_ascii=False).encode()).hexdigest()
+            if key in seen_keys:
+                counts["duplicate_key_rows"] += 1
+                if seen_keys[key] != signature:
+                    counts["conflicting_duplicate_key_rows"] += 1
+            else:
+                seen_keys[key] = signature
             counts["target_list_rows"] += 1
             counts["items"] += len(values)
             local = set()
@@ -85,24 +96,37 @@ def target_list_audit(path, key_col, list_col, *, rated=False, axis_col=None):
                     if rank <= 5: counts["top_5_items"] += 1
                     if rank <= 10: counts["top_10_items"] += 1
             counts["unique_target_edges"] = len(unique_edges)
+    counts["unique_target_words"] = len(unique_words)
+    counts["unique_target_keys"] = len(seen_keys)
     return {"file": path, "rows_in_file": metrics["rows_in_file"],
             "row_groups": metrics["row_groups"], "target_rows": metrics["target_rows"],
             "metrics": dict(sorted(counts.items()))}
 def scan_senses():
     path = "Linguabase/senses/senses.core.parquet"
-    labels, metrics = {}, None
+    labels, metrics, signatures = {}, None, {}
+    duplicate_rows = conflicting_rows = 0
     for data, m in scan(path, ["word", "sense_labels"], batch_size=5000):
         metrics = m
         for word, values in zip(data["word"], data["sense_labels"]):
             key = norm(word)
             if key in TARGET:
-                labels[key] = {norm(x) for x in (values or []) if norm(x)}
+                row_labels = {norm(x) for x in (values or []) if norm(x)}
+                signature = hashlib.sha256(json.dumps(sorted(row_labels)).encode()).hexdigest()
+                if key in labels:
+                    duplicate_rows += 1
+                    if signatures[key] != signature:
+                        conflicting_rows += 1
+                else:
+                    signatures[key] = signature
+                labels.setdefault(key, set()).update(row_labels)
                 metrics["target_rows"] += 1
     return labels, {"file":path,"rows_in_file":metrics["rows_in_file"],
                     "row_groups":metrics["row_groups"],"target_rows":metrics["target_rows"],
                     "target_words_with_senses":len(labels),
                     "target_words_with_multiple_senses":sum(len(v)>1 for v in labels.values()),
-                    "sense_labels_for_targets":sum(len(v) for v in labels.values())}
+                    "sense_labels_for_targets":sum(len(v) for v in labels.values()),
+                    "duplicate_word_rows":duplicate_rows,
+                    "conflicting_duplicate_word_rows":conflicting_rows}
 def scan_sense_associations(labels):
     path = "Linguabase/sense_associations/sense_associations.core.parquet"
     counts, metrics = Counter(), None
@@ -118,8 +142,10 @@ def scan_sense_associations(labels):
             labelset = labels.get(key, set())
             if norm(sense) in labelset:
                 counts["sense_label_matches"] += 1
+            elif not labelset:
+                counts["missing_sense_inventory_for_word"] += 1
             else:
-                counts["sense_label_unmatched_or_missing"] += 1
+                counts["sense_label_unmatched"] += 1
             vals = associates or []
             counts["associate_items"] += len(vals)
             local = set()
@@ -160,13 +186,16 @@ def scan_topics():
             counts["target_member_occurrences"] += target_members
             if verdict is not None: verdicts[str(verdict)] += 1
             if rating is not None: ratings[str(rating)] += 1
+    counts["unique_headword_sense_keys"] = len(seen)
     return {"file":path,"rows_in_file":metrics["rows_in_file"],
             "row_groups":metrics["row_groups"],"metrics":dict(sorted(counts.items())),
             "verdict_distribution":dict(sorted(verdicts.items())),
-            "content_rating_distribution":dict(sorted(ratings.items()))}
+            "content_rating_distribution":dict(sorted(ratings.items())),
+            "content_ratings_not_listed_in_readme":sorted(set(ratings)-{"G","PG","PG-13","R","X","NR"})}
 def scan_safety_labels():
     path="Linguabase/scores_labels/scores_labels.core.parquet"
     present=set(); kid=Counter(); sensitivity=Counter(); ratings=Counter()
+    seen={}; duplicate_rows=conflicting_rows=0
     metrics=None
     for data,m in scan(path,["word","kid_appropriate","sensitivity","content_rating"],batch_size=5000):
         metrics=m
@@ -174,12 +203,19 @@ def scan_safety_labels():
             key=norm(word)
             if key not in TARGET: continue
             present.add(key); metrics["target_rows"] += 1
+            signature=hashlib.sha256(json.dumps([k,s,r],ensure_ascii=False).encode()).hexdigest()
+            if key in seen:
+                duplicate_rows += 1
+                if seen[key] != signature: conflicting_rows += 1
+            else: seen[key]=signature
             if k is not None: kid[str(k)] += 1
             if s is not None: sensitivity[str(s)] += 1
             if r is not None: ratings[str(r)] += 1
     return {"file":path,"rows_in_file":metrics["rows_in_file"],
             "row_groups":metrics["row_groups"],"target_rows":metrics["target_rows"],
             "unique_target_words_with_labels":len(present),
+            "duplicate_word_rows":duplicate_rows,
+            "conflicting_duplicate_word_rows":conflicting_rows,
             "kid_appropriate_distribution":dict(sorted(kid.items())),
             "sensitivity_distribution":dict(sorted(sensitivity.items())),
             "content_rating_distribution":dict(sorted(ratings.items()))}

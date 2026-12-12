@@ -1167,3 +1167,8 @@ Added `docs/COME_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 97 unique s
 ## 2026-12-12: Have-family lexical and POS audit
 
 Added `docs/HAVE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` covering 68 unique spellings and expressions. Nine active vocabulary entries were found (`have`, `has`, `had`, `haven`, `behave`, `behavior`, `behavioral`, `heaven`, `behalf`), all with POS metadata; 59 candidates are absent from both vocabulary and metadata. `heaven` and `behalf` are false-positive controls, while `haven` is an etymological boundary case, not an approved direct derivative. Research separates the irregular have paradigm, historical `behave`, the behavior derivational branch, `misbehave`, and deeper cognate hypotheses for `haft`/`heave`. No vocabulary, metadata, memberships, graph edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12: Say-family lexical and POS audit
+
+Added `docs/SAY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` covering 62 unique spellings and expressions. Six active entries (`say`, `saying`, `gainsay`, `saw`, `assay`, `essay`) were found, all with POS metadata; 56 candidates are absent from both vocabulary and metadata. Research distinguishes the irregular say paradigm, historical `gainsay`, agent/compound forms, three distinct senses of `saw`, and the French doublet relationship between `assay` and `essay`, which are not derivatives of say. No vocabulary, metadata, memberships, graph edges, approvals, production data, or `main` changes.

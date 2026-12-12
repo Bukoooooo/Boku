@@ -2004,3 +2004,20 @@ Added `docs/LARGE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 106 candidate
 ## 2026-12-12: little-family lexical and POS audit
 
 Added `docs/LITTLE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 86 candidates. Only `little` is active and has POS metadata. No metadata-only candidates. Report records Old English lytel, less/least comparison, littleness, verb little, and compound expressions. No production changes.
+
+
+## 2026-12-12: quick-family lexical and POS audit
+
+Added `docs/QUICK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 121 candidates. Three active: `quick`, `quicker`, `quickly`; all have POS metadata. Report records Old English cwic “alive,” semantic development to speed, quickness/quicken as missing candidates and compounds. No production changes.
+
+## 2026-12-12: slow-family lexical and POS audit
+
+Added `docs/SLOW_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 109 candidates. Three active: `slow`, `slower`, `slowly`; all have POS metadata. Report records Old English slaw, later verb re-formation, slowly/slowness and slow-down phrase noun. No production changes.
+
+## 2026-12-12: early-family lexical and POS audit
+
+Added `docs/EARLY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 77 candidates. Two active: `early`, `earlier`; both have POS metadata. Report records Old English ærlice/ærlic, ær + -lice, and earliest as absent. No production changes.
+
+## 2026-12-12: late-family lexical and POS audit
+
+Added `docs/LATE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 87 candidates. Three active: `late`, `later`, `latest`; all have POS metadata. Report records Old English læt, original slow/sluggish sense, comparison paradigm and lately/lateness branches. No production changes.

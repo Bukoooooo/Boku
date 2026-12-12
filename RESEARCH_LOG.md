@@ -2064,3 +2064,8 @@ The active priority has changed from manual word-family investigations to system
 - The legacy word-family workflow's automatic push trigger was paused by switching it to manual dispatch only. Run #1298 was already in progress and could not be cancelled through the available GitHub connection. No new manual family runs will be started.
 - No vocabulary, metadata, family memberships, learner-facing UI, production graph, or `main` data were changed.
 - Current overall dataset-integration progress: 27%. See the progress tracker for task-by-task status and blockers.
+
+- Added a row-preserving MorphyNet-to-Boku candidate edge sidecar containing 3,441 raw rows (3,214 normalized word pairs); 215 pair groups preserve multiple recorded analyses. Every row is unreviewed.
+- Added a separate coverage gap sidecar listing 571 Boku vocabulary words not found as MorphyNet base/derived forms. Absence is not an import/rejection decision.
+- The 3,441 candidate rows include 207 rows joining two curated family members across any groups, of which 132 connect members of the same curated group. No edge was approved.
+- Updated overall dataset-integration progress to 35%. No production data or `main` changed.

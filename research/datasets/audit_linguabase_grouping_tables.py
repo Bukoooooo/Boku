@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Aggregate-only schema and Boku-target coverage audit for Linguabase grouping tables."""
+from __future__ import annotations
+import hashlib, json, os
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+import pyarrow as pa
+import pyarrow.parquet as pq
+from huggingface_hub import HfApi, hf_hub_download
+
+REPO="Gwizdo/Boku-Datasets"
+REVISION="7251b0194967b607fb8126efce2d09b7c068e7ca"
+TOKEN=os.environ.get("HF_TOKEN")
+if not TOKEN:
+    raise SystemExit("HF_TOKEN is not configured.")
+api=HfApi(token=TOKEN)
+
+def norm(v):
+    return " ".join(str(v or "").strip().casefold().split())
+
+def h(v):
+    if not isinstance(v,str):
+        v=json.dumps(v,ensure_ascii=False,sort_keys=True,default=str,separators=(",",":"))
+    return hashlib.sha256(v.encode("utf-8")).hexdigest()
+
+with open("vocabulary.json",encoding="utf-8") as f:
+    vocab=json.load(f)
+with open("word-families.json",encoding="utf-8") as f:
+    families=json.load(f)
+TARGETS={norm(x[0]) for x in vocab if isinstance(x,list) and x and norm(x[0])}
+TARGETS|={norm(w) for g in families.get("groups",[]) for w in g.get("words",[]) if norm(w)}
+
+files=api.list_repo_files(repo_id=REPO,repo_type="dataset",revision=REVISION,token=TOKEN)
+table_names=("categories","category_antonyms","opposite_pairs")
+results=[]
+metadata_fields={"scope","difficulty","sensitivity","rating","content_rating","verdict","axis","type","subcategory","audience","audience_profile"}
+member_field_names={"members","words","items","pool_a","pool_b","left_members","right_members","opposites","terms"}
+endpoint_field_names={"word","left","right","word_a","word_b","term_a","term_b","category","opposite_category","source_category","target_category"}
+
+for table in table_names:
+    paths=sorted(p for p in files if f"/{table}/" in p.casefold() and p.casefold().endswith(".parquet"))
+    if not paths:
+        paths=sorted(p for p in files if table in p.casefold() and p.casefold().endswith(".parquet"))
+    for path in paths:
+        local=hf_hub_download(repo_id=REPO,repo_type="dataset",filename=path,revision=REVISION,token=TOKEN)
+        pf=pq.ParquetFile(local)
+        field_types={field.name:str(field.type) for field in pf.schema_arrow}
+        field_stats={name:{
+            "type":field_types[name],"null_rows":0,"unique_value_hashes":None,
+            "list_rows":0,"list_items":0,"list_length_min":None,"list_length_max":None,
+            "list_length_sum":0,"target_member_occurrences":0,"unique_target_members":0
+        } for name in field_types}
+        value_hashes={name:set() for name in field_types if pa.types.is_string(pf.schema_arrow.field(name).type) or pa.types.is_large_string(pf.schema_arrow.field(name).type)}
+        target_members={name:set() for name in field_types}
+        metadata_counts={name:Counter() for name in field_types if name.casefold() in metadata_fields}
+        row_hashes=set()
+        duplicate_rows=0
+        row_no=0
+        for batch in pf.iter_batches(batch_size=5000):
+            cols=batch.to_pydict()
+            for i in range(batch.num_rows):
+                row_no+=1
+                raw_row={name:cols[name][i] for name in field_types}
+                rh=h(raw_row)
+                if rh in row_hashes:
+                    duplicate_rows+=1
+                row_hashes.add(rh)
+                for name,value in raw_row.items():
+                    stat=field_stats[name]
+                    if value is None:
+                        stat["null_rows"]+=1
+                    if name in value_hashes and value is not None:
+                        value_hashes[name].add(h(norm(value)))
+                    if name in metadata_counts and value is not None:
+                        label=norm(value)
+                        metadata_counts[name][label or "[blank]"]+=1
+                    if isinstance(value,list):
+                        stat["list_rows"]+=1
+                        stat["list_items"]+=len(value)
+                        stat["list_length_sum"]+=len(value)
+                        stat["list_length_min"]=len(value) if stat["list_length_min"] is None else min(stat["list_length_min"],len(value))
+                        stat["list_length_max"]=len(value) if stat["list_length_max"] is None else max(stat["list_length_max"],len(value))
+                        if name.casefold() in member_field_names:
+                            for member in value:
+                                candidate=None
+                                if isinstance(member,str):
+                                    candidate=norm(member)
+                                elif isinstance(member,dict):
+                                    for k in ("word","form","lemma","member","text"):
+                                        if member.get(k):
+                                            candidate=norm(member[k]);break
+                                if candidate and candidate in TARGETS:
+                                    stat["target_member_occurrences"]+=1
+                                    target_members[name].add(candidate)
+                    elif isinstance(value,str) and name.casefold() in endpoint_field_names:
+                        candidate=norm(value)
+                        if candidate and candidate in TARGETS:
+                            stat["target_member_occurrences"]+=1
+                            target_members[name].add(candidate)
+        for name,hashes in value_hashes.items():
+            field_stats[name]["unique_value_hashes"]=len(hashes)
+        for name,words in target_members.items():
+            field_stats[name]["unique_target_members"]=len(words)
+        for name,stat in field_stats.items():
+            if stat["list_rows"]:
+                stat["list_length_mean"]=round(stat["list_length_sum"]/stat["list_rows"],3)
+            stat.pop("list_length_sum",None)
+        results.append({
+            "table":table,"path":path,"size_bytes":os.path.getsize(local),
+            "sha256":h(open(local,"rb").read()),"rows":pf.metadata.num_rows,
+            "columns":list(field_types),"field_stats":field_stats,
+            "metadata_value_counts":{name:dict(counts) for name,counts in metadata_counts.items()},
+            "duplicate_full_rows":duplicate_rows,
+            "unique_full_row_hashes":len(row_hashes)
+        })
+
+report={
+ "generated_at_utc":datetime.now(timezone.utc).isoformat(),
+ "source_revision":REVISION,"target_word_count":len(TARGETS),
+ "tables":results,"raw_category_labels_or_lexical_values_exported":False,
+ "interpretation":"Schema, counts, hashes, metadata-label distributions and target-member coverage only. No raw category names, words or source rows are exported."
+}
+out=Path("linguabase-grouping-audit");out.mkdir(exist_ok=True)
+(out/"grouping-audit.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+lines=["# Linguabase grouping-table audit","",f"- Source revision: {REVISION}",f"- Boku target words: {len(TARGETS):,}",""]
+for r in results:
+    lines += [f"## {r['table']}",f"- File: {r['path']}",f"- Rows: {r['rows']:,}",f"- Duplicate full rows: {r['duplicate_full_rows']:,}","- Columns:"]
+    for name,stat in r["field_stats"].items():
+        lines.append(f"  - {name}: {stat}")
+    if r["metadata_value_counts"]:
+        lines.append(f"- Metadata distributions: {r['metadata_value_counts']}")
+    lines.append("")
+lines += ["No raw category names, words or source rows are included."]
+(out/"grouping-audit.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+print(json.dumps({"tables":[{"table":r["table"],"rows":r["rows"],"columns":r["columns"],"duplicate_full_rows":r["duplicate_full_rows"]} for r in results]},indent=2))

@@ -172,3 +172,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Appear / believe / explain / rely family follow-up
 
 `APPEAR_BELIEVE_EXPLAIN_RELY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` audits four additional curated groups. It preserves *appearance* and *explanation* as borrowed learned formations, *belief* as a historically independent noun whose spelling was influenced by *believe*, and the *reliable → reliably / reliability* and *reliable → unreliable → unreliability* chains. Exact Boku reconciliation finds all active rows with POS metadata; *rely* has verb metadata but no active vocabulary row. No words, metadata, memberships, edges, approvals, production data, or `main` changes.
+
+
+## Know curated-family follow-up
+
+`KNOW_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` audits the five curated forms and related derivatives. It preserves the inherited Old English history of *know*, the uncertain second element of *knowledge*, the modern *knowledge + -able* analysis of *knowledgeable*, and the layered *un- + knowable* and *unknowing* pathways. Exact Boku reconciliation finds *know* and *known* active; *knowledge* (noun) and *knowledgeable* (adjective) have metadata only; *unknowingly* is absent. *Known* is primarily a participial/inflectional form and is not counted as a new derivation. No words, metadata, memberships, edges, approvals, production data, or `main` changes.

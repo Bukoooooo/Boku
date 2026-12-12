@@ -9,14 +9,14 @@
 |---|---|---|---|
 | nation | noun | c. 1300, from Old French *nacion* and directly from Latin *nationem*, from *natus*, past participle of *nasci*. | Borrowing; preserve its Latin historical root separately from English derivation. |
 | national | adjective / noun | 1590s, from French *national* and also analyzed as nation + -al. Noun “citizen” from 1887. | Preserve French borrowing and English internal formation as parallel historical analyses. |
-| nationally | adverb | Listed as a related form under *national*. | Candidate national#adjective → nationally#adverb; verify direct lexical/POS row. |
+| nationally | adverb | Wiktionary explicitly analyzes it as national + -ly. | Direct English national#adjective → nationally#adverb. |
 | nationalism | noun | By 1841, see nationalist + -ism; some usages from French *nationalisme*. | Candidate nationalist#noun → nationalism#noun; preserve French alternative where applicable. |
 | nationalist | noun / adjective | 1715, from national (adjective in the older sense “patriotic”) + -ist. | Explicit national#adjective → nationalist#noun/adjective. |
 | nationalistic | adjective | Listed as a related form under *nationalist*. | Candidate nationalist → nationalistic; verify exact POS and sense in the lexical dataset. |
 | nationalize | verb | 1794, from national + -ize; probably inspired by French *nationaliser*. | Strong candidate national#adjective → nationalize#verb, with French model noted. |
 | nationalization | noun | 1801, from nationalize + -ation. | Strong candidate nationalize#verb → nationalization#noun. |
 | international | adjective / noun | 1780, coined by Jeremy Bentham from inter- + national. | Strong prefixal candidate national#adjective → international#adjective. |
-| internationally | adverb | Listed from 1821 under *international*. | Candidate international#adjective → internationally#adverb. |
+| internationally | adverb | Wiktionary explicitly analyzes it as international + -ly. | Direct English international#adjective → internationally#adverb. |
 | internationalism | noun | 1851, from international + -ism. | Explicit international#adjective → internationalism#noun. |
 | internationalist | noun / adjective | Listed as a related form under *internationalism*. | Candidate internationalism → internationalist; verify POS/sense and exact immediate base. |
 | internationalize | verb | 1864, from international + -ize. | Explicit international#adjective → internationalize#verb. |
@@ -31,7 +31,8 @@
 | Target | POS | Proposed immediate base | Evidence status |
 |---|---|---|---|
 | national | adjective | nation#noun / French national | Source permits nation + -al, but French borrowing also recorded |
-| nationally | adverb | national#adjective | Candidate; verify lexical/POS row |
+| nationally | adverb | national#adjective | Explicit national + -ly |
+
 | nationalize | verb | national#adjective | Explicit national + -ize |
 | nationality | noun | national#adjective | Explicit national + -ity, with possible French nationalité model |
 | nationalism | noun | nationalist#noun | Explicit nationalist + -ism; some French usages |
@@ -42,7 +43,7 @@
 | denationalize | verb | French dénationaliser / de- + nationalize | French borrowing with transparent prefix structure |
 | nationalization | noun | nationalize#verb | Explicit nationalize + -ation |
 | international | adjective | national#adjective | Explicit inter- + national |
-| internationally | adverb | international#adjective | Candidate; verify lexical/POS row |
+| internationally | adverb | international#adjective | Explicit international + -ly |
 | multinational | adjective | national#adjective | Explicit multi- + national |
 | nationalism / nationalist / nationalistic | noun/adjective | unresolved | Direct source/POS checks required |
 | internationalism / internationalist / internationalize / internationalization | mixed | unresolved | Direct source/POS checks required |
@@ -76,3 +77,5 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [internationalize](https://www.etymonline.com/word/internationalize)
 - [internationalization](https://www.etymonline.com/word/internationalization)
 - [denationalize](https://www.etymonline.com/word/denationalize)
+- [nationally](https://en.wiktionary.org/wiki/nationally)
+- [internationally](https://en.wiktionary.org/wiki/internationally)

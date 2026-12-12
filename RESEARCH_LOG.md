@@ -2021,3 +2021,20 @@ Added `docs/EARLY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 77 candidates
 ## 2026-12-12: late-family lexical and POS audit
 
 Added `docs/LATE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 87 candidates. Three active: `late`, `later`, `latest`; all have POS metadata. Report records Old English læt, original slow/sluggish sense, comparison paradigm and lately/lateness branches. No production changes.
+
+
+## 2026-12-12: easy-family lexical and POS audit
+
+Added `docs/EASY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 100 candidates. Three active: `easy`, `easily`, `uneasy`; all have POS metadata. Report records Old French aisie, easy/easily, uneasy and compounds; ease is the historical source, not a derivative of easy. No production changes.
+
+## 2026-12-12: difficult-family lexical and POS audit
+
+Added `docs/DIFFICULT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 74 candidates. Two active: `difficult`, `difficulty`; both have POS metadata. Report confirms difficulty is historically earlier and difficult is an apparent back-formation; both derive from Latin difficilis. No production changes.
+
+## 2026-12-12: simple-family lexical and POS audit
+
+Added `docs/SIMPLE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 94 candidates. Four active: `simple`, `simply`, `simplicity`, `simplified`; all have POS metadata. `simplify` is metadata-only (verb). Report records Old French/Latin simplex, simplify from French/Medieval Latin, simplicity as borrowed noun, and simplification branch. No production changes.
+
+## 2026-12-12: complex-family lexical and POS audit
+
+Added `docs/COMPLEX_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 93 candidates. Two active: `complex`, `complexity`; both have POS metadata. Report records French/Latin complexus, complexity + -ity, complexify/complexification as absent candidates and technical compounds. No production changes.

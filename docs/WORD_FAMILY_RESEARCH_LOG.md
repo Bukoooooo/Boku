@@ -1246,3 +1246,11 @@
 - Updated the directed family schema to support complex suffixation and alternative bracketing for -ability formations.
 - Source examples include *learnability* = learn + -ability, *workability* = work + -ability, *playability* = play + -ability or playable + -ity, and competing analyses for *usability*. *Unworkability* is un- + workability.
 - This prevents automatic splitting of every -ability form into -able + -ity. Schema recommendation only; no code or production data changed.
+
+
+## 2026-12-12: Use-family lexical and POS spot-check
+
+- Added [USE_FAMILY_LEXICAL_POS_SPOT_CHECK_2026-12-12.md](USE_FAMILY_LEXICAL_POS_SPOT_CHECK_2026-12-12.md).
+- Preserved the two competing analyses of *usability* (usable + -ity or use + -ability); confirmed *unusable* = un- + usable, *unusability* = un- + usability, *reusable* = reuse + -able, and *reusably* = reusable + -ly.
+- Confirmed *reuse* has noun and verb uses, and kept the POS records separate. Confirmed the noun and verb histories of *disuse* differ: the noun is dis- + use, while the verb entered from or on analogy with Old French *desuser*.
+- Added further source rows to the primary named-family evidence ledger. All human decisions remain pending; no graph edges, seed memberships, or production data changed.

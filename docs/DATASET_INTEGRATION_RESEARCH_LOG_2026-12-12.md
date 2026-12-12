@@ -182,3 +182,49 @@ Remaining major work:
 - Build deterministic deduplication, validation and uncertainty queues across source types.
 - Resolve the missing Etymology-DB relationship export and exact release/licence evidence for every source.
 - Validate generated assertions against schema and compare them with Boku's current metadata and family graph without importing anything into production.
+
+
+## Source-specific normalization preview
+
+The first aggregate-only normalization preview completed successfully at private HF revision 7251b0194967b607fb8126efce2d09b7c068e7ca. The draft schema passed its positive and negative self-tests. The adapter run produced the following candidate counts without writing source records or candidate word lists to the public repository:
+
+| Adapter | Candidate assertions |
+|---|---:|
+| MorphyNet derivations | 225,131 |
+| UniMorph derivations | 225,130 |
+| UniMorph inflections | 652,477 |
+| UniMorph segmentations | 649,592 |
+| Fixie segmentations | 8,740 |
+| Fixie affix/morpheme definitions | 171 |
+| MorphoSeg segmentations (train/validation/test) | 364,153 |
+| Linguabase full lexical definitions | 2,023,418 |
+| **Total** | **4,148,812** |
+
+Two UniMorph segmentation rows had a field count other than four and were flagged. The parser did not silently repair them. A locator-only review queue is being added with dataset revision, source file, row number, source-row hash and reason; it does not copy the lexical forms into the report.
+
+The preview validates parsing and provenance attachment, not semantic correctness. Assertions remain candidates. The pipeline supports optional JSONL output for controlled downstream processing, but the default workflow emits aggregate-only reports.
+
+### Current adapter coverage and omissions
+
+Implemented in the draft normalizer:
+- Directed derivation assertions from MorphyNet and UniMorph, retaining original POS/affix evidence and shared lineage.
+- Inflection assertions from UniMorph with feature bundles preserved.
+- Surface segmentation and underlying morpheme assertions from Fixie.
+- Surface and original-segment assertions from MorphoSeg, preserving segment role labels and source/subcategory.
+- Fixie affix/morpheme definition records.
+- Linguabase full word-keyed lexical definitions.
+
+Not yet implemented:
+- Open English WordNet synset/lexical-entry joining and sense-level definition/semantic relation adapters.
+- Linguabase broad family candidates and CatVar cluster candidates.
+- Fixie compact lexicon root records as a standalone root dictionary.
+- Historical etymology, blocked by the missing Etymology-DB relation export.
+- Cross-source normalized assertion deduplication and semantic validation.
+
+A separate nested-JSON inspection workflow is now examining Fixie's compact lexicon and Open English WordNet's entry/synset JSON structures without exporting lexical keys or values. This will inform the next adapters.
+
+## Progress checkpoint
+
+Overall integration research and pipeline completion: 43%.
+
+The core candidate parsing paths for derivation, inflection, segmentation and word-keyed definitions now run end-to-end in aggregate-only mode. Remaining work is focused on sense-level WordNet integration, broad family/semantic candidate handling, cross-source validation, review queue enrichment and source licensing sign-off.

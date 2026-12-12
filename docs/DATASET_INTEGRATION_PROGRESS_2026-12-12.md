@@ -22,7 +22,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 - Draft normalized assertion schema with positive/negative tests for derivation, inflection, segmentation, morpheme entries, definitions, family candidates and sense-linked semantic relations.
 - Source-specific adapters for derivations, inflections, segmentations, root/affix candidates, lexical definitions, broad family candidates and WordNet semantic relations.
 - Source/attribution manifest and pipeline specification.
-- Separate path-filtered workflows for inventory/coverage, relation audit, nested JSON inspection, normalization, Etymology-DB, Linguabase semantic audits and duplicate-payload analysis.
+- Separate path-filtered workflows for inventory/coverage, relation audit, nested JSON inspection, normalization, Etymology-DB, Linguabase semantic and clue audits, duplicate-payload analysis, and MorphoSeg extra-file provenance.
 - Linguabase README semantics and target-scoped data-quality audit, including the expanded 27,185-row locator/hash-only duplicate review queue and field-level conflict analysis.
 - Linguabase family tier comparison: core is documented as higher-quality; the normalizer now defaults to core plus Boku target anchors, with inbound/full options explicit.
 - Etymology-DB upstream release recovered, hash-verified and normalized in a dedicated workflow: 330,467 schema-valid candidates, 0 schema failures, aggregate-only output.

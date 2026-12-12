@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-12-12",
+  "status": "research_only_unreviewed_case_studies",
+  "sources": {
+    "morphynet": {
+      "id": "morphynet_en_derivational_v1",
+      "revision": "378144f64df58c78db5245af19d16a511ccecf3a",
+      "file_sha256": "5920edacc1888b14464fc5cd96beea0a721221d56d1dc0e49de22f4c7c537c50",
+      "license": "CC BY-SA 3.0"
+    },
+    "fixie": {
+      "id": "fixie_english_morpheme_segmentation",
+      "version": "1.0",
+      "doi": "10.5281/zenodo.24264741",
+      "license": "CC BY-SA 3.0"
+    },
+    "boku": {
+      "branch": "research/word-family-expansion-2026-12-09",
+      "baseline": "10,865 vocabulary entries; 40 curated family groups; 2 verified morphology annotations"
+    }
+  },
+  "cases": [
+    {
+      "id": "beautiful-layered-agreement",
+      "words": [
+        "beautiful",
+        "beautifully"
+      ],
+      "morphynet_rows": [
+        721,
+        8610
+      ],
+      "morphynet_assertions": [
+        {
+          "base": "beauty",
+          "derived": "beautiful",
+          "base_pos": "N",
+          "derived_pos": "J",
+          "affix": "ful",
+          "type": "suffix"
+        },
+        {
+          "base": "beautiful",
+          "derived": "beautifully",
+          "base_pos": "J",
+          "derived_pos": "R",
+          "affix": "ly",
+          "type": "suffix"
+        }
+      ],
+      "fixie": [
+        {
+          "word": "beautiful",
+          "surface": "beauti+ful",
+          "underlying": "beauty + -ful",
+          "structure": "root+suffix"
+        },
+        {
+          "word": "beautifully",
+          "surface": "beauti+ful+ly",
+          "underlying": "beauty + -ful + -ly",
+          "structure": "root+suffix+suffix"
+        }
+      ],
+      "boku_morphology": "Both forms have existing verified morphology annotations; beautifully retains the adjective intermediate.",
+      "interpretation": "Strong layered-structure agreement between Boku's existing annotation, Fixie segmentation, and MorphyNet directed edges. Fixie is downstream of MorphyNet, so it is not independent corroboration of the MorphyNet edge.",
+      "review_status": "evidence-aligned_research_example_not_new_approval"
+    },
+    {
+      "id": "separation-synchronic-vs-historical",
+      "words": [
+        "separate",
+        "separation"
+      ],
+      "morphynet_rows": [
+        4987
+      ],
+      "morphynet_assertions": [
+        {
+          "base": "separate",
+          "derived": "separation",
+          "base_pos": "J",
+          "derived_pos": "N",
+          "affix": "ion",
+          "type": "suffix"
+        }
+      ],
+      "fixie": [
+        {
+          "word": "separation",
+          "surface": "separat+ion",
+          "underlying": "separate + -ion",
+          "structure": "root+suffix"
+        }
+      ],
+      "external_etymology": "Oxford Learner's Dictionaries traces separation through Old French from Latin separatio, from separare.",
+      "interpretation": "The segmentation and directed edge express a synchronic morphological analysis, while the dictionary etymology records a historical borrowing path. Preserve both claims as distinct dimensions. Do not present the direct modern English derivation as settled solely from the datasets.",
+      "review_status": "pending_human_review"
+    },
+    {
+      "id": "abilities-derivation-plus-inflection",
+      "words": [
+        "able",
+        "ability",
+        "abilities"
+      ],
+      "fixie": [
+        {
+          "word": "ability",
+          "surface": "abil+ity",
+          "underlying": "able + -ity",
+          "structure": "root+suffix"
+        },
+        {
+          "word": "abilities",
+          "surface": "abil+iti+es",
+          "underlying": "able + -ity + -s",
+          "structure": "root+suffix+suffix"
+        }
+      ],
+      "interpretation": "The suffix -ity forms a noun; final -s is inflectional plural. A combined segmentation must preserve the derivational and inflectional layers separately.",
+      "review_status": "pending_human_review"
+    },
+    {
+      "id": "teachers-agent-plus-inflection",
+      "words": [
+        "teach",
+        "teacher",
+        "teachers"
+      ],
+      "fixie": [
+        {
+          "word": "teachers",
+          "surface": "teach+er+s",
+          "underlying": "teach + -er + -s",
+          "structure": "root+suffix+suffix"
+        }
+      ],
+      "interpretation": "The -er layer forms an agent noun; -s adds plural inflection. Do not flatten both into one derivational relationship.",
+      "review_status": "pending_human_review"
+    },
+    {
+      "id": "abdominal-underlying-root-and-spelling",
+      "words": [
+        "abdomen",
+        "abdominal"
+      ],
+      "fixie": [
+        {
+          "word": "abdominal",
+          "surface": "abdomin+al",
+          "underlying": "abdomen + -al",
+          "structure": "root+suffix"
+        }
+      ],
+      "interpretation": "The surface root changes spelling relative to the underlying morpheme. Store both forms and offsets/orthographic alignment; do not assume exact substring identity for underlying forms.",
+      "review_status": "pending_human_review"
+    }
+  ],
+  "policy": {
+    "no_import": true,
+    "no_edges_approved": true,
+    "source_lineage_preserved": true,
+    "alternative_analyses_retained": true
+  }
+}

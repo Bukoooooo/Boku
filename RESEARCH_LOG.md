@@ -1766,3 +1766,16 @@ Added `docs/LIGHT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 136 candidate
 ## 2026-12-12: dark-family lexical and POS audit
 
 Added `docs/DARK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 114 candidates. Three active: `dark`, `darkness`, `darkened`; all have POS metadata. Report records Old English deorc, darkness/darkly/darken derivation and darkling's historical morphology. No production changes.
+
+
+## 2026-12-12: hot-family lexical and POS audit
+
+Added `docs/HOT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 137 candidates. Only `hot` is active and has POS metadata. No metadata-only candidates. Report records Old English hāt, hotness/hotly as absent derivatives, and compounds including hothead/hotshot/hotspot. No production changes.
+
+## 2026-12-12: cold-family lexical and POS audit
+
+Added `docs/COLD_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 168 candidates. Only `cold` is active and has POS metadata. No metadata-only candidates. Report records Old English cald/ceald, PIE gel-, coldness/coldly as absent derivatives, and compounds. No production changes.
+
+## 2026-12-12: warm-family lexical and POS audit
+
+Added `docs/WARM_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 101 candidates. Three active: `warm`, `warmth`, `warming`; all have POS metadata. Report distinguishes Old English wearm, warmth's inherited -th formation, warm/war ming verb, and compounds. No production changes.

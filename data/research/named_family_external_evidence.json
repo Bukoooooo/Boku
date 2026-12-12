@@ -314,6 +314,36 @@
           "source_name": "Wiktionary: reproduction",
           "url": "https://en.wiktionary.org/wiki/reproduction",
           "claim": "Reproduction is explicitly re- + production; immediate base is the noun production."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: reproducible",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/reproducible",
+          "claim": "Confirms reproducible adjective POS and meaning."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: reproduce",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/reproduce",
+          "claim": "Confirms reproduce verb POS and its distinct copying, repeating, and biological senses."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: reproduction",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/reproduction",
+          "claim": "Confirms reproduction noun POS and its biological, copying, sound, and object senses."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: productive",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/productive",
+          "claim": "Confirms productive adjective POS and word-family placement with produce, producer, product, and production."
+        },
+        {
+          "source_name": "Longman Dictionary of Contemporary English: produce word family",
+          "url": "https://education320.com/files/wdpdf/455.product.pdf#page=3",
+          "claim": "Lists noun, adjective, verb, and adverb family members including reproducible and reproduction."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: reproduce",
+          "url": "https://www.etymonline.com/word/reproduce",
+          "claim": "Explicitly analyzes reproduce as re- + produce; distinguishes reproduceable (reproduce + -able) and the alternative spelling reproductible."
         }
       ]
     },

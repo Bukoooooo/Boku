@@ -779,3 +779,8 @@ The earlier 14,528 unmatched-sense count mixed true mismatches with duplicated-i
 ### CSV parser validation result
 
 Grouping audit run 49041630784 completed successfully after replacing the incorrect JSON parser with CSV-aware parsing. All 72,802 categories rows parsed; all 3,623,325 member tokens matched the declared n_members counts, producing zero review rows. The full members field contains 679,490 target-word occurrences and 10,745 unique Boku target forms. members_core and members_loose parsed on all rows with 1,329,096 and 1,353,059 items, but their target coverage is deliberately withheld until subset checks against the validated full member set are implemented. A follow-up run now includes topic_a_members/topic_b_members from opposite_pairs in target coverage counts.
+
+
+### Category-opposition and topic-pair member coverage
+
+Grouping audit run 49042340152 parsed the documented category-antonym term:rating format by splitting on the final colon. All 5,443,845 rating tokens across opposite_names and opposite_members were valid integers from 1 through 7; no malformed tokens or review items were found. The opposite_members pool contains 793,609 Boku-target occurrences across 10,513 unique target words. The opposite_pairs topic_a_members pool contains 835,118 target occurrences across 10,846 unique target words; topic_b_members contains 894,295 occurrences across 10,779 unique target words. These remain topic/category grouping resources, not direct lexical antonym edges. The report exports only aggregate metrics and no raw category or word forms.

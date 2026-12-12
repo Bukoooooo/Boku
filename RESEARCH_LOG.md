@@ -889,3 +889,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Preserved French/Latin borrowing history for `science` and `scientific`, competing analyses for `scientist`, same-root rather than direct suffixal relation between `strong` and `strength`, `strengthen = strength + -en`, and the `trainer` agent / `trainee` recipient contrast.
 - Reconciled exact active vocabulary and POS metadata for the checked spellings; active entries all have POS metadata. Missing forms remain research-only candidates.
 - Updated lexical/POS validation handoff. No vocabulary, metadata, family membership, graph edges, human decisions, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Friend / comfort curated-family lexical/POS audit
+
+- Added `docs/FRIEND_COMFORT_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` covering ten curated spellings across two families.
+- Preserved `friendly` as an adjective formed with adjectival `-ly`; mapped `friendliness` from `friendly` and `unfriendly` from `un- + friendly`; treated `comfortable` as an Anglo-French borrowing and kept `comfortably` / `uncomfortably` adjective-based adverbs.
+- Exact active Boku lookup: seven of ten curated forms are active, all with POS metadata. `friendliness`, `unfriendly`, and `uncomfortably` are absent.
+- Updated the lexical/POS validation handoff. No vocabulary, metadata, family membership, graph edges, human decisions, approvals, production data, or `main` changes.

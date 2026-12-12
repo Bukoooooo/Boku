@@ -196,7 +196,8 @@ def emit(assertion):
             "dataset_id":src["dataset_id"],"dataset_version":src["dataset_version"],
             "source_file":src["source_file"],"source_record_locator":src["source_record_locator"],
             "source_record_hash":src["source_record_hash"],
-            "reason":"Schema validation failed: "+error.message,"status":"needs_review"
+            "reason":"Schema validation failed; see schema_path.","schema_validator":error.validator,
+            "schema_path":list(error.absolute_schema_path),"status":"needs_review"
         })
         return
     aid = assertion["assertion_id"]

@@ -1376,3 +1376,16 @@ Added `docs/BITE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 55 candidates.
 ## 2026-12-12: blow-family lexical and POS audit
 
 Added `docs/BLOW_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 94 candidates. Three active: `blow`, `blown`, `blowing`; all have POS metadata. No metadata-only candidates. Report distinguishes the two Old English blow verbs (air movement vs blossom) and their overlapping forms. No production changes.
+
+
+## 2026-12-12: freeze-family lexical and POS audit
+
+Added `docs/FREEZE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 68 candidates. Two active: `freeze`, `frozen`; both have POS metadata. No metadata-only candidates. Report covers freeze/froze/frozen, freezer as a missing agent/instrument noun, compounds, and frostbite exclusion. No production changes.
+
+## 2026-12-12: shake-family lexical and POS audit
+
+Added `docs/SHAKE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 77 candidates. Three active: `shake`, `shook`, `shaking`; all have POS metadata. No metadata-only candidates. Report distinguishes irregular forms, shaker agent/instrument noun, unshakable and lexicalized compounds. No production changes.
+
+## 2026-12-12: steal-family lexical and POS audit
+
+Added `docs/STEAL_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 51 candidates. Two active: `steal`, `stole`; both have POS metadata. No metadata-only candidates. Report distinguishes steal/stole/stolen, stealing, stealth branch, and stole garment homograph. No production changes.

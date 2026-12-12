@@ -1203,3 +1203,8 @@ Expanded the existing `docs/WORK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` with an
 ## 2026-12-12: Go-family lexical and POS audit
 
 Added `docs/GO_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 54 exact candidate spellings/expressions: four active core-family entries (`going`, `gone`, `foregoing`, `ongoing`), all with POS metadata; one metadata-only entry (`undergo`, verb); and 45 absent from both files. Four additional active matches (`goose`, `goal`, `goad`, `govern`) were explicitly identified as unrelated false-positive controls. The report documents go's suppletive past (`went`, historically from `wend`), distinguishes `forego` from `forgo`, and separates inflections, lexicalized participles, compounds, and historical formations. No vocabulary, metadata, graph edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12: Read-family lexical and POS audit
+
+Added `docs/READ_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 71 unique candidate spellings/expressions: four active entries (`read`, `reading`, `reader`, `ready`), all with POS metadata; no metadata-only candidates; 67 absent from both files. `ready` is an unrelated historical false-positive control, leaving three active core-family entries. The report distinguishes the homographic present/past forms of read, agent noun `reader`, layered readable/unreadable branches, compound verbs `proofread` and `lip-read`, and unrelated `re- + adjust/admit/adopt/adapt` lookalikes. No vocabulary, metadata, family graph, approvals, production data, or `main` changes.

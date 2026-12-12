@@ -1,12 +1,12 @@
 # Dataset Integration Progress
 
-Date: 2026-12-12  
+Last updated: 2026-12-13  
 Branch: `research/dataset-integration-2026-12-12`  
 Private source revision: `7251b0194967b607fb8126efce2d09b7c068e7ca`
 
 ## Overall progress
 
-**48% complete**
+**50% complete**
 
 This percentage measures research and pipeline readiness, not the percentage of records imported. No production import is approved or performed.
 
@@ -22,22 +22,28 @@ This percentage measures research and pipeline readiness, not the percentage of 
 - Draft normalized assertion schema with positive/negative tests for derivation, inflection, segmentation, morpheme entries, definitions, family candidates and sense-linked semantic relations.
 - Source-specific adapters for derivations, inflections, segmentations, root/affix candidates, lexical definitions, broad family candidates and WordNet semantic relations.
 - Source/attribution manifest and pipeline specification.
-- Separate path-filtered workflows for inventory/coverage, relation audit, nested JSON inspection and normalization preview.
+- Separate path-filtered workflows for inventory/coverage, relation audit, nested JSON inspection, normalization, Etymology-DB, Linguabase semantic audits and duplicate-payload analysis.
+- Linguabase README semantics and target-scoped data-quality audit, including 13,009 locator/hash-only duplicate review items and field-level conflict analysis.
+- Linguabase family tier comparison: core is documented as higher-quality; the normalizer now defaults to core plus Boku target anchors, with inbound/full options explicit.
+- Etymology-DB upstream release recovered, hash-verified and normalized in a dedicated workflow: 330,467 schema-valid candidates, 0 schema failures, aggregate-only output.
 
 ## In progress
 
-- Boku-scoped normalization run. Default scope is Boku vocabulary plus curated family words; full-corpus processing is an explicit workflow option.
-- Per-assertion JSON Schema validation and review-queue generation for the dedicated Etymology-DB adapter.
-- Verification of WordNet relation-target coverage, Fixie/MorphoSeg role conflicts and Etymology-DB graph review outcomes.
-- Final deterministic deduplication and source-lineage scoring rules.
+- General Boku-scoped normalization run using the cleaned Linguabase core family tier and target-anchor-only default; its full aggregate artifact is not yet verified.
+- Review of the 9,319-item Etymology-DB endpoint queue and the 13,009-item Linguabase duplicate queue.
+- Linguabase semantic adapters for antonyms, ranked associations, senses, sense associations, audience labels and topics; these remain blocked pending duplicate/sense reconciliation.
+- Verification of WordNet relation-target coverage, Fixie/MorphoSeg role conflicts and exact OEWN release identity.
+- Final deterministic deduplication, source-lineage scoring and approved graph packaging.
 
 ## Blockers and unresolved decisions
 
-1. Etymology-DB preview passes with 330,467 schema-valid candidates, but 9,319 endpoint/blank-form rows remain in a locator-only review queue. The upstream export is not mirrored to private HF or committed to public Boku.
-2. The exact upstream release/version of the private Open English WordNet snapshot remains unconfirmed.
-3. CC BY-SA 3.0 and OSL 1.1 redistribution obligations require final licence review before publication.
-4. The MorphoSeg extra `val` split remains excluded from normalized assertions until its provenance is established.
-5. Fixie affix-class ambiguity and Morphynet/Fixie/UniMorph classification conflicts require human review.
+1. Etymology-DB preview passes with 330,467 schema-valid candidates, but 9,319 endpoint/blank-form rows remain in a locator/hash-only review queue. The upstream export is not mirrored to private HF or committed to public Boku.
+2. Linguabase's documented `word` primary key is violated by 1,307 duplicated Boku-targeted core headwords across four tables; payload conflicts prevent safe joins or automatic merges.
+3. Sense-association labels fail to match the corresponding sense inventory in 4,863 of 73,168 Boku-target rows (6.65%); unmatched rows remain review-only.
+4. The exact upstream release/version of the private Open English WordNet snapshot remains unconfirmed.
+5. CC BY-SA 3.0 and OSL 1.1 redistribution obligations require final licence review before publication.
+6. The MorphoSeg extra `val` split remains excluded from normalized assertions until its provenance is established.
+7. Fixie affix-class ambiguity and Morphynet/Fixie/UniMorph classification conflicts require human review.
 
 ## Safety state
 
@@ -137,3 +143,12 @@ The second aggregate-only tier audit separated Boku target-anchor expansion from
 - Core inbound external-anchor mode adds 1,231,977 edges from 310,057 external anchor rows, but only 10,807 unique relative forms, which are Boku target words. Full inbound adds 5,829,268 such edges but only 10,987 unique relative forms.
 
 This confirms the default should be core plus Boku target anchors only: it preserves the expansion direction and avoids millions of inbound links that do not introduce new relative forms. Inbound evidence remains available as an explicit `either_endpoint` mode for later graph reconciliation. The audit reports hashes/counts only, no lexical forms.
+
+
+## Current Linguabase family expansion policy
+
+Default normalization now reads `word_families.core.parquet` and emits relatives from Boku target anchor words only. The core tier produces 169,704 target-anchor source edges, 159,647 unique directed pairs and 79,878 unique related forms (hashed in the audit). Inbound edges from external anchors add 1,231,977 edges but only 10,807 unique related forms, all Boku targets; they are optional evidence, not default expansion candidates. The lower-precision full tier is also an explicit opt-in.
+
+## Etymology-DB normalization result
+
+The dedicated workflow passed with 330,467 assertions and zero schema failures. The 9,319-item review queue comprises 7,077 related Boku endpoints without an English subject record, 2,189 absent/inconsistent related-term IDs and 53 empty non-structural related terms. All candidates remain unapproved.

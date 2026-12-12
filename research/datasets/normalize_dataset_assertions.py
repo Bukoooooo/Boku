@@ -6,7 +6,7 @@ normalized candidate records to a caller-selected path; raw source files are nev
 """
 from __future__ import annotations
 import argparse, csv, hashlib, json, os, re
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 import pyarrow.parquet as pq

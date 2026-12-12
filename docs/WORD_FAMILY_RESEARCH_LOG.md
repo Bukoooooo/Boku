@@ -1284,3 +1284,10 @@
 
 - Wiktionary explicitly analyzes *decisional* as decision + -al. Its immediate base is the noun *decision*, not the verb *decide*.
 - Updated the decide-family case study and primary evidence ledger; all human decisions remain pending.
+
+
+## 2026-12-12: Verified carer as a regional agent noun
+
+- Wiktionary explicitly analyzes *carer* as care + -er and records its noun sense as someone who regularly looks after another person, chiefly in UK, Ireland, and Commonwealth usage.
+- Corrected the care-family follow-up note and added the direct source record to the primary evidence ledger.
+- All human decisions remain pending; no active vocabulary or graph data changed.

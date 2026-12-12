@@ -269,3 +269,17 @@ The nested JSON inspection covered all 45 synset category files and 27 entry fil
 Relation fields present in the private synset snapshot include hypernym, part/substance/member meronymy, entails, causes, similar, also, attribute, domain topic/region, and exemplifies. Their field-presence counts are recorded in the nested schema audit. WordNet is therefore suitable for sense-linked definitions and typed semantic relations, but not as a derivational morphology source.
 
 The normalizer now joins lexical senses to synset definitions and preserves both sense and synset identifiers. It also has a synset-relation adapter that resolves source and target synsets to their lexical senses before emitting semantic-relation candidates. This avoids flattening a synset-level relation into unqualified word-only edges. The adapter retains source POS, sense IDs, synset IDs, relation type and source-file provenance. All outputs remain unreviewed candidates.
+
+
+## Fixie affix-class reconciliation (refined)
+
+A more careful Fixie comparison now uses both the segmentation file and the affix table's class labels, then requires an exact base/word/affix/type match against MorphyNet. This prevents an affix that has both derivational and inflectional senses from being classified as derivational merely because one of its entries is derivational.
+
+Across 7,353 two-part single-affix segmentations:
+- 2,138 use an affix with a derivational-only class; 2,123 exactly match a MorphyNet base/derived/affix/type assertion and 15 do not.
+- 3,598 use an inflectional-only affix class; 727 nevertheless have an exact MorphyNet derivation match and are flagged as possible class/POS interpretation conflicts; 2,871 have no exact MorphyNet derivation match.
+- 1,617 use affixes that have both derivational and inflectional class entries; 627 match MorphyNet and 990 do not. All remain ambiguous and are queued rather than automatically classified.
+
+The Fixie-specific review queue therefore has 2,359 items. Combined with 2,242 multi-analysis pair groups, four MorphyNet self-edges and one MorphyNet-only pair, the current relation review queue contains 4,606 items. Queue entries contain hashes and private source row locators, not lexical forms.
+
+This refined classification supersedes the earlier broad rule that treated any affix with a derivational class entry as derivational. It preserves the ambiguity of polyfunctional affixes such as those used in both inflection and derivation.

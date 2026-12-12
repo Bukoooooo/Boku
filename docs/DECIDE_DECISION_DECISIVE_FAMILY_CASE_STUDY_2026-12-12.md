@@ -57,3 +57,11 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [undecided](https://www.etymonline.com/word/undecided)
 - [indecision](https://www.etymonline.com/word/indecision)
 - [undecisive](https://www.etymonline.com/word/undecisive)
+
+
+## 2026-12-12 lexical/POS follow-up
+
+- Wiktionary explicitly gives **decisively** as *decisive + -ly* (adverb) and **decisiveness** as *decisive + -ness* (noun). [decisively](https://en.wiktionary.org/wiki/decisively) · [decisiveness](https://en.wiktionary.org/wiki/decisiveness)
+- **Indecisiveness** is explicitly *indecisive + -ness* (noun). The **indecisive** entry lists *indecisively* as a derived term, supporting its existence and adverb POS, but the immediate-base claim should remain a candidate unless the exact entry is independently checked. [indecisive](https://en.wiktionary.org/wiki/indecisive) · [indecisiveness](https://en.wiktionary.org/wiki/indecisiveness)
+- These forms confirm adjective-based branches and should not be connected directly to *decide* merely because they share the family root. **Decisional** remains unresolved.
+- No graph edge or human decision was approved.

@@ -373,6 +373,41 @@
           "source_name": "Wiktionary: unconnected",
           "url": "https://en.wiktionary.org/wiki/unconnected",
           "claim": "Unconnected is explicitly un- + connected."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: connector",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/connector",
+          "claim": "Confirms connector noun POS and the object/instrument sense."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: disconnect (verb)",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/disconnect_1",
+          "claim": "Confirms disconnect verb POS and inflectional paradigm."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: disconnection",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/disconnection",
+          "claim": "Confirms disconnection noun POS and act/state senses."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: reconnect",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/reconnect",
+          "claim": "Confirms reconnect verb POS and inflectional paradigm."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: connection",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/connection",
+          "claim": "Confirms connection noun POS and multiple lexical senses."
+        },
+        {
+          "source_name": "Cambridge English Vocabulary Profile / English Vocabulary Profile",
+          "url": "https://www.englishprofile.org/wordlists/evp",
+          "claim": "Vocabulary resource used as secondary POS/level context; does not determine derivational direction."
+        },
+        {
+          "source_name": "Longman Dictionary of Contemporary English, connect entry (reproduced)",
+          "url": "https://education320.com/files/wdpdf/2021.connect.pdf#page=3",
+          "claim": "Lists connect word-family POS for connection, connector, disconnect, connected, disconnected, and unconnected."
         }
       ]
     },

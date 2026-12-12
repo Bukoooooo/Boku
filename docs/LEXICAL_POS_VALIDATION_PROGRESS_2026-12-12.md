@@ -37,6 +37,7 @@
 | Kind curated family | `KIND_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 | Perform curated family | `PERFORM_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 | Inform curated family | `INFORM_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
+| Predict curated family | `PREDICT_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 
 The reports above address the high-priority examples in `NAMED_FAMILY_RESEARCH_COVERAGE_AND_NEXT_AUDIT_2026-12-12.md`. They are targeted checks, not a claim that every member of every named family has been exhaustively reviewed.
 
@@ -118,3 +119,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Inform curated-family follow-up
 
 `INFORM_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks the six curated forms and related forms. It preserves the Latin/Old French borrowing history of *inform*, the historical formation of *information* and *informative*, the *information → misinformation* and *informed → uninformed* paths, and participial/inflectional distinctions. Exact Boku lookup finds *inform*, *information*, and *informed* active with POS metadata; *uninformed* and *misinformation* are absent. Related forms are reconciled separately. No words, metadata, edges, approvals, production data, or `main` changes.
+
+
+## Predict curated-family follow-up
+
+`PREDICT_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks the six curated forms and related derivatives. It preserves the key chronology that *prediction* predates the English verb *predict*, the possible back-formation history of *predict*, and the layered chains through *predictable* and *unpredictable*. Exact Boku lookup finds *predict*, *prediction*, *predictable*, and *unpredictable* active; *predictably* and *unpredictably* are absent. No words, metadata, edges, approvals, production data, or `main` changes.

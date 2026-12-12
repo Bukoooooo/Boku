@@ -723,3 +723,10 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Added `docs/ACT_SEPARATE_POSSIBLE_ACTIVE_DATASET_POS_RECONCILIATION_2026-12-12.md` covering all 24 expected seed lemmas in the three families.
 - Confirmed `act` 8/8 and `separate` 8/8 active; `possible` 4/8 active. Combined, 20 entries are present and all 20 have POS metadata; the four absent possible-family forms have no metadata-only records.
 - Updated the validation handoff. Family presence does not approve any direct derivational edge; no words, POS records, edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Participial form POS/sense reconciliation
+
+- Added `docs/PARTICIPIAL_FORMS_POS_SENSE_RECONCILIATION_2026-12-12.md` for `educated`, `differentiated`, `unread`, `underwritten`, and `recreated`.
+- Confirmed `educated` is active with adjective+verb POS; `differentiated` is active with adjective POS only, while the external lexical entry also lists its verb-form use; `unread`, `underwritten`, and `recreated` are absent from active vocabulary and metadata.
+- Updated the durable validation handoff to record completion of the 483-word full coverage revalidation and the targeted participial check. No POS records, vocabulary, graph edges, approvals, production data, or `main` changes.

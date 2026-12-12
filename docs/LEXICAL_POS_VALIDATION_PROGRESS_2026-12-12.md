@@ -217,3 +217,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Beauty curated-family audit
 
 `BEAUTY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks all seven seed spellings against exact Boku vocabulary/POS metadata and reviews the two existing verified morphology annotations. `beauty`, `beautiful`, and `beautifully` are active with POS metadata; the other four seed forms are absent. The note confirms suffix offsets for `-ful` and `-ly`, distinguishes the immediate base `beautiful → beautifully`, and preserves competing analyses for `beautification`. No production data or `main` changes.
+
+
+## Different curated-family audit
+
+`DIFFERENT_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks all thirteen seed spellings. Eight have matching active vocabulary rows; the `differ` verb POS metadata exists without an active vocabulary row, while four other forms are absent from both. Research distinguishes historical Old French/Latin/Medieval Latin borrowings from transparent English derivatives such as `different → differently`, `differentiate → differentiation/differentiator`, and `differential → differentially`. The orphan `differ#verb` metadata entry is flagged for separate data-integrity review. No production data or `main` changes.

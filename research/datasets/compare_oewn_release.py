@@ -64,10 +64,16 @@ def main():
     private_paths=sorted(x.path for x in tree if getattr(x,"path","").startswith(HF_ROOT)
                          and x.path.lower().endswith(".json"))
     private_by_name={Path(p).name:p for p in private_paths}
+    private_objects={}
+    for private_path in private_paths:
+        local=hf_hub_download(repo_id=HF_REPO,repo_type="dataset",filename=private_path,
+            revision=HF_REVISION,token=TOKEN)
+        private_objects[Path(private_path).name]=json.loads(Path(local).read_text(encoding="utf-8"))
     report_files=[]
     official_entry_keys=0; official_synset_keys=0
-    private_entry_keys=0; private_synset_keys=0
     exact_file_matches=0
+    official_entries={}; official_synsets={}
+    official_entry_duplicate_keys=0; official_synset_duplicate_keys=0
     with zipfile.ZipFile(zip_path) as zf:
         official_paths=sorted(n for n in zf.namelist() if n.lower().endswith(".json") and not n.endswith("/"))
         for member in official_paths:
@@ -75,37 +81,72 @@ def main():
             official_bytes=zf.read(member)
             official_obj=read_json_bytes(official_bytes)
             kind="entries" if base.startswith("entries-") else ("synsets" if base not in {"frames.json","metadata.json"} else "metadata")
-            if kind=="entries" and isinstance(official_obj,dict): official_entry_keys+=len(official_obj)
-            if kind=="synsets" and isinstance(official_obj,dict): official_synset_keys+=len(official_obj)
+            if kind=="entries" and isinstance(official_obj,dict):
+                official_entry_keys+=len(official_obj)
+                for key,value in official_obj.items():
+                    if key in official_entries: official_entry_duplicate_keys+=1
+                    official_entries[key]=value
+            if kind=="synsets" and isinstance(official_obj,dict):
+                official_synset_keys+=len(official_obj)
+                for key,value in official_obj.items():
+                    if key in official_synsets: official_synset_duplicate_keys+=1
+                    official_synsets[key]=value
             private_path=private_by_name.get(base)
             item={"basename":base,"kind":kind,"official_sha256":sha_bytes(official_bytes),
                   "official_bytes":len(official_bytes),"official_record_count":len(official_obj) if isinstance(official_obj,(dict,list)) else None,
                   "private_match_found":private_path is not None}
             if private_path:
+                private_obj=private_objects[base]
                 private_file=hf_hub_download(repo_id=HF_REPO,repo_type="dataset",filename=private_path,
                     revision=HF_REVISION,token=TOKEN)
                 private_bytes=Path(private_file).read_bytes()
-                private_obj=read_json_bytes(private_bytes)
                 item["private_path"]=private_path
                 item["private_sha256"]=sha_bytes(private_bytes)
                 item["private_bytes"]=len(private_bytes)
                 item["exact_file_match"]=item["private_sha256"]==item["official_sha256"]
                 if item["exact_file_match"]: exact_file_matches+=1
                 item["record_comparison"]=compare_json(official_obj,private_obj)
-                if kind=="entries" and isinstance(private_obj,dict): private_entry_keys+=len(private_obj)
-                if kind=="synsets" and isinstance(private_obj,dict): private_synset_keys+=len(private_obj)
             report_files.append(item)
+    private_entries={}; private_synsets={}
+    private_entry_duplicate_keys=0; private_synset_duplicate_keys=0
+    for base,obj in private_objects.items():
+        if base.startswith("entries-") and isinstance(obj,dict):
+            for key,value in obj.items():
+                if key in private_entries: private_entry_duplicate_keys+=1
+                private_entries[key]=value
+        elif base not in {"frames.json","metadata.json"} and isinstance(obj,dict):
+            for key,value in obj.items():
+                if key in private_synsets: private_synset_duplicate_keys+=1
+                private_synsets[key]=value
+    def compare_maps(official_map,private_map):
+        ok=set(official_map); pk=set(private_map); shared=ok&pk
+        matches=sum(canonical_hash(official_map[k])==canonical_hash(private_map[k]) for k in shared)
+        return {"official_unique_keys":len(ok),"private_unique_keys":len(pk),
+          "shared_keys":len(shared),"official_only_keys":len(ok-pk),"private_only_keys":len(pk-ok),
+          "shared_record_payload_matches":matches,"shared_record_payload_differences":len(shared)-matches}
+    global_entry_comparison=compare_maps(official_entries,private_entries)
+    global_synset_comparison=compare_maps(official_synsets,private_synsets)
     matched=sum(x["private_match_found"] for x in report_files)
+    official_names={Path(n).name for n in official_paths}
+    private_names=set(private_by_name)
     report={
       "generated_at_utc":datetime.now(timezone.utc).isoformat(),
       "official_release":{"repository":UPSTREAM_REPOSITORY,"tag":UPSTREAM_TAG,"commit":UPSTREAM_COMMIT,
         "archive_url":UPSTREAM_URL,"archive_bytes":byte_count,"archive_sha256":archive_hash,
         "documented_core_counts":{"words":136018,"synsets":107535,"relations":348517}},
       "private_snapshot":{"repository":HF_REPO,"revision":HF_REVISION,"json_file_count":len(private_paths),
-        "entries_top_level_keys":private_entry_keys,"synset_top_level_keys":private_synset_keys},
+        "entries_top_level_keys":len(private_entries),"synset_top_level_keys":len(private_synsets),
+        "entry_duplicate_keys_across_files":private_entry_duplicate_keys,
+        "synset_duplicate_keys_across_files":private_synset_duplicate_keys},
       "official_archive":{"json_file_count":len(report_files),"matched_private_basenames":matched,
+        "private_only_basenames":sorted(private_names-official_names),
+        "official_only_basenames":sorted(official_names-private_names),
         "exact_file_hash_matches":exact_file_matches,"entries_top_level_keys":official_entry_keys,
-        "synset_top_level_keys":official_synset_keys},
+        "synset_top_level_keys":official_synset_keys,
+        "entry_duplicate_keys_across_files":official_entry_duplicate_keys,
+        "synset_duplicate_keys_across_files":official_synset_duplicate_keys},
+      "global_entry_comparison":global_entry_comparison,
+      "global_synset_comparison":global_synset_comparison,
       "file_comparisons":report_files,
       "raw_lexical_forms_or_synset_identifiers_exported":False,
       "interpretation":"Exact file hashes and hashed top-level key/record comparisons are used to assess release identity. No lexical forms or synset identifiers are emitted."
@@ -118,8 +159,10 @@ def main():
       f"- Official JSON files: {len(report_files):,}",
       f"- Matching basenames: {matched:,}",
       f"- Exact file hash matches: {exact_file_matches:,}",
-      f"- Official/private entries keys: {official_entry_keys:,} / {private_entry_keys:,}",
-      f"- Official/private synset keys: {official_synset_keys:,} / {private_synset_keys:,}","","## Per-file comparison","",
+      f"- Official/private entries keys: {official_entry_keys:,} / {len(private_entries):,}",
+      f"- Official/private synset keys: {official_synset_keys:,} / {len(private_synsets):,}",
+      f"- Global entry comparison: {json.dumps(global_entry_comparison,sort_keys=True)}",
+      f"- Global synset comparison: {json.dumps(global_synset_comparison,sort_keys=True)}","","## Per-file comparison","",
       "| File | Type | Exact hash | Official keys | Private keys | Shared keys | Payload matches | Payload differences |",
       "|---|---|---:|---:|---:|---:|---:|---:|"]
     for x in report_files:

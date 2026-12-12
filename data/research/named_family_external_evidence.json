@@ -1298,8 +1298,8 @@
     {
       "family_id": "communicate",
       "etymological_base": "Latin communicare (share, make common), related to communis (common)",
-      "interpretation": "Communicate derives from Latin communicare, literally make common, related to communis. Communication is a borrowing from Latin communicationem; communicator is a Latin agent noun; communicative derives through French from the Latin past-participle stem. Telecommunication adds tele- to communication; miscommunication adds mis-.",
-      "review_recommendation": "Use communicate as the verbal anchor while retaining communication as a historical borrowing and communicator as a Latin agent-noun branch. Preserve the prefixes tele- and mis- and the adjective-forming -ive path; do not infer a flat set of direct edges.",
+      "interpretation": "Communicate derives from Latin communicare, literally make common, related to communis. Communication is a borrowing from Latin communicationem; communicator is a Latin agent noun; communicative derives through French from the Latin past-participle stem. Telecommunication adds tele- to communication; miscommunication adds mis-. Communicatively is communicative + -ly; communicational is communication + -al; miscommunicate is mis- + communicate; telecommunicate is tele- + communicate; telecommunicator is tele- + communicator (not telecommunicate + -or).",
+      "review_recommendation": "Use communicate as the verbal anchor while retaining communication as a historical borrowing and communicator as a Latin agent-noun branch. Preserve the prefixes tele- and mis- and the adjective-forming -ive path; do not infer a flat set of direct edges. Preserve the adjective-based adverb and the two tele- branches with their exact immediate bases; do not build telecommunicator as an agent noun from telecommunicate.",
       "human_decision": "pending",
       "sources": [
         {
@@ -1321,6 +1321,31 @@
           "source_name": "Online Etymology Dictionary: telecommunication",
           "url": "https://www.etymonline.com/word/telecommunication",
           "claim": "Telecommunication is tele- + communication."
+        },
+        {
+          "source_name": "Wiktionary: communicatively",
+          "url": "https://en.wiktionary.org/wiki/communicatively",
+          "claim": "Communicatively is communicative + -ly."
+        },
+        {
+          "source_name": "Wiktionary: communicational",
+          "url": "https://en.wiktionary.org/wiki/communicational",
+          "claim": "Communicational is communication + -al."
+        },
+        {
+          "source_name": "Wiktionary: miscommunicate",
+          "url": "https://en.wiktionary.org/wiki/miscommunicate",
+          "claim": "Miscommunicate is mis- + communicate."
+        },
+        {
+          "source_name": "Wiktionary: telecommunicate",
+          "url": "https://en.wiktionary.org/wiki/telecommunicate",
+          "claim": "Telecommunicate is tele- + communicate."
+        },
+        {
+          "source_name": "Wiktionary: telecommunicator",
+          "url": "https://en.wiktionary.org/wiki/telecommunicator",
+          "claim": "Telecommunicator is tele- + communicator, not telecommunicate + -or."
         }
       ]
     },

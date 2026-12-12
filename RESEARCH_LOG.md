@@ -1571,3 +1571,16 @@ Added `docs/SHOW_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 106 candidates
 ## 2026-12-12: set-family lexical and POS audit
 
 Added `docs/SET_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 99 candidates. Three active: `set`, `setting`, `setup`; all have POS metadata. No metadata-only candidates. Report distinguishes verb, collection noun, Egyptian proper-name homonym, invariant inflection, and phrasal setup formation. No production changes.
+
+
+## 2026-12-12: turn-family lexical and POS audit
+
+Added `docs/TURN_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 119 candidates. Five active: `turn`, `turned`, `turning`, `turner`, `turnover`; all have POS metadata. Report records Latin/Old French history, turner agent noun, turnover phrase noun and compounds. No production changes.
+
+## 2026-12-12: try-family lexical and POS audit
+
+Added `docs/TRY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 91 candidates. Three active: `try`, `trying`, `trial`; all have POS metadata. Report distinguishes the French trier source, tryout phrase noun, trial's historical relation, and unrelated trypsin forms. No production changes.
+
+## 2026-12-12: use-family lexical and POS audit
+
+Added `docs/USE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 116 candidates. Five active: `use`, `used`, `user`, `useful`, `useless`; all have POS metadata. Report distinguishes the French/Latin use history, user agent noun, useful/useless suffixation, and compounds. No production changes.

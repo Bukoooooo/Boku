@@ -1140,3 +1140,11 @@
 - Confirmed *differently* is different + -ly via Wiktionary and updated the differ/different case study and primary evidence ledger.
 - Added *informed* as a past-participial adjective from inform and *uninformed* as un- + the past participle, completing the inform curated group.
 - All human decisions remain pending; no active vocabulary or graph data changed.
+
+
+## 2026-12-12: Exact-token coverage check of all curated family members
+
+- Mapped every current curated group to its corresponding source-led case-study note and ran exact-token checks against the full member lists.
+- Confirmed all 254 unique curated member words across all 40 groups are mentioned in their mapped research notes.
+- This is documentation coverage only. Individual words may still be marked as borrowings, inflections, participles, rare/technical forms, or unresolved candidates; mention does not equal source adjudication or graph approval.
+- No curated membership or production data changed.

@@ -873,3 +873,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Preserved shared Latin `varius / variare` history while distinguishing borrowings (`variety`, `various`, `variation`, `variance`, `variant`) from direct English derivation; confirmed `variability = variable + -ity` and `variously = various + -ly`.
 - Exact active Boku lookup: six of seven curated forms are present; `various` is absent. Related `variance` and `variant` are active; `variously`, `variably`, `variate`, `invariant`, `invariance`, and `varies` are absent; `varying` is active as adjective/verb.
 - Updated the lexical/POS validation handoff. No vocabulary, metadata, curated membership, graph edges, human decisions, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Wonder curated-family lexical/POS audit
+
+- Added `docs/WONDER_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` for the four curated forms and related variants.
+- Preserved noun/verb POS distinctions, Old English `wonder + -ful`, `wonderment = wonder (verb) + -ment`, and the mixed/uncertain history of `wondrous`; treated `wonderous` as a spelling variant.
+- Exact active Boku lookup: only `wonder` is an active dictionary entry among the four curated forms. `wonderful` has adjective metadata but no active vocabulary row; `wonderfully` and `wonderment` have neither active rows nor POS metadata.
+- Updated the lexical/POS validation handoff. No vocabulary, metadata, curated membership, graph edges, human decisions, approvals, production data, or `main` changes.

@@ -34,6 +34,7 @@ The current morphology annotation footprint is very small relative to the vocabu
 ### 3.1 MorphyNet
 
 **Uploaded file:** `MorphyNet/eng.derivational.v1.tsv`  
+**Not included in the archive:** the same upstream repository also provides `eng.inflectional.v1.tsv` (about 21.46 MB). The uploaded MorphyNet subset is derivational only; do not assume it provides a complete inflectional paradigm resource.  
 **SHA-256:** `5920edacc1888b14464fc5cd96beea0a721221d56d1dc0e49de22f4c7c537c50`  
 **Bytes:** 8,169,109  
 **Rows:** 225,131  
@@ -185,6 +186,20 @@ The full source-quality metrics are preserved in `data/research/morphynet_source
 9. **Compounds and interfixes:** multi-base sequences are not ordinary prefix-root-suffix derivations. Store compound components and linking material separately.
 10. **Lexical quality:** rare, technical, archaic, proper-name, abbreviation, and malformed-looking entries need dictionary and usage review.
 11. **Version mismatch:** MorphoSeg's README frontmatter, prose, file list, and archive contents do not describe one unambiguous snapshot. Do not proceed until the split manifest is reconciled.
+
+## 6. Existing Boku pipeline and assets to reuse
+
+The research branch already contains substantial infrastructure that should be extended rather than replaced:
+
+- `scripts/generate_word_families.py` parses the six-column MorphyNet derivational TSV and maps N/V/J/R to noun/verb/adjective/adverb. Other tags, including U, become unknown. It rejects malformed forms and self-links from its candidate output, and deduplicates identical relation signatures while retaining source row numbers.
+- `scripts/validate_word_family_candidates.py` cross-checks candidate forms against ESDB/SCOWL and WordNet POS/sense evidence. It flags possible inflectional suffixes and POS disagreements, but it does not fully resolve homographs or prove direct derivation.
+- `scripts/audit_morphynet_source_base_anomalies.py` checks suspicious source-base patterns against OEWN while preserving pending human decisions.
+- `docs/DIRECTED_WORD_FAMILY_SCHEMA.md` already defines POS-specific lexical nodes, directed edge evidence, relation subtypes, explicit family boundaries, and the distinction between family membership and direct derivation.
+- `data/research/family_boundary_decisions.json` is an intentionally empty human decision ledger. Keep it unchanged until a reviewer makes explicit evidence-backed decisions.
+
+The existing generator excludes some malformed/self-link rows from its candidate output. The new raw MorphyNet audit sidecars deliberately preserve all uploaded source rows and separately flag the 18 blank-base rows and four self-edges. Future pipeline stages must retain this raw-evidence layer even when a candidate is rejected from the normalized graph.
+
+The legacy word-family workflow has been changed to manual dispatch only so dataset research commits do not automatically restart the old broad workflow. Run #1298 was already running at the time of the direction change; the available GitHub connection has no cancellation action. Its active step is the pair-level Linguabase evidence audit, and no further manual family runs will be started.
 
 ## 7. Licensing and attribution audit
 

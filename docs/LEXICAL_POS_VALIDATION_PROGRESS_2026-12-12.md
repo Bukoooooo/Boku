@@ -317,3 +317,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Give-family lexical/POS follow-up
 
 `GIVE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks 29 spellings/variants. Seven are active (`give`, `given`, `giving`, `giver`, `forgive`, `forgiveness`, `gift`), all with POS metadata; 22 are absent from both active vocabulary and metadata. The report preserves irregular inflections, the inherited `forgive` compound, the participial base of `forgiveness`, the specialized `misgive → misgiving` branch, and the historical gift relationship plus noun-to-verb conversion. No production data or `main` changes.
+
+
+## Stand / understand / withstand family audit
+
+`STAND_UNDERSTAND_WITHSTAND_LEXICAL_POS_AUDIT_2026-12-12.md` checks 44 unique spellings against the active dataset: 10 active entries, all with POS metadata; 34 absent. `withstand` is a metadata-only verb record, not an active vocabulary row. The audit distinguishes irregular inflection, inherited compounds, `mis-` derivation, lexicalized `outstanding`, the disputed etymology of `standard`, and borrowed `stance` as an ultimate cognate rather than a modern English derivative. No data or graph changes were made.

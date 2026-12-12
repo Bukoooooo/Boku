@@ -1155,6 +1155,58 @@ body.layout-three-panel .layout-side-panel{display:grid;grid-column:3;grid-row:1
 .side-panel-eyebrow{font-size:10px;font-weight:800;letter-spacing:1.5px;color:var(--accent)}
 .side-panel-card button{display:block;width:100%;margin:6px 0;text-align:left;font-size:13px}
 .side-panel-tip{background:linear-gradient(145deg,var(--panel2),var(--panel))}
+
+/* Hybrid workspace: top-level navigation with a central study area and contextual side panel. */
+body.layout-hybrid{display:grid;grid-template-columns:minmax(0,1fr) 292px;grid-template-rows:auto minmax(0,1fr);align-items:start;column-gap:0;min-height:100vh;padding:0}
+body.layout-hybrid header{grid-column:1/-1;grid-row:1;position:relative;z-index:30;width:100%;padding:18px max(18px,calc((100vw - 1440px)/2));background:var(--panel);border:0;border-bottom:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.10)}
+body.layout-hybrid .header-inner{width:100%;max-width:1440px;margin:0 auto}
+body.layout-hybrid .brand{gap:12px}
+body.layout-hybrid .brand img{width:60px;height:60px}
+body.layout-hybrid .brand h1{font-size:clamp(23px,2.2vw,29px)}
+body.layout-hybrid header p{margin:3px 0 0;font-size:13px}
+body.layout-hybrid .settings-toggle{margin:8px 0 0 auto}
+body.layout-hybrid .header-controls{grid-template-columns:repeat(4,minmax(0,1fr));max-width:920px;gap:12px}
+body.layout-hybrid .header-nav{margin:14px 0 0;padding:11px 0 0;border-top:1px solid var(--line)}
+body.layout-hybrid .header-nav .navtabs-main{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:7px;overflow:visible}
+body.layout-hybrid .header-nav button{flex:0 1 auto;width:auto;min-width:0;min-height:39px;padding:8px 11px;font-size:12px;white-space:normal;text-align:center}
+body.layout-hybrid .header-nav #tabCheat{order:0;max-width:none;margin:0}
+body.layout-hybrid .header-nav #addToggle{margin:0 0 0 auto}
+body.layout-hybrid .header-word-search{max-width:520px;margin:10px 0 0}
+body.layout-hybrid .header-word-search input{width:100%}
+body.layout-hybrid main{grid-column:1;grid-row:2;min-width:0;width:100%;max-width:none;margin:0;padding:28px clamp(18px,2.4vw,36px) 68px}
+body.layout-hybrid .home-primary{max-width:1100px}
+body.layout-hybrid .layout-side-panel{display:grid;grid-column:2;grid-row:2;position:sticky;top:0;height:100vh;max-height:100vh;overflow-y:auto;align-content:start;gap:12px;padding:22px 15px;background:color-mix(in srgb,var(--panel) 90%,transparent);border-left:1px solid var(--line)}
+body.layout-hybrid .side-panel-card{min-width:0;padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.10)}
+body.layout-hybrid .side-panel-card h2{font-size:18px}
+body.layout-hybrid .side-panel-card button{min-height:40px;padding:8px 10px}
+body.layout-hybrid #cryptoDashboardRail{display:none!important}
+body.layout-hybrid .collection-study-page{grid-column:1/-1}
+@media(max-width:1120px) and (min-width:951px){
+ body.layout-hybrid{grid-template-columns:minmax(0,1fr) 250px}
+ body.layout-hybrid .layout-side-panel{padding:18px 12px}
+ body.layout-hybrid main{padding-left:20px;padding-right:20px}
+ body.layout-hybrid .header-nav button{padding:7px 9px;font-size:11px}
+}
+@media(max-width:950px){
+ body.layout-hybrid{display:flex;flex-direction:column;align-items:stretch;padding:0}
+ body.layout-hybrid header{position:relative;width:100%;height:auto;overflow:visible;padding:18px 16px 14px}
+ body.layout-hybrid .header-nav .navtabs-main{justify-content:center}
+ body.layout-hybrid .header-nav #addToggle{margin-left:0}
+ body.layout-hybrid main{width:100%;margin:12px auto;padding:0 16px 42px}
+ body.layout-hybrid .layout-side-panel{position:relative;top:auto;width:100%;height:auto;max-height:none;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;padding:16px;border-left:0;border-top:1px solid var(--line)}
+ body.layout-hybrid .side-panel-card{height:100%}
+}
+@media(max-width:600px){
+ body.layout-hybrid header{padding:16px 12px 12px}
+ body.layout-hybrid .brand img{width:48px;height:48px}
+ body.layout-hybrid .brand h1{font-size:22px}
+ body.layout-hybrid .header-nav .navtabs-main{justify-content:flex-start;gap:6px}
+ body.layout-hybrid .header-nav button{flex:1 1 auto;min-width:calc(50% - 6px);font-size:11px;padding:8px 7px}
+ body.layout-hybrid .header-nav #addToggle{flex:1 1 100%;margin:2px 0 0}
+ body.layout-hybrid .header-word-search{max-width:none}
+ body.layout-hybrid main{padding:0 12px 36px}
+ body.layout-hybrid .layout-side-panel{grid-template-columns:1fr;padding:12px}
+}
 @media(max-width:1199px) and (min-width:901px){body.layout-three-panel{grid-template-columns:220px minmax(0,1fr)}body.layout-three-panel header{grid-column:1;grid-row:1}body.layout-three-panel main{grid-column:2;grid-row:1;padding:26px 20px 60px}body.layout-three-panel .layout-side-panel{display:none}}
 @media(max-width:900px){
  body.layout-sidebar,body.layout-sidebar-compact{padding-left:0}
@@ -1552,7 +1604,7 @@ body.blue-graphite :focus-visible{outline-color:#05AFF2}
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><button type="button" id="mobileHeaderSearch" class="mobile-header-search" aria-label="Search words"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span>Search</span></button></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
 <button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="headerControls">⚙ Settings</button><section id="headerControls" class="header-controls hidden" aria-label="Audio and display settings">
  <div class="field"><label for="voice">Audio voice</label><select id="voice"><option value="">Default English voice</option></select></div>
- <div class="field"><label for="layout">Layout</label><select id="layout"><option value="top">Top navigation</option><option value="three-panel">Three-panel workspace</option></select></div>
+ <div class="field"><label for="layout">Layout</label><select id="layout"><option value="top">Top navigation</option><option value="three-panel">Three-panel workspace</option><option value="hybrid">Hybrid workspace</option></select></div>
  <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="blue-graphite">Blue Graphite</option><option value="multiverse">Multiverse</option><option value="hyperspace-graphite">Hyperspace Graphite</option><option value="midnight-purple">Midnight Purple</option><option value="ocean-blue">Ocean Blue</option><option value="portfolio-noir">Portfolio Noir</option><option value="darkroom">Darkroom</option></select></div>
  <div class="field"><label for="brightness">Brightness · <span id="brightLabel">100%</span></label><input id="brightness" type="range" min="65" max="125" value="100"></div>
  <div class="field setting-check"><label for="highlightPartsDefault">Highlight verified Prefix / Suffix by default</label><input id="highlightPartsDefault" type="checkbox"></div>
@@ -4414,7 +4466,7 @@ document.addEventListener('click',event=>{if(!$('headerWordSearchWrap').contains
 
 function applyTheme(value){['blue-graphite','midnight-purple','ocean-blue','portfolio-noir','darkroom','multiverse','hyperspace-graphite'].forEach(name=>document.body.classList.toggle(name,value===name));const colors={'blue-graphite':'#171421','midnight-purple':'#191925','ocean-blue':'#172536','portfolio-noir':'#020203','darkroom':'#101010','multiverse':'#000000','hyperspace-graphite':'#111315'};const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=colors[value]||'#17191e';}
 function updateDashboardStats(){const wordCount=document.getElementById('dashboardWordCount'),favoriteCount=document.getElementById('dashboardFavoriteCount'),historyCount=document.getElementById('dashboardHistoryCount');if(wordCount)wordCount.textContent=typeof words!=='undefined'?words.length.toLocaleString():'—';if(favoriteCount)favoriteCount.textContent=typeof favorites!=='undefined'?favorites.size.toLocaleString():'—';if(historyCount)historyCount.textContent=typeof viewHistory!=='undefined'?viewHistory.length.toLocaleString():'—';}
-function applyLayout(value){const allowed=['top','three-panel'];const layout=allowed.includes(value)?value:'top';document.body.classList.remove('layout-sidebar','layout-sidebar-compact','layout-three-panel','layout-tabbed','layout-hybrid','layout-command-center','layout-modular-workspace','layout-focus','layout-floating','layout-crypto-dashboard','layout-wireframe');if(layout!=='top')document.body.classList.add('layout-'+layout);updateDashboardStats();return layout;}
+function applyLayout(value){const allowed=['top','three-panel','hybrid'];const layout=allowed.includes(value)?value:'top';document.body.classList.remove('layout-sidebar','layout-sidebar-compact','layout-three-panel','layout-tabbed','layout-hybrid','layout-command-center','layout-modular-workspace','layout-focus','layout-floating','layout-crypto-dashboard','layout-wireframe');if(layout!=='top')document.body.classList.add('layout-'+layout);updateDashboardStats();return layout;}
 $('layout').value=applyLayout(saved.layout||'top');
 $('layout').onchange=()=>{const value=applyLayout($('layout').value);$('layout').value=value;persist();if(value==='wireframe'){wordView='home';$('wordHomeView').classList.remove('hidden');render();}};
 
@@ -4718,7 +4770,7 @@ $('changeNext').onclick=()=>{changeIndex++;showChangeQuestion()};$('changeHear')
 
 $('theme').value=['dark','blue-graphite','multiverse','hyperspace-graphite','midnight-purple','ocean-blue','portfolio-noir','darkroom'].includes(saved.theme)?saved.theme:'dark';
 applyTheme($('theme').value);
-$('layout').value=applyLayout(saved.layout==='floating'?'top':(saved.layout||'top'));if(!['top','three-panel'].includes(saved.layout)){saved.layout='top';persist();}
+$('layout').value=applyLayout(saved.layout==='floating'?'top':(saved.layout||'top'));if(!['top','three-panel','hybrid'].includes(saved.layout)){saved.layout='top';persist();}
 if(saved.layout==='floating'||saved.theme==='floating-teal'){saved.layout='top';saved.theme=saved.theme==='floating-teal'?'dark':saved.theme;persist();}
 $('highlightPartsDefault').checked=highlightPartsDefault;
 $('highlightPartsDefault').onchange=()=>{

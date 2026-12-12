@@ -385,3 +385,35 @@ The `scores_labels` README clarifies that its per-word labels are model estimate
 - All scores are model estimates and require spot-check calibration. The README explicitly says to filter before any audience-facing use.
 
 The vocabulary table is the release spine and other word-keyed tables join on `word`. Core is a curated 400K headword subset, not simply the top 400K familiarity scores. This matters when evaluating target coverage and safety labels: do not assume that a null score means a safe score, and do not treat missing labels as an implicit G rating.
+
+
+## Linguabase target-scoped semantic data findings and duplicate-key blocker (2026-12-13)
+
+Aggregate-only scans of the core semantic tables were run against the 10,993-word Boku target set. No lexical forms or raw rows were exported.
+
+### Target coverage and relation volume
+
+- Antonyms: 10,793 unique target headwords (98.18% of target set), 62,873 target rows across axes, 803,644 rated items; all 803,644 parsed as valid integer ratings 1–7. There were 338,334 antonym items whose opposite is also in Boku scope.
+- Associations: 10,894 unique target headwords (99.10%), 1,420,724 ranked items and 1,386,380 unique target edges. 703,163 listed associates are also in Boku scope. There were 1,397 repeated items within rows and 67 self-association items.
+- Senses: 10,894 unique target headwords, 66,171 sense labels; 10,872 of those words have multiple labels.
+- Sense associations: 73,168 target rows and 1,490,928 associate items. 68,305 rows match a label in the corresponding word's `senses` inventory (93.35%); 4,863 do not (6.65%). This is materially below the README's 99% overall statement for this Boku-targeted subset. Keep unmatched rows review-only.
+- Audience labels: 10,894 unique target words have core safety labels; 99 target words have no core label row. Do not interpret missing labels as safe.
+- Topics: 49,266 rows have a Boku target as headword, representing 42,187 unique `(headword, sense)` keys; 7,079 repeated keys. A further large number of topics include Boku words as members, so topic membership must remain distinct from lexical-family membership. One topic row uses `E10+`, which is not listed in that README's stated content-rating values.
+
+### Duplicate-key findings
+
+The duplicate audit found the same **1,307 target headwords** repeated in each of Linguabase's core `vocabulary`, `associations`, `senses` and `scores_labels` tables. Each table has 12,226 target rows but only 10,894 unique target keys; the duplicated keys account for 1,332 extra rows, with at most three rows per key. The duplicated-headword sets are exactly identical across all four tables.
+
+Payload comparison shows these are not safe to collapse automatically:
+
+| Table/key | Duplicate keys | Conflicting payloads | Identical duplicate payloads |
+|---|---:|---:|---:|
+| vocabulary: word | 1,307 | 1,307 | 0 |
+| associations: word | 1,307 | 1,307 | 0 |
+| senses: word | 1,307 | 1,305 | 2 |
+| scores_labels: word | 1,307 | 1,284 | 23 |
+| antonyms: (word, axis) | 1,221 | 1,216 | 5 |
+
+A further 756 target words have duplicated antonym `(word, axis)` keys; all 756 are among the 1,307 words duplicated in the other four tables. The table-level duplicate pattern is strongly correlated, but the cause is not yet established. Preserve source rows and row locators; do not select an arbitrary first/last record or join these tables naively.
+
+The next step is a locator-only duplicate review queue (dataset revision, file, row number, row hash and reason, no lexical forms) so conflicting rows can be reconciled against the private snapshot. The normalizer does not yet adapt these semantic tables, so this finding blocks any claim that Linguabase semantic coverage is ready for import.

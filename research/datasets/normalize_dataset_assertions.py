@@ -617,16 +617,25 @@ def linguabase_family_candidates():
             row_no+=1
             if not word or not relatives:
                 continue
-            for relative_index,relative in enumerate(relatives):
+            anchor_in_scope = norm(word) in TARGET_WORDS
+            if anchor_in_scope:
+                selected = enumerate(relatives)
+            else:
+                # A non-Boku anchor may list a Boku word among many relatives.
+                # Keep only the target-linked edge, not every unrelated sibling
+                # in that external anchor's family list.
+                selected = ((i, relative) for i, relative in enumerate(relatives)
+                            if relative and norm(relative) in TARGET_WORDS)
+            for relative_index,relative in selected:
                 if not relative or norm(relative)==norm(word):
                     if relative and norm(relative)==norm(word):
                         issues["linguabase_family_self_relation"]+=1
                     continue
                 source_metrics["linguabase_family_relations_seen"]+=1
-                if not in_scope(word,relative):
-                    source_metrics["linguabase_family_relations_out_of_scope"]+=1
-                    continue
-                source_metrics["linguabase_family_relations_in_scope"]+=1
+                if anchor_in_scope:
+                    source_metrics["linguabase_family_anchor_rows_in_scope"]+=1
+                else:
+                    source_metrics["linguabase_family_target_linked_external_rows"]+=1
                 raw=json.dumps([word,relative],ensure_ascii=False)
                 emit(make_assertion("linguabase",path,
                     f"{row_no}:relative:{relative_index}",raw,"family_candidate",word,

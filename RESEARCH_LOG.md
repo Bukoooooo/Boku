@@ -865,3 +865,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Preserved the Latin `succedere / successus` history; distinguished the borrowed formations `successor`, `succession`, and `successive` from direct modern English derivation; mapped `successful → successfully` and `unsuccessful → unsuccessfully` as adjective-to-adverb chains.
 - Exact active Boku lookup: six of seven curated forms are present; `unsuccessfully` is absent. `succession#noun` is active, `succeeding#adjective/verb` is active, and `successive`, `successively`, `successlessness`, and `succeeded` are absent.
 - Updated the lexical/POS validation handoff. No vocabulary, metadata, curated membership, graph edges, human decisions, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Vary curated-family lexical/POS audit
+
+- Added `docs/VARY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` for all seven curated forms and related lexical forms.
+- Preserved shared Latin `varius / variare` history while distinguishing borrowings (`variety`, `various`, `variation`, `variance`, `variant`) from direct English derivation; confirmed `variability = variable + -ity` and `variously = various + -ly`.
+- Exact active Boku lookup: six of seven curated forms are present; `various` is absent. Related `variance` and `variant` are active; `variously`, `variably`, `variate`, `invariant`, `invariance`, and `varies` are absent; `varying` is active as adjective/verb.
+- Updated the lexical/POS validation handoff. No vocabulary, metadata, curated membership, graph edges, human decisions, approvals, production data, or `main` changes.

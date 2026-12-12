@@ -149,7 +149,7 @@ def main():
       "global_synset_comparison":global_synset_comparison,
       "file_comparisons":report_files,
       "raw_lexical_forms_or_synset_identifiers_exported":False,
-      "interpretation":"Exact file hashes and hashed top-level key/record comparisons are used to assess release identity. No lexical forms or synset identifiers are emitted."
+      "interpretation":"Exact file hashes and in-memory top-level key/canonical record comparisons are used to assess release identity. No lexical forms or synset identifiers are emitted."
     }
     out=Path("oewn-release-comparison");out.mkdir(exist_ok=True)
     (out/"release-comparison.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")

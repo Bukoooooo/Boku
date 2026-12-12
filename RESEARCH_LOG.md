@@ -1892,3 +1892,16 @@ Added `docs/SAD_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 94 candidates. 
 ## 2026-12-12: joy-family lexical and POS audit
 
 Added `docs/JOY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 88 candidates. Only `joy` is active and has POS metadata. No metadata-only candidates. Report records Old French joie/Latin gaudere origin, joy verb, joyful/joyless/joyous derivatives and joyride compound. No production changes.
+
+
+## 2026-12-12: angry-family lexical and POS audit
+
+Added `docs/ANGRY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 94 candidates. Three active: `angry`, `anger`, `angered`; all have POS metadata. Report confirms anger → angry (-y), angry → angrily (-ly), and Old Norse angr origin. No production changes.
+
+## 2026-12-12: anger-family lexical and POS audit
+
+Added `docs/ANGER_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 101 candidates. Two active: `anger`, `angered`; both have POS metadata. Report records Old Norse angra/angr origin, anger's noun/verb branches and compounds. No production changes.
+
+## 2026-12-12: calm-family lexical and POS audit
+
+Added `docs/CALM_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 94 candidates. Two active: `calm`, `calmly`; both have POS metadata. No metadata-only candidates. Report records the Old French/Italian/Greek cauma path, calm noun/verb conversion, calmly/calmness and becalm/calmative. No production changes.

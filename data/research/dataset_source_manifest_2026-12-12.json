@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot": {
+    "private_huggingface_repository": "Gwizdo/Boku-Datasets",
+    "revision": "7251b0194967b607fb8126efce2d09b7c068e7ca",
+    "audited_at": "2026-12-12",
+    "raw_payloads_committed_to_public_boku": false,
+    "production_import_authorized": false
+  },
+  "sources": [
+    {
+      "id": "catvar",
+      "name": "CatVar 2.1",
+      "licence": "Open Software License 1.1",
+      "licence_id": "OSL-1.1",
+      "attribution": "Habash & Dorr (2003), CatVar 2.1",
+      "lineage_group": "catvar",
+      "features": [
+        "pos_changing_family_candidates",
+        "lexical_family_candidates"
+      ],
+      "status": "available",
+      "cautions": [
+        "Clusters are candidate lexical families, not guaranteed derivational edges.",
+        "Review OSL-1.1 redistribution obligations separately."
+      ]
+    },
+    {
+      "id": "fixie",
+      "name": "Fixie English Morpheme Segmentation Lexicon",
+      "licence": "CC BY-SA 3.0",
+      "licence_id": "CC-BY-SA-3.0",
+      "attribution": "Fixie Tools (2026), DOI 10.5281/zenodo.24264741; derived from MorphyNet by Batsuren, Bella & Giunchiglia (2021)",
+      "lineage_group": "morphynet-unimorph-english-derivations",
+      "features": [
+        "surface_segmentation",
+        "underlying_morphemes",
+        "prefixes",
+        "roots",
+        "suffixes",
+        "affix_glosses"
+      ],
+      "status": "available",
+      "cautions": [
+        "Derivational segmentation lineage derives from MorphyNet; not independent corroboration.",
+        "Roots are English base forms, not a complete Latin/Greek etymological root dictionary."
+      ]
+    },
+    {
+      "id": "etymology_db",
+      "name": "Etymology-DB",
+      "licence": "CC BY-SA 3.0 for data; Apache 2.0 for code",
+      "licence_id": "CC-BY-SA-3.0-data;Apache-2.0-code",
+      "attribution": "Etymology-DB project; Wiktionary-derived data",
+      "lineage_group": "wiktionary-etymology",
+      "features": [
+        "historical_etymology",
+        "language_of_origin",
+        "etymological_paths"
+      ],
+      "status": "blocked_missing_relationship_export",
+      "cautions": [
+        "Private folder currently contains project code and wiktionary_codes.csv only; actual etymology relationship export is absent.",
+        "Do not infer historical etymology from modern morphology."
+      ]
+    },
+    {
+      "id": "linguabase",
+      "name": "Linguabase",
+      "licence": "CC0 1.0 Universal",
+      "licence_id": "CC0-1.0",
+      "attribution": "Linguabase project (provenance retained internally)",
+      "lineage_group": "linguabase",
+      "features": [
+        "lexical_definitions",
+        "broad_family_candidates",
+        "vocabulary_coverage",
+        "topics",
+        "associations",
+        "antonyms",
+        "sense_associations"
+      ],
+      "status": "available",
+      "cautions": [
+        "Core/full tiers overlap.",
+        "word_families mixes inflections, derivations and etymological relatives; do not assign a specific relation type without validation.",
+        "Do not redistribute excluded private literary quotations."
+      ]
+    },
+    {
+      "id": "morphoseg",
+      "name": "MorphoSeg English",
+      "licence": "CC BY-SA 3.0",
+      "licence_id": "CC-BY-SA-3.0",
+      "attribution": "MorphoSeg English release and Prazak et al. (2021), DOI 10.5281/zenodo.5172856",
+      "lineage_group": "morphoseg-wiktionary",
+      "features": [
+        "surface_segmentation",
+        "original_segments",
+        "segment_roles",
+        "morpheme_candidates"
+      ],
+      "status": "available",
+      "cautions": [
+        "The extra val split has a reduced schema and remains excluded from normalized assertions pending provenance resolution.",
+        "segment_roles is null in the supplied split schema; role-like labels are in segment_pos.",
+        "Coverage is skewed toward documented lexemes; historical/etymological segmentation may occur."
+      ]
+    },
+    {
+      "id": "morphynet",
+      "name": "MorphyNet English derivational forms",
+      "licence": "CC BY-SA 3.0",
+      "licence_id": "CC-BY-SA-3.0",
+      "attribution": "Batsuren, Bella & Giunchiglia (2021), DOI 10.18653/v1/2021.sigmorphon-1.5; English Wiktionary provenance",
+      "lineage_group": "morphynet-unimorph-english-derivations",
+      "features": [
+        "directed_derivations",
+        "base_derived_pos",
+        "prefix_suffix_type"
+      ],
+      "status": "available",
+      "cautions": [
+        "Private snapshot contains derivational TSV only; no inflectional file.",
+        "Multiple analyses, self-edges and lexicalized/historical cases require review."
+      ]
+    },
+    {
+      "id": "open_english_wordnet",
+      "name": "Open English WordNet",
+      "licence": "CC BY 4.0",
+      "licence_id": "CC-BY-4.0",
+      "attribution": "Princeton WordNet and Open English WordNet team",
+      "lineage_group": "open-english-wordnet",
+      "features": [
+        "sense_linked_definitions",
+        "synsets",
+        "hypernymy",
+        "meronymy",
+        "similarity",
+        "domain_relations",
+        "semantic_relations",
+        "part_of_speech"
+      ],
+      "status": "available",
+      "cautions": [
+        "Exact release/version in private snapshot remains unconfirmed.",
+        "Preserve synset and sense identifiers; do not flatten sense-specific relations into unqualified word-only facts."
+      ]
+    },
+    {
+      "id": "unimorph",
+      "name": "UniMorph English",
+      "licence": "CC BY-SA 3.0",
+      "licence_id": "CC-BY-SA-3.0",
+      "attribution": "UniMorph English repository and source attribution in its README",
+      "lineage_group": "unimorph-english",
+      "features": [
+        "inflection_paradigms",
+        "morphological_feature_bundles",
+        "segmentation",
+        "derivation_reformat"
+      ],
+      "status": "available",
+      "cautions": [
+        "eng.derivations.tsv is a near-copy/reformat of MorphyNet derivations in this snapshot; shared evidence lineage.",
+        "eng.args and eng.segmentations are headerless; eng.derivations.tsv has a header.",
+        "Preserve inflection and derivation namespaces separately."
+      ]
+    }
+  ],
+  "integration_policy": {
+    "preserve_source_assertions": true,
+    "preserve_original_pos_and_morphology_tags": true,
+    "preserve_source_record_locator_and_hash": true,
+    "deduplicate_only_at_canonical_relation_layer": true,
+    "count_lineage_groups_not_files_for_independent_evidence": true,
+    "automatic_import": false,
+    "uncertain_results_go_to_review_queue": true
+  }
+}

@@ -337,3 +337,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Build-family lexical and POS audit
 
 `BUILD_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks 39 unique spellings against the exact active dataset: six active entries (`build`, `builder`, `building`, `built`, `rebuild`, `buildup`), all with POS metadata; 33 are absent and none are metadata-only. The audit distinguishes irregular `built`, agentive `builder`, verbal/noun `building`, prefixed `rebuild`, phrase-derived `buildup`, archaic `builded`, and unverified compounds/derivatives. No production data or `main` changes.
+
+
+## Send-family lexical and POS audit
+
+`SEND_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks 45 unique spellings/expressions: three active entries (`send`, `sending`, `sent`), all with POS metadata; 42 absent; and one metadata-only control (`foresee`). The audit distinguishes the irregular `sent`, noun/verb `sending`, agent noun `sender`, recipient noun `sendee`, prefixed `resend`, phrase-derived `send-off` / `send-up`, and the historical nominal formation `godsend`. It flags homographic `resent` and unrelated controls. No production data or `main` changes.

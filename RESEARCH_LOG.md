@@ -1073,3 +1073,11 @@ Added `docs/EMPLOY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Six of fifte
 - Five active entries (`make`, `made`, `making`, `maker`, `makeup`) were confirmed, all with POS metadata; 18 are absent from vocabulary and metadata.
 - Preserved irregular `made`, participial/gerund `making`, agentive `maker`, prefixal `remake/unmake`, phrase-derived compounds, and orthographic variants.
 - No vocabulary, metadata, family memberships, graph edges, human decisions, approvals, production data, or `main` changes.
+ 
+
+## 2026-12-12 | Take-family lexical/POS audit
+
+- Added `docs/TAKE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` covering 41 spellings.
+- Six active entries were confirmed, all with POS metadata; `forsake` has metadata only and no active vocabulary row.
+- Preserved irregular `take/took/taken` and compound-verb inflections, `partake` back-formation, phrase-derived compounds, and the separate history of `forsake`.
+- No vocabulary, metadata, family memberships, graph edges, human decisions, approvals, production data, or `main` changes.

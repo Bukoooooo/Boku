@@ -1671,3 +1671,11 @@
 - Added Oxford/Cambridge POS corroboration for run (verb/noun), runner (noun), running (noun/adjective/verb/adverb), rerun (verb/noun), overrun (verb/noun), and outrun (verb); Etymonline confirms runny as an adjective.
 - Preserved irregular paradigms, runner's distinct senses, runway as a compound, and the historical complexity of run.
 - Reconfirmed four active entries including runway; the core run/runner/running forms are active, and the remaining candidate inventory is absent. No words, metadata, memberships, edges, approvals, or production data changed.
+
+
+## 2026-12-12: named-family graph-gap and participle-boundary follow-up
+
+- Added [NAMED_FAMILY_GRAPH_GAPS_AND_PARTICIPLE_BOUNDARIES_2026-12-12.md](NAMED_FAMILY_GRAPH_GAPS_AND_PARTICIPLE_BOUNDARIES_2026-12-12.md) using run #1291's completed named-family graph audit and independent Oxford/Cambridge lexical checks.
+- Reconciled the four graph-absent expected forms: `disorganized`, `underdeveloped`, `redeveloped`, and `mismanaged`. All four are absent from active Boku vocabulary and POS metadata; two are dictionary-attested adjectives, while two are verb inflections/participles and should not be forced into the derivational lemma graph.
+- Recorded that `necessary`, `form`, and `develop` span multiple exploratory clusters. Their clusters remain separate pending sense-aware review.
+- No vocabulary, POS metadata, family memberships, graph edges, approvals, or `main` changes.

@@ -1827,3 +1827,16 @@ Added `docs/FALL_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 156 candidates
 ## 2026-12-12: fly-family lexical and POS audit
 
 Added `docs/FLY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 173 candidates. Three active: `fly`, `flies`, `flying`; all have POS metadata. Report distinguishes the flight verb, insect noun, flap noun and slang adjective, with flyer/flier agent noun and compound branches; fly and flee are not cognate. No production changes.
+
+
+## 2026-12-12: eat-family lexical and POS audit
+
+Added `docs/EAT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 93 candidates. Three active: `eat`, `ate`, `eating`; all have POS metadata. Report records Old English etan, eat/ate/eaten, eater agent noun, eatable and eatery formations, and idiomatic phrases. No production changes.
+
+## 2026-12-12: drink-family lexical and POS audit
+
+Added `docs/DRINK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 110 candidates. Four active: `drink`, `drunk`, `drinking`, `drunkenness`; all have POS metadata. Report records Old English drincan, drank/drunk, drunken/ness layered derivation, drinker as absent agent noun and compounds. No production changes.
+
+## 2026-12-12: cook-family lexical and POS audit
+
+Added `docs/COOK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 116 candidates. Three active: `cook`, `cooked`, `cooking`; all have POS metadata. No metadata-only candidates. Report records Latin coquus origin, noun-to-verb development, cooker as absent agent/instrument noun, cookery and compounds. No production changes.

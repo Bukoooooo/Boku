@@ -52,6 +52,28 @@ def main():
         semantic["object"]["sense_id"]="example%1:00:00::"
         semantic["object"]["synset_id"]="00000002-n"
         validator.validate(semantic)
+        segmentation=sample()
+        segmentation["assertion_kind"]="segmentation"
+        segmentation.pop("object",None)
+        segmentation.pop("relation",None)
+        segmentation["segmentation"]={"surface_segments":[{"form":"un","role":"prefix"},{"form":"kind","role":"root"}],
+                                      "underlying_segments":[{"form":"un-"},{"form":"kind"}]}
+        validator.validate(segmentation)
+        definition=sample()
+        definition["assertion_kind"]="lexical_definition"
+        definition.pop("object",None)
+        definition.pop("relation",None)
+        definition["definition"]={"text":"Example definition","language":"en","sense_id":"example%1"}
+        validator.validate(definition)
+        family=sample()
+        family["assertion_kind"]="family_candidate"
+        family["relation"]={"relation_type":"catvar_cluster_membership","direction":"symmetric"}
+        validator.validate(family)
+        inflection=sample()
+        inflection["assertion_kind"]="inflection"
+        inflection["relation"]={"relation_type":"unimorph_inflection","direction":"subject_to_object",
+                                "feature_bundle":["V","PST"]}
+        validator.validate(inflection)
         bad_morpheme=sample()
         bad_morpheme["assertion_kind"]="morpheme_entry"
         bad_morpheme.pop("object",None)

@@ -1298,3 +1298,16 @@ Added `docs/SELL_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 65 candidates.
 ## 2026-12-12: pay-family lexical and POS audit
 
 Added `docs/PAY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 102 candidates. Two active: `pay`, `paid`; both have POS metadata. No metadata-only candidates. Report covers payable, payer/payee, repayment, prefixed verbs and lexicalized compounds. No production changes.
+
+
+## 2026-12-12: teach-family lexical and POS audit
+
+Added `docs/TEACH_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 41 candidates. Three active: `teach`, `teaching`, `teacher`; all have POS metadata. No metadata-only candidates. Report distinguishes taught inflection, teacher agent noun, teachable derivation, and historical distinction from learn. No production changes.
+
+## 2026-12-12: learn-family lexical and POS audit
+
+Added `docs/LEARN_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 56 candidates. Three active: `learn`, `learning`, `learner`; all have POS metadata. No metadata-only candidates. Report records learned/learnt variants, unlearn branch and distinction from teach. No production changes.
+
+## 2026-12-12: catch-family lexical and POS audit
+
+Added `docs/CATCH_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 61 candidates. Two active: `catch`, `catching`; both have POS metadata. `caught` is metadata-only with verb/adjective POS. Report covers French/Latin origin, irregular caught form, catcher agent noun, and compound lookalikes. No production changes.

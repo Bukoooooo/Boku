@@ -1893,6 +1893,31 @@
           "source_name": "Wiktionary: learnedly",
           "url": "https://en.wiktionary.org/wiki/learnedly",
           "claim": "Learnedly is learned + -ly."
+        },
+        {
+          "source_name": "Wiktionary: learnable",
+          "url": "https://en.wiktionary.org/wiki/learnable",
+          "claim": "Learnable is an adjective formed from learn + -able and also has a noun use."
+        },
+        {
+          "source_name": "Wiktionary: learned",
+          "url": "https://en.wiktionary.org/wiki/learned",
+          "claim": "Learned has a lexicalized adjective sense “having much learning” and a separate past-tense/past-participle verb form; the adjective derives from the former transitive sense of learn (“teach”)."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: learned",
+          "url": "https://www.etymonline.com/word/learned",
+          "claim": "Learned as an adjective is a past-participial adjective from learn in its former transitive sense."
+        },
+        {
+          "source_name": "Wiktionary: unlearned",
+          "url": "https://en.wiktionary.org/wiki/unlearned",
+          "claim": "Unlearned has distinct adjective senses and a separate past-tense/past-participle form of unlearn."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: unlearned",
+          "url": "https://www.etymonline.com/word/unlearned",
+          "claim": "Unlearned has an older “ignorant” sense from un- + learned and a later “not acquired by learning” sense from the past participle of learn."
         }
       ]
     }

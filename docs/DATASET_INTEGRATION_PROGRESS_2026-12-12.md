@@ -82,3 +82,6 @@ The Linguabase duplicate audit now generates a **13,009-item locator-only review
 ## Etymology-DB source recovery
 
 Located the upstream Parquet release link in `droher/etymology-db` README (dataset snapshot dated 2023-12-05, CC BY-SA 3.0; parser code Apache-2.0). The source documents 4.2M+ relationships and 31 relation types, but explicitly says individual rows are unvalidated. Its schema includes nested group tags, and README/code relation-label discrepancies need verification. A privacy-safe download/schema audit is running; no raw export is committed.
+
+
+Etymology-DB is no longer blocked by a missing export: the public 2023-12-05 Parquet file downloads successfully via the documented OneDrive link with `download=1`. It is 140,335,454 bytes, SHA-256 `8328d0308f04456b2fc82ec36b49af0abd8067b72af19ec7339422645c4837e1`, 4,222,599 rows, 35 row groups. Boku coverage is 9,691/10,993 target words (88.16%) across 92,374 rows. The file has 30 observed relation types, not 31, and exposes an upstream prefix/suffix-with-root label conflation. A graph-integrity audit is pending before normalization.

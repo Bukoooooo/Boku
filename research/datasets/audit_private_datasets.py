@@ -46,6 +46,8 @@ def doc_audit(path):
         "attribution_mentioned": bool(re.search(r"attribution|citation|cite", text, re.I)),
         "share_alike_mentioned": bool(re.search(r"share.?alike", text, re.I)),
         "commercial_use_mentioned": bool(re.search(r"commercial", text, re.I)),
+        "relevant_documentation_lines": [line.strip()[:300] for line in text.splitlines()
+            if re.search(r"licen[cs]e|copyright|attribution|citation|provenance|source|share.?alike|CC0|MIT|Apache", line, re.I)][:40],
     }
 
 def parquet_audit(path):
@@ -65,6 +67,12 @@ def json_audit(path):
         r["key_sample"] = list(obj)[:20]
         r["collection_lengths"] = {str(k): len(v) for k, v in list(obj.items())[:100]
                                    if isinstance(v, (list, dict))}
+        sample_value = next(iter(obj.values()), None)
+        if isinstance(sample_value, dict):
+            r["sample_value_keys"] = list(sample_value)[:40]
+            r["sample_value_types"] = {str(k): type(v).__name__ for k, v in list(sample_value.items())[:40]}
+        elif isinstance(sample_value, list) and sample_value and isinstance(sample_value[0], dict):
+            r["sample_value_keys"] = list(sample_value[0])[:40]
     elif isinstance(obj, list):
         r["records"] = len(obj)
         r["first_record_keys"] = list(obj[0]) if obj and isinstance(obj[0], dict) else []
@@ -83,7 +91,7 @@ def delimited_audit(path):
         reader = csv.reader(h, delimiter=delim)
         first = next(reader, [])
         header = Path(path).suffix.lower() in {".csv", ".tsv", ".args", ".segmentations"}
-        if "/MorphyNet/" in path or ("/UniMorph/" in path and Path(path).name.lower() in {"eng", "eng.derivations.tsv", "eng.segmentations"}):
+        if "/MorphyNet/" in path or "/UniMorph/" in path:
             header = False
         count = sum(1 for _ in reader) if header else 1 + sum(1 for _ in reader)
     return {"path": path, "format": "delimited-text", "delimiter": "TAB" if delim == "\t" else delim,

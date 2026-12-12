@@ -43,6 +43,11 @@ ATTRIBUTION = {
     "catvar": "Habash & Dorr (2003), CatVar 2.1",
     "oewn": "Princeton WordNet and Open English WordNet team"
 }
+OEWN_RELEASE_TAG = "2025-edition"
+OEWN_UPSTREAM_COMMIT = "dc343f2683279ecbb13fab4e2fd778d7b162d287"
+OEWN_ARCHIVE_SHA256 = "7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51"
+OEWN_RELEASE_URL = "https://github.com/globalwordnet/english-wordnet/releases/tag/2025-edition"
+
 LINEAGE = {
     "morphynet": "morphynet-unimorph-english-derivations",
     "unimorph": "morphynet-unimorph-english-derivations",
@@ -50,7 +55,8 @@ LINEAGE = {
     "morphoseg": "morphoseg-wiktionary",
     "linguabase": "linguabase",
     "catvar": "catvar",
-    "open_english_wordnet": "open-english-wordnet"
+    "open_english_wordnet": "open-english-wordnet",
+    "oewn": "open-english-wordnet"
 }
 
 def getfile(path):
@@ -87,9 +93,9 @@ def stable_hash(value):
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
 def source_meta(dataset, path, row_no, raw, licence_key, lineage_group=None):
-    return {
+    meta = {
         "dataset_id": dataset,
-        "dataset_version": revision,
+        "dataset_version": OEWN_RELEASE_TAG if dataset == "open_english_wordnet" else revision,
         "source_file": path,
         "source_record_locator": f"row:{row_no}",
         "source_record_hash": stable_hash(raw),
@@ -97,6 +103,9 @@ def source_meta(dataset, path, row_no, raw, licence_key, lineage_group=None):
         "attribution_id": ATTRIBUTION[licence_key],
         "lineage_group": lineage_group or LINEAGE.get(licence_key, dataset)
     }
+    if dataset == "open_english_wordnet":
+        meta["source_url"] = OEWN_RELEASE_URL
+    return meta
 
 def make_assertion(dataset, path, row_no, raw, kind, subject, *,
                    object_form=None, relation=None, segmentation=None,
@@ -556,7 +565,11 @@ def open_wordnet_definitions():
                         source_fields={"lemma":lemma,"pos":pos,"sense_id":sense.get("id",""),
                                        "synset_id":synset_id,"synset_source_file":synset_path,
                                        "synset_members":record.get("members",[]),
-                                       "examples":record.get("example",[]),"ili":record.get("ili","")},
+                                       "examples":record.get("example",[]),"ili":record.get("ili",""),
+                                       "upstream_release_tag":OEWN_RELEASE_TAG,
+                                       "upstream_commit":OEWN_UPSTREAM_COMMIT,
+                                       "upstream_archive_sha256":OEWN_ARCHIVE_SHA256,
+                                       "private_snapshot_revision":revision},
                         pos_tags=[pos],subject_source_pos=[pos],
                         subject_sense_id=sense.get("id",""),subject_synset_id=synset_id,
                         licence_key="oewn"))
@@ -604,7 +617,11 @@ def open_wordnet_definitions():
                                            "target_synset_id":target_synset,
                                            "source_sense_id":source_sense["sense_id"],
                                            "target_sense_id":target_sense["sense_id"],
-                                           "target_synset_source_file":target_path},
+                                           "target_synset_source_file":target_path,
+                                           "upstream_release_tag":OEWN_RELEASE_TAG,
+                                           "upstream_commit":OEWN_UPSTREAM_COMMIT,
+                                           "upstream_archive_sha256":OEWN_ARCHIVE_SHA256,
+                                           "private_snapshot_revision":revision},
                             pos_tags=[source_sense["pos"],target_sense["pos"]],
                             subject_source_pos=[source_sense["pos"]],
                             object_source_pos=[target_sense["pos"]],

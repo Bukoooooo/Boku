@@ -277,3 +277,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Develop-family lexical/POS audit
 
 `DEVELOP_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks seventeen unique spellings against exact active vocabulary/POS metadata. Six (`develop`, `development`, `developer`, `developed`, `developing`, `developmental`) are active and all have POS metadata; eleven are absent from both vocabulary and metadata. The audit preserves the layered `develop → development → developmental → developmentally` chain, separates the noun `redevelopment` from the verb `redevelop`, and distinguishes `undeveloped` from `underdeveloped`. No production data or `main` changes.
+
+
+## Play-family lexical/POS audit
+
+`PLAY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks fourteen spellings against exact active vocabulary/POS metadata. Five (`play`, `player`, `playing`, `played`, plus? ) are active with POS metadata; nine are absent from both vocabulary and metadata. The report preserves noun/verb distinctions, the separate bases for `playful` and `playable`, the competing `playability` analyses, and the compound status of `playmate`. No production data or `main` changes.

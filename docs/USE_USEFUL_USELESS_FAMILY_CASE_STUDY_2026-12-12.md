@@ -86,3 +86,14 @@ Online Etymology Dictionary, accessed 2026-12-12:
 | disuse | noun / verb | Noun from dis- + use; verb entered from or on analogy with Old French desuser. | Separate noun and verb histories; do not assume one simple English prefixation for both. |
 
 Sources: [usability](https://en.wiktionary.org/wiki/usability), [reusability](https://en.wiktionary.org/wiki/reusability), [disuse](https://www.etymonline.com/word/disuse).
+
+
+## 2026-12-12 lexical/POS follow-up
+
+- **Usability** remains a genuine competing-analysis case: Wiktionary gives *usable + -ity* or *use + -ability*. Do not select one immediate base without an explicit project rule or additional source evidence. [usability](https://en.wiktionary.org/wiki/usability)
+- **Unusable** is explicitly *un- + usable* and has both adjective and noun uses. The adjective and noun records should not be collapsed. [unusable](https://en.wiktionary.org/wiki/unusable)
+- **Unusability** is explicitly *un- + usability* (noun), which gives a clear immediate base even while *usability* itself has competing analyses. [unusability](https://en.wiktionary.org/wiki/unusability)
+- **Reuse** has both noun and verb uses; Wiktionary gives *re- + use*. Preserve the POS distinction on the two records. [reuse](https://en.wiktionary.org/wiki/reuse)
+- **Reusable** is explicitly *reuse + -able*, and **reusably** is *reusable + -ly*. This makes the adjective, rather than the root verb *use*, the immediate base of the adverb. [reusable](https://en.wiktionary.org/wiki/reusable) · [reusably](https://en.wiktionary.org/wiki/reusably)
+- **Disuse** has separate noun and verb histories. Etymonline traces the noun to *dis- + use*, while the verb came from or on analogy with Old French *desuser*. Do not force both POS records into one identical derivational history. [disuse](https://www.etymonline.com/word/disuse)
+- No graph edge or human decision was approved.

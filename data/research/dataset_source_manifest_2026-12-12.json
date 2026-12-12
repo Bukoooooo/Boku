@@ -58,7 +58,7 @@
         "language_of_origin",
         "etymological_paths"
       ],
-      "status": "upstream_verified_adapter_preview_pending",
+      "status": "normalization_preview_passed_review_pending",
       "cautions": [
         "Do not infer historical etymology from modern morphology.",
         "Upstream README states that the Wiktionary-parsed dataset has not been individually validated; all rows must remain candidates.",
@@ -70,7 +70,8 @@
         "810 normalized target words have multiple exact source surface forms/term IDs; these are form variants, not duplicate IDs for an identical form. Preserve exact term strings and IDs.",
         "Adapter scope includes rows where either endpoint is an English Boku target; non-English source-language terms are retained when the related endpoint is a Boku English word.",
         "330,467 source rows touch Boku English scope: 92,374 have a Boku target as subject, 244,568 have a Boku target as related endpoint, with 6,475 rows containing both endpoints in scope.",
-        "Rows with 112 unresolved related_term_id references remain conflict/insufficient-evidence candidates; no ID repair is automatic."
+        "Rows with 112 unresolved related_term_id references remain conflict/insufficient-evidence candidates; no ID repair is automatic.",
+        "The first either-endpoint normalization preview generated 330,467 schema-valid candidate assertions. Its 9,319-item locator/hash-only queue includes 7,077 related target terms with no English subject record, 2,189 absent/inconsistent related_term_id values, and 53 empty non-structural related_term rows. All remain review-only."
       ],
       "upstream_repository": "https://github.com/droher/etymology-db",
       "upstream_commit": "35bf42b83b5911e7778e3ed0d0837dc9d12537f9",
@@ -81,7 +82,16 @@
       "upstream_parquet_rows": 4222599,
       "upstream_relation_types_observed": 30,
       "boku_target_words_with_etymology": 9691,
-      "boku_target_word_count": 10993
+      "boku_target_word_count": 10993,
+      "normalization_coverage": {
+        "target_words": 10993,
+        "english_target_words_with_source_term_ids": 9691,
+        "candidate_assertions": 330467,
+        "schema_validation_failures": 0,
+        "endpoint_review_items": 9319,
+        "exact_related_endpoint_id_matches": 235302,
+        "structural_group_nodes": 18912
+      }
     },
     {
       "id": "linguabase",

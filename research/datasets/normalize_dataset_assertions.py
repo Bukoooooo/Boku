@@ -602,6 +602,10 @@ def open_wordnet_definitions():
                     continue
                 for source_sense in source_senses:
                     for target_sense in target_senses:
+                        if not in_scope(source_sense["lemma"],target_sense["lemma"]):
+                            source_metrics["oewn_relation_sense_pairs_out_of_scope"]+=1
+                            continue
+                        source_metrics["oewn_relation_sense_pairs_in_scope"]+=1
                         if norm(source_sense["lemma"])==norm(target_sense["lemma"]):
                             continue
                         raw=json.dumps([source_synset,source_record,relation_field,target_synset,

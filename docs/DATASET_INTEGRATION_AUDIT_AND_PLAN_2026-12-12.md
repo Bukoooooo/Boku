@@ -139,6 +139,28 @@ A targeted overlap check against Boku's 30-member separate family found five for
 
 Other useful Fixie examples demonstrate why surface and underlying forms must both be retained: `unbelievable` uses surface `un+believ+able` but underlying `un- + believe + -able`; `abdominal` uses surface `abdomin+al` but underlying `abdomen + -al`; `abilities` uses `able + -ity + -s`, with the final `-s` explicitly inflectional.
 
+## 3.5 Fixie-to-MorphyNet exact overlap by affix class
+
+A row-level comparison was possible for the 7,353 Fixie words with exactly two segments and one root plus one affix. The comparison used the underlying root, whole word, affix spelling, and prefix/suffix type against the MorphyNet TSV.
+
+| Fixie affix class | Fixie words | Exact MorphyNet row match | No exact match |
+|---|---:|---:|---:|
+| Derivational | 2,358 | 2,343 (99.4%) | 15 |
+| Inflectional | 4,995 | 1,134 (22.7%) | 3,861 |
+| **Total** | **7,353** | **3,477 (47.3%)** | **3,876** |
+
+The very high derivational overlap is consistent with Fixie's declared MorphyNet-derived lineage and is not independent corroboration. The 1,134 Fixie-inflectional forms that also have a MorphyNet derivational row need POS/sense review, not automatic reclassification. Examples include:
+
+- **adapter:** Fixie labels `-er` as comparative inflection, while MorphyNet has adapt (V) → adapter (N), which suggests an agent-noun reading.
+- **cleaner:** Fixie labels the `-er` reading as comparative, while MorphyNet has clean (J) → cleaner (N); comparative adjective and agent-noun senses need separation.
+- **meeting:** Fixie labels `-ing` as gerund/participle, while MorphyNet has meet (V) → meeting (N).
+- **abandoned:** Fixie labels `-ed` as past participle, while MorphyNet has abandon (N) → abandoned (J).
+- **abiding:** Fixie labels `-ing` as participle/gerund, while MorphyNet has noun-to-adjective and noun-to-noun paths.
+
+These cases show why the integration must preserve source POS paths and senses. A spelling can be inflectional in one use and lexicalized or derivational in another. Neither dataset's class label should overwrite the other without lexical adjudication.
+
+The 15 Fixie derivational single-affix forms without an exact MorphyNet row match include the assimilated `in-` forms *illegal, illiterate, immature, immortal, impolite, impossible, improper, irrational, irregular, irrelevance,* and *irrelevant*, plus *embody, excellence, impress,* and *persistence*. Several are likely allomorph/orthographic alignment issues; absence of an exact string match is not evidence that the analysis is invalid. Full counts and examples are stored in `data/research/fixie_morphynet_overlap_summary_2026-12-12.json`.
+
 ## 4. Cross-dataset lineage and independence
 
 | Dataset | Immediate source / lineage | Appropriate use | Independence rule |

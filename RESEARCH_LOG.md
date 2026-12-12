@@ -649,3 +649,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Confirmed `valuably` is based on `valuable#adjective` and `evaluator` is an agent noun based on `evaluate#verb`; kept evaluate's back-formation/borrowing history separate.
 - Preserved the two historical/sense analyses of `invaluable`: the older positive “beyond value” formation and the later negative “without value” formation.
 - Cross-checked the Boku coverage snapshot: all three target forms are absent from active vocabulary and POS metadata; `valuable#adjective/noun`, `evaluate#verb`, and `valuation#noun` are present. No words, POS records, edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Communicate / develop / manage lexical/POS spot-check
+
+- Added `docs/COMMUNICATE_DEVELOP_MANAGE_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` for `communicatively`, `telecommunicate`, `telecommunicator`, `developmentally`, and `managerially`.
+- Confirmed adjective-mediated immediate bases for `communicatively`, `developmentally`, and `managerially`; confirmed `telecommunicate` as `tele- + communicate` and `telecommunicator` as `tele- + communicator`.
+- Kept the borrowed/compositional history of `telecommunication` separate from the English verb and preserved the two telecommunicator senses.
+- All five targets are absent from active Boku vocabulary and POS metadata in the coverage snapshot. No entries, POS records, edges, approvals, production data, or `main` changes.

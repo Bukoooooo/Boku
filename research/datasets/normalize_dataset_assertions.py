@@ -118,7 +118,7 @@ def make_assertion(dataset, path, row_no, raw, kind, subject, *,
     identity = "|".join([dataset, revision, path, str(row_no), kind, norm(subject),
                          norm(object_form)])
     result = {
-        "schema_version": "1.0.0",
+        "schema_version": "1.1.0",
         "assertion_id": stable_hash(identity)[:32],
         "assertion_kind": kind,
         "source": source_meta(dataset, path, row_no, raw, licence_key, lineage_group),

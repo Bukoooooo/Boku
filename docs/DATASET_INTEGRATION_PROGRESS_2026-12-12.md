@@ -32,6 +32,8 @@ This percentage measures research and pipeline readiness, not the percentage of 
 
 - Consolidated locator/hash-only review queue index published at `docs/DATASET_REVIEW_QUEUE_INDEX_2026-12-13.md`; queue totals are separate scopes and must not be added together.
 
+- Separate from dataset research, the current `main` branch WordCard foundation checks and GitHub Pages build/deployment both passed (runs `49040362681` and `49040414429`); the research branch remains unmerged.
+
 ## In progress
 
 - General Boku-scoped normalization preview completed successfully in run `49038572284`: 771,594 candidate assertions for 10,993 target words; schema validation and artifact upload passed. Aggregate-only output, no JSONL and no production import.

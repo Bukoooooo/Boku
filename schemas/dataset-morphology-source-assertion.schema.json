@@ -1,0 +1,373 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Bukoooooo/Boku/blob/research/word-family-expansion-2026-12-09/schemas/dataset-morphology-source-assertion.schema.json",
+  "title": "Boku research morphology source assertion",
+  "description": "Research-only source assertion. It preserves a raw dataset claim and provenance; it does not approve a Boku graph edge or vocabulary entry.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "assertion_id",
+    "source",
+    "assertion_kind",
+    "review_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "assertion_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset_id",
+        "file_path",
+        "file_sha256",
+        "record_id",
+        "license",
+        "upstream_lineage"
+      ],
+      "properties": {
+        "dataset_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataset_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "file_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attribution": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "upstream_lineage": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "assertion_kind": {
+      "enum": [
+        "directed_relation",
+        "segmentation",
+        "affix_gloss"
+      ]
+    },
+    "review_status": {
+      "enum": [
+        "unreviewed",
+        "needs_review",
+        "accepted",
+        "rejected",
+        "disputed"
+      ]
+    },
+    "raw_record": {
+      "type": "object"
+    },
+    "directed_relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base",
+        "derived",
+        "base_pos",
+        "derived_pos",
+        "affix",
+        "affix_type",
+        "relation_type"
+      ],
+      "properties": {
+        "base": {
+          "type": "string",
+          "minLength": 1
+        },
+        "derived": {
+          "type": "string",
+          "minLength": 1
+        },
+        "base_pos": {
+          "type": "string",
+          "minLength": 1
+        },
+        "derived_pos": {
+          "type": "string",
+          "minLength": 1
+        },
+        "affix": {
+          "type": "string"
+        },
+        "affix_type": {
+          "enum": [
+            "prefix",
+            "suffix",
+            "infix",
+            "other",
+            "unknown"
+          ]
+        },
+        "relation_type": {
+          "enum": [
+            "derivation",
+            "inflection",
+            "compounding",
+            "conversion",
+            "variant",
+            "etymological",
+            "unresolved"
+          ]
+        },
+        "formation_subtype": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "immediate_base": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "segmentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "word",
+        "segments"
+      ],
+      "properties": {
+        "word": {
+          "type": "string",
+          "minLength": 1
+        },
+        "segments": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "surface",
+              "underlying",
+              "role"
+            ],
+            "properties": {
+              "surface": {
+                "type": "string",
+                "minLength": 1
+              },
+              "underlying": {
+                "type": "string",
+                "minLength": 1
+              },
+              "role": {
+                "enum": [
+                  "prefix",
+                  "root",
+                  "base",
+                  "suffix",
+                  "infix",
+                  "compound_component",
+                  "interfix",
+                  "unknown"
+                ]
+              },
+              "morphology_class": {
+                "enum": [
+                  "derivational",
+                  "inflectional",
+                  "etymological",
+                  "compound",
+                  "unknown"
+                ]
+              },
+              "pos_change": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "feature": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "analysis_type": {
+          "enum": [
+            "derivational",
+            "inflectional",
+            "compound",
+            "etymological",
+            "mixed",
+            "unresolved"
+          ]
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "affix_gloss": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "morpheme",
+        "type",
+        "class",
+        "gloss"
+      ],
+      "properties": {
+        "morpheme": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "prefix",
+            "suffix",
+            "infix",
+            "other"
+          ]
+        },
+        "class": {
+          "enum": [
+            "derivational",
+            "inflectional",
+            "unknown"
+          ]
+        },
+        "gloss": {
+          "type": "string"
+        },
+        "pos_change": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "feature": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "independence_group": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "review_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reviewer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "decision_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "assertion_kind": {
+            "const": "directed_relation"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "directed_relation"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "assertion_kind": {
+            "const": "segmentation"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "segmentation"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "assertion_kind": {
+            "const": "affix_gloss"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "affix_gloss"
+        ]
+      }
+    }
+  ]
+}

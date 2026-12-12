@@ -118,7 +118,7 @@ def build_assertion(row, row_no, row_hash, target_words, related_id_status):
         checks.append("related_endpoint_id_resolved")
     identity = "|".join([UPSTREAM_COMMIT, str(row_no), str(reltype), norm(term), norm(related_term)])
     assertion = {
-        "schema_version":"1.0.0",
+        "schema_version":"1.1.0",
         "assertion_id":sha256_text(identity)[:32],
         "assertion_kind":"etymology",
         "source":{

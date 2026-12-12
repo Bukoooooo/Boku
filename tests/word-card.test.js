@@ -265,5 +265,6 @@ test('collection page becomes visible before WordCard rendering begins', () => {
   const visible = html.indexOf("$('collectionStudyPage').classList.remove('hidden')", start);
   const render = html.indexOf('collectionWordRecords(c)', start);
   assert.ok(start >= 0 && visible > start && render > visible);
-  assert.match(html, /collection WordCards could not be rendered/);
+  assert.match(html, /collection-study-error/);
+  assert.match(html, /wordError\.message/);
 });

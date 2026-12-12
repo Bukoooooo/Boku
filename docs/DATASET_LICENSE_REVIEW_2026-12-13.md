@@ -71,6 +71,7 @@ CC0 is a public-domain dedication and waiver to the extent permitted by law, wit
 - Etymology-DB data and code licenses are recorded separately.
 - MorphyNet, UniMorph and Fixie derivation lineage is explicitly linked to avoid false independent-source counts.
 - No raw source dataset files or normalized lexical payloads have been committed to the public Boku repository.
+- CatVar assertions are blocked from optional JSONL export unless the explicit `ALLOW_OSL_CATVAR_EXPORT=1` override is set after license review.
 - No research data has been merged into `main` or published to the live site.
 
 ## Official license references

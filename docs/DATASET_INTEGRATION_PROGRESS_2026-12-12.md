@@ -46,3 +46,8 @@ This percentage measures research and pipeline readiness, not the percentage of 
 - No raw private dataset files have been committed to the public Boku repository.
 - No dataset changes have been merged or published.
 - All normalized outputs remain candidate/research-only.
+
+
+## Relation audit review breakdown
+
+The 4,606-item review queue was inspected by reason code. It consists of 2,242 multi-analysis directed pairs, 2,359 Fixie class/conflict candidates (990 ambiguous without a MorphyNet match, 627 ambiguous with a match, 727 inflectional-only rows that match a MorphyNet derivation, and 15 derivational-only rows without a match), four MorphyNet self-edges, and one MorphyNet-only directed pair. The Fixie/MorphyNet matches are not independent corroboration because Fixie derives from MorphyNet. All remain review-only.

@@ -23,7 +23,9 @@
           "bytes": 21455254,
           "reason": "Separate MorphyNet English inflectional resource exists upstream but was not included in the uploaded archive; not used in this audit."
         }
-      ]
+      ],
+      "license_uri": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "Batsuren, Khuyagbaatar; Bella, Gábor; Giunchiglia, Fausto (2021), MorphyNet, SIGMORPHON 2021, DOI 10.18653/v1/2021.sigmorphon-1.5."
     },
     {
       "id": "fixie_english_morpheme_segmentations",
@@ -51,7 +53,9 @@
       "immediate_source": "Derived from MorphyNet; affix glosses by Fixie Tools",
       "citation": "Fixie Tools (2026), DOI 10.5281/zenodo.24264741",
       "url": "https://ling.fixie.tools/morphology/data",
-      "lineage_parent": "morphynet_en_derivational_v1"
+      "lineage_parent": "morphynet_en_derivational_v1",
+      "license_uri": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "Fixie Tools (2026), Fixie English Morpheme Segmentation Lexicon v1.0, DOI 10.5281/zenodo.24264741; derived from MorphyNet, Batsuren et al. (2021)."
     },
     {
       "id": "morphoseg_english",
@@ -105,7 +109,9 @@
         "difference": 88317,
         "percentage_increase": 32.0179,
         "notes": "Current v7 split hashes match upstream; stale prose still documents old train/val/test counts."
-      }
+      },
+      "license_uri": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "Brown, David West (2025), morphoseg-en, Hugging Face; and Prazak et al. (2021), Morphological segmentation dataset from Wiktionary, Zenodo DOI 10.5281/zenodo.5172856."
     }
   ],
   "boku_baseline": {

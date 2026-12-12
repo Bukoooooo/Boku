@@ -373,3 +373,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Organize-family lexical/POS coverage audit
 
 `ORGANIZE_FAMILY_LEXICAL_POS_COVERAGE_AUDIT_2026-12-12.md` reconciles all ten expected forms: five active in Boku with POS metadata and five absent. It records Oxford POS evidence, separates organized#adjective from verb inflection, and preserves historical borrowing/alternative pathways for organization, reorganization, and disorganization. No missing words were imported and no edges were approved.
+
+
+## Connect-family lexical/POS coverage audit
+
+`CONNECT_FAMILY_LEXICAL_POS_COVERAGE_AUDIT_2026-12-12.md` reconciles all eleven expected forms: four active with POS metadata and seven absent. It records Oxford/Longman POS evidence, layered immediate bases, and the unresolved direction between *disconnect* and *disconnection*. No missing entries were imported and no graph edges were approved.

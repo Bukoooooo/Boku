@@ -25,7 +25,7 @@ Private source snapshot: `Gwizdo/Boku-Datasets@7251b0194967b607fb8126efce2d09b7c
 | Definitions | Open English WordNet sense-linked synset definitions | Linguabase word-keyed definitions | WordNet definitions retain sense and synset IDs, POS and source file. Linguabase definitions remain word-keyed unless a sense link exists. |
 | Semantic relations | Open English WordNet synset relations | Linguabase antonyms, associations, topics | Preserve typed relations and sense/synset identity. Do not mix semantic edges into morphology graphs. |
 | Broad word-family candidates | CatVar clusters; Linguabase word_families | MorphyNet/UniMorph only after relation-type validation | CatVar cluster membership and Linguabase relatives remain broad family candidates, not assumed derivations. |
-| Historical etymology | Etymology-DB relationship export | None of the current morphology sources is a substitute | Blocked: actual relationship export is absent from the private HF repository. |
+| Historical etymology | Etymology-DB upstream Parquet release | None of the current morphology sources is a substitute | Dedicated adapter reads the verified upstream file directly; uses either-endpoint Boku English scope, preserves multilingual source orientation and structural group nodes, and retains unresolved IDs in review. |
 
 ## Normalized assertion contract
 
@@ -152,3 +152,10 @@ The recovered Parquet source can be represented with the existing `etymology` as
 - Keep the upstream CC BY-SA 3.0 attribution and parser-unvalidated warning attached to every assertion. No production import or WordCard changes are authorized by this research step.
 
 The target scope should include rows where either endpoint is a Boku English target. The first aggregate scan counted 330,467 rows in this union: 92,374 subject-target rows plus 238,093 related-endpoint-only rows. The related-endpoint-only rows include 202,780 English subjects and 35,313 subjects in other languages. Preserve source direction and relation type. Unique-word union coverage and the expanded related_term_id audit remain pending.
+
+
+## Etymology-DB either-endpoint scope decision
+
+The verified release audit counted 92,374 rows with a Boku English target as subject and 244,568 rows with a Boku English target as related endpoint. The overlap is 6,475, giving 330,467 unique source rows that touch the Boku English vocabulary/curated-family scope. The adapter retains rows in their original source orientation. This means non-English source terms can be represented as the subject when their English related endpoint is a Boku word; the source language label is preserved verbatim and must not be mistaken for English.
+
+The adapter uses the existing `etymology` assertion kind, but runs in a separate workflow so its 140 MB external Parquet download and multilingual graph checks do not depend on the private Hugging Face normalization job. It verifies exact file size and SHA-256 before reading, then validates each assertion against the shared JSON Schema. Aggregate-only artifacts contain no lexical forms. Optional JSONL output is disabled in CI.

@@ -1740,3 +1740,16 @@ Added `docs/CLEAR_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 129 candidate
 ## 2026-12-12: dirty-family lexical and POS audit
 
 Added `docs/DIRTY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 137 candidates. Only `dirty` is active and has POS metadata. No metadata-only candidates. Report records dirty as dirt + -y adjective, later verb conversion, dirtiness, and phrase compounds. No production changes.
+
+
+## 2026-12-12: hard-family lexical and POS audit
+
+Added `docs/HARD_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 118 candidates. Only `hard` is active and has POS metadata. No metadata-only candidates. Report records Old English heard/Proto-Germanic hardu, harden/hardness/hardship, and compound formations. No production changes.
+
+## 2026-12-12: soft-family lexical and POS audit
+
+Added `docs/SOFT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 116 candidates. Two active: `soft`, `softly`; both have POS metadata. No metadata-only candidates. Report records Old English softe, softness, soften/softener, and compounds. No production changes.
+
+## 2026-12-12: strong-family lexical and POS audit
+
+Added `docs/STRONG_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 98 candidates. Five active: `strong`, `strongly`, `strength`, `strengthen`, `strengthening`; all have POS metadata. Report distinguishes inherited strength with -itho from modern strong + -ly, and strengthen from strength + -en. No production changes.

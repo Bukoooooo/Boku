@@ -313,5 +313,50 @@
     "count_lineage_groups_not_files_for_independent_evidence": true,
     "automatic_import": false,
     "uncertain_results_go_to_review_queue": true
+  },
+  "normalization_previews": {
+    "general_boku": {
+      "run_id": 49038572284,
+      "branch": "research/dataset-integration-2026-12-12",
+      "source_revision": "7251b0194967b607fb8126efce2d09b7c068e7ca",
+      "scope": "boku",
+      "target_words": 10993,
+      "boku_vocabulary_words": 10927,
+      "curated_family_words": 254,
+      "total_candidate_assertions": 771594,
+      "schema_validation": "passed",
+      "aggregate_only": true,
+      "assertion_jsonl_written": false,
+      "automatic_approval": false,
+      "review_queue_items": 2758,
+      "assertion_counts_by_source_and_kind": {
+        "catvar:family_candidate": 13249,
+        "fixie:morpheme_entry": 6260,
+        "fixie:segmentation": 2871,
+        "linguabase:family_candidate": 169180,
+        "linguabase:lexical_definition": 9629,
+        "morphoseg:morpheme_entry": 13611,
+        "morphoseg:segmentation": 9550,
+        "morphynet:derivation": 92107,
+        "morphynet:morpheme_entry": 1654,
+        "open_english_wordnet:lexical_definition": 39984,
+        "open_english_wordnet:semantic_relation": 254352,
+        "unimorph:derivation": 92106,
+        "unimorph:inflection": 33545,
+        "unimorph:segmentation": 33496
+      },
+      "issue_counts": {
+        "linguabase_definition_duplicate_core_word": 2639,
+        "linguabase_definition_duplicate_full_fallback_word": 117,
+        "linguabase_family_self_relation": 524,
+        "unimorph_segmentation_field_count_2": 1,
+        "unimorph_segmentation_field_count_3": 1
+      },
+      "important_scope_metric": {
+        "linguabase_family_external_anchor_rows_skipped": 345891,
+        "linguabase_family_target_anchor_edges": 169180
+      },
+      "note": "All assertions remain unreviewed candidates. MorphyNet and UniMorph derivations share lineage; no production import."
+    }
   }
 }

@@ -137,3 +137,18 @@ The core-tier Boku subset is highly covered but not complete: 10,894 of 10,993 t
 Duplicate headwords are a critical source-data issue. The same 1,307 target words recur in the vocabulary, associations, senses and scores_labels tables; the duplicated rows have differing payloads. 756 target words also have duplicate `(word, axis)` antonym keys. Preserve each row and its locator; do not use a first-row/last-row rule. The duplicate audit emits a locator-only review queue and no lexical forms.
 
 All Linguabase semantic estimates, ratings, ranks, sense labels and topic-quality fields remain unreviewed source annotations. Audience screening must use the documented polarity of `scores_labels`; null values remain unknown. Topic content rating `E10+` was observed once although it is not listed in the table README, so retain it as an unrecognized source value pending clarification.
+
+
+## Provisional Etymology-DB adapter contract (2026-12-13)
+
+The recovered Parquet source can be represented with the existing `etymology` assertion kind; no raw source file is required in the repository. Proposed contract:
+
+- Pin the source to upstream commit `35bf42b83b5911e7778e3ed0d0837dc9d12537f9`, generated date `2023-12-05`, and verified file SHA-256 `8328d0308f04456b2fc82ec36b49af0abd8067b72af19ec7339422645c4837e1`. Download only via the documented `download=1` route and verify the hash before parsing.
+- Preserve exact source surface forms and IDs. Case-normalized Boku forms can correspond to multiple distinct exact source forms/IDs; do not collapse them.
+- Emit the source `reltype` verbatim in `relation.relation_type`; preserve `term_id`, `related_term_id`, `lang`, `related_lang`, `position`, `group_tag`, `parent_tag` and `parent_position` in `evidence.source_fields`.
+- Use `subject_to_object` for directional source relations; use `symmetric` only for `cognate_of`, `doublet_with` and `etymologically_related_to`; use `none` for `group_affix_root`, `group_derived_root` and `group_related_root` structural nodes. Group nodes have no object term and must not become ordinary WordCard family edges.
+- Preserve `has_prefix_with_root` exactly as supplied. Upstream code maps both prefix-root and suffix-root parsing to this one value, so its exact prefix/suffix meaning is unavailable.
+- Keep all assertions unreviewed by default. Mark the 51 inconsistent related-term IDs as conflicts and the 61 endpoints with no English subject record as insufficient evidence. The 112-item locator-only queue is the review mechanism; do not auto-repair IDs.
+- Keep the upstream CC BY-SA 3.0 attribution and parser-unvalidated warning attached to every assertion. No production import or WordCard changes are authorized by this research step.
+
+The target-scope decision is still pending a count of rows where a Boku English word appears as the related endpoint rather than the subject. The current 92,374-row coverage figure counts English target subjects only; the adapter should not silently assume that is the complete set of target-linked source rows.

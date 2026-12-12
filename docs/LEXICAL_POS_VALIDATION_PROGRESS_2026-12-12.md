@@ -493,3 +493,53 @@ Three follow-ups add dictionary POS corroboration and refine the immediate-base 
 ## Succeed-family Oxford/Cambridge POS follow-up
 
 `SUCCEED_FAMILY_OXFORD_CAMBRIDGE_POS_AND_SEMANTIC_BOUNDARY_FOLLOWUP_2026-12-12.md` corroborates the verb/noun/adjective/adverb categories and distinguishes the success/achievement branch from succession/sequence forms. Six of seven curated forms are active, including successor in the separate succession/sequence branch; unsuccessfully is absent. No vocabulary, metadata, memberships, edges, approvals, or production data changed.
+
+
+## Train-family Oxford/Cambridge POS follow-up
+
+`TRAIN_FAMILY_OXFORD_CAMBRIDGE_POS_AND_SENSE_BOUNDARY_FOLLOWUP_2026-12-12.md` confirms the verb/noun distinctions for train, trainer/trainee as agent and recipient nouns, training as a verbal noun, and trained as participle/adjective. Four of five curated forms are active; trainee is absent. No vocabulary, metadata, memberships, edges, approvals, or production data changed.
+
+
+## Explain-family Oxford/Cambridge POS follow-up
+
+`EXPLAIN_FAMILY_OXFORD_CAMBRIDGE_POS_AND_INFLECTION_BOUNDARY_FOLLOWUP_2026-12-12.md` corroborates explain, explanation, explanatory, and explained while preserving the Latin/French borrowing paths and classifying explained as inflectional. Three of four curated spellings are active; explained is absent but not a derivational import candidate. No vocabulary, metadata, memberships, edges, approvals, or production data changed.
+
+
+## Appear-family Oxford/Cambridge POS follow-up
+
+`APPEAR_FAMILY_OXFORD_CAMBRIDGE_POS_AND_SENSE_BOUNDARY_FOLLOWUP_2026-12-12.md` corroborates appear/disappear as verbs and appearance/disappearance as nouns, and records reappear/reappearance as review-only related forms. All four curated forms are active with matching POS metadata. No vocabulary, metadata, memberships, edges, approvals, or production data changed.
+
+
+## Accept/apply and employ Oxford/Cambridge POS follow-up
+
+`ACCEPT_APPLY_AND_EMPLOY_OXFORD_CAMBRIDGE_POS_FOLLOWUP_2026-12-12.md` corroborates the POS categories and preserves the historical applicant/application/applicable paths, the acceptability/unacceptably layers, and employer/employee roles. Four of five accept and apply forms are active; employ has six of fifteen forms active but lacks the core verb. No vocabulary, metadata, memberships, edges, approvals, or production data changed.
+
+
+## Comfort-family Oxford/Cambridge POS follow-up
+
+`COMFORT_FAMILY_OXFORD_CAMBRIDGE_POS_AND_LAYERED_ADVERB_FOLLOWUP_2026-12-12.md` confirms the noun/verb anchor, adjective forms, and layered adverbs, preserving comfortable's historical borrowing and uncomfortably's attachment to uncomfortable. Four of five curated forms are active; uncomfortably is absent. No vocabulary, metadata, memberships, edges, approvals, or production data changed.
+
+
+## Depend-family Oxford/Cambridge POS follow-up
+
+`DEPEND_FAMILY_OXFORD_CAMBRIDGE_POS_AND_REGIONAL_SPELLING_FOLLOWUP_2026-12-12.md` corroborates all seven curated POS entries and records the British dependant versus North American dependent noun spelling, plus the dependence/dependency distinction. All seven curated forms are active. No vocabulary, metadata, memberships, edges, approvals, or production data changed.
+
+
+## Separate-family Oxford POS follow-up
+
+`SEPARATE_FAMILY_OXFORD_POS_AND_BORROWING_PATH_FOLLOWUP_2026-12-12.md` corroborates the POS categories for all ten active forms and preserves the Latin/Old French paths for separation, separable, and inseparable. All ten spellings are active with POS metadata, but all graph edges remain pending human review. No vocabulary, metadata, memberships, or edges changed.
+
+
+## Read-family Oxford/Cambridge POS follow-up
+
+`READ_FAMILY_OXFORD_CAMBRIDGE_POS_AND_IRREGULAR_INFLECTION_FOLLOWUP_2026-12-12.md` corroborates the POS categories and preserves read's /riːd/ versus /rɛd/ inflectional pronunciation, reading's gerund/noun uses, and unread's multiple senses. Three of ten direct family forms are active; seven remain absent. No vocabulary, metadata, memberships, edges, approvals, or production data changed.
+
+
+## Write-family Oxford/Cambridge POS follow-up
+
+`WRITE_FAMILY_OXFORD_CAMBRIDGE_POS_AND_SPELLING_VARIANT_FOLLOWUP_2026-12-12.md` corroborates the core POS categories and preserves written as inflectional, rewrite as verb/noun, and writable/writeable as a spelling variant pair. Four of five curated forms are active; rewrite is absent. No vocabulary, metadata, memberships, edges, approvals, or production data changed.
+
+
+## Run-family Oxford/Cambridge POS follow-up
+
+`RUN_FAMILY_OXFORD_CAMBRIDGE_POS_AND_IRREGULAR_PARADIGM_FOLLOWUP_2026-12-12.md` corroborates run's noun/verb uses, runner, running's multiple POS, rerun/overrun noun and verb uses, and outrun's verb paradigm. It preserves irregular inflection and compound boundaries. No vocabulary, metadata, memberships, edges, approvals, or production data changed.

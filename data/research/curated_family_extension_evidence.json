@@ -800,8 +800,8 @@
     {
       "family_id": "comfort",
       "etymological_base": "Late Latin confortare via Old French conforter",
-      "interpretation": "Comfort noun and verb entered through Old French/Latin. Comfortable entered through Anglo-French/Old French and is not automatically an English comfort + -able formation. Comfortably is comfortable + -ly; uncomfortable is un- + comfortable.",
-      "review_recommendation": "Preserve comfortable's borrowing history and use the adjective as the base for the adverb and negative adjective.",
+      "interpretation": "Comfort is both noun and verb, borrowed through Old French from Late Latin confortare. Comfortable is an Anglo-French/Old French borrowing, not automatically a modern English comfort + -able formation. Comfortably is comfortable + -ly; uncomfortable is un- + comfortable; uncomfortably is uncomfortable + -ly. Oxford's word-family list also includes comforter and comforting, which are related forms outside the current five-form curated set.",
+      "review_recommendation": "Preserve comfortable's historical borrowing path and use comfortable#adjective as the base for comfortably#adverb and uncomfortable#adjective. Attach uncomfortably to uncomfortable, not directly to comfort. Oxford's word-family list groups the forms and confirms uncomfortably as an adverb; Cambridge confirms its physical-discomfort and embarrassment senses. Boku has four of five curated forms active; uncomfortably is absent. No automatic import or edge approval.",
       "human_decision": "pending",
       "sources": [
         {
@@ -823,14 +823,59 @@
           "source_name": "Online Etymology Dictionary: uncomfortable",
           "url": "https://www.etymonline.com/word/uncomfortable",
           "claim": "Uncomfortable is un- + comfortable."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: comfort",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/comfort_1",
+          "claim": "Comfort is a noun and verb in Oxford's word-family list; the list also includes comfortable, comfortably, uncomfortable, uncomfortably, comforter, and comforting."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: comfortable",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/comfortable",
+          "claim": "Comfortable is an adjective and appears in the comfort word-family list."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: comfortably",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/comfortably",
+          "claim": "Comfortably is an adverb."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: uncomfortable",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/uncomfortable",
+          "claim": "Uncomfortable is an adjective."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: uncomfortably",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/uncomfortably",
+          "claim": "Uncomfortably is an adverb, including physical discomfort and anxiety/embarrassment senses."
+        },
+        {
+          "source_name": "Cambridge Dictionary: comfortable",
+          "url": "https://dictionary.cambridge.org/dictionary/english/comfortable",
+          "claim": "Comfortable is an adjective with physical, emotional, financial, and competitive senses."
+        },
+        {
+          "source_name": "Cambridge Dictionary: uncomfortable",
+          "url": "https://dictionary.cambridge.org/dictionary/english/uncomfortable",
+          "claim": "Uncomfortable is an adjective with physical and embarrassment senses."
+        },
+        {
+          "source_name": "Cambridge Dictionary: comfortably",
+          "url": "https://dictionary.cambridge.org/dictionary/english/comfortably",
+          "claim": "Comfortably is an adverb."
+        },
+        {
+          "source_name": "Cambridge Dictionary: uncomfortably",
+          "url": "https://dictionary.cambridge.org/dictionary/english/uncomfortably",
+          "claim": "Uncomfortably is an adverb with physical-discomfort and embarrassment senses."
         }
       ]
     },
     {
       "family_id": "depend",
       "etymological_base": "Latin dependere via Old French dependre",
-      "interpretation": "Depend entered through Old French/Latin. Dependent and dependence have French/Latin borrowing histories; dependable is depend + -able; independent is in- + dependent; independence is independent + -ence.",
-      "review_recommendation": "Keep dependent/dependence as borrowing branches and preserve dependable and independent as separate English formations.",
+      "interpretation": "Depend is a verb borrowed through Old French from Latin dependere. Dependence is a noun borrowed through Old French; dependency is a related noun with overlapping but not identical senses. Dependent is an adjective and noun; as a noun for a person supported by another, British English commonly spells it dependant, while North American English uses dependent. Independent is an adjective and noun; independence is a noun; independently is an adverb. Dependable is an adjective from depend + -able. Oxford and Cambridge corroborate the POS and regional spelling distinction.",
+      "review_recommendation": "Preserve depend#verb, dependable#adjective, dependence#noun, dependent#adjective/noun, independent#adjective/noun, independence#noun, and independently#adverb as separate POS/sense nodes. Keep dependant as the British noun spelling and dependent as the North American noun spelling; do not collapse the spelling contrast. Dependence and dependency overlap but have different distribution and senses, so do not merge them as identical lemmas. Boku has all seven curated forms active with POS metadata. Dictionary-attested dependability and dependency remain review-only related forms outside the current curated set.",
       "human_decision": "pending",
       "sources": [
         {
@@ -862,6 +907,66 @@
           "source_name": "Online Etymology Dictionary: independence",
           "url": "https://www.etymonline.com/word/independence",
           "claim": "Independence is independent + -ence."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: depend",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/depend",
+          "claim": "Depend is a verb with Old French and Latin origin."
+        },
+        {
+          "source_name": "Cambridge Dictionary: depend",
+          "url": "https://dictionary.cambridge.org/dictionary/english/depend",
+          "claim": "Depend is an intransitive verb."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: dependence",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/dependence",
+          "claim": "Dependence is an uncountable noun, with dependency as an alternative in some senses."
+        },
+        {
+          "source_name": "Cambridge Dictionary: dependence",
+          "url": "https://dictionary.cambridge.org/dictionary/english/dependence",
+          "claim": "Dependence is a noun; dependency is an alternative in some senses."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: dependency",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/dependency",
+          "claim": "Dependency is a noun with dependence as an alternative in some senses."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: dependant",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/dependant",
+          "claim": "Dependant is the British noun spelling for a person supported by another; North American English uses dependent."
+        },
+        {
+          "source_name": "Cambridge Dictionary: dependant",
+          "url": "https://dictionary.cambridge.org/dictionary/english/dependant",
+          "claim": "Dependant is a British count noun; US spelling is dependent."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: independent",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/independent",
+          "claim": "Independent is an adjective and noun."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: independence",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/independence",
+          "claim": "Independence is an uncountable noun."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: independently",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/independently",
+          "claim": "Independently is an adverb."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: dependable",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/dependable",
+          "claim": "Dependable is an adjective."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: dependability",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/dependability",
+          "claim": "Dependability is an uncountable noun."
         }
       ]
     },
@@ -897,8 +1002,8 @@
     {
       "family_id": "accept",
       "etymological_base": "Latin acceptare via Old French accepter",
-      "interpretation": "Accept entered through Old French/Latin. Acceptable and acceptance have French/Latin borrowing histories; unacceptable is un- + acceptable; unacceptably derives from the adjective.",
-      "review_recommendation": "Do not assume accept → acceptable or accept → acceptance as productive English derivation; preserve the borrowing histories and adjective-based negative branch.",
+      "interpretation": "Accept is a verb borrowed through French from Latin acceptare/accipere. Acceptance is a noun of action; acceptable is an adjective; acceptability is acceptable + -ity; unacceptable is un- + acceptable; unacceptably is unacceptable + -ly. Oxford and Cambridge confirm the POS distinctions, and Oxford/Cambridge entries distinguish acceptability as a separate abstract noun.",
+      "review_recommendation": "Preserve accept#verb → acceptable#adjective → acceptability#noun; un- + acceptable#adjective → unacceptable#adjective → unacceptably#adverb. Keep acceptance as its own action/state noun branch from accept, and preserve the historical borrowing evidence. Boku currently has four of five curated forms active; unacceptably is absent. Acceptability is a dictionary-attested related form outside the curated five and remains a review-only expansion candidate. No automatic import or edge approval.",
       "human_decision": "pending",
       "sources": [
         {
@@ -920,14 +1025,49 @@
           "source_name": "Online Etymology Dictionary: unacceptable",
           "url": "https://www.etymonline.com/word/unacceptable",
           "claim": "Unacceptable is un- + acceptable."
+        },
+        {
+          "source_name": "Cambridge Dictionary: accept",
+          "url": "https://dictionary.cambridge.org/dictionary/english/accept",
+          "claim": "Accept is a transitive verb."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: acceptance",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/acceptance",
+          "claim": "Acceptance is a countable/uncountable noun."
+        },
+        {
+          "source_name": "Cambridge Dictionary: acceptable",
+          "url": "https://dictionary.cambridge.org/dictionary/english/acceptable",
+          "claim": "Acceptable is an adjective."
+        },
+        {
+          "source_name": "Cambridge Dictionary: acceptability",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/acceptability",
+          "claim": "Acceptability is an uncountable noun."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: unacceptably",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/unacceptably",
+          "claim": "Unacceptably is an adverb."
+        },
+        {
+          "source_name": "Cambridge Dictionary: unacceptable",
+          "url": "https://dictionary.cambridge.org/dictionary/english/unacceptable",
+          "claim": "Unacceptable is an adjective."
+        },
+        {
+          "source_name": "Cambridge Dictionary: unacceptably",
+          "url": "https://dictionary.cambridge.org/dictionary/english/unacceptably",
+          "claim": "Unacceptably is an adverb."
         }
       ]
     },
     {
       "family_id": "apply",
       "etymological_base": "Latin applicare via Old French aploiier",
-      "interpretation": "Apply entered through Old French/Latin. Application and applicant have Latin/French histories; applicable is based on the Latin stem of apply + -able; inapplicable is in- + applicable.",
-      "review_recommendation": "Keep application and applicant as historical borrowing/participial branches, distinct from applicable and inapplicable.",
+      "interpretation": "Apply is a verb borrowed through Old French from Latin applicare. Application is a Latin/French noun with multiple senses (formal request, use, computer program); applicant is formed from application + -ant, not directly apply + -ant. Applicable is a learned Old French/Medieval Latin adjective from applicabilis; inapplicable is in- + applicable. Applicability is an abstract noun from applicable. Oxford and Cambridge confirm the POS distinctions.",
+      "review_recommendation": "Preserve apply#verb, application#noun, applicant#noun, applicable#adjective, and inapplicable#adjective as related but historically layered nodes. Keep applicant based on application, and applicable's Old French/Medieval Latin formation distinct from a transparent modern English apply + -able derivation. Attach inapplicable to applicable. Boku currently has four of five curated forms active; inapplicable is absent. Applicability is a dictionary-attested related form outside the curated set and remains review-only. No automatic import or edge approval.",
       "human_decision": "pending",
       "sources": [
         {
@@ -949,6 +1089,51 @@
           "source_name": "Online Etymology Dictionary: inapplicable",
           "url": "https://www.etymonline.com/word/inapplicable",
           "claim": "Inapplicable is in- + applicable."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: apply",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/apply",
+          "claim": "Apply is a verb with senses including make a formal request, be relevant, use, and put a substance on a surface."
+        },
+        {
+          "source_name": "Cambridge Dictionary: apply",
+          "url": "https://dictionary.cambridge.org/dictionary/english/apply",
+          "claim": "Apply is a verb with request, relevance, and use senses."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: application",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/application",
+          "claim": "Application is a noun; Oxford gives formal request and practical-use senses."
+        },
+        {
+          "source_name": "Cambridge Dictionary: application",
+          "url": "https://dictionary.cambridge.org/dictionary/english/application",
+          "claim": "Application is a noun with request, use, and software senses."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: applicant",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/applicant",
+          "claim": "Applicant is a noun formed in the early 19th century from application + -ant."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: applicable",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/applicable",
+          "claim": "Applicable is an adjective from Old French/Medieval Latin applicabilis, from applicare."
+        },
+        {
+          "source_name": "Cambridge Dictionary: applicable",
+          "url": "https://dictionary.cambridge.org/dictionary/english/applicable",
+          "claim": "Applicable is an adjective."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: applicability",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/applicability",
+          "claim": "Applicability is an uncountable noun."
+        },
+        {
+          "source_name": "Cambridge Dictionary: inapplicable",
+          "url": "https://dictionary.cambridge.org/dictionary/english/inapplicable",
+          "claim": "Inapplicable is an adjective."
         }
       ]
     },
@@ -1019,8 +1204,8 @@
     {
       "family_id": "explain",
       "etymological_base": "Latin explanare; ex- + planus",
-      "interpretation": "Explain entered from Latin explanare. Explanation is a Latin noun of action via French/Latin; explanatory is from or modeled on Late Latin explanatorius. Explained is an inflectional participle.",
-      "review_recommendation": "Do not assume English explain + -ation or explain + -atory. Preserve the Latin borrowing histories and treat explained as inflection/participle.",
+      "interpretation": "Explain is a verb borrowed from Latin explanare, ex- + planus. Explanation is a Latin noun of action via French/Latin; explanatory is from or modeled on Late Latin explanatorius. Explained is the past simple and past participle of explain, not a derivational lemma. Oxford's word-family list also groups explainer (noun), explicable (adjective), explicate (verb), explication (noun), and inexplicably (adverb), which are related but not all direct English derivatives of explain.",
+      "review_recommendation": "Do not assume English explain + -ation or explain + -atory; preserve the Latin borrowing histories. Keep explained as an inflectional past/past participle and do not import it as a derivational family member. Oxford's additional explicable/explicate/explication/inexplicably forms are review-only expansion candidates and must retain their distinct Latin pathways. Boku currently has explain (verb), explanation (noun), and explanatory (adjective) active; explained is absent. No automatic import or edge approval.",
       "human_decision": "pending",
       "sources": [
         {
@@ -1037,6 +1222,41 @@
           "source_name": "Online Etymology Dictionary: explanatory",
           "url": "https://www.etymonline.com/word/explanatory",
           "claim": "Explanatory is from or modeled on Late Latin explanatorius."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: explain",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/explain",
+          "claim": "Explain is a verb; Oxford gives its past and past participle forms as explained and its word-family list includes explanation and explanatory."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: explanation",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/explanation",
+          "claim": "Explanation is a noun and appears in Oxford's explain word-family list."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: explanatory",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/explanatory",
+          "claim": "Explanatory is an adjective; Oxford traces it to Late Latin explanatorius."
+        },
+        {
+          "source_name": "Cambridge Dictionary: explain",
+          "url": "https://dictionary.cambridge.org/dictionary/english/explain",
+          "claim": "Explain is a verb."
+        },
+        {
+          "source_name": "Cambridge Dictionary: explanation",
+          "url": "https://dictionary.cambridge.org/dictionary/english/explanation",
+          "claim": "Explanation is a countable or uncountable noun."
+        },
+        {
+          "source_name": "Cambridge Dictionary: explanatory",
+          "url": "https://dictionary.cambridge.org/dictionary/english/explanatory",
+          "claim": "Explanatory is an adjective."
+        },
+        {
+          "source_name": "Cambridge Dictionary: explained",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/explained",
+          "claim": "Explained is the past simple and past participle of explain."
         }
       ]
     },
@@ -1210,8 +1430,8 @@
     {
       "family_id": "train",
       "etymological_base": "Old French trainer; Vulgar Latin trag(i)nare; Latin trahere",
-      "interpretation": "Train in the instructional verb sense developed in English from the older noun/verb senses of drawing or dragging. Trainer is an agent noun; trainee is train + -ee; training is a verbal noun with sense evolution; retrain is re- + train.",
-      "review_recommendation": "Preserve the noun-to-verb development of train, the agent/recipient distinction trainer vs trainee, and the verbal-noun/participle status of training/trained.",
+      "interpretation": "Train is an inherited/borrowed verb from Old French trainer, ultimately from Latin trahere. It also has unrelated noun senses (railway vehicle, dress train, sequence) that must be kept distinct from the instructional verb family. Trainer is an agent noun from train; trainee is a recipient noun formed with -ee; training is a verbal noun; trained is the past participle and also an adjective. Oxford and Cambridge corroborate the POS and sense distinctions.",
+      "review_recommendation": "Keep the instructional train#verb node separate from train#noun homonymous senses. Preserve trainer as the agent noun and trainee as the recipient noun (train + -ee), not as interchangeable suffixal forms. Training is a verbal noun and is normally uncountable; trained is the participle plus lexicalized adjective. Cambridge also records trainer as a British noun for sports shoes, a separate sense not related to the agent-noun derivation. Boku has train, trainer, training, and trained active; trainee is absent. No automatic import or edge approval.",
       "human_decision": "pending",
       "sources": [
         {
@@ -1238,6 +1458,41 @@
           "source_name": "Online Etymology Dictionary: retrain",
           "url": "https://www.etymonline.com/word/retrain",
           "claim": "Retrain is re- + train."
+        },
+        {
+          "source_name": "Cambridge Dictionary: train",
+          "url": "https://dictionary.cambridge.org/dictionary/english/train",
+          "claim": "Train is a verb in the instructional sense and a noun in separate railway/dress-train senses."
+        },
+        {
+          "source_name": "Cambridge Dictionary: trainer",
+          "url": "https://dictionary.cambridge.org/dictionary/english/trainer",
+          "claim": "Trainer is a count noun for a person who teaches skills; in British English it also means a sports shoe."
+        },
+        {
+          "source_name": "Cambridge Dictionary: trainee",
+          "url": "https://dictionary.cambridge.org/dictionary/english/trainee",
+          "claim": "Trainee is a count noun for a person learning job-related skills."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: trainee",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/trainee",
+          "claim": "Trainee is a noun meaning a person being taught a particular job."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: training",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/training",
+          "claim": "Training is an uncountable noun for the process of learning job skills."
+        },
+        {
+          "source_name": "Cambridge Dictionary: training",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/training",
+          "claim": "Training is an uncountable noun."
+        },
+        {
+          "source_name": "Cambridge Dictionary: trained",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/trained",
+          "claim": "Trained is an adjective describing someone prepared for a job or activity."
         }
       ]
     },
@@ -1366,6 +1621,55 @@
           "source_name": "Cambridge Dictionary: informing",
           "url": "https://dictionary.cambridge.org/dictionary/english/informing",
           "claim": "Informing is the present participle of inform."
+        }
+      ]
+    },
+    {
+      "family_id": "appear",
+      "etymological_base": "Latin apparere via Old French aparoir; dis- and re- branches",
+      "interpretation": "Appear is a verb borrowed through Old French from Latin apparere. Appearance is a noun of action/form from the same Latin base; disappear is dis- + appear, and disappearance is based on disappear. Cambridge confirms appear and disappear as verbs, appearance and disappearance as nouns, and reappear/reappearance as a related return branch. Appear has several senses: become visible/present, seem, perform publicly, become available, and arrive.",
+      "review_recommendation": "Preserve appear as a borrowed verb and appearance as a historically related noun, not automatically a modern English suffixal derivative. Keep disappear as the dis- prefixed verb and disappearance as its noun branch. Cambridge's reappear/reappearance entries are review-only expansion candidates outside the four-form curated set. All four current curated forms are active with matching POS metadata. No automatic import or edge approval.",
+      "human_decision": "pending",
+      "sources": [
+        {
+          "source_name": "Cambridge Dictionary: appear",
+          "url": "https://dictionary.cambridge.org/dictionary/english/appear",
+          "claim": "Appear is a verb with senses including become visible/present, seem, perform publicly, become available, and arrive."
+        },
+        {
+          "source_name": "Cambridge Grammar Today: appear",
+          "url": "https://dictionary.cambridge.org/grammar/british-grammar/appear",
+          "claim": "Appear is used for how something looks/seems and for becoming visible or noticeable."
+        },
+        {
+          "source_name": "Cambridge Dictionary: appearance",
+          "url": "https://dictionary.cambridge.org/dictionary/english/appearance",
+          "claim": "Appearance is a noun with senses including being present/public performance and the way someone or something looks."
+        },
+        {
+          "source_name": "Cambridge Dictionary: disappear",
+          "url": "https://dictionary.cambridge.org/dictionary/english/disappear",
+          "claim": "Disappear is a verb."
+        },
+        {
+          "source_name": "Cambridge Dictionary: disappearance",
+          "url": "https://dictionary.cambridge.org/dictionary/english/disappearance",
+          "claim": "Disappearance is a noun."
+        },
+        {
+          "source_name": "Cambridge Dictionary: reappear",
+          "url": "https://dictionary.cambridge.org/dictionary/english/reappear",
+          "claim": "Reappear is a verb meaning appear again or return."
+        },
+        {
+          "source_name": "Cambridge Dictionary: reappearance",
+          "url": "https://dictionary.cambridge.org/dictionary/english/reappearance",
+          "claim": "Reappearance is a count noun meaning the act of appearing again or returning."
+        },
+        {
+          "source_name": "Cambridge topic: Appearing and disappearing",
+          "url": "https://dictionary.cambridge.org/us/topics/visible-and-invisible/appearing-and-disappearing/",
+          "claim": "Cambridge groups appear, appearance, disappear, disappearance, reappear, and reappearance in its appearing/disappearing topic."
         }
       ]
     }

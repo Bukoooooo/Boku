@@ -1591,3 +1591,83 @@
 - Added Oxford/Cambridge POS corroboration for succeed (verb), success (noun), successful/unsuccessful (adjectives), and successfully/unsuccessfully (adverbs).
 - Preserved the earlier success noun borrowing versus later succeed verb history and separated the achievement branch from succession/successive/successor.
 - Reconfirmed six of seven curated forms active, including successor as a noun in the separate succession/sequence branch; unsuccessfully remains the only missing curated form. No words, metadata, memberships, edges, approvals, or production data changed.
+
+
+## 2026-12-12: Train-family Oxford/Cambridge POS follow-up
+
+- Added [TRAIN_FAMILY_OXFORD_CAMBRIDGE_POS_AND_SENSE_BOUNDARY_FOLLOWUP_2026-12-12.md](TRAIN_FAMILY_OXFORD_CAMBRIDGE_POS_AND_SENSE_BOUNDARY_FOLLOWUP_2026-12-12.md).
+- Added Oxford/Cambridge POS corroboration for train (verb and separate noun senses), trainer and trainee (nouns), training (uncountable noun), and trained (participle/adjective).
+- Preserved agent versus recipient noun distinctions, training as a verbal noun, and trainer's separate British sports-shoe sense.
+- Reconfirmed four of five curated forms active; trainee remains absent. No words, metadata, memberships, edges, approvals, or production data changed.
+
+
+## 2026-12-12: Explain-family Oxford/Cambridge POS follow-up
+
+- Added [EXPLAIN_FAMILY_OXFORD_CAMBRIDGE_POS_AND_INFLECTION_BOUNDARY_FOLLOWUP_2026-12-12.md](EXPLAIN_FAMILY_OXFORD_CAMBRIDGE_POS_AND_INFLECTION_BOUNDARY_FOLLOWUP_2026-12-12.md).
+- Added Oxford/Cambridge POS corroboration for explain (verb), explanation (noun), explanatory (adjective), and explained (past simple/participle).
+- Preserved the Latin/French histories of explanation and explanatory; kept explained as inflectional rather than derivational.
+- Reconfirmed three of four curated spellings active; explained is absent but is not a derivational import candidate. No words, metadata, memberships, edges, approvals, or production data changed.
+
+
+## 2026-12-12: Appear-family Oxford/Cambridge POS and sense-boundary follow-up
+
+- Added [APPEAR_FAMILY_OXFORD_CAMBRIDGE_POS_AND_SENSE_BOUNDARY_FOLLOWUP_2026-12-12.md](APPEAR_FAMILY_OXFORD_CAMBRIDGE_POS_AND_SENSE_BOUNDARY_FOLLOWUP_2026-12-12.md).
+- Added Cambridge POS and sense corroboration for appear/disappear (verbs), appearance/disappearance (nouns), and the related reappear/reappearance forms.
+- Preserved the multiple senses of appear and appearance; kept reappear/reappearance as review-only expansion candidates outside the four-form curated set.
+- Reconfirmed all four curated forms active with matching POS metadata. No words, metadata, memberships, edges, approvals, or production data changed.
+
+
+## 2026-12-12: Accept/apply and employ Oxford/Cambridge POS follow-ups
+
+- Added [ACCEPT_APPLY_AND_EMPLOY_OXFORD_CAMBRIDGE_POS_FOLLOWUP_2026-12-12.md](ACCEPT_APPLY_AND_EMPLOY_OXFORD_CAMBRIDGE_POS_FOLLOWUP_2026-12-12.md).
+- Added Oxford/Cambridge POS corroboration for accept/acceptance/acceptable/unacceptable/unacceptably and apply/application/applicant/applicable/inapplicable, plus the employ agent/recipient branches.
+- Preserved applicant as application + -ant, applicable's Old French/Medieval Latin origin, the acceptability/unacceptably layers, and employer versus employee roles.
+- Reconfirmed four of five accept forms and four of five apply forms active; unacceptably and inapplicable remain absent. Employ has six of fifteen active forms, but the core verb employ itself is absent. No words, metadata, memberships, edges, approvals, or production data changed.
+
+
+## 2026-12-12: Comfort-family Oxford/Cambridge POS follow-up
+
+- Added [COMFORT_FAMILY_OXFORD_CAMBRIDGE_POS_AND_LAYERED_ADVERB_FOLLOWUP_2026-12-12.md](COMFORT_FAMILY_OXFORD_CAMBRIDGE_POS_AND_LAYERED_ADVERB_FOLLOWUP_2026-12-12.md).
+- Added Oxford/Cambridge POS corroboration for comfort (noun/verb), comfortable/uncomfortable (adjectives), and comfortably/uncomfortably (adverbs).
+- Preserved comfortable's Anglo-French/Old French borrowing history and the layered uncomfortable → uncomfortably path.
+- Reconfirmed four of five curated forms active; uncomfortably remains absent. No words, metadata, memberships, edges, approvals, or production data changed.
+
+
+## 2026-12-12: Depend-family Oxford/Cambridge POS and regional-spelling follow-up
+
+- Added [DEPEND_FAMILY_OXFORD_CAMBRIDGE_POS_AND_REGIONAL_SPELLING_FOLLOWUP_2026-12-12.md](DEPEND_FAMILY_OXFORD_CAMBRIDGE_POS_AND_REGIONAL_SPELLING_FOLLOWUP_2026-12-12.md).
+- Added Oxford/Cambridge POS corroboration for depend, dependence, dependent, independent, independence, independently, and dependable.
+- Preserved the British noun spelling dependant versus North American dependent and the distinction between dependence and dependency.
+- Reconfirmed all seven curated forms active with matching POS metadata; dependant, dependency, and dependability remain review-only related forms outside the curated set. No words, metadata, memberships, edges, approvals, or production data changed.
+
+
+## 2026-12-12: Separate-family Oxford POS and borrowing-path follow-up
+
+- Added [SEPARATE_FAMILY_OXFORD_POS_AND_BORROWING_PATH_FOLLOWUP_2026-12-12.md](SEPARATE_FAMILY_OXFORD_POS_AND_BORROWING_PATH_FOLLOWUP_2026-12-12.md).
+- Added Oxford POS corroboration for separate (noun/verb/adjective), separated, separately, separation, separable, inseparable, separability, inseparability, inseparably, and separateness.
+- Preserved separation's Old French/Latin borrowing path, separable's Latin formation, and the layered separable/inseparable abstract nouns.
+- Reconfirmed all ten forms active with POS metadata; no graph edges approved and no vocabulary changed.
+
+
+## 2026-12-12: Read-family Oxford/Cambridge POS and irregular-inflection follow-up
+
+- Added [READ_FAMILY_OXFORD_CAMBRIDGE_POS_AND_IRREGULAR_INFLECTION_FOLLOWUP_2026-12-12.md](READ_FAMILY_OXFORD_CAMBRIDGE_POS_AND_IRREGULAR_INFLECTION_FOLLOWUP_2026-12-12.md).
+- Added Oxford/Cambridge POS corroboration for read (verb and informal noun), reader (noun), reading (gerund/noun), readable/unreadable (adjectives), readability (noun), readably (adverb), unread, reread, and misread.
+- Preserved the read /riːd/ versus /rɛd/ homographic inflection, and the separate POS/sense branches for reading and unread.
+- Reconfirmed three of ten direct family forms active; seven remain absent. Ready remains a false-positive control. No words, metadata, memberships, edges, approvals, or production data changed.
+
+
+## 2026-12-12: Write-family Oxford/Cambridge POS and spelling-variant follow-up
+
+- Added [WRITE_FAMILY_OXFORD_CAMBRIDGE_POS_AND_SPELLING_VARIANT_FOLLOWUP_2026-12-12.md](WRITE_FAMILY_OXFORD_CAMBRIDGE_POS_AND_SPELLING_VARIANT_FOLLOWUP_2026-12-12.md).
+- Added Oxford/Cambridge POS corroboration for write, writer, writing, written, rewrite, writable, overwrite, and rewritable.
+- Preserved written as inflectional participle/adjective, rewrite's verb/noun senses, and Cambridge's writable/writeable spelling variant.
+- Reconfirmed four of five curated forms active; rewrite remains absent. Handwriting is an additional active compound outside the core set. No words, metadata, memberships, edges, approvals, or production data changed.
+
+
+## 2026-12-12: Run-family Oxford/Cambridge POS and irregular-paradigm follow-up
+
+- Added [RUN_FAMILY_OXFORD_CAMBRIDGE_POS_AND_IRREGULAR_PARADIGM_FOLLOWUP_2026-12-12.md](RUN_FAMILY_OXFORD_CAMBRIDGE_POS_AND_IRREGULAR_PARADIGM_FOLLOWUP_2026-12-12.md).
+- Added Oxford/Cambridge POS corroboration for run (verb/noun), runner (noun), running (noun/adjective/verb/adverb), rerun (verb/noun), overrun (verb/noun), and outrun (verb); Etymonline confirms runny as an adjective.
+- Preserved irregular paradigms, runner's distinct senses, runway as a compound, and the historical complexity of run.
+- Reconfirmed four active entries including runway; the core run/runner/running forms are active, and the remaining candidate inventory is absent. No words, metadata, memberships, edges, approvals, or production data changed.

@@ -10,8 +10,8 @@
     {
       "family_id": "separate",
       "etymological_base": "Latin separare",
-      "interpretation": "Separate and separation trace to Latin separare via French; separable and inseparable entered through Latin/French borrowing pathways. The full curated group mixes English derivation (separately, separateness, separatism, separatist, separatory, separatistic, separably, separableness, separatively), historical borrowing (separation, separable, inseparable, separator, separative, separatrix), and inflectional/participial forms (separates, separated, separating, separations, separatists, separators, separationists, separatenesses). Some technical forms and immediate bases remain unresolved.",
-      "review_recommendation": "Do not display all 30 curated forms as equal direct derivatives. Preserve immediate bases and distinguish derivation, borrowing, inflection, participles, compounds, and technical/rare forms. Keep uncertain forms such as separability, inseparability, separativeness, and separationism pending lexical-source review. All decisions remain pending.",
+      "interpretation": "Separate is a verb, adjective, and noun. Separately is an adverb; separateness is a noun; separation is a noun historically borrowed through Old French from Latin separatio; separable is an adjective from Latin separabilis; inseparable is in- + separabilis; separability and inseparability are abstract nouns. Oxford's word-family entries confirm the POS distinctions. The English spelling relation does not mean every form was coined by adding a modern English suffix to separate.",
+      "review_recommendation": "Preserve separate's noun/adjective/verb senses as separate nodes. Keep separately based on the adjective, separable as a historical Latin-based adjective, and inseparable as the negative form of separable. Keep separation's Old French/Latin borrowing path distinct from a simple modern English separate + -ion parse. Attach separability to separable and inseparability to inseparable. Boku currently has all ten forms in the coverage snapshot active with matching POS metadata. No automatic edge approval.",
       "human_decision": "pending",
       "sources": [
         {
@@ -103,6 +103,41 @@
           "source_name": "Wiktionary: separateness",
           "url": "https://en.wiktionary.org/wiki/separateness",
           "claim": "Separateness is separate + -ness; separatenesses is its plural."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: separable",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/separable",
+          "claim": "Separable is an adjective from late Middle English/Latin separabilis; Oxford's word-family list includes separate, separated, separately, separation, separable, and inseparable."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: inseparable",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/inseparable",
+          "claim": "Inseparable is an adjective formed from in- + separabilis; Oxford's word-family list includes separability, inseparability, and inseparably."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: separability",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/separability",
+          "claim": "Separability is an uncountable noun."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: inseparability",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/inseparability",
+          "claim": "Inseparability is an uncountable noun."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: separation",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/separation",
+          "claim": "Separation is a noun borrowed through Old French from Latin separatio, from separare."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: separately",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/separately",
+          "claim": "Separately is an adverb."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: separateness",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/separateness",
+          "claim": "Separateness is an uncountable noun."
         }
       ]
     },
@@ -1202,8 +1237,8 @@
     {
       "family_id": "employ",
       "etymological_base": "Old French emploiier/employer, from Latin implicare (enfold, involve)",
-      "interpretation": "Employ entered through Old French emploiier from Latin implicare. Employment is employ + -ment; employer is an agent noun from employ; employee is employ + -ee, formed on the model of French employé; employé itself is a French borrowing, noun use of the past participle of employer. Employable is listed as a related form and needs its own direct formation check. Unemployment is un- + employment; reemployment is re- + employment. Unemployable is un- + employable; employability is employable + -ity; reemployment is re- + employment.",
-      "review_recommendation": "Use employ as the modern English anchor for transparent derivatives, while retaining the older French/Latin borrowing history. Keep employee's -ee branch distinct from the French-borrowed employé and the employer -er branch. Preserve noun-based prefixal paths for unemployment and reemployment.",
+      "interpretation": "Oxford's employ word-family list confirms employ (verb), employee/employer/employment (nouns), employable/unemployable (adjectives), employability (noun), and unemployed (adjective and noun). Cambridge independently confirms employment (uncountable noun), employable/unemployable (adjectives), and employability (noun). The agent/recipient distinction remains: employer is the hiring person or organization; employee is the person hired. Unemployed is adjective plus lexicalized collective noun use; unemployment is a separate noun formed from employment.",
+      "review_recommendation": "Preserve the English branches employ → employer (agent), employee (recipient), employment, employable → employability, un- + employable → unemployable, un- + employed → unemployed, and un- + employment → unemployment. Keep unemployed adjective and plural noun uses distinct. Oxford's word-family list supports relatedness, but no graph edge is approved by the list alone. Boku currently has six of fifteen forms active; the core verb employ is absent from active vocabulary despite several active derivatives. Do not auto-import it or any other missing forms.",
       "human_decision": "pending",
       "sources": [
         {
@@ -1270,6 +1305,71 @@
           "source_name": "Wiktionary: employable",
           "url": "https://en.wiktionary.org/wiki/employable",
           "claim": "Employable is an English adjective from employ + -able; the page also records a noun use for a person fit for employment."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: employ",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/employ_1",
+          "claim": "Employ is a verb; Oxford's word-family list groups employee, employer, employment, employable, employability, unemployed, and unemployable."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: employee",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/employee",
+          "claim": "Employee is a noun meaning a person paid to work for somebody."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: employer",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/employer",
+          "claim": "Employer is a noun meaning a person or company that pays people to work for them."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: employment",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/employment",
+          "claim": "Employment is a countable/uncountable noun."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: employable",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/employable",
+          "claim": "Employable is an adjective."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: employability",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/employability",
+          "claim": "Employability is an uncountable noun."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: unemployed",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/unemployed",
+          "claim": "Unemployed is an adjective and noun in Oxford's word-family listing."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: unemployment",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/unemployment",
+          "claim": "Unemployment is an uncountable noun."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: unemployable",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/unemployable",
+          "claim": "Unemployable is an adjective."
+        },
+        {
+          "source_name": "Cambridge Dictionary: employment",
+          "url": "https://dictionary.cambridge.org/dictionary/english/employment",
+          "claim": "Employment is an uncountable noun."
+        },
+        {
+          "source_name": "Cambridge Dictionary: employable",
+          "url": "https://dictionary.cambridge.org/dictionary/english/employable",
+          "claim": "Employable is an adjective."
+        },
+        {
+          "source_name": "Cambridge Dictionary: unemployable",
+          "url": "https://dictionary.cambridge.org/dictionary/english/unemployable",
+          "claim": "Unemployable is an adjective."
+        },
+        {
+          "source_name": "Cambridge Dictionary: employability",
+          "url": "https://dictionary.cambridge.org/dictionary/english/employability",
+          "claim": "Employability is an uncountable noun."
         }
       ]
     },
@@ -2298,8 +2398,8 @@
     {
       "family_id": "run",
       "etymological_base": "Old English rinnan/irnan and ærnan/ear(n)an, related Germanic verbs for running and moving",
-      "interpretation": "Run reflects a merger of two related Old English verbs. Runner is an agent noun from run; running is an inflectional participle and verbal noun; rerun is re- + run; outrun and overrun have prefixal histories. Wiktionary analyzes runny as run + -y and underrun as under- + run, with distinct adjective, verb, and noun senses. Preserve irregular inflectional forms separately.",
-      "review_recommendation": "Use run as the lexical anchor, keep runner and running as separate morphological relation types, and preserve supported re-, out-, over-, and under- branches. Treat past-tense and participial forms as inflectional unless independently lexicalized.",
+      "interpretation": "Run is a historically complex verb formed by the merger of related Old English verbs. It also has a broad noun use (an act or period of running, trip, series, performance run, etc.). Runner is an agent noun; running is an inflectional participle and a lexical noun/adjective, with an adverbial use in expressions such as three years running. Rerun is re- + run and can be a verb or count noun; overrun is a historically layered over- + run verb and noun; outrun is a prefixed verb. Runny is an adjective formed from run + -y. Oxford and Cambridge corroborate the main POS distinctions and irregular paradigms.",
+      "review_recommendation": "Preserve run#verb and run#noun separately. Keep ran as the irregular past and run as the past participle; running has verb, noun, adjective, and adverb uses, and runner is a noun with several distinct senses. Treat runway as a lexicalized compound, not suffixal derivation. Preserve rerun and overrun as both verb and noun where dictionaries support them; outrun remains a verb. Do not infer family membership for runic/rune lookalikes. Boku currently has run, runner, running, and runway active; runway is a compound and the other three are core family members. The other 75 candidates in the audit remain absent. No automatic import or edge approval.",
       "human_decision": "pending",
       "sources": [
         {
@@ -2351,14 +2451,74 @@
           "source_name": "Cambridge Dictionary: overrun",
           "url": "https://dictionary.cambridge.org/dictionary/english/overrun?topic=continue-and-last",
           "claim": "Confirms overrun as both verb and count noun; records irregular verb forms."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: run (verb)",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/run_1",
+          "claim": "Run is a verb with irregular forms ran, run, and running."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: run (noun)",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/run_2",
+          "claim": "Run is a count noun with multiple senses including an act/period of running, trip, and a series of successes or performances."
+        },
+        {
+          "source_name": "Cambridge Dictionary: run",
+          "url": "https://dictionary.cambridge.org/dictionary/english/run",
+          "claim": "Run is a verb with irregular forms ran and run; Cambridge also records noun senses."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: runner",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/runner",
+          "claim": "Runner is a noun with person, messenger, plant-stem, sliding rail, cloth, and Canadian sports-shoe senses."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: running (noun)",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/running_1",
+          "claim": "Running is an uncountable noun for the sport/activity and the management/operation of something."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: running (adjective)",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/running_2",
+          "claim": "Running is an adjective with continuous, flowing, and repeated-event senses."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: rerun",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/rerun",
+          "claim": "Rerun has verb and noun uses."
+        },
+        {
+          "source_name": "Cambridge Dictionary: rerun",
+          "url": "https://dictionary.cambridge.org/dictionary/english/rerun",
+          "claim": "Rerun is a verb and count noun."
+        },
+        {
+          "source_name": "Cambridge Dictionary: overrun",
+          "url": "https://dictionary.cambridge.org/dictionary/english/overrun",
+          "claim": "Overrun is a verb and noun with irregular forms overran and overrun."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: outrun",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/outrun",
+          "claim": "Outrun is a verb with irregular forms outran, outrun, and outrunning."
+        },
+        {
+          "source_name": "Cambridge Dictionary: outrun",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/outrun",
+          "claim": "Outrun is a verb with irregular forms outran and outrun."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: runny",
+          "url": "https://www.etymonline.com/word/runny",
+          "claim": "Runny is an adjective formed from run + -y."
         }
       ]
     },
     {
       "family_id": "read",
       "etymological_base": "Old English rædan/gerædan (advise, counsel, interpret, read), from Proto-Germanic *redan",
-      "interpretation": "Read is inherited from Old English rædan/gerædan, originally with senses including advise, counsel, and interpret. Wiktionary traces reader to Old English rēdere/rǣdere, equivalent to read + -er. Readable is read + -able; readability is readable + -ity; unreadable is un- + readable; misread and reread add mis- and re- to read. Reading is a verbal noun and lexical noun. Readably is readable + -ly. Unread is un- + read, with adjective, verb, and computing-noun senses; preserve the POS and sense distinctions.",
-      "review_recommendation": "Use read as the native anchor but distinguish irregular inflection from lexicalized derivatives. Preserve the agent, adjective, abstract noun, and prefixal branches, and treat reading as a noun/gerund with POS-sensitive relations. Add readably as an adjective-based adverb and represent unread's adjective, verb, and computing noun uses separately.",
+      "interpretation": "Read is an inherited Old English verb with irregular homographic present and past forms: read /riːd/ versus read /rɛd/. Cambridge also records an informal count-noun use meaning an act of reading. Reading is a gerund/verbal noun and a lexical noun; reader is an agent noun; readable is read + -able; readability is readable + -ity; readably is readable + -ly; unreadable is un- + readable; unread is un- + read with adjective, participial, and computing-noun uses; reread and misread are prefixed verbs with the same irregular spelling of past and participle. Oxford and Cambridge corroborate the core POS distinctions.",
+      "review_recommendation": "Preserve read#verb and read#noun separately; preserve the /riːd/ versus /rɛd/ inflectional pronunciation distinction. Keep reading as both verbal form and lexical noun, reader as the direct agent noun, and the readable → readability/readably and readable → unreadable branches layered. Keep unread's adjective/participle/computing noun senses distinct. Reread and misread are verbs, not noun/adjective derivatives. Boku has three direct read-family spellings active with POS metadata: read, reading, and reader. The other seven family forms in this 10-form seed are absent; ready is a false-positive control, not a family member. No automatic import or edge approval.",
       "human_decision": "pending",
       "sources": [
         {
@@ -2425,14 +2585,54 @@
           "source_name": "Cambridge Dictionary: readability",
           "url": "https://dictionary.cambridge.org/dictionary/english/readability",
           "claim": "Confirms noun POS and meaning."
+        },
+        {
+          "source_name": "Cambridge Dictionary: read",
+          "url": "https://dictionary.cambridge.org/dictionary/english/read",
+          "claim": "Read is a verb and also an informal singular noun meaning an act of reading; Cambridge provides the irregular past/past-participle pronunciation."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: read",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/read_1",
+          "claim": "Read is a verb with the same spelling for present and past forms, but different pronunciations."
+        },
+        {
+          "source_name": "Cambridge Dictionary: readable",
+          "url": "https://dictionary.cambridge.org/dictionary/english/readable",
+          "claim": "Readable is an adjective; Cambridge also identifies -readable as a suffix in compounds."
+        },
+        {
+          "source_name": "Cambridge Dictionary: readability",
+          "url": "https://dictionary.cambridge.org/dictionary/english/readability",
+          "claim": "Readability is a noun."
+        },
+        {
+          "source_name": "Cambridge Dictionary: unreadable",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/unreadable",
+          "claim": "Unreadable is an adjective."
+        },
+        {
+          "source_name": "Cambridge Dictionary: reread",
+          "url": "https://dictionary.cambridge.org/dictionary/english/reread",
+          "claim": "Reread is a transitive verb; its past tense and past participle are spelled reread."
+        },
+        {
+          "source_name": "Cambridge Dictionary: misread",
+          "url": "https://dictionary.cambridge.org/dictionary/english/misread",
+          "claim": "Misread is a verb with irregular homographic past and participle."
+        },
+        {
+          "source_name": "Cambridge topic: Reading",
+          "url": "https://dictionary.cambridge.org/topics/reading-and-writing/reading/",
+          "claim": "Cambridge groups reader, reading, reread, rereading, and related reading vocabulary."
         }
       ]
     },
     {
       "family_id": "write",
       "etymological_base": "Old English writan (score, outline, write), from Proto-Germanic *writanan",
-      "interpretation": "Write is inherited from Old English writan. Writer is an Old English agent noun; writing is a verbal noun/participle; rewrite is re- + write; underwrite is Old English under- + write, a loan-translation of Latin subscribere; underwriter is an agent noun from underwrite; unwritten is un- + the past participle. Wiktionary analyzes writable as write + -able and writerly as writer + -ly. Written is the irregular past participle of write; rewriting is the present participle/verbal noun of rewrite. Preserve these in inflectional and verbal-noun layers.",
-      "review_recommendation": "Use write as the native anchor, with distinct agent, verbal-noun, adjective, and prefixal branches. Do not confuse written with a derivational form; it is an irregular participle that may be lexicalized in adjective use. Keep written and rewriting as typed inflectional/verbal-noun forms, not independent suffixal derivatives.",
+      "interpretation": "Write is inherited from Old English writan. Writer is an agent noun; writing is both the present participle/gerund and a lexical noun; written is the irregular past participle and has adjective uses. Rewrite is re- + write, and can be both verb and count noun. Writable is an adjective; Cambridge records writeable as a variant spelling. Overwrite and underwrite are separate prefixed verbs with irregular paradigms; underwriter is an agent noun. Unwritten is un- + the past participle written. Oxford and Cambridge corroborate the main POS distinctions and the writable/writeable spelling variant.",
+      "review_recommendation": "Preserve write#verb, writer#noun, writing#noun/verb, and written#verb/adjective as separate POS/sense nodes. Keep written as an inflectional participle, not a derivational member. Keep rewrite as re- + write with verb and noun senses; overwrite/underwrite are distinct prefixed branches; handwriting is a compound, not a suffixal derivative. Treat writable as the standard spelling and writeable as a recognized variant, not a separate family lemma unless spelling-variant policy requires it. Boku has four of five curated forms active; rewrite is absent. No automatic import or edge approval.",
       "human_decision": "pending",
       "sources": [
         {
@@ -2479,6 +2679,51 @@
           "source_name": "Online Etymology Dictionary: written",
           "url": "https://www.etymonline.com/word/written",
           "claim": "Written is the past participle of write and also has lexicalized adjective uses."
+        },
+        {
+          "source_name": "Cambridge Dictionary: write",
+          "url": "https://dictionary.cambridge.org/dictionary/english/write",
+          "claim": "Write is a verb with irregular forms wrote and written."
+        },
+        {
+          "source_name": "Cambridge Dictionary: rewrite",
+          "url": "https://dictionary.cambridge.org/dictionary/english/rewrite",
+          "claim": "Rewrite is a verb and count noun; its irregular forms are rewrote and rewritten."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: rewrite",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/rewrite_1",
+          "claim": "Rewrite is a verb with irregular forms rewrote, rewritten, and rewriting."
+        },
+        {
+          "source_name": "Cambridge Dictionary: writable",
+          "url": "https://dictionary.cambridge.org/dictionary/english/writable",
+          "claim": "Writable is an adjective; Cambridge explicitly records writeable as a variant spelling."
+        },
+        {
+          "source_name": "Cambridge Dictionary: overwrite",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/overwrite",
+          "claim": "Overwrite is a verb with irregular forms overwrote and overwritten."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: overwrite",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/overwrite",
+          "claim": "Overwrite is a verb with irregular forms overwrote, overwritten, and overwriting."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: rewritable",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/rewritable",
+          "claim": "Rewritable is an adjective, especially in computing."
+        },
+        {
+          "source_name": "Cambridge Dictionary: writer",
+          "url": "https://dictionary.cambridge.org/dictionary/english/writer",
+          "claim": "Writer is a count noun."
+        },
+        {
+          "source_name": "Cambridge Dictionary: writing",
+          "url": "https://dictionary.cambridge.org/dictionary/english/writing",
+          "claim": "Writing is a noun and the -ing form of write."
         }
       ]
     },

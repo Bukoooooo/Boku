@@ -145,7 +145,8 @@
       "status": "available",
       "cautions": [
         "Exact release/version in private snapshot remains unconfirmed.",
-        "Preserve synset and sense identifiers; do not flatten sense-specific relations into unqualified word-only facts."
+        "Preserve synset and sense identifiers; do not flatten sense-specific relations into unqualified word-only facts.",
+        "Public release comparison: the official OEWN 2026 core release (2026-12-11) reports 107,535 synsets; the private snapshot contains 107,526. The close count is suggestive but not proof of identity; retain version-unconfirmed status until file hashes or an upstream commit/tag match."
       ]
     },
     {

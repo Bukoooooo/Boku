@@ -51,7 +51,7 @@ def read_targets():
     return words
 
 def download_verified():
-    with tempfile.NamedTemporaryFile(prefix="etymology-db-", suffix=".parquet") as tmp:
+    with tempfile.NamedTemporaryFile(prefix="etymology-db-", suffix=".parquet", delete=False) as tmp:
         digest = hashlib.sha256()
         size = 0
         with requests.get(DOWNLOAD_URL, stream=True, allow_redirects=True,

@@ -14,7 +14,6 @@ if not TOKEN:
     raise SystemExit("HF_TOKEN is not configured.")
 OUT = Path("dataset-audit")
 OUT.mkdir(exist_ok=True)
-api = HfApi(token=TOKEN)
 revision = REVISION
 
 def local(path):

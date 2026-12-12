@@ -302,3 +302,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Make-family lexical/POS follow-up
 
 `MAKE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks 23 lexical spellings/variants. Five are active (`make`, `made`, `making`, `maker`, `makeup`), all with POS metadata; 18 are absent from both active vocabulary and metadata. The audit distinguishes irregular inflections, agentive `maker`, prefixal `remake/unmake`, phrase-derived `makeup/makeover`, lexicalized compounds (`makeshift`, `makeweight`, `homemade`, `handmade`), and orthographic variants. No production data or `main` changes.
+
+
+## Take-family lexical/POS follow-up
+
+`TAKE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks 41 spellings. Six are active in Boku (`take`, `taken`, `mistake`, `undertake`, `undertaking`, `intake`), all with POS metadata. `forsake` has verb metadata only, without an active vocabulary row. The report distinguishes irregular strong-verb inflections, historical prefixal formations, the back-formation history of `partake`, phrase-derived compounds such as `takeover` and `takeaway`, and the separate history of `forsake`. No production data or `main` changes.

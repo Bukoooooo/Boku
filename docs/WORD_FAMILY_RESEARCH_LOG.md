@@ -1239,3 +1239,10 @@
 - Confirmed *playfully* = playful + -ly and *playfulness* = playful + -ness. Preserved two Wiktionary analyses for *playability* (play + -ability or playable + -ity).
 - Confirmed *workability* = work + -ability, *workableness* = workable + -ness, and *workably* = workable + -ly. Also confirmed *workwoman* = work + -woman, *workless* = work + -less, and *worklessness* = workless + -ness.
 - Added source rows to the primary named-family evidence ledger. All human decisions remain pending; no graph edges, seed memberships, or production data changed.
+
+
+## 2026-12-12: Added complex -ability bracketing guidance
+
+- Updated the directed family schema to support complex suffixation and alternative bracketing for -ability formations.
+- Source examples include *learnability* = learn + -ability, *workability* = work + -ability, *playability* = play + -ability or playable + -ity, and competing analyses for *usability*. *Unworkability* is un- + workability.
+- This prevents automatic splitting of every -ability form into -able + -ity. Schema recommendation only; no code or production data changed.

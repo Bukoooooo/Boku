@@ -449,3 +449,15 @@ Observed data contains 30 relation labels (not the README's stated 31) and 2,265
 Boku-scoped English scan: 92,374 source rows cover 9,691 of 10,993 target words (88.16%). 13,744 rows point to an English related term; 6,475 point to another Boku target word. 18,912 rows have null `related_term` and a `group_tag`, matching the count of the three `group_*` relation types in the Boku subset; these are structural group-root rows, not missing lexical edges. There are 51,833 target rows with `parent_tag`.
 
 A second integrity pass is being added to verify English `term_id`/ `related_term_id` joins and parent-tag references before any etymology assertions are emitted. The 2023 source remains unreviewed and all rows stay candidate-only.
+
+
+### Etymology-DB graph integrity results
+
+The follow-up graph scan found:
+
+- All 51,833 target `parent_tag` references resolve to a `group_tag` in the full dataset; none are missing and none have a null `parent_position`.
+- The 18,912 target group-root rows all have `group_tag` and null `related_term`, confirming they are structural group nodes rather than ordinary missing endpoints.
+- 810 normalized Boku target terms have multiple exact surface forms/IDs. All 810 are explained by distinct surface spellings after case/whitespace normalization; no normalized term has multiple IDs for one identical surface form. Preserve exact source forms and IDs rather than collapsing them.
+- Of 6,475 English-to-English edges connecting two Boku target words, 6,363 `related_term_id` values match an exact English subject `term_id`. The remaining 112 do not resolve in the English subject ID index: 61 related target forms have no English subject record, while 51 have a target subject record but the edge's `related_term_id` is absent/inconsistent. None of the 112 IDs resolves to a different English term. These endpoints remain review-only.
+
+A locator-only queue is being generated for the 112 unresolved ID references. No source words are exported in the queue.

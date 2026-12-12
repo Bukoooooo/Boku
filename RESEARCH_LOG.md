@@ -1102,3 +1102,8 @@ Added `docs/EMPLOY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Six of fifte
 ## 2026-12-12: Stand / understand / withstand lexical and POS audit
 
 Added `docs/STAND_UNDERSTAND_WITHSTAND_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 44 unique spellings against the branch dataset: 10 active with POS metadata, 34 absent; `withstand` is metadata-only (verb). Research separates inflection from derivation, documents the inherited compounds `understand` and `withstand`, records uncertainty around the semantic history of `under-` in `understand`, treats `standard` as etymologically disputed rather than a settled English derivative of `stand`, and classifies `stance` as a borrowing ultimately cognate with `stand`. No production data, graph edges, approvals, or `main` changes.
+
+
+## 2026-12-12: Hold / behold / withhold / uphold lexical and POS audit
+
+Added `docs/HOLD_BEHOLD_WITHHOLD_UPHOLD_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 49 unique spellings: five active rows (four family members plus unrelated `threshold`), all with POS metadata; 44 absent. `uphold` is metadata-only (verb). Research distinguishes irregular forms, inherited compounds, agent nouns, the historical `upholdester → upholsterer → upholster` development, and the false resemblance between `threshold` and `hold`. No production data, graph edges, approvals, or `main` changes.

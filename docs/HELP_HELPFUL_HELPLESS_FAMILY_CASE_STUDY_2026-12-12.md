@@ -59,3 +59,12 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [helpful](https://www.etymonline.com/word/helpful)
 - [helpless](https://www.etymonline.com/word/helpless)
 - [unhelpful](https://www.etymonline.com/word/unhelpful)
+
+
+## 2026-12-12 lexical/POS follow-up
+
+- **Helpfully** is an adverb from *helpful + -ly*, and **helpfulness** is a noun from *helpful + -ness*. [helpfully](https://en.wiktionary.org/wiki/helpfully) · [helpfulness](https://en.wiktionary.org/wiki/helpfulness)
+- **Helplessly** is an adverb from *helpless + -ly*, and **helplessness** is a noun from *helpless + -ness*. [helplessly](https://en.wiktionary.org/wiki/helplessly) · [helplessness](https://en.wiktionary.org/wiki/helplessness)
+- **Unhelpful** is explicitly *un- + helpful*. Etymonline lists *unhelpfully* and *unhelpfulness* as related forms; Oxford confirms *unhelpfully* as an adverb. The immediate-base hypotheses are *unhelpful#adjective → unhelpfully#adverb* and *unhelpful#adjective → unhelpfulness#noun*, but the latter's direct lexical formation line was not retrieved in this pass. [unhelpful](https://en.wiktionary.org/wiki/unhelpful) · [Etymonline](https://www.etymonline.com/word/unhelpful) · [Oxford: unhelpfully](https://www.oxfordlearnersdictionaries.co.uk/definition/english/unhelpfully)
+- **Helpless** is a separate *help + -less* adjective branch. Its meaning is not simply “not helpful”; Wiktionary explicitly distinguishes *helpless* from *unhelpful*. [helpless](https://en.wiktionary.org/wiki/helpless)
+- These checks support the POS and immediate-base distinctions but do not approve graph edges. Keep adverbs and abstract nouns attached to their immediate adjective bases, not directly to *help*.

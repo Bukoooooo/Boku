@@ -297,3 +297,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Come-family lexical/POS follow-up
 
 `COME_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks 30 spellings. Seven are active in Boku and all seven have POS metadata; `coming` and `comely` have metadata only, with no active vocabulary rows; 21 are absent from both. The report distinguishes irregular `came/overcame`, participles, historical compounds (`become`, `overcome`, `income`, `outcome`), phrase-derived `comeback`, the historical `welcome` compound, and unrelated-looking `comely`. No production data or `main` changes.
+
+
+## Make-family lexical/POS follow-up
+
+`MAKE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks 23 lexical spellings/variants. Five are active (`make`, `made`, `making`, `maker`, `makeup`), all with POS metadata; 18 are absent from both active vocabulary and metadata. The audit distinguishes irregular inflections, agentive `maker`, prefixal `remake/unmake`, phrase-derived `makeup/makeover`, lexicalized compounds (`makeshift`, `makeweight`, `homemade`, `handmade`), and orthographic variants. No production data or `main` changes.

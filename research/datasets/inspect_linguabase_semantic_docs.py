@@ -23,6 +23,8 @@ DOCS = [
     "Linguabase/categories/README.md",
     "Linguabase/scores_labels/README.md",
     "Linguabase/vocabulary/README.md",
+    "Linguabase/word_families/README.md",
+    "Linguabase/definitions/README.md",
 ]
 SKIP = {"example", "examples", "load"}
 def inspect(path):

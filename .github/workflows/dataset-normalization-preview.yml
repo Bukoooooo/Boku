@@ -49,5 +49,6 @@ jobs:
           path: |
             dataset-audit/normalization-preview.json
             dataset-audit/normalization-preview.md
+            dataset-audit/normalization-review-queue.json
           if-no-files-found: error
           retention-days: 30

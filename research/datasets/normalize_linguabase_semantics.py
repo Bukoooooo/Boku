@@ -76,7 +76,7 @@ def make_assertion(kind,word,path,row_no,raw,source_fields,object_form=None,
     rh=row_hash(raw)
     identity=f"{HF_REVISION}|{path}|{row_no}|{kind}|{source_fields.get('rank','')}|{norm(word)}|{norm(object_form or sense_label or '')}"
     assertion={
-      "schema_version":"1.0.0",
+      "schema_version":"1.1.0",
       "assertion_id":"linguabase:"+sha_text(identity)[:40],
       "assertion_kind":kind,
       "source":{

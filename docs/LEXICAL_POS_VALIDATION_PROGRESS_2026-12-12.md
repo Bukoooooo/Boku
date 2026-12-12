@@ -453,3 +453,43 @@ Three follow-ups add dictionary POS corroboration and refine the immediate-base 
 ## Science-family Oxford/Cambridge POS follow-up
 
 `SCIENCE_FAMILY_OXFORD_CAMBRIDGE_POS_AND_HISTORICAL_FORMATION_FOLLOWUP_2026-12-12.md` corroborates science (noun), scientist (noun), scientific (adjective), and scientifically (adverb). It preserves scientist's Latin-based coinage and scientific's French/Medieval Latin path rather than forcing modern suffix parses. Three of four curated forms are active; scientifically is absent. No vocabulary, metadata, memberships, edges, approvals, or production data changed.
+
+
+## Know-family Oxford/Cambridge POS follow-up
+
+`KNOW_FAMILY_OXFORD_CAMBRIDGE_POS_AND_PARTICIPLE_BOUNDARY_FOLLOWUP_2026-12-12.md` confirms the POS distinctions for know, known, knowledge, knowledgeable, unknowing, and unknowingly. It preserves known as an inflectional participle plus lexicalized adjective, and knowledge's opaque historical formation. Two of five spellings are active, but known is inflectional; knowledge and knowledgeable are metadata-only. No vocabulary, metadata, memberships, edges, approvals, or production data changed.
+
+
+## Perform-family Oxford/Cambridge POS follow-up
+
+`PERFORM_FAMILY_OXFORD_CAMBRIDGE_POS_AND_INFLECTION_BOUNDARY_FOLLOWUP_2026-12-12.md` confirms perform as a verb, performance and performer as nouns, and performing as a participial/gerund form. It preserves derivation versus inflection. Two of four curated forms are active; performer and performing are absent. No vocabulary, metadata, memberships, edges, approvals, or production data changed.
+
+
+## Inform-family Oxford/Cambridge POS follow-up
+
+`INFORM_FAMILY_OXFORD_CAMBRIDGE_POS_AND_HISTORICAL_BRANCH_FOLLOWUP_2026-12-12.md` corroborates POS for the core inform forms and preserves the historical French/Latin borrowing paths. Three of six curated forms are active; informative, uninformed, and misinformation are absent. No vocabulary, metadata, memberships, edges, approvals, or production data changed.
+
+
+## Responsible-family Oxford/Cambridge POS follow-up
+
+`RESPONSIBLE_FAMILY_OXFORD_CAMBRIDGE_POS_AND_LAYERED_DERIVATION_FOLLOWUP_2026-12-12.md` corroborates the adjective, noun, and adverb categories and preserves the assimilated ir- and layered -ly/-ity branches. Three of five curated forms are active; responsibly and irresponsibly are absent. No vocabulary, metadata, memberships, edges, approvals, or production data changed.
+
+
+## Predict-family Oxford/Cambridge POS follow-up
+
+`PREDICT_FAMILY_OXFORD_CAMBRIDGE_POS_AND_LAYERED_ADVERB_FOLLOWUP_2026-12-12.md` confirms the verb/noun/adjective/adverb categories and preserves the historical borrowing/back-formation ambiguity between prediction and predict. Four of six curated forms are active; the two adverbs are absent. No vocabulary, metadata, memberships, edges, approvals, or production data changed.
+
+
+## Act-family Oxford/Cambridge POS and sense-coverage follow-up
+
+`ACT_FAMILY_OXFORD_CAMBRIDGE_POS_AND_SENSE_COVERAGE_FOLLOWUP_2026-12-12.md` corroborates the main POS categories and preserves borrowing versus derivation distinctions. It flags the Boku action gloss as potentially too narrow compared with Oxford's broad process-of-doing sense. No gloss, vocabulary, metadata, memberships, or edges changed.
+
+
+## Vary-family Oxford/Cambridge POS follow-up
+
+`VARY_FAMILY_OXFORD_CAMBRIDGE_POS_AND_SENSE_BOUNDARY_FOLLOWUP_2026-12-12.md` corroborates the vary-family POS and distinguishes various from varied, preserving the Latin-based origin of various. Six of seven curated forms are active; various is absent. No vocabulary, metadata, memberships, edges, approvals, or production data changed.
+
+
+## Succeed-family Oxford/Cambridge POS follow-up
+
+`SUCCEED_FAMILY_OXFORD_CAMBRIDGE_POS_AND_SEMANTIC_BOUNDARY_FOLLOWUP_2026-12-12.md` corroborates the verb/noun/adjective/adverb categories and distinguishes the success/achievement branch from succession/sequence forms. Six of seven curated forms are active, including successor in the separate succession/sequence branch; unsuccessfully is absent. No vocabulary, metadata, memberships, edges, approvals, or production data changed.

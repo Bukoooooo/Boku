@@ -1527,3 +1527,67 @@
 - Added Oxford/Cambridge POS corroboration for science (noun), scientist (noun), scientific (adjective), and scientifically (adverb).
 - Preserved the historical borrowing/coinage paths: scientist from Latin scientia by analogy with artist; scientific through French/Medieval Latin; scientifically from scientific + -ly.
 - Reconfirmed three of four curated forms active; scientifically remains absent. No words, metadata, memberships, edges, approvals, or production data changed.
+
+
+## 2026-12-12: Know-family Oxford/Cambridge POS follow-up
+
+- Added [KNOW_FAMILY_OXFORD_CAMBRIDGE_POS_AND_PARTICIPLE_BOUNDARY_FOLLOWUP_2026-12-12.md](KNOW_FAMILY_OXFORD_CAMBRIDGE_POS_AND_PARTICIPLE_BOUNDARY_FOLLOWUP_2026-12-12.md).
+- Added Oxford/Cambridge POS corroboration for know, known, knowledge, knowledgeable, unknowing, and unknowingly.
+- Preserved known as participle plus lexicalized adjective, knowledge's opaque Old English second element, and the layered unknowing/unknowingly branch.
+- Reconfirmed two of five curated spellings active, but known is inflectional/participial; knowledge and knowledgeable remain metadata-only and unknowingly is absent. No words, metadata, memberships, edges, approvals, or production data changed.
+
+
+## 2026-12-12: Perform-family Oxford/Cambridge POS follow-up
+
+- Added [PERFORM_FAMILY_OXFORD_CAMBRIDGE_POS_AND_INFLECTION_BOUNDARY_FOLLOWUP_2026-12-12.md](PERFORM_FAMILY_OXFORD_CAMBRIDGE_POS_AND_INFLECTION_BOUNDARY_FOLLOWUP_2026-12-12.md).
+- Added Oxford/Cambridge POS corroboration for perform (verb), performance and performer (nouns), and performing (present participle/gerund).
+- Reinforced the distinction between the derived noun performance, agent noun performer, and participial/gerund form performing.
+- Reconfirmed two of four curated forms active; performer and performing remain absent. No words, metadata, memberships, edges, approvals, or production data changed.
+
+
+## 2026-12-12: Inform-family Oxford/Cambridge POS follow-up
+
+- Added [INFORM_FAMILY_OXFORD_CAMBRIDGE_POS_AND_HISTORICAL_BRANCH_FOLLOWUP_2026-12-12.md](INFORM_FAMILY_OXFORD_CAMBRIDGE_POS_AND_HISTORICAL_BRANCH_FOLLOWUP_2026-12-12.md).
+- Added Oxford/Cambridge POS corroboration for inform (verb), information/misinformation (nouns), informative/informed/uninformed (adjectives), misinform (verb), and informing (present participle).
+- Preserved the French/Latin borrowing history of information and informative; kept misinformation attached to information and uninformed attached to informed.
+- Reconfirmed three of six curated forms active; informative, uninformed, and misinformation remain absent. No words, metadata, memberships, edges, approvals, or production data changed.
+
+
+## 2026-12-12: Responsible-family Oxford/Cambridge POS follow-up
+
+- Added [RESPONSIBLE_FAMILY_OXFORD_CAMBRIDGE_POS_AND_LAYERED_DERIVATION_FOLLOWUP_2026-12-12.md](RESPONSIBLE_FAMILY_OXFORD_CAMBRIDGE_POS_AND_LAYERED_DERIVATION_FOLLOWUP_2026-12-12.md).
+- Added Oxford/Cambridge POS corroboration for responsible/irresponsible (adjectives), responsibility/irresponsibility (nouns), and responsibly/irresponsibly (adverbs).
+- Preserved the assimilated ir- prefix and layered adverb/noun bases; kept responsible's French/Latin borrowing distinct from a modern English re- + sponsible parse.
+- Reconfirmed three of five curated forms active; responsibly and irresponsibly remain absent. No words, metadata, memberships, edges, approvals, or production data changed.
+
+
+## 2026-12-12: Predict-family Oxford/Cambridge POS follow-up
+
+- Added [PREDICT_FAMILY_OXFORD_CAMBRIDGE_POS_AND_LAYERED_ADVERB_FOLLOWUP_2026-12-12.md](PREDICT_FAMILY_OXFORD_CAMBRIDGE_POS_AND_LAYERED_ADVERB_FOLLOWUP_2026-12-12.md).
+- Added Oxford/Cambridge POS corroboration for predict (verb), prediction (noun), predictable/unpredictable (adjectives), and predictably/unpredictably (adverbs).
+- Preserved the earlier French/Medieval Latin borrowing of prediction and the back-formation alternative for predict; retained adjective-based adverb chains.
+- Reconfirmed four of six curated forms active; predictably and unpredictably remain absent. No words, metadata, memberships, edges, approvals, or production data changed.
+
+
+## 2026-12-12: Act-family Oxford/Cambridge POS and sense-coverage follow-up
+
+- Added [ACT_FAMILY_OXFORD_CAMBRIDGE_POS_AND_SENSE_COVERAGE_FOLLOWUP_2026-12-12.md](ACT_FAMILY_OXFORD_CAMBRIDGE_POS_AND_SENSE_COVERAGE_FOLLOWUP_2026-12-12.md).
+- Added Oxford/Cambridge POS corroboration for act, action, active, actively, activity, actor, activate, and activation.
+- Preserved the historical borrowing distinctions and used Oxford's word-family grouping as corroboration only, not as directed-edge approval.
+- Flagged the active Boku action gloss as potentially too narrow because Oxford also gives the broad process-of-doing sense. No gloss, vocabulary, metadata, membership, or graph edge changed.
+
+
+## 2026-12-12: Vary-family Oxford/Cambridge POS and sense-boundary follow-up
+
+- Added [VARY_FAMILY_OXFORD_CAMBRIDGE_POS_AND_SENSE_BOUNDARY_FOLLOWUP_2026-12-12.md](VARY_FAMILY_OXFORD_CAMBRIDGE_POS_AND_SENSE_BOUNDARY_FOLLOWUP_2026-12-12.md).
+- Added Oxford POS corroboration for varied, variable, variability, variation, variety, various, variably, and variously; Cambridge confirms vary and variation.
+- Preserved the distinction between various (several different, usually before plural nouns) and varied (many types/changes), and the Latin varius + -ous history of various.
+- Reconfirmed six of seven curated forms active; various remains absent. No words, metadata, memberships, edges, approvals, or production data changed.
+
+
+## 2026-12-12: Succeed-family Oxford/Cambridge POS and semantic-boundary follow-up
+
+- Added [SUCCEED_FAMILY_OXFORD_CAMBRIDGE_POS_AND_SEMANTIC_BOUNDARY_FOLLOWUP_2026-12-12.md](SUCCEED_FAMILY_OXFORD_CAMBRIDGE_POS_AND_SEMANTIC_BOUNDARY_FOLLOWUP_2026-12-12.md).
+- Added Oxford/Cambridge POS corroboration for succeed (verb), success (noun), successful/unsuccessful (adjectives), and successfully/unsuccessfully (adverbs).
+- Preserved the earlier success noun borrowing versus later succeed verb history and separated the achievement branch from succession/successive/successor.
+- Reconfirmed six of seven curated forms active, including successor as a noun in the separate succession/sequence branch; unsuccessfully remains the only missing curated form. No words, metadata, memberships, edges, approvals, or production data changed.

@@ -238,8 +238,8 @@
     {
       "family_id": "perform",
       "etymological_base": "Old French parfornir; Latin perficere",
-      "interpretation": "Perform entered through Anglo-French/Old French. Performance is perform + -ance; performer is an agent noun from perform; performing is a verbal noun/participle and requires POS-sensitive treatment.",
-      "review_recommendation": "Preserve performance and performer as separate branches from perform. Keep performing in the verbal-noun/inflectional layer, not as a new derivational lemma.",
+      "interpretation": "Perform is an Anglo-French/Old French borrowing. Performance is a noun formed from perform + -ance; performer is an agent noun from perform. Performing is primarily the present participle/gerund of perform and may have a separate noun use, so preserve its inflectional and lexical POS layers. Oxford and Cambridge corroborate perform as a verb, performance and performer as nouns, and performing as a present participle.",
+      "review_recommendation": "Preserve separate branches from perform#verb to performance#noun and performer#noun. Keep performing as a participial/gerund form, not an ordinary derivational lemma; if its noun sense is represented, maintain a distinct POS/sense record. Boku currently has perform and performance active; performer and performing are absent. No automatic import or edge approval.",
       "human_decision": "pending",
       "sources": [
         {
@@ -256,14 +256,44 @@
           "source_name": "Online Etymology Dictionary: performer",
           "url": "https://www.etymonline.com/word/performer",
           "claim": "Performer is an agent noun from perform."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: perform",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/perform",
+          "claim": "Perform is a verb; Oxford gives its inflectional forms including performing."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: performance",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/performance",
+          "claim": "Performance is a noun."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: performer",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/performer",
+          "claim": "Performer is a noun."
+        },
+        {
+          "source_name": "Cambridge Dictionary: perform",
+          "url": "https://dictionary.cambridge.org/dictionary/english/perform",
+          "claim": "Perform is a verb; Cambridge identifies performer as a noun and performing as an adjective in the participial form."
+        },
+        {
+          "source_name": "Cambridge Dictionary: performing",
+          "url": "https://dictionary.cambridge.org/dictionary/english/performing",
+          "claim": "Performing is the present participle of perform."
+        },
+        {
+          "source_name": "Cambridge Dictionary: performer",
+          "url": "https://dictionary.cambridge.org/dictionary/english/performer",
+          "claim": "Performer is a count noun."
         }
       ]
     },
     {
       "family_id": "predict",
       "etymological_base": "Latin praedicere / praedictus",
-      "interpretation": "Prediction entered through French/Medieval Latin from Latin praedicere. English predict may be a back-formation from prediction or a borrowing from the Latin participle. Predictable is predict + -able; unpredictable is un- + predictable.",
-      "review_recommendation": "Do not assume predict historically generated prediction in English. Keep prediction as a borrowing branch and preserve the back-formation alternative for predict; later suffixal/prefixal branches from predict/predictable are source-supported.",
+      "interpretation": "Prediction entered through French/Medieval Latin as a noun of action from praedicere; English predict may be a back-formation from prediction or a borrowing from the Latin participle. Predictable is predict + -able; predictably is predictable + -ly; unpredictable is un- + predictable; unpredictably is unpredictable + -ly. Oxford and Cambridge confirm the POS of the verb, noun, adjectives, and adverbs.",
+      "review_recommendation": "Do not assume predict historically generated prediction in English. Preserve prediction as the earlier borrowing branch and the back-formation alternative for predict. Keep predictable/predictably and unpredictable/unpredictably as layered adjective-to-adverb branches, with un- attached to predictable before -ly. Boku currently has predict, prediction, predictable, and unpredictable active; predictably and unpredictably are absent. No automatic import or edge approval.",
       "human_decision": "pending",
       "sources": [
         {
@@ -285,6 +315,41 @@
           "source_name": "Online Etymology Dictionary: unpredictable",
           "url": "https://www.etymonline.com/word/unpredictable",
           "claim": "Unpredictable is un- + predictable."
+        },
+        {
+          "source_name": "Cambridge Dictionary: predict",
+          "url": "https://dictionary.cambridge.org/dictionary/english/predict",
+          "claim": "Predict is a transitive verb."
+        },
+        {
+          "source_name": "Cambridge Dictionary: prediction",
+          "url": "https://dictionary.cambridge.org/dictionary/english/prediction",
+          "claim": "Prediction is a countable or uncountable noun."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: predictable",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/predictable",
+          "claim": "Predictable is an adjective."
+        },
+        {
+          "source_name": "Cambridge Dictionary: predictable",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/predictable",
+          "claim": "Predictable is an adjective; Cambridge also identifies predictably as an adverb."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: predictably",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/predictably",
+          "claim": "Predictably is an adverb."
+        },
+        {
+          "source_name": "Cambridge Dictionary: unpredictable",
+          "url": "https://dictionary.cambridge.org/dictionary/english/unpredictable",
+          "claim": "Unpredictable is an adjective."
+        },
+        {
+          "source_name": "Cambridge Dictionary: unpredictably",
+          "url": "https://dictionary.cambridge.org/dictionary/english/unpredictably",
+          "claim": "Unpredictably is an adverb."
         }
       ]
     },
@@ -360,8 +425,8 @@
     {
       "family_id": "responsible",
       "etymological_base": "Latin respondere / respons- via French",
-      "interpretation": "Responsible entered through French/Latin. Responsibility is responsible + -ity; irresponsible is in- + responsible; adverbs attach to the respective adjectives.",
-      "review_recommendation": "Keep responsible as a borrowing anchor; preserve adjective-based noun and negative branches. Do not infer every related adverb from spelling without exact POS confirmation.",
+      "interpretation": "Responsible is an adjective borrowed through French from Latin respons-. Responsibility is responsible + -ity; irresponsible is the assimilated negative prefix ir- + responsible; responsibly is responsible + -ly; irresponsibly is irresponsible + -ly. Irresponsibility is irresponsible + -ity. Oxford and Cambridge confirm the POS distinctions for the curated adjective, noun, and adverb forms.",
+      "review_recommendation": "Preserve responsible as a French borrowing with Latin history, not modern English re- + sponsible. Keep responsibility directly based on responsible; irresponsible based on responsible with assimilated ir-; responsibly based on responsible; irresponsibly based on irresponsible; and irresponsibility based on irresponsible. Oxford/Cambridge confirm both adverbs are adverbs and both negative/positive adjective forms are adjectives. Boku has responsible, responsibility, and irresponsible active; responsibly and irresponsibly are absent. No automatic import or edge approval.",
       "human_decision": "pending",
       "sources": [
         {
@@ -378,14 +443,64 @@
           "source_name": "Online Etymology Dictionary: irresponsible",
           "url": "https://www.etymonline.com/word/irresponsible",
           "claim": "Irresponsible is in- + responsible."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: responsible",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/responsible",
+          "claim": "Responsible is an adjective."
+        },
+        {
+          "source_name": "Cambridge Dictionary: responsible",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/responsible",
+          "claim": "Responsible is an adjective."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: responsibility",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/responsibility",
+          "claim": "Responsibility is a countable and uncountable noun."
+        },
+        {
+          "source_name": "Cambridge Dictionary: responsibility",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/responsibility",
+          "claim": "Responsibility is a countable or uncountable noun depending on sense."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: irresponsible",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/irresponsible",
+          "claim": "Irresponsible is an adjective."
+        },
+        {
+          "source_name": "Cambridge Dictionary: irresponsible",
+          "url": "https://dictionary.cambridge.org/dictionary/english/irresponsible",
+          "claim": "Irresponsible is an adjective; Cambridge also identifies irresponsibly as an adverb."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: responsibly",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/responsibly",
+          "claim": "Responsibly is an adverb."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: irresponsibly",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/irresponsibly",
+          "claim": "Irresponsibly is an adverb."
+        },
+        {
+          "source_name": "Cambridge Dictionary: irresponsibly",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/irresponsibly",
+          "claim": "Irresponsibly is an adverb."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: irresponsibility",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/irresponsibility",
+          "claim": "Irresponsibility is an uncountable noun."
         }
       ]
     },
     {
       "family_id": "succeed",
       "etymological_base": "Latin succedere / successus via Old French",
-      "interpretation": "Succeed entered through Old French/Latin; success is a Latin borrowing from successus, not an English noun formed from succeed. Successful is success + -ful; unsuccessful is un- + successful; successor is a French/Latin borrowing.",
-      "review_recommendation": "Keep success and successor in historical borrowing relations; preserve the English branch success → successful → unsuccessful and its adverbs. Do not assume succeed → success as an English derivation.",
+      "interpretation": "Succeed is a verb borrowed through Old French/Latin; success is an earlier borrowing from Latin successus, from succedere. Successful is based on success + -ful; successfully is successful + -ly; unsuccessful is un- + successful; unsuccessfully is unsuccessful + -ly. Oxford's word-family list explicitly groups the verb, noun, adjective, and adverb forms and also includes succession, successive, successively, and successor, which belong to a related but semantically distinct succession branch.",
+      "review_recommendation": "Preserve the earlier success noun borrowing and the later succeed verb as historically related but do not assume a simple modern English succeed → success suffixal derivation. Keep successful based on success; successfully based on successful; unsuccessful as un- + successful; and unsuccessfully based on unsuccessful. Oxford's extra succession and successive forms remain review-only candidates outside the curated set. Successor is already a curated, active noun in Boku; keep it in the separate succession/sequence branch rather than conflating it with success/achievement. Boku has six of seven curated forms active; unsuccessfully is absent. No automatic import or edge approval.",
       "human_decision": "pending",
       "sources": [
         {
@@ -412,14 +527,59 @@
           "source_name": "Online Etymology Dictionary: successor",
           "url": "https://www.etymonline.com/word/successor",
           "claim": "Successor entered from Anglo-French/Old French and Latin successor."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: succeed",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/succeed",
+          "claim": "Succeed is a verb; its word-family list includes success, successful, successfully, unsuccessful, unsuccessfully, succession, successive, successively, and successor."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: success",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/success",
+          "claim": "Success is a noun; Oxford gives its origin from Latin successus, from succedere."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: successful",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/successful",
+          "claim": "Successful is an adjective and appears in the succeed word-family list."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: successfully",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/successfully",
+          "claim": "Successfully is an adverb and appears in the succeed word-family list."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: unsuccessfully",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/unsuccessfully",
+          "claim": "Unsuccessfully is an adverb, opposite to successfully."
+        },
+        {
+          "source_name": "Cambridge Dictionary: succeed",
+          "url": "https://dictionary.cambridge.org/dictionary/english/succeed",
+          "claim": "Succeed is a verb."
+        },
+        {
+          "source_name": "Cambridge Dictionary: success",
+          "url": "https://dictionary.cambridge.org/dictionary/english/success",
+          "claim": "Success is a noun."
+        },
+        {
+          "source_name": "Cambridge Dictionary: successful",
+          "url": "https://dictionary.cambridge.org/dictionary/english/successful",
+          "claim": "Successful is an adjective."
+        },
+        {
+          "source_name": "Cambridge Dictionary: unsuccessfully",
+          "url": "https://dictionary.cambridge.org/dictionary/english/unsuccessfully",
+          "claim": "Unsuccessfully is an adverb."
         }
       ]
     },
     {
       "family_id": "vary",
       "etymological_base": "Latin variare / varius",
-      "interpretation": "Vary entered through Old French/Latin. Variety, various, variation, and variable have French/Latin borrowing histories; variability is variable + -ity. Varied is a past-participial adjective.",
-      "review_recommendation": "Do not flatten the whole set into English vary + suffix edges. Preserve borrowings, the participial adjective, and the clear variable → variability branch.",
+      "interpretation": "Vary is a verb borrowed through Old French from Latin variare. Its family includes varied (adjective), variable (adjective and noun), variability (noun), variance/variation/variety (nouns), variably/variously (adverbs), and various (adjective). Oxford explicitly groups these forms under vary. Various is a learned late Middle English borrowing from Latin varius + -ous, not necessarily a transparent modern English vary + -ous formation. Cambridge distinguishes various (several different, typically before a plural noun) from varied (containing many different types).",
+      "review_recommendation": "Keep vary as a borrowed verb anchor and use Oxford's word-family list for relatedness/POS, not automatic directed-edge approval. Preserve the adjective distinction between varied (many different types/changes often) and various (several different), and keep various's Latin + -ous origin visible. Boku currently has six of seven curated forms active; various is absent from active vocabulary and POS metadata. No automatic import or edge approval.",
       "human_decision": "pending",
       "sources": [
         {
@@ -451,6 +611,66 @@
           "source_name": "Online Etymology Dictionary: variability",
           "url": "https://www.etymonline.com/word/variability",
           "claim": "Variability is variable + -ity."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: vary",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/vary",
+          "claim": "Vary is a verb; Oxford's word-family list includes varied, variable, variably, variability, variance, variant, variation, variety, various, and variously."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: various",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/various",
+          "claim": "Various is an adjective; its word origin is late Middle English from Latin varius + -ous."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: varied",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/varied",
+          "claim": "Varied is an adjective."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: variable",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/variable",
+          "claim": "Variable is an adjective and noun."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: variability",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/variability",
+          "claim": "Variability is an uncountable noun and appears in the vary word-family list."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: variation",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/variation",
+          "claim": "Variation is a countable/uncountable noun and appears in the vary word-family list."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: variety",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/variety",
+          "claim": "Variety is a noun and appears in the vary word-family list."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: variably",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/variably",
+          "claim": "Variably is an adverb and appears in the vary word-family list."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: variously",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/variously",
+          "claim": "Variously is an adverb and appears in the vary word-family list."
+        },
+        {
+          "source_name": "Cambridge Dictionary: vary",
+          "url": "https://dictionary.cambridge.org/dictionary/english/vary",
+          "claim": "Vary is a verb."
+        },
+        {
+          "source_name": "Cambridge Dictionary: variation",
+          "url": "https://dictionary.cambridge.org/dictionary/english/variation",
+          "claim": "Variation is a countable/uncountable noun."
+        },
+        {
+          "source_name": "Cambridge Grammar Today: various or varied",
+          "url": "https://dictionary.cambridge.org/uk/grammar/british-grammar/word-choice-various-or-varied",
+          "claim": "Various means several different and is typically followed by a plural noun; varied describes something containing different types or changing."
         }
       ]
     },
@@ -823,8 +1043,8 @@
     {
       "family_id": "know",
       "etymological_base": "Old English cnawan; Proto-Germanic knew-; PIE gno-",
-      "interpretation": "Know is an inherited strong verb with past knew and past participle known. Knowledge is an Old English noun with an obscure second element; knowledgeable has an older “capable of being known” sense and a later “having knowledge” sense, probably a new formation from knowledge. Unknowing is un- + present participle of know.",
-      "review_recommendation": "Keep known as inflection, not derivation. Do not segment knowledge as know + -ledge. Preserve both senses of knowledgeable and the participial basis of unknowing/unknowingly.",
+      "interpretation": "Know is an inherited strong verb with past knew and past participle known; known is also lexicalized as an adjective. Cambridge also records an informal noun use in the phrase in the know. Knowledge is an Old English noun with an obscure second element and must not be segmented as modern know + -ledge. Knowledgeable is an adjective with an older “capable of being known” sense and a later “having knowledge” sense. Unknowingly is an adverb related to unknowing, which is an adjective formed from un- + the present participle of know. Oxford and Cambridge corroborate the POS distinctions.",
+      "review_recommendation": "Keep known as an inflectional participle and a separate lexicalized adjective node; do not count it as a derivational family member without a sense decision. Preserve knowledge as a historically related but non-transparent noun, not know + -ledge. Keep knowledgeable as an adjective with its sense-sensitive history. Model unknowingly through the unknowing branch rather than a direct know + un- + -ly edge. Boku currently has know and known active; knowledge and knowledgeable are metadata-only; unknowingly is absent. No automatic import or edge approval.",
       "human_decision": "pending",
       "sources": [
         {
@@ -851,6 +1071,51 @@
           "source_name": "Online Etymology Dictionary: unknowing",
           "url": "https://www.etymonline.com/word/unknowing",
           "claim": "Unknowing is un- + the present participle of know."
+        },
+        {
+          "source_name": "Cambridge Dictionary: know",
+          "url": "https://dictionary.cambridge.org/dictionary/english/know",
+          "claim": "Know is a verb; Cambridge also records an informal noun use in the phrase in the know."
+        },
+        {
+          "source_name": "Cambridge Dictionary: knowledge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/knowledge",
+          "claim": "Knowledge is a noun, countable or uncountable depending on sense."
+        },
+        {
+          "source_name": "Cambridge Dictionary: knowledgeable",
+          "url": "https://dictionary.cambridge.org/dictionary/english/knowledgeable",
+          "claim": "Knowledgeable is an adjective."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: knowledgeable",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/knowledgeable",
+          "claim": "Knowledgeable is an adjective."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: known",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/known_1",
+          "claim": "Known is an adjective, typically before a noun."
+        },
+        {
+          "source_name": "Cambridge Dictionary: known",
+          "url": "https://dictionary.cambridge.org/dictionary/english/known",
+          "claim": "Known is an adjective; Cambridge's Learner's Dictionary separately identifies it as the past participle of know."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: unknowing",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/unknowing",
+          "claim": "Unknowing is an adjective meaning not aware of what is happening."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: unknowingly",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/unknowingly",
+          "claim": "Unknowingly is an adverb."
+        },
+        {
+          "source_name": "Cambridge Dictionary: unknowingly",
+          "url": "https://dictionary.cambridge.org/dictionary/english/unknowingly",
+          "claim": "Unknowingly is an adverb."
         }
       ]
     },
@@ -1018,8 +1283,8 @@
     {
       "family_id": "inform",
       "etymological_base": "Latin informare via Old French informer",
-      "interpretation": "Inform entered through Old French/Latin. Information is a French/Latin noun of action from informare; informative is a Medieval Latin borrowing; informational is information + -al; misinform is mis- + inform; misinformation is mis- + information.",
-      "review_recommendation": "Preserve historical borrowing for information and informative. Keep the English prefixal branches misinform and misinformation separate, and attach informational to the noun information.",
+      "interpretation": "Inform is a verb borrowed through Old French from Latin informare. Information is an uncountable noun historically borrowed through Old French/Latin; informative is an adjective from Medieval Latin; informational is based on information. Informed is an adjective and the past participle of inform; uninformed is an adjective and can be used as a plural noun for people lacking information. Misinform is a verb; misinformation is an uncountable noun formed with mis- + information. Oxford and Cambridge corroborate the POS and distinguish the forms.",
+      "review_recommendation": "Preserve the historical borrowing paths for information and informative; do not force a simple modern English inform + -ation or inform + -ative edge. Keep informed as adjective plus participle; attach uninformed to informed, and misinformation to information. Misinform is a separate prefixed verb. Cambridge confirms uninformed can also be a plural noun referring to people. Boku currently has inform, information, and informed active; informative, uninformed, and misinformation are absent. No automatic import or edge approval.",
       "human_decision": "pending",
       "sources": [
         {
@@ -1051,6 +1316,56 @@
           "source_name": "Online Etymology Dictionary: misinformation",
           "url": "https://www.etymonline.com/word/misinformation",
           "claim": "Misinformation is mis- + information."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: inform",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/inform",
+          "claim": "Inform is a verb; Oxford gives its Middle English, Old French, and Latin origin."
+        },
+        {
+          "source_name": "Cambridge Dictionary: inform",
+          "url": "https://dictionary.cambridge.org/dictionary/english/inform",
+          "claim": "Inform is a transitive verb."
+        },
+        {
+          "source_name": "Cambridge Dictionary: information",
+          "url": "https://dictionary.cambridge.org/dictionary/english/information",
+          "claim": "Information is an uncountable noun."
+        },
+        {
+          "source_name": "Cambridge Dictionary: informative",
+          "url": "https://dictionary.cambridge.org/dictionary/english/informative",
+          "claim": "Informative is an adjective."
+        },
+        {
+          "source_name": "Cambridge Dictionary: informed",
+          "url": "https://dictionary.cambridge.org/dictionary/english/informed",
+          "claim": "Informed is an adjective."
+        },
+        {
+          "source_name": "Cambridge Dictionary: uninformed",
+          "url": "https://dictionary.cambridge.org/dictionary/english/uninformed",
+          "claim": "Uninformed is an adjective and also a plural noun in the expression the uninformed."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: uninformed",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/uninformed",
+          "claim": "Uninformed is an adjective."
+        },
+        {
+          "source_name": "Cambridge Dictionary: misinform",
+          "url": "https://dictionary.cambridge.org/dictionary/english/misinform",
+          "claim": "Misinform is a transitive verb."
+        },
+        {
+          "source_name": "Cambridge Dictionary: misinformation",
+          "url": "https://dictionary.cambridge.org/dictionary/english/misinformation",
+          "claim": "Misinformation is an uncountable noun."
+        },
+        {
+          "source_name": "Cambridge Dictionary: informing",
+          "url": "https://dictionary.cambridge.org/dictionary/english/informing",
+          "claim": "Informing is the present participle of inform."
         }
       ]
     }

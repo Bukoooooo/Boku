@@ -529,3 +529,10 @@ The upstream `globalwordnet/english-wordnet` repository now exposes the official
 ### Unique Linguabase family expansion forms
 
 The refined core target-anchor audit identified 79,878 unique relative forms, of which 8,385 are already in the Boku target set and **71,493 are new candidate forms** not currently in that target set. These are hash-counted only in the audit and are not yet approved dictionary additions. The optional full tier yields 115,632 new candidate forms, but it is lower precision and remains opt-in.
+
+
+## Open English WordNet release identity resolved
+
+The private snapshot at HF revision `7251b0194967b607fb8126efce2d09b7c068e7ca` is an exact match to the official `2025-edition` JSON release, tag commit `dc343f2683279ecbb13fab4e2fd778d7b162d287`. The official archive is 9,986,555 bytes with SHA-256 `7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51`. All 73 JSON files match by SHA-256, all 128,009 lexical-entry keys and all 107,519 synset keys match, and every shared record payload is identical. There are zero missing, extra or changed records. The earlier 107,526 figure was incorrect; 107,519 is the verified count.
+
+The same private snapshot is not the 2026 edition: its file layout still uses `adv.all.json`, while 2026 splits adverbs into nine categories; global comparison shows 56 official-only and two private-only entry keys, 55 official-only and 39 private-only synset keys, plus thousands of changed payloads. Do not label this snapshot 2026. The normalizer now records `2025-edition` as dataset_version, the upstream release URL/commit/archive digest, and the private HF revision in source_fields.

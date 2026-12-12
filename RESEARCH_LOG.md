@@ -1147,3 +1147,8 @@ Added `docs/TAKE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 86 unique s
 ## 2026-12-12: Give-family lexical and POS audit
 
 Added `docs/GIVE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 74 unique spellings/expressions: seven active entries (`give`, `given`, `giving`, `giver`, `forgive`, `forgiveness`, `gift`), all with POS metadata; 67 absent and no metadata-only candidates. Research distinguishes strong-verb inflection, prefixal `forgive`, `misgive/misgiving`, the historical but structurally separate `gift` family, and compounds/phrasal verbs. No vocabulary, metadata, memberships, graph edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12: Make-family lexical and POS audit
+
+Added `docs/MAKE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 84 unique spellings/expressions: five active entries (`make`, `made`, `making`, `maker`, `makeup`), all with POS metadata; 79 absent and no metadata-only candidates. Research distinguishes verbal inflection, agent noun, prefixed verbs `remake`/`unmake`, and phrase-derived compounds such as `makeup`, `makeover`, `makeshift`, `makeweight`, and `make-work`. No vocabulary, metadata, memberships, graph edges, approvals, production data, or `main` changes.

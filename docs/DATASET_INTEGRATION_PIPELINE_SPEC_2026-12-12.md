@@ -22,8 +22,9 @@ Private source snapshot: `Gwizdo/Boku-Datasets@7251b0194967b607fb8126efce2d09b7c
 | Segmentation | Fixie and MorphoSeg | UniMorph segmentations | Preserve surface segments separately from underlying/original segments, source role labels and segmentation convention. |
 | Roots | Fixie underlying segments labelled root; MorphoSeg Base/Root roles | UniMorph segmentations where role can be verified | Root candidates remain source-labelled English base forms. Do not treat them as a full classical-language etymological-root dictionary. |
 | Prefixes and suffixes | Fixie affix table; MorphyNet affix inventory | MorphoSeg segment roles | Preserve role, surface/canonical form, gloss/class/POS-change when supplied, and source-specific notation. |
-| Definitions | Open English WordNet 2025-edition sense-linked synset definitions | Linguabase word-keyed definitions | WordNet definitions retain sense and synset IDs, POS and source file. Linguabase definitions remain word-keyed unless a sense link exists. |
-| Semantic relations | Open English WordNet synset relations | Linguabase antonyms, associations, topics | Preserve typed relations and sense/synset identity. Do not mix semantic edges into morphology graphs. |
+| Definitions | Open English WordNet 2025-edition sense-linked synset definitions | Linguabase definitions.core with unique full-tier fallback | WordNet definitions retain sense and synset IDs, POS and source file. Linguabase prefers unique curated core definitions; full is used only for unique target words absent from core. |
+| Sense labels | Linguabase `senses.core` | Open English WordNet 2025-edition senses | New `sense_label` assertion kind keeps short descriptors separate from full dictionary definitions. Duplicate word keys are review-only. |
+| Semantic relations | Open English WordNet synset relations | Linguabase antonyms, ranked associations, sense associations | Preserve relation type, direction, rank, axis/strength and sense/synset identity. Do not mix semantic edges into morphology graphs; topics remain a separate deferred group feature. |
 | Broad word-family candidates | CatVar clusters; Linguabase word_families.core (default) | Linguabase word_families.full (explicit exploratory option) | CatVar cluster membership and Linguabase relatives remain broad family candidates, not assumed derivations. The Linguabase README says core is additionally cleaned and higher-quality; full is a merged superset with possible unreviewed look-alikes. |
 | Historical etymology | Etymology-DB upstream Parquet release | None of the current morphology sources is a substitute | Dedicated adapter reads the verified upstream file directly; uses either-endpoint Boku English scope, preserves multilingual source orientation and structural group nodes, and retains unresolved IDs in review. |
 
@@ -38,6 +39,7 @@ The draft JSON Schema is `schemas/dataset-assertion.schema.json` (version 1.1.0)
 - `lexical_definition`
 - `etymology`
 - `semantic_relation`
+- `sense_label`
 - `pos_assertion`
 - `family_candidate`
 

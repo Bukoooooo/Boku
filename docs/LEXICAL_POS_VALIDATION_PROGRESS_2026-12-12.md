@@ -393,3 +393,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Possible-family Oxford/Cambridge POS and sense corroboration
 
 `POSSIBLE_FAMILY_OXFORD_CAMBRIDGE_POS_AND_SENSE_CORROBORATION_2026-12-12.md` adds independent Oxford and Cambridge confirmation of adjective, adverb, and noun uses across *possible*, *possibly*, *possibility*, *impossible*, *the impossible*, and *impossibility*. Exact Boku reconciliation confirms four core forms active with POS metadata and four additional seed forms absent. The note distinguishes the abstract noun *impossibility* from the substantivized phrase *the impossible*, preserves borrowing history, and treats dictionary word-family groupings as lexical association rather than proof of direct derivation. No words, metadata, memberships, graph edges, or approvals changed.
+
+
+## Nation-family Oxford POS and layered-derivation follow-up
+
+`NATION_FAMILY_OXFORD_POS_AND_LAYERED_DERIVATION_FOLLOWUP_2026-12-12.md` adds Oxford POS verification for nationalistic, internationalist (noun/adjective), internationalism, internationalize, internationalization, multinational (adjective/noun), denationalize, and denationalization. Exact Boku reconciliation remains five active forms with POS metadata and thirteen absent forms among the 18 seed spellings. The report preserves layered intermediate bases, French borrowing for denationalize, dual-POS entries, and British -isation variants. No words, metadata, family membership, graph edges, or approvals changed.

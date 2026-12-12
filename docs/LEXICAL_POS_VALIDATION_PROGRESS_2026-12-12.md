@@ -39,6 +39,7 @@
 | Inform curated family | `INFORM_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 | Predict curated family | `PREDICT_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 | Responsible curated family | `RESPONSIBLE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
+| Succeed curated family | `SUCCEED_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 
 The reports above address the high-priority examples in `NAMED_FAMILY_RESEARCH_COVERAGE_AND_NEXT_AUDIT_2026-12-12.md`. They are targeted checks, not a claim that every member of every named family has been exhaustively reviewed.
 
@@ -130,3 +131,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Responsible curated-family follow-up
 
 `RESPONSIBLE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks the five curated forms plus *irresponsibility*. It preserves the French/Latin history of *responsible*, the distinct immediate bases for *responsibility* and *irresponsibility*, and the assimilated negative prefix *ir-*. Exact Boku lookup finds *responsible*, *responsibility*, and *irresponsible* active; *responsibly*, *irresponsibly*, and *irresponsibility* are absent. No words, metadata, edges, approvals, production data, or `main` changes.
+
+
+## Succeed curated-family follow-up
+
+`SUCCEED_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` verifies the seven curated forms and related lexical/inflectional forms. It preserves the Latin *succedere / successus* relationship, distinguishes borrowed *successor*, *succession*, and *successive* from direct English suffixal derivation, and maps *successful → successfully* and *unsuccessful → unsuccessfully*. Exact Boku lookup finds six of seven curated forms active; *unsuccessfully* is absent. Related *succession* is active as a noun; *successive*, *successively*, *successlessness*, and *succeeded* are absent; *succeeding* is active as adjective/verb. No words, metadata, edges, approvals, production data, or `main` changes.

@@ -65,3 +65,10 @@ Online Etymology Dictionary, accessed 2026-12-12:
 | playmate | noun | Wiktionary explicitly gives play + mate. | Compound, not affixation. |
 
 Sources: [playfully](https://en.wiktionary.org/wiki/playfully), [playfulness](https://en.wiktionary.org/wiki/playfulness), [playability](https://en.wiktionary.org/wiki/playability), [playmate](https://en.wiktionary.org/wiki/playmate).
+
+
+## 2026-12-12 lexical/POS follow-up
+
+- **Playfully** is explicitly *playful + -ly* (adverb), and **playfulness** is *playful + -ness* (noun). The immediate base is the adjective *playful*, not the verb *play*. [playfully](https://en.wiktionary.org/wiki/playfully) · [playfulness](https://en.wiktionary.org/wiki/playfulness)
+- The existing **playability** note preserves two Wiktionary analyses: *play + -ability* or *playable + -ity*. Retain both pending a source/sense-specific adjudication; do not choose a single immediate base based on spelling alone.
+- No graph edge or human decision was approved.

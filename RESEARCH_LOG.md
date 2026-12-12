@@ -1415,3 +1415,16 @@ Added `docs/SWEAR_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 67 candidates
 ## 2026-12-12: sweep-family lexical and POS audit
 
 Added `docs/SWEEP_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 65 candidates. Three active: `sweep`, `swept`, `sweeping`; all have POS metadata. No metadata-only candidates. Report distinguishes inflection, sweeper agent/instrument noun, sweepings and sweepstakes. No production changes.
+
+
+## 2026-12-12: ring-family lexical and POS audit
+
+Added `docs/RING_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 87 candidates. Three active: `ring`, `rings`, `ringing`; all have POS metadata. No metadata-only candidates. Report distinguishes ring noun/verb senses and compounds including ringlet, ringmaster, ringworm and ringside. No production changes.
+
+## 2026-12-12: sink-family lexical and POS audit
+
+Added `docs/SINK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 67 candidates. Two active: `sink`, `sinking`; both have POS metadata. No metadata-only candidates. Report covers sink/sank/sunk, sunken, sinker and lexicalized compounds. No production changes.
+
+## 2026-12-12: sit-family lexical and POS audit
+
+Added `docs/SIT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 86 candidates. Three active: `sit`, `sitting`, `babysitter`; all have POS metadata. No metadata-only candidates. Report records sit/sat, sitter, babysit/babysitter and phrasal compounds. No production changes.

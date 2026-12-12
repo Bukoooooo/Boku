@@ -1493,3 +1493,16 @@ Added `docs/TASTE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 83 candidates
 ## 2026-12-12: touch-family lexical and POS audit
 
 Added `docs/TOUCH_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 82 candidates. Two active: `touch`, `touched`; both have POS metadata. No metadata-only candidates. Report records French/Latin origin, touched inflection, touchy uncertainty and compounds. No production changes.
+
+
+## 2026-12-12: cry-family lexical and POS audit
+
+Added `docs/CRY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 81 candidates. Two active: `cry`, `crying`; both have POS metadata. No metadata-only candidates. Report distinguishes French/Latin origin, crier agent noun, crybaby compound, and Greek cryo- false positives. No production changes.
+
+## 2026-12-12: laugh-family lexical and POS audit
+
+Added `docs/LAUGH_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 66 candidates. Two active: `laugh`, `laughing`; both have POS metadata. No metadata-only candidates. Report separates laughter's older lexical history from laugh, and identifies laughable, laugher and compounds. No production changes.
+
+## 2026-12-12: smile-family lexical and POS audit
+
+Added `docs/SMILE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 70 candidates. Only `smile` is active and has POS metadata. No metadata-only candidates. Report records smile's uncertain borrowing route, smiley formation, and relation to but distinction from laugh. No production changes.

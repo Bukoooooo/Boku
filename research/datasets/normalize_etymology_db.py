@@ -255,7 +255,8 @@ def main():
             assertion, structural = build_assertion(values,row_no,row_hash,targets,related_status)
             errors = list(validator.iter_errors(assertion))
             if errors:
-                failures.append({"row":row_no,"path":list(errors[0].path),"message":errors[0].message})
+                failures.append({"row":row_no,"path":list(errors[0].path),"validator":errors[0].validator,
+                    "schema_path":list(errors[0].absolute_schema_path)})
                 counts["schema_validation_failures"] += 1
                 continue
             counts["candidate_assertions"] += 1

@@ -115,6 +115,27 @@ SHA-256:
 - extra val: `83324245b4bd2ff75a322132a7b2cc0a9b1de7f7ae365528827d0c5f0a71ffdb`
 - README: `f237325d30aaad4d7b9ffa1549aa6e7f1c9b292d68325c52d55c4e4a0b9f9e96`
 
+## 3.4 Cross-checks against Boku's existing morphology annotations
+
+The Fixie segmentation CSV contains both of Boku's currently verified morphology examples:
+
+| Word | Fixie surface segmentation | Fixie underlying morphemes | Boku morphology record |
+|---|---|---|---|
+| beautiful | `beauti+ful` | `beauty + -ful` | Verified suffix `ful` |
+| beautifully | `beauti+ful+ly` | `beauty + -ful + -ly` | Verified suffixes `ful`, then `ly` |
+
+This is a useful structural match: the second word preserves the adjective intermediate and the layered `-ly` suffix rather than flattening the word into a direct `beauty + -fully` analysis. Boku's existing annotations cite Cambridge Grammar, so this is a cross-source comparison, but Fixie itself remains downstream of MorphyNet and is not independent evidence for the MorphyNet relationship graph.
+
+A material conflict also appears in the existing separate-family case:
+
+- Fixie segments `separation` as surface `separat+ion`, underlying `separate + -ion`.
+- The MorphyNet file includes a `separate → separation` candidate relation.
+- Oxford's etymology traces `separation` through Old French from Latin `separatio`, from `separare`.
+
+These statements concern different analytical dimensions. The segmentation and MorphyNet edge may represent a modern synchronic reanalysis, while the Oxford entry records the historical borrowing path. Do not collapse the two into one unqualified claim. Store the source-specific synchronic segmentation and historical etymology separately, and leave the direct modern English derivation edge pending review.
+
+Other useful Fixie examples demonstrate why surface and underlying forms must both be retained: `unbelievable` uses surface `un+believ+able` but underlying `un- + believe + -able`; `abdominal` uses surface `abdomin+al` but underlying `abdomen + -al`; `abilities` uses `able + -ity + -s`, with the final `-s` explicitly inflectional.
+
 ## 4. Cross-dataset lineage and independence
 
 | Dataset | Immediate source / lineage | Appropriate use | Independence rule |

@@ -881,3 +881,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Preserved noun/verb POS distinctions, Old English `wonder + -ful`, `wonderment = wonder (verb) + -ment`, and the mixed/uncertain history of `wondrous`; treated `wonderous` as a spelling variant.
 - Exact active Boku lookup: only `wonder` is an active dictionary entry among the four curated forms. `wonderful` has adjective metadata but no active vocabulary row; `wonderfully` and `wonderment` have neither active rows nor POS metadata.
 - Updated the lexical/POS validation handoff. No vocabulary, metadata, curated membership, graph edges, human decisions, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Science / strong / train family audits
+
+- Added `docs/SCIENCE_STRONG_TRAIN_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` covering three families and targeted derivatives beyond the named-family seed ledger.
+- Preserved French/Latin borrowing history for `science` and `scientific`, competing analyses for `scientist`, same-root rather than direct suffixal relation between `strong` and `strength`, `strengthen = strength + -en`, and the `trainer` agent / `trainee` recipient contrast.
+- Reconciled exact active vocabulary and POS metadata for the checked spellings; active entries all have POS metadata. Missing forms remain research-only candidates.
+- Updated lexical/POS validation handoff. No vocabulary, metadata, family membership, graph edges, human decisions, approvals, production data, or `main` changes.

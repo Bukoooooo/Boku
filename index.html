@@ -4611,11 +4611,18 @@ window.openCollectionStudyPage=function(id){
  document.body.style.overflow='hidden';
  try{
   const records=collectionWordRecords(c);
-  $('collectionStudyCards').innerHTML=records.length?records.map(w=>'<div class="collection-study-card">'+renderWordCard(w)+'<button type="button" class="collection-study-remove" title="Remove from this collection" aria-label="Remove '+esc(w.word)+' from collection" data-collection-remove="'+esc(c.id)+'|'+esc(normalizeWordKey(w.word))+'">×</button></div>').join(''):'<div class="collection-study-empty">This collection is empty. Close this page and add words from Browse or any WordCard.</div>';
+  $('collectionStudyCards').innerHTML=records.length?records.map(w=>{
+   try{
+    return '<div class="collection-study-card">'+renderWordCard(w)+'<button type="button" class="collection-study-remove" title="Remove from this collection" aria-label="Remove '+esc(w.word)+' from collection" data-collection-remove="'+esc(c.id)+'|'+esc(normalizeWordKey(w.word))+'">×</button></div>';
+   }catch(wordError){
+    console.error('Boku collection WordCard failed for '+w.word+':',wordError);
+    return '<div class="collection-study-card collection-study-error"><strong>'+esc(w.word)+'</strong><p>This WordCard could not be rendered.</p><small>'+esc(wordError&&wordError.message?wordError.message:String(wordError))+'</small></div>';
+   }
+  }).join(''):'<div class="collection-study-empty">This collection is empty. Close this page and add words from Browse or any WordCard.</div>';
   bindWordCardActions($('collectionStudyCards'));
  }catch(error){
-  $('collectionStudyCards').textContent='The collection opened, but its WordCards could not be rendered. Please refresh Boku and try again.';
-  console.error('Boku collection rendering failed:',error);
+  $('collectionStudyCards').innerHTML='<div class="collection-study-error"><strong>Collection loading failed</strong><p>'+esc(error&&error.message?error.message:String(error))+'</p></div>';
+  console.error('Boku collection loading failed:',error);
  }
 };
 function closeCollectionStudyPage(){

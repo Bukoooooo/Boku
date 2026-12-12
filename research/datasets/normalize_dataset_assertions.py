@@ -27,7 +27,8 @@ LICENCES = {
     "fixie": "CC-BY-SA-3.0",
     "morphoseg": "CC-BY-SA-3.0",
     "linguabase": "CC0-1.0",
-    "catvar": "OSL-1.1"
+    "catvar": "OSL-1.1",
+    "oewn": "CC-BY-4.0"
 }
 ATTRIBUTION = {
     "morphynet": "Batsuren, Bella & Giunchiglia (2021), MorphyNet, DOI 10.18653/v1/2021.sigmorphon-1.5",
@@ -35,7 +36,8 @@ ATTRIBUTION = {
     "fixie": "Fixie Tools (2026), DOI 10.5281/zenodo.24264741; derived morphology lineage includes MorphyNet",
     "morphoseg": "MorphoSeg English release and Prazak et al. (2021), DOI 10.5281/zenodo.5172856",
     "linguabase": "Linguabase; CC0-1.0",
-    "catvar": "Habash & Dorr (2003), CatVar 2.1"
+    "catvar": "Habash & Dorr (2003), CatVar 2.1",
+    "oewn": "Princeton WordNet and Open English WordNet team"
 }
 LINEAGE = {
     "morphynet": "morphynet-unimorph-english-derivations",
@@ -52,6 +54,7 @@ def norm(value):
 
 def pos_map(value):
     return {"N":"noun", "V":"verb", "J":"adjective", "R":"adverb",
+            "n":"noun", "v":"verb", "a":"adjective", "s":"adjective", "r":"adverb",
             "ADJ":"adjective", "ADV":"adverb", "NOUN":"noun", "VERB":"verb"}.get(value, "unknown")
 
 def stable_hash(value):
@@ -363,6 +366,66 @@ def linguabase_definitions():
                 definition={"text":definition,"language":"en"},
                 source_fields={"word":word,"definition":definition},licence_key="linguabase"))
 
+
+def open_wordnet_definitions():
+    root="Open-English-WordNet/"
+    tree=list(api.list_repo_tree(repo_id=REPO,repo_type="dataset",revision=revision,recursive=True))
+    paths=sorted(x.path for x in tree if x.path.startswith(root) and x.path.endswith(".json"))
+    entry_paths=[p for p in paths if Path(p).name.startswith("entries-")]
+    category_paths=[p for p in paths if not Path(p).name.startswith("entries-")
+                    and Path(p).name not in {"frames.json","metadata.json"}]
+    synsets={}
+    for path in category_paths:
+        obj=json.load(open(getfile(path),encoding="utf-8"))
+        for synset_id,record in obj.items():
+            if not isinstance(record,dict):
+                continue
+            definitions=record.get("definition") or []
+            if isinstance(definitions,str):
+                definitions=[definitions]
+            synsets[synset_id]=(definitions,record,path)
+    for path in entry_paths:
+        obj=json.load(open(getfile(path),encoding="utf-8"))
+        for lemma,pos_map_data in obj.items():
+            if not isinstance(pos_map_data,dict):
+                continue
+            for pos,pos_record in pos_map_data.items():
+                senses=pos_record.get("sense",[]) if isinstance(pos_record,dict) else []
+                for sense_index,sense in enumerate(senses,1):
+                    if not isinstance(sense,dict):
+                        issues["oewn_malformed_sense"] += 1
+                        continue
+                    synset_id=sense.get("synset","")
+                    found=synsets.get(synset_id)
+                    if not found:
+                        issues["oewn_missing_synset_definition"] += 1
+                        flag_review("open_english_wordnet",path,
+                                    f"{lemma}:{pos}:{sense_index}",
+                                    json.dumps(sense,ensure_ascii=False),
+                                    "Sense points to a synset absent from category JSON files.")
+                        continue
+                    definitions,record,synset_path=found
+                    text=" ".join(str(x) for x in definitions if x)
+                    if not text:
+                        issues["oewn_empty_definition"] += 1
+                        flag_review("open_english_wordnet",path,
+                                    f"{lemma}:{pos}:{sense_index}",
+                                    json.dumps(sense,ensure_ascii=False),
+                                    "Linked synset has no definition text.")
+                        continue
+                    combined=json.dumps({"lemma":lemma,"pos":pos,"sense":sense,
+                                         "synset":record},ensure_ascii=False)
+                    emit(make_assertion("open_english_wordnet",path,
+                        f"{lemma}:{pos}:{sense_index}:{synset_id}",combined,
+                        "lexical_definition",lemma,
+                        definition={"text":text,"language":"en","sense_id":sense.get("id",""),
+                                    "source_pos":pos},
+                        source_fields={"lemma":lemma,"pos":pos,"sense_id":sense.get("id",""),
+                                       "synset_id":synset_id,"synset_source_file":synset_path,
+                                       "synset_members":record.get("members",[]),
+                                       "examples":record.get("example",[]),"ili":record.get("ili","")},
+                        pos_tags=[pos],subject_source_pos=[pos],licence_key="oewn"))
+
 def main():
     morphynet()
     unimorph_inflections()
@@ -371,6 +434,7 @@ def main():
     fixie()
     morphoseg()
     linguabase_definitions()
+    open_wordnet_definitions()
     if out_handle:
         out_handle.close()
     report = {
@@ -382,7 +446,7 @@ def main():
         "assertion_jsonl_written":bool(out_path),
         "automatic_approval":False,
         "blocked_sources":{"etymology_db":"The actual etymology relationship export is absent from the private repository.",
-                           "open_english_wordnet":"Nested sense schema adapter pending."},
+                           "open_english_wordnet":"Sense-linked definitions now parsed; semantic relation adapter remains pending."},
         "note":"Aggregate-only by default. Assertions are unreviewed candidates and are not imported into Boku production data."
     }
     (OUT/"normalization-review-queue.json").write_text(

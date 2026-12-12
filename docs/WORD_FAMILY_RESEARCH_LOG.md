@@ -1170,3 +1170,10 @@
 - Verified *necessitous* as necessity + -ous (after Middle French *nécessiteux*), *necessitously* as necessitous + -ly, and *unnecessariness* as unnecessary + -ness.
 - These are rare/archaic or low-frequency forms; documented their POS and immediate bases and flagged them as low-priority learner-dictionary candidates.
 - Updated the boundary follow-up and primary evidence ledger. The MorphyNet necessity → necessitate candidate remains pending; no edge was approved.
+
+
+## 2026-12-12: Resolved value-family adverb and invaluable sense pathways
+
+- Confirmed *valuably* is valuable + -ly via Wiktionary.
+- Rechecked *invaluable*: Etymonline explicitly distinguishes the older “too valuable to estimate” formation (in- + value verb + -able) from the later “worthless” sense (in- + valuable). Wiktionary records the latter as a piecewise doublet/contranym with obsolete sense.
+- Updated the value case study and structured evidence note; all human decisions remain pending.

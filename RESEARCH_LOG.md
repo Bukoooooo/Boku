@@ -641,3 +641,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Verified the immediate-base chains `multinational + -ly`, `nationalist + -ic`, and `international + -ist`; retained adjective/noun distinctions for `internationalist`.
 - Preserved the competing `denationalization` analyses (`de- + nationalization` versus the noun related to `denationalize`) and the historical French pathway rather than selecting an unsupported single edge.
 - Cross-checked all four against the Boku lexical coverage snapshot: all are absent from active vocabulary and POS metadata, with human decisions still pending. No words, POS records, edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Value-family lexical/POS spot-check
+
+- Added `docs/VALUE_FAMILY_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` for `valuably`, `evaluator`, and `invaluable`.
+- Confirmed `valuably` is based on `valuable#adjective` and `evaluator` is an agent noun based on `evaluate#verb`; kept evaluate's back-formation/borrowing history separate.
+- Preserved the two historical/sense analyses of `invaluable`: the older positive “beyond value” formation and the later negative “without value” formation.
+- Cross-checked the Boku coverage snapshot: all three target forms are absent from active vocabulary and POS metadata; `valuable#adjective/noun`, `evaluate#verb`, and `valuation#noun` are present. No words, POS records, edges, approvals, production data, or `main` changes.

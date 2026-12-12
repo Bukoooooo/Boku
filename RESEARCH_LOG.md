@@ -918,3 +918,8 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 ## 2026-12-12: Know family lexical/POS audit
 
 Added `docs/KNOW_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Audited the curated *know* family and related forms against etymological evidence and exact Boku vocabulary/metadata records. Key boundary decisions: *knowledge* has an obscure second element and must not be mechanically parsed as *know + -ledge*; modern *knowledgeable* is analyzed from *knowledge + -able* while preserving its earlier obsolete sense; *known* is primarily a participle/inflection; *unknowable* is layered from *knowable*; and *unknowingly* is associated with *unknowing*. Active vocabulary rows: *know*, *known*. Metadata-only: *knowledge* (noun), *knowledgeable* (adjective). No production data or `main` changes.
+
+
+## 2026-12-12: Govern family lexical/POS audit
+
+Added `docs/GOVERN_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Exact Boku reconciliation confirms all five curated forms (*govern*, *government*, *governor*, *governmental*, *governing*) are active and have POS metadata. Historical boundaries preserve *government* and *governor* as Old French/Latin borrowings, not assumed modern English *-ment* / *-or* derivatives; *governmental* is a clear *government + -al* formation. Participles remain separate from derivation. No production data or `main` changes.

@@ -17,7 +17,7 @@ permissions:
 
 concurrency:
   group: boku-linguabase-semantic-normalization-preview
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   preview:

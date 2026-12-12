@@ -1584,3 +1584,16 @@ Added `docs/TRY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 91 candidates. 
 ## 2026-12-12: use-family lexical and POS audit
 
 Added `docs/USE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 116 candidates. Five active: `use`, `used`, `user`, `useful`, `useless`; all have POS metadata. Report distinguishes the French/Latin use history, user agent noun, useful/useless suffixation, and compounds. No production changes.
+
+
+## 2026-12-12: win-family lexical and POS audit
+
+Added `docs/WIN_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 92 candidates. Five active: `win`, `won`, `winning`, `winner`, `wine`; all have POS metadata. Report distinguishes the win family from wine, which is a false positive, and records irregular forms and derivatives. No production changes.
+
+## 2026-12-12: wait-family lexical and POS audit
+
+Added `docs/WAIT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 94 candidates. Four active: `wait`, `waiting`, `waiter`, `waitress`; all have POS metadata. No metadata-only candidates. Report records Anglo-French/Germanic origin, waiter agent noun, waitress -ess formation, and compounds. No production changes.
+
+## 2026-12-12: wish-family lexical and POS audit
+
+Added `docs/WISH_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 80 candidates. Only `wish` is active and has POS metadata. No metadata-only candidates. Report records Old English/Germanic root, wishful derivation, wishbone compound and wishy-washy reduplication. No production changes.

@@ -2,7 +2,8 @@
   "_sources": {
     "syllables": "CMU Pronouncing Dictionary (CMUdict) vowel-phoneme counts; words absent from CMUdict have manually reviewed pronunciation-based estimates explicitly marked in syllablesEstimated.",
     "partsOfSpeech": "Princeton WordNet 3.1 lexical index files for nouns, verbs, adjectives and adverbs; common grammatical function words not indexed in WordNet are manually tagged with their appropriate parts of speech.",
-    "partsOfSpeechWordNet": "WordNet 3.1 lexical index files (noun, verb, adjective, adverb), distributed by moos/wordnet-db; retain the Princeton WordNet license notice."
+    "partsOfSpeechWordNet": "WordNet 3.1 lexical index files (noun, verb, adjective, adverb), distributed by moos/wordnet-db; retain the Princeton WordNet license notice.",
+    "novelGlossary": "Boku Reading Library: original learner-friendly definitions and contextual reading notes. New syllable counts are manually estimated and should be reviewed against pronunciation sources; parts of speech are manually assigned."
   },
   "have": {
     "syllables": 1,
@@ -72225,6 +72226,314 @@
     "syllables": 1,
     "pos": [
       "determiner"
+    ]
+  },
+  "civility": {
+    "syllables": 4,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun"
+    ]
+  },
+  "condescension": {
+    "syllables": 4,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun"
+    ]
+  },
+  "mortified": {
+    "syllables": 3,
+    "syllablesEstimated": true,
+    "pos": [
+      "adjective"
+    ]
+  },
+  "despondency": {
+    "syllables": 4,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun"
+    ]
+  },
+  "apparition": {
+    "syllables": 4,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun"
+    ]
+  },
+  "harpoon": {
+    "syllables": 2,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun",
+      "verb"
+    ]
+  },
+  "cetology": {
+    "syllables": 4,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun"
+    ]
+  },
+  "spermaceti": {
+    "syllables": 5,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun"
+    ]
+  },
+  "whaleman": {
+    "syllables": 2,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun"
+    ]
+  },
+  "gambol": {
+    "syllables": 2,
+    "syllablesEstimated": true,
+    "pos": [
+      "verb"
+    ]
+  },
+  "bewildered": {
+    "syllables": 3,
+    "syllablesEstimated": true,
+    "pos": [
+      "adjective"
+    ]
+  },
+  "drowsy": {
+    "syllables": 2,
+    "syllablesEstimated": true,
+    "pos": [
+      "adjective"
+    ]
+  },
+  "ghastly": {
+    "syllables": 2,
+    "syllablesEstimated": true,
+    "pos": [
+      "adjective"
+    ]
+  },
+  "lurking": {
+    "syllables": 2,
+    "syllablesEstimated": true,
+    "pos": [
+      "verb",
+      "adjective"
+    ]
+  },
+  "pallor": {
+    "syllables": 2,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun"
+    ]
+  },
+  "sinister": {
+    "syllables": 3,
+    "syllablesEstimated": true,
+    "pos": [
+      "adjective"
+    ]
+  },
+  "tremulous": {
+    "syllables": 3,
+    "syllablesEstimated": true,
+    "pos": [
+      "adjective"
+    ]
+  },
+  "forlorn": {
+    "syllables": 2,
+    "syllablesEstimated": true,
+    "pos": [
+      "adjective"
+    ]
+  },
+  "indignation": {
+    "syllables": 5,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun"
+    ]
+  },
+  "buccaneer": {
+    "syllables": 3,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun"
+    ]
+  },
+  "cutlass": {
+    "syllables": 2,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun"
+    ]
+  },
+  "mutiny": {
+    "syllables": 3,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun",
+      "verb"
+    ]
+  },
+  "parley": {
+    "syllables": 2,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun",
+      "verb"
+    ]
+  },
+  "plunder": {
+    "syllables": 2,
+    "syllablesEstimated": true,
+    "pos": [
+      "verb",
+      "noun"
+    ]
+  },
+  "schooner": {
+    "syllables": 2,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun"
+    ]
+  },
+  "marooned": {
+    "syllables": 2,
+    "syllablesEstimated": true,
+    "pos": [
+      "adjective",
+      "verb"
+    ]
+  },
+  "contrivance": {
+    "syllables": 3,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun"
+    ]
+  },
+  "elapse": {
+    "syllables": 2,
+    "syllablesEstimated": true,
+    "pos": [
+      "verb"
+    ]
+  },
+  "futurity": {
+    "syllables": 4,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun"
+    ]
+  },
+  "velocity": {
+    "syllables": 4,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun"
+    ]
+  },
+  "covetous": {
+    "syllables": 3,
+    "syllablesEstimated": true,
+    "pos": [
+      "adjective"
+    ]
+  },
+  "penitent": {
+    "syllables": 3,
+    "syllablesEstimated": true,
+    "pos": [
+      "adjective",
+      "noun"
+    ]
+  },
+  "remorse": {
+    "syllables": 2,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun"
+    ]
+  },
+  "prosperous": {
+    "syllables": 3,
+    "syllablesEstimated": true,
+    "pos": [
+      "adjective"
+    ]
+  },
+  "currach": {
+    "syllables": 2,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun"
+    ]
+  },
+  "lough": {
+    "syllables": 1,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun"
+    ]
+  },
+  "kelp": {
+    "syllables": 1,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun"
+    ]
+  },
+  "plank": {
+    "syllables": 1,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun"
+    ]
+  },
+  "cauldron": {
+    "syllables": 2,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun"
+    ]
+  },
+  "dishevelled": {
+    "syllables": 3,
+    "syllablesEstimated": true,
+    "pos": [
+      "adjective"
+    ]
+  },
+  "muggle": {
+    "syllables": 2,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun"
+    ]
+  },
+  "foray": {
+    "syllables": 2,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun"
+    ]
+  },
+  "wraith": {
+    "syllables": 1,
+    "syllablesEstimated": true,
+    "pos": [
+      "noun"
     ]
   }
 }

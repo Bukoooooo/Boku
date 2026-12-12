@@ -192,3 +192,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Read curated-family follow-up
 
 `READ_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` audits the six curated forms and related derivatives/inflections. It distinguishes the verb and noun uses of *read*, the historical agent noun *reader*, and lexicalized noun *reading* from inflectional verb forms. It confirms *readable = read + -able*, *unreadable = un- + readable*, *readability = readable + -ity*, *reread = re- + read*, and *misread = mis- + read*. Exact Boku reconciliation finds *read*, *reader*, and *reading* active with POS metadata; *readable*, *unreadable*, and *reread* are absent. No words, metadata, memberships, edges, approvals, production data, or `main` changes.
+
+
+## Separate curated-family follow-up
+
+`SEPARATE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` audits all eight curated forms. It preserves Latin/Old French borrowing pathways for *separate*, *separation*, *separable*, *inseparable*, and *inseparability*, while identifying English *-ly* and *-ity* formations where supported. Exact Boku reconciliation finds all eight curated spellings active with POS metadata. Related participles and the *separatist/separatism* lexical group are documented separately. No words, metadata, memberships, edges, approvals, production data, or `main` changes.

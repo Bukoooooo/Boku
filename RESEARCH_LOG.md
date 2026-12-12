@@ -905,3 +905,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Preserved French/Latin borrowing paths for `accept`, `acceptable`, `acceptance`, `apply`, `application`, and `applicant`; kept `unacceptable = un- + acceptable` and `inapplicable = in- + applicable` as immediate-base chains.
 - Exact active Boku lookup: eight of ten curated forms are present, all with POS metadata. `unacceptably` and `inapplicable` are absent.
 - Updated the lexical/POS validation handoff. No vocabulary, metadata, family membership, graph edges, human decisions, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Appear / believe / explain / rely family audits
+
+- Added `docs/APPEAR_BELIEVE_EXPLAIN_RELY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` covering four curated families and their immediate-base relationships.
+- Preserved *appearance* and *explanation* as borrowed learned formations; *belief* as a historically distinct noun with spelling influenced by *believe*; and `reliable → reliably / reliability` plus `reliable → unreliable → unreliability` derivation chains.
+- Exact active Boku reconciliation: all active rows have POS metadata. `rely` has verb metadata but no active vocabulary row; all other absent spellings remain inactive candidates.
+- Updated lexical/POS validation handoff. No vocabulary, metadata, family membership, graph edges, human decisions, approvals, production data, or `main` changes.

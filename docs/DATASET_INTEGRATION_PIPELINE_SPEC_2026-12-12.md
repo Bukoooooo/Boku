@@ -42,7 +42,7 @@ The draft JSON Schema is `schemas/dataset-assertion.schema.json` (version 1.0.0)
 - `family_candidate`
 
 Every assertion retains:
-- source dataset and pinned revision;
+- source dataset and pinned upstream release; private snapshot revision is retained in source fields where it differs;
 - source file and source-record locator;
 - source-record SHA-256;
 - licence and attribution identifiers;

@@ -173,6 +173,14 @@ def make_assertion(dataset, path, row_no, raw, kind, subject, *,
 counts = Counter()
 issues = Counter()
 source_metrics = Counter()
+candidate_form_hashes_by_source_kind = defaultdict(set)
+candidate_form_hashes_by_kind = defaultdict(set)
+candidate_form_hashes_union = set()
+candidate_form_multiword_hashes_by_source_kind = defaultdict(set)
+candidate_form_single_token_hashes_by_source_kind = defaultdict(set)
+candidate_form_hashes_in_target_by_source_kind = defaultdict(set)
+candidate_form_multiword_hashes_by_kind = defaultdict(set)
+candidate_form_single_token_hashes_by_kind = defaultdict(set)
 review_items = []
 seen_ids = set()
 target_affixes = set()
@@ -209,7 +217,26 @@ def emit(assertion):
             issues["duplicate_assertion_id"] += 1
             return
         seen_ids.add(aid)
-    counts[assertion["source"]["dataset_id"] + ":" + assertion["assertion_kind"]] += 1
+    dataset_id = assertion["source"]["dataset_id"]
+    assertion_kind = assertion["assertion_kind"]
+    counts[dataset_id + ":" + assertion_kind] += 1
+    if assertion_kind in {"derivation","inflection","family_candidate"}:
+        form = norm(assertion.get("object",{}).get("normalized_form"))
+        if form:
+            form_hash = stable_hash(form)
+            source_kind = dataset_id + ":" + assertion_kind
+            if form in TARGET_WORDS:
+                candidate_form_hashes_in_target_by_source_kind[source_kind].add(form_hash)
+            else:
+                candidate_form_hashes_by_source_kind[source_kind].add(form_hash)
+                candidate_form_hashes_by_kind[assertion_kind].add(form_hash)
+                candidate_form_hashes_union.add(form_hash)
+                if len(form.split()) > 1:
+                    candidate_form_multiword_hashes_by_source_kind[source_kind].add(form_hash)
+                    candidate_form_multiword_hashes_by_kind[assertion_kind].add(form_hash)
+                else:
+                    candidate_form_single_token_hashes_by_source_kind[source_kind].add(form_hash)
+                    candidate_form_single_token_hashes_by_kind[assertion_kind].add(form_hash)
     if out_handle:
         out_handle.write(json.dumps(assertion, ensure_ascii=False) + "\n")
 
@@ -802,6 +829,23 @@ def main():
         "target_word_count":len(TARGET_WORDS),
         "source_metrics":dict(sorted(source_metrics.items())),
         "assertion_counts_by_source_and_kind":dict(sorted(counts.items())),
+        "candidate_endpoint_form_counts":{
+            "counted_assertion_kinds":["derivation","inflection","family_candidate"],
+            "unique_non_target_forms_by_source_and_kind":{k:len(v) for k,v in sorted(candidate_form_hashes_by_source_kind.items())},
+            "unique_non_target_forms_by_kind":{k:len(v) for k,v in sorted(candidate_form_hashes_by_kind.items())},
+            "unique_non_target_forms_union":len(candidate_form_hashes_union),
+            "single_token_non_target_forms_by_source_and_kind":{k:len(v) for k,v in sorted(candidate_form_single_token_hashes_by_source_kind.items())},
+            "multiword_non_target_forms_by_source_and_kind":{k:len(v) for k,v in sorted(candidate_form_multiword_hashes_by_source_kind.items())},
+            "single_token_non_target_forms_by_kind":{k:len(v) for k,v in sorted(candidate_form_single_token_hashes_by_kind.items())},
+            "multiword_non_target_forms_by_kind":{k:len(v) for k,v in sorted(candidate_form_multiword_hashes_by_kind.items())},
+            "unique_target_forms_by_source_and_kind":{k:len(v) for k,v in sorted(candidate_form_hashes_in_target_by_source_kind.items())},
+            "overlap_between_kinds":{
+                "derivation_and_inflection":len(candidate_form_hashes_by_kind["derivation"] & candidate_form_hashes_by_kind["inflection"]),
+                "derivation_and_broad_family":len(candidate_form_hashes_by_kind["derivation"] & candidate_form_hashes_by_kind["family_candidate"]),
+                "inflection_and_broad_family":len(candidate_form_hashes_by_kind["inflection"] & candidate_form_hashes_by_kind["family_candidate"])
+            },
+            "interpretation":"Unique normalized object endpoint forms not already in the Boku target set. These are unreviewed candidates, not approved new dictionary headwords; broad family candidates may include inflections, historical relatives or multiword expressions. No forms are exported."
+        },
         "issue_counts":dict(sorted(issues.items())),
         "total_assertions":sum(counts.values()),
         "assertion_jsonl_written":bool(out_path),

@@ -51,3 +51,13 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [impossibility](https://www.etymonline.com/word/impossibility)
 - [potential](https://www.etymonline.com/word/potential)
 - [potentially](https://www.etymonline.com/word/potentially)
+
+
+## Additional named-seed forms
+
+| Form | POS | Evidence / immediate base | Treatment |
+|---|---|---|---|
+| possibleness | noun | Wiktionary records this rare/low-frequency abstract noun. | Candidate possible#adjective → possibleness#noun; low priority and verify learner-facing inclusion policy. |
+| impossibleness | noun | Wiktionary records this rare/low-frequency abstract noun. | Candidate impossible#adjective → impossibleness#noun; low priority and verify learner-facing inclusion policy. |
+
+Sources: [possibleness](https://en.wiktionary.org/wiki/possibleness), [impossibleness](https://en.wiktionary.org/wiki/impossibleness).

@@ -673,3 +673,10 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Confirmed `readably` is based on `readable#adjective`; preserved the three POS uses and sense/pronunciation distinctions for `unread`; separated the inflectional verb form and financial noun uses of `underwriting` and retained the historical Old English pathway of `underwrite`.
 - Confirmed `runny` as `run + -y` and `underrun` as `under- + run`, preserving their multiple senses and irregular verb forms.
 - All five targets are absent from active Boku vocabulary and POS metadata in the coverage snapshot. No words, POS records, edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Form-family lexical/POS spot-check
+
+- Added `docs/FORM_FAMILY_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` for `formality`, `formalization`, and `transformative`.
+- Preserved competing French-borrowing versus transparent `formal + -ity` analyses for `formality`; confirmed `formalization` as `formal + -ization`; retained the Latin/Medieval Latin history and synchronic `transform + -ative` analysis for `transformative`.
+- Reconciled Boku status: `formality#noun`, `formal#adjective/noun`, and `transform#verb` are present; `formalization` and `transformative` are absent from active vocabulary and POS metadata. No entries, edges, approvals, production data, or `main` changes.

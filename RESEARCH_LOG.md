@@ -1142,3 +1142,8 @@ Added `docs/FIND_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 68 unique s
 ## 2026-12-12: Take-family lexical and POS audit
 
 Added `docs/TAKE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 86 unique spellings/expressions: seven active vocabulary entries (`take`, `taken`, `undertake`, `undertaking`, `mistake`, `intake`, `uptake`), all with POS metadata; 79 absent and no metadata-only candidates. Research distinguishes irregular inflection, prefixed verbs, the uncertain `mistake` etymology, `partake` as a back-formation, and phrase-derived nouns/compounds. No vocabulary, metadata, memberships, graph edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12: Give-family lexical and POS audit
+
+Added `docs/GIVE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 74 unique spellings/expressions: seven active entries (`give`, `given`, `giving`, `giver`, `forgive`, `forgiveness`, `gift`), all with POS metadata; 67 absent and no metadata-only candidates. Research distinguishes strong-verb inflection, prefixal `forgive`, `misgive/misgiving`, the historical but structurally separate `gift` family, and compounds/phrasal verbs. No vocabulary, metadata, memberships, graph edges, approvals, production data, or `main` changes.

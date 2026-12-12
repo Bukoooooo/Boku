@@ -1389,3 +1389,16 @@ Added `docs/SHAKE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 77 candidates
 ## 2026-12-12: steal-family lexical and POS audit
 
 Added `docs/STEAL_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 51 candidates. Two active: `steal`, `stole`; both have POS metadata. No metadata-only candidates. Report distinguishes steal/stole/stolen, stealing, stealth branch, and stole garment homograph. No production changes.
+
+
+## 2026-12-12: shine-family lexical and POS audit
+
+Added `docs/SHINE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 60 candidates. Two active: `shine`, `shining`; both have POS metadata. `shiny` is metadata-only (adjective). Report distinguishes shine/shone/shined, shiny derivation, sunshine/moonshine compounds, and unrelated shinny. No production changes.
+
+## 2026-12-12: shoot-family lexical and POS audit
+
+Added `docs/SHOOT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 77 candidates. Four active: `shoot`, `shot`, `shooting`, `shooter`; all have POS metadata. No metadata-only candidates. Report records shoot/shot inflection, shooter agent noun, and lexicalized compound formations. No production changes.
+
+## 2026-12-12: sing-family lexical and POS audit
+
+Added `docs/SING_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 90 candidates. Seven active: `sing`, `sung`, `singing`, `singer`, `single`, `singular`, `song`; all have POS metadata. Report separates the direct sing family and related song branch from false-positive single/singular. No production changes.

@@ -45,6 +45,7 @@
 | Science / strong / train families | `SCIENCE_STRONG_TRAIN_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 | Friend / comfort curated families | `FRIEND_COMFORT_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 | Accept / apply curated families | `ACCEPT_APPLY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
+| Appear / believe / explain / rely families | `APPEAR_BELIEVE_EXPLAIN_RELY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 
 The reports above address the high-priority examples in `NAMED_FAMILY_RESEARCH_COVERAGE_AND_NEXT_AUDIT_2026-12-12.md`. They are targeted checks, not a claim that every member of every named family has been exhaustively reviewed.
 
@@ -166,3 +167,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Accept / apply curated-family follow-up
 
 `ACCEPT_APPLY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` verifies ten curated forms across two families. It preserves the borrowed French/Latin formations of *accept*, *acceptable*, *acceptance*, *apply*, *application*, and *applicant*, and records the clear layered paths *un- + acceptable* and *in- + applicable*. Exact Boku lookup finds eight of ten curated forms active, all with POS metadata; *unacceptably* and *inapplicable* are absent. No words, metadata, edges, approvals, production data, or `main` changes.
+
+
+## Appear / believe / explain / rely family follow-up
+
+`APPEAR_BELIEVE_EXPLAIN_RELY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` audits four additional curated groups. It preserves *appearance* and *explanation* as borrowed learned formations, *belief* as a historically independent noun whose spelling was influenced by *believe*, and the *reliable → reliably / reliability* and *reliable → unreliable → unreliability* chains. Exact Boku reconciliation finds all active rows with POS metadata; *rely* has verb metadata but no active vocabulary row. No words, metadata, memberships, edges, approvals, production data, or `main` changes.

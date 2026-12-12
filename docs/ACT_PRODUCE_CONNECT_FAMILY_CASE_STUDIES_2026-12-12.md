@@ -23,6 +23,11 @@ Seed forms: act, action, active, actively, activity, actor, activate, activation
 - `actively` is transparently recorded as `active + -ly`; this is a strong English derivation candidate.
 - `activate` is recorded from the 1620s as `active + -ate`; `activation` is a noun of action from `activate`. These are good directed English formation candidates.
 - `actor` is historically Latin `actor`, an agent noun from `agere`. Do not force it to be a modern English `act + -or` formation without a source that supports that immediate parent.
+- `actress` is actor + -ess; the source records the earlier broad “female who does something” sense and later stage sense.
+- `react` is re- + act in the “respond with an opposite action” sense; the separate “perform again” sense is sometimes written re-act.
+- `reaction` is re- + action, modeled on French réaction and Latin reactio; its immediate base is the noun `action`, not necessarily the verb `react`.
+- `reactive` is react + -ive.
+- `activated` is the past tense/past participle of activate, with adjective use depending on sense.
 - `acted` is the regular past tense and past participle of `act`; it belongs in the inflectional layer, with any lexicalized adjective sense kept separate.
 - `acting` is the present participle/adjective and verbal noun from `act` (verb), not a separate suffixal derivative.
 - `actionable` is explicitly `action + -able`, so its immediate base is the borrowed noun `action`, not the verb `act`.
@@ -41,6 +46,11 @@ Seed forms: act, action, active, actively, activity, actor, activate, activation
 | actor | noun | Latin *actor* | Borrowing; shared root |
 | activate | verb | active | Strong English -ate candidate |
 | activation | noun | activate | Strong English noun-of-action candidate |
+| actress | noun | actor#noun | Explicit actor + -ess; distinguish historical and modern senses |
+| react | verb | act#verb | Explicit re- + act, but preserve the two distinct senses |
+| reaction | noun | action#noun | re- + action, modeled on French/Latin; not simply react + -ion |
+| reactive | adjective | react#verb | Explicit react + -ive |
+| activated | participle/adjective | activate#verb | Inflectional past/participle; lexicalized adjective sense separate |
 | acted | past tense/participle/adjective | act (verb) | Inflectional form; lexicalized adjective sense needs separate POS/sense record |
 | acting | participle/adjective/noun | act (verb) | Inflectional participle, participial adjective, and verbal noun; keep POS/senses separate |
 | actionable | adjective | action (noun) | Explicit action + -able, not act + -able |
@@ -60,6 +70,10 @@ Sources:
 - [acting](https://www.etymonline.com/word/acting)
 - [actionable](https://www.etymonline.com/word/actionable)
 - [reactivate](https://www.etymonline.com/word/reactivate)
+- [actress](https://www.etymonline.com/word/actress)
+- [react](https://www.etymonline.com/word/react)
+- [reaction](https://www.etymonline.com/word/reaction)
+- [reactive](https://www.etymonline.com/word/reactive)
 - Ernest Weekley, *An Etymological Dictionary of Modern English*, entry “act” (historical source consulted for the wider set of derivatives).
 
 ---

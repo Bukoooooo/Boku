@@ -52,7 +52,7 @@ Local content audit:
 - A grouped quality scan found 18 rows with a blank base, 4 self-edges (for example rider → rider), and 32 reverse-pair collisions where both directions occur.
 - Among case-sensitive non-empty pair groups, 2,171 have multiple rows; 600 groups have more than one affix label and 1,609 have more than one POS path. These are analysis alternatives/conflicts to preserve and review, not rows to collapse.
 
-The MorphyNet paper reports a manually evaluated precision above 98% for its resource overall, but the paper's English derivational table reports 200,365 entries while the current repository TSV contains 225,131 rows. The paper-level precision figure must not be treated as a guarantee for every row in this later file snapshot. Pin the exact file revision and assess the actual rows Boku uses.
+The MorphyNet paper's expert evaluation sampled 1,000 entries per language (half inflectional, half derivational); it reports 98.9% overall precision and 99.5% for English. Its English derivational comparison table reports 200,365 entries, while the current repository README and TSV report 225,131 English derivational forms. Treat the paper's 99.5% as a result for its evaluated sample/version, not a guarantee for every row in the later repository snapshot. Pin the exact file revision and assess the actual rows Boku uses.
 
 **Strengths:** directed base-to-derived relation; source and target POS; affix string; prefix/suffix type; broad coverage.
 

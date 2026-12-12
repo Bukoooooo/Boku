@@ -1727,3 +1727,16 @@ Added `docs/WASTE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 112 candidate
 ## 2026-12-12: spare-family lexical and POS audit
 
 Added `docs/SPARE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 92 candidates. Only `spare` is active and has POS metadata. No metadata-only candidates. Report records Old English sparian, sparing/sparingly/unsparing branches, and spare noun/compound forms. No production changes.
+
+
+## 2026-12-12: clean-family lexical and POS audit
+
+Added `docs/CLEAN_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 116 candidates. Four active: `clean`, `cleaning`, `cleaner`, `cleanliness`; all have POS metadata. Report distinguishes clean adjective as historical head, later verb conversion, cleaner agent noun, and cleanliness via cleanly + -ness; cleanse is a related but separate verb. No production changes.
+
+## 2026-12-12: clear-family lexical and POS audit
+
+Added `docs/CLEAR_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 129 candidates. Six active: `clear`, `cleared`, `clearing`, `unclear`, `clearly`, `clearance`; all have POS metadata. Report records Old French/Latin clarus, adjective-to-verb conversion, and -ly/-ance derivatives. No production changes.
+
+## 2026-12-12: dirty-family lexical and POS audit
+
+Added `docs/DIRTY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 137 candidates. Only `dirty` is active and has POS metadata. No metadata-only candidates. Report records dirty as dirt + -y adjective, later verb conversion, dirtiness, and phrase compounds. No production changes.

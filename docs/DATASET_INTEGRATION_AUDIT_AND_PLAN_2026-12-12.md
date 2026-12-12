@@ -42,10 +42,10 @@ The current morphology annotation footprint is very small relative to the vocabu
 Local content audit:
 
 - 225,131 complete six-field rows; no exact duplicate full rows.
-- 222,942 case-sensitive base/derived pairs. Case-normalized matching merges some capitalization variants.
+- 222,942 distinct raw base/derived pair keys when blank-base rows are retained; excluding the 18 blank-base rows leaves 222,924 non-empty pair groups. Case-normalized matching merges some capitalization variants.
 - 69,933 distinct base strings and 219,090 distinct derived strings in the pinned upstream copy; some empty/missing base values are excluded by dataframe unique counts.
 - Prefix rows: 105,639. Suffix rows: 119,492.
-- POS codes present: N, J, V, R, U. Rows with U at either endpoint: 1,813.
+- POS codes present: N, J, V, R, U. Rows with U at either endpoint: 1,813. The file contains 2,254 distinct affix strings.
 - 2,189 additional rows repeat an already occurring base/derived pair. These are not exact duplicate records: some preserve alternative affix analyses or POS interpretations. Deduplicating by the pair alone would destroy source information.
 - A grouped quality scan found 18 rows with a blank base, 4 self-edges (for example rider → rider), and 32 reverse-pair collisions where both directions occur.
 - Among case-sensitive non-empty pair groups, 2,171 have multiple rows; 600 groups have more than one affix label and 1,609 have more than one POS path. These are analysis alternatives/conflicts to preserve and review, not rows to collapse.
@@ -170,7 +170,7 @@ These are coverage/matching statistics only. They do not establish that every ed
 
 Boku's 40 curated groups contain 254 unique forms, of which 66 are absent from active vocabulary. MorphyNet contains 244 of the 254 forms somewhere as a source or target, so the dataset can help reconcile the existing family resource. However, only 207 directed MorphyNet records connect two forms that are both in the curated family membership set. This reinforces that shared group membership and a directed derivation edge are different concepts.
 
-The research branch now contains the row-preserving candidate sidecar at `data/research/morphynet_boku_candidate_edges_2026-12-12.json` and the 571-word coverage gap list at `data/research/boku_words_not_covered_by_morphynet_2026-12-12.json`. Both are research-only; every edge is unreviewed and absence from MorphyNet is not an error. The repository's existing MorphyNet pilot audit already identifies useful relations and questionable forms. Preserve that pilot and all family research notes; this dataset pivot supersedes their priority, not their evidence.
+The full source-quality metrics are preserved in `data/research/morphynet_source_quality_summary_2026-12-12.json`. The research branch now contains the row-preserving candidate sidecar at `data/research/morphynet_boku_candidate_edges_2026-12-12.json` and the 571-word coverage gap list at `data/research/boku_words_not_covered_by_morphynet_2026-12-12.json`. Both are research-only; every edge is unreviewed and absence from MorphyNet is not an error. The repository's existing MorphyNet pilot audit already identifies useful relations and questionable forms. Preserve that pilot and all family research notes; this dataset pivot supersedes their priority, not their evidence.
 
 ## 6. Conflicts and failure modes to handle
 

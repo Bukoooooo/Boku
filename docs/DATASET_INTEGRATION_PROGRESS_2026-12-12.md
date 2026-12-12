@@ -51,3 +51,8 @@ This percentage measures research and pipeline readiness, not the percentage of 
 ## Relation audit review breakdown
 
 The 4,606-item review queue was inspected by reason code. It consists of 2,242 multi-analysis directed pairs, 2,359 Fixie class/conflict candidates (990 ambiguous without a MorphyNet match, 627 ambiguous with a match, 727 inflectional-only rows that match a MorphyNet derivation, and 15 derivational-only rows without a match), four MorphyNet self-edges, and one MorphyNet-only directed pair. The Fixie/MorphyNet matches are not independent corroboration because Fixie derives from MorphyNet. All remain review-only.
+
+
+## WordCard integration compatibility
+
+A read-only audit of current `main` confirms the existing `word-families.json` and WordCard renderer use flat family-group membership. They cannot express typed/directed derivation versus inflection, semantic or etymological relations, or per-edge provenance and review state. Preserve the new research output as a typed edge graph; only a later approved presentation layer should derive family links from accepted edges. No production WordCard or family files were changed.

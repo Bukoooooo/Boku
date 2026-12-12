@@ -1662,3 +1662,16 @@ Added `docs/ARRIVE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 86 candidate
 ## 2026-12-12: return-family lexical and POS audit
 
 Added `docs/RETURN_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 93 candidates. Two active: `return`, `returning`; both have POS metadata. No metadata-only candidates. Report distinguishes Old French re- + torner origin, returned/returning inflection, returnable and returner candidates, and phrase compounds. No production changes.
+
+
+## 2026-12-12: accept-family lexical and POS audit
+
+Added `docs/ACCEPT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 90 candidates. Seven active: `accept`, `accepted`, `accepting`, `acceptable`, `acceptability`, `unacceptable`, `acceptance`; all have POS metadata. Report records Latin acceptare/accipere route and distinguishes borrowed acceptable/acceptability/acceptance branches from productive morphology. No production changes.
+
+## 2026-12-12: except-family lexical and POS audit
+
+Added `docs/EXCEPT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 84 candidates. Three active: `exception`, `exceptional`, `exceptionally`; all have POS metadata. Report records Latin excipere origin, exception/exceptional derivation, and distinction from accept despite shared capere root. No production changes.
+
+## 2026-12-12: expect-family lexical and POS audit
+
+Added `docs/EXPECT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 89 candidates. Four active: `expect`, `expected`, `unexpected`, `expectation`; all have POS metadata. Report records Latin exspectare/spectare origin, expected/unexpected forms, and borrowed expectation/expectant branches. No production changes.

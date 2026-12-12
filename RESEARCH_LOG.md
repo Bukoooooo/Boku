@@ -1065,3 +1065,11 @@ Added `docs/EMPLOY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Six of fifte
 - Seven active vocabulary entries were confirmed, all with POS metadata. `coming` and `comely` have metadata only; 21 checked forms are absent from both vocabulary and metadata.
 - Preserved irregular `came/overcame`, participial distinctions, historical compounds and phrase-derived formations, and the historical `wilcuma` formation of `welcome`. `comely` is excluded from direct come-family links.
 - No vocabulary, metadata, family memberships, graph edges, human decisions, approvals, production data, or `main` changes.
+ 
+
+## 2026-12-12 | Make-family lexical/POS audit
+
+- Added `docs/MAKE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` covering 23 lexical spellings/variants.
+- Five active entries (`make`, `made`, `making`, `maker`, `makeup`) were confirmed, all with POS metadata; 18 are absent from vocabulary and metadata.
+- Preserved irregular `made`, participial/gerund `making`, agentive `maker`, prefixal `remake/unmake`, phrase-derived compounds, and orthographic variants.
+- No vocabulary, metadata, family memberships, graph edges, human decisions, approvals, production data, or `main` changes.

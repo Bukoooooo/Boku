@@ -383,3 +383,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Educate-family lexical/POS coverage audit
 
 `EDUCATE_FAMILY_LEXICAL_POS_COVERAGE_AUDIT_2026-12-12.md` reconciles all thirteen expected forms: four active in Boku with POS metadata and nine absent. It adds Oxford POS evidence and preserves Latin/French borrowing history, layered suffixal bases, participial *uneducated*, and noun-based *miseducation/reeducation*. No missing entries were imported and no graph edges were approved.
+
+
+## Produce-family lexical/POS coverage audit
+
+`PRODUCE_FAMILY_LEXICAL_POS_COVERAGE_AUDIT_2026-12-12.md` reconciles nine expected forms: eight active in Boku with POS metadata and one absent (*reproducible*). It records Oxford/Longman POS evidence, preserves Latin/French borrowing history, and distinguishes the noun-based *re- + production* path from the alternative historical account. The spellings *reproducible*, *reproduceable*, and *reproductible* remain distinct. No missing word was imported and no graph edge was approved.

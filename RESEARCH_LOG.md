@@ -2083,3 +2083,8 @@ The active priority has changed from manual word-family investigations to system
 - The Fixie compact lexicon has 3,769 root entries and 171 affix sense records; its segmented word map plus known-no-complex-analysis and withheld-analysis lists cover 29,215 distinct spellings. Segmented words include 8,740 root tokens, 904 prefix tokens, 3,309 derivational suffix tokens, and 6,014 inflectional suffix tokens.
 - Marked the Dec 9 MorphyNet pilot's 9,614-word Boku baseline as historical; current comparison uses the 10,865-word snapshot. Earlier pilot coverage percentages must be recomputed before reuse.
 - Overall dataset-integration progress is now 43%.
+
+- MorphoSeg's three current Parquet splits were verified against the upstream v7 LFS hashes and the declared 9,340,203-byte download size. The archive's extra `val` file remains unlisted and excluded.
+- MorphoSeg viewer inspection confirms `segment_roles` is null, `segment_pos` carries segment-role labels, and the data includes single-base records, compounds, interfixes, technical/etymological analyses, and incomplete role annotations. The dataset card explicitly warns about stripped sense context, homograph ambiguity, historical analyses, and inconsistent affix notation.
+- Added the separate upstream MorphyNet English inflectional file to the manifest as available but not uploaded; current work still uses only the user's derivational TSV.
+- Overall dataset-integration progress is now 49%.

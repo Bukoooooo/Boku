@@ -1879,3 +1879,16 @@ Added `docs/HATE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 108 candidates
 ## 2026-12-12: fear-family lexical and POS audit
 
 Added `docs/FEAR_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 80 candidates. Two active: `fear`, `fearful`; both have POS metadata. No metadata-only candidates. Report distinguishes noun/verb histories, fearful/fearless/fearsome branches, and afraid as an unrelated French/Vulgar Latin-derived adjective. No production changes.
+
+
+## 2026-12-12: happy-family lexical and POS audit
+
+Added `docs/HAPPY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 102 candidates. Six active: `happy`, `happily`, `happiness`, `happen`, `happening`, `unhappy`; all have POS metadata. Report distinguishes happy = hap + -y from happen/happening, which share older hap history but are not direct derivatives of happy. No production changes.
+
+## 2026-12-12: sad-family lexical and POS audit
+
+Added `docs/SAD_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 94 candidates. Three active: `sad`, `sadly`, `sadness`; all have POS metadata. Report records Old English sæd “sated/full,” the semantic shift to sorrow, -ly/-ness forms and sadden as a missing candidate. No production changes.
+
+## 2026-12-12: joy-family lexical and POS audit
+
+Added `docs/JOY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 88 candidates. Only `joy` is active and has POS metadata. No metadata-only candidates. Report records Old French joie/Latin gaudere origin, joy verb, joyful/joyless/joyous derivatives and joyride compound. No production changes.

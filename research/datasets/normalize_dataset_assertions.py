@@ -1,0 +1,354 @@
+#!/usr/bin/env python3
+"""Normalize selected private lexical datasets into provenance-preserving assertions.
+
+Default mode emits aggregate validation counts only. Set ASSERTION_JSONL to write
+normalized candidate records to a caller-selected path; raw source files are never copied.
+"""
+from __future__ import annotations
+import argparse, csv, hashlib, json, os, re
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+import pyarrow.parquet as pq
+from huggingface_hub import HfApi, hf_hub_download
+
+REPO = "Gwizdo/Boku-Datasets"
+TOKEN = os.environ.get("HF_TOKEN")
+if not TOKEN:
+    raise SystemExit("HF_TOKEN is not configured.")
+OUT = Path("dataset-audit")
+OUT.mkdir(exist_ok=True)
+api = HfApi(token=TOKEN)
+revision = api.dataset_info(REPO).sha
+
+LICENCES = {
+    "morphynet": "CC-BY-SA-3.0",
+    "unimorph": "CC-BY-SA-3.0",
+    "fixie": "CC-BY-SA-3.0",
+    "morphoseg": "CC-BY-SA-3.0",
+    "linguabase": "CC0-1.0",
+    "catvar": "OSL-1.1"
+}
+ATTRIBUTION = {
+    "morphynet": "Batsuren, Bella & Giunchiglia (2021), MorphyNet, DOI 10.18653/v1/2021.sigmorphon-1.5",
+    "unimorph": "UniMorph English dataset; preserve repository README and upstream source attribution",
+    "fixie": "Fixie Tools (2026), DOI 10.5281/zenodo.24264741; derived morphology lineage includes MorphyNet",
+    "morphoseg": "MorphoSeg English release and Prazak et al. (2021), DOI 10.5281/zenodo.5172856",
+    "linguabase": "Linguabase; CC0-1.0",
+    "catvar": "Habash & Dorr (2003), CatVar 2.1"
+}
+LINEAGE = {
+    "morphynet": "morphynet-unimorph-english-derivations",
+    "unimorph": "morphynet-unimorph-english-derivations",
+    "fixie": "morphynet-unimorph-english-derivations"
+}
+
+def getfile(path):
+    return hf_hub_download(repo_id=REPO, repo_type="dataset", filename=path,
+                           revision=revision, token=TOKEN)
+
+def norm(value):
+    return re.sub(r"\s+", " ", str(value or "").strip().casefold())
+
+def pos_map(value):
+    return {"N":"noun", "V":"verb", "J":"adjective", "R":"adverb",
+            "ADJ":"adjective", "ADV":"adverb", "NOUN":"noun", "VERB":"verb"}.get(value, "unknown")
+
+def stable_hash(value):
+    return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+def source_meta(dataset, path, row_no, raw, licence_key):
+    return {
+        "dataset_id": dataset,
+        "dataset_version": revision,
+        "source_file": path,
+        "source_record_locator": f"row:{row_no}",
+        "source_record_hash": stable_hash(raw),
+        "licence_id": LICENCES[licence_key],
+        "attribution_id": ATTRIBUTION[licence_key],
+        "lineage_group": LINEAGE.get(licence_key, dataset)
+    }
+
+def make_assertion(dataset, path, row_no, raw, kind, subject, *,
+                   object_form=None, relation=None, segmentation=None,
+                   definition=None, source_fields=None, pos_tags=None,
+                   morphology_tags=None, warnings=None, licence_key=None):
+    licence_key = licence_key or dataset
+    identity = "|".join([dataset, revision, path, str(row_no), kind, norm(subject),
+                         norm(object_form)])
+    result = {
+        "schema_version": "1.0.0",
+        "assertion_id": stable_hash(identity)[:32],
+        "assertion_kind": kind,
+        "source": source_meta(dataset, path, row_no, raw, licence_key),
+        "subject": {"form": str(subject), "normalized_form": norm(subject), "language":"en",
+                    "boku_pos": []},
+        "evidence": {
+            "source_fields": source_fields or {},
+            "source_pos_tags": pos_tags or [],
+            "source_morphology_tags": morphology_tags or [],
+            "independent_source_count": 1,
+            "lineage_warning": ("Shares derivational lineage with MorphyNet; do not count as independent corroboration."
+                                if LINEAGE.get(licence_key) == "morphynet-unimorph-english-derivations"
+                                else "")
+        },
+        "validation": {
+            "status":"candidate",
+            "checks":["source_row_parsed","provenance_attached"],
+            "warnings":warnings or [],
+            "review_reason":"Unreviewed dataset-derived candidate; not approved for learner-facing use."
+        }
+    }
+    if object_form is not None:
+        result["object"] = {"form":str(object_form), "normalized_form":norm(object_form),
+                            "language":"en", "boku_pos":[]}
+    if relation is not None:
+        result["relation"] = relation
+    if segmentation is not None:
+        result["segmentation"] = segmentation
+    if definition is not None:
+        result["definition"] = definition
+    return result
+
+counts = Counter()
+issues = Counter()
+seen_ids = set()
+out_path = os.environ.get("ASSERTION_JSONL")
+out_handle = open(out_path, "w", encoding="utf-8") if out_path else None
+
+def emit(assertion):
+    aid = assertion["assertion_id"]
+    if aid in seen_ids:
+        issues["duplicate_assertion_id"] += 1
+        return
+    seen_ids.add(aid)
+    counts[assertion["source"]["dataset_id"] + ":" + assertion["assertion_kind"]] += 1
+    if out_handle:
+        out_handle.write(json.dumps(assertion, ensure_ascii=False) + "\n")
+
+def morphynet():
+    path = "MorphyNet/MorphyNet/eng.derivational.v1.tsv"
+    with open(getfile(path), encoding="utf-8", errors="replace", newline="") as h:
+        for row_no, row in enumerate(csv.reader(h, delimiter="\t"), 1):
+            if len(row) != 6:
+                issues["morphynet_malformed"] += 1
+                continue
+            base, derived, base_pos, derived_pos, affix, typ = [x.strip() for x in row]
+            if not base or not derived:
+                issues["morphynet_empty_endpoint"] += 1
+                continue
+            emit(make_assertion("morphynet", path, row_no, "\t".join(row), "derivation", base,
+                object_form=derived,
+                relation={"relation_type":typ, "direction":"subject_to_object",
+                          "affix_surface":affix, "affix_canonical":affix.casefold()},
+                source_fields={"base":base,"derived":derived,"base_pos":base_pos,
+                               "derived_pos":derived_pos,"affix":affix,"type":typ},
+                pos_tags=[base_pos,derived_pos],
+                warnings=["MorphyNet is a derivation candidate source; lexicalized and historical cases require validation."]))
+
+def unimorph_inflections():
+    path = "UniMorph/eng-master/eng"
+    with open(getfile(path), encoding="utf-8", errors="replace", newline="") as h:
+        for row_no, row in enumerate(csv.reader(h, delimiter="\t"), 1):
+            if len(row) != 3:
+                issues["unimorph_inflection_malformed"] += 1
+                continue
+            lemma, form, features = [x.strip() for x in row]
+            if not lemma or not form:
+                issues["unimorph_inflection_empty"] += 1
+                continue
+            bundle = [x for x in features.split(";") if x]
+            emit(make_assertion("unimorph", path, row_no, "\t".join(row), "inflection", lemma,
+                object_form=form,
+                relation={"relation_type":"unimorph_inflection","direction":"subject_to_object",
+                          "feature_bundle":bundle},
+                source_fields={"lemma":lemma,"form":form,"feature_bundle":features},
+                pos_tags=[bundle[0]] if bundle else [], morphology_tags=bundle,
+                licence_key="unimorph"))
+
+def unimorph_derivations():
+    path = "UniMorph/eng-master/eng.derivations.tsv"
+    with open(getfile(path), encoding="utf-8", errors="replace", newline="") as h:
+        reader = csv.reader(h, delimiter="\t")
+        first = next(reader, None)
+        if first != ["sense","nonsense","N:N","non-"]:
+            import itertools
+            reader = itertools.chain([first], reader) if first else reader
+        for row_no, row in enumerate(reader, 1):
+            if len(row) != 4:
+                issues["unimorph_derivation_malformed"] += 1
+                continue
+            base, derived, pos_change, affix = [x.strip() for x in row]
+            if not base or not derived:
+                issues["unimorph_derivation_empty"] += 1
+                continue
+            emit(make_assertion("unimorph", path, row_no, "\t".join(row), "derivation", base,
+                object_form=derived,
+                relation={"relation_type":"unimorph_derivation","direction":"subject_to_object",
+                          "affix_surface":affix,"affix_canonical":affix.strip("-").casefold()},
+                source_fields={"base":base,"derived":derived,"pos_change":pos_change,"affix":affix},
+                pos_tags=pos_change.split(":"),
+                warnings=["Near-duplicate of MorphyNet derivations in this snapshot; shared lineage, not independent evidence."],
+                licence_key="unimorph"))
+
+def unimorph_segmentations():
+    path = "UniMorph/eng-master/eng.segmentations"
+    with open(getfile(path), encoding="utf-8", errors="replace", newline="") as h:
+        for row_no, row in enumerate(csv.reader(h, delimiter="\t"), 1):
+            if len(row) != 4:
+                issues["unimorph_segmentation_malformed"] += 1
+                continue
+            lemma, form, features, segmentation = [x.strip() for x in row]
+            segments = [x for x in segmentation.split("|") if x]
+            if not form or not segments:
+                issues["unimorph_segmentation_empty"] += 1
+                continue
+            emit(make_assertion("unimorph", path, row_no, "\t".join(row), "segmentation", form,
+                segmentation={"surface_segments":[{"form":x,"normalized_form":norm(x)} for x in segments],
+                              "whole_word_pos":features.split("|") if features else [],
+                              "segmentation_convention":"UniMorph pipe-delimited segmentation"},
+                source_fields={"lemma":lemma,"form":form,"features":features,"segmentation":segmentation},
+                morphology_tags=features.split("|") if features else [], licence_key="unimorph"))
+
+def parse_list(value, delimiter="+"):
+    value = str(value or "").strip()
+    if not value:
+        return []
+    try:
+        parsed = json.loads(value)
+        if isinstance(parsed, list):
+            return [str(x) for x in parsed]
+    except Exception:
+        pass
+    return [x.strip() for x in value.split(delimiter) if x.strip()]
+
+def fixie():
+    root = "English-Morpheme-Segmentation/English Morpheme Segmentation Dataset/"
+    path = root + "fixie-morpheme-segmentations.csv"
+    with open(getfile(path), encoding="utf-8", newline="") as h:
+        for row_no, row in enumerate(csv.DictReader(h), 2):
+            word = row.get("word","").strip()
+            surface = parse_list(row.get("segmentation"), "+")
+            underlying = parse_list(row.get("morphemes"), "+")
+            roles = parse_list(row.get("structure"), "+")
+            if not word or not surface:
+                issues["fixie_segmentation_malformed"] += 1
+                continue
+            role_map = {"prefix":"prefix","root":"root","suffix":"suffix"}
+            segments = []
+            for i, part in enumerate(surface):
+                role = roles[i].casefold() if i < len(roles) else "unknown"
+                segments.append({"form":part,"normalized_form":norm(part),
+                                 "role":role_map.get(role,"unknown"),"source_role":role})
+            underlying_segments = [{"form":x,"normalized_form":norm(x)} for x in underlying]
+            emit(make_assertion("fixie", path, row_no, json.dumps(row,ensure_ascii=False),
+                "segmentation", word,
+                segmentation={"surface_segments":segments,"underlying_segments":underlying_segments,
+                              "segmentation_convention":"Fixie surface segmentation; underlying morphemes preserved"},
+                source_fields={k:row.get(k,"") for k in ("word","segmentation","morphemes","structure","n_morphemes")},
+                warnings=["Fixie segmentation lineage derives from MorphyNet; not independent derivational corroboration."],
+                licence_key="fixie"))
+    path = root + "fixie-morpheme-affixes.csv"
+    with open(getfile(path), encoding="utf-8", newline="") as h:
+        for row_no, row in enumerate(csv.DictReader(h), 2):
+            morpheme = row.get("morpheme","").strip()
+            if not morpheme:
+                issues["fixie_affix_empty"] += 1
+                continue
+            emit(make_assertion("fixie", path, row_no, json.dumps(row,ensure_ascii=False),
+                "morpheme_definition", morpheme,
+                definition={"text":row.get("meaning",""),"language":"en",
+                            "source_pos":row.get("part_of_speech_change","")},
+                source_fields={k:row.get(k,"") for k in ("morpheme","type","class","meaning","part_of_speech_change","n_words")},
+                morphology_tags=[row.get("type",""),row.get("class","")],
+                licence_key="fixie"))
+
+def morphoseg():
+    root = "MorphoSeg-English/MorphoSeg English/"
+    splits = ["train-00000-of-00001.parquet","validation-00000-of-00001.parquet",
+              "test-00000-of-00001.parquet"]
+    role_map = {"prefix":"prefix","base":"base","root":"root","suffix":"suffix","interfix":"interfix"}
+    for split in splits:
+        path = root + split
+        pf = pq.ParquetFile(getfile(path))
+        row_no = 0
+        for batch in pf.iter_batches(batch_size=10000):
+            cols = batch.to_pydict()
+            for i, word in enumerate(cols["word"]):
+                row_no += 1
+                segs = cols["segments"][i] or []
+                roles = cols.get("segment_pos",[None]*len(cols["word"]))[i] or []
+                original = cols.get("original_segments",[None]*len(cols["word"]))[i] or []
+                if not word or not segs:
+                    issues["morphoseg_empty"] += 1
+                    continue
+                segment_objects = []
+                for j, part in enumerate(segs):
+                    source_role = roles[j] if j < len(roles) else None
+                    role = role_map.get(str(source_role).casefold(),"unknown") if source_role else "unknown"
+                    segment_objects.append({"form":part,"normalized_form":norm(part),
+                                             "role":role,"source_role":str(source_role or "")})
+                emit(make_assertion("morphoseg", path, row_no, json.dumps(
+                    [word,segs,roles,original,cols.get("source",[None]*len(cols["word"]))[i],
+                     cols.get("subcategory",[None]*len(cols["word"]))[i]],ensure_ascii=False),
+                    "segmentation", word,
+                    segmentation={"surface_segments":segment_objects,
+                                  "underlying_segments":[{"form":x,"normalized_form":norm(x)} for x in original],
+                                  "segmentation_convention":"MorphoSeg segment and original-segment fields"},
+                    source_fields={"segments":segs,"segment_pos":roles,"original_segments":original,
+                                   "source":cols.get("source",[None]*len(cols["word"]))[i],
+                                   "subcategory":cols.get("subcategory",[None]*len(cols["word"]))[i]},
+                    morphology_tags=[str(x) for x in roles if x], licence_key="morphoseg"))
+
+def linguabase_definitions():
+    path = "Linguabase/definitions/definitions.full.parquet"
+    pf = pq.ParquetFile(getfile(path))
+    row_no = 0
+    for batch in pf.iter_batches(batch_size=20000, columns=["word","definition"]):
+        cols = batch.to_pydict()
+        for word, definition in zip(cols["word"], cols["definition"]):
+            row_no += 1
+            if not word or not definition:
+                issues["linguabase_definition_empty"] += 1
+                continue
+            emit(make_assertion("linguabase", path, row_no, json.dumps([word,definition],ensure_ascii=False),
+                "lexical_definition", word,
+                definition={"text":definition,"language":"en"},
+                source_fields={"word":word,"definition":definition},licence_key="linguabase"))
+
+def main():
+    morphynet()
+    unimorph_inflections()
+    unimorph_derivations()
+    unimorph_segmentations()
+    fixie()
+    morphoseg()
+    linguabase_definitions()
+    if out_handle:
+        out_handle.close()
+    report = {
+        "generated_at_utc":datetime.now(timezone.utc).isoformat(),
+        "private_hf_repository":REPO,"source_revision":revision,
+        "assertion_counts_by_source_and_kind":dict(sorted(counts.items())),
+        "issue_counts":dict(sorted(issues.items())),
+        "total_assertions":sum(counts.values()),
+        "assertion_jsonl_written":bool(out_path),
+        "automatic_approval":False,
+        "blocked_sources":{"etymology_db":"The actual etymology relationship export is absent from the private repository.",
+                           "open_english_wordnet":"Nested sense schema adapter pending."},
+        "note":"Aggregate-only by default. Assertions are unreviewed candidates and are not imported into Boku production data."
+    }
+    (OUT/"normalization-preview.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    lines=["# Dataset normalization preview","",
+           f"- Source revision: {revision}",
+           f"- Total normalized candidate assertions: {report['total_assertions']:,}","",
+           "| Source / assertion kind | Count |","|---|---:|"]
+    for k,v in sorted(counts.items()):
+        lines.append(f"| {k} | {v:,} |")
+    lines += ["","## Parser issues",""]
+    lines += [f"- {k}: {v:,}" for k,v in sorted(issues.items())] or ["- None detected."]
+    lines += ["","No candidates are automatically accepted. Output contains aggregate counts only unless ASSERTION_JSONL is explicitly set."]
+    (OUT/"normalization-preview.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+    print(f"Normalized {sum(counts.values()):,} candidate assertions; {sum(issues.values()):,} parser issues.")
+if __name__ == "__main__":
+    main()

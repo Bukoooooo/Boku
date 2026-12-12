@@ -1332,3 +1332,12 @@
 
 - Expanded the research-branch workflow path filter to include `docs/**`, so future lexical/POS audit notes trigger the validation workflow instead of being committed without a corresponding run.
 - This changes only the research workflow configuration; production files and `main` remain untouched.
+
+
+## 2026-12-12: Use-family derivational branch POS follow-up
+
+- Added [USE_FAMILY_DERIVATIONAL_BRANCH_POS_FOLLOWUP_2026-12-12.md](USE_FAMILY_DERIVATIONAL_BRANCH_POS_FOLLOWUP_2026-12-12.md).
+- Separated adjective-based `-ly` and `-ness` branches for *useful* and *useless*; kept *useful* and *useless* as parallel formations rather than treating one as derived from the other.
+- Preserved the mixed borrowing/re-formation history of *usable*, and the source-supported `re- + usable → reusable` path.
+- Kept noun/verb distinctions and historical qualifications for *reuse*, *disuse*, and *misuse*.
+- Research-only; no vocabulary, metadata, family membership, graph edge, human decision, or production data changed.

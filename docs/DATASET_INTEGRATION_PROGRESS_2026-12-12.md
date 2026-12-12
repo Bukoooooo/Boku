@@ -41,7 +41,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 
 ## Blockers and unresolved decisions
 
-1. Etymology-DB preview passes with 330,467 schema-valid candidates, but 9,319 endpoint/blank-form rows remain in a locator/hash-only review queue. The upstream export is not mirrored to private HF or committed to public Boku.
+1. Etymology-DB preview passes with 330,467 schema-valid candidates, but 9,319 endpoint/blank-form rows remain in a locator/hash-only review queue. The upstream export is fetched directly from its documented public source rather than mirrored to private HF or committed to public Boku; the remaining blocker is review, not access.
 2. Linguabase's documented `word` primary key is violated by 1,307 duplicated Boku-targeted core headwords across four tables; payload conflicts prevent safe joins or automatic merges.
 3. Sense-association labels fail to match the corresponding sense inventory in 4,863 of 73,168 Boku-target rows (6.65%); unmatched rows remain review-only.
 5. CC BY-SA 3.0 and OSL 1.1 redistribution obligations require final licence review before publication.
@@ -90,7 +90,7 @@ The earlier five-table Linguabase audit generated a 13,009-row locator-only queu
 
 ## Etymology-DB source recovery
 
-Located the upstream Parquet release link in `droher/etymology-db` README (dataset snapshot dated 2023-12-05, CC BY-SA 3.0; parser code Apache-2.0). The source documents 4.2M+ relationships and 31 relation types, but explicitly says individual rows are unvalidated. Its schema includes nested group tags, and README/code relation-label discrepancies need verification. A privacy-safe download/schema audit completed; no raw export is committed.
+Located the upstream Parquet release link in `droher/etymology-db` README (dataset snapshot dated 2023-12-05, CC BY-SA 3.0; parser code Apache-2.0). The source documents 4.2M+ relationships and claims 31 relation types, but explicitly says individual rows are unvalidated. The inspected Parquet contains 30 relation types. Its schema includes nested group tags, and README/code relation-label discrepancies are recorded for review. A privacy-safe download/schema audit completed; no raw export is committed.
 
 
 Etymology-DB is no longer blocked by a missing export: the public 2023-12-05 Parquet file downloads successfully via the documented OneDrive link with `download=1`. It is 140,335,454 bytes, SHA-256 `8328d0308f04456b2fc82ec36b49af0abd8067b72af19ec7339422645c4837e1`, 4,222,599 rows, 35 row groups. Boku coverage is 9,691/10,993 target words (88.16%) across 92,374 rows. The file has 30 observed relation types, not 31, and exposes an upstream prefix/suffix-with-root label conflation. Graph-integrity checks passed before the dedicated Etymology-DB normalization preview.
@@ -117,7 +117,7 @@ A separate aggregate-only adapter and workflow were added. The adapter verifies 
 The 13,009-row duplicate queue was further characterized by field. All 1,307 duplicate vocabulary groups conflict in three scalar familiarity/rank fields; all 1,307 association groups have differing ranked lists; 1,305 sense groups have differing label lists; 1,284 safety-label groups have scalar conflicts; and 1,216 of 1,221 duplicated antonym (word, axis) groups have differing opposite lists. The audit found intersections in many list groups but does not justify unioning or selecting records. Preserve row provenance and keep all duplicate groups review-only.
 
 
-The first Etymology-DB normalization run exposed 53 blank-endpoint records that did not satisfy the lexeme schema. The adapter now routes blank non-structural endpoints to review rather than manufacturing empty lexemes; structural group nodes remain separate. The corrected workflow is pending artifact verification.
+The first Etymology-DB normalization run exposed 53 blank-endpoint records that did not satisfy the lexeme schema. The adapter now routes blank non-structural endpoints to review rather than manufacturing empty lexemes; structural group nodes remain separate. The corrected workflow passed in run `49037932202` with 330,467 candidate assertions and zero schema failures.
 
 
 ## Linguabase family-tier provenance check
@@ -132,7 +132,7 @@ The family tier comparison shows that core produces 1,401,681 edges under either
 
 ## Etymology-DB normalization preview passed (2026-12-13)
 
-The dedicated workflow run `49034824983` completed successfully. It re-downloaded and verified the upstream 140,335,454-byte Parquet file against SHA-256 `8328d0308f04456b2fc82ec36b49af0abd8067b72af19ec7339422645c4837e1`, then generated 330,467 candidate assertions across all 30 observed relation labels for the 10,993-word Boku target set. Every assertion passed the shared JSON Schema; schema failures: 0. The preview wrote aggregate counts only; JSONL was disabled, and no production data was changed.
+The latest dedicated workflow run `49037932202` completed successfully. It re-downloaded and verified the upstream 140,335,454-byte Parquet file against SHA-256 `8328d0308f04456b2fc82ec36b49af0abd8067b72af19ec7339422645c4837e1`, then generated 330,467 candidate assertions across all 30 observed relation labels for the 10,993-word Boku target set. Every assertion passed the shared JSON Schema; schema failures: 0. The preview wrote aggregate counts only; JSONL was disabled, and no production data was changed.
 
 Endpoint coverage: 85,899 subject-only rows, 238,093 related-endpoint-only rows, and 6,475 rows with both endpoints in Boku scope. It also preserved 18,912 structural `group_*` nodes without converting them into ordinary lexical edges. There are 235,302 exact related-endpoint ID matches and 9,319 review items: 7,077 related Boku terms with no English subject record, 2,189 absent/inconsistent `related_term_id` values, and 53 empty non-structural `related_term` values. The earlier graph audit's 112 unresolved IDs refer specifically to the 6,475 Boku-to-Boku subset (61 missing subject records, 51 inconsistent IDs); the broader adapter queue checks every related-endpoint row and is therefore larger. No IDs are auto-repaired and no candidate is accepted automatically.
 

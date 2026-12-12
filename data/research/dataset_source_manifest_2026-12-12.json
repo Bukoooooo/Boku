@@ -418,6 +418,21 @@
       "raw_lexical_forms_or_segmentations_exported": false,
       "automatic_role_resolution": false,
       "lineage_note": "Fixie derives from MorphyNet; MorphoSeg and MorphyNet both have Wiktionary lineage. Agreement is not fully independent corroboration."
+    },
+    "etymology_db": {
+      "run_id": 49037932202,
+      "source_revision": "upstream-commit:35bf42b83b5911e7778e3ed0d0837dc9d12537f9",
+      "source_parquet_sha256": "8328d0308f04456b2fc82ec36b49af0abd8067b72af19ec7339422645c4837e1",
+      "source_parquet_rows": 4222599,
+      "boku_target_words": 10993,
+      "candidate_assertions": 330467,
+      "schema_validation": "passed",
+      "schema_validation_failures": 0,
+      "review_queue_items": 9319,
+      "aggregate_only": true,
+      "jsonl_written": false,
+      "automatic_approval": false,
+      "note": "Either-endpoint scope; exact relation direction and language labels preserved. All candidates remain unreviewed."
     }
   }
 }

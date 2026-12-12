@@ -774,6 +774,56 @@
           "source_name": "Wiktionary: internationally",
           "url": "https://en.wiktionary.org/wiki/internationally",
           "claim": "Internationally is international + -ly."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: nationalistic",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/nationalistic",
+          "claim": "Confirms adjective POS for nationalistic and its nearby-word relation to nationalist and nationalization."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: internationalist (noun)",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/internationalist_1",
+          "claim": "Confirms internationalist noun POS and person sense."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: internationalist (adjective)",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/internationalist_2",
+          "claim": "Confirms internationalist adjective POS and its belief-based sense."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: internationalism",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/internationalism",
+          "claim": "Confirms internationalism noun POS."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: internationalize",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/internationalize",
+          "claim": "Confirms internationalize verb POS and verb forms."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: internationalization",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/internationalization",
+          "claim": "Confirms internationalization noun POS and British spelling variant internationalisation."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: multinational (adjective)",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/multinational_1",
+          "claim": "Confirms multinational adjective POS and many-country sense."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: multinational (noun)",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/multinational_2",
+          "claim": "Confirms multinational noun POS for a company operating in several countries."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: denationalize",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/denationalize",
+          "claim": "Confirms denationalize verb POS, verb forms, and French dénationaliser source with dé- + nationaliser."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: denationalization",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/denationalization",
+          "claim": "Confirms denationalization noun POS and process sense."
         }
       ]
     },

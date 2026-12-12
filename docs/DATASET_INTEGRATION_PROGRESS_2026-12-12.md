@@ -50,7 +50,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 
 ## Safety state
 
-- This research branch has made no changes to `main`. `main` separately advanced by one unrelated Boku Pulse theme commit (`6e2fb796`); this research branch is 289 commits ahead and 1 behind. No rebase, merge or production change was performed by this workflow.
+- This research branch has made no changes to `main`. `main` separately advanced by one unrelated Boku Pulse theme commit (`6e2fb796`); this research branch remains 1 commit behind `main` with its research commits kept separate. No rebase, merge or production change was performed by this workflow.
 - This research work has not modified the live website or production vocabulary. The separate Boku Pulse theme change on `main` is outside this research branch.
 - No raw private dataset files have been committed to the public Boku repository.
 - No dataset changes have been merged or published.

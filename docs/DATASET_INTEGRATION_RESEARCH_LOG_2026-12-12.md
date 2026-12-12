@@ -373,3 +373,15 @@ The documentation-only workflow completed successfully at the pinned private rev
 5. All model-estimated rankings, ratings, quality scores and sense labels must remain source-estimated metadata, not objective confidence or verified truth.
 
 The normalizer currently handles Linguabase definitions and broad family candidates only. The manifest's feature list is an inventory of what the source offers, not a claim that every feature is already normalized.
+
+
+### Linguabase audience/sensitivity label semantics
+
+The `scores_labels` README clarifies that its per-word labels are model estimates intended for filtering the rest of Linguabase before audience-facing use:
+
+- Thirteen accessibility dimensions are scored 1–5, with 5 generally meaning more accessible/universal. For `sensitivity`, 5 means less sensitive/safer; for `pop_culture`, 5 means less pop-culture-dependent. `register` is the exception to the general polarity: 1 is slang, 3 neutral, 5 formal.
+- `content_rating` uses `G`, `PG`, `PG-13`, `R`, `X`, or `NR`.
+- The README says 218,682 phrases added after the scoring pass carry only a content rating; the other score fields are empty for those rows.
+- All scores are model estimates and require spot-check calibration. The README explicitly says to filter before any audience-facing use.
+
+The vocabulary table is the release spine and other word-keyed tables join on `word`. Core is a curated 400K headword subset, not simply the top 400K familiarity scores. This matters when evaluating target coverage and safety labels: do not assume that a null score means a safe score, and do not treat missing labels as an implicit G rating.

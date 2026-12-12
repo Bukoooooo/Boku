@@ -24,11 +24,11 @@ report={"generated_at_utc":datetime.now(timezone.utc).isoformat(),
         "data_license":"CC BY-SA 3.0","code_license":"Apache-2.0",
         "target_word_count":len(target),"raw_lexical_records_exported":False}
 out=Path("etymology-db-release-audit");out.mkdir(exist_ok=True)
-(out/"etymology-db-release-audit.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+(out/"etymology-db-release-audit.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
 public_report={k:v for k,v in report.items() if k!="graph_integrity_review_queue"}
-(out/"etymology-db-release-audit.md").write_text("# Etymology-DB upstream release audit\\n\\n"+json.dumps(public_report,indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+(out/"etymology-db-release-audit.md").write_text("# Etymology-DB upstream release audit\n\n"+json.dumps(public_report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
 (out/"etymology-db-graph-review-queue.json").write_text(json.dumps({
     "source_sha256":report.get("download",{}).get("sha256"),
     "items":report.get("graph_integrity_review_queue",{}).get("items",[])
-},indent=2)+"\\n",encoding="utf-8")
+},indent=2)+"\n",encoding="utf-8")
 print(json.dumps(report,indent=2,ensure_ascii=False))

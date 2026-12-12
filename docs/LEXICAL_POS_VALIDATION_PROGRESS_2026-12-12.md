@@ -212,3 +212,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Happy curated-family audit
 
 `HAPPY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks all six seed spellings against exact Boku vocabulary and POS metadata. Four forms (`happy`, `happily`, `happiness`, `unhappy`) are active with POS metadata; `unhappily` and `unhappiness` are absent. Research preserves the historical `hap + -y` origin of `happy`, distinguishes derivation from inflection, and records competing immediate-base analyses for `unhappily` plus the historical `unhap` caveat for `unhappy`. No production data or `main` changes.
+
+
+## Beauty curated-family audit
+
+`BEAUTY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks all seven seed spellings against exact Boku vocabulary/POS metadata and reviews the two existing verified morphology annotations. `beauty`, `beautiful`, and `beautifully` are active with POS metadata; the other four seed forms are absent. The note confirms suffix offsets for `-ful` and `-ly`, distinguishes the immediate base `beautiful → beautifully`, and preserves competing analyses for `beautification`. No production data or `main` changes.

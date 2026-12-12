@@ -35,3 +35,22 @@ This follow-up checks three forms named in the current validation queue: `necess
 3. Preserve `unnecessariness` as a noun candidate under `unnecessary`; its historical and contemporary attestations support lexical existence, but do not establish that it belongs in the core vocabulary.
 4. Keep `necessity` and `necessitate` historically related through Latin `necessitas`, but do not display the MorphyNet edge as a confirmed direct English derivation.
 5. All four forms and relationships remain pending human review. No source row or raw POS annotation is rewritten by this note.
+
+
+## Exact Boku dataset reconciliation
+
+The following spellings were checked case-sensitively against the research branch's current `vocabulary.json` and `word-metadata.json`:
+
+| Lemma | Active vocabulary | Boku POS metadata |
+|---|---|---|
+| `necessary` | Present | adjective, noun |
+| `necessarily` | Present | adverb |
+| `unnecessary` | Present | adjective |
+| `necessity` | Present | noun |
+| `necessitate` | Absent | None |
+| `necessitous` | Absent | None |
+| `necessitously` | Absent | None |
+| `unnecessariness` | Absent | None |
+| `necessitousness` | Absent | None |
+
+This confirms that the four source-attested rare forms discussed above are not current searchable Boku entries. The four core forms shown as present already have POS metadata. `necessitate` is also absent, so no family card or graph node should be implied by its appearance in the external evidence ledger. `necessitousness` is included because Collins lists it as a derived form of `necessitous`; it remains a research candidate only.

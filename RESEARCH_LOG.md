@@ -1931,3 +1931,16 @@ Added `docs/POLITE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 74 candidate
 ## 2026-12-12: rude-family lexical and POS audit
 
 Added `docs/RUDE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 82 candidates. No active vocabulary entries; `rude` exists in metadata only with adjective POS. Report records Old French/Latin rudis origin, rudely/rudeness, and rudiment/erudite as related but separate branches. Flagged for metadata/vocabulary reconciliation review. No production changes.
+
+
+## 2026-12-12: rich-family lexical and POS audit
+
+Added `docs/RICH_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 90 candidates. Two active: `rich`, `enrich`; both have POS metadata. Report records Old English rīce, Celtic/Germanic power/rule origin, enrich from Old French enrichir, and riches as a separate French noun borrowing. No production changes.
+
+## 2026-12-12: poor-family lexical and POS audit
+
+Added `docs/POOR_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 114 candidates. Only `poor` is active and has POS metadata. No metadata-only candidates. Report records Old French povre/Latin pauper, poorly/poorness and separate poverty/impoverish branches. No production changes.
+
+## 2026-12-12: wealth-family lexical and POS audit
+
+Added `docs/WEALTH_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 132 candidates. Only `wealth` is active and has POS metadata. No metadata-only candidates. Report records weal + -th origin, wealthy derivatives, and wealth compounds; distinguishes wealth from rich etymologically. No production changes.

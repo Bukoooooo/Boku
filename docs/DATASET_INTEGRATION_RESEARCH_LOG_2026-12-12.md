@@ -27,7 +27,7 @@ The private repository contains 190 indexed files across eight collections, with
 | MorphoSeg English | 7 | Train 291,315; validation 36,417; test 36,421; extra val file 28,398. The extra val schema has only word and segments. | Segmentation alternatives, segment roles/POS, underlying segments and source metadata. |
 | MorphyNet | 2 | Derivational TSV: 225,131 data rows, six columns, no header. No inflectional file is included in this private copy. | Directed derivational edges with base/derived POS, affix and relation type. |
 | Open English WordNet | 73 | 128,009 headword keys, 107,526 synset keys and 39 frame keys in this snapshot. Exact upstream release is not yet confirmed. | Sense-level definitions, POS, synonyms and semantic relations. |
-| UniMorph English | 6 | eng: 652,477 rows; eng.args: 115,522; eng.derivations.tsv: 225,130; eng.segmentations: 649,593. These are different tables, not one interchangeable record set. | Inflection paradigms/features, derivation candidates and morphological segmentations. |
+| UniMorph English | 6 | eng: 652,477 rows; eng.args: 115,523; eng.derivations.tsv: 225,130; eng.segmentations: 649,594. These are different tables, not one interchangeable record set. | Inflection paradigms/features, derivation candidates and morphological segmentations. |
 
 ### Linguabase Parquet row counts
 
@@ -228,3 +228,30 @@ A separate nested-JSON inspection workflow is now examining Fixie's compact lexi
 Overall integration research and pipeline completion: 43%.
 
 The core candidate parsing paths for derivation, inflection, segmentation and word-keyed definitions now run end-to-end in aggregate-only mode. Remaining work is focused on sense-level WordNet integration, broad family/semantic candidate handling, cross-source validation, review queue enrichment and source licensing sign-off.
+
+
+## Review queue verification
+
+The relation-lineage workflow now emits a locator-only queue with **2,247 items**:
+- 2,242 directed pair groups have multiple source analyses. These are not automatically errors; they may represent multiple affixes, POS paths, or homographic/lexicalized analyses and require review.
+- 4 MorphyNet self-edges are flagged.
+- 1 MorphyNet-only pair is flagged for reconciliation against UniMorph.
+- 0 shared pairs have a normalized POS-transition/affix disagreement.
+- 0 malformed relation rows were found.
+
+Each queue item stores a pair hash, source row locators and source-record hashes. It deliberately omits the lexical forms and raw rows; reviewers resolve the locators against the private HF snapshot.
+
+The normalization preview emitted a second queue with **2 malformed UniMorph segmentation rows**:
+- one record has two tab-separated fields;
+- one record has three tab-separated fields.
+Both entries preserve the private source revision, file, row locator and source-row hash. No automatic repair was attempted.
+
+The structural audit's UniMorph header detector was also corrected after noticing that the collection path begins at the repository root. The .args and .segmentations files are headerless, while eng.derivations.tsv has a header. The corrected audit now counts 115,523 eng.args records and 649,594 eng.segmentations records; the derivation data rows remain 225,130 after excluding its header.
+
+## Current processing safeguards
+
+- Structural/coverage, relation-lineage, normalization-preview and nested-JSON schema inspection now run as separate path-filtered workflows.
+- Structural audit and coverage scripts use aggregate-only outputs.
+- Relation review queue stores hashes and row locators only.
+- Normalization preview defaults to aggregate-only output; JSONL assertion writing requires an explicit ASSERTION_JSONL path.
+- The assertion schema passes Draft 2020-12 schema validation plus positive and negative self-tests.

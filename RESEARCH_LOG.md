@@ -752,3 +752,10 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Added `docs/VALUE_FAMILY_VALUABLY_EVALUATOR_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` for `valuably` and `evaluator`, with the immediate-base and history checks for `valuable`, `evaluate`, and `evaluation`.
 - Confirmed `valuably = valuable + -ly` (adverb) and `evaluator = evaluate + -or` (agent noun). Preserved the back-formation/borrowing ambiguity in `evaluate` relative to `evaluation`.
 - Exact Boku lookup: `valuable#adjective/noun`, `evaluate#verb`, and `evaluation#noun` are active; `valuably` and `evaluator` are absent from active vocabulary and POS metadata. No words, edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Employ-family employable/employability/reemployment follow-up
+
+- Added `docs/EMPLOY_FAMILY_EMPLOYABLE_EMPLOYABILITY_REEMPLOYMENT_SPOT_CHECK_2026-12-12.md` for `employable`, `employability`, `reemployment`, and `re-employment`.
+- Confirmed `employable = employ + -able`, `employability = employable + -ity`, and `reemployment = re- + employment`; retained the hyphenated spelling as an orthographic variant. Kept `employer`, `employee`, and `employment` as sibling formations, not a chain.
+- Exact Boku lookup: `employment#noun`, `employer#noun`, and `employee#noun` are active; `employ`, `employable`, `employability`, `reemployment`, and `re-employment` are absent from active vocabulary and POS metadata. This flags a missing active base-card issue without authorizing an import. No data, edges, approvals, production, or `main` changes.

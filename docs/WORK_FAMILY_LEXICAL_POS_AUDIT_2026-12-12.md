@@ -38,7 +38,7 @@ Snapshot: `vocabulary.json` (10,865 entries) and `word-metadata.json` (11,423 re
 | workbook | no | no | — |
 | workhorse | no | no | — |
 
-Six forms are active and all six have POS metadata. Twenty are absent from both active vocabulary and metadata. Absence is not an import recommendation.
+Five forms are active and all five have POS metadata. Twenty-one are absent from both active vocabulary and metadata. Absence is not an import recommendation.
 
 ## Source-led lexical and morphological findings
 

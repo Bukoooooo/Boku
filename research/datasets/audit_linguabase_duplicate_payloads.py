@@ -32,13 +32,14 @@ TABLES={
 def audit(name,path,key_columns,value_columns):
     local=hf_hub_download(repo_id=REPO,repo_type="dataset",filename=path,revision=revision,token=TOKEN)
     pf=pq.ParquetFile(local); groups={}; target_rows=0; row_no=0; columns=key_columns+value_columns
+    key_column=key_columns[0]
     for batch in pf.iter_batches(batch_size=5000,columns=columns):
         d=batch.to_pydict()
         for i in range(batch.num_rows):
-            row_no+=1; word=norm(d["word"][i])
+            row_no+=1; word=norm(d[key_column][i])
             if word not in targets: continue
             target_rows+=1
-            key=tuple([word]+[norm(d[c][i]) for c in key_columns if c!="word"])
+            key=tuple([word]+[norm(d[c][i]) for c in key_columns if c!=key_column])
             payload={c:d[c][i] for c in value_columns}
             raw={c:d[c][i] for c in columns}
             groups.setdefault(key,[]).append({"row":row_no,"row_hash":digest(raw),"payload":payload})

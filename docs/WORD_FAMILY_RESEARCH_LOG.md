@@ -1421,3 +1421,11 @@
 - Added Oxford POS/definition evidence for reproducible, reproduce, reproduction, and productive; expanded Longman and Etymonline corroboration.
 - Preserved Latin/French borrowing history for product, production, and productive; documented productivity's productive + -ity path.
 - Kept reproduction's noun-based re- + production path distinct from its alternative historical noun-of-action account; distinguished reproducible/reproduceable/reproductible. No missing word imported or edge approved.
+
+
+## 2026-12-12: Possible-family Oxford/Cambridge POS and sense corroboration
+
+- Added [POSSIBLE_FAMILY_OXFORD_CAMBRIDGE_POS_AND_SENSE_CORROBORATION_2026-12-12.md](POSSIBLE_FAMILY_OXFORD_CAMBRIDGE_POS_AND_SENSE_CORROBORATION_2026-12-12.md).
+- Added Oxford and Cambridge POS corroboration for *possible*, *possibly*, *possibility*, *impossible*, *the impossible*, and *impossibility* to the external evidence ledger.
+- Distinguished the abstract noun *impossibility* from substantivized *the impossible*; preserved the historical French/Latin pathways and did not infer graph direction from word-family lists.
+- Exact Boku snapshot confirms four core forms active with POS metadata and four other seed forms absent. No vocabulary, metadata, family membership, graph edge, approval, or production data changed.

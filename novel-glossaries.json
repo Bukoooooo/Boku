@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "Boku Reading Library",
-  "methodology": "Original learner-friendly definitions and reading notes. Public-domain titles are linked to the referenced editions. Copyrighted titles contain a limited, curated study selection only: no passages, publisher glossary text, or exhaustive text-derived glossary is reproduced.",
+  "methodology": "Original learner-friendly definitions and reading notes. Public-domain titles are linked to the referenced editions. Copyrighted titles contain a limited, curated study selection only: no passages, publisher glossary text, or exhaustive text-derived glossary is reproduced; publisher links identify the books, not the source of the glossary wording.",
   "sources": [
     {
       "name": "Project Gutenberg Classics of Literature",
@@ -885,8 +885,8 @@
       "title": "Harry Potter and the Philosopher's Stone",
       "author": "J. K. Rowling",
       "year": 1997,
-      "sourceUrl": null,
-      "sourceLabel": "Original reader-study selection; consult your own edition",
+      "sourceUrl": "https://www.bloomsbury.com/uk/harry-potter-and-the-philosophers-stone-9781408855652/",
+      "sourceLabel": "Open the official publisher book page",
       "rights": "curated-copyrighted",
       "description": "A selected study list for readers, combining challenging English vocabulary with a small number of essential story-world terms.",
       "entries": [
@@ -950,11 +950,11 @@
     },
     {
       "id": "fellowship-of-the-ring",
-      "title": "The Fellowship of the Ring",
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
       "author": "J. R. R. Tolkien",
       "year": 1954,
-      "sourceUrl": null,
-      "sourceLabel": "Original reader-study selection; consult your own edition",
+      "sourceUrl": "https://www.harperreach.com/products/the-fellowship-of-the-ring-the-lord-of-the-rings-book-1-j-r-r-tolkien-9780008376123/",
+      "sourceLabel": "Open the official publisher book page",
       "rights": "curated-copyrighted",
       "description": "A selected study list for readers, focusing on elevated literary vocabulary and a few essential terms from Tolkien's world.",
       "entries": [

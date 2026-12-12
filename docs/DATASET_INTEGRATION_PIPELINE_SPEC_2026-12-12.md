@@ -115,3 +115,25 @@ No normalized candidate is production-approved by default. Before any import:
 - WordNet relations retain source and target synset/sense IDs. A relation between synsets is emitted as a lexical-sense pair only when both senses can be resolved.
 - Linguabase word-family relations remain untyped and are filtered to Boku vocabulary/curated-family endpoints in the default candidate pass. Full-corpus extraction remains an explicit opt-in.
 - The source/attribution register is maintained in `data/research/dataset_source_manifest_2026-12-12.json`.
+
+
+## Provisional Linguabase semantic adapter design (2026-12-13)
+
+The README and target-scoped data audit establish that Linguabase semantic tables must not be collapsed into one generic related-word graph. Proposed handling:
+
+| Source table | Proposed representation | Preserve | Do not do |
+|---|---|---|---|
+| `antonyms` | Typed `semantic_relation` candidate: `linguabase_antonym` | Axis, 1–7 source rating, source row/hash, direction and duplicate-key status | Treat rating as objective confidence; discard axis; assume reciprocal rows are identical |
+| `associations` | Typed `semantic_relation` candidate: `linguabase_association` | Original rank, source row/hash and ranked-list ordering | Mix with derivation/family links or treat as symmetric without evidence |
+| `senses` | New `sense_inventory` assertion or separate sense sidecar | Word and source sense label, source row/hash | Pretend labels are WordNet sense IDs or definitions |
+| `sense_associations` | Typed `semantic_relation` candidate: `linguabase_sense_association` | Source sense label, rank, source row/hash, exact join result to `senses` | Convert unmatched sense labels into verified senses |
+| `scores_labels` | Separate per-word metadata assertion/sidecar | All source dimensions, score polarity, content rating, nulls and row provenance | Treat missing scores as safe or estimates as verified truth |
+| `topics`, `categories`, `category_antonyms`, `opposite_pairs` | Separate topic/group and topic-pair model | Topic key, sense label, member list, ratings, content/audience metadata | Turn topic-member or topic-opposition pools into direct word-family/antonym edges |
+
+The current assertion schema can carry axis/rating/rank in `evidence.source_fields`, but it does not yet define dedicated `sense_inventory`, `lexical_metadata` or topic-group assertion kinds. Add those only after their contracts and validation tests are specified. The existing flat WordCard family-group model is not an appropriate storage target for these relations.
+
+The core-tier Boku subset is highly covered but not complete: 10,894 of 10,993 target words have core associations, senses and safety labels; 10,793 have antonym rows. The full tables may cover the remaining targets, but full-tier extraction and duplicate behavior must be measured before choosing a final scope.
+
+Duplicate headwords are a critical source-data issue. The same 1,307 target words recur in the vocabulary, associations, senses and scores_labels tables; the duplicated rows have differing payloads. 756 target words also have duplicate `(word, axis)` antonym keys. Preserve each row and its locator; do not use a first-row/last-row rule. The duplicate audit emits a locator-only review queue and no lexical forms.
+
+All Linguabase semantic estimates, ratings, ranks, sense labels and topic-quality fields remain unreviewed source annotations. Audience screening must use the documented polarity of `scores_labels`; null values remain unknown. Topic content rating `E10+` was observed once although it is not listed in the table README, so retain it as an unrecognized source value pending clarification.

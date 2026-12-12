@@ -177,3 +177,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Know curated-family follow-up
 
 `KNOW_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` audits the five curated forms and related derivatives. It preserves the inherited Old English history of *know*, the uncertain second element of *knowledge*, the modern *knowledge + -able* analysis of *knowledgeable*, and the layered *un- + knowable* and *unknowing* pathways. Exact Boku reconciliation finds *know* and *known* active; *knowledge* (noun) and *knowledgeable* (adjective) have metadata only; *unknowingly* is absent. *Known* is primarily a participial/inflectional form and is not counted as a new derivation. No words, metadata, memberships, edges, approvals, production data, or `main` changes.
+
+
+## Govern curated-family follow-up
+
+`GOVERN_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` audits the five curated forms and related derivatives. It preserves *govern* as a French/Latin borrowing, treats *government* and *governor* as historical French/Latin borrowings rather than assumed modern English suffix formations, and confirms *governmental = government + -al*. It separates participial *governing* and *governed* from derivation, and records *governance*, *governable*, *misgovern*, and *ungoverned* as related but distinct formations. All five curated spellings are active Boku vocabulary rows with POS metadata. No words, metadata, memberships, edges, approvals, production data, or `main` changes.

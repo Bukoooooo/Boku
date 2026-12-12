@@ -182,3 +182,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Govern curated-family follow-up
 
 `GOVERN_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` audits the five curated forms and related derivatives. It preserves *govern* as a French/Latin borrowing, treats *government* and *governor* as historical French/Latin borrowings rather than assumed modern English suffix formations, and confirms *governmental = government + -al*. It separates participial *governing* and *governed* from derivation, and records *governance*, *governable*, *misgovern*, and *ungoverned* as related but distinct formations. All five curated spellings are active Boku vocabulary rows with POS metadata. No words, metadata, memberships, edges, approvals, production data, or `main` changes.
+
+
+## Write curated-family follow-up
+
+`WRITE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` audits the six curated forms and related inflections/derivatives. It preserves the inherited Old English history of *write*, distinguishes *writer* as a historical agent noun and *writing* as a lexicalized verbal noun from inflectional forms, and records *rewrite = re- + write*. Exact Boku reconciliation finds *write*, *writer*, *writing*, and *written* active with POS metadata; *rewrite* and *rewriting* are absent. Inflectional forms and absence observations are not import or graph-edge recommendations. No words, metadata, memberships, edges, approvals, production data, or `main` changes.

@@ -1352,8 +1352,8 @@
     {
       "family_id": "develop",
       "etymological_base": "Old French desveloper/desvoleper (unwrap, unfurl, unveil), from des- + voloper (wrap up; origin uncertain)",
-      "interpretation": "Develop entered from French développer, replacing earlier English disvelop, from Old French desveloper/desvoleper, des- (undo) + voloper (wrap up), whose deeper origin is uncertain. Development is develop + -ment; developer is an agent noun from develop; developmental is development + -al; redevelop adds re- and undeveloped adds un-.",
-      "review_recommendation": "Use develop as the modern English anchor for transparent English derivatives, but do not invent a Latin root or claim that the uncertain voloper element is securely related to another English family. Preserve the documented English prefix/suffix branches.",
+      "interpretation": "Develop entered from French développer, replacing earlier English disvelop, from Old French desveloper/desvoleper, des- (undo) + voloper (wrap up), whose deeper origin is uncertain. Development is develop + -ment; developer is an agent noun from develop; developmental is development + -al; redevelop adds re- and undeveloped adds un-. Developmentally is explicitly developmental + -ly.",
+      "review_recommendation": "Use develop as the modern English anchor for transparent English derivatives, but do not invent a Latin root or claim that the uncertain voloper element is securely related to another English family. Preserve the documented English prefix/suffix branches. Preserve developmentally as an adverb based on the adjective developmental.",
       "human_decision": "pending",
       "sources": [
         {
@@ -1380,14 +1380,19 @@
           "source_name": "Online Etymology Dictionary: under-developed",
           "url": "https://www.etymonline.com/word/under-developed",
           "claim": "Underdeveloped is under- + the past participle of develop."
+        },
+        {
+          "source_name": "Wiktionary: developmentally",
+          "url": "https://en.wiktionary.org/wiki/developmentally",
+          "claim": "Developmentally is developmental + -ly."
         }
       ]
     },
     {
       "family_id": "manage",
       "etymological_base": "Italian maneggiare (handle, touch), from mano (hand), ultimately Latin manus",
-      "interpretation": "Manage entered through French manège and Italian maneggiare, from mano (hand), ultimately Latin manus. Management is manage + -ment; manager is an agent noun from manage; manageable is manage + -able; manageability is manageable + -ity; mismanage and mismanagement add mis- to the respective bases.",
-      "review_recommendation": "Use manage as the modern English anchor and preserve the distinct -ment, -er, -able, and -ity branches. Keep mismanage/mismanagement as prefixal branches and retain the historical hand/handling origin as context, not as a direct English edge.",
+      "interpretation": "Manage entered through French manège and Italian maneggiare, from mano (hand), ultimately Latin manus. Management is manage + -ment; manager is an agent noun from manage; manageable is manage + -able; manageability is manageable + -ity; mismanage and mismanagement add mis- to the respective bases. Managerially is managerial + -ly; unmanageable is un- + manageable.",
+      "review_recommendation": "Use manage as the modern English anchor and preserve the distinct -ment, -er, -able, and -ity branches. Keep mismanage/mismanagement as prefixal branches and retain the historical hand/handling origin as context, not as a direct English edge. Preserve managerially as an adjective-based adverb and unmanageable as un- + manageable.",
       "human_decision": "pending",
       "sources": [
         {
@@ -1404,6 +1409,16 @@
           "source_name": "Online Etymology Dictionary: manageability",
           "url": "https://www.etymonline.com/word/manageability",
           "claim": "Manageability is manageable + -ity."
+        },
+        {
+          "source_name": "Wiktionary: managerially",
+          "url": "https://en.wiktionary.org/wiki/managerially",
+          "claim": "Managerially is managerial + -ly."
+        },
+        {
+          "source_name": "Wiktionary: unmanageable",
+          "url": "https://en.wiktionary.org/wiki/unmanageable",
+          "claim": "Unmanageable is un- + manageable."
         }
       ]
     },

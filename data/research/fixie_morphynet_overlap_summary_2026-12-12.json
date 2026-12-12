@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-12-12",
+  "status": "research_only_cross_dataset_comparison",
+  "sources": {
+    "fixie": {
+      "dataset_id": "fixie_english_morpheme_segmentations",
+      "version": "1.0",
+      "license": "CC BY-SA 3.0",
+      "source_lineage": "derived from MorphyNet"
+    },
+    "morphynet": {
+      "dataset_id": "morphynet_en_derivational_v1",
+      "revision": "378144f64df58c78db5245af19d16a511ccecf3a",
+      "license": "CC BY-SA 3.0"
+    }
+  },
+  "method": "For Fixie words with exactly two segments and one root plus one affix, compare the underlying root, whole word, affix spelling, and prefix/suffix type against MorphyNet rows. This is an exact-form overlap check only; it does not establish semantic or sense equivalence.",
+  "summary": {
+    "fixie_single_affix_words": 7353,
+    "derivational": {
+      "total": 2358,
+      "exact_morphynet_match": 2343,
+      "no_exact_match": 15,
+      "match_rate": 0.9936386768448
+    },
+    "inflectional": {
+      "total": 4995,
+      "exact_morphynet_match": 1134,
+      "no_exact_match": 3861,
+      "match_rate": 0.227027027027
+    },
+    "total_exact_matches": 3477,
+    "total_match_rate": 0.4728682170543
+  },
+  "interpretation": [
+    "The high exact overlap for Fixie's derivational one-affix forms is consistent with Fixie's declared MorphyNet-derived lineage; it is not independent validation.",
+    "The 1,134 exact matches for Fixie-labelled inflectional forms in the MorphyNet derivational TSV are not automatically errors. Some may have lexicalized noun/adjective senses or POS transitions; retain the source POS paths and route ambiguous cases to review.",
+    "The MorphyNet TSV is the derivational file only. The separate MorphyNet English inflectional TSV was not included in the user's uploaded archive."
+  ],
+  "inflectional_class_overlap_examples": [
+    {
+      "word": "adapter",
+      "fixie_base": "adapt",
+      "fixie_affix": "-er",
+      "fixie_class": "inflectional comparative",
+      "morphynet_pos_path": "V→N",
+      "morphynet_affix": "er",
+      "review_note": "Likely agent-noun analysis conflicts with the Fixie comparative label; verify dictionary sense."
+    },
+    {
+      "word": "cleaner",
+      "fixie_base": "clean",
+      "fixie_affix": "-er",
+      "fixie_class": "inflectional comparative",
+      "morphynet_pos_path": "J→N",
+      "morphynet_affix": "er",
+      "review_note": "Comparative adjective and agent-noun senses must be separated."
+    },
+    {
+      "word": "meeting",
+      "fixie_base": "meet",
+      "fixie_affix": "-ing",
+      "fixie_class": "inflectional gerund",
+      "morphynet_pos_path": "V→N",
+      "morphynet_affix": "ing",
+      "review_note": "Gerund and lexicalized event noun readings require sense distinction."
+    },
+    {
+      "word": "abandoned",
+      "fixie_base": "abandon",
+      "fixie_affix": "-ed",
+      "fixie_class": "inflectional past participle",
+      "morphynet_pos_path": "N→J",
+      "morphynet_affix": "ed",
+      "review_note": "Adjectival lexical sense may be represented differently from the verb participle."
+    },
+    {
+      "word": "abiding",
+      "fixie_base": "abide",
+      "fixie_affix": "-ing",
+      "fixie_class": "inflectional participle/gerund",
+      "morphynet_pos_paths": [
+        "N→J",
+        "N→N"
+      ],
+      "morphynet_affix": "ing",
+      "review_note": "POS and lexical sense need checking."
+    },
+    {
+      "word": "baking",
+      "fixie_base": "bake",
+      "fixie_affix": "-ing",
+      "fixie_class": "inflectional participle/gerund",
+      "morphynet_pos_paths": [
+        "V→V",
+        "V→N"
+      ],
+      "morphynet_affix": "ing",
+      "review_note": "Verbal participle and noun uses should not be conflated."
+    }
+  ],
+  "derivational_class_nonmatch_examples": [
+    {
+      "word": "embody",
+      "base": "body",
+      "affix": "en-",
+      "type": "prefix",
+      "issue": "allomorphic/orthographic or source-analysis mismatch"
+    },
+    {
+      "word": "excellence",
+      "base": "excel",
+      "affix": "-ence",
+      "type": "suffix",
+      "issue": "no exact MorphyNet row match"
+    },
+    {
+      "word": "illegal",
+      "base": "legal",
+      "affix": "in-",
+      "type": "prefix",
+      "issue": "in- allomorph assimilated to il-"
+    },
+    {
+      "word": "illiterate",
+      "base": "literate",
+      "affix": "in-",
+      "type": "prefix",
+      "issue": "in- allomorph assimilated to il-"
+    },
+    {
+      "word": "immature",
+      "base": "mature",
+      "affix": "in-",
+      "type": "prefix",
+      "issue": "in- allomorph assimilated to im-"
+    },
+    {
+      "word": "immortal",
+      "base": "mortal",
+      "affix": "in-",
+      "type": "prefix",
+      "issue": "in- allomorph assimilated to im-"
+    },
+    {
+      "word": "impolite",
+      "base": "polite",
+      "affix": "in-",
+      "type": "prefix",
+      "issue": "in- allomorph assimilated to im-"
+    },
+    {
+      "word": "impossible",
+      "base": "possible",
+      "affix": "in-",
+      "type": "prefix",
+      "issue": "in- allomorph assimilated to im-"
+    },
+    {
+      "word": "impress",
+      "base": "press",
+      "affix": "in-",
+      "type": "prefix",
+      "issue": "source segmentation requires review"
+    },
+    {
+      "word": "improper",
+      "base": "proper",
+      "affix": "in-",
+      "type": "prefix",
+      "issue": "in- allomorph assimilated to im-"
+    },
+    {
+      "word": "irrational",
+      "base": "rational",
+      "affix": "in-",
+      "type": "prefix",
+      "issue": "in- allomorph assimilated to ir-"
+    },
+    {
+      "word": "irregular",
+      "base": "regular",
+      "affix": "in-",
+      "type": "prefix",
+      "issue": "in- allomorph assimilated to ir-"
+    },
+    {
+      "word": "irrelevance",
+      "base": "relevance",
+      "affix": "in-",
+      "type": "prefix",
+      "issue": "in- allomorph assimilated to ir-"
+    },
+    {
+      "word": "irrelevant",
+      "base": "relevant",
+      "affix": "in-",
+      "type": "prefix",
+      "issue": "in- allomorph assimilated to ir-"
+    },
+    {
+      "word": "persistence",
+      "base": "persist",
+      "affix": "-ence",
+      "type": "suffix",
+      "issue": "no exact MorphyNet row match"
+    }
+  ],
+  "policy": {
+    "no_import": true,
+    "no_automatic_reclassification": true,
+    "retain_pos_and_sense_alternatives": true,
+    "unmatched_forms_not_rejected": true
+  }
+}

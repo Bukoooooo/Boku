@@ -625,7 +625,7 @@ def linguabase_family_candidates():
             row_no+=1
             if not word or not relatives:
                 continue
-            anchor_in_scope = norm(word) in TARGET_WORDS
+            anchor_in_scope = NORMALIZATION_SCOPE == "all" or norm(word) in TARGET_WORDS
             if anchor_in_scope:
                 selected = enumerate(relatives)
             elif LINGUABASE_FAMILY_MODE == "either_endpoint":

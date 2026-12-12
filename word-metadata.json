@@ -22258,7 +22258,8 @@
     "syllables": 2,
     "pos": [
       "noun"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "dreadful": {
     "syllables": 2,
@@ -27282,7 +27283,8 @@
     "pos": [
       "noun",
       "verb"
-    ]
+    ],
+    "syllablesEstimated": true
   },
   "frighten": {
     "syllables": 2,
@@ -72611,5 +72613,64 @@
     "pos": [
       "noun"
     ]
+  },
+  "curagh": {
+    "pos": [
+      "noun"
+    ],
+    "syllables": 2,
+    "syllablesEstimated": true
+  },
+  "tacking": {
+    "pos": [
+      "verb",
+      "noun"
+    ],
+    "syllables": 2,
+    "syllablesEstimated": true
+  },
+  "lamentation": {
+    "pos": [
+      "noun"
+    ],
+    "syllables": 4,
+    "syllablesEstimated": true
+  },
+  "middling": {
+    "pos": [
+      "adjective",
+      "adverb"
+    ],
+    "syllables": 2,
+    "syllablesEstimated": true
+  },
+  "poteen": {
+    "pos": [
+      "noun"
+    ],
+    "syllables": 2,
+    "syllablesEstimated": true
+  },
+  "perished": {
+    "pos": [
+      "verb",
+      "adjective"
+    ],
+    "syllables": 2,
+    "syllablesEstimated": true
+  },
+  "querulously": {
+    "pos": [
+      "adverb"
+    ],
+    "syllables": 4,
+    "syllablesEstimated": true
+  },
+  "samhain": {
+    "pos": [
+      "noun"
+    ],
+    "syllables": 2,
+    "syllablesEstimated": true
   }
 }

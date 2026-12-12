@@ -14,7 +14,7 @@ The words *value*, *valuation*, *evaluation*, and *evaluate* look like a straigh
 | value | noun | c. 1300 from Old French *value*, ultimately from Latin *valere*. | Borrowed noun; lexical base in modern English, but not an English coinage from a verb. |
 | value | verb | Mid-15th century, from Anglo-French *valuer* or from the English noun *value*. | Verb is historically later than the noun; noun-to-verb conversion is plausible but source allows a French route. |
 | valuable | adjective | 1580s, from the verb *value* + *-able*. | Strong candidate value#verb → valuable#adjective. |
-| valuably | adverb | Listed as a related form under *valuable*. | Candidate valuable#adjective → valuably#adverb; verify lexical/POS row. |
+| valuably | adverb | Wiktionary explicitly gives valuable + -ly. | Direct valuable#adjective → valuably#adverb. |
 | valuation | noun | 1520s, from French *valuation*, a noun of action from Old French *valoir*. | French borrowing, older than English *evaluate*; do not attach as an English derivative of *evaluate*. |
 | evaluate | verb | 1831, a back-formation from *evaluation*, or else from French *évaluer*, itself a back-formation from *évaluation*. | Direction is historically reversed or mediated by French; do not model evaluate → evaluation as a simple historical English suffixation. |
 | evaluation | noun | 1755, from French *évaluation*, a noun of action from *évaluer*. | French borrowing predating English *evaluate*. |
@@ -59,6 +59,7 @@ Online Etymology Dictionary, accessed 2026-12-12:
 
 - [value](https://www.etymonline.com/word/value)
 - [valuable](https://www.etymonline.com/word/valuable)
+- [valuably](https://en.wiktionary.org/wiki/valuably)
 - [valuation](https://www.etymonline.com/word/valuation)
 - [evaluate](https://www.etymonline.com/word/evaluate)
 - [evaluation](https://www.etymonline.com/word/evaluation)

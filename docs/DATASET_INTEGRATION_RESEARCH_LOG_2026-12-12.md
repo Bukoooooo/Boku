@@ -738,3 +738,8 @@ General normalization's 2,758 review rows comprise:
 The 1,786 Fixie/MorphoSeg queue items carry these reason-code counts: 1,014 different surface segmentations for a shared target word; 685 multiple MorphoSeg analyses; 81 missing MorphoSeg segment-role labels; 20 role conflicts on exact surface matches; 15 unresolved role alignments on exact surface matches; and one segment/role length mismatch. Multiple reason codes can attach to one item, so these are reason counts, not mutually exclusive item totals. The queue contains hashes and source locators, not lexical forms or segment strings.
 
 The research branch currently compares as 331 commits ahead and one behind main. The main-only commit is the independent Add Boku Pulse neon gradient theme (#89) change. It remains untouched; no rebase, merge or cherry-pick was performed.
+
+
+## Open English WordNet relation-target coverage verified (2026-12-13)
+
+The final general normalization run `49039902871` completed successfully with 771,594 candidate assertions and the same aggregate counts as the prior preview. It explicitly counted 131,098 OEWN relation-target references: all 131,098 resolved to a synset with lexical sense records, with zero missing targets. Within Boku scope, 256,471 sense-linked relation pairs were examined; 2,119 same-lemma pairs were intentionally skipped, leaving 254,352 semantic-relation assertions. The 104,506 out-of-scope sense pairs were not emitted. No OEWN missing-target review items were generated.

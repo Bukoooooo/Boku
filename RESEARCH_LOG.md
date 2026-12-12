@@ -1132,3 +1132,8 @@ Added `docs/KEEP_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 47 unique s
 ## 2026-12-12: Look-family lexical and POS audit
 
 Added `docs/LOOK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 53 unique spellings/expressions: four active vocabulary entries (`look`, `looking`, `lookout`, `overlooked`), all with POS metadata; 48 absent from active vocabulary; `overlook` is metadata-only. Research distinguishes inflection, the inherited base, agent noun `looker`, `over- / out- + look` formations, phrase-derived `lookout`, `onlooker` built on `looker`, compounds, and phrasal verbs. No vocabulary, metadata, memberships, graph edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12: Find-family lexical and POS audit
+
+Added `docs/FIND_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 68 unique spellings/expressions: five active entries (`find`, `found`, `finding`, `findings`, `founder`), all with POS metadata; 63 absent and no metadata-only candidates. Research separates strong-verb inflection, verbal/noun forms, agent noun `finder`, participial-base `foundling`, `findability`, phrasal verbs and compounds; `founder` is retained as a homographic control, not a `find` derivative. No vocabulary, metadata, memberships, graph edges, approvals, production data, or `main` changes.

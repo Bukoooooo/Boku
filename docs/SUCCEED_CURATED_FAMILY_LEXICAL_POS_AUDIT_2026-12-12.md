@@ -56,14 +56,14 @@ The research-branch vocabulary.json and word-metadata.json were checked for exac
 | unsuccessful | Present | adjective |
 | unsuccessfully | Absent | None |
 | successor | Present | noun |
-| succession | Not checked in this targeted reconciliation | Not checked |
+| succession | Present | noun |
 | successive | Absent | None |
 | successively | Absent | None |
 | successlessness | Absent | None |
 | succeeded | Absent | None |
 | succeeding | Present | adjective, verb |
 
-Five of the seven curated spellings are active (*succeed, success, successful, successfully,* and *unsuccessful*); *unsuccessfully* is absent, while *successor* is active. Related forms are reported separately. Absence is a coverage observation, not an import recommendation.
+Six of the seven curated spellings are active (*succeed, success, successful, successfully, unsuccessful,* and *successor*); *unsuccessfully* is absent. Related forms are reported separately. Absence is a coverage observation, not an import recommendation.
 
 ## Derivation graph and WordCard safeguards
 

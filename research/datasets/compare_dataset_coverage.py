@@ -131,7 +131,12 @@ with open(getfile(path), encoding="utf-8", errors="replace", newline="") as h:
                 relations["unimorph_inflection"].add((a, b))
 path = "UniMorph/eng-master/eng.derivations.tsv"
 with open(getfile(path), encoding="utf-8", errors="replace", newline="") as h:
-    for row in csv.reader(h, delimiter="\t"):
+    reader = csv.reader(h, delimiter="\t")
+    first = next(reader, None)
+    if first != ["sense", "nonsense", "N:N", "non-"]:
+        import itertools
+        reader = itertools.chain([first], reader) if first else reader
+    for row in reader:
         if len(row) >= 2:
             a, b = norm(row[0]), norm(row[1])
             if a and b:

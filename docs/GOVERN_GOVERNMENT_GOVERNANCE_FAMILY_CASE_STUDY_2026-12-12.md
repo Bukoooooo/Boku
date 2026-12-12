@@ -65,3 +65,12 @@ Online Etymology Dictionary, accessed 2026-12-12:
 | misgovernment | noun | Late 14th century, mis- + government. | English prefixal noun based on government#noun, not directly on govern#verb. |
 
 Source: [misgovernment](https://www.etymonline.com/word/misgovernment).
+
+
+## 2026-12-12 lexical/POS follow-up
+
+- **Governable** is explicitly *govern + -able* (adjective), and **governability** is *governable + -ity* (noun). [governable](https://en.wiktionary.org/wiki/governable) · [governability](https://en.wiktionary.org/wiki/governability)
+- **Ungovernable** is explicitly *un- + governable* (adjective). Its entry lists *ungovernability*, *ungovernableness*, and *ungovernably* as derived terms, but this pass did not retrieve direct formation lines for those three. Keep them as candidate descendants of ungovernable, not approved edges. [ungovernable](https://en.wiktionary.org/wiki/ungovernable)
+- **Governmental** is explicitly *government + -al* (adjective) and lists **governmentally** as a derived term. The exact entry-level formation for governmentally was not retrieved, so keep *governmental → governmentally* as a high-confidence candidate, not an approved edge. [governmental](https://en.wiktionary.org/wiki/governmental)
+- **Governmentality** is a separate sociology noun borrowed from French *gouvernementalité*, equivalent to *governmental + -ity*. Preserve the French borrowing history and specialist sense. [governmentality](https://en.wiktionary.org/wiki/governmentality)
+- No graph edge or human decision was approved.

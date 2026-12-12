@@ -187,3 +187,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Write curated-family follow-up
 
 `WRITE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` audits the six curated forms and related inflections/derivatives. It preserves the inherited Old English history of *write*, distinguishes *writer* as a historical agent noun and *writing* as a lexicalized verbal noun from inflectional forms, and records *rewrite = re- + write*. Exact Boku reconciliation finds *write*, *writer*, *writing*, and *written* active with POS metadata; *rewrite* and *rewriting* are absent. Inflectional forms and absence observations are not import or graph-edge recommendations. No words, metadata, memberships, edges, approvals, production data, or `main` changes.
+
+
+## Read curated-family follow-up
+
+`READ_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` audits the six curated forms and related derivatives/inflections. It distinguishes the verb and noun uses of *read*, the historical agent noun *reader*, and lexicalized noun *reading* from inflectional verb forms. It confirms *readable = read + -able*, *unreadable = un- + readable*, *readability = readable + -ity*, *reread = re- + read*, and *misread = mis- + read*. Exact Boku reconciliation finds *read*, *reader*, and *reading* active with POS metadata; *readable*, *unreadable*, and *reread* are absent. No words, metadata, memberships, edges, approvals, production data, or `main` changes.

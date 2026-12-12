@@ -83,6 +83,8 @@ def delimited_audit(path):
         reader = csv.reader(h, delimiter=delim)
         first = next(reader, [])
         header = Path(path).suffix.lower() in {".csv", ".tsv", ".args", ".segmentations"}
+        if "/MorphyNet/" in path or ("/UniMorph/" in path and Path(path).name.lower() in {"eng", "eng.derivations.tsv", "eng.segmentations"}):
+            header = False
         count = sum(1 for _ in reader) if header else 1 + sum(1 for _ in reader)
     return {"path": path, "format": "delimited-text", "delimiter": "TAB" if delim == "\t" else delim,
             "header_assumed": header, "first_row_or_columns": first[:80], "data_rows": count}

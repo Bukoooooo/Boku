@@ -534,12 +534,16 @@ def linguabase_definitions():
     core_counts=key_counts(core_path)
     core_words=set(core_counts)
     source_metrics["linguabase_definition_tier_core_selected"]=1
+    source_metrics["linguabase_definition_core_unique_words"]=sum(v==1 for v in core_counts.values())
+    source_metrics["linguabase_definition_core_duplicate_keys"]=sum(v>1 for v in core_counts.values())
     process(core_path,"core",core_counts)
     if LINGUABASE_DEFINITION_TIER=="core_with_full_fallback":
         full_path="Linguabase/definitions/definitions.full.parquet"
         fallback_counts=key_counts(full_path,exclude_words=core_words)
         fallback_words=set(fallback_counts)
-        source_metrics["linguabase_definition_full_fallback_words"]+=len(fallback_words)
+        source_metrics["linguabase_definition_full_fallback_candidate_words"]+=len(fallback_words)
+        source_metrics["linguabase_definition_full_fallback_unique_words"]+=sum(v==1 for v in fallback_counts.values())
+        source_metrics["linguabase_definition_full_fallback_duplicate_keys"]+=sum(v>1 for v in fallback_counts.values())
         process(full_path,"full_fallback",fallback_counts,include_words=fallback_words)
 
 

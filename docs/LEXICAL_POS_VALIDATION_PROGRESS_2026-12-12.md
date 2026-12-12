@@ -332,3 +332,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Break-family lexical and POS audit
 
 `BREAK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks 48 unique spellings: eight active vocabulary rows (seven break-family forms plus the related `brake` control), all with POS metadata; 40 are absent. It separates strong-verb inflections, agent/abstract/adjectival derivatives, phrase-derived `breakfast`, compounds, and historical cognate `brake`. No metadata-only forms or data/graph changes were found.
+
+
+## Build-family lexical and POS audit
+
+`BUILD_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks 39 unique spellings against the exact active dataset: six active entries (`build`, `builder`, `building`, `built`, `rebuild`, `buildup`), all with POS metadata; 33 are absent and none are metadata-only. The audit distinguishes irregular `built`, agentive `builder`, verbal/noun `building`, prefixed `rebuild`, phrase-derived `buildup`, archaic `builded`, and unverified compounds/derivatives. No production data or `main` changes.

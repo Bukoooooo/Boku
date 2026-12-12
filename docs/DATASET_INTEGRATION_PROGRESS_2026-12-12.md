@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-12  
 **Research branch:** `research/word-family-expansion-2026-12-09`  
-**Overall progress:** **37%**  
+**Overall progress:** **39%**  
 **Mode:** Dataset integration; manual word-family expansion is paused.
 
 ## Direction change and preservation
@@ -49,7 +49,7 @@
 2. Reconcile the exact MorphoSeg version, split manifest, and dataset-card mismatch.
 3. Perform exact word-level and relation-level joins for Fixie and MorphoSeg against Boku.
 4. Separate true independent evidence from shared Wiktionary/MorphyNet lineage.
-5. Implement the research-only normalized tables, source manifests, conflict reports, and review queues.
+5. Implement the research-only normalized tables, source manifests, conflict reports, and review queues, extending the existing directed graph schema rather than replacing it.
 
 ## Next checkpoint
 

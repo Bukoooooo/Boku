@@ -1818,3 +1818,12 @@ Added `docs/BREAK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 151 candidate
 ## 2026-12-12: grow-family lexical and POS audit
 
 Added `docs/GROW_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 119 candidates. Three active: `grow`, `growing`, `growth`; all have POS metadata. Report records Old English growan, grow/grew/grown, growth + -th, and grower as a missing agent noun. No production changes.
+
+
+## 2026-12-12: fall-family lexical and POS audit
+
+Added `docs/FALL_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 156 candidates. Five active: `fall`, `falls`, `fell`, `fallen`, `falling`; all have POS metadata. Report records Old English feallan, fall/fell/fallen, the multiple unrelated fell homographs, and fall-out/fall-through phrase nouns. No production changes.
+
+## 2026-12-12: fly-family lexical and POS audit
+
+Added `docs/FLY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 173 candidates. Three active: `fly`, `flies`, `flying`; all have POS metadata. Report distinguishes the flight verb, insect noun, flap noun and slang adjective, with flyer/flier agent noun and compound branches; fly and flee are not cognate. No production changes.

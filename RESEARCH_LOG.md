@@ -607,3 +607,12 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Distinguished the ordinary leisure/refreshment noun `recreation` (borrowed through Old French/Latin) from the “re-creation” sense meaning creating anew; do not make the leisure noun a straightforward English derivative of the “make again” verb.
 - Preserved both documented formation possibilities for `procreate`: back-formation from `procreation` or borrowing/formation through Latin `procreatus/procreare`. No direct English parent edge was approved.
 - All findings remain research-only; exact Boku raw lexical/POS rows remain a separate validation requirement. No vocabulary, POS, graph, approval, production, or `main` changes.
+
+
+## 2026-12-12 | Different-family lexical/POS follow-up
+
+- Added `docs/DIFFERENT_FAMILY_LEXICAL_POS_FOLLOWUP_2026-12-12.md`.
+- Verified `differently` is an adverb formed from adjective `different + -ly`; historical dictionaries also describe it as “from different.”
+- Confirmed `differentiated` has both verb-form use (past tense/past participle of `differentiate`) and independently lexicalized adjective uses, including biological specialization and “clearly different.”
+- Confirmed Oxford explicitly labels `undifferentiated` as an adjective. Preserve its lexicalized adjective sense and the prefixal relation to the differentiated participial/adjectival form; do not draw a direct untyped edge from `different`.
+- Public lexical/POS evidence is verified; exact current Boku raw lexical rows still require the pinned-dataset check before changes. No data, graph, approval, production, or `main` changes.

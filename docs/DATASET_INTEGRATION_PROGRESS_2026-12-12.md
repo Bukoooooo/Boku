@@ -32,7 +32,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 
 - General Boku-scoped normalization run using the cleaned Linguabase core family tier and target-anchor-only default; its full aggregate artifact is not yet verified.
 - Review of the 9,319-item Etymology-DB endpoint queue and the 13,009-item Linguabase duplicate queue.
-- Linguabase semantic adapters for antonyms, ranked associations, senses, sense associations, audience labels and topics; these remain blocked pending duplicate/sense reconciliation.
+- Initial Linguabase semantic adapter for sense labels, ranked associations, antonyms and sense associations is running with duplicate-key and sense-match safeguards; topics and audience labels remain deferred.
 - Verification of WordNet relation-target coverage and Fixie/MorphoSeg role conflicts; OEWN release identity is now resolved.
 - Final deterministic deduplication, source-lineage scoring and approved graph packaging.
 

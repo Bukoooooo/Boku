@@ -91,7 +91,6 @@ for word, relatives in zip(table.column("word").to_pylist(), table.column("relat
         v = norm(rel)
         if w and v:
             sets["linguabase_family"].add(v)
-            relations["linguabase_family"].add(tuple(sorted((w, v))))
 
 # MorphoSeg: union all available splits; the extra legacy val split remains separately countable.
 morphoseg_root = "MorphoSeg-English/MorphoSeg English/"
@@ -173,14 +172,11 @@ for name, pairs in relations.items():
     relation_pairs[name] = len(pairs)
 morphynet_pairs = {tuple(sorted(p)) for p in relations.get("morphynet", set())}
 unimorph_deriv_pairs = {tuple(sorted(p)) for p in relations.get("unimorph_derivation", set())}
-linguabase_pairs = relations.get("linguabase_family", set())
 relation_comparison = {
     "morphynet_unique_directed_pairs": len(relations.get("morphynet", set())),
     "unimorph_derivation_unique_directed_pairs": len(relations.get("unimorph_derivation", set())),
     "morphynet_unimorph_derivation_undirected_overlap": len(morphynet_pairs & unimorph_deriv_pairs),
-    "morphynet_linguabase_family_overlap": len(morphynet_pairs & linguabase_pairs),
-    "unimorph_derivation_linguabase_family_overlap": len(unimorph_deriv_pairs & linguabase_pairs),
-    "note": "Linguabase relatives are undirected/broad and include etymological kin; pair overlap is not proof of same relation type."
+    "note": "Linguabase family relation-pair matching is deferred to a streaming validator because relatives include broad etymological kin; lexical coverage is measured separately."
 }
 report = {
     "generated_at_utc": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),

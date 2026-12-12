@@ -349,3 +349,5 @@ The next pass should widen each spot-check from the listed priority examples to 
 `KEEP_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks 47 unique spellings/expressions: four active entries (`keep`, `keeping`, `keeper`, `housekeeper`), all with POS metadata; 43 absent; no metadata-only candidates. The audit distinguishes irregular `kept`, agent noun `keeper`, compounds `housekeeper` / `bookkeeper`, the unusual `keepsake`, back-formation history in `housekeeping`, and phrasal/phrase-derived forms. No production data or `main` changes.
 
 | Use-family derivational branch POS follow-up | `USE_FAMILY_DERIVATIONAL_BRANCH_POS_FOLLOWUP_2026-12-12.md` |
+
+| Necessary-family missing derivatives POS follow-up | `NECESSARY_FAMILY_MISSING_DERIVATIVES_POS_FOLLOWUP_2026-12-12.md` |

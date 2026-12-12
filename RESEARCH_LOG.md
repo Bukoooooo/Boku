@@ -1057,3 +1057,11 @@ Added `docs/EMPLOY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Six of fifte
 - Exact active Boku lookup: `think`, `thought`, `thinking`, and `thoughtful` are active, all with POS metadata; 21 checked forms are absent from vocabulary and metadata.
 - Preserved the irregular `thought` verb/noun distinction, layered `thoughtful` / `thoughtless` derivatives, prefixal `rethink` / `overthink`, participial and compound distinctions, and excluded a direct modern `think → thank` edge.
 - No vocabulary, metadata, family memberships, graph edges, human decisions, approvals, production data, or `main` changes.
+ 
+
+## 2026-12-12 | Come-family lexical/POS audit
+
+- Added `docs/COME_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` covering 30 spellings.
+- Seven active vocabulary entries were confirmed, all with POS metadata. `coming` and `comely` have metadata only; 21 checked forms are absent from both vocabulary and metadata.
+- Preserved irregular `came/overcame`, participial distinctions, historical compounds and phrase-derived formations, and the historical `wilcuma` formation of `welcome`. `comely` is excluded from direct come-family links.
+- No vocabulary, metadata, family memberships, graph edges, human decisions, approvals, production data, or `main` changes.

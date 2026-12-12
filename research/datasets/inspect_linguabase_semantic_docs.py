@@ -21,6 +21,8 @@ DOCS = [
     "Linguabase/category_antonyms/README.md",
     "Linguabase/opposite_pairs/README.md",
     "Linguabase/categories/README.md",
+    "Linguabase/scores_labels/README.md",
+    "Linguabase/vocabulary/README.md",
 ]
 SKIP = {"example", "examples", "load"}
 def inspect(path):

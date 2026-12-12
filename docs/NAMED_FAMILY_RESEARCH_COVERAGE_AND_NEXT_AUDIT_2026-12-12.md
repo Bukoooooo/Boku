@@ -60,6 +60,8 @@ A separate direct audit of the active Boku vocabulary found **148 of 332** expec
 
 ## Next validation queue
 
+See [Curated family relation-type review](CURATED_FAMILY_RELATION_TYPE_REVIEW_2026-12-12.md) for a synthesis of how the 40 flat curated groups mix direct derivation, inflection, borrowing, compounds, blends, and technical forms, with a proposed layered WordCard presentation.
+
 The next phase should move beyond broad family narratives and validate individual seed lemmas against exact lexical rows, POS, sense, and source evidence. It must also prioritize the 184 missing Boku vocabulary forms without assuming that every missing form belongs in the active dictionary. Priority items currently marked for additional direct lexical/POS checks include:
 
 - **necessary:** *necessitous*, *necessitously*, and *unnecessariness*; preserve the correction that shared Latin *necessitas* does not establish an English *necessity → necessitate* edge.

@@ -96,8 +96,8 @@ if readme_path:
       revision=REVISION,token=TOKEN)
     readme_text=Path(readme_local).read_text(encoding="utf-8",errors="replace")
     readme_mentions["mentions_extra_val_filename"]=bool(re.search(
-      r"val-00000-of-00001\\.parquet|(?:^|[/\\s])val\\.parquet(?:$|[/\\s])",readme_text,re.I))
-    readme_mentions["mentions_val_split_word"]=bool(re.search(r"\\bval\\b",readme_text,re.I))
+      r"val-00000-of-00001\.parquet|(?:^|[/\s])val\.parquet(?:$|[/\s])",readme_text,re.I))
+    readme_mentions["mentions_val_split_word"]=bool(re.search(r"\bval\b",readme_text,re.I))
 
 results = []
 split_cache = {}

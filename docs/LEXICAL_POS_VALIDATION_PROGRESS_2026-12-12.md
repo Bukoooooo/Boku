@@ -24,6 +24,7 @@
 | Value adverb/agent forms | `VALUE_FAMILY_VALUABLY_EVALUATOR_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
 | Communicate / develop / manage | `COMMUNICATE_DEVELOP_MANAGE_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
 | Connect / produce | `CONNECT_PRODUCE_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
+| Produce reproductive derivatives | `PRODUCE_REPRODUCTIVE_DERIVATIVES_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
 | Read / write / run | `READ_WRITE_RUN_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
 | Form | `FORM_FAMILY_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
 | Beauty / happy / create / differ / educate | `BEAUTY_HAPPY_CREATE_DIFFER_EDUCATE_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
@@ -45,7 +46,7 @@ Additional family reports separately reconcile their checked spellings against t
 The next pass should widen each spot-check from the listed priority examples to the remaining individual lemmas in the 31 named-family evidence ledger. Prioritize:
 
 1. **Full row-level coverage:** completed for all 332 named-seed lemmas and 254 curated-group words (483 unique spellings) in `FULL_NAMED_AND_CURATED_LEXICAL_COVERAGE_REVALIDATION_2026-12-12.md`; zero differences from the machine audit.
-2. **Remaining produce derivatives:** verify *reproductive*, *reproductively*, *reproduction*, *reproductible*, and *reproducibility* separately. Keep borrowed forms and English formations distinct.
+2. **Remaining produce derivatives:** completed in `PRODUCE_REPRODUCTIVE_DERIVATIVES_LEXICAL_POS_SPOT_CHECK_2026-12-12.md`. The note verifies all five spellings separately, records the competing immediate-base analyses for *reproductive*, and preserves the distinct *reproductible* / *reproduceable* spellings. Exact Boku lookup found only `reproduction#noun` active among the five; the other four are absent from active vocabulary and POS metadata.
 3. **Necessary family:** extend beyond the current *necessitous*, *necessitously*, and *unnecessariness* review to all remaining family members, retaining the correction that shared Latin *necessitas* does not establish a modern English *necessity → necessitate* edge.
 4. **Act / separate / possible:** exact active-vocabulary/POS reconciliation is complete in `ACT_SEPARATE_POSSIBLE_ACTIVE_DATASET_POS_RECONCILIATION_2026-12-12.md` (20/24 present; all active rows have POS metadata).
 5. **Sense-aware participles:** targeted check for *educated, differentiated, unread, underwritten,* and *recreated* completed in `PARTICIPIAL_FORMS_POS_SENSE_RECONCILIATION_2026-12-12.md`. Expand to remaining participial candidates in later passes; note Boku currently records `differentiated` as adjective only, while the external entry also has the verb-form POS.
@@ -64,3 +65,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Word-level morphology annotation coverage
 
 `BOKU_WORD_MORPHOLOGY_ANNOTATION_COVERAGE_AND_VALIDATION_CONTRACT_2026-12-12.md` audits the existing `word-metadata.json` morphology field. Exactly two records currently carry morphology annotations: `beautiful` and `beautifully`, both marked verified. Their zero-based half-open offsets were checked against the exact spellings. The note distinguishes visual spelling chunks, morphological segmentation, directed derivation, family membership, and inflection; it proposes a validation contract and test cases before any broader annotation. No automatic annotation or metadata migration was performed.
+
+
+## Produce-family reproductive derivatives follow-up
+
+`PRODUCE_REPRODUCTIVE_DERIVATIVES_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` completes the remaining five-form produce-family queue item. It records `reproductive` (adjective, with a specialized noun use and competing source analyses), `reproductively` (adverb, based on `reproductive`), `reproduction` (noun of action from `reproduce`), `reproductible` (rare adjective analyzed from `reproduction`), and `reproducibility` (noun from `reproducible`). Exact active-file lookup found `reproduction#noun` and `reproduce#verb` present; the other checked forms are absent. No inclusion or relation decisions were approved.

@@ -378,3 +378,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Connect-family lexical/POS coverage audit
 
 `CONNECT_FAMILY_LEXICAL_POS_COVERAGE_AUDIT_2026-12-12.md` reconciles all eleven expected forms: four active with POS metadata and seven absent. It records Oxford/Longman POS evidence, layered immediate bases, and the unresolved direction between *disconnect* and *disconnection*. No missing entries were imported and no graph edges were approved.
+
+
+## Educate-family lexical/POS coverage audit
+
+`EDUCATE_FAMILY_LEXICAL_POS_COVERAGE_AUDIT_2026-12-12.md` reconciles all thirteen expected forms: four active in Boku with POS metadata and nine absent. It adds Oxford POS evidence and preserves Latin/French borrowing history, layered suffixal bases, participial *uneducated*, and noun-based *miseducation/reeducation*. No missing entries were imported and no graph edges were approved.

@@ -5,7 +5,7 @@
 ## 1. Existing Boku repository state
 
 - The public repository root has no `LICENSE` file. Unless a separate license grant exists, public visibility alone does not grant general reuse rights in Boku's own code.
-- `THIRD_PARTY_NOTICES.md` currently includes MIT notices for `pysyllables` and `syllpos`, plus the Princeton WordNet 3.0 license text.
+- `THIRD_PARTY_NOTICES.md` currently includes MIT notices for `pysyllables` and `syllpos`, plus the Princeton WordNet 3.0 license text. However, `pysyllables` describes its syllable dictionary as derived from the CMU Pronouncing Dictionary, which has a separate Carnegie Mellon University redistribution license. The current notice does not reproduce that CMU license text.
 - `README.md` identifies the top-English word-list compilation as CC BY 3.0 and the Simple English Dictionary data as repackaged from `tusharlock10/Dictionary`, but those attributions are not currently reproduced in `THIRD_PARTY_NOTICES.md`.
 - The two Simple English Dictionary repositories inspected, `nightblade9/simple-english-dictionary` and `tusharlock10/Dictionary`, each publish an MIT license.
 - The `david47k/top-english-wordlists` README states that its compilation is CC BY 3.0; no standalone LICENSE file was present in the repository root during this check.
@@ -51,6 +51,7 @@
 - CC BY 3.0 legal code: https://creativecommons.org/licenses/by/3.0/legalcode
 - OSL 1.1 license text (SPDX): https://spdx.org/licenses/OSL-1.1.html
 - Princeton WordNet license: https://wordnet.princeton.edu/license-and-commercial-use
+- CMU Pronouncing Dictionary license: https://github.com/cmusphinx/cmudict/blob/master/LICENSE
 - Existing Boku notices: `THIRD_PARTY_NOTICES.md`
 - Existing Boku source inventory: `README.md`
 

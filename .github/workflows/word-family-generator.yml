@@ -15,6 +15,7 @@ on:
       - "docs/P2_*.md"
       - "docs/P3_*.md"
       - "docs/P4_*.md"
+      - "docs/**"
       - "docs/UNLINKED_BOUNDARY_PROPOSAL_REVIEW.md"
   workflow_dispatch:
 

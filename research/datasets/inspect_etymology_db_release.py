@@ -55,7 +55,7 @@ try:
             report["inspection"]={"status":"schema_mismatch","missing_columns":sorted(missing)}
         else:
             reltypes=Counter(); languages=Counter(); related_languages=Counter()
-            target_rows=0; target_terms=set(); target_relation_types=Counter()
+            target_rows=0; target_terms=set(); related_target_terms=set(); target_relation_types=Counter()
             target_related_english=0; target_related_boku=0
             related_target_rows=0; related_target_only_rows=0
             related_target_only_languages=Counter(); related_target_only_types=Counter()
@@ -84,6 +84,7 @@ try:
                     related_is_target=(norm(related_lang)=="english" and norm(related_term) in target)
                     if related_is_target:
                         related_target_rows+=1
+                        related_target_terms.add(norm(related_term))
                         if not subject_is_target:
                             related_target_only_rows+=1
                             related_target_only_languages[str(lang or "null")]+=1
@@ -152,7 +153,10 @@ try:
                 "distinct_relation_types":len(reltypes),
                 "relation_type_counts":dict(sorted(reltypes.items())),
                 "boku_target_english_rows":target_rows,
-                "unique_boku_target_terms_with_etymology":len(target_terms),
+                "unique_boku_target_terms_with_etymology_as_subject":len(target_terms),
+                "unique_boku_target_terms_with_etymology_as_related_endpoint":len(related_target_terms),
+                "unique_boku_target_terms_with_any_etymology_endpoint":len(target_terms|related_target_terms),
+                "target_terms_seen_only_as_related_endpoint":len(related_target_terms-target_terms),
                 "target_relation_type_counts":dict(sorted(target_relation_types.items())),
                 "target_rows_with_null_related_term":null_related,
                 "target_rows_with_english_related_term":target_related_english,

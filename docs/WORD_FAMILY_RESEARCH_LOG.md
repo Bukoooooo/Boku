@@ -1453,3 +1453,11 @@
 - Added Oxford/Cambridge POS evidence for creative, creatively, creativity, creation, and uncreative.
 - Preserved creative-based layered branches, historical borrowing for creation/creator, and recreate/recreation sense distinctions.
 - Reconfirmed six active seed forms with POS metadata and nine absent forms. No vocabulary, metadata, membership, graph edge, or approval changed.
+
+
+## 2026-12-12: Help-family Oxford POS and layered-derivation follow-up
+
+- Added [HELP_FAMILY_OXFORD_POS_AND_LAYERED_DERIVATION_FOLLOWUP_2026-12-12.md](HELP_FAMILY_OXFORD_POS_AND_LAYERED_DERIVATION_FOLLOWUP_2026-12-12.md).
+- Added Oxford POS corroboration for helpfully, helpfulness, helplessly, unhelpfully, and helpless, plus dictionary evidence for related forms.
+- Preserved helpful/helpless sense distinctions and adjective-based adverb/noun layering.
+- Reconfirmed three active seed forms with POS metadata and eight absent forms. No vocabulary, metadata, membership, graph edge, or approval changed.

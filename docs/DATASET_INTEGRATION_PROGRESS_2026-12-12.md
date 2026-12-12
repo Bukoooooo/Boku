@@ -10,7 +10,7 @@
 - Manual individual-family investigations are no longer the active work queue.
 - Existing family audits, source notes, evidence ledgers, graph outputs, and human-review decisions are preserved in the branch.
 - The legacy word-family generator workflow has been changed to manual dispatch only, so ordinary research-document pushes will not automatically restart it.
-- Run #1298 was already in progress when the direction changed. The available GitHub connection exposes workflow status and logs but no cancellation action. It has not been deleted or overwritten. No further manual family runs will be started.
+- Run #1298 was already in progress when the direction changed. Its latest active step is `Build pair-level Linguabase family evidence audit` (18 steps completed, 42 pending), a dataset-oriented audit rather than an individual manual family investigation. The available GitHub connection exposes workflow status and logs but no cancellation action. It has not been deleted or overwritten. No further manual family runs will be started.
 - `main` remains unchanged. All new research remains on `research/word-family-expansion-2026-12-09`.
 
 ## Task tracker

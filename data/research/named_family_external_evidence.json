@@ -1632,6 +1632,21 @@
           "source_name": "Wiktionary: workless",
           "url": "https://en.wiktionary.org/wiki/workless",
           "claim": "Workless is work + -less."
+        },
+        {
+          "source_name": "Wiktionary: workableness",
+          "url": "https://en.wiktionary.org/wiki/workableness",
+          "claim": "Workableness is a noun formed from workable + -ness; workability is noted as more common."
+        },
+        {
+          "source_name": "Wiktionary: workably",
+          "url": "https://en.wiktionary.org/wiki/workably",
+          "claim": "Workably is an adverb formed from workable + -ly."
+        },
+        {
+          "source_name": "Wiktionary: worklessness",
+          "url": "https://en.wiktionary.org/wiki/worklessness",
+          "claim": "Worklessness is a noun formed from workless + -ness."
         }
       ]
     },

@@ -55,3 +55,5 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [underwriter](https://www.etymonline.com/word/underwriter)
 - [writable](https://en.wiktionary.org/wiki/writable)
 - [writerly](https://en.wiktionary.org/wiki/writerly)
+- [written](https://www.etymonline.com/word/written)
+- [rewriting](https://www.etymonline.com/word/rewrite)

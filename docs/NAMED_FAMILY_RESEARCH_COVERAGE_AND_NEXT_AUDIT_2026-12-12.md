@@ -85,3 +85,8 @@ The next phase should move beyond broad family narratives and validate individua
 - **connect / produce:** retain *reconnection* as re- + connection; verify any remaining *connectable* and reproductive adjective spellings against the Boku lexical dataset.
 
 This queue is a research priority list, not an approval list. The primary evidence ledger's 31 human decisions remain pending until explicit human adjudication.
+
+
+## 2026-12-12 targeted lexical/POS follow-up completion
+
+The priority-form checks listed above have since been completed in the following research notes: necessary; beauty/happy/create/differ/differ/educate; produce reproductive derivatives; form; connect/produce; read/write/run; act/separate/possible dataset reconciliation; participial POS/sense reconciliation; and the nation-family follow-up for *multinationally*, *nationalistic*, *internationalist*, and *denationalization*. See `LEXICAL_POS_VALIDATION_PROGRESS_2026-12-12.md` for the report index and exact Boku presence/POS results. These targeted batches do not constitute exhaustive source validation of every one of the 483 spellings, and all 31 primary evidence-ledger human decisions remain pending.

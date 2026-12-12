@@ -1461,3 +1461,12 @@
 - Added Oxford POS corroboration for helpfully, helpfulness, helplessly, unhelpfully, and helpless, plus dictionary evidence for related forms.
 - Preserved helpful/helpless sense distinctions and adjective-based adverb/noun layering.
 - Reconfirmed three active seed forms with POS metadata and eight absent forms. No vocabulary, metadata, membership, graph edge, or approval changed.
+
+
+## 2026-12-12: Entrepreneur-family lexical/POS audit
+
+- Added [ENTREPRENEUR_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md](ENTREPRENEUR_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md).
+- Reconciled all five curated forms: entrepreneur (noun), entrepreneurial (adjective), entrepreneurship (noun), entrepreneurially (adverb), and entrepreneurialism (noun). All five are active in Boku and have matching POS metadata.
+- Added Oxford/Cambridge POS corroboration and source-backed immediate-base evidence for the `-ial`, `-ship`, `-ly`, and `-ism` branches.
+- Preserved entrepreneur's French borrowing history and distinguished entrepreneurship from entrepreneurialism; the adverb and `-ism` noun attach to entrepreneurial, not directly to entrepreneur.
+- All proposed relations remain pending human review. No vocabulary, metadata, family membership, approved graph edge, or production data changed.

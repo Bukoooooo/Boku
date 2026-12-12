@@ -11,8 +11,8 @@
     {
       "family_id": "entrepreneur",
       "etymological_base": "Old French entreprendre; Latin prehendere",
-      "interpretation": "Entrepreneur entered English as a reborrowing from French entrepreneur, an agent noun from entreprendre. Entrepreneurial is entrepreneur + -ial. Entrepreneurship is listed as a related form; its immediate -ship analysis remains candidate pending exact lexical verification. Entrepreneurialism and entrepreneurially need direct lexical confirmation.",
-      "review_recommendation": "Keep the French-borrowed anchor separate from English derivatives. Treat entrepreneurial as supported; keep entrepreneurship, entrepreneurialism, and entrepreneurially pending until the immediate bases and POS are confirmed.",
+      "interpretation": "Entrepreneur is an English reborrowing from French entrepreneur, ultimately from entreprendre; it is a borrowed anchor, not a modern English derivative of enterprise. Entrepreneurial is formed in English from entrepreneur + -ial. Entrepreneurship is formed from entrepreneur + -ship. Entrepreneurially is formed from entrepreneurial + -ly. Entrepreneurialism is formed from entrepreneurial + -ism. The five forms have distinct POS: entrepreneur (noun), entrepreneurial (adjective), entrepreneurship (noun), entrepreneurially (adverb), entrepreneurialism (noun).",
+      "review_recommendation": "Preserve entrepreneur as the French-borrowed anchor. Treat entrepreneurial as its English -ial derivative; attach entrepreneurially to entrepreneurial, not directly to entrepreneur. Treat entrepreneurship as entrepreneur + -ship and entrepreneurialism as entrepreneurial + -ism, keeping these noun branches distinct. Cambridge confirms POS and meanings for all five forms; Oxford independently confirms entrepreneur (noun), entrepreneurial (adjective), and entrepreneurship (noun). All forms are active in Boku with matching POS metadata. This evidence supports lexical structure only; it does not approve any graph edge or learner-facing membership.",
       "human_decision": "pending",
       "sources": [
         {
@@ -24,6 +24,71 @@
           "source_name": "Online Etymology Dictionary: entrepreneurial",
           "url": "https://www.etymonline.com/word/entrepreneurial",
           "claim": "Entrepreneurial is formed from entrepreneur + -ial."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: entrepreneur",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/entrepreneur",
+          "claim": "Entrepreneur is a noun; its word origin is French entrepreneur from entreprendre, based on Latin prendere/prehendere."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: entrepreneurial",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/entrepreneurial",
+          "claim": "Entrepreneurial is an adjective."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: entrepreneurship",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/entrepreneurship",
+          "claim": "Entrepreneurship is an uncountable noun."
+        },
+        {
+          "source_name": "Cambridge Dictionary: entrepreneur",
+          "url": "https://dictionary.cambridge.org/dictionary/english/entrepreneur",
+          "claim": "Entrepreneur is a count noun."
+        },
+        {
+          "source_name": "Cambridge Dictionary: entrepreneurial",
+          "url": "https://dictionary.cambridge.org/dictionary/english/entrepreneurial",
+          "claim": "Entrepreneurial is an adjective."
+        },
+        {
+          "source_name": "Cambridge Dictionary: entrepreneurship",
+          "url": "https://dictionary.cambridge.org/dictionary/english/entrepreneurship",
+          "claim": "Entrepreneurship is an uncountable noun."
+        },
+        {
+          "source_name": "Cambridge Dictionary: entrepreneurially",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/entrepreneurially",
+          "claim": "Entrepreneurially is an adverb meaning in an entrepreneurial way."
+        },
+        {
+          "source_name": "Cambridge Dictionary: entrepreneurialism",
+          "url": "https://dictionary.cambridge.org/dictionary/english/entrepreneurialism",
+          "claim": "Entrepreneurialism is an uncountable noun, with entrepreneurship given as a synonym."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: entrepreneurial",
+          "url": "https://www.etymonline.com/word/entrepreneurial",
+          "claim": "Entrepreneurial dates from 1915 and is formed from entrepreneur + -ial; entrepreneur is a reborrowing from French entrepreneur, agent noun from Old French entreprendre."
+        },
+        {
+          "source_name": "Wiktionary: entrepreneurship",
+          "url": "https://en.wiktionary.org/wiki/entrepreneurship",
+          "claim": "Entrepreneurship is formed from entrepreneur + -ship."
+        },
+        {
+          "source_name": "Wiktionary: entrepreneurially",
+          "url": "https://en.wiktionary.org/wiki/entrepreneurially",
+          "claim": "Entrepreneurially is formed from entrepreneurial + -ly."
+        },
+        {
+          "source_name": "Wiktionary: entrepreneurialism",
+          "url": "https://en.wiktionary.org/wiki/entrepreneurialism",
+          "claim": "Entrepreneurialism is formed from entrepreneurial + -ism."
+        },
+        {
+          "source_name": "Simon Bridge, The Persistence of Entrepreneurship Myths; Reclaiming Enterprise (2022), preview extract",
+          "url": "https://s3-euw1-ap-pe-df-pch-content-store-p.s3.eu-west-1.amazonaws.com/9781003226338/36e5f6ed-29b9-4422-9493-25c706c8b927/preview.pdf#page=14",
+          "claim": "Historical discussion reports entrepreneurship as apparently coined in early-1930s America by adding -ship to entrepreneur; use as secondary historical corroboration, not as primary lexicographic authority."
         }
       ]
     },

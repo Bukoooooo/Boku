@@ -413,3 +413,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Help-family Oxford POS and layered-derivation follow-up
 
 `HELP_FAMILY_OXFORD_POS_AND_LAYERED_DERIVATION_FOLLOWUP_2026-12-12.md` adds Oxford POS corroboration for helpfully, helpfulness, helplessly, unhelpfully, and helpless, plus dictionary corroboration for related abstract nouns and agent forms. Exact Boku reconciliation remains three active forms with POS metadata and eight absent forms. The report distinguishes helpful from helpless, keeps each adverb/noun attached to its immediate adjective base, and preserves unhelpful → unhelpfully/unhelpfulness layering. No words, metadata, memberships, graph edges, or approvals changed.
+
+
+## Entrepreneur-family lexical/POS audit
+
+`ENTREPRENEUR_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` reconciles all five curated forms: all are active in Boku with matching POS metadata. Oxford/Cambridge corroborate noun/adjective/adverb distinctions. The report preserves the French-borrowed entrepreneur anchor, entrepreneur + -ial, entrepreneur + -ship, entrepreneurial + -ly, and entrepreneurial + -ism pathways. It distinguishes entrepreneurship from entrepreneurialism and keeps all proposed graph edges pending human review. No vocabulary, metadata, family membership, edge approval, or production data changed.

@@ -1610,3 +1610,16 @@ Added `docs/WASH_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 117 candidates
 ## 2026-12-12: wave-family lexical and POS audit
 
 Added `docs/WAVE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 121 candidates. Two active: `wave`, `wavelength`; both have POS metadata. No metadata-only candidates. Report distinguishes verb/noun history, waver/wavy, wavelength compound, and wavelet diminutive; waive is a false-positive homophone. No production changes.
+
+
+## 2026-12-12: believe-family lexical and POS audit
+
+Added `docs/BELIEVE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 63 candidates. Four active: `believe`, `believing`, `believer`, `belief`; all have POS metadata. Report distinguishes the older West Germanic belief noun from the believe verb, agent noun, and layered -able/-less branches. No production changes.
+
+## 2026-12-12: help-family lexical and POS audit
+
+Added `docs/HELP_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 79 candidates. Four active: `help`, `helping`, `helpless`, `helpful`; all have POS metadata. Report records helpan/holpen history, helper, helpful/helpless suffixation, helping noun, and helpmeet misanalysis. No production changes.
+
+## 2026-12-12: hope-family lexical and POS audit
+
+Added `docs/HOPE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 65 candidates. Three active: `hope`, `hopefully`, `hopeless`; all have POS metadata. Report records hope/hopa, hopeful -> hopefully, hopeless branches, and compound expressions. No production changes.

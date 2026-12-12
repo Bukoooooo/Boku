@@ -875,8 +875,8 @@
     {
       "family_id": "move",
       "etymological_base": "Latin movere (move, set in motion), through Old French/Anglo-French",
-      "interpretation": "Move derives through Anglo-French/Old French from Latin movere. Movement entered from Old French movement and Medieval Latin movimentum from movere; do not automatically treat it as a native English move + -ment formation. Movable entered through Old French movable, with possible later English reanalysis; immovable is in- + movable. Remove is a separate borrowing from Latin removere (re- + movere), while removal is remove + -al and removable is remove + -able. Mover is an agent noun from move; unmoved is un- + the past participle. Moved is the past tense and past participle of move; unmoved is un- + the past participle. Remover remains a curated candidate without direct source/POS verification in this pass.",
-      "review_recommendation": "Keep movement and movable's borrowing histories distinct from productive English suffixation. Preserve the separate remove → removal/removable branch, and type mover as an agent noun and unmoved as a prefix-plus-participle form. Do not flatten all forms into direct move-to-everything edges. Keep moved and unmoved in typed inflectional/participial layers; do not approve remover without direct lexical evidence.",
+      "interpretation": "Move derives through Anglo-French/Old French from Latin movere. Movement entered from Old French movement and Medieval Latin movimentum from movere; do not automatically treat it as a native English move + -ment formation. Movable entered through Old French movable, with possible later English reanalysis; immovable is in- + movable. Remove is a separate borrowing from Latin removere (re- + movere), while removal is remove + -al and removable is remove + -able. Mover is an agent noun from move; unmoved is un- + the past participle. Moved is the past tense and past participle of move; unmoved is un- + the past participle. Remover remains a curated candidate without direct source/POS verification in this pass. Removalist is explicitly removal + -ist, with regional/occupational noun senses.",
+      "review_recommendation": "Keep movement and movable's borrowing histories distinct from productive English suffixation. Preserve the separate remove → removal/removable branch, and type mover as an agent noun and unmoved as a prefix-plus-participle form. Do not flatten all forms into direct move-to-everything edges. Keep moved and unmoved in typed inflectional/participial layers; do not approve remover without direct lexical evidence. Keep removalist as a derivative of the noun removal, not directly of remove.",
       "human_decision": "pending",
       "sources": [
         {
@@ -923,6 +923,11 @@
           "source_name": "Online Etymology Dictionary: moved",
           "url": "https://www.etymonline.com/word/moved",
           "claim": "Moved is the past tense and past participle of move; adjective uses are sense-specific."
+        },
+        {
+          "source_name": "Wiktionary: removalist",
+          "url": "https://en.wiktionary.org/wiki/removalist",
+          "claim": "Removalist is explicitly removal + -ist, with regional and occupational noun senses."
         }
       ]
     },
@@ -1048,8 +1053,8 @@
     {
       "family_id": "use",
       "etymological_base": "Latin uti (make use of, employ), through Old French user/usage",
-      "interpretation": "Use entered through Old French user from Latin uti. Useful is use + -ful; useless is use + -less; user is use + -er; usage came through Old French usage; usable entered through Old French and was later re-formed from use + -able. Misuse, reuse, and disuse are distinct prefixal branches; reusability is reusable + -ity. Reuse is re- + use in both verb and noun uses. Reusable is re- + usable; reuseable is an alternative spelling of reusable, not a separate lemma.",
-      "review_recommendation": "Use use as the modern English anchor for transparent derivatives, while preserving the older French/Latin borrowing history of usage and usable. Keep the mis-, re-, and dis- branches separate and do not treat every form as a direct suffixation of use. Keep the noun and verb uses of reuse separate and normalize reuseable as a spelling variant of reusable rather than a duplicate family node.",
+      "interpretation": "Use entered through Old French user from Latin uti. Useful is use + -ful; useless is use + -less; user is use + -er; usage came through Old French usage; usable entered through Old French and was later re-formed from use + -able. Misuse, reuse, and disuse are distinct prefixal branches; reusability is reusable + -ity. Reuse is re- + use in both verb and noun uses. Reusable is re- + usable; reuseable is an alternative spelling of reusable, not a separate lemma. Usability has competing analyses (usable + -ity or use + -ability); reusability is reuse + -ability; disuse noun is dis- + use while the verb has an Old French model.",
+      "review_recommendation": "Use use as the modern English anchor for transparent derivatives, while preserving the older French/Latin borrowing history of usage and usable. Keep the mis-, re-, and dis- branches separate and do not treat every form as a direct suffixation of use. Keep the noun and verb uses of reuse separate and normalize reuseable as a spelling variant of reusable rather than a duplicate family node. Preserve alternative usability segmentations, attach reusability to reuse, and keep disuse noun/verb histories distinct.",
       "human_decision": "pending",
       "sources": [
         {
@@ -1086,6 +1091,21 @@
           "source_name": "Wiktionary: reuseable",
           "url": "https://en.wiktionary.org/wiki/reuseable",
           "claim": "Reuseable is an alternative spelling of reusable."
+        },
+        {
+          "source_name": "Wiktionary: usability",
+          "url": "https://en.wiktionary.org/wiki/usability",
+          "claim": "Usability has two analyses: usable + -ity or use + -ability."
+        },
+        {
+          "source_name": "Wiktionary: reusability",
+          "url": "https://en.wiktionary.org/wiki/reusability",
+          "claim": "Reusability is explicitly reuse + -ability."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: disuse",
+          "url": "https://www.etymonline.com/word/disuse",
+          "claim": "Disuse noun is dis- + use; the verb entered from or on analogy with Old French desuser."
         }
       ]
     },
@@ -1170,8 +1190,8 @@
     {
       "family_id": "govern",
       "etymological_base": "Latin gubernare (direct, rule, guide), from Greek kybernan (steer or pilot)",
-      "interpretation": "Govern entered through Old French governer from Latin gubernare, originally a nautical term for steering or piloting, from Greek kybernan. Government and governance have separate medieval French/Latin noun histories; governor is an agent/title branch; governable is govern + -able; ungovernable adds un- to governable. Governing is the present participle/verbal noun of govern; any lexicalized adjective sense should be represented separately.",
-      "review_recommendation": "Use govern as the central modern English anchor, but preserve the historical borrowing paths for government, governance, and governor. Keep the -able and un- branches separate and avoid flattening all members into direct edges from govern. Keep governing in the inflectional/verbal-noun layer, not as a new derivational lemma.",
+      "interpretation": "Govern entered through Old French governer from Latin gubernare, originally a nautical term for steering or piloting, from Greek kybernan. Government and governance have separate medieval French/Latin noun histories; governor is an agent/title branch; governable is govern + -able; ungovernable adds un- to governable. Governing is the present participle/verbal noun of govern; any lexicalized adjective sense should be represented separately. Misgovernment is mis- + government, with government noun as immediate base.",
+      "review_recommendation": "Use govern as the central modern English anchor, but preserve the historical borrowing paths for government, governance, and governor. Keep the -able and un- branches separate and avoid flattening all members into direct edges from govern. Keep governing in the inflectional/verbal-noun layer, not as a new derivational lemma. Preserve govern → misgovern and government → misgovernment as separate branches.",
       "human_decision": "pending",
       "sources": [
         {
@@ -1218,6 +1238,11 @@
           "source_name": "Online Etymology Dictionary: governing",
           "url": "https://www.etymonline.com/word/governing",
           "claim": "Governing is the present participle and verbal noun of govern; adjective senses require separate POS/sense treatment."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: misgovernment",
+          "url": "https://www.etymonline.com/word/misgovernment",
+          "claim": "Misgovernment is mis- + government, with the noun government as immediate base."
         }
       ]
     },

@@ -1425,8 +1425,8 @@
     {
       "family_id": "play",
       "etymological_base": "Old English plega/plæga and plegan (quick motion, recreation, exercise, activity)",
-      "interpretation": "Play is inherited from Old English plega/plegan. Player is an agent noun from play; playful is play + -ful; playfully is playful + -ly; playfulness is playful + -ness; replay is re- + play. Wiktionary analyzes replayable as replay + -able. Playmate is a compound, not a suffixal derivative.",
-      "review_recommendation": "Use play as the native English anchor and preserve the -er, -ful, -ly, -ness, and replay + -able branches. Keep replay as a prefixal branch and playmate as a compound rather than flattening every form into direct derivations.",
+      "interpretation": "Play is inherited from Old English plega/plegan. Player is an agent noun from play; playful is play + -ful; playfully is playful + -ly; playfulness is playful + -ness; replay is re- + play. Wiktionary analyzes replayable as replay + -able. Playmate is a compound, not a suffixal derivative. Playfully is playful + -ly; playfulness is playful + -ness; playability has competing play + -ability / playable + -ity analyses; playmate is a compound play + mate.",
+      "review_recommendation": "Use play as the native English anchor and preserve the -er, -ful, -ly, -ness, and replay + -able branches. Keep replay as a prefixal branch and playmate as a compound rather than flattening every form into direct derivations. Preserve playability's alternative segmentations and keep playmate in the compound layer.",
       "human_decision": "pending",
       "sources": [
         {
@@ -1453,14 +1453,34 @@
           "source_name": "Wiktionary: replayable",
           "url": "https://en.wiktionary.org/wiki/replayable",
           "claim": "Wiktionary explicitly analyzes replayable as replay + -able."
+        },
+        {
+          "source_name": "Wiktionary: playfully",
+          "url": "https://en.wiktionary.org/wiki/playfully",
+          "claim": "Playfully is playful + -ly."
+        },
+        {
+          "source_name": "Wiktionary: playfulness",
+          "url": "https://en.wiktionary.org/wiki/playfulness",
+          "claim": "Playfulness is playful + -ness."
+        },
+        {
+          "source_name": "Wiktionary: playability",
+          "url": "https://en.wiktionary.org/wiki/playability",
+          "claim": "Playability has two analyses: play + -ability or playable + -ity."
+        },
+        {
+          "source_name": "Wiktionary: playmate",
+          "url": "https://en.wiktionary.org/wiki/playmate",
+          "claim": "Playmate is play + mate, a compound."
         }
       ]
     },
     {
       "family_id": "work",
       "etymological_base": "Old English weorc (work, deed) and wyrcan/wircan (work, make, perform), from Proto-Germanic",
-      "interpretation": "Work is inherited from Old English weorc and wyrcan/wircan. Worker is an agent noun from work (verb); workable is work (verb) + -able; workability is workable + -ity; workman is an Old English work + man compound. Overwork is a prefixal verb with later noun use; Wiktionary analyzes underwork as under- + work with verb and noun senses; workaholic is a later blend modeled on alcoholic. Workwoman and workless still require direct lexical verification.",
-      "review_recommendation": "Preserve suffixal, prefixal, compound, and blend relations separately. Do not treat workman/workwoman or workaholic as ordinary suffixal derivatives. Wiktionary supports underwork; keep workwoman and workless pending direct source/POS checks.",
+      "interpretation": "Work is inherited from Old English weorc and wyrcan/wircan. Worker is an agent noun from work (verb); workable is work (verb) + -able; workability is workable + -ity; workman is an Old English work + man compound. Overwork is a prefixal verb with later noun use; Wiktionary analyzes underwork as under- + work with verb and noun senses; workaholic is a later blend modeled on alcoholic. Workwoman and workless still require direct lexical verification. Workability is work + -ability; unworkability is un- + workability; workwoman is a work + -woman compound; workless is work + -less.",
+      "review_recommendation": "Preserve suffixal, prefixal, compound, and blend relations separately. Do not treat workman/workwoman or workaholic as ordinary suffixal derivatives. Wiktionary supports underwork; keep workwoman and workless pending direct source/POS checks. Keep unworkability based on workability, and place workwoman in the compound layer.",
       "human_decision": "pending",
       "sources": [
         {
@@ -1482,6 +1502,26 @@
           "source_name": "Wiktionary: underwork",
           "url": "https://en.wiktionary.org/wiki/underwork",
           "claim": "Wiktionary explicitly analyzes underwork as under- + work and records separate verb and noun senses."
+        },
+        {
+          "source_name": "Wiktionary: workability",
+          "url": "https://en.wiktionary.org/wiki/workability",
+          "claim": "Workability is work + -ability."
+        },
+        {
+          "source_name": "Wiktionary: unworkability",
+          "url": "https://en.wiktionary.org/wiki/unworkability",
+          "claim": "Unworkability is un- + workability."
+        },
+        {
+          "source_name": "Wiktionary: workwoman",
+          "url": "https://en.wiktionary.org/wiki/workwoman",
+          "claim": "Workwoman is work + -woman, a compound."
+        },
+        {
+          "source_name": "Wiktionary: workless",
+          "url": "https://en.wiktionary.org/wiki/workless",
+          "claim": "Workless is work + -less."
         }
       ]
     },

@@ -403,3 +403,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Use-family Oxford POS and layered-derivation follow-up
 
 `USE_FAMILY_OXFORD_POS_AND_LAYERED_DERIVATION_FOLLOWUP_2026-12-12.md` adds Oxford/Cambridge POS evidence for useful/usefully/usefulness, useless/uselessly/uselessness, usable/unusable, and usability. Exact Boku reconciliation remains five active seed forms with POS metadata and twelve absent forms. The report preserves adjective-based adverbs and abstract nouns, usable's historical borrowing/reanalysis, unusable's intermediate base, and competing usability segmentations. No words, metadata, family membership, graph edges, or approvals changed.
+
+
+## Create-family Oxford POS and creative-branch follow-up
+
+`CREATE_FAMILY_OXFORD_POS_AND_CREATIVE_BRANCH_FOLLOWUP_2026-12-12.md` adds Oxford/Cambridge POS evidence for creative, creatively, creativity, creation, and uncreative. Exact Boku reconciliation remains six active forms with POS metadata and nine absent forms among the 15 seed spellings. The report preserves creative-based adverb/noun branches, creation/creator borrowing histories, the layered uncreative branch, and recreate/recreation sense distinctions. No words, metadata, memberships, graph edges, or approvals changed.

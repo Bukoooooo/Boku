@@ -1,0 +1,42 @@
+name: Boku Open English WordNet 2025 release comparison
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/compare_oewn_2025_release.py"
+      - ".github/workflows/oewn-2025-release-comparison.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: boku-oewn-2025-release-comparison
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install comparison dependencies
+        run: python -m pip install --disable-pip-version-check "requests>=2.31" "huggingface_hub>=0.30"
+      - name: Compare private snapshot to official 2025 JSON archive
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/compare_oewn_2025_release.py
+      - name: Upload aggregate-only release comparison
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-oewn-2025-release-comparison
+          path: oewn-release-comparison/
+          if-no-files-found: error
+          retention-days: 30

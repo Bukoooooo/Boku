@@ -115,9 +115,18 @@ def make_assertion(dataset, path, row_no, raw, kind, subject, *,
 
 counts = Counter()
 issues = Counter()
+review_items = []
 seen_ids = set()
 out_path = os.environ.get("ASSERTION_JSONL")
 out_handle = open(out_path, "w", encoding="utf-8") if out_path else None
+
+def flag_review(dataset, path, row_no, raw, reason):
+    review_items.append({
+        "dataset_id":dataset,"dataset_version":revision,"source_file":path,
+        "source_record_locator":f"row:{row_no}",
+        "source_record_hash":stable_hash(raw),
+        "reason":reason,"status":"needs_review"
+    })
 
 def emit(assertion):
     aid = assertion["assertion_id"]
@@ -155,7 +164,8 @@ def unimorph_inflections():
     with open(getfile(path), encoding="utf-8", errors="replace", newline="") as h:
         for row_no, row in enumerate(csv.reader(h, delimiter="\t"), 1):
             if len(row) != 3:
-                issues["unimorph_inflection_malformed"] += 1
+                issues[f"unimorph_inflection_field_count_{len(row)}"] += 1
+                flag_review("unimorph",path,row_no,"\t".join(row),"Expected three tab-separated fields.")
                 continue
             lemma, form, features = [x.strip() for x in row]
             if not lemma or not form:
@@ -183,7 +193,8 @@ def unimorph_derivations():
             reader = itertools.chain([first], reader) if first else reader
         for row_no, row in enumerate(reader, 2 if header_detected else 1):
             if len(row) != 4:
-                issues["unimorph_derivation_malformed"] += 1
+                issues[f"unimorph_derivation_field_count_{len(row)}"] += 1
+                flag_review("unimorph",path,row_no,"\t".join(row),"Expected four tab-separated fields.")
                 continue
             base, derived, pos_change, affix = [x.strip() for x in row]
             if not base or not derived:
@@ -206,7 +217,8 @@ def unimorph_segmentations():
     with open(getfile(path), encoding="utf-8", errors="replace", newline="") as h:
         for row_no, row in enumerate(csv.reader(h, delimiter="\t"), 1):
             if len(row) != 4:
-                issues["unimorph_segmentation_malformed"] += 1
+                issues[f"unimorph_segmentation_field_count_{len(row)}"] += 1
+                flag_review("unimorph",path,row_no,"\t".join(row),"Expected four tab-separated fields.")
                 continue
             lemma, form, features, segmentation = [x.strip() for x in row]
             segments = [x for x in segmentation.split("|") if x]
@@ -348,6 +360,9 @@ def main():
                            "open_english_wordnet":"Nested sense schema adapter pending."},
         "note":"Aggregate-only by default. Assertions are unreviewed candidates and are not imported into Boku production data."
     }
+    (OUT/"normalization-review-queue.json").write_text(
+        json.dumps({"source_revision":revision,"items":review_items},indent=2,ensure_ascii=False)+"\n",
+        encoding="utf-8")
     (OUT/"normalization-preview.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     lines=["# Dataset normalization preview","",
            f"- Source revision: {revision}",
@@ -357,7 +372,9 @@ def main():
         lines.append(f"| {k} | {v:,} |")
     lines += ["","## Parser issues",""]
     lines += [f"- {k}: {v:,}" for k,v in sorted(issues.items())] or ["- None detected."]
-    lines += ["","No candidates are automatically accepted. Output contains aggregate counts only unless ASSERTION_JSONL is explicitly set."]
+    lines += ["","## Review queue", "", f"- Items requiring source-row review: {len(review_items):,}", "",
+              "The companion JSON queue contains dataset version, file, row locator, source-row hash and reason, but no source word forms.", "",
+              "No candidates are automatically accepted. Output contains aggregate counts only unless ASSERTION_JSONL is explicitly set."]
     (OUT/"normalization-preview.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
     print(f"Normalized {sum(counts.values()):,} candidate assertions; {sum(issues.values()):,} parser issues.")
 if __name__ == "__main__":

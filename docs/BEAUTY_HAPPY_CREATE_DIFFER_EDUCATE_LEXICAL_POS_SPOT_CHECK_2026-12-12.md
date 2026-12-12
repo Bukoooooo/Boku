@@ -34,7 +34,7 @@
    Source: [procreate](https://en.wiktionary.org/wiki/procreate).
 
 5. **Differently / differentiated:** *Differently* is an adverb built from *different + -ly*. *Differentiated* is both the past tense/past participle of *differentiate* and an adjective with lexicalized senses (including specialized biological form/function and figurative fine distinction). Do not collapse the inflectional verb form and adjective node.  
-   Sources: [differently](https://en.wiktionary.org/wiki/differently), [differentiated](https://en.wiktionary.org/wiki/differentiated), [different](https://en.wiktionary.org/wiki/differentiate).
+   Sources: [differently](https://en.wiktionary.org/wiki/differently), [differentiated](https://en.wiktionary.org/wiki/differentiated), [different](https://en.wiktionary.org/wiki/different).
 
 6. **Educationally / reeducation:** *Educationally* is explicitly *educational + -ly*, adverb. *Reeducation* is explicitly *re- + education*, noun; *re-education* is an alternative spelling. This is not automatically the same edge as *reeducate → reeducation*: keep the documented noun analysis and the separate verb *reeducate = re- + educate*.  
    Sources: [educationally](https://en.wiktionary.org/wiki/educationally), [reeducation](https://en.wiktionary.org/wiki/reeducation), [reeducate](https://en.wiktionary.org/wiki/reeducate), [re-educate (Etymonline)](https://www.etymonline.com/word/re-educate).

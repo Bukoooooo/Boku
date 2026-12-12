@@ -387,7 +387,8 @@ def open_wordnet_definitions():
                     and Path(p).name not in {"frames.json","metadata.json"}]
     synsets={}
     for path in category_paths:
-        obj=json.load(open(getfile(path),encoding="utf-8"))
+        with open(getfile(path),encoding="utf-8") as h:
+            obj=json.load(h)
         for synset_id,record in obj.items():
             if not isinstance(record,dict):
                 continue
@@ -395,9 +396,11 @@ def open_wordnet_definitions():
             if isinstance(definitions,str):
                 definitions=[definitions]
             synsets[synset_id]=(definitions,record,path)
-    synset_senses={}
+
+    synset_senses=defaultdict(list)
     for path in entry_paths:
-        obj=json.load(open(getfile(path),encoding="utf-8"))
+        with open(getfile(path),encoding="utf-8") as h:
+            obj=json.load(h)
         for lemma,pos_map_data in obj.items():
             if not isinstance(pos_map_data,dict):
                 continue
@@ -405,23 +408,28 @@ def open_wordnet_definitions():
                 senses=pos_record.get("sense",[]) if isinstance(pos_record,dict) else []
                 for sense_index,sense in enumerate(senses,1):
                     if not isinstance(sense,dict):
-                        issues["oewn_malformed_sense"] += 1
+                        issues["oewn_malformed_sense"]+=1
+                        flag_review("open_english_wordnet",path,
+                                    f"{lemma}:{pos}:{sense_index}",
+                                    json.dumps(sense,ensure_ascii=False),
+                                    "Sense record is not an object.")
                         continue
                     synset_id=sense.get("synset","")
                     found=synsets.get(synset_id)
                     if not found:
-                        issues["oewn_missing_synset_definition"] += 1
+                        issues["oewn_missing_synset_definition"]+=1
                         flag_review("open_english_wordnet",path,
                                     f"{lemma}:{pos}:{sense_index}",
                                     json.dumps(sense,ensure_ascii=False),
                                     "Sense points to a synset absent from category JSON files.")
                         continue
                     definitions,record,synset_path=found
-                    synset_senses.setdefault(synset_id,[]).append({
-                        "lemma":lemma,"pos":pos,"sense_id":sense.get("id",""),"entry_path":path})
-                    text=" ".join(str(x) for x in definitions if x)
-                    if not text:
-                        issues["oewn_empty_definition"] += 1
+                    sense_info={"lemma":lemma,"pos":pos,"sense_id":sense.get("id",""),
+                                "entry_path":path}
+                    synset_senses[synset_id].append(sense_info)
+                    definition_text=" ".join(str(x) for x in definitions if x)
+                    if not definition_text:
+                        issues["oewn_empty_definition"]+=1
                         flag_review("open_english_wordnet",path,
                                     f"{lemma}:{pos}:{sense_index}",
                                     json.dumps(sense,ensure_ascii=False),
@@ -432,14 +440,64 @@ def open_wordnet_definitions():
                     emit(make_assertion("open_english_wordnet",path,
                         f"{lemma}:{pos}:{sense_index}:{synset_id}",combined,
                         "lexical_definition",lemma,
-                        definition={"text":text,"language":"en","sense_id":sense.get("id",""),
-                                    "source_pos":pos},
+                        definition={"text":definition_text,"language":"en",
+                                    "sense_id":sense.get("id",""),"source_pos":pos},
                         source_fields={"lemma":lemma,"pos":pos,"sense_id":sense.get("id",""),
                                        "synset_id":synset_id,"synset_source_file":synset_path,
                                        "synset_members":record.get("members",[]),
                                        "examples":record.get("example",[]),"ili":record.get("ili","")},
-                        pos_tags=[pos],subject_source_pos=[pos],licence_key="oewn"))
+                        pos_tags=[pos],subject_source_pos=[pos],
+                        subject_sense_id=sense.get("id",""),subject_synset_id=synset_id,
+                        licence_key="oewn"))
 
+    relation_fields=["attribute","domain_topic","similar","also","exemplifies",
+                     "domain_region","hypernym","mero_part","mero_substance",
+                     "mero_member","entails","causes"]
+    for source_synset,(source_defs,source_record,source_path) in synsets.items():
+        source_senses=synset_senses.get(source_synset,[])
+        if not source_senses:
+            continue
+        for relation_field in relation_fields:
+            targets=source_record.get(relation_field,[]) or []
+            if isinstance(targets,str):
+                targets=[targets]
+            for target_index,target_synset in enumerate(targets):
+                target_info=synsets.get(target_synset)
+                target_senses=synset_senses.get(target_synset,[])
+                if not target_info or not target_senses:
+                    issues["oewn_missing_relation_target"]+=1
+                    flag_review("open_english_wordnet",source_path,
+                                f"{source_synset}:{relation_field}:{target_index}",
+                                json.dumps([source_synset,relation_field,target_synset],ensure_ascii=False),
+                                "Synset relation target has no matching synset and lexical sense record.")
+                    continue
+                _target_defs,target_record,target_path=target_info
+                direction="symmetric" if relation_field=="similar" else "subject_to_object"
+                for source_sense in source_senses:
+                    for target_sense in target_senses:
+                        if norm(source_sense["lemma"])==norm(target_sense["lemma"]):
+                            continue
+                        raw=json.dumps([source_synset,source_record,relation_field,target_synset,
+                                        target_record,source_sense,target_sense],ensure_ascii=False)
+                        locator=(f"{source_synset}:{relation_field}:{target_index}:"
+                                 f"{source_sense['sense_id']}:{target_sense['sense_id']}")
+                        emit(make_assertion("open_english_wordnet",source_path,locator,raw,
+                            "semantic_relation",source_sense["lemma"],
+                            object_form=target_sense["lemma"],
+                            relation={"relation_type":relation_field,"direction":direction,
+                                      "semantic_label":relation_field},
+                            source_fields={"source_synset_id":source_synset,
+                                           "target_synset_id":target_synset,
+                                           "source_sense_id":source_sense["sense_id"],
+                                           "target_sense_id":target_sense["sense_id"],
+                                           "target_synset_source_file":target_path},
+                            pos_tags=[source_sense["pos"],target_sense["pos"]],
+                            subject_source_pos=[source_sense["pos"]],
+                            object_source_pos=[target_sense["pos"]],
+                            subject_sense_id=source_sense["sense_id"],
+                            subject_synset_id=source_synset,
+                            object_sense_id=target_sense["sense_id"],
+                            object_synset_id=target_synset,licence_key="oewn"))
 
 def linguabase_family_candidates():
     path="Linguabase/word_families/word_families.full.parquet"
@@ -518,7 +576,7 @@ def main():
         "assertion_jsonl_written":bool(out_path),
         "automatic_approval":False,
         "blocked_sources":{"etymology_db":"The actual etymology relationship export is absent from the private repository.",
-                           "open_english_wordnet":"Sense-linked definitions now parsed; semantic relation adapter remains pending."},
+                           "open_english_wordnet":"Sense-linked definitions and synset semantic relations are parsed; sense-level assertions remain unreviewed."},
         "note":"Aggregate-only by default. Assertions are unreviewed candidates and are not imported into Boku production data."
     }
     (OUT/"normalization-review-queue.json").write_text(

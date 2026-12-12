@@ -579,3 +579,12 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 
 
 - Verified the full corrected boundary-preassessment stage in workflow [#1165](https://github.com/Bukoooooo/Boku/actions/runs/48791014585): 61/61 workflow steps passed, all 195 proposals received linked research notes, 71 structured preassessments were applied, and no human adjudications or production edges were created.
+
+
+## 2026-12-12 | Necessary-family lexical and POS spot check
+
+- Added `docs/NECESSARY_FAMILY_LEXICAL_SPOT_CHECK_2026-12-12.md` with source-led checks of `necessitous`, `necessitously`, and `unnecessariness`, plus a renewed check of `necessitate`.
+- Confirmed `necessitous` is an adjective and Collins explicitly lists `necessitously` as its adverb; preserve the French `nécessiteux` history and do not overstate a modern English suffix analysis.
+- Confirmed `unnecessariness` is a noun derived from `unnecessary`, with historical dictionary attestations (1755–1860) and contemporary published usage. Its rarity and absence from OEWN remain separate inclusion considerations.
+- Oxford and Etymonline trace `necessitate` through Medieval Latin `necessitatus/necessitare` from Latin `necessitas`; this does not establish direct English derivation from the English noun `necessity`. Keep the MorphyNet edge as a source-attested candidate pending human review.
+- No vocabulary entries, POS metadata, family edges, approvals, or production data were changed. `main` remains untouched.

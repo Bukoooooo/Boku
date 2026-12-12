@@ -313,3 +313,15 @@ The successful derivation audit artifact contains 4,606 review items, with the f
 | MorphyNet-only directed pair | 1 | Preserve as a source-specific candidate; investigate why UniMorph lacks it. |
 
 The 2,359 Fixie items sum to 1,617 ambiguous-class rows, 727 inflectional-only/MorphyNet-match conflicts and 15 derivational-only rows without an exact MorphyNet match. Queue records contain source locators and hashes, not lexical forms. No item is approved automatically.
+
+
+## Boku WordCard family-model compatibility audit (2026-12-13)
+
+Read-only inspection of the current `main` branch's `word-families.json`, `word-card.js` and family-rendering code in `index.html` shows that the current UI model is group-based rather than relation-based:
+
+- `word-families.json` stores each group as a `base` plus a flat `words` list.
+- WordCard adapts each word to `relationships.familyGroupIds`; the current renderer uses those group IDs to show every other member of each group as a link.
+- The renderer does not retain or display the specific relation between two members, relation direction, source dataset, source row, POS transition, confidence/review status, or whether the connection is inflectional, derivational, semantic, or historical.
+- Existing curated groups contain heterogeneous examples such as `act / react / reaction`, so the current group membership must not be interpreted as a verified derivational relation.
+
+**Integration implication:** Do not directly replace or bulk-expand `word-families.json` with the normalized candidate assertions. Keep the research graph as typed, provenance-preserving edges (including direction, POS, source lineage, and review state). A later, separately approved presentation layer can derive WordCard family links from only accepted edges and decide how to display multiple relation types. The existing group JSON and WordCard UI remain untouched during this research phase.

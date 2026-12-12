@@ -21,6 +21,9 @@ OUT = Path("dataset-audit")
 OUT.mkdir(exist_ok=True)
 api = HfApi(token=TOKEN)
 revision = api.dataset_info(REPO).sha
+schema_obj=json.loads(Path("schemas/dataset-assertion.schema.json").read_text(encoding="utf-8"))
+Draft202012Validator.check_schema(schema_obj)
+schema_validator=Draft202012Validator(schema_obj)
 
 LICENCES = {
     "morphynet": "CC-BY-SA-3.0",

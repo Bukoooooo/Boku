@@ -92,6 +92,7 @@ Source: Online Etymology Dictionary, [inseparable](https://www.etymonline.com/wo
 - Douglas Harper, Online Etymology Dictionary, [separable](https://www.etymonline.com/word/separable).
 - Douglas Harper, Online Etymology Dictionary, [inseparable](https://www.etymonline.com/word/inseparable).
 - Douglas Harper, Online Etymology Dictionary, [inseparability](https://www.etymonline.com/word/inseparability).
+- Wiktionary, [separative](https://en.wiktionary.org/wiki/separative), [separatively](https://en.wiktionary.org/wiki/separatively), [separatory](https://en.wiktionary.org/wiki/separatory), [separatistic](https://en.wiktionary.org/wiki/separatistic), [separably](https://en.wiktionary.org/wiki/separably), [separableness](https://en.wiktionary.org/wiki/separableness), [separability](https://en.wiktionary.org/wiki/separability), and [separateness](https://en.wiktionary.org/wiki/separateness).
 
 
 ## Full curated-group membership extension

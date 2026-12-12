@@ -214,12 +214,11 @@ Implemented in the draft normalizer:
 - Fixie affix/morpheme definition records.
 - Linguabase full word-keyed lexical definitions.
 
-Not yet implemented:
-- Open English WordNet synset/lexical-entry joining and sense-level definition/semantic relation adapters.
-- Linguabase broad family candidates and CatVar cluster candidates.
-- Fixie compact lexicon root records as a standalone root dictionary.
+Remaining adapter/validation work:
 - Historical etymology, blocked by the missing Etymology-DB relation export.
 - Cross-source normalized assertion deduplication and semantic validation.
+- Deeper sense-level relation quality checks for WordNet and resolution of missing synset targets.
+- Optional Fixie compact-lexicon root metadata extraction; current root candidates are extracted from Fixie segmentation roles and MorphoSeg Base/Root roles.
 
 A separate nested-JSON inspection workflow is now examining Fixie's compact lexicon and Open English WordNet's entry/synset JSON structures without exporting lexical keys or values. This will inform the next adapters.
 

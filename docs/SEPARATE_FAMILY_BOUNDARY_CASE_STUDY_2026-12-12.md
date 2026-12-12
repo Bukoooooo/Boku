@@ -93,4 +93,46 @@ Source: Online Etymology Dictionary, [inseparable](https://www.etymonline.com/wo
 - Douglas Harper, Online Etymology Dictionary, [inseparable](https://www.etymonline.com/word/inseparable).
 - Douglas Harper, Online Etymology Dictionary, [inseparability](https://www.etymonline.com/word/inseparability).
 
+
+## Full curated-group membership extension
+
+The current curated `separate` group contains 30 forms, substantially more than the original eight-form named-family seed. The following table classifies the additional membership items. This is a lexical and relation-type audit, not an approval of all 30 as learner-facing dictionary lemmas.
+
+| Curated form | POS / status | Source-led classification | Review treatment |
+|---|---|---|---|
+| separate | verb / adjective | Borrowed from Old French/Latin; noun/adjective/verb uses need distinct POS nodes. | Family anchor with POS-specific senses. |
+| separates | verb form / possible plural noun | Third-person singular present of separate; may also be a noun use meaning separate items. | Inflectional form by default; check exact POS in Boku. |
+| separated | verb form / adjective | Past tense and past participle of separate; also lexicalized adjective use. | Keep inflectional and adjective senses distinct. |
+| separating | verb form / gerund | Present participle and verbal noun of separate. | Inflectional/verbal-noun layer, not a new derivational lemma by default. |
+| separation | noun | Old French/Latin borrowing from separatio. | Historical borrowing relation, not automatic English separate + -ation. |
+| separations | noun plural | Plural inflection of separation. | Inflectional plural, not derivation. |
+| separately | adverb | Separate#adjective + -ly. | Clear English adverb formation. |
+| separateness | noun | Separate#adjective + -ness. | Clear English adjective-to-noun formation. |
+| separableness | noun | Separable#adjective + -ness (Wiktionary). | Clear but uncommon/technical derivative; confirm dictionary inclusion policy. |
+| separable | adjective | Entered through French/Latin separabilis. | Borrowing/history relation; do not automatically form from English separate. |
+| separably | adverb | Separable#adjective + -ly (Wiktionary). | Clear adverb formation. |
+| separability | noun | Means “property of being separable”; Wiktionary confirms the lexical item but does not state the exact immediate derivational segmentation in the entry. | Candidate separable + -ity; retain immediate-base status as provisional. |
+| inseparable | adjective | Latin inseparabilis, in- + separabilis, via French/Latin history. | Historical borrowing with transparent prefix structure. |
+| inseparably | adverb | Inseparable#adjective + -ly. | Clear adverb formation. |
+| inseparability | noun | Noun denoting the state of being inseparable. | Candidate inseparable + -ity; verify exact source/formation before approval. |
+| separatism | noun | English formation from separate + -ism. | Suffixal derivative; preserve political/social sense. |
+| separatist | noun / adjective | English formation from separate + -ist. | Suffixal derivative; POS-specific. |
+| separatists | noun plural | Plural inflection of separatist. | Inflectional plural, not derivation. |
+| separator | noun | Latin-form agent noun from separare; historical borrowing/formation. | Do not assume it is a newly coined English separate + -or derivative. |
+| separators | noun plural | Plural inflection of separator. | Inflectional plural. |
+| separative | adjective | From Latin separativus (Wiktionary). | Latin borrowing, not an English separate + -ive formation. |
+| separatively | adverb | Separative#adjective + -ly (Wiktionary); rare. | Valid but rare adverb; low priority for learner-facing inclusion. |
+| separativeness | noun | Candidate separative#adjective + -ness. | Rare; keep pending direct lexical source confirmation. |
+| separatory | adjective / noun | Wiktionary explicitly gives separate + -ory; noun use is obsolete/technical. | English derivative with technical/obsolete noun sense; do not merge POS. |
+| separatistic | adjective | Wiktionary explicitly gives separatist + -ic. | Clear derivative of separatist, rare/technical. |
+| separationist | noun | English formation from separation + -ist. | Noun based on the borrowed noun separation, not directly on separate. |
+| separationists | noun plural | Plural inflection of separationist. | Inflectional plural. |
+| separationism | noun | Related political/ideological formation in the separation branch; exact immediate base requires source/POS verification. | Keep pending; do not infer separationist + -ism from spelling alone. |
+| separatrix | noun | Latin/late Latin feminine agent noun from separare; technical mathematical use. | Historical technical borrowing, not a modern English suffixal derivative. |
+| separatenesses | noun plural | Plural inflection of separateness. | Inflectional plural; normally exclude from lemma-level family display. |
+
+### What this reveals about the flat curated group
+
+The group mixes English derivation, historical borrowing, prefixal/borrowed historical structure, inflections/participles, and rare/technical forms. A learner-facing family card should not show every item as an equal “family word.” It should prioritize current lemmas and transparent English derivatives, while placing inflections in grammar/word-form views and historical borrowings or technical forms in clearly labelled related-word sections. The family graph must preserve immediate bases and relation types.
+
 Accessed 2026-12-12. These references support historical etymology, not automatic approval of Boku graph edges.

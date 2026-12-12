@@ -354,7 +354,7 @@
     {
       "family_id": "create",
       "etymological_base": "Latin creare (make, bring forth, produce)",
-      "interpretation": "Create derives from Latin creare. Creation entered through French/Latin as a noun of action from creare; creator is a Latin agent-noun borrowing; creative is an English formation from create + -ive; creativity is creative + -ity. Recreate (create anew) contains English re- + create, while recreation has a separate historical path through Latin recreatio/recreare and a distinct refreshment sense. Keep the senses of recreate/recreation separate.",
+      "interpretation": "Create derives from Latin creare. Creation entered through French/Latin as a noun of action from creare; creator is a Latin agent-noun borrowing; creative is an English formation from create + -ive; creativity is creative + -ity. Recreate (create anew) contains English re- + create, while recreation has a separate historical path through Latin recreatio/recreare and a distinct refreshment sense. Keep the senses of recreate/recreation separate. Recreational is recreation + -al, with recreationally as its adverb. Uncreative is un- + creative; uncreativeness is based on uncreative. Creationism is creation + -ism; creationist is a related noun/adjective.",
       "review_recommendation": "Use create as a modern English anchor for transparent derivatives such as creative and recreate. Retain creation and creator as historical borrowing branches; keep the two senses of recreation distinct. Do not classify creator as a simple English -or derivative or infer direct edges solely from shared spelling.",
       "human_decision": "pending",
       "sources": [
@@ -387,13 +387,38 @@
           "source_name": "Online Etymology Dictionary: recreate",
           "url": "https://www.etymonline.com/word/recreate",
           "claim": "Re-create means create anew and is formed from re- + create; recreation also has an older Latin recreare path."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: recreational",
+          "url": "https://www.etymonline.com/word/recreational",
+          "claim": "Recreational is recreation + -al; recreationally is listed as a related form."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: creationism",
+          "url": "https://www.etymonline.com/word/creationism",
+          "claim": "Creationism is creation + -ism."
+        },
+        {
+          "source_name": "Wiktionary: uncreative",
+          "url": "https://en.wiktionary.org/wiki/uncreative",
+          "claim": "Uncreative is un- + creative."
+        },
+        {
+          "source_name": "Wiktionary: uncreativeness",
+          "url": "https://en.wiktionary.org/wiki/uncreativeness",
+          "claim": "Uncreativeness is a noun in the uncreative family; candidate base uncreative + -ness."
+        },
+        {
+          "source_name": "Wiktionary: creationist",
+          "url": "https://en.wiktionary.org/wiki/creationist",
+          "claim": "Creationist is recorded as a noun/adjective in the creation family."
         }
       ]
     },
     {
       "family_id": "different",
       "etymological_base": "Latin differre (dis- apart + ferre carry), with the stem different-",
-      "interpretation": "Differ derives from Old French differer and Latin differre. Different and difference entered through Old French/Latin histories; differentiate derives through Medieval Latin differentiare from Latin differentia; differentiation is a noun of action from differentiate. Undifferentiated is un- + the past participle of differentiate. Differential and indifferent have separate Latin/Medieval Latin histories. Do not infer direct English suffixation from differ to different or difference. Differently is explicitly different + -ly.",
+      "interpretation": "Differ derives from Old French differer and Latin differre. Different and difference entered through Old French/Latin histories; differentiate derives through Medieval Latin differentiare from Latin differentia; differentiation is a noun of action from differentiate. Undifferentiated is un- + the past participle of differentiate. Differential and indifferent have separate Latin/Medieval Latin histories. Do not infer direct English suffixation from differ to different or difference. Differently is explicitly different + -ly. Differentiator is an agent/instrument noun in the differentiate family; differentially is based on differential; differentiable is a derivative in the differentiate family. Indifference entered as a Latin abstract-noun borrowing; indifferently is indifferent + -ly.",
       "review_recommendation": "Preserve different and difference as borrowing/history-linked forms; retain differentiation from differentiate and undifferentiated as a typed prefix-plus-participle form. Keep POS and relation types distinct. All decisions remain pending. Preserve different#adjective → differently#adverb as a direct adjective-to-adverb branch.",
       "human_decision": "pending",
       "sources": [
@@ -431,13 +456,38 @@
           "source_name": "Wiktionary: differently",
           "url": "https://en.wiktionary.org/wiki/differently",
           "claim": "Differently is explicitly analyzed as different + -ly."
+        },
+        {
+          "source_name": "Wiktionary: differentiator",
+          "url": "https://en.wiktionary.org/wiki/differentiator",
+          "claim": "Differentiator is an agent/instrument noun in the differentiate family."
+        },
+        {
+          "source_name": "Wiktionary: differentially",
+          "url": "https://en.wiktionary.org/wiki/differentially",
+          "claim": "Differentially is an adverb in the differential family."
+        },
+        {
+          "source_name": "Wiktionary: differentiable",
+          "url": "https://en.wiktionary.org/wiki/differentiable",
+          "claim": "Differentiable is an adjective in the differentiate family."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: indifference",
+          "url": "https://www.etymonline.com/word/indifference",
+          "claim": "Indifference entered from Latin indifferentia, an abstract noun from indifferentem."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: indifferently",
+          "url": "https://www.etymonline.com/word/indifferently",
+          "claim": "Indifferently is indifferent + -ly."
         }
       ]
     },
     {
       "family_id": "educate",
       "etymological_base": "Latin educare (bring up, rear, educate), related to educere (lead out)",
-      "interpretation": "Educate derives from Latin educare. Education entered through French/Latin as a noun of action from educare; educator is a Latin agent noun; educative uses the Latin past-participial stem + -ive; educational is education + -al. Educable entered from French, and educability is educable + -ity. Uneducated is un- + the past participle; miseducate is mis- + educate; re-educate is re- + educate.",
+      "interpretation": "Educate derives from Latin educare. Education entered through French/Latin as a noun of action from educare; educator is a Latin agent noun; educative uses the Latin past-participial stem + -ive; educational is education + -al. Educable entered from French, and educability is educable + -ity. Uneducated is un- + the past participle; miseducate is mis- + educate; re-educate is re- + educate. Miseducation is mis- + education; re-educate is re- + educate (also reeducate); re-education/reeducation is the corresponding noun branch.",
       "review_recommendation": "Keep education and educator in historical borrowing relations, distinct from English derivatives. Preserve the French-borrowed educable base and typed participial relations for educated/uneducated. No flat direct-edge chain; all decisions remain pending.",
       "human_decision": "pending",
       "sources": [
@@ -480,6 +530,21 @@
           "source_name": "Online Etymology Dictionary: miseducate",
           "url": "https://www.etymonline.com/word/miseducate",
           "claim": "Miseducate is mis- + educate."
+        },
+        {
+          "source_name": "Wiktionary: miseducation",
+          "url": "https://en.wiktionary.org/wiki/miseducation",
+          "claim": "Miseducation is mis- + education."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: re-educate",
+          "url": "https://www.etymonline.com/word/re-educate",
+          "claim": "Re-educate is re- + educate; reeducate is an alternative spelling and re-education is a related form."
+        },
+        {
+          "source_name": "Wiktionary: reeducation",
+          "url": "https://en.wiktionary.org/wiki/reeducation",
+          "claim": "Reeducation is a noun in the re-education family."
         }
       ]
     },
@@ -565,7 +630,7 @@
     {
       "family_id": "happy",
       "etymological_base": "Middle English hap (chance, fortune), from Old Norse happ, plus English -y",
-      "interpretation": "Happy originally meant lucky or favored by fortune, from hap + -y. Happily is happy + -ly; happiness is happy + -ness; unhappy is un- + happy; unhappiness is unhappy + -ness. Unhappily has two source-supported analyses: un- + happily or unhappy + -ly. Preserve both immediate-base possibilities.",
+      "interpretation": "Happy originally meant lucky or favored by fortune, from hap + -y. Happily is happy + -ly; happiness is happy + -ness; unhappy is un- + happy; unhappiness is unhappy + -ness. Unhappily has two source-supported analyses: un- + happily or unhappy + -ly. Preserve both immediate-base possibilities. Unhappiness is unhappy + -ness, not directly happy + -ness.",
       "review_recommendation": "Use happy as the English anchor for its suffixal and prefixal derivatives. Keep hap as etymological context, not a direct modern English derivation edge, and preserve both possible analyses of unhappily. All decisions remain pending.",
       "human_decision": "pending",
       "sources": [
@@ -593,13 +658,18 @@
           "source_name": "Online Etymology Dictionary: unhappily",
           "url": "https://www.etymonline.com/word/unhappily",
           "claim": "Unhappily is from un- + happily or from unhappy + -ly; preserve both immediate-base analyses."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: unhappiness",
+          "url": "https://www.etymonline.com/word/unhappiness",
+          "claim": "Unhappiness is unhappy + -ness."
         }
       ]
     },
     {
       "family_id": "possible",
       "etymological_base": "Latin possibilis (that can be done), from posse (be able)",
-      "interpretation": "Possible entered through Old French from Latin possibilis. Possibly is possible + -ly. Possibility entered through Old French from Latin possibilitas; it is not automatically a modern English possible + -ity formation. Impossible entered through Old French from Latin impossibilis, with Latin in- + possibilis; impossibility has a source-supported English -ity analysis but may also reflect a French model. Potential shares a deeper Latin background but is not a direct derivative of possible.",
+      "interpretation": "Possible entered through Old French from Latin possibilis. Possibly is possible + -ly. Possibility entered through Old French from Latin possibilitas; it is not automatically a modern English possible + -ity formation. Impossible entered through Old French from Latin impossibilis, with Latin in- + possibilis; impossibility has a source-supported English -ity analysis but may also reflect a French model. Potential shares a deeper Latin background but is not a direct derivative of possible. Possibleness and impossibleness are rare abstract nouns based on possible and impossible respectively; keep them low priority and do not assume learner-facing inclusion.",
       "review_recommendation": "Use possible as the modern English anchor for the clear -ly branch. Keep possibility as a borrowing/history relation, and preserve the alternative French model for impossibility. Store the shared Latin root for potential separately. All decisions remain pending.",
       "human_decision": "pending",
       "sources": [
@@ -617,13 +687,23 @@
           "source_name": "Online Etymology Dictionary: impossible",
           "url": "https://www.etymonline.com/word/impossible",
           "claim": "Impossible derives from Latin impossibilis, from in- + possibilis."
+        },
+        {
+          "source_name": "Wiktionary: possibleness",
+          "url": "https://en.wiktionary.org/wiki/possibleness",
+          "claim": "Possibleness is a rare noun in the possible family."
+        },
+        {
+          "source_name": "Wiktionary: impossibleness",
+          "url": "https://en.wiktionary.org/wiki/impossibleness",
+          "claim": "Impossibleness is a rare noun in the impossible family."
         }
       ]
     },
     {
       "family_id": "value",
       "etymological_base": "Latin valere (be strong, be worth), through Old French valoir/value",
-      "interpretation": "Value entered through Old French value from valoir, ultimately Latin valere. Valuation derives through French valuation from valuer/valoir. Devaluation is de- + valuation, while devalue is a back-formation from devaluation. Valuable, invaluable, evaluate, and related formations require their own source-backed branches rather than a single direct link to value.",
+      "interpretation": "Value entered through Old French value from valoir, ultimately Latin valere. Valuation derives through French valuation from valuer/valoir. Devaluation is de- + valuation, while devalue is a back-formation from devaluation. Valuable, invaluable, evaluate, and related formations require their own source-backed branches rather than a single direct link to value. Evaluator is an agent/instrument noun from evaluate; keep it separate from evaluator as a generic family member unless POS and sense are confirmed.",
       "review_recommendation": "Represent value as the shared historical base, but preserve the borrowing, prefixal, and back-formation paths. In particular, do not assume devalue directly generated devaluation or that every evaluate-related form is a simple suffix attachment to value.",
       "human_decision": "pending",
       "sources": [
@@ -691,13 +771,18 @@
           "source_name": "Online Etymology Dictionary: re-evaluate",
           "url": "https://www.etymonline.com/word/re-evaluate",
           "claim": "Re-evaluate is re- + evaluate."
+        },
+        {
+          "source_name": "Wiktionary: evaluator",
+          "url": "https://en.wiktionary.org/wiki/evaluator",
+          "claim": "Evaluator is an agent/instrument noun in the evaluate family."
         }
       ]
     },
     {
       "family_id": "employ",
       "etymological_base": "Old French emploiier/employer, from Latin implicare (enfold, involve)",
-      "interpretation": "Employ entered through Old French emploiier from Latin implicare. Employment is employ + -ment; employer is an agent noun from employ; employee is employ + -ee, formed on the model of French employé; employé itself is a French borrowing, noun use of the past participle of employer. Employable is listed as a related form and needs its own direct formation check. Unemployment is un- + employment; reemployment is re- + employment.",
+      "interpretation": "Employ entered through Old French emploiier from Latin implicare. Employment is employ + -ment; employer is an agent noun from employ; employee is employ + -ee, formed on the model of French employé; employé itself is a French borrowing, noun use of the past participle of employer. Employable is listed as a related form and needs its own direct formation check. Unemployment is un- + employment; reemployment is re- + employment. Unemployable is un- + employable; employability is employable + -ity; reemployment is re- + employment.",
       "review_recommendation": "Use employ as the modern English anchor for transparent derivatives, while retaining the older French/Latin borrowing history. Keep employee's -ee branch distinct from the French-borrowed employé and the employer -er branch. Preserve noun-based prefixal paths for unemployment and reemployment.",
       "human_decision": "pending",
       "sources": [
@@ -745,6 +830,21 @@
           "source_name": "Online Etymology Dictionary: employe",
           "url": "https://www.etymonline.com/word/employe",
           "claim": "Employé is a French borrowing, noun use of the past participle of employer."
+        },
+        {
+          "source_name": "Wiktionary: unemployable",
+          "url": "https://en.wiktionary.org/wiki/unemployable",
+          "claim": "Unemployable is an adjective in the employ family."
+        },
+        {
+          "source_name": "Wiktionary: employability",
+          "url": "https://en.wiktionary.org/wiki/employability",
+          "claim": "Employability is employable + -ity."
+        },
+        {
+          "source_name": "Wiktionary: reemployment",
+          "url": "https://en.wiktionary.org/wiki/reemployment",
+          "claim": "Reemployment is re- + employment."
         }
       ]
     },

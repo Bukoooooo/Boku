@@ -775,3 +775,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Confirmed `reproduction` as a noun of action from `reproduce`; retained `reproductible = reproduction + -able` separately from `reproduceable = reproduce + -able`, and `reproducibility = reproducible + -ity`.
 - Exact active-file lookup: `reproduction#noun` and `reproduce#verb` are present; `reproductive`, `reproductively`, `reproductible`, `reproducibility`, and `reproducible` are absent from active vocabulary and POS metadata.
 - Updated `docs/LEXICAL_POS_VALIDATION_PROGRESS_2026-12-12.md`. All findings remain research-only; no vocabulary, metadata, family edges, human decisions, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Decide / move remaining lexical/POS gaps
+
+- Added `docs/DECIDE_MOVE_REMAINING_LEXICAL_POS_GAPS_SPOT_CHECK_2026-12-12.md` to close three open source checks: `decisional`, `indecisively`, and `remover`.
+- Confirmed `decisional` is an adjective from `decision + -al`; `indecisively` is an adverb from `indecisive + -ly`; and `remover` is a noun from `remove + -er`. Preserved the POS/sense distinction between decisional and decisive and the multiple person/thing senses of remover.
+- Exact active-file lookup: all three target spellings are absent from Boku vocabulary and POS metadata; `decision#noun` and `remove#verb` are present, while `indecisive` is absent.
+- Updated the lexical/POS validation progress index. No words, metadata, edges, approvals, production data, or `main` changes.

@@ -216,7 +216,7 @@ def morphynet():
             if typ in {"prefix","suffix"} and affix:
                 affix_rows.setdefault((typ,affix),(row_no,"\t".join(row),base_pos,derived_pos))
     for (role,affix),(row_no,raw,base_pos,derived_pos) in affix_rows.items():
-        emit(make_assertion("morphynet",path,f"{row_no}:affix:{role}:{affix}",raw,
+        emit(make_assertion("morphynet",path,f"{row_no}:affix:{role}",raw,
             "morpheme_entry",affix,
             morpheme={"role":role,"canonical_form":norm(affix),"affix_class":role},
             source_fields={"affix":affix,"type":role,"base_pos":base_pos,"derived_pos":derived_pos},

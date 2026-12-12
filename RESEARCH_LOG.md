@@ -1033,3 +1033,11 @@ Added `docs/EMPLOY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Six of fifte
 - Six forms are active, all with POS metadata; eleven are absent from both active vocabulary and metadata.
 - Preserved the noun-based `development → developmental → developmentally` branch, the distinct verb `redevelop` and noun `redevelopment` branches, and the separate participial forms `undeveloped` / `underdeveloped`.
 - No vocabulary, metadata, memberships, graph edges, human decisions, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Play-family lexical/POS audit
+
+- Added `docs/PLAY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` with fourteen exact vocabulary/POS checks and source-led immediate-base distinctions.
+- Active: `play` (noun/verb), `player` (noun), `playing` (noun/verb), and `played` (adjective/verb); all have POS metadata. Ten are absent from both active vocabulary and metadata.
+- Preserved the noun-based `play → playful` branch, verb-based `play → playable/player/replay` branch, competing `playability` analyses, and compound `playmate`.
+- No vocabulary, metadata, memberships, graph edges, human decisions, approvals, production data, or `main` changes.

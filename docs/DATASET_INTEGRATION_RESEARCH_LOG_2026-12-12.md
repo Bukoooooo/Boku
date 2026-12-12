@@ -615,3 +615,8 @@ References: https://www.linguabase.org/sample-data.html ; https://huggingface.co
 ## Branch isolation check (2026-12-13)
 
 The research branch remains separate from `main`. During this work, `main` advanced independently by one user commit, `6e2fb7963dc274bce03b452884147092207045a6` (`Add Boku Pulse neon gradient theme (#89)`). Current comparison: research branch is 264 commits ahead and 1 behind; merge base remains `0f0f96d01d38cfa806ff9b3550865b77b8f26e63`. No merge, rebase, cherry-pick, production edit or publication was performed. Leave the new main-branch theme change untouched until explicit authorization to synchronize branches.
+
+
+### Etymology-DB schema 1.1.0 rerun verified
+
+Workflow run `49037462208` completed successfully after the schema 1.1.0 change. It again produced 330,467 candidate assertions, zero schema failures and 9,319 locator/hash-only review items with the same breakdown: 7,077 missing English subject records, 2,189 absent/inconsistent related IDs and 53 empty non-structural related terms. The dedicated adapter remains aggregate-only; no raw lexical data was exported.

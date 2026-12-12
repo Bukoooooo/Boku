@@ -388,3 +388,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Produce-family lexical/POS coverage audit
 
 `PRODUCE_FAMILY_LEXICAL_POS_COVERAGE_AUDIT_2026-12-12.md` reconciles nine expected forms: eight active in Boku with POS metadata and one absent (*reproducible*). It records Oxford/Longman POS evidence, preserves Latin/French borrowing history, and distinguishes the noun-based *re- + production* path from the alternative historical account. The spellings *reproducible*, *reproduceable*, and *reproductible* remain distinct. No missing word was imported and no graph edge was approved.
+
+
+## Possible-family Oxford/Cambridge POS and sense corroboration
+
+`POSSIBLE_FAMILY_OXFORD_CAMBRIDGE_POS_AND_SENSE_CORROBORATION_2026-12-12.md` adds independent Oxford and Cambridge confirmation of adjective, adverb, and noun uses across *possible*, *possibly*, *possibility*, *impossible*, *the impossible*, and *impossibility*. Exact Boku reconciliation confirms four core forms active with POS metadata and four additional seed forms absent. The note distinguishes the abstract noun *impossibility* from the substantivized phrase *the impossible*, preserves borrowing history, and treats dictionary word-family groupings as lexical association rather than proof of direct derivation. No words, metadata, memberships, graph edges, or approvals changed.

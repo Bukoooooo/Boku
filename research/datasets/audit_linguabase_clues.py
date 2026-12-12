@@ -70,11 +70,15 @@ def audit_tier(tier):
     duplicate_conflicting_keys = set()
     duplicate_identical_keys = set()
     clue_stats = {c: {"usable": 0, "n_a": 0, "empty": 0, "stars": Counter(),
-                      "lengths": [], "word_counts": [], "over_200_chars": 0,
-                      "over_500_chars": 0, "over_1000_chars": 0}
+                      "lengths": [], "word_counts": [], "over_8_words": 0,
+                      "over_200_chars": 0, "over_500_chars": 0, "over_1000_chars": 0}
                   for c in clue_columns}
     rows_with_any_clue = 0
     rows_without_usable_clues = 0
+    words_with_usable_clue = set()
+    outlier_review_items = []
+    outlier_rows = set()
+    outlier_clue_cells = 0
     duplicate_clue_cells_within_row = 0
     sense_list_lengths = []
     sense_word_list_lengths = []
@@ -129,6 +133,7 @@ def audit_tier(tier):
                 })
 
             row_has_clue = False
+            outlier_columns = []
             seen_in_row = set()
             for column in clue_columns:
                 value = data[column][i]
@@ -152,10 +157,14 @@ def audit_tier(tier):
                     continue
                 stats["usable"] += 1
                 stats["lengths"].append(len(clean))
-                stats["word_counts"].append(len(clean.split()))
+                clue_word_count = len(clean.split())
+                stats["word_counts"].append(clue_word_count)
+                stats["over_8_words"] += clue_word_count > 8
                 stats["over_200_chars"] += len(clean) > 200
                 stats["over_500_chars"] += len(clean) > 500
                 stats["over_1000_chars"] += len(clean) > 1000
+                if len(clean) > 200 or clue_word_count > 8:
+                    outlier_columns.append(column)
                 row_has_clue = True
                 clue_key = norm(clean)
                 if clue_key in seen_in_row:
@@ -163,8 +172,19 @@ def audit_tier(tier):
                 seen_in_row.add(clue_key)
             if row_has_clue:
                 rows_with_any_clue += 1
+                words_with_usable_clue.add(key_word)
             else:
                 rows_without_usable_clues += 1
+            if outlier_columns:
+                outlier_clue_cells += len(outlier_columns)
+                outlier_rows.add(row_no)
+                outlier_review_items.append({
+                    "source_file": path,
+                    "source_record_locator": f"row:{row_no}",
+                    "source_record_hash": row_hash,
+                    "reason": "Clue length or word-count outlier in field(s): " + ", ".join(outlier_columns),
+                    "status": "needs_review"
+                })
 
     for key, extra_rows in duplicate_queue.items():
         all_rows = [first_queue_item[key]] + extra_rows
@@ -174,6 +194,7 @@ def audit_tier(tier):
         for item in all_rows:
             review_items.append({**item, "reason": reason, "status": "needs_review"})
 
+    review_items.extend(outlier_review_items)
     clue_report = {}
     for column, stats in clue_stats.items():
         lengths = stats.pop("lengths")
@@ -209,6 +230,10 @@ def audit_tier(tier):
         "max_meaning_rows_per_word": max(meanings_per_word.values(), default=0),
         "rows_with_any_usable_clue": rows_with_any_clue,
         "rows_without_usable_clues": rows_without_usable_clues,
+        "target_words_without_any_usable_clue": len(words - words_with_usable_clue),
+        "rows_with_outlier_clues": len(outlier_rows),
+        "outlier_clue_cells": outlier_clue_cells,
+        "outlier_review_queue_items": len(outlier_review_items),
         "duplicate_clue_cells_within_row": duplicate_clue_cells_within_row,
         "sense_list_length": {"median": median(sense_list_lengths) if sense_list_lengths else None,
                               "max": max(sense_list_lengths) if sense_list_lengths else None},
@@ -235,6 +260,7 @@ def main():
         "coverage_comparison": {
             "core_only_target_words": len(tier_words["core"] - tier_words["full"]),
             "full_only_target_words": len(tier_words["full"] - tier_words["core"]),
+            "neither_tier_target_words": len(TARGETS - (tier_words["core"] | tier_words["full"])),
             "shared_target_words": len(tier_words["core"] & tier_words["full"]),
             "core_main_target_words": len(tier_main_words["core"]),
             "full_main_target_words": len(tier_main_words["full"])
@@ -258,9 +284,9 @@ def main():
     for tier in ("core", "full"):
         lines += [f"### {tier}", ""]
         for col, data in reports[tier]["clue_columns"].items():
-            lines.append(f"- {col}: {data['usable']:,} usable; {data['n_a']:,} n/a; {data['empty']:,} empty; max {data['length_chars']['max']} characters; >200 chars: {data['over_200_chars']:,}.")
+            lines.append(f"- {col}: {data['usable']:,} usable; {data['n_a']:,} n/a; {data['empty']:,} empty; max {data['length_chars']['max']} characters; >8 words: {data['over_8_words']:,}; >200 chars: {data['over_200_chars']:,}.")
         lines.append("")
-    lines += [f"- Locator/hash-only duplicate review rows: {len(queues):,}",
+    lines += [f"- Locator/hash-only review rows (duplicate keys plus clue outliers): {len(queues):,}",
               "", "No word forms, sense labels or clue text are included in these reports."]
     (out / "clue-audit.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(json.dumps({"source_revision": HF_REVISION, "target_word_count": len(TARGETS),

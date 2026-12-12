@@ -323,3 +323,12 @@ The final general normalization run `49039902871` completed successfully with 77
 A reproducibility review found several audit scripts using the private Hugging Face repository's moving default revision rather than the reviewed source snapshot. The coverage, nested-JSON, derivation-lineage, Linguabase semantic-table, duplicate-headword, duplicate-payload and family-tier audits are now pinned to source revision 7251b0194967b607fb8126efce2d09b7c068e7ca. The nested-JSON inspection's first rerun exposed a missing Hugging Face API client after the pinning change; that client was restored while keeping file reads pinned, and the subsequent workflow passed.
 
 General normalization rerun 49039902871 passed with 771,594 assertions for 10,993 target words. The added WordNet metrics show all 131,098 relation targets resolved (zero missing), 256,471 in-scope sense-pair combinations considered, and 2,119 same-lemma pairs skipped, yielding 254,352 semantic-relation assertions. The source snapshot remains exact official Open English WordNet 2025-edition.
+
+
+## Linguabase grouping resources: source semantics and parser correction (2026-12-13)
+
+The source READMEs establish three distinct group resources. The 72,802-row categories table is an inverse category-to-members index; its members, members_core and members_loose fields are raw comma-separated strings, not JSON arrays. The grouping audit was corrected to use CSV-aware parsing and compare the full members count against n_members; mismatches are withheld from target-coverage counts and sent to a locator/hash-only queue. Core/loose target coverage is not counted until it can be checked against the validated full member list.
+
+The 197,447-row category_antonyms table is category-level, axis-specific opposition with typed member arrays and 1–7 model-estimated ratings. The 162,942-row opposite_pairs table pairs whole topic pools, not individual word antonyms; its member arrays can be large (up to 969 and 875 items). Neither should be converted into direct word-family or word-antonym edges.
+
+The topics table is a single-tier, grouping/game resource. Its README says repeated (headword,sense) pairs can represent the same idea sourced from multiple topics; retain row identity rather than collapsing these as ordinary duplicate records. Keep verdict, quality estimate, content rating and audience metadata attached. All group resources remain research-only pending parser validation and audience/quality review.

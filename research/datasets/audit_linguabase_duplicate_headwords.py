@@ -31,8 +31,9 @@ def duplicates(dataset_id, path, key_columns, value_columns):
             key=tuple([word]+[norm(data[c][i]) for c in key_columns if c!="word"])
             payload=[data[c][i] for c in key_columns+value_columns]
             raw=json.dumps(payload,ensure_ascii=False,default=str)
-            signature=hashlib.sha256(raw.encode()).hexdigest()
-            record={"row":row_no,"hash":signature}
+            signature_payload=[data[c][i] for c in value_columns]
+            signature=hashlib.sha256(json.dumps(signature_payload,ensure_ascii=False,default=str).encode()).hexdigest()
+            record={"row":row_no,"hash":hashlib.sha256(raw.encode()).hexdigest()}
             if key not in seen:
                 seen[key]={"count":1,"signatures":{signature},"records":[record]}
             else:

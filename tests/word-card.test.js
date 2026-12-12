@@ -157,14 +157,14 @@ test('all inline scripts in index.html remain syntactically valid', () => {
   }
 });
 
-test('renders visible part of speech and the supplied compact speaker PNG', () => {
+test('renders visible part of speech and the original no-waves speaker icon', () => {
   const record = WordCard.createRecord('beautiful', { pos: ['adjective'] }, {
     id: 'v7', word: 'beautiful', chunks: ['Bea', 'Uti', 'Ful']
   });
   const html = WordCard.render(record);
   assert.match(html, /aria-label="Part of speech">Adjective/);
   assert.match(html, /data-audio="v7"/);
-  assert.ok(html.includes('https://i.ibb.co/bR6HL0MT/Sound-Icon1-0.png'));
+  assert.ok(html.includes('data:image/png;base64,'));
   assert.equal(html.includes('>i</span>'), false, 'the old information icon should not be rendered');
 });
 

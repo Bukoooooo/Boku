@@ -6,7 +6,7 @@ Private source revision: `7251b0194967b607fb8126efce2d09b7c068e7ca`
 
 ## Overall progress
 
-**60% complete**
+**70% complete**
 
 This percentage measures research and pipeline readiness, not the percentage of records imported. No production import is approved or performed.
 
@@ -22,7 +22,12 @@ This percentage measures research and pipeline readiness, not the percentage of 
 - Draft normalized assertion schema with positive/negative tests for derivation, inflection, segmentation, morpheme entries, definitions, family candidates and sense-linked semantic relations.
 - Source-specific adapters for derivations, inflections, segmentations, root/affix candidates, lexical definitions, broad family candidates and WordNet semantic relations.
 - Source/attribution manifest and pipeline specification.
-- Separate path-filtered workflows for inventory/coverage, relation audit, nested JSON inspection, normalization, Etymology-DB, Linguabase semantic and clue audits, duplicate-payload analysis, and MorphoSeg extra-file provenance.
+- Separate path-filtered workflows for inventory/coverage, relation audit, nested JSON inspection, general and Etymology-DB normalization, Linguabase semantic/clue/grouping/duplicate audits, and MorphoSeg role/extra-file provenance.
+- General Boku-scoped normalization passed with 771,594 schema-valid candidates; Linguabase semantic normalization passed with 3,122,884 schema-valid candidates and zero validation failures.
+- Etymology-DB separate preview passed with 330,467 schema-valid candidates and zero validation failures.
+- Privacy-safe unique candidate endpoint metrics identify 144,163 distinct non-target forms across derivation, inflection and broad-family candidate kinds; no forms were exported or approved.
+- Linguabase grouping-table documentation, category CSV member parsing and count validation completed; all 72,802 category rows parsed and matched n_members, with 679,490 Boku-target member occurrences across 10,745 unique target words.
+- Reproducibility review pinned dataset audit scripts to the exact reviewed Hugging Face source revision; follow-up workflows passed.
 - Linguabase README semantics and target-scoped data-quality audit, including the expanded 27,185-row locator/hash-only duplicate review queue and field-level conflict analysis.
 - Linguabase family tier comparison: core is documented as higher-quality; the normalizer now defaults to core plus Boku target anchors, with inbound/full options explicit.
 - Etymology-DB upstream release recovered, hash-verified and normalized in a dedicated workflow: 330,467 schema-valid candidates, 0 schema failures, aggregate-only output.
@@ -36,21 +41,20 @@ This percentage measures research and pipeline readiness, not the percentage of 
 
 ## In progress
 
-- General Boku-scoped normalization preview completed successfully in run `49038572284`: 771,594 candidate assertions for 10,993 target words; schema validation and artifact upload passed. Aggregate-only output, no JSONL and no production import.
-- Review of the 2,758-item locator/hash-only normalization queue and reconciliation of the 771,594 candidate assertions remain in progress. The preview used HF revision `7251b0194967b607fb8126efce2d09b7c068e7ca`, schema 1.1.0, Linguabase core target-anchor families, and core definitions with unique full-tier fallback.
-- Review of the 9,319-item Etymology-DB endpoint queue and the expanded 27,185-row Linguabase duplicate queue.
-- Initial Linguabase semantic adapter for sense labels, ranked associations, antonyms and sense associations is running with duplicate-key and sense-match safeguards; topics and audience labels remain deferred.
-- MorphoSeg extra `val` provenance audit completed and the file remains excluded. Fixie/MorphoSeg role audit completed: 2,443 shared target words, 1,429 exact surface-segmentation words, 1,402 role-agreement pairs, 20 role-conflict pairs, 15 unresolved role pairs and a 1,786-item locator/hash-only review queue.
+- Content-level review of the 2,758 general-normalization, 9,319 Etymology-DB, 27,577 Linguabase semantic, 27,185 Linguabase duplicate-payload, 15,295 clue, 4,606 relation and 1,786 segmentation/role review items. Their artifacts expose only hashes and source locators, so lexical review requires a controlled private-source review process; none are auto-approved.
+- Finish category-group validation: the full categories member list is CSV-validated; core/loose subset reconciliation and target coverage remain open. The follow-up grouping audit is adding target coverage for opposite-pair topic pools.
+- Finish Etymology-DB endpoint-form coverage metrics and reconcile its separate preview with the general candidate graph without mixing source lineages.
 - Final deterministic deduplication, source-lineage scoring and approved graph packaging.
 
 ## Blockers and unresolved decisions
 
-1. Etymology-DB preview passes with 330,467 schema-valid candidates, but 9,319 endpoint/blank-form rows remain in a locator/hash-only review queue. The upstream export is fetched directly from its documented public source rather than mirrored to private HF or committed to public Boku; the remaining blocker is review, not access.
-2. Linguabase's documented `word` primary key is violated by 1,307 duplicated Boku-targeted core headwords across four tables; payload conflicts prevent safe joins or automatic merges.
-3. Sense-association labels fail to match the corresponding sense inventory in 4,863 of 73,168 Boku-target rows (6.65%); unmatched rows remain review-only.
-5. License release gate: CC BY-SA 3.0 and OSL 1.1 obligations need legal review; Boku has no repository LICENSE file, and existing third-party notices omit the Simple English Dictionary MIT and top-English word-list CC BY 3.0 attributions identified in README. the WordNet 3.1 data version and Princeton license-text heading are distinct; preserve the upstream notice verbatim.
-6. The MorphoSeg extra `val` split remains excluded from normalized assertions until its provenance is established.
-7. Fixie affix-class ambiguity, Morphynet/Fixie/UniMorph classification conflicts and 1,786 Fixie/MorphoSeg segmentation/role review items require human review.
+1. **Human review:** the locator/hash-only queues remain unresolved. Etymology-DB's 9,319 rows comprise 7,077 related English endpoints without a matching English subject record, 2,189 absent/inconsistent related-term IDs, and 53 empty non-structural related terms. Upstream states individual parsed relationships are not validated.
+2. **Linguabase duplicate keys:** 1,307 target headwords are duplicated across vocabulary, associations, senses and scores_labels; all vocabulary and association duplicate keys have conflicting payloads. Do not arbitrarily select or merge rows.
+3. **Linguabase sense reconciliation:** the semantic preview separates 4,214 true sense-label mismatches against unambiguous inventories from 10,314 rows blocked by duplicated sense-inventory keys (9,667 labels appear in conflicting duplicate rows; 647 appear in none). These remain review-only.
+4. **License release gate:** CC BY-SA 3.0 and OSL 1.1 obligations need legal review; Boku has no repository LICENSE file, and existing third-party notices omit Simple English Dictionary MIT and top-English word-list CC BY 3.0 attributions identified in README. Preserve source licenses and attribution per assertion; do not assume a combined graph can be relicensed.
+5. **MorphoSeg provenance:** the extra val file remains excluded because it is not an official v7 split and its separate source/release is unverified.
+6. **Segmentation/derivation classification:** Fixie class ambiguity, shared-lineage MorphyNet/Fixie/UniMorph conflicts and the 1,786 Fixie/MorphoSeg review items require human review.
+7. **Grouping resources:** topics, categories, category antonyms and opposite pairs are not yet normalized into a group-resource model. Preserve audience/content ratings and model-estimated quality metadata; do not convert topic-level opposition into lexical antonym edges.
 
 ## Safety state
 
@@ -73,12 +77,12 @@ A read-only audit of current `main` confirms the existing `word-families.json` a
 
 ## Newly identified Linguabase work
 
-The inventory confirms additional Linguabase semantic tables: antonyms (4,030,320 full rows), associations (2,056,954), sense associations (6,123,433), topics (373,382), category antonyms (197,447), opposite pairs (162,942), and senses (1,561,710). The general morphology/definition normalizer covers definitions and broad family candidates; a separate semantic adapter for sense labels, ranked associations, antonyms and sense associations is now running with strict duplicate and sense-match safeguards. Topics, categories, category antonyms and opposite pairs remain deferred. Do not claim full Linguabase semantic coverage until the adapter artifact is verified.
+The inventory confirms additional Linguabase semantic tables: antonyms (4,030,320 full rows), associations (2,056,954), sense associations (6,123,433), topics (373,382), category antonyms (197,447), opposite pairs (162,942), and senses (1,561,710). The general morphology/definition normalizer covers definitions and broad family candidates. The separate semantic adapter for sense labels, ranked associations, antonyms and sense associations has passed with strict duplicate and sense-match safeguards. Topics, categories, category antonyms and opposite pairs have been structurally audited but are not yet normalized into a group-resource model.
 
 
 ## Linguabase semantic documentation reviewed
 
-The README audit distinguishes four resource classes: axis-rated word antonyms; ranked word associations; ranked per-sense associations joined to model-generated sense labels; and topic/category grouping resources. Topic-level opposite pools are not lexical antonym edges. A separate aggregate-only semantic adapter now emits sense labels, ranked associations, axis-rated antonyms and sense associations, with duplicate-key and sense-join safeguards; its latest workflow artifact is still pending verification.
+The README audit distinguishes four resource classes: axis-rated word antonyms; ranked word associations; ranked per-sense associations joined to model-generated sense labels; and topic/category grouping resources. Topic-level opposite pools are not lexical antonym edges. A separate aggregate-only semantic adapter emitted sense labels, ranked associations, axis-rated antonyms and sense associations; its artifact is verified with zero schema-validation failures. Duplicate-key and sense-join safeguards keep uncertain records in review.
 
 
 Linguabase safety-label documentation is now understood: sensitivity is scored 1–5 with 5 meaning less sensitive/safer; content rating is G/PG/PG-13/R/X/NR; some late-added phrases have only content ratings and null remaining scores. All scores are model estimates. Missing labels must not be treated as safe. The target-scoped audit completed: 10,894 unique Boku target words have core safety-label rows, with duplicate headword conflicts retained for review.
@@ -86,7 +90,7 @@ Linguabase safety-label documentation is now understood: sensitivity is scored 1
 
 ## Linguabase data-quality blocker
 
-Target-scoped semantic scans found 10,894 unique target words with core associations/senses/safety labels and 10,793 with antonym rows. Sense-association labels matched the word's sense inventory in 68,305 of 73,168 target rows (93.35%), below the README's 99% overall figure. More importantly, the same 1,307 target headwords are duplicated in the Linguabase vocabulary, associations, senses and scores_labels core tables. All duplicated vocabulary and association keys have conflicting payloads; senses and safety labels also have many conflicts. Antonym keys are duplicated for 756 of those words. These rows must be retained and reconciled by source row, not arbitrarily collapsed.
+Target-scoped semantic scans found 10,894 unique target words with core associations/senses/safety labels and 10,793 with antonym rows. Sense-association labels matched the raw union of word-sense labels in 68,305 of 73,168 target rows (93.35%), below the README's 99% overall figure. The more precise normalization audit isolates 4,214 true mismatches in unambiguous inventories and 10,314 rows blocked by duplicated inventories. More importantly, the same 1,307 target headwords are duplicated in the Linguabase vocabulary, associations, senses and scores_labels core tables. All duplicated vocabulary and association keys have conflicting payloads; senses and safety labels also have many conflicts. Antonym keys are duplicated for 756 of those words. These rows must be retained and reconciled by source row, not arbitrarily collapsed.
 
 
 The earlier five-table Linguabase audit generated a 13,009-row locator-only queue. This has been superseded by the expanded seven-table audit with 27,185 source rows, including topics and sense associations. Both artifacts contain locators and hashes only; no lexical forms or payloads are exported, and no duplicate is automatically collapsed.
@@ -310,7 +314,7 @@ The successful general normalization artifact's 2,758 review rows are exactly 2,
 
 The successful Fixie/MorphoSeg audit's 1,786 review items split into 1,014 shared-word surface-segmentation differences, 685 words with multiple MorphoSeg analyses, 81 rows with missing segment-role labels, 20 exact-surface role conflicts, 15 unresolved role alignments and one segment/role length mismatch. Categories can overlap within a queue item; do not sum reason labels as unique words.
 
-Current research branch comparison is 331 commits ahead and one commit behind main; the single main-only commit is the independent Boku Pulse theme change. No synchronization was performed.
+Current research branch comparison is 376 commits ahead and three commits behind main. The three main-only commits are the Boku Pulse theme, Blue Graphite/Dim theme restoration, and hybrid top-navigation/workspace changes. No synchronization was performed.
 
 
 ## Open English WordNet relation-target coverage verified (2026-12-13)
@@ -327,11 +331,11 @@ General normalization rerun 49039902871 passed with 771,594 assertions for 10,99
 
 ## Linguabase grouping resources: source semantics and parser correction (2026-12-13)
 
-The source READMEs establish three distinct group resources. The 72,802-row categories table is an inverse category-to-members index; its members, members_core and members_loose fields are raw comma-separated strings, not JSON arrays. The grouping audit was corrected to use CSV-aware parsing and compare the full members count against n_members; mismatches are withheld from target-coverage counts and sent to a locator/hash-only queue. Core/loose target coverage is not counted until it can be checked against the validated full member list.
+The source READMEs establish three distinct group resources. The 72,802-row categories table is an inverse category-to-members index; its members, members_core and members_loose fields are raw comma-separated strings, not JSON arrays. CSV-aware parsing passed for all 72,802 full members rows, every count matched n_members, and the review queue was empty. The full member list contains 679,490 target-word occurrences across 10,745 unique Boku target words. Core/loose target coverage is not counted until subset reconciliation against the validated full member list.
 
 The 197,447-row category_antonyms table is category-level, axis-specific opposition with typed member arrays and 1–7 model-estimated ratings. The 162,942-row opposite_pairs table pairs whole topic pools, not individual word antonyms; its member arrays can be large (up to 969 and 875 items). Neither should be converted into direct word-family or word-antonym edges.
 
-The topics table is a single-tier, grouping/game resource. Its README says repeated (headword,sense) pairs can represent the same idea sourced from multiple topics; retain row identity rather than collapsing these as ordinary duplicate records. Keep verdict, quality estimate, content rating and audience metadata attached. All group resources remain research-only pending parser validation and audience/quality review.
+The topics table is a single-tier, grouping/game resource. Its README says repeated (headword,sense) pairs can represent the same idea sourced from multiple topics; retain row identity rather than collapsing these as ordinary duplicate records. The duplicate-payload review queue now labels these 9,921 rows as multiple topic-group records, not ordinary duplicate errors. Keep verdict, quality estimate, content rating and audience metadata attached. All group resources remain research-only pending audience/quality review.
 
 
 ## New candidate endpoint coverage and Linguabase sense reconciliation (2026-12-13)

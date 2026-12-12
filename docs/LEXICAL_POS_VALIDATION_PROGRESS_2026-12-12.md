@@ -272,3 +272,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Manage-family lexical/POS audit
 
 `MANAGE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks twenty-one forms against exact active vocabulary/POS metadata. Three (`manage`, `management`, `managerial`) are active and all have POS metadata; eighteen are absent from both vocabulary and metadata. The audit documents the layered chains `manage → manager → managerial → managerially/managerialism` and `manage → manageable → manageability/unmanageable`, keeps `mismanagement` based on `management`, and flags the active `managerial` row whose immediate base `manager` is absent from Boku. No production data or `main` changes.
+
+
+## Develop-family lexical/POS audit
+
+`DEVELOP_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks seventeen unique spellings against exact active vocabulary/POS metadata. Six (`develop`, `development`, `developer`, `developed`, `developing`, `developmental`) are active and all have POS metadata; eleven are absent from both vocabulary and metadata. The audit preserves the layered `develop → development → developmental → developmentally` chain, separates the noun `redevelopment` from the verb `redevelop`, and distinguishes `undeveloped` from `underdeveloped`. No production data or `main` changes.

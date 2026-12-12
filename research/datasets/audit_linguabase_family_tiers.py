@@ -26,9 +26,15 @@ def audit(tier):
     target_anchors=set()
     pair_hashes=set()
     related_hashes=set()
+    target_pair_hashes=set()
+    target_related_hashes=set()
+    external_pair_hashes=set()
+    external_related_hashes=set()
     degrees=[]
     counts=Counter()
     duplicate_pairs=0
+    target_duplicate_pairs=0
+    external_duplicate_pairs=0
     for batch in pf.iter_batches(batch_size=10000,columns=["word","relatives"]):
         d=batch.to_pydict()
         for word,relatives in zip(d["word"],d["relatives"]):
@@ -56,7 +62,16 @@ def audit(tier):
                 if pair_hash in pair_hashes: duplicate_pairs+=1
                 else: pair_hashes.add(pair_hash)
                 related_hashes.add(hash_text(rel))
-                if rel in targets: counts["both_endpoints_in_boku_scope"]+=1
+                if anchor_target:
+                    if pair_hash in target_pair_hashes: target_duplicate_pairs+=1
+                    else: target_pair_hashes.add(pair_hash)
+                    target_related_hashes.add(hash_text(rel))
+                    if rel in targets: counts["both_endpoints_in_boku_scope"]+=1
+                else:
+                    if pair_hash in external_pair_hashes: external_duplicate_pairs+=1
+                    else: external_pair_hashes.add(pair_hash)
+                    external_related_hashes.add(hash_text(rel))
+                    if rel in targets: counts["relative_endpoint_in_boku_scope"]+=1
             if not anchor_target and selected_count:
                 counts["external_anchor_rows_linking_to_target"]+=1
     return {
@@ -69,6 +84,12 @@ def audit(tier):
       "unique_directed_pairs":len(pair_hashes),
       "duplicate_pair_occurrences":duplicate_pairs,
       "unique_related_forms_hashed":len(related_hashes),
+      "target_anchor_unique_directed_pairs":len(target_pair_hashes),
+      "target_anchor_duplicate_pair_occurrences":target_duplicate_pairs,
+      "target_anchor_unique_related_forms_hashed":len(target_related_hashes),
+      "external_anchor_unique_directed_pairs":len(external_pair_hashes),
+      "external_anchor_duplicate_pair_occurrences":external_duplicate_pairs,
+      "external_anchor_unique_related_forms_hashed":len(external_related_hashes),
       "metrics":dict(sorted(counts.items()))
     }
 report={"generated_at_utc":datetime.now(timezone.utc).isoformat(),

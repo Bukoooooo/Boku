@@ -398,3 +398,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Nation-family Oxford POS and layered-derivation follow-up
 
 `NATION_FAMILY_OXFORD_POS_AND_LAYERED_DERIVATION_FOLLOWUP_2026-12-12.md` adds Oxford POS verification for nationalistic, internationalist (noun/adjective), internationalism, internationalize, internationalization, multinational (adjective/noun), denationalize, and denationalization. Exact Boku reconciliation remains five active forms with POS metadata and thirteen absent forms among the 18 seed spellings. The report preserves layered intermediate bases, French borrowing for denationalize, dual-POS entries, and British -isation variants. No words, metadata, family membership, graph edges, or approvals changed.
+
+
+## Use-family Oxford POS and layered-derivation follow-up
+
+`USE_FAMILY_OXFORD_POS_AND_LAYERED_DERIVATION_FOLLOWUP_2026-12-12.md` adds Oxford/Cambridge POS evidence for useful/usefully/usefulness, useless/uselessly/uselessness, usable/unusable, and usability. Exact Boku reconciliation remains five active seed forms with POS metadata and twelve absent forms. The report preserves adjective-based adverbs and abstract nouns, usable's historical borrowing/reanalysis, unusable's intermediate base, and competing usability segmentations. No words, metadata, family membership, graph edges, or approvals changed.

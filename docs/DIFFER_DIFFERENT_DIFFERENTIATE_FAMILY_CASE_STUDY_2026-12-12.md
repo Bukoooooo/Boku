@@ -52,6 +52,7 @@ Online Etymology Dictionary, accessed 2026-12-12:
 
 - [differ](https://www.etymonline.com/word/differ)
 - [different](https://www.etymonline.com/word/different)
+- [differently](https://en.wiktionary.org/wiki/differently)
 - [difference](https://www.etymonline.com/word/difference)
 - [differentiate](https://www.etymonline.com/word/differentiate)
 - [differentiation](https://www.etymonline.com/word/differentiation)

@@ -759,3 +759,10 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Added `docs/EMPLOY_FAMILY_EMPLOYABLE_EMPLOYABILITY_REEMPLOYMENT_SPOT_CHECK_2026-12-12.md` for `employable`, `employability`, `reemployment`, and `re-employment`.
 - Confirmed `employable = employ + -able`, `employability = employable + -ity`, and `reemployment = re- + employment`; retained the hyphenated spelling as an orthographic variant. Kept `employer`, `employee`, and `employment` as sibling formations, not a chain.
 - Exact Boku lookup: `employment#noun`, `employer#noun`, and `employee#noun` are active; `employ`, `employable`, `employability`, `reemployment`, and `re-employment` are absent from active vocabulary and POS metadata. This flags a missing active base-card issue without authorizing an import. No data, edges, approvals, production, or `main` changes.
+
+
+## 2026-12-12 | Decide-family decisional/adverb/noun derivative follow-up
+
+- Added `docs/DECIDE_FAMILY_DECISIONAL_ADVERB_NOUN_DERIVATIVES_SPOT_CHECK_2026-12-12.md` for `decisional`, `decisively`, and `decisiveness`.
+- Confirmed `decisional = decision + -al`, `decisively = decisive + -ly`, and `decisiveness = decisive + -ness`; retained the historical borrowing/learned-formation distinction for `decision` and `decisive`.
+- Exact Boku lookup: `decide#verb`, `decision#noun`, `decisive#adjective`, `decisively#adverb`, and `decidedly#adverb` are active; `decisional`, `decisiveness`, and `indecision` are absent. No words, edges, approvals, production data, or `main` changes.

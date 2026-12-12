@@ -6,19 +6,22 @@
 
 | Queue | Items | Latest verified run | What is being reviewed |
 |---|---:|---|---|
-| General normalization | 2,758 | [49039902871](https://github.com/Bukoooooo/Boku/actions/runs/49038572284) | 2,639 duplicate core-definition rows, 117 duplicate full-fallback rows, and two malformed UniMorph segmentation rows. A repeat run is adding explicit Open English WordNet relation-target metrics; its queue is pending verification. |
-| Etymology-DB | 9,319 | [49037932202](https://github.com/Bukoooooo/Boku/actions/runs/49037932202) | 7,077 related target terms without a matching English subject record, 2,189 absent/inconsistent related IDs, and 53 blank non-structural endpoints. |
-| Linguabase semantic tables | 27,577* | [49037891303](https://github.com/Bukoooooo/Boku/actions/runs/49037891303) | Duplicate word, word-sense and antonym keys; duplicate list members; self-relations; and sense-label join review. A second run is splitting unmatched sense labels into duplicated-inventory blockers versus true mismatches. |
+| General normalization | 2,758 | [49040929969](https://github.com/Bukoooooo/Boku/actions/runs/49040929969) | 2,639 duplicate core-definition rows, 117 duplicate full-fallback rows, and two malformed UniMorph segmentation rows. |
+| Etymology-DB | 9,319 | [49037932202](https://github.com/Bukoooooo/Boku/actions/runs/49037932202) | 7,077 related English endpoints without a matching English subject record, 2,189 absent/inconsistent related IDs, and 53 blank non-structural endpoints. A rerun adding unique endpoint-form counts is in progress (49041857071). |
+| Linguabase semantic tables | 27,577 | [49039638506](https://github.com/Bukoooooo/Boku/actions/runs/49039638506) | Duplicate word, word-sense and antonym keys; duplicate list members; self-relations; 4,214 true sense-label mismatches; and 10,314 rows blocked by duplicated sense-inventory keys (9,667 labels present in conflicting rows, 647 absent). |
+| Linguabase duplicate payloads | 27,185 | [49041289104](https://github.com/Bukoooooo/Boku/actions/runs/49041289104) | Conflicting or repeated payload rows across seven tables. The 9,921 topic rows are multiple topic-group records sharing a headword/sense key, not ordinary duplicate errors; preserve each row and group identity. |
+| Linguabase duplicate headwords | 13,009 | [49040889621](https://github.com/Bukoooooo/Boku/actions/runs/49040889621) | Duplicate source rows across vocabulary, associations, senses, scores_labels and antonyms. 12,949 queue rows have differing payloads; 60 are identical copies. This is a narrower overlapping audit, not an additional unique queue. |
 | Linguabase clue audit | 15,295 | [49038021617](https://github.com/Bukoooooo/Boku/actions/runs/49038021617) | Duplicate/outlier clue records and target-scope quality checks; only locator/hash identifiers are retained. |
 | Fixie/MorphoSeg role reconciliation | 1,786 | [49039462224](https://github.com/Bukoooooo/Boku/actions/runs/49039462224) | Different surface segmentations, multiple MorphoSeg analyses, blank role labels, role conflicts and one role-length mismatch. |
-| MorphyNet/UniMorph/Fixie derivation audit | 4,606 | [48987974517](https://github.com/Bukoooooo/Boku/actions/runs/48987974517) | 2,242 multi-analysis directed pairs; 2,359 Fixie class/conflict candidates; four MorphyNet self-edges; one MorphyNet-only directed pair. |
-
-\* The Linguabase semantic queue count is from the first successful preview. The second run is in progress to improve the sense-inventory reason breakdown; do not treat 27,577 as a final reason-level classification until that artifact is verified.
+| MorphyNet/UniMorph/Fixie derivation audit | 4,606 | [49040927886](https://github.com/Bukoooooo/Boku/actions/runs/49040927886) | 2,242 multi-analysis directed pairs; 2,359 Fixie class/conflict candidates; four MorphyNet self-edges; one MorphyNet-only directed pair. |
+| Linguabase category member parsing | 0 | [49041630784](https://github.com/Bukoooooo/Boku/actions/runs/49041630784) | All 72,802 categories rows parsed with CSV-aware logic and matched n_members; no member-parser review rows. A follow-up target-coverage scan of opposite-pair member pools is running (49041966298). |
 
 ## Important interpretation notes
 
 - These queue counts are **not additive**. The same source word or source row may appear in more than one audit because the audits answer different questions.
 - A review item is not necessarily an error. It may be a duplicate key, an alternate analysis, an unresolved relation, an untyped family edge, or a missing source label.
+- The semantic queue's earlier 14,528 unmatched-sense count has been refined: 4,214 are true mismatches against unambiguous inventories, while 10,314 are blocked by duplicate inventories.
+- The 27,185 Linguabase payload queue includes topic rows that may represent the same idea from multiple source topics. Do not collapse them by headword/sense.
 - MorphyNet and UniMorph derivations share lineage; Fixie derives from MorphyNet. Their matching rows are not independent corroboration.
 - MorphoSeg and MorphyNet both have Wiktionary lineage. Role agreement is useful for reconciliation but not fully independent evidence.
 - The extra private MorphoSeg `val` file is excluded rather than queued: it is not a verified official split and has many alternate segmentations.

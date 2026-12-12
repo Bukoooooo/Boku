@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-12  
 **Research branch:** `research/word-family-expansion-2026-12-09`  
-**Overall progress:** **42%**  
+**Overall progress:** **43%**  
 **Mode:** Dataset integration; manual word-family expansion is paused.
 
 ## Direction change and preservation

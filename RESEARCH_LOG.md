@@ -1025,3 +1025,11 @@ Added `docs/EMPLOY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Six of fifte
 - Active: `manage` (verb), `management` (noun), `managerial` (adjective); all have POS metadata. Eighteen checked spellings are absent from both active vocabulary and metadata.
 - Preserved the layered manager/managerial and manageable/manageability branches, distinguished `mismanagement` from `mismanage`, and flagged active `managerial` with absent immediate-base candidate `manager`.
 - No vocabulary, metadata, memberships, graph edges, human decisions, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Develop-family lexical/POS audit
+
+- Added `docs/DEVELOP_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` with seventeen exact vocabulary/POS checks and source-led immediate-base distinctions.
+- Six forms are active, all with POS metadata; eleven are absent from both active vocabulary and metadata.
+- Preserved the noun-based `development → developmental → developmentally` branch, the distinct verb `redevelop` and noun `redevelopment` branches, and the separate participial forms `undeveloped` / `underdeveloped`.
+- No vocabulary, metadata, memberships, graph edges, human decisions, approvals, production data, or `main` changes.

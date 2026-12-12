@@ -205,3 +205,10 @@ The source documents 26 clue fields: `clue_W1`–`clue_W5` (short one-to-five-wo
 A privacy-safe core/full audit is now implemented in `research/datasets/audit_linguabase_clues.py` and `.github/workflows/linguabase-clue-audit.yml`. It measures Boku target coverage, main/alternate meaning rows, duplicate `(word, meaning)` keys, per-field empty/n/a rates, star ratings, clue lengths, and unusually long cells. The artifact exports aggregate metrics and locator/hash-only duplicate rows, never clue text or lexical forms. No clue adapter or WordCard change is authorized until the audit is inspected and content/audience policy is settled.
 
 Upstream references: https://www.linguabase.org/sample-data.html ; https://huggingface.co/datasets/linguabase/linguabase ; https://huggingface.co/datasets/linguabase/linguabase/commit/528fb4231ae2cf0b2306933eedb2156b9f1cce1b
+
+
+### Post-audit clue handling recommendation
+
+The Boku-targeted audit found 1,528 duplicate `(word, meaning)` keys in core and 5,952 in full; every duplicate key has differing clue payloads. Keep all rows in those groups review-only. For a first practice-hint prototype, the least ambiguous scope would be unique `meaning=main` rows only, with alternate-meaning rows kept in a separate sense-aware store. The audit found one Boku target absent from both tiers and 13 target words without any usable clue cells.
+
+Use `clue_W1`–`clue_W5` for progressive short hints or `clue_L1`–`clue_L3` for learner-level prompts; keep `clue_E1`–`clue_E3` separate for expert mode. `clue_DEF` is a clue field, not the dictionary definition. Treat `n/a` as absent and preserve trailing star ratings as metadata when removing them from displayed text. Exclude the 44 outlier rows (including the 758-word `clue_E3` and 709-word `clue_EX` cells) pending private inspection. Because the source warns that sensitive language is included, no clue should become user-facing until Boku's audience filter and content policy are applied. A dedicated clue-bundle schema/adapter remains future work; no WordCard or production import has occurred.

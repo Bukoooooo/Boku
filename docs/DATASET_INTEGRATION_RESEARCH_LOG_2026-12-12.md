@@ -325,3 +325,22 @@ Read-only inspection of the current `main` branch's `word-families.json`, `word-
 - Existing curated groups contain heterogeneous examples such as `act / react / reaction`, so the current group membership must not be interpreted as a verified derivational relation.
 
 **Integration implication:** Do not directly replace or bulk-expand `word-families.json` with the normalized candidate assertions. Keep the research graph as typed, provenance-preserving edges (including direction, POS, source lineage, and review state). A later, separately approved presentation layer can derive WordCard family links from only accepted edges and decide how to display multiple relation types. The existing group JSON and WordCard UI remain untouched during this research phase.
+
+
+## Linguabase semantic-source adapter gap (2026-12-13)
+
+The private-source inventory artifact at revision `7251b0194967b607fb8126efce2d09b7c068e7ca` confirms that Linguabase contains semantic datasets beyond the two currently normalized tables (definitions and broad word families):
+
+| Dataset | Core rows | Full rows | Observed columns |
+|---|---:|---:|---|
+| Antonyms | 1,594,196 | 4,030,320 | word, axis, opposites (list) |
+| Associations | 399,940 | 2,056,954 | word, associates (list) |
+| Sense associations | 1,613,541 | 6,123,433 | word, sense, associates (list) |
+| Topics | not supplied | 373,382 | headword, sense, description, members (list), member_count, quality/verdict and other labels |
+| Category antonyms | not supplied | 197,447 | category, axis, opposite_names (list), opposite_members (list) |
+| Opposite pairs | not supplied | 162,942 | score, topic_a/topic_b, axis, topic member lists, differentiation and member strength |
+| Senses | 363,842 | 1,561,710 | word, sense_labels (list) |
+
+The current normalizer does **not** yet adapt these tables. The source manifest lists Linguabase antonyms, associations, topics and sense associations as available features, so implementation coverage currently lags the inventory/manifest. These tables must not be treated as interchangeable: word-level antonyms, broad associations, sense-specific associations, topic membership and category-level opposites are different relation families.
+
+A dedicated documentation-only audit has been added to read the relevant private README sections (columns, multi-value conventions, tier notes, provenance and caveats). It emits documentation text and README hashes only, not lexical records or examples. Adapter design remains pending that documentation review. The normalizer's current output therefore must not be described as complete Linguabase semantic coverage.

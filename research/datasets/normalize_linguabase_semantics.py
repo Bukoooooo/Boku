@@ -1,0 +1,306 @@
+#!/usr/bin/env python3
+"""Aggregate-only Linguabase semantic normalization with duplicate/sense safeguards."""
+from __future__ import annotations
+import argparse, hashlib, json, os
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+import pyarrow.parquet as pq
+from huggingface_hub import HfApi, hf_hub_download
+from jsonschema import Draft202012Validator
+
+HF_REPO="Gwizdo/Boku-Datasets"
+HF_REVISION="7251b0194967b607fb8126efce2d09b7c068e7ca"
+TOKEN=os.environ.get("HF_TOKEN")
+LICENCE="CC0-1.0"
+ATTRIBUTION="Linguabase"
+LINEAGE="linguabase"
+SOURCE_URL="https://huggingface.co/datasets/Gwizdo/Boku-Datasets"
+SOURCE_PATHS={
+ "senses":"Linguabase/senses/senses.core.parquet",
+ "associations":"Linguabase/associations/associations.core.parquet",
+ "antonyms":"Linguabase/antonyms/antonyms.core.parquet",
+ "sense_associations":"Linguabase/sense_associations/sense_associations.core.parquet"
+}
+if not TOKEN: raise SystemExit("HF_TOKEN is not configured.")
+api=HfApi(token=TOKEN)
+with open("vocabulary.json",encoding="utf-8") as h: vocab=json.load(h)
+with open("word-families.json",encoding="utf-8") as h: families=json.load(h)
+TARGETS={norm(x[0]) for x in vocab if isinstance(x,list) and x and norm(x[0])}
+TARGETS|={norm(w) for g in families.get("groups",[]) for w in g.get("words",[]) if norm(w)}
+with open("schemas/dataset-assertion.schema.json",encoding="utf-8") as h:
+    SCHEMA=json.load(h)
+VALIDATOR=Draft202012Validator(SCHEMA)
+
+def norm(value):
+    return " ".join(str(value or "").strip().casefold().split())
+
+def sha_text(value):
+    return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+def canonical(value):
+    return json.dumps(value,ensure_ascii=False,sort_keys=True,default=str,separators=(",",":"))
+
+def row_hash(raw):
+    return sha_text(canonical(raw))
+
+def fetch(path):
+    return hf_hub_download(repo_id=HF_REPO,repo_type="dataset",filename=path,
+                           revision=HF_REVISION,token=TOKEN)
+
+def target_key_counts(path,key_columns,target_column=None):
+    pf=pq.ParquetFile(fetch(path))
+    counts=Counter()
+    row_no=0
+    target_column=target_column or key_columns[0]
+    for batch in pf.iter_batches(batch_size=10000,columns=key_columns):
+        d=batch.to_pydict()
+        for i in range(batch.num_rows):
+            row_no+=1
+            if norm(d[target_column][i]) not in TARGETS: continue
+            key=tuple(norm(d[c][i]) for c in key_columns)
+            counts[key]+=1
+    dup={k for k,v in counts.items() if v>1}
+    return {"unique_target_keys":len(counts),"duplicate_keys":len(dup),
+            "duplicate_rows":sum(v for v in counts.values() if v>1),
+            "duplicate_rows_beyond_first":sum(v-1 for v in counts.values() if v>1)},dup
+
+def review_item(path,row_no,raw,reason):
+    return {"dataset_id":"linguabase","dataset_version":HF_REVISION,"source_file":path,
+      "source_record_locator":f"row:{row_no}","source_record_hash":row_hash(raw),
+      "reason":reason,"status":"needs_review"}
+
+def make_assertion(kind,word,path,row_no,raw,source_fields,object_form=None,
+                   relation=None,sense_label=None,warning=None):
+    rh=row_hash(raw)
+    identity=f"{HF_REVISION}|{path}|{row_no}|{kind}|{source_fields.get('rank','')}|{norm(word)}|{norm(object_form or sense_label or '')}"
+    assertion={
+      "schema_version":"1.0.0",
+      "assertion_id":"linguabase:"+sha_text(identity)[:40],
+      "assertion_kind":kind,
+      "source":{
+        "dataset_id":"linguabase","dataset_version":HF_REVISION,"source_file":path,
+        "source_record_locator":f"row:{row_no}","source_record_hash":rh,
+        "licence_id":LICENCE,"attribution_id":ATTRIBUTION,"lineage_group":LINEAGE,
+        "source_url":SOURCE_URL
+      },
+      "subject":{"form":str(word).strip(),"normalized_form":norm(word),"language":"en"},
+      "evidence":{"source_fields":source_fields,"independent_source_count":1,
+        "lineage_warning":warning or "Linguabase semantic annotations are model-derived and are not independently corroborated."},
+      "validation":{"status":"candidate","checks":["source_row_preserved","target_scope_checked","schema_validated"],
+        "warnings":[warning] if warning else []}
+    }
+    if object_form is not None:
+        assertion["object"]={"form":str(object_form).strip(),"normalized_form":norm(object_form),"language":"en"}
+    if relation is not None: assertion["relation"]=relation
+    if sense_label is not None:
+        assertion["sense_label"]={"label":str(sense_label).strip(),"ordinal":source_fields.get("sense_ordinal",1),"source_language":"en"}
+    return assertion,rh
+
+def validate(assertion,source_file,failures):
+    errors=list(VALIDATOR.iter_errors(assertion))
+    if errors:
+        failures.append({"source_file":source_file,"path":list(errors[0].absolute_path),
+                         "message":errors[0].message})
+        return False
+    return True
+
+def self_test():
+    raw={"word":"bank","sense_labels":["financial institution","river edge"]}
+    a,_=make_assertion("sense_label","bank","Linguabase/senses/senses.core.parquet",1,raw,
+      {"word":"bank","sense_label":"financial institution","sense_ordinal":1},sense_label="financial institution")
+    validate(a,"self-test",[])
+    raw2={"word":"bank","axis":"financial","opposites":["loan:5"]}
+    b,_=make_assertion("semantic_relation","bank","Linguabase/antonyms/antonyms.core.parquet",2,raw2,
+      {"word":"bank","axis":"financial","opposite_token":"loan:5","rating":5,"rank":1},
+      object_form="loan",relation={"relation_type":"antonym","direction":"symmetric","semantic_label":"financial"})
+    errors=list(VALIDATOR.iter_errors(a))+list(VALIDATOR.iter_errors(b))
+    if errors: raise SystemExit("Semantic assertion schema self-test failed: "+errors[0].message)
+    print(json.dumps({"sense_label":True,"antonym_relation":True,"schema_fixtures_valid":True}))
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--self-test",action="store_true")
+    args=parser.parse_args()
+    if args.self_test:
+        self_test()
+        return
+    reports={}
+    review=[]
+    failures=[]
+    assertion_counts=Counter()
+    senses_meta,dup_senses=target_key_counts(SOURCE_PATHS["senses"],["word"])
+    assoc_meta,dup_assoc=target_key_counts(SOURCE_PATHS["associations"],["word"])
+    antonym_meta,dup_antonyms=target_key_counts(SOURCE_PATHS["antonyms"],["word","axis"])
+    sense_assoc_meta,dup_sense_assoc=target_key_counts(SOURCE_PATHS["sense_associations"],["word","sense"])
+    duplicate_meta={"senses":senses_meta,"associations":assoc_meta,
+      "antonyms":antonym_meta,"sense_associations":sense_assoc_meta}
+    senses_by_word=defaultdict(set)
+    sense_counts=Counter()
+    path=SOURCE_PATHS["senses"]
+    pf=pq.ParquetFile(fetch(path)); row_no=0
+    for batch in pf.iter_batches(batch_size=5000,columns=["word","sense_labels"]):
+        d=batch.to_pydict()
+        for i in range(batch.num_rows):
+            row_no+=1; word=d["word"][i]; labels=d["sense_labels"][i] or []
+            if norm(word) not in TARGETS: continue
+            raw={"word":word,"sense_labels":labels}
+            if (norm(word),) in dup_senses:
+                review.append(review_item(path,row_no,raw,"duplicate_word_key_with_conflicting_sense_payload"))
+                continue
+            seen=set()
+            for ordinal,label in enumerate(labels,1):
+                if not str(label or "").strip():
+                    review.append(review_item(path,row_no,raw,"empty_sense_label"))
+                    continue
+                key=norm(label)
+                if key in seen:
+                    review.append(review_item(path,row_no,raw,"duplicate_sense_label_within_source_row"))
+                    continue
+                seen.add(key); senses_by_word[norm(word)].add(key)
+                source_fields={"word":word,"sense_label":str(label).strip(),
+                  "sense_ordinal":ordinal,"sense_count":len(labels),"source_tier":"core"}
+                assertion,_=make_assertion("sense_label",word,path,row_no,raw,source_fields,
+                  sense_label=str(label).strip(),warning="Source sense label is a descriptor, not a full dictionary definition.")
+                if validate(assertion,path,failures):
+                    assertion_counts["sense_label"]+=1
+                    sense_counts["unique_words_with_senses"]+=1
+    reports["senses"]={**senses_meta,"sense_label_assertions":assertion_counts["sense_label"],
+      "unique_words_with_sense_inventory":len(senses_by_word),
+      "duplicate_keys_skipped":len(dup_senses)}
+    def process_associations():
+        path=SOURCE_PATHS["associations"]; pf=pq.ParquetFile(fetch(path)); row_no=0
+        counts=Counter(); seen_pairs=set()
+        for batch in pf.iter_batches(batch_size=2000,columns=["word","associates"]):
+            d=batch.to_pydict()
+            for i in range(batch.num_rows):
+                row_no+=1; word=d["word"][i]; items=d["associates"][i] or []
+                if norm(word) not in TARGETS: continue
+                raw={"word":word,"associates":items}
+                if (norm(word),) in dup_assoc:
+                    review.append(review_item(path,row_no,raw,"duplicate_word_key_with_conflicting_ranked_association_lists"))
+                    counts["duplicate_rows_skipped"]+=1; continue
+                local_seen=set()
+                for rank,item in enumerate(items,1):
+                    obj=str(item or "").strip(); key=norm(obj)
+                    if not key:
+                        review.append(review_item(path,row_no,raw,"empty_association_item")); continue
+                    if key==norm(word):
+                        review.append(review_item(path,row_no,raw,"self_association")); continue
+                    if key in local_seen:
+                        review.append(review_item(path,row_no,raw,"duplicate_association_within_source_row")); continue
+                    local_seen.add(key)
+                    source_fields={"word":word,"associate":obj,"rank":rank,
+                      "list_length":len(items),"source_tier":"core"}
+                    assertion,_=make_assertion("semantic_relation",word,path,row_no,raw,source_fields,
+                      object_form=obj,relation={"relation_type":"association","direction":"subject_to_object",
+                      "semantic_label":"ranked_association"},
+                      warning="Ranked association is a model estimate; source order is preserved and symmetry is not inferred.")
+                    if validate(assertion,path,failures):
+                        counts["association_assertions"]+=1; assertion_counts["association"]+=1
+        reports["associations"]={**assoc_meta,**dict(counts),"duplicate_keys_skipped":len(dup_assoc)}
+    def process_antonyms():
+        path=SOURCE_PATHS["antonyms"]; pf=pq.ParquetFile(fetch(path)); row_no=0
+        counts=Counter()
+        for batch in pf.iter_batches(batch_size=2000,columns=["word","axis","opposites"]):
+            d=batch.to_pydict()
+            for i in range(batch.num_rows):
+                row_no+=1; word=d["word"][i]; axis=d["axis"][i]; items=d["opposites"][i] or []
+                if norm(word) not in TARGETS: continue
+                raw={"word":word,"axis":axis,"opposites":items}
+                key=(norm(word),norm(axis))
+                if key in dup_antonyms:
+                    review.append(review_item(path,row_no,raw,"duplicate_word_axis_key_with_conflicting_antonym_lists"))
+                    counts["duplicate_rows_skipped"]+=1; continue
+                if not norm(axis):
+                    review.append(review_item(path,row_no,raw,"empty_antonym_axis")); continue
+                local_seen=set()
+                for rank,item in enumerate(items,1):
+                    token=str(item or "").strip()
+                    if ":" not in token:
+                        review.append(review_item(path,row_no,raw,"antonym_missing_strength_rating")); continue
+                    obj,rating_text=token.rsplit(":",1)
+                    try: rating=int(rating_text)
+                    except ValueError:
+                        review.append(review_item(path,row_no,raw,"antonym_invalid_strength_rating")); continue
+                    if not obj.strip() or rating not in range(1,8):
+                        review.append(review_item(path,row_no,raw,"antonym_invalid_term_or_strength_rating")); continue
+                    if norm(obj)==norm(word):
+                        review.append(review_item(path,row_no,raw,"self_antonym")); continue
+                    if norm(obj) in local_seen:
+                        review.append(review_item(path,row_no,raw,"duplicate_antonym_within_source_row")); continue
+                    local_seen.add(norm(obj))
+                    source_fields={"word":word,"axis":axis,"opposite_token":token,
+                      "strength_rating":rating,"rank":rank,"list_length":len(items),"source_tier":"core"}
+                    assertion,_=make_assertion("semantic_relation",word,path,row_no,raw,source_fields,
+                      object_form=obj.strip(),relation={"relation_type":"antonym","direction":"symmetric",
+                      "semantic_label":str(axis).strip()},
+                      warning="Axis-specific antonym and strength rating are source model estimates; rating and order are preserved.")
+                    if validate(assertion,path,failures):
+                        counts["antonym_assertions"]+=1; assertion_counts["antonym"]+=1
+        reports["antonyms"]={**antonym_meta,**dict(counts),"duplicate_keys_skipped":len(dup_antonyms)}
+    def process_sense_associations():
+        path=SOURCE_PATHS["sense_associations"]; pf=pq.ParquetFile(fetch(path)); row_no=0
+        counts=Counter()
+        for batch in pf.iter_batches(batch_size=2000,columns=["word","sense","associates"]):
+            d=batch.to_pydict()
+            for i in range(batch.num_rows):
+                row_no+=1; word=d["word"][i]; sense=d["sense"][i]; items=d["associates"][i] or []
+                if norm(word) not in TARGETS: continue
+                raw={"word":word,"sense":sense,"associates":items}
+                key=(norm(word),norm(sense))
+                if key in dup_sense_assoc:
+                    review.append(review_item(path,row_no,raw,"duplicate_word_sense_key_with_conflicting_association_lists"))
+                    counts["duplicate_rows_skipped"]+=1; continue
+                if norm(sense) not in senses_by_word.get(norm(word),set()):
+                    review.append(review_item(path,row_no,raw,"sense_label_not_in_unique_word_sense_inventory"))
+                    counts["unmatched_sense_rows"]+=1; continue
+                local_seen=set()
+                for rank,item in enumerate(items,1):
+                    obj=str(item or "").strip(); key_obj=norm(obj)
+                    if not key_obj:
+                        review.append(review_item(path,row_no,raw,"empty_sense_association_item")); continue
+                    if key_obj==norm(word):
+                        review.append(review_item(path,row_no,raw,"self_sense_association")); continue
+                    if key_obj in local_seen:
+                        review.append(review_item(path,row_no,raw,"duplicate_sense_association_within_row")); continue
+                    local_seen.add(key_obj)
+                    source_fields={"word":word,"sense":str(sense).strip(),"associate":obj,
+                      "rank":rank,"list_length":len(items),"source_tier":"core"}
+                    assertion,_=make_assertion("semantic_relation",word,path,row_no,raw,source_fields,
+                      object_form=obj,relation={"relation_type":"sense_association","direction":"subject_to_object",
+                      "semantic_label":str(sense).strip()},
+                      warning="Sense-specific ranked association is a model estimate; emitted only when its sense label matches the unique sense inventory.")
+                    if validate(assertion,path,failures):
+                        counts["sense_association_assertions"]+=1; assertion_counts["sense_association"]+=1
+        reports["sense_associations"]={**sense_assoc_meta,**dict(counts),
+          "duplicate_keys_skipped":len(dup_sense_assoc)}
+    process_associations()
+    process_antonyms()
+    process_sense_associations()
+    report={
+      "generated_at_utc":datetime.now(timezone.utc).isoformat(),
+      "source_revision":HF_REVISION,"target_word_count":len(TARGETS),
+      "source_tier":"core","assertion_counts":dict(sorted(assertion_counts.items())),
+      "schema_validation_failures":len(failures),"validation_failure_examples":failures[:20],
+      "review_queue_items":len(review),"review_queue_reasons":dict(sorted(Counter(x["reason"] for x in review).items())),
+      "reports":reports,"raw_lexical_forms_or_payloads_exported":False,
+      "interpretation":"All emitted items are unapproved candidates. Duplicate keys, unmatched senses, malformed items and self-relations remain review-only; no duplicate lists are merged."
+    }
+    out=Path("linguabase-semantic-normalization-preview");out.mkdir(exist_ok=True)
+    (out/"semantic-preview.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+    (out/"semantic-review-queue.json").write_text(json.dumps({"source_revision":HF_REVISION,"items":review},indent=2)+"\n",encoding="utf-8")
+    lines=["# Linguabase semantic normalization preview","",f"- Target words: {len(TARGETS):,}",
+      f"- Source revision: {HF_REVISION}","- Tier: core",
+      f"- Schema validation failures: {len(failures):,}",
+      f"- Locator/hash-only review items: {len(review):,}","","## Assertions",""]
+    for k,v in sorted(assertion_counts.items()): lines.append(f"- {k}: {v:,}")
+    lines += ["","## Per-table duplicate safeguards",""]
+    for name,data in reports.items():
+        lines.append(f"- {name}: {data.get('duplicate_keys',0):,} duplicate keys quarantined; {data.get('duplicate_rows',0):,} rows in duplicate groups.")
+    lines += ["","No raw lexical forms or payloads are included. No assertions are auto-approved."]
+    (out/"semantic-preview.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+    if failures: raise SystemExit(f"{len(failures)} semantic assertions failed schema validation.")
+    print(json.dumps(report,indent=2))
+
+if __name__=="__main__": main()

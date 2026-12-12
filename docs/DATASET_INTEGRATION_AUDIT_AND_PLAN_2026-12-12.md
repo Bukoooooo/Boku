@@ -135,14 +135,17 @@ The pinned MorphyNet TSV was compared case-insensitively with the current resear
 | MorphyNet edges with both endpoints in Boku vocabulary | 3,441 |
 | Unique curated family forms | 254 |
 | Curated family forms also found in MorphyNet | 244 |
-| MorphyNet edges whose two endpoints are curated family members | 207 |
+| Unique normalized MorphyNet word pairs with both endpoints in Boku | 3,214 |
+| Candidate pair groups with multiple recorded analyses | 215 |
+| MorphyNet rows whose two endpoints are curated family members (any groups) | 207 |
+| MorphyNet rows connecting members of the same curated group | 132 |
 | Those edges with both endpoints active in Boku vocabulary | 132 |
 
-These are coverage/matching statistics only. They do not establish that every edge is accurate, that every family form belongs in Boku, or that a source's direction is the right learner-facing derivation. The comparison uses case-insensitive exact spelling only; no stemming, spelling correction, or fuzzy matching was used.
+These are coverage/matching statistics only. They do not establish that every edge is accurate, that every family form belongs in Boku, or that a source's direction is the right learner-facing derivation. The comparison uses case-insensitive exact spelling only; no stemming, spelling correction, or fuzzy matching was used. The 3,441 raw candidate rows collapse to 3,214 normalized word pairs, and 215 of those pair groups contain multiple recorded analyses (for example, different affix/POS readings for the same spelling pair). The sidecar preserves all raw rows and marks every record unreviewed. Two family forms may belong to different curated groups, so the 207 cross-family endpoint rows are not the same as the 132 rows that connect members of the same curated group.
 
 Boku's 40 curated groups contain 254 unique forms, of which 66 are absent from active vocabulary. MorphyNet contains 244 of the 254 forms somewhere as a source or target, so the dataset can help reconcile the existing family resource. However, only 207 directed MorphyNet records connect two forms that are both in the curated family membership set. This reinforces that shared group membership and a directed derivation edge are different concepts.
 
-The repository's existing MorphyNet pilot audit already identifies useful relations and questionable forms. Preserve that pilot and all family research notes; this dataset pivot supersedes their priority, not their evidence.
+The research branch now contains the row-preserving candidate sidecar at `data/research/morphynet_boku_candidate_edges_2026-12-12.json` and the 571-word coverage gap list at `data/research/boku_words_not_covered_by_morphynet_2026-12-12.json`. Both are research-only; every edge is unreviewed and absence from MorphyNet is not an error. The repository's existing MorphyNet pilot audit already identifies useful relations and questionable forms. Preserve that pilot and all family research notes; this dataset pivot supersedes their priority, not their evidence.
 
 ## 6. Conflicts and failure modes to handle
 

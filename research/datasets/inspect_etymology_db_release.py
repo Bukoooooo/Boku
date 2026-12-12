@@ -31,7 +31,10 @@ def attempt_download(url, tmp):
     meta={"http_status":response.status_code,
           "final_host":urlparse(response.url).netloc,
           "content_type":response.headers.get("content-type","")}
-    response.raise_for_status()
+    if response.status_code < 200 or response.status_code >= 300:
+        response.close()
+        meta.update({"bytes":0,"is_parquet":False})
+        return meta
     digest=hashlib.sha256(); size=0
     for chunk in response.iter_content(chunk_size=1024*1024):
         if chunk:
@@ -61,7 +64,11 @@ try:
         ]
         attempts=[]; downloaded=False
         for label,url in candidates:
-            meta=attempt_download(url,tmp)
+            try:
+                meta=attempt_download(url,tmp)
+            except Exception as exc:
+                attempts.append({"method":label,"error_type":type(exc).__name__,"error":str(exc)[:240]})
+                continue
             attempts.append({"method":label,**{k:v for k,v in meta.items() if not k.startswith("_")}})
             if meta.get("is_parquet"):
                 downloaded=True

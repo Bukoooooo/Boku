@@ -357,6 +357,40 @@
         "linguabase_family_target_anchor_edges": 169180
       },
       "note": "All assertions remain unreviewed candidates. MorphyNet and UniMorph derivations share lineage; no production import."
+    },
+    "morphoseg_fixie_role_audit": {
+      "run_id": 49039462224,
+      "source_revision": "7251b0194967b607fb8126efce2d09b7c068e7ca",
+      "target_words": 10993,
+      "fixie": {
+        "target_rows": 2871,
+        "unique_target_words": 2871,
+        "malformed_or_unaligned_rows": 0,
+        "surface_underlying_token_count_mismatch_rows": 0
+      },
+      "morphoseg": {
+        "target_rows": 9550,
+        "unique_target_words": 8795,
+        "words_with_multiple_rows": 685,
+        "rows_with_missing_segment_pos_labels": 81,
+        "missing_segment_pos_label_count": 94,
+        "segment_pos_length_mismatch_rows": 1
+      },
+      "comparison": {
+        "shared_target_words": 2443,
+        "fixie_only_target_words": 428,
+        "morphoseg_only_target_words": 6352,
+        "shared_words_with_exact_surface_segmentation": 1429,
+        "shared_words_without_exact_surface_segmentation": 1014,
+        "exact_surface_segmentation_pairs": 1437,
+        "role_agreement_pairs": 1402,
+        "role_conflict_pairs": 20,
+        "role_unresolved_pairs": 15
+      },
+      "review_queue_items": 1786,
+      "raw_lexical_forms_or_segmentations_exported": false,
+      "automatic_role_resolution": false,
+      "lineage_note": "Fixie derives from MorphyNet; MorphoSeg and MorphyNet both have Wiktionary lineage. Agreement is not fully independent corroboration."
     }
   }
 }

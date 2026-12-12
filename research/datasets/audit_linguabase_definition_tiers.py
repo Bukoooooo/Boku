@@ -34,10 +34,14 @@ def audit(tier):
    if "{" in text: counts["definitions_with_braces"]+=1
    if "<" in text: counts["definitions_with_angle_brackets"]+=1
  duplicates={w:v for w,v in values.items() if len(v)>1}
+ duplicate_identical=sum(len({x["hash"] for x in rows})==1 for rows in duplicates.values())
+ duplicate_conflicting=len(duplicates)-duplicate_identical
  return {"file":path,"rows_in_file":pf.metadata.num_rows,"target_rows":counts["target_rows"],
    "unique_target_words":len(values),"duplicate_word_keys":len(duplicates),
    "duplicate_rows":sum(len(v) for v in duplicates.values()),
    "duplicate_rows_beyond_first":sum(len(v)-1 for v in duplicates.values()),
+   "duplicate_groups_identical_payload":duplicate_identical,
+   "duplicate_groups_conflicting_payload":duplicate_conflicting,
    "empty_definitions":counts["empty_definitions"],
    "definitions_with_braces":counts["definitions_with_braces"],
    "definitions_with_angle_brackets":counts["definitions_with_angle_brackets"],
@@ -53,9 +57,13 @@ for w in shared:
  ch={x["hash"] for x in core_values[w]}; fh={x["hash"] for x in full_values[w]}
  if ch==fh: exact+=1
  else: changed+=1
+full_only=fk-ck
 report={"generated_at_utc":datetime.now(timezone.utc).isoformat(),"source_revision":REVISION,
  "target_word_count":len(targets),"core":core,"full":full,
- "coverage_comparison":{"core_only_target_words":len(ck-fk),"full_only_target_words":len(fk-ck),
+ "coverage_comparison":{"core_only_target_words":len(ck-fk),"full_only_target_words":len(full_only),
+   "full_only_unique_words":sum(len(full_values[w])==1 for w in full_only),
+   "full_only_duplicate_words":sum(len(full_values[w])>1 for w in full_only),
+   "full_only_duplicate_rows":sum(max(0,len(full_values[w])-1) for w in full_only),
    "shared_target_words":len(shared),"shared_words_with_identical_definition_hash_sets":exact,
    "shared_words_with_different_definition_hash_sets":changed},
  "raw_lexical_forms_or_definition_text_exported":False,

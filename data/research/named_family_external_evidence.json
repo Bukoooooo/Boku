@@ -109,8 +109,8 @@
     {
       "family_id": "necessary",
       "etymological_base": "Latin necesse",
-      "interpretation": "Necessary derives from Latin necessarius via Old French; necessarily is necessary + -ly; unnecessary is un- + necessary. Necessity entered through Old French from Latin necessitas. Necessitate entered through Medieval Latin necessitatus from necessitare, itself from Latin necessitas. MorphyNet contains a candidate necessity#noun → necessitate#verb edge with an -ate analysis, but etymological history does not establish that this is a direct modern English derivation; preserve it as a source-attributed candidate pending human adjudication.",
-      "review_recommendation": "Keep necessary → necessarily and necessary → unnecessary as distinct English derivational candidates. Preserve the MorphyNet necessity → necessitate candidate with its original source annotation, but keep it pending and do not present it as an accepted English derivation unless review establishes that interpretation. Shared Latin necessitas ancestry belongs in a separate historical relation layer. All decisions remain pending.",
+      "interpretation": "Necessary derives from Latin necessarius via Old French; necessarily is necessary + -ly; unnecessary is un- + necessary. Necessity entered through Old French from Latin necessitas. Necessitate entered through Medieval Latin necessitatus from necessitare, itself from Latin necessitas. MorphyNet contains a candidate necessity#noun → necessitate#verb edge with an -ate analysis, but etymological history does not establish that this is a direct modern English derivation; preserve it as a source-attributed candidate pending human adjudication. Necessitous is necessity + -ous (after Middle French nécessiteux) and is archaic/rare; necessitously is necessitous + -ly; unnecessariness is unnecessary + -ness.",
+      "review_recommendation": "Keep necessary → necessarily and necessary → unnecessary as distinct English derivational candidates. Preserve the MorphyNet necessity → necessitate candidate with its original source annotation, but keep it pending and do not present it as an accepted English derivation unless review establishes that interpretation. Shared Latin necessitas ancestry belongs in a separate historical relation layer. All decisions remain pending. Treat these as low-frequency derivatives with immediate bases necessity, necessitous, and unnecessary respectively; verify dictionary inclusion policy before any import.",
       "human_decision": "pending",
       "sources": [
         {
@@ -142,6 +142,21 @@
           "source_name": "Online Etymology Dictionary: necessity",
           "url": "https://www.etymonline.com/word/necessity",
           "claim": "Necessity entered through Old French necessité from Latin necessitatem, related to necesse."
+        },
+        {
+          "source_name": "Wiktionary: necessitous",
+          "url": "https://en.wiktionary.org/wiki/necessitous",
+          "claim": "Necessitous is necessity + -ous, after Middle French nécessiteux; the word is archaic/rare."
+        },
+        {
+          "source_name": "Wiktionary: necessitously",
+          "url": "https://en.wiktionary.org/wiki/necessitously",
+          "claim": "Necessitously is necessitous + -ly."
+        },
+        {
+          "source_name": "Wiktionary: unnecessariness",
+          "url": "https://en.wiktionary.org/wiki/unnecessariness",
+          "claim": "Unnecessariness is unnecessary + -ness."
         }
       ]
     },

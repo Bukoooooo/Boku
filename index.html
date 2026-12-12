@@ -4600,19 +4600,24 @@ $('morphCheck').onclick=()=>{const q=questions[qi%questions.length],v=$('morphAn
 function collectionWordRecords(collection){return collection.words.map(key=>words.find(w=>normalizeWordKey(w.word)===key)||getOrCreateHistoryWord(key)).filter(Boolean)}
 function renderCollections(){
  const grid=$('collectionGrid');if(!grid)return;
- grid.innerHTML=customCollections.length?customCollections.map(c=>'<button type="button" class="collection-card" data-open-collection="'+esc(c.id)+'"><strong>'+esc(c.name)+'</strong><small>'+c.words.length+' word'+(c.words.length===1?'':'s')+'</small><span class="muted">Open collection →</span></button>').join(''):'<p class="collection-empty">No collections yet. Create one for words you want to study, a novel, a subject, or anything else.</p>';
+ grid.innerHTML=customCollections.length?customCollections.map(c=>'<button type="button" class="collection-card" data-open-collection="'+esc(c.id)+'" onclick="window.openCollectionStudyPage(this.dataset.openCollection)"><strong>'+esc(c.name)+'</strong><small>'+c.words.length+' word'+(c.words.length===1?'':'s')+'</small><span class="muted">Open collection →</span></button>').join(''):'<p class="collection-empty">No collections yet. Create one for words you want to study, a novel, a subject, or anything else.</p>';
 }
-function openCollectionStudyPage(id){
+window.openCollectionStudyPage=function(id){
  const c=customCollections.find(item=>item.id===id);if(!c)return;
  activeCollectionId=id;
  $('collectionStudyTitle').textContent=c.name;
  $('collectionStudyCount').textContent=c.words.length+' words in this collection';
- const records=collectionWordRecords(c);
- $('collectionStudyCards').innerHTML=records.length?records.map(w=>'<div class="collection-study-card">'+renderWordCard(w)+'<button type="button" class="collection-study-remove" title="Remove from this collection" aria-label="Remove '+esc(w.word)+' from collection" data-collection-remove="'+esc(c.id)+'|'+esc(normalizeWordKey(w.word))+'">×</button></div>').join(''):'<div class="collection-study-empty">This collection is empty. Close this page and add words from Browse or any WordCard.</div>';
- bindWordCardActions($('collectionStudyCards'));
  $('collectionStudyPage').classList.remove('hidden');
  document.body.style.overflow='hidden';
-}
+ try{
+  const records=collectionWordRecords(c);
+  $('collectionStudyCards').innerHTML=records.length?records.map(w=>'<div class="collection-study-card">'+renderWordCard(w)+'<button type="button" class="collection-study-remove" title="Remove from this collection" aria-label="Remove '+esc(w.word)+' from collection" data-collection-remove="'+esc(c.id)+'|'+esc(normalizeWordKey(w.word))+'">×</button></div>').join(''):'<div class="collection-study-empty">This collection is empty. Close this page and add words from Browse or any WordCard.</div>';
+  bindWordCardActions($('collectionStudyCards'));
+ }catch(error){
+  $('collectionStudyCards').textContent='The collection opened, but its WordCards could not be rendered. Please refresh Boku and try again.';
+  console.error('Boku collection rendering failed:',error);
+ }
+};
 function closeCollectionStudyPage(){
  $('collectionStudyPage').classList.add('hidden');
  document.body.style.overflow='';
@@ -4690,15 +4695,7 @@ $('collectionStudyRename').addEventListener('click',()=>{const c=customCollectio
 $('collectionStudyDelete').addEventListener('click',()=>{const c=customCollections.find(x=>x.id===activeCollectionId);if(!c)return;if(confirm('Delete "'+c.name+'" and its collection list?')){customCollections=customCollections.filter(x=>x.id!==c.id);closeCollectionStudyPage();persist();renderCollections()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('collectionStudyPage').classList.contains('hidden'))closeCollectionStudyPage()});
 </script>
-<script>
-// Keep collection opening independent of the grid's render lifecycle.
-document.addEventListener('click',event=>{
- const card=event.target.closest('[data-open-collection]');
- if(!card)return;
- event.preventDefault();
- if(typeof openCollectionStudyPage==='function')openCollectionStudyPage(card.dataset.openCollection);
-});
-</script>
+
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Offline setup unavailable:', err)));

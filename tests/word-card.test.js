@@ -246,3 +246,14 @@ test('custom collections are persisted and selectable from Browse', () => {
   assert.match(html, /function openCollectionPicker\(/);
   assert.match(html, /function showCollections\(/);
 });
+
+test('custom collections open in a dedicated full-page WordCard-only study view', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(html, /id="collectionStudyPage"/);
+  assert.match(html, /id="collectionStudyCards"/);
+  assert.match(html, /function openCollectionStudyPage\(/);
+  assert.match(html, /function closeCollectionStudyPage\(/);
+  assert.match(html, /collection-study-page\{position:fixed;inset:0/);
+  assert.match(html, /data-collection-remove=/);
+  assert.doesNotMatch(html, /id="collectionDetailWords"/);
+});

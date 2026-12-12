@@ -1049,3 +1049,11 @@ Added `docs/EMPLOY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Six of fifte
 - Active: `work` (noun/verb), `worker` (noun), `workplace` (noun), `working` (adjective/noun/verb), and `workshop` (noun); all have POS metadata. Twenty-one are absent from both active vocabulary and metadata.
 - Preserved the direct `work + -ability` analysis of `workability`, the `un- + workability` path for `unworkability`, and the distinctions among compounds, blends, prefixal forms, and inflections.
 - No vocabulary, metadata, memberships, graph edges, human decisions, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Think-family lexical/POS audit
+
+- Added `docs/THINK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` covering 25 spellings in the think/thought family.
+- Exact active Boku lookup: `think`, `thought`, `thinking`, and `thoughtful` are active, all with POS metadata; 21 checked forms are absent from vocabulary and metadata.
+- Preserved the irregular `thought` verb/noun distinction, layered `thoughtful` / `thoughtless` derivatives, prefixal `rethink` / `overthink`, participial and compound distinctions, and excluded a direct modern `think → thank` edge.
+- No vocabulary, metadata, family memberships, graph edges, human decisions, approvals, production data, or `main` changes.

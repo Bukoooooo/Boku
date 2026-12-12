@@ -24,7 +24,11 @@ TABLES={
  "associations":("Linguabase/associations/associations.core.parquet",["word"],["associates"]),
  "senses":("Linguabase/senses/senses.core.parquet",["word"],["sense_labels"]),
  "scores_labels":("Linguabase/scores_labels/scores_labels.core.parquet",["word"],["iconability","game_suitability","morph_type","kid_appropriate","kid_familiar","cultural_scope","americana","time_stability","sensitivity","concreteness","register","domain_specificity","emotional_valence","geographic_english","pop_culture","religiosity","content_rating"]),
- "antonyms":("Linguabase/antonyms/antonyms.core.parquet",["word","axis"],["opposites"])}
+ "antonyms":("Linguabase/antonyms/antonyms.core.parquet",["word","axis"],["opposites"]),
+ "sense_associations":("Linguabase/sense_associations/sense_associations.core.parquet",["word","sense"],["associates"]),
+ "topics":("Linguabase/topics/topics.full.parquet",["headword","sense"],
+   ["description","members","member_count","verdict","quality_score","content_rating","americana",
+    "obviousness","trivia_knowledge","age_threshold","pop_culture","known_us_adult","valence","register"])}
 def audit(name,path,key_columns,value_columns):
     local=hf_hub_download(repo_id=REPO,repo_type="dataset",filename=path,revision=revision,token=TOKEN)
     pf=pq.ParquetFile(local); groups={}; target_rows=0; row_no=0; columns=key_columns+value_columns

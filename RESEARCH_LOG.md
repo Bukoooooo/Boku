@@ -993,3 +993,11 @@ Added `docs/VALUE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Four of fourt
 ## 2026-12-12: Employ family lexical/POS audit
 
 Added `docs/EMPLOY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Six of fifteen forms are active with POS metadata, but the core verb `employ` is absent. The report documents the Old French/Latin borrowing, English derivations, French-modelled `employee`, and separate `unemployed` / `unemployment` / `underemployment` pathways. The missing base is flagged for a dedicated integrity check, not automatically repaired. No production data or `main` changes.
+
+
+## 2026-12-12 | Move-family lexical/POS audit
+
+- Added `docs/MOVE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` covering twenty spellings, exact active-vocabulary/POS reconciliation, and source-backed immediate-base distinctions.
+- Active forms: `move` (noun/verb), `movement` (noun), `moved` (adjective/verb), `moving` (adjective/noun/verb), `remove` (noun/verb), `removal` (noun), and `removed` (adjective/verb). All seven have POS metadata.
+- Preserved historical borrowing for `movement`, `movable`, and `remove`; documented modern analyses for `movability`, `removable`, `immovable` derivatives, `unmovable` derivatives, and `removalist`. `remover` remains pending direct lexical/POS confirmation.
+- No vocabulary, metadata, family memberships, graph edges, human decisions, approvals, production data, or `main` changes.

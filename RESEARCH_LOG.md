@@ -2038,3 +2038,8 @@ Added `docs/SIMPLE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 94 candidate
 ## 2026-12-12: complex-family lexical and POS audit
 
 Added `docs/COMPLEX_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 93 candidates. Two active: `complex`, `complexity`; both have POS metadata. Report records French/Latin complexus, complexity + -ity, complexify/complexification as absent candidates and technical compounds. No production changes.
+
+
+## 2026-12-12: Put-family lexical and POS audit
+
+Verified `docs/PUT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` on the research branch. The report audits 86 candidates and records active entries with POS metadata, including `put`, `putative`, `input`, `output`, `reputation`, `disreputable`, `computer`, `impute`, and `deputy`. It distinguishes inflectional forms, lexicalized input/output formations, and spelling-based false positives. Research-only; no production or `main` changes.

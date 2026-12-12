@@ -1,0 +1,268 @@
+#!/usr/bin/env python3
+"""Aggregate-only comparison of Fixie and official MorphoSeg surface/role analyses."""
+from __future__ import annotations
+import csv, hashlib, json, os
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+import pyarrow.parquet as pq
+from huggingface_hub import HfApi, hf_hub_download
+
+REPO = "Gwizdo/Boku-Datasets"
+REVISION = "7251b0194967b607fb8126efce2d09b7c068e7ca"
+TOKEN = os.environ.get("HF_TOKEN")
+if not TOKEN:
+    raise SystemExit("HF_TOKEN is not configured.")
+api = HfApi(token=TOKEN)
+
+def norm(value):
+    return " ".join(str(value or "").strip().casefold().split())
+
+def digest(value):
+    if not isinstance(value, str):
+        value = json.dumps(value, ensure_ascii=False, sort_keys=True, default=str, separators=(",", ":"))
+    return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+def split_plus(value):
+    return tuple(norm(x) for x in str(value or "").split("+") if norm(x))
+
+def role_fixie(value):
+    value = norm(value)
+    return {"root": "root", "base": "root", "prefix": "prefix",
+            "suffix": "suffix", "interfix": "interfix"}.get(value, "other")
+
+def role_morphoseg(value):
+    value = norm(value)
+    return {"base": "root", "root": "root", "prefix": "prefix",
+            "suffix": "suffix", "interfix": "interfix"}.get(value, "other")
+
+def add_source(target, source, row_no, row_hash):
+    target[source]["row_locators"].append(f"row:{row_no}")
+    target[source]["source_record_hashes"].append(row_hash)
+
+with open("vocabulary.json", encoding="utf-8") as h:
+    vocabulary = json.load(h)
+with open("word-families.json", encoding="utf-8") as h:
+    family_data = json.load(h)
+TARGETS = {norm(x[0]) for x in vocabulary if isinstance(x, list) and x and norm(x[0])}
+TARGETS |= {norm(word) for group in family_data.get("groups", [])
+            for word in group.get("words", []) if norm(word)}
+
+fixie_path = "English-Morpheme-Segmentation/English Morpheme Segmentation Dataset/fixie-morpheme-segmentations.csv"
+fixie_local = hf_hub_download(repo_id=REPO, repo_type="dataset", filename=fixie_path,
+                              revision=REVISION, token=TOKEN)
+fixie_by_word = defaultdict(list)
+fixie_role_patterns = Counter()
+fixie_structure_counts = Counter()
+fixie_target_rows = 0
+fixie_malformed = 0
+fixie_surface_underlying_length_mismatch = 0
+with open(fixie_local, encoding="utf-8", errors="replace", newline="") as handle:
+    reader = csv.DictReader(handle)
+    for row_no, row in enumerate(reader, 2):
+        word = norm(row.get("word"))
+        if word not in TARGETS:
+            continue
+        fixie_target_rows += 1
+        surface = split_plus(row.get("segmentation"))
+        underlying = split_plus(row.get("morphemes"))
+        raw_roles = tuple(norm(x) for x in str(row.get("structure") or "").split("+") if norm(x))
+        roles = tuple(role_fixie(x) for x in raw_roles)
+        row_hash = digest(row)
+        if not surface or len(surface) != len(roles):
+            fixie_malformed += 1
+        if underlying and len(underlying) != len(surface):
+            fixie_surface_underlying_length_mismatch += 1
+        fixie_role_patterns["+".join(roles)] += 1
+        fixie_structure_counts["+".join(roles)] += 1
+        fixie_by_word[word].append({
+            "row": row_no, "hash": row_hash, "surface": surface,
+            "underlying": underlying, "roles": roles
+        })
+
+morpho_paths = {
+    "train": "MorphoSeg-English/MorphoSeg English/train-00000-of-00001.parquet",
+    "validation": "MorphoSeg-English/MorphoSeg English/validation-00000-of-00001.parquet",
+    "test": "MorphoSeg-English/MorphoSeg English/test-00000-of-00001.parquet"
+}
+morpho_by_word = defaultdict(list)
+morpho_role_patterns = Counter()
+morpho_role_counts = Counter()
+morpho_target_rows = 0
+morpho_missing_roles = 0
+morpho_role_length_mismatch = 0
+morpho_segment_length_distribution = Counter()
+morpho_files = {}
+for split, path in morpho_paths.items():
+    local = hf_hub_download(repo_id=REPO, repo_type="dataset", filename=path,
+                            revision=REVISION, token=TOKEN)
+    pf = pq.ParquetFile(local)
+    morpho_files[split] = {"path": path, "rows": pf.metadata.num_rows}
+    for batch in pf.iter_batches(batch_size=5000, columns=[
+        "word", "segments", "segment_pos", "original_segments", "source", "subcategory"
+    ]):
+        data = batch.to_pydict()
+        for i in range(batch.num_rows):
+            word = norm(data["word"][i])
+            if word not in TARGETS:
+                continue
+            morpho_target_rows += 1
+            segments = tuple(norm(x) for x in (data["segments"][i] or []) if norm(x))
+            raw_roles = data["segment_pos"][i] or []
+            roles = tuple(role_morphoseg(x) for x in raw_roles)
+            if not roles:
+                morpho_missing_roles += 1
+            if len(roles) != len(segments):
+                morpho_role_length_mismatch += 1
+            morpho_role_patterns["+".join(roles) if roles else "[missing]"] += 1
+            morpho_segment_length_distribution[str(len(segments))] += 1
+            for role in roles:
+                morpho_role_counts[role] += 1
+            raw_record = {
+                "word": data["word"][i], "segments": data["segments"][i],
+                "segment_pos": data["segment_pos"][i],
+                "original_segments": data["original_segments"][i],
+                "source": data["source"][i], "subcategory": data["subcategory"][i]
+            }
+            morpho_by_word[word].append({
+                "split": split, "row": i + 1, "hash": digest(raw_record),
+                "segments": segments, "roles": roles
+            })
+
+fixie_words = set(fixie_by_word)
+morpho_words = set(morpho_by_word)
+shared_words = fixie_words & morpho_words
+fixie_only_words = fixie_words - morpho_words
+morpho_only_words = morpho_words - fixie_words
+exact_words = set()
+different_words = set()
+exact_surface_pairs = 0
+role_agreement_pairs = 0
+role_conflict_pairs = 0
+role_unresolved_pairs = 0
+role_conflict_counts = Counter()
+queue_by_word = {}
+
+def queue_word(word, reason):
+    item = queue_by_word.setdefault(word, {
+        "pair_hash": digest(word), "reason_codes": set(),
+        "sources": {
+            "fixie": {"row_locators": [], "source_record_hashes": []},
+            "morphoseg": {"row_locators": [], "source_record_hashes": []}
+        }, "status": "needs_review"
+    })
+    item["reason_codes"].add(reason)
+    for row in fixie_by_word.get(word, []):
+        add_source(item["sources"], "fixie", row["row"], row["hash"])
+    for row in morpho_by_word.get(word, []):
+        add_source(item["sources"], "morphoseg", f"{row['split']}:row:{row['row']}", row["hash"])
+
+for word in shared_words:
+    fixie_rows = fixie_by_word[word]
+    morpho_rows = morpho_by_word[word]
+    if len(fixie_rows) > 1:
+        queue_word(word, "multiple_fixie_analyses_for_target_word")
+    if len(morpho_rows) > 1:
+        queue_word(word, "multiple_morphoseg_analyses_for_target_word")
+    matched_pairs = 0
+    for frow in fixie_rows:
+        for mrow in morpho_rows:
+            if frow["surface"] != mrow["segments"]:
+                continue
+            matched_pairs += 1
+            exact_surface_pairs += 1
+            exact_words.add(word)
+            if not frow["roles"] or len(frow["roles"]) != len(frow["surface"]) or len(mrow["roles"]) != len(mrow["segments"]):
+                role_unresolved_pairs += 1
+                queue_word(word, "role_alignment_unresolved_on_exact_surface_match")
+                continue
+            mismatches = [(a, b) for a, b in zip(frow["roles"], mrow["roles"]) if a != b]
+            if mismatches:
+                role_conflict_pairs += 1
+                for a, b in mismatches:
+                    role_conflict_counts[f"{a}->{b}"] += 1
+                queue_word(word, "role_conflict_on_exact_surface_segmentation")
+            else:
+                role_agreement_pairs += 1
+    if not matched_pairs:
+        different_words.add(word)
+        queue_word(word, "different_surface_segmentation_for_shared_target_word")
+
+review_items = []
+for word, item in sorted(queue_by_word.items()):
+    for source in item["sources"].values():
+        source["row_locators"] = sorted(set(source["row_locators"]))
+        source["source_record_hashes"] = sorted(set(source["source_record_hashes"]))
+    review_items.append({
+        "pair_hash": item["pair_hash"],
+        "reason_codes": sorted(item["reason_codes"]),
+        "sources": item["sources"], "status": item["status"]
+    })
+
+report = {
+    "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+    "source_revision": REVISION, "target_word_count": len(TARGETS),
+    "fixie": {
+        "path": fixie_path, "target_rows": fixie_target_rows,
+        "unique_target_words": len(fixie_words), "malformed_or_unaligned_rows": fixie_malformed,
+        "surface_underlying_token_count_mismatch_rows": fixie_surface_underlying_length_mismatch,
+        "role_pattern_counts": dict(fixie_role_patterns.most_common())
+    },
+    "morphoseg": {
+        "official_splits": morpho_files, "target_rows": morpho_target_rows,
+        "unique_target_words": len(morpho_words), "rows_without_segment_pos": morpho_missing_roles,
+        "segment_pos_length_mismatch_rows": morpho_role_length_mismatch,
+        "role_label_counts": dict(morpho_role_counts),
+        "role_pattern_counts": dict(morpho_role_patterns.most_common()),
+        "segment_count_distribution": dict(sorted(morpho_segment_length_distribution.items(), key=lambda x: int(x[0])))
+    },
+    "comparison": {
+        "shared_target_words": len(shared_words),
+        "fixie_only_target_words": len(fixie_only_words),
+        "morphoseg_only_target_words": len(morpho_only_words),
+        "shared_words_with_exact_surface_segmentation": len(exact_words),
+        "shared_words_without_exact_surface_segmentation": len(different_words),
+        "exact_surface_segmentation_pairs": exact_surface_pairs,
+        "role_agreement_pairs": role_agreement_pairs,
+        "role_conflict_pairs": role_conflict_pairs,
+        "role_unresolved_pairs": role_unresolved_pairs,
+        "role_conflict_position_counts": dict(role_conflict_counts),
+        "lineage_note": "Fixie derives from MorphyNet; MorphyNet and MorphoSeg both have Wiktionary lineage. Agreement is useful for reconciliation but must not be counted as fully independent corroboration."
+    },
+    "review_queue_items": len(review_items),
+    "raw_lexical_forms_or_segmentations_exported": False,
+    "automatic_role_resolution": False
+}
+out = Path("morphoseg-fixie-role-audit")
+out.mkdir(exist_ok=True)
+(out / "role-audit.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+(out / "role-review-queue.json").write_text(json.dumps({
+    "source_revision": REVISION, "items": review_items,
+    "note": "Resolve source locators against the private HF files. No lexical forms or segmentation strings are included."
+}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+lines = [
+    "# Fixie and MorphoSeg role reconciliation audit", "",
+    f"- Source revision: {REVISION}",
+    f"- Boku target words: {len(TARGETS):,}",
+    f"- Fixie target words: {len(fixie_words):,}",
+    f"- MorphoSeg target words: {len(morpho_words):,}",
+    f"- Shared target words: {len(shared_words):,}",
+    f"- Shared words with exact surface segmentation: {len(exact_words):,}",
+    f"- Shared words with different surface segmentation: {len(different_words):,}",
+    f"- Exact surface segmentation pairs: {exact_surface_pairs:,}",
+    f"- Role agreement/conflict/unresolved pairs: {role_agreement_pairs:,}/{role_conflict_pairs:,}/{role_unresolved_pairs:,}",
+    f"- Locator/hash-only review queue items: {len(review_items):,}",
+    "- Raw lexical forms and segmentation strings exported: no",
+    "- Automatic role resolution: no", "",
+    "## Role conflict counts", ""
+]
+for role_pair, count in sorted(role_conflict_counts.items()):
+    lines.append(f"- {role_pair}: {count:,}")
+lines += ["", report["comparison"]["lineage_note"]]
+(out / "role-audit.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+print(json.dumps({
+    "target_words": len(TARGETS), "fixie_target_words": len(fixie_words),
+    "morphoseg_target_words": len(morpho_words), "shared_target_words": len(shared_words),
+    "exact_surface_words": len(exact_words), "role_conflicts": role_conflict_pairs,
+    "review_queue_items": len(review_items), "raw_lexical_forms_or_segmentations_exported": False
+}, indent=2))

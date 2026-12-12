@@ -6,7 +6,7 @@
 
 | Queue | Items | Latest verified run | What is being reviewed |
 |---|---:|---|---|
-| General normalization | 2,758 | [49038572284](https://github.com/Bukoooooo/Boku/actions/runs/49038572284) | 2,639 duplicate core-definition rows, 117 duplicate full-fallback rows, and two malformed UniMorph segmentation rows. A repeat run is adding explicit Open English WordNet relation-target metrics; its queue is pending verification. |
+| General normalization | 2,758 | [49039902871](https://github.com/Bukoooooo/Boku/actions/runs/49038572284) | 2,639 duplicate core-definition rows, 117 duplicate full-fallback rows, and two malformed UniMorph segmentation rows. A repeat run is adding explicit Open English WordNet relation-target metrics; its queue is pending verification. |
 | Etymology-DB | 9,319 | [49037932202](https://github.com/Bukoooooo/Boku/actions/runs/49037932202) | 7,077 related target terms without a matching English subject record, 2,189 absent/inconsistent related IDs, and 53 blank non-structural endpoints. |
 | Linguabase semantic tables | 27,577* | [49037891303](https://github.com/Bukoooooo/Boku/actions/runs/49037891303) | Duplicate word, word-sense and antonym keys; duplicate list members; self-relations; and sense-label join review. A second run is splitting unmatched sense labels into duplicated-inventory blockers versus true mismatches. |
 | Linguabase clue audit | 15,295 | [49038021617](https://github.com/Bukoooooo/Boku/actions/runs/49038021617) | Duplicate/outlier clue records and target-scope quality checks; only locator/hash identifiers are retained. |

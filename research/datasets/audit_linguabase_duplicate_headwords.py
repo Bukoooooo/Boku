@@ -17,33 +17,49 @@ with open("vocabulary.json",encoding="utf-8") as h: vocab=json.load(h)
 with open("word-families.json",encoding="utf-8") as h: families=json.load(h)
 target={norm(x[0]) for x in vocab if isinstance(x,list) and x and norm(x[0])}
 target|={norm(w) for g in families.get("groups",[]) for w in g.get("words",[]) if norm(w)}
-def duplicates(path, key_columns, value_columns):
+def duplicates(dataset_id, path, key_columns, value_columns):
     local=hf_hub_download(repo_id=REPO,repo_type="dataset",filename=path,revision=revision,token=TOKEN)
     pf=pq.ParquetFile(local)
-    seen={}; dup_words=set(); rows=0
+    seen={}; dup_words=set(); rows=0; row_no=0
     for batch in pf.iter_batches(batch_size=5000,columns=key_columns+value_columns):
         data=batch.to_pydict()
         for i,raw_word in enumerate(data["word"]):
+            row_no+=1
             word=norm(raw_word)
             if word not in target: continue
             rows+=1
             key=tuple([word]+[norm(data[c][i]) for c in key_columns if c!="word"])
-            signature=json.dumps([data[c][i] for c in value_columns],ensure_ascii=False,default=str)
+            payload=[data[c][i] for c in key_columns+value_columns]
+            raw=json.dumps(payload,ensure_ascii=False,default=str)
+            signature=hashlib.sha256(raw.encode()).hexdigest()
+            record={"row":row_no,"hash":signature}
             if key not in seen:
-                seen[key]={"count":1,"signatures":{signature}}
+                seen[key]={"count":1,"signatures":{signature},"records":[record]}
             else:
                 seen[key]["count"]+=1
                 seen[key]["signatures"].add(signature)
+                seen[key]["records"].append(record)
                 dup_words.add(word)
     duplicate_keys={k:v for k,v in seen.items() if v["count"]>1}
     conflicting=sum(len(v["signatures"])>1 for v in duplicate_keys.values())
-    return {"rows_for_target_words":rows,"unique_target_keys":len(seen),
-            "duplicate_keys":len(duplicate_keys),
-            "duplicate_rows_beyond_first":sum(v["count"]-1 for v in duplicate_keys.values()),
-            "unique_words_with_duplicate_keys":len(dup_words),
-            "conflicting_duplicate_keys":conflicting,
-            "identical_duplicate_keys":len(duplicate_keys)-conflicting,
-            "maximum_rows_per_key":max((v["count"] for v in duplicate_keys.values()),default=1)},dup_words
+    queue=[]
+    for group in duplicate_keys.values():
+        reason=("Duplicate key with differing source-row payloads."
+                if len(group["signatures"])>1 else
+                "Duplicate key with identical source-row payloads.")
+        for record in group["records"]:
+            queue.append({"dataset_id":"linguabase","source_file":path,
+                          "source_record_locator":f"row:{record['row']}",
+                          "source_record_hash":record["hash"],
+                          "reason":reason,"status":"needs_review"})
+    metrics={"rows_for_target_words":rows,"unique_target_keys":len(seen),
+             "duplicate_keys":len(duplicate_keys),
+             "duplicate_rows_beyond_first":sum(v["count"]-1 for v in duplicate_keys.values()),
+             "unique_words_with_duplicate_keys":len(dup_words),
+             "conflicting_duplicate_keys":conflicting,
+             "identical_duplicate_keys":len(duplicate_keys)-conflicting,
+             "maximum_rows_per_key":max((v["count"] for v in duplicate_keys.values()),default=1)}
+    return metrics,dup_words,queue
 paths={
  "vocabulary":("Linguabase/vocabulary/vocabulary.core.parquet",["word"],["familiarity_score","familiarity_rank","in_core","core_rank","is_mwe","n_chars","n_words"]),
  "associations":("Linguabase/associations/associations.core.parquet",["word"],["associates"]),
@@ -51,9 +67,10 @@ paths={
  "scores_labels":("Linguabase/scores_labels/scores_labels.core.parquet",["word"],["iconability","game_suitability","morph_type","kid_appropriate","kid_familiar","cultural_scope","americana","time_stability","sensitivity","concreteness","register","domain_specificity","emotional_valence","geographic_english","pop_culture","religiosity","content_rating"]),
  "antonyms":("Linguabase/antonyms/antonyms.core.parquet",["word","axis"],["opposites"])
 }
-sets={}; metrics={}
+sets={}; metrics={}; review_items=[]
 for name,(path,key_columns,value_columns) in paths.items():
-    metrics[name],sets[name]=duplicates(path,key_columns,value_columns)
+    metrics[name],sets[name],items=duplicates(name,path,key_columns,value_columns)
+    review_items.extend(items)
 overlap={}
 names=list(paths)
 for i,left in enumerate(names):

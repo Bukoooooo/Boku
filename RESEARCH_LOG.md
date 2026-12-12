@@ -738,3 +738,10 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Found exactly two morphology objects (`beautiful` and `beautifully`), both marked verified; checked all segment offsets against exact spellings and confirmed the layered adjective-to-adverb sequence.
 - Documented why visual spelling chunks, morphological segmentation, derivational edges, family membership, and inflection must remain separate. Proposed a schema/validator/test sequence before expanding annotations.
 - Updated `docs/LEXICAL_POS_VALIDATION_PROGRESS_2026-12-12.md`. No metadata, vocabulary, edges, approvals, production data, website branch, or `main` changes.
+
+
+## 2026-12-12 | Nation-family remaining lexical/POS spot-check
+
+- Added `docs/NATION_FAMILY_MULTINATIONAL_NATIONALISTIC_INTERNATIONALIST_DENATIONALIZATION_SPOT_CHECK_2026-12-12.md` for `multinationally`, `nationalistic`, `internationalist`, and `denationalization`.
+- Preserved the layered immediate-base chains (`multinational → multinationally`; `national → nationalist → nationalistic`; `international → internationalist`) and the `de- + nationalization` / French-borrowed `denationalize` histories.
+- Exact Boku lookup: `nation#noun`, `national#adjective/noun`, `nationalist#adjective/noun`, and `international#adjective/noun` are present; all four target forms are absent from active vocabulary and POS metadata. Updated the named-family coverage note and lexical validation handoff. No vocabulary, metadata, edges, approvals, production data, or `main` changes.

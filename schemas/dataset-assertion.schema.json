@@ -32,7 +32,8 @@
         "etymology",
         "semantic_relation",
         "pos_assertion",
-        "family_candidate"
+        "family_candidate",
+        "morpheme_entry"
       ]
     },
     "source": {
@@ -283,6 +284,37 @@
           "format": "date-time"
         }
       }
+    },
+    "morpheme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "canonical_form"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "prefix",
+            "root",
+            "suffix",
+            "interfix"
+          ]
+        },
+        "canonical_form": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gloss": {
+          "type": "string"
+        },
+        "affix_class": {
+          "type": "string"
+        },
+        "part_of_speech_change": {
+          "type": "string"
+        }
+      }
     }
   },
   "$defs": {
@@ -438,6 +470,23 @@
       "then": {
         "required": [
           "etymology"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "assertion_kind": {
+            "const": "morpheme_entry"
+          }
+        },
+        "required": [
+          "assertion_kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "morpheme"
         ]
       }
     }

@@ -1260,3 +1260,12 @@
 
 - Recounted structured source records after the additional immediate-base and POS checks: 31 named-family notes now contain 312 source records; 24 curated-only notes contain 98 source records.
 - Combined total: 55 pending family notes and 410 source records. All human decisions remain pending.
+
+
+## 2026-12-12: Govern / organize lexical and POS spot-check
+
+- Added [GOVERN_ORGANIZE_LEXICAL_POS_SPOT_CHECK_2026-12-12.md](GOVERN_ORGANIZE_LEXICAL_POS_SPOT_CHECK_2026-12-12.md).
+- Confirmed *governable* = govern + -able, *governability* = governable + -ity, *ungovernable* = un- + governable, and *governmental* = government + -al. Kept *ungovernability*, *ungovernableness*, *ungovernably*, and *governmentally* as candidates because this pass found them listed as derived terms but did not retrieve direct entry-level formation lines.
+- Preserved *governmentality* as a specialist French-borrowed term, equivalent to governmental + -ity, with its domain/sense kept explicit.
+- Confirmed *organizational* = organization + -al, *organizationally* = organizational + -ly, and *reorganizational* = reorganization + -al. Kept both the French-borrowing and native-formation histories of *reorganization*.
+- Added source records to the primary named-family evidence ledger. All human decisions remain pending; no graph edges, seed memberships, or production data changed.

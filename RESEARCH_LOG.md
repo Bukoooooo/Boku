@@ -2048,3 +2048,19 @@ Verified `docs/PUT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` on the research branc
 ## 2026-12-12: named-family graph-gap and participle-boundary follow-up
 
 Added `docs/NAMED_FAMILY_GRAPH_GAPS_AND_PARTICIPLE_BOUNDARIES_2026-12-12.md` from the successful run #1291 audit. The 31 named families contain 332 expected spellings; 328 occur in the exploratory graph. The four absent forms are `disorganized`, `underdeveloped`, `redeveloped`, and `mismanaged`; exact Boku coverage shows all four absent from active vocabulary and POS metadata. Oxford/Cambridge evidence identifies the first two as lexical adjectives and the latter two as inflected participle forms. The `necessary`, `form`, and `develop` families span multiple exploratory clusters and remain separate pending review. No production changes.
+
+
+## 2026-12-12: Research direction changed to dataset integration
+
+The active priority has changed from manual word-family investigations to systematic integration research over the three resources supplied in the Boku project: MorphyNet, Fixie English Morpheme Segmentation Lexicon, and MorphoSeg English. Earlier family research, source notes, evidence ledgers, graph outputs, and human decisions are preserved; this change does not discard or supersede their evidentiary value.
+
+- Added [DATASET_INTEGRATION_AUDIT_AND_PLAN_2026-12-12.md](docs/DATASET_INTEGRATION_AUDIT_AND_PLAN_2026-12-12.md).
+- Added [DATASET_INTEGRATION_PROGRESS_2026-12-12.md](docs/DATASET_INTEGRATION_PROGRESS_2026-12-12.md).
+- Added [dataset_source_manifest_2026-12-12.json](data/research/dataset_source_manifest_2026-12-12.json) with upload hashes, declared licence, lineage, and split metadata.
+- MorphyNet's uploaded English TSV contains 225,131 rows. A case-insensitive exact join against current Boku vocabulary found 10,294 of 10,865 Boku words among MorphyNet base/derived forms; 3,441 directed rows have both endpoints in Boku vocabulary. These remain candidates, not approved edges.
+- Fixie's 8,740 segmentation records and 171 affix sense/class records were inspected. Fixie explicitly derives its segmentation data from MorphyNet; it must not count as independent confirmation of those relationships.
+- MorphoSeg's current dataset metadata declares 364,153 rows, but its README prose still describes an older 275,836-row version. The upload contains an extra unlisted `val` Parquet file. The Parquet files have been checksummed, but row-level parsing remains blocked until a compatible reader is available.
+- All three datasets declare CC BY-SA 3.0. The audit records required attribution and share-alike handling and flags the separate unresolved question of Boku's combined dataset licensing.
+- The legacy word-family workflow's automatic push trigger was paused by switching it to manual dispatch only. Run #1298 was already in progress and could not be cancelled through the available GitHub connection. No new manual family runs will be started.
+- No vocabulary, metadata, family memberships, learner-facing UI, production graph, or `main` data were changed.
+- Current overall dataset-integration progress: 27%. See the progress tracker for task-by-task status and blockers.

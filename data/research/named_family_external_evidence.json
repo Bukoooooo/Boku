@@ -1785,8 +1785,8 @@
     {
       "family_id": "learn",
       "etymological_base": "Old English leornian (get knowledge, study, read), from Proto-Germanic *lisnojanan",
-      "interpretation": "Learn is inherited from Old English leornian. Wiktionary analyzes learner as learn + -er and relearn as re- + learn. Learning is a verbal noun; learned is a lexicalized past-participial adjective; learnable is learn + -able; unlearn is un- + learn. Unlearned has historical alternatives, including an older form related to the separate Old English verb læran/lere “teach.”",
-      "review_recommendation": "Use learn as the native anchor and preserve agent, participial, adjective, and prefixal branches. Treat learned as a participial adjective and keep inflectional forms separate.",
+      "interpretation": "Learn is inherited from Old English leornian. Wiktionary analyzes learner as learn + -er and relearn as re- + learn. Learning is a verbal noun; learned is a lexicalized past-participial adjective; learnable is learn + -able; unlearn is un- + learn. Unlearned has historical alternatives, including an older form related to the separate Old English verb læran/lere “teach.” Learnability is explicitly learn + -ability (not learnable + -ity); learnedness is learned + -ness; learnedly is learned + -ly.",
+      "review_recommendation": "Use learn as the native anchor and preserve agent, participial, adjective, and prefixal branches. Treat learned as a participial adjective and keep inflectional forms separate. Preserve learnability's -ability segmentation with learn as immediate base; attach learnedness and learnedly to learned.",
       "human_decision": "pending",
       "sources": [
         {
@@ -1808,6 +1808,21 @@
           "source_name": "Wiktionary: relearn",
           "url": "https://en.wiktionary.org/wiki/relearn",
           "claim": "Wiktionary explicitly analyzes relearn as re- + learn."
+        },
+        {
+          "source_name": "Wiktionary: learnability",
+          "url": "https://en.wiktionary.org/wiki/learnability",
+          "claim": "Learnability is explicitly learn + -ability, not learnable + -ity."
+        },
+        {
+          "source_name": "Wiktionary: learnedness",
+          "url": "https://en.wiktionary.org/wiki/learnedness",
+          "claim": "Learnedness is learned + -ness."
+        },
+        {
+          "source_name": "Wiktionary: learnedly",
+          "url": "https://en.wiktionary.org/wiki/learnedly",
+          "claim": "Learnedly is learned + -ly."
         }
       ]
     }

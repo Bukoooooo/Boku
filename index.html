@@ -1505,8 +1505,8 @@ body.layout-three-panel #wordBrowsePanel #wordList .browse-empty{grid-column:1/-
 @media(max-width:680px){.collection-study-header{align-items:flex-start;flex-direction:column}.collection-study-actions{width:100%}.collection-study-actions button{flex:1}.collection-study-cards{grid-template-columns:1fr}}
 
 
-/* Boku Blue Graphite theme: blue and graphite navigation with cyan text accents. */
-:root{
+/* Blue Graphite: an optional colour theme, separate from the original Dim theme. */
+body.blue-graphite{
   --bg:#171421;
   --panel:#211d2d;
   --panel2:#2d263b;
@@ -1516,38 +1516,36 @@ body.layout-three-panel #wordBrowsePanel #wordList .browse-empty{grid-column:1/-
   --accent:#05AFF2;
   --good:#83e2b1;
   --bad:#ff829d;
-}
-body{
   background:
     radial-gradient(ellipse at 92% 0%,rgba(5,175,242,.10),transparent 34rem),
     radial-gradient(ellipse at 5% 35%,rgba(26,82,156,.10),transparent 30rem),
     var(--bg);
 }
-header{
+body.blue-graphite header{
   background:linear-gradient(115deg,#211b2d 0%,#282039 58%,#302039 100%);
   border-bottom-color:#424242;
 }
-button.primary,
-.navtabs button.active,
-.browse-alphabet button.active,
-.pos-choice input:checked+span,
-header .header-nav button.active,
-.mobile-bottom-nav button.active,
-.mobile-more-panel button.primary{
+body.blue-graphite button.primary,
+body.blue-graphite .navtabs button.active,
+body.blue-graphite .browse-alphabet button.active,
+body.blue-graphite .pos-choice input:checked+span,
+body.blue-graphite .mobile-bottom-nav button.active,
+body.blue-graphite .mobile-more-panel button.primary{
   background:linear-gradient(105deg,#1A529C 0%,#424242 100%);
   border-color:#1A529C;
   color:#fff;
 }
-button:hover{border-color:#05AFF2}
-.featured-word-panel{
+body.blue-graphite button:hover{border-color:#05AFF2}
+body.blue-graphite .featured-word-panel{
   background:linear-gradient(135deg,rgba(26,82,156,.18),rgba(66,66,66,.16)),var(--panel2);
   border-color:rgba(5,175,242,.65);
   box-shadow:0 10px 28px rgba(0,0,0,.24),0 0 22px rgba(5,175,242,.07);
 }
-.featured-word-panel .word-card,
-.add-word-card{border-color:#05AFF2}
-.word-open:hover,.family-link:hover{color:#05AFF2}
-:focus-visible{outline-color:#05AFF2}
+body.blue-graphite .featured-word-panel .word-card,
+body.blue-graphite .add-word-card{border-color:#05AFF2}
+body.blue-graphite .word-open:hover,
+body.blue-graphite .family-link:hover{color:#05AFF2}
+body.blue-graphite :focus-visible{outline-color:#05AFF2}
 
 </style></head>
 <body>
@@ -1555,7 +1553,7 @@ button:hover{border-color:#05AFF2}
 <button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="headerControls">⚙ Settings</button><section id="headerControls" class="header-controls hidden" aria-label="Audio and display settings">
  <div class="field"><label for="voice">Audio voice</label><select id="voice"><option value="">Default English voice</option></select></div>
  <div class="field"><label for="layout">Layout</label><select id="layout"><option value="top">Top navigation</option><option value="three-panel">Three-panel workspace</option></select></div>
- <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="multiverse">Multiverse</option><option value="hyperspace-graphite">Hyperspace Graphite</option><option value="midnight-purple">Midnight Purple</option><option value="ocean-blue">Ocean Blue</option><option value="portfolio-noir">Portfolio Noir</option><option value="darkroom">Darkroom</option></select></div>
+ <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="blue-graphite">Blue Graphite</option><option value="multiverse">Multiverse</option><option value="hyperspace-graphite">Hyperspace Graphite</option><option value="midnight-purple">Midnight Purple</option><option value="ocean-blue">Ocean Blue</option><option value="portfolio-noir">Portfolio Noir</option><option value="darkroom">Darkroom</option></select></div>
  <div class="field"><label for="brightness">Brightness · <span id="brightLabel">100%</span></label><input id="brightness" type="range" min="65" max="125" value="100"></div>
  <div class="field setting-check"><label for="highlightPartsDefault">Highlight verified Prefix / Suffix by default</label><input id="highlightPartsDefault" type="checkbox"></div>
  </section><div class="navtabs header-nav"><div class="navtabs-main"><button id="tabWords" class="active">Home</button><button id="tabTopics" type="button">Vocabulary Topics</button><button id="tabReading" type="button">Reading Library</button><button id="tabCollections" type="button">My Collections</button><button id="tabBrowse" type="button">Browse</button><button id="tabBuild">Prefixes &amp; Suffixes</button><button id="tabPartPractice">Suffix and Prefix Practice List</button><button id="tabTransform">Spelling Transformations</button><button id="tabCheat">Spelling Rules and Explanations</button><button id="addToggle" type="button">＋ Add Word</button></div>
@@ -4414,7 +4412,7 @@ document.addEventListener('click',event=>{if(!$('headerWordSearchWrap').contains
 
 
 
-function applyTheme(value){['midnight-purple','ocean-blue','portfolio-noir','darkroom','multiverse','hyperspace-graphite'].forEach(name=>document.body.classList.toggle(name,value===name));const colors={'midnight-purple':'#191925','ocean-blue':'#172536','portfolio-noir':'#020203','darkroom':'#101010','multiverse':'#000000','hyperspace-graphite':'#111315'};const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=colors[value]||'#17191e';}
+function applyTheme(value){['blue-graphite','midnight-purple','ocean-blue','portfolio-noir','darkroom','multiverse','hyperspace-graphite'].forEach(name=>document.body.classList.toggle(name,value===name));const colors={'blue-graphite':'#171421','midnight-purple':'#191925','ocean-blue':'#172536','portfolio-noir':'#020203','darkroom':'#101010','multiverse':'#000000','hyperspace-graphite':'#111315'};const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=colors[value]||'#17191e';}
 function updateDashboardStats(){const wordCount=document.getElementById('dashboardWordCount'),favoriteCount=document.getElementById('dashboardFavoriteCount'),historyCount=document.getElementById('dashboardHistoryCount');if(wordCount)wordCount.textContent=typeof words!=='undefined'?words.length.toLocaleString():'—';if(favoriteCount)favoriteCount.textContent=typeof favorites!=='undefined'?favorites.size.toLocaleString():'—';if(historyCount)historyCount.textContent=typeof viewHistory!=='undefined'?viewHistory.length.toLocaleString():'—';}
 function applyLayout(value){const allowed=['top','three-panel'];const layout=allowed.includes(value)?value:'top';document.body.classList.remove('layout-sidebar','layout-sidebar-compact','layout-three-panel','layout-tabbed','layout-hybrid','layout-command-center','layout-modular-workspace','layout-focus','layout-floating','layout-crypto-dashboard','layout-wireframe');if(layout!=='top')document.body.classList.add('layout-'+layout);updateDashboardStats();return layout;}
 $('layout').value=applyLayout(saved.layout||'top');
@@ -4718,7 +4716,7 @@ function showChangeQuestion(){const q=changeQuestions[changeIndex%changeQuestion
 $('changeCheck').onclick=()=>{const q=changeQuestions[changeIndex%changeQuestions.length],v=$('changeAnswer').value.trim().toLowerCase();if(!v){$('changeFeedback').textContent='Type your answer first.';$('changeFeedback').className='feedback';return}const ok=v===q[1];$('changeFeedback').textContent=ok?'✓ Correct! '+q[2]:'Not quite. The correct spelling is '+q[1]+'. '+q[2];$('changeFeedback').className='feedback '+(ok?'correct':'incorrect');changeChecked=true};
 $('changeNext').onclick=()=>{changeIndex++;showChangeQuestion()};$('changeHear').onclick=()=>speak(changeQuestions[changeIndex%changeQuestions.length][1]);$('changeAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')$('changeCheck').click()});showChangeQuestion();
 
-$('theme').value=['dark','multiverse','hyperspace-graphite','midnight-purple','ocean-blue','portfolio-noir','darkroom'].includes(saved.theme)?saved.theme:'dark';
+$('theme').value=['dark','blue-graphite','multiverse','hyperspace-graphite','midnight-purple','ocean-blue','portfolio-noir','darkroom'].includes(saved.theme)?saved.theme:'dark';
 applyTheme($('theme').value);
 $('layout').value=applyLayout(saved.layout==='floating'?'top':(saved.layout||'top'));if(!['top','three-panel'].includes(saved.layout)){saved.layout='top';persist();}
 if(saved.layout==='floating'||saved.theme==='floating-teal'){saved.layout='top';saved.theme=saved.theme==='floating-teal'?'dark':saved.theme;persist();}

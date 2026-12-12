@@ -40,6 +40,7 @@
 | Predict curated family | `PREDICT_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 | Responsible curated family | `RESPONSIBLE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 | Succeed curated family | `SUCCEED_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
+| Vary curated family | `VARY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 
 The reports above address the high-priority examples in `NAMED_FAMILY_RESEARCH_COVERAGE_AND_NEXT_AUDIT_2026-12-12.md`. They are targeted checks, not a claim that every member of every named family has been exhaustively reviewed.
 
@@ -136,3 +137,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Succeed curated-family follow-up
 
 `SUCCEED_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` verifies the seven curated forms and related lexical/inflectional forms. It preserves the Latin *succedere / successus* relationship, distinguishes borrowed *successor*, *succession*, and *successive* from direct English suffixal derivation, and maps *successful → successfully* and *unsuccessful → unsuccessfully*. Exact Boku lookup finds six of seven curated forms active; *unsuccessfully* is absent. Related *succession* is active as a noun; *successive*, *successively*, *successlessness*, and *succeeded* are absent; *succeeding* is active as adjective/verb. No words, metadata, edges, approvals, production data, or `main` changes.
+
+
+## Vary curated-family follow-up
+
+`VARY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` verifies all seven curated forms and related words. It preserves the common Latin *varius / variare* history without flattening borrowed words into direct English derivatives, distinguishes *variety*, *various*, *variation*, *variance*, and *variant*, and confirms *variability* is based on *variable*. Exact Boku lookup finds six of seven curated forms active; *various* is absent. No words, metadata, edges, approvals, production data, or `main` changes.

@@ -1089,3 +1089,11 @@ Added `docs/EMPLOY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Six of fifte
 - Four active vocabulary entries were found: `get` and `forget` (family members), plus unrelated controls `target` and `together`; all have POS metadata. 28 checked forms are absent from both vocabulary and metadata.
 - Preserved Old English cognate-compound histories for `beget` and `forget`, irregular strong-verb inflections, layered forget derivatives, and phrase-derived noun boundaries.
 - No vocabulary, metadata, family memberships, graph edges, human decisions, approvals, production data, or `main` changes.
+ 
+
+## 2026-12-12 | Give-family lexical/POS audit
+
+- Added `docs/GIVE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` covering 29 spellings/variants.
+- Seven active entries were confirmed, all with POS metadata; 22 checked forms are absent from vocabulary and metadata.
+- Preserved irregular give/forgive inflections, inherited `forgive`, layered `forgiveness`, specialized `misgive → misgiving`, and the historical gift relationship with noun-to-verb conversion.
+- No vocabulary, metadata, family memberships, graph edges, human decisions, approvals, production data, or `main` changes.

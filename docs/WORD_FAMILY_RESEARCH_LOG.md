@@ -1394,3 +1394,12 @@
 - Added Oxford POS/word-family corroboration for organize, organizer, organizational, organizationally, disorganization, reorganize, and organized.
 - Preserved borrowing history for organization/disorganization/reorganization; separated organized adjective from verb inflection; documented organizationally's adjective base and competing reorganization pathways.
 - No missing entries imported, no family edges approved, and no production data changed.
+
+
+## 2026-12-12: Connect-family lexical/POS coverage audit
+
+- Added [CONNECT_FAMILY_LEXICAL_POS_COVERAGE_AUDIT_2026-12-12.md](CONNECT_FAMILY_LEXICAL_POS_COVERAGE_AUDIT_2026-12-12.md).
+- Reconciled 11 expected forms: 4 active in Boku with POS metadata, 7 absent.
+- Added Oxford POS evidence for connector, disconnect, disconnection, reconnect, and connection, plus Longman word-family corroboration.
+- Preserved historical borrowing for connection, connective → connectivity layering, re- + connection for reconnection, and un- + connected for unconnected.
+- Kept disconnect/disconnection direction unresolved; no absent entries imported and no graph edges approved.

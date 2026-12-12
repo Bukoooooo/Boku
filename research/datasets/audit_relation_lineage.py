@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
-"""Stream relation-level comparison of MorphyNet and UniMorph derivations.
-
-Only aggregate metrics are written. No source words or raw relation rows are emitted.
-"""
+"""Compare MorphyNet and UniMorph derivations; emit aggregate metrics and locator-only review queue."""
 from __future__ import annotations
-import csv, hashlib, json, os
+import csv, hashlib, json, os, itertools
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -23,20 +20,24 @@ def local(path):
     return hf_hub_download(repo_id=REPO, repo_type="dataset", filename=path,
                            revision=revision, token=TOKEN)
 
+def digest(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
 def read_morphynet():
     path = "MorphyNet/MorphyNet/eng.derivational.v1.tsv"
-    pairs = set()
-    rows = malformed = empty = self_edges = 0
-    pair_analyses = defaultdict(set)
-    pos_paths = Counter()
-    affixes = Counter()
-    types = Counter()
+    pairs, pair_analyses, pair_rows, pair_hashes = set(), defaultdict(set), defaultdict(list), defaultdict(list)
+    rows = malformed = empty = 0
+    self_edges = []
+    pos_paths, affixes, types = Counter(), Counter(), Counter()
     row_hashes = set()
     with open(local(path), encoding="utf-8", errors="replace", newline="") as h:
-        for row in csv.reader(h, delimiter="\t"):
+        for row_no, row in enumerate(csv.reader(h, delimiter="\t"), 1):
             if not row or all(not x.strip() for x in row):
                 continue
             rows += 1
+            raw = "\t".join(row)
+            row_hash = digest(raw)
+            row_hashes.add(row_hash)
             if len(row) != 6:
                 malformed += 1
                 continue
@@ -44,44 +45,46 @@ def read_morphynet():
             if not base or not derived:
                 empty += 1
                 continue
-            if base.casefold() == derived.casefold():
-                self_edges += 1
             key = (base.casefold(), derived.casefold())
+            if key[0] == key[1]:
+                self_edges.append({"dataset":"morphynet","row":row_no,"row_hash":row_hash,
+                                   "pair_hash":digest("|".join(key)),"reason":"self_edge"})
             pairs.add(key)
             pair_analyses[key].add((base_pos, derived_pos, affix, typ))
+            pair_rows[key].append(row_no)
+            pair_hashes[key].append(row_hash)
             pos_paths[(base_pos, derived_pos)] += 1
             affixes[affix] += 1
             types[typ] += 1
-            row_hashes.add(hashlib.sha256("\t".join(row).encode()).hexdigest())
     return {
-        "path": path, "rows": rows, "unique_directed_pairs": len(pairs),
-        "duplicate_pair_rows": rows - len(pairs), "malformed_rows": malformed,
-        "empty_endpoint_rows": empty, "self_edges": self_edges,
-        "pairs_with_multiple_analyses": sum(1 for v in pair_analyses.values() if len(v) > 1),
-        "unique_row_hashes": len(row_hashes),
-        "pos_path_counts": {f"{a}:{b}":n for (a,b),n in pos_paths.items()},
-        "top_affix_counts": affixes.most_common(30),
-        "relation_type_counts": dict(types), "_pairs": pairs, "_pair_analyses": pair_analyses
+        "path":path,"rows":rows,"unique_directed_pairs":len(pairs),
+        "duplicate_pair_rows":rows-len(pairs),"malformed_rows":malformed,
+        "empty_endpoint_rows":empty,"self_edges":len(self_edges),
+        "pairs_with_multiple_analyses":sum(1 for v in pair_analyses.values() if len(v)>1),
+        "unique_row_hashes":len(row_hashes),
+        "pos_path_counts":{f"{a}:{b}":n for (a,b),n in pos_paths.items()},
+        "top_affix_counts":affixes.most_common(30),"relation_type_counts":dict(types),
+        "_pairs":pairs,"_analyses":pair_analyses,"_rows":pair_rows,"_hashes":pair_hashes,
+        "_self_edges":self_edges
     }
 
-def read_unimorph_derivations():
+def read_unimorph():
     path = "UniMorph/eng-master/eng.derivations.tsv"
-    pairs = set()
+    pairs, pair_analyses, pair_rows, pair_hashes = set(), defaultdict(set), defaultdict(list), defaultdict(list)
     rows = malformed = 0
-    pair_analyses = defaultdict(set)
-    pos_paths = Counter()
-    affixes = Counter()
+    pos_paths, affixes = Counter(), Counter()
     with open(local(path), encoding="utf-8", errors="replace", newline="") as h:
         reader = csv.reader(h, delimiter="\t")
         first = next(reader, None)
-        header = first == ["sense", "nonsense", "N:N", "non-"]
+        header = first == ["sense","nonsense","N:N","non-"]
         if not header and first:
-            import itertools
-            reader = itertools.chain([first], reader)
-        for row in reader:
+            reader = itertools.chain([first],reader)
+        for row_no, row in enumerate(reader, 2 if header else 1):
             if not row or all(not x.strip() for x in row):
                 continue
             rows += 1
+            raw = "\t".join(row)
+            row_hash = digest(raw)
             if len(row) != 4:
                 malformed += 1
                 continue
@@ -89,100 +92,119 @@ def read_unimorph_derivations():
             if not base or not derived:
                 malformed += 1
                 continue
-            key = (base.casefold(), derived.casefold())
+            key = (base.casefold(),derived.casefold())
             pairs.add(key)
-            pair_analyses[key].add((pos_change, affix))
+            pair_analyses[key].add((pos_change,affix))
+            pair_rows[key].append(row_no)
+            pair_hashes[key].append(row_hash)
             pos_paths[pos_change] += 1
             affixes[affix] += 1
     return {
-        "path": path, "header_detected": header, "rows": rows,
-        "unique_directed_pairs": len(pairs), "duplicate_pair_rows": rows-len(pairs),
-        "malformed_rows": malformed,
-        "pairs_with_multiple_analyses": sum(1 for v in pair_analyses.values() if len(v)>1),
-        "pos_change_counts": dict(pos_paths), "top_affix_counts": affixes.most_common(30),
-        "_pairs": pairs, "_pair_analyses": pair_analyses
+        "path":path,"header_detected":header,"rows":rows,
+        "unique_directed_pairs":len(pairs),"duplicate_pair_rows":rows-len(pairs),
+        "malformed_rows":malformed,
+        "pairs_with_multiple_analyses":sum(1 for v in pair_analyses.values() if len(v)>1),
+        "pos_change_counts":dict(pos_paths),"top_affix_counts":affixes.most_common(30),
+        "_pairs":pairs,"_analyses":pair_analyses,"_rows":pair_rows,"_hashes":pair_hashes
     }
 
-m = read_morphynet()
-u = read_unimorph_derivations()
-mp, up = m.pop("_pairs"), u.pop("_pairs")
-ma, ua = m.pop("_pair_analyses"), u.pop("_pair_analyses")
-shared_directed = mp & up
-shared_undirected = {tuple(sorted(p)) for p in mp} & {tuple(sorted(p)) for p in up}
-reverse_only = sum(1 for a,b in mp if (b,a) in up and (a,b) not in up)
-m_only, u_only = mp-up, up-mp
 def canonical_pos(tag):
-    return {"J": "ADJ", "R": "ADV"}.get(tag, tag)
+    return {"J":"ADJ","R":"ADV"}.get(tag,tag)
 
 def canonical_affix(affix):
     return affix.strip().strip("-").casefold()
 
-shared_analysis_different = 0
-shared_analysis_match = 0
-for pair in shared_directed:
-    m_analyses = {
-        (f"{canonical_pos(a)}:{canonical_pos(b)}", canonical_affix(affix))
-        for a,b,affix,_typ in ma.get(pair, set())
-    }
-    u_analyses = {
-        (pos_change.replace("ADJ", "ADJ").replace("ADV", "ADV"), canonical_affix(affix))
-        for pos_change,affix in ua.get(pair, set())
-    }
-    if m_analyses and u_analyses and (m_analyses & u_analyses):
-        shared_analysis_match += 1
-    elif m_analyses and u_analyses:
-        shared_analysis_different += 1
+m, u = read_morphynet(), read_unimorph()
+mp, up = m.pop("_pairs"), u.pop("_pairs")
+ma, ua = m.pop("_analyses"), u.pop("_analyses")
+mr, ur = m.pop("_rows"), u.pop("_rows")
+mh, uh = m.pop("_hashes"), u.pop("_hashes")
+self_edges = m.pop("_self_edges")
+shared = mp & up
+shared_undirected = {tuple(sorted(p)) for p in mp} & {tuple(sorted(p)) for p in up}
+reverse_only = sum(1 for a,b in mp if (b,a) in up and (a,b) not in up)
+m_only, u_only = mp-up, up-mp
+analysis_match = analysis_conflict = 0
+queue = []
+for pair in sorted(mp | up):
+    m_analyses = {(f"{canonical_pos(a)}:{canonical_pos(b)}",canonical_affix(affix))
+                  for a,b,affix,_typ in ma.get(pair,set())}
+    u_analyses = {(pos,canonical_affix(affix)) for pos,affix in ua.get(pair,set())}
+    reasons = []
+    if pair in shared:
+        if m_analyses & u_analyses:
+            analysis_match += 1
+        elif m_analyses and u_analyses:
+            analysis_conflict += 1
+            reasons.append("normalized_pos_affix_disagreement")
+    if len(ma.get(pair,set())) > 1 or len(ua.get(pair,set())) > 1:
+        reasons.append("multiple_analyses_for_same_directed_pair")
+    if pair in m_only:
+        reasons.append("morphynet_only_pair")
+    if pair in u_only:
+        reasons.append("unimorph_only_pair")
+    if reasons:
+        queue.append({
+            "pair_hash":digest("|".join(pair)),
+            "reason_codes":sorted(set(reasons)),
+            "sources":{
+                "morphynet":{"row_locators":[f"row:{x}" for x in mr.get(pair,[])],
+                             "source_record_hashes":mh.get(pair,[])},
+                "unimorph":{"row_locators":[f"row:{x}" for x in ur.get(pair,[])],
+                            "source_record_hashes":uh.get(pair,[])}
+            },
+            "status":"needs_review"
+        })
+queue.extend({"pair_hash":x["pair_hash"],"reason_codes":[x["reason"]],
+              "sources":{"morphynet":{"row_locators":[f"row:{x['row']}"],
+                                      "source_record_hashes":[x["row_hash"]]}},
+              "status":"needs_review"} for x in self_edges)
 
-report = {
-    "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-    "private_hf_repository": REPO, "source_revision": revision,
-    "morphynet": m, "unimorph_derivations": u,
-    "comparison": {
-        "shared_exact_directed_pairs": len(shared_directed),
-        "shared_undirected_pairs": len(shared_undirected),
-        "morphynet_only_directed_pairs": len(m_only),
-        "unimorph_only_directed_pairs": len(u_only),
-        "morphynet_pairs_with_reverse_only_match": reverse_only,
-        "shared_pairs_with_exact_normalized_pos_affix_match": shared_analysis_match,
-        "shared_pairs_with_no_exact_pos_affix_analysis_match": shared_analysis_different,
-        "interpretation": "Pair overlap measures lexical relation agreement only. It is not independent corroboration until source lineage is established; POS, affix, type and duplicate analyses remain source-specific."
-    },
-    "review_queue_summary": {
-        "morphynet_pairs_with_multiple_analyses": m["pairs_with_multiple_analyses"],
-        "unimorph_pairs_with_multiple_analyses": u["pairs_with_multiple_analyses"],
-        "shared_pairs_with_pos_affix_disagreement": shared_analysis_different,
-        "shared_pairs_with_normalized_analysis_match": shared_analysis_match,
-        "reversed_direction_only_pairs": reverse_only,
-        "malformed_rows_total": m["malformed_rows"] + u["malformed_rows"],
-        "automatic_approval": False
-    },
-    "privacy": "Aggregate metrics only; no source forms, raw rows or derived word lists are emitted."
+comparison = {
+    "shared_exact_directed_pairs":len(shared),
+    "shared_undirected_pairs":len(shared_undirected),
+    "morphynet_only_directed_pairs":len(m_only),
+    "unimorph_only_directed_pairs":len(u_only),
+    "morphynet_pairs_with_reverse_only_match":reverse_only,
+    "shared_pairs_with_exact_normalized_pos_affix_match":analysis_match,
+    "shared_pairs_with_no_exact_pos_affix_analysis_match":analysis_conflict,
+    "interpretation":"UniMorph derivations are a near-copy/reformat of MorphyNet in this snapshot. Treat them as one lineage for evidence weighting, while retaining separate source assertions and provenance."
 }
-(OUT / "relation-lineage.json").write_text(json.dumps(report, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
-lines = [
-    "# MorphyNet and UniMorph derivation relation audit", "",
-    f"- Source revision: {revision}",
-    f"- MorphyNet rows / unique directed pairs: {m['rows']:,} / {m['unique_directed_pairs']:,}",
-    f"- UniMorph derivation rows / unique directed pairs: {u['rows']:,} / {u['unique_directed_pairs']:,}",
-    f"- Exact shared directed pairs: {len(shared_directed):,}",
-    f"- Shared undirected pairs: {len(shared_undirected):,}",
-    f"- MorphyNet-only directed pairs: {len(m_only):,}",
-    f"- UniMorph-only directed pairs: {len(u_only):,}",
-    f"- Reverse-direction-only matches: {reverse_only:,}",
-    f"- Shared pairs with normalized POS/affix agreement: {shared_analysis_match:,}",
-    f"- Shared pairs with POS/affix disagreement: {shared_analysis_different:,}",
-    "",
-    "## Interpretation", "",
-    "High pair overlap is not independent corroboration until source lineage is established. Preserve the two source assertions separately, retain each dataset's original POS/affix/type fields, and deduplicate only at the canonical relation layer. Do not infer inflection from these derivation files.",
-    "",
-    "## Review queue", "",
-    f"- MorphyNet pairs with multiple analyses: {m['pairs_with_multiple_analyses']:,}",
-    f"- UniMorph pairs with multiple analyses: {u['pairs_with_multiple_analyses']:,}",
-    f"- Shared pairs with POS/affix disagreement: {shared_analysis_different:,}",
-    f"- Reversed-direction-only pairs: {reverse_only:,}",
-    f"- Malformed rows: {m['malformed_rows'] + u['malformed_rows']:,}",
-    "",
-    "No candidate is automatically approved. This report contains aggregate counts only."
-]
-(OUT / "relation-lineage.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
-print("Completed relation-level comparison; aggregate reports written.")
+report = {
+    "generated_at_utc":datetime.now(timezone.utc).isoformat(),
+    "private_hf_repository":REPO,"source_revision":revision,
+    "morphynet":m,"unimorph_derivations":u,"comparison":comparison,
+    "review_queue_summary":{
+        "items":len(queue),
+        "morphynet_pairs_with_multiple_analyses":m["pairs_with_multiple_analyses"],
+        "unimorph_pairs_with_multiple_analyses":u["pairs_with_multiple_analyses"],
+        "shared_pairs_with_pos_affix_disagreement":analysis_conflict,
+        "shared_pairs_with_normalized_analysis_match":analysis_match,
+        "morphynet_self_edges":len(self_edges),
+        "automatic_approval":False
+    },
+    "privacy":"Review queue contains pair hashes, source row locators and source-record hashes only; no source word forms or raw rows."
+}
+(OUT/"relation-lineage.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+(OUT/"relation-review-queue.json").write_text(json.dumps({
+    "source_revision":revision,"items":queue,
+    "note":"Resolve row locators against the private HF source. No lexical forms are copied into this artifact."
+},indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+lines=["# MorphyNet and UniMorph derivation relation audit","",
+       f"- Source revision: {revision}",
+       f"- MorphyNet rows / unique directed pairs: {m['rows']:,} / {m['unique_directed_pairs']:,}",
+       f"- UniMorph derivation rows / unique directed pairs: {u['rows']:,} / {u['unique_directed_pairs']:,}",
+       f"- Exact shared directed pairs: {len(shared):,}",
+       f"- Shared undirected pairs: {len(shared_undirected):,}",
+       f"- MorphyNet-only directed pairs: {len(m_only):,}",
+       f"- UniMorph-only directed pairs: {len(u_only):,}",
+       f"- Normalized POS/affix agreements: {analysis_match:,}",
+       f"- Normalized POS/affix disagreements: {analysis_conflict:,}",
+       f"- Review queue items: {len(queue):,}","",
+       "## Interpretation","",
+       comparison["interpretation"],
+       "Retain separate source citations and original POS/affix fields. Deduplicate only at the canonical relation layer; do not count the two files as independent votes.","",
+       "## Review queue","",
+       "The companion JSON contains pair hashes, source row locators, and row hashes. It deliberately omits source forms; resolve entries against the private Hugging Face files. No candidate is automatically approved."]
+(OUT/"relation-lineage.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+print(f"Compared {len(shared):,} shared directed pairs; emitted {len(queue):,} locator-only review items.")

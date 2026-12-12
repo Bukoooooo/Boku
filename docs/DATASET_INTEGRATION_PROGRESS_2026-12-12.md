@@ -6,7 +6,7 @@ Private source revision: `7251b0194967b607fb8126efce2d09b7c068e7ca`
 
 ## Overall progress
 
-**58% complete**
+**60% complete**
 
 This percentage measures research and pipeline readiness, not the percentage of records imported. No production import is approved or performed.
 
@@ -36,7 +36,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 - Review of the 2,758-item locator/hash-only normalization queue and reconciliation of the 771,594 candidate assertions remain in progress. The preview used HF revision `7251b0194967b607fb8126efce2d09b7c068e7ca`, schema 1.1.0, Linguabase core target-anchor families, and core definitions with unique full-tier fallback.
 - Review of the 9,319-item Etymology-DB endpoint queue and the expanded 27,185-row Linguabase duplicate queue.
 - Initial Linguabase semantic adapter for sense labels, ranked associations, antonyms and sense associations is running with duplicate-key and sense-match safeguards; topics and audience labels remain deferred.
-- MorphoSeg extra `val` provenance audit completed: the file is not an official split duplicate and remains excluded. The first Fixie/MorphoSeg role audit found 1,429 exact surface-segmentation words, 1,402 role-agreement pairs and 35 role-conflict pairs; expanded multi-analysis review is underway.
+- MorphoSeg extra `val` provenance audit completed and the file remains excluded. Fixie/MorphoSeg role audit completed: 2,443 shared target words, 1,429 exact surface-segmentation words, 1,402 role-agreement pairs, 20 role-conflict pairs, 15 unresolved role pairs and a 1,786-item locator/hash-only review queue.
 - Final deterministic deduplication, source-lineage scoring and approved graph packaging.
 
 ## Blockers and unresolved decisions
@@ -46,7 +46,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 3. Sense-association labels fail to match the corresponding sense inventory in 4,863 of 73,168 Boku-target rows (6.65%); unmatched rows remain review-only.
 5. CC BY-SA 3.0 and OSL 1.1 redistribution obligations require final licence review before publication.
 6. The MorphoSeg extra `val` split remains excluded from normalized assertions until its provenance is established.
-7. Fixie affix-class ambiguity and Morphynet/Fixie/UniMorph classification conflicts require human review.
+7. Fixie affix-class ambiguity, Morphynet/Fixie/UniMorph classification conflicts and 1,786 Fixie/MorphoSeg segmentation/role review items require human review.
 
 ## Safety state
 
@@ -278,3 +278,16 @@ Run `49038572284` completed successfully. The aggregate artifact reports **771,5
 Other emitted assertion groups: Fixie morpheme entries 6,260; MorphoSeg morpheme entries 13,611; MorphyNet morpheme entries 1,654. MorphyNet and UniMorph derivation counts share lineage and must not be treated as independent corroboration. The corrected Linguabase scope filter skipped 345,891 external-anchor rows and emitted only 169,180 target-anchor edges.
 
 Issue counts: 2,639 core definition rows and 117 full-fallback rows withheld due to duplicate word keys; 524 Linguabase self-relations excluded; two malformed UniMorph segmentation rows queued. The review queue contains 2,758 locator/hash-only items (2,639 core definition rows, 117 fallback rows, two malformed UniMorph rows), with no lexical forms or source payloads.
+
+
+## Fixie/MorphoSeg role reconciliation verified (2026-12-13)
+
+Run `49039462224` passed. The audit compared Fixie's 2,871 Boku-target segmentation rows (2,871 unique words; no malformed rows or surface/underlying token-count mismatches) against the official MorphoSeg splits. MorphoSeg contributes 9,550 target rows for 8,795 unique words; 685 words have multiple analyses (615 with two rows, 70 with three).
+
+- Shared target words: 2,443; Fixie-only: 428; MorphoSeg-only: 6,352.
+- Exact surface segmentation: 1,429 shared words / 1,437 row pairs; different surface segmentation: 1,014 shared words.
+- On exact pairs: 1,402 role agreements, 20 role conflicts, 15 unresolved role alignments.
+- MorphoSeg has 94 blank `segment_pos` labels across 81 target rows and one segment/role length mismatch. The role labels are Base, Prefix, Suffix and Interfix; blank labels are missing data, not an `other` role.
+- Review queue: 1,786 word-keyed items with source row locators and hashes only. No lexical forms or segmentation strings are exported, and no role is resolved automatically.
+
+Fixie derives from MorphyNet; MorphoSeg and MorphyNet both have Wiktionary lineage. Agreement is useful for reconciliation but is not fully independent corroboration.

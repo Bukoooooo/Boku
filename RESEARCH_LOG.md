@@ -1688,3 +1688,16 @@ Added `docs/DENY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 61 candidates.
 ## 2026-12-12: refuse-family lexical and POS audit
 
 Added `docs/REFUSE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 70 candidates. Two active: `refuse`, `refusal`; both have POS metadata. No metadata-only candidates. Report distinguishes refuse (reject) verb from refuse (waste) noun/adjective and assigns refuse-bin/refuse-collection to the waste sense. No production changes.
+
+
+## 2026-12-12: own-family lexical and POS audit
+
+Added `docs/OWN_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 101 candidates. Four active: `own`, `owned`, `owner`, `ownership`; all have POS metadata. Report records Old English agan, the verb's revival/back-formation history, owner and ownership branches. No production changes.
+
+## 2026-12-12: owe-family lexical and POS audit
+
+Added `docs/OWE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 82 candidates. Six active: `owe`, `debt`, `debtor`, `indebted`, `due`, `duty`; all have POS metadata. Report separates owe's possessive root and own relationship from debt/due/duty Latin-French semantic neighbors. No production changes.
+
+## 2026-12-12: borrow-family lexical and POS audit
+
+Added `docs/BORROW_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 74 candidates. Three active: `borrow`, `borrowing`, `borrower`; all have POS metadata. No metadata-only candidates. Report records Old English borgian's meaning reversal, borrower agent noun, and distinction from lend. No production changes.

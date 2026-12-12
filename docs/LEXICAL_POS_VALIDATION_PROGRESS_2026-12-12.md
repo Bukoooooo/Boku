@@ -292,3 +292,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Think curated-family follow-up
 
 `THINK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` audits 25 spellings across the think/thought family. Exact Boku reconciliation finds four active forms (`think`, `thought`, `thinking`, `thoughtful`), all with POS metadata; 21 checked spellings are absent from both active vocabulary and metadata. The report distinguishes the irregular `thought` form and noun, layered thought-based adjective branches, prefixal `rethink` / `overthink`, participial forms, compounds, and the remote historical relationship to `thank` without creating a direct modern derivation edge. No production data or `main` changes.
+
+
+## Come-family lexical/POS follow-up
+
+`COME_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks 30 spellings. Seven are active in Boku and all seven have POS metadata; `coming` and `comely` have metadata only, with no active vocabulary rows; 21 are absent from both. The report distinguishes irregular `came/overcame`, participles, historical compounds (`become`, `overcome`, `income`, `outcome`), phrase-derived `comeback`, the historical `welcome` compound, and unrelated-looking `comely`. No production data or `main` changes.

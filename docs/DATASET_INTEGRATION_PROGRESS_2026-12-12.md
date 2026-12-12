@@ -27,13 +27,13 @@ This percentage measures research and pipeline readiness, not the percentage of 
 ## In progress
 
 - Boku-scoped normalization run. Default scope is Boku vocabulary plus curated family words; full-corpus processing is an explicit workflow option.
-- Per-assertion JSON Schema validation and review-queue generation.
-- Verification of WordNet relation-target coverage and Fixie/MorphoSeg role conflicts.
+- Per-assertion JSON Schema validation and review-queue generation for the dedicated Etymology-DB adapter.
+- Verification of WordNet relation-target coverage, Fixie/MorphoSeg role conflicts and Etymology-DB graph review outcomes.
 - Final deterministic deduplication and source-lineage scoring rules.
 
 ## Blockers and unresolved decisions
 
-1. The actual Etymology-DB relationship export is missing from the private Hugging Face repository. Historical etymology cannot be integrated until that export is supplied.
+1. Etymology-DB normalization preview must pass its dedicated workflow; the upstream export is recovered but is not mirrored to private HF or committed to public Boku.
 2. The exact upstream release/version of the private Open English WordNet snapshot remains unconfirmed.
 3. CC BY-SA 3.0 and OSL 1.1 redistribution obligations require final licence review before publication.
 4. The MorphoSeg extra `val` split remains excluded from normalized assertions until its provenance is established.
@@ -94,3 +94,10 @@ Etymology-DB graph review queue is complete: 112 locator/hash-only items, split 
 
 
 Etymology-DB target scope now includes either endpoint: 92,374 rows have a Boku word as English subject and 244,568 have a Boku word as English related endpoint. The union is 330,467 rows, including 238,093 related-endpoint-only rows (202,780 English subjects, 35,313 other languages). This broadens potential graph coverage substantially; preserve relation direction and do not auto-promote to word families.
+
+
+## Etymology-DB target-scope decision and adapter implementation (2026-12-13)
+
+The upstream audit counted both directions of Boku English endpoint participation. There are 92,374 rows with a Boku English target as subject and 244,568 rows with a Boku English target as related endpoint; 6,475 rows have both endpoints in Boku scope. The union is 330,467 source rows. The adapter therefore uses either-endpoint scope and retains the source subject/object orientation and exact language labels, including non-English subject terms whose related endpoint is a Boku English word.
+
+A separate aggregate-only adapter and workflow were added. The adapter verifies the upstream Parquet byte count and SHA-256 before parsing, preserves exact relation labels, IDs, language labels, nested group tags and row provenance, treats only `cognate_of`, `doublet_with` and `etymologically_related_to` as symmetric, and keeps `group_*` null-endpoint rows as structural nodes rather than ordinary lexical edges. The 112 unresolved related endpoint IDs remain conflict/insufficient-evidence review candidates. No raw source file is committed and no production data is changed. Awaiting dedicated workflow result.

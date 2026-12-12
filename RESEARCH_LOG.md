@@ -958,3 +958,8 @@ Added `docs/HAPPY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Exact Boku re
 ## 2026-12-12: Beauty family lexical/POS audit
 
 Added `docs/BEAUTY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Exact Boku reconciliation finds `beauty`, `beautiful`, and `beautifully` active with POS metadata; `beautify`, `beautification`, `beautician`, and `beauteous` are absent. The report validates the existing `-ful` and `-ly` morphology offsets, keeps the adverb's immediate base as `beautiful`, and preserves competing `beautification` analyses. No production data or `main` changes.
+
+
+## 2026-12-12: Different family lexical/POS audit
+
+Added `docs/DIFFERENT_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Eight of thirteen seed forms have active vocabulary rows. The `differ#verb` POS metadata entry has no matching active vocabulary row and is flagged for separate data-integrity review. The report preserves historical borrowing paths and identifies transparent English derivatives without approving graph edges or changing production data.

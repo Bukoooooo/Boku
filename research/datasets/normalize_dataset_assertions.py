@@ -634,6 +634,7 @@ def linguabase_family_candidates():
                 selected = ((i, relative) for i, relative in enumerate(relatives)
                             if relative and norm(relative) in TARGET_WORDS)
             else:
+                source_metrics["linguabase_family_external_anchor_rows_skipped"] += 1
                 continue
             for relative_index,relative in selected:
                 if not relative or norm(relative)==norm(word):

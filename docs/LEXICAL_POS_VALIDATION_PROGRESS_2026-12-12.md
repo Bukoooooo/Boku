@@ -262,3 +262,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Form-family lexical/POS audit
 
 `FORM_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` reconciles thirty spellings against the exact active dataset. Twenty are active with POS metadata; ten are absent from both active vocabulary and metadata. The report preserves French/Latin borrowing histories for the core `form` family and separates those from productive English derivatives, participial forms, and the distinct spellings `reformation` / `re-formation`. It flags `formalization` and `transformative` for further direct lexical-source checks. No production data or `main` changes.
+
+
+## Communicate-family lexical/POS audit
+
+`COMMUNICATE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks twenty forms against exact active vocabulary/POS metadata. Three (`communicate`, `communication`, `communicative`) are active and all have POS metadata; seventeen are absent from both vocabulary and metadata. The report preserves the French/Latin borrowing history of `communication`, `communicative`, `communicable`, and `telecommunication`; records `communicatively` and `communicativeness` as English derivatives of `communicative`; distinguishes `communicant` from `communicator`; and leaves `communicator`'s competing analyses plus `telecommunicator` and several prefixal candidates unresolved. No production data or `main` changes.

@@ -61,8 +61,15 @@
       "status": "blocked_missing_relationship_export",
       "cautions": [
         "Private folder currently contains project code and wiktionary_codes.csv only; actual etymology relationship export is absent.",
-        "Do not infer historical etymology from modern morphology."
-      ]
+        "Do not infer historical etymology from modern morphology.",
+        "Upstream README states that the Wiktionary-parsed dataset has not been individually validated; all rows must remain candidates.",
+        "Upstream README/code disagree on at least the root and suffix-with-root relation labels; inspect actual Parquet values before mapping.",
+        "The dataset has nested group_tag/parent_tag structures; preserve hierarchy rather than flattening to simple word pairs."
+      ],
+      "upstream_repository": "https://github.com/droher/etymology-db",
+      "upstream_commit": "35bf42b83b5911e7778e3ed0d0837dc9d12537f9",
+      "upstream_dataset_generated_date": "2023-12-05",
+      "upstream_parquet_download_url": "https://1drv.ms/u/s!AtpEocFNRNBWhhP6w5D9XfdtPH9I?e=jWRwnI"
     },
     {
       "id": "linguabase",

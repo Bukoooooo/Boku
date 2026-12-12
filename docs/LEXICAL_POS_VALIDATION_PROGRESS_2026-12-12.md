@@ -42,7 +42,7 @@ The next pass should widen each spot-check from the listed priority examples to 
 1. **Full row-level coverage:** compare every lemma in `data/research/named_family_external_evidence.json` against `vocabulary.json` and `word-metadata.json`, including metadata-only records and POS/sense differences.
 2. **Remaining produce derivatives:** verify *reproductive*, *reproductively*, *reproduction*, *reproductible*, and *reproducibility* separately. Keep borrowed forms and English formations distinct.
 3. **Necessary family:** extend beyond the current *necessitous*, *necessitously*, and *unnecessariness* review to all remaining family members, retaining the correction that shared Latin *necessitas* does not establish a modern English *necessity → necessitate* edge.
-4. **Act / separate / possible:** perform the same exact active-vocabulary/POS join for these families; their broad case studies are not a substitute for row-level validation.
+4. **Act / separate / possible:** exact active-vocabulary/POS reconciliation is complete in `ACT_SEPARATE_POSSIBLE_ACTIVE_DATASET_POS_RECONCILIATION_2026-12-12.md` (20/24 present; all active rows have POS metadata).
 5. **Sense-aware participles:** systematically distinguish participial inflections from lexicalized adjectives/nouns across *educated, differentiated, unread, underwritten, recreated,* and other candidates.
 6. **Coverage audit integrity:** compare the current 483-word joined coverage snapshot against all 31 named-seed groups and all 40 curated groups; report any changed counts or stale snapshots before making inclusion recommendations.
 

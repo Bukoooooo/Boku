@@ -422,3 +422,8 @@ The next step is a locator-only duplicate review queue (dataset revision, file, 
 ## Provisional Linguabase semantic adapter contract
 
 Added a source-by-source design note to the pipeline specification. Antonyms, ranked associations, sense associations, sense inventories, per-word safety labels and topic/category pools each require distinct representations. The current assertion schema can preserve some relation attributes through `source_fields`, but new assertion kinds/sidecars are needed for sense inventories, word metadata and topic groups. No new Linguabase semantic assertions are being emitted until duplicate-key and sense-label issues are reconciled.
+
+
+### Locator-only duplicate review queue completed
+
+The duplicate audit now emits a 13,009-item review queue covering every row in each duplicated target key group (including the first row), with private source revision, source file, Parquet row locator, source-row SHA-256, reason and `needs_review` status. It contains no lexical forms or raw records. Of the 13,009 queued rows, 12,949 belong to duplicate keys with differing non-key payloads and 60 belong to duplicate keys whose non-key payloads are identical. Queue distribution: 2,639 rows each from vocabulary, associations, senses and scores_labels; 2,453 from antonyms. No row is auto-selected or approved.

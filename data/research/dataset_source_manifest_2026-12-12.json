@@ -58,18 +58,26 @@
         "language_of_origin",
         "etymological_paths"
       ],
-      "status": "blocked_missing_relationship_export",
+      "status": "available_public_upstream_not_mirrored_to_private_hf",
       "cautions": [
         "Private folder currently contains project code and wiktionary_codes.csv only; actual etymology relationship export is absent.",
         "Do not infer historical etymology from modern morphology.",
         "Upstream README states that the Wiktionary-parsed dataset has not been individually validated; all rows must remain candidates.",
         "Upstream README/code disagree on at least the root and suffix-with-root relation labels; inspect actual Parquet values before mapping.",
-        "The dataset has nested group_tag/parent_tag structures; preserve hierarchy rather than flattening to simple word pairs."
+        "The dataset has nested group_tag/parent_tag structures; preserve hierarchy rather than flattening to simple word pairs.",
+        "Observed Parquet has 30 relation labels and 2,265 subject-language labels, below README claims of 31 relation types and 3,300+ languages/dialects.",
+        "The file uses has_root rather than README root. It contains has_prefix_with_root but no has_suffix_with_root; upstream code assigns both prefix-root and suffix-root parsing to the same has_prefix_with_root enum value."
       ],
       "upstream_repository": "https://github.com/droher/etymology-db",
       "upstream_commit": "35bf42b83b5911e7778e3ed0d0837dc9d12537f9",
       "upstream_dataset_generated_date": "2023-12-05",
-      "upstream_parquet_download_url": "https://1drv.ms/u/s!AtpEocFNRNBWhhP6w5D9XfdtPH9I?e=jWRwnI"
+      "upstream_parquet_download_url": "https://1drv.ms/u/s!AtpEocFNRNBWhhP6w5D9XfdtPH9I?e=jWRwnI",
+      "upstream_parquet_sha256": "8328d0308f04456b2fc82ec36b49af0abd8067b72af19ec7339422645c4837e1",
+      "upstream_parquet_bytes": 140335454,
+      "upstream_parquet_rows": 4222599,
+      "upstream_relation_types_observed": 30,
+      "boku_target_words_with_etymology": 9691,
+      "boku_target_word_count": 10993
     },
     {
       "id": "linguabase",

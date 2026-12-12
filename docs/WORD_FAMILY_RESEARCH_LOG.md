@@ -1269,3 +1269,12 @@
 - Preserved *governmentality* as a specialist French-borrowed term, equivalent to governmental + -ity, with its domain/sense kept explicit.
 - Confirmed *organizational* = organization + -al, *organizationally* = organizational + -ly, and *reorganizational* = reorganization + -al. Kept both the French-borrowing and native-formation histories of *reorganization*.
 - Added source records to the primary named-family evidence ledger. All human decisions remain pending; no graph edges, seed memberships, or production data changed.
+
+
+## 2026-12-12: Learn-family lexical and POS spot-check
+
+- Added [LEARN_FAMILY_LEXICAL_POS_SPOT_CHECK_2026-12-12.md](LEARN_FAMILY_LEXICAL_POS_SPOT_CHECK_2026-12-12.md).
+- Confirmed *learnability* = learn + -ability and *learnable* = learn + -able; the latter also has a noun use. Confirmed *learnedness* = learned + -ness.
+- Preserved *learned* as a lexicalized adjective from the former transitive sense of learn (“teach”), separately from the current past-tense/past-participle verb form.
+- Audited the distinct histories and POS/sense layers of *unlearned*: older “ignorant/not taught” adjective, later “not acquired by learning” participial adjective, and past-tense/past-participle verb form of *unlearn*.
+- Added source rows to the primary named-family evidence ledger. All human decisions remain pending; no graph edges, seed memberships, or production data changed.

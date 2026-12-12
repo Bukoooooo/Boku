@@ -527,6 +527,36 @@
           "source_name": "Webster's Revised Unabridged Dictionary (1913), Project Gutenberg",
           "url": "https://www.gutenberg.org/files/667/667-h/667-h.htm",
           "claim": "Separates recreate, recreation, and re-creation entries, supporting distinct lexical senses and noun histories."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: creatively",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/creatively",
+          "claim": "Confirms creatively is an adverb and gives manner/related senses."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: creativity",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/creativity?q=creativity",
+          "claim": "Confirms creativity is an uncountable noun."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: creative (adjective)",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/creative_1",
+          "claim": "Confirms creative adjective POS."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: creation",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/creation",
+          "claim": "Confirms creation noun POS and historical route via Old French from Latin creatio(n-), from creare."
+        },
+        {
+          "source_name": "Cambridge Learner's Dictionary: creative",
+          "url": "https://dictionary.cambridge.org/us/dictionary/learner-english/creative",
+          "claim": "Confirms creative adjective, creatively adverb, and creativity noun POS."
+        },
+        {
+          "source_name": "Cambridge Dictionary: uncreative",
+          "url": "https://dictionary.cambridge.org/dictionary/english/uncreative",
+          "claim": "Confirms uncreative adjective POS."
         }
       ]
     },

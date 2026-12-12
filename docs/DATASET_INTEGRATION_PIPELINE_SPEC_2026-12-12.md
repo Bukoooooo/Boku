@@ -164,3 +164,12 @@ The adapter uses the existing `etymology` assertion kind, but runs in a separate
 ### Linguabase family tier choice
 
 The private README for `word_families` states that `full` is the merged superset of candidate families, while `core` comes from an additionally cleaned source filtered by string similarity and is genuinely higher-quality. It explicitly recommends `core` when family precision matters; the full tier can retain look-alikes that the audit did not reach. The Boku normalizer now uses `core` by default and keeps `full` as an explicit exploratory option. Its default family mode emits relatives from Boku target anchors only, which is the useful direction for discovering new candidate words; inbound rows from external anchors are available only in the explicit `either_endpoint` mode. This prevents millions of inbound links to already-known Boku words from overwhelming the expansion candidate set.
+
+
+## Linguabase semantic assertion policy
+
+A dedicated aggregate-only semantic adapter is being validated separately from morphology. It introduces a `sense_label` assertion kind because a short source sense descriptor is not a full dictionary definition. It also emits `semantic_relation` candidates for ranked associations (directional, rank preserved), axis-specific antonyms (symmetric, axis and 1–7 strength preserved), and sense-specific associations (directional, emitted only when the sense label matches the unique word-sense inventory).
+
+Duplicate-key safeguards are strict: all rows for duplicated word keys in senses/associations, duplicated (word, axis) keys in antonyms, and duplicated (word, sense) keys in sense_associations are sent to review and skipped. Conflicting lists are never unioned. Empty/self/duplicate list items are review-only. Linguabase annotations remain model-derived candidates, not independent corroboration.
+
+The broad topics table is deferred to a separate topical-vocabulary workflow. Its repeated headword-sense pairs may represent distinct source-topic variants and must be preserved as separate candidates, not merged. Audience/safety score labels are not used as automatic approval gates because duplicate word keys conflict in multiple scalar fields.

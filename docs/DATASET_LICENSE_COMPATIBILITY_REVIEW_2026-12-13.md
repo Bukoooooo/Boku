@@ -16,7 +16,7 @@
 | Source | Declared data license | Key obligations / caution |
 |---|---|---|
 | Linguabase | CC0 1.0 | Public-domain dedication/waiver; preserve provenance and attribution records as good practice. |
-| Open English WordNet | CC BY 4.0 | Appropriate credit, license link, and indication of modifications when sharing. |
+| Open English WordNet | CC BY 4.0 | Appropriate credit to Open English WordNet and its required Princeton WordNet attribution, license link, and indication of modifications when sharing. |
 | MorphyNet | CC BY-SA 3.0 | Attribution and share-alike conditions for distributed adaptations; preserve change notices. |
 | UniMorph | CC BY-SA 3.0 | Same; derivation records share lineage with MorphyNet and must not be described as independent corroboration. |
 | Fixie | CC BY-SA 3.0 | Same; Fixie derives from MorphyNet, so preserve lineage and attribution. |

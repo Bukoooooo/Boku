@@ -2,7 +2,7 @@
 """Resolve provenance of extra MorphoSeg val file without exporting lexical rows."""
 from __future__ import annotations
 import hashlib, json, os, re
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 import pyarrow.parquet as pq
@@ -48,6 +48,25 @@ def row_hashes(path, columns):
     return {"rows": pf.metadata.num_rows, "unique_row_hashes": len(counts),
             "hash_counts": counts, "columns": columns, "schema_hash": schema_hash}
 
+def word_segment_fingerprints(path):
+    pf = pq.ParquetFile(path)
+    word_counts = Counter()
+    pair_counts = Counter()
+    word_segments = defaultdict(Counter)
+    for batch in pf.iter_batches(batch_size=5000, columns=["word", "segments"]):
+        data = batch.to_pydict()
+        for i in range(batch.num_rows):
+            word = " ".join(str(data["word"][i] or "").strip().casefold().split())
+            word_hash = hashlib.sha256(word.encode("utf-8")).hexdigest()
+            segment_value = json.dumps(data["segments"][i], ensure_ascii=False,
+                                       sort_keys=True, default=str, separators=(",", ":"))
+            segment_hash = hashlib.sha256(segment_value.encode("utf-8")).hexdigest()
+            word_counts[word_hash] += 1
+            pair_counts[(word_hash, segment_hash)] += 1
+            word_segments[word_hash][segment_hash] += 1
+    return {"word_counts": word_counts, "pair_counts": pair_counts,
+            "word_segments": word_segments}
+
 files = api.list_repo_files(repo_id=REPO, repo_type="dataset",
                             revision=REVISION, token=TOKEN)
 morpho = [path for path in files if "morphoseg" in path.casefold()]
@@ -62,6 +81,7 @@ split_paths = {
 
 results = []
 split_cache = {}
+split_fingerprints = {}
 for name, path in split_paths.items():
     if not path:
         continue
@@ -69,6 +89,7 @@ for name, path in split_paths.items():
                             revision=REVISION, token=TOKEN)
     meta = parquet_metadata(local)
     split_cache[name] = {"path": path, "local": local, "meta": meta}
+    split_fingerprints[name] = word_segment_fingerprints(local)
     results.append({
         "role": "official_split", "name": name, "path": path,
         "size_bytes": os.path.getsize(local), "sha256": file_sha(local),
@@ -90,6 +111,10 @@ for path in val_paths:
     candidate_hash_cache = {}
     official_union_counts = Counter()
     union_columns = None
+    candidate_word_fingerprints = word_segment_fingerprints(local)
+    official_word_counts = Counter()
+    official_pair_counts = Counter()
+    official_word_segments = defaultdict(Counter)
     for name, split in split_cache.items():
         split_meta = split["meta"]
         common = [column for column in meta["columns"] if column in split_meta["columns"]]
@@ -107,6 +132,11 @@ for path in val_paths:
         candidate_hashes = candidate_hash_cache[key]
         split_hashes = row_hashes(split["local"], common)
         overlap = sum((candidate_hashes["hash_counts"] & split_hashes["hash_counts"]).values())
+        fingerprints = split_fingerprints[name]
+        official_word_counts.update(fingerprints["word_counts"])
+        official_pair_counts.update(fingerprints["pair_counts"])
+        for word_hash, segment_counts in fingerprints["word_segments"].items():
+            official_word_segments[word_hash].update(segment_counts)
         comparisons[name] = {
             "comparison_columns": common, "schema_match": True,
             "exact_row_hash_overlap": overlap,
@@ -128,6 +158,36 @@ for path in val_paths:
             "candidate_rows_not_in_any_official_split": meta["rows"] - union_overlap,
             "all_candidate_rows_in_any_official_split": union_overlap == meta["rows"]
         }
+    candidate_words = candidate_word_fingerprints["word_counts"]
+    candidate_pairs = candidate_word_fingerprints["pair_counts"]
+    word_row_overlap = sum((candidate_words & official_word_counts).values())
+    pair_row_overlap = sum((candidate_pairs & official_pair_counts).values())
+    shared_word_hashes = set(candidate_words) & set(official_word_counts)
+    new_word_hashes = set(candidate_words) - set(official_word_counts)
+    exact_word_hashes = {
+        word_hash for word_hash in shared_word_hashes
+        if set(candidate_word_fingerprints["word_segments"][word_hash])
+        & set(official_word_segments[word_hash])
+    }
+    conflicting_word_hashes = shared_word_hashes - exact_word_hashes
+    mixed_word_hashes = {
+        word_hash for word_hash in exact_word_hashes
+        if set(candidate_word_fingerprints["word_segments"][word_hash])
+        - set(official_word_segments[word_hash])
+    }
+    item["word_level_union_comparison"] = {
+        "candidate_unique_words": len(candidate_words),
+        "official_unique_words": len(official_word_counts),
+        "candidate_unique_words_seen_in_official_splits": len(shared_word_hashes),
+        "candidate_unique_words_absent_from_official_splits": len(new_word_hashes),
+        "candidate_unique_words_with_no_exact_segmentation_match": len(conflicting_word_hashes),
+        "candidate_unique_words_with_any_exact_segmentation_match": len(exact_word_hashes),
+        "candidate_unique_words_with_both_matching_and_alternate_segmentations": len(mixed_word_hashes),
+        "candidate_rows_with_word_seen_in_official_splits": word_row_overlap,
+        "candidate_rows_with_exact_word_and_segmentation_match": pair_row_overlap,
+        "candidate_rows_with_word_seen_but_no_exact_pair_match": word_row_overlap - pair_row_overlap,
+        "candidate_rows_with_word_absent_from_official_splits": meta["rows"] - word_row_overlap
+    }
     results.append(item)
 
 report = {

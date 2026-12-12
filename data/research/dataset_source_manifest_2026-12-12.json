@@ -85,7 +85,23 @@
         "Core/full tiers overlap.",
         "word_families mixes inflections, derivations and etymological relatives; do not assign a specific relation type without validation.",
         "Do not redistribute excluded private literary quotations."
-      ]
+      ],
+      "normalization_coverage": {
+        "normalized_features": [
+          "lexical_definitions",
+          "broad_family_candidates"
+        ],
+        "pending_features": [
+          "word_antonyms",
+          "ranked_word_associations",
+          "ranked_sense_associations",
+          "sense_inventory",
+          "topic_membership",
+          "category_antonyms",
+          "opposite_topic_pairs",
+          "category_member_index"
+        ]
+      }
     },
     {
       "id": "morphoseg",

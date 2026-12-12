@@ -53,3 +53,15 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [playmate](https://www.etymonline.com/word/playmate)
 - [player](https://www.etymonline.com/word/player)
 - [replayable](https://en.wiktionary.org/wiki/replayable)
+
+
+## Additional named-seed forms
+
+| Form | POS | Evidence / immediate base | Treatment |
+|---|---|---|---|
+| playfully | adverb | Wiktionary explicitly gives playful + -ly. | Direct adjective-to-adverb derivative. |
+| playfulness | noun | Wiktionary explicitly gives playful + -ness. | Direct adjective-to-noun derivative. |
+| playability | noun | Wiktionary gives two analyses: play + -ability or playable + -ity. | Preserve competing immediate-base analyses; do not flatten to play + -ity. |
+| playmate | noun | Wiktionary explicitly gives play + mate. | Compound, not affixation. |
+
+Sources: [playfully](https://en.wiktionary.org/wiki/playfully), [playfulness](https://en.wiktionary.org/wiki/playfulness), [playability](https://en.wiktionary.org/wiki/playability), [playmate](https://en.wiktionary.org/wiki/playmate).

@@ -64,15 +64,16 @@ def json_audit(path):
     r = {"path": path, "format": "json", "top_level_type": type(obj).__name__}
     if isinstance(obj, dict):
         r["top_level_keys"] = len(obj)
-        r["key_sample"] = list(obj)[:20]
-        r["collection_lengths"] = {str(k): len(v) for k, v in list(obj.items())[:100]
-                                   if isinstance(v, (list, dict))}
+        r["top_level_value_type_counts"] = dict(Counter(type(v).__name__ for v in obj.values()))
+        # For compact morphology lexicons, report only fixed schema collection sizes.
+        if set(obj).issuperset({"m", "w", "k", "x"}):
+            r["collection_lengths"] = {k: len(obj[k]) for k in ("m", "w", "k", "x")}
         sample_value = next(iter(obj.values()), None)
         if isinstance(sample_value, dict):
-            r["sample_value_keys"] = list(sample_value)[:40]
-            r["sample_value_types"] = {str(k): type(v).__name__ for k, v in list(sample_value.items())[:40]}
+            r["record_schema_keys"] = list(sample_value)[:40]
+            r["record_schema_types"] = {str(k): type(v).__name__ for k, v in list(sample_value.items())[:40]}
         elif isinstance(sample_value, list) and sample_value and isinstance(sample_value[0], dict):
-            r["sample_value_keys"] = list(sample_value[0])[:40]
+            r["record_schema_keys"] = list(sample_value[0])[:40]
     elif isinstance(obj, list):
         r["records"] = len(obj)
         r["first_record_keys"] = list(obj[0]) if obj and isinstance(obj[0], dict) else []
@@ -95,7 +96,8 @@ def delimited_audit(path):
             header = False
         count = sum(1 for _ in reader) if header else 1 + sum(1 for _ in reader)
     return {"path": path, "format": "delimited-text", "delimiter": "TAB" if delim == "\t" else delim,
-            "header_assumed": header, "first_row_or_columns": first[:80], "data_rows": count}
+            "header_assumed": header, "field_count": len(first),
+            "columns": first[:80] if header else None, "data_rows": count}
 
 doc_names = {"readme", "readme.md", "license", "license.txt", "copying",
              "citation.cff", "dataset_card.md", "notice", "notice.txt"}

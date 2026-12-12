@@ -933,3 +933,8 @@ Added `docs/WRITE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Exact Boku re
 ## 2026-12-12: Read family lexical/POS audit
 
 Added `docs/READ_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Exact Boku reconciliation finds *read*, *reader*, and *reading* active with POS metadata; *readable*, *unreadable*, and *reread* are absent. Research preserves noun/verb distinctions, historical formation of *reader*, lexicalized noun *reading*, and transparent derivational pathways for *readable*, *unreadable*, *readability*, *reread*, and *misread*. No production data or `main` changes.
+
+
+## 2026-12-12: Separate family lexical/POS audit
+
+Added `docs/SEPARATE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Exact Boku reconciliation finds all eight curated spellings (*separate*, *separately*, *separation*, *separable*, *inseparable*, *inseparably*, *separability*, *inseparability*) active with POS metadata. Research preserves historical Latin/Old French borrowing paths and separates English suffix formations from inherited or borrowed forms. No production data or `main` changes.

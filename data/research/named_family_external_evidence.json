@@ -266,8 +266,8 @@
     {
       "family_id": "produce",
       "etymological_base": "Latin producere",
-      "interpretation": "Produce entered from Latin producere. Producer is an English agent noun from produce; product and production entered as Latin/Medieval Latin formations; productive entered through French/Medieval Latin; productivity is productive + -ity. Reproduce is re- + produce; reproduction is a noun of action from reproduce; reproducible is reproduce + -ible (Wiktionary); reproduceable is reproduce + -able; reproductible is reproduction + -able; reproductive is reproduce + -ive.",
-      "review_recommendation": "Preserve separate historical borrowing and English derivational branches. Do not flatten product/production/productive into a simple English suffix chain. Keep the different spellings and bases of reproducible, reproduceable, and reproductible distinct.",
+      "interpretation": "Produce entered from Latin producere. Producer is an English agent noun from produce; product and production entered as Latin/Medieval Latin formations; productive entered through French/Medieval Latin; productivity is productive + -ity. Reproduce is re- + produce; reproduction is a noun of action from reproduce; reproducible is reproduce + -ible (Wiktionary); reproduceable is reproduce + -able; reproductible is reproduction + -able; reproductive is reproduce + -ive. Reproduction is re- + production (noun), not reproduce + -tion; reproducible is reproduce + -ible.",
+      "review_recommendation": "Preserve separate historical borrowing and English derivational branches. Do not flatten product/production/productive into a simple English suffix chain. Keep the different spellings and bases of reproducible, reproduceable, and reproductible distinct. Preserve production#noun → reproduction#noun and reproduce#verb → reproducible#adjective as separate branches.",
       "human_decision": "pending",
       "sources": [
         {
@@ -309,14 +309,19 @@
           "source_name": "Wiktionary: reproducible",
           "url": "https://en.wiktionary.org/wiki/reproducible",
           "claim": "Wiktionary explicitly analyzes reproducible as reproduce + -ible."
+        },
+        {
+          "source_name": "Wiktionary: reproduction",
+          "url": "https://en.wiktionary.org/wiki/reproduction",
+          "claim": "Reproduction is explicitly re- + production; immediate base is the noun production."
         }
       ]
     },
     {
       "family_id": "connect",
       "etymological_base": "Latin conectere, from assimilated com- (together) + nectere (bind, tie)",
-      "interpretation": "Connect entered from Latin conectere; connection entered through Old French from Latin connexio. Connective is connect + -ive and connectivity is connective + -ity; connector is an agent noun from connect. Disconnect is dis- + connect in form but may be a back-formation from disconnection. Reconnect is re- + connect. Reconnection is re- + connection (Wiktionary), not necessarily a noun formed from reconnect. Connectable is connect + -able (Wiktionary); unconnected is un- + the past participle of connect.",
-      "review_recommendation": "Use connect as a modern English anchor for transparent derivatives. Retain connection as a borrowing branch; keep disconnect's possible back-formation direction unresolved. Preserve noun-based re- + connection and typed un- + participle analyses, rather than forcing a simple verb-first chain.",
+      "interpretation": "Connect entered from Latin conectere; connection entered through Old French from Latin connexio. Connective is connect + -ive and connectivity is connective + -ity; connector is an agent noun from connect. Disconnect is dis- + connect in form but may be a back-formation from disconnection. Reconnect is re- + connect. Reconnection is re- + connection (Wiktionary), not necessarily a noun formed from reconnect. Connectable is connect + -able (Wiktionary); unconnected is un- + the past participle of connect. Reconnection is re- + connection (noun), not reconnect + -ion; connectable is connect + -able; unconnected is un- + connected.",
+      "review_recommendation": "Use connect as a modern English anchor for transparent derivatives. Retain connection as a borrowing branch; keep disconnect's possible back-formation direction unresolved. Preserve noun-based re- + connection and typed un- + participle analyses, rather than forcing a simple verb-first chain. Preserve connection#noun → reconnection#noun, connect#verb → connectable#adjective, and connected#participle → unconnected#adjective as distinct branches.",
       "human_decision": "pending",
       "sources": [
         {
@@ -363,6 +368,11 @@
           "source_name": "Wiktionary: connectable",
           "url": "https://en.wiktionary.org/wiki/connectable",
           "claim": "Wiktionary explicitly analyzes connectable as connect + -able."
+        },
+        {
+          "source_name": "Wiktionary: unconnected",
+          "url": "https://en.wiktionary.org/wiki/unconnected",
+          "claim": "Unconnected is explicitly un- + connected."
         }
       ]
     },

@@ -41,6 +41,17 @@ Research interpretation:
 - A broad family view may group these under a common etymological root, but must label that relation separately from direct derivation.
 - Keep the English derivational candidates `necessary → necessarily` and `necessary → unnecessary` pending human review. Keep the MorphyNet `necessity → necessitate` candidate quarantined/pending with its original source annotation; classify it as historical/Latin-pathway ambiguity unless human review establishes a direct English derivation.
 
+
+## Additional necessary-family forms
+
+| Form | POS | Evidence / immediate base | Treatment |
+|---|---|---|---|
+| necessitous | adjective | Wiktionary gives necessity + -ous, after Middle French *nécessiteux*. The word is chiefly archaic/rare and has senses “needy,” “lacking,” or “necessary.” | Immediate base is the noun necessity; preserve the French model and low-frequency label. |
+| necessitously | adverb | Wiktionary explicitly gives necessitous + -ly. | Clear adjective-to-adverb derivative, but rare. |
+| unnecessariness | noun | Wiktionary explicitly gives unnecessary + -ness. | Clear adjective-to-noun derivative; uncommon and uncountable. |
+
+Sources: [necessitous](https://en.wiktionary.org/wiki/necessitous), [necessitously](https://en.wiktionary.org/wiki/necessitously), [unnecessariness](https://en.wiktionary.org/wiki/unnecessariness).
+
 ## Case 2: form and its prefixed / derived relatives
 
 The audit places expected forms across five clusters:

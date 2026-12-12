@@ -466,3 +466,8 @@ A locator-only queue is being generated for the 112 unresolved ID references. No
 ### Etymology-DB unresolved-ID review queue completed
 
 The graph-integrity audit now emits a 112-item locator-only review queue (workflow run `49033574664`, artifact `boku-etymology-db-release-audit`). It includes only upstream Parquet row locators, SHA-256 row hashes, reason and `needs_review` status; it contains no lexical forms. The 112 items split into 61 target endpoints with no English subject record and 51 target endpoints whose subject record exists but the edge's `related_term_id` is absent/inconsistent. No IDs are repaired automatically.
+
+
+## Etymology-DB adapter design notes
+
+Added a provisional adapter contract to the pipeline spec. The source relation labels, exact IDs, source-language labels and nested group tags will be preserved. Symmetric relations and structural group nodes are distinguished; the ambiguous `has_prefix_with_root` label is not reinterpreted. The 112 unresolved ID endpoints stay review-only. Final target scope awaits a count of rows where Boku English words occur as related endpoints.

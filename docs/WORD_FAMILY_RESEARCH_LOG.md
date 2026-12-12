@@ -1403,3 +1403,12 @@
 - Added Oxford POS evidence for connector, disconnect, disconnection, reconnect, and connection, plus Longman word-family corroboration.
 - Preserved historical borrowing for connection, connective → connectivity layering, re- + connection for reconnection, and un- + connected for unconnected.
 - Kept disconnect/disconnection direction unresolved; no absent entries imported and no graph edges approved.
+
+
+## 2026-12-12: Educate-family lexical/POS coverage audit
+
+- Added [EDUCATE_FAMILY_LEXICAL_POS_COVERAGE_AUDIT_2026-12-12.md](EDUCATE_FAMILY_LEXICAL_POS_COVERAGE_AUDIT_2026-12-12.md).
+- Reconciled 13 expected forms: 4 active with POS metadata, 9 missing.
+- Added Oxford POS/definition corroboration for educate, education, educational, educationally, educative, and re-educate; expanded historical source records.
+- Preserved Latin/French borrowing history for education, educator, educable, and educative; documented layered -al/-ly/-ity branches and participial uneducated.
+- Kept miseducation and reeducation as noun-based prefixal branches; no missing words imported and no edges approved.

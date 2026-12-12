@@ -36,6 +36,7 @@
 | Hope curated family | `HOPE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 | Kind curated family | `KIND_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 | Perform curated family | `PERFORM_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
+| Inform curated family | `INFORM_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 
 The reports above address the high-priority examples in `NAMED_FAMILY_RESEARCH_COVERAGE_AND_NEXT_AUDIT_2026-12-12.md`. They are targeted checks, not a claim that every member of every named family has been exhaustively reviewed.
 
@@ -112,3 +113,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Perform curated-family follow-up
 
 `PERFORM_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` verifies the four curated forms and five related candidates. Exact Boku lookup finds *perform#verb* and *performance#noun* active, while *performer* and *performing* are absent. It preserves *performing* as an inflectional/gerund form rather than conflating it with the derived noun *performance*, and records the immediate-base chain for *performability* through *performable*.
+
+
+## Inform curated-family follow-up
+
+`INFORM_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks the six curated forms and related forms. It preserves the Latin/Old French borrowing history of *inform*, the historical formation of *information* and *informative*, the *information → misinformation* and *informed → uninformed* paths, and participial/inflectional distinctions. Exact Boku lookup finds *inform*, *information*, and *informed* active with POS metadata; *uninformed* and *misinformation* are absent. Related forms are reconciled separately. No words, metadata, edges, approvals, production data, or `main` changes.

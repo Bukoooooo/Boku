@@ -289,3 +289,10 @@ This refined classification supersedes the earlier broad rule that treated any a
 An exploratory aggregate-only full-corpus pass produced 23,509,169 candidate assertions before the later sense-level semantic relation and per-assertion schema-validation additions. Linguabase's broad word-family table alone expanded to 19,132,165 pair candidates, demonstrating that treating every broad family relative as an immediate Boku candidate would create an impractically large and semantically mixed review surface.
 
 The normalizer therefore defaults to the union of Boku's current vocabulary and curated family words. It still scans the source data needed for coverage/reconciliation, but emits candidate assertions only when at least one endpoint is in that target set. Full-corpus candidate generation remains available through the normalization workflow's explicit `all` scope option. This does not discard or alter any private source data.
+
+
+## Open English WordNet release cross-check (2026-12-13)
+
+The official Open English WordNet downloads page now lists the 2026 core edition, dated 2026-12-11. The official repository README identifies the 2026 edition and reports 136,018 words, 107,535 synsets and 348,517 relations for the core resource. The private HF snapshot inspected at revision `7251b0194967b607fb8126efce2d09b7c068e7ca` contains 107,526 synset keys in its category JSON files, nine fewer than the official 2026 core count.
+
+**Conclusion:** 2026 is a plausible candidate release, especially given the snapshot date, but the count mismatch prevents assigning that version with confidence. Keep the manifest status version-unconfirmed. Resolve by comparing the private JSON files against the official 2026 JSON archive or matching a recorded upstream commit/tag and file hashes. Do not silently treat a near-count as an exact release match.

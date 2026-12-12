@@ -66,3 +66,12 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [unmoved](https://www.etymonline.com/word/unmoved)
 - [removal](https://www.etymonline.com/word/removal)
 - [unmoved](https://www.etymonline.com/word/unmoved)
+
+
+## Additional named-seed form
+
+| Form | POS | Evidence / immediate base | Treatment |
+|---|---|---|---|
+| removalist | noun | Wiktionary explicitly analyzes removal + -ist; regional senses include a person/company specializing in household removals. | Clear derivative of removal#noun, with regional/technical usage labels. |
+
+Source: [removalist](https://en.wiktionary.org/wiki/removalist).

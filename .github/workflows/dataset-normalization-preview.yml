@@ -2,6 +2,15 @@ name: Boku dataset normalization preview
 
 on:
   workflow_dispatch:
+    inputs:
+      scope:
+        description: "Candidate extraction scope"
+        type: choice
+        options:
+          - boku
+          - all
+        default: boku
+        required: true
   push:
     branches:
       - research/dataset-integration-2026-12-12
@@ -40,6 +49,7 @@ jobs:
       - name: Normalize private source datasets (aggregate-only mode)
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          NORMALIZATION_SCOPE: ${{ inputs.scope || 'boku' }}
         run: python research/datasets/normalize_dataset_assertions.py
 
       - name: Upload aggregate normalization preview

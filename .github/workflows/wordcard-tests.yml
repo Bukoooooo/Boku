@@ -18,6 +18,11 @@ on:
     paths:
       - 'index.html'
       - 'word-card.js'
+      - 'novel-library.js'
+      - 'novel-glossaries.json'
+      - 'vocabulary.json'
+      - 'word-metadata.json'
+      - 'sw.js'
       - 'tests/**'
       - '.github/workflows/wordcard-tests.yml'
 

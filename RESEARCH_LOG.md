@@ -1107,3 +1107,8 @@ Added `docs/STAND_UNDERSTAND_WITHSTAND_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconci
 ## 2026-12-12: Hold / behold / withhold / uphold lexical and POS audit
 
 Added `docs/HOLD_BEHOLD_WITHHOLD_UPHOLD_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 49 unique spellings: five active rows (four family members plus unrelated `threshold`), all with POS metadata; 44 absent. `uphold` is metadata-only (verb). Research distinguishes irregular forms, inherited compounds, agent nouns, the historical `upholdester → upholsterer → upholster` development, and the false resemblance between `threshold` and `hold`. No production data, graph edges, approvals, or `main` changes.
+
+
+## 2026-12-12: Break-family lexical and POS audit
+
+Added `docs/BREAK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 48 unique spellings: eight active rows (seven family members plus related `brake` control), all with POS metadata; 40 absent; no metadata-only entries. The audit distinguishes strong-verb inflections, derivational suffixes, compounds, phrase-derived `breakfast` and its later verb conversion, and historical cognate `brake`. No production data, graph edges, approvals, or `main` changes.

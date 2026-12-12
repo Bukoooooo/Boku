@@ -94,7 +94,7 @@ def delimited_audit(path):
         header = Path(path).suffix.lower() == ".csv"
         if "/MorphyNet/" in path:
             header = False
-        if "/UniMorph/" in path:
+        if path.startswith("UniMorph/") or "/UniMorph/" in path:
             header = path.endswith("/eng.derivations.tsv")
         count = sum(1 for _ in reader) if header else 1 + sum(1 for _ in reader)
     return {"path": path, "format": "delimited-text", "delimiter": "TAB" if delim == "\t" else delim,

@@ -1753,3 +1753,16 @@ Added `docs/SOFT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 116 candidates
 ## 2026-12-12: strong-family lexical and POS audit
 
 Added `docs/STRONG_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 98 candidates. Five active: `strong`, `strongly`, `strength`, `strengthen`, `strengthening`; all have POS metadata. Report distinguishes inherited strength with -itho from modern strong + -ly, and strengthen from strength + -en. No production changes.
+
+
+## 2026-12-12: weak-family lexical and POS audit
+
+Added `docs/WEAK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 64 candidates. Three active: `weak`, `weakness`, `weakened`; all have POS metadata. Report records the Old Norse veikr origin, weakness suffixation, weaken formation and compounds. No production changes.
+
+## 2026-12-12: light-family lexical and POS audit
+
+Added `docs/LIGHT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 136 candidates. Five active: `light`, `lighting`, `lighter`, `lightly`, `lighten`; all have POS metadata. Report distinguishes light (weight) from light (illumination), lighter homographs, and two separate lighten branches. No production changes.
+
+## 2026-12-12: dark-family lexical and POS audit
+
+Added `docs/DARK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 114 candidates. Three active: `dark`, `darkness`, `darkened`; all have POS metadata. Report records Old English deorc, darkness/darkly/darken derivation and darkling's historical morphology. No production changes.

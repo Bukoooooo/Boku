@@ -199,7 +199,7 @@ def audit_tier(tier):
         "target_words_with_missing_meaning_rows": len(missing_meaning_words),
         "main_rows": main_rows,
         "other_meaning_rows": other_meaning_rows,
-        "missing_meaning_rows": missing_meaning_rows
+        "missing_meaning_rows": missing_meaning_rows,
         "unique_word_meaning_keys": len(key_counts),
         "duplicate_word_meaning_keys": sum(v > 1 for v in key_counts.values()),
         "duplicate_rows": sum(v for v in key_counts.values() if v > 1),

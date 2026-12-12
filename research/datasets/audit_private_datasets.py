@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Audit private Boku dataset schemas and counts without retaining source payloads."""
+from __future__ import annotations
+import csv, gzip, json, os, re
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+import pyarrow.parquet as pq
+from huggingface_hub import HfApi, hf_hub_download
+
+REPO = "Gwizdo/Boku-Datasets"
+OUT = Path("dataset-audit")
+OUT.mkdir(exist_ok=True)
+TOKEN = os.environ.get("HF_TOKEN")
+if not TOKEN:
+    raise SystemExit("HF_TOKEN is not configured.")
+api = HfApi(token=TOKEN)
+info = api.dataset_info(REPO, files_metadata=True)
+revision = info.sha
+tree = list(api.list_repo_tree(repo_id=REPO, repo_type="dataset", revision=revision,
+                               recursive=True, expand=True))
+files = []
+for item in tree:
+    path = getattr(item, "path", "")
+    if not path or path.endswith("/") or getattr(item, "type", "file") == "directory":
+        continue
+    files.append({"path": path, "size": getattr(item, "size", None),
+                  "folder": path.split("/", 1)[0] if "/" in path else "[root]"})
+files.sort(key=lambda x: x["path"].lower())
+folders = sorted({f["folder"] for f in files if f["folder"] != "[root]"})
+
+def getfile(path):
+    return hf_hub_download(repo_id=REPO, repo_type="dataset", filename=path,
+                           revision=revision, token=TOKEN)
+
+def doc_audit(path):
+    local = getfile(path)
+    text = Path(local).read_text(encoding="utf-8", errors="replace")
+    return {
+        "path": path,
+        "headings": [x.strip("# ").strip() for x in text.splitlines()
+                     if x.lstrip().startswith("#")][:25],
+        "licence_indicators": sorted(set(re.findall(
+            r"CC[- ]BY[- ]SA(?:[- ]\d(?:\.\d)?)?|CC0|MIT|Apache[- ]2\.0|GPL|ODbL|Public Domain|Creative Commons|Wikimedia",
+            text, re.I))),
+        "attribution_mentioned": bool(re.search(r"attribution|citation|cite", text, re.I)),
+        "share_alike_mentioned": bool(re.search(r"share.?alike", text, re.I)),
+        "commercial_use_mentioned": bool(re.search(r"commercial", text, re.I)),
+    }
+
+def parquet_audit(path):
+    local = getfile(path)
+    pf = pq.ParquetFile(local)
+    return {"path": path, "format": "parquet", "rows": pf.metadata.num_rows,
+            "row_groups": pf.metadata.num_row_groups,
+            "schema": [{"name": f.name, "type": str(f.type), "nullable": f.nullable}
+                       for f in pf.schema_arrow]}
+
+def json_audit(path):
+    with open(getfile(path), encoding="utf-8") as h:
+        obj = json.load(h)
+    r = {"path": path, "format": "json", "top_level_type": type(obj).__name__}
+    if isinstance(obj, dict):
+        r["top_level_keys"] = len(obj)
+        r["key_sample"] = list(obj)[:20]
+        r["collection_lengths"] = {str(k): len(v) for k, v in list(obj.items())[:100]
+                                   if isinstance(v, (list, dict))}
+    elif isinstance(obj, list):
+        r["records"] = len(obj)
+        r["first_record_keys"] = list(obj[0]) if obj and isinstance(obj[0], dict) else []
+    return r
+
+def delimited_audit(path):
+    local = getfile(path)
+    opener = gzip.open if path.lower().endswith(".gz") else open
+    with opener(local, "rt", encoding="utf-8", errors="replace", newline="") as h:
+        sample = h.read(65536)
+        h.seek(0)
+        try:
+            delim = csv.Sniffer().sniff(sample, delimiters="\t,;|").delimiter
+        except csv.Error:
+            delim = "\t" if "\t" in sample else ","
+        reader = csv.reader(h, delimiter=delim)
+        first = next(reader, [])
+        header = Path(path).suffix.lower() in {".csv", ".tsv", ".args", ".segmentations"}
+        count = sum(1 for _ in reader) if header else 1 + sum(1 for _ in reader)
+    return {"path": path, "format": "delimited-text", "delimiter": "TAB" if delim == "\t" else delim,
+            "header_assumed": header, "first_row_or_columns": first[:80], "data_rows": count}
+
+doc_names = {"readme", "readme.md", "license", "license.txt", "copying",
+             "citation.cff", "dataset_card.md", "notice", "notice.txt"}
+docs = []
+for f in files:
+    if Path(f["path"]).name.lower() in doc_names:
+        try:
+            docs.append(doc_audit(f["path"]))
+        except Exception as e:
+            docs.append({"path": f["path"], "error": f"{type(e).__name__}: {e}"})
+
+parquet_stems = {p[:-8] for p in (f["path"] for f in files) if p.lower().endswith(".parquet")}
+inspections = []
+for f in files:
+    p, low, name = f["path"], f["path"].lower(), Path(f["path"]).name.lower()
+    if name in {".gitattributes", ".gitignore"} or low.endswith((".py", ".md", ".license")):
+        continue
+    if low.endswith((".tsv.gz", ".csv.gz")):
+        stem = p.rsplit(".", 2)[0]
+        if stem in parquet_stems:
+            inspections.append({"path": p, "format": "compressed text",
+                                "note": "paired Parquet file supplies row count and schema"})
+            continue
+    try:
+        if low.endswith(".parquet"):
+            r = parquet_audit(p)
+        elif low.endswith(".json"):
+            r = json_audit(p)
+        elif low.endswith((".csv", ".tsv", ".args", ".segmentations", ".signed", ".gz")) or name in {"eng", "english-morph.txt"}:
+            r = delimited_audit(p)
+        else:
+            continue
+        inspections.append(r)
+    except Exception as e:
+        inspections.append({"path": p, "error": f"{type(e).__name__}: {e}"})
+
+summary = []
+for folder in folders:
+    ds = [f for f in files if f["folder"] == folder]
+    rs = [r for r in inspections if r["path"].startswith(folder + "/")]
+    summary.append({"dataset": folder, "files": len(ds),
+                    "known_size_bytes": sum(f["size"] or 0 for f in ds),
+                    "data_files_inspected": len(rs),
+                    "record_counts_available": sum(any(k in r for k in ("rows", "records", "data_rows")) for r in rs),
+                    "errors": [r for r in rs if "error" in r],
+                    "documentation": [d["path"] for d in docs if d["path"].startswith(folder + "/")]})
+
+report = {"repository": REPO, "revision": revision,
+          "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+          "collections_found": folders, "file_count": len(files),
+          "known_total_size_bytes": sum(f["size"] or 0 for f in files),
+          "collection_summary": summary, "documentation_licence_audit": docs,
+          "data_file_inspections": inspections,
+          "raw_payloads_committed": False, "raw_payloads_artifacted": False}
+(OUT / "audit.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+lines = ["# Boku private dataset structural audit", "",
+         f"- Repository: {REPO}", f"- Revision: {revision}",
+         f"- Collections: {len(folders)}", f"- Files: {len(files)}",
+         f"- Known size: {report['known_total_size_bytes'] / 1024**3:.3f} GiB",
+         "- Raw source payloads are not committed or uploaded as artifacts.", "",
+         "## Collection summary", "",
+         "| Dataset | Files | Inspected | Counts available | Errors |",
+         "|---|---:|---:|---:|---:|"]
+for s in summary:
+    lines.append(f"| {s['dataset']} | {s['files']} | {s['data_files_inspected']} | {s['record_counts_available']} | {len(s['errors'])} |")
+lines += ["", "## Data file schemas and counts", ""]
+for r in inspections:
+    lines.append(f"### {r['path']}")
+    for k in ("format", "rows", "records", "data_rows", "row_groups", "schema",
+              "first_row_or_columns", "note", "error"):
+        if k in r:
+            lines.append(f"- {k}: {json.dumps(r[k], ensure_ascii=False)}")
+    lines.append("")
+lines += ["## Documentation and licence indicators", ""]
+for d in docs:
+    lines.append(f"### {d['path']}")
+    lines.append(json.dumps({k:v for k,v in d.items() if k != "path"}, ensure_ascii=False))
+    lines.append("")
+(OUT / "audit.md").write_text("\n".join(lines), encoding="utf-8")
+print(f"Audited {len(files)} files across {len(folders)} collections at {revision}.")
+print(f"Inspected {len(inspections)} data files and {len(docs)} documentation/licence files.")

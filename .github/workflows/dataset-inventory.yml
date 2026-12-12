@@ -2,6 +2,9 @@ name: Boku private dataset inventory
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
 
 permissions:
   contents: read

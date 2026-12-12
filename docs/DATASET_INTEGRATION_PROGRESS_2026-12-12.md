@@ -155,3 +155,8 @@ The dedicated workflow passed with 330,467 assertions and zero schema failures. 
 
 
 The official OEWN 2026 release is confirmed at upstream tag `2026-edition` (published 2026-12-11), commit `31eff7383c1e4e23e795047ee6ffa5299cc21155`. Its core counts are 136,018 words, 107,535 synsets and 348,517 relations. The private snapshot has 107,526 synsets; exact file/record comparison is running before assigning the private version.
+
+
+### Unique Linguabase family expansion forms
+
+The refined core target-anchor audit identified 79,878 unique relative forms, of which 8,385 are already in the Boku target set and **71,493 are new candidate forms** not currently in that target set. These are hash-counted only in the audit and are not yet approved dictionary additions. The optional full tier yields 115,632 new candidate forms, but it is lower precision and remains opt-in.

@@ -1970,3 +1970,20 @@ Added `docs/NEW_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 135 candidates.
 ## 2026-12-12: young-family lexical and POS audit
 
 Added `docs/YOUNG_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 105 candidates. Two active: `young`, `younger`; both have POS metadata. No metadata-only candidates. Report records Old English geong, youngling/youngster, and compound expressions; young and old are separate roots. No production changes.
+
+
+## 2026-12-12: near-family lexical and POS audit
+
+Added `docs/NEAR_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 97 candidates. Four active: `near`, `nearer`, `nearest`, `nearby`; all have POS metadata. Report records near's original comparative status, later positive use, nearly/nearness, and nearby = near + by. No production changes.
+
+## 2026-12-12: far-family lexical and POS audit
+
+Added `docs/FAR_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 114 candidates. Eight active: `far`, `farther`, `farthest`, `further`, `farmland`, `farmer`, `farming`, `farm`; all have POS metadata. Report distinguishes the far/further comparative forms from the unrelated farm/farmer/farmland substring controls. No production changes.
+
+## 2026-12-12: high-family lexical and POS audit
+
+Added `docs/HIGH_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 162 candidates. Four active: `high`, `higher`, `highly`, `highness`; all have POS metadata. Report records Old English heah, comparative, -ly/-ness branches, and compound families. No production changes.
+
+## 2026-12-12: low-family lexical and POS audit
+
+Added `docs/LOW_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 139 candidates. Three active: `low`, `lower`, `lowest`; all have POS metadata. Report records probable Old Norse lagr origin, lowly/lowness derivatives, comparative forms and compounds. No production changes.

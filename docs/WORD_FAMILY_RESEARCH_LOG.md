@@ -1312,3 +1312,23 @@
 - Named-family evidence ledger now contains 331 source records across 31 pending notes.
 - Curated-only evidence ledger remains at 98 source records across 24 pending notes.
 - Combined total: 429 source records across 55 family-specific notes. No human decision was changed.
+
+
+## 2026-12-12: Communicate tele- forms and adverb lexical/POS follow-up
+
+- Added [COMMUNICATE_TELECOMMUNICATE_LEXICAL_POS_FOLLOWUP_2026-12-12.md](COMMUNICATE_TELECOMMUNICATE_LEXICAL_POS_FOLLOWUP_2026-12-12.md).
+- Confirmed *communicatively* = communicative + -ly and verified adverb POS with Cambridge.
+- Confirmed dictionary evidence for *telecommunicate* (verb) and *telecommunicator* (noun), while preserving the disagreement between a back-formation analysis from *telecommunications* and a transparent tele- + communicate analysis.
+- Kept the French borrowing history of *telecommunication* separate from the verb. No graph edges, vocabulary rows, metadata, or human decisions were approved.
+
+## 2026-12-12: Develop/manage adverb lexical/POS follow-up
+
+- Added [DEVELOP_MANAGE_ADVERB_LEXICAL_POS_FOLLOWUP_2026-12-12.md](DEVELOP_MANAGE_ADVERB_LEXICAL_POS_FOLLOWUP_2026-12-12.md).
+- Confirmed *developmentally* = developmental + -ly and *managerially* = managerial + -ly; both have dictionary-confirmed adverb POS.
+- Preserved the immediate-base chains. In particular, *managerially* attaches to *managerial*, not directly to *manage* or *manager*.
+- No graph edges, vocabulary rows, metadata, or human decisions were approved.
+
+## 2026-12-12: Research-document workflow trigger coverage
+
+- Expanded the research-branch workflow path filter to include `docs/**`, so future lexical/POS audit notes trigger the validation workflow instead of being committed without a corresponding run.
+- This changes only the research workflow configuration; production files and `main` remain untouched.

@@ -19,7 +19,7 @@
 | indecisiveness | noun | Listed as a related form under *indecisive*. | Candidate indecisive#adjective → indecisiveness#noun. |
 | undecided | adjective | Early 15th century, un- + past participle of decide. | Prefix-plus-participle formation; preserve its relation type. |
 | indecision | noun | 1735, in- + decision, perhaps from or modeled on French *indécision*. | Candidate prefixal formation from decision, with French model alternative. |
-| decisional | adjective | Seed form; direct entry not retrieved in this pass. | Hold pending lexical/POS verification. |
+| decisional | adjective | Wiktionary explicitly gives decision + -al. | Direct decision#noun → decisional#adjective, not decide + -al. |
 
 ## Candidate relation map
 
@@ -35,7 +35,7 @@
 | indecisiveness | noun | indecisive#adjective | Candidate; verify lexical/POS row |
 | decision | noun | Latin decisio via Old French | Borrowing/history relation |
 | decisive | adjective | Medieval Latin decisivus | Borrowing/history relation |
-| decisional | adjective | unresolved | Direct source/POS check required |
+| decisional | adjective | decision#noun | Explicit decision + -al |
 
 ## Research conclusions
 
@@ -44,7 +44,8 @@
 3. *Indecisive* is explicitly in- + decisive; *indecision* is in- + decision but may be modeled on French *indécision*.
 4. *Undecided* is un- + the past participle of decide. It is not equivalent to indecisive: one is participial, the other a prefixal adjective from decisive.
 5. *Decided* as an adjective (“resolute”) should not be merged with the ordinary past-tense/past-participle verb form without POS and sense distinction.
-6. No graph edge is approved for production.
+6. *Decisional* is explicitly decision + -al, so its immediate base is the borrowed noun *decision*, not the verb *decide*.
+7. No graph edge is approved for production.
 
 ## Sources
 
@@ -57,6 +58,7 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [undecided](https://www.etymonline.com/word/undecided)
 - [indecision](https://www.etymonline.com/word/indecision)
 - [undecisive](https://www.etymonline.com/word/undecisive)
+- [decisional](https://en.wiktionary.org/wiki/decisional)
 
 
 ## 2026-12-12 lexical/POS follow-up

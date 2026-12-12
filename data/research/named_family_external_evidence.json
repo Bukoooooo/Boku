@@ -182,8 +182,8 @@
     {
       "family_id": "act",
       "etymological_base": "Latin agere via actus and actum",
-      "interpretation": "Act as a noun and verb has Latin history related to agere/actus; action entered through Anglo-French/Old French from Latin actio; active and activity entered through French/Latin. Actor is a Latin agent-noun borrowing. Actively is active + -ly; activate is active + -ate; activation is a noun of action from activate. Acting is the present participle/adjective and verbal noun from act. Actionable is action + -able, so its immediate base is the noun action, not act. Reactivate is re- + activate, not re- + act. Acted is the regular past tense and past participle of act and belongs in the inflectional layer.",
-      "review_recommendation": "Keep act's noun and verb nodes distinct. Preserve borrowing history for action, active, activity, and actor; use the documented English derivational branches actively, activate, activation, acting (typed participial/gerund), and action → actionable. Do not infer act → actionable. Preserve the immediate base activate for reactivate and keep acted as an inflectional/participial form.",
+      "interpretation": "Act as a noun and verb has Latin history related to agere/actus; action entered through Anglo-French/Old French from Latin actio; active and activity entered through French/Latin. Actor is a Latin agent-noun borrowing. Actively is active + -ly; activate is active + -ate; activation is a noun of action from activate. Acting is the present participle/adjective and verbal noun from act. Actionable is action + -able, so its immediate base is the noun action, not act. Reactivate is re- + activate, not re- + act. Acted is the regular past tense and past participle of act and belongs in the inflectional layer. Actress is actor + -ess; react is re- + act in the response sense (the perform-again sense is distinct); reaction is re- + action, modeled on French/Latin, not necessarily react + -ion; reactive is react + -ive; activated is an inflectional participle of activate.",
+      "review_recommendation": "Keep act's noun and verb nodes distinct. Preserve borrowing history for action, active, activity, and actor; use the documented English derivational branches actively, activate, activation, acting (typed participial/gerund), and action → actionable. Do not infer act → actionable. Preserve the immediate base activate for reactivate and keep acted as an inflectional/participial form. Preserve actor → actress, act → react, action → reaction, react → reactive, and activate → activated as separate typed relations with source/sense distinctions.",
       "human_decision": "pending",
       "sources": [
         {
@@ -220,6 +220,31 @@
           "source_name": "Online Etymology Dictionary: acted",
           "url": "https://www.etymonline.com/word/acted",
           "claim": "Acted is the past tense and past participle of act; adjective use requires POS/sense distinction."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: actress",
+          "url": "https://www.etymonline.com/word/actress",
+          "claim": "Actress is actor + -ess; its early sense was “female who does something,” with stage sense later."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: react",
+          "url": "https://www.etymonline.com/word/react",
+          "claim": "React in the response sense is re- + act; “perform again” is a distinct sense often written re-act."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: reaction",
+          "url": "https://www.etymonline.com/word/reaction",
+          "claim": "Reaction is re- + action, modeled on French réaction and Latin reactio; its immediate base is action noun."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: reactive",
+          "url": "https://www.etymonline.com/word/reactive",
+          "claim": "Reactive is react + -ive."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: activated",
+          "url": "https://www.etymonline.com/word/activated",
+          "claim": "Activated is the past tense and past participle of activate; adjective uses are sense-specific."
         }
       ]
     },

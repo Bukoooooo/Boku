@@ -27,7 +27,7 @@ forsay, resay, oversay, undersay, mis-say, missay, sayers,
 sayings, sayed, sayeress, sayee, sayably, sayingly, sayword,
 saw, saws, sawed, sawn, sawing, sawyer, sawyers, saw-like,
 assay, assays, assayed, assaying, assayer, assayers,
-essay, essays, ess ayed, essaying, essayer, essayist,
+essay, essays, essayed, essaying, essayer, essayist,
 essayistic, essayism, soothsayer, soothsayers, say-nothing,
 say-all
 ```

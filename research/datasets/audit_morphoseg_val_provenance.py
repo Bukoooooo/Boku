@@ -87,6 +87,9 @@ for path in val_paths:
         "schema_hash": meta["schema_hash"]
     }
     comparisons = {}
+    candidate_hash_cache = {}
+    official_union_counts = Counter()
+    union_columns = None
     for name, split in split_cache.items():
         split_meta = split["meta"]
         common = [column for column in meta["columns"] if column in split_meta["columns"]]
@@ -98,7 +101,10 @@ for path in val_paths:
                 "reason": "No common columns or differing column types."
             }
             continue
-        candidate_hashes = row_hashes(local, common)
+        key = tuple(common)
+        if key not in candidate_hash_cache:
+            candidate_hash_cache[key] = row_hashes(local, common)
+        candidate_hashes = candidate_hash_cache[key]
         split_hashes = row_hashes(split["local"], common)
         overlap = sum((candidate_hashes["hash_counts"] & split_hashes["hash_counts"]).values())
         comparisons[name] = {
@@ -107,7 +113,21 @@ for path in val_paths:
             "candidate_rows_not_in_split": meta["rows"] - overlap,
             "all_candidate_rows_in_split": overlap == meta["rows"]
         }
+        if union_columns is None:
+            union_columns = common
+        if common == union_columns:
+            official_union_counts.update(split_hashes["hash_counts"])
     item["split_comparisons"] = comparisons
+    if union_columns is not None:
+        union_candidate_hashes = candidate_hash_cache[tuple(union_columns)]
+        union_overlap = sum((union_candidate_hashes["hash_counts"] & official_union_counts).values())
+        item["official_split_union_comparison"] = {
+            "comparison_columns": union_columns,
+            "unique_official_row_hashes": len(official_union_counts),
+            "exact_row_hash_overlap": union_overlap,
+            "candidate_rows_not_in_any_official_split": meta["rows"] - union_overlap,
+            "all_candidate_rows_in_any_official_split": union_overlap == meta["rows"]
+        }
     results.append(item)
 
 report = {

@@ -1291,3 +1291,9 @@
 - Wiktionary explicitly analyzes *carer* as care + -er and records its noun sense as someone who regularly looks after another person, chiefly in UK, Ireland, and Commonwealth usage.
 - Corrected the care-family follow-up note and added the direct source record to the primary evidence ledger.
 - All human decisions remain pending; no active vocabulary or graph data changed.
+
+
+## 2026-12-12: Verified unhelpfulness immediate base
+
+- Wiktionary explicitly analyzes *unhelpfulness* as unhelpful + -ness, so its immediate base is the adjective *unhelpful*, not directly *help*.
+- Added the source record to the help-family evidence ledger. All decisions remain pending.

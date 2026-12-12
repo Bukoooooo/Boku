@@ -102,7 +102,7 @@ def validate(assertion,source_file,failures):
     errors=list(VALIDATOR.iter_errors(assertion))
     if errors:
         failures.append({"source_file":source_file,"path":list(errors[0].absolute_path),
-                         "message":errors[0].message})
+                         "validator":errors[0].validator,"schema_path":list(errors[0].absolute_schema_path)})
         return False
     return True
 

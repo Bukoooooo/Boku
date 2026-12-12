@@ -36,7 +36,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 - The active general preview is pinned to HF revision `7251b0194967b607fb8126efce2d09b7c068e7ca`, uses schema 1.1.0, and defaults to Linguabase core target-anchor families plus core definitions with unique full-tier fallback.
 - Review of the 9,319-item Etymology-DB endpoint queue and the expanded 27,185-row Linguabase duplicate queue.
 - Initial Linguabase semantic adapter for sense labels, ranked associations, antonyms and sense associations is running with duplicate-key and sense-match safeguards; topics and audience labels remain deferred.
-- Verification of WordNet relation-target coverage and Fixie/MorphoSeg role conflicts; OEWN release identity is now resolved.
+- MorphoSeg extra `val` provenance audit completed: the file is not an official split duplicate and remains excluded; OEWN release identity is resolved. Fixie/MorphoSeg role conflicts remain under review.
 - Final deterministic deduplication, source-lineage scoring and approved graph packaging.
 
 ## Blockers and unresolved decisions
@@ -238,3 +238,15 @@ Run `49038021617` passed and its aggregate artifact was downloaded and inspected
 Every duplicate key had differing clue payloads; no identical duplicate keys were found. The full tier adds 99 target words over core; one target word is absent from both tiers. All target words with alternate-meaning rows also have a main row. The review queue contains 15,295 locator/hash-only items: 15,251 duplicate-group rows plus 44 outlier rows.
 
 The audit flags clue cells that exceed the source's documented short-hint convention (more than eight words or more than 200 characters). The most severe outliers include a 758-word `clue_E3` cell present in both tiers and a 709-word `clue_EX` cell in full; these must be inspected privately before any display use. Other fields exceed eight words at smaller scale (notably `clue_OBV`, max 17 words). The source's author-star markers and `n/a` values were preserved as metrics; no clue text was exported. No clue adapter or WordCard import has been approved.
+
+
+## MorphoSeg extra `val` provenance audit completed (2026-12-13)
+
+Run `49038607268` successfully compared the extra private `val-00000-of-00001.parquet` file against the official train, validation and test splits using common `word` and `segments` fields. The extra file is 555,527 bytes, 28,398 rows, 28,388 unique words, and contains only `word` and `segments` (no `segment_roles`, `segment_pos`, source or subcategory metadata).
+
+- Exact `(word, segments)` row matches against the union of official splits: 2,115 of 28,398.
+- 27,391 of the extra file's unique words also appear in official splits; 25,272 of those have no exact segmentation match.
+- 2,119 unique words have at least one exact segmentation match; one word has both a matching and an alternate segmentation.
+- 997 unique words (1,005 rows) are absent from all official splits.
+
+The file is not a duplicate of an official split and is not demonstrably from the same release. Its many alternate segmentations and lack of role/POS/source metadata make it unsafe to blend with the verified v7 splits. Keep it excluded from normalization; the 997 apparently novel words remain unverified coverage candidates, not accepted vocabulary additions. The audit exported hashes and counts only, no word forms or segmentations.

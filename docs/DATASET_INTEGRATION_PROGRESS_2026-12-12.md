@@ -44,7 +44,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 1. Etymology-DB preview passes with 330,467 schema-valid candidates, but 9,319 endpoint/blank-form rows remain in a locator/hash-only review queue. The upstream export is fetched directly from its documented public source rather than mirrored to private HF or committed to public Boku; the remaining blocker is review, not access.
 2. Linguabase's documented `word` primary key is violated by 1,307 duplicated Boku-targeted core headwords across four tables; payload conflicts prevent safe joins or automatic merges.
 3. Sense-association labels fail to match the corresponding sense inventory in 4,863 of 73,168 Boku-target rows (6.65%); unmatched rows remain review-only.
-5. License release gate: CC BY-SA 3.0 and OSL 1.1 obligations need legal review; Boku has no repository LICENSE file, and existing third-party notices omit the Simple English Dictionary MIT and top-English word-list CC BY 3.0 attributions identified in README. WordNet 3.1/3.0 version labeling also needs confirmation.
+5. License release gate: CC BY-SA 3.0 and OSL 1.1 obligations need legal review; Boku has no repository LICENSE file, and existing third-party notices omit the Simple English Dictionary MIT and top-English word-list CC BY 3.0 attributions identified in README. the WordNet 3.1 data version and Princeton license-text heading are distinct; preserve the upstream notice verbatim.
 6. The MorphoSeg extra `val` split remains excluded from normalized assertions until its provenance is established.
 7. Fixie affix-class ambiguity, Morphynet/Fixie/UniMorph classification conflicts and 1,786 Fixie/MorphoSeg segmentation/role review items require human review.
 

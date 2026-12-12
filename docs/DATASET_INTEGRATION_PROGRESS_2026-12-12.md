@@ -126,3 +126,14 @@ The family tier comparison shows that core produces 1,401,681 edges under either
 The dedicated workflow run `49034824983` completed successfully. It re-downloaded and verified the upstream 140,335,454-byte Parquet file against SHA-256 `8328d0308f04456b2fc82ec36b49af0abd8067b72af19ec7339422645c4837e1`, then generated 330,467 candidate assertions across all 30 observed relation labels for the 10,993-word Boku target set. Every assertion passed the shared JSON Schema; schema failures: 0. The preview wrote aggregate counts only; JSONL was disabled, and no production data was changed.
 
 Endpoint coverage: 85,899 subject-only rows, 238,093 related-endpoint-only rows, and 6,475 rows with both endpoints in Boku scope. It also preserved 18,912 structural `group_*` nodes without converting them into ordinary lexical edges. There are 235,302 exact related-endpoint ID matches and 9,319 review items: 7,077 related Boku terms with no English subject record, 2,189 absent/inconsistent `related_term_id` values, and 53 empty non-structural `related_term` values. The earlier graph audit's 112 unresolved IDs refer specifically to the 6,475 Boku-to-Boku subset (61 missing subject records, 51 inconsistent IDs); the broader adapter queue checks every related-endpoint row and is therefore larger. No IDs are auto-repaired and no candidate is accepted automatically.
+
+
+## Linguabase family tier and edge-direction audit results
+
+The second aggregate-only tier audit separated Boku target-anchor expansion from inbound evidence where an external anchor lists a Boku word as a relative.
+
+- Core target-anchor mode: 169,704 source edges, 159,647 unique directed pairs, 9,533 repeated pair occurrences, and 79,878 unique relative forms (hashed only). Of those edges, 35,848 connect two Boku target words.
+- Full target-anchor mode: 297,887 source edges, 251,581 unique directed pairs, 45,168 repeated pair occurrences, and 124,424 unique relative forms.
+- Core inbound external-anchor mode adds 1,231,977 edges from 310,057 external anchor rows, but only 10,807 unique relative forms, which are Boku target words. Full inbound adds 5,829,268 such edges but only 10,987 unique relative forms.
+
+This confirms the default should be core plus Boku target anchors only: it preserves the expansion direction and avoids millions of inbound links that do not introduce new relative forms. Inbound evidence remains available as an explicit `either_endpoint` mode for later graph reconciliation. The audit reports hashes/counts only, no lexical forms.

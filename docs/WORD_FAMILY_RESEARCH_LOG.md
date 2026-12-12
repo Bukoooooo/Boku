@@ -1133,3 +1133,10 @@
 - Confirmed *nationally* is national + -ly and *internationally* is international + -ly using Wiktionary's explicit etymology trees.
 - Updated the nation case study and primary evidence ledger. These are adjective-based adverb branches, not direct derivatives of the noun *nation*.
 - All decisions remain pending; no vocabulary or graph data changed.
+
+
+## 2026-12-12: Completed differ and inform curated-group member checks
+
+- Confirmed *differently* is different + -ly via Wiktionary and updated the differ/different case study and primary evidence ledger.
+- Added *informed* as a past-participial adjective from inform and *uninformed* as un- + the past participle, completing the inform curated group.
+- All human decisions remain pending; no active vocabulary or graph data changed.

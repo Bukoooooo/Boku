@@ -71,7 +71,7 @@ def source_meta(dataset, path, row_no, raw, licence_key, lineage_group=None):
 
 def make_assertion(dataset, path, row_no, raw, kind, subject, *,
                    object_form=None, relation=None, segmentation=None,
-                   definition=None, source_fields=None, pos_tags=None,
+                   definition=None, morpheme=None, source_fields=None, pos_tags=None,
                    morphology_tags=None, warnings=None, licence_key=None,
                    lineage_group=None, subject_source_pos=None, object_source_pos=None):
     licence_key = licence_key or dataset
@@ -111,6 +111,8 @@ def make_assertion(dataset, path, row_no, raw, kind, subject, *,
         result["segmentation"] = segmentation
     if definition is not None:
         result["definition"] = definition
+    if morpheme is not None:
+        result["morpheme"] = morpheme
     return result
 
 counts = Counter()
@@ -263,13 +265,29 @@ def fixie():
                 segments.append({"form":part,"normalized_form":norm(part),
                                  "role":role_map.get(role,"unknown"),"source_role":role})
             underlying_segments = [{"form":x,"normalized_form":norm(x)} for x in underlying]
-            emit(make_assertion("fixie", path, row_no, json.dumps(row,ensure_ascii=False),
+            raw=json.dumps(row,ensure_ascii=False)
+            source_fields={k:row.get(k,"") for k in ("word","segmentation","morphemes","structure","n_morphemes")}
+            emit(make_assertion("fixie", path, row_no, raw,
                 "segmentation", word,
                 segmentation={"surface_segments":segments,"underlying_segments":underlying_segments,
                               "segmentation_convention":"Fixie surface segmentation; underlying morphemes preserved"},
-                source_fields={k:row.get(k,"") for k in ("word","segmentation","morphemes","structure","n_morphemes")},
+                source_fields=source_fields,
                 warnings=["Fixie segmentation lineage derives from MorphyNet; not independent derivational corroboration."],
                 licence_key="fixie"))
+            if len(underlying) != len(roles):
+                issues["fixie_underlying_role_length_mismatch"] += 1
+                flag_review("fixie",path,row_no,raw,"Underlying morpheme count differs from structure-role count.")
+            for part_index,(part,role) in enumerate(zip(underlying,roles)):
+                canonical_role=role.casefold()
+                if canonical_role not in {"prefix","root","suffix"}:
+                    issues["fixie_unknown_morpheme_role"] += 1
+                    continue
+                emit(make_assertion("fixie",path,f"{row_no}:morpheme:{part_index}",raw,
+                    "morpheme_entry",part,
+                    morpheme={"role":canonical_role,"canonical_form":norm(part)},
+                    source_fields=source_fields,
+                    warnings=["Morpheme role is source-labelled; learner-facing root/affix status requires review."],
+                    licence_key="fixie"))
     path = root + "fixie-morpheme-affixes.csv"
     with open(getfile(path), encoding="utf-8", newline="") as h:
         for row_no, row in enumerate(csv.DictReader(h), 2):
@@ -277,10 +295,17 @@ def fixie():
             if not morpheme:
                 issues["fixie_affix_empty"] += 1
                 continue
-            emit(make_assertion("fixie", path, row_no, json.dumps(row,ensure_ascii=False),
-                "morpheme_definition", morpheme,
-                definition={"text":row.get("meaning",""),"language":"en",
-                            "source_pos":row.get("part_of_speech_change","")},
+            raw=json.dumps(row,ensure_ascii=False)
+            role=row.get("type","").strip().casefold()
+            if role not in {"prefix","suffix"}:
+                issues["fixie_affix_unknown_type"] += 1
+                flag_review("fixie",path,row_no,raw,"Affix table type is not prefix or suffix.")
+                continue
+            emit(make_assertion("fixie", path, row_no, raw,
+                "morpheme_entry", morpheme,
+                morpheme={"role":role,"canonical_form":norm(morpheme),
+                          "gloss":row.get("meaning",""),"affix_class":row.get("class",""),
+                          "part_of_speech_change":row.get("part_of_speech_change","")},
                 source_fields={k:row.get(k,"") for k in ("morpheme","type","class","meaning","part_of_speech_change","n_words")},
                 morphology_tags=[row.get("type",""),row.get("class","")],
                 licence_key="fixie"))

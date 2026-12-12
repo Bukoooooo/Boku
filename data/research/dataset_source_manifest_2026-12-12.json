@@ -343,7 +343,7 @@
   },
   "normalization_previews": {
     "general_boku": {
-      "run_id": 49038572284,
+      "run_id": 49039902871,
       "branch": "research/dataset-integration-2026-12-12",
       "source_revision": "7251b0194967b607fb8126efce2d09b7c068e7ca",
       "scope": "boku",
@@ -383,7 +383,16 @@
         "linguabase_family_external_anchor_rows_skipped": 345891,
         "linguabase_family_target_anchor_edges": 169180
       },
-      "note": "All assertions remain unreviewed candidates. MorphyNet and UniMorph derivations share lineage; no production import."
+      "note": "All 131,098 scanned OEWN relation-target references resolved. Same-lemma relation pairs are intentionally skipped. All candidates remain unreviewed; no production import.",
+      "oewn_relation_targets": {
+        "seen": 131098,
+        "resolved": 131098,
+        "missing": 0,
+        "in_scope_sense_pairs": 256471,
+        "out_of_scope_sense_pairs": 104506,
+        "same_lemma_pairs_skipped": 2119,
+        "semantic_relation_assertions_emitted": 254352
+      }
     },
     "morphoseg_fixie_role_audit": {
       "run_id": 49039462224,

@@ -327,3 +327,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Hold / behold / withhold / uphold family audit
 
 `HOLD_BEHOLD_WITHHOLD_UPHOLD_LEXICAL_POS_AUDIT_2026-12-12.md` checks 49 unique spellings: five active vocabulary rows, four family entries plus the unrelated control `threshold`; all five have POS metadata. Forty-four forms are absent from active vocabulary. `uphold` is metadata-only (verb). The audit separates irregular inflections, inherited/prefixal compounds, agent nouns, the historical path from `upholdester` to `upholster`, and the false family resemblance in `threshold`. No data or graph changes were made.
+
+
+## Break-family lexical and POS audit
+
+`BREAK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks 48 unique spellings: eight active vocabulary rows (seven break-family forms plus the related `brake` control), all with POS metadata; 40 are absent. It separates strong-verb inflections, agent/abstract/adjectival derivatives, phrase-derived `breakfast`, compounds, and historical cognate `brake`. No metadata-only forms or data/graph changes were found.

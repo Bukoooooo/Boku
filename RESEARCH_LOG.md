@@ -1853,3 +1853,16 @@ Added `docs/WAKE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 102 candidates
 ## 2026-12-12: dream-family lexical and POS audit
 
 Added `docs/DREAM_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 120 candidates. Three active: `dream`, `dreamed`, `dreamer`; all have POS metadata. Report records the Old English dream “joy/music” sense and Middle English sleep-vision shift, dream/dreamt variants, dreamer agent noun, and compound branches. No production changes.
+
+
+## 2026-12-12: teach-family lexical and POS audit
+
+Added `docs/TEACH_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 105 candidates. Three active: `teach`, `teaching`, `teacher`; all have POS metadata. Report records Old English tæcan “show/point out,” taught irregular inflection, teacher agent noun, teachable/teachability, and distinction from learn/læran. No production changes.
+
+## 2026-12-12: learn-family lexical and POS audit
+
+Added `docs/LEARN_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 125 candidates. Three active: `learn`, `learning`, `learner`; all have POS metadata. Report records Old English leornian, learned/learnt variants, learning verbal noun, learner agent noun, unlearn, and distinction from teach. No production changes.
+
+## 2026-12-12: study-family lexical and POS audit
+
+Added `docs/STUDY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 148 candidates. Two active: `study`, `studied`; both have POS metadata. No metadata-only candidates. Report records Old French/Latin studium route, studious branch, student as a separate borrowing, and study compounds. No production changes.

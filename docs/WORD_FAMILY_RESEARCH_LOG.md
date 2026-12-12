@@ -1341,3 +1341,12 @@
 - Preserved the mixed borrowing/re-formation history of *usable*, and the source-supported `re- + usable → reusable` path.
 - Kept noun/verb distinctions and historical qualifications for *reuse*, *disuse*, and *misuse*.
 - Research-only; no vocabulary, metadata, family membership, graph edge, human decision, or production data changed.
+
+
+## 2026-12-12: Necessary-family missing derivatives POS follow-up
+
+- Added [NECESSARY_FAMILY_MISSING_DERIVATIVES_POS_FOLLOWUP_2026-12-12.md](NECESSARY_FAMILY_MISSING_DERIVATIVES_POS_FOLLOWUP_2026-12-12.md).
+- Verified *necessitate* as a historically borrowed verb, not a simple modern English *necessary + -ate* formation.
+- Verified *necessitous* adjective and *necessitously* adverb, preserving the immediate-base chain *necessity → necessitous → necessitously* and French historical qualification.
+- Recorded *unnecessariness* as a rare noun candidate from *unnecessary + -ness*.
+- No vocabulary, POS metadata, family membership, graph edge, human decision, or production data changed.

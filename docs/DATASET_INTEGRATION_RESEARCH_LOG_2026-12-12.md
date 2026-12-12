@@ -569,3 +569,16 @@ The audit covers 10,993 target words and reports no raw lexical forms or payload
 ### Expanded duplicate queue privacy verification
 
 The downloaded duplicate-audit artifact was inspected after extraction. All 27,185 queue items contain only dataset ID, source file, row locator, source-row hash, duplicate-group hash, a generic review reason and `needs_review` status. No lexical forms, definitions, association lists, topic members or other source payload fields are present. The artifact's aggregate report also explicitly records `raw_lexical_forms_or_payloads_exported: false`.
+
+
+## Linguabase semantic table coverage and adapter scope
+
+The target-scoped semantic audit at private source revision `7251b0194967b607fb8126efce2d09b7c068e7ca` found:
+
+- Senses: 66,171 sense labels across 10,894 unique Boku-target words; 10,872 words have multiple labels. The 1,307 duplicated word keys (2,639 rows) are skipped wholesale by the adapter.
+- Associations: 12,226 target rows and 1,420,724 ranked items; 67 self-items and 1,397 duplicate items within rows. The 1,307 duplicated word keys are skipped; association direction and rank are preserved.
+- Antonyms: 62,873 target (word, axis) rows and 803,644 rated items; six duplicate items within rows and two self-items. The 1,221 duplicated word-axis keys are skipped; axis and 1–7 strength are preserved.
+- Sense associations: 73,168 target word-sense rows and 1,490,928 associate items; 2,112 duplicated word-sense keys (4,255 rows), and 4,863 sense-label mismatches. Duplicated keys and unmatched senses are skipped to review.
+- Topics: 49,266 target-headword rows, 42,187 unique headword-sense keys and 1,660,714 members. There are 2,842 repeated keys with up to 63 source rows per key. The table also includes 69,030 maybe-verdict relevant rows and content ratings R/X, plus one unlisted E10+ value. Topics are deferred to a separate group-level adapter; no audience rating is inferred.
+
+The first semantic adapter emits only sense labels, ranked associations, axis-specific antonyms and sense-specific associations. It does not emit topic groups or audience/safety labels. All outputs remain unapproved candidates and aggregate-only in CI.

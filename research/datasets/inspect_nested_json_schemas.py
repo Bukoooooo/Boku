@@ -64,13 +64,18 @@ def inspect_wordnet():
     if entries:
         obj=json.load(open(local(entries),encoding="utf-8"))
         first=next(iter(obj.values()),{})
+        pos_data=next(iter(first.values()),{}) if isinstance(first,dict) else {}
+        sense_list=pos_data.get("sense",[]) if isinstance(pos_data,dict) else []
         out["entries"]={"path":entries,"top_level_lemma_count":len(obj),
-                        "representative_entry_shape":shape(first)}
+                        "representative_entry_shape":shape(first),
+                        "representative_pos_keys":sorted(first.keys()) if isinstance(first,dict) else [],
+                        "sense_record_field_names":sorted(sense_list[0].keys()) if sense_list and isinstance(sense_list[0],dict) else []}
     if category:
         obj=json.load(open(local(category),encoding="utf-8"))
         first=next(iter(obj.values()),{})
         out["synsets"]={"path":category,"top_level_synset_count":len(obj),
-                        "representative_synset_shape":shape(first)}
+                        "representative_synset_shape":shape(first),
+                        "synset_record_field_names":sorted(first.keys()) if isinstance(first,dict) else []}
     return out
 
 reports={

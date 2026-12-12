@@ -28,6 +28,8 @@ def audit(tier):
     related_hashes=set()
     target_pair_hashes=set()
     target_related_hashes=set()
+    target_anchor_new_relative_hashes=set()
+    target_anchor_existing_relative_hashes=set()
     external_pair_hashes=set()
     external_related_hashes=set()
     degrees=[]
@@ -66,7 +68,11 @@ def audit(tier):
                     if pair_hash in target_pair_hashes: target_duplicate_pairs+=1
                     else: target_pair_hashes.add(pair_hash)
                     target_related_hashes.add(hash_text(rel))
-                    if rel in targets: counts["both_endpoints_in_boku_scope"]+=1
+                    if rel in targets:
+                        target_anchor_existing_relative_hashes.add(hash_text(rel))
+                        counts["both_endpoints_in_boku_scope"]+=1
+                    else:
+                        target_anchor_new_relative_hashes.add(hash_text(rel))
                 else:
                     if pair_hash in external_pair_hashes: external_duplicate_pairs+=1
                     else: external_pair_hashes.add(pair_hash)
@@ -87,6 +93,8 @@ def audit(tier):
       "target_anchor_unique_directed_pairs":len(target_pair_hashes),
       "target_anchor_duplicate_pair_occurrences":target_duplicate_pairs,
       "target_anchor_unique_related_forms_hashed":len(target_related_hashes),
+      "target_anchor_new_candidate_forms_hashed":len(target_anchor_new_relative_hashes),
+      "target_anchor_existing_target_forms_hashed":len(target_anchor_existing_relative_hashes),
       "external_anchor_unique_directed_pairs":len(external_pair_hashes),
       "external_anchor_duplicate_pair_occurrences":external_duplicate_pairs,
       "external_anchor_unique_related_forms_hashed":len(external_related_hashes),

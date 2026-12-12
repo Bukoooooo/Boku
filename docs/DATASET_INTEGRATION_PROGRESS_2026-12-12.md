@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-12  
 **Research branch:** `research/word-family-expansion-2026-12-09`  
-**Overall progress:** **46%**  
+**Overall progress:** **48%**  
 **Mode:** Dataset integration; manual word-family expansion is paused.
 
 ## Direction change and preservation
@@ -21,8 +21,8 @@
 | 2. Inspect all three datasets and documentation | MorphyNet and Fixie inspected; MorphoSeg current split hashes/schema verified; Parquet row parsing pending | 75% |
 | 3. Audit licensing and attribution | Declared licences and attribution requirements recorded; combined-release compatibility review remains | 70% |
 | 4. Analyse formats, coverage, quality and limitations | MorphyNet and Fixie content profiled; MorphoSeg version/split identity reconciled, row-level content pending | 60% |
-| 5. Compare with Boku vocabulary, families and morphology data | MorphyNet exact join complete; Fixie family sample cross-check complete; full Fixie/MorphoSeg joins pending | 60% |
-| 6. Identify overlap, missing data, conflicts and unsupported relations | MorphyNet pair conflicts and Boku coverage gaps recorded; segmentation disagreements pending | 45% |
+| 5. Compare with Boku vocabulary, families and morphology data | MorphyNet exact join complete; Fixie-to-MorphyNet row-level overlap and Boku family slice complete; full Fixie/MorphoSeg Boku joins pending | 70% |
+| 6. Identify overlap, missing data, conflicts and unsupported relations | MorphyNet anomalies and Fixie/MorphyNet inflection-versus-derivation conflicts recorded; MorphoSeg comparisons pending | 55% |
 | 7. Design safe combination and deduplication | Initial normalized model and merge rules drafted; row-preserving candidate sidecar generated | 45% |
 | 8. Preserve attribution and evidence per relationship | Source manifest and row-level source provenance committed; Fixie/MorphoSeg row IDs pending | 60% |
 | 9. Produce integration plan and validation pipeline | Initial plan and validation stages drafted; automated validators not yet implemented | 40% |

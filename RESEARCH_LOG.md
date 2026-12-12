@@ -2078,3 +2078,8 @@ The active priority has changed from manual word-family investigations to system
 - Added `data/research/dataset_integration_case_studies_2026-12-12.json` with source-row-linked examples for beautiful/beautifully agreement, the separation segmentation-versus-etymology conflict, and derivation/inflection/spelling-alternation boundaries.
 - Added `schemas/dataset-morphology-source-assertion.schema.json`, a research-only draft schema for source-attributed directed relations, segmentations, and affix glosses. It requires source hashes, record IDs, licence, lineage, and explicit review state.
 - Overall dataset-integration progress is now 42%. No production data or `main` changed.
+
+- Fixie-to-Boku targeted family overlap: 5 of 30 separate-family forms occur in the segmentation CSV (separated, separates, separating, separately, separation). Three are inflectional; separately is a derivational adverb; separation remains a historical/synchronic conflict.
+- The Fixie compact lexicon has 3,769 root entries and 171 affix sense records; its segmented word map plus known-no-complex-analysis and withheld-analysis lists cover 29,215 distinct spellings. Segmented words include 8,740 root tokens, 904 prefix tokens, 3,309 derivational suffix tokens, and 6,014 inflectional suffix tokens.
+- Marked the Dec 9 MorphyNet pilot's 9,614-word Boku baseline as historical; current comparison uses the 10,865-word snapshot. Earlier pilot coverage percentages must be recomputed before reuse.
+- Overall dataset-integration progress is now 43%.

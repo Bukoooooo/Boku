@@ -106,3 +106,6 @@ A separate aggregate-only adapter and workflow were added. The adapter verifies 
 ## Linguabase duplicate payload analysis
 
 The 13,009-row duplicate queue was further characterized by field. All 1,307 duplicate vocabulary groups conflict in three scalar familiarity/rank fields; all 1,307 association groups have differing ranked lists; 1,305 sense groups have differing label lists; 1,284 safety-label groups have scalar conflicts; and 1,216 of 1,221 duplicated antonym (word, axis) groups have differing opposite lists. The audit found intersections in many list groups but does not justify unioning or selecting records. Preserve row provenance and keep all duplicate groups review-only.
+
+
+The first Etymology-DB normalization run exposed 53 blank-endpoint records that did not satisfy the lexeme schema. The adapter now routes blank non-structural endpoints to review rather than manufacturing empty lexemes; structural group nodes remain separate. The corrected workflow is pending artifact verification.

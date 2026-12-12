@@ -171,10 +171,11 @@ def unimorph_derivations():
     with open(getfile(path), encoding="utf-8", errors="replace", newline="") as h:
         reader = csv.reader(h, delimiter="\t")
         first = next(reader, None)
-        if first != ["sense","nonsense","N:N","non-"]:
+        header_detected = first == ["sense","nonsense","N:N","non-"]
+        if not header_detected:
             import itertools
             reader = itertools.chain([first], reader) if first else reader
-        for row_no, row in enumerate(reader, 1):
+        for row_no, row in enumerate(reader, 2 if header_detected else 1):
             if len(row) != 4:
                 issues["unimorph_derivation_malformed"] += 1
                 continue
@@ -205,7 +206,6 @@ def unimorph_segmentations():
                 continue
             emit(make_assertion("unimorph", path, row_no, "\t".join(row), "segmentation", form,
                 segmentation={"surface_segments":[{"form":x,"normalized_form":norm(x)} for x in segments],
-                              "whole_word_pos":features.split("|") if features else [],
                               "segmentation_convention":"UniMorph pipe-delimited segmentation"},
                 source_fields={"lemma":lemma,"form":form,"features":features,"segmentation":segmentation},
                 morphology_tags=features.split("|") if features else [], licence_key="unimorph"))

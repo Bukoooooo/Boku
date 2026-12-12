@@ -108,6 +108,56 @@ def read_unimorph():
         "_pairs":pairs,"_analyses":pair_analyses,"_rows":pair_rows,"_hashes":pair_hashes
     }
 
+
+def read_fixie_derivations(morphynet_pairs):
+    path="English-Morpheme-Segmentation/English Morpheme Segmentation Dataset/fixie-morpheme-segmentations.csv"
+    eligible=[]
+    malformed=0
+    with open(local(path),encoding="utf-8",newline="") as h:
+        for row_no,row in enumerate(csv.DictReader(h),2):
+            roles=[x.strip().casefold() for x in row.get("structure","").split("+") if x.strip()]
+            parts=[x.strip() for x in row.get("morphemes","").split("+") if x.strip()]
+            if len(roles)!=2 or len(parts)!=2:
+                continue
+            if roles==["prefix","root"]:
+                base=parts[1]
+            elif roles==["root","suffix"]:
+                base=parts[0]
+            else:
+                continue
+            word=row.get("word","").strip()
+            if not base or not word:
+                malformed+=1
+                continue
+            pair=(base.casefold(),word.casefold())
+            raw=json.dumps(row,ensure_ascii=False)
+            eligible.append({"pair":pair,"row":row_no,"row_hash":digest(raw)})
+    by_pair=defaultdict(list)
+    for item in eligible:
+        by_pair[item["pair"]].append(item)
+    matched={pair for pair in by_pair if pair in morphynet_pairs}
+    unmatched={pair for pair in by_pair if pair not in morphynet_pairs}
+    queue_items=[]
+    for pair in sorted(unmatched):
+        rows=by_pair[pair]
+        queue_items.append({
+            "pair_hash":digest("|".join(pair)),
+            "reason_codes":["fixie_derivation_pair_not_found_in_morphynet"],
+            "sources":{"fixie":{"row_locators":[f"row:{x['row']}" for x in rows],
+                                "source_record_hashes":[x["row_hash"] for x in rows]}},
+            "status":"needs_review"
+        })
+    return {
+        "path":path,
+        "eligible_single_affix_derivational_rows":len(eligible),
+        "eligible_unique_directed_pairs":len(by_pair),
+        "duplicate_pair_rows":len(eligible)-len(by_pair),
+        "matched_unique_pairs_in_morphynet":len(matched),
+        "unmatched_unique_pairs":len(unmatched),
+        "malformed_eligible_rows":malformed,
+        "_queue":queue_items
+    }
+
 def canonical_pos(tag):
     return {"J":"ADJ","R":"ADV"}.get(tag,tag)
 
@@ -115,11 +165,13 @@ def canonical_affix(affix):
     return affix.strip().strip("-").casefold()
 
 m, u = read_morphynet(), read_unimorph()
+fixie = read_fixie_derivations(m["_pairs"])
 mp, up = m.pop("_pairs"), u.pop("_pairs")
 ma, ua = m.pop("_analyses"), u.pop("_analyses")
 mr, ur = m.pop("_rows"), u.pop("_rows")
 mh, uh = m.pop("_hashes"), u.pop("_hashes")
 self_edges = m.pop("_self_edges")
+fixie_queue = fixie.pop("_queue")
 shared = mp & up
 shared_undirected = {tuple(sorted(p)) for p in mp} & {tuple(sorted(p)) for p in up}
 reverse_only = sum(1 for a,b in mp if (b,a) in up and (a,b) not in up)
@@ -155,6 +207,7 @@ for pair in sorted(mp | up):
             },
             "status":"needs_review"
         })
+queue.extend(fixie_queue)
 queue.extend({"pair_hash":x["pair_hash"],"reason_codes":[x["reason"]],
               "sources":{"morphynet":{"row_locators":[f"row:{x['row']}"],
                                       "source_record_hashes":[x["row_hash"]]}},
@@ -173,7 +226,7 @@ comparison = {
 report = {
     "generated_at_utc":datetime.now(timezone.utc).isoformat(),
     "private_hf_repository":REPO,"source_revision":revision,
-    "morphynet":m,"unimorph_derivations":u,"comparison":comparison,
+    "morphynet":m,"unimorph_derivations":u,"fixie_derivations":fixie,"comparison":comparison,
     "review_queue_summary":{
         "items":len(queue),
         "morphynet_pairs_with_multiple_analyses":m["pairs_with_multiple_analyses"],
@@ -181,6 +234,7 @@ report = {
         "shared_pairs_with_pos_affix_disagreement":analysis_conflict,
         "shared_pairs_with_normalized_analysis_match":analysis_match,
         "morphynet_self_edges":len(self_edges),
+        "fixie_unmatched_derivational_pairs":fixie["unmatched_unique_pairs"],
         "automatic_approval":False
     },
     "privacy":"Review queue contains pair hashes, source row locators and source-record hashes only; no source word forms or raw rows."
@@ -200,6 +254,9 @@ lines=["# MorphyNet and UniMorph derivation relation audit","",
        f"- UniMorph-only directed pairs: {len(u_only):,}",
        f"- Normalized POS/affix agreements: {analysis_match:,}",
        f"- Normalized POS/affix disagreements: {analysis_conflict:,}",
+       f"- Fixie eligible single-affix derivations: {fixie['eligible_unique_directed_pairs']:,}",
+       f"- Fixie pairs matched in MorphyNet: {fixie['matched_unique_pairs_in_morphynet']:,}",
+       f"- Fixie pairs queued for review: {fixie['unmatched_unique_pairs']:,}",
        f"- Review queue items: {len(queue):,}","",
        "## Interpretation","",
        comparison["interpretation"],

@@ -65188,5 +65188,377 @@
     1,
     "not any; used to show that something does not exist or is not allowed",
     "no"
+  ],
+  [
+    "civility",
+    5,
+    "Polite behavior, especially in formal social situations.",
+    "civility"
+  ],
+  [
+    "condescension",
+    5,
+    "An attitude or behavior that treats others as inferior.",
+    "condescension"
+  ],
+  [
+    "mortified",
+    5,
+    "Extremely embarrassed or humiliated.",
+    "mortified"
+  ],
+  [
+    "despondency",
+    5,
+    "A state of losing hope or confidence.",
+    "despondency"
+  ],
+  [
+    "apparition",
+    5,
+    "A ghostlike figure or a surprising appearance.",
+    "apparition"
+  ],
+  [
+    "harpoon",
+    5,
+    "A barbed spear used to catch large sea animals.",
+    "harpoon"
+  ],
+  [
+    "cetology",
+    5,
+    "The study or classification of whales.",
+    "cetology"
+  ],
+  [
+    "spermaceti",
+    5,
+    "A waxy substance found in the head of a sperm whale.",
+    "spermaceti"
+  ],
+  [
+    "whaleman",
+    5,
+    "A sailor employed in hunting whales.",
+    "whaleman"
+  ],
+  [
+    "gambol",
+    5,
+    "To leap or move about playfully.",
+    "gambol"
+  ],
+  [
+    "bewildered",
+    5,
+    "Confused and unsure how to understand a situation.",
+    "bewildered"
+  ],
+  [
+    "drowsy",
+    5,
+    "Sleepy or almost asleep.",
+    "drowsy"
+  ],
+  [
+    "discern",
+    5,
+    "To notice or recognize something that is not obvious.",
+    "discern"
+  ],
+  [
+    "vigilant",
+    5,
+    "Watchful and alert to possible danger or trouble.",
+    "vigilant"
+  ],
+  [
+    "abode",
+    5,
+    "A place where someone lives; a home.",
+    "abode"
+  ],
+  [
+    "ghastly",
+    5,
+    "Shockingly frightening, pale, or unpleasant.",
+    "ghastly"
+  ],
+  [
+    "haggard",
+    5,
+    "Looking exhausted, worried, or unwell.",
+    "haggard"
+  ],
+  [
+    "lurking",
+    5,
+    "Remaining hidden while waiting or moving secretly.",
+    "lurking"
+  ],
+  [
+    "pallor",
+    5,
+    "An unusually pale appearance of the skin.",
+    "pallor"
+  ],
+  [
+    "sinister",
+    5,
+    "Suggesting evil, danger, or harmful intentions.",
+    "sinister"
+  ],
+  [
+    "tremulous",
+    5,
+    "Shaking slightly, often from fear, weakness, or emotion.",
+    "tremulous"
+  ],
+  [
+    "forlorn",
+    5,
+    "Lonely, abandoned, or without hope.",
+    "forlorn"
+  ],
+  [
+    "indignation",
+    5,
+    "Anger caused by something considered unjust or insulting.",
+    "indignation"
+  ],
+  [
+    "insolent",
+    5,
+    "Rude and disrespectful toward someone.",
+    "insolent"
+  ],
+  [
+    "resolute",
+    5,
+    "Firmly determined and not easily discouraged.",
+    "resolute"
+  ],
+  [
+    "buccaneer",
+    5,
+    "A pirate, especially one associated with the Caribbean.",
+    "buccaneer"
+  ],
+  [
+    "cutlass",
+    5,
+    "A short, broad, slightly curved sword.",
+    "cutlass"
+  ],
+  [
+    "mutiny",
+    5,
+    "A rebellion by people against the authority of a ship or group.",
+    "mutiny"
+  ],
+  [
+    "parley",
+    5,
+    "A discussion between opposing sides, often to negotiate.",
+    "parley"
+  ],
+  [
+    "plunder",
+    5,
+    "To steal goods by force, especially during conflict.",
+    "plunder"
+  ],
+  [
+    "schooner",
+    5,
+    "A sailing ship with two or more masts.",
+    "schooner"
+  ],
+  [
+    "marooned",
+    5,
+    "Abandoned in a remote or isolated place.",
+    "marooned"
+  ],
+  [
+    "contrivance",
+    5,
+    "A device or clever arrangement made for a purpose.",
+    "contrivance"
+  ],
+  [
+    "elapse",
+    5,
+    "For time to pass.",
+    "elapse"
+  ],
+  [
+    "futurity",
+    5,
+    "Future time or events that have not yet happened.",
+    "futurity"
+  ],
+  [
+    "velocity",
+    5,
+    "The speed of something in a particular direction.",
+    "velocity"
+  ],
+  [
+    "covetous",
+    5,
+    "Having a strong desire for something belonging to someone else.",
+    "covetous"
+  ],
+  [
+    "penitent",
+    5,
+    "Feeling sorry for wrongdoing and wishing to make amends.",
+    "penitent"
+  ],
+  [
+    "remorse",
+    5,
+    "Deep regret or guilt about something wrong one has done.",
+    "remorse"
+  ],
+  [
+    "dismal",
+    5,
+    "Gloomy, bleak, or depressing.",
+    "dismal"
+  ],
+  [
+    "prosperous",
+    5,
+    "Successful, especially in financial terms.",
+    "prosperous"
+  ],
+  [
+    "trepidation",
+    5,
+    "A feeling of nervous fear about what may happen.",
+    "trepidation"
+  ],
+  [
+    "currach",
+    5,
+    "A small traditional Irish boat, often made with a light frame and covering.",
+    "currach"
+  ],
+  [
+    "lough",
+    5,
+    "An Irish word for a lake or a sea inlet.",
+    "lough"
+  ],
+  [
+    "kelp",
+    5,
+    "Large brown seaweed found along rocky shores.",
+    "kelp"
+  ],
+  [
+    "plank",
+    5,
+    "A long, flat, thick piece of timber.",
+    "plank"
+  ],
+  [
+    "cauldron",
+    5,
+    "A large deep pot, traditionally used for heating or mixing substances.",
+    "cauldron"
+  ],
+  [
+    "dishevelled",
+    5,
+    "Untidy or disordered in appearance.",
+    "dishevelled"
+  ],
+  [
+    "muggle",
+    5,
+    "A non-magical person in the fictional world of Harry Potter.",
+    "muggle"
+  ],
+  [
+    "foray",
+    5,
+    "A sudden journey or attempt into unfamiliar territory.",
+    "foray"
+  ],
+  [
+    "heed",
+    5,
+    "To pay careful attention to advice, a warning, or a sign.",
+    "heed"
+  ],
+  [
+    "perilous",
+    5,
+    "Full of danger or risk.",
+    "perilous"
+  ],
+  [
+    "respite",
+    5,
+    "A short period of rest or relief from something difficult.",
+    "respite"
+  ],
+  [
+    "wraith",
+    5,
+    "A ghost or ghostlike spirit, especially one associated with death.",
+    "wraith"
+  ],
+  [
+    "curagh",
+    5,
+    "A small, light boat traditionally used around the west coast of Ireland.",
+    "curagh"
+  ],
+  [
+    "tacking",
+    5,
+    "Sailing by changing direction in relation to the wind.",
+    "tacking"
+  ],
+  [
+    "lamentation",
+    5,
+    "An open expression of grief or sorrow.",
+    "lamentation"
+  ],
+  [
+    "middling",
+    5,
+    "Moderate or average; neither very good nor very bad.",
+    "middling"
+  ],
+  [
+    "poteen",
+    5,
+    "A strong traditional Irish spirit, historically often distilled illicitly.",
+    "poteen"
+  ],
+  [
+    "perished",
+    5,
+    "Was damaged or destroyed; in other contexts, died.",
+    "perished"
+  ],
+  [
+    "querulously",
+    5,
+    "In a complaining, irritable, or fretful manner.",
+    "querulously"
+  ],
+  [
+    "Samhain",
+    5,
+    "An ancient Gaelic seasonal festival marking the beginning of winter.",
+    "Samhain"
   ]
 ]

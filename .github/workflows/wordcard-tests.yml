@@ -5,6 +5,11 @@ on:
     paths:
       - 'index.html'
       - 'word-card.js'
+      - 'novel-library.js'
+      - 'novel-glossaries.json'
+      - 'vocabulary.json'
+      - 'word-metadata.json'
+      - 'sw.js'
       - 'tests/**'
       - '.github/workflows/wordcard-tests.yml'
   push:
@@ -13,6 +18,11 @@ on:
     paths:
       - 'index.html'
       - 'word-card.js'
+      - 'novel-library.js'
+      - 'novel-glossaries.json'
+      - 'vocabulary.json'
+      - 'word-metadata.json'
+      - 'sw.js'
       - 'tests/**'
       - '.github/workflows/wordcard-tests.yml'
 
@@ -30,6 +40,8 @@ jobs:
         run: |
           node --check word-card.js
           node --check browse-topics.js
+          node --check novel-library.js
+          node -e "for (const f of ['novel-glossaries.json','vocabulary.json','word-metadata.json']) JSON.parse(require('fs').readFileSync(f,'utf8'));"
           node -e "const fs=require('fs');const h=fs.readFileSync('index.html','utf8');for(const m of h.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)){if(!/\bsrc\s*=/.test(m[1]))new Function(m[2]);}"
       - name: Install browser test environment
         run: npm install --no-save --no-package-lock jsdom@26

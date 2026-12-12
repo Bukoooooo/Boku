@@ -716,3 +716,10 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Extended `docs/NECESSARY_FAMILY_LEXICAL_SPOT_CHECK_2026-12-12.md` with exact active-vocabulary/POS lookups for all eight seed lemmas plus `necessitousness`.
 - Confirmed `necessary#adjective/noun`, `necessarily#adverb`, `unnecessary#adjective`, and `necessity#noun` are active; `necessitate`, `necessitous`, `necessitously`, `unnecessariness`, and `necessitousness` are absent from active vocabulary and POS metadata.
 - Preserved the warning that shared Latin `necessitas` does not establish a modern direct English `necessity → necessitate` edge. Updated the lexical validation handoff. No words, edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Act / separate / possible active-dataset POS reconciliation
+
+- Added `docs/ACT_SEPARATE_POSSIBLE_ACTIVE_DATASET_POS_RECONCILIATION_2026-12-12.md` covering all 24 expected seed lemmas in the three families.
+- Confirmed `act` 8/8 and `separate` 8/8 active; `possible` 4/8 active. Combined, 20 entries are present and all 20 have POS metadata; the four absent possible-family forms have no metadata-only records.
+- Updated the validation handoff. Family presence does not approve any direct derivational edge; no words, POS records, edges, approvals, production data, or `main` changes.

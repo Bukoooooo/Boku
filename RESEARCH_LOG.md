@@ -1701,3 +1701,16 @@ Added `docs/OWE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 82 candidates. 
 ## 2026-12-12: borrow-family lexical and POS audit
 
 Added `docs/BORROW_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 74 candidates. Three active: `borrow`, `borrowing`, `borrower`; all have POS metadata. No metadata-only candidates. Report records Old English borgian's meaning reversal, borrower agent noun, and distinction from lend. No production changes.
+
+
+## 2026-12-12: charge-family lexical and POS audit
+
+Added `docs/CHARGE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 99 candidates. Two active: `charge`, `charged`; both have POS metadata. No metadata-only candidates. Report records Old French chargier/Latin carricare history, chargeable and charger, and charging-device compounds. No production changes.
+
+## 2026-12-12: cost-family lexical and POS audit
+
+Added `docs/COST_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 111 candidates. Four active: `cost`, `costs`, `costing`, `costly`; all have POS metadata. No metadata-only candidates. Report records Old French/Latin constare origin, costly/costliness and costless branches, and cost-benefit/effective compounds. No production changes.
+
+## 2026-12-12: price-family lexical and POS audit
+
+Added `docs/PRICE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 125 candidates. Two active: `price`, `pricing`; both have POS metadata. No metadata-only candidates. Report records Old French/Latin pretium origin, noun-to-verb development, priceless/pricey and compounds, with praise/prize as related doublets. No production changes.

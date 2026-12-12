@@ -1097,3 +1097,8 @@ Added `docs/EMPLOY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Six of fifte
 - Seven active entries were confirmed, all with POS metadata; 22 checked forms are absent from vocabulary and metadata.
 - Preserved irregular give/forgive inflections, inherited `forgive`, layered `forgiveness`, specialized `misgive → misgiving`, and the historical gift relationship with noun-to-verb conversion.
 - No vocabulary, metadata, family memberships, graph edges, human decisions, approvals, production data, or `main` changes.
+
+
+## 2026-12-12: Stand / understand / withstand lexical and POS audit
+
+Added `docs/STAND_UNDERSTAND_WITHSTAND_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 44 unique spellings against the branch dataset: 10 active with POS metadata, 34 absent; `withstand` is metadata-only (verb). Research separates inflection from derivation, documents the inherited compounds `understand` and `withstand`, records uncertainty around the semantic history of `under-` in `understand`, treats `standard` as etymologically disputed rather than a settled English derivative of `stand`, and classifies `stance` as a borrowing ultimately cognate with `stand`. No production data, graph edges, approvals, or `main` changes.

@@ -598,3 +598,12 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Confirmed `unhappily` is an adverb with two source-attested parses: `un- + happily` and `unhappy + -ly`. Both are retained without selecting one.
 - Documented WordCard implications and a limitation: exact current Boku vocabulary/POS rows still require inspection against the pinned dataset before any inclusion or graph decision.
 - No vocabulary rows, POS metadata, family edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Create-family sense and direction audit
+
+- Added `docs/CREATE_FAMILY_RECREATE_RECREATION_PROCREATE_SENSE_AUDIT_2026-12-12.md`.
+- Distinguished the two `recreate` verb senses: “create anew” (English `re- + create`) versus “refresh/restore” (historical Latin `recreatus/recreare` pathway).
+- Distinguished the ordinary leisure/refreshment noun `recreation` (borrowed through Old French/Latin) from the “re-creation” sense meaning creating anew; do not make the leisure noun a straightforward English derivative of the “make again” verb.
+- Preserved both documented formation possibilities for `procreate`: back-formation from `procreation` or borrowing/formation through Latin `procreatus/procreare`. No direct English parent edge was approved.
+- All findings remain research-only; exact Boku raw lexical/POS rows remain a separate validation requirement. No vocabulary, POS, graph, approval, production, or `main` changes.

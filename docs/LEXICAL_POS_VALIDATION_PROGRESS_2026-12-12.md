@@ -34,6 +34,7 @@
 | Possible remaining derivatives | `POSSIBLE_FAMILY_REMAINING_DERIVATIVES_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
 | Entrepreneur curated family | `ENTREPRENEUR_FAMILY_CURATED_LEXICAL_POS_AUDIT_2026-12-12.md` |
 | Hope curated family | `HOPE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
+| Kind curated family | `KIND_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 
 The reports above address the high-priority examples in `NAMED_FAMILY_RESEARCH_COVERAGE_AND_NEXT_AUDIT_2026-12-12.md`. They are targeted checks, not a claim that every member of every named family has been exhaustively reviewed.
 
@@ -100,3 +101,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Hope curated-family follow-up
 
 `HOPE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` verifies the five curated forms and two related abstract nouns. It finds *hope* active as noun/verb, *hopefully* active as adverb, and *hopeless* active as adjective. *Hopeful* and *hopelessly* are absent, as are *hopefulness* and *hopelessness*. Crucially, *hopeful* is the noun-derived adjective intermediate for *hopefully*, not a direct derivation from the verb sense of *hope*.
+
+
+## Kind curated-family follow-up
+
+`KIND_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` verifies the four curated forms and three related derivatives. It preserves the distinction between *kind* as adjective versus noun, and *kindly* as adjective versus adverb. Exact Boku lookup finds *kind*, *kindly*, and *kindness* active with POS metadata; *unkind*, *kindliness*, *unkindly*, and *unkindness* are absent. The report records the selectionally correct order `un- + kind → unkind → unkindness` and keeps *kindliness* distinct from *kindness*.

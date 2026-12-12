@@ -56,3 +56,11 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [reorganization](https://www.etymonline.com/word/reorganization)
 - [disorganize](https://www.etymonline.com/word/disorganize)
 - [disorganization](https://www.etymonline.com/word/disorganization)
+
+
+## 2026-12-12 lexical/POS follow-up
+
+- **Organizational** is explicitly *organization + -al* (adjective), and **organizationally** is explicitly *organizational + -ly* (adverb). The latter's immediate base is the adjective, not *organization* or *organize*. [organizational](https://en.wiktionary.org/wiki/organizational) · [organizationally](https://en.wiktionary.org/wiki/organizationally)
+- **Reorganization** retains two source-supported pathways: Wiktionary gives English *re- + organization*, while Etymonline notes the 1801 form appears in translations from French *reorganisation* or as a native noun of action from *reorganize*. Keep both historical alternatives rather than selecting one universally. [reorganization (Wiktionary)](https://en.wiktionary.org/wiki/reorganization) · [reorganization (Etymonline)](https://www.etymonline.com/word/reorganization)
+- **Reorganizational** is explicitly *reorganization + -al* (adjective). [reorganizational](https://en.wiktionary.org/wiki/reorganizational)
+- No graph edge or human decision was approved.

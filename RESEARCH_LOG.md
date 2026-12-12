@@ -1532,3 +1532,16 @@ Added `docs/LISTEN_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 48 candidate
 ## 2026-12-12: speak-family lexical and POS audit
 
 Added `docs/SPEAK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 96 candidates. Six active: `speak`, `spoke`, `spoken`, `speaking`, `speaker`, `speech`; all have POS metadata. Report separates spoke's wheel-spoke homograph, speech's related but separate lexical branch, and speechwriting compounds. No production changes.
+
+
+## 2026-12-12: talk-family lexical and POS audit
+
+Added `docs/TALK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 83 candidates. Only `talk` is active and has POS metadata. No metadata-only candidates. Report distinguishes the uncertain tale/talk historical relationship, talker and talkative derivatives, and phrase compounds. No production changes.
+
+## 2026-12-12: shout-family lexical and POS audit
+
+Added `docs/SHOUT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 70 candidates. Two active: `shout`, `shouted`; both have POS metadata. No metadata-only candidates. Report records uncertain origin, shouting/shouter missing entries and phrase-derived compounds. No production changes.
+
+## 2026-12-12: whisper-family lexical and POS audit
+
+Added `docs/WHISPER_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 69 candidates. Two active: `whisper`, `whispered`; both have POS metadata. No metadata-only candidates. Report records Old English/Germanic imitative origin, whispering/whisperer missing entries and phrase compounds. No production changes.

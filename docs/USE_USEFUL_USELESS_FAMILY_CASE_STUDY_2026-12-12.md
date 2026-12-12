@@ -75,3 +75,14 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [reuse](https://www.etymonline.com/word/reuse)
 - [reusable](https://www.etymonline.com/word/reusable)
 - [reuseable](https://en.wiktionary.org/wiki/reuseable)
+
+
+## Additional named-seed forms
+
+| Form | POS | Evidence / immediate base | Treatment |
+|---|---|---|---|
+| usability | noun | Wiktionary gives two analyses: usable + -ity or use + -ability. | Preserve competing segmentations; do not force one immediate base without project policy. |
+| reusability | noun | Wiktionary explicitly analyzes reuse + -ability. | Immediate base reuse#verb/noun; preserve the -ability construction rather than flattening to use. |
+| disuse | noun / verb | Noun from dis- + use; verb entered from or on analogy with Old French desuser. | Separate noun and verb histories; do not assume one simple English prefixation for both. |
+
+Sources: [usability](https://en.wiktionary.org/wiki/usability), [reusability](https://en.wiktionary.org/wiki/reusability), [disuse](https://www.etymonline.com/word/disuse).

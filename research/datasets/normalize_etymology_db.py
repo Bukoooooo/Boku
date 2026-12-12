@@ -272,8 +272,8 @@ def main():
                 counts["related_id_exact_matches"] += 1
             elif related_status == "normalized_variant_match":
                 counts["related_id_normalized_variant_matches"] += 1
-            elif related_status in {"conflict","insufficient_evidence"}:
-                counts["related_id_review_items"] += 1
+            elif related_status in {"conflict","insufficient_evidence","missing_related_term"}:
+                counts["endpoint_review_items"] += 1
                 review.append({
                     "source_file":SOURCE_FILE,"source_record_locator":f"row:{row_no}",
                     "source_record_hash":row_hash,"reason":assertion["validation"]["review_reason"],

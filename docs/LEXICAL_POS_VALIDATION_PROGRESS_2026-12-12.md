@@ -307,3 +307,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Take-family lexical/POS follow-up
 
 `TAKE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks 41 spellings. Six are active in Boku (`take`, `taken`, `mistake`, `undertake`, `undertaking`, `intake`), all with POS metadata. `forsake` has verb metadata only, without an active vocabulary row. The report distinguishes irregular strong-verb inflections, historical prefixal formations, the back-formation history of `partake`, phrase-derived compounds such as `takeover` and `takeaway`, and the separate history of `forsake`. No production data or `main` changes.
+
+
+## Get-family lexical/POS follow-up
+
+`GET_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks 32 spellings/expressions. Four active vocabulary entries were found (`get`, `forget`, plus the unrelated controls `target` and `together`), all with POS metadata; 28 checked forms are absent from both vocabulary and metadata. The report distinguishes Old English cognate compounds `beget` and `forget` from modern productive prefixation, maps irregular `got/gotten` and `begot/begotten` patterns, separates derivational `forgetful` branches, and treats phrasal verbs and phrase-derived nouns separately. No production data or `main` changes.

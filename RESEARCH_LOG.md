@@ -1233,3 +1233,16 @@ Added `docs/KEEP_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Audited 52 candidates.
 ## 2026-12-12: let-family lexical and POS audit
 
 Added `docs/LET_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Audited 52 candidates. Active entries: `let`, `letter`, `letters`; all have POS metadata. No metadata-only candidates. Only `let` belongs to the target family; letter/letters are false-positive controls. The report distinguishes the two historical homonymous verbs let (allow vs hinder) and phrase-derived formations. Research-only, no production data or `main` changes.
+
+
+## 2026-12-12: fall-family lexical and POS audit
+
+Added `docs/FALL_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 74 candidates. Seven active entries: `fall`, `falls`, `fell`, `fallen`, `falling`, `fallacy`, `downfall`; all have POS metadata. Report separates irregular inflection and homographic fell from the unrelated Latin fallacy/fallacious branch, and treats compound formations separately. No production changes.
+
+## 2026-12-12: stand-family lexical and POS audit
+
+Added `docs/STAND_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 96 candidates. Nine active entries: `stand`, `standing`, `standard`, `standardized`, `understand`, `understood`, `understanding`, `misunderstood`, `outstanding`; all have POS metadata. `withstand` is metadata-only. Report records the uncertain history of standard and the non-transparent history of understand. No production changes.
+
+## 2026-12-12: leave-family lexical and POS audit
+
+Added `docs/LEAVE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 81 candidates. Five active entries: `leave`, `left`, `cleave`, `cleft`, `cleavage`; all have POS metadata. Report separates leave from bereave, cleave homonyms, leaven, and left-based compounds. No production changes.

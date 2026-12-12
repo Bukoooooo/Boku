@@ -1126,3 +1126,10 @@
 - Completed the 14-member curated `act` group review, adding *actress*, *react*, *reaction*, and *reactive* alongside earlier *acted*, *acting*, *actionable*, and *reactivate*.
 - Key boundary: *actress* is actor + -ess; *react* has distinct “respond” and “perform again” senses; *reaction* is re- + the noun *action* (modeled on French/Latin), not automatically react + -ion; *reactive* is react + -ive.
 - Updated the case study and primary source ledger; all decisions remain pending. No active data changed.
+
+
+## 2026-12-12: Completed nation curated-group adverb forms
+
+- Confirmed *nationally* is national + -ly and *internationally* is international + -ly using Wiktionary's explicit etymology trees.
+- Updated the nation case study and primary evidence ledger. These are adjective-based adverb branches, not direct derivatives of the noun *nation*.
+- All decisions remain pending; no vocabulary or graph data changed.

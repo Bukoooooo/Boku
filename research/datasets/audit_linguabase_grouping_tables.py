@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Aggregate-only schema and Boku-target coverage audit for Linguabase grouping tables."""
 from __future__ import annotations
-import hashlib, json, os
+import csv, hashlib, io, json, os
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -25,15 +25,19 @@ def h(v):
     return hashlib.sha256(v.encode("utf-8")).hexdigest()
 
 def parse_serialized_members(value):
+    """Parse the documented comma-separated categories member string as CSV."""
     if not isinstance(value,str) or not value.strip():
         return None,"not_string_or_blank"
     try:
-        parsed=json.loads(value)
-    except Exception:
-        return None,"not_json"
-    if isinstance(parsed,list):
-        return parsed,"json_array"
-    return None,"json_non_array"
+        rows=list(csv.reader(io.StringIO(value),delimiter=",",quotechar='"',escapechar="\\",strict=True))
+    except csv.Error:
+        return None,"csv_parse_error"
+    if len(rows)!=1:
+        return None,"multiple_csv_records"
+    parsed=[item.strip() for item in rows[0]]
+    if any(not item for item in parsed):
+        return None,"empty_member_token"
+    return parsed,"csv"
 
 def file_sha(path):
     digest=hashlib.sha256()
@@ -52,6 +56,7 @@ TARGETS|={norm(w) for g in families.get("groups",[]) for w in g.get("words",[]) 
 files=api.list_repo_files(repo_id=REPO,repo_type="dataset",revision=REVISION,token=TOKEN)
 table_names=("categories","category_antonyms","opposite_pairs")
 results=[]
+review_items=[]
 metadata_fields={"scope","difficulty","sensitivity","rating","content_rating","verdict","type","subcategory","audience","audience_profile","sensitivity_topic","sensitivity_innuendo","cultural_scope"}
 member_field_names={"members","members_core","members_loose","words","items","pool_a","pool_b","left_members","right_members","opposites","opposite_members","terms"}
 endpoint_field_names={"word","left","right","word_a","word_b","term_a","term_b","source_word","target_word"}
@@ -119,6 +124,17 @@ for table in table_names:
                                     target_members[name].add(candidate)
                     elif isinstance(value,str) and name.casefold() in member_field_names:
                         parsed,status=parse_serialized_members(value)
+                        if table=="categories" and name=="members" and parsed is not None:
+                            expected=raw_row.get("n_members")
+                            if isinstance(expected,int) and len(parsed)!=expected:
+                                status="count_mismatch"
+                                stat["serialized_list_count_mismatch_rows"]=stat.get("serialized_list_count_mismatch_rows",0)+1
+                                review_items.append({"dataset_id":"linguabase","source_file":path,
+                                  "source_record_locator":f"row:{row_no}","source_record_hash":rh,
+                                  "reason":"Comma-separated members count does not match n_members after CSV-aware parsing.",
+                                  "field":name,"parsed_item_count":len(parsed),"expected_item_count":expected,
+                                  "status":"needs_review"})
+                                parsed=None
                         stat["serialized_list_parse_status"][status]=stat["serialized_list_parse_status"].get(status,0)+1
                         if parsed is not None:
                             stat["serialized_list_rows"]+=1
@@ -134,6 +150,11 @@ for table in table_names:
                                 if candidate and candidate in TARGETS:
                                     stat["target_member_occurrences"]+=1
                                     target_members[name].add(candidate)
+                        elif status not in {"not_string_or_blank","count_mismatch"}:
+                            review_items.append({"dataset_id":"linguabase","source_file":path,
+                              "source_record_locator":f"row:{row_no}","source_record_hash":rh,
+                              "reason":"Serialized member field could not be parsed using the documented delimiter.",
+                              "field":name,"parse_status":status,"status":"needs_review"})
                     elif isinstance(value,str) and name.casefold() in endpoint_field_names:
                         candidate=norm(value)
                         if candidate and candidate in TARGETS:
@@ -161,12 +182,14 @@ report={
  "source_revision":REVISION,"target_word_count":len(TARGETS),
  "tables":results,
  "candidate_opposite_parquet_paths":[p for p in files if "opposite" in p.casefold() and p.casefold().endswith(".parquet")],
+ "review_queue_items":len(review_items),
  "raw_category_labels_or_lexical_values_exported":False,
- "interpretation":"Schema, counts, hashes, metadata-label distributions and target-member coverage only. No raw category names, words or source rows are exported."
+ "interpretation":"Categories member strings are parsed as documented comma-separated CSV; rows whose parsed members count disagrees with n_members are withheld from target-coverage counts and queued by locator/hash. Typed Parquet member arrays are counted directly. No raw category names, words or source rows are exported."
 }
 out=Path("linguabase-grouping-audit");out.mkdir(exist_ok=True)
 (out/"grouping-audit.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-lines=["# Linguabase grouping-table audit","",f"- Source revision: {REVISION}",f"- Boku target words: {len(TARGETS):,}",""]
+(out/"grouping-review-queue.json").write_text(json.dumps({"source_revision":REVISION,"items":review_items},indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+lines=["# Linguabase grouping-table audit","",f"- Source revision: {REVISION}",f"- Boku target words: {len(TARGETS):,}",f"- Locator/hash-only member parse review rows: {len(review_items):,}",""]
 for r in results:
     lines += [f"## {r['table']}",f"- File: {r['path']}",f"- Rows: {r['rows']:,}",f"- Duplicate full rows: {r['duplicate_full_rows']:,}","- Columns:"]
     for name,stat in r["field_stats"].items():

@@ -2069,3 +2069,8 @@ The active priority has changed from manual word-family investigations to system
 - Added a separate coverage gap sidecar listing 571 Boku vocabulary words not found as MorphyNet base/derived forms. Absence is not an import/rejection decision.
 - The 3,441 candidate rows include 207 rows joining two curated family members across any groups, of which 132 connect members of the same curated group. No edge was approved.
 - Updated overall dataset-integration progress to 35%. No production data or `main` changed.
+
+- Extended the MorphyNet-to-Boku candidate sidecar with explicit flags for multiple analyses, self-edges, unknown POS, reverse-pair collisions, and same-curated-family membership.
+- Added `data/research/morphynet_boku_conflict_review_queue_2026-12-12.json` with 234 flagged normalized pair groups; this includes 215 multiple-analysis groups, 1 self-edge group, 26 unknown-POS groups, and 5 reverse-pair groups (categories may overlap). All records remain unreviewed.
+- Cross-checked Fixie against Boku's two existing verified morphology annotations: beautiful and beautifully have matching layered segmentations. Recorded the separate/separation synchronic-segmentation versus historical-borrowing conflict; the direct modern derivation remains pending.
+- Overall dataset-integration progress is now 41%. No vocabulary, metadata, family membership, production graph, or `main` changed.

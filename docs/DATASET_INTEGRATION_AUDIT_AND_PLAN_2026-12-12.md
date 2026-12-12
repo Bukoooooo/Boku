@@ -75,7 +75,7 @@ Observed contents:
 - Affix CSV: 171 rows representing 152 unique affix labels (73 prefixes and 79 suffixes). Repeated rows encode different senses, functions, or derivational/inflectional classes.
 - Compact JSON: 3,940 morpheme-table records: 3,769 free-root records, 78 prefix records, and 93 suffix records. The affix entries comprise 159 derivational and 12 inflectional records.
 - JSON word map: 8,740 segmented words; 18,280 known words without a complex analysis; 2,195 known words whose analysis is not shipped. These three sets are disjoint in the supplied file.
-- The JSON schema explicitly distinguishes underlying morpheme form from surface segment, and records prefix/root/suffix type, derivational/inflectional class, boundness, gloss, POS change, and features.
+- The JSON schema explicitly distinguishes underlying morpheme form from surface segment, and records prefix/root/suffix type, derivational/inflectional class, boundness, gloss, POS change, and features. The supplied compact lexicon contains 3,769 root entries and 171 affix sense records; its word map, no-complex-analysis list, and withheld-analysis list together cover 29,215 distinct known spellings. The affix CSV's n_words values sum to 10,227, which is an occurrence count across affix senses, not a count of unique segmented words.
 - Surface segments concatenate to the written word in the supplied analyses. The underlying form can differ from the surface spelling, for example believe → believ- before -able and abdomen → abdomin- before -al.
 - The affix glosses and POS-change descriptions are authored by Fixie Tools. They are not all direct source claims from MorphyNet.
 
@@ -133,6 +133,8 @@ A material conflict also appears in the existing separate-family case:
 - Oxford's etymology traces `separation` through Old French from Latin `separatio`, from `separare`.
 
 These statements concern different analytical dimensions. The segmentation and MorphyNet edge may represent a modern synchronic reanalysis, while the Oxford entry records the historical borrowing path. Do not collapse the two into one unqualified claim. Store the source-specific synchronic segmentation and historical etymology separately, and leave the direct modern English derivation edge pending review.
+
+A targeted overlap check against Boku's 30-member separate family found five forms in Fixie: separated, separates, separating, separately, and separation. The first three are inflectional forms in Fixie's classification; separately is adjective-to-adverb derivation; separation is the disputed synchronic-versus-historical case above. This small slice illustrates why family membership must not be equated with derivational relation type.
 
 Other useful Fixie examples demonstrate why surface and underlying forms must both be retained: `unbelievable` uses surface `un+believ+able` but underlying `un- + believe + -able`; `abdominal` uses surface `abdomin+al` but underlying `abdomen + -al`; `abilities` uses `able + -ity + -s`, with the final `-s` explicitly inflectional.
 

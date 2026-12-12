@@ -76,7 +76,9 @@ def make_assertion(dataset, path, row_no, raw, kind, subject, *,
                    object_form=None, relation=None, segmentation=None,
                    definition=None, morpheme=None, source_fields=None, pos_tags=None,
                    morphology_tags=None, warnings=None, licence_key=None,
-                   lineage_group=None, subject_source_pos=None, object_source_pos=None):
+                   lineage_group=None, subject_source_pos=None, object_source_pos=None,
+                   subject_sense_id=None, subject_synset_id=None,
+                   object_sense_id=None, object_synset_id=None):
     licence_key = licence_key or dataset
     identity = "|".join([dataset, revision, path, str(row_no), kind, norm(subject),
                          norm(object_form)])
@@ -104,10 +106,18 @@ def make_assertion(dataset, path, row_no, raw, kind, subject, *,
             "review_reason":"Unreviewed dataset-derived candidate; not approved for learner-facing use."
         }
     }
+    if subject_sense_id is not None:
+        result["subject"]["sense_id"] = subject_sense_id
+    if subject_synset_id is not None:
+        result["subject"]["synset_id"] = subject_synset_id
     if object_form is not None:
         result["object"] = {"form":str(object_form), "normalized_form":norm(object_form),
                             "language":"en", "source_pos":object_source_pos or [],
                             "boku_pos":sorted({pos_map(x) for x in (object_source_pos or [])})}
+        if object_sense_id is not None:
+            result["object"]["sense_id"] = object_sense_id
+        if object_synset_id is not None:
+            result["object"]["synset_id"] = object_synset_id
     if relation is not None:
         result["relation"] = relation
     if segmentation is not None:
@@ -385,6 +395,7 @@ def open_wordnet_definitions():
             if isinstance(definitions,str):
                 definitions=[definitions]
             synsets[synset_id]=(definitions,record,path)
+    synset_senses={}
     for path in entry_paths:
         obj=json.load(open(getfile(path),encoding="utf-8"))
         for lemma,pos_map_data in obj.items():
@@ -406,6 +417,8 @@ def open_wordnet_definitions():
                                     "Sense points to a synset absent from category JSON files.")
                         continue
                     definitions,record,synset_path=found
+                    synset_senses.setdefault(synset_id,[]).append({
+                        "lemma":lemma,"pos":pos,"sense_id":sense.get("id",""),"entry_path":path})
                     text=" ".join(str(x) for x in definitions if x)
                     if not text:
                         issues["oewn_empty_definition"] += 1

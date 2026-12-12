@@ -12,6 +12,7 @@
 | Employ / decide / move | `EMPLOY_DECIDE_MOVE_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
 | Employable / employability / reemployment | `EMPLOY_FAMILY_EMPLOYABLE_EMPLOYABILITY_REEMPLOYMENT_SPOT_CHECK_2026-12-12.md` |
 | Decide: decisional / decisively / decisiveness | `DECIDE_FAMILY_DECISIONAL_ADVERB_NOUN_DERIVATIVES_SPOT_CHECK_2026-12-12.md` |
+| Decide / move remaining lexical/POS gaps | `DECIDE_MOVE_REMAINING_LEXICAL_POS_GAPS_SPOT_CHECK_2026-12-12.md` |
 | Govern / organize | `GOVERN_ORGANIZE_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
 | Learn | `LEARN_FAMILY_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
 | Play / work | `PLAY_WORK_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
@@ -70,3 +71,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Produce-family reproductive derivatives follow-up
 
 `PRODUCE_REPRODUCTIVE_DERIVATIVES_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` completes the remaining five-form produce-family queue item. It records `reproductive` (adjective, with a specialized noun use and competing source analyses), `reproductively` (adverb, based on `reproductive`), `reproduction` (noun of action from `reproduce`), `reproductible` (rare adjective analyzed from `reproduction`), and `reproducibility` (noun from `reproducible`). Exact active-file lookup found `reproduction#noun` and `reproduce#verb` present; the other checked forms are absent. No inclusion or relation decisions were approved.
+
+
+## Decide / move remaining lexical/POS gaps
+
+`DECIDE_MOVE_REMAINING_LEXICAL_POS_GAPS_SPOT_CHECK_2026-12-12.md` resolves three previously open lexical checks: *decisional* is an adjective based on *decision*; *indecisively* is an adverb based on *indecisive*; and *remover* is a noun based on *remove*. Exact Boku lookup finds all three absent from active vocabulary and POS metadata; *decision#noun* and *remove#verb* are present, while *indecisive* is absent. The candidates remain pending and are not searchable WordCard entries.

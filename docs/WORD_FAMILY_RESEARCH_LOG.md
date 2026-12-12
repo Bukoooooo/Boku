@@ -1254,3 +1254,9 @@
 - Preserved the two competing analyses of *usability* (usable + -ity or use + -ability); confirmed *unusable* = un- + usable, *unusability* = un- + usability, *reusable* = reuse + -able, and *reusably* = reusable + -ly.
 - Confirmed *reuse* has noun and verb uses, and kept the POS records separate. Confirmed the noun and verb histories of *disuse* differ: the noun is dis- + use, while the verb entered from or on analogy with Old French *desuser*.
 - Added further source rows to the primary named-family evidence ledger. All human decisions remain pending; no graph edges, seed memberships, or production data changed.
+
+
+## 2026-12-12: Evidence ledger count refresh
+
+- Recounted structured source records after the additional immediate-base and POS checks: 31 named-family notes now contain 312 source records; 24 curated-only notes contain 98 source records.
+- Combined total: 55 pending family notes and 410 source records. All human decisions remain pending.

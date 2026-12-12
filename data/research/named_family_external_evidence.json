@@ -481,8 +481,8 @@
     {
       "family_id": "nation",
       "etymological_base": "Latin natio (birth, origin, kind, people), from natus, past participle of nasci (be born)",
-      "interpretation": "Nation derives from Old French nacion and Latin nationem. National derives from nation and/or French national; nationalize is national + -ize; nationalization is nationalize + -ation. Nationalist is national + -ist and nationalism is nationalist + -ism. International is inter- + national; internationalism, internationalize, and internationalization are formed from international. Denationalize entered through French dénationaliser, with transparent de- + nationalize structure.",
-      "review_recommendation": "Use nation as the historical/modern anchor, but preserve multiple English branches and layered prefix/suffix constructions. Keep denationalize's French borrowing pathway distinct from its transparent prefixal analysis. Do not flatten internationalization, nationalism, or denationalization into direct nation-to-target edges.",
+      "interpretation": "Nation derives from Old French nacion and Latin nationem. National derives from nation and/or French national; nationalize is national + -ize; nationalization is nationalize + -ation. Nationalist is national + -ist and nationalism is nationalist + -ism. International is inter- + national; internationalism, internationalize, and internationalization are formed from international. Denationalize entered through French dénationaliser, with transparent de- + nationalize structure. Nationally is national + -ly; internationally is international + -ly.",
+      "review_recommendation": "Use nation as the historical/modern anchor, but preserve multiple English branches and layered prefix/suffix constructions. Keep denationalize's French borrowing pathway distinct from its transparent prefixal analysis. Do not flatten internationalization, nationalism, or denationalization into direct nation-to-target edges. Preserve both adverbs as immediate adjective-based branches, not direct derivatives of nation.",
       "human_decision": "pending",
       "sources": [
         {
@@ -544,6 +544,16 @@
           "source_name": "Online Etymology Dictionary: internationalization",
           "url": "https://www.etymonline.com/word/internationalization",
           "claim": "Internationalization is international + -ization."
+        },
+        {
+          "source_name": "Wiktionary: nationally",
+          "url": "https://en.wiktionary.org/wiki/nationally",
+          "claim": "Nationally is national + -ly."
+        },
+        {
+          "source_name": "Wiktionary: internationally",
+          "url": "https://en.wiktionary.org/wiki/internationally",
+          "claim": "Internationally is international + -ly."
         }
       ]
     },

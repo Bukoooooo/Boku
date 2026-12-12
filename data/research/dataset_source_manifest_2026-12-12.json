@@ -85,7 +85,9 @@
         "Core/full tiers overlap.",
         "word_families mixes inflections, derivations and etymological relatives; do not assign a specific relation type without validation.",
         "Do not redistribute excluded private literary quotations.",
-        "The scores_labels README defines sensitivity 5 as less sensitive/safer and content_rating as G/PG/PG-13/R/X/NR; null score fields are not safety approvals, and model estimates require spot checks."
+        "The scores_labels README defines sensitivity 5 as less sensitive/safer and content_rating as G/PG/PG-13/R/X/NR; null score fields are not safety approvals, and model estimates require spot checks.",
+        "Core word-keyed tables contain repeated target headwords: 1,307 duplicated words shared across vocabulary, associations, senses and scores_labels, with conflicting row payloads. Preserve row locators and reconcile before joins or import.",
+        "In the Boku-targeted core subset, 4,863 of 73,168 sense-association rows (6.65%) do not match a sense label in the corresponding senses table; retain these for review."
       ],
       "normalization_coverage": {
         "normalized_features": [

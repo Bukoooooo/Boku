@@ -24,6 +24,10 @@ SOURCE_PATHS={
 }
 if not TOKEN: raise SystemExit("HF_TOKEN is not configured.")
 api=HfApi(token=TOKEN)
+
+def norm(value):
+    return " ".join(str(value or "").strip().casefold().split())
+
 with open("vocabulary.json",encoding="utf-8") as h: vocab=json.load(h)
 with open("word-families.json",encoding="utf-8") as h: families=json.load(h)
 TARGETS={norm(x[0]) for x in vocab if isinstance(x,list) and x and norm(x[0])}
@@ -31,9 +35,6 @@ TARGETS|={norm(w) for g in families.get("groups",[]) for w in g.get("words",[]) 
 with open("schemas/dataset-assertion.schema.json",encoding="utf-8") as h:
     SCHEMA=json.load(h)
 VALIDATOR=Draft202012Validator(SCHEMA)
-
-def norm(value):
-    return " ".join(str(value or "").strip().casefold().split())
 
 def sha_text(value):
     return hashlib.sha256(value.encode("utf-8")).hexdigest()

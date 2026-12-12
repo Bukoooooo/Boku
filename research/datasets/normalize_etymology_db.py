@@ -81,9 +81,9 @@ def lexeme(form, language):
 
 def build_assertion(row, row_no, row_hash, target_words, related_id_status):
     term_id, lang, term, reltype, related_id, related_lang, related_term, position, group_tag, parent_tag, parent_position = row
-    is_structural = reltype in STRUCTURAL and related_term is None and group_tag is not None
+    is_structural = reltype in STRUCTURAL and not str(related_term or "").strip() and group_tag is not None
     subject = lexeme(term, lang)
-    obj = None if is_structural or related_term is None else lexeme(related_term, related_lang)
+    obj = None if is_structural or not str(related_term or "").strip() else lexeme(related_term, related_lang)
     relation = {"relation_type":str(reltype or "unknown"), "direction":direction(str(reltype or ""))}
     etymology = {
         "etymology_note":"Wiktionary-parsed Etymology-DB relationship. Upstream states individual rows have not been validated; preserve source labels and hierarchy."
@@ -102,7 +102,11 @@ def build_assertion(row, row_no, row_hash, target_words, related_id_status):
     checks = ["source_row_parsed","provenance_attached"]
     if is_structural:
         warnings.append("Structural etymology group node; not an ordinary lexical edge.")
-    if related_id_status == "conflict":
+    if related_id_status == "missing_related_term":
+        status = "insufficient_evidence"
+        review_reason = "Source relation has an empty related_term and no structural group node."
+        warnings.append(review_reason)
+    elif related_id_status == "conflict":
         status = "conflict"
         review_reason = "Related Boku English endpoint has an absent or inconsistent related_term_id."
         warnings.append(review_reason)
@@ -237,7 +241,7 @@ def main():
             assertion, structural = build_assertion(values,row_no,row_hash,targets,related_status)
             errors = list(validator.iter_errors(assertion))
             if errors:
-                failures.append({"row":row_no,"message":errors[0].message})
+                failures.append({"row":row_no,"path":list(errors[0].path),"message":errors[0].message})
                 counts["schema_validation_failures"] += 1
                 continue
             counts["candidate_assertions"] += 1

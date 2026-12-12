@@ -1,0 +1,7119 @@
+{
+  "schema_version": 1,
+  "description": "Read-only lexical coverage snapshot joining named-family seed lemmas and curated family members to active Boku vocabulary and metadata. Not a morphology approval or import list.",
+  "snapshot": {
+    "repository": "Bukoooooo/Boku",
+    "branch": "research/word-family-expansion-2026-12-09",
+    "commit_sha": "3bdbc99f132cfc13b960ae78ff6600254936c05b",
+    "inputs": [
+      "data/research/named_family_audit_seeds.json",
+      "word-families.json",
+      "vocabulary.json",
+      "word-metadata.json"
+    ]
+  },
+  "metrics": {
+    "named_seed_family_count": 31,
+    "named_expected_memberships": 332,
+    "named_unique_lemmas": 332,
+    "named_present_in_active_vocabulary": 148,
+    "named_missing_from_active_vocabulary": 184,
+    "curated_group_count": 40,
+    "curated_unique_members": 254,
+    "curated_present_in_active_vocabulary": 188,
+    "curated_missing_from_active_vocabulary": 66,
+    "vocabulary_rows": 10865,
+    "metadata_entries": 11422,
+    "metadata_only_entries": 557,
+    "active_vocabulary_words_missing_metadata": 0,
+    "verified_morphology_entries": 2
+  },
+  "words": [
+    {
+      "word": "accept",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "accept"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "acceptable",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "accept"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "acceptance",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "accept"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "act",
+      "named_family_ids": [
+        "act"
+      ],
+      "curated_family_ids": [
+        "act"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "action",
+      "named_family_ids": [
+        "act"
+      ],
+      "curated_family_ids": [
+        "act"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "activate",
+      "named_family_ids": [
+        "act"
+      ],
+      "curated_family_ids": [
+        "act"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "activated",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "act"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "activation",
+      "named_family_ids": [
+        "act"
+      ],
+      "curated_family_ids": [
+        "act"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "active",
+      "named_family_ids": [
+        "act"
+      ],
+      "curated_family_ids": [
+        "act"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "actively",
+      "named_family_ids": [
+        "act"
+      ],
+      "curated_family_ids": [
+        "act"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adverb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "activity",
+      "named_family_ids": [
+        "act"
+      ],
+      "curated_family_ids": [
+        "act"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "actor",
+      "named_family_ids": [
+        "act"
+      ],
+      "curated_family_ids": [
+        "act"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "actress",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "act"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "appear",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "appear"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "appearance",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "appear"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "applicable",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "apply"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "applicant",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "apply"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "application",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "apply"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "apply",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "apply"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "beauteous",
+      "named_family_ids": [
+        "beauty"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "beautician",
+      "named_family_ids": [
+        "beauty"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "beautification",
+      "named_family_ids": [
+        "beauty"
+      ],
+      "curated_family_ids": [
+        "beauty"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "beautiful",
+      "named_family_ids": [
+        "beauty"
+      ],
+      "curated_family_ids": [
+        "beauty"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": "verified",
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "beautifully",
+      "named_family_ids": [
+        "beauty"
+      ],
+      "curated_family_ids": [
+        "beauty"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adverb"
+      ],
+      "morphology_verification": "verified",
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "beautify",
+      "named_family_ids": [
+        "beauty"
+      ],
+      "curated_family_ids": [
+        "beauty"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "beauty",
+      "named_family_ids": [
+        "beauty"
+      ],
+      "curated_family_ids": [
+        "beauty"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "belief",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "believe"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "believable",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "believe"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "believably",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "believe"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "believe",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "believe"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "care",
+      "named_family_ids": [
+        "care"
+      ],
+      "curated_family_ids": [
+        "care"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "careful",
+      "named_family_ids": [
+        "care"
+      ],
+      "curated_family_ids": [
+        "care"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "carefully",
+      "named_family_ids": [
+        "care"
+      ],
+      "curated_family_ids": [
+        "care"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adverb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "carefulness",
+      "named_family_ids": [
+        "care"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "careless",
+      "named_family_ids": [
+        "care"
+      ],
+      "curated_family_ids": [
+        "care"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "carelessly",
+      "named_family_ids": [
+        "care"
+      ],
+      "curated_family_ids": [
+        "care"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "carelessness",
+      "named_family_ids": [
+        "care"
+      ],
+      "curated_family_ids": [
+        "care"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "carer",
+      "named_family_ids": [
+        "care"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "caring",
+      "named_family_ids": [
+        "care"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "comfort",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "comfort"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "comfortable",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "comfort"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "comfortably",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "comfort"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adverb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "communicate",
+      "named_family_ids": [
+        "communicate"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "communication",
+      "named_family_ids": [
+        "communicate"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "communicative",
+      "named_family_ids": [
+        "communicate"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "communicatively",
+      "named_family_ids": [
+        "communicate"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "communicator",
+      "named_family_ids": [
+        "communicate"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "conform",
+      "named_family_ids": [
+        "form"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "conformist",
+      "named_family_ids": [
+        "form"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "conformity",
+      "named_family_ids": [
+        "form"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "connect",
+      "named_family_ids": [
+        "connect"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "connectable",
+      "named_family_ids": [
+        "connect"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "connection",
+      "named_family_ids": [
+        "connect"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "connective",
+      "named_family_ids": [
+        "connect"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "connectivity",
+      "named_family_ids": [
+        "connect"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "connector",
+      "named_family_ids": [
+        "connect"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "create",
+      "named_family_ids": [
+        "create"
+      ],
+      "curated_family_ids": [
+        "create"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "creation",
+      "named_family_ids": [
+        "create"
+      ],
+      "curated_family_ids": [
+        "create"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "creationism",
+      "named_family_ids": [
+        "create"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "creationist",
+      "named_family_ids": [
+        "create"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "creative",
+      "named_family_ids": [
+        "create"
+      ],
+      "curated_family_ids": [
+        "create"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "creatively",
+      "named_family_ids": [
+        "create"
+      ],
+      "curated_family_ids": [
+        "create"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "creativity",
+      "named_family_ids": [
+        "create"
+      ],
+      "curated_family_ids": [
+        "create"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "creator",
+      "named_family_ids": [
+        "create"
+      ],
+      "curated_family_ids": [
+        "create"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "decide",
+      "named_family_ids": [
+        "decide"
+      ],
+      "curated_family_ids": [
+        "decide"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "decision",
+      "named_family_ids": [
+        "decide"
+      ],
+      "curated_family_ids": [
+        "decide"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "decisional",
+      "named_family_ids": [
+        "decide"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "decisive",
+      "named_family_ids": [
+        "decide"
+      ],
+      "curated_family_ids": [
+        "decide"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "decisively",
+      "named_family_ids": [
+        "decide"
+      ],
+      "curated_family_ids": [
+        "decide"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adverb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "decisiveness",
+      "named_family_ids": [
+        "decide"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "denationalization",
+      "named_family_ids": [
+        "nation"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "denationalize",
+      "named_family_ids": [
+        "nation"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "depend",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "depend"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "dependable",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "depend"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "dependence",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "depend"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "dependent",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "depend"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "devaluation",
+      "named_family_ids": [
+        "value"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "devalue",
+      "named_family_ids": [
+        "value"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "develop",
+      "named_family_ids": [
+        "develop"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "developer",
+      "named_family_ids": [
+        "develop"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "development",
+      "named_family_ids": [
+        "develop"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "developmental",
+      "named_family_ids": [
+        "develop"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "developmentally",
+      "named_family_ids": [
+        "develop"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "differ",
+      "named_family_ids": [
+        "different"
+      ],
+      "curated_family_ids": [
+        "differ"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "difference",
+      "named_family_ids": [
+        "different"
+      ],
+      "curated_family_ids": [
+        "differ"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "different",
+      "named_family_ids": [
+        "different"
+      ],
+      "curated_family_ids": [
+        "differ"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "differentiable",
+      "named_family_ids": [
+        "different"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "differential",
+      "named_family_ids": [
+        "different"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "differentially",
+      "named_family_ids": [
+        "different"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "differentiate",
+      "named_family_ids": [
+        "different"
+      ],
+      "curated_family_ids": [
+        "differ"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "differentiation",
+      "named_family_ids": [
+        "different"
+      ],
+      "curated_family_ids": [
+        "differ"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "differentiator",
+      "named_family_ids": [
+        "different"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "differently",
+      "named_family_ids": [
+        "different"
+      ],
+      "curated_family_ids": [
+        "differ"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adverb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "disappear",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "appear"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "disappearance",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "appear"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "disconnect",
+      "named_family_ids": [
+        "connect"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "disconnection",
+      "named_family_ids": [
+        "connect"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "disorganization",
+      "named_family_ids": [
+        "organize"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "disorganized",
+      "named_family_ids": [
+        "organize"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "disuse",
+      "named_family_ids": [
+        "use"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "educability",
+      "named_family_ids": [
+        "educate"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "educable",
+      "named_family_ids": [
+        "educate"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "educate",
+      "named_family_ids": [
+        "educate"
+      ],
+      "curated_family_ids": [
+        "educate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "educated",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "educate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "education",
+      "named_family_ids": [
+        "educate"
+      ],
+      "curated_family_ids": [
+        "educate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "educational",
+      "named_family_ids": [
+        "educate"
+      ],
+      "curated_family_ids": [
+        "educate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "educationally",
+      "named_family_ids": [
+        "educate"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "educative",
+      "named_family_ids": [
+        "educate"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "educator",
+      "named_family_ids": [
+        "educate"
+      ],
+      "curated_family_ids": [
+        "educate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "employ",
+      "named_family_ids": [
+        "employ"
+      ],
+      "curated_family_ids": [
+        "employ"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "employability",
+      "named_family_ids": [
+        "employ"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "employable",
+      "named_family_ids": [
+        "employ"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "employee",
+      "named_family_ids": [
+        "employ"
+      ],
+      "curated_family_ids": [
+        "employ"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "employer",
+      "named_family_ids": [
+        "employ"
+      ],
+      "curated_family_ids": [
+        "employ"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "employment",
+      "named_family_ids": [
+        "employ"
+      ],
+      "curated_family_ids": [
+        "employ"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "entrepreneur",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "entrepreneur"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "entrepreneurial",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "entrepreneur"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "entrepreneurialism",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "entrepreneur"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "entrepreneurially",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "entrepreneur"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adverb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "entrepreneurship",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "entrepreneur"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "evaluate",
+      "named_family_ids": [
+        "value"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "evaluation",
+      "named_family_ids": [
+        "value"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "evaluator",
+      "named_family_ids": [
+        "value"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "explain",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "explain"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "explained",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "explain"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "explanation",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "explain"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "explanatory",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "explain"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "form",
+      "named_family_ids": [
+        "form"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "formal",
+      "named_family_ids": [
+        "form"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "formality",
+      "named_family_ids": [
+        "form"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "formalization",
+      "named_family_ids": [
+        "form"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "formalize",
+      "named_family_ids": [
+        "form"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "formally",
+      "named_family_ids": [
+        "form"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adverb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "formation",
+      "named_family_ids": [
+        "form"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "formative",
+      "named_family_ids": [
+        "form"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "friend",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "friend"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "friendliness",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "friend"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "friendly",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "friend"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "friendship",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "friend"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "govern",
+      "named_family_ids": [
+        "govern"
+      ],
+      "curated_family_ids": [
+        "govern"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "governable",
+      "named_family_ids": [
+        "govern"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "governance",
+      "named_family_ids": [
+        "govern"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "governing",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "govern"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "government",
+      "named_family_ids": [
+        "govern"
+      ],
+      "curated_family_ids": [
+        "govern"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "governmental",
+      "named_family_ids": [
+        "govern"
+      ],
+      "curated_family_ids": [
+        "govern"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "governor",
+      "named_family_ids": [
+        "govern"
+      ],
+      "curated_family_ids": [
+        "govern"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "happily",
+      "named_family_ids": [
+        "happy"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adverb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "happiness",
+      "named_family_ids": [
+        "happy"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "happy",
+      "named_family_ids": [
+        "happy"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "help",
+      "named_family_ids": [
+        "help"
+      ],
+      "curated_family_ids": [
+        "help"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "helper",
+      "named_family_ids": [
+        "help"
+      ],
+      "curated_family_ids": [
+        "help"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "helpful",
+      "named_family_ids": [
+        "help"
+      ],
+      "curated_family_ids": [
+        "help"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "helpfully",
+      "named_family_ids": [
+        "help"
+      ],
+      "curated_family_ids": [
+        "help"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "helpfulness",
+      "named_family_ids": [
+        "help"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "helpless",
+      "named_family_ids": [
+        "help"
+      ],
+      "curated_family_ids": [
+        "help"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "helplessly",
+      "named_family_ids": [
+        "help"
+      ],
+      "curated_family_ids": [
+        "help"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "helplessness",
+      "named_family_ids": [
+        "help"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "hope",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "hope"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "hopeful",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "hope"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "hopefully",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "hope"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adverb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "hopeless",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "hope"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "hopelessly",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "hope"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "immovability",
+      "named_family_ids": [
+        "move"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "immovable",
+      "named_family_ids": [
+        "move"
+      ],
+      "curated_family_ids": [
+        "move"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "impossibility",
+      "named_family_ids": [
+        "possible"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "impossible",
+      "named_family_ids": [
+        "possible"
+      ],
+      "curated_family_ids": [
+        "possible"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "impossibleness",
+      "named_family_ids": [
+        "possible"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "impossibly",
+      "named_family_ids": [
+        "possible"
+      ],
+      "curated_family_ids": [
+        "possible"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "inapplicable",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "apply"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "indecision",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "decide"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "indecisive",
+      "named_family_ids": [
+        "decide"
+      ],
+      "curated_family_ids": [
+        "decide"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "indecisively",
+      "named_family_ids": [
+        "decide"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "indecisiveness",
+      "named_family_ids": [
+        "decide"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "independence",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "depend"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "independent",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "depend"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "independently",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "depend"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adverb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "indifference",
+      "named_family_ids": [
+        "different"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "indifferent",
+      "named_family_ids": [
+        "different"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "indifferently",
+      "named_family_ids": [
+        "different"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "inform",
+      "named_family_ids": [
+        "form"
+      ],
+      "curated_family_ids": [
+        "inform"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "information",
+      "named_family_ids": [
+        "form"
+      ],
+      "curated_family_ids": [
+        "inform"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "informative",
+      "named_family_ids": [
+        "form"
+      ],
+      "curated_family_ids": [
+        "inform"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "informed",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "inform"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "inseparability",
+      "named_family_ids": [
+        "separate"
+      ],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "inseparable",
+      "named_family_ids": [
+        "separate"
+      ],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "inseparably",
+      "named_family_ids": [
+        "separate"
+      ],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adverb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "international",
+      "named_family_ids": [
+        "nation"
+      ],
+      "curated_family_ids": [
+        "nation"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "internationalism",
+      "named_family_ids": [
+        "nation"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "internationalist",
+      "named_family_ids": [
+        "nation"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "internationalization",
+      "named_family_ids": [
+        "nation"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "internationalize",
+      "named_family_ids": [
+        "nation"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "internationally",
+      "named_family_ids": [
+        "nation"
+      ],
+      "curated_family_ids": [
+        "nation"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "invaluable",
+      "named_family_ids": [
+        "value"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "irresponsible",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "responsible"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "irresponsibly",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "responsible"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "kind",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "kind"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "kindly",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "kind"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "adverb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "kindness",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "kind"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "know",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "know"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "knowledge",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "know"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "knowledgeable",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "know"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "known",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "know"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "learn",
+      "named_family_ids": [
+        "learn"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "learnable",
+      "named_family_ids": [
+        "learn"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "learned",
+      "named_family_ids": [
+        "learn"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "learnedness",
+      "named_family_ids": [
+        "learn"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "learner",
+      "named_family_ids": [
+        "learn"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "learning",
+      "named_family_ids": [
+        "learn"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "manage",
+      "named_family_ids": [
+        "manage"
+      ],
+      "curated_family_ids": [
+        "manage"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "manageability",
+      "named_family_ids": [
+        "manage"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "manageable",
+      "named_family_ids": [
+        "manage"
+      ],
+      "curated_family_ids": [
+        "manage"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "management",
+      "named_family_ids": [
+        "manage"
+      ],
+      "curated_family_ids": [
+        "manage"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "manager",
+      "named_family_ids": [
+        "manage"
+      ],
+      "curated_family_ids": [
+        "manage"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "managerial",
+      "named_family_ids": [
+        "manage"
+      ],
+      "curated_family_ids": [
+        "manage"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "managerially",
+      "named_family_ids": [
+        "manage"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "miscommunication",
+      "named_family_ids": [
+        "communicate"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "miseducate",
+      "named_family_ids": [
+        "educate"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "miseducation",
+      "named_family_ids": [
+        "educate"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "misgovern",
+      "named_family_ids": [
+        "govern"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "misgovernment",
+      "named_family_ids": [
+        "govern"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "misinformation",
+      "named_family_ids": [
+        "form"
+      ],
+      "curated_family_ids": [
+        "inform"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "mismanage",
+      "named_family_ids": [
+        "manage"
+      ],
+      "curated_family_ids": [
+        "manage"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "mismanaged",
+      "named_family_ids": [
+        "manage"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "mismanagement",
+      "named_family_ids": [
+        "manage"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "misread",
+      "named_family_ids": [
+        "read"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "misuse",
+      "named_family_ids": [
+        "use"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "movable",
+      "named_family_ids": [
+        "move"
+      ],
+      "curated_family_ids": [
+        "move"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "move",
+      "named_family_ids": [
+        "move"
+      ],
+      "curated_family_ids": [
+        "move"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "moved",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "move"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "movement",
+      "named_family_ids": [
+        "move"
+      ],
+      "curated_family_ids": [
+        "move"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "mover",
+      "named_family_ids": [
+        "move"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "moving",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "move"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "multinational",
+      "named_family_ids": [
+        "nation"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "multinationally",
+      "named_family_ids": [
+        "nation"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "nation",
+      "named_family_ids": [
+        "nation"
+      ],
+      "curated_family_ids": [
+        "nation"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "national",
+      "named_family_ids": [
+        "nation"
+      ],
+      "curated_family_ids": [
+        "nation"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "nationalism",
+      "named_family_ids": [
+        "nation"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "nationalist",
+      "named_family_ids": [
+        "nation"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "nationalistic",
+      "named_family_ids": [
+        "nation"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "nationality",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "nation"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "nationalization",
+      "named_family_ids": [
+        "nation"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "nationalize",
+      "named_family_ids": [
+        "nation"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "nationally",
+      "named_family_ids": [
+        "nation"
+      ],
+      "curated_family_ids": [
+        "nation"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "necessarily",
+      "named_family_ids": [
+        "necessary"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adverb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "necessary",
+      "named_family_ids": [
+        "necessary"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "necessitate",
+      "named_family_ids": [
+        "necessary"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "necessitous",
+      "named_family_ids": [
+        "necessary"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "necessitously",
+      "named_family_ids": [
+        "necessary"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "necessity",
+      "named_family_ids": [
+        "necessary"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "organization",
+      "named_family_ids": [
+        "organize"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "organizational",
+      "named_family_ids": [
+        "organize"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "organizationally",
+      "named_family_ids": [
+        "organize"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "organize",
+      "named_family_ids": [
+        "organize"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "organized",
+      "named_family_ids": [
+        "organize"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "organizer",
+      "named_family_ids": [
+        "organize"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "outrun",
+      "named_family_ids": [
+        "run"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "overrun",
+      "named_family_ids": [
+        "run"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "overvalue",
+      "named_family_ids": [
+        "value"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "overwork",
+      "named_family_ids": [
+        "work"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "perform",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "perform"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "performance",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "perform"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "performer",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "perform"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "performing",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "perform"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "play",
+      "named_family_ids": [
+        "play"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "playability",
+      "named_family_ids": [
+        "play"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "player",
+      "named_family_ids": [
+        "play"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "playful",
+      "named_family_ids": [
+        "play"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "playfully",
+      "named_family_ids": [
+        "play"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "playfulness",
+      "named_family_ids": [
+        "play"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "playmate",
+      "named_family_ids": [
+        "play"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "possibility",
+      "named_family_ids": [
+        "possible"
+      ],
+      "curated_family_ids": [
+        "possible"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "possible",
+      "named_family_ids": [
+        "possible"
+      ],
+      "curated_family_ids": [
+        "possible"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "possibleness",
+      "named_family_ids": [
+        "possible"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "possibly",
+      "named_family_ids": [
+        "possible"
+      ],
+      "curated_family_ids": [
+        "possible"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adverb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "predict",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "predict"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "predictable",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "predict"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "predictably",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "predict"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "prediction",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "predict"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "produce",
+      "named_family_ids": [
+        "produce"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "producer",
+      "named_family_ids": [
+        "produce"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "product",
+      "named_family_ids": [
+        "produce"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "production",
+      "named_family_ids": [
+        "produce"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "productive",
+      "named_family_ids": [
+        "produce"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "productivity",
+      "named_family_ids": [
+        "produce"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "react",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "act"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "reaction",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "act"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "reactivate",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "act"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "reactive",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "act"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "read",
+      "named_family_ids": [
+        "read"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "readability",
+      "named_family_ids": [
+        "read"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "readable",
+      "named_family_ids": [
+        "read"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "readably",
+      "named_family_ids": [
+        "read"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "reader",
+      "named_family_ids": [
+        "read"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "reading",
+      "named_family_ids": [
+        "read"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "reconnect",
+      "named_family_ids": [
+        "connect"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "reconnection",
+      "named_family_ids": [
+        "connect"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "recreate",
+      "named_family_ids": [
+        "create"
+      ],
+      "curated_family_ids": [
+        "create"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "recreation",
+      "named_family_ids": [
+        "create"
+      ],
+      "curated_family_ids": [
+        "create"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "recreational",
+      "named_family_ids": [
+        "create"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "recreationally",
+      "named_family_ids": [
+        "create"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "redevelop",
+      "named_family_ids": [
+        "develop"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "redeveloped",
+      "named_family_ids": [
+        "develop"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "redevelopment",
+      "named_family_ids": [
+        "develop"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "reeducate",
+      "named_family_ids": [
+        "educate"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "reeducation",
+      "named_family_ids": [
+        "educate"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "reemployment",
+      "named_family_ids": [
+        "employ"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "reform",
+      "named_family_ids": [
+        "form"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "reformation",
+      "named_family_ids": [
+        "form"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "relearn",
+      "named_family_ids": [
+        "learn"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "reliability",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "rely"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "reliable",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "rely"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "reliably",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "rely"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "rely",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "rely"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "removable",
+      "named_family_ids": [
+        "move"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "removal",
+      "named_family_ids": [
+        "move"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "removalist",
+      "named_family_ids": [
+        "move"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "remove",
+      "named_family_ids": [
+        "move"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "reorganization",
+      "named_family_ids": [
+        "organize"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "reorganize",
+      "named_family_ids": [
+        "organize"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "replay",
+      "named_family_ids": [
+        "play"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "replayable",
+      "named_family_ids": [
+        "play"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "reproduce",
+      "named_family_ids": [
+        "produce"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "reproducible",
+      "named_family_ids": [
+        "produce"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "reproduction",
+      "named_family_ids": [
+        "produce"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "reread",
+      "named_family_ids": [
+        "read"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "rerun",
+      "named_family_ids": [
+        "run"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "responsibility",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "responsible"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "responsible",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "responsible"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "responsibly",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "responsible"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "reusability",
+      "named_family_ids": [
+        "use"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "reusable",
+      "named_family_ids": [
+        "use"
+      ],
+      "curated_family_ids": [
+        "use"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "reuse",
+      "named_family_ids": [
+        "use"
+      ],
+      "curated_family_ids": [
+        "use"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "reuseable",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "use"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "rewrite",
+      "named_family_ids": [
+        "write"
+      ],
+      "curated_family_ids": [
+        "write"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "rewriting",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "write"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "run",
+      "named_family_ids": [
+        "run"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "runner",
+      "named_family_ids": [
+        "run"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "running",
+      "named_family_ids": [
+        "run"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "runny",
+      "named_family_ids": [
+        "run"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "science",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "science"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "scientific",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "science"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "scientifically",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "science"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "scientist",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "science"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separability",
+      "named_family_ids": [
+        "separate"
+      ],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separable",
+      "named_family_ids": [
+        "separate"
+      ],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separableness",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separably",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adverb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separate",
+      "named_family_ids": [
+        "separate"
+      ],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separated",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separately",
+      "named_family_ids": [
+        "separate"
+      ],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adverb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separateness",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separatenesses",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separates",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separating",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separation",
+      "named_family_ids": [
+        "separate"
+      ],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separationism",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separationist",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separationists",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separations",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separatism",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separatist",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun",
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separatistic",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separatists",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separative",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separatively",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adverb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separativeness",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separator",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separators",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separatory",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "separatrix",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "separate"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "strength",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "strong"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "strengthen",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "strong"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "strengthening",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "strong"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "strong",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "strong"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "adverb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "strongly",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "strong"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adverb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "succeed",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "succeed"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "success",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "succeed"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "successful",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "succeed"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "successfully",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "succeed"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adverb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "successor",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "succeed"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "telecommunicate",
+      "named_family_ids": [
+        "communicate"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "telecommunication",
+      "named_family_ids": [
+        "communicate"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "telecommunicator",
+      "named_family_ids": [
+        "communicate"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "train",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "train"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "trained",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "train"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "trainee",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "train"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "trainer",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "train"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "training",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "train"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "transform",
+      "named_family_ids": [
+        "form"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "transformation",
+      "named_family_ids": [
+        "form"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "transformative",
+      "named_family_ids": [
+        "form"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unacceptable",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "accept"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unacceptably",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "accept"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unbelievable",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "believe"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "uncaring",
+      "named_family_ids": [
+        "care"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "uncomfortable",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "comfort"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "uncomfortably",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "comfort"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unconnected",
+      "named_family_ids": [
+        "connect"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "uncreative",
+      "named_family_ids": [
+        "create"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "uncreatively",
+      "named_family_ids": [
+        "create"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "uncreativeness",
+      "named_family_ids": [
+        "create"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "undecided",
+      "named_family_ids": [
+        "decide"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "underdeveloped",
+      "named_family_ids": [
+        "develop"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "underrun",
+      "named_family_ids": [
+        "run"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "undervalue",
+      "named_family_ids": [
+        "value"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "underwork",
+      "named_family_ids": [
+        "work"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "underwrite",
+      "named_family_ids": [
+        "write"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "underwriting",
+      "named_family_ids": [
+        "write"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "undeveloped",
+      "named_family_ids": [
+        "develop"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "uneducated",
+      "named_family_ids": [
+        "educate"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unemployable",
+      "named_family_ids": [
+        "employ"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unemployed",
+      "named_family_ids": [
+        "employ"
+      ],
+      "curated_family_ids": [
+        "employ"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unemployment",
+      "named_family_ids": [
+        "employ"
+      ],
+      "curated_family_ids": [
+        "employ"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unfriendly",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "friend"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "ungovernable",
+      "named_family_ids": [
+        "govern"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unhappily",
+      "named_family_ids": [
+        "happy"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unhappiness",
+      "named_family_ids": [
+        "happy"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unhappy",
+      "named_family_ids": [
+        "happy"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unhelpful",
+      "named_family_ids": [
+        "help"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unhelpfully",
+      "named_family_ids": [
+        "help"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unhelpfulness",
+      "named_family_ids": [
+        "help"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "uninformed",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "inform"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unkind",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "kind"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unknowingly",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "know"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unlearn",
+      "named_family_ids": [
+        "learn"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unlearned",
+      "named_family_ids": [
+        "learn"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unmanageable",
+      "named_family_ids": [
+        "manage"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unmoved",
+      "named_family_ids": [
+        "move"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unnecessariness",
+      "named_family_ids": [
+        "necessary"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unnecessary",
+      "named_family_ids": [
+        "necessary"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unpredictable",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "predict"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unpredictably",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "predict"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unread",
+      "named_family_ids": [
+        "read"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unreadable",
+      "named_family_ids": [
+        "read"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unreliability",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "rely"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unreliable",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "rely"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unsuccessful",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "succeed"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unsuccessfully",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "succeed"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unusable",
+      "named_family_ids": [
+        "use"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unworkable",
+      "named_family_ids": [
+        "work"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "unwritten",
+      "named_family_ids": [
+        "write"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "usability",
+      "named_family_ids": [
+        "use"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "usable",
+      "named_family_ids": [
+        "use"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "usage",
+      "named_family_ids": [
+        "use"
+      ],
+      "curated_family_ids": [
+        "use"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "use",
+      "named_family_ids": [
+        "use"
+      ],
+      "curated_family_ids": [
+        "use"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "useful",
+      "named_family_ids": [
+        "use"
+      ],
+      "curated_family_ids": [
+        "use"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "usefully",
+      "named_family_ids": [
+        "use"
+      ],
+      "curated_family_ids": [
+        "use"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "usefulness",
+      "named_family_ids": [
+        "use"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "useless",
+      "named_family_ids": [
+        "use"
+      ],
+      "curated_family_ids": [
+        "use"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "uselessly",
+      "named_family_ids": [
+        "use"
+      ],
+      "curated_family_ids": [
+        "use"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "uselessness",
+      "named_family_ids": [
+        "use"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "user",
+      "named_family_ids": [
+        "use"
+      ],
+      "curated_family_ids": [
+        "use"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "valuable",
+      "named_family_ids": [
+        "value"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "valuably",
+      "named_family_ids": [
+        "value"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "valuation",
+      "named_family_ids": [
+        "value"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "value",
+      "named_family_ids": [
+        "value"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "valueless",
+      "named_family_ids": [
+        "value"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "variability",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "vary"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "variable",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "vary"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "variation",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "vary"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "varied",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "vary"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "variety",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "vary"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "various",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "vary"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "vary",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "vary"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "wonder",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "wonder"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "wonderful",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "wonder"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "wonderfully",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "wonder"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "wonderment",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "wonder"
+      ],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "work",
+      "named_family_ids": [
+        "work"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "workability",
+      "named_family_ids": [
+        "work"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "workable",
+      "named_family_ids": [
+        "work"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "workaholic",
+      "named_family_ids": [
+        "work"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "worker",
+      "named_family_ids": [
+        "work"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "working",
+      "named_family_ids": [
+        "work"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "workless",
+      "named_family_ids": [
+        "work"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "workman",
+      "named_family_ids": [
+        "work"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "workwoman",
+      "named_family_ids": [
+        "work"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "writable",
+      "named_family_ids": [
+        "write"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "write",
+      "named_family_ids": [
+        "write"
+      ],
+      "curated_family_ids": [
+        "write"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "writer",
+      "named_family_ids": [
+        "write"
+      ],
+      "curated_family_ids": [
+        "write"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "writerly",
+      "named_family_ids": [
+        "write"
+      ],
+      "curated_family_ids": [],
+      "active_vocabulary_present": false,
+      "metadata_present": false,
+      "boku_pos": [],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "writing",
+      "named_family_ids": [
+        "write"
+      ],
+      "curated_family_ids": [
+        "write"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "noun",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    },
+    {
+      "word": "written",
+      "named_family_ids": [],
+      "curated_family_ids": [
+        "write"
+      ],
+      "active_vocabulary_present": true,
+      "metadata_present": true,
+      "boku_pos": [
+        "adjective",
+        "verb"
+      ],
+      "morphology_verification": null,
+      "human_decision": "pending",
+      "review_status": "not_adjudicated"
+    }
+  ]
+}

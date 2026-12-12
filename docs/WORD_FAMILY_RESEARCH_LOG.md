@@ -1305,3 +1305,10 @@
 - *Reconnection* = re- + connection (noun), not reconnect + -ion; *connectable* = connect + -able; *unconnected* = un- + connected.
 - Updated the combined produce/connect case study and primary evidence ledger. These corrections preserve immediate bases and distinguish participial forms from direct verb derivatives.
 - All human decisions remain pending; no graph or vocabulary data changed.
+
+
+## 2026-12-12: Evidence ledger count refresh after follow-up source checks
+
+- Named-family evidence ledger now contains 331 source records across 31 pending notes.
+- Curated-only evidence ledger remains at 98 source records across 24 pending notes.
+- Combined total: 429 source records across 55 family-specific notes. No human decision was changed.

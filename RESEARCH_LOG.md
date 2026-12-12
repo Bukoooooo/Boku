@@ -694,3 +694,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Added `docs/LEXICAL_POS_VALIDATION_PROGRESS_2026-12-12.md` as a durable index of targeted spot-check batches and remaining work.
 - The handoff records the completed priority-family checks, the 65-spelling dataset reconciliation (14 present with POS metadata; 51 absent), and the next row-level coverage tasks.
 - It explicitly preserves the pending-human-decision boundary, keeps all source-attested-but-absent words out of active Boku, and reiterates that `main` and production data remain untouched.
+
+
+## 2026-12-12 | Full named and curated lexical coverage revalidation
+
+- Added `docs/FULL_NAMED_AND_CURATED_LEXICAL_COVERAGE_REVALIDATION_2026-12-12.md` after independently recomputing all 31 named-family groups and all 40 curated groups against the active vocabulary and metadata.
+- Reconfirmed 332/332 named lemmas (148 present, 184 absent), 254/254 curated lemmas (188 present, 66 absent), and 483 unique combined spellings (261 active, 222 absent).
+- Reconfirmed five metadata-only words in the 483-word union (`differ`, `rely`, `wonderful`, `knowledge`, `knowledgeable`); zero active union words lack metadata; the full metadata file has 557 metadata-only entries; only two morphology records are marked verified.
+- Compared all 483 joined rows to the existing machine audit, including family membership, active status, metadata presence, and exact POS labels: **zero differences**. No vocabulary, metadata, graph, approvals, production data, or `main` changes.

@@ -101,3 +101,17 @@ Five forms are active and all five have POS metadata. Twenty-one are absent from
 - [Wiktionary: workwoman](https://en.wiktionary.org/wiki/workwoman)
 - [Wiktionary: workless](https://en.wiktionary.org/wiki/workless)
 - [Wiktionary: worklessness](https://en.wiktionary.org/wiki/worklessness)
+
+
+## Expanded exact-inventory addendum (2026-12-12)
+
+A broader 80-form inventory was reconciled against the same branch snapshot (vocabulary.json blob 24748b12af356bd3e65ab2fd35c411a7eadcfecb; word-metadata.json blob 1ece540d0e49e6449339f90f694cc4792bdd6038). This extends, rather than replaces, the original 26-form source-led case study above.
+
+- 80 unique candidates checked.
+- 11 active vocabulary entries, all with POS metadata: work (noun, verb), worker (noun), workplace (noun), working (adjective, noun, verb), workshop (noun), works (noun), network (noun, verb), framework (noun), homework (noun), fieldwork (noun), and paperwork (noun).
+- 69 candidates absent from both active vocabulary and metadata.
+- No metadata-only candidates.
+
+The expanded inventory confirms that several compound nouns are already active (homework, fieldwork, paperwork, framework, network) and must be represented as compound/lexicalized formations, not flattened into a suffixal derivation chain. Works is a noun entry and must not be mistaken for the regular third-person singular verb without POS/sense distinction. The original report's five active matches were accurate for its original 26-form sample; this addendum reports the larger inventory and includes the additional active forms found there.
+
+No vocabulary, metadata, memberships, graph edges, approvals, production data, or main changes.

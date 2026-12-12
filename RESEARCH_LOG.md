@@ -1805,3 +1805,16 @@ Added `docs/HOLD_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 118 candidates
 ## 2026-12-12: keep-family lexical and POS audit
 
 Added `docs/KEEP_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 139 candidates. Four active: `keep`, `keeping`, `keeper`, `housekeeper`; all have POS metadata. No metadata-only candidates. Report records Old English cepan, keeper agent noun, housekeeper/bookkeeper compounds and back-formations, and fortified keep as a separate lexical branch. No production changes.
+
+
+## 2026-12-12: build-family lexical and POS audit
+
+Added `docs/BUILD_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 75 candidates. Five active: `build`, `built`, `building`, `builder`, `buildup`; all have POS metadata. Report records Old English byldan from bold “house,” built's -t past participle, builder agent noun, and buildup from build up. No production changes.
+
+## 2026-12-12: break-family lexical and POS audit
+
+Added `docs/BREAK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 151 candidates. Six active: `break`, `broke`, `broken`, `breakthrough`, `breakdown`, `breakfast`; all have POS metadata. Report records Old English brecan, strong paradigm, breakfast as break + fast, and breakthrough/breakdown from phrasal verbs. No production changes.
+
+## 2026-12-12: grow-family lexical and POS audit
+
+Added `docs/GROW_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 119 candidates. Three active: `grow`, `growing`, `growth`; all have POS metadata. Report records Old English growan, grow/grew/grown, growth + -th, and grower as a missing agent noun. No production changes.

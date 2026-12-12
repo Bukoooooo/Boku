@@ -111,11 +111,26 @@ shared_directed = mp & up
 shared_undirected = {tuple(sorted(p)) for p in mp} & {tuple(sorted(p)) for p in up}
 reverse_only = sum(1 for a,b in mp if (b,a) in up and (a,b) not in up)
 m_only, u_only = mp-up, up-mp
+def canonical_pos(tag):
+    return {"J": "ADJ", "R": "ADV"}.get(tag, tag)
+
+def canonical_affix(affix):
+    return affix.strip().strip("-").casefold()
+
 shared_analysis_different = 0
+shared_analysis_match = 0
 for pair in shared_directed:
-    m_pos_affix = {(f"{a}:{b}", affix) for a,b,affix,_typ in ma.get(pair, set())}
-    u_analyses = ua.get(pair, set())
-    if m_pos_affix and u_analyses and not (m_pos_affix & u_analyses):
+    m_analyses = {
+        (f"{canonical_pos(a)}:{canonical_pos(b)}", canonical_affix(affix))
+        for a,b,affix,_typ in ma.get(pair, set())
+    }
+    u_analyses = {
+        (pos_change.replace("ADJ", "ADJ").replace("ADV", "ADV"), canonical_affix(affix))
+        for pos_change,affix in ua.get(pair, set())
+    }
+    if m_analyses and u_analyses and (m_analyses & u_analyses):
+        shared_analysis_match += 1
+    elif m_analyses and u_analyses:
         shared_analysis_different += 1
 
 report = {
@@ -128,6 +143,7 @@ report = {
         "morphynet_only_directed_pairs": len(m_only),
         "unimorph_only_directed_pairs": len(u_only),
         "morphynet_pairs_with_reverse_only_match": reverse_only,
+        "shared_pairs_with_exact_normalized_pos_affix_match": shared_analysis_match,
         "shared_pairs_with_no_exact_pos_affix_analysis_match": shared_analysis_different,
         "interpretation": "Pair overlap measures lexical relation agreement only. It is not independent corroboration until source lineage is established; POS, affix, type and duplicate analyses remain source-specific."
     },
@@ -135,6 +151,7 @@ report = {
         "morphynet_pairs_with_multiple_analyses": m["pairs_with_multiple_analyses"],
         "unimorph_pairs_with_multiple_analyses": u["pairs_with_multiple_analyses"],
         "shared_pairs_with_pos_affix_disagreement": shared_analysis_different,
+        "shared_pairs_with_normalized_analysis_match": shared_analysis_match,
         "reversed_direction_only_pairs": reverse_only,
         "malformed_rows_total": m["malformed_rows"] + u["malformed_rows"],
         "automatic_approval": False
@@ -152,6 +169,7 @@ lines = [
     f"- MorphyNet-only directed pairs: {len(m_only):,}",
     f"- UniMorph-only directed pairs: {len(u_only):,}",
     f"- Reverse-direction-only matches: {reverse_only:,}",
+    f"- Shared pairs with normalized POS/affix agreement: {shared_analysis_match:,}",
     f"- Shared pairs with POS/affix disagreement: {shared_analysis_different:,}",
     "",
     "## Interpretation", "",

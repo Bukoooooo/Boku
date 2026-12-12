@@ -1119,3 +1119,10 @@
 - Added [CURATED_FAMILY_RELATION_TYPE_REVIEW_2026-12-12.md](CURATED_FAMILY_RELATION_TYPE_REVIEW_2026-12-12.md), synthesizing relation-boundary findings across all 40 curated groups.
 - The synthesis recommends a layered WordCard display: direct English derivatives first; inflections/participles separately; historical borrowings/shared roots, compounds/blends, and rare/technical forms in labelled related-word sections.
 - This is a design/research recommendation only. No curated family list or production UI was changed.
+
+
+## 2026-12-12: Full act curated-group boundary review
+
+- Completed the 14-member curated `act` group review, adding *actress*, *react*, *reaction*, and *reactive* alongside earlier *acted*, *acting*, *actionable*, and *reactivate*.
+- Key boundary: *actress* is actor + -ess; *react* has distinct “respond” and “perform again” senses; *reaction* is re- + the noun *action* (modeled on French/Latin), not automatically react + -ion; *reactive* is react + -ive.
+- Updated the case study and primary source ledger; all decisions remain pending. No active data changed.

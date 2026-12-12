@@ -1,0 +1,53 @@
+name: Boku dataset normalization preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/normalize_dataset_assertions.py"
+      - "research/datasets/validate_dataset_assertions.py"
+      - "schemas/dataset-assertion.schema.json"
+      - ".github/workflows/dataset-normalization-preview.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: boku-dataset-normalization-preview
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install normalization dependencies
+        run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30" "pyarrow>=18" "jsonschema>=4.23"
+
+      - name: Validate assertion schema
+        run: python research/datasets/validate_dataset_assertions.py --self-test
+
+      - name: Normalize private source datasets (aggregate-only mode)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/normalize_dataset_assertions.py
+
+      - name: Upload aggregate normalization preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-dataset-normalization-preview
+          path: |
+            dataset-audit/normalization-preview.json
+            dataset-audit/normalization-preview.md
+          if-no-files-found: error
+          retention-days: 30

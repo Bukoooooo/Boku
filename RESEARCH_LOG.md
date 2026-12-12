@@ -857,3 +857,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Preserved the French/Latin borrowing history of `responsible`; confirmed `responsibility = responsible + -ity`, `irresponsible = ir- + responsible`, and `irresponsibility = irresponsible + -ity`. Kept both adverbs as adjective-based `-ly` formations.
 - Exact active Boku lookup: `responsible#adjective`, `responsibility#noun`, and `irresponsible#adjective` are present; `responsibly`, `irresponsibly`, and `irresponsibility` are absent.
 - Updated the lexical/POS validation handoff. No vocabulary, metadata, curated membership, graph edges, human decisions, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Succeed curated-family lexical/POS audit
+
+- Added `docs/SUCCEED_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` for all seven curated forms and related forms.
+- Preserved the Latin `succedere / successus` history; distinguished the borrowed formations `successor`, `succession`, and `successive` from direct modern English derivation; mapped `successful → successfully` and `unsuccessful → unsuccessfully` as adjective-to-adverb chains.
+- Exact active Boku lookup: six of seven curated forms are present; `unsuccessfully` is absent. `succession#noun` is active, `succeeding#adjective/verb` is active, and `successive`, `successively`, `successlessness`, and `succeeded` are absent.
+- Updated the lexical/POS validation handoff. No vocabulary, metadata, curated membership, graph edges, human decisions, approvals, production data, or `main` changes.

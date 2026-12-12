@@ -633,3 +633,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Audited 65 unique spellings: 14 are present in active vocabulary and all 14 have POS metadata; 51 are absent from active vocabulary and none has a POS metadata record in this snapshot.
 - Added `docs/LEXICAL_POS_SPOT_CHECK_BOKU_DATASET_RECONCILIATION_2026-12-12.md` with per-lemma active-vocabulary status and exact Boku POS labels. This distinguishes external lexical evidence from actual dictionary inclusion and prevents absent forms from being treated as searchable WordCard entries.
 - Retained all immediate-base and sense ambiguities from the source notes; no candidate was imported, no family edge or human decision was approved, and no production data or `main` was changed.
+
+
+## 2026-12-12 | Nation-family lexical/POS spot-check
+
+- Added `docs/NATION_FAMILY_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` for `multinationally`, `nationalistic`, `internationalist`, and `denationalization`.
+- Verified the immediate-base chains `multinational + -ly`, `nationalist + -ic`, and `international + -ist`; retained adjective/noun distinctions for `internationalist`.
+- Preserved the competing `denationalization` analyses (`de- + nationalization` versus the noun related to `denationalize`) and the historical French pathway rather than selecting an unsupported single edge.
+- Cross-checked all four against the Boku lexical coverage snapshot: all are absent from active vocabulary and POS metadata, with human decisions still pending. No words, POS records, edges, approvals, production data, or `main` changes.

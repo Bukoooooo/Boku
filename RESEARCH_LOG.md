@@ -2043,3 +2043,8 @@ Added `docs/COMPLEX_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 93 candidat
 ## 2026-12-12: Put-family lexical and POS audit
 
 Verified `docs/PUT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` on the research branch. The report audits 86 candidates and records active entries with POS metadata, including `put`, `putative`, `input`, `output`, `reputation`, `disreputable`, `computer`, `impute`, and `deputy`. It distinguishes inflectional forms, lexicalized input/output formations, and spelling-based false positives. Research-only; no production or `main` changes.
+
+
+## 2026-12-12: named-family graph-gap and participle-boundary follow-up
+
+Added `docs/NAMED_FAMILY_GRAPH_GAPS_AND_PARTICIPLE_BOUNDARIES_2026-12-12.md` from the successful run #1291 audit. The 31 named families contain 332 expected spellings; 328 occur in the exploratory graph. The four absent forms are `disorganized`, `underdeveloped`, `redeveloped`, and `mismanaged`; exact Boku coverage shows all four absent from active vocabulary and POS metadata. Oxford/Cambridge evidence identifies the first two as lexical adjectives and the latter two as inflected participle forms. The `necessary`, `form`, and `develop` families span multiple exploratory clusters and remain separate pending review. No production changes.

@@ -27,6 +27,8 @@
 | information | noun | Late 14th century, from Old French *informacion* and Latin *informationem*, a noun of action from *informare*. | Borrowing/history relation, not automatically English inform + -ation. |
 | informative | adjective | 1650s, from Medieval Latin *informativus*, from Latin *informatus*, past participle of *informare*. | Latin borrowing; not automatically an English inform + -ative formation. |
 | misinformation | noun | 1580s for “action of misinforming,” 1660s for “wrong or false information,” from mis- + information. | Explicit prefixal noun from information#noun. |
+| informed | participle / adjective | Past-participial adjective from inform, attested from the 1540s. | Inflectional participle with lexicalized adjective sense; keep POS/sense separate. |
+| uninformed | adjective | un- + the past participle of inform. | Prefix-plus-participle form, not a simple un- + inform verb derivative. |
 
 | conform | verb | Mid-14th century, from Old French *conformer* and Latin *conformare*, com- + *formare*. | Borrowing/history relation; do not assume modern English prefixation. |
 | conformable | adjective | Late 15th century, conform + -able. | Explicit English derivative from conform#verb. |
@@ -100,3 +102,5 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [informational](https://www.etymonline.com/word/informational)
 - [misinform](https://www.etymonline.com/word/misinform)
 - [misinformation](https://www.etymonline.com/word/misinformation)
+- [informed](https://www.etymonline.com/word/informed)
+- [uninformed](https://www.etymonline.com/word/uninformed)

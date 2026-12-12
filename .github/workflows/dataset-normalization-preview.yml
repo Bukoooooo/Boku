@@ -41,7 +41,7 @@ permissions:
 
 concurrency:
   group: boku-dataset-normalization-preview
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   preview:

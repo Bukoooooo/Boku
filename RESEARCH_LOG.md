@@ -791,3 +791,12 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Exact Boku lookup confirms all twelve are active and all twelve have POS metadata. This is lexical coverage only, not edge approval.
 - Clarified the separate branches `separate → separatist → separatistic` and `separation → separationist/separationism`; retained `separatrix` and `separative` as historical borrowings and kept the immediate segmentation of `separability` provisional.
 - Updated the lexical/POS progress index. No application data, POS records, family memberships, graph edges, approvals, or `main` changes.
+
+
+## 2026-12-12 | Possible-family remaining derivatives lexical/POS follow-up
+
+- Added `docs/POSSIBLE_FAMILY_REMAINING_DERIVATIVES_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` for `impossibly`, `impossibility`, `possibleness`, and `impossibleness`.
+- Confirmed `impossibly` as an adverb from `impossible + -ly`; `impossibleness` as a noun from `impossible + -ness`; and preserved the French/Latin borrowing ambiguity alongside the surface English analysis of `impossibility`.
+- Historic dictionary evidence establishes `possibleness` as a noun, but its earliest cited etymologies point to Latin/French forms rather than a clearly demonstrated modern English `possible + -ness` coinage.
+- Exact Boku lookup: all four targets are absent from active vocabulary and POS metadata; `possible#adjective/noun`, `impossible#adjective/noun`, and `possibility#noun` are active.
+- Updated the lexical/POS validation progress index. No words, metadata, edges, approvals, production data, or `main` changes.

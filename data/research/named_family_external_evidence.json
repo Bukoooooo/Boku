@@ -1225,6 +1225,26 @@
           "source_name": "Wiktionary: carer",
           "url": "https://en.wiktionary.org/wiki/carer",
           "claim": "Wiktionary explicitly analyzes English carer as care + -er and defines it as a person who regularly looks after another person."
+        },
+        {
+          "source_name": "Wiktionary: carefully",
+          "url": "https://en.wiktionary.org/wiki/carefully",
+          "claim": "Carefully is an adverb formed from careful + -ly; its historical form is inherited from Old English."
+        },
+        {
+          "source_name": "Wiktionary: carefulness",
+          "url": "https://en.wiktionary.org/wiki/carefulness",
+          "claim": "Carefulness is a noun equivalent to careful + -ness, with an Old English antecedent."
+        },
+        {
+          "source_name": "Wiktionary: carelessly",
+          "url": "https://en.wiktionary.org/wiki/carelessly",
+          "claim": "Carelessly is an adverb formed from careless + -ly."
+        },
+        {
+          "source_name": "Wiktionary: caring",
+          "url": "https://en.wiktionary.org/wiki/caring",
+          "claim": "Caring is from care + -ing; the adjective sense follows from the verb."
         }
       ]
     },
@@ -1254,6 +1274,46 @@
           "source_name": "Online Etymology Dictionary: helper",
           "url": "https://www.etymonline.com/word/helper",
           "claim": "Helper is an agent noun from help."
+        },
+        {
+          "source_name": "Wiktionary: helpfully",
+          "url": "https://en.wiktionary.org/wiki/helpfully",
+          "claim": "Helpfully is an adverb formed from helpful + -ly."
+        },
+        {
+          "source_name": "Wiktionary: helpfulness",
+          "url": "https://en.wiktionary.org/wiki/helpfulness",
+          "claim": "Helpfulness is a noun formed from helpful + -ness."
+        },
+        {
+          "source_name": "Wiktionary: helplessly",
+          "url": "https://en.wiktionary.org/wiki/helplessly",
+          "claim": "Helplessly is an adverb formed from helpless + -ly."
+        },
+        {
+          "source_name": "Wiktionary: helplessness",
+          "url": "https://en.wiktionary.org/wiki/helplessness",
+          "claim": "Helplessness is a noun formed from helpless + -ness."
+        },
+        {
+          "source_name": "Wiktionary: unhelpful",
+          "url": "https://en.wiktionary.org/wiki/unhelpful",
+          "claim": "Unhelpful is formed from un- + helpful."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: unhelpful",
+          "url": "https://www.etymonline.com/word/unhelpful",
+          "claim": "Unhelpful is un- + helpful; unhelpfully and unhelpfulness are listed as related forms."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: unhelpfully",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/unhelpfully",
+          "claim": "Unhelpfully is classified as an adverb; this source supports POS, not its immediate morphological base."
+        },
+        {
+          "source_name": "Wiktionary: helpless",
+          "url": "https://en.wiktionary.org/wiki/helpless",
+          "claim": "Helpless is help + -less and is semantically distinct from unhelpful."
         }
       ]
     },

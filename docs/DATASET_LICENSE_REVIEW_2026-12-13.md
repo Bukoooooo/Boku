@@ -1,0 +1,88 @@
+# Boku Dataset License and Redistribution Review
+
+**Date:** 2026-12-13  
+**Scope:** Research assessment of source-license obligations before any dataset-derived assertions are copied into Boku's public website or repository.  
+**Status:** Risk register, not legal advice or a final legal opinion.
+
+## Executive finding
+
+The eight research datasets do not share one license. They include CC0, CC BY 4.0, CC BY-SA 3.0 and Open Software License 1.1. Etymology-DB also distinguishes CC BY-SA 3.0 for its data from Apache 2.0 for its code. Boku's GitHub repository currently has no declared repository-level license (GitHub reports `license: null`; no root `LICENSE` file was found).
+
+**Do not publish the normalized candidate assertions as one unqualified dataset or relabel all of them under a single Boku license.** Keep each assertion's source, license, attribution and lineage attached. CatVar-derived output should remain research-only until OSL 1.1 applicability and compatibility are reviewed.
+
+## Source license inventory
+
+| Source | License identified | Key obligations / handling | Research disposition |
+|---|---|---|---|
+| CatVar 2.1 | Open Software License 1.1 | The license text requires distributed copies of the Original Work and Derivative Works to be licensed under OSL 1.1 and contains source-code availability provisions. Whether extracted lexical clusters constitute a derivative work of this dataset is not resolved. | **Hold from public export.** Keep as internal research candidates pending legal review. |
+| MorphyNet | CC BY-SA 3.0 | Attribution, license link, indication of changes; distributed adaptations must use CC BY-SA 3.0 or an applicable same-elements license. | Preserve source attribution and share-alike status on any distributed adaptation. |
+| UniMorph English | CC BY-SA 3.0 | Same CC BY-SA obligations. Its derivation table is a near-copy/reformat of MorphyNet in this snapshot, so do not count it as independent corroboration. | Preserve its own source attribution, but keep lineage linked to MorphyNet. |
+| Fixie | CC BY-SA 3.0 | Attribution and share-alike for adaptations. Its derivational segmentation lineage derives from MorphyNet. | Keep separate source metadata and lineage; do not describe it as independent confirmation. |
+| MorphoSeg English | CC BY-SA 3.0 | Attribution, license link, changes noted; share-alike may apply to adaptations. | Keep source-specific attribution and license metadata. Extra `val` file remains excluded pending provenance. |
+| Etymology-DB data | CC BY-SA 3.0 | Attribution and share-alike for adaptations. | Keep data license distinct from the repository's code license. |
+| Etymology-DB code | Apache 2.0 | Preserve license and notices; Apache 2.0 applies to code, not automatically to the parsed data. | Do not use Apache 2.0 as the data license. |
+| Open English WordNet | CC BY 4.0 | Attribution, license link, indicate modifications; no share-alike condition. The private snapshot is an exact match to official 2025-edition. | Suitable for source-specific use if attribution and change notices are retained. |
+| Linguabase | CC0 1.0 Universal | Public-domain dedication / waiver to the extent permitted; retain provenance and quality metadata as good practice. | Lowest licensing friction; quality and duplicate review still apply. |
+| Existing Boku word-frequency compilation | CC BY 3.0, as stated in the upstream word-list README | Attribution, license link, indicate changes. Upstream README identifies Google Books Ngram English 2012-07-01 as its data source. | Retain attribution to the compilation and underlying Ngram source. |
+| Existing Simple English Dictionary data | MIT, in both the Simple English Dictionary and referenced Tushar Dictionary repositories | Include copyright and permission notices with copies or substantial portions. | Keep the MIT notices with the relevant data bundle. |
+
+## Important license distinctions
+
+### CC BY-SA 3.0
+
+CC BY-SA permits sharing and adaptation, including commercial use, subject to attribution and share-alike conditions. It distinguishes an **Adaptation** from a **Collection**: assembling separate, independent works in an unmodified collection does not automatically make the entire collection an adaptation. The correct classification of Boku's extracted lexical relations and combined database is fact-specific and is not determined by this memo.
+
+For any distributed adaptation, retain the required attribution and modification notice, include the license URI, and do not add restrictions that prevent recipients from exercising the CC BY-SA rights. Keep the CC BY-SA-derived records identifiable rather than hiding them in a single undifferentiated data file.
+
+### CC BY 4.0 and CC BY 3.0
+
+These licenses require appropriate credit, a link to the license and an indication of modifications when the material is shared. They do not impose the CC BY-SA share-alike condition. The attribution can be provided in a reasonable manner appropriate to the medium, but Boku should preserve record-level source links so an attribution page can identify which records came from which dataset.
+
+### Open Software License 1.1
+
+OSL 1.1 states that distributed copies of the Original Work and Derivative Works must be licensed under OSL 1.1, and it contains source-code availability requirements. CatVar is a lexical cluster dataset rather than ordinary application code, so the scope of those provisions for extracted cluster membership needs legal interpretation. Do not assume that OSL 1.1 can be combined with CC BY-SA-derived material under one license.
+
+### CC0 1.0
+
+CC0 is a public-domain dedication and waiver to the extent permitted by law, with a fallback license. Linguabase's CC0 status does not remove the value of preserving its provenance, source revision and model-estimate warnings.
+
+## Boku repository status
+
+- GitHub repository metadata reports no recognized license.
+- No root `LICENSE` file was found on `main`.
+- The README currently documents the word-frequency compilation as CC BY 3.0 and dictionary data as repackaged from MIT-licensed repositories.
+- A missing repository license does not cancel the source licenses attached to imported data. Code licensing and data licensing should be decided separately.
+
+## Required technical controls before public data release
+
+1. **Keep per-assertion provenance.** Retain `dataset_id`, `dataset_version`, `source_file`, `source_record_locator`, `source_record_hash`, `licence_id`, `attribution_id`, `source_url` and `lineage_group`.
+2. **Generate source-specific attribution material.** Include creator/project, dataset title, upstream URL, exact release/revision, license URI and a concise change description.
+3. **Do not apply one license to every source.** A Boku code license cannot override CC BY-SA, CC BY, OSL or MIT obligations attached to data.
+4. **Keep CatVar out of public export** until OSL 1.1 treatment is resolved.
+5. **Keep raw source datasets private.** The current workflows publish only aggregate counts and locator/hash-only review queues; continue that boundary.
+6. **Do not import unapproved candidates into production.** Licensing compliance does not imply linguistic validation.
+7. **Separate code and data notices.** If a Boku code license is chosen later, publish separate data-source and third-party license notices.
+
+## Current implementation status
+
+- The assertion schema stores a license ID, attribution ID and lineage group on every assertion.
+- The source manifest records each dataset's license and attribution.
+- The Open English WordNet snapshot is pinned to the exact 2025-edition release.
+- Etymology-DB data and code licenses are recorded separately.
+- MorphyNet, UniMorph and Fixie derivation lineage is explicitly linked to avoid false independent-source counts.
+- No raw source dataset files or normalized lexical payloads have been committed to the public Boku repository.
+- No research data has been merged into `main` or published to the live site.
+
+## Official license references
+
+- [CC BY-SA 3.0 legal code](https://creativecommons.org/licenses/by-sa/3.0/legalcode)
+- [CC BY 4.0 legal code](https://creativecommons.org/licenses/by/4.0/legalcode)
+- [CC BY 3.0 legal code](https://creativecommons.org/licenses/by/3.0/legalcode)
+- [CC0 1.0 legal code](https://creativecommons.org/publicdomain/zero/1.0/legalcode)
+- [Open Software License 1.1 (SPDX)](https://spdx.org/licenses/OSL-1.1.html)
+- [MIT License](https://opensource.org/license/mit/)
+- [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)
+
+## Decision still required
+
+Before any public data release, obtain a jurisdiction-aware legal review of (a) whether the extracted CC BY-SA relation/segmentation data are adaptations or part of a collection, (b) whether CatVar OSL 1.1 applies to the extracted cluster assertions and how it interacts with the other source partitions, and (c) the separate license to use for Boku's own code and original data. Until then, the technical pipeline should continue preserving source-specific license metadata and keep all outputs review-only.

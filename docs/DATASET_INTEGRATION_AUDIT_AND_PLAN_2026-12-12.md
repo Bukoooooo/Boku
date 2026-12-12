@@ -187,7 +187,7 @@ The full source-quality metrics are preserved in `data/research/morphynet_source
 10. **Lexical quality:** rare, technical, archaic, proper-name, abbreviation, and malformed-looking entries need dictionary and usage review.
 11. **Version mismatch:** MorphoSeg's README frontmatter, prose, file list, and archive contents do not describe one unambiguous snapshot. Do not proceed until the split manifest is reconciled.
 
-## 6. Existing Boku pipeline and assets to reuse
+## 7. Existing Boku pipeline and assets to reuse
 
 The research branch already contains substantial infrastructure that should be extended rather than replaced:
 
@@ -201,7 +201,7 @@ The existing generator excludes some malformed/self-link rows from its candidate
 
 The legacy word-family workflow has been changed to manual dispatch only so dataset research commits do not automatically restart the old broad workflow. Run #1298 was already running at the time of the direction change; the available GitHub connection has no cancellation action. Its active step is the pair-level Linguabase evidence audit, and no further manual family runs will be started.
 
-## 7. Licensing and attribution audit
+## 8. Licensing and attribution audit
 
 All three datasets declare or are reported under **Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)**. This is a usable common licence family for research and redistribution if the terms are followed, but it creates attribution and share-alike obligations for adapted dataset material. Before distributing a combined dataset, preserve notices, cite every source, link the licence, identify modifications, and ensure adapted material is made available under the applicable share-alike terms. Do not add downstream restrictions that conflict with the licence.
 
@@ -217,7 +217,7 @@ The Boku repository has no root LICENSE file. Its THIRD_PARTY_NOTICES.md records
 
 This is a source audit, not legal advice. The exact upstream Zenodo record metadata and all applicable rights should be rechecked at release time.
 
-## 8. Recommended normalized integration model
+## 9. Recommended normalized integration model
 
 Do not replace word-families.json with a merged flat list. Extend the existing research design in `docs/DIRECTED_WORD_FAMILY_SCHEMA.md` rather than creating a competing graph model: keep lexical nodes POS-specific, keep direct directed edges separate from family membership, retain `source_evidence`, `validation`, and `review_status`, and keep explicit family boundaries in `data/research/family_boundary_decisions.json`. Create a research-only staging model with separate tables/collections:
 
@@ -264,7 +264,7 @@ Do not replace word-families.json with a merged flat list. Extend the existing r
 
 A draft JSON Schema is now stored at `schemas/dataset-morphology-source-assertion.schema.json`. It distinguishes directed relations, segmentations, and affix glosses while requiring source file hashes, record identifiers, licensing, upstream lineage, and explicit review status. This is a research staging contract, not a production schema. Preserve raw source assertions unchanged. Normalized candidate records should point back to one or more raw assertions; they must never replace them.
 
-## 9. Deduplication and merge rules
+## 10. Deduplication and merge rules
 
 1. Keep a raw immutable row store for each source.
 2. Normalize case and Unicode only in a separate matching key. Preserve original capitalization and spelling.
@@ -277,7 +277,7 @@ A draft JSON Schema is now stored at `schemas/dataset-morphology-source-assertio
 9. Treat same-spelling, different-sense candidates as unresolved until sense evidence is available.
 10. Retain alternative segmentations and competing analyses in a review queue rather than choosing one silently.
 
-## 10. Proposed validation pipeline
+## 11. Proposed validation pipeline
 
 1. **Snapshot gate:** pin dataset revision, file hash, licence, citation, and schema.
 2. **Raw parse gate:** validate file encoding, column count, types, row counts, and required fields; reject malformed rows into a parse-error report.
@@ -294,7 +294,7 @@ A draft JSON Schema is now stored at `schemas/dataset-morphology-source-assertio
 13. **Export gate:** generate a research-only graph and reports. No production JSON migration until the complete audit passes and the user explicitly approves.
 14. **Reproducibility gate:** rerun from pinned inputs and confirm stable outputs and hashes.
 
-## 11. Immediate next work
+## 12. Immediate next work
 
 - Parse the MorphoSeg Parquet files with a compatible Parquet reader; reconcile the stale prose counts and the orphaned val file.
 - Compare Fixie and MorphoSeg rows against Boku vocabulary and the existing 40 family groups.
@@ -304,7 +304,7 @@ A draft JSON Schema is now stored at `schemas/dataset-morphology-source-assertio
 - Create a source-specific attribution and licensing manifest.
 - Add tests for derivation/inflection separation, surface/underlying spelling, layered derivation, duplicate pair alternatives, and unresolved analyses.
 
-## 12. Sources
+## 13. Sources
 
 - MorphyNet repository and licence: https://github.com/kbatsuren/MorphyNet
 - MorphyNet paper: https://aclanthology.org/2021.sigmorphon-1.5/

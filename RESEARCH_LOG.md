@@ -1272,3 +1272,16 @@ Added `docs/DRAW_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 76 candidates.
 ## 2026-12-12: cut-family lexical and POS audit
 
 Added `docs/CUT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 88 candidates. Four active: `cut`, `cutting`, `cutter`, `cutoff`; all have POS metadata. Report notes the invariant cut paradigm, cutter agent noun, and phrasal compounds. No production changes.
+
+
+## 2026-12-12: eat-family lexical and POS audit
+
+Added `docs/EAT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 46 candidates. Three active: `eat`, `ate`, `eating`; all have POS metadata. No metadata-only candidates. Report distinguishes irregular forms, eater, eatable, eatery and phrasal formations. No production changes.
+
+## 2026-12-12: drink-family lexical and POS audit
+
+Added `docs/DRINK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 49 candidates. Four active: `drink`, `drunk`, `drinking`, `drunkenness`; all have POS metadata. No metadata-only candidates. Report distinguishes drank/drunk inflection, drinker, drinking and drunkenness derivation. No production changes.
+
+## 2026-12-12: sleep-family lexical and POS audit
+
+Added `docs/SLEEP_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 57 candidates. Four active: `sleep`, `sleeping`, `sleepy`, `asleep`; all have POS metadata. No metadata-only candidates. Report distinguishes inflection, sleeper, sleepy/sleepless derivatives, asleep formation and compound branches. No production changes.

@@ -948,3 +948,8 @@ Added `docs/NECESSARY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Exact Bok
 ## 2026-12-12: Act family lexical/POS audit
 
 Added `docs/ACT_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. All eight seed spellings are active in Boku with POS metadata. Research distinguishes historical borrowing/cognate relationships from modern English derivation and records the transparent `active → actively` and `active → activate → activation` paths. The existing `action` record's narrow legal-action gloss is flagged for later sense review. No production data or `main` changes.
+
+
+## 2026-12-12: Happy family lexical/POS audit
+
+Added `docs/HAPPY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Exact Boku reconciliation finds four of six seed spellings active with POS metadata; `unhappily` and `unhappiness` are absent. The note distinguishes English derivation from inflection, preserves competing immediate-base analyses for `unhappily`, and flags the historical `unhap` caveat for `unhappy`. No production data or `main` changes.

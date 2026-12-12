@@ -61,9 +61,10 @@ def inspect_wordnet():
     root="Open-English-WordNet/"
     paths=list(api.list_repo_tree(repo_id=REPO,repo_type="dataset",revision=revision,recursive=True))
     entries=next((x.path for x in paths if x.path.startswith(root+"entries-") and x.path.endswith(".json")),None)
-    category=next((x.path for x in paths if x.path.startswith(root) and x.path.endswith(".json")
+    category_paths=sorted(x.path for x in paths if x.path.startswith(root) and x.path.endswith(".json")
                    and not x.path.split("/")[-1].startswith("entries-")
-                   and x.path.split("/")[-1] not in {"frames.json","metadata.json"}),None)
+                   and x.path.split("/")[-1] not in {"frames.json","metadata.json"})
+    category=category_paths[0] if category_paths else None
     out={}
     if entries:
         obj=json.load(open(local(entries),encoding="utf-8"))
@@ -77,10 +78,24 @@ def inspect_wordnet():
     if category:
         obj=json.load(open(local(category),encoding="utf-8"))
         first=next(iter(obj.values()),{})
-        out["synsets"]={"path":category,"top_level_synset_count":len(obj),
+        field_counts=Counter()
+        field_types={}
+        synset_count=0
+        for category_path in category_paths:
+            category_obj=json.load(open(local(category_path),encoding="utf-8"))
+            synset_count+=len(category_obj)
+            for record in category_obj.values():
+                if isinstance(record,dict):
+                    for key,value in record.items():
+                        field_counts[key]+=1
+                        field_types.setdefault(key,Counter())[type_name(value)]+=1
+        out["synsets"]={"representative_path":category,"category_file_count":len(category_paths),
+                        "total_synset_records":synset_count,
                         "representative_synset_shape":shape(first),
-                        "synset_record_field_names":sorted(first.keys()) if isinstance(first,dict) else [],
-                        "synset_record_field_types":{k:type_name(v) for k,v in first.items()} if isinstance(first,dict) else {}}
+                        "representative_synset_field_names":sorted(first.keys()) if isinstance(first,dict) else [],
+                        "representative_synset_field_types":{k:type_name(v) for k,v in first.items()} if isinstance(first,dict) else {},
+                        "field_presence_counts":dict(field_counts),
+                        "field_value_type_counts":{k:dict(v) for k,v in field_types.items()}}
     return out
 
 reports={

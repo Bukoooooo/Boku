@@ -56,3 +56,12 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [misgovern](https://www.etymonline.com/word/misgovern)
 - [ungovernable](https://www.etymonline.com/word/ungovernable)
 - [governing](https://www.etymonline.com/word/governing)
+
+
+## Additional named-seed form
+
+| Form | POS | Evidence / immediate base | Treatment |
+|---|---|---|---|
+| misgovernment | noun | Late 14th century, mis- + government. | English prefixal noun based on government#noun, not directly on govern#verb. |
+
+Source: [misgovernment](https://www.etymonline.com/word/misgovernment).

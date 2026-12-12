@@ -1098,3 +1098,10 @@
 - Expanded the move-family case study to include the full curated group's remaining forms: *moved*, *remover*, and *unmoved*.
 - Classified *moved* as an inflectional past/participle form, *unmoved* as un- + past participle, and *remover* as a candidate agent noun still requiring direct lexical/POS evidence.
 - Updated the primary source ledger for the participial form; all human decisions remain pending. No active vocabulary or graph data changed.
+
+
+## 2026-12-12: Completed govern curated-group form coverage
+
+- Added *governing* to the govern-family case study and source ledger as a present participle/verbal noun, with lexicalized adjective uses kept POS/sense-specific.
+- This completes the five curated `govern` group members without treating the participle as a new derivational lemma.
+- All human decisions remain pending; no vocabulary, graph, or production data changed.

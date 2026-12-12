@@ -54,3 +54,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 - Do not infer derivational edges from spelling similarity, common Latin roots, semantic relatedness, or flat family membership.
 - Preserve immediate bases, POS, senses, pronunciation differences, borrowing history, and competing analyses.
 - Keep derivation, inflection, borrowing, compounds, and blends as distinct relation types.
+
+
+## Word-level morphology annotation coverage
+
+`BOKU_WORD_MORPHOLOGY_ANNOTATION_COVERAGE_AND_VALIDATION_CONTRACT_2026-12-12.md` audits the existing `word-metadata.json` morphology field. Exactly two records currently carry morphology annotations: `beautiful` and `beautifully`, both marked verified. Their zero-based half-open offsets were checked against the exact spellings. The note distinguishes visual spelling chunks, morphological segmentation, directed derivation, family membership, and inflection; it proposes a validation contract and test cases before any broader annotation. No automatic annotation or metadata migration was performed.

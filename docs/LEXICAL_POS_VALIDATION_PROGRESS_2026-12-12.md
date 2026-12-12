@@ -363,3 +363,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Depend curated-family lexical/POS audit
 
 `DEPEND_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` reconciles all seven curated spellings: every form is active in Boku and has POS metadata. It preserves the borrowing history of *dependent* and *dependence*, the English formations *dependable = depend + -able*, *independent = in- + dependent*, *independence = independent + -ence*, and *independently = independent + -ly*. It distinguishes *dependence* from *dependency*, documents dependent/dependant spelling and POS variation, and leaves all human decisions pending. No production data or graph edges changed.
+
+
+## Happy / run / read coverage and POS audit
+
+`HAPPY_RUN_READ_FAMILY_LEXICAL_POS_COVERAGE_AUDIT_2026-12-12.md` reconciles all 24 expected lemmas: 10 are active in Boku with POS metadata and 14 are absent. It documents layered derivations, POS and sense distinctions, irregular inflection, and unresolved alternatives such as the immediate base of *unhappily*. Supporting Oxford/Cambridge and etymological evidence was added to the evidence ledger. No missing words were imported and no human decisions or edges were approved.

@@ -84,7 +84,8 @@
       "cautions": [
         "Core/full tiers overlap.",
         "word_families mixes inflections, derivations and etymological relatives; do not assign a specific relation type without validation.",
-        "Do not redistribute excluded private literary quotations."
+        "Do not redistribute excluded private literary quotations.",
+        "The scores_labels README defines sensitivity 5 as less sensitive/safer and content_rating as G/PG/PG-13/R/X/NR; null score fields are not safety approvals, and model estimates require spot checks."
       ],
       "normalization_coverage": {
         "normalized_features": [

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Aggregate-only check of duplicate Linguabase headwords across core tables."""
 from __future__ import annotations
-import json, os
+import hashlib, json, os
 from datetime import datetime, timezone
 from pathlib import Path
 import pyarrow.parquet as pq

@@ -81,8 +81,11 @@ overlap["all_five"] = len(set.intersection(*(sets[n] for n in names)))
 report={"generated_at_utc":datetime.now(timezone.utc).isoformat(),
         "source_revision":revision,"target_word_count":len(target),
         "tables":metrics,"duplicate_headword_overlap_counts":overlap,
+        "review_queue_items":len(review_items),
+        "review_queue_by_source":{name:sum(x["source_file"]==path for x in review_items) for name,(path,_,_) in paths.items()},
         "raw_lexical_forms_exported":False}
 out=Path("linguabase-duplicate-audit");out.mkdir(exist_ok=True)
-(out/"duplicate-audit.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
-(out/"duplicate-audit.md").write_text("# Linguabase duplicate-headword audit\n\n"+json.dumps(report,indent=2)+"\n",encoding="utf-8")
+(out/"duplicate-audit.json").write_text(json.dumps(report,indent=2)+"\\n",encoding="utf-8")
+(out/"duplicate-review-queue.json").write_text(json.dumps({"source_revision":revision,"items":review_items},indent=2)+"\\n",encoding="utf-8")
+(out/"duplicate-audit.md").write_text("# Linguabase duplicate-headword audit\\n\\n"+json.dumps(report,indent=2)+"\\n",encoding="utf-8")
 print(json.dumps(report,indent=2))

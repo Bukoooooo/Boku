@@ -1172,3 +1172,8 @@ Added `docs/HAVE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` covering 68 unique spel
 ## 2026-12-12: Say-family lexical and POS audit
 
 Added `docs/SAY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` covering 62 unique spellings and expressions. Six active entries (`say`, `saying`, `gainsay`, `saw`, `assay`, `essay`) were found, all with POS metadata; 56 candidates are absent from both vocabulary and metadata. Research distinguishes the irregular say paradigm, historical `gainsay`, agent/compound forms, three distinct senses of `saw`, and the French doublet relationship between `assay` and `essay`, which are not derivatives of say. No vocabulary, metadata, memberships, graph edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12: See-family lexical and POS audit
+
+Added `docs/SEE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` covering 98 unique spellings and expressions. Ten active entries were found (`see`, `saw`, `seeing`, `foreseeable`, `overlooked`, `sight`, `sights`, `insight`, `foresight`, `seem`), all with POS metadata; 86 candidates are absent from active vocabulary and metadata; `foresee` and `overlook` are metadata-only. Research distinguishes the irregular see paradigm, inherited `foresee/oversee`, the sight derivational and compound branches, sense ambiguity in `saw`, and unrelated `seem/seam/overlook` controls. No vocabulary, metadata, memberships, graph edges, approvals, production data, or `main` changes.

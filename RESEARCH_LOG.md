@@ -1636,3 +1636,16 @@ Added `docs/MOVE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 110 candidates
 ## 2026-12-12: change-family lexical and POS audit
 
 Added `docs/CHANGE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 79 candidates. Three active: `change`, `changed`, `changing`; all have POS metadata. No metadata-only candidates. Report records Old French/Late Latin history, changeable/changeless derivation and compounds. No production changes.
+
+
+## 2026-12-12: begin-family lexical and POS audit
+
+Added `docs/BEGIN_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 64 candidates. Two active: `begin`, `beginning`; both have POS metadata. No metadata-only candidates. Report records the opaque Old English be- compound, begin/began/begun paradigm, and beginner as a missing agent noun. No production changes.
+
+## 2026-12-12: end-family lexical and POS audit
+
+Added `docs/END_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 120 candidates. Four active: `end`, `ending`, `endless`, `endlessly`; all have POS metadata. No metadata-only candidates. Report distinguishes noun/verb end, regular inflection, -less/-ly derivation and compound phrases. No production changes.
+
+## 2026-12-12: finish-family lexical and POS audit
+
+Added `docs/FINISH_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 83 candidates. Two active: `finish`, `finished`; both have POS metadata. No metadata-only candidates. Report records Old French/Latin finis route, finish noun conversion, and finishing/finisher as missing entries. No production changes.

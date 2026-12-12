@@ -88,6 +88,7 @@ morpho_paths = {
 morpho_by_word = defaultdict(list)
 morpho_role_patterns = Counter()
 morpho_role_counts = Counter()
+morpho_raw_role_counts = Counter()
 morpho_target_rows = 0
 morpho_missing_roles = 0
 morpho_role_length_mismatch = 0
@@ -110,6 +111,8 @@ for split, path in morpho_paths.items():
             segments = tuple(norm(x) for x in (data["segments"][i] or []) if norm(x))
             raw_roles = data["segment_pos"][i] or []
             roles = tuple(role_morphoseg(x) for x in raw_roles)
+            for raw_role in raw_roles:
+                morpho_raw_role_counts[norm(raw_role) or "[blank]"] += 1
             if not roles:
                 morpho_missing_roles += 1
             if len(roles) != len(segments):
@@ -159,7 +162,12 @@ def queue_word(word, reason):
 
 morpho_multiplicity = Counter(len(rows) for rows in morpho_by_word.values())
 fixie_multiplicity = Counter(len(rows) for rows in fixie_by_word.values())
+for word, rows in fixie_by_word.items():
+    if len(rows) > 1:
+        queue_word(word, "multiple_fixie_analyses_for_target_word")
 for word, rows in morpho_by_word.items():
+    if len(rows) > 1:
+        queue_word(word, "multiple_morphoseg_analyses_for_target_word")
     if any(len(row["roles"]) != len(row["segments"]) for row in rows):
         queue_word(word, "morphoseg_segment_pos_length_mismatch")
 
@@ -212,7 +220,7 @@ report = {
         "path": fixie_path, "target_rows": fixie_target_rows,
         "unique_target_words": len(fixie_words), "malformed_or_unaligned_rows": fixie_malformed,
         "surface_underlying_token_count_mismatch_rows": fixie_surface_underlying_length_mismatch,
-        "words_with_multiple_rows": sum(count > 1 for count in fixie_multiplicity.values()),
+        "words_with_multiple_rows": sum(count for multiplicity, count in fixie_multiplicity.items() if multiplicity > 1),
         "max_rows_per_word": max(fixie_multiplicity, default=0),
         "row_multiplicity_distribution": {str(k): v for k, v in sorted(fixie_multiplicity.items())},
         "role_pattern_counts": dict(fixie_role_patterns.most_common())
@@ -221,10 +229,11 @@ report = {
         "official_splits": morpho_files, "target_rows": morpho_target_rows,
         "unique_target_words": len(morpho_words), "rows_without_segment_pos": morpho_missing_roles,
         "segment_pos_length_mismatch_rows": morpho_role_length_mismatch,
-        "words_with_multiple_rows": sum(count > 1 for count in morpho_multiplicity.values()),
+        "words_with_multiple_rows": sum(count for multiplicity, count in morpho_multiplicity.items() if multiplicity > 1),
         "max_rows_per_word": max(morpho_multiplicity, default=0),
         "row_multiplicity_distribution": {str(k): v for k, v in sorted(morpho_multiplicity.items())},
         "role_label_counts": dict(morpho_role_counts),
+        "raw_segment_pos_label_counts": dict(morpho_raw_role_counts),
         "role_pattern_counts": dict(morpho_role_patterns.most_common()),
         "segment_count_distribution": dict(sorted(morpho_segment_length_distribution.items(), key=lambda x: int(x[0])))
     },

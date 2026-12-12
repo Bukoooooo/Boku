@@ -6,12 +6,12 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 import pyarrow.parquet as pq
-from huggingface_hub import HfApi, hf_hub_download
+from huggingface_hub import hf_hub_download
 REPO="Gwizdo/Boku-Datasets"
+HF_REVISION="7251b0194967b607fb8126efce2d09b7c068e7ca"
 TOKEN=os.environ.get("HF_TOKEN")
 if not TOKEN: raise SystemExit("HF_TOKEN is not configured.")
-api=HfApi(token=TOKEN)
-revision=api.dataset_info(REPO).sha
+revision=HF_REVISION
 def norm(x): return " ".join(str(x or "").strip().casefold().split())
 def canonical(x): return json.dumps(x,ensure_ascii=False,sort_keys=True,default=str,separators=(",",":"))
 def digest(x): return hashlib.sha256(canonical(x).encode("utf-8")).hexdigest()

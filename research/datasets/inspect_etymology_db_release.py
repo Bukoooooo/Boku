@@ -144,6 +144,10 @@ try:
                 }
                 # Verify stable lexical IDs and nested-group parent references.
                 term_ids_by_target={}
+                exact_ids_by_form={}
+                all_english_ids=set()
+                all_english_id_to_terms={}
+                target_surface_forms={}
                 all_group_tags=set()
                 duplicate_term_id_words=0
                 for batch in pf.iter_batches(batch_size=50000,columns=["term_id","lang","term","group_tag"]):
@@ -151,10 +155,18 @@ try:
                     for term_id,lang,term,group_tag in zip(d["term_id"],d["lang"],d["term"],d["group_tag"]):
                         if group_tag is not None: all_group_tags.add(str(group_tag))
                         word=norm(term)
-                        if norm(lang)=="english" and word in target and term_id is not None:
-                            term_ids_by_target.setdefault(word,set()).add(str(term_id))
+                        if norm(lang)=="english" and term_id is not None:
+                            tid=str(term_id)
+                            all_english_ids.add(tid)
+                            all_english_id_to_terms.setdefault(tid,set()).add(word)
+                            exact_ids_by_form.setdefault(str(term),set()).add(tid)
+                            if word in target:
+                                term_ids_by_target.setdefault(word,set()).add(tid)
+                                target_surface_forms.setdefault(word,set()).add(str(term))
                 duplicate_term_id_words=sum(len(v)>1 for v in term_ids_by_target.values())
-                checked_edges=matched_edges=mismatched_edges=missing_target_ids=0
+                target_terms_with_multiple_surface_forms=sum(len(v)>1 for v in target_surface_forms.values())
+                checked_edges=matched_edges=exact_matches=normalized_variant_matches=0
+                mismatched_edges=missing_target_ids=ids_pointing_elsewhere=ids_absent_from_english=0
                 checked_parent_refs=resolved_parent_refs=missing_parent_refs=parent_pos_null=0
                 target_group_roots=0
                 for batch in pf.iter_batches(batch_size=50000,columns=[
@@ -174,17 +186,32 @@ try:
                             if parent_pos is None: parent_pos_null+=1
                         if norm(related_lang)=="english" and norm(related_term) in target:
                             checked_edges+=1
-                            expected=term_ids_by_target.get(norm(related_term),set())
-                            if not expected: missing_target_ids+=1
-                            elif str(related_id) in expected: matched_edges+=1
-                            else: mismatched_edges+=1
+                            related_norm=norm(related_term)
+                            expected=term_ids_by_target.get(related_norm,set())
+                            exact_expected=exact_ids_by_form.get(str(related_term),set())
+                            if str(related_id) in exact_expected:
+                                matched_edges+=1; exact_matches+=1
+                            elif str(related_id) in expected:
+                                matched_edges+=1; normalized_variant_matches+=1
+                            else:
+                                mismatched_edges+=1
+                                if not expected: missing_target_ids+=1
+                                if str(related_id) in all_english_ids:
+                                    ids_pointing_elsewhere+=1
+                                else:
+                                    ids_absent_from_english+=1
                 report["graph_integrity"]={
                     "unique_target_english_terms_with_term_id":len(term_ids_by_target),
                     "target_terms_with_multiple_term_ids":duplicate_term_id_words,
+                    "target_terms_with_multiple_surface_forms_after_normalization":target_terms_with_multiple_surface_forms,
                     "target_english_edges_to_boku_words_checked":checked_edges,
                     "related_term_id_matches":matched_edges,
+                    "related_term_id_exact_form_matches":exact_matches,
+                    "related_term_id_normalized_variant_matches":normalized_variant_matches,
                     "related_term_id_mismatches":mismatched_edges,
                     "related_boku_terms_without_subject_term_id":missing_target_ids,
+                    "mismatched_ids_resolving_to_other_english_terms":ids_pointing_elsewhere,
+                    "mismatched_ids_absent_from_english_subject_index":ids_absent_from_english,
                     "distinct_group_tags_in_entire_dataset":len(all_group_tags),
                     "target_group_roots_with_null_related_term":target_group_roots,
                     "target_parent_tag_references_checked":checked_parent_refs,

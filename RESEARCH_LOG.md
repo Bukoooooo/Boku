@@ -687,3 +687,10 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Added `docs/BEAUTY_HAPPY_CREATE_DIFFER_EDUCATE_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` for `beautification`, `unhappily`, `recreate`, `recreation`, `procreate`, `differently`, `differentiated`, `educationally`, and `reeducation`.
 - Preserved competing immediate-base analyses for `beautification` and `unhappily`; split the two homographic senses/histories of `recreate` and `recreation`; retained the Latin borrowing history for `procreate`.
 - Confirmed Boku has `differently#adverb` and `differentiated#adjective`; the other checked forms, including `reeducation` and `re-education`, are absent from active vocabulary and POS metadata. No entries, edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Lexical/POS validation progress handoff
+
+- Added `docs/LEXICAL_POS_VALIDATION_PROGRESS_2026-12-12.md` as a durable index of targeted spot-check batches and remaining work.
+- The handoff records the completed priority-family checks, the 65-spelling dataset reconciliation (14 present with POS metadata; 51 absent), and the next row-level coverage tasks.
+- It explicitly preserves the pending-human-decision boundary, keeps all source-attested-but-absent words out of active Boku, and reiterates that `main` and production data remain untouched.

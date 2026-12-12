@@ -174,7 +174,7 @@ out_handle = open(out_path, "w", encoding="utf-8") if out_path else None
 
 def flag_review(dataset, path, row_no, raw, reason):
     review_items.append({
-        "dataset_id":dataset,"dataset_version":revision,"source_file":path,
+        "dataset_id":dataset,"dataset_version":OEWN_RELEASE_TAG if dataset == "open_english_wordnet" else revision,"source_file":path,
         "source_record_locator":f"row:{row_no}",
         "source_record_hash":stable_hash(raw),
         "reason":reason,"status":"needs_review"

@@ -1246,3 +1246,16 @@ Added `docs/STAND_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 96 candidates
 ## 2026-12-12: leave-family lexical and POS audit
 
 Added `docs/LEAVE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 81 candidates. Five active entries: `leave`, `left`, `cleave`, `cleft`, `cleavage`; all have POS metadata. Report separates leave from bereave, cleave homonyms, leaven, and left-based compounds. No production changes.
+
+
+## 2026-12-12: break-family lexical and POS audit
+
+Added `docs/BREAK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 79 candidates. Six active entries: `break`, `broke`, `broken`, `breakdown`, `breakthrough`, `breakfast`; all have POS metadata. Report distinguishes inflection, derived agent forms, phrasal compounds, and breakfast's lexicalized history. No production changes.
+
+## 2026-12-12: build-family lexical and POS audit
+
+Added `docs/BUILD_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 65 candidates. Six active entries: `build`, `built`, `building`, `builder`, `buildup`, `rebuild`; all have POS metadata. Report separates irregular inflection, agent noun, lexicalized buildup, and prefixed rebuild. No production changes.
+
+## 2026-12-12: bring-family lexical and POS audit
+
+Added `docs/BRING_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 67 candidates. Only `bring` is active and has POS metadata. No metadata-only candidates. Report records brought/brought irregular forms and warns against overgenerating phrasal verb derivatives. No production changes.

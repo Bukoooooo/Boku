@@ -165,6 +165,9 @@ try:
                                 target_surface_forms.setdefault(word,set()).add(str(term))
                 duplicate_term_id_words=sum(len(v)>1 for v in term_ids_by_target.values())
                 target_terms_with_multiple_surface_forms=sum(len(v)>1 for v in target_surface_forms.values())
+                target_terms_multiple_ids_same_surface_form=sum(
+                    len(term_ids_by_target.get(word,set()))>1 and len(forms)==1
+                    for word,forms in target_surface_forms.items())
                 checked_edges=matched_edges=exact_matches=normalized_variant_matches=0
                 mismatched_edges=missing_target_ids=ids_pointing_elsewhere=ids_absent_from_english=0
                 checked_parent_refs=resolved_parent_refs=missing_parent_refs=parent_pos_null=0
@@ -196,7 +199,10 @@ try:
                             else:
                                 mismatched_edges+=1
                                 if not expected: missing_target_ids+=1
-                                if str(related_id) in all_english_ids:
+                                id_terms=all_english_id_to_terms.get(str(related_id),set())
+                                if related_norm in id_terms:
+                                    missing_target_ids+=0
+                                elif id_terms:
                                     ids_pointing_elsewhere+=1
                                 else:
                                     ids_absent_from_english+=1
@@ -204,6 +210,7 @@ try:
                     "unique_target_english_terms_with_term_id":len(term_ids_by_target),
                     "target_terms_with_multiple_term_ids":duplicate_term_id_words,
                     "target_terms_with_multiple_surface_forms_after_normalization":target_terms_with_multiple_surface_forms,
+                    "target_terms_with_multiple_ids_but_one_surface_form":target_terms_multiple_ids_same_surface_form,
                     "target_english_edges_to_boku_words_checked":checked_edges,
                     "related_term_id_matches":matched_edges,
                     "related_term_id_exact_form_matches":exact_matches,

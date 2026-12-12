@@ -1428,3 +1428,16 @@ Added `docs/SINK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 67 candidates.
 ## 2026-12-12: sit-family lexical and POS audit
 
 Added `docs/SIT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 86 candidates. Three active: `sit`, `sitting`, `babysitter`; all have POS metadata. No metadata-only candidates. Report records sit/sat, sitter, babysit/babysitter and phrasal compounds. No production changes.
+
+
+## 2026-12-12: hide-family lexical and POS audit
+
+Added `docs/HIDE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 59 candidates. Four active: `hide`, `hidden`, `hiding`, `hideous`; all have POS metadata. Report distinguishes concealment hide from hideous, which is an unrelated French borrowing, and flags animal-hide/land-hide homonyms. No production changes.
+
+## 2026-12-12: hit-family lexical and POS audit
+
+Added `docs/HIT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 77 candidates. Only `hit` is active and has POS metadata. No metadata-only candidates. Report notes the invariant hit/hit/hit paradigm and separates compounds/phrase formations. No production changes.
+
+## 2026-12-12: hurt-family lexical and POS audit
+
+Added `docs/HURT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 44 candidates. Only `hurt` is active and has POS metadata. No metadata-only candidates. Report notes invariant forms, hurtful and unhurt derivatives, and uncertainty around hurt's deeper origin. No production changes.

@@ -1649,6 +1649,16 @@ body.layout-three-panel #wordBrowsePanel #wordList .browse-empty{grid-column:1/-
   </div>
  </div>
 </section>
+<div id="collectionModal" class="collection-modal hidden" role="dialog" aria-modal="true" aria-labelledby="collectionModalTitle">
+ <div class="collection-dialog">
+  <div class="browse-heading"><h2 id="collectionModalTitle">Add to a collection</h2><button type="button" id="collectionModalClose" aria-label="Close">✕</button></div>
+  <p id="collectionModalDescription">Choose one or more collections for the selected words.</p>
+  <div id="collectionPickerList" class="collection-picker-list"></div>
+  <div class="collection-create-row"><input id="collectionNewName" type="text" maxlength="60" placeholder="Name a new collection"><button type="button" id="collectionCreateSave" class="primary">Create</button></div>
+  <div class="actions"><button type="button" id="collectionApply" class="primary">Add words</button><button type="button" id="collectionCancel">Cancel</button></div>
+  <p id="collectionModalFeedback" aria-live="polite"></p>
+ </div>
+</div>
 </main>
 <aside class="layout-side-panel" id="layoutSidePanel" aria-label="Study shortcuts">
  <div class="side-panel-card"><span class="side-panel-eyebrow">BOKU WORKSPACE</span><h2>Your learning desk</h2><p>Keep your dictionary, word discovery and practice tools close while you study.</p></div>
@@ -4751,14 +4761,5 @@ if ('serviceWorker' in navigator) {
 })();
 </script>
 
-<div id="collectionModal" class="collection-modal hidden" role="dialog" aria-modal="true" aria-labelledby="collectionModalTitle">
- <div class="collection-dialog">
-  <div class="browse-heading"><h2 id="collectionModalTitle">Add to a collection</h2><button type="button" id="collectionModalClose" aria-label="Close">✕</button></div>
-  <p id="collectionModalDescription">Choose one or more collections for the selected words.</p>
-  <div id="collectionPickerList" class="collection-picker-list"></div>
-  <div class="collection-create-row"><input id="collectionNewName" type="text" maxlength="60" placeholder="Name a new collection"><button type="button" id="collectionCreateSave" class="primary">Create</button></div>
-  <div class="actions"><button type="button" id="collectionApply" class="primary">Add words</button><button type="button" id="collectionCancel">Cancel</button></div>
-  <p id="collectionModalFeedback" aria-live="polite"></p>
- </div>
-</div>
+
 </body></html>

@@ -11,10 +11,10 @@
 | management | noun | 1590s, from manage + -ment. | Explicit English noun of action from manage. |
 | manager | noun | 1580s, agent noun from manage. | Explicit English agent noun. |
 | managerial | adjective | 1767, from manager + -ial. | Explicit formation from the noun manager, not directly from manage. |
-| managerially | adverb | Listed as a related form under managerial. | Candidate managerial#adjective → managerially#adverb; verify exact lexical/POS record. |
+| managerially | adverb | Wiktionary explicitly gives managerial + -ly. | Direct managerial#adjective → managerially#adverb. |
 | manageable | adjective | 1590s, from manage + -able. | Explicit English formation. |
 | manageability | noun | 1813, from manageable + -ity. | Explicit adjective-to-noun formation. |
-| unmanageable | adjective | Listed as a related form under manageable. | Candidate un- + manageable; verify exact lexical/POS row. |
+| unmanageable | adjective | Wiktionary explicitly gives un- + manageable. | Direct prefixal formation from manageable#adjective. |
 | mismanage | verb | 1680s, from mis- + manage. | Explicit prefixal verb. |
 | mismanagement | noun | 1660s, from mis- + management. | Explicit prefixal noun based on management, attested before mismanage. |
 | mismanaged | participle/adjective | Related form under mismanage. | Participial/lexicalized adjective; distinguish inflection from a separate lemma. |
@@ -55,3 +55,5 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [manageability](https://www.etymonline.com/word/manageability)
 - [mismanage](https://www.etymonline.com/word/mismanage)
 - [mismanagement](https://www.etymonline.com/word/mismanagement)
+- [managerially](https://en.wiktionary.org/wiki/managerially)
+- [unmanageable](https://en.wiktionary.org/wiki/unmanageable)

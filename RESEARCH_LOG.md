@@ -1127,3 +1127,8 @@ Added `docs/SEND_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 45 unique s
 ## 2026-12-12: Keep-family lexical and POS audit
 
 Added `docs/KEEP_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 47 unique spellings/expressions: four active entries (`keep`, `keeping`, `keeper`, `housekeeper`), all with POS metadata; 43 absent; no metadata-only candidates. Research separates irregular `kept`, agentive `keeper`, compounds `housekeeper` / `bookkeeper`, unusual compound `keepsake`, possible back-formation in `housekeeping`, and phrasal forms. No production data, graph edges, approvals, or `main` changes.
+
+
+## 2026-12-12: Look-family lexical and POS audit
+
+Added `docs/LOOK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 53 unique spellings/expressions: four active vocabulary entries (`look`, `looking`, `lookout`, `overlooked`), all with POS metadata; 48 absent from active vocabulary; `overlook` is metadata-only. Research distinguishes inflection, the inherited base, agent noun `looker`, `over- / out- + look` formations, phrase-derived `lookout`, `onlooker` built on `looker`, compounds, and phrasal verbs. No vocabulary, metadata, memberships, graph edges, approvals, production data, or `main` changes.

@@ -859,8 +859,8 @@ def main():
         json.dumps({"source_revision":revision,"items":review_items},indent=2,ensure_ascii=False)+"\n",
         encoding="utf-8")
     (OUT/"candidate-form-hashes.json").write_text(json.dumps({
-        "source_revision":resolved_revision,
-        "scope":scope,
+        "source_revision":revision,
+        "scope":NORMALIZATION_SCOPE,
         "target_word_count":len(TARGET_WORDS),
         "hash_algorithm":"sha256(normalized_form)",
         "unique_non_target_forms_union":sorted(candidate_form_hashes_union),

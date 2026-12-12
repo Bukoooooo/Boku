@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-12  
 **Research branch:** `research/word-family-expansion-2026-12-09`  
-**Overall progress:** **43%**  
+**Overall progress:** **45%**  
 **Mode:** Dataset integration; manual word-family expansion is paused.
 
 ## Direction change and preservation
@@ -18,10 +18,10 @@
 | Task | Status | Progress |
 |---|---|---:|
 | 1. Pause manual family investigations and preserve findings | Automatic push trigger paused; one pre-existing run remains in progress | 90% |
-| 2. Inspect all three datasets and documentation | MorphyNet and Fixie inspected; MorphoSeg README/schema inspected; Parquet row parsing pending | 65% |
+| 2. Inspect all three datasets and documentation | MorphyNet and Fixie inspected; MorphoSeg current split hashes/schema verified; Parquet row parsing pending | 75% |
 | 3. Audit licensing and attribution | Declared licences and attribution requirements recorded; combined-release compatibility review remains | 70% |
-| 4. Analyse formats, coverage, quality and limitations | MorphyNet and Fixie content profiled; MorphoSeg binary analysis pending | 50% |
-| 5. Compare with Boku vocabulary, families and morphology data | MorphyNet exact join and candidate sidecars complete; Fixie/MorphoSeg row-level joins pending | 55% |
+| 4. Analyse formats, coverage, quality and limitations | MorphyNet and Fixie content profiled; MorphoSeg version/split identity reconciled, row-level content pending | 60% |
+| 5. Compare with Boku vocabulary, families and morphology data | MorphyNet exact join complete; Fixie family sample cross-check complete; full Fixie/MorphoSeg joins pending | 60% |
 | 6. Identify overlap, missing data, conflicts and unsupported relations | MorphyNet pair conflicts and Boku coverage gaps recorded; segmentation disagreements pending | 45% |
 | 7. Design safe combination and deduplication | Initial normalized model and merge rules drafted; row-preserving candidate sidecar generated | 45% |
 | 8. Preserve attribution and evidence per relationship | Source manifest and row-level source provenance committed; Fixie/MorphoSeg row IDs pending | 60% |
@@ -47,7 +47,7 @@
 
 ## Blocking items
 
-1. Install/use a Parquet-capable environment to inspect all MorphoSeg splits and the extra val file.
+1. Install/use a Parquet-capable environment to inspect all MorphoSeg rows and identify the unlisted extra val file.
 2. Reconcile the exact MorphoSeg version, split manifest, and dataset-card mismatch.
 3. Perform exact word-level and relation-level joins for Fixie and MorphoSeg against Boku.
 4. Separate true independent evidence from shared Wiktionary/MorphyNet lineage.

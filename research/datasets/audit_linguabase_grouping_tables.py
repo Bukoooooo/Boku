@@ -58,7 +58,7 @@ table_names=("categories","category_antonyms","opposite_pairs")
 results=[]
 review_items=[]
 metadata_fields={"scope","difficulty","sensitivity","rating","content_rating","verdict","type","subcategory","audience","audience_profile","sensitivity_topic","sensitivity_innuendo","cultural_scope"}
-member_field_names={"members","members_core","members_loose","words","items","pool_a","pool_b","left_members","right_members","opposites","opposite_members","terms"}
+member_field_names={"members","members_core","members_loose","words","items","pool_a","pool_b","left_members","right_members","opposites","opposite_members","topic_a_members","topic_b_members","terms"}
 endpoint_field_names={"word","left","right","word_a","word_b","term_a","term_b","source_word","target_word"}
 
 for table in table_names:

@@ -165,8 +165,13 @@ def self_test(schema):
     validator = Draft202012Validator(schema)
     validator.validate(a)
     validator.validate(build_assertion(row,1,"a"*64,{"word"},"conflict")[0])
+    empty = ["id1","English","word","derived_from",None,None,"",1,None,None,None]
+    empty_assertion, empty_structural = build_assertion(empty,3,"c"*64,{"word"},"missing_related_term")
+    assert not empty_structural and "object" not in empty_assertion
+    assert empty_assertion["validation"]["status"] == "insufficient_evidence"
+    validator.validate(empty_assertion)
     return {"direction_rules":True,"structural_group_rule":True,"language_preservation":True,
-            "schema_fixtures_valid":True}
+            "empty_endpoint_review_rule":True,"schema_fixtures_valid":True}
 
 def main():
     ap = argparse.ArgumentParser()

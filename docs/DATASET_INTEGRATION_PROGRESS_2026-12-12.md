@@ -311,3 +311,8 @@ The successful general normalization artifact's 2,758 review rows are exactly 2,
 The successful Fixie/MorphoSeg audit's 1,786 review items split into 1,014 shared-word surface-segmentation differences, 685 words with multiple MorphoSeg analyses, 81 rows with missing segment-role labels, 20 exact-surface role conflicts, 15 unresolved role alignments and one segment/role length mismatch. Categories can overlap within a queue item; do not sum reason labels as unique words.
 
 Current research branch comparison is 331 commits ahead and one commit behind main; the single main-only commit is the independent Boku Pulse theme change. No synchronization was performed.
+
+
+## Open English WordNet relation-target coverage verified (2026-12-13)
+
+The final general normalization run `49039902871` completed successfully with 771,594 candidate assertions and the same aggregate counts as the prior preview. It explicitly counted 131,098 OEWN relation-target references: all 131,098 resolved to a synset with lexical sense records, with zero missing targets. Within Boku scope, 256,471 sense-linked relation pairs were examined; 2,119 same-lemma pairs were intentionally skipped, leaving 254,352 semantic-relation assertions. The 104,506 out-of-scope sense pairs were not emitted. No OEWN missing-target review items were generated.

@@ -11,6 +11,22 @@ on:
           - all
         default: boku
         required: true
+      family_tier:
+        description: "Linguabase family source tier"
+        type: choice
+        options:
+          - core
+          - full
+        default: core
+        required: true
+      family_mode:
+        description: "Linguabase family edge direction scope"
+        type: choice
+        options:
+          - target_anchors
+          - either_endpoint
+        default: target_anchors
+        required: true
   push:
     branches:
       - research/dataset-integration-2026-12-12
@@ -50,6 +66,8 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           NORMALIZATION_SCOPE: ${{ inputs.scope || 'boku' }}
+          LINGUABASE_FAMILY_TIER: ${{ inputs.family_tier || 'core' }}
+          LINGUABASE_FAMILY_MODE: ${{ inputs.family_mode || 'target_anchors' }}
         run: python research/datasets/normalize_dataset_assertions.py
 
       - name: Upload aggregate normalization preview

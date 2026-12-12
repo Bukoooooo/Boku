@@ -283,3 +283,10 @@ Across 7,353 two-part single-affix segmentations:
 The Fixie-specific review queue therefore has 2,359 items. Combined with 2,242 multi-analysis pair groups, four MorphyNet self-edges and one MorphyNet-only pair, the current relation review queue contains 4,606 items. Queue entries contain hashes and private source row locators, not lexical forms.
 
 This refined classification supersedes the earlier broad rule that treated any affix with a derivational class entry as derivational. It preserves the ambiguity of polyfunctional affixes such as those used in both inflection and derivation.
+
+
+## Full-corpus preview and Boku-scoped default
+
+An exploratory aggregate-only full-corpus pass produced 23,509,169 candidate assertions before the later sense-level semantic relation and per-assertion schema-validation additions. Linguabase's broad word-family table alone expanded to 19,132,165 pair candidates, demonstrating that treating every broad family relative as an immediate Boku candidate would create an impractically large and semantically mixed review surface.
+
+The normalizer therefore defaults to the union of Boku's current vocabulary and curated family words. It still scans the source data needed for coverage/reconciliation, but emits candidate assertions only when at least one endpoint is in that target set. Full-corpus candidate generation remains available through the normalization workflow's explicit `all` scope option. This does not discard or alter any private source data.

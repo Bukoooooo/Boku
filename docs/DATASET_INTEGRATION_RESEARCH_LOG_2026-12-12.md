@@ -692,3 +692,16 @@ Run `49038572284` completed successfully. The aggregate artifact reports **771,5
 Other emitted assertion groups: Fixie morpheme entries 6,260; MorphoSeg morpheme entries 13,611; MorphyNet morpheme entries 1,654. MorphyNet and UniMorph derivation counts share lineage and must not be treated as independent corroboration. The corrected Linguabase scope filter skipped 345,891 external-anchor rows and emitted only 169,180 target-anchor edges.
 
 Issue counts: 2,639 core definition rows and 117 full-fallback rows withheld due to duplicate word keys; 524 Linguabase self-relations excluded; two malformed UniMorph segmentation rows queued. The review queue contains 2,758 locator/hash-only items (2,639 core definition rows, 117 fallback rows, two malformed UniMorph rows), with no lexical forms or source payloads.
+
+
+## Fixie/MorphoSeg role reconciliation verified (2026-12-13)
+
+Run `49039462224` passed. The audit compared Fixie's 2,871 Boku-target segmentation rows (2,871 unique words; no malformed rows or surface/underlying token-count mismatches) against the official MorphoSeg splits. MorphoSeg contributes 9,550 target rows for 8,795 unique words; 685 words have multiple analyses (615 with two rows, 70 with three).
+
+- Shared target words: 2,443; Fixie-only: 428; MorphoSeg-only: 6,352.
+- Exact surface segmentation: 1,429 shared words / 1,437 row pairs; different surface segmentation: 1,014 shared words.
+- On exact pairs: 1,402 role agreements, 20 role conflicts, 15 unresolved role alignments.
+- MorphoSeg has 94 blank `segment_pos` labels across 81 target rows and one segment/role length mismatch. The role labels are Base, Prefix, Suffix and Interfix; blank labels are missing data, not an `other` role.
+- Review queue: 1,786 word-keyed items with source row locators and hashes only. No lexical forms or segmentation strings are exported, and no role is resolved automatically.
+
+Fixie derives from MorphyNet; MorphoSeg and MorphyNet both have Wiktionary lineage. Agreement is useful for reconciliation but is not fully independent corroboration.

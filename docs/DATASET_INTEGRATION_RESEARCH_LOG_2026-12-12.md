@@ -478,3 +478,16 @@ Added a provisional adapter contract to the pipeline spec. The source relation l
 The follow-up scan shows that subject-only filtering would omit a large part of the useful graph. In addition to 92,374 rows where a Boku target is the English subject, there are 244,568 rows where a Boku target is the English related endpoint. Of those, 238,093 have a subject that is not a Boku English target; 202,780 of those subjects are English and 35,313 are in other languages. The union of subject-target and related-endpoint-only rows is 330,467 rows, 3.58 times the subject-only count.
 
 The related-endpoint-only rows are concentrated in `has_prefix_with_root` (82,140), `compound_of` (38,638), `has_prefix` (25,720), `has_suffix` (24,559), `etymologically_related_to` (15,576), `borrowed_from` (14,020), and `cognate_of` (11,091), among others. This includes words that use a Boku target as a root or affix, so it may be useful for discovering derived forms. However, preserve the source's direction and relation type; do not reverse or merge these automatically into a WordCard family group. A unique-word union and expanded ID audit are still running.
+
+
+## Linguabase duplicate payload structure audit (2026-12-13)
+
+A second aggregate-only pass measured which fields differ across the 13,009 queued duplicate rows. It confirms that the duplicate keys are not safely collapsible by selecting an arbitrary row:
+
+- Vocabulary: all 1,307 duplicate word groups differ in `familiarity_score`, `familiarity_rank` and `core_rank`; no other audited vocabulary field differs.
+- Associations: all 1,307 duplicate word groups have different ranked associate lists. 1,252 groups have a nonempty intersection; across groups, 31,020 list items are shared and 192,148 occur in the union. The README says list order is a ranked model estimate, so unioning would discard ranking and may conflate conflicting rankings.
+- Senses: 1,305 groups have different sense-label lists and two are identical. 787 differing groups have a nonempty intersection; 1,775 labels are shared and 11,778 occur in the union. The README describes a word's distinct sense inventory, but duplicate payload origin is unresolved; keep rows separate until the source issue is explained.
+- Safety labels: 1,284 groups conflict across one or more scalar fields; 23 are identical. Iconability differs in 1,102 groups, pop-culture in 516, kid-familiar in 377, concreteness in 350, Americana in 323 and cultural scope in 289, among other fields. These are model-estimated annotations, not safely reducible to one value.
+- Antonyms: 1,216 of 1,221 duplicate (word, axis) groups have different opposite lists; 1,109 have a nonempty intersection, with 5,999 shared and 27,729 union items. Preserve axis and per-row ratings/order; no list merge is approved.
+
+The second audit exported only aggregate field-difference counts and a locator/hash-only queue, no words or payloads. It does not identify which row is correct. The 13,009 review rows remain unresolved and all Linguabase semantic adapters remain blocked from production use.

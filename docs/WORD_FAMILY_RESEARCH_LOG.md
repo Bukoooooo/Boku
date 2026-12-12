@@ -1445,3 +1445,11 @@
 - Added Oxford/Cambridge POS corroboration for useful/usefully/usefulness, useless/uselessly/uselessness, usable/unusable, and usability.
 - Preserved layered adjective bases, usable's borrowing/reanalysis, unusable's intermediate base, and competing usability segmentations.
 - Reconfirmed five active seed forms with POS metadata and twelve absent forms. No vocabulary, metadata, membership, graph edge, or approval changed.
+
+
+## 2026-12-12: Create-family Oxford POS and creative-branch follow-up
+
+- Added [CREATE_FAMILY_OXFORD_POS_AND_CREATIVE_BRANCH_FOLLOWUP_2026-12-12.md](CREATE_FAMILY_OXFORD_POS_AND_CREATIVE_BRANCH_FOLLOWUP_2026-12-12.md).
+- Added Oxford/Cambridge POS evidence for creative, creatively, creativity, creation, and uncreative.
+- Preserved creative-based layered branches, historical borrowing for creation/creator, and recreate/recreation sense distinctions.
+- Reconfirmed six active seed forms with POS metadata and nine absent forms. No vocabulary, metadata, membership, graph edge, or approval changed.

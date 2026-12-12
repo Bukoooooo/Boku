@@ -408,3 +408,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Create-family Oxford POS and creative-branch follow-up
 
 `CREATE_FAMILY_OXFORD_POS_AND_CREATIVE_BRANCH_FOLLOWUP_2026-12-12.md` adds Oxford/Cambridge POS evidence for creative, creatively, creativity, creation, and uncreative. Exact Boku reconciliation remains six active forms with POS metadata and nine absent forms among the 15 seed spellings. The report preserves creative-based adverb/noun branches, creation/creator borrowing histories, the layered uncreative branch, and recreate/recreation sense distinctions. No words, metadata, memberships, graph edges, or approvals changed.
+
+
+## Help-family Oxford POS and layered-derivation follow-up
+
+`HELP_FAMILY_OXFORD_POS_AND_LAYERED_DERIVATION_FOLLOWUP_2026-12-12.md` adds Oxford POS corroboration for helpfully, helpfulness, helplessly, unhelpfully, and helpless, plus dictionary corroboration for related abstract nouns and agent forms. Exact Boku reconciliation remains three active forms with POS metadata and eight absent forms. The report distinguishes helpful from helpless, keeps each adverb/noun attached to its immediate adjective base, and preserves unhelpful → unhelpfully/unhelpfulness layering. No words, metadata, memberships, graph edges, or approvals changed.

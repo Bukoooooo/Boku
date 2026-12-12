@@ -4632,8 +4632,6 @@ showWordHome();render();updateDashboardStats();
 loadVocabulary();
 loadWordMetadata();
 loadWordFamilies();
-</script>
-<script>
 $('tabCollections').addEventListener('click',showCollections);
 $('collectionCreateTop').addEventListener('click',()=>{const name=prompt('Name your new collection:');if(name&&name.trim()){const c=createCollection(name);persist();activeCollectionId=c.id;renderCollections()}});
 $('collectionCreateSave').addEventListener('click',()=>{const name=$('collectionNewName').value.trim();if(!name){$('collectionModalFeedback').textContent='Enter a collection name.';return}const c=createCollection(name);$('collectionPickerList').innerHTML=customCollections.map(x=>'<label class="collection-picker-option"><input type="checkbox" value="'+esc(x.id)+'" '+(x.id===c.id?'checked':'')+'><span>'+esc(x.name)+' <small>('+x.words.length+')</small></span></label>').join('');$('collectionNewName').value='';});
@@ -4648,6 +4646,8 @@ $('collectionBack').addEventListener('click',()=>{activeCollectionId=null;render
 $('collectionDetailWords').addEventListener('click',e=>{const remove=e.target.closest('[data-collection-remove]');if(!remove)return;const [id,word]=remove.dataset.collectionRemove.split('|');const c=customCollections.find(x=>x.id===id);if(c)c.words=c.words.filter(x=>x!==word);persist();renderCollections()});
 $('collectionRename').addEventListener('click',()=>{const c=customCollections.find(x=>x.id===activeCollectionId);if(!c)return;const name=prompt('Rename collection:',c.name);if(name&&name.trim()){c.name=name.trim();persist();renderCollections()}});
 $('collectionDelete').addEventListener('click',()=>{const c=customCollections.find(x=>x.id===activeCollectionId);if(!c)return;if(confirm('Delete "'+c.name+'" and its collection list?')){customCollections=customCollections.filter(x=>x.id!==c.id);activeCollectionId=null;persist();renderCollections()}});
+</script>
+<script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Offline setup unavailable:', err)));
 }

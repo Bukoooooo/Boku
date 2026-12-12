@@ -1081,3 +1081,11 @@ Added `docs/EMPLOY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Six of fifte
 - Six active entries were confirmed, all with POS metadata; `forsake` has metadata only and no active vocabulary row.
 - Preserved irregular `take/took/taken` and compound-verb inflections, `partake` back-formation, phrase-derived compounds, and the separate history of `forsake`.
 - No vocabulary, metadata, family memberships, graph edges, human decisions, approvals, production data, or `main` changes.
+ 
+
+## 2026-12-12 | Get-family lexical/POS audit
+
+- Added `docs/GET_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` covering 32 spellings and expressions.
+- Four active vocabulary entries were found: `get` and `forget` (family members), plus unrelated controls `target` and `together`; all have POS metadata. 28 checked forms are absent from both vocabulary and metadata.
+- Preserved Old English cognate-compound histories for `beget` and `forget`, irregular strong-verb inflections, layered forget derivatives, and phrase-derived noun boundaries.
+- No vocabulary, metadata, family memberships, graph edges, human decisions, approvals, production data, or `main` changes.

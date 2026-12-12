@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Validate the Boku normalized assertion schema and optional JSONL candidate stream."""
+from __future__ import annotations
+import argparse, json, sys
+from pathlib import Path
+from jsonschema import Draft202012Validator
+
+def sample():
+    return {
+        "schema_version":"1.0.0",
+        "assertion_id":"0123456789abcdef0123456789abcdef",
+        "assertion_kind":"derivation",
+        "source":{
+            "dataset_id":"example-source","dataset_version":"test-revision",
+            "source_file":"example.tsv","source_record_locator":"row:2",
+            "source_record_hash":"a"*64,"licence_id":"CC-BY-SA-3.0",
+            "attribution_id":"Example attribution","lineage_group":"example-lineage"
+        },
+        "subject":{"form":"create","normalized_form":"create","language":"en","boku_pos":[]},
+        "object":{"form":"creation","normalized_form":"creation","language":"en","boku_pos":[]},
+        "relation":{"relation_type":"suffix","direction":"subject_to_object",
+                    "affix_surface":"ion","affix_canonical":"ion"},
+        "evidence":{"source_fields":{"base":"create","derived":"creation"},
+                    "source_pos_tags":["V","N"],"source_morphology_tags":[],
+                    "independent_source_count":1,"lineage_warning":""},
+        "validation":{"status":"candidate","checks":["source_row_parsed"],
+                      "warnings":[],"review_reason":"Test fixture only."}
+    }
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--schema",default="schemas/dataset-assertion.schema.json")
+    ap.add_argument("--jsonl")
+    ap.add_argument("--self-test",action="store_true")
+    args=ap.parse_args()
+    schema=json.loads(Path(args.schema).read_text(encoding="utf-8"))
+    Draft202012Validator.check_schema(schema)
+    validator=Draft202012Validator(schema)
+    if args.self_test:
+        validator.validate(sample())
+        bad=sample()
+        del bad["source"]["licence_id"]
+        if not list(validator.iter_errors(bad)):
+            raise SystemExit("Negative self-test failed: missing licence was accepted.")
+        bad=sample()
+        bad["validation"]["status"]="approved"
+        if not list(validator.iter_errors(bad)):
+            raise SystemExit("Negative self-test failed: unknown validation status was accepted.")
+    checked=0
+    failures=[]
+    if args.jsonl:
+        with open(args.jsonl,encoding="utf-8") as h:
+            for line_no,line in enumerate(h,1):
+                if not line.strip():
+                    continue
+                checked+=1
+                try:
+                    obj=json.loads(line)
+                    errors=sorted(validator.iter_errors(obj),key=lambda e:list(e.path))
+                    for error in errors[:10]:
+                        failures.append({"line":line_no,"path":list(error.path),"message":error.message})
+                except Exception as e:
+                    failures.append({"line":line_no,"message":str(e)})
+    if failures:
+        print(json.dumps({"checked":checked,"failures":failures[:100]},indent=2))
+        return 1
+    print(json.dumps({"schema_valid":True,"self_test":args.self_test,
+                      "assertions_checked":checked,"valid":True},indent=2))
+    return 0
+if __name__=="__main__":
+    raise SystemExit(main())

@@ -286,4 +286,4 @@ The next pass should widen each spot-check from the listed priority examples to 
 
 ## Work-family lexical/POS audit
 
-`WORK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks twenty-six spellings against exact active vocabulary/POS metadata. Six (`work`, `worker`, `workplace`, `working`, `workshop`, plus? ) are active and all have POS metadata; twenty are absent from both vocabulary and metadata. The report distinguishes noun/verb bases, `workability`'s direct `work + -ability` analysis, `unworkability`'s `un- + workability` analysis, compounds, blends, and participial forms. No production data or `main` changes.
+`WORK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks twenty-six spellings against exact active vocabulary/POS metadata. Five (`work`, `worker`, `workplace`, `working`, `workshop`) are active and all five have POS metadata; twenty-one are absent from both vocabulary and metadata. The report distinguishes noun/verb bases, `workability`'s direct `work + -ability` analysis, `unworkability`'s `un- + workability` analysis, compounds, blends, and participial forms. No production data or `main` changes.

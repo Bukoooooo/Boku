@@ -67,7 +67,7 @@ A read-only audit of current `main` confirms the existing `word-families.json` a
 
 ## Newly identified Linguabase work
 
-The inventory confirms additional unnormalized Linguabase semantic tables: antonyms (4,030,320 full rows), associations (2,056,954), sense associations (6,123,433), topics (373,382), category antonyms (197,447), opposite pairs (162,942), and senses (1,561,710). Current normalizer coverage includes definitions and broad word-family candidates only. A documentation-only workflow is inspecting the private README semantics before any adapters are designed. Do not claim full Linguabase semantic coverage yet.
+The inventory confirms additional Linguabase semantic tables: antonyms (4,030,320 full rows), associations (2,056,954), sense associations (6,123,433), topics (373,382), category antonyms (197,447), opposite pairs (162,942), and senses (1,561,710). The general morphology/definition normalizer covers definitions and broad family candidates; a separate semantic adapter for sense labels, ranked associations, antonyms and sense associations is now running with strict duplicate and sense-match safeguards. Topics, categories, category antonyms and opposite pairs remain deferred. Do not claim full Linguabase semantic coverage until the adapter artifact is verified.
 
 
 ## Linguabase semantic documentation reviewed

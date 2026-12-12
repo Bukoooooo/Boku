@@ -104,7 +104,7 @@ The current README frontmatter lists these fields:
 - source
 - subcategory
 
-This is richer than the prose description, which only mentions word and segments. The dataset viewer shows examples with a single Base segment, multi-base compounds such as play + street + -s, and complex sequences of prefixes and suffixes. The viewer also shows etymological or technical forms, spelling alternations, and proper-name-like entries. This means the resource should not be assumed to contain only common, synchronically transparent English derivatives.
+This is richer than the prose description, which only mentions word and segments. In the dataset viewer, `segment_pos` values such as Base, Prefix, and Suffix behave as segment-role labels, not grammatical POS tags for the whole word; `segment_roles` is explicitly null-typed and cannot be treated as a populated field. The dataset viewer shows examples with a single Base segment, multi-base compounds such as play + street + -s, and complex sequences of prefixes and suffixes. The viewer also shows etymological or technical forms, spelling alternations, and proper-name-like entries. This means the resource should not be assumed to contain only common, synchronically transparent English derivatives.
 
 **Important inspection limitation:** the uploaded Parquet files were inventoried and checksummed, but row-level parsing could not be completed in the current runtime because no Parquet reader is installed and package installation is unavailable. The split counts and schema above are therefore taken from the current upstream dataset metadata, not independently recounted from the binary files. The archive's Parquet files must be parsed in the next technical audit before any row-level comparison or import.
 

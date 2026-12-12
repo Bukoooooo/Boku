@@ -202,7 +202,7 @@ This is a source audit, not legal advice. The exact upstream Zenodo record metad
 
 ## 8. Recommended normalized integration model
 
-Do not replace word-families.json with a merged flat list. Create a research-only staging model with separate tables/collections:
+Do not replace word-families.json with a merged flat list. Extend the existing research design in `docs/DIRECTED_WORD_FAMILY_SCHEMA.md` rather than creating a competing graph model: keep lexical nodes POS-specific, keep direct directed edges separate from family membership, retain `source_evidence`, `validation`, and `review_status`, and keep explicit family boundaries in `data/research/family_boundary_decisions.json`. Create a research-only staging model with separate tables/collections:
 
 ### Lexical entries
 - stable internal lexeme key

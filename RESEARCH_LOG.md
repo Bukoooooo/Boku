@@ -1162,3 +1162,8 @@ Added `docs/GET_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 104 unique s
 ## 2026-12-12: Come-family lexical and POS audit
 
 Added `docs/COME_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 97 unique spellings/expressions: six active entries (`come`, `incoming`, `overcome`, `become`, `becoming`, `welcome`), all with POS metadata; 91 absent from active vocabulary, including two metadata-only records (`coming`, `comely`). Research distinguishes the inherited strong-verb paradigm, historical compounds `become` and `overcome`, `welcome` from Old English `willa + cuma`, phrase-derived `incoming`/`outcome`, and phrasal verbs. No vocabulary, metadata, memberships, graph edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12: Have-family lexical and POS audit
+
+Added `docs/HAVE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` covering 68 unique spellings and expressions. Nine active vocabulary entries were found (`have`, `has`, `had`, `haven`, `behave`, `behavior`, `behavioral`, `heaven`, `behalf`), all with POS metadata; 59 candidates are absent from both vocabulary and metadata. `heaven` and `behalf` are false-positive controls, while `haven` is an etymological boundary case, not an approved direct derivative. Research separates the irregular have paradigm, historical `behave`, the behavior derivational branch, `misbehave`, and deeper cognate hypotheses for `haft`/`heave`. No vocabulary, metadata, memberships, graph edges, approvals, production data, or `main` changes.

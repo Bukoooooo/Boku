@@ -713,6 +713,36 @@
           "source_name": "Online Etymology Dictionary: unhappiness",
           "url": "https://www.etymonline.com/word/unhappiness",
           "claim": "Unhappiness is unhappy + -ness."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: happy",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/happy",
+          "claim": "Confirms adjective POS, word-family links to happily/happiness/unhappy, and Middle English hap + -y origin."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: happily",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/happily",
+          "claim": "Confirms adverb POS and the happy word-family relationship."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: happiness",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/happiness",
+          "claim": "Confirms noun POS and happy-family relationship."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: unhappy",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/unhappy",
+          "claim": "Confirms adjective POS and contrast with happy."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: unhappily",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/unhappily",
+          "claim": "Confirms adverb POS and word-family relationship."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: unhappiness",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/unhappiness",
+          "claim": "Confirms noun POS and word-family relationship."
         }
       ]
     },
@@ -1826,6 +1856,26 @@
           "source_name": "Wiktionary: underrun",
           "url": "https://en.wiktionary.org/wiki/underrun",
           "claim": "Wiktionary explicitly analyzes underrun as under- + run and records verb and noun senses."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: runny",
+          "url": "https://www.etymonline.com/word/runny",
+          "claim": "Explicitly analyzes runny as run + -y and dates the adjective to 1817."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: overrun",
+          "url": "https://www.etymonline.com/word/overrun",
+          "claim": "Traces overrun to Old English oferyrnan and the over- + run history; includes verb and noun senses."
+        },
+        {
+          "source_name": "Cambridge Learner's Dictionary: overrun",
+          "url": "https://dictionary.cambridge.org/us/dictionary/learner-english/overrun",
+          "claim": "Confirms overrun verb POS and irregular forms overran/overrunning."
+        },
+        {
+          "source_name": "Cambridge Dictionary: overrun",
+          "url": "https://dictionary.cambridge.org/dictionary/english/overrun?topic=continue-and-last",
+          "claim": "Confirms overrun as both verb and count noun; records irregular verb forms."
         }
       ]
     },
@@ -1865,6 +1915,41 @@
           "source_name": "Wiktionary: unread",
           "url": "https://en.wiktionary.org/wiki/unread",
           "claim": "Unread is un- + read and has adjective, verb, and computing noun senses."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: readable",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/readable",
+          "claim": "Confirms adjective POS and core meanings of readable."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: readability",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/readability?q=readability",
+          "claim": "Confirms noun POS and readability meaning."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: unreadable",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/unreadable",
+          "claim": "Confirms adjective POS and distinguishes general, legibility, and computing senses."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: reread",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/reread",
+          "claim": "Confirms verb POS, repeated-reading meaning, and irregular pronunciation/inflection."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: misread",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/misread",
+          "claim": "Confirms verb POS, prefixal meaning, and irregular inflection."
+        },
+        {
+          "source_name": "Cambridge Dictionary: readably",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/readably",
+          "claim": "Confirms adverb POS and meaning."
+        },
+        {
+          "source_name": "Cambridge Dictionary: readability",
+          "url": "https://dictionary.cambridge.org/dictionary/english/readability",
+          "claim": "Confirms noun POS and meaning."
         }
       ]
     },

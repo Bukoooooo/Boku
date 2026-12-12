@@ -78,13 +78,14 @@ for table in table_names:
             "type":field_types[name],"null_rows":0,"unique_value_hashes":None,
             "list_rows":0,"list_items":0,"list_length_min":None,"list_length_max":None,
             "list_length_sum":0,"serialized_list_rows":0,"serialized_list_items":0,
-            "serialized_list_parse_status":{},"target_member_occurrences":0,"unique_target_members":0
+            "serialized_list_parse_status":{},"target_member_occurrences":0,"unique_target_members":0,"target_member_rows":0
         } for name in field_types}
         value_hashes={name:set() for name in field_types if pa.types.is_string(pf.schema_arrow.field(name).type) or pa.types.is_large_string(pf.schema_arrow.field(name).type)}
         target_members={name:set() for name in field_types}
         metadata_counts={name:Counter() for name in field_types if name.casefold() in metadata_fields}
         rating_value_counts=Counter()
         row_hashes=set()
+        table_metrics=Counter()
         duplicate_rows=0
         row_no=0
         for batch in pf.iter_batches(batch_size=5000):
@@ -96,6 +97,7 @@ for table in table_names:
                 if rh in row_hashes:
                     duplicate_rows+=1
                 row_hashes.add(rh)
+                row_target_fields=set()
                 for name,value in raw_row.items():
                     stat=field_stats[name]
                     if value is None:
@@ -135,6 +137,10 @@ for table in table_names:
                                     if candidate and candidate in TARGETS:
                                         stat["target_member_occurrences"]+=1
                                         target_members[name].add(candidate)
+                            row_target_fields.add(name)
+                            row_target_fields.add(name)
+                                    row_target_fields.add(name)
+                                        row_target_fields.add(name)
                         elif name.casefold() in member_field_names:
                             for member in value:
                                 candidate=None
@@ -186,6 +192,10 @@ for table in table_names:
                         if candidate and candidate in TARGETS:
                             stat["target_member_occurrences"]+=1
                             target_members[name].add(candidate)
+                for field_name in row_target_fields:
+                    field_stats[field_name]["target_member_rows"]+=1
+                if row_target_fields:
+                    table_metrics["rows_with_target_members"]+=1
         for name,hashes in value_hashes.items():
             field_stats[name]["unique_value_hashes"]=len(hashes)
         for name,words in target_members.items():
@@ -198,6 +208,7 @@ for table in table_names:
             "table":table,"path":path,"size_bytes":os.path.getsize(local),
             "sha256":file_sha(local),"rows":pf.metadata.num_rows,
             "columns":list(field_types),"field_stats":field_stats,
+            "table_metrics":dict(table_metrics),
             "metadata_value_counts":{name:dict(counts) for name,counts in metadata_counts.items()},
             "rating_value_counts":dict(rating_value_counts),
             "duplicate_full_rows":duplicate_rows,
@@ -208,6 +219,9 @@ report={
  "generated_at_utc":datetime.now(timezone.utc).isoformat(),
  "source_revision":REVISION,"target_word_count":len(TARGETS),
  "tables":results,
+ "target_member_hash_algorithm":"sha256(normalized_form)",
+ "target_member_hashes_union":sorted({h(word) for words in target_members.values() for word in words}),
+ "target_member_hashes_by_field":{name:sorted(h(word) for word in words) for name,words in target_members.items() if words},
  "candidate_opposite_parquet_paths":[p for p in files if "opposite" in p.casefold() and p.casefold().endswith(".parquet")],
  "review_queue_items":len(review_items),
  "raw_category_labels_or_lexical_values_exported":False,

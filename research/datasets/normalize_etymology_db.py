@@ -344,6 +344,20 @@ def main():
             "No assertion is automatically approved and no production data is modified."
         ]
     }
+    (OUT/"candidate-form-hashes.json").write_text(json.dumps({
+        "source_commit":UPSTREAM_COMMIT,
+        "source_file_sha256":file_hash,
+        "hash_algorithm":"sha256(normalized_form)",
+        "unique_non_target_english_forms_union":sorted(candidate_form_hashes),
+        "unique_non_target_english_forms_by_endpoint":{
+            key:sorted(values) for key,values in sorted(candidate_form_hashes_by_side.items())
+        },
+        "unique_non_target_english_forms_by_endpoint_and_relation":{
+            key:sorted(values) for key,values in sorted(candidate_form_hashes_by_relation.items())
+        },
+        "single_token_non_target_english_forms":sorted(candidate_single_token_hashes),
+        "multiword_non_target_english_forms":sorted(candidate_multiword_hashes)
+    },indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     (OUT/"normalization-preview.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     (OUT/"normalization-review-queue.json").write_text(json.dumps({
         "source_file":SOURCE_FILE,"source_sha256":file_hash,"items":review

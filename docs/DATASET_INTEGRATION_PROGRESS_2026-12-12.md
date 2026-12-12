@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-12  
 **Research branch:** `research/word-family-expansion-2026-12-09`  
-**Overall progress:** **41%**  
+**Overall progress:** **42%**  
 **Mode:** Dataset integration; manual word-family expansion is paused.
 
 ## Direction change and preservation
@@ -36,6 +36,8 @@
 - MorphyNet-to-Boku exact case-insensitive coverage: 10,294 of 10,865 Boku vocabulary words appear as a source or target form; 571 are not found.
 - 3,441 MorphyNet rows have both endpoints in active Boku vocabulary; these represent 3,214 normalized word pairs, with 215 pair groups carrying multiple recorded analyses. A separate 234-group conflict queue also flags self-edges, unknown POS, and reverse-pair collisions. All remain unreviewed.
 - 207 rows connect two curated family members across any groups; 132 rows connect members of the same curated group. These counts are not approvals.
+- Added `schemas/dataset-morphology-source-assertion.schema.json` as a research-only draft schema for directed relation, segmentation, and affix-gloss assertions with source hashes and review status.
+- Added `data/research/dataset_integration_case_studies_2026-12-12.json` with source-row-linked examples for layered derivation, inflection, spelling alternation, and the separation conflict.
 - Added `data/research/morphynet_boku_candidate_edges_2026-12-12.json` with all 3,441 raw candidate rows and explicit review flags, `data/research/morphynet_boku_conflict_review_queue_2026-12-12.json` with 234 flagged pair groups, and `data/research/boku_words_not_covered_by_morphynet_2026-12-12.json` with 571 uncovered Boku words.
 - 244 of the 254 unique curated family forms appear somewhere in MorphyNet.
 - Fixie segmentation CSV: 8,740 unique word forms; affix CSV: 171 sense/class records and 152 distinct labels; compact lexicon: 8,740 analyzed words, 18,280 known words without complex analyses, and 2,195 known words whose analyses are not shipped.

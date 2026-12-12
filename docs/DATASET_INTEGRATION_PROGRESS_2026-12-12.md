@@ -6,7 +6,7 @@ Private source revision: `7251b0194967b607fb8126efce2d09b7c068e7ca`
 
 ## Overall progress
 
-**52% complete**
+**58% complete**
 
 This percentage measures research and pipeline readiness, not the percentage of records imported. No production import is approved or performed.
 
@@ -32,11 +32,11 @@ This percentage measures research and pipeline readiness, not the percentage of 
 
 ## In progress
 
-- General Boku-scoped normalization run using the cleaned Linguabase core family tier and target-anchor-only default; its full aggregate artifact is not yet verified.
-- The active general preview is pinned to HF revision `7251b0194967b607fb8126efce2d09b7c068e7ca`, uses schema 1.1.0, and defaults to Linguabase core target-anchor families plus core definitions with unique full-tier fallback.
+- General Boku-scoped normalization preview completed successfully in run `49038572284`: 771,594 candidate assertions for 10,993 target words; schema validation and artifact upload passed. Aggregate-only output, no JSONL and no production import.
+- Review of the 2,758-item locator/hash-only normalization queue and reconciliation of the 771,594 candidate assertions remain in progress. The preview used HF revision `7251b0194967b607fb8126efce2d09b7c068e7ca`, schema 1.1.0, Linguabase core target-anchor families, and core definitions with unique full-tier fallback.
 - Review of the 9,319-item Etymology-DB endpoint queue and the expanded 27,185-row Linguabase duplicate queue.
 - Initial Linguabase semantic adapter for sense labels, ranked associations, antonyms and sense associations is running with duplicate-key and sense-match safeguards; topics and audience labels remain deferred.
-- MorphoSeg extra `val` provenance audit completed: the file is not an official split duplicate and remains excluded; OEWN release identity is resolved. Fixie/MorphoSeg role conflicts remain under review.
+- MorphoSeg extra `val` provenance audit completed: the file is not an official split duplicate and remains excluded. The first Fixie/MorphoSeg role audit found 1,429 exact surface-segmentation words, 1,402 role-agreement pairs and 35 role-conflict pairs; expanded multi-analysis review is underway.
 - Final deterministic deduplication, source-lineage scoring and approved graph packaging.
 
 ## Blockers and unresolved decisions
@@ -90,13 +90,13 @@ The earlier five-table Linguabase audit generated a 13,009-row locator-only queu
 
 ## Etymology-DB source recovery
 
-Located the upstream Parquet release link in `droher/etymology-db` README (dataset snapshot dated 2023-12-05, CC BY-SA 3.0; parser code Apache-2.0). The source documents 4.2M+ relationships and 31 relation types, but explicitly says individual rows are unvalidated. Its schema includes nested group tags, and README/code relation-label discrepancies need verification. A privacy-safe download/schema audit is running; no raw export is committed.
+Located the upstream Parquet release link in `droher/etymology-db` README (dataset snapshot dated 2023-12-05, CC BY-SA 3.0; parser code Apache-2.0). The source documents 4.2M+ relationships and 31 relation types, but explicitly says individual rows are unvalidated. Its schema includes nested group tags, and README/code relation-label discrepancies need verification. A privacy-safe download/schema audit completed; no raw export is committed.
 
 
-Etymology-DB is no longer blocked by a missing export: the public 2023-12-05 Parquet file downloads successfully via the documented OneDrive link with `download=1`. It is 140,335,454 bytes, SHA-256 `8328d0308f04456b2fc82ec36b49af0abd8067b72af19ec7339422645c4837e1`, 4,222,599 rows, 35 row groups. Boku coverage is 9,691/10,993 target words (88.16%) across 92,374 rows. The file has 30 observed relation types, not 31, and exposes an upstream prefix/suffix-with-root label conflation. A graph-integrity audit is pending before normalization.
+Etymology-DB is no longer blocked by a missing export: the public 2023-12-05 Parquet file downloads successfully via the documented OneDrive link with `download=1`. It is 140,335,454 bytes, SHA-256 `8328d0308f04456b2fc82ec36b49af0abd8067b72af19ec7339422645c4837e1`, 4,222,599 rows, 35 row groups. Boku coverage is 9,691/10,993 target words (88.16%) across 92,374 rows. The file has 30 observed relation types, not 31, and exposes an upstream prefix/suffix-with-root label conflation. Graph-integrity checks passed before the dedicated Etymology-DB normalization preview.
 
 
-Etymology-DB graph integrity: all 51,833 target parent-tag references resolve, and all 18,912 null-related-term rows are valid tagged group roots. 810 target terms have multiple IDs only because they have distinct surface-form variants. Of 6,475 Boku-to-Boku English edges, 6,363 related IDs match exactly; 112 are unresolved (61 have no subject record, 51 have a subject record but an absent/inconsistent related ID). A locator-only review queue is being generated; do not resolve these automatically.
+Etymology-DB graph integrity: all 51,833 target parent-tag references resolve, and all 18,912 null-related-term rows are valid tagged group roots. 810 target terms have multiple IDs only because they have distinct surface-form variants. Of 6,475 Boku-to-Boku English edges, 6,363 related IDs match exactly; 112 are unresolved (61 have no subject record, 51 have a subject record but an absent/inconsistent related ID). A 9,319-item locator/hash-only review queue was generated; do not resolve these automatically.
 
 
 Etymology-DB graph review queue is complete: 112 locator/hash-only items, split into 61 missing English subject records and 51 inconsistent related-term IDs. The queue is an artifact from run 49033574664; it contains no lexical forms and does not auto-repair endpoints.
@@ -255,3 +255,26 @@ The file is not a duplicate of an official split and is not demonstrably from th
 ## MorphoSeg extra val file comparison resolved as non-official
 
 The private HF snapshot contains an additional file `MorphoSeg-English/MorphoSeg English/val-00000-of-00001.parquet` (555,527 bytes, SHA-256 `83324245b4bd2ff75a322132a7b2cc0a9b1de7f7ae365528827d0c5f0a71ffdb`). It has 28,398 rows and only `word` and `segments` columns, unlike the official v7 splits with role/source metadata. Compared using common columns, only 2,115 row+segmentation pairs match the official train/validation/test union; 26,283 rows do not. Of 28,388 unique words, 997 are absent from official splits and 25,272 shared words have no exact segmentation match. The file is therefore not a duplicate or a simple subset of the official v7 splits. Keep it excluded until its separate source/release is identified.
+
+
+## General normalization preview verified (2026-12-13)
+
+Run `49038572284` completed successfully. The aggregate artifact reports **771,594 candidate assertions** for 10,993 target words. The schema validation step, per-assertion validation and artifact upload all passed. No assertion JSONL was written; no candidate was approved or imported.
+
+| Source / assertion kind | Count |
+|---|---:|
+| Linguabase family candidates (core target anchors) | 169,180 |
+| MorphyNet derivations | 92,107 |
+| UniMorph derivations | 92,106 |
+| UniMorph inflections | 33,545 |
+| UniMorph segmentations | 33,496 |
+| Open English WordNet definitions | 39,984 |
+| Open English WordNet semantic relations | 254,352 |
+| Linguabase definitions (core plus unique full fallback) | 9,629 |
+| MorphoSeg segmentations | 9,550 |
+| Fixie segmentations | 2,871 |
+| CatVar family candidates | 13,249 |
+
+Other emitted assertion groups: Fixie morpheme entries 6,260; MorphoSeg morpheme entries 13,611; MorphyNet morpheme entries 1,654. MorphyNet and UniMorph derivation counts share lineage and must not be treated as independent corroboration. The corrected Linguabase scope filter skipped 345,891 external-anchor rows and emitted only 169,180 target-anchor edges.
+
+Issue counts: 2,639 core definition rows and 117 full-fallback rows withheld due to duplicate word keys; 524 Linguabase self-relations excluded; two malformed UniMorph segmentation rows queued. The review queue contains 2,758 locator/hash-only items (2,639 core definition rows, 117 fallback rows, two malformed UniMorph rows), with no lexical forms or source payloads.

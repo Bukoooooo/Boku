@@ -1367,3 +1367,12 @@
 - Confirmed *recreational* is based on the leisure/refreshment noun *recreation*, with *recreationally* as a related adverb candidate.
 - Preserved the unresolved *procreate* pathway (possible back-formation from *procreation* or Latin-derived form); retained the supported *procreate → procreative* candidate.
 - Research-only. No vocabulary, POS metadata, morphology annotations, family memberships, graph edges, approvals, or production data changed.
+
+
+## 2026-12-12: Depend-family lexical/POS and immediate-base audit
+
+- Added [DEPEND_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md](DEPEND_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md).
+- Reconciled all seven curated forms against the exact lexical coverage snapshot: all seven are active Boku entries with POS metadata.
+- Preserved *depend*'s French/Latin borrowing history; *dependable = depend + -able*; *independent = in- + dependent*; *independence = independent + -ence*; and *independently = independent + -ly*.
+- Kept *dependence* as a French/Medieval Latin borrowing, distinguished it from *dependency*, and documented dependent/dependant spelling and POS distinctions.
+- Recorded *dependability*'s complex source segmentation and *dependably* as a separate adverb formation. All decisions remain pending; no vocabulary, metadata, family membership, graph edge, approval, or production data changed.

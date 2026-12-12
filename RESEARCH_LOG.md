@@ -968,3 +968,8 @@ Added `docs/DIFFERENT_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Eight of 
 ## 2026-12-12: Create family lexical/POS audit
 
 Added `docs/CREATE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Six of fifteen seed forms are active with POS metadata. The report preserves the borrowing history of `create`, `creation`, and `creator`, identifies the English `creative` and `creativity` branch, and carefully separates `recreate` "create anew" from `recreation` "refreshment/leisure". Active `recreational` is noted as lacking its immediate base in the active seed set. No production data or `main` changes.
+
+
+## 2026-12-12: Educate family lexical/POS audit
+
+Added `docs/EDUCATE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Four of thirteen seed forms are active with POS metadata; nine are absent. Research separates historical French/Latin borrowings (`education`, `educator`) from transparent English derivatives and records the `education → educational → educationally` chain, the participial adjective `uneducated`, and the `mis-`/`re-` branches. No production data or `main` changes.

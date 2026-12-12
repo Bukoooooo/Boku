@@ -1480,3 +1480,16 @@ Added `docs/STICK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 85 candidates
 ## 2026-12-12: strike-family lexical and POS audit
 
 Added `docs/STRIKE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 85 candidates. Only `strike` is active and has POS metadata. No metadata-only candidates. Report distinguishes strike/struck/stricken, striker and lexicalized strike compounds. No production changes.
+
+
+## 2026-12-12: smell-family lexical and POS audit
+
+Added `docs/SMELL_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 60 candidates. Only `smell` is active and has POS metadata. No metadata-only candidates. Report distinguishes smelled/smelt inflection, smell/smelly formation and unrelated smelt homographs. No production changes.
+
+## 2026-12-12: taste-family lexical and POS audit
+
+Added `docs/TASTE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 83 candidates. Two active: `taste`, `tasty`; both have POS metadata. No metadata-only candidates. Report records Old French/Latin route, taster agent noun, tasty/tastiness and compounds. No production changes.
+
+## 2026-12-12: touch-family lexical and POS audit
+
+Added `docs/TOUCH_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 82 candidates. Two active: `touch`, `touched`; both have POS metadata. No metadata-only candidates. Report records French/Latin origin, touched inflection, touchy uncertainty and compounds. No production changes.

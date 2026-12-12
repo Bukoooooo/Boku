@@ -368,3 +368,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Happy / run / read coverage and POS audit
 
 `HAPPY_RUN_READ_FAMILY_LEXICAL_POS_COVERAGE_AUDIT_2026-12-12.md` reconciles all 24 expected lemmas: 10 are active in Boku with POS metadata and 14 are absent. It documents layered derivations, POS and sense distinctions, irregular inflection, and unresolved alternatives such as the immediate base of *unhappily*. Supporting Oxford/Cambridge and etymological evidence was added to the evidence ledger. No missing words were imported and no human decisions or edges were approved.
+
+
+## Organize-family lexical/POS coverage audit
+
+`ORGANIZE_FAMILY_LEXICAL_POS_COVERAGE_AUDIT_2026-12-12.md` reconciles all ten expected forms: five active in Boku with POS metadata and five absent. It records Oxford POS evidence, separates organized#adjective from verb inflection, and preserves historical borrowing/alternative pathways for organization, reorganization, and disorganization. No missing words were imported and no edges were approved.

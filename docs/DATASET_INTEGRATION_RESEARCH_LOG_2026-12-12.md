@@ -461,3 +461,8 @@ The follow-up graph scan found:
 - Of 6,475 English-to-English edges connecting two Boku target words, 6,363 `related_term_id` values match an exact English subject `term_id`. The remaining 112 do not resolve in the English subject ID index: 61 related target forms have no English subject record, while 51 have a target subject record but the edge's `related_term_id` is absent/inconsistent. None of the 112 IDs resolves to a different English term. These endpoints remain review-only.
 
 A locator-only queue is being generated for the 112 unresolved ID references. No source words are exported in the queue.
+
+
+### Etymology-DB unresolved-ID review queue completed
+
+The graph-integrity audit now emits a 112-item locator-only review queue (workflow run `49033574664`, artifact `boku-etymology-db-release-audit`). It includes only upstream Parquet row locators, SHA-256 row hashes, reason and `needs_review` status; it contains no lexical forms. The 112 items split into 61 target endpoints with no English subject record and 51 target endpoints whose subject record exists but the edge's `related_term_id` is absent/inconsistent. No IDs are repaired automatically.

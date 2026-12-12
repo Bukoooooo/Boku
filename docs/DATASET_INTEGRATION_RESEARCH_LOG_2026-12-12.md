@@ -774,3 +774,8 @@ Linguabase semantic normalization run 49039638506 passed with zero schema failur
 - 4,255 duplicated (word,sense) association keys, 2,639 duplicated sense word keys, 2,639 duplicated association word keys, and 2,453 duplicated (word,axis) antonym keys, plus within-row duplicate/self items.
 
 The earlier 14,528 unmatched-sense count mixed true mismatches with duplicated-inventory blockers. The new run separates those categories; no conflicting payloads are unioned or selected. All semantic annotations remain unapproved, and the review artifact contains only source locators, hashes and reason codes.
+
+
+### CSV parser validation result
+
+Grouping audit run 49041630784 completed successfully after replacing the incorrect JSON parser with CSV-aware parsing. All 72,802 categories rows parsed; all 3,623,325 member tokens matched the declared n_members counts, producing zero review rows. The full members field contains 679,490 target-word occurrences and 10,745 unique Boku target forms. members_core and members_loose parsed on all rows with 1,329,096 and 1,353,059 items, but their target coverage is deliberately withheld until subset checks against the validated full member set are implemented. A follow-up run now includes topic_a_members/topic_b_members from opposite_pairs in target coverage counts.

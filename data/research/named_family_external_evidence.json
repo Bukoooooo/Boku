@@ -1321,8 +1321,8 @@
     {
       "family_id": "write",
       "etymological_base": "Old English writan (score, outline, write), from Proto-Germanic *writanan",
-      "interpretation": "Write is inherited from Old English writan. Writer is an Old English agent noun; writing is a verbal noun/participle; rewrite is re- + write; underwrite is Old English under- + write, a loan-translation of Latin subscribere; underwriter is an agent noun from underwrite; unwritten is un- + the past participle. Wiktionary analyzes writable as write + -able and writerly as writer + -ly.",
-      "review_recommendation": "Use write as the native anchor, with distinct agent, verbal-noun, adjective, and prefixal branches. Do not confuse written with a derivational form; it is an irregular participle that may be lexicalized in adjective use.",
+      "interpretation": "Write is inherited from Old English writan. Writer is an Old English agent noun; writing is a verbal noun/participle; rewrite is re- + write; underwrite is Old English under- + write, a loan-translation of Latin subscribere; underwriter is an agent noun from underwrite; unwritten is un- + the past participle. Wiktionary analyzes writable as write + -able and writerly as writer + -ly. Written is the irregular past participle of write; rewriting is the present participle/verbal noun of rewrite. Preserve these in inflectional and verbal-noun layers.",
+      "review_recommendation": "Use write as the native anchor, with distinct agent, verbal-noun, adjective, and prefixal branches. Do not confuse written with a derivational form; it is an irregular participle that may be lexicalized in adjective use. Keep written and rewriting as typed inflectional/verbal-noun forms, not independent suffixal derivatives.",
       "human_decision": "pending",
       "sources": [
         {
@@ -1364,6 +1364,11 @@
           "source_name": "Wiktionary: writerly",
           "url": "https://en.wiktionary.org/wiki/writerly",
           "claim": "Wiktionary explicitly analyzes writerly as writer + -ly."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: written",
+          "url": "https://www.etymonline.com/word/written",
+          "claim": "Written is the past participle of write and also has lexicalized adjective uses."
         }
       ]
     },

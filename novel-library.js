@@ -11,9 +11,9 @@
  function isLearned(bookId,word){return Array.isArray(learned[bookId])&&learned[bookId].includes(key(word))}
  function learnedCount(book){return book.entries.filter(entry=>isLearned(book.id,entry.word)).length}
  function showReading(){
-  ['wordSection','wordToolbar','topicsSection','buildSection','partPracticeSection','transformSection','cheatSection','cryptoDashboardHome'].forEach(id=>{const el=$(id);if(el)el.classList.add('hidden')});
+  ['wordSection','wordToolbar','topicsSection','buildSection','partPracticeSection','transformSection','cheatSection','cryptoDashboardHome','collectionsSection'].forEach(id=>{const el=$(id);if(el)el.classList.add('hidden')});
   $('readingSection').classList.remove('hidden');
-  ['tabWords','tabTopics','tabBrowse','tabBuild','tabPartPractice','tabTransform','tabCheat'].forEach(id=>$(id)?.classList.remove('active'));
+  ['tabWords','tabTopics','tabBrowse','tabBuild','tabPartPractice','tabTransform','tabCheat','tabCollections'].forEach(id=>$(id)?.classList.remove('active'));
   $('tabReading').classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
  }

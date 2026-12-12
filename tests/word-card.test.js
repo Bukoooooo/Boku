@@ -232,3 +232,17 @@ test('migrates favourites safely when the word array contains sparse slots', () 
   const favorites = WordCard.migrateFavorites(['v2'], words);
   assert.deepEqual(Array.from(favorites), ['just']);
 });
+
+test('WordCard offers a direct action to add a word to a custom collection', () => {
+  const record = WordCard.createRecord('beautiful', {}, { id: 'collection-test', word: 'beautiful' });
+  const html = WordCard.render(record);
+  assert.match(html, /data-collection-add="beautiful"/);
+  assert.match(html, /Add to a study collection/);
+});
+test('custom collections are persisted and selectable from Browse', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(html, /customCollections/);
+  assert.match(html, /data-collection-select=/);
+  assert.match(html, /function openCollectionPicker\(/);
+  assert.match(html, /function showCollections\(/);
+});

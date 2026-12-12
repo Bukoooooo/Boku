@@ -144,7 +144,10 @@
         "core_unique_relative_forms_hashed": 79878,
         "core_target_to_target_edges": 35848,
         "core_inbound_external_anchor_edges_optional": 1231977,
-        "full_target_anchor_edges_optional": 297887
+        "full_target_anchor_edges_optional": 297887,
+        "core_unique_new_candidate_forms_hashed": 71493,
+        "core_unique_existing_target_relative_forms_hashed": 8385,
+        "full_unique_new_candidate_forms_hashed_optional": 115632
       }
     },
     {

@@ -157,6 +157,12 @@ def queue_word(word, reason):
     for row in morpho_by_word.get(word, []):
         add_source(item["sources"], "morphoseg", f"{row['split']}:row:{row['row']}", row["hash"])
 
+morpho_multiplicity = Counter(len(rows) for rows in morpho_by_word.values())
+fixie_multiplicity = Counter(len(rows) for rows in fixie_by_word.values())
+for word, rows in morpho_by_word.items():
+    if any(len(row["roles"]) != len(row["segments"]) for row in rows):
+        queue_word(word, "morphoseg_segment_pos_length_mismatch")
+
 for word in shared_words:
     fixie_rows = fixie_by_word[word]
     morpho_rows = morpho_by_word[word]
@@ -206,12 +212,18 @@ report = {
         "path": fixie_path, "target_rows": fixie_target_rows,
         "unique_target_words": len(fixie_words), "malformed_or_unaligned_rows": fixie_malformed,
         "surface_underlying_token_count_mismatch_rows": fixie_surface_underlying_length_mismatch,
+        "words_with_multiple_rows": sum(count > 1 for count in fixie_multiplicity.values()),
+        "max_rows_per_word": max(fixie_multiplicity, default=0),
+        "row_multiplicity_distribution": {str(k): v for k, v in sorted(fixie_multiplicity.items())},
         "role_pattern_counts": dict(fixie_role_patterns.most_common())
     },
     "morphoseg": {
         "official_splits": morpho_files, "target_rows": morpho_target_rows,
         "unique_target_words": len(morpho_words), "rows_without_segment_pos": morpho_missing_roles,
         "segment_pos_length_mismatch_rows": morpho_role_length_mismatch,
+        "words_with_multiple_rows": sum(count > 1 for count in morpho_multiplicity.values()),
+        "max_rows_per_word": max(morpho_multiplicity, default=0),
+        "row_multiplicity_distribution": {str(k): v for k, v in sorted(morpho_multiplicity.items())},
         "role_label_counts": dict(morpho_role_counts),
         "role_pattern_counts": dict(morpho_role_patterns.most_common()),
         "segment_count_distribution": dict(sorted(morpho_segment_length_distribution.items(), key=lambda x: int(x[0])))

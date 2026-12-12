@@ -471,3 +471,10 @@ The graph-integrity audit now emits a 112-item locator-only review queue (workfl
 ## Etymology-DB adapter design notes
 
 Added a provisional adapter contract to the pipeline spec. The source relation labels, exact IDs, source-language labels and nested group tags will be preserved. Symmetric relations and structural group nodes are distinguished; the ambiguous `has_prefix_with_root` label is not reinterpreted. The 112 unresolved ID endpoints stay review-only. Final target scope awaits a count of rows where Boku English words occur as related endpoints.
+
+
+### Etymology-DB target scope must include either endpoint
+
+The follow-up scan shows that subject-only filtering would omit a large part of the useful graph. In addition to 92,374 rows where a Boku target is the English subject, there are 244,568 rows where a Boku target is the English related endpoint. Of those, 238,093 have a subject that is not a Boku English target; 202,780 of those subjects are English and 35,313 are in other languages. The union of subject-target and related-endpoint-only rows is 330,467 rows, 3.58 times the subject-only count.
+
+The related-endpoint-only rows are concentrated in `has_prefix_with_root` (82,140), `compound_of` (38,638), `has_prefix` (25,720), `has_suffix` (24,559), `etymologically_related_to` (15,576), `borrowed_from` (14,020), and `cognate_of` (11,091), among others. This includes words that use a Boku target as a root or affix, so it may be useful for discovering derived forms. However, preserve the source's direction and relation type; do not reverse or merge these automatically into a WordCard family group. A unique-word union and expanded ID audit are still running.

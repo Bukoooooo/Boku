@@ -53,6 +53,18 @@ def getfile(path):
 def norm(value):
     return re.sub(r"\s+", " ", str(value or "").strip().casefold())
 
+with open("vocabulary.json",encoding="utf-8") as _h:
+    _vocab=json.load(_h)
+BOKU_VOCAB_WORDS={norm(row[0]) for row in _vocab if isinstance(row,list) and row and norm(row[0])}
+with open("word-families.json",encoding="utf-8") as _h:
+    _families=json.load(_h)
+BOKU_CURATED_FAMILY_WORDS={norm(w) for group in _families.get("groups",[])
+                           for w in group.get("words",[]) if norm(w)}
+TARGET_WORDS=BOKU_VOCAB_WORDS | BOKU_CURATED_FAMILY_WORDS
+NORMALIZATION_SCOPE=os.environ.get("NORMALIZATION_SCOPE","boku").strip().casefold()
+def in_scope(*forms):
+    return NORMALIZATION_SCOPE=="all" or any(norm(x) in TARGET_WORDS for x in forms if x)
+
 def pos_map(value):
     return {"N":"noun", "V":"verb", "J":"adjective", "R":"adverb",
             "n":"noun", "v":"verb", "a":"adjective", "s":"adjective", "r":"adverb",
@@ -181,6 +193,10 @@ def morphynet():
             if not base or not derived:
                 issues["morphynet_empty_endpoint"] += 1
                 continue
+            if not in_scope(base,derived):
+                source_metrics["morphynet_rows_out_of_scope"]+=1
+                continue
+            source_metrics["morphynet_rows_in_scope"]+=1
             emit(make_assertion("morphynet", path, row_no, "\t".join(row), "derivation", base,
                 object_form=derived,
                 relation={"relation_type":typ, "direction":"subject_to_object",
@@ -247,6 +263,10 @@ def unimorph_derivations():
             if not base or not derived:
                 issues["unimorph_derivation_empty"] += 1
                 continue
+            if not in_scope(base,derived):
+                source_metrics["unimorph_derivation_rows_out_of_scope"]+=1
+                continue
+            source_metrics["unimorph_derivation_rows_in_scope"]+=1
             emit(make_assertion("unimorph", path, row_no, "\t".join(row), "derivation", base,
                 object_form=derived,
                 relation={"relation_type":"unimorph_derivation","direction":"subject_to_object",
@@ -628,6 +648,11 @@ def catvar_family_candidates():
                 for member_index,(word,pos) in enumerate(members[1:],1):
                     if norm(anchor)==norm(word):
                         continue
+                    source_metrics["catvar_cluster_edges_seen"]+=1
+                    if not in_scope(anchor,word):
+                        source_metrics["catvar_cluster_edges_out_of_scope"]+=1
+                        continue
+                    source_metrics["catvar_cluster_edges_in_scope"]+=1
                     raw=line.rstrip("\n")
                     emit(make_assertion("catvar",path,
                         f"{row_no}:member:{member_index}",raw,"family_candidate",anchor,

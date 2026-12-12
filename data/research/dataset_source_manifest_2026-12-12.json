@@ -136,7 +136,15 @@
           "category_antonyms",
           "opposite_topic_pairs",
           "category_member_index"
-        ]
+        ],
+        "family_default_tier": "core",
+        "family_default_mode": "target_anchors",
+        "core_target_anchor_edges": 169704,
+        "core_unique_directed_family_pairs": 159647,
+        "core_unique_relative_forms_hashed": 79878,
+        "core_target_to_target_edges": 35848,
+        "core_inbound_external_anchor_edges_optional": 1231977,
+        "full_target_anchor_edges_optional": 297887
       }
     },
     {

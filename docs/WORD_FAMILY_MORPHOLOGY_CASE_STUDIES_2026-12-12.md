@@ -66,3 +66,10 @@ Sources:
 - Alternative segmentations must be represented explicitly as ambiguity or competing analyses.
 - POS changes are useful evidence, but they do not independently prove derivation.
 - No edge, family, or vocabulary record is approved by this note.
+
+
+### Additional happy-family form
+
+- `unhappiness` is explicitly formed from `unhappy + -ness`, so the immediate base is the adjective `unhappy`, not directly `happy`.
+
+Source: [unhappiness](https://www.etymonline.com/word/unhappiness).

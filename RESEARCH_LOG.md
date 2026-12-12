@@ -1519,3 +1519,16 @@ Added `docs/CLOSE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 93 candidates
 ## 2026-12-12: shut-family lexical and POS audit
 
 Added `docs/SHUT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 65 candidates. Two active: `shutting`, `shutter`; both have POS metadata. No metadata-only candidates. Core lemma `shut` is absent from active vocabulary, so the report flags a missing-head review. No production changes.
+
+
+## 2026-12-12: watch-family lexical and POS audit
+
+Added `docs/WATCH_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 81 candidates. Only `watch` is active and has POS metadata. No metadata-only candidates. Report distinguishes watch (guard duty/timepiece) senses and identifies watcher/watchful as missing candidates and watch compounds. No production changes.
+
+## 2026-12-12: listen-family lexical and POS audit
+
+Added `docs/LISTEN_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 48 candidates. Two active: `listen`, `listening`; both have POS metadata. No metadata-only candidates. Report records the Old English/Germanic source and possible list influence, listener as absent, and compound expressions. No production changes.
+
+## 2026-12-12: speak-family lexical and POS audit
+
+Added `docs/SPEAK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 96 candidates. Six active: `speak`, `spoke`, `spoken`, `speaking`, `speaker`, `speech`; all have POS metadata. Report separates spoke's wheel-spoke homograph, speech's related but separate lexical branch, and speechwriting compounds. No production changes.

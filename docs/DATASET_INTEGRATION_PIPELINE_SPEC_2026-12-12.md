@@ -173,3 +173,8 @@ A dedicated aggregate-only semantic adapter is being validated separately from m
 Duplicate-key safeguards are strict: all rows for duplicated word keys in senses/associations, duplicated (word, axis) keys in antonyms, and duplicated (word, sense) keys in sense_associations are sent to review and skipped. Conflicting lists are never unioned. Empty/self/duplicate list items are review-only. Linguabase annotations remain model-derived candidates, not independent corroboration.
 
 The broad topics table is deferred to a separate topical-vocabulary workflow. Its repeated headword-sense pairs may represent distinct source-topic variants and must be preserved as separate candidates, not merged. Audience/safety score labels are not used as automatic approval gates because duplicate word keys conflict in multiple scalar fields.
+
+
+### Linguabase definition tier policy
+
+The default is `core_with_full_fallback`. For Boku-scoped processing, unique core rows are emitted; duplicate core headwords are quarantined. The full tier is consulted only for headwords absent from core, and only when that full-tier key has one row. Full-tier alternatives for words already present in core are not mixed into the default learner definition. Explicit `core` and `full` workflow options are available for research comparison.

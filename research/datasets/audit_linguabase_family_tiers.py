@@ -6,12 +6,13 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 import pyarrow.parquet as pq
-from huggingface_hub import HfApi, hf_hub_download
+from huggingface_hub import hf_hub_download
 
 REPO="Gwizdo/Boku-Datasets"
+REVISION="7251b0194967b607fb8126efce2d09b7c068e7ca"
 TOKEN=os.environ.get("HF_TOKEN")
 if not TOKEN: raise SystemExit("HF_TOKEN is not configured.")
-revision=HfApi(token=TOKEN).dataset_info(REPO).sha
+revision=REVISION
 def norm(x): return " ".join(str(x or "").strip().casefold().split())
 def hash_text(x): return hashlib.sha256(x.encode("utf-8")).hexdigest()
 with open("vocabulary.json",encoding="utf-8") as h: vocab=json.load(h)

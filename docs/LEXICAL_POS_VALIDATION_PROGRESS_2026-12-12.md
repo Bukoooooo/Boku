@@ -351,3 +351,5 @@ The next pass should widen each spot-check from the listed priority examples to 
 | Use-family derivational branch POS follow-up | `USE_FAMILY_DERIVATIONAL_BRANCH_POS_FOLLOWUP_2026-12-12.md` |
 
 | Necessary-family missing derivatives POS follow-up | `NECESSARY_FAMILY_MISSING_DERIVATIVES_POS_FOLLOWUP_2026-12-12.md` |
+
+| Beauty-family missing derivatives POS follow-up | `BEAUTY_FAMILY_MISSING_DERIVATIVES_POS_FOLLOWUP_2026-12-12.md` |

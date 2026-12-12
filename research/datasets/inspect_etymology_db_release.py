@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Download and inspect the published Etymology-DB Parquet release, aggregate-only."""
 from __future__ import annotations
-import hashlib, json, os, tempfile
+import base64, hashlib, html, json, os, re, tempfile
+from urllib.parse import urlparse
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -23,22 +24,70 @@ report={"generated_at_utc":datetime.now(timezone.utc).isoformat(),
         "data_license":"CC BY-SA 3.0","code_license":"Apache-2.0",
         "target_word_count":len(target),"raw_lexical_records_exported":False}
 out=Path("etymology-db-release-audit");out.mkdir(exist_ok=True)
+def attempt_download(url, tmp):
+    tmp.seek(0); tmp.truncate()
+    response=requests.get(url,stream=True,allow_redirects=True,timeout=(30,180),
+                          headers={"User-Agent":"Mozilla/5.0 BokuDatasetResearch/1.0"})
+    meta={"http_status":response.status_code,
+          "final_host":urlparse(response.url).netloc,
+          "content_type":response.headers.get("content-type","")}
+    response.raise_for_status()
+    digest=hashlib.sha256(); size=0
+    for chunk in response.iter_content(chunk_size=1024*1024):
+        if chunk:
+            tmp.write(chunk); digest.update(chunk); size+=len(chunk)
+    tmp.flush(); tmp.seek(0)
+    magic=tmp.read(4)
+    meta.update({"bytes":size,"sha256":digest.hexdigest(),"is_parquet":magic==b"PAR1"})
+    if magic!=b"PAR1" and size<2_000_000:
+        tmp.seek(0); body=tmp.read().decode("utf-8",errors="replace")
+        title=re.search(r"<title[^>]*>(.*?)</title>",body,re.I|re.S)
+        meta["html_title"]=html.unescape(re.sub(r"\\s+"," ",title.group(1)).strip())[:180] if title else None
+        meta["contains_download_url"]=bool(re.search(r"downloadUrl|download_url",body,re.I))
+        found=re.findall(r'"(?:downloadUrl|download_url)"\\s*:\\s*"([^"]+)"',body,re.I)
+        meta["embedded_download_candidates"]=len(found)
+        meta["_candidates"]=[html.unescape(x).replace("\\u0026","&").replace("\\/", "/") for x in found[:5]]
+    response.close()
+    return meta
+
 try:
     with tempfile.NamedTemporaryFile(prefix="etymology-db-",suffix=".parquet") as tmp:
-        response=requests.get(PARQUET_URL,stream=True,allow_redirects=True,timeout=(30,180))
-        response.raise_for_status()
-        digest=hashlib.sha256(); size=0
-        for chunk in response.iter_content(chunk_size=1024*1024):
-            if chunk:
-                tmp.write(chunk); digest.update(chunk); size+=len(chunk)
-        tmp.flush()
-        report["download"]={"status":"downloaded","bytes":size,
-                            "sha256":digest.hexdigest(),
-                            "content_type":response.headers.get("content-type","")}
-        tmp.seek(0)
-        if size<8 or tmp.read(4)!=b"PAR1":
-            report["download"]["status"]="not_parquet_or_unavailable"
-            report["download"]["note"]="The published share link did not return a Parquet file."
+        share_token=base64.urlsafe_b64encode(PARQUET_URL.encode()).decode().rstrip("=")
+        candidates=[
+            ("share_link",PARQUET_URL),
+            ("share_link_download",PARQUET_URL+"&download=1"),
+            ("share_link_download_web0",PARQUET_URL+"&download=1&web=0"),
+            ("onedrive_share_api",f"https://api.onedrive.com/v1.0/shares/u!{share_token}/root/content")
+        ]
+        attempts=[]; downloaded=False
+        for label,url in candidates:
+            meta=attempt_download(url,tmp)
+            attempts.append({"method":label,**{k:v for k,v in meta.items() if not k.startswith("_")}})
+            if meta.get("is_parquet"):
+                downloaded=True
+                report["download"]={"status":"downloaded","method":label,
+                                    "bytes":meta["bytes"],"sha256":meta["sha256"],
+                                    "content_type":meta["content_type"],
+                                    "final_host":meta["final_host"]}
+                break
+            for embedded in meta.get("_candidates",[]):
+                try:
+                    extra=attempt_download(embedded,tmp)
+                    attempts.append({"method":label+"_embedded_download",**{k:v for k,v in extra.items() if not k.startswith("_")}})
+                    if extra.get("is_parquet"):
+                        downloaded=True
+                        report["download"]={"status":"downloaded","method":label+"_embedded_download",
+                                            "bytes":extra["bytes"],"sha256":extra["sha256"],
+                                            "content_type":extra["content_type"],
+                                            "final_host":extra["final_host"]}
+                        break
+                except Exception as exc:
+                    attempts.append({"method":label+"_embedded_download","error_type":type(exc).__name__})
+            if downloaded: break
+        report["download_attempts"]=attempts
+        if not downloaded:
+            report["download"]={"status":"not_parquet_or_unavailable",
+                                "note":"All documented OneDrive share/download routes returned non-Parquet content."}
         else:
             tmp.seek(0)
             pf=pq.ParquetFile(tmp.name)

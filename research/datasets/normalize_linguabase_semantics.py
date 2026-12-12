@@ -137,6 +137,9 @@ def main():
     duplicate_meta={"senses":senses_meta,"associations":assoc_meta,
       "antonyms":antonym_meta,"sense_associations":sense_assoc_meta}
     senses_by_word=defaultdict(set)
+    senses_by_word_all=defaultdict(set)
+    unique_sense_words=set()
+    duplicate_sense_words={key[0] for key in dup_senses}
     sense_counts=Counter()
     path=SOURCE_PATHS["senses"]
     pf=pq.ParquetFile(fetch(path)); row_no=0
@@ -147,9 +150,13 @@ def main():
             if norm(word) not in TARGETS: continue
             raw={"word":word,"sense_labels":labels}
             rh=row_hash(raw)
+            for label in labels:
+                if str(label or "").strip():
+                    senses_by_word_all[norm(word)].add(norm(label))
             if (norm(word),) in dup_senses:
                 review.append(review_item(path,row_no,raw,"duplicate_word_key_with_conflicting_sense_payload",rh))
                 continue
+            unique_sense_words.add(norm(word))
             seen=set()
             for ordinal,label in enumerate(labels,1):
                 if not str(label or "").strip():
@@ -253,13 +260,35 @@ def main():
                 if norm(word) not in TARGETS: continue
                 raw={"word":word,"sense":sense,"associates":items}
                 rh=row_hash(raw)
-                key=(norm(word),norm(sense))
+                word_key=norm(word); sense_key=norm(sense)
+                if sense_key in senses_by_word_all.get(word_key,set()):
+                    counts["raw_union_sense_label_matches"]+=1
+                else:
+                    counts["raw_union_sense_label_unmatched"]+=1
+                key=(word_key,sense_key)
                 if key in dup_sense_assoc:
                     review.append(review_item(path,row_no,raw,"duplicate_word_sense_key_with_conflicting_association_lists",rh))
                     counts["duplicate_rows_skipped"]+=1; continue
-                if norm(sense) not in senses_by_word.get(norm(word),set()):
+                if word_key in duplicate_sense_words:
+                    if sense_key in senses_by_word_all.get(word_key,set()):
+                        reason="sense_inventory_word_key_duplicated_label_present_in_conflicting_rows"
+                    else:
+                        reason="sense_inventory_word_key_duplicated_label_absent_from_all_rows"
+                    review.append(review_item(path,row_no,raw,reason,rh))
+                    counts["duplicate_inventory_rows_skipped"]+=1
+                    counts["unmatched_sense_rows"]+=1
+                    continue
+                if word_key not in unique_sense_words:
+                    review.append(review_item(path,row_no,raw,"word_missing_sense_inventory",rh))
+                    counts["missing_sense_inventory_rows"]+=1
+                    counts["unmatched_sense_rows"]+=1
+                    continue
+                if sense_key not in senses_by_word.get(word_key,set()):
                     review.append(review_item(path,row_no,raw,"sense_label_not_in_unique_word_sense_inventory",rh))
-                    counts["unmatched_sense_rows"]+=1; continue
+                    counts["unique_inventory_label_mismatch_rows"]+=1
+                    counts["unmatched_sense_rows"]+=1
+                    continue
+                counts["matched_unique_inventory_rows"]+=1
                 local_seen=set()
                 for rank,item in enumerate(items,1):
                     obj=str(item or "").strip(); key_obj=norm(obj)

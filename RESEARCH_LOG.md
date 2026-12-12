@@ -849,3 +849,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Preserved the chronology that `prediction` predates the English verb `predict`; Etymonline treats `predict` as a possible back-formation from `prediction` or a Latin-based form. Kept `predictable → predictably` and `unpredictable → unpredictably` as layered chains, and kept `predicted` / `predicting` inflectional.
 - Exact active Boku lookup: `predict#verb`, `prediction#noun`, `predictable#adjective`, and `unpredictable#adjective` are present; `predictably` and `unpredictably` are absent. Related forms were separately checked.
 - Updated the lexical/POS validation handoff. No vocabulary, metadata, curated membership, graph edges, human decisions, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Responsible curated-family lexical/POS audit
+
+- Added `docs/RESPONSIBLE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` for the five curated forms and the related noun `irresponsibility`.
+- Preserved the French/Latin borrowing history of `responsible`; confirmed `responsibility = responsible + -ity`, `irresponsible = ir- + responsible`, and `irresponsibility = irresponsible + -ity`. Kept both adverbs as adjective-based `-ly` formations.
+- Exact active Boku lookup: `responsible#adjective`, `responsibility#noun`, and `irresponsible#adjective` are present; `responsibly`, `irresponsibly`, and `irresponsibility` are absent.
+- Updated the lexical/POS validation handoff. No vocabulary, metadata, curated membership, graph edges, human decisions, approvals, production data, or `main` changes.

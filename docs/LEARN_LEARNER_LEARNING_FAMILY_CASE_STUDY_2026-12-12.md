@@ -60,3 +60,12 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [learnability](https://en.wiktionary.org/wiki/learnability)
 - [learnedness](https://en.wiktionary.org/wiki/learnedness)
 - [learnedly](https://en.wiktionary.org/wiki/learnedly)
+
+
+## 2026-12-12 lexical/POS follow-up
+
+- **Learnability** is explicitly *learn + -ability* (noun), not *learnable + -ity*. [learnability](https://en.wiktionary.org/wiki/learnability)
+- **Learnable** is *learn + -able* (adjective), with a noun use for something that can be learned. Keep its POS records separate. [learnable](https://en.wiktionary.org/wiki/learnable)
+- **Learnedness** is *learned + -ness* (noun). The adjective **learned** meaning “having knowledge gained by study” is historically a past-participial adjective from *learn* in its former transitive sense “teach”; the same spelling is also the modern past tense/past participle. Preserve the adjective sense separately from the inflectional verb form. [learnedness](https://en.wiktionary.org/wiki/learnedness) · [learned](https://en.wiktionary.org/wiki/learned) · [Etymonline: learned](https://www.etymonline.com/word/learned)
+- **Unlearned** must not be treated as a single transparent form. Wiktionary distinguishes an older adjective meaning “ignorant/not taught,” a separate participial adjective meaning “not acquired by learning,” and a verb form of *unlearn*. Etymonline likewise notes its older “ignorant” sense from *un- + learned* and a later “not acquired by learning” sense from the past participle of *learn*. [unlearned](https://en.wiktionary.org/wiki/unlearned) · [Etymonline: unlearned](https://www.etymonline.com/word/unlearned)
+- No graph edge or human decision was approved.

@@ -77,6 +77,9 @@ TARGET_WORDS=BOKU_VOCAB_WORDS | BOKU_CURATED_FAMILY_WORDS
 NORMALIZATION_SCOPE=os.environ.get("NORMALIZATION_SCOPE","boku").strip().casefold()
 LINGUABASE_FAMILY_TIER=os.environ.get("LINGUABASE_FAMILY_TIER","core").strip().casefold()
 LINGUABASE_FAMILY_MODE=os.environ.get("LINGUABASE_FAMILY_MODE","target_anchors").strip().casefold()
+LINGUABASE_DEFINITION_TIER=os.environ.get("LINGUABASE_DEFINITION_TIER","core_with_full_fallback").strip().casefold()
+if LINGUABASE_DEFINITION_TIER not in {"core","core_with_full_fallback","full"}:
+    raise SystemExit("LINGUABASE_DEFINITION_TIER must be core, core_with_full_fallback or full.")
 if LINGUABASE_FAMILY_TIER not in {"core","full"}:
     raise SystemExit("LINGUABASE_FAMILY_TIER must be core or full.")
 if LINGUABASE_FAMILY_MODE not in {"target_anchors","either_endpoint"}:
@@ -473,25 +476,71 @@ def morphoseg():
                         licence_key="morphoseg"))
 
 def linguabase_definitions():
-    path = "Linguabase/definitions/definitions.full.parquet"
-    pf = pq.ParquetFile(getfile(path))
-    row_no = 0
-    for batch in pf.iter_batches(batch_size=20000, columns=["word","definition"]):
-        cols = batch.to_pydict()
-        for word, definition in zip(cols["word"], cols["definition"]):
-            row_no += 1
-            source_metrics["linguabase_definition_rows_seen"]+=1
-            if not in_scope(word):
-                source_metrics["linguabase_definition_rows_out_of_scope"]+=1
-                continue
-            source_metrics["linguabase_definition_rows_in_scope"]+=1
-            if not word or not definition:
-                issues["linguabase_definition_empty"] += 1
-                continue
-            emit(make_assertion("linguabase", path, row_no, json.dumps([word,definition],ensure_ascii=False),
-                "lexical_definition", word,
-                definition={"text":definition,"language":"en"},
-                source_fields={"word":word,"definition":definition},licence_key="linguabase"))
+    def key_counts(path, exclude_words=None):
+        pf=pq.ParquetFile(getfile(path))
+        found=Counter()
+        for batch in pf.iter_batches(batch_size=20000,columns=["word"]):
+            cols=batch.to_pydict()
+            for word in cols["word"]:
+                if not in_scope(word):
+                    continue
+                key=norm(word)
+                if exclude_words is not None and key in exclude_words:
+                    continue
+                found[key]+=1
+        return found
+
+    def process(path, tier, duplicates, include_words=None, exclude_words=None):
+        pf=pq.ParquetFile(getfile(path))
+        row_no=0
+        for batch in pf.iter_batches(batch_size=20000,columns=["word","definition"]):
+            cols=batch.to_pydict()
+            for word,definition in zip(cols["word"],cols["definition"]):
+                row_no+=1
+                source_metrics["linguabase_definition_rows_seen"]+=1
+                if not in_scope(word):
+                    source_metrics["linguabase_definition_rows_out_of_scope"]+=1
+                    continue
+                key=norm(word)
+                if include_words is not None and key not in include_words:
+                    continue
+                if exclude_words is not None and key in exclude_words:
+                    continue
+                source_metrics["linguabase_definition_rows_in_scope"]+=1
+                raw=json.dumps([word,definition],ensure_ascii=False)
+                if duplicates.get(key,0)>1:
+                    issues["linguabase_definition_duplicate_"+tier+"_word"]+=1
+                    flag_review("linguabase",path,row_no,raw,
+                        f"Duplicate {tier} definition word key; all rows for this key are withheld from automatic selection.")
+                    continue
+                if not word or not definition or not str(definition).strip():
+                    issues["linguabase_definition_empty"]+=1
+                    flag_review("linguabase",path,row_no,raw,"Definition row has an empty word or definition.")
+                    continue
+                source_fields={"word":word,"definition":definition,"definition_tier":tier}
+                emit(make_assertion("linguabase",path,row_no,raw,"lexical_definition",word,
+                    definition={"text":definition,"language":"en"},
+                    source_fields=source_fields,licence_key="linguabase"))
+                source_metrics["linguabase_definition_tier_"+tier+"_assertions"]+=1
+
+    if LINGUABASE_DEFINITION_TIER=="full":
+        path="Linguabase/definitions/definitions.full.parquet"
+        full_counts=key_counts(path)
+        source_metrics["linguabase_definition_tier_full_selected"]=1
+        process(path,"full",full_counts)
+        return
+
+    core_path="Linguabase/definitions/definitions.core.parquet"
+    core_counts=key_counts(core_path)
+    core_words=set(core_counts)
+    source_metrics["linguabase_definition_tier_core_selected"]=1
+    process(core_path,"core",core_counts)
+    if LINGUABASE_DEFINITION_TIER=="core_with_full_fallback":
+        full_path="Linguabase/definitions/definitions.full.parquet"
+        fallback_counts=key_counts(full_path,exclude_words=core_words)
+        fallback_words=set(fallback_counts)
+        source_metrics["linguabase_definition_full_fallback_words"]+=len(fallback_words)
+        process(full_path,"full_fallback",fallback_counts,include_words=fallback_words)
 
 
 def open_wordnet_definitions():
@@ -731,6 +780,7 @@ def main():
         "normalization_scope":NORMALIZATION_SCOPE,
         "linguabase_family_tier":LINGUABASE_FAMILY_TIER,
         "linguabase_family_mode":LINGUABASE_FAMILY_MODE,
+        "linguabase_definition_tier":LINGUABASE_DEFINITION_TIER,
         "boku_vocabulary_word_count":len(BOKU_VOCAB_WORDS),
         "curated_family_word_count":len(BOKU_CURATED_FAMILY_WORDS),
         "target_word_count":len(TARGET_WORDS),

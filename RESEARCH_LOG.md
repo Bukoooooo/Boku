@@ -1918,3 +1918,16 @@ Added `docs/BOLD_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 96 candidates.
 ## 2026-12-12: kind-family lexical and POS audit
 
 Added `docs/KIND_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 84 candidates. Three active: `kind`, `kindly`, `kindness`; all have POS metadata. No metadata-only candidates. Report distinguishes noun/adjective etymologies and identifies kindred (kin + -rede) and kindergarten (German Kind + Garten) as false positives. No production changes.
+
+
+## 2026-12-12: gentle-family lexical and POS audit
+
+Added `docs/GENTLE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 82 candidates. Three active: `gentle`, `gently`, `gentleman`; all have POS metadata. Report records Old French/Latin gentilis origin, gentle + -ly/-ness, gentleman/gentlewoman compounds and gentlewoman/gentry branches. No production changes.
+
+## 2026-12-12: polite-family lexical and POS audit
+
+Added `docs/POLITE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 74 candidates. Only `polite` is active and has POS metadata. No metadata-only candidates. Report records Latin politus/polire origin, polite + -ly/-ness, impolite and politesse as a later French borrowing. No production changes.
+
+## 2026-12-12: rude-family lexical and POS audit
+
+Added `docs/RUDE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 82 candidates. No active vocabulary entries; `rude` exists in metadata only with adjective POS. Report records Old French/Latin rudis origin, rudely/rudeness, and rudiment/erudite as related but separate branches. Flagged for metadata/vocabulary reconciliation review. No production changes.

@@ -316,3 +316,10 @@ Current research branch comparison is 331 commits ahead and one commit behind ma
 ## Open English WordNet relation-target coverage verified (2026-12-13)
 
 The final general normalization run `49039902871` completed successfully with 771,594 candidate assertions and the same aggregate counts as the prior preview. It explicitly counted 131,098 OEWN relation-target references: all 131,098 resolved to a synset with lexical sense records, with zero missing targets. Within Boku scope, 256,471 sense-linked relation pairs were examined; 2,119 same-lemma pairs were intentionally skipped, leaving 254,352 semantic-relation assertions. The 104,506 out-of-scope sense pairs were not emitted. No OEWN missing-target review items were generated.
+
+
+## Reproducibility and OEWN relation checks (2026-12-13)
+
+A reproducibility review found several audit scripts using the private Hugging Face repository's moving default revision rather than the reviewed source snapshot. The coverage, nested-JSON, derivation-lineage, Linguabase semantic-table, duplicate-headword, duplicate-payload and family-tier audits are now pinned to source revision 7251b0194967b607fb8126efce2d09b7c068e7ca. The nested-JSON inspection's first rerun exposed a missing Hugging Face API client after the pinning change; that client was restored while keeping file reads pinned, and the subsequent workflow passed.
+
+General normalization rerun 49039902871 passed with 771,594 assertions for 10,993 target words. The added WordNet metrics show all 131,098 relation targets resolved (zero missing), 256,471 in-scope sense-pair combinations considered, and 2,119 same-lemma pairs skipped, yielding 254,352 semantic-relation assertions. The source snapshot remains exact official Open English WordNet 2025-edition.

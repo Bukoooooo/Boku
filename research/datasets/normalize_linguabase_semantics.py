@@ -66,14 +66,14 @@ def target_key_counts(path,key_columns,target_column=None):
             "duplicate_rows":sum(v for v in counts.values() if v>1),
             "duplicate_rows_beyond_first":sum(v-1 for v in counts.values() if v>1)},dup
 
-def review_item(path,row_no,raw,reason):
+def review_item(path,row_no,raw,reason,record_hash=None):
     return {"dataset_id":"linguabase","dataset_version":HF_REVISION,"source_file":path,
-      "source_record_locator":f"row:{row_no}","source_record_hash":row_hash(raw),
+      "source_record_locator":f"row:{row_no}","source_record_hash":record_hash or row_hash(raw),
       "reason":reason,"status":"needs_review"}
 
 def make_assertion(kind,word,path,row_no,raw,source_fields,object_form=None,
-                   relation=None,sense_label=None,warning=None):
-    rh=row_hash(raw)
+                   relation=None,sense_label=None,warning=None,record_hash=None):
+    rh=record_hash or row_hash(raw)
     identity=f"{HF_REVISION}|{path}|{row_no}|{kind}|{source_fields.get('rank','')}|{norm(word)}|{norm(object_form or sense_label or '')}"
     assertion={
       "schema_version":"1.1.0",
@@ -146,23 +146,24 @@ def main():
             row_no+=1; word=d["word"][i]; labels=d["sense_labels"][i] or []
             if norm(word) not in TARGETS: continue
             raw={"word":word,"sense_labels":labels}
+            rh=row_hash(raw)
             if (norm(word),) in dup_senses:
-                review.append(review_item(path,row_no,raw,"duplicate_word_key_with_conflicting_sense_payload"))
+                review.append(review_item(path,row_no,raw,"duplicate_word_key_with_conflicting_sense_payload",rh))
                 continue
             seen=set()
             for ordinal,label in enumerate(labels,1):
                 if not str(label or "").strip():
-                    review.append(review_item(path,row_no,raw,"empty_sense_label"))
+                    review.append(review_item(path,row_no,raw,"empty_sense_label",rh))
                     continue
                 key=norm(label)
                 if key in seen:
-                    review.append(review_item(path,row_no,raw,"duplicate_sense_label_within_source_row"))
+                    review.append(review_item(path,row_no,raw,"duplicate_sense_label_within_source_row",rh))
                     continue
                 seen.add(key); senses_by_word[norm(word)].add(key)
                 source_fields={"word":word,"sense_label":str(label).strip(),
                   "sense_ordinal":ordinal,"sense_count":len(labels),"source_tier":"core"}
                 assertion,_=make_assertion("sense_label",word,path,row_no,raw,source_fields,
-                  sense_label=str(label).strip(),warning="Source sense label is a descriptor, not a full dictionary definition.")
+                  sense_label=str(label).strip(),warning="Source sense label is a descriptor, not a full dictionary definition.",record_hash=rh)
                 if validate(assertion,path,failures):
                     assertion_counts["sense_label"]+=1
                     sense_counts["unique_words_with_senses"]+=1
@@ -178,25 +179,26 @@ def main():
                 row_no+=1; word=d["word"][i]; items=d["associates"][i] or []
                 if norm(word) not in TARGETS: continue
                 raw={"word":word,"associates":items}
+                rh=row_hash(raw)
                 if (norm(word),) in dup_assoc:
-                    review.append(review_item(path,row_no,raw,"duplicate_word_key_with_conflicting_ranked_association_lists"))
+                    review.append(review_item(path,row_no,raw,"duplicate_word_key_with_conflicting_ranked_association_lists",rh))
                     counts["duplicate_rows_skipped"]+=1; continue
                 local_seen=set()
                 for rank,item in enumerate(items,1):
                     obj=str(item or "").strip(); key=norm(obj)
                     if not key:
-                        review.append(review_item(path,row_no,raw,"empty_association_item")); continue
+                        review.append(review_item(path,row_no,raw,"empty_association_item",rh)); continue
                     if key==norm(word):
-                        review.append(review_item(path,row_no,raw,"self_association")); continue
+                        review.append(review_item(path,row_no,raw,"self_association",rh)); continue
                     if key in local_seen:
-                        review.append(review_item(path,row_no,raw,"duplicate_association_within_source_row")); continue
+                        review.append(review_item(path,row_no,raw,"duplicate_association_within_source_row",rh)); continue
                     local_seen.add(key)
                     source_fields={"word":word,"associate":obj,"rank":rank,
                       "list_length":len(items),"source_tier":"core"}
                     assertion,_=make_assertion("semantic_relation",word,path,row_no,raw,source_fields,
                       object_form=obj,relation={"relation_type":"association","direction":"subject_to_object",
                       "semantic_label":"ranked_association"},
-                      warning="Ranked association is a model estimate; source order is preserved and symmetry is not inferred.")
+                      warning="Ranked association is a model estimate; source order is preserved and symmetry is not inferred.",record_hash=rh)
                     if validate(assertion,path,failures):
                         counts["association_assertions"]+=1; assertion_counts["association"]+=1
         reports["associations"]={**assoc_meta,**dict(counts),"duplicate_keys_skipped":len(dup_assoc)}
@@ -209,34 +211,35 @@ def main():
                 row_no+=1; word=d["word"][i]; axis=d["axis"][i]; items=d["opposites"][i] or []
                 if norm(word) not in TARGETS: continue
                 raw={"word":word,"axis":axis,"opposites":items}
+                rh=row_hash(raw)
                 key=(norm(word),norm(axis))
                 if key in dup_antonyms:
-                    review.append(review_item(path,row_no,raw,"duplicate_word_axis_key_with_conflicting_antonym_lists"))
+                    review.append(review_item(path,row_no,raw,"duplicate_word_axis_key_with_conflicting_antonym_lists",rh))
                     counts["duplicate_rows_skipped"]+=1; continue
                 if not norm(axis):
-                    review.append(review_item(path,row_no,raw,"empty_antonym_axis")); continue
+                    review.append(review_item(path,row_no,raw,"empty_antonym_axis",rh)); continue
                 local_seen=set()
                 for rank,item in enumerate(items,1):
                     token=str(item or "").strip()
                     if ":" not in token:
-                        review.append(review_item(path,row_no,raw,"antonym_missing_strength_rating")); continue
+                        review.append(review_item(path,row_no,raw,"antonym_missing_strength_rating",rh)); continue
                     obj,rating_text=token.rsplit(":",1)
                     try: rating=int(rating_text)
                     except ValueError:
-                        review.append(review_item(path,row_no,raw,"antonym_invalid_strength_rating")); continue
+                        review.append(review_item(path,row_no,raw,"antonym_invalid_strength_rating",rh)); continue
                     if not obj.strip() or rating not in range(1,8):
-                        review.append(review_item(path,row_no,raw,"antonym_invalid_term_or_strength_rating")); continue
+                        review.append(review_item(path,row_no,raw,"antonym_invalid_term_or_strength_rating",rh)); continue
                     if norm(obj)==norm(word):
-                        review.append(review_item(path,row_no,raw,"self_antonym")); continue
+                        review.append(review_item(path,row_no,raw,"self_antonym",rh)); continue
                     if norm(obj) in local_seen:
-                        review.append(review_item(path,row_no,raw,"duplicate_antonym_within_source_row")); continue
+                        review.append(review_item(path,row_no,raw,"duplicate_antonym_within_source_row",rh)); continue
                     local_seen.add(norm(obj))
                     source_fields={"word":word,"axis":axis,"opposite_token":token,
                       "strength_rating":rating,"rank":rank,"list_length":len(items),"source_tier":"core"}
                     assertion,_=make_assertion("semantic_relation",word,path,row_no,raw,source_fields,
                       object_form=obj.strip(),relation={"relation_type":"antonym","direction":"symmetric",
                       "semantic_label":str(axis).strip()},
-                      warning="Axis-specific antonym and strength rating are source model estimates; rating and order are preserved.")
+                      warning="Axis-specific antonym and strength rating are source model estimates; rating and order are preserved.",record_hash=rh)
                     if validate(assertion,path,failures):
                         counts["antonym_assertions"]+=1; assertion_counts["antonym"]+=1
         reports["antonyms"]={**antonym_meta,**dict(counts),"duplicate_keys_skipped":len(dup_antonyms)}
@@ -249,29 +252,30 @@ def main():
                 row_no+=1; word=d["word"][i]; sense=d["sense"][i]; items=d["associates"][i] or []
                 if norm(word) not in TARGETS: continue
                 raw={"word":word,"sense":sense,"associates":items}
+                rh=row_hash(raw)
                 key=(norm(word),norm(sense))
                 if key in dup_sense_assoc:
-                    review.append(review_item(path,row_no,raw,"duplicate_word_sense_key_with_conflicting_association_lists"))
+                    review.append(review_item(path,row_no,raw,"duplicate_word_sense_key_with_conflicting_association_lists",rh))
                     counts["duplicate_rows_skipped"]+=1; continue
                 if norm(sense) not in senses_by_word.get(norm(word),set()):
-                    review.append(review_item(path,row_no,raw,"sense_label_not_in_unique_word_sense_inventory"))
+                    review.append(review_item(path,row_no,raw,"sense_label_not_in_unique_word_sense_inventory",rh))
                     counts["unmatched_sense_rows"]+=1; continue
                 local_seen=set()
                 for rank,item in enumerate(items,1):
                     obj=str(item or "").strip(); key_obj=norm(obj)
                     if not key_obj:
-                        review.append(review_item(path,row_no,raw,"empty_sense_association_item")); continue
+                        review.append(review_item(path,row_no,raw,"empty_sense_association_item",rh)); continue
                     if key_obj==norm(word):
-                        review.append(review_item(path,row_no,raw,"self_sense_association")); continue
+                        review.append(review_item(path,row_no,raw,"self_sense_association",rh)); continue
                     if key_obj in local_seen:
-                        review.append(review_item(path,row_no,raw,"duplicate_sense_association_within_row")); continue
+                        review.append(review_item(path,row_no,raw,"duplicate_sense_association_within_row",rh)); continue
                     local_seen.add(key_obj)
                     source_fields={"word":word,"sense":str(sense).strip(),"associate":obj,
                       "rank":rank,"list_length":len(items),"source_tier":"core"}
                     assertion,_=make_assertion("semantic_relation",word,path,row_no,raw,source_fields,
                       object_form=obj,relation={"relation_type":"sense_association","direction":"subject_to_object",
                       "semantic_label":str(sense).strip()},
-                      warning="Sense-specific ranked association is a model estimate; emitted only when its sense label matches the unique sense inventory.")
+                      warning="Sense-specific ranked association is a model estimate; emitted only when its sense label matches the unique sense inventory.",record_hash=rh)
                     if validate(assertion,path,failures):
                         counts["sense_association_assertions"]+=1; assertion_counts["sense_association"]+=1
         reports["sense_associations"]={**sense_assoc_meta,**dict(counts),

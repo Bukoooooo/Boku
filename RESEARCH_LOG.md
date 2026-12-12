@@ -745,3 +745,10 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Added `docs/NATION_FAMILY_MULTINATIONAL_NATIONALISTIC_INTERNATIONALIST_DENATIONALIZATION_SPOT_CHECK_2026-12-12.md` for `multinationally`, `nationalistic`, `internationalist`, and `denationalization`.
 - Preserved the layered immediate-base chains (`multinational → multinationally`; `national → nationalist → nationalistic`; `international → internationalist`) and the `de- + nationalization` / French-borrowed `denationalize` histories.
 - Exact Boku lookup: `nation#noun`, `national#adjective/noun`, `nationalist#adjective/noun`, and `international#adjective/noun` are present; all four target forms are absent from active vocabulary and POS metadata. Updated the named-family coverage note and lexical validation handoff. No vocabulary, metadata, edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Value-family valuably/evaluator lexical/POS follow-up
+
+- Added `docs/VALUE_FAMILY_VALUABLY_EVALUATOR_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` for `valuably` and `evaluator`, with the immediate-base and history checks for `valuable`, `evaluate`, and `evaluation`.
+- Confirmed `valuably = valuable + -ly` (adverb) and `evaluator = evaluate + -or` (agent noun). Preserved the back-formation/borrowing ambiguity in `evaluate` relative to `evaluation`.
+- Exact Boku lookup: `valuable#adjective/noun`, `evaluate#verb`, and `evaluation#noun` are active; `valuably` and `evaluator` are absent from active vocabulary and POS metadata. No words, edges, approvals, production data, or `main` changes.

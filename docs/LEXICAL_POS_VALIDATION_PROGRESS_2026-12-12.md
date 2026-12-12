@@ -222,3 +222,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Different curated-family audit
 
 `DIFFERENT_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks all thirteen seed spellings. Eight have matching active vocabulary rows; the `differ` verb POS metadata exists without an active vocabulary row, while four other forms are absent from both. Research distinguishes historical Old French/Latin/Medieval Latin borrowings from transparent English derivatives such as `different → differently`, `differentiate → differentiation/differentiator`, and `differential → differentially`. The orphan `differ#verb` metadata entry is flagged for separate data-integrity review. No production data or `main` changes.
+
+
+## Create curated-family audit
+
+`CREATE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks all fifteen seed spellings. Six are active with POS metadata; nine are absent. Research distinguishes the borrowed `create`/`creation`/`creator` history from English derivations such as `create → creative → creatively` and `creative → creativity`. It separately records the older "refresh/leisure" history of `recreation` and the distinct `re-create` "create anew" verb, and flags active `recreational` as missing its immediate base `recreation` in Boku. No production data or `main` changes.

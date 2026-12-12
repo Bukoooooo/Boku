@@ -47,6 +47,7 @@ Local content audit:
 - 69,933 distinct base strings and 219,090 distinct derived strings in the pinned upstream copy; some empty/missing base values are excluded by dataframe unique counts.
 - Prefix rows: 105,639. Suffix rows: 119,492.
 - POS codes present: N, J, V, R, U. Rows with U at either endpoint: 1,813. The file contains 2,254 distinct affix strings.
+- The current MorphyNet repository README reports 225,131 English derivational forms and 2,445 derivational morphemes. The uploaded TSV has 2,254 distinct strings in its affix column; this is not directly comparable to the README's morpheme count without clarifying whether its unit includes allomorphs or other analysis types.
 - 2,189 additional rows repeat an already occurring base/derived pair. These are not exact duplicate records: some preserve alternative affix analyses or POS interpretations. Deduplicating by the pair alone would destroy source information.
 - A grouped quality scan found 18 rows with a blank base, 4 self-edges (for example rider → rider), and 32 reverse-pair collisions where both directions occur.
 - Among case-sensitive non-empty pair groups, 2,171 have multiple rows; 600 groups have more than one affix label and 1,609 have more than one POS path. These are analysis alternatives/conflicts to preserve and review, not rows to collapse.

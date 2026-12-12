@@ -1105,3 +1105,10 @@
 - Added *governing* to the govern-family case study and source ledger as a present participle/verbal noun, with lexicalized adjective uses kept POS/sense-specific.
 - This completes the five curated `govern` group members without treating the participle as a new derivational lemma.
 - All human decisions remain pending; no vocabulary, graph, or production data changed.
+
+
+## 2026-12-12: Completed write curated-group form coverage
+
+- Expanded the write-family case study with the curated forms *written* and *rewriting*.
+- Classified *written* as the irregular past participle of write with lexicalized adjective uses, and *rewriting* as the present participle/verbal noun of rewrite.
+- Updated the primary evidence ledger. All human decisions remain pending; no vocabulary or graph data changed.

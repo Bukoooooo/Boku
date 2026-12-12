@@ -1215,3 +1215,12 @@
 - Verified *unread* = un- + read and has three POS categories: adjective (“not having been read”), verb (“undo the process of reading”), and computing noun (an unread message).
 - Updated the read-family case study and primary evidence ledger to preserve the distinct POS/sense records.
 - All human decisions remain pending; no vocabulary or graph data changed.
+
+
+## 2026-12-12: Care / help lexical and POS spot-check
+
+- Added [CARE_HELP_LEXICAL_POS_SPOT_CHECK_2026-12-12.md](CARE_HELP_LEXICAL_POS_SPOT_CHECK_2026-12-12.md).
+- Confirmed *carefully* = careful + -ly, *carefulness* = careful + -ness, *carelessly* = careless + -ly, and *caring* = care + -ing; preserved Old English antecedents and historical sense changes for carefully/carefulness/carelessness.
+- Confirmed *uncaring* = un- + caring. Kept *carer* pending a direct lexical source check.
+- Confirmed *helpfully* = helpful + -ly, *helpfulness* = helpful + -ness, *helplessly* = helpless + -ly, *helplessness* = helpless + -ness, and *unhelpful* = un- + helpful. Oxford confirms *unhelpfully* as an adverb; its exact immediate formation and *unhelpfulness*'s immediate-base line remain pending direct checks.
+- Recorded the source rows in the primary named-family evidence ledger. All human decisions remain pending; no graph edges, seed memberships, or production data changed.

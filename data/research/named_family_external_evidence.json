@@ -1020,8 +1020,8 @@
     {
       "family_id": "govern",
       "etymological_base": "Latin gubernare (direct, rule, guide), from Greek kybernan (steer or pilot)",
-      "interpretation": "Govern entered through Old French governer from Latin gubernare, originally a nautical term for steering or piloting, from Greek kybernan. Government and governance have separate medieval French/Latin noun histories; governor is an agent/title branch; governable is govern + -able; ungovernable adds un- to governable.",
-      "review_recommendation": "Use govern as the central modern English anchor, but preserve the historical borrowing paths for government, governance, and governor. Keep the -able and un- branches separate and avoid flattening all members into direct edges from govern.",
+      "interpretation": "Govern entered through Old French governer from Latin gubernare, originally a nautical term for steering or piloting, from Greek kybernan. Government and governance have separate medieval French/Latin noun histories; governor is an agent/title branch; governable is govern + -able; ungovernable adds un- to governable. Governing is the present participle/verbal noun of govern; any lexicalized adjective sense should be represented separately.",
+      "review_recommendation": "Use govern as the central modern English anchor, but preserve the historical borrowing paths for government, governance, and governor. Keep the -able and un- branches separate and avoid flattening all members into direct edges from govern. Keep governing in the inflectional/verbal-noun layer, not as a new derivational lemma.",
       "human_decision": "pending",
       "sources": [
         {
@@ -1063,6 +1063,11 @@
           "source_name": "Online Etymology Dictionary: governor",
           "url": "https://www.etymonline.com/word/governor",
           "claim": "Governor entered from Old French and Latin gubernator, an agent noun from gubernare."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: governing",
+          "url": "https://www.etymonline.com/word/governing",
+          "claim": "Governing is the present participle and verbal noun of govern; adjective senses require separate POS/sense treatment."
         }
       ]
     },

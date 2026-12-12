@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""Measure cross-dataset and Boku vocabulary/family coverage; emit counts only."""
+from __future__ import annotations
+import csv, json, os, re
+from collections import defaultdict
+from itertools import combinations
+from pathlib import Path
+import pyarrow.parquet as pq
+from huggingface_hub import hf_hub_download
+
+REPO = "Gwizdo/Boku-Datasets"
+TOKEN = os.environ.get("HF_TOKEN")
+if not TOKEN:
+    raise SystemExit("HF_TOKEN is not configured.")
+OUT = Path("dataset-audit")
+OUT.mkdir(exist_ok=True)
+
+def getfile(path):
+    return hf_hub_download(repo_id=REPO, repo_type="dataset", filename=path, token=TOKEN)
+
+def norm(value):
+    if value is None:
+        return ""
+    return re.sub(r"\s+", " ", str(value).strip().lower())
+
+def read_parquet(path, columns):
+    return pq.read_table(getfile(path), columns=columns)
+
+def read_json(path):
+    with open(getfile(path), encoding="utf-8") as h:
+        return json.load(h)
+
+sets = defaultdict(set)
+relations = defaultdict(set)
+cluster_counts = {}
+
+# Boku baseline is read from the checked-out research branch, never modified.
+with open("vocabulary.json", encoding="utf-8") as h:
+    vocabulary = json.load(h)
+boku_words = {norm(row[0]) for row in vocabulary if isinstance(row, list) and row}
+with open("word-families.json", encoding="utf-8") as h:
+    family_data = json.load(h)
+family_groups = family_data.get("groups", [])
+family_words = {norm(w) for g in family_groups for w in g.get("words", []) if norm(w)}
+
+# CatVar: clusters are explicit word+POS variants; retain cluster membership separately.
+for path, label in [
+    ("CatVar/catvar-master/catvar21.signed", "catvar"),
+    ("CatVar/catvar-master/catvar2.prep.signed", "catvar_prep_verb"),
+]:
+    clusters = []
+    with open(getfile(path), encoding="utf-8", errors="replace") as h:
+        for line in h:
+            tokens = [t.strip() for t in line.strip().split("#") if t.strip()]
+            members = []
+            for token in tokens:
+                if "_" in token and "%" in token:
+                    word, tail = token.rsplit("_", 1)
+                    if "%" in tail:
+                        word = norm(word)
+                        if word:
+                            members.append(word)
+                            sets[label].add(word)
+            if members:
+                clusters.append(sorted(set(members)))
+                if len(members) > 1:
+                    for a, b in combinations(sorted(set(members)), 2):
+                        relations[label].add((a, b))
+    cluster_counts[label] = {"clusters": len(clusters), "multi_member_clusters": sum(len(x)>1 for x in clusters)}
+
+# Fixie: word-level pedagogical segmentation; its derivational lineage overlaps MorphyNet.
+fixie_path = "English-Morpheme-Segmentation/English Morpheme Segmentation Dataset/fixie-morpheme-segmentations.csv"
+with open(getfile(fixie_path), encoding="utf-8", newline="") as h:
+    for row in csv.DictReader(h):
+        w = norm(row.get("word"))
+        if w:
+            sets["fixie"].add(w)
+
+# Linguabase: vocabulary and broad word-family relatives are distinct concepts.
+for tier in ("core", "full"):
+    path = f"Linguabase/vocabulary/vocabulary.{tier}.parquet"
+    table = read_parquet(path, ["word"])
+    sets[f"linguabase_vocabulary_{tier}"].update(norm(x) for x in table.column("word").to_pylist() if norm(x))
+path = "Linguabase/word_families/word_families.full.parquet"
+table = read_parquet(path, ["word", "relatives"])
+for word, relatives in zip(table.column("word").to_pylist(), table.column("relatives").to_pylist()):
+    w = norm(word)
+    if w:
+        sets["linguabase_family"].add(w)
+    for rel in relatives or []:
+        v = norm(rel)
+        if w and v:
+            sets["linguabase_family"].add(v)
+            relations["linguabase_family"].add(tuple(sorted((w, v))))
+
+# MorphoSeg: union all available splits; the extra legacy val split remains separately countable.
+morphoseg_root = "MorphoSeg-English/MorphoSeg English/"
+for split in ("train-00000-of-00001.parquet", "validation-00000-of-00001.parquet",
+              "test-00000-of-00001.parquet", "val-00000-of-00001.parquet"):
+    path = morphoseg_root + split
+    table = read_parquet(path, ["word"])
+    sets["morphoseg"].update(norm(x) for x in table.column("word").to_pylist() if norm(x))
+
+# MorphyNet: headerless base/derived/POS/affix/type rows.
+path = "MorphyNet/MorphyNet/eng.derivational.v1.tsv"
+with open(getfile(path), encoding="utf-8", errors="replace", newline="") as h:
+    for row in csv.reader(h, delimiter="\t"):
+        if len(row) >= 2:
+            a, b = norm(row[0]), norm(row[1])
+            if a and b:
+                sets["morphynet"].update((a, b))
+                relations["morphynet"].add((a, b))
+
+# Open English WordNet: entries-* JSON keys are headwords; synset JSON is not used as word forms.
+for letter in "0abcdefghijklmnopqrstuvwxyz":
+    path = f"Open-English-WordNet/entries-{letter}.json"
+    try:
+        obj = read_json(path)
+    except Exception:
+        continue
+    if isinstance(obj, dict):
+        sets["open_english_wordnet"].update(norm(x) for x in obj if norm(x))
+
+# UniMorph: eng (lemma, form, feature bundle), derivations and segmentation exports.
+path = "UniMorph/eng-master/eng"
+with open(getfile(path), encoding="utf-8", errors="replace", newline="") as h:
+    for row in csv.reader(h, delimiter="\t"):
+        if len(row) >= 2:
+            a, b = norm(row[0]), norm(row[1])
+            if a and b:
+                sets["unimorph_inflection"].update((a, b))
+                relations["unimorph_inflection"].add((a, b))
+path = "UniMorph/eng-master/eng.derivations.tsv"
+with open(getfile(path), encoding="utf-8", errors="replace", newline="") as h:
+    for row in csv.reader(h, delimiter="\t"):
+        if len(row) >= 2:
+            a, b = norm(row[0]), norm(row[1])
+            if a and b:
+                sets["unimorph_derivation"].update((a, b))
+                relations["unimorph_derivation"].add((a, b))
+path = "UniMorph/eng-master/eng.segmentations"
+with open(getfile(path), encoding="utf-8", errors="replace", newline="") as h:
+    for row in csv.reader(h, delimiter="\t"):
+        if len(row) >= 2:
+            sets["unimorph_segmentation"].update(norm(x) for x in row[:2] if norm(x))
+
+# Etymology-DB in the private repo currently has only a language-code lookup table,
+# not the actual etymology.csv.gz / etymology.parquet relation dataset.
+source_sets = {k: v for k, v in sets.items()}
+coverage = {}
+for name, words in sorted(source_sets.items()):
+    overlap = words & boku_words
+    family_overlap = words & family_words
+    coverage[name] = {
+        "unique_words": len(words),
+        "boku_vocabulary_overlap": len(overlap),
+        "boku_vocabulary_coverage_pct": round(100 * len(overlap) / len(boku_words), 2) if boku_words else 0,
+        "curated_family_word_overlap": len(family_overlap),
+        "curated_family_coverage_pct": round(100 * len(family_overlap) / len(family_words), 2) if family_words else 0,
+    }
+
+pairwise = []
+for a, b in combinations(sorted(source_sets), 2):
+    left, right = source_sets[a], source_sets[b]
+    inter = len(left & right)
+    union = len(left | right)
+    pairwise.append({"dataset_a": a, "dataset_b": b, "intersection": inter,
+                     "jaccard_pct": round(100 * inter / union, 2) if union else 0})
+pairwise.sort(key=lambda x: (-x["intersection"], x["dataset_a"], x["dataset_b"]))
+
+relation_pairs = {}
+for name, pairs in relations.items():
+    relation_pairs[name] = len(pairs)
+morphynet_pairs = {tuple(sorted(p)) for p in relations.get("morphynet", set())}
+unimorph_deriv_pairs = {tuple(sorted(p)) for p in relations.get("unimorph_derivation", set())}
+linguabase_pairs = relations.get("linguabase_family", set())
+relation_comparison = {
+    "morphynet_unique_directed_pairs": len(relations.get("morphynet", set())),
+    "unimorph_derivation_unique_directed_pairs": len(relations.get("unimorph_derivation", set())),
+    "morphynet_unimorph_derivation_undirected_overlap": len(morphynet_pairs & unimorph_deriv_pairs),
+    "morphynet_linguabase_family_overlap": len(morphynet_pairs & linguabase_pairs),
+    "unimorph_derivation_linguabase_family_overlap": len(unimorph_deriv_pairs & linguabase_pairs),
+    "note": "Linguabase relatives are undirected/broad and include etymological kin; pair overlap is not proof of same relation type."
+}
+report = {
+    "generated_at_utc": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
+    "boku_vocabulary_words": len(boku_words),
+    "boku_curated_family_groups": len(family_groups),
+    "boku_curated_family_unique_words": len(family_words),
+    "dataset_coverage": coverage,
+    "top_pairwise_word_overlaps": pairwise[:30],
+    "relation_comparison": relation_comparison,
+    "catvar_cluster_counts": cluster_counts,
+    "unavailable": {
+        "etymology_db": "The private HF folder contains source code and wiktionary_codes.csv only; the actual multi-million-row etymology relationship table is absent."
+    },
+    "safety": "Only aggregate counts are written. No source records, word lists, or raw data are emitted."
+}
+(OUT / "coverage.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+lines = ["# Dataset coverage and overlap audit", "",
+         f"- Boku vocabulary words: {len(boku_words):,}",
+         f"- Curated family groups: {len(family_groups):,}",
+         f"- Unique curated family words: {len(family_words):,}", "",
+         "## Coverage by dataset", "",
+         "| Dataset | Unique words | Boku overlap | Boku coverage | Curated family overlap | Family coverage |",
+         "|---|---:|---:|---:|---:|---:|"]
+for name, x in sorted(coverage.items()):
+    lines.append(f"| {name} | {x['unique_words']:,} | {x['boku_vocabulary_overlap']:,} | {x['boku_vocabulary_coverage_pct']}% | {x['curated_family_word_overlap']:,} | {x['curated_family_coverage_pct']}% |")
+lines += ["", "## Largest pairwise word-set overlaps", "",
+          "| Dataset A | Dataset B | Shared words | Jaccard |", "|---|---|---:|---:|"]
+for x in pairwise[:30]:
+    lines.append(f"| {x['dataset_a']} | {x['dataset_b']} | {x['intersection']:,} | {x['jaccard_pct']}% |")
+lines += ["", "## Relation-pair comparison", "", json.dumps(relation_comparison, indent=2),
+          "", "## Known data gap", "", report["unavailable"]["etymology_db"], "",
+          "This report measures lexical overlap, not semantic equivalence or relation correctness. Dataset lineage and relation types must be reviewed before merging."]
+(OUT / "coverage.md").write_text("\n".join(lines), encoding="utf-8")
+print(f"Compared {len(source_sets)} dataset word sets against {len(boku_words)} Boku vocabulary words.")
+print("Aggregate coverage and relation-overlap reports written to dataset-audit/.")

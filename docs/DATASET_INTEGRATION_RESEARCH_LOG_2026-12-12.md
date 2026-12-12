@@ -86,7 +86,7 @@ A false-positive issue was found in the first licence detector: searching for th
 2. UniMorph derivations overlap conceptually and often literally with MorphyNet derivations. Exact pairs must be deduplicated while retaining both source assertions and their original tags.
 3. Linguabase word_families includes inflectional, derivational and etymological relatives. It must not be flattened into Boku's derivation graph.
 4. MorphoSeg's extra val split has a reduced schema and 28,398 rows. It is not part of the documented train/validation/test total until its provenance is resolved.
-5. Open English WordNet's private snapshot has 107,526 synset keys, while the current upstream README lists 107,535 for the 2026 core edition. Record the snapshot as version-unconfirmed.
+5. Open English WordNet version was initially uncertain; subsequent exact archive comparison resolved the private snapshot as the official 2025-edition.
 6. Etymology-DB's actual relation export is missing. The 8,651-row language-code CSV is not an etymology relationship dataset.
 7. MorphyNet's private copy contains derivations only. Do not claim inflection coverage from it.
 8. The source licences differ materially. CatVar OSL 1.1, CC BY-SA datasets, CC BY 4.0 and CC0 must remain separately attributable in any downstream package.
@@ -293,9 +293,9 @@ The normalizer therefore defaults to the union of Boku's current vocabulary and 
 
 ## Open English WordNet release cross-check (2026-12-13)
 
-The official Open English WordNet downloads page now lists the 2026 core edition, dated 2026-12-11. The official repository README identifies the 2026 edition and reports 136,018 words, 107,535 synsets and 348,517 relations for the core resource. The private HF snapshot inspected at revision `7251b0194967b607fb8126efce2d09b7c068e7ca` contains 107,526 synset keys in its category JSON files, nine fewer than the official 2026 core count.
+The official Open English WordNet 2026 release was published 2026-12-11 and reports 136,018 words, 107,535 synsets and 348,517 relations. An initial count-only comparison was inconclusive; the later exact file/record comparison established that the private snapshot matches the 2025 release, not 2026.
 
-**Conclusion:** 2026 is a plausible candidate release, especially given the snapshot date, but the count mismatch prevents assigning that version with confidence. Keep the manifest status version-unconfirmed. Resolve by comparing the private JSON files against the official 2026 JSON archive or matching a recorded upstream commit/tag and file hashes. Do not silently treat a near-count as an exact release match.
+**Superseded conclusion:** the private snapshot is not the 2026 release. The exact 2025-edition match is recorded in the final release-identity section below.
 
 
 ## Relation review queue triage
@@ -523,7 +523,7 @@ This confirms the default should be core plus Boku target anchors only: it prese
 
 ## Official OEWN 2026 release identity cross-check started
 
-The upstream `globalwordnet/english-wordnet` repository now exposes the official `2026-edition` release, published 2026-12-11, at commit `31eff7383c1e4e23e795047ee6ffa5299cc21155`. Its JSON archive is `english-wordnet-2026-json.zip`, 9,392,609 bytes, SHA-256 `126d271824ccfb57a991bbdfdf4d73b2662bda54b461a010b1aed83eb2a04597`. The upstream README documents 136,018 core words, 107,535 synsets and 348,517 relations. The private snapshot has 107,526 synsets, only nine fewer, but its entry count differs enough that counts alone cannot establish identity. A dedicated workflow is comparing official and private JSON files by exact file hash and per-record canonical hashes without exporting lexical forms or synset IDs. Keep the private release version unconfirmed until that comparison completes.
+The official 2026 release metadata was pinned and compared, but exact comparison showed the private snapshot is not that release. See the final 2025-edition match section below for the resolved version.
 
 
 ### Unique Linguabase family expansion forms

@@ -718,8 +718,8 @@
     {
       "family_id": "value",
       "etymological_base": "Latin valere (be strong, be worth), through Old French valoir/value",
-      "interpretation": "Value entered through Old French value from valoir, ultimately Latin valere. Valuation derives through French valuation from valuer/valoir. Devaluation is de- + valuation, while devalue is a back-formation from devaluation. Valuable, invaluable, evaluate, and related formations require their own source-backed branches rather than a single direct link to value. Evaluator is an agent/instrument noun from evaluate; keep it separate from evaluator as a generic family member unless POS and sense are confirmed.",
-      "review_recommendation": "Represent value as the shared historical base, but preserve the borrowing, prefixal, and back-formation paths. In particular, do not assume devalue directly generated devaluation or that every evaluate-related form is a simple suffix attachment to value.",
+      "interpretation": "Value entered through Old French value from valoir, ultimately Latin valere. Valuation derives through French valuation from valuer/valoir. Devaluation is de- + valuation, while devalue is a back-formation from devaluation. Valuable, invaluable, evaluate, and related formations require their own source-backed branches rather than a single direct link to value. Evaluator is an agent/instrument noun from evaluate; keep it separate from evaluator as a generic family member unless POS and sense are confirmed. Valuably is explicitly valuable + -ly. Etymonline confirms two historical formations/senses of invaluable: in- + value (verb) + -able for “too valuable to estimate,” and later in- + valuable for the obsolete “worthless” sense.",
+      "review_recommendation": "Represent value as the shared historical base, but preserve the borrowing, prefixal, and back-formation paths. In particular, do not assume devalue directly generated devaluation or that every evaluate-related form is a simple suffix attachment to value. Preserve valuably as an adjective-based adverb and keep invaluable's two historically distinct sense pathways with separate sense annotations.",
       "human_decision": "pending",
       "sources": [
         {
@@ -791,6 +791,11 @@
           "source_name": "Wiktionary: evaluator",
           "url": "https://en.wiktionary.org/wiki/evaluator",
           "claim": "Evaluator is an agent/instrument noun in the evaluate family."
+        },
+        {
+          "source_name": "Wiktionary: valuably",
+          "url": "https://en.wiktionary.org/wiki/valuably",
+          "claim": "Valuably is valuable + -ly."
         }
       ]
     },

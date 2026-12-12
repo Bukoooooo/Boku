@@ -197,3 +197,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Separate curated-family follow-up
 
 `SEPARATE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` audits all eight curated forms. It preserves Latin/Old French borrowing pathways for *separate*, *separation*, *separable*, *inseparable*, and *inseparability*, while identifying English *-ly* and *-ity* formations where supported. Exact Boku reconciliation finds all eight curated spellings active with POS metadata. Related participles and the *separatist/separatism* lexical group are documented separately. No words, metadata, memberships, edges, approvals, production data, or `main` changes.
+
+
+## Necessary curated-family follow-up
+
+`NECESSARY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` audits all eight curated forms and related derivatives/inflections. It preserves French/Latin borrowing pathways for *necessary*, *necessity*, *necessitate*, and *necessitous*, while identifying the transparent English formations *necessarily = necessary + -ly*, *unnecessary = un- + necessary*, and *unnecessariness = unnecessary + -ness*. Exact Boku reconciliation finds *necessary*, *necessarily*, *unnecessary*, and *necessity* active with POS metadata; the other four curated forms are absent. No words, metadata, memberships, edges, approvals, production data, or `main` changes.

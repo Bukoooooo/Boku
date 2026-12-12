@@ -44,7 +44,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 1. Etymology-DB preview passes with 330,467 schema-valid candidates, but 9,319 endpoint/blank-form rows remain in a locator/hash-only review queue. The upstream export is fetched directly from its documented public source rather than mirrored to private HF or committed to public Boku; the remaining blocker is review, not access.
 2. Linguabase's documented `word` primary key is violated by 1,307 duplicated Boku-targeted core headwords across four tables; payload conflicts prevent safe joins or automatic merges.
 3. Sense-association labels fail to match the corresponding sense inventory in 4,863 of 73,168 Boku-target rows (6.65%); unmatched rows remain review-only.
-5. CC BY-SA 3.0 and OSL 1.1 redistribution obligations require final licence review before publication.
+5. License release gate: CC BY-SA 3.0 and OSL 1.1 obligations need legal review; Boku has no repository LICENSE file, and existing third-party notices omit the Simple English Dictionary MIT and top-English word-list CC BY 3.0 attributions identified in README. WordNet 3.1/3.0 version labeling also needs confirmation.
 6. The MorphoSeg extra `val` split remains excluded from normalized assertions until its provenance is established.
 7. Fixie affix-class ambiguity, Morphynet/Fixie/UniMorph classification conflicts and 1,786 Fixie/MorphoSeg segmentation/role review items require human review.
 
@@ -291,3 +291,10 @@ Run `49039462224` passed. The audit compared Fixie's 2,871 Boku-target segmentat
 - Review queue: 1,786 word-keyed items with source row locators and hashes only. No lexical forms or segmentation strings are exported, and no role is resolved automatically.
 
 Fixie derives from MorphyNet; MorphoSeg and MorphyNet both have Wiktionary lineage. Agreement is useful for reconciliation but is not fully independent corroboration.
+
+
+## Boku repository and dataset licensing review (2026-12-13)
+
+A preliminary license audit was added at `docs/DATASET_LICENSE_COMPATIBILITY_REVIEW_2026-12-13.md`. The Boku public repository has no `LICENSE` file, so its own code has no declared reuse license. `THIRD_PARTY_NOTICES.md` currently includes pysyllables/syllpos MIT notices and Princeton WordNet 3.0 terms, but does not include the Simple English Dictionary MIT attribution or the top-English word-list CC BY 3.0 attribution described in README. Both `nightblade9/simple-english-dictionary` and `tusharlock10/Dictionary` publish MIT licenses; `david47k/top-english-wordlists` README states CC BY 3.0. Boku's README says WordNet 3.1 data, while the reproduced notice is WordNet Release 3.0; confirm the exact data version.
+
+New research sources include CC0, CC BY 4.0, CC BY-SA 3.0 and OSL 1.1. The OSL 1.1 text contains reciprocal distribution conditions; whether it applies to CatVar as supplied and how it interacts with the other data sources is a legal review question. Keep per-assertion provenance and licenses, do not relicense a combined graph by assumption, and do not publish/import until the release gate is resolved. No license file or production notice was changed.

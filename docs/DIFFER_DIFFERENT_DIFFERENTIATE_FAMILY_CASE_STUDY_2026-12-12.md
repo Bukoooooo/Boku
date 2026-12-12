@@ -61,3 +61,17 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [undifferentiated](https://www.etymonline.com/word/undifferentiated)
 
 Cross-check: Walter W. Skeat, *An Etymological Dictionary of the English Language*, entry “differ” and related forms, via the scanned dictionary excerpt surfaced in research search. Skeat likewise distinguishes the borrowing of *different* and *difference* from later formations.
+
+
+## Additional named-seed forms
+
+| Form | POS | Evidence / immediate base | Treatment |
+|---|---|---|---|
+| differentiator | noun | Wiktionary records the noun in the differentiate family. | Candidate differentiate#verb → differentiator#noun, agent/instrument noun; confirm exact sense. |
+| differential | adjective / noun | French/Latin *differentia/differentialis* history. | Preserve borrowing/history relation; noun use is a separate POS. |
+| differentially | adverb | Wiktionary records the adverb in the differential branch. | Candidate differential#adjective → differentially#adverb. |
+| differentiable | adjective | Wiktionary records the adjective in the differentiate family. | Candidate differentiate#verb → differentiable#adjective; verify precise stem/suffix analysis. |
+| indifference | noun | Mid-15th century, from Latin *indifferentia*, abstract noun from *indifferentem*. | Historical Latin borrowing, not automatically English indifferent + -ence. |
+| indifferently | adverb | Late 14th century, indifferent + -ly. | Clear indifferent#adjective → indifferently#adverb. |
+
+Sources: [indifference](https://www.etymonline.com/word/indifference), [indifferently](https://www.etymonline.com/word/indifferently), [differentiator](https://en.wiktionary.org/wiki/differentiator), [differentially](https://en.wiktionary.org/wiki/differentially), [differentiable](https://en.wiktionary.org/wiki/differentiable).

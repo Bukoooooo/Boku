@@ -630,6 +630,41 @@
           "source_name": "Wiktionary: reeducation",
           "url": "https://en.wiktionary.org/wiki/reeducation",
           "claim": "Reeducation is a noun in the re-education family."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: educationally",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/educationally",
+          "claim": "Confirms educationally adverb POS and meaning."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: educative",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/educative",
+          "claim": "Confirms educative adjective POS and formal register."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: educate",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/educate",
+          "claim": "Confirms educate verb POS, irregular family forms, and Latin educare origin."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: education",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/education",
+          "claim": "Confirms education noun POS and cross-reference to re-education."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: re-educate",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/re-educate",
+          "claim": "Confirms re-educate verb POS and its repeat/change teaching sense."
+        },
+        {
+          "source_name": "Etymonline search: educable / educability / educative / educator",
+          "url": "https://www.etymonline.com/search?q=education",
+          "claim": "Provides historical formation summaries: educable from French éducable; educability from educable + -ity; educative from Latin participial stem + -ive; educator from Latin agent noun."
+        },
+        {
+          "source_name": "Oxford dictionary study via Bible SABDA",
+          "url": "https://bible.sabda.org/lexicon.php?word=educate",
+          "claim": "Reproduces Oxford entry listing educable, educability, educative, and educator as derivatives; secondary transcription, not primary evidence."
         }
       ]
     },

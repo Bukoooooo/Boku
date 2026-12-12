@@ -106,7 +106,8 @@
         "Do not redistribute excluded private literary quotations.",
         "The scores_labels README defines sensitivity 5 as less sensitive/safer and content_rating as G/PG/PG-13/R/X/NR; null score fields are not safety approvals, and model estimates require spot checks.",
         "Core word-keyed tables contain repeated target headwords: 1,307 duplicated words shared across vocabulary, associations, senses and scores_labels, with conflicting row payloads. Preserve row locators and reconcile before joins or import.",
-        "In the Boku-targeted core subset, 4,863 of 73,168 sense-association rows (6.65%) do not match a sense label in the corresponding senses table; retain these for review."
+        "In the Boku-targeted core subset, 4,863 of 73,168 sense-association rows (6.65%) do not match a sense label in the corresponding senses table; retain these for review.",
+        "A second field-level duplicate audit confirms all 1,307 duplicate vocabulary groups conflict in familiarity/rank fields; all 1,307 association lists differ; 1,305 sense-label lists differ; 1,284 safety-label groups conflict; and 1,216 duplicate (word, axis) antonym groups have differing opposite lists. Do not select or merge rows automatically."
       ],
       "normalization_coverage": {
         "normalized_features": [

@@ -1001,3 +1001,11 @@ Added `docs/EMPLOY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Six of fifte
 - Active forms: `move` (noun/verb), `movement` (noun), `moved` (adjective/verb), `moving` (adjective/noun/verb), `remove` (noun/verb), `removal` (noun), and `removed` (adjective/verb). All seven have POS metadata.
 - Preserved historical borrowing for `movement`, `movable`, and `remove`; documented modern analyses for `movability`, `removable`, `immovable` derivatives, `unmovable` derivatives, and `removalist`. `remover` remains pending direct lexical/POS confirmation.
 - No vocabulary, metadata, family memberships, graph edges, human decisions, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Form-family lexical/POS audit
+
+- Added `docs/FORM_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` with exact Boku presence/POS checks for thirty spellings.
+- Twenty forms are active and all twenty have POS metadata; ten are absent from both active vocabulary and metadata.
+- Preserved French/Latin borrowing boundaries and separated productive English derivatives, participial forms, and the distinct `reformation` / `re-formation` spellings. `formalization` and `transformative` remain direct-source follow-up candidates.
+- No vocabulary, metadata, memberships, graph edges, human decisions, approvals, production data, or `main` changes.

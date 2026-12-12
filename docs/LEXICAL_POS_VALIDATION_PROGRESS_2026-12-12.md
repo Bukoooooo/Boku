@@ -418,3 +418,38 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Entrepreneur-family lexical/POS audit
 
 `ENTREPRENEUR_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` reconciles all five curated forms: all are active in Boku with matching POS metadata. Oxford/Cambridge corroborate noun/adjective/adverb distinctions. The report preserves the French-borrowed entrepreneur anchor, entrepreneur + -ial, entrepreneur + -ship, entrepreneurial + -ly, and entrepreneurial + -ism pathways. It distinguishes entrepreneurship from entrepreneurialism and keeps all proposed graph edges pending human review. No vocabulary, metadata, family membership, edge approval, or production data changed.
+
+
+## Hope, kind, and rely Oxford/Cambridge follow-ups
+
+Three follow-ups add dictionary POS corroboration and refine the immediate-base analysis. Hope: 3/5 curated forms active; *hopeful* and *hopelessly* absent, while Oxford/Cambridge confirm the noun/adjective/adverb distinctions and the related abstract nouns. Kind: 3/4 curated forms active; *unkind* absent, and *kindly* is both adjective and adverb with distinct historical pathways. Rely: 1/6 curated forms active; *rely* is metadata-only, while *reliable* is the only active form. Oxford additionally lists *reliance* and *reliant* as related forms, retained only as future review candidates. No vocabulary, metadata, memberships, edges, approvals, or production data changed.
+
+
+## Wonder-family Oxford/Cambridge POS follow-up
+
+`WONDER_FAMILY_OXFORD_CAMBRIDGE_POS_AND_IMMEDIATE_BASE_FOLLOWUP_2026-12-12.md` confirms wonder's noun/verb uses, wonderful as adjective, wonderfully as adverb, and wonderment as noun. It preserves the noun-based adjective branch and verb-based nominalization. Boku's active dataset has wonder; wonderful is metadata-only; wonderfully and wonderment are absent. No vocabulary, metadata, memberships, edges, approvals, or production data changed.
+
+
+## Believe-family Oxford/Cambridge POS follow-up
+
+`BELIEVE_FAMILY_OXFORD_CAMBRIDGE_POS_AND_DERIVATION_FOLLOWUP_2026-12-12.md` adds Oxford/Cambridge POS corroboration for the verb/noun/adjective/adverb distinctions and preserves the distinct history of belief versus believe. Two of five curated forms are active in Boku; the three derived forms remain absent. Oxford's additional related forms are review-only candidates. No vocabulary, metadata, memberships, edges, approvals, or production data changed.
+
+
+## Value-family Oxford/Cambridge POS follow-up
+
+`VALUE_FAMILY_OXFORD_CAMBRIDGE_POS_AND_HISTORICAL_PATH_FOLLOWUP_2026-12-12.md` corroborates POS for the value/evaluate branches and preserves the historical borrowing/back-formation cautions. Six of thirteen named-family forms are active in Boku with POS metadata; seven remain absent. Invaluable and valueless remain semantically distinct. No vocabulary, metadata, memberships, edges, approvals, or production data changed.
+
+
+## Friend-family Oxford/Cambridge POS follow-up
+
+`FRIEND_FAMILY_OXFORD_CAMBRIDGE_POS_AND_COMPOUND_BOUNDARY_FOLLOWUP_2026-12-12.md` confirms friend (noun), friendly (adjective plus separate sports-match noun), friendliness (noun), and unfriendly (adjective). It distinguishes the lexical adjective friendly from the productive compound-forming suffix -friendly. Three of five curated forms are active in Boku; the remaining two are absent. No vocabulary, metadata, memberships, edges, approvals, or production data changed.
+
+
+## Care-family Oxford/Cambridge POS follow-up
+
+`CARE_FAMILY_OXFORD_CAMBRIDGE_POS_AND_LAYERED_DERIVATION_FOLLOWUP_2026-12-12.md` corroborates the noun/verb base, positive and negative adjective/adverb branches, and carelessness as a noun. Four of six named-family forms are active in Boku; carelessly and carelessness are absent. The related form caring is active with adjective/noun/verb metadata outside the seed; carer is absent. No vocabulary, metadata, memberships, edges, approvals, or production data changed.
+
+
+## Science-family Oxford/Cambridge POS follow-up
+
+`SCIENCE_FAMILY_OXFORD_CAMBRIDGE_POS_AND_HISTORICAL_FORMATION_FOLLOWUP_2026-12-12.md` corroborates science (noun), scientist (noun), scientific (adjective), and scientifically (adverb). It preserves scientist's Latin-based coinage and scientific's French/Medieval Latin path rather than forcing modern suffix parses. Three of four curated forms are active; scientifically is absent. No vocabulary, metadata, memberships, edges, approvals, or production data changed.

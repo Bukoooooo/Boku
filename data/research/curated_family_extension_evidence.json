@@ -95,8 +95,8 @@
     {
       "family_id": "hope",
       "etymological_base": "Old English hopian / hopa; Proto-Germanic",
-      "interpretation": "Hope is an Old English noun and verb. Hopeful and hopeless are sibling adjective formations from the noun; hopefully and hopelessly attach to their respective adjectives. The noun use of hopeful is a later POS development.",
-      "review_recommendation": "Preserve separate hope noun and verb nodes. Keep hopeful and hopeless as sibling derivatives from the noun, not as parent and child; attach the adverbs to their respective adjectives.",
+      "interpretation": "Hope is an Old English noun and verb. Hopeful and hopeless are sibling adjective formations from the noun; hopefully and hopelessly attach to their respective adjectives. Hopeful also has a later noun use (a person aspiring to a role), distinct from the adjective. Hopefulness and hopelessness are adjective-based abstract nouns. Cambridge and Oxford confirm the relevant POS distinctions, including hopeful as both adjective and noun.",
+      "review_recommendation": "Preserve separate hope noun and verb nodes. Keep hopeful and hopeless as sibling derivatives from hope#noun; attach hopefully to hopeful#adjective and hopelessly to hopeless#adjective. Preserve hopeful#noun as a separate later lexicalized POS. Keep hopefulness and hopelessness as separate adjective-to-noun derivatives, outside the existing five-form curated group unless explicitly reviewed. Boku currently has hope, hopefully, and hopeless active; hopeful and hopelessly are absent. No automatic inclusion or edge approval.",
       "human_decision": "pending",
       "sources": [
         {
@@ -118,14 +118,54 @@
           "source_name": "Online Etymology Dictionary: hopeless",
           "url": "https://www.etymonline.com/word/hopeless",
           "claim": "Hopeless is hope (noun) + -less."
+        },
+        {
+          "source_name": "Cambridge Dictionary: hope",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/hope",
+          "claim": "Hope is both a noun and a verb."
+        },
+        {
+          "source_name": "Cambridge Dictionary: hopeful",
+          "url": "https://dictionary.cambridge.org/dictionary/english/hopeful",
+          "claim": "Hopeful is both an adjective and a count noun, with the noun referring to a person aspiring to a role."
+        },
+        {
+          "source_name": "Cambridge Dictionary: hopefully",
+          "url": "https://dictionary.cambridge.org/dictionary/english/hopefully",
+          "claim": "Hopefully is an adverb with both sentence-adverb and manner uses."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: hopefully",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/hopefully",
+          "claim": "Hopefully is an adverb with sentence-adverb and manner senses."
+        },
+        {
+          "source_name": "Cambridge Dictionary: hopefulness",
+          "url": "https://dictionary.cambridge.org/dictionary/english/hopefulness",
+          "claim": "Hopefulness is an uncountable noun."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: hopeless",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/hopeless",
+          "claim": "Hopeless is an adjective with multiple senses, including without hope and lacking ability."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: hopelessly",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/hopelessly",
+          "claim": "Hopelessly is an adverb."
+        },
+        {
+          "source_name": "Cambridge Dictionary: hopelessness",
+          "url": "https://dictionary.cambridge.org/dictionary/english/hopelessness",
+          "claim": "Hopelessness is an uncountable noun."
         }
       ]
     },
     {
       "family_id": "kind",
       "etymological_base": "Old English (ge)cynde / gecynd",
-      "interpretation": "Kind adjective and kind noun are separate POS nodes with related Old English histories. Kindly has distinct adjective and adverb histories; kindness is kind adjective + -ness; unkind is un- + kind.",
-      "review_recommendation": "Keep the noun and adjective nodes separate. Do not flatten the adverb kindly into a simple modern adjective + -ly chain without retaining its Old English adverb history.",
+      "interpretation": "Kind adjective and kind noun are separate POS nodes with related Old English histories. Kindly is both adjective and adverb, but Oxford records distinct historical pathways: the adjective from Old English gecyndelic associated with the noun kind, and the adverb from gecyndelice associated with the adjective kind. Kindness is kind#adjective + -ness; unkind is un- + kind#adjective. Unkindly and unkindness require layered, sense-aware treatment. Oxford and Cambridge corroborate the key POS distinctions.",
+      "review_recommendation": "Keep the noun and adjective nodes separate. Preserve kindly#adjective and kindly#adverb as separate lexical nodes and retain their distinct historical pathways; do not flatten the adverb into a simple modern suffix derivation. Attach kindness to kind#adjective, unkind to kind#adjective, and retain the layered alternatives for unkindly and unkindness pending edge-level review. Kindliness remains a separate adjective-based noun. Boku currently has kind, kindly, and kindness active; unkind is absent. No automatic inclusion or edge approval.",
       "human_decision": "pending",
       "sources": [
         {
@@ -147,6 +187,51 @@
           "source_name": "Online Etymology Dictionary: unkind",
           "url": "https://www.etymonline.com/word/unkind",
           "claim": "Unkind is un- + kind."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: kind (adjective)",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/kind_2",
+          "claim": "Kind is an adjective; its adjective origin is Old English gecynde, with later senses including courteous and benevolent."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: kind (noun)",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/kind_1",
+          "claim": "Kind is also a countable/uncountable noun meaning a type or variety."
+        },
+        {
+          "source_name": "Cambridge Dictionary: kind",
+          "url": "https://dictionary.cambridge.org/dictionary/english/kind",
+          "claim": "Kind is both an adjective and a noun, with distinct senses."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: kindly (adverb)",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/kindly_1",
+          "claim": "Kindly is an adverb; Oxford gives its Old English adverb origin from gecyndelice."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: kindly (adjective)",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/kindly_2",
+          "claim": "Kindly is also an adjective; Oxford traces the adjective to Old English gecyndelic and associates it with noun kind + -ly."
+        },
+        {
+          "source_name": "Cambridge Learner's Dictionary: kindly",
+          "url": "https://dictionary.cambridge.org/dictionary/learner-english/kindly",
+          "claim": "Kindly is both an adverb and an old-fashioned adjective."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: kindness",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/kindness",
+          "claim": "Kindness is a noun, both uncountable and countable."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: unkind",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/unkind",
+          "claim": "Unkind is an adjective."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: unkindness",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/unkindness",
+          "claim": "Unkindness is an uncountable noun."
         }
       ]
     },
@@ -206,8 +291,8 @@
     {
       "family_id": "rely",
       "etymological_base": "Latin religare via Old French relier",
-      "interpretation": "Rely entered through Old French relier from Latin religare. Reliable is rely + -able; reliability is reliable + -ity; unreliable is un- + reliable; unreliability is based on unreliable.",
-      "review_recommendation": "Use the borrowed verb as the English anchor for later derivations. Preserve immediate bases reliable and unreliable for the adjective-derived forms.",
+      "interpretation": "Rely is a borrowed English verb from Old French relier, from Latin religare. Reliable is an English adjective formed from rely + -able; reliably is reliable + -ly; reliability is reliable + -ity; unreliable is un- + reliable; unreliability is unreliable + -ity. Oxford's word-family list also includes reliance (noun) and reliant (adjective), which are related forms outside the current curated six-item set. Oxford confirms the POS and family grouping.",
+      "review_recommendation": "Preserve the borrowed rely#verb anchor and the layered adjective/adverb/noun branches. Keep reliably and reliability based on reliable, and unreliability based on unreliable. Do not parse rely as re- + lie. Oxford's additional reliance and reliant forms are expansion candidates only, not approved curated members. Boku's snapshot shows rely has a verb metadata record but no active vocabulary row; reliable is the only active curated form. No automatic import or edge approval.",
       "human_decision": "pending",
       "sources": [
         {
@@ -229,6 +314,46 @@
           "source_name": "Online Etymology Dictionary: unreliable",
           "url": "https://www.etymonline.com/word/unreliable",
           "claim": "Unreliable is un- + reliable."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: rely",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/rely",
+          "claim": "Rely is a verb borrowed through Old French relier from Latin religare; Oxford lists reliable, unreliable, reliably, reliability, unreliability, reliance, and reliant in its word family."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: reliable",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/reliable",
+          "claim": "Reliable is an adjective and appears in the rely word-family list."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: reliably",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/reliably",
+          "claim": "Reliably is an adverb."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: reliability",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/reliability",
+          "claim": "Reliability is an uncountable noun."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: unreliability",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/unreliability",
+          "claim": "Unreliability is an uncountable noun and appears as the opposite of reliability in Oxford's word-family listing."
+        },
+        {
+          "source_name": "Cambridge Dictionary: reliable",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/reliable",
+          "claim": "Reliable is an adjective; the entry also identifies reliability as a noun and reliably as an adverb."
+        },
+        {
+          "source_name": "Cambridge Dictionary: unreliable",
+          "url": "https://dictionary.cambridge.org/dictionary/english/unreliable",
+          "claim": "Unreliable is an adjective."
+        },
+        {
+          "source_name": "Cambridge Dictionary: reliability",
+          "url": "https://dictionary.cambridge.org/dictionary/english/reliability",
+          "claim": "Reliability is an uncountable noun."
         }
       ]
     },
@@ -332,8 +457,8 @@
     {
       "family_id": "wonder",
       "etymological_base": "Old English wundor / wundrian; Proto-Germanic",
-      "interpretation": "Wonder has distinct inherited noun and verb nodes. Wonderful is wonder (noun) + -ful; wonderment is wonder (verb) + -ment; wonderfully is based on wonderful.",
-      "review_recommendation": "Preserve the POS split: wonderful derives from the noun, wonderment from the verb, and wonderfully from the adjective.",
+      "interpretation": "Wonder has distinct inherited noun and verb nodes. Wonderful is the historical Old English formation wonder (noun) + -ful; wonderfully is wonderful + -ly; wonderment is wonder (verb) + -ment. Oxford and Cambridge corroborate wonder's noun/verb uses and the POS of the three derivatives. Preserve the immediate-base split between the noun-based adjective and verb-based nominalization.",
+      "review_recommendation": "Preserve the POS split: wonderful derives from wonder#noun, wonderment from wonder#verb, and wonderfully from wonderful#adjective. Boku has wonder active with noun, verb, and adjective POS metadata; wonderful has an adjective metadata record but is not in active vocabulary; wonderfully and wonderment are absent. Do not treat metadata-only wonderful as an active card or auto-import missing forms. All graph decisions remain pending.",
       "human_decision": "pending",
       "sources": [
         {
@@ -350,14 +475,49 @@
           "source_name": "Online Etymology Dictionary: wonderment",
           "url": "https://www.etymonline.com/word/wonderment",
           "claim": "Wonderment is a verbal noun from wonder (verb)."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: wonder (noun)",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/wonder_2",
+          "claim": "Wonder is a noun with the sense of surprise and admiration."
+        },
+        {
+          "source_name": "Cambridge Dictionary: wonder",
+          "url": "https://dictionary.cambridge.org/dictionary/english/wonder",
+          "claim": "Wonder is both a verb and a noun, with distinct question and surprise senses."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: wonderful",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/wonderful",
+          "claim": "Wonderful is an adjective; Oxford gives its origin as Old English wunderfull, from wonder + -ful."
+        },
+        {
+          "source_name": "Cambridge Dictionary: wonderful",
+          "url": "https://dictionary.cambridge.org/dictionary/english/wonderful",
+          "claim": "Wonderful is an adjective; the entry also identifies wonderfully as an adverb."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: wonderfully",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/wonderfully",
+          "claim": "Wonderfully is an adverb."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: wonderment",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/wonderment",
+          "claim": "Wonderment is an uncountable noun."
+        },
+        {
+          "source_name": "Cambridge Dictionary: wonderment",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/wonderment",
+          "claim": "Wonderment is an uncountable noun."
         }
       ]
     },
     {
       "family_id": "friend",
       "etymological_base": "Old English freond; Proto-Germanic frijōjands",
-      "interpretation": "Friend is inherited from Old English. Friendly is friend + -ly; friendship is friend + -ship; friendliness is friendly + -ness; unfriendly is un- + friendly.",
-      "review_recommendation": "Preserve separate immediate bases for friendly, friendship, friendliness, and unfriendly.",
+      "interpretation": "Friend is inherited from Old English frēond. Friendly is friend + -ly as an adjective, but it also has a separate count-noun use for a non-competitive sports match. Friendliness is friendly#adjective + -ness; unfriendly is un- + friendly#adjective. Cambridge also has a productive compound-forming suffix -friendly (“not harmful” or “suitable for”), which is distinct from the lexical adjective friendly and should not be confused with the friend family. Oxford and Cambridge corroborate the noun/adjective/adverb distinctions and friendliness/unfriendly meanings.",
+      "review_recommendation": "Preserve friend#noun → friendly#adjective → friendliness#noun, and un- + friendly#adjective → unfriendly#adjective. Keep friendly#noun as a separate lexicalized sports-match sense, not as a derived noun from friend. Do not conflate the lexical adjective friendly with Cambridge's compound-forming suffix -friendly. Boku currently has friend (noun), friendly (adjective and noun), and friendship (noun) active; friendliness and unfriendly are absent. No automatic import or edge approval.",
       "human_decision": "pending",
       "sources": [
         {
@@ -374,6 +534,46 @@
           "source_name": "Online Etymology Dictionary: unfriendly",
           "url": "https://www.etymonline.com/word/unfriendly",
           "claim": "Unfriendly is un- + friendly."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: friend",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/friend_1",
+          "claim": "Friend is a noun; Oxford gives its Old English frēond origin."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: friendly",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/friendly_1",
+          "claim": "Friendly is an adjective."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: unfriendly",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/unfriendly",
+          "claim": "Unfriendly is an adjective."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: friendliness",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/friendliness",
+          "claim": "Friendliness is an uncountable noun."
+        },
+        {
+          "source_name": "Cambridge Dictionary: friend",
+          "url": "https://dictionary.cambridge.org/dictionary/english/friend",
+          "claim": "Friend is a count noun."
+        },
+        {
+          "source_name": "Cambridge Dictionary: friendly",
+          "url": "https://dictionary.cambridge.org/dictionary/english/friendly",
+          "claim": "Friendly is an adjective; Cambridge also identifies friendly as a noun for a non-competitive sports match and lists -friendly as a compound-forming suffix."
+        },
+        {
+          "source_name": "Cambridge Dictionary: friendliness",
+          "url": "https://dictionary.cambridge.org/dictionary/english/friendliness",
+          "claim": "Friendliness is an uncountable noun with multiple senses."
+        },
+        {
+          "source_name": "Cambridge Dictionary: unfriendly",
+          "url": "https://dictionary.cambridge.org/dictionary/english/unfriendly",
+          "claim": "Unfriendly is an adjective."
         }
       ]
     },
@@ -535,8 +735,8 @@
     {
       "family_id": "believe",
       "etymological_base": "Old English belyfan; Proto-Germanic ga-laubjan",
-      "interpretation": "Believe is inherited from Old English. Belief is an older Germanic noun whose spelling was altered by analogy with believe; believable is believe + -able; unbelievable is un- + believable.",
-      "review_recommendation": "Do not treat belief as a simple suffixal derivative of believe. Preserve believable and unbelievable as the English derivational branch.",
+      "interpretation": "Believe is an Old English verb; belief is a related but distinct Old English noun whose spelling was influenced by the verb. Believable is believe + -able, believably is believable + -ly, and unbelievable is un- + believable. Oxford's word-family list confirms the POS pattern and includes additional related forms beyond the current curated set. The historical relation between believe and belief must not be reduced to a simple modern English suffix operation.",
+      "review_recommendation": "Keep believe#verb and belief#noun as historically related but distinct lexical nodes; do not derive belief mechanically by removing the final -e from believe. Preserve the layered adjective/adverb/negative branch: believe → believable → believably; un- + believable → unbelievable. Oxford confirms the core POS and identifies further forms such as believer, disbelieve, unbeliever, and disbelievingly; these are review-only expansion candidates, not approved additions. Boku currently has believe and belief active; the three curated derivatives are absent. No automatic imports or edge approvals.",
       "human_decision": "pending",
       "sources": [
         {
@@ -558,6 +758,41 @@
           "source_name": "Online Etymology Dictionary: unbelievable",
           "url": "https://www.etymonline.com/word/unbelievable",
           "claim": "Unbelievable is un- + believable."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: believe",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/believe",
+          "claim": "Believe is a verb; Oxford's word-family list includes belief (noun), believable (adjective), believably (adverb), and unbelievable (adjective), among other related forms."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: belief",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/belief",
+          "claim": "Belief is a noun and appears in the believe word-family list."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: believably",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/believably",
+          "claim": "Believably is an adverb and appears in the believe word-family list."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: unbelievable",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/unbelievable",
+          "claim": "Unbelievable is an adjective and appears in the believe word-family list."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: believer",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/believer",
+          "claim": "Believer is a noun in the Oxford believe word-family list."
+        },
+        {
+          "source_name": "Cambridge Dictionary: believe",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/believe",
+          "claim": "Believe is a verb."
+        },
+        {
+          "source_name": "Cambridge Dictionary: believable",
+          "url": "https://dictionary.cambridge.org/dictionary/english/believable",
+          "claim": "Believable is an adjective, with unbelievable as its opposite."
         }
       ]
     },
@@ -622,8 +857,8 @@
     {
       "family_id": "science",
       "etymological_base": "Latin scientia / scire via Old French",
-      "interpretation": "Science entered through Old French from Latin scientia. Scientist was coined in English in 1834 as a hybrid from Latin scientia by analogy with artist. Scientific entered through French/Medieval Latin scientificus; scientifically is based on the adjective.",
-      "review_recommendation": "Keep science, scientist, and scientific as historically distinct formations; do not infer a simple science + -ist or science + -ific English chain.",
+      "interpretation": "Science entered English through Old French from Latin scientia. Scientist was coined in English in 1834 from Latin scientia by analogy with artist, not by a simple modern science + -ist operation. Scientific entered through French/Medieval Latin scientificus; scientifically is based on scientific#adjective + -ly. Oxford and Cambridge confirm the POS of science (noun), scientist (noun), scientific (adjective), and scientifically (adverb).",
+      "review_recommendation": "Keep science, scientist, and scientific as historically distinct formations; do not infer a simple science + -ist or science + -ific English chain. Preserve scientifically as an adverb based on scientific#adjective. Boku has science, scientist, and scientific active with matching POS metadata; scientifically is absent. No automatic import or edge approval.",
       "human_decision": "pending",
       "sources": [
         {
@@ -640,6 +875,46 @@
           "source_name": "Online Etymology Dictionary: scientific",
           "url": "https://www.etymonline.com/word/scientific",
           "claim": "Scientific entered from French scientifique and Medieval Latin scientificus."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: science",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/science",
+          "claim": "Science is a noun."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: scientist",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/scientist",
+          "claim": "Scientist is a noun."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: scientific",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/scientific",
+          "claim": "Scientific is an adjective; Oxford gives its borrowing history through French and Medieval Latin."
+        },
+        {
+          "source_name": "Oxford Learner's Dictionaries: scientifically",
+          "url": "https://www.oxfordlearnersdictionaries.com/definition/english/scientifically",
+          "claim": "Scientifically is an adverb."
+        },
+        {
+          "source_name": "Cambridge Dictionary: science",
+          "url": "https://dictionary.cambridge.org/dictionary/english/science",
+          "claim": "Science is a noun."
+        },
+        {
+          "source_name": "Cambridge Dictionary: scientist",
+          "url": "https://dictionary.cambridge.org/dictionary/english/scientist",
+          "claim": "Scientist is a count noun."
+        },
+        {
+          "source_name": "Cambridge Dictionary: scientific",
+          "url": "https://dictionary.cambridge.org/dictionary/english/scientific",
+          "claim": "Scientific is an adjective; Cambridge also identifies scientifically as an adverb."
+        },
+        {
+          "source_name": "Cambridge Dictionary: scientifically",
+          "url": "https://dictionary.cambridge.org/dictionary/english/scientifically",
+          "claim": "Scientifically is an adverb."
         }
       ]
     },

@@ -1,0 +1,38 @@
+name: Boku Linguabase duplicate-headword audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/audit_linguabase_duplicate_headwords.py"
+      - ".github/workflows/linguabase-duplicate-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install audit dependencies
+        run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30" "pyarrow>=18"
+      - name: Compare duplicate headwords without exporting forms
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/audit_linguabase_duplicate_headwords.py
+      - name: Upload aggregate duplicate audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-linguabase-duplicate-audit
+          path: linguabase-duplicate-audit/
+          if-no-files-found: error
+          retention-days: 30

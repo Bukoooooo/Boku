@@ -65,7 +65,7 @@ def read_morphynet():
         "unique_row_hashes":len(row_hashes),
         "pos_path_counts":{f"{a}:{b}":n for (a,b),n in pos_paths.items()},
         "top_affix_counts":affixes.most_common(30),"relation_type_counts":dict(types),
-        "_pairs":pairs,"_analyses":pair_analyses,"_rows":pair_rows,"_hashes":pair_hashes,
+        "_pairs":pairs,"_triples":triples,"_analyses":pair_analyses,"_rows":pair_rows,"_hashes":pair_hashes,
         "_self_edges":self_edges
     }
 

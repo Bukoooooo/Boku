@@ -237,3 +237,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Nation curated-family audit
 
 `NATION_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks fifteen seed spellings. Six are active with POS metadata; nine are absent. The report records the Old French/Latin borrowing history of `nation`, the `national → nationalist → nationalism` branch, Bentham's documented `inter- + national` coinage of `international`, and the `nationalize → nationalization` / `denationalize → denationalization` branches. It preserves noun/adjective distinctions and French influence. No production data or `main` changes.
+
+
+## Connect curated-family audit
+
+`CONNECT_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks fifteen unique forms (the seed repeated `connectivity`). Six are active with POS metadata; nine are absent. The report distinguishes Latin/Old French borrowings (`connect`, `connection`) from English formations (`connective → connectivity`, `reconnect`, `interconnect`, and negative forms), and keeps participial forms separate from derivation. No production data or `main` changes.

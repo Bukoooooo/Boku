@@ -107,7 +107,8 @@
         "topics",
         "associations",
         "antonyms",
-        "sense_associations"
+        "sense_associations",
+        "practice_clues"
       ],
       "status": "available",
       "cautions": [
@@ -122,7 +123,8 @@
         "The word_families README says core is additionally cleaned using string-similarity filtering and is higher-quality than full; full is a merged superset and may retain look-alike relatives not reached by the audit. Prefer core for precision; keep full as an explicit exploratory option.",
         "The default Boku family expansion adapter now uses the cleaned core tier and Boku target anchors only; inbound edges from external anchors and the lower-precision full tier require explicit exploratory options.",
         "Extended duplicate audit: sense_associations has 2,112 duplicated (word,sense) keys (4,255 rows; all lists conflict) and 4,863 unmatched sense labels; topics has 2,842 repeated (headword,sense) keys (9,921 rows, up to 63 per key), whose multiple source-topic variants must be preserved separately, not merged.",
-        "Definitions.core and definitions.full differ for 4,785 shared target words. The normalizer defaults to unique core rows, with full used only for 42 full-only words having exactly one row; 1,307 duplicate core keys and 57 duplicate full-only keys remain review-only."
+        "Definitions.core and definitions.full differ for 4,785 shared target words. The normalizer defaults to unique core rows, with full used only for 42 full-only words having exactly one row; 1,307 duplicate core keys and 57 duplicate full-only keys remain review-only.",
+        "Clue audit (source revision 7251b0194967b607fb8126efce2d09b7c068e7ca): core covers 10,893 Boku target words and full 10,992; one target word is absent from both. Core has 1,528 duplicate (word,meaning) keys (3,083 rows), full 5,952 (12,168 rows), all with differing clue payloads. Thirteen target words have no usable clue cells. Forty-four rows have short-hint outliers, including a 758-word clue_E3 cell and a 709-word clue_EX cell; all duplicates/outliers remain locator/hash-only review items."
       ],
       "normalization_coverage": {
         "normalized_features": [
@@ -137,7 +139,8 @@
           "topic_membership",
           "category_antonyms",
           "opposite_topic_pairs",
-          "category_member_index"
+          "category_member_index",
+          "practice_clues"
         ],
         "family_default_tier": "core",
         "family_default_mode": "target_anchors",
@@ -157,7 +160,35 @@
         "definition_full_only_target_words": 99,
         "definition_full_only_unique_fallback_words": 42,
         "definition_full_only_duplicate_keys": 57,
-        "definition_expected_unique_output_words": 9629
+        "definition_expected_unique_output_words": 9629,
+        "clue_audit": {
+          "source_revision": "7251b0194967b607fb8126efce2d09b7c068e7ca",
+          "core": {
+            "target_words": 10893,
+            "target_rows": 27081,
+            "main_rows": 12225,
+            "alternate_meaning_rows": 14856,
+            "duplicate_word_meaning_keys": 1528,
+            "duplicate_group_rows": 3083,
+            "rows_without_usable_clues": 23,
+            "target_words_without_usable_clues": 13,
+            "outlier_rows": 17
+          },
+          "full": {
+            "target_words": 10992,
+            "target_rows": 33016,
+            "main_rows": 16696,
+            "alternate_meaning_rows": 16320,
+            "duplicate_word_meaning_keys": 5952,
+            "duplicate_group_rows": 12168,
+            "rows_without_usable_clues": 41,
+            "target_words_without_usable_clues": 13,
+            "outlier_rows": 27
+          },
+          "missing_from_both_tiers": 1,
+          "review_queue_items": 15295,
+          "status": "audited; clue normalization deferred pending outlier and audience review"
+        }
       }
     },
     {

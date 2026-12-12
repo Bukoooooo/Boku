@@ -1122,3 +1122,8 @@ Added `docs/BUILD_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 39 unique 
 ## 2026-12-12: Send-family lexical and POS audit
 
 Added `docs/SEND_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 45 unique spellings/expressions: three active entries (`send`, `sending`, `sent`), all with POS metadata; 42 absent; one metadata-only control (`foresee`). Research separates irregular inflection, agent/recipient nouns, `re-` prefixation, phrase-derived `send-off` / `send-up`, and historical `godsend`; it also records the homographic but unrelated `resent` lexeme. No production data, graph edges, approvals, or `main` changes.
+
+
+## 2026-12-12: Keep-family lexical and POS audit
+
+Added `docs/KEEP_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 47 unique spellings/expressions: four active entries (`keep`, `keeping`, `keeper`, `housekeeper`), all with POS metadata; 43 absent; no metadata-only candidates. Research separates irregular `kept`, agentive `keeper`, compounds `housekeeper` / `bookkeeper`, unusual compound `keepsake`, possible back-formation in `housekeeping`, and phrasal forms. No production data, graph edges, approvals, or `main` changes.

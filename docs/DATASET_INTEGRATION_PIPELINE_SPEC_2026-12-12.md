@@ -29,7 +29,7 @@ Private source snapshot: `Gwizdo/Boku-Datasets@7251b0194967b607fb8126efce2d09b7c
 
 ## Normalized assertion contract
 
-The draft JSON Schema is `schemas/dataset-assertion.schema.json` (version 1.0.0). Assertion kinds include:
+The draft JSON Schema is `schemas/dataset-assertion.schema.json` (version 1.1.0). Assertion kinds include:
 - `derivation`
 - `inflection`
 - `segmentation`

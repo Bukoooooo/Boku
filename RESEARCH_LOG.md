@@ -1213,3 +1213,8 @@ Added `docs/READ_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 71 unique c
 ## 2026-12-12: run-family lexical and POS audit
 
 Added `docs/RUN_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 79 unique candidates against the research snapshots. Active entries: `run`, `running`, `runner`, `runway`; all have POS metadata. No metadata-only candidates. The report separates direct derivations, inflections, compounds, and historical lookalikes. Research-only; no production vocabulary, metadata, family edges, approvals, or `main` changes.
+
+
+## 2026-12-12: put-family lexical and POS audit
+
+Added `docs/PUT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 86 unique candidates against the research snapshots. Active entries: `put`, `putative`, `input`, `output`, `reputation`, `disreputable`, `computer`, `impute`, `deputy`; all have POS metadata. No metadata-only candidates. The report separates direct derivations, inflections, compounds, and historical lookalikes. Research-only; no production vocabulary, metadata, family edges, approvals, or `main` changes.

@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-12  
 **Research branch:** `research/word-family-expansion-2026-12-09`  
-**Overall progress:** **27%**  
+**Overall progress:** **35%**  
 **Mode:** Dataset integration; manual word-family expansion is paused.
 
 ## Direction change and preservation
@@ -21,18 +21,20 @@
 | 2. Inspect all three datasets and documentation | MorphyNet and Fixie inspected; MorphoSeg README/schema inspected; Parquet row parsing pending | 65% |
 | 3. Audit licensing and attribution | Declared licences and attribution requirements recorded; combined-release compatibility review remains | 70% |
 | 4. Analyse formats, coverage, quality and limitations | MorphyNet and Fixie content profiled; MorphoSeg binary analysis pending | 50% |
-| 5. Compare with Boku vocabulary, families and morphology data | MorphyNet comparison complete; Fixie/MorphoSeg row-level joins pending | 40% |
-| 6. Identify overlap, missing data, conflicts and unsupported relations | Initial cross-source and Boku coverage findings recorded | 35% |
-| 7. Design safe combination and deduplication | Initial normalized model and merge rules drafted | 35% |
-| 8. Preserve attribution and evidence per relationship | Provenance requirements and file hashes recorded; manifest/pipeline implementation pending | 40% |
-| 9. Produce integration plan and validation pipeline | Initial plan drafted; automated validators not yet implemented | 35% |
-| 10. Keep uncertain relationships in review queue | Policy specified; source-level queue generation pending | 20% |
+| 5. Compare with Boku vocabulary, families and morphology data | MorphyNet exact join and candidate sidecars complete; Fixie/MorphoSeg row-level joins pending | 55% |
+| 6. Identify overlap, missing data, conflicts and unsupported relations | MorphyNet pair conflicts and Boku coverage gaps recorded; segmentation disagreements pending | 45% |
+| 7. Design safe combination and deduplication | Initial normalized model and merge rules drafted; row-preserving candidate sidecar generated | 45% |
+| 8. Preserve attribution and evidence per relationship | Source manifest and row-level source provenance committed; Fixie/MorphoSeg row IDs pending | 60% |
+| 9. Produce integration plan and validation pipeline | Initial plan and validation stages drafted; automated validators not yet implemented | 40% |
+| 10. Keep uncertain relationships in review queue | 3,441 MorphyNet candidate rows stored as unreviewed; 571 Boku coverage gaps stored separately | 35% |
 
 ## Completed findings
 
 - MorphyNet uploaded TSV: 225,131 rows; six fields; 2,189 additional rows repeat base/derived pairs with alternative recorded analyses.
 - MorphyNet-to-Boku exact case-insensitive coverage: 10,294 of 10,865 Boku vocabulary words appear as a source or target form; 571 are not found.
-- 3,441 MorphyNet edges have both endpoints in active Boku vocabulary. They remain candidate edges, not approvals.
+- 3,441 MorphyNet rows have both endpoints in active Boku vocabulary; these represent 3,214 normalized word pairs, with 215 pair groups carrying multiple recorded analyses. They remain candidate edges, not approvals.
+- 207 rows connect two curated family members across any groups; 132 rows connect members of the same curated group. These counts are not approvals.
+- Added `data/research/morphynet_boku_candidate_edges_2026-12-12.json` with all 3,441 raw candidate rows and `data/research/boku_words_not_covered_by_morphynet_2026-12-12.json` with 571 uncovered Boku words.
 - 244 of the 254 unique curated family forms appear somewhere in MorphyNet.
 - Fixie segmentation CSV: 8,740 unique word forms; affix CSV: 171 sense/class records and 152 distinct labels; compact lexicon: 8,740 analyzed words, 18,280 known words without complex analyses, and 2,195 known words whose analyses are not shipped.
 - Fixie is derived from MorphyNet and cannot be treated as independent confirmation of MorphyNet-derived relations.

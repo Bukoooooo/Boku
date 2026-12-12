@@ -221,9 +221,18 @@ def main():
             related_target = norm(related_lang) == "english" and norm(related_term) in targets
             if not subject_target and not related_target:
                 continue
-            is_structural = (record["reltype"] in STRUCTURAL and related_term is None
+            is_structural = (record["reltype"] in STRUCTURAL and not str(related_term or "").strip()
                              and record["group_tag"] is not None and subject_target)
             related_status = None
+            if related_target and not str(term or "").strip():
+                counts["missing_subject_form_rows"] += 1
+                row_hash = sha256_text(json.dumps(record,ensure_ascii=False,default=str,sort_keys=True))
+                review.append({"source_file":SOURCE_FILE,"source_record_locator":f"row:{row_no}",
+                    "source_record_hash":row_hash,"reason":"Boku English related endpoint has no source subject form.",
+                    "status":"needs_review"})
+                continue
+            if subject_target and not str(related_term or "").strip() and not is_structural:
+                related_status = "missing_related_term"
             if related_target:
                 related_norm = norm(related_term)
                 related_id = str(record["related_term_id"])

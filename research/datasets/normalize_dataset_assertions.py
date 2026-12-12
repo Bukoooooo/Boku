@@ -858,6 +858,18 @@ def main():
     (OUT/"normalization-review-queue.json").write_text(
         json.dumps({"source_revision":revision,"items":review_items},indent=2,ensure_ascii=False)+"\n",
         encoding="utf-8")
+    (OUT/"candidate-form-hashes.json").write_text(json.dumps({
+        "source_revision":resolved_revision,
+        "scope":scope,
+        "target_word_count":len(TARGET_WORDS),
+        "hash_algorithm":"sha256(normalized_form)",
+        "unique_non_target_forms_union":sorted(candidate_form_hashes_union),
+        "unique_non_target_forms_by_source_and_kind":{
+            key:sorted(values) for key,values in sorted(candidate_form_hashes_by_source_kind.items())
+        },
+        "single_token_non_target_forms_union":sorted(set().union(*candidate_form_single_token_hashes_by_source_kind.values()) if candidate_form_single_token_hashes_by_source_kind else set()),
+        "multiword_non_target_forms_union":sorted(set().union(*candidate_form_multiword_hashes_by_source_kind.values()) if candidate_form_multiword_hashes_by_source_kind else set())
+    },indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     (OUT/"normalization-preview.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     lines=["# Dataset normalization preview","",
            f"- Source revision: {revision}",

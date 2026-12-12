@@ -207,3 +207,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Act curated-family audit
 
 `ACT_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks all eight act-seed spellings against the exact active vocabulary and POS metadata. All eight are present with POS metadata. The note preserves the historical Latin/French borrowing paths of `action`, `active`, `activity`, and `actor`, rather than turning shared Latin ancestry into modern English suffix edges. It identifies the transparent English paths `active → actively` and `active → activate → activation`, and flags the active `action` gloss for future sense-coverage review. No production data, approvals, or `main` changes.
+
+
+## Happy curated-family audit
+
+`HAPPY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks all six seed spellings against exact Boku vocabulary and POS metadata. Four forms (`happy`, `happily`, `happiness`, `unhappy`) are active with POS metadata; `unhappily` and `unhappiness` are absent. Research preserves the historical `hap + -y` origin of `happy`, distinguishes derivation from inflection, and records competing immediate-base analyses for `unhappily` plus the historical `unhap` caveat for `unhappy`. No production data or `main` changes.

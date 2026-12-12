@@ -437,6 +437,31 @@
           "source_name": "Wiktionary: creationist",
           "url": "https://en.wiktionary.org/wiki/creationist",
           "claim": "Creationist is recorded as a noun/adjective in the creation family."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: recreation",
+          "url": "https://www.etymonline.com/word/recreation",
+          "claim": "Distinguishes the leisure/refreshment noun borrowed through Old French and Latin from the separate re-creation sense meaning new creation."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: procreate",
+          "url": "https://www.etymonline.com/word/procreate",
+          "claim": "Preserves two possible histories for procreate: back-formation from procreation or a Latin-derived form; explicitly analyzes procreative as procreate + -ive."
+        },
+        {
+          "source_name": "Etymologically: recreate",
+          "url": "https://etymologically.com/en/recreate",
+          "claim": "OED-based synthesis distinguishes the two recreate lexemes, notes stress/pronunciation and hyphenation, and reports possible reanalysis of the earlier Latin borrowing."
+        },
+        {
+          "source_name": "NET Bible lexicon: recreate",
+          "url": "https://classic.net.bible.org/lexicon.php/lexicon.php?word=recreate",
+          "claim": "Identifies recreate as a verb and records overlapping create-anew and refresh meanings."
+        },
+        {
+          "source_name": "Webster's Revised Unabridged Dictionary (1913), Project Gutenberg",
+          "url": "https://www.gutenberg.org/files/667/667-h/667-h.htm",
+          "claim": "Separates recreate, recreation, and re-creation entries, supporting distinct lexical senses and noun histories."
         }
       ]
     },
@@ -722,6 +747,31 @@
           "source_name": "Wiktionary: impossibleness",
           "url": "https://en.wiktionary.org/wiki/impossibleness",
           "claim": "Impossibleness is a rare noun in the impossible family."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: possible (adjective)",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/possible_1",
+          "claim": "Confirms adjective POS and Old French/Latin possibilis origin; lists possible as both adjective and noun in its word-family information."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: possible (noun)",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/possible_2",
+          "claim": "Confirms the independent noun use of possible, a person or thing suitable for selection."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: possibly",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/possibly",
+          "claim": "Confirms adverb POS and identifies possible as its adjective family base."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: possibility",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/possibility",
+          "claim": "Confirms noun POS and word-family association with possible/impossible."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: impossible",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/impossible",
+          "claim": "Confirms adjective POS and word-family association with possible."
         }
       ]
     },

@@ -1558,3 +1558,16 @@ Added `docs/MEASURE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 73 candidat
 ## 2026-12-12: number-family lexical and POS audit
 
 Added `docs/NUMBER_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 89 candidates. Two active: `number`, `numbers`; both have POS metadata. No metadata-only candidates. Report separates plural/verb inflection from the broader Latin numerus branch and compounds. No production changes.
+
+
+## 2026-12-12: tell-family lexical and POS audit
+
+Added `docs/TELL_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 82 candidates. Two active: `tell`, `telling`; both have POS metadata. No metadata-only candidates. Report distinguishes tell's older counting sense, teller agent noun, telltale/storytelling compounds, and tell (mound) homonym. No production changes.
+
+## 2026-12-12: show-family lexical and POS audit
+
+Added `docs/SHOW_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 106 candidates. Two active: `show`, `shower`; both have POS metadata. Report identifies shower as an unrelated Old English scūr false positive and records show/showed/shown inflection and compound forms. No production changes.
+
+## 2026-12-12: set-family lexical and POS audit
+
+Added `docs/SET_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 99 candidates. Three active: `set`, `setting`, `setup`; all have POS metadata. No metadata-only candidates. Report distinguishes verb, collection noun, Egyptian proper-name homonym, invariant inflection, and phrasal setup formation. No production changes.

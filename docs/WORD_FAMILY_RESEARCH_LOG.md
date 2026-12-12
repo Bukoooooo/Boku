@@ -1437,3 +1437,11 @@
 - Added Oxford POS evidence for nationalistic, internationalist (noun/adjective), internationalism, internationalize, internationalization, multinational (adjective/noun), denationalize, and denationalization.
 - Preserved layered intermediate bases, denationalize's French borrowing history, multi-POS senses, and British -isation spelling variants.
 - Reconfirmed five active seed forms with POS metadata and thirteen absent forms. Research-only; no vocabulary, metadata, membership, graph edge, or approval changed.
+
+
+## 2026-12-12: Use-family Oxford POS and layered-derivation follow-up
+
+- Added [USE_FAMILY_OXFORD_POS_AND_LAYERED_DERIVATION_FOLLOWUP_2026-12-12.md](USE_FAMILY_OXFORD_POS_AND_LAYERED_DERIVATION_FOLLOWUP_2026-12-12.md).
+- Added Oxford/Cambridge POS corroboration for useful/usefully/usefulness, useless/uselessly/uselessness, usable/unusable, and usability.
+- Preserved layered adjective bases, usable's borrowing/reanalysis, unusable's intermediate base, and competing usability segmentations.
+- Reconfirmed five active seed forms with POS metadata and twelve absent forms. No vocabulary, metadata, membership, graph edge, or approval changed.

@@ -44,5 +44,6 @@ jobs:
           path: |
             dataset-audit/relation-lineage.json
             dataset-audit/relation-lineage.md
+            dataset-audit/relation-review-queue.json
           if-no-files-found: error
           retention-days: 30

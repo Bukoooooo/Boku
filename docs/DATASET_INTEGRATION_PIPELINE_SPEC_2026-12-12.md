@@ -178,3 +178,17 @@ The broad topics table is deferred to a separate topical-vocabulary workflow. It
 ### Linguabase definition tier policy
 
 The default is `core_with_full_fallback`. For Boku-scoped processing, unique core rows are emitted; duplicate core headwords are quarantined. The full tier is consulted only for headwords absent from core, and only when that full-tier key has one row. Full-tier alternatives for words already present in core are not mixed into the default learner definition. Explicit `core` and `full` workflow options are available for research comparison.
+
+
+## Linguabase definition semantics and rendering contract (2026-12-13)
+
+The upstream Linguabase definitions documentation describes each value as one readable paragraph of approximately 45–65 words covering a word's major senses. These are explanatory prose written for display, not formal dictionary lookup entries. The project README says roughly 5,000 common/polysemous entries were handcrafted and the remainder were drafted by a language model in a format developed by a lexicographer; the definitions are independently authored and not copied from third-party dictionaries. The source cautions that the layer can contain occasional inaccuracies and uneven coverage of minor senses.
+
+Formatting is meaningful: text inside `{curly braces}` is intended to be italicized. The definitions README also notes that some programming-term definitions quote literal braces or tags (for example `{ }` or `<nav>`). Therefore, preserve the raw source string and its provenance. Do not globally delete braces or blindly italicize every brace pair without a tested parser/exception strategy. A later WordCard renderer may present these as a compact **meaning overview**, while keeping source sense labels and formal dictionary senses separate.
+
+The source also warns that Linguabase covers sensitive terms across English and expects audience-facing consumers to filter before shipping. Its CC0 status permits reuse, but it does not establish lexical correctness or audience suitability. Keep these definitions as unreviewed candidate content until Boku's editorial and audience policy is applied.
+
+Upstream references:
+- https://www.linguabase.org/sample-data.html
+- https://huggingface.co/datasets/linguabase/linguabase
+- https://huggingface.co/datasets/linguabase/linguabase/commit/5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e (definitions formatting/provenance README)

@@ -77,3 +77,8 @@ Target-scoped semantic scans found 10,894 unique target words with core associat
 
 
 The Linguabase duplicate audit now generates a **13,009-item locator-only review queue** across vocabulary, associations, senses, scores_labels and antonyms. It contains source revision, file, row locator and row hash only. 12,949 rows are in conflicting-payload duplicate groups; 60 are in identical-payload duplicate groups. No lexical forms are exported and no duplicate is automatically collapsed.
+
+
+## Etymology-DB source recovery
+
+Located the upstream Parquet release link in `droher/etymology-db` README (dataset snapshot dated 2023-12-05, CC BY-SA 3.0; parser code Apache-2.0). The source documents 4.2M+ relationships and 31 relation types, but explicitly says individual rows are unvalidated. Its schema includes nested group tags, and README/code relation-label discrepancies need verification. A privacy-safe download/schema audit is running; no raw export is committed.

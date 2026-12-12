@@ -1649,3 +1649,16 @@ Added `docs/END_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 120 candidates.
 ## 2026-12-12: finish-family lexical and POS audit
 
 Added `docs/FINISH_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 83 candidates. Two active: `finish`, `finished`; both have POS metadata. No metadata-only candidates. Report records Old French/Latin finis route, finish noun conversion, and finishing/finisher as missing entries. No production changes.
+
+
+## 2026-12-12: appear-family lexical and POS audit
+
+Added `docs/APPEAR_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 91 candidates. Six active: `appear`, `disappear`, `appearance`, `disappearance`, `apparently`, `apparent`; all have POS metadata. Report distinguishes the Latin apparere route, appearance abstract-noun branch, apparent participial adjective, and dis-/re- prefixed verbs. No production changes.
+
+## 2026-12-12: arrive-family lexical and POS audit
+
+Added `docs/ARRIVE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 86 candidates. Two active: `arrive`, `arrival`; both have POS metadata. No metadata-only candidates. Report records the Anglo-French/Vulgar Latin shore-origin, arrival as a separate noun branch, and compound arrival expressions. No production changes.
+
+## 2026-12-12: return-family lexical and POS audit
+
+Added `docs/RETURN_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 93 candidates. Two active: `return`, `returning`; both have POS metadata. No metadata-only candidates. Report distinguishes Old French re- + torner origin, returned/returning inflection, returnable and returner candidates, and phrase compounds. No production changes.

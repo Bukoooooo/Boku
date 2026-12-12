@@ -9,6 +9,10 @@ on:
       - "research/datasets/inspect_etymology_db_release.py"
       - ".github/workflows/etymology-db-release-audit.yml"
 
+concurrency:
+  group: etymology-db-release-audit
+  cancel-in-progress: true
+
 permissions:
   contents: read
 

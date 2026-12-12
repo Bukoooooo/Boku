@@ -37,8 +37,8 @@ test('copyrighted novels are clearly marked as curated selections, not complete 
   const copyrighted = glossary.books.filter(book => book.rights === 'curated-copyrighted');
   assert.ok(copyrighted.length >= 2);
   for (const book of copyrighted) {
-    assert.equal(book.sourceUrl, null);
-    assert.ok(book.sourceLabel.toLowerCase().includes('original'));
+    assert.match(book.sourceUrl, /^https:\/\//);
+    assert.ok(book.sourceLabel.toLowerCase().includes('publisher'));
   }
   assert.match(glossary.methodology, /limited, curated study selection/i);
 });

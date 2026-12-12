@@ -1506,3 +1506,16 @@ Added `docs/LAUGH_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 66 candidates
 ## 2026-12-12: smile-family lexical and POS audit
 
 Added `docs/SMILE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 70 candidates. Only `smile` is active and has POS metadata. No metadata-only candidates. Report records smile's uncertain borrowing route, smiley formation, and relation to but distinction from laugh. No production changes.
+
+
+## 2026-12-12: open-family lexical and POS audit
+
+Added `docs/OPEN_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 98 candidates. Four active: `open`, `opened`, `opening`, `openly`; all have POS metadata. Report distinguishes open adjective/verb senses, opener/openness as missing candidates, and compounds. No production changes.
+
+## 2026-12-12: close-family lexical and POS audit
+
+Added `docs/CLOSE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 93 candidates. Six active: `close`, `closed`, `closing`, `closer`, `closely`, `closeness`; all have POS metadata. Report distinguishes the adjective/adverb/verb homographic forms and layered derivatives. No production changes.
+
+## 2026-12-12: shut-family lexical and POS audit
+
+Added `docs/SHUT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 65 candidates. Two active: `shutting`, `shutter`; both have POS metadata. No metadata-only candidates. Core lemma `shut` is absent from active vocabulary, so the report flags a missing-head review. No production changes.

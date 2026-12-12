@@ -131,8 +131,10 @@ def make_assertion(dataset, path, row_no, raw, kind, subject, *,
 
 counts = Counter()
 issues = Counter()
+source_metrics = Counter()
 review_items = []
 seen_ids = set()
+target_affixes = set()
 out_path = os.environ.get("ASSERTION_JSONL")
 out_handle = open(out_path, "w", encoding="utf-8") if out_path else None
 
@@ -175,6 +177,7 @@ def morphynet():
                 issues["morphynet_malformed"] += 1
                 continue
             base, derived, base_pos, derived_pos, affix, typ = [x.strip() for x in row]
+            source_metrics["morphynet_rows_seen"]+=1
             if not base or not derived:
                 issues["morphynet_empty_endpoint"] += 1
                 continue
@@ -206,9 +209,14 @@ def unimorph_inflections():
                 flag_review("unimorph",path,row_no,"\t".join(row),"Expected three tab-separated fields.")
                 continue
             lemma, form, features = [x.strip() for x in row]
+            source_metrics["unimorph_inflection_rows_seen"]+=1
             if not lemma or not form:
                 issues["unimorph_inflection_empty"] += 1
                 continue
+            if not in_scope(lemma,form):
+                source_metrics["unimorph_inflection_rows_out_of_scope"]+=1
+                continue
+            source_metrics["unimorph_inflection_rows_in_scope"]+=1
             bundle = [x for x in features.split(";") if x]
             emit(make_assertion("unimorph", path, row_no, "\t".join(row), "inflection", lemma,
                 object_form=form,
@@ -235,6 +243,7 @@ def unimorph_derivations():
                 flag_review("unimorph",path,row_no,"\t".join(row),"Expected four tab-separated fields.")
                 continue
             base, derived, pos_change, affix = [x.strip() for x in row]
+            source_metrics["unimorph_derivation_rows_seen"]+=1
             if not base or not derived:
                 issues["unimorph_derivation_empty"] += 1
                 continue
@@ -259,6 +268,11 @@ def unimorph_segmentations():
                 flag_review("unimorph",path,row_no,"\t".join(row),"Expected four tab-separated fields.")
                 continue
             lemma, form, features, segmentation = [x.strip() for x in row]
+            source_metrics["unimorph_segmentation_rows_seen"]+=1
+            if not in_scope(lemma,form):
+                source_metrics["unimorph_segmentation_rows_out_of_scope"]+=1
+                continue
+            source_metrics["unimorph_segmentation_rows_in_scope"]+=1
             segments = [x for x in segmentation.split("|") if x]
             if not form or not segments:
                 issues["unimorph_segmentation_empty"] += 1
@@ -294,6 +308,11 @@ def fixie():
             if not word or not surface:
                 issues["fixie_segmentation_malformed"] += 1
                 continue
+            source_metrics["fixie_segmentation_rows_seen"]+=1
+            if not in_scope(word):
+                source_metrics["fixie_segmentation_rows_out_of_scope"]+=1
+                continue
+            source_metrics["fixie_segmentation_rows_in_scope"]+=1
             role_map = {"prefix":"prefix","root":"root","suffix":"suffix"}
             segments = []
             for i, part in enumerate(surface):
@@ -315,6 +334,8 @@ def fixie():
                 flag_review("fixie",path,row_no,raw,"Underlying morpheme count differs from structure-role count.")
             for part_index,(part,role) in enumerate(zip(underlying,roles)):
                 canonical_role=role.casefold()
+                if canonical_role in {"prefix","suffix"}:
+                    target_affixes.add(norm(part))
                 if canonical_role not in {"prefix","root","suffix"}:
                     issues["fixie_unknown_morpheme_role"] += 1
                     continue
@@ -328,6 +349,8 @@ def fixie():
     with open(getfile(path), encoding="utf-8", newline="") as h:
         for row_no, row in enumerate(csv.DictReader(h), 2):
             morpheme = row.get("morpheme","").strip()
+            if norm(morpheme) not in target_affixes:
+                continue
             if not morpheme:
                 issues["fixie_affix_empty"] += 1
                 continue
@@ -362,9 +385,14 @@ def morphoseg():
                 segs = cols["segments"][i] or []
                 roles = cols.get("segment_pos",[None]*len(cols["word"]))[i] or []
                 original = cols.get("original_segments",[None]*len(cols["word"]))[i] or []
+                source_metrics["morphoseg_rows_seen"]+=1
                 if not word or not segs:
                     issues["morphoseg_empty"] += 1
                     continue
+                if not in_scope(word):
+                    source_metrics["morphoseg_rows_out_of_scope"]+=1
+                    continue
+                source_metrics["morphoseg_rows_in_scope"]+=1
                 segment_objects = []
                 for j, part in enumerate(segs):
                     source_role = roles[j] if j < len(roles) else None
@@ -410,6 +438,11 @@ def linguabase_definitions():
         cols = batch.to_pydict()
         for word, definition in zip(cols["word"], cols["definition"]):
             row_no += 1
+            source_metrics["linguabase_definition_rows_seen"]+=1
+            if not in_scope(word):
+                source_metrics["linguabase_definition_rows_out_of_scope"]+=1
+                continue
+            source_metrics["linguabase_definition_rows_in_scope"]+=1
             if not word or not definition:
                 issues["linguabase_definition_empty"] += 1
                 continue
@@ -468,6 +501,10 @@ def open_wordnet_definitions():
                     sense_info={"lemma":lemma,"pos":pos,"sense_id":sense.get("id",""),
                                 "entry_path":path}
                     synset_senses[synset_id].append(sense_info)
+                    if not in_scope(lemma):
+                        source_metrics["oewn_definition_senses_out_of_scope"]+=1
+                        continue
+                    source_metrics["oewn_definition_senses_in_scope"]+=1
                     definition_text=" ".join(str(x) for x in definitions if x)
                     if not definition_text:
                         issues["oewn_empty_definition"]+=1
@@ -514,6 +551,9 @@ def open_wordnet_definitions():
                     continue
                 _target_defs,target_record,target_path=target_info
                 direction="symmetric" if relation_field=="similar" else "subject_to_object"
+                if not any(in_scope(x["lemma"]) for x in source_senses+target_senses):
+                    source_metrics["oewn_relation_pairs_out_of_scope"]+=1
+                    continue
                 for source_sense in source_senses:
                     for target_sense in target_senses:
                         if norm(source_sense["lemma"])==norm(target_sense["lemma"]):
@@ -555,6 +595,11 @@ def linguabase_family_candidates():
                     if relative and norm(relative)==norm(word):
                         issues["linguabase_family_self_relation"]+=1
                     continue
+                source_metrics["linguabase_family_relations_seen"]+=1
+                if not in_scope(word,relative):
+                    source_metrics["linguabase_family_relations_out_of_scope"]+=1
+                    continue
+                source_metrics["linguabase_family_relations_in_scope"]+=1
                 raw=json.dumps([word,relative],ensure_ascii=False)
                 emit(make_assertion("linguabase",path,
                     f"{row_no}:relative:{relative_index}",raw,"family_candidate",word,
@@ -611,6 +656,11 @@ def main():
     report = {
         "generated_at_utc":datetime.now(timezone.utc).isoformat(),
         "private_hf_repository":REPO,"source_revision":revision,
+        "normalization_scope":NORMALIZATION_SCOPE,
+        "boku_vocabulary_word_count":len(BOKU_VOCAB_WORDS),
+        "curated_family_word_count":len(BOKU_CURATED_FAMILY_WORDS),
+        "target_word_count":len(TARGET_WORDS),
+        "source_metrics":dict(sorted(source_metrics.items())),
         "assertion_counts_by_source_and_kind":dict(sorted(counts.items())),
         "issue_counts":dict(sorted(issues.items())),
         "total_assertions":sum(counts.values()),
@@ -627,6 +677,8 @@ def main():
     (OUT/"normalization-preview.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     lines=["# Dataset normalization preview","",
            f"- Source revision: {revision}",
+           f"- Normalization scope: {NORMALIZATION_SCOPE}",
+           f"- Target words (Boku vocabulary + curated families): {len(TARGET_WORDS):,}",
            f"- Total normalized candidate assertions: {report['total_assertions']:,}","",
            "| Source / assertion kind | Count |","|---|---:|"]
     for k,v in sorted(counts.items()):

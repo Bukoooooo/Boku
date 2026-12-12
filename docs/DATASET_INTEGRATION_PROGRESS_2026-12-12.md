@@ -211,3 +211,26 @@ The general normalizer now defaults to `core_with_full_fallback`: use a unique c
 
 
 **Branch safety:** `main` advanced independently by one user commit (`Add Boku Pulse neon gradient theme (#89)`). Research branch is 264 ahead / 1 behind; no merge or rebase has been performed. All research work remains isolated.
+
+
+## Linguabase clue audit verified (2026-12-13)
+
+Run `49038021617` passed and its aggregate artifact was downloaded and inspected. The audit covers 26 clue columns in both tiers and exports no clue text or lexical forms.
+
+| Metric | Core | Full |
+|---|---:|---:|
+| Source rows | 435,622 | 1,694,311 |
+| Boku-target rows | 27,081 | 33,016 |
+| Unique Boku target words | 10,893 | 10,992 |
+| Rows marked `meaning=main` | 12,225 | 16,696 |
+| Rows for other meanings | 14,856 | 16,320 |
+| Words with alternate-meaning rows | 6,417 | 6,509 |
+| Duplicate `(word, meaning)` keys | 1,528 | 5,952 |
+| Rows in duplicate-key groups | 3,083 | 12,168 |
+| Rows with no usable clue cells | 23 | 41 |
+| Target words with no usable clue cells | 13 | 13 |
+| Outlier rows queued | 17 | 27 |
+
+Every duplicate key had differing clue payloads; no identical duplicate keys were found. The full tier adds 99 target words over core; one target word is absent from both tiers. All target words with alternate-meaning rows also have a main row. The review queue contains 15,295 locator/hash-only items: 15,251 duplicate-group rows plus 44 outlier rows.
+
+The audit flags clue cells that exceed the source's documented short-hint convention (more than eight words or more than 200 characters). The most severe outliers include a 758-word `clue_E3` cell present in both tiers and a 709-word `clue_EX` cell in full; these must be inspected privately before any display use. Other fields exceed eight words at smaller scale (notably `clue_OBV`, max 17 words). The source's author-star markers and `n/a` values were preserved as metrics; no clue text was exported. No clue adapter or WordCard import has been approved.

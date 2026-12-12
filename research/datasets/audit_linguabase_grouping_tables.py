@@ -24,6 +24,17 @@ def h(v):
         v=json.dumps(v,ensure_ascii=False,sort_keys=True,default=str,separators=(",",":"))
     return hashlib.sha256(v.encode("utf-8")).hexdigest()
 
+def parse_serialized_members(value):
+    if not isinstance(value,str) or not value.strip():
+        return None,"not_string_or_blank"
+    try:
+        parsed=json.loads(value)
+    except Exception:
+        return None,"not_json"
+    if isinstance(parsed,list):
+        return parsed,"json_array"
+    return None,"json_non_array"
+
 def file_sha(path):
     digest=hashlib.sha256()
     with open(path,"rb") as handle:
@@ -41,14 +52,19 @@ TARGETS|={norm(w) for g in families.get("groups",[]) for w in g.get("words",[]) 
 files=api.list_repo_files(repo_id=REPO,repo_type="dataset",revision=REVISION,token=TOKEN)
 table_names=("categories","category_antonyms","opposite_pairs")
 results=[]
-metadata_fields={"scope","difficulty","sensitivity","rating","content_rating","verdict","axis","type","subcategory","audience","audience_profile"}
-member_field_names={"members","words","items","pool_a","pool_b","left_members","right_members","opposites","terms"}
+metadata_fields={"scope","difficulty","sensitivity","rating","content_rating","verdict","type","subcategory","audience","audience_profile","sensitivity_topic","sensitivity_innuendo","cultural_scope"}
+member_field_names={"members","members_core","members_loose","words","items","pool_a","pool_b","left_members","right_members","opposites","opposite_members","terms"}
 endpoint_field_names={"word","left","right","word_a","word_b","term_a","term_b","source_word","target_word"}
 
 for table in table_names:
-    paths=sorted(p for p in files if f"/{table}/" in p.casefold() and p.casefold().endswith(".parquet"))
-    if not paths:
-        paths=sorted(p for p in files if table in p.casefold() and p.casefold().endswith(".parquet"))
+    if table=="opposite_pairs":
+        paths=sorted(p for p in files if "opposite" in p.casefold()
+                     and "category_antonyms" not in p.casefold()
+                     and p.casefold().endswith(".parquet"))
+    else:
+        paths=sorted(p for p in files if f"/{table}/" in p.casefold() and p.casefold().endswith(".parquet"))
+        if not paths:
+            paths=sorted(p for p in files if table in p.casefold() and p.casefold().endswith(".parquet"))
     for path in paths:
         local=hf_hub_download(repo_id=REPO,repo_type="dataset",filename=path,revision=REVISION,token=TOKEN)
         pf=pq.ParquetFile(local)
@@ -56,7 +72,8 @@ for table in table_names:
         field_stats={name:{
             "type":field_types[name],"null_rows":0,"unique_value_hashes":None,
             "list_rows":0,"list_items":0,"list_length_min":None,"list_length_max":None,
-            "list_length_sum":0,"target_member_occurrences":0,"unique_target_members":0
+            "list_length_sum":0,"serialized_list_rows":0,"serialized_list_items":0,
+            "serialized_list_parse_status":{},"target_member_occurrences":0,"unique_target_members":0
         } for name in field_types}
         value_hashes={name:set() for name in field_types if pa.types.is_string(pf.schema_arrow.field(name).type) or pa.types.is_large_string(pf.schema_arrow.field(name).type)}
         target_members={name:set() for name in field_types}
@@ -100,6 +117,23 @@ for table in table_names:
                                 if candidate and candidate in TARGETS:
                                     stat["target_member_occurrences"]+=1
                                     target_members[name].add(candidate)
+                    elif isinstance(value,str) and name.casefold() in member_field_names:
+                        parsed,status=parse_serialized_members(value)
+                        stat["serialized_list_parse_status"][status]=stat["serialized_list_parse_status"].get(status,0)+1
+                        if parsed is not None:
+                            stat["serialized_list_rows"]+=1
+                            stat["serialized_list_items"]+=len(parsed)
+                            for member in parsed:
+                                candidate=None
+                                if isinstance(member,str):
+                                    candidate=norm(member)
+                                elif isinstance(member,dict):
+                                    for k in ("word","form","lemma","member","text"):
+                                        if member.get(k):
+                                            candidate=norm(member[k]);break
+                                if candidate and candidate in TARGETS:
+                                    stat["target_member_occurrences"]+=1
+                                    target_members[name].add(candidate)
                     elif isinstance(value,str) and name.casefold() in endpoint_field_names:
                         candidate=norm(value)
                         if candidate and candidate in TARGETS:
@@ -125,7 +159,9 @@ for table in table_names:
 report={
  "generated_at_utc":datetime.now(timezone.utc).isoformat(),
  "source_revision":REVISION,"target_word_count":len(TARGETS),
- "tables":results,"raw_category_labels_or_lexical_values_exported":False,
+ "tables":results,
+ "candidate_opposite_parquet_paths":[p for p in files if "opposite" in p.casefold() and p.casefold().endswith(".parquet")],
+ "raw_category_labels_or_lexical_values_exported":False,
  "interpretation":"Schema, counts, hashes, metadata-label distributions and target-member coverage only. No raw category names, words or source rows are exported."
 }
 out=Path("linguabase-grouping-audit");out.mkdir(exist_ok=True)
@@ -136,7 +172,10 @@ for r in results:
     for name,stat in r["field_stats"].items():
         lines.append(f"  - {name}: {stat}")
     if r["metadata_value_counts"]:
-        lines.append(f"- Metadata distributions: {r['metadata_value_counts']}")
+        compact={}
+        for field,counts in r["metadata_value_counts"].items():
+            compact[field]={"unique_values":len(counts),"top_values":dict(Counter(counts).most_common(15))}
+        lines.append(f"- Metadata distributions (top 15): {compact}")
     lines.append("")
 lines += ["No raw category names, words or source rows are included."]
 (out/"grouping-audit.md").write_text("\n".join(lines)+"\n",encoding="utf-8")

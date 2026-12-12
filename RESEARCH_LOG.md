@@ -1177,3 +1177,14 @@ Added `docs/SAY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` covering 62 unique spell
 ## 2026-12-12: See-family lexical and POS audit
 
 Added `docs/SEE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` covering 98 unique spellings and expressions. Ten active entries were found (`see`, `saw`, `seeing`, `foreseeable`, `overlooked`, `sight`, `sights`, `insight`, `foresight`, `seem`), all with POS metadata; 86 candidates are absent from active vocabulary and metadata; `foresee` and `overlook` are metadata-only. Research distinguishes the irregular see paradigm, inherited `foresee/oversee`, the sight derivational and compound branches, sense ambiguity in `saw`, and unrelated `seem/seam/overlook` controls. No vocabulary, metadata, memberships, graph edges, approvals, production data, or `main` changes.
+
+## 2026-12-12: Know family lexical/POS audit
+
+- Audited 49 candidate forms against the current 10,865-entry vocabulary and POS metadata.
+- 7 active vocabulary entries: `know`, `known`, `knowing`, `unknown`, `acknowledge`, `acknowledgment`, and `acknowledged`; all have POS metadata.
+- 2 metadata-only entries: `knowledge` (noun) and `knowledgeable` (adjective).
+- 40 candidates absent from both files.
+- Key findings: `know` descends from Old English `cnāwan`; `knew/known/knowing` are inflectional; `knowledge` has a complex Middle English history and should be its own lexicalized branch; `acknowledge` is historically related through `oncnāwan` and Middle English forms, not a transparent modern `ac- + know` formation; compounds and wider PIE cognates must remain separate.
+- Report: `docs/KNOW_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`.
+- Report commit: `017f31f288d831a8e31e5974a36c962222288592`.
+- No vocabulary, metadata, graph edges, approvals, production data, or `main` changes.

@@ -91,9 +91,11 @@ def delimited_audit(path):
             delim = "\t" if "\t" in sample else ","
         reader = csv.reader(h, delimiter=delim)
         first = next(reader, [])
-        header = Path(path).suffix.lower() in {".csv", ".tsv", ".args", ".segmentations"}
-        if "/MorphyNet/" in path or "/UniMorph/" in path:
+        header = Path(path).suffix.lower() == ".csv"
+        if "/MorphyNet/" in path:
             header = False
+        if "/UniMorph/" in path:
+            header = path.endswith("/eng.derivations.tsv")
         count = sum(1 for _ in reader) if header else 1 + sum(1 for _ in reader)
     return {"path": path, "format": "delimited-text", "delimiter": "TAB" if delim == "\t" else delim,
             "header_assumed": header, "field_count": len(first),

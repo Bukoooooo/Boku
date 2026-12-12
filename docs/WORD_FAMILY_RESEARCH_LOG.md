@@ -1184,3 +1184,9 @@
 - Verified *communicatively* = communicative + -ly; *communicational* = communication + -al; *miscommunicate* = mis- + communicate; *telecommunicate* = tele- + communicate; and *telecommunicator* = tele- + communicator.
 - Important correction: *telecommunicator* is not an agent noun formed from *telecommunicate* + -or. Wiktionary records emergency call-taker and science-fiction device senses.
 - Updated the communicate case study and primary evidence ledger. All human decisions remain pending; no production data changed.
+
+
+## 2026-12-12: Resolved develop/manage adverb and prefix forms
+
+- Verified *developmentally* = developmental + -ly, *managerially* = managerial + -ly, and *unmanageable* = un- + manageable using Wiktionary's explicit etymology trees.
+- Updated both family case studies and the primary evidence ledger. All decisions remain pending; no active vocabulary or graph data changed.

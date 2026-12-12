@@ -298,3 +298,12 @@ Fixie derives from MorphyNet; MorphoSeg and MorphyNet both have Wiktionary linea
 A preliminary license audit was added at `docs/DATASET_LICENSE_COMPATIBILITY_REVIEW_2026-12-13.md`. The Boku public repository has no `LICENSE` file, so its own code has no declared reuse license. `THIRD_PARTY_NOTICES.md` currently includes pysyllables/syllpos MIT notices and Princeton WordNet 3.0 terms, but does not include the Simple English Dictionary MIT attribution or the top-English word-list CC BY 3.0 attribution described in README. Both `nightblade9/simple-english-dictionary` and `tusharlock10/Dictionary` publish MIT licenses; `david47k/top-english-wordlists` README states CC BY 3.0. Boku's README says WordNet 3.1 data, while the reproduced notice is WordNet Release 3.0; confirm the exact data version.
 
 New research sources include CC0, CC BY 4.0, CC BY-SA 3.0 and OSL 1.1. The OSL 1.1 text contains reciprocal distribution conditions; whether it applies to CatVar as supplied and how it interacts with the other data sources is a legal review question. Keep per-assertion provenance and licenses, do not relicense a combined graph by assumption, and do not publish/import until the release gate is resolved. No license file or production notice was changed.
+
+
+## Review-queue reason-code breakdowns (2026-12-13)
+
+The successful general normalization artifact's 2,758 review rows are exactly 2,639 core definition rows in duplicated word-key groups, 117 full-fallback definition rows in duplicated word-key groups, and two malformed UniMorph segmentation rows. These are row-level quarantine counts, not necessarily distinct affected words.
+
+The successful Fixie/MorphoSeg audit's 1,786 review items split into 1,014 shared-word surface-segmentation differences, 685 words with multiple MorphoSeg analyses, 81 rows with missing segment-role labels, 20 exact-surface role conflicts, 15 unresolved role alignments and one segment/role length mismatch. Categories can overlap within a queue item; do not sum reason labels as unique words.
+
+Current research branch comparison is 331 commits ahead and one commit behind main; the single main-only commit is the independent Boku Pulse theme change. No synchronization was performed.

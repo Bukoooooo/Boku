@@ -1454,3 +1454,16 @@ Added `docs/LEND_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 51 candidates.
 ## 2026-12-12: lose-family lexical and POS audit
 
 Added `docs/LOSE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 92 candidates. Four active: `lose`, `lost`, `loser`, `loss`; all have POS metadata. No metadata-only candidates. Report distinguishes irregular inflection, agent noun, loss abstract noun and lossless/lossy derivatives. No production changes.
+
+
+## 2026-12-12: bend-family lexical and POS audit
+
+Added `docs/BEND_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 70 candidates. Four active: `bend`, `bent`, `bending`, `bender`; all have POS metadata. Report distinguishes bent's homonymous grass noun from the participle/adjective and records bender as an agent/instrument noun. No production changes.
+
+## 2026-12-12: send-family lexical and POS audit
+
+Added `docs/SEND_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 76 candidates. Three active: `send`, `sent`, `sending`; all have POS metadata. No metadata-only candidates. Report records sender as absent, resend as a prefixed verb, and send-off/send-up as lexicalized phrase formations. No production changes.
+
+## 2026-12-12: spend-family lexical and POS audit
+
+Added `docs/SPEND_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 86 candidates. Three active: `spend`, `spending`, `spendthrift`; all have POS metadata. No metadata-only candidates. Report distinguishes spent and spender as absent, spendthrift as compound, and over/under/misspend prefixed verbs. No production changes.

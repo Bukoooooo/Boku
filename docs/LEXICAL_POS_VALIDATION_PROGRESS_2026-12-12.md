@@ -232,3 +232,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Educate curated-family audit
 
 `EDUCATE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks all thirteen seed spellings. Four (`educate`, `education`, `educational`, `educator`) are active with POS metadata; nine are absent. The report distinguishes French/Latin borrowings from later English derivatives, identifies `education → educational → educationally`, and preserves the participial base in `uneducated`. It also records the English `mis-` and `re-` verb branches without approving graph edges. No production data or `main` changes.
+
+
+## Nation curated-family audit
+
+`NATION_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks fifteen seed spellings. Six are active with POS metadata; nine are absent. The report records the Old French/Latin borrowing history of `nation`, the `national → nationalist → nationalism` branch, Bentham's documented `inter- + national` coinage of `international`, and the `nationalize → nationalization` / `denationalize → denationalization` branches. It preserves noun/adjective distinctions and French influence. No production data or `main` changes.

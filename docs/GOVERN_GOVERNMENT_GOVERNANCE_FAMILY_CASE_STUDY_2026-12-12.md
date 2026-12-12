@@ -13,6 +13,7 @@
 | governor | noun | c. 1300, from Old French *governeor* and directly from Latin *gubernator*. | Borrowing, not automatically a modern English govern + -or formation. |
 | governable | adjective | 1640s, from *govern + -able*. | Strong English candidate govern#verb → governable#adjective. |
 | ungovernable | adjective | 1670s, from un- + governable. | Strong candidate governable#adjective → ungovernable#adjective. |
+| governing | participle / adjective / noun | Present participle and verbal noun of govern; adjective use is lexicalized by sense. | Inflectional/participial form; preserve POS and sense distinctions. |
 | ungovernability | noun | Listed as a related form under *ungovernable*. | Candidate ungovernable#adjective → ungovernability#noun; verify exact lexical record. |
 | governmental | adjective | 1744, from *government + -al*. | Strong candidate government#noun → governmental#adjective. |
 | governmentally | adverb | Listed as a related form under *governmental*. | Candidate governmental#adjective → governmentally#adverb; verify lexical/POS row. |
@@ -54,3 +55,4 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [misgovernance](https://www.etymonline.com/word/misgovernance)
 - [misgovern](https://www.etymonline.com/word/misgovern)
 - [ungovernable](https://www.etymonline.com/word/ungovernable)
+- [governing](https://www.etymonline.com/word/governing)

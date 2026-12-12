@@ -1487,6 +1487,20 @@ body.layout-three-panel #wordBrowsePanel #wordList .browse-empty{grid-column:1/-
 .collection-word-row .word-card{flex:1;min-width:0}
 @media(max-width:600px){.collection-create-row{display:grid;grid-template-columns:1fr}.collection-grid{grid-template-columns:1fr}}
 
+
+/* Dedicated full-page collection study view */
+.collection-study-page{position:fixed;inset:0;z-index:1200;overflow-y:auto;background:var(--bg);padding:clamp(18px,3vw,42px);overscroll-behavior:contain}
+.collection-study-page.hidden{display:none!important}
+.collection-study-header{max-width:1320px;margin:0 auto 26px;display:flex;justify-content:space-between;align-items:center;gap:22px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.collection-study-heading h1{margin:4px 0;font-size:clamp(25px,4vw,38px)}
+.collection-study-heading p{margin:0;color:var(--muted)}
+.collection-study-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.collection-study-cards{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:18px;align-items:start}
+.collection-study-card{position:relative;min-width:0}
+.collection-study-remove{position:absolute;right:48px;top:8px;z-index:3;width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;background:var(--panel2);font-size:16px}
+.collection-study-empty{max-width:1320px;margin:30px auto;padding:28px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
+@media(max-width:680px){.collection-study-header{align-items:flex-start;flex-direction:column}.collection-study-actions{width:100%}.collection-study-actions button{flex:1}.collection-study-cards{grid-template-columns:1fr}}
+
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><button type="button" id="mobileHeaderSearch" class="mobile-header-search" aria-label="Search words"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span>Search</span></button></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
@@ -1552,10 +1566,7 @@ body.layout-three-panel #wordBrowsePanel #wordList .browse-empty{grid-column:1/-
  <div class="collection-page">
   <div class="browse-heading"><div><h2>My Word Collections</h2><p class="lesson-intro">Create your own vocabulary lists and gather words from anywhere in Boku.</p></div><button type="button" id="collectionCreateTop" class="primary">＋ New collection</button></div>
   <div id="collectionHome"><div id="collectionGrid" class="collection-grid"></div></div>
-  <div id="collectionDetail" class="hidden">
-   <div class="browse-heading"><div><button type="button" id="collectionBack">← All collections</button><h2 id="collectionDetailTitle"></h2><p id="collectionDetailCount" class="lesson-intro"></p></div><button type="button" id="collectionRename">Rename</button><button type="button" id="collectionDelete">Delete</button></div>
-   <div id="collectionDetailWords"></div>
-  </div>
+
  </div>
 </section>
 <section id="readingSection" class="hidden" aria-label="Reading Library">
@@ -1660,6 +1671,13 @@ body.layout-three-panel #wordBrowsePanel #wordList .browse-empty{grid-column:1/-
  </div>
 </div>
 </main>
+<section id="collectionStudyPage" class="collection-study-page hidden" aria-label="Collection study page">
+ <div class="collection-study-header">
+  <div class="collection-study-heading"><span class="reading-kicker">BOKU · MY COLLECTIONS</span><h1 id="collectionStudyTitle"></h1><p id="collectionStudyCount"></p></div>
+  <div class="collection-study-actions"><button type="button" id="collectionStudyRename">Rename</button><button type="button" id="collectionStudyDelete">Delete</button><button type="button" id="collectionStudyClose" class="primary">← Back to Boku</button></div>
+ </div>
+ <div id="collectionStudyCards" class="collection-study-cards"></div>
+</section>
 <aside class="layout-side-panel" id="layoutSidePanel" aria-label="Study shortcuts">
  <div class="side-panel-card"><span class="side-panel-eyebrow">BOKU WORKSPACE</span><h2>Your learning desk</h2><p>Keep your dictionary, word discovery and practice tools close while you study.</p></div>
  <div class="side-panel-card"><h3>Quick access</h3><button type="button" data-layout-target="tabWords">⌂ Home</button><button type="button" data-layout-target="tabTopics">▦ Vocabulary topics</button><button type="button" data-layout-target="tabBrowse">⌕ Browse dictionary</button><button type="button" data-layout-target="tabPartPractice">✎ Prefix &amp; suffix practice</button></div>
@@ -4583,8 +4601,22 @@ function collectionWordRecords(collection){return collection.words.map(key=>word
 function renderCollections(){
  const grid=$('collectionGrid');if(!grid)return;
  grid.innerHTML=customCollections.length?customCollections.map(c=>'<button type="button" class="collection-card" data-open-collection="'+esc(c.id)+'"><strong>'+esc(c.name)+'</strong><small>'+c.words.length+' word'+(c.words.length===1?'':'s')+'</small><span class="muted">Open collection →</span></button>').join(''):'<p class="collection-empty">No collections yet. Create one for words you want to study, a novel, a subject, or anything else.</p>';
- if(activeCollectionId){const c=customCollections.find(x=>x.id===activeCollectionId);if(c){$('collectionHome').classList.add('hidden');$('collectionDetail').classList.remove('hidden');$('collectionDetailTitle').textContent=c.name;$('collectionDetailCount').textContent=c.words.length+' saved words';const records=collectionWordRecords(c);$('collectionDetailWords').innerHTML=records.length?records.map(w=>'<div class="collection-word-row">'+renderWordCard(w)+'<button type="button" data-collection-remove="'+esc(c.id)+'|'+esc(normalizeWordKey(w.word))+'">Remove</button></div>').join(''):'<p class="collection-empty">This collection is empty. Add words from a WordCard or Browse.</p>';bindWordCardActions($('collectionDetailWords'));return}}
- $('collectionHome').classList.remove('hidden');$('collectionDetail').classList.add('hidden');
+}
+function openCollectionStudyPage(id){
+ const c=customCollections.find(item=>item.id===id);if(!c)return;
+ activeCollectionId=id;
+ $('collectionStudyTitle').textContent=c.name;
+ $('collectionStudyCount').textContent=c.words.length+' words in this collection';
+ const records=collectionWordRecords(c);
+ $('collectionStudyCards').innerHTML=records.length?records.map(w=>'<div class="collection-study-card">'+renderWordCard(w)+'<button type="button" class="collection-study-remove" title="Remove from this collection" aria-label="Remove '+esc(w.word)+' from collection" data-collection-remove="'+esc(c.id)+'|'+esc(normalizeWordKey(w.word))+'">×</button></div>').join(''):'<div class="collection-study-empty">This collection is empty. Close this page and add words from Browse or any WordCard.</div>';
+ bindWordCardActions($('collectionStudyCards'));
+ $('collectionStudyPage').classList.remove('hidden');
+ document.body.style.overflow='hidden';
+}
+function closeCollectionStudyPage(){
+ $('collectionStudyPage').classList.add('hidden');
+ document.body.style.overflow='';
+ activeCollectionId=null;
 }
 function showCollections(){['wordSection','wordToolbar','topicsSection','buildSection','partPracticeSection','transformSection','cheatSection','cryptoDashboardHome','readingSection'].forEach(id=>$(id)?.classList.add('hidden'));$('collectionsSection').classList.remove('hidden');['tabWords','tabTopics','tabBrowse','tabBuild','tabPartPractice','tabTransform','tabCheat','tabReading'].forEach(id=>$(id)?.classList.remove('active'));$('tabCollections').classList.add('active');activeCollectionId=null;renderCollections();window.scrollTo({top:0,behavior:'smooth'})}
 function updateCollectionSelection(){const count=collectionSelection.size;$('collectionSelectionCount').textContent=count;$('collectionAddSelected').disabled=!count}
@@ -4651,11 +4683,12 @@ $('collectionAddSelected').addEventListener('click',()=>openCollectionPicker([..
 $('collectionClearSelection').addEventListener('click',()=>{collectionSelection.clear();render()});
 $('collectionSelectPage').addEventListener('click',()=>{document.querySelectorAll('#wordList [data-collection-select]').forEach(input=>{collectionSelection.add(input.dataset.collectionSelect);input.checked=true});updateCollectionSelection()});
 $('wordList').addEventListener('change',e=>{const input=e.target.closest('[data-collection-select]');if(!input)return;if(input.checked)collectionSelection.add(input.dataset.collectionSelect);else collectionSelection.delete(input.dataset.collectionSelect);updateCollectionSelection()});
-$('collectionGrid').addEventListener('click',e=>{const button=e.target.closest('[data-open-collection]');if(button){activeCollectionId=button.dataset.openCollection;renderCollections()}});
-$('collectionBack').addEventListener('click',()=>{activeCollectionId=null;renderCollections()});
-$('collectionDetailWords').addEventListener('click',e=>{const remove=e.target.closest('[data-collection-remove]');if(!remove)return;const [id,word]=remove.dataset.collectionRemove.split('|');const c=customCollections.find(x=>x.id===id);if(c)c.words=c.words.filter(x=>x!==word);persist();renderCollections()});
-$('collectionRename').addEventListener('click',()=>{const c=customCollections.find(x=>x.id===activeCollectionId);if(!c)return;const name=prompt('Rename collection:',c.name);if(name&&name.trim()){c.name=name.trim();persist();renderCollections()}});
-$('collectionDelete').addEventListener('click',()=>{const c=customCollections.find(x=>x.id===activeCollectionId);if(!c)return;if(confirm('Delete "'+c.name+'" and its collection list?')){customCollections=customCollections.filter(x=>x.id!==c.id);activeCollectionId=null;persist();renderCollections()}});
+$('collectionGrid').addEventListener('click',e=>{const button=e.target.closest('[data-open-collection]');if(button){openCollectionStudyPage(button.dataset.openCollection)}});
+$('collectionStudyClose').addEventListener('click',closeCollectionStudyPage);
+$('collectionStudyCards').addEventListener('click',e=>{const remove=e.target.closest('[data-collection-remove]');if(!remove)return;const [id,word]=remove.dataset.collectionRemove.split('|');const c=customCollections.find(x=>x.id===id);if(c)c.words=c.words.filter(x=>x!==word);persist();if(c)openCollectionStudyPage(c.id)});
+$('collectionStudyRename').addEventListener('click',()=>{const c=customCollections.find(x=>x.id===activeCollectionId);if(!c)return;const name=prompt('Rename collection:',c.name);if(name&&name.trim()){c.name=name.trim();persist();openCollectionStudyPage(c.id);renderCollections()}});
+$('collectionStudyDelete').addEventListener('click',()=>{const c=customCollections.find(x=>x.id===activeCollectionId);if(!c)return;if(confirm('Delete "'+c.name+'" and its collection list?')){customCollections=customCollections.filter(x=>x.id!==c.id);closeCollectionStudyPage();persist();renderCollections()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('collectionStudyPage').classList.contains('hidden'))closeCollectionStudyPage()});
 </script>
 <script>
 if ('serviceWorker' in navigator) {

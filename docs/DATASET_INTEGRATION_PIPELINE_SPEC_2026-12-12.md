@@ -192,3 +192,14 @@ Upstream references:
 - https://www.linguabase.org/sample-data.html
 - https://huggingface.co/datasets/linguabase/linguabase
 - https://huggingface.co/datasets/linguabase/linguabase/commit/5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e (definitions formatting/provenance README)
+
+
+## Linguabase clue data: provisional audit contract
+
+Linguabase's `clues` table is a potentially useful source for WordCard practice hints, distinct from dictionary definitions and semantic associations. It is keyed by `(word, meaning)`; the v1.1 source adds `meaning`, `senses` and `sense_words` so additional rows can represent alternate meanings. The source says to use `meaning=main` when one row per word is required, but alternate-meaning rows should be retained separately when sense-aware practice is desired.
+
+The source documents 26 clue fields: `clue_W1`–`clue_W5` (short one-to-five-word hints), 15 angle-specific fields (synonym, definition, category, function, association, property, context, figurative, example, action, negative, situation, location, sound and obvious), and learner/expert tiers `clue_L1`–`clue_L3` and `clue_E1`–`clue_E3`. A cell may be `n/a`; trailing `*`, `**` and `***` indicate increasing author recommendation strength. A renderer may remove those trailing markers from displayed clue text only after preserving their rating as metadata.
+
+A privacy-safe core/full audit is now implemented in `research/datasets/audit_linguabase_clues.py` and `.github/workflows/linguabase-clue-audit.yml`. It measures Boku target coverage, main/alternate meaning rows, duplicate `(word, meaning)` keys, per-field empty/n/a rates, star ratings, clue lengths, and unusually long cells. The artifact exports aggregate metrics and locator/hash-only duplicate rows, never clue text or lexical forms. No clue adapter or WordCard change is authorized until the audit is inspected and content/audience policy is settled.
+
+Upstream references: https://www.linguabase.org/sample-data.html ; https://huggingface.co/datasets/linguabase/linguabase ; https://huggingface.co/datasets/linguabase/linguabase/commit/528fb4231ae2cf0b2306933eedb2156b9f1cce1b

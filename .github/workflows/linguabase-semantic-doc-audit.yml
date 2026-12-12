@@ -1,0 +1,42 @@
+name: Boku Linguabase semantic documentation audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/inspect_linguabase_semantic_docs.py"
+      - ".github/workflows/linguabase-semantic-doc-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install documentation inspection dependency
+        run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30"
+
+      - name: Inspect Linguabase semantic-source documentation
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/inspect_linguabase_semantic_docs.py
+
+      - name: Upload documentation-only report
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-linguabase-semantic-docs
+          path: linguabase-doc-audit/
+          if-no-files-found: error
+          retention-days: 30

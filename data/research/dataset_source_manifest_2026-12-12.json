@@ -205,13 +205,24 @@
         "semantic_relations",
         "part_of_speech"
       ],
-      "status": "available",
+      "status": "verified_exact_2025_edition",
       "cautions": [
-        "Exact release/version in private snapshot remains unconfirmed.",
         "Preserve synset and sense identifiers; do not flatten sense-specific relations into unqualified word-only facts.",
-        "Public release comparison: the official OEWN 2026 core release (2026-12-11) reports 107,535 synsets; the private snapshot contains 107,526. The close count is suggestive but not proof of identity; retain version-unconfirmed status until file hashes or an upstream commit/tag match.",
-        "Official upstream 2026-edition tag/commit and JSON archive digest are now pinned; private snapshot identity remains unconfirmed pending exact file/record comparison."
-      ]
+        "The private snapshot is an exact byte-for-byte and record-for-record match to the official Open English WordNet 2025-edition JSON archive (73/73 files; 128,009 entries; 107,519 synsets). It is not the 2026 edition."
+      ],
+      "version": "2025-edition",
+      "upstream_commit": "dc343f2683279ecbb13fab4e2fd778d7b162d287",
+      "upstream_archive_sha256": "7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51",
+      "normalization_coverage": {
+        "private_json_files": 73,
+        "exact_file_hash_matches": 73,
+        "lexical_entry_keys": 128009,
+        "synset_records": 107519,
+        "shared_entry_payload_matches": 128009,
+        "shared_synset_payload_matches": 107519,
+        "missing_or_extra_records": 0,
+        "changed_records": 0
+      }
     },
     {
       "id": "unimorph",

@@ -1157,3 +1157,8 @@ Added `docs/MAKE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 84 unique s
 ## 2026-12-12: Get-family lexical and POS audit
 
 Added `docs/GET_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 104 unique spellings/expressions: two actual family entries (`get`, `forget`) plus unrelated `target` as a substring false-positive control; all three active entries have POS metadata. The report distinguishes the Old Norse borrowing `get` from inherited Old English prefixed relatives `forget` and `beget`, inflectional paradigms, lexicalized derivatives, phrasal verbs, and false positives. No vocabulary, metadata, memberships, graph edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12: Come-family lexical and POS audit
+
+Added `docs/COME_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 97 unique spellings/expressions: six active entries (`come`, `incoming`, `overcome`, `become`, `becoming`, `welcome`), all with POS metadata; 91 absent from active vocabulary, including two metadata-only records (`coming`, `comely`). Research distinguishes the inherited strong-verb paradigm, historical compounds `become` and `overcome`, `welcome` from Old English `willa + cuma`, phrase-derived `incoming`/`outcome`, and phrasal verbs. No vocabulary, metadata, memberships, graph edges, approvals, production data, or `main` changes.

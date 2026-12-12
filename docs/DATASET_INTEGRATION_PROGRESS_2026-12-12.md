@@ -74,3 +74,6 @@ Linguabase safety-label documentation is now understood: sensitivity is scored 1
 ## Linguabase data-quality blocker
 
 Target-scoped semantic scans found 10,894 unique target words with core associations/senses/safety labels and 10,793 with antonym rows. Sense-association labels matched the word's sense inventory in 68,305 of 73,168 target rows (93.35%), below the README's 99% overall figure. More importantly, the same 1,307 target headwords are duplicated in the Linguabase vocabulary, associations, senses and scores_labels core tables. All duplicated vocabulary and association keys have conflicting payloads; senses and safety labels also have many conflicts. Antonym keys are duplicated for 756 of those words. These rows must be retained and reconciled by source row, not arbitrarily collapsed.
+
+
+The Linguabase duplicate audit now generates a **13,009-item locator-only review queue** across vocabulary, associations, senses, scores_labels and antonyms. It contains source revision, file, row locator and row hash only. 12,949 rows are in conflicting-payload duplicate groups; 60 are in identical-payload duplicate groups. No lexical forms are exported and no duplicate is automatically collapsed.

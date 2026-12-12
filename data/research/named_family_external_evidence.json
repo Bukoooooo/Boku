@@ -1617,8 +1617,8 @@
     {
       "family_id": "read",
       "etymological_base": "Old English rædan/gerædan (advise, counsel, interpret, read), from Proto-Germanic *redan",
-      "interpretation": "Read is inherited from Old English rædan/gerædan, originally with senses including advise, counsel, and interpret. Wiktionary traces reader to Old English rēdere/rǣdere, equivalent to read + -er. Readable is read + -able; readability is readable + -ity; unreadable is un- + readable; misread and reread add mis- and re- to read. Reading is a verbal noun and lexical noun.",
-      "review_recommendation": "Use read as the native anchor but distinguish irregular inflection from lexicalized derivatives. Preserve the agent, adjective, abstract noun, and prefixal branches, and treat reading as a noun/gerund with POS-sensitive relations.",
+      "interpretation": "Read is inherited from Old English rædan/gerædan, originally with senses including advise, counsel, and interpret. Wiktionary traces reader to Old English rēdere/rǣdere, equivalent to read + -er. Readable is read + -able; readability is readable + -ity; unreadable is un- + readable; misread and reread add mis- and re- to read. Reading is a verbal noun and lexical noun. Readably is readable + -ly. Unread is un- + read, with adjective, verb, and computing-noun senses; preserve the POS and sense distinctions.",
+      "review_recommendation": "Use read as the native anchor but distinguish irregular inflection from lexicalized derivatives. Preserve the agent, adjective, abstract noun, and prefixal branches, and treat reading as a noun/gerund with POS-sensitive relations. Add readably as an adjective-based adverb and represent unread's adjective, verb, and computing noun uses separately.",
       "human_decision": "pending",
       "sources": [
         {
@@ -1640,6 +1640,16 @@
           "source_name": "Wiktionary: reader",
           "url": "https://en.wiktionary.org/wiki/reader",
           "claim": "Wiktionary traces reader to Old English rēdere/rǣdere, equivalent to read + -er."
+        },
+        {
+          "source_name": "Wiktionary: readably",
+          "url": "https://en.wiktionary.org/wiki/readably",
+          "claim": "Readably is readable + -ly."
+        },
+        {
+          "source_name": "Wiktionary: unread",
+          "url": "https://en.wiktionary.org/wiki/unread",
+          "claim": "Unread is un- + read and has adjective, verb, and computing noun senses."
         }
       ]
     },

@@ -393,8 +393,8 @@
     {
       "family_id": "different",
       "etymological_base": "Latin differre (dis- apart + ferre carry), with the stem different-",
-      "interpretation": "Differ derives from Old French differer and Latin differre. Different and difference entered through Old French/Latin histories; differentiate derives through Medieval Latin differentiare from Latin differentia; differentiation is a noun of action from differentiate. Undifferentiated is un- + the past participle of differentiate. Differential and indifferent have separate Latin/Medieval Latin histories. Do not infer direct English suffixation from differ to different or difference.",
-      "review_recommendation": "Preserve different and difference as borrowing/history-linked forms; retain differentiation from differentiate and undifferentiated as a typed prefix-plus-participle form. Keep POS and relation types distinct. All decisions remain pending.",
+      "interpretation": "Differ derives from Old French differer and Latin differre. Different and difference entered through Old French/Latin histories; differentiate derives through Medieval Latin differentiare from Latin differentia; differentiation is a noun of action from differentiate. Undifferentiated is un- + the past participle of differentiate. Differential and indifferent have separate Latin/Medieval Latin histories. Do not infer direct English suffixation from differ to different or difference. Differently is explicitly different + -ly.",
+      "review_recommendation": "Preserve different and difference as borrowing/history-linked forms; retain differentiation from differentiate and undifferentiated as a typed prefix-plus-participle form. Keep POS and relation types distinct. All decisions remain pending. Preserve different#adjective → differently#adverb as a direct adjective-to-adverb branch.",
       "human_decision": "pending",
       "sources": [
         {
@@ -426,6 +426,11 @@
           "source_name": "Online Etymology Dictionary: undifferentiated",
           "url": "https://www.etymonline.com/word/undifferentiated",
           "claim": "Undifferentiated is un- + the past participle of differentiate."
+        },
+        {
+          "source_name": "Wiktionary: differently",
+          "url": "https://en.wiktionary.org/wiki/differently",
+          "claim": "Differently is explicitly analyzed as different + -ly."
         }
       ]
     },
@@ -824,8 +829,8 @@
     {
       "family_id": "form",
       "etymological_base": "Latin forma (shape, figure, form)",
-      "interpretation": "Form entered through Old French and Latin forma/formare. Formal derives from Latin formalis; formation is a borrowing from Latin formatio; formative from Latin format-; transform and reform entered through French/Latin verbs built on transformare/reformare. Conform and inform also entered through French/Latin forms of conformare/informare. Conformity, conformation, information, and reformation have separate French/Latin noun histories. Later English derivatives include conformable, conformist, conformism, reformer, reformist, misinform, misinformation, informational, and formalize/formalization. Informative is a Medieval Latin borrowing, not an English inform + -ative formation. The hyphenated re-formation is a distinct English re- + formation construction.",
-      "review_recommendation": "Use form as a shared historical root with separate French/Latin borrowing branches and English prefix/suffix branches. Keep conform, inform, and reform's Latin prefix structure distinct from productive English prefixation; retain the direct English derivatives from those verbs and nouns only where individually evidenced. Distinguish re-formation from reformation. All decisions remain pending.",
+      "interpretation": "Form entered through Old French and Latin forma/formare. Formal derives from Latin formalis; formation is a borrowing from Latin formatio; formative from Latin format-; transform and reform entered through French/Latin verbs built on transformare/reformare. Conform and inform also entered through French/Latin forms of conformare/informare. Conformity, conformation, information, and reformation have separate French/Latin noun histories. Later English derivatives include conformable, conformist, conformism, reformer, reformist, misinform, misinformation, informational, and formalize/formalization. Informative is a Medieval Latin borrowing, not an English inform + -ative formation. The hyphenated re-formation is a distinct English re- + formation construction. Informed is a past-participial adjective from inform; uninformed is un- + the past participle, not a simple prefixation of the verb.",
+      "review_recommendation": "Use form as a shared historical root with separate French/Latin borrowing branches and English prefix/suffix branches. Keep conform, inform, and reform's Latin prefix structure distinct from productive English prefixation; retain the direct English derivatives from those verbs and nouns only where individually evidenced. Distinguish re-formation from reformation. All decisions remain pending. Preserve informed/uninformed as typed participial and prefix-plus-participle forms.",
       "human_decision": "pending",
       "sources": [
         {
@@ -927,6 +932,16 @@
           "source_name": "Online Etymology Dictionary: misinformation",
           "url": "https://www.etymonline.com/word/misinformation",
           "claim": "Misinformation is mis- + information."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: informed",
+          "url": "https://www.etymonline.com/word/informed",
+          "claim": "Informed is a past-participial adjective from inform."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: uninformed",
+          "url": "https://www.etymonline.com/word/uninformed",
+          "claim": "Uninformed is un- + the past participle of inform."
         }
       ]
     },

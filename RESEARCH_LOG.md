@@ -1675,3 +1675,16 @@ Added `docs/EXCEPT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 84 candidate
 ## 2026-12-12: expect-family lexical and POS audit
 
 Added `docs/EXPECT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 89 candidates. Four active: `expect`, `expected`, `unexpected`, `expectation`; all have POS metadata. Report records Latin exspectare/spectare origin, expected/unexpected forms, and borrowed expectation/expectant branches. No production changes.
+
+
+## 2026-12-12: allow-family lexical and POS audit
+
+Added `docs/ALLOW_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 37 candidates. Three active: `allow`, `allowable`, `allowance`; all have POS metadata. No metadata-only candidates. Report records the merged Old French alouer/aloer histories and distinguishes the two main allowance senses. No production changes.
+
+## 2026-12-12: deny-family lexical and POS audit
+
+Added `docs/DENY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 61 candidates. Two active: `deny`, `denial`; both have POS metadata. No metadata-only candidates. Report records Latin denegare/negare origin and layered deniable/undeniable/denialism branches. No production changes.
+
+## 2026-12-12: refuse-family lexical and POS audit
+
+Added `docs/REFUSE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 70 candidates. Two active: `refuse`, `refusal`; both have POS metadata. No metadata-only candidates. Report distinguishes refuse (reject) verb from refuse (waste) noun/adjective and assigns refuse-bin/refuse-collection to the waste sense. No production changes.

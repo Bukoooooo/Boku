@@ -58,9 +58,8 @@
         "language_of_origin",
         "etymological_paths"
       ],
-      "status": "available_public_upstream_not_mirrored_to_private_hf",
+      "status": "upstream_verified_adapter_preview_pending",
       "cautions": [
-        "Private folder currently contains project code and wiktionary_codes.csv only; actual etymology relationship export is absent.",
         "Do not infer historical etymology from modern morphology.",
         "Upstream README states that the Wiktionary-parsed dataset has not been individually validated; all rows must remain candidates.",
         "Upstream README/code disagree on at least the root and suffix-with-root relation labels; inspect actual Parquet values before mapping.",
@@ -68,7 +67,10 @@
         "Observed Parquet has 30 relation labels and 2,265 subject-language labels, below README claims of 31 relation types and 3,300+ languages/dialects.",
         "The file uses has_root rather than README root. It contains has_prefix_with_root but no has_suffix_with_root; upstream code assigns both prefix-root and suffix-root parsing to the same has_prefix_with_root enum value.",
         "All 51,833 target parent_tag references resolve, but 112 of 6,475 English edges between Boku target words have unresolved related_term_id values (61 no subject record; 51 absent/inconsistent ID despite a subject record). Keep these endpoints in review.",
-        "810 normalized target words have multiple exact source surface forms/term IDs; these are form variants, not duplicate IDs for an identical form. Preserve exact term strings and IDs."
+        "810 normalized target words have multiple exact source surface forms/term IDs; these are form variants, not duplicate IDs for an identical form. Preserve exact term strings and IDs.",
+        "Adapter scope includes rows where either endpoint is an English Boku target; non-English source-language terms are retained when the related endpoint is a Boku English word.",
+        "330,467 source rows touch Boku English scope: 92,374 have a Boku target as subject, 244,568 have a Boku target as related endpoint, with 6,475 rows containing both endpoints in scope.",
+        "Rows with 112 unresolved related_term_id references remain conflict/insufficient-evidence candidates; no ID repair is automatic."
       ],
       "upstream_repository": "https://github.com/droher/etymology-db",
       "upstream_commit": "35bf42b83b5911e7778e3ed0d0837dc9d12537f9",

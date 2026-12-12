@@ -1278,3 +1278,9 @@
 - Preserved *learned* as a lexicalized adjective from the former transitive sense of learn (“teach”), separately from the current past-tense/past-participle verb form.
 - Audited the distinct histories and POS/sense layers of *unlearned*: older “ignorant/not taught” adjective, later “not acquired by learning” participial adjective, and past-tense/past-participle verb form of *unlearn*.
 - Added source rows to the primary named-family evidence ledger. All human decisions remain pending; no graph edges, seed memberships, or production data changed.
+
+
+## 2026-12-12: Resolved decisional immediate base
+
+- Wiktionary explicitly analyzes *decisional* as decision + -al. Its immediate base is the noun *decision*, not the verb *decide*.
+- Updated the decide-family case study and primary evidence ledger; all human decisions remain pending.

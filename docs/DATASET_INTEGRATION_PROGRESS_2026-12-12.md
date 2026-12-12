@@ -152,3 +152,6 @@ Default normalization now reads `word_families.core.parquet` and emits relatives
 ## Etymology-DB normalization result
 
 The dedicated workflow passed with 330,467 assertions and zero schema failures. The 9,319-item review queue comprises 7,077 related Boku endpoints without an English subject record, 2,189 absent/inconsistent related-term IDs and 53 empty non-structural related terms. All candidates remain unapproved.
+
+
+The official OEWN 2026 release is confirmed at upstream tag `2026-edition` (published 2026-12-11), commit `31eff7383c1e4e23e795047ee6ffa5299cc21155`. Its core counts are 136,018 words, 107,535 synsets and 348,517 relations. The private snapshot has 107,526 synsets; exact file/record comparison is running before assigning the private version.

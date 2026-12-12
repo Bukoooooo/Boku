@@ -38,6 +38,18 @@ def main():
     validator=Draft202012Validator(schema)
     if args.self_test:
         validator.validate(sample())
+        morpheme=sample()
+        morpheme["assertion_kind"]="morpheme_entry"
+        morpheme.pop("object",None)
+        morpheme.pop("relation",None)
+        morpheme["morpheme"]={"role":"root","canonical_form":"believe"}
+        validator.validate(morpheme)
+        bad_morpheme=sample()
+        bad_morpheme["assertion_kind"]="morpheme_entry"
+        bad_morpheme.pop("object",None)
+        bad_morpheme.pop("relation",None)
+        if not list(validator.iter_errors(bad_morpheme)):
+            raise SystemExit("Negative self-test failed: morpheme entry without role data was accepted.")
         bad=sample()
         del bad["source"]["licence_id"]
         if not list(validator.iter_errors(bad)):

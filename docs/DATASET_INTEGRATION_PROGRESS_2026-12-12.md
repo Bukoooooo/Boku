@@ -114,3 +114,8 @@ The first Etymology-DB normalization run exposed 53 blank-endpoint records that 
 ## Linguabase family-tier provenance check
 
 The word-family README distinguishes a cleaned, higher-quality `core` tier from a merged `full` candidate superset. It recommends core when precision matters. A Boku-scoped core/full volume comparison is running before changing the normalizer default; full-tier relatives must not be treated as equivalent-quality to core.
+
+
+### Linguabase family adapter scope correction
+
+The family tier comparison shows that core produces 1,401,681 edges under either-endpoint filtering, versus 6,127,155 for full. The default normalizer is now configured to use the cleaned core tier and target-anchor-only mode. Target-anchor edges are the expansion direction: each Boku word is the source headword and its listed relatives are candidate additions. Inbound edges from external anchors mostly point back to existing Boku words and can be enabled separately with `LINGUABASE_FAMILY_MODE=either_endpoint`; they are not mixed into the default expansion queue. Full tier remains an explicit exploratory option.

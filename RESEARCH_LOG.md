@@ -988,3 +988,8 @@ Added `docs/CONNECT_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Six of fift
 ## 2026-12-12: Value family lexical/POS audit
 
 Added `docs/VALUE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Four of fourteen unique forms are active with POS metadata. Research preserves the French origin of `valuation`, the back-formation possibility for `devalue`, and the distinct historical senses of `invaluable`. It also flags normalization of hyphenated variants and records the active `devaluation` noun despite the absence of `devalue`. No production data or `main` changes.
+
+
+## 2026-12-12: Employ family lexical/POS audit
+
+Added `docs/EMPLOY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Six of fifteen forms are active with POS metadata, but the core verb `employ` is absent. The report documents the Old French/Latin borrowing, English derivations, French-modelled `employee`, and separate `unemployed` / `unemployment` / `underemployment` pathways. The missing base is flagged for a dedicated integrity check, not automatically repaired. No production data or `main` changes.

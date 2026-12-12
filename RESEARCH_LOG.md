@@ -800,3 +800,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Historic dictionary evidence establishes `possibleness` as a noun, but its earliest cited etymologies point to Latin/French forms rather than a clearly demonstrated modern English `possible + -ness` coinage.
 - Exact Boku lookup: all four targets are absent from active vocabulary and POS metadata; `possible#adjective/noun`, `impossible#adjective/noun`, and `possibility#noun` are active.
 - Updated the lexical/POS validation progress index. No words, metadata, edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Entrepreneur curated-family lexical/POS audit
+
+- Added `docs/ENTREPRENEUR_FAMILY_CURATED_LEXICAL_POS_AUDIT_2026-12-12.md` for the five curated forms and the externally attested variant `entrepreneurism`.
+- Verified the immediate-base structure: `entrepreneur#noun → entrepreneurial#adj → entrepreneurially#adv`; `entrepreneurial#adj → entrepreneurialism#noun`; and the separate `entrepreneur#noun → entrepreneurship#noun` suffixal branch.
+- Exact Boku lookup: all five curated spellings are active with POS metadata. `entrepreneurism` is absent from active vocabulary and metadata and is not automatically added to the curated group.
+- Updated the lexical/POS progress index. No vocabulary, POS metadata, family memberships, graph edges, approvals, production data, or `main` changes.

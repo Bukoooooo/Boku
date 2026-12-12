@@ -953,3 +953,8 @@ Added `docs/ACT_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. All eight seed 
 ## 2026-12-12: Happy family lexical/POS audit
 
 Added `docs/HAPPY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Exact Boku reconciliation finds four of six seed spellings active with POS metadata; `unhappily` and `unhappiness` are absent. The note distinguishes English derivation from inflection, preserves competing immediate-base analyses for `unhappily`, and flags the historical `unhap` caveat for `unhappy`. No production data or `main` changes.
+
+
+## 2026-12-12: Beauty family lexical/POS audit
+
+Added `docs/BEAUTY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Exact Boku reconciliation finds `beauty`, `beautiful`, and `beautifully` active with POS metadata; `beautify`, `beautification`, `beautician`, and `beauteous` are absent. The report validates the existing `-ful` and `-ly` morphology offsets, keeps the adverb's immediate base as `beautiful`, and preserves competing `beautification` analyses. No production data or `main` changes.

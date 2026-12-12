@@ -1957,3 +1957,16 @@ Added `docs/BAD_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 100 candidates.
 ## 2026-12-12: better-family lexical and POS audit
 
 Added `docs/BETTER_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 82 candidates. Only `better` is active and has POS metadata. Report records the *bat- comparative/verb branch, betterment, and bettor as a separate homograph. No production changes.
+
+
+## 2026-12-12: old-family lexical and POS audit
+
+Added `docs/OLD_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 109 candidates. Only `old` is active and has POS metadata. No metadata-only candidates. Report records Old English ald/eald, oldness, olden, old-fashioned and elder/eldest comparison forms. No production changes.
+
+## 2026-12-12: new-family lexical and POS audit
+
+Added `docs/NEW_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 135 candidates. Five active: `new`, `newly`, `renewed`, `newborn`, `newspaper`; all have POS metadata. `renew` is metadata-only (verb). Report distinguishes new + -ly, re- + new, new + born, and newspaper = news + paper. No production changes.
+
+## 2026-12-12: young-family lexical and POS audit
+
+Added `docs/YOUNG_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 105 candidates. Two active: `young`, `younger`; both have POS metadata. No metadata-only candidates. Report records Old English geong, youngling/youngster, and compound expressions; young and old are separate roots. No production changes.

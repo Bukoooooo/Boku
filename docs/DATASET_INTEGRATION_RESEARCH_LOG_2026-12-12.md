@@ -620,3 +620,12 @@ The research branch remains separate from `main`. During this work, `main` advan
 ### Etymology-DB schema 1.1.0 rerun verified
 
 Workflow run `49037462208` completed successfully after the schema 1.1.0 change. It again produced 330,467 candidate assertions, zero schema failures and 9,319 locator/hash-only review items with the same breakdown: 7,077 missing English subject records, 2,189 absent/inconsistent related IDs and 53 empty non-structural related terms. The dedicated adapter remains aggregate-only; no raw lexical data was exported.
+
+
+## Linguabase clues research and audit implementation (2026-12-13)
+
+The official Linguabase guide documents 26 clue fields, including short word-count clues, 15 semantic/contextual angles, and learner/expert levels. In v1.1, the table is keyed by `(word, meaning)` and includes `senses` and `sense_words`; `meaning=main` is the single primary row when one row per word is required, while other meanings are additional sense-specific rows. `n/a` means a clue type does not apply. Trailing stars indicate author recommendation strength: one, two or three stars. The source guide describes clues as short hints, but public viewer metadata shows some fields can have long outliers, so length distribution is part of the audit.
+
+Implemented aggregate-only core/full coverage and quality audit: `research/datasets/audit_linguabase_clues.py`; workflow: `.github/workflows/linguabase-clue-audit.yml`. It reports only counts/distributions and locator/hash-only duplicate rows. It does not export clue text or lexical forms, and it does not normalize or import clues. Awaiting workflow artifact verification.
+
+References: https://www.linguabase.org/sample-data.html ; https://huggingface.co/datasets/linguabase/linguabase ; https://huggingface.co/datasets/linguabase/linguabase/commit/528fb4231ae2cf0b2306933eedb2156b9f1cce1b

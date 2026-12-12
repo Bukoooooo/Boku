@@ -1176,6 +1176,26 @@
           "source_name": "Online Etymology Dictionary: disuse",
           "url": "https://www.etymonline.com/word/disuse",
           "claim": "Disuse noun is dis- + use; the verb entered from or on analogy with Old French desuser."
+        },
+        {
+          "source_name": "Wiktionary: unusable",
+          "url": "https://en.wiktionary.org/wiki/unusable",
+          "claim": "Unusable is un- + usable and has adjective and noun uses."
+        },
+        {
+          "source_name": "Wiktionary: unusability",
+          "url": "https://en.wiktionary.org/wiki/unusability",
+          "claim": "Unusability is a noun formed from un- + usability."
+        },
+        {
+          "source_name": "Wiktionary: reusably",
+          "url": "https://en.wiktionary.org/wiki/reusably",
+          "claim": "Reusably is an adverb formed from reusable + -ly."
+        },
+        {
+          "source_name": "Wiktionary: reusable",
+          "url": "https://en.wiktionary.org/wiki/reusable",
+          "claim": "Reusable is formed from reuse + -able."
         }
       ]
     },

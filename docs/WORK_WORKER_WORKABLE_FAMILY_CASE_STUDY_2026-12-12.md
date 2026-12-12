@@ -73,3 +73,12 @@ Online Etymology Dictionary, accessed 2026-12-12:
 | workless | adjective | Wiktionary gives work + -less. | Direct suffixal adjective; distinguish from unworkable. |
 
 Sources: [workability](https://en.wiktionary.org/wiki/workability), [unworkability](https://en.wiktionary.org/wiki/unworkability), [workwoman](https://en.wiktionary.org/wiki/workwoman), [workless](https://en.wiktionary.org/wiki/workless).
+
+
+## 2026-12-12 lexical/POS follow-up
+
+- **Workability** is explicitly analyzed as *work + -ability* (noun), not necessarily *workable + -ity*. [workability](https://en.wiktionary.org/wiki/workability)
+- **Workableness** is *workable + -ness* (noun), with the source noting that *workability* is more common. [workableness](https://en.wiktionary.org/wiki/workableness)
+- **Workably** is *workable + -ly* (adverb). [workably](https://en.wiktionary.org/wiki/workably)
+- **Workwoman** is *work + -woman* (noun), a compound/agent-person formation, not ordinary suffixation. **Workless** is *work + -less* (adjective), and **worklessness** is *workless + -ness* (noun). [workwoman](https://en.wiktionary.org/wiki/workwoman) · [workless](https://en.wiktionary.org/wiki/workless) · [worklessness](https://en.wiktionary.org/wiki/worklessness)
+- No graph edge or human decision was approved.

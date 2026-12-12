@@ -71,5 +71,5 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - **Carefulness** is a noun from *careful + -ness*. Wiktionary notes an Old English antecedent *carfulnes*, so this is not merely a recent productive formation. [carefulness](https://en.wiktionary.org/wiki/carefulness)
 - **Carelessly** is an adverb from *careless + -ly*. **Carelessness** has an Old English antecedent *carleasnes*; Etymonline notes that the modern “heedlessness/negligence” meaning may be a fresh formation. Keep its history and current sense distinct. [carelessly](https://en.wiktionary.org/wiki/carelessly) · [carelessness](https://www.etymonline.com/word/carelessness)
 - **Caring** is an adjective and verbal noun from *care + -ing*; the adjective sense “kind, sensitive, empathetic” follows from the verb. **Uncaring** is *un- + caring*. Do not flatten the participial/verbal-noun/adjective uses into a single POS. [caring](https://en.wiktionary.org/wiki/caring) · [uncaring](https://www.etymonline.com/word/uncaring)
-- No new direct lexical evidence was found for the curated *carer* form in this pass; retain it as a candidate pending a dedicated lexical check.
+- Wiktionary explicitly analyzes *carer* as care + -er and records it as a noun, chiefly in UK, Ireland, and Commonwealth usage. Keep this source tier distinct from the Etymonline evidence.
 - No graph edge or human decision was approved.

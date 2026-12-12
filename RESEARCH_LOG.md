@@ -1198,3 +1198,8 @@ Recorded the existing `docs/THINK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Its f
 ## 2026-12-12: Expanded work-family exact inventory
 
 Expanded the existing `docs/WORK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` with an 80-form exact reconciliation against the current research-branch snapshots. Eleven candidates are active (`work`, `worker`, `workplace`, `working`, `workshop`, `works`, `network`, `framework`, `homework`, `fieldwork`, `paperwork`), all with POS metadata; 69 are absent from both files and none are metadata-only. The expanded findings distinguish compounds and lexicalized formations from direct derivation, and flag the POS ambiguity of `works`. No vocabulary, metadata, family graph, approvals, production data, or `main` changes.
+
+
+## 2026-12-12: Go-family lexical and POS audit
+
+Added `docs/GO_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 54 exact candidate spellings/expressions: four active core-family entries (`going`, `gone`, `foregoing`, `ongoing`), all with POS metadata; one metadata-only entry (`undergo`, verb); and 45 absent from both files. Four additional active matches (`goose`, `goal`, `goad`, `govern`) were explicitly identified as unrelated false-positive controls. The report documents go's suppletive past (`went`, historically from `wend`), distinguishes `forego` from `forgo`, and separates inflections, lexicalized participles, compounds, and historical formations. No vocabulary, metadata, graph edges, approvals, production data, or `main` changes.

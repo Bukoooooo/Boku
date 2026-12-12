@@ -48,8 +48,8 @@ This percentage measures research and pipeline readiness, not the percentage of 
 
 ## Safety state
 
-- `main` remains unchanged.
-- No live website or production vocabulary files have been modified.
+- This research branch has made no changes to `main`. `main` separately advanced by one unrelated Boku Pulse theme commit (`6e2fb796`); this research branch is 289 commits ahead and 1 behind. No rebase, merge or production change was performed by this workflow.
+- This research work has not modified the live website or production vocabulary. The separate Boku Pulse theme change on `main` is outside this research branch.
 - No raw private dataset files have been committed to the public Boku repository.
 - No dataset changes have been merged or published.
 - All normalized outputs remain candidate/research-only.
@@ -72,10 +72,10 @@ The inventory confirms additional unnormalized Linguabase semantic tables: anton
 
 ## Linguabase semantic documentation reviewed
 
-The README audit distinguishes four resource classes: axis-rated word antonyms; ranked word associations; ranked per-sense associations joined to model-generated sense labels; and topic/category grouping resources. Topic-level opposite pools are not lexical antonym edges. Before implementing adapters, the next step is aggregate data-level validation of token parsing, ranks, sense-label joins, duplicate rates, target coverage and sensitive-content flags. No new semantic table has been normalized yet.
+The README audit distinguishes four resource classes: axis-rated word antonyms; ranked word associations; ranked per-sense associations joined to model-generated sense labels; and topic/category grouping resources. Topic-level opposite pools are not lexical antonym edges. A separate aggregate-only semantic adapter now emits sense labels, ranked associations, axis-rated antonyms and sense associations, with duplicate-key and sense-join safeguards; its latest workflow artifact is still pending verification.
 
 
-Linguabase safety-label documentation is now understood: sensitivity is scored 1–5 with 5 meaning less sensitive/safer; content rating is G/PG/PG-13/R/X/NR; some late-added phrases have only content ratings and null remaining scores. All scores are model estimates. Missing labels must not be treated as safe. A target-scoped aggregate audit is running to measure actual Boku coverage and distributions.
+Linguabase safety-label documentation is now understood: sensitivity is scored 1–5 with 5 meaning less sensitive/safer; content rating is G/PG/PG-13/R/X/NR; some late-added phrases have only content ratings and null remaining scores. All scores are model estimates. Missing labels must not be treated as safe. The target-scoped audit completed: 10,894 unique Boku target words have core safety-label rows, with duplicate headword conflicts retained for review.
 
 
 ## Linguabase data-quality blocker
@@ -83,7 +83,7 @@ Linguabase safety-label documentation is now understood: sensitivity is scored 1
 Target-scoped semantic scans found 10,894 unique target words with core associations/senses/safety labels and 10,793 with antonym rows. Sense-association labels matched the word's sense inventory in 68,305 of 73,168 target rows (93.35%), below the README's 99% overall figure. More importantly, the same 1,307 target headwords are duplicated in the Linguabase vocabulary, associations, senses and scores_labels core tables. All duplicated vocabulary and association keys have conflicting payloads; senses and safety labels also have many conflicts. Antonym keys are duplicated for 756 of those words. These rows must be retained and reconciled by source row, not arbitrarily collapsed.
 
 
-The Linguabase duplicate audit now generates a **13,009-item locator-only review queue** across vocabulary, associations, senses, scores_labels and antonyms. It contains source revision, file, row locator and row hash only. 12,949 rows are in conflicting-payload duplicate groups; 60 are in identical-payload duplicate groups. No lexical forms are exported and no duplicate is automatically collapsed.
+The earlier five-table Linguabase audit generated a 13,009-row locator-only queue. This has been superseded by the expanded seven-table audit with 27,185 source rows, including topics and sense associations. Both artifacts contain locators and hashes only; no lexical forms or payloads are exported, and no duplicate is automatically collapsed.
 
 
 ## Etymology-DB source recovery

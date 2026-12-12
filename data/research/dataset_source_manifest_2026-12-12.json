@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-12-12",
+  "branch": "research/word-family-expansion-2026-12-09",
+  "status": "research_only_no_import",
+  "sources": [
+    {
+      "id": "morphynet_en_derivational_v1",
+      "name": "MorphyNet English derivational data",
+      "path_in_upload": "MorphyNet/eng.derivational.v1.tsv",
+      "sha256": "5920edacc1888b14464fc5cd96beea0a721221d56d1dc0e49de22f4c7c537c50",
+      "bytes": 8169109,
+      "rows": 225131,
+      "format": "tsv",
+      "license": "CC BY-SA 3.0",
+      "immediate_source": "English Wiktionary",
+      "citation": "Batsuren, Bella & Giunchiglia (2021), DOI 10.18653/v1/2021.sigmorphon-1.5",
+      "url": "https://github.com/kbatsuren/MorphyNet"
+    },
+    {
+      "id": "fixie_english_morpheme_segmentations",
+      "name": "Fixie English Morpheme Segmentation Lexicon",
+      "files": [
+        {
+          "path_in_upload": "English Morpheme Segmentation Dataset/fixie-morpheme-segmentations.csv",
+          "sha256": "b2f0f6213cd735e0472e6fb97d6bd9c89cd3d6a56ba6ab407437775a0fbdf29f",
+          "bytes": 434767,
+          "rows": 8740
+        },
+        {
+          "path_in_upload": "English Morpheme Segmentation Dataset/fixie-morpheme-affixes.csv",
+          "sha256": "13ead6131452556e07eaa5babfd61625a623354d5cf87e0643efcc22007c7d31",
+          "bytes": 11164,
+          "rows": 171
+        },
+        {
+          "path_in_upload": "English Morpheme Segmentation Dataset/morphology-lexicon.json",
+          "sha256": "5666b87c2f35d8a484a5fb3b0277c2e8922a212bb3593fc643c457201790d682",
+          "bytes": 706547
+        }
+      ],
+      "license": "CC BY-SA 3.0",
+      "immediate_source": "Derived from MorphyNet; affix glosses by Fixie Tools",
+      "citation": "Fixie Tools (2026), DOI 10.5281/zenodo.24264741",
+      "url": "https://ling.fixie.tools/morphology/data",
+      "lineage_parent": "morphynet_en_derivational_v1"
+    },
+    {
+      "id": "morphoseg_english",
+      "name": "MorphoSeg English",
+      "license": "CC BY-SA 3.0",
+      "immediate_source": "Prazak et al. (2021) Wiktionary morphology segmentation dataset",
+      "doi": "10.5281/zenodo.5172856",
+      "url": "https://huggingface.co/datasets/browndw/morphoseg-en",
+      "files": [
+        {
+          "path_in_upload": "MorphoSeg English/train-00000-of-00001.parquet",
+          "sha256": "71da0f94b1844029f2214b364eea6294280193849076f14001fec007670e0d6f",
+          "bytes": 7205315,
+          "declared_rows": 291315
+        },
+        {
+          "path_in_upload": "MorphoSeg English/validation-00000-of-00001.parquet",
+          "sha256": "d6f6b8fca7f3d4e37a60dd79c50b58a224a6a99145471e2c15426406130bafc0",
+          "bytes": 1064700,
+          "declared_rows": 36417
+        },
+        {
+          "path_in_upload": "MorphoSeg English/test-00000-of-00001.parquet",
+          "sha256": "6268a6db402741ee8cef0c1e71fa29135d62eed4f827e2a424870ca0b196bf60",
+          "bytes": 1070188,
+          "declared_rows": 36421
+        },
+        {
+          "path_in_upload": "MorphoSeg English/val-00000-of-00001.parquet",
+          "sha256": "83324245b4bd2ff75a322132a7b2cc0a9b1de7f7ae365528827d0c5f0a71ffdb",
+          "bytes": 555527,
+          "declared_rows": null,
+          "classification": "unlisted_extra_split_do_not_ingest"
+        }
+      ],
+      "declared_total_rows": 364153,
+      "readme_prose_total_rows": 275836,
+      "parquet_rows_locally_verified": false
+    }
+  ],
+  "boku_baseline": {
+    "vocabulary_entries": 10865,
+    "curated_family_groups": 40,
+    "unique_family_forms": 254,
+    "unique_family_forms_in_vocabulary": 188,
+    "metadata_entries": 11422,
+    "verified_morphology_objects": 2
+  },
+  "morphynet_boku_comparison": {
+    "boku_words_found_as_base_or_derived": 10294,
+    "boku_words_not_found": 571,
+    "edges_with_both_endpoints_in_vocabulary": 3441,
+    "curated_family_forms_found": 244,
+    "curated_family_pairs_connected_by_morphynet_rows": 207
+  },
+  "restrictions": [
+    "No production import",
+    "No automatic relationship approval",
+    "Preserve all raw source assertions",
+    "Separate derivation, inflection, compounding and etymological segmentation",
+    "Fixie is downstream of MorphyNet and is not independent corroboration",
+    "MorphoSeg extra val split excluded until verified"
+  ]
+}

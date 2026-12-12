@@ -1792,3 +1792,16 @@ Added `docs/STOP_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 105 candidates
 ## 2026-12-12: continue-family lexical and POS audit
 
 Added `docs/CONTINUE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 88 candidates. Seven active: `continue`, `continued`, `continuing`, `continuously`, `continuous`, `continuity`, `continuance`; all have POS metadata. No metadata-only candidates. Report distinguishes Latin continuare/continuus and French/Latin noun/adjective borrowings from productive suffixation. No production changes.
+
+
+## 2026-12-12: carry-family lexical and POS audit
+
+Added `docs/CARRY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 106 candidates. Two active: `carry`, `carrier`; both have POS metadata. No metadata-only candidates. Report records Anglo-French/Latin carricare route, carrier agent noun, and carry-on/carryover phrase compounds. No production changes.
+
+## 2026-12-12: hold-family lexical and POS audit
+
+Added `docs/HOLD_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 118 candidates. Three active: `hold`, `held`, `holder`; all have POS metadata. No metadata-only candidates. Report records Old English haldan, held replacing older forms, holder agent noun, and ship's hold as a false-positive homograph. No production changes.
+
+## 2026-12-12: keep-family lexical and POS audit
+
+Added `docs/KEEP_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 139 candidates. Four active: `keep`, `keeping`, `keeper`, `housekeeper`; all have POS metadata. No metadata-only candidates. Report records Old English cepan, keeper agent noun, housekeeper/bookkeeper compounds and back-formations, and fortified keep as a separate lexical branch. No production changes.

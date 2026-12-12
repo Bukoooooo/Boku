@@ -2074,3 +2074,7 @@ The active priority has changed from manual word-family investigations to system
 - Added `data/research/morphynet_boku_conflict_review_queue_2026-12-12.json` with 234 flagged normalized pair groups; this includes 215 multiple-analysis groups, 1 self-edge group, 26 unknown-POS groups, and 5 reverse-pair groups (categories may overlap). All records remain unreviewed.
 - Cross-checked Fixie against Boku's two existing verified morphology annotations: beautiful and beautifully have matching layered segmentations. Recorded the separate/separation synchronic-segmentation versus historical-borrowing conflict; the direct modern derivation remains pending.
 - Overall dataset-integration progress is now 41%. No vocabulary, metadata, family membership, production graph, or `main` changed.
+
+- Added `data/research/dataset_integration_case_studies_2026-12-12.json` with source-row-linked examples for beautiful/beautifully agreement, the separation segmentation-versus-etymology conflict, and derivation/inflection/spelling-alternation boundaries.
+- Added `schemas/dataset-morphology-source-assertion.schema.json`, a research-only draft schema for source-attributed directed relations, segmentations, and affix glosses. It requires source hashes, record IDs, licence, lineage, and explicit review state.
+- Overall dataset-integration progress is now 42%. No production data or `main` changed.

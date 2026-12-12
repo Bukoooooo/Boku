@@ -25,7 +25,7 @@ def digest(text):
 
 def read_morphynet():
     path = "MorphyNet/MorphyNet/eng.derivational.v1.tsv"
-    pairs, pair_analyses, pair_rows, pair_hashes = set(), defaultdict(set), defaultdict(list), defaultdict(list)
+    pairs, triples, pair_analyses, pair_rows, pair_hashes = set(), set(), defaultdict(set), defaultdict(list), defaultdict(list)
     rows = malformed = empty = 0
     self_edges = []
     pos_paths, affixes, types = Counter(), Counter(), Counter()
@@ -50,6 +50,7 @@ def read_morphynet():
                 self_edges.append({"dataset":"morphynet","row":row_no,"row_hash":row_hash,
                                    "pair_hash":digest("|".join(key)),"reason":"self_edge"})
             pairs.add(key)
+            triples.add((base.casefold(),derived.casefold(),canonical_affix(affix),typ.casefold()))
             pair_analyses[key].add((base_pos, derived_pos, affix, typ))
             pair_rows[key].append(row_no)
             pair_hashes[key].append(row_hash)
@@ -109,7 +110,7 @@ def read_unimorph():
     }
 
 
-def read_fixie_derivations(morphynet_pairs):
+def read_fixie_derivations(morphynet_triples):
     root="English-Morpheme-Segmentation/English Morpheme Segmentation Dataset/"
     path=root+"fixie-morpheme-segmentations.csv"
     affix_path=root+"fixie-morpheme-affixes.csv"
@@ -118,9 +119,9 @@ def read_fixie_derivations(morphynet_pairs):
         for row in csv.DictReader(h):
             affix_classes[row.get("morpheme","").strip().casefold()].add(
                 row.get("class","").strip().casefold())
-    eligible=[]
-    excluded_inflectional=unclassified=malformed=0
-    unclassified_queue=[]
+    counts=Counter()
+    queue_items=[]
+    eligible=0
     with open(local(path),encoding="utf-8",newline="") as h:
         for row_no,row in enumerate(csv.DictReader(h),2):
             roles=[x.strip().casefold() for x in row.get("structure","").split("+") if x.strip()]
@@ -128,58 +129,57 @@ def read_fixie_derivations(morphynet_pairs):
             if len(roles)!=2 or len(parts)!=2:
                 continue
             if roles==["prefix","root"]:
-                base,affix=parts[1],parts[0]
+                base,affix,typ=parts[1],parts[0],"prefix"
             elif roles==["root","suffix"]:
-                base,affix=parts[0],parts[1]
+                base,affix,typ=parts[0],parts[1],"suffix"
             else:
                 continue
             word=row.get("word","").strip()
             if not base or not word:
-                malformed+=1
+                counts["malformed_rows"]+=1
                 continue
+            eligible+=1
             classes=affix_classes.get(affix.casefold(),set())
-            if "inflectional" in classes and "derivational" not in classes:
-                excluded_inflectional+=1
-                continue
-            if "derivational" not in classes:
-                unclassified+=1
-                unclassified_queue.append({
-                    "pair_hash":digest("|".join((base.casefold(),word.casefold()))),
-                    "reason_codes":["fixie_affix_class_unresolved"],
+            pair=(base.casefold(),word.casefold())
+            triple=(base.casefold(),word.casefold(),affix.strip("-").casefold(),typ)
+            matched=triple in morphynet_triples
+            if classes=={"derivational"}:
+                category="derivational_only"
+            elif classes=={"inflectional"}:
+                category="inflectional_only"
+            elif classes=={"derivational","inflectional"}:
+                category="ambiguous_class"
+            else:
+                category="unclassified"
+            counts[f"{category}_rows"]+=1
+            if matched:
+                counts[f"{category}_exact_morphynet_matches"]+=1
+            else:
+                counts[f"{category}_no_exact_morphynet_match"]+=1
+            reason=None
+            if category=="derivational_only" and not matched:
+                reason="fixie_derivational_analysis_not_found_in_morphynet"
+            elif category=="inflectional_only" and matched:
+                reason="fixie_inflectional_class_matches_morphynet_derivation"
+            elif category=="ambiguous_class":
+                reason=("fixie_ambiguous_affix_class_matches_morphynet"
+                        if matched else "fixie_ambiguous_affix_class_unmatched")
+            elif category=="unclassified":
+                reason="fixie_affix_class_unresolved"
+            if reason:
+                queue_items.append({
+                    "pair_hash":digest("|".join(pair)),
+                    "reason_codes":[reason],
                     "sources":{"fixie":{"row_locators":[f"row:{row_no}"],
                                         "source_record_hashes":[digest(json.dumps(row,ensure_ascii=False))]}},
                     "status":"needs_review"
                 })
-                continue
-            pair=(base.casefold(),word.casefold())
-            raw=json.dumps(row,ensure_ascii=False)
-            eligible.append({"pair":pair,"row":row_no,"row_hash":digest(raw)})
-    by_pair=defaultdict(list)
-    for item in eligible:
-        by_pair[item["pair"]].append(item)
-    matched={pair for pair in by_pair if pair in morphynet_pairs}
-    unmatched={pair for pair in by_pair if pair not in morphynet_pairs}
-    queue_items=[]
-    for pair in sorted(unmatched):
-        rows=by_pair[pair]
-        queue_items.append({
-            "pair_hash":digest("|".join(pair)),
-            "reason_codes":["fixie_derivational_pair_not_found_in_morphynet"],
-            "sources":{"fixie":{"row_locators":[f"row:{x['row']}" for x in rows],
-                                "source_record_hashes":[x["row_hash"] for x in rows]}},
-            "status":"needs_review"
-        })
-    queue_items.extend(unclassified_queue)
     return {
         "path":path,"affix_class_source_file":affix_path,
-        "eligible_single_affix_derivational_rows":len(eligible),
-        "eligible_unique_directed_pairs":len(by_pair),
-        "duplicate_pair_rows":len(eligible)-len(by_pair),
-        "matched_unique_pairs_in_morphynet":len(matched),
-        "unmatched_unique_pairs":len(unmatched),
-        "excluded_inflectional_rows":excluded_inflectional,
-        "unclassified_affix_class_rows":unclassified,
-        "malformed_eligible_rows":malformed,
+        "eligible_two_part_single_affix_rows":eligible,
+        "class_counts":dict(counts),
+        "review_items":len(queue_items),
+        "automatic_classification":"Only affix-class-exclusive derivational rows are treated as derivational candidates; ambiguous class rows remain in review even when a MorphyNet match exists.",
         "_queue":queue_items
     }
 
@@ -190,7 +190,8 @@ def canonical_affix(affix):
     return affix.strip().strip("-").casefold()
 
 m, u = read_morphynet(), read_unimorph()
-fixie = read_fixie_derivations(m["_pairs"])
+morphynet_triples=m.pop("_triples")
+fixie = read_fixie_derivations(morphynet_triples)
 mp, up = m.pop("_pairs"), u.pop("_pairs")
 ma, ua = m.pop("_analyses"), u.pop("_analyses")
 mr, ur = m.pop("_rows"), u.pop("_rows")
@@ -259,9 +260,7 @@ report = {
         "shared_pairs_with_pos_affix_disagreement":analysis_conflict,
         "shared_pairs_with_normalized_analysis_match":analysis_match,
         "morphynet_self_edges":len(self_edges),
-        "fixie_unmatched_derivational_pairs":fixie["unmatched_unique_pairs"],
-        "fixie_inflectional_rows_excluded":fixie["excluded_inflectional_rows"],
-        "fixie_unclassified_rows":fixie["unclassified_affix_class_rows"],
+        "fixie_review_items":fixie["review_items"],
         "automatic_approval":False
     },
     "privacy":"Review queue contains pair hashes, source row locators and source-record hashes only; no source word forms or raw rows."
@@ -281,11 +280,9 @@ lines=["# MorphyNet and UniMorph derivation relation audit","",
        f"- UniMorph-only directed pairs: {len(u_only):,}",
        f"- Normalized POS/affix agreements: {analysis_match:,}",
        f"- Normalized POS/affix disagreements: {analysis_conflict:,}",
-       f"- Fixie eligible single-affix derivations: {fixie['eligible_unique_directed_pairs']:,}",
-       f"- Fixie pairs matched in MorphyNet: {fixie['matched_unique_pairs_in_morphynet']:,}",
-       f"- Fixie inflectional rows excluded: {fixie['excluded_inflectional_rows']:,}",
-       f"- Fixie derivational pairs queued for review: {fixie['unmatched_unique_pairs']:,}",
-       f"- Fixie unclassified affix rows: {fixie['unclassified_affix_class_rows']:,}",
+       f"- Fixie eligible two-part single-affix rows: {fixie['eligible_two_part_single_affix_rows']:,}",
+       f"- Fixie affix-class counts: {json.dumps(fixie['class_counts'],sort_keys=True)}",
+       f"- Fixie rows queued for review: {fixie['review_items']:,}",
        f"- Review queue items: {len(queue):,}","",
        "## Interpretation","",
        comparison["interpretation"],

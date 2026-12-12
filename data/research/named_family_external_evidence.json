@@ -1207,8 +1207,8 @@
     {
       "family_id": "care",
       "etymological_base": "Old English caru/cearu (sorrow, anxiety, concern), from Proto-Germanic *karō",
-      "interpretation": "Care is inherited from Old English caru/cearu. Careful is care (noun) + -ful; carefully is careful + -ly; careless is care (noun) + -less; carelessness has an Old English formation from careless + -ness, while the modern negligence sense may be a fresh formation. Caring is a verbal noun and present-participle adjective from care (verb); uncaring is un- + caring; Wiktionary explicitly analyzes carer as care + -er.",
-      "review_recommendation": "Use separate care noun and verb nodes. Preserve the -ful/-less branches from the noun and the verbal-noun/participle and -er branches from the verb. Keep the source provenance for carer distinct from the Etymonline evidence.",
+      "interpretation": "Care is inherited from Old English caru/cearu. Careful is care (noun) + -ful; carefully is careful + -ly; careless is care (noun) + -less; carelessness has an Old English formation from careless + -ness, while the modern negligence sense may be a fresh formation. Caring is a verbal noun and present-participle adjective from care (verb); uncaring is un- + caring; Wiktionary explicitly analyzes carer as care + -er. Carer is explicitly care + -er, a noun chiefly used in UK, Ireland, and Commonwealth contexts.",
+      "review_recommendation": "Use separate care noun and verb nodes. Preserve the -ful/-less branches from the noun and the verbal-noun/participle and -er branches from the verb. Keep the source provenance for carer distinct from the Etymonline evidence. Preserve carer as a verb-based agent noun with regional usage metadata.",
       "human_decision": "pending",
       "sources": [
         {

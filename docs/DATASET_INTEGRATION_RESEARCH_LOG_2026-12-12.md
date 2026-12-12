@@ -610,3 +610,8 @@ The official Linguabase table guide and Hugging Face dataset README were reviewe
 The definitions README specifies that curly-braced spans are intended italics, including usage examples, titles, foreign words and words cited as words. It also warns that a few programming definitions contain literal braces or tags such as `{ }` and `<nav>`. Preserve the original string and avoid naive brace stripping or blind markup conversion. Treat the text as an unreviewed meaning overview, separate from WordNet sense-linked definitions and Linguabase sense labels. Audience filtering remains necessary because the dataset intentionally includes sensitive terms.
 
 References: https://www.linguabase.org/sample-data.html ; https://huggingface.co/datasets/linguabase/linguabase ; https://huggingface.co/datasets/linguabase/linguabase/commit/5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e
+
+
+## Branch isolation check (2026-12-13)
+
+The research branch remains separate from `main`. During this work, `main` advanced independently by one user commit, `6e2fb7963dc274bce03b452884147092207045a6` (`Add Boku Pulse neon gradient theme (#89)`). Current comparison: research branch is 264 commits ahead and 1 behind; merge base remains `0f0f96d01d38cfa806ff9b3550865b77b8f26e63`. No merge, rebase, cherry-pick, production edit or publication was performed. Leave the new main-branch theme change untouched until explicit authorization to synchronize branches.

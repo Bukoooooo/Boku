@@ -519,3 +519,8 @@ The second aggregate-only tier audit separated Boku target-anchor expansion from
 - Core inbound external-anchor mode adds 1,231,977 edges from 310,057 external anchor rows, but only 10,807 unique relative forms, which are Boku target words. Full inbound adds 5,829,268 such edges but only 10,987 unique relative forms.
 
 This confirms the default should be core plus Boku target anchors only: it preserves the expansion direction and avoids millions of inbound links that do not introduce new relative forms. Inbound evidence remains available as an explicit `either_endpoint` mode for later graph reconciliation. The audit reports hashes/counts only, no lexical forms.
+
+
+## Official OEWN 2026 release identity cross-check started
+
+The upstream `globalwordnet/english-wordnet` repository now exposes the official `2026-edition` release, published 2026-12-11, at commit `31eff7383c1e4e23e795047ee6ffa5299cc21155`. Its JSON archive is `english-wordnet-2026-json.zip`, 9,392,609 bytes, SHA-256 `126d271824ccfb57a991bbdfdf4d73b2662bda54b461a010b1aed83eb2a04597`. The upstream README documents 136,018 core words, 107,535 synsets and 348,517 relations. The private snapshot has 107,526 synsets, only nine fewer, but its entry count differs enough that counts alone cannot establish identity. A dedicated workflow is comparing official and private JSON files by exact file hash and per-record canonical hashes without exporting lexical forms or synset IDs. Keep the private release version unconfirmed until that comparison completes.

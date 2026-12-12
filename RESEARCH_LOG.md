@@ -1597,3 +1597,16 @@ Added `docs/WAIT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 94 candidates.
 ## 2026-12-12: wish-family lexical and POS audit
 
 Added `docs/WISH_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 80 candidates. Only `wish` is active and has POS metadata. No metadata-only candidates. Report records Old English/Germanic root, wishful derivation, wishbone compound and wishy-washy reduplication. No production changes.
+
+
+## 2026-12-12: walk-family lexical and POS audit
+
+Added `docs/WALK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 115 candidates. Two active: `walk`, `walker`; both have POS metadata. No metadata-only candidates. Report records the Old English verb merger, walker agent noun, walkabout/walkway and walkie-talkie compounds. No production changes.
+
+## 2026-12-12: wash-family lexical and POS audit
+
+Added `docs/WASH_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 117 candidates. Three active: `wash`, `washed`, `washington`; all have POS metadata. Report identifies Washington as a proper-name false positive and records wash/washing/washer/washable and compounds. No production changes.
+
+## 2026-12-12: wave-family lexical and POS audit
+
+Added `docs/WAVE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 121 candidates. Two active: `wave`, `wavelength`; both have POS metadata. No metadata-only candidates. Report distinguishes verb/noun history, waver/wavy, wavelength compound, and wavelet diminutive; waive is a false-positive homophone. No production changes.

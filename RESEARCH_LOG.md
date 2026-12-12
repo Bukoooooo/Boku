@@ -1193,3 +1193,8 @@ Added `docs/SEE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` covering 98 unique spell
 ## 2026-12-12: Think-family lexical and POS audit
 
 Recorded the existing `docs/THINK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Its focused 25-form reconciliation found four active entries (`think`, `thought`, `thinking`, `thoughtful`), all with POS metadata, and 21 absent from both vocabulary and metadata. The report distinguishes the historical convergence of Old English `þencan` and `þyncan`, the irregular `thought` paradigm, layered thought-based derivatives, prefixal verbs, compounds, and remote cognacy with `thank` from direct modern derivation. No vocabulary, metadata, family memberships, graph edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12: Expanded work-family exact inventory
+
+Expanded the existing `docs/WORK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` with an 80-form exact reconciliation against the current research-branch snapshots. Eleven candidates are active (`work`, `worker`, `workplace`, `working`, `workshop`, `works`, `network`, `framework`, `homework`, `fieldwork`, `paperwork`), all with POS metadata; 69 are absent from both files and none are metadata-only. The expanded findings distinguish compounds and lexicalized formations from direct derivation, and flag the POS ambiguity of `works`. No vocabulary, metadata, family graph, approvals, production data, or `main` changes.

@@ -96,7 +96,7 @@ try:
                             target_related_english+=1
                             if norm(related_term) in target: target_related_boku+=1
                         if group_tag is not None: group_rows+=1
-            checked_edges=matched_edges=exact_matches=normalized_variant_matches=0
+            checked_edges=subject_target_related_edges=matched_edges=exact_matches=normalized_variant_matches=0
             mismatched_edges=missing_target_ids=ids_pointing_elsewhere=ids_absent_from_english=0
             checked_parent_refs=resolved_parent_refs=missing_parent_refs=parent_pos_null=0
             target_group_roots=0; row_no=0
@@ -108,16 +108,19 @@ try:
                     d["lang"],d["term"],d["reltype"],d["related_lang"],d["related_term"],
                     d["related_term_id"],d["parent_tag"],d["parent_position"],d["group_tag"])):
                     row_no+=1
-                    if norm(lang)!="english" or norm(term) not in target: continue
-                    if related_term is None and group_tag is not None:
-                        target_group_roots+=1
-                    if parent_tag is not None:
-                        checked_parent_refs+=1
-                        if str(parent_tag) in all_group_tags: resolved_parent_refs+=1
-                        else: missing_parent_refs+=1
-                        if parent_pos is None: parent_pos_null+=1
-                    if norm(related_lang)=="english" and norm(related_term) in target:
+                    subject_is_target=(norm(lang)=="english" and norm(term) in target)
+                    related_is_target=(norm(related_lang)=="english" and norm(related_term) in target)
+                    if subject_is_target:
+                        if related_term is None and group_tag is not None:
+                            target_group_roots+=1
+                        if parent_tag is not None:
+                            checked_parent_refs+=1
+                            if str(parent_tag) in all_group_tags: resolved_parent_refs+=1
+                            else: missing_parent_refs+=1
+                            if parent_pos is None: parent_pos_null+=1
+                    if related_is_target:
                         checked_edges+=1
+                        if subject_is_target: subject_target_related_edges+=1
                         related_norm=norm(related_term)
                         expected=term_ids_by_target.get(related_norm,set())
                         exact_expected=exact_ids_by_form.get(str(related_term),set())
@@ -169,7 +172,8 @@ try:
                 "target_terms_with_multiple_ids_but_one_surface_form":sum(
                     len(term_ids_by_target.get(word,set()))>1 and len(forms)==1
                     for word,forms in target_surface_forms.items()),
-                "target_english_edges_to_boku_words_checked":checked_edges,
+                "related_endpoint_edges_to_boku_words_checked":checked_edges,
+                "of_which_subject_is_also_boku_target":subject_target_related_edges,
                 "related_term_id_matches":matched_edges,
                 "related_term_id_exact_form_matches":exact_matches,
                 "related_term_id_normalized_variant_matches":normalized_variant_matches,

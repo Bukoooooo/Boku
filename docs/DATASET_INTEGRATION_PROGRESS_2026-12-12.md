@@ -28,7 +28,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 - Etymology-DB upstream release recovered, hash-verified and normalized in a dedicated workflow: 330,467 schema-valid candidates, 0 schema failures, aggregate-only output.
 - Open English WordNet private snapshot pinned to exact official 2025-edition release: all 73 JSON files hash-match; all 128,009 entry records and 107,519 synset records match exactly.
 
-## In progress
+- Linguabase clues core/full coverage and quality audit implemented; aggregate artifact pending.\n\n## In progress
 
 - General Boku-scoped normalization run using the cleaned Linguabase core family tier and target-anchor-only default; its full aggregate artifact is not yet verified.
 - Review of the 9,319-item Etymology-DB endpoint queue and the expanded 27,185-row Linguabase duplicate queue.

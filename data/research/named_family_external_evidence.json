@@ -1393,6 +1393,31 @@
           "source_name": "Online Etymology Dictionary: misgovernment",
           "url": "https://www.etymonline.com/word/misgovernment",
           "claim": "Misgovernment is mis- + government, with the noun government as immediate base."
+        },
+        {
+          "source_name": "Wiktionary: governable",
+          "url": "https://en.wiktionary.org/wiki/governable",
+          "claim": "Governable is an adjective formed from govern + -able."
+        },
+        {
+          "source_name": "Wiktionary: governability",
+          "url": "https://en.wiktionary.org/wiki/governability",
+          "claim": "Governability is a noun formed from governable + -ity."
+        },
+        {
+          "source_name": "Wiktionary: ungovernable",
+          "url": "https://en.wiktionary.org/wiki/ungovernable",
+          "claim": "Ungovernable is an adjective formed from un- + governable; it lists ungovernability, ungovernableness, and ungovernably as derived terms."
+        },
+        {
+          "source_name": "Wiktionary: governmental",
+          "url": "https://en.wiktionary.org/wiki/governmental",
+          "claim": "Governmental is an adjective formed from government + -al and lists governmentally among derived terms."
+        },
+        {
+          "source_name": "Wiktionary: governmentality",
+          "url": "https://en.wiktionary.org/wiki/governmentality",
+          "claim": "Governmentality is a specialist noun from French gouvernementalité, equivalent to governmental + -ity."
         }
       ]
     },
@@ -1422,6 +1447,31 @@
           "source_name": "Online Etymology Dictionary: reorganize",
           "url": "https://www.etymonline.com/word/reorganize",
           "claim": "Reorganize is re- + organize."
+        },
+        {
+          "source_name": "Wiktionary: organizational",
+          "url": "https://en.wiktionary.org/wiki/organizational",
+          "claim": "Organizational is an adjective formed from organization + -al."
+        },
+        {
+          "source_name": "Wiktionary: organizationally",
+          "url": "https://en.wiktionary.org/wiki/organizationally",
+          "claim": "Organizationally is an adverb formed from organizational + -ly."
+        },
+        {
+          "source_name": "Wiktionary: reorganization",
+          "url": "https://en.wiktionary.org/wiki/reorganization",
+          "claim": "Reorganization is analyzed as re- + organization."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: reorganization",
+          "url": "https://www.etymonline.com/word/reorganization",
+          "claim": "Reorganization entered in translations from French reorganisation or as a native noun of action from reorganize; preserve both pathways."
+        },
+        {
+          "source_name": "Wiktionary: reorganizational",
+          "url": "https://en.wiktionary.org/wiki/reorganizational",
+          "claim": "Reorganizational is an adjective formed from reorganization + -al."
         }
       ]
     },

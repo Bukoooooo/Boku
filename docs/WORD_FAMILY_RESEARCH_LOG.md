@@ -1429,3 +1429,11 @@
 - Added Oxford and Cambridge POS corroboration for *possible*, *possibly*, *possibility*, *impossible*, *the impossible*, and *impossibility* to the external evidence ledger.
 - Distinguished the abstract noun *impossibility* from substantivized *the impossible*; preserved the historical French/Latin pathways and did not infer graph direction from word-family lists.
 - Exact Boku snapshot confirms four core forms active with POS metadata and four other seed forms absent. No vocabulary, metadata, family membership, graph edge, approval, or production data changed.
+
+
+## 2026-12-12: Nation-family Oxford POS and layered-derivation follow-up
+
+- Added [NATION_FAMILY_OXFORD_POS_AND_LAYERED_DERIVATION_FOLLOWUP_2026-12-12.md](NATION_FAMILY_OXFORD_POS_AND_LAYERED_DERIVATION_FOLLOWUP_2026-12-12.md).
+- Added Oxford POS evidence for nationalistic, internationalist (noun/adjective), internationalism, internationalize, internationalization, multinational (adjective/noun), denationalize, and denationalization.
+- Preserved layered intermediate bases, denationalize's French borrowing history, multi-POS senses, and British -isation spelling variants.
+- Reconfirmed five active seed forms with POS metadata and thirteen absent forms. Research-only; no vocabulary, metadata, membership, graph edge, or approval changed.

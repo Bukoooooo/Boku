@@ -588,3 +588,13 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Confirmed `unnecessariness` is a noun derived from `unnecessary`, with historical dictionary attestations (1755–1860) and contemporary published usage. Its rarity and absence from OEWN remain separate inclusion considerations.
 - Oxford and Etymonline trace `necessitate` through Medieval Latin `necessitatus/necessitare` from Latin `necessitas`; this does not establish direct English derivation from the English noun `necessity`. Keep the MorphyNet edge as a source-attested candidate pending human review.
 - No vocabulary entries, POS metadata, family edges, approvals, or production data were changed. `main` remains untouched.
+
+
+## 2026-12-12 | Beauty/happy family lexical and morphology follow-up
+
+- Added `docs/BEAUTY_HAPPY_LEXICAL_AND_MORPHOLOGY_FOLLOWUP_2026-12-12.md` covering the unresolved immediate base of `beautification` and the alternative parses of `unhappily`.
+- Confirmed `beautiful` is analyzed as `beauty + -ful`, and `beautify` as `beauty + -fy`; Collins lists `beautification` as a derived form of the verb `beautify`.
+- Preserved the source conflict for `beautification`: Etymonline gives `beauty + -fication`, while Wiktionary gives `beautify + -ication`. These are competing immediate-base hypotheses, not two approved parent edges.
+- Confirmed `unhappily` is an adverb with two source-attested parses: `un- + happily` and `unhappy + -ly`. Both are retained without selecting one.
+- Documented WordCard implications and a limitation: exact current Boku vocabulary/POS rows still require inspection against the pinned dataset before any inclusion or graph decision.
+- No vocabulary rows, POS metadata, family edges, approvals, production data, or `main` changes.

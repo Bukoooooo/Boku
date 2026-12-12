@@ -27,6 +27,15 @@ on:
           - either_endpoint
         default: target_anchors
         required: true
+      definition_tier:
+        description: "Linguabase definition source tier"
+        type: choice
+        options:
+          - core_with_full_fallback
+          - core
+          - full
+        default: core_with_full_fallback
+        required: true
   push:
     branches:
       - research/dataset-integration-2026-12-12
@@ -68,6 +77,7 @@ jobs:
           NORMALIZATION_SCOPE: ${{ inputs.scope || 'boku' }}
           LINGUABASE_FAMILY_TIER: ${{ inputs.family_tier || 'core' }}
           LINGUABASE_FAMILY_MODE: ${{ inputs.family_mode || 'target_anchors' }}
+          LINGUABASE_DEFINITION_TIER: ${{ inputs.definition_tier || 'core_with_full_fallback' }}
         run: python research/datasets/normalize_dataset_assertions.py
 
       - name: Upload aggregate normalization preview

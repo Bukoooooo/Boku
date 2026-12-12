@@ -15,7 +15,15 @@
       "license": "CC BY-SA 3.0",
       "immediate_source": "English Wiktionary",
       "citation": "Batsuren, Bella & Giunchiglia (2021), DOI 10.18653/v1/2021.sigmorphon-1.5",
-      "url": "https://github.com/kbatsuren/MorphyNet"
+      "url": "https://github.com/kbatsuren/MorphyNet",
+      "repository_revision": "378144f64df58c78db5245af19d16a511ccecf3a",
+      "available_but_not_uploaded": [
+        {
+          "path": "eng/eng.inflectional.v1.tsv",
+          "bytes": 21455254,
+          "reason": "Separate MorphyNet English inflectional resource exists upstream but was not included in the uploaded archive; not used in this audit."
+        }
+      ]
     },
     {
       "id": "fixie_english_morpheme_segmentations",
@@ -81,7 +89,23 @@
       ],
       "declared_total_rows": 364153,
       "readme_prose_total_rows": 275836,
-      "parquet_rows_locally_verified": false
+      "parquet_rows_locally_verified": false,
+      "verified_current_split_files": true,
+      "extra_unlisted_files": [
+        {
+          "path_in_upload": "MorphoSeg English/val-00000-of-00001.parquet",
+          "sha256": "83324245b4bd2ff75a322132a7b2cc0a9b1de7f7ae365528827d0c5f0a71ffdb",
+          "bytes": 555527,
+          "status": "unlisted_extra_split_do_not_ingest"
+        }
+      ],
+      "metadata_conflicts": {
+        "current_frontmatter_rows": 364153,
+        "stale_prose_rows": 275836,
+        "difference": 88317,
+        "percentage_increase": 32.0179,
+        "notes": "Current v7 split hashes match upstream; stale prose still documents old train/val/test counts."
+      }
     }
   ],
   "boku_baseline": {

@@ -44,6 +44,14 @@ def main():
         morpheme.pop("relation",None)
         morpheme["morpheme"]={"role":"root","canonical_form":"believe"}
         validator.validate(morpheme)
+        semantic=sample()
+        semantic["assertion_kind"]="semantic_relation"
+        semantic["relation"]={"relation_type":"hypernym","direction":"subject_to_object"}
+        semantic["subject"]["sense_id"]="example%1:00:00::"
+        semantic["subject"]["synset_id"]="00000001-n"
+        semantic["object"]["sense_id"]="example%1:00:00::"
+        semantic["object"]["synset_id"]="00000002-n"
+        validator.validate(semantic)
         bad_morpheme=sample()
         bad_morpheme["assertion_kind"]="morpheme_entry"
         bad_morpheme.pop("object",None)

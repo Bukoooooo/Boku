@@ -438,3 +438,14 @@ The published data licence is CC BY-SA 3.0; the repository code is Apache-2.0. D
 Code/README cross-checks identified relation-label discrepancies to validate against the actual file: README lists `root` while the code enum uses `has_root`; README lists `has_suffix_with_root` while the code enum currently assigns the suffix-root parser `has_prefix_with_root`. Preserve observed source labels and queue unexpected values rather than silently remapping. The code's language mapping also mixes source section language names with mapped related-language names; inspect actual Parquet values before applying language filters.
 
 A dedicated workflow now attempts to download the published Parquet link on an ephemeral GitHub runner and inspect its schema, checksum, English target coverage, relation types and nested-group fields. It writes aggregate metadata only; the raw Parquet file is not committed to Boku or uploaded to the private HF repo. Etymology-DB remains blocked from normalization until the download and schema audit succeed.
+
+
+### Etymology-DB Parquet download recovered and first target scan completed
+
+The published OneDrive link works when requested with `download=1`; the plain share page returns HTML. The verified Parquet download is 140,335,454 bytes with SHA-256 `8328d0308f04456b2fc82ec36b49af0abd8067b72af19ec7339422645c4837e1`. It has 4,222,599 rows, 35 row groups and the documented 11-column schema.
+
+Observed data contains 30 relation labels (not the README's stated 31) and 2,265 distinct subject-language labels (the README says 3,300+ languages/dialects). The file uses `has_root`, not the README's `root`; it contains `has_prefix_with_root` but no `has_suffix_with_root`. Upstream code maps both prefix-root and suffix-root parsers to `has_prefix_with_root`, so this relation label is ambiguous and must not be reinterpreted as prefix-only.
+
+Boku-scoped English scan: 92,374 source rows cover 9,691 of 10,993 target words (88.16%). 13,744 rows point to an English related term; 6,475 point to another Boku target word. 18,912 rows have null `related_term` and a `group_tag`, matching the count of the three `group_*` relation types in the Boku subset; these are structural group-root rows, not missing lexical edges. There are 51,833 target rows with `parent_tag`.
+
+A second integrity pass is being added to verify English `term_id`/ `related_term_id` joins and parent-tag references before any etymology assertions are emitted. The 2023 source remains unreviewed and all rows stay candidate-only.

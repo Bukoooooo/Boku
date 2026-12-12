@@ -1905,3 +1905,16 @@ Added `docs/ANGER_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 101 candidate
 ## 2026-12-12: calm-family lexical and POS audit
 
 Added `docs/CALM_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 94 candidates. Two active: `calm`, `calmly`; both have POS metadata. No metadata-only candidates. Report records the Old French/Italian/Greek cauma path, calm noun/verb conversion, calmly/calmness and becalm/calmative. No production changes.
+
+
+## 2026-12-12: brave-family lexical and POS audit
+
+Added `docs/BRAVE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 75 candidates. Only `brave` is active and has POS metadata. No metadata-only candidates. Report records French/Italian borrowing, adjective-to-noun/verb conversion, bravely and bravery as distinct branches. No production changes.
+
+## 2026-12-12: bold-family lexical and POS audit
+
+Added `docs/BOLD_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 96 candidates. Two active: `bold`, `boldly`; both have POS metadata. No metadata-only candidates. Report records Old English beald, noun conversion, boldness/bolden as missing candidates and boldface compounds. No production changes.
+
+## 2026-12-12: kind-family lexical and POS audit
+
+Added `docs/KIND_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 84 candidates. Three active: `kind`, `kindly`, `kindness`; all have POS metadata. No metadata-only candidates. Report distinguishes noun/adjective etymologies and identifies kindred (kin + -rede) and kindergarten (German Kind + Garten) as false positives. No production changes.

@@ -564,3 +564,8 @@ The successful expanded audit (run `49036492837`) covers seven core/full table f
 | topics | 2,842 | 9,921 | descriptions, members and multiple metadata fields |
 
 The audit covers 10,993 target words and reports no raw lexical forms or payloads. Duplicate rows are not collapsed, list values are not unioned, and no row is selected as authoritative. The topics table has especially high multiplicity (up to 63 rows per duplicated headword-sense key), so topic-origin distinctions must be retained. The expanded queue replaces the older 13,009-item summary for future planning; the earlier figure remains historically accurate for the five-table audit only.
+
+
+### Expanded duplicate queue privacy verification
+
+The downloaded duplicate-audit artifact was inspected after extraction. All 27,185 queue items contain only dataset ID, source file, row locator, source-row hash, duplicate-group hash, a generic review reason and `needs_review` status. No lexical forms, definitions, association lists, topic members or other source payload fields are present. The artifact's aggregate report also explicitly records `raw_lexical_forms_or_payloads_exported: false`.

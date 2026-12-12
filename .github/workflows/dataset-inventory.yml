@@ -5,13 +5,17 @@ on:
   push:
     branches:
       - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/audit_private_datasets.py"
+      - "research/datasets/compare_dataset_coverage.py"
+      - ".github/workflows/dataset-inventory.yml"
 
 permissions:
   contents: read
 
 concurrency:
   group: boku-private-dataset-audit
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   audit:
@@ -38,11 +42,6 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python research/datasets/compare_dataset_coverage.py
-
-      - name: Compare derivation relation lineage and conflicts
-        env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: python research/datasets/audit_relation_lineage.py
 
       - name: Upload metadata-only audit reports
         uses: actions/upload-artifact@v4

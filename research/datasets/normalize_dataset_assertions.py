@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import pyarrow.parquet as pq
 from huggingface_hub import HfApi, hf_hub_download
+from jsonschema import Draft202012Validator
 
 REPO = "Gwizdo/Boku-Datasets"
 TOKEN = os.environ.get("HF_TOKEN")
@@ -144,6 +145,17 @@ def flag_review(dataset, path, row_no, raw, reason):
     })
 
 def emit(assertion):
+    error=next(schema_validator.iter_errors(assertion),None)
+    if error is not None:
+        issues["schema_validation_failures"] += 1
+        src=assertion["source"]
+        review_items.append({
+            "dataset_id":src["dataset_id"],"dataset_version":src["dataset_version"],
+            "source_file":src["source_file"],"source_record_locator":src["source_record_locator"],
+            "source_record_hash":src["source_record_hash"],
+            "reason":"Schema validation failed: "+error.message,"status":"needs_review"
+        })
+        return
     aid = assertion["assertion_id"]
     if out_handle:
         if aid in seen_ids:
@@ -574,6 +586,7 @@ def main():
         "issue_counts":dict(sorted(issues.items())),
         "total_assertions":sum(counts.values()),
         "assertion_jsonl_written":bool(out_path),
+        "schema_validation":"every emitted assertion is checked against dataset-assertion.schema.json",
         "automatic_approval":False,
         "blocked_sources":{"etymology_db":"The actual etymology relationship export is absent from the private repository.",
                            "open_english_wordnet":"Sense-linked definitions and synset semantic relations are parsed; sense-level assertions remain unreviewed."},

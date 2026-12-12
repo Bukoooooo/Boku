@@ -7,7 +7,7 @@ Private source snapshot: `Gwizdo/Boku-Datasets@7251b0194967b607fb8126efce2d09b7c
 ## Pipeline architecture
 
 1. **Inventory and schema discovery**: enumerate the private Hugging Face repository at a pinned revision; inspect file counts, formats, schemas, row counts, nested JSON shapes, documentation and licence indicators.
-2. **Source-specific extraction**: each adapter reads only its relevant private source files and emits normalized assertions with source row locators, source-record hashes, source POS/tags, attribution and licence metadata.
+2. **Source-specific extraction**: each adapter reads only its relevant private source files and emits normalized assertions with source row locators, source-record hashes, source POS/tags, attribution and licence metadata. By default, assertions are limited to Boku vocabulary and curated-family endpoints; full-corpus extraction is an explicit opt-in.
 3. **Schema validation**: validate each assertion against `schemas/dataset-assertion.schema.json`. Invalid records go to a locator-only review queue.
 4. **Lineage-aware reconciliation**: compare canonical relation keys across datasets, preserve source assertions, and weight corroboration by upstream lineage rather than number of files.
 5. **Conflict review**: emit review items with dataset revision, source file, row locator, source-record hash and reason. Do not export raw source records or lexical forms in the default audit artifacts.

@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Compare private OEWN snapshot against the official 2026 core JSON release."""
+from __future__ import annotations
+import hashlib, json, os, tempfile, zipfile
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+import requests
+from huggingface_hub import HfApi, hf_hub_download
+
+HF_REPO="Gwizdo/Boku-Datasets"
+HF_REVISION="7251b0194967b607fb8126efce2d09b7c068e7ca"
+HF_ROOT="Open-English-WordNet/"
+UPSTREAM_REPOSITORY="https://github.com/globalwordnet/english-wordnet"
+UPSTREAM_TAG="2026-edition"
+UPSTREAM_COMMIT="31eff7383c1e4e23e795047ee6ffa5299cc21155"
+UPSTREAM_URL="https://github.com/globalwordnet/english-wordnet/releases/download/2026-edition/english-wordnet-2026-json.zip"
+EXPECTED_BYTES=9392609
+EXPECTED_SHA256="126d271824ccfb57a991bbdfdf4d73b2662bda54b461a010b1aed83eb2a04597"
+TOKEN=os.environ.get("HF_TOKEN")
+if not TOKEN: raise SystemExit("HF_TOKEN is not configured.")
+api=HfApi(token=TOKEN)
+
+def sha_bytes(data): return hashlib.sha256(data).hexdigest()
+def canonical_hash(value):
+    data=json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":"),default=str).encode("utf-8")
+    return hashlib.sha256(data).hexdigest()
+
+def download_release():
+    with tempfile.NamedTemporaryFile(prefix="oewn-2026-",suffix=".zip",delete=False) as tmp:
+        digest=hashlib.sha256(); size=0
+        with requests.get(UPSTREAM_URL,stream=True,timeout=(30,180),
+                          headers={"User-Agent":"BokuDatasetResearch/1.0"}) as response:
+            response.raise_for_status()
+            for chunk in response.iter_content(chunk_size=1024*1024):
+                if chunk:
+                    tmp.write(chunk); digest.update(chunk); size+=len(chunk)
+        tmp.flush()
+        if size!=EXPECTED_BYTES: raise RuntimeError(f"Unexpected OEWN release size: {size}")
+        if digest.hexdigest()!=EXPECTED_SHA256: raise RuntimeError("Official OEWN release SHA-256 mismatch.")
+        return tmp.name,size,digest.hexdigest()
+
+def read_json_bytes(data):
+    return json.loads(data.decode("utf-8"))
+
+def compare_json(official, private):
+    if isinstance(official,dict) and isinstance(private,dict):
+        ok=set(official); pk=set(private); shared=ok&pk
+        matches=sum(canonical_hash(official[k])==canonical_hash(private[k]) for k in shared)
+        return {
+          "official_top_level_keys":len(ok),"private_top_level_keys":len(pk),
+          "shared_key_count":len(shared),"official_only_key_count":len(ok-pk),
+          "private_only_key_count":len(pk-ok),
+          "shared_record_payload_matches":matches,
+          "shared_record_payload_differences":len(shared)-matches,
+          "official_only_key_hashes":[hashlib.sha256(str(k).encode()).hexdigest() for k in sorted(ok-pk)[:20]],
+          "private_only_key_hashes":[hashlib.sha256(str(k).encode()).hexdigest() for k in sorted(pk-ok)[:20]]
+        }
+    return {"comparable_top_level_dicts":False,
+            "official_type":type(official).__name__,"private_type":type(private).__name__}
+
+def main():
+    zip_path,byte_count,archive_hash=download_release()
+    tree=list(api.list_repo_tree(repo_id=HF_REPO,repo_type="dataset",revision=HF_REVISION,recursive=True))
+    private_paths=sorted(x.path for x in tree if getattr(x,"path","").startswith(HF_ROOT)
+                         and x.path.lower().endswith(".json"))
+    private_by_name={Path(p).name:p for p in private_paths}
+    report_files=[]
+    official_entry_keys=0; official_synset_keys=0
+    private_entry_keys=0; private_synset_keys=0
+    exact_file_matches=0
+    with zipfile.ZipFile(zip_path) as zf:
+        official_paths=sorted(n for n in zf.namelist() if n.lower().endswith(".json") and not n.endswith("/"))
+        for member in official_paths:
+            base=Path(member).name
+            official_bytes=zf.read(member)
+            official_obj=read_json_bytes(official_bytes)
+            kind="entries" if base.startswith("entries-") else ("synsets" if base not in {"frames.json","metadata.json"} else "metadata")
+            if kind=="entries" and isinstance(official_obj,dict): official_entry_keys+=len(official_obj)
+            if kind=="synsets" and isinstance(official_obj,dict): official_synset_keys+=len(official_obj)
+            private_path=private_by_name.get(base)
+            item={"basename":base,"kind":kind,"official_sha256":sha_bytes(official_bytes),
+                  "official_bytes":len(official_bytes),"official_record_count":len(official_obj) if isinstance(official_obj,(dict,list)) else None,
+                  "private_match_found":private_path is not None}
+            if private_path:
+                private_file=hf_hub_download(repo_id=HF_REPO,repo_type="dataset",filename=private_path,
+                    revision=HF_REVISION,token=TOKEN)
+                private_bytes=Path(private_file).read_bytes()
+                private_obj=read_json_bytes(private_bytes)
+                item["private_path"]=private_path
+                item["private_sha256"]=sha_bytes(private_bytes)
+                item["private_bytes"]=len(private_bytes)
+                item["exact_file_match"]=item["private_sha256"]==item["official_sha256"]
+                if item["exact_file_match"]: exact_file_matches+=1
+                item["record_comparison"]=compare_json(official_obj,private_obj)
+                if kind=="entries" and isinstance(private_obj,dict): private_entry_keys+=len(private_obj)
+                if kind=="synsets" and isinstance(private_obj,dict): private_synset_keys+=len(private_obj)
+            report_files.append(item)
+    matched=sum(x["private_match_found"] for x in report_files)
+    report={
+      "generated_at_utc":datetime.now(timezone.utc).isoformat(),
+      "official_release":{"repository":UPSTREAM_REPOSITORY,"tag":UPSTREAM_TAG,"commit":UPSTREAM_COMMIT,
+        "archive_url":UPSTREAM_URL,"archive_bytes":byte_count,"archive_sha256":archive_hash,
+        "documented_core_counts":{"words":136018,"synsets":107535,"relations":348517}},
+      "private_snapshot":{"repository":HF_REPO,"revision":HF_REVISION,"json_file_count":len(private_paths),
+        "entries_top_level_keys":private_entry_keys,"synset_top_level_keys":private_synset_keys},
+      "official_archive":{"json_file_count":len(report_files),"matched_private_basenames":matched,
+        "exact_file_hash_matches":exact_file_matches,"entries_top_level_keys":official_entry_keys,
+        "synset_top_level_keys":official_synset_keys},
+      "file_comparisons":report_files,
+      "raw_lexical_forms_or_synset_identifiers_exported":False,
+      "interpretation":"Exact file hashes and hashed top-level key/record comparisons are used to assess release identity. No lexical forms or synset identifiers are emitted."
+    }
+    out=Path("oewn-release-comparison");out.mkdir(exist_ok=True)
+    (out/"release-comparison.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+    lines=["# Open English WordNet release comparison","",
+      f"- Official release: {UPSTREAM_TAG} ({UPSTREAM_COMMIT})",
+      f"- Private snapshot revision: {HF_REVISION}",
+      f"- Official JSON files: {len(report_files):,}",
+      f"- Matching basenames: {matched:,}",
+      f"- Exact file hash matches: {exact_file_matches:,}",
+      f"- Official/private entries keys: {official_entry_keys:,} / {private_entry_keys:,}",
+      f"- Official/private synset keys: {official_synset_keys:,} / {private_synset_keys:,}","","## Per-file comparison","",
+      "| File | Type | Exact hash | Official keys | Private keys | Shared keys | Payload matches | Payload differences |",
+      "|---|---|---:|---:|---:|---:|---:|---:|"]
+    for x in report_files:
+        comp=x.get("record_comparison",{})
+        lines.append(f"| {x['basename']} | {x['kind']} | {str(x.get('exact_file_match',False))} | "
+          f"{comp.get('official_top_level_keys',0):,} | {comp.get('private_top_level_keys',0):,} | "
+          f"{comp.get('shared_key_count',0):,} | {comp.get('shared_record_payload_matches',0):,} | "
+          f"{comp.get('shared_record_payload_differences',0):,} |")
+    lines += ["","No raw records, words or synset identifiers are included."]
+    (out/"release-comparison.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+    print(json.dumps(report,indent=2))
+if __name__=="__main__": main()

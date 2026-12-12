@@ -442,7 +442,7 @@ def open_wordnet_definitions():
     for path in entry_paths:
         with open(getfile(path),encoding="utf-8") as h:
             obj=json.load(h)
-        for lemma,pos_map_data in obj.items():
+        for entry_index,(lemma,pos_map_data) in enumerate(obj.items(),1):
             if not isinstance(pos_map_data,dict):
                 continue
             for pos,pos_record in pos_map_data.items():
@@ -451,7 +451,7 @@ def open_wordnet_definitions():
                     if not isinstance(sense,dict):
                         issues["oewn_malformed_sense"]+=1
                         flag_review("open_english_wordnet",path,
-                                    f"{lemma}:{pos}:{sense_index}",
+                                    f"entry_index:{entry_index}:pos:{pos}:sense:{sense_index}",
                                     json.dumps(sense,ensure_ascii=False),
                                     "Sense record is not an object.")
                         continue

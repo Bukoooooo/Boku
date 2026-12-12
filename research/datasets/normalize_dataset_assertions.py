@@ -647,15 +647,18 @@ def open_wordnet_definitions():
             if isinstance(targets,str):
                 targets=[targets]
             for target_index,target_synset in enumerate(targets):
+                source_metrics["oewn_relation_targets_seen"]+=1
                 target_info=synsets.get(target_synset)
                 target_senses=synset_senses.get(target_synset,[])
                 if not target_info or not target_senses:
+                    source_metrics["oewn_relation_targets_missing"]+=1
                     issues["oewn_missing_relation_target"]+=1
                     flag_review("open_english_wordnet",source_path,
                                 f"{source_synset}:{relation_field}:{target_index}",
                                 json.dumps([source_synset,relation_field,target_synset],ensure_ascii=False),
                                 "Synset relation target has no matching synset and lexical sense record.")
                     continue
+                source_metrics["oewn_relation_targets_resolved"]+=1
                 _target_defs,target_record,target_path=target_info
                 direction="symmetric" if relation_field=="similar" else "subject_to_object"
                 if not any(in_scope(x["lemma"]) for x in source_senses+target_senses):
@@ -668,6 +671,7 @@ def open_wordnet_definitions():
                             continue
                         source_metrics["oewn_relation_sense_pairs_in_scope"]+=1
                         if norm(source_sense["lemma"])==norm(target_sense["lemma"]):
+                            source_metrics["oewn_same_lemma_relation_sense_pairs_skipped"]+=1
                             continue
                         raw=json.dumps([source_synset,source_record,relation_field,target_synset,
                                         target_record,source_sense,target_sense],ensure_ascii=False)

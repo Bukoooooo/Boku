@@ -53,8 +53,7 @@ def compare_json(official, private):
           "private_only_key_count":len(pk-ok),
           "shared_record_payload_matches":matches,
           "shared_record_payload_differences":len(shared)-matches,
-          "official_only_key_hashes":[hashlib.sha256(str(k).encode()).hexdigest() for k in sorted(ok-pk)[:20]],
-          "private_only_key_hashes":[hashlib.sha256(str(k).encode()).hexdigest() for k in sorted(pk-ok)[:20]]
+          "key_hashes_exported":False
         }
     return {"comparable_top_level_dicts":False,
             "official_type":type(official).__name__,"private_type":type(private).__name__}

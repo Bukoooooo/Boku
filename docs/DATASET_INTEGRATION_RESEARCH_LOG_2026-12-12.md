@@ -536,3 +536,14 @@ The refined core target-anchor audit identified 79,878 unique relative forms, of
 The private snapshot at HF revision `7251b0194967b607fb8126efce2d09b7c068e7ca` is an exact match to the official `2025-edition` JSON release, tag commit `dc343f2683279ecbb13fab4e2fd778d7b162d287`. The official archive is 9,986,555 bytes with SHA-256 `7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51`. All 73 JSON files match by SHA-256, all 128,009 lexical-entry keys and all 107,519 synset keys match, and every shared record payload is identical. There are zero missing, extra or changed records. The earlier 107,526 figure was incorrect; 107,519 is the verified count.
 
 The same private snapshot is not the 2026 edition: its file layout still uses `adv.all.json`, while 2026 splits adverbs into nine categories; global comparison shows 56 official-only and two private-only entry keys, 55 official-only and 39 private-only synset keys, plus thousands of changed payloads. Do not label this snapshot 2026. The normalizer now records `2025-edition` as dataset_version, the upstream release URL/commit/archive digest, and the private HF revision in source_fields.
+
+
+## Extended Linguabase duplicate audit: sense associations and topics
+
+The expanded field-level audit now covers `sense_associations.core` and `topics.full` as well as the five earlier tables.
+
+- Sense associations: 73,168 Boku-headword rows, 71,025 unique (word, sense) keys, 2,112 duplicated keys represented by 4,255 rows (2,143 extra rows). Every duplicate group has a different associate list; 2,065 groups share some list items. Separately, 4,863 of 73,168 rows (6.65%) have a sense label that does not match the word's sense inventory.
+- Topics: 49,266 Boku-headword rows, 42,187 unique (headword, sense) keys, 2,842 repeated keys represented by 9,921 rows (7,079 extra rows), with up to 63 rows for one key. All 2,842 duplicate groups differ in description and member list; 2,841 have at least one shared member. The README explains that a headword-sense pair may recur when the same idea comes from multiple source topics, so preserve these as distinct source-topic candidates rather than selecting or merging one.
+- The topics table has 301,357 good and 69,030 maybe verdicts across target-relevant rows; content ratings include 8 X, 2,909 R, 37,463 PG-13, 75,206 PG and 254,800 G, plus one unlisted E10+ value. Do not silently interpret E10+ or expose content-rated topic material without an explicit audience policy.
+
+No lexical forms or payloads were exported. The review queue remains locator/hash-only.

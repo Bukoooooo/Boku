@@ -57,7 +57,7 @@ def pos_map(value):
 def stable_hash(value):
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
-def source_meta(dataset, path, row_no, raw, licence_key):
+def source_meta(dataset, path, row_no, raw, licence_key, lineage_group=None):
     return {
         "dataset_id": dataset,
         "dataset_version": revision,
@@ -66,13 +66,14 @@ def source_meta(dataset, path, row_no, raw, licence_key):
         "source_record_hash": stable_hash(raw),
         "licence_id": LICENCES[licence_key],
         "attribution_id": ATTRIBUTION[licence_key],
-        "lineage_group": LINEAGE.get(licence_key, dataset)
+        "lineage_group": lineage_group or LINEAGE.get(licence_key, dataset)
     }
 
 def make_assertion(dataset, path, row_no, raw, kind, subject, *,
                    object_form=None, relation=None, segmentation=None,
                    definition=None, source_fields=None, pos_tags=None,
-                   morphology_tags=None, warnings=None, licence_key=None):
+                   morphology_tags=None, warnings=None, licence_key=None,
+                   lineage_group=None, subject_source_pos=None, object_source_pos=None):
     licence_key = licence_key or dataset
     identity = "|".join([dataset, revision, path, str(row_no), kind, norm(subject),
                          norm(object_form)])
@@ -80,16 +81,17 @@ def make_assertion(dataset, path, row_no, raw, kind, subject, *,
         "schema_version": "1.0.0",
         "assertion_id": stable_hash(identity)[:32],
         "assertion_kind": kind,
-        "source": source_meta(dataset, path, row_no, raw, licence_key),
+        "source": source_meta(dataset, path, row_no, raw, licence_key, lineage_group),
         "subject": {"form": str(subject), "normalized_form": norm(subject), "language":"en",
-                    "boku_pos": []},
+                    "source_pos": subject_source_pos or [],
+                    "boku_pos": sorted({pos_map(x) for x in (subject_source_pos or [])})},
         "evidence": {
             "source_fields": source_fields or {},
             "source_pos_tags": pos_tags or [],
             "source_morphology_tags": morphology_tags or [],
             "independent_source_count": 1,
             "lineage_warning": ("Shares derivational lineage with MorphyNet; do not count as independent corroboration."
-                                if LINEAGE.get(licence_key) == "morphynet-unimorph-english-derivations"
+                                if (licence_key == "fixie" or path.endswith("eng.derivations.tsv"))
                                 else "")
         },
         "validation": {
@@ -101,7 +103,8 @@ def make_assertion(dataset, path, row_no, raw, kind, subject, *,
     }
     if object_form is not None:
         result["object"] = {"form":str(object_form), "normalized_form":norm(object_form),
-                            "language":"en", "boku_pos":[]}
+                            "language":"en", "source_pos":object_source_pos or [],
+                            "boku_pos":sorted({pos_map(x) for x in (object_source_pos or [])})}
     if relation is not None:
         result["relation"] = relation
     if segmentation is not None:
@@ -144,6 +147,7 @@ def morphynet():
                 source_fields={"base":base,"derived":derived,"base_pos":base_pos,
                                "derived_pos":derived_pos,"affix":affix,"type":typ},
                 pos_tags=[base_pos,derived_pos],
+                subject_source_pos=[base_pos], object_source_pos=[derived_pos],
                 warnings=["MorphyNet is a derivation candidate source; lexicalized and historical cases require validation."]))
 
 def unimorph_inflections():
@@ -164,7 +168,9 @@ def unimorph_inflections():
                           "feature_bundle":bundle},
                 source_fields={"lemma":lemma,"form":form,"feature_bundle":features},
                 pos_tags=[bundle[0]] if bundle else [], morphology_tags=bundle,
-                licence_key="unimorph"))
+                subject_source_pos=[bundle[0]] if bundle else [],
+                object_source_pos=[bundle[0]] if bundle else [],
+                licence_key="unimorph", lineage_group="unimorph-english-inflection"))
 
 def unimorph_derivations():
     path = "UniMorph/eng-master/eng.derivations.tsv"
@@ -189,6 +195,9 @@ def unimorph_derivations():
                           "affix_surface":affix,"affix_canonical":affix.strip("-").casefold()},
                 source_fields={"base":base,"derived":derived,"pos_change":pos_change,"affix":affix},
                 pos_tags=pos_change.split(":"),
+                subject_source_pos=[pos_change.split(":")[0]],
+                object_source_pos=[pos_change.split(":")[-1]],
+                lineage_group="morphynet-unimorph-english-derivations",
                 warnings=["Near-duplicate of MorphyNet derivations in this snapshot; shared lineage, not independent evidence."],
                 licence_key="unimorph"))
 
@@ -208,7 +217,8 @@ def unimorph_segmentations():
                 segmentation={"surface_segments":[{"form":x,"normalized_form":norm(x)} for x in segments],
                               "segmentation_convention":"UniMorph pipe-delimited segmentation"},
                 source_fields={"lemma":lemma,"form":form,"features":features,"segmentation":segmentation},
-                morphology_tags=features.split("|") if features else [], licence_key="unimorph"))
+                morphology_tags=features.split("|") if features else [],
+                licence_key="unimorph", lineage_group="unimorph-english-segmentation"))
 
 def parse_list(value, delimiter="+"):
     value = str(value or "").strip()

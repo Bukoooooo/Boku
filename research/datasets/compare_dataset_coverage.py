@@ -9,6 +9,7 @@ import pyarrow.parquet as pq
 from huggingface_hub import hf_hub_download
 
 REPO = "Gwizdo/Boku-Datasets"
+REVISION = "7251b0194967b607fb8126efce2d09b7c068e7ca"
 TOKEN = os.environ.get("HF_TOKEN")
 if not TOKEN:
     raise SystemExit("HF_TOKEN is not configured.")
@@ -16,7 +17,7 @@ OUT = Path("dataset-audit")
 OUT.mkdir(exist_ok=True)
 
 def getfile(path):
-    return hf_hub_download(repo_id=REPO, repo_type="dataset", filename=path, token=TOKEN)
+    return hf_hub_download(repo_id=REPO, repo_type="dataset", filename=path, revision=REVISION, token=TOKEN)
 
 def norm(value):
     if value is None:
@@ -185,6 +186,7 @@ relation_comparison = {
 }
 report = {
     "generated_at_utc": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
+    "source_revision": REVISION,
     "boku_vocabulary_words": len(boku_words),
     "boku_curated_family_groups": len(family_groups),
     "boku_curated_family_unique_words": len(family_words),
@@ -193,7 +195,7 @@ report = {
     "relation_comparison": relation_comparison,
     "catvar_cluster_counts": cluster_counts,
     "unavailable": {
-        "etymology_db": "The private HF folder contains source code and wiktionary_codes.csv only; the actual multi-million-row etymology relationship table is absent."
+        "etymology_db": "The actual Etymology-DB relationship Parquet is not mirrored in the private HF folder; it is handled by the separate upstream-verified Etymology-DB audit and normalization workflow."
     },
     "safety": "Only aggregate counts are written. No source records, word lists, or raw data are emitted."
 }

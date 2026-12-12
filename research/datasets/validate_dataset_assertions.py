@@ -65,6 +65,12 @@ def main():
         definition.pop("relation",None)
         definition["definition"]={"text":"Example definition","language":"en","sense_id":"example%1"}
         validator.validate(definition)
+        sense_label=sample()
+        sense_label["assertion_kind"]="sense_label"
+        sense_label.pop("object",None)
+        sense_label.pop("relation",None)
+        sense_label["sense_label"]={"label":"financial institution","ordinal":1,"source_language":"en"}
+        validator.validate(sense_label)
         family=sample()
         family["assertion_kind"]="family_candidate"
         family["relation"]={"relation_type":"catvar_cluster_membership","direction":"symmetric"}
@@ -100,9 +106,9 @@ def main():
                     obj=json.loads(line)
                     errors=sorted(validator.iter_errors(obj),key=lambda e:list(e.path))
                     for error in errors[:10]:
-                        failures.append({"line":line_no,"path":list(error.path),"message":error.message})
+                        failures.append({"line":line_no,"path":list(error.path),"validator":error.validator,"schema_path":list(error.absolute_schema_path)})
                 except Exception as e:
-                    failures.append({"line":line_no,"message":str(e)})
+                    failures.append({"line":line_no,"error_type":type(e).__name__})
     if failures:
         print(json.dumps({"checked":checked,"failures":failures[:100]},indent=2))
         return 1

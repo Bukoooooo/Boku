@@ -88,3 +88,6 @@ Etymology-DB is no longer blocked by a missing export: the public 2023-12-05 Par
 
 
 Etymology-DB graph integrity: all 51,833 target parent-tag references resolve, and all 18,912 null-related-term rows are valid tagged group roots. 810 target terms have multiple IDs only because they have distinct surface-form variants. Of 6,475 Boku-to-Boku English edges, 6,363 related IDs match exactly; 112 are unresolved (61 have no subject record, 51 have a subject record but an absent/inconsistent related ID). A locator-only review queue is being generated; do not resolve these automatically.
+
+
+Etymology-DB graph review queue is complete: 112 locator/hash-only items, split into 61 missing English subject records and 51 inconsistent related-term IDs. The queue is an artifact from run 49033574664; it contains no lexical forms and does not auto-repair endpoints.

@@ -1156,3 +1156,10 @@
 - Revalidated both structured evidence ledgers: 31 named-family notes with 258 source records, plus 24 curated-only notes with 98 source records.
 - Combined total: 55 family-specific notes and 356 source records. All 55 human decisions remain pending.
 - The checks measure documentation/source coverage only; they do not establish that every form is a valid lemma, approve any edge, or authorize production import.
+
+
+## 2026-12-12: Machine-readable lexical coverage snapshot
+
+- Added `data/research/word_family_lexical_coverage_audit.json`, joining 483 unique words from the 31 named-family seed groups and 40 curated groups with active vocabulary presence, metadata presence, POS, morphology verification, family membership, and pending review status.
+- Revalidated the snapshot: 332 named expected lemmas (148 active / 184 absent), 254 curated unique words (188 active / 66 absent), 10,865 vocabulary rows, 11,422 metadata entries, 557 metadata-only records, zero active vocabulary words missing metadata, and two verified morphology entries.
+- All 483 records remain `human_decision: pending` and `review_status: not_adjudicated`. This is a read-only research snapshot, not an import or approval list.

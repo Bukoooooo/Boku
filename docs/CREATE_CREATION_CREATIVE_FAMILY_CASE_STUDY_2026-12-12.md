@@ -67,3 +67,18 @@ Online Etymology Dictionary entries, accessed 2026-12-12:
 - [procreative](https://www.etymonline.com/word/procreative)
 
 Additional historical cross-check: Walter W. Skeat, *An Etymological Dictionary of the English Language*, entry “create” and its related forms, available in the scanned *Origins: An Etymological Dictionary of Modern English* excerpt returned in web research. It distinguishes English formations (e.g. creative, procreative, recreative) from forms adopted from Latin (e.g. creator, procreator) and French/Latin borrowing pathways.
+
+
+## Additional named-seed forms
+
+| Form | POS | Evidence / immediate base | Treatment |
+|---|---|---|---|
+| recreational | adjective | 1650s, recreation + -al. | English derivative from the leisure/refreshment noun *recreation*, not from the verb *recreate*. |
+| recreationally | adverb | Listed as a related form under recreational. | Candidate recreational#adjective → recreationally#adverb. |
+| uncreative | adjective | Wiktionary analyzes un- + creative. | Clear prefixal adjective from creative. |
+| uncreatively | adverb | Candidate uncreative + -ly; direct page was not accessible in this pass. | Keep pending exact lexical/POS confirmation. |
+| uncreativeness | noun | Wiktionary records the noun. | Candidate uncreative#adjective → uncreativeness#noun; verify the exact entry's formation line. |
+| creationism | noun | 1847, creation + -ism. | Explicit English derivative from the borrowed noun creation. |
+| creationist | noun / adjective | Wiktionary records the noun/adjective in the creationism branch. | Candidate creation + -ist; keep POS and sense separate. |
+
+Sources: [recreational](https://www.etymonline.com/word/recreational), [creationism](https://www.etymonline.com/word/creationism), [uncreative](https://en.wiktionary.org/wiki/uncreative), [uncreativeness](https://en.wiktionary.org/wiki/uncreativeness), [creationist](https://en.wiktionary.org/wiki/creationist), [uncreatively](https://en.wiktionary.org/wiki/uncreatively).

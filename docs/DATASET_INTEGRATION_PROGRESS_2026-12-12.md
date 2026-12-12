@@ -31,6 +31,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 - Linguabase clues core/full coverage and quality audit implemented; aggregate artifact pending.\n\n## In progress
 
 - General Boku-scoped normalization run using the cleaned Linguabase core family tier and target-anchor-only default; its full aggregate artifact is not yet verified.
+- The active general preview is pinned to HF revision `7251b0194967b607fb8126efce2d09b7c068e7ca`, uses schema 1.1.0, and defaults to Linguabase core target-anchor families plus core definitions with unique full-tier fallback.
 - Review of the 9,319-item Etymology-DB endpoint queue and the expanded 27,185-row Linguabase duplicate queue.
 - Initial Linguabase semantic adapter for sense labels, ranked associations, antonyms and sense associations is running with duplicate-key and sense-match safeguards; topics and audience labels remain deferred.
 - Verification of WordNet relation-target coverage and Fixie/MorphoSeg role conflicts; OEWN release identity is now resolved.

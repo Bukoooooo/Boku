@@ -1009,3 +1009,11 @@ Added `docs/EMPLOY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Six of fifte
 - Twenty forms are active and all twenty have POS metadata; ten are absent from both active vocabulary and metadata.
 - Preserved French/Latin borrowing boundaries and separated productive English derivatives, participial forms, and the distinct `reformation` / `re-formation` spellings. `formalization` and `transformative` remain direct-source follow-up candidates.
 - No vocabulary, metadata, memberships, graph edges, human decisions, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Communicate-family lexical/POS audit
+
+- Added `docs/COMMUNICATE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` with twenty exact vocabulary/POS checks and source-led formation distinctions.
+- Active: `communicate` (verb), `communication` (noun), `communicative` (adjective); all have POS metadata. Seventeen checked forms are absent from both active vocabulary and metadata.
+- Preserved the historical French/Latin borrowings and separated them from English derivatives `communicatively` and `communicativeness`, and prefixal `telecommunicate`. `communicator` retains competing historical/reanalysis accounts; `telecommunicator` and other unsupported candidates remain pending.
+- No vocabulary, metadata, memberships, graph edges, human decisions, approvals, production data, or `main` changes.

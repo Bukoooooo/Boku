@@ -1177,3 +1177,10 @@
 - Confirmed *valuably* is valuable + -ly via Wiktionary.
 - Rechecked *invaluable*: Etymonline explicitly distinguishes the older “too valuable to estimate” formation (in- + value verb + -able) from the later “worthless” sense (in- + valuable). Wiktionary records the latter as a piecewise doublet/contranym with obsolete sense.
 - Updated the value case study and structured evidence note; all human decisions remain pending.
+
+
+## 2026-12-12: Resolved communicate-family pending forms
+
+- Verified *communicatively* = communicative + -ly; *communicational* = communication + -al; *miscommunicate* = mis- + communicate; *telecommunicate* = tele- + communicate; and *telecommunicator* = tele- + communicator.
+- Important correction: *telecommunicator* is not an agent noun formed from *telecommunicate* + -or. Wiktionary records emergency call-taker and science-fiction device senses.
+- Updated the communicate case study and primary evidence ledger. All human decisions remain pending; no production data changed.

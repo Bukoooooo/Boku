@@ -11,12 +11,12 @@
 | read | noun | 1825, colloquial, from the verb; “an act of reading/perusal.” | Later verb-to-noun conversion. |
 | readable | adjective | Early 15th century, from read (verb) + -able; originally “legible,” later “of sufficient interest to be read.” | Strong candidate read#verb → readable#adjective. |
 | readability | noun | 1829, from readable + -ity. | Explicit readable#adjective → readability#noun. |
-| readably | adverb | Listed as a related form under *readable*. | Candidate readable#adjective → readably#adverb; verify exact lexical/POS row. |
+| readably | adverb | Wiktionary explicitly gives readable + -ly. | Direct readable#adjective → readably#adverb. |
 | reading | noun | Old English verbal noun from read; meanings include the act/process and the material read. | Verbal noun/gerund, not a derivational suffix form. |
 | reread | verb / noun | 1782, re- “again” + read; noun use later. | Strong prefixal verb; later noun conversion. |
 | misread | verb | 1714, mis- “wrongly” + read; Middle English earlier form meant “give bad advice.” | Strong prefixal verb; preserve historical sense shift. |
 | unreadable | adjective | 1787, un- + readable. | Strong readable#adjective → unreadable#adjective. |
-| unread | adjective | Seed form; direct lexical source not checked in this pass. | Keep pending exact source and sense verification. |
+| unread | adjective / verb / noun | Wiktionary gives un- + read. Adjective means “not having been read”; verb means undo reading; noun is a computing term for an unread message. | Prefixal formation with distinct POS and senses; do not restrict to one adjective node. |
 | reader | noun | Old English *rēdere/rǣdere*, equivalent to read + -er. | Strong inherited English agent-noun relation read#verb → reader#noun. |
 
 ## Candidate relation map
@@ -25,7 +25,7 @@
 |---|---|---|---|
 | readable | adjective | read#verb | Explicit read + -able |
 | readability | noun | readable#adjective | Explicit readable + -ity |
-| readably | adverb | readable#adjective | Candidate; verify lexical/POS row |
+| readably | adverb | readable#adjective | Explicit readable + -ly |
 | unreadable | adjective | readable#adjective | Explicit un- + readable |
 | reread#verb | verb | read#verb | Explicit re- + read |
 | reread#noun | noun | reread#verb | Later noun conversion |
@@ -33,7 +33,7 @@
 | reading | noun | read#verb | Verbal noun/gerund |
 | read#noun | noun | read#verb | Later conversion |
 | reader | noun | read#verb | Old English agent noun, read + -er |
-| unread | adjective | unresolved | Verify source, POS, and sense |
+| unread | adjective / verb / noun | read#verb | Explicit un- + read; separate adjective, verb, and computing noun senses |
 
 ## Research conclusions
 
@@ -41,7 +41,7 @@
 2. *Unreadable* is explicitly un- + *readable*, not merely un- + read.
 3. *Reread* and *misread* are prefixal verbs. The earlier Middle English sense of *misread* (“give bad advice”) differs from the modern “interpret wrongly.”
 4. *Reading* is a verbal noun/gerund, while *read* as a noun is a later conversion. Neither should be treated as a normal suffixal derivative.
-5. The verb has an irregular historical paradigm. *Read* (past) is not a separate derivative; its pronunciation differs from the present form. Wiktionary traces *reader* to Old English *rēdere/rǣdere*, equivalent to read + -er. *Unread* remains pending direct lexical verification.
+5. The verb has an irregular historical paradigm. *Read* (past) is not a separate derivative; its pronunciation differs from the present form. Wiktionary traces *reader* to Old English *rēdere/rǣdere*, equivalent to read + -er. *Readably* is readable + -ly. *Unread* is un- + read and has adjective, verb, and computing-noun senses.
 6. No graph edge is approved for production.
 
 ## Sources
@@ -56,3 +56,5 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [misread](https://www.etymonline.com/word/misread)
 - [unreadable](https://www.etymonline.com/word/unreadable)
 - [reader](https://en.wiktionary.org/wiki/reader)
+- [readably](https://en.wiktionary.org/wiki/readably)
+- [unread](https://en.wiktionary.org/wiki/unread)

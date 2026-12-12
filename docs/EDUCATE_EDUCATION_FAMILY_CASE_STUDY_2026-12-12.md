@@ -72,3 +72,14 @@ Online Etymology Dictionary entries, accessed 2026-12-12:
 - [educability](https://www.etymonline.com/search?q=education)
 - [uneducated](https://www.etymonline.com/word/uneducated)
 - [educable and related forms](https://www.etymonline.com/search?q=education)
+
+
+## Additional named-seed forms
+
+| Form | POS | Evidence / immediate base | Treatment |
+|---|---|---|---|
+| miseducation | noun | Wiktionary records the noun from mis- + education. | English prefixal noun based on the borrowed noun education. |
+| reeducate | verb | 1808, re- + educate; spelling also appears as re-educate. | Explicit English prefixal verb. |
+| reeducation | noun | Listed as a related form under re-educate; Wiktionary records the closed spelling. | Candidate re- + education; keep distinct from re-educate verb and verify lexical/POS record. |
+
+Sources: [re-educate](https://www.etymonline.com/word/re-educate), [miseducation](https://en.wiktionary.org/wiki/miseducation), [reeducation](https://en.wiktionary.org/wiki/reeducation).

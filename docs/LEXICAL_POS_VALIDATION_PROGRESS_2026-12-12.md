@@ -202,3 +202,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Necessary curated-family follow-up
 
 `NECESSARY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` audits all eight curated forms and related derivatives/inflections. It preserves French/Latin borrowing pathways for *necessary*, *necessity*, *necessitate*, and *necessitous*, while identifying the transparent English formations *necessarily = necessary + -ly*, *unnecessary = un- + necessary*, and *unnecessariness = unnecessary + -ness*. Exact Boku reconciliation finds *necessary*, *necessarily*, *unnecessary*, and *necessity* active with POS metadata; the other four curated forms are absent. No words, metadata, memberships, edges, approvals, production data, or `main` changes.
+
+
+## Act curated-family audit
+
+`ACT_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks all eight act-seed spellings against the exact active vocabulary and POS metadata. All eight are present with POS metadata. The note preserves the historical Latin/French borrowing paths of `action`, `active`, `activity`, and `actor`, rather than turning shared Latin ancestry into modern English suffix edges. It identifies the transparent English paths `active → actively` and `active → activate → activation`, and flags the active `action` gloss for future sense-coverage review. No production data, approvals, or `main` changes.

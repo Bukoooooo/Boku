@@ -251,9 +251,19 @@ test('custom collections open in a dedicated full-page WordCard-only study view'
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.match(html, /id="collectionStudyPage"/);
   assert.match(html, /id="collectionStudyCards"/);
-  assert.match(html, /function openCollectionStudyPage\(/);
+  assert.match(html, /window\.openCollectionStudyPage=function\(id\)/);
+  assert.match(html, /onclick="window\.openCollectionStudyPage\(this\.dataset\.openCollection\)"/);
   assert.match(html, /function closeCollectionStudyPage\(/);
   assert.match(html, /collection-study-page\{position:fixed;inset:0/);
   assert.match(html, /data-collection-remove=/);
   assert.doesNotMatch(html, /id="collectionDetailWords"/);
+});
+
+test('collection page becomes visible before WordCard rendering begins', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const start = html.indexOf('window.openCollectionStudyPage=function(id)');
+  const visible = html.indexOf("$('collectionStudyPage').classList.remove('hidden')", start);
+  const render = html.indexOf('collectionWordRecords(c)', start);
+  assert.ok(start >= 0 && visible > start && render > visible);
+  assert.match(html, /collection WordCards could not be rendered/);
 });

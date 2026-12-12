@@ -1402,3 +1402,16 @@ Added `docs/SHOOT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 77 candidates
 ## 2026-12-12: sing-family lexical and POS audit
 
 Added `docs/SING_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 90 candidates. Seven active: `sing`, `sung`, `singing`, `singer`, `single`, `singular`, `song`; all have POS metadata. Report separates the direct sing family and related song branch from false-positive single/singular. No production changes.
+
+
+## 2026-12-12: swim-family lexical and POS audit
+
+Added `docs/SWIM_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 64 candidates. Two active: `swim`, `swimming`; both have POS metadata. No metadata-only candidates. Report distinguishes swim/swam/swum, swimmer agent noun and swimwear/swimming-pool compounds. No production changes.
+
+## 2026-12-12: swear-family lexical and POS audit
+
+Added `docs/SWEAR_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 67 candidates. Two active: `swear`, `sworn`; both have POS metadata. No metadata-only candidates. Report records swear/swore/sworn, swearer, swearword and phrasal formations; origin remains uncertain. No production changes.
+
+## 2026-12-12: sweep-family lexical and POS audit
+
+Added `docs/SWEEP_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 65 candidates. Three active: `sweep`, `swept`, `sweeping`; all have POS metadata. No metadata-only candidates. Report distinguishes inflection, sweeper agent/instrument noun, sweepings and sweepstakes. No production changes.

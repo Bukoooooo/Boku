@@ -524,3 +524,8 @@ This confirms the default should be core plus Boku target anchors only: it prese
 ## Official OEWN 2026 release identity cross-check started
 
 The upstream `globalwordnet/english-wordnet` repository now exposes the official `2026-edition` release, published 2026-12-11, at commit `31eff7383c1e4e23e795047ee6ffa5299cc21155`. Its JSON archive is `english-wordnet-2026-json.zip`, 9,392,609 bytes, SHA-256 `126d271824ccfb57a991bbdfdf4d73b2662bda54b461a010b1aed83eb2a04597`. The upstream README documents 136,018 core words, 107,535 synsets and 348,517 relations. The private snapshot has 107,526 synsets, only nine fewer, but its entry count differs enough that counts alone cannot establish identity. A dedicated workflow is comparing official and private JSON files by exact file hash and per-record canonical hashes without exporting lexical forms or synset IDs. Keep the private release version unconfirmed until that comparison completes.
+
+
+### Unique Linguabase family expansion forms
+
+The refined core target-anchor audit identified 79,878 unique relative forms, of which 8,385 are already in the Boku target set and **71,493 are new candidate forms** not currently in that target set. These are hash-counted only in the audit and are not yet approved dictionary additions. The optional full tier yields 115,632 new candidate forms, but it is lower precision and remains opt-in.

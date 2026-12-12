@@ -17,7 +17,7 @@
   $('tabReading').classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
  }
- function hideReading(){$('readingSection').classList.add('hidden')}
+ function hideReading(){$('readingSection').classList.add('hidden');$('tabReading').classList.remove('active')}
  function matchingBooks(){
   const q=key($('readingSearch').value),scope=$('readingScope').value;
   return books.filter(book=>{

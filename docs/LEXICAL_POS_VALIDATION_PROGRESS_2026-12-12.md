@@ -247,3 +247,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Value curated-family audit
 
 `VALUE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks fourteen unique spellings. Four are active with POS metadata; ten are absent. The report distinguishes the Old French borrowing `value`, French-derived `valuation`, the later possible back-formation `devalue` from `devaluation`, and the two historical senses of `invaluable`. It flags hyphenated/closed spelling normalization and the fact that active `devaluation` does not require an active `devalue` base. No production data or `main` changes.
+
+
+## Employ curated-family audit
+
+`EMPLOY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks fifteen forms. Six are active with POS metadata, including `employment`, `employee`, `employer`, `employed`, `unemployed`, and `unemployment`; the core verb `employ` is absent. The report distinguishes the Old French/Latin borrowing from English derivatives, flags the missing base for a separate data-integrity check, and preserves the difference between unemployment and underemployment. No production data or `main` changes.

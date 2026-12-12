@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-12-12",
+  "status": "research_only_source_quality_audit",
+  "source": {
+    "dataset_id": "morphynet_en_derivational_v1",
+    "revision": "378144f64df58c78db5245af19d16a511ccecf3a",
+    "file": "eng/eng.derivational.v1.tsv",
+    "sha256": "5920edacc1888b14464fc5cd96beea0a721221d56d1dc0e49de22f4c7c537c50",
+    "license": "CC BY-SA 3.0"
+  },
+  "rows": 225131,
+  "columns": [
+    "base",
+    "derived",
+    "base_pos",
+    "derived_pos",
+    "affix",
+    "type"
+  ],
+  "exact_duplicate_full_rows": 0,
+  "counts": {
+    "prefix_rows": 105639,
+    "suffix_rows": 119492,
+    "rows_with_unknown_pos_endpoint": 1813,
+    "blank_base_rows": 18,
+    "blank_derived_rows": 0,
+    "blank_affix_rows": 0,
+    "blank_type_rows": 0,
+    "self_edge_rows": 4,
+    "reverse_pair_collisions": 32,
+    "case_sensitive_nonempty_pair_groups": 222924,
+    "pair_groups_with_multiple_rows": 2171,
+    "pair_groups_with_multiple_affix_labels": 600,
+    "pair_groups_with_multiple_pos_paths": 1609,
+    "unique_affix_strings": 2254
+  },
+  "pos_counts": {
+    "base": {
+      "N": 116898,
+      "J": 70146,
+      "V": 35864,
+      "R": 1352,
+      "U": 871
+    },
+    "derived": {
+      "N": 98920,
+      "J": 87830,
+      "V": 19711,
+      "R": 17431,
+      "U": 1239
+    }
+  },
+  "top_affixes": [
+    [
+      "ly",
+      13565
+    ],
+    [
+      "un",
+      10677
+    ],
+    [
+      "ness",
+      9505
+    ],
+    [
+      "non",
+      9354
+    ],
+    [
+      "er",
+      7911
+    ],
+    [
+      "ic",
+      4914
+    ],
+    [
+      "y",
+      3722
+    ],
+    [
+      "ist",
+      3384
+    ],
+    [
+      "able",
+      3330
+    ],
+    [
+      "less",
+      3300
+    ],
+    [
+      "anti",
+      3278
+    ],
+    [
+      "ism",
+      3109
+    ],
+    [
+      "re",
+      3076
+    ],
+    [
+      "like",
+      3075
+    ],
+    [
+      "ing",
+      2992
+    ]
+  ],
+  "examples": {
+    "self_edges": [
+      [
+        "rider",
+        "rider",
+        "N",
+        "N",
+        "er",
+        "suffix"
+      ],
+      [
+        "disconcerted",
+        "disconcerted",
+        "V",
+        "V",
+        "ed",
+        "suffix"
+      ],
+      [
+        "outlander",
+        "outlander",
+        "N",
+        "N",
+        "er",
+        "suffix"
+      ],
+      [
+        "streaker",
+        "streaker",
+        "N",
+        "N",
+        "er",
+        "suffix"
+      ]
+    ],
+    "pair_with_alternative_affixes": [
+      "Abkhazia → Abkhazian",
+      "American → Americaness"
+    ],
+    "pair_with_alternative_pos": [
+      "meet → meeting",
+      "invest → investment"
+    ],
+    "reverse_pair_collisions": [
+      "flagged for review; no automatic direction reconciliation"
+    ]
+  },
+  "boku_active_vocabulary_join": {
+    "boku_vocabulary_entries": 10865,
+    "boku_words_found_as_base_or_derived": 10294,
+    "boku_words_not_found": 571,
+    "raw_rows_with_both_endpoints_in_boku": 3441,
+    "normalized_pairs_with_both_endpoints_in_boku": 3214,
+    "pair_groups_with_multiple_analyses_in_boku": 215,
+    "flagged_pair_groups_in_boku": 234
+  },
+  "decision": {
+    "approved_edges": 0,
+    "import_authorized": false,
+    "deduplicate_by_pair_only": false,
+    "preserve_raw_rows": true,
+    "unknown_pos_requires_review": true,
+    "self_edges_require_review": true,
+    "reverse_pair_collisions_require_review": true
+  }
+}

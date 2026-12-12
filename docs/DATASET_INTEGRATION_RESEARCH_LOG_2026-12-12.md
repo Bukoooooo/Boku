@@ -296,3 +296,20 @@ The normalizer therefore defaults to the union of Boku's current vocabulary and 
 The official Open English WordNet downloads page now lists the 2026 core edition, dated 2026-12-11. The official repository README identifies the 2026 edition and reports 136,018 words, 107,535 synsets and 348,517 relations for the core resource. The private HF snapshot inspected at revision `7251b0194967b607fb8126efce2d09b7c068e7ca` contains 107,526 synset keys in its category JSON files, nine fewer than the official 2026 core count.
 
 **Conclusion:** 2026 is a plausible candidate release, especially given the snapshot date, but the count mismatch prevents assigning that version with confidence. Keep the manifest status version-unconfirmed. Resolve by comparing the private JSON files against the official 2026 JSON archive or matching a recorded upstream commit/tag and file hashes. Do not silently treat a near-count as an exact release match.
+
+
+## Relation review queue triage
+
+The successful derivation audit artifact contains 4,606 review items, with the following exact reason-code breakdown:
+
+| Review category | Items | Interpretation |
+|---|---:|---|
+| Multiple analyses for one directed pair | 2,242 | Keep each analysis and original source row; determine whether analyses are legitimate alternatives or require a canonical relation grouping. MorphyNet and UniMorph are shared-lineage copies, not two independent conflicts. |
+| Fixie ambiguous affix class, no exact MorphyNet match | 990 | Class cannot be inferred from spelling; retain as ambiguous pending source-level review. |
+| Fixie inflectional-only class matching a MorphyNet derivation | 727 | Highest-priority classification conflict; do not relabel automatically. |
+| Fixie ambiguous class matching MorphyNet | 627 | MorphyNet match does not resolve Fixie's dual-class ambiguity because of shared lineage. |
+| Fixie derivational-only analysis absent from MorphyNet | 15 | Review for source-specific coverage or disagreement; absence is not proof of error. |
+| MorphyNet self-edges | 4 | Exclude from learner-facing relations unless a specific linguistic justification is established. |
+| MorphyNet-only directed pair | 1 | Preserve as a source-specific candidate; investigate why UniMorph lacks it. |
+
+The 2,359 Fixie items sum to 1,617 ambiguous-class rows, 727 inflectional-only/MorphyNet-match conflicts and 15 derivational-only rows without an exact MorphyNet match. Queue records contain source locators and hashes, not lexical forms. No item is approved automatically.

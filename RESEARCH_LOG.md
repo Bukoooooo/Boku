@@ -963,3 +963,8 @@ Added `docs/BEAUTY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Exact Boku r
 ## 2026-12-12: Different family lexical/POS audit
 
 Added `docs/DIFFERENT_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Eight of thirteen seed forms have active vocabulary rows. The `differ#verb` POS metadata entry has no matching active vocabulary row and is flagged for separate data-integrity review. The report preserves historical borrowing paths and identifies transparent English derivatives without approving graph edges or changing production data.
+
+
+## 2026-12-12: Create family lexical/POS audit
+
+Added `docs/CREATE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Six of fifteen seed forms are active with POS metadata. The report preserves the borrowing history of `create`, `creation`, and `creator`, identifies the English `creative` and `creativity` branch, and carefully separates `recreate` "create anew" from `recreation` "refreshment/leisure". Active `recreational` is noted as lacking its immediate base in the active seed set. No production data or `main` changes.

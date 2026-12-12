@@ -680,3 +680,10 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Added `docs/FORM_FAMILY_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` for `formality`, `formalization`, and `transformative`.
 - Preserved competing French-borrowing versus transparent `formal + -ity` analyses for `formality`; confirmed `formalization` as `formal + -ization`; retained the Latin/Medieval Latin history and synchronic `transform + -ative` analysis for `transformative`.
 - Reconciled Boku status: `formality#noun`, `formal#adjective/noun`, and `transform#verb` are present; `formalization` and `transformative` are absent from active vocabulary and POS metadata. No entries, edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Beauty / happy / create / differ / educate lexical/POS spot-check
+
+- Added `docs/BEAUTY_HAPPY_CREATE_DIFFER_EDUCATE_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` for `beautification`, `unhappily`, `recreate`, `recreation`, `procreate`, `differently`, `differentiated`, `educationally`, and `reeducation`.
+- Preserved competing immediate-base analyses for `beautification` and `unhappily`; split the two homographic senses/histories of `recreate` and `recreation`; retained the Latin borrowing history for `procreate`.
+- Confirmed Boku has `differently#adverb` and `differentiated#adjective`; the other checked forms, including `reeducation` and `re-education`, are absent from active vocabulary and POS metadata. No entries, edges, approvals, production data, or `main` changes.

@@ -2088,3 +2088,6 @@ The active priority has changed from manual word-family investigations to system
 - MorphoSeg viewer inspection confirms `segment_roles` is null, `segment_pos` carries segment-role labels, and the data includes single-base records, compounds, interfixes, technical/etymological analyses, and incomplete role annotations. The dataset card explicitly warns about stripped sense context, homograph ambiguity, historical analyses, and inconsistent affix notation.
 - Added the separate upstream MorphyNet English inflectional file to the manifest as available but not uploaded; current work still uses only the user's derivational TSV.
 - Overall dataset-integration progress is now 49%.
+
+- Completed per-dataset attribution strings and CC BY-SA 3.0 licence URIs in `data/research/dataset_source_manifest_2026-12-12.json`.
+- Overall dataset-integration progress is now 50%. MorphoSeg row-level parsing and complete Fixie/MorphoSeg-to-Boku joins remain outstanding.

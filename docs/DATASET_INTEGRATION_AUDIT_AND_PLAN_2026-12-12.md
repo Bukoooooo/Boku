@@ -245,7 +245,7 @@ Do not replace word-families.json with a merged flat list. Extend the existing r
 - transformation steps and tool/script version
 - whether the source is independent of other evidence already attached to the candidate
 
-Preserve raw source assertions unchanged. Normalized candidate records should point back to one or more raw assertions; they must never replace them.
+A draft JSON Schema is now stored at `schemas/dataset-morphology-source-assertion.schema.json`. It distinguishes directed relations, segmentations, and affix glosses while requiring source file hashes, record identifiers, licensing, upstream lineage, and explicit review status. This is a research staging contract, not a production schema. Preserve raw source assertions unchanged. Normalized candidate records should point back to one or more raw assertions; they must never replace them.
 
 ## 9. Deduplication and merge rules
 

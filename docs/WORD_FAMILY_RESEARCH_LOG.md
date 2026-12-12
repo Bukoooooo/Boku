@@ -1350,3 +1350,11 @@
 - Verified *necessitous* adjective and *necessitously* adverb, preserving the immediate-base chain *necessity → necessitous → necessitously* and French historical qualification.
 - Recorded *unnecessariness* as a rare noun candidate from *unnecessary + -ness*.
 - No vocabulary, POS metadata, family membership, graph edge, human decision, or production data changed.
+
+
+## 2026-12-12: Beauty-family missing derivatives POS follow-up
+
+- Added [BEAUTY_FAMILY_MISSING_DERIVATIVES_POS_FOLLOWUP_2026-12-12.md](BEAUTY_FAMILY_MISSING_DERIVATIVES_POS_FOLLOWUP_2026-12-12.md).
+- Verified *beautify* as a verb from *beauty + -fy*, *beauteous* as a literary adjective from *beauty + -ous*, and *beautician* as a professional noun with a *technician*-modeled ending.
+- Preserved competing source analyses for *beautification* rather than forcing a single immediate-base edge.
+- No vocabulary, POS metadata, family membership, graph edge, human decision, or production data changed.

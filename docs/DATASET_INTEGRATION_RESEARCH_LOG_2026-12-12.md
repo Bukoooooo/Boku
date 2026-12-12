@@ -106,3 +106,79 @@ A false-positive issue was found in the first licence detector: searching for th
 Overall integration research and pipeline completion: 30%.
 
 The structural audit phase is substantially complete. The next critical milestone is successful execution of the coverage/overlap workflow, followed by relation-level comparison and a review queue. No production import is authorized or performed.
+
+
+## Second-stage coverage and relation-lineage results
+
+A successful private-HF Actions run at source revision 7251b0194967b607fb8126efce2d09b7c068e7ca generated metadata-only artifacts. The current Boku research-branch baseline in that run was 10,927 vocabulary words, 40 curated family groups and 254 unique curated family forms.
+
+### Boku lexical coverage
+
+| Dataset | Unique words | Boku overlap | Boku coverage | Curated family overlap |
+|---|---:|---:|---:|---:|
+| CatVar | 74,097 | 10,514 | 96.22% | 233 / 254 |
+| Fixie | 8,740 | 2,844 | 26.03% | 134 / 254 |
+| Linguabase full vocabulary | 1,927,707 | 10,927 | 100.00% | 254 / 254 |
+| Linguabase core vocabulary | 395,225 | 10,829 | 99.10% | 244 / 254 |
+| Linguabase full family endpoints | 1,414,313 | 10,927 | 100.00% | 254 / 254 |
+| MorphoSeg (all four available splits) | 361,496 | 8,747 | 80.05% | 217 / 254 |
+| MorphyNet | 258,466 | 10,342 | 94.65% | 244 / 254 |
+| Open English WordNet | 127,311 | 10,204 | 93.38% | 236 / 254 |
+| UniMorph derivation endpoints | 258,466 | 10,342 | 94.65% | 244 / 254 |
+| UniMorph inflection endpoints | 578,293 | 9,986 | 91.39% | 209 / 254 |
+| UniMorph segmentation endpoints | 575,485 | 9,984 | 91.37% | 209 / 254 |
+
+Coverage is a vocabulary intersection only. It does not measure accuracy, relation quality, sense alignment, or suitability for a particular feature. Linguabase full family endpoints covering all Boku words is not evidence that every Linguabase family edge is a derivation. Core/full tables overlap and must not be summed.
+
+### MorphyNet versus UniMorph derivations
+
+The dedicated streaming relation audit completed successfully, after explicitly detecting and skipping the UniMorph derivation header and normalizing the source-specific POS and affix notation.
+
+- MorphyNet: 225,131 rows; 222,639 unique directed word pairs; 2,492 additional duplicate-pair rows; 2,242 pairs with multiple analyses; 4 self-edges.
+- UniMorph derivations: 225,130 rows; 222,638 unique directed word pairs; 2,492 additional duplicate-pair rows; 2,242 pairs with multiple analyses.
+- 222,638 exact directed pairs are shared.
+- 222,606 undirected pairs are shared.
+- MorphyNet has one additional directed pair; UniMorph has no unique directed pair.
+- After normalizing MorphyNet J/R to UniMorph ADJ/ADV and stripping UniMorph's boundary hyphens from affix labels, all 222,638 shared pairs have matching POS-transition and affix analyses.
+- No malformed rows were detected in either derivation file.
+
+**Interpretation:** UniMorph's English derivation file is effectively a reformatted near-copy of the MorphyNet English derivation data in this snapshot. The pair counts, duplicate counts, multi-analysis counts, and normalized POS/affix analyses align almost completely. Treating these as two independent confirmations would inflate evidence confidence. Preserve both source citations and provenance, but assign them to one shared lineage group for evidence weighting. Investigate the single MorphyNet-only pair as a specific reconciliation item; do not silently discard it.
+
+### Normalized assertion schema
+
+Added `schemas/dataset-assertion.schema.json` as draft schema 1.0.0. It distinguishes derivation, inflection, segmentation, morpheme definitions, lexical definitions, etymology, semantic relations, POS assertions and broad family candidates. Every assertion requires source dataset/version/file/record locator/licence, subject, evidence, and validation state. Optional fields preserve original source POS and morphology tags, affix notation, segment roles, definitions, etymological paths, source-record hashes, and source lineage.
+
+The schema is a research draft. It is not yet wired into production data or accepted as the final canonical Boku data contract.
+
+### Workflow architecture improvement
+
+The large structural/coverage audit and the lightweight derivation-lineage audit now have separate workflows. This avoids downloading the multi-gigabyte private dataset just to re-run a two-file relation comparison. The structural audit is path-filtered to its own scripts/workflow, and the relation audit is path-filtered to its script/workflow. Both read the private Hugging Face repository using the existing HF_TOKEN secret and upload aggregate-only reports.
+
+## Updated pipeline design decisions
+
+1. Keep source assertions immutable and source-specific. Canonical relation deduplication must not erase source records or provenance.
+2. Use explicit lineage groups. MorphyNet and UniMorph derivations are one lineage family for corroboration scoring, not two independent votes. Fixie derivations also inherit MorphyNet lineage.
+3. Separate relation namespaces: derivation, inflection, segmentation, semantic association, broad family membership and historical etymology.
+4. Preserve both surface segmentation and underlying/original morphemes. Never assume MorphoSeg's segment_roles is populated; its supplied segment_pos values carry the role-like labels in this release.
+5. Keep Linguabase word_families as broad family candidates unless each edge has a separately verified relation type.
+6. Treat definitions as sense-aware where WordNet synset identifiers and POS permit; Linguabase word-keyed definitions must not be mistaken for sense-disambiguated definitions.
+7. Keep Etymology-DB unavailable until its actual relation export is present. Do not synthesize historical etymology from derivation or segmentation.
+8. Candidate acceptance is a validation/review decision, never a side effect of parsing or deduplication.
+
+## Progress checkpoint
+
+Overall integration research and pipeline completion: 38%.
+
+Completed since the 30% checkpoint:
+- Successful full coverage/overlap audit.
+- Successful MorphyNet-UniMorph relation-level reconciliation.
+- Draft normalized assertion schema.
+- Separate lightweight relation audit workflow.
+- Evidence-lineage rule established for duplicated derivation sources.
+
+Remaining major work:
+- Implement and test source-specific adapters for inflection, segmentation, roots/affixes, definitions, broad family candidates and WordNet senses.
+- Deepen structural schema inspection for nested Open English WordNet JSON.
+- Build deterministic deduplication, validation and uncertainty queues across source types.
+- Resolve the missing Etymology-DB relationship export and exact release/licence evidence for every source.
+- Validate generated assertions against schema and compare them with Boku's current metadata and family graph without importing anything into production.

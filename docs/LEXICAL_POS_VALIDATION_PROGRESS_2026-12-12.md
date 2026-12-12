@@ -342,3 +342,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Send-family lexical and POS audit
 
 `SEND_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks 45 unique spellings/expressions: three active entries (`send`, `sending`, `sent`), all with POS metadata; 42 absent; and one metadata-only control (`foresee`). The audit distinguishes the irregular `sent`, noun/verb `sending`, agent noun `sender`, recipient noun `sendee`, prefixed `resend`, phrase-derived `send-off` / `send-up`, and the historical nominal formation `godsend`. It flags homographic `resent` and unrelated controls. No production data or `main` changes.
+
+
+## Keep-family lexical and POS audit
+
+`KEEP_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks 47 unique spellings/expressions: four active entries (`keep`, `keeping`, `keeper`, `housekeeper`), all with POS metadata; 43 absent; no metadata-only candidates. The audit distinguishes irregular `kept`, agent noun `keeper`, compounds `housekeeper` / `bookkeeper`, the unusual `keepsake`, back-formation history in `housekeeping`, and phrasal/phrase-derived forms. No production data or `main` changes.

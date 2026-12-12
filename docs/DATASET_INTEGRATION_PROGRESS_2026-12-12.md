@@ -23,7 +23,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 - Source-specific adapters for derivations, inflections, segmentations, root/affix candidates, lexical definitions, broad family candidates and WordNet semantic relations.
 - Source/attribution manifest and pipeline specification.
 - Separate path-filtered workflows for inventory/coverage, relation audit, nested JSON inspection, normalization, Etymology-DB, Linguabase semantic audits and duplicate-payload analysis.
-- Linguabase README semantics and target-scoped data-quality audit, including 13,009 locator/hash-only duplicate review items and field-level conflict analysis.
+- Linguabase README semantics and target-scoped data-quality audit, including the expanded 27,185-row locator/hash-only duplicate review queue and field-level conflict analysis.
 - Linguabase family tier comparison: core is documented as higher-quality; the normalizer now defaults to core plus Boku target anchors, with inbound/full options explicit.
 - Etymology-DB upstream release recovered, hash-verified and normalized in a dedicated workflow: 330,467 schema-valid candidates, 0 schema failures, aggregate-only output.
 - Open English WordNet private snapshot pinned to exact official 2025-edition release: all 73 JSON files hash-match; all 128,009 entry records and 107,519 synset records match exactly.
@@ -31,7 +31,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 ## In progress
 
 - General Boku-scoped normalization run using the cleaned Linguabase core family tier and target-anchor-only default; its full aggregate artifact is not yet verified.
-- Review of the 9,319-item Etymology-DB endpoint queue and the 13,009-item Linguabase duplicate queue.
+- Review of the 9,319-item Etymology-DB endpoint queue and the expanded 27,185-row Linguabase duplicate queue.
 - Initial Linguabase semantic adapter for sense labels, ranked associations, antonyms and sense associations is running with duplicate-key and sense-match safeguards; topics and audience labels remain deferred.
 - Verification of WordNet relation-target coverage and Fixie/MorphoSeg role conflicts; OEWN release identity is now resolved.
 - Final deterministic deduplication, source-lineage scoring and approved graph packaging.
@@ -176,3 +176,20 @@ No lexical forms or payloads were exported. The review queue remains locator/has
 ## Linguabase semantic normalization
 
 A dedicated semantic adapter is running against the core senses, ranked associations, antonyms and sense-associations tables. It adds a standalone `sense_label` assertion kind, preserves association rank and antonym axis/strength, skips all conflicting duplicate keys, and sends unmatched sense labels and malformed/self items to a locator/hash-only review queue. The broad topics table and audience labels remain deferred; neither is automatically approved or exposed.
+
+
+## Expanded Linguabase duplicate payload audit (2026-12-12)
+
+The successful expanded audit (run `49036492837`) covers seven core/full table families and produces a **27,185-row locator/hash-only review queue**, superseding the earlier 13,009-row queue. The queue is the sum of source rows in duplicate-key groups, not a count of unique duplicate keys.
+
+| Table | Duplicate keys | Rows in duplicate groups | Main conflict |
+|---|---:|---:|---|
+| vocabulary | 1,307 | 2,639 | core rank, familiarity rank and familiarity score |
+| associations | 1,307 | 2,639 | ranked associate lists |
+| senses | 1,307 | 2,639 | sense-label lists (1,305 conflicting groups, 2 identical) |
+| scores_labels | 1,307 | 2,639 | 17 scalar audience/semantic fields (1,284 conflicting groups, 23 identical) |
+| antonyms | 1,221 | 2,453 | opposite lists (1,216 conflicting groups, 5 identical) |
+| sense_associations | 2,112 | 4,255 | ranked per-sense associate lists |
+| topics | 2,842 | 9,921 | descriptions, members and multiple metadata fields |
+
+The audit covers 10,993 target words and reports no raw lexical forms or payloads. Duplicate rows are not collapsed, list values are not unioned, and no row is selected as authoritative. The topics table has especially high multiplicity (up to 63 rows per duplicated headword-sense key), so topic-origin distinctions must be retained. The expanded queue replaces the older 13,009-item summary for future planning; the earlier figure remains historically accurate for the five-table audit only.

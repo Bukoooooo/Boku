@@ -1,0 +1,42 @@
+name: Boku nested JSON schema inspection
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/inspect_nested_json_schemas.py"
+      - ".github/workflows/dataset-json-schema-inspection.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: boku-nested-json-schema-inspection
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install private source access dependency
+        run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30"
+      - name: Inspect nested JSON schemas
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/inspect_nested_json_schemas.py
+      - name: Upload schema-only report
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-nested-json-schemas
+          path: dataset-audit/nested-json-schemas.json
+          if-no-files-found: error
+          retention-days: 30

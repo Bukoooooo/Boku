@@ -142,6 +142,56 @@ try:
                     "target_rows_with_group_tag":group_rows,
                     "target_rows_with_parent_tag":parent_rows
                 }
+                # Verify stable lexical IDs and nested-group parent references.
+                term_ids_by_target={}
+                all_group_tags=set()
+                duplicate_term_id_words=0
+                for batch in pf.iter_batches(batch_size=50000,columns=["term_id","lang","term","group_tag"]):
+                    d=batch.to_pydict()
+                    for term_id,lang,term,group_tag in zip(d["term_id"],d["lang"],d["term"],d["group_tag"]):
+                        if group_tag is not None: all_group_tags.add(str(group_tag))
+                        word=norm(term)
+                        if norm(lang)=="english" and word in target and term_id is not None:
+                            term_ids_by_target.setdefault(word,set()).add(str(term_id))
+                duplicate_term_id_words=sum(len(v)>1 for v in term_ids_by_target.values())
+                checked_edges=matched_edges=mismatched_edges=missing_target_ids=0
+                checked_parent_refs=resolved_parent_refs=missing_parent_refs=parent_pos_null=0
+                target_group_roots=0
+                for batch in pf.iter_batches(batch_size=50000,columns=[
+                    "lang","term","reltype","related_lang","related_term","related_term_id",
+                    "parent_tag","parent_position","group_tag"]):
+                    d=batch.to_pydict()
+                    for i,(lang,term,reltype,related_lang,related_term,related_id,parent_tag,parent_pos,group_tag) in enumerate(zip(
+                        d["lang"],d["term"],d["reltype"],d["related_lang"],d["related_term"],
+                        d["related_term_id"],d["parent_tag"],d["parent_position"],d["group_tag"])):
+                        if norm(lang)!="english" or norm(term) not in target: continue
+                        if related_term is None and group_tag is not None:
+                            target_group_roots+=1
+                        if parent_tag is not None:
+                            checked_parent_refs+=1
+                            if str(parent_tag) in all_group_tags: resolved_parent_refs+=1
+                            else: missing_parent_refs+=1
+                            if parent_pos is None: parent_pos_null+=1
+                        if norm(related_lang)=="english" and norm(related_term) in target:
+                            checked_edges+=1
+                            expected=term_ids_by_target.get(norm(related_term),set())
+                            if not expected: missing_target_ids+=1
+                            elif str(related_id) in expected: matched_edges+=1
+                            else: mismatched_edges+=1
+                report["graph_integrity"]={
+                    "unique_target_english_terms_with_term_id":len(term_ids_by_target),
+                    "target_terms_with_multiple_term_ids":duplicate_term_id_words,
+                    "target_english_edges_to_boku_words_checked":checked_edges,
+                    "related_term_id_matches":matched_edges,
+                    "related_term_id_mismatches":mismatched_edges,
+                    "related_boku_terms_without_subject_term_id":missing_target_ids,
+                    "distinct_group_tags_in_entire_dataset":len(all_group_tags),
+                    "target_group_roots_with_null_related_term":target_group_roots,
+                    "target_parent_tag_references_checked":checked_parent_refs,
+                    "target_parent_tag_references_resolved":resolved_parent_refs,
+                    "target_parent_tag_references_missing":missing_parent_refs,
+                    "target_parent_refs_with_null_parent_position":parent_pos_null
+                }
 except Exception as exc:
     report["download"]={"status":"unavailable_or_failed",
                         "error_type":type(exc).__name__,

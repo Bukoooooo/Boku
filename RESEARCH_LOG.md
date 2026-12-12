@@ -923,3 +923,8 @@ Added `docs/KNOW_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Audited the cu
 ## 2026-12-12: Govern family lexical/POS audit
 
 Added `docs/GOVERN_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Exact Boku reconciliation confirms all five curated forms (*govern*, *government*, *governor*, *governmental*, *governing*) are active and have POS metadata. Historical boundaries preserve *government* and *governor* as Old French/Latin borrowings, not assumed modern English *-ment* / *-or* derivatives; *governmental* is a clear *government + -al* formation. Participles remain separate from derivation. No production data or `main` changes.
+
+
+## 2026-12-12: Write family lexical/POS audit
+
+Added `docs/WRITE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Exact Boku reconciliation finds *write*, *writer*, *writing*, and *written* active with POS metadata; *rewrite* and *rewriting* are absent. Research distinguishes the inherited verb, historical agent noun, lexicalized verbal noun, participial inflection, and *re- + write* derivative. No production data or `main` changes.

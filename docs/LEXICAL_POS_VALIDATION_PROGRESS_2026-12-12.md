@@ -257,3 +257,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Move-family lexical/POS audit
 
 `MOVE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` reconciles twenty move-family spellings against the exact active dataset: *move, movement, moved, moving, remove, removal,* and *removed* are active with POS metadata; the other thirteen checked forms are absent from both active vocabulary and metadata. The report preserves the Old French/Latin borrowing histories of *movement*, *movable*, and *remove*; records the distinct modern formations *movability*, *removable*, *immovable → immovably/immovability*, *unmovable → unmovably*, and *removal → removalist*; and leaves *remover* pending direct lexical/POS verification. No words, metadata, memberships, edges, approvals, production data, or `main` changes.
+
+
+## Form-family lexical/POS audit
+
+`FORM_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` reconciles thirty spellings against the exact active dataset. Twenty are active with POS metadata; ten are absent from both active vocabulary and metadata. The report preserves French/Latin borrowing histories for the core `form` family and separates those from productive English derivatives, participial forms, and the distinct spellings `reformation` / `re-formation`. It flags `formalization` and `transformative` for further direct lexical-source checks. No production data or `main` changes.

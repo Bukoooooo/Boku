@@ -355,6 +355,12 @@
               "unknown"
             ]
           }
+        },
+        "sense_id": {
+          "type": "string"
+        },
+        "synset_id": {
+          "type": "string"
         }
       }
     },

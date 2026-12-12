@@ -85,3 +85,6 @@ Located the upstream Parquet release link in `droher/etymology-db` README (datas
 
 
 Etymology-DB is no longer blocked by a missing export: the public 2023-12-05 Parquet file downloads successfully via the documented OneDrive link with `download=1`. It is 140,335,454 bytes, SHA-256 `8328d0308f04456b2fc82ec36b49af0abd8067b72af19ec7339422645c4837e1`, 4,222,599 rows, 35 row groups. Boku coverage is 9,691/10,993 target words (88.16%) across 92,374 rows. The file has 30 observed relation types, not 31, and exposes an upstream prefix/suffix-with-root label conflation. A graph-integrity audit is pending before normalization.
+
+
+Etymology-DB graph integrity: all 51,833 target parent-tag references resolve, and all 18,912 null-related-term rows are valid tagged group roots. 810 target terms have multiple IDs only because they have distinct surface-form variants. Of 6,475 Boku-to-Boku English edges, 6,363 related IDs match exactly; 112 are unresolved (61 have no subject record, 51 have a subject record but an absent/inconsistent related ID). A locator-only review queue is being generated; do not resolve these automatically.

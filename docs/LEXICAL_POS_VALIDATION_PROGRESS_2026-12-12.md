@@ -33,6 +33,7 @@
 | Separate curated derivatives | `SEPARATE_CURATED_DERIVATIVES_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
 | Possible remaining derivatives | `POSSIBLE_FAMILY_REMAINING_DERIVATIVES_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
 | Entrepreneur curated family | `ENTREPRENEUR_FAMILY_CURATED_LEXICAL_POS_AUDIT_2026-12-12.md` |
+| Hope curated family | `HOPE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 
 The reports above address the high-priority examples in `NAMED_FAMILY_RESEARCH_COVERAGE_AND_NEXT_AUDIT_2026-12-12.md`. They are targeted checks, not a claim that every member of every named family has been exhaustively reviewed.
 
@@ -94,3 +95,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Entrepreneur curated-family follow-up
 
 `ENTREPRENEUR_FAMILY_CURATED_LEXICAL_POS_AUDIT_2026-12-12.md` verifies the five curated forms: *entrepreneur* (noun), *entrepreneurial* (adjective), *entrepreneurialism* (noun), *entrepreneurship* (noun), and *entrepreneurially* (adverb). All five are active in Boku with POS metadata. It records the immediate-base chains through *entrepreneurial* and distinguishes *entrepreneurship* as a separate *-ship* branch. The externally attested variant *entrepreneurism* is absent from Boku and is not automatically added to curated membership.
+
+
+## Hope curated-family follow-up
+
+`HOPE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` verifies the five curated forms and two related abstract nouns. It finds *hope* active as noun/verb, *hopefully* active as adverb, and *hopeless* active as adjective. *Hopeful* and *hopelessly* are absent, as are *hopefulness* and *hopelessness*. Crucially, *hopeful* is the noun-derived adjective intermediate for *hopefully*, not a direct derivation from the verb sense of *hope*.

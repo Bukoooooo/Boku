@@ -105,3 +105,13 @@ No normalized candidate is production-approved by default. Before any import:
 4. Review all user-facing definitions, root/affix glosses and semantic relations.
 5. Generate a proposed change set with provenance.
 6. Obtain explicit approval before any production vocabulary change, merge, publication or live-site update.
+
+
+## Current source-specific conflict rules
+
+- Fixie two-part segmentations are classified using the affix table's class, not merely the affix spelling. An affix with both derivational and inflectional class entries stays ambiguous, even when a MorphyNet pair exists.
+- A Fixie inflectional-only analysis that exactly matches a MorphyNet derivation is flagged as a possible source classification/POS conflict, not silently relabelled.
+- MorphyNet/UniMorph derivation overlap is normalized for POS and affix boundary notation before evidence comparison.
+- WordNet relations retain source and target synset/sense IDs. A relation between synsets is emitted as a lexical-sense pair only when both senses can be resolved.
+- Linguabase word-family relations remain untyped and are filtered to Boku vocabulary/curated-family endpoints in the default candidate pass. Full-corpus extraction remains an explicit opt-in.
+- The source/attribution register is maintained in `data/research/dataset_source_manifest_2026-12-12.json`.

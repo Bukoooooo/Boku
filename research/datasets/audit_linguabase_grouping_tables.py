@@ -24,6 +24,13 @@ def h(v):
         v=json.dumps(v,ensure_ascii=False,sort_keys=True,default=str,separators=(",",":"))
     return hashlib.sha256(v.encode("utf-8")).hexdigest()
 
+def file_sha(path):
+    digest=hashlib.sha256()
+    with open(path,"rb") as handle:
+        for chunk in iter(lambda:handle.read(1024*1024),b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
 with open("vocabulary.json",encoding="utf-8") as f:
     vocab=json.load(f)
 with open("word-families.json",encoding="utf-8") as f:
@@ -36,7 +43,7 @@ table_names=("categories","category_antonyms","opposite_pairs")
 results=[]
 metadata_fields={"scope","difficulty","sensitivity","rating","content_rating","verdict","axis","type","subcategory","audience","audience_profile"}
 member_field_names={"members","words","items","pool_a","pool_b","left_members","right_members","opposites","terms"}
-endpoint_field_names={"word","left","right","word_a","word_b","term_a","term_b","category","opposite_category","source_category","target_category"}
+endpoint_field_names={"word","left","right","word_a","word_b","term_a","term_b","source_word","target_word"}
 
 for table in table_names:
     paths=sorted(p for p in files if f"/{table}/" in p.casefold() and p.casefold().endswith(".parquet"))
@@ -108,7 +115,7 @@ for table in table_names:
             stat.pop("list_length_sum",None)
         results.append({
             "table":table,"path":path,"size_bytes":os.path.getsize(local),
-            "sha256":h(open(local,"rb").read()),"rows":pf.metadata.num_rows,
+            "sha256":file_sha(local),"rows":pf.metadata.num_rows,
             "columns":list(field_types),"field_stats":field_stats,
             "metadata_value_counts":{name:dict(counts) for name,counts in metadata_counts.items()},
             "duplicate_full_rows":duplicate_rows,

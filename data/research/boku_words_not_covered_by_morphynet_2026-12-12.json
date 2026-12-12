@@ -1,0 +1,4674 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-12-12",
+  "source": {
+    "id": "morphynet_en_derivational_v1",
+    "revision": "378144f64df58c78db5245af19d16a511ccecf3a",
+    "sha256": "5920edacc1888b14464fc5cd96beea0a721221d56d1dc0e49de22f4c7c537c50"
+  },
+  "summary": {
+    "boku_vocabulary_words_not_found_in_morphynet": 571,
+    "interpretation": "coverage gap only; absence is not evidence that the Boku word is invalid or lacks morphology"
+  },
+  "words": [
+    {
+      "word": "very",
+      "pos": [
+        "adjective",
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "things",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "both",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "each",
+      "pos": [
+        "adjective",
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "eyes",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "means",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "though",
+      "pos": [
+        "adverb",
+        "verb",
+        "conjunction"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "hours",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "anymore",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "either",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "anywhere",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "neither",
+      "pos": [
+        "adjective",
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "everywhere",
+      "pos": [
+        "adverb",
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "rings",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "feelings",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "earlier",
+      "pos": [
+        "adjective",
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "legs",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "ways",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "keeping",
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "however",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "sarah",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "somehow",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "greatest",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "numbers",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "letters",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "anna",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "details",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "maria",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "sooner",
+      "pos": [
+        "adverb",
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "jason",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "parts",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "bones",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "madame",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "rachel",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "younger",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "wherever",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "lucy",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "picking",
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "gary",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "someday",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "monsieur",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "therefore",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "hank",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "steps",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "marks",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "circumstances",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "amen",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "bravo",
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "wings",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "services",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "drew",
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "approaching",
+      "pos": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "todd",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "donna",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "conditions",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "costs",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "teddy",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "throughout",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "nina",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "brad",
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "doorbell",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "davis",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "affairs",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "smaller",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "backup",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "nearby",
+      "pos": [
+        "adjective",
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "effects",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "jonathan",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "flies",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "meanwhile",
+      "pos": [
+        "adverb",
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "judges",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "caroline",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "toby",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "waters",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "twins",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "nerves",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "causing",
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "herr",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "roads",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "tons",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "logan",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "nowadays",
+      "pos": [
+        "adverb",
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "operations",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "gunfire",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "pierre",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "adrian",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "carson",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "masters",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "tara",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "christopher",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "elements",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "elsewhere",
+      "pos": [
+        "adverb",
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "misery",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "vanessa",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "embassy",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "penalty",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "rosa",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "melissa",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "bailey",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "relations",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "paige",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "lloyd",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "curtis",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "stuart",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "fooling",
+      "pos": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "joel",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "thrilled",
+      "pos": [
+        "adjective",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "veronica",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "samurai",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "funds",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "drake",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "anyhow",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "values",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "blaring",
+      "pos": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "dong",
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "defending",
+      "pos": [
+        "adjective",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "alfred",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "naomi",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "bruno",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "glenn",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "burt",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "hallway",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "thud",
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "douglas",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "wyatt",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "chen",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "lena",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "minus",
+      "pos": [
+        "adjective",
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "clarence",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "florence",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "erin",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "lindsay",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "damon",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "respects",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "marc",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "seated",
+      "pos": [
+        "adjective",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "quicker",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "hallelujah",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "increased",
+      "pos": [
+        "adjective",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "haircut",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "edgar",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "marina",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "queens",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "awhile",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "briefcase",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "developing",
+      "pos": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "helena",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "sullivan",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "hence",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "marines",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "precinct",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "joshua",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "greece",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "wally",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "herman",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "hogan",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "bodyguard",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "breakdown",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "marcel",
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "baba",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "apollo",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "framed",
+      "pos": [
+        "adjective",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "judith",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "mills",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "farther",
+      "pos": [
+        "adjective",
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "parks",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "doris",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "luther",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "madrid",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "hereby",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "trent",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "haley",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "tammy",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "stevens",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "brady",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "setup",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "chow",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "handwriting",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "battlefield",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "devices",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "tate",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "cyrus",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "magnum",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "percy",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "schmidt",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "saul",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "tequila",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "hayes",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "channels",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "bridges",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "peanuts",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "shutting",
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "tiffany",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "battalion",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "steele",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "rupert",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "pickup",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "senor",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "rendezvous",
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "clive",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "bridget",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "sights",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "convent",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "sessions",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "rates",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "occasions",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "boards",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "missus",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "playground",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "masterpiece",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "lookout",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "potion",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "cafeteria",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "driveway",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "peoples",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "settling",
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "naples",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "libby",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "dominic",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "norma",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "zeus",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "fewer",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "lowest",
+      "pos": [
+        "adjective",
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "breakthrough",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "acquiring",
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "ali",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "allegiance",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "anti",
+      "pos": [
+        "adjective",
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "apparatus",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "archives",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "bandwidth",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "beads",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "bye",
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "businessmen",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "chapman",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "chi",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "col",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "corrections",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "credits",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "deciding",
+      "pos": [
+        "adjective",
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "denmark",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "descendants",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "dis",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "dos",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "edwin",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "emphasizing",
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "enabling",
+      "pos": [
+        "adjective",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "era",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "glasgow",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "handbook",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "herbert",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "hereafter",
+      "pos": [
+        "adverb",
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "hiv",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "insofar",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "johnston",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "liabilities",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "limestone",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "madras",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "manila",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "mann",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "mcgraw",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "midst",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "min",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "minneapolis",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "mon",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "morale",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "mrs",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "nearer",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "neo",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "newborn",
+      "pos": [
+        "adjective",
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "once",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "pas",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "passim",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "planting",
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "portugal",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "postwar",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "proclamation",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "prophets",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "pseudo",
+      "pos": [
+        "adjective",
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "quasi",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "quite",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "rationale",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "resentment",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "scheduling",
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "sellers",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "sic",
+      "pos": [
+        "adverb",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "sierra",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "symposium",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "solidarity",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "soviets",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "stanford",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "stations",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "stein",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "sur",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "thence",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "thereafter",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "thereby",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "therein",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "thereof",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "tho",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "timothy",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "tours",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "truman",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "turnover",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "wales",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "whence",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "aba",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "affidavit",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "aide",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "amos",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "ana",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "ancients",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "anon",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "ante",
+      "pos": [
+        "adverb",
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "antony",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "appellant",
+      "pos": [
+        "adjective",
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "aquinas",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "arlington",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "armistice",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "augusta",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "auschwitz",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "auspices",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "backdrop",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "barrels",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "bartlett",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "basel",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "beatrice",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "belfast",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "berg",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "bernstein",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "byrd",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "birthplace",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "bloodshed",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "bloomington",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "bonn",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "bordeaux",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "bose",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "bragg",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "brahma",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "brandt",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "braun",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "brecht",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "brig",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "broadening",
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "buchanan",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "buildup",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "burdened",
+      "pos": [
+        "adjective",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "cain",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "caldwell",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "carnegie",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "cert",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "checklist",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "chicano",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "childbirth",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "cicero",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "classics",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "codex",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "colombo",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "comforts",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "composing",
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "configured",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "confines",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "constance",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "constantinople",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "convoy",
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "cooke",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "cornerstone",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "cortes",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "courthouse",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "cunningham",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "custer",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "cutoff",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "davenport",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "dell",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "denominator",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "depicting",
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "deriving",
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "deserts",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "devising",
+      "pos": [
+        "noun",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "dietrich",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "discontinued",
+      "pos": [
+        "adjective",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "discredited",
+      "pos": [
+        "adjective",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "disregarded",
+      "pos": [
+        "adjective",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "domingo",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "dona",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "donne",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "doubles",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "douglass",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "dover",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "drawback",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "drosophila",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "dulles",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "durham",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "durkheim",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "eastman",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "elijah",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "emile",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "envisioned",
+      "pos": [
+        "adjective",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "epstein",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "erasmus",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "erie",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "eros",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "escherichia",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "esprit",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "ethernet",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "ezekiel",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "farmland",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "farthest",
+      "pos": [
+        "adjective",
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "fastened",
+      "pos": [
+        "adjective",
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "ferdinand",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "fifties",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "finer",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "firsthand",
+      "pos": [
+        "adjective",
+        "adverb",
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "fischer",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "flashlight",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "flats",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "florentine",
+      "pos": [
+        "adjective",
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "forties",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "fossa",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "franciscan",
+      "pos": [
+        "adjective",
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "fundamentals",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "gardiner",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "gateway",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "gen",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "goldman",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "gould",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "grassroots",
+      "pos": [
+        "adjective",
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "greenwich",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "greenwood",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "groves",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "separates",
+      "pos": [
+        "verb"
+      ],
+      "families": [
+        "separate"
+      ],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "separations",
+      "pos": [
+        "noun"
+      ],
+      "families": [
+        "separate"
+      ],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "inseparability",
+      "pos": [
+        "noun"
+      ],
+      "families": [
+        "separate"
+      ],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "separationists",
+      "pos": [
+        "noun"
+      ],
+      "families": [
+        "separate"
+      ],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "separatrix",
+      "pos": [
+        "noun"
+      ],
+      "families": [
+        "separate"
+      ],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "separatists",
+      "pos": [
+        "noun"
+      ],
+      "families": [
+        "separate"
+      ],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "separators",
+      "pos": [
+        "noun"
+      ],
+      "families": [
+        "separate"
+      ],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "separatenesses",
+      "pos": [
+        "noun"
+      ],
+      "families": [
+        "separate"
+      ],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "preamble",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "predilection",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "jeremiad",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "pyrrhic",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "juggernaut",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "sangfroid",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "sortie",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "liaison",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "sans",
+      "pos": [
+        "preposition"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "bildungsroman",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "doppelganger",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "verboten",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "citadel",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "imbroglio",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "pastiche",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "salvo",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "bravado",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "intelligentsia",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "hubbub",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "susurrus",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "modicum",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "paucity",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "ruse",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "kudos",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "celerity",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "portmanteau",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "crescendo",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "forte",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "apian",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "raillery",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "phantasmagorical",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "coterie",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "halcyon",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "turmoil",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "ennui",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "panache",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "alabaster",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "cerulean",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "chartreuse",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "puce",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "taupe",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "largesse",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "apollonian",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "dionysian",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "theodicy",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "subterfuge",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "tyro",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "cupidity",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "barnstorm",
+      "pos": [
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "mudslinging",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "apparatchik",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "politico",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "decorum",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "notoriety",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "turpitude",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "chutzpah",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "hegira",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "maelstrom",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "nonpareil",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "fulcrum",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "stymie",
+      "pos": [
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "entente",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "revanchism",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "lambaste",
+      "pos": [
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "dictum",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "crux",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "ado",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "fiasco",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "fracas",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "hullabaloo",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "aplomb",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "fiat",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "acumen",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "bailiwick",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "anglophone",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "anthropocene",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "autocracy",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "gerontocracy",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "diadem",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "impuissant",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "inamorata",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "internecine",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "pathos",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "antebellum",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "carnage",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "carnelian",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "incognito",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "reconnoiter",
+      "pos": [
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "minutiae",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "apothegm",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "pandemonium",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "obsequies",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "segue",
+      "pos": [
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "conclave",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "denouement",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "entourage",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "encomium",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "factotum",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "egress",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "filigree",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "garner",
+      "pos": [
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "impetus",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "itinerary",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "nary",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "oeuvre",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "penchant",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "quandary",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "tantamount",
+      "pos": [
+        "adjective"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "travesty",
+      "pos": [
+        "noun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "ululate",
+      "pos": [
+        "verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "the",
+      "pos": [
+        "article"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "he",
+      "pos": [
+        "pronoun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "she",
+      "pos": [
+        "pronoun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "we",
+      "pos": [
+        "pronoun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "they",
+      "pos": [
+        "pronoun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "your",
+      "pos": [
+        "determiner"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "yours",
+      "pos": [
+        "pronoun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "those",
+      "pos": [
+        "determiner"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "these",
+      "pos": [
+        "determiner"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "whom",
+      "pos": [
+        "pronoun"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "whose",
+      "pos": [
+        "determiner"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "from",
+      "pos": [
+        "preposition"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "before",
+      "pos": [
+        "preposition"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "because",
+      "pos": [
+        "conjunction"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "although",
+      "pos": [
+        "conjunction"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "since",
+      "pos": [
+        "conjunction"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "and",
+      "pos": [
+        "conjunction"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "or",
+      "pos": [
+        "conjunction"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "nor",
+      "pos": [
+        "conjunction"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "been",
+      "pos": [
+        "verb",
+        "auxiliary verb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "too",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "also",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    },
+    {
+      "word": "maybe",
+      "pos": [
+        "adverb"
+      ],
+      "families": [],
+      "status": "not_found_in_morphynet_not_an_error_or_import_instruction"
+    }
+  ]
+}

@@ -625,3 +625,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Verified `re-educate` is a verb formed with English `re- + educate`; Collins explicitly identifies `re-education` as derived from `re-educate`, while Wiktionary also records a compositional `re- + education` analysis. Preserve the immediate-base candidate and alternative decomposition separately.
 - Verified Oxford labels `uneducated` as an adjective; preserve its lexicalized adjective sense and participial use without inventing an `uneducate` verb.
 - Public POS/morphology evidence is verified; exact Boku raw lexical rows still require dataset alignment before any changes. No data, graph, approvals, production, or `main` changes.
+
+
+## 2026-12-12 | Lexical/POS spot-check reconciliation with active Boku dataset
+
+- Reconciled five existing lexical/POS spot-check notes (employ/decide/move; govern/organize; learn; play/work; use) against the exact `vocabulary.json` and `word-metadata.json` snapshot on the research branch.
+- Audited 65 unique spellings: 14 are present in active vocabulary and all 14 have POS metadata; 51 are absent from active vocabulary and none has a POS metadata record in this snapshot.
+- Added `docs/LEXICAL_POS_SPOT_CHECK_BOKU_DATASET_RECONCILIATION_2026-12-12.md` with per-lemma active-vocabulary status and exact Boku POS labels. This distinguishes external lexical evidence from actual dictionary inclusion and prevents absent forms from being treated as searchable WordCard entries.
+- Retained all immediate-base and sense ambiguities from the source notes; no candidate was imported, no family edge or human decision was approved, and no production data or `main` was changed.

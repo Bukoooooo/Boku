@@ -582,3 +582,8 @@ The target-scoped semantic audit at private source revision `7251b0194967b607fb8
 - Topics: 49,266 target-headword rows, 42,187 unique headword-sense keys and 1,660,714 members. There are 2,842 repeated keys with up to 63 source rows per key. The table also includes 69,030 maybe-verdict relevant rows and content ratings R/X, plus one unlisted E10+ value. Topics are deferred to a separate group-level adapter; no audience rating is inferred.
 
 The first semantic adapter emits only sense labels, ranked associations, axis-specific antonyms and sense-specific associations. It does not emit topic groups or audience/safety labels. All outputs remain unapproved candidates and aggregate-only in CI.
+
+
+## Workflow reliability adjustment (2026-12-13)
+
+The general dataset, Etymology-DB and Linguabase semantic normalization workflows previously used `cancel-in-progress: true`. New research-branch pushes could therefore cancel a long-running normalization even when the active job was healthy. All three concurrency groups now use `cancel-in-progress: false`: an active preview is allowed to finish, and a newer run can wait in the pending slot. This change affects workflow scheduling only; it does not change source parsing or candidate data. Earlier cancelled runs must not be counted as successful previews.

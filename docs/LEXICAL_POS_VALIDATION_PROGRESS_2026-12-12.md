@@ -30,6 +30,7 @@
 | Form | `FORM_FAMILY_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
 | Beauty / happy / create / differ / educate | `BEAUTY_HAPPY_CREATE_DIFFER_EDUCATE_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
 | Necessary | `NECESSARY_FAMILY_LEXICAL_SPOT_CHECK_2026-12-12.md` |
+| Separate curated derivatives | `SEPARATE_CURATED_DERIVATIVES_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
 
 The reports above address the high-priority examples in `NAMED_FAMILY_RESEARCH_COVERAGE_AND_NEXT_AUDIT_2026-12-12.md`. They are targeted checks, not a claim that every member of every named family has been exhaustively reviewed.
 
@@ -76,3 +77,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Decide / move remaining lexical/POS gaps
 
 `DECIDE_MOVE_REMAINING_LEXICAL_POS_GAPS_SPOT_CHECK_2026-12-12.md` resolves three previously open lexical checks: *decisional* is an adjective based on *decision*; *indecisively* is an adverb based on *indecisive*; and *remover* is a noun based on *remove*. Exact Boku lookup finds all three absent from active vocabulary and POS metadata; *decision#noun* and *remove#verb* are present, while *indecisive* is absent. The candidates remain pending and are not searchable WordCard entries.
+
+
+## Separate-family curated derivative follow-up
+
+`SEPARATE_CURATED_DERIVATIVES_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` checks twelve curated forms beyond the original eight-lemma seed. All twelve are present in active Boku vocabulary with POS metadata. The note distinguishes the `separate → separatist → separatistic` branch from `separation → separationist/separationism`, preserves *separatrix* and *separative* as historical borrowings, and keeps *separability*'s immediate segmentation provisional.

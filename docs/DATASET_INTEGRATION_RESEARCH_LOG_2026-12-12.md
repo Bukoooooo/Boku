@@ -705,3 +705,10 @@ Run `49039462224` passed. The audit compared Fixie's 2,871 Boku-target segmentat
 - Review queue: 1,786 word-keyed items with source row locators and hashes only. No lexical forms or segmentation strings are exported, and no role is resolved automatically.
 
 Fixie derives from MorphyNet; MorphoSeg and MorphyNet both have Wiktionary lineage. Agreement is useful for reconciliation but is not fully independent corroboration.
+
+
+## Linguabase topic groups: collection candidate, not lexical edge
+
+The target-scoped core-table audit found 49,266 topic rows with a Boku-target headword and 42,187 unique `(headword, sense)` keys; 7,079 headword-sense keys recur across multiple topic rows. Those repeated keys must not be collapsed solely by headword and sense, because a headword/sense can participate in multiple topic groups. Across all relevant topic rows, the audit counted 370,387 rows relevant to Boku targets, 1,660,714 member items under target headwords, 636,566 member occurrences within Boku scope, and 4,242,960 target-member occurrences overall. The source verdict distribution was 301,357 `good` and 69,030 `maybe`.
+
+The topic content-rating distribution includes G 254,800, PG 75,206, PG-13 37,463, R 2,909, X 8, and one `E10+` value not listed in the README. This table may support a future themed vocabulary-collection feature, but it is not a word-family or antonym graph. A future adapter should preserve topic identity, headword sense, member list, verdict, quality score, rating and row provenance; apply audience filtering; and keep `maybe`/undocumented ratings review-only. Topics remain deferred from the current semantic normalizer.

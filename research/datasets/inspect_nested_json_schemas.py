@@ -50,7 +50,11 @@ def inspect_lexicon(path):
     for key in ("m","w"):
         value=obj.get(key)
         if isinstance(value,list):
-            out[key]={"length":len(value),"record_shape":shape(value[0]) if value else None}
+            out[key]={"length":len(value),"record_shape":shape(value[0]) if value else None,
+                   "record_field_types":[type_name(x) for x in value[0]] if value and isinstance(value[0],list) else []}
+    if isinstance(obj.get("w"),dict):
+        wv=next(iter(obj["w"].values()),None)
+        out["w"]={"key_count":len(obj["w"]),"value_shape":shape(wv)}
     return out
 
 def inspect_wordnet():
@@ -75,7 +79,8 @@ def inspect_wordnet():
         first=next(iter(obj.values()),{})
         out["synsets"]={"path":category,"top_level_synset_count":len(obj),
                         "representative_synset_shape":shape(first),
-                        "synset_record_field_names":sorted(first.keys()) if isinstance(first,dict) else []}
+                        "synset_record_field_names":sorted(first.keys()) if isinstance(first,dict) else [],
+                        "synset_record_field_types":{k:type_name(v) for k,v in first.items()} if isinstance(first,dict) else {}}
     return out
 
 reports={

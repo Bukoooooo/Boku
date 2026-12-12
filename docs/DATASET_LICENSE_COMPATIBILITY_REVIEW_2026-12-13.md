@@ -1,0 +1,59 @@
+# Boku dataset and repository licensing review
+
+**Status:** preliminary research only. This is not legal advice or a final compatibility determination. No license files, notices, production data, or website files were changed by this review.
+
+## 1. Existing Boku repository state
+
+- The public repository root has no `LICENSE` file. Unless a separate license grant exists, public visibility alone does not grant general reuse rights in Boku's own code.
+- `THIRD_PARTY_NOTICES.md` currently includes MIT notices for `pysyllables` and `syllpos`, plus the Princeton WordNet 3.0 license text.
+- `README.md` identifies the top-English word-list compilation as CC BY 3.0 and the Simple English Dictionary data as repackaged from `tusharlock10/Dictionary`, but those attributions are not currently reproduced in `THIRD_PARTY_NOTICES.md`.
+- The two Simple English Dictionary repositories inspected, `nightblade9/simple-english-dictionary` and `tusharlock10/Dictionary`, each publish an MIT license.
+- The `david47k/top-english-wordlists` README states that its compilation is CC BY 3.0; no standalone LICENSE file was present in the repository root during this check.
+- `moos/wordnet-db` publishes the Princeton WordNet 3.0 license. Boku's README calls the data WordNet 3.1, while the notice reproduces the WordNet Release 3.0 license text. Confirm the exact data release and retain the exact upstream notice.
+
+## 2. New research datasets
+
+| Source | Declared data license | Key obligations / caution |
+|---|---|---|
+| Linguabase | CC0 1.0 | Public-domain dedication/waiver; preserve provenance and attribution records as good practice. |
+| Open English WordNet | CC BY 4.0 | Appropriate credit, license link, and indication of modifications when sharing. |
+| MorphyNet | CC BY-SA 3.0 | Attribution and share-alike conditions for distributed adaptations; preserve change notices. |
+| UniMorph | CC BY-SA 3.0 | Same; derivation records share lineage with MorphyNet and must not be described as independent corroboration. |
+| Fixie | CC BY-SA 3.0 | Same; Fixie derives from MorphyNet, so preserve lineage and attribution. |
+| MorphoSeg English | CC BY-SA 3.0 | Same; verified official splits are v7; extra private `val` file remains excluded. |
+| Etymology-DB | CC BY-SA 3.0 for data; Apache 2.0 for code | Keep data and parser-code licenses separate; upstream says individual rows are unvalidated. |
+| CatVar | Open Software License 1.1 | OSL 1.1 contains reciprocal distribution conditions for derivative works. Its application to this dataset and compatibility with the other data licenses require legal review. |
+
+## 3. Preliminary implications
+
+1. Do not treat all normalized assertions as one undifferentiated redistributable dataset. Each assertion already retains a source, license, attribution and lineage; preserve those fields through any later export.
+2. Keep CC BY-SA 3.0-derived material separately identifiable from CC BY 4.0, CC BY 3.0, CC0 and MIT material. Whether a combined Boku graph is a collection, adaptation, database adaptation, or a combination is a legal characterization question; do not assume the answer from the file format.
+3. Keep CatVar's OSL 1.1 material isolated until counsel confirms whether the license applies to the dataset as supplied and what downstream distribution would require.
+4. Do not silently relicense source-derived records under a Boku-wide license. A future Boku code license is a separate decision from the licenses on vocabulary data.
+5. Add complete source notices and links for the existing Simple English Dictionary and top-English word-list data before a public data release. Retain the existing MIT and Princeton notices.
+6. Keep source-level attribution in the UI or a clearly linked credits page, and include machine-readable attribution and modification metadata in downloadable datasets.
+7. No raw source files or unreviewed candidate assertions should be published as part of this research phase.
+
+## 4. Required decisions before release
+
+- Decide whether Boku's own application code is intended to be open source. The current repository does not declare a code license; do not add one without the owner's choice.
+- Decide whether source-derived datasets will be redistributed, served only as part of the application, or kept internal. This changes the practical notice and share-alike analysis.
+- Obtain legal review of CC BY-SA 3.0 and OSL 1.1 treatment in the intended Boku distribution model, including the transformed graph and any combined database.
+- Confirm the precise WordNet data release referenced by Boku's existing `word-metadata.json` and its notice.
+- Verify the complete attribution chain for every existing and newly added dataset before any production import.
+
+## 5. Primary license/source references
+
+- CC BY-SA 3.0 legal code: https://creativecommons.org/licenses/by-sa/3.0/legalcode
+- CC BY-SA 3.0 deed: https://creativecommons.org/licenses/by-sa/3.0/deed.en
+- CC BY 4.0 legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+- CC BY 4.0 deed: https://creativecommons.org/licenses/by/4.0/
+- CC BY 3.0 legal code: https://creativecommons.org/licenses/by/3.0/legalcode
+- OSL 1.1 license text (SPDX): https://spdx.org/licenses/OSL-1.1.html
+- Princeton WordNet license: https://wordnet.princeton.edu/license-and-commercial-use
+- Existing Boku notices: `THIRD_PARTY_NOTICES.md`
+- Existing Boku source inventory: `README.md`
+
+## 6. Release gate
+
+**Do not merge the research branch, import candidate assertions into production vocabulary, or publish a combined data export until the license decisions above are resolved.** This document records issues and evidence; it does not grant rights or make a legal compatibility ruling.

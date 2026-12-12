@@ -7,7 +7,7 @@ from jsonschema import Draft202012Validator
 
 def sample():
     return {
-        "schema_version":"1.0.0",
+        "schema_version":"1.1.0",
         "assertion_id":"0123456789abcdef0123456789abcdef",
         "assertion_kind":"derivation",
         "source":{

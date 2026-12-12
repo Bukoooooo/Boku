@@ -10,6 +10,7 @@
 | Batch | Research note |
 |---|---|
 | Employ / decide / move | `EMPLOY_DECIDE_MOVE_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
+| Employable / employability / reemployment | `EMPLOY_FAMILY_EMPLOYABLE_EMPLOYABILITY_REEMPLOYMENT_SPOT_CHECK_2026-12-12.md` |
 | Govern / organize | `GOVERN_ORGANIZE_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
 | Learn | `LEARN_FAMILY_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
 | Play / work | `PLAY_WORK_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |

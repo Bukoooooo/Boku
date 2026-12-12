@@ -1545,3 +1545,16 @@ Added `docs/SHOUT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 70 candidates
 ## 2026-12-12: whisper-family lexical and POS audit
 
 Added `docs/WHISPER_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 69 candidates. Two active: `whisper`, `whispered`; both have POS metadata. No metadata-only candidates. Report records Old English/Germanic imitative origin, whispering/whisperer missing entries and phrase compounds. No production changes.
+
+
+## 2026-12-12: count-family lexical and POS audit
+
+Added `docs/COUNT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 80 candidates. Four active: `count`, `counter`, `countless`, `countenance`; all have POS metadata. Report separates count-derived counter/countless from countenance's unrelated French/Latin origin and counterfeit's distinct branch. No production changes.
+
+## 2026-12-12: measure-family lexical and POS audit
+
+Added `docs/MEASURE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 73 candidates. Three active: `measure`, `measured`, `measurement`; all have POS metadata. Report distinguishes French/Latin mensura history, measurement suffixation, measurable/immeasurable, and technical compounds. No production changes.
+
+## 2026-12-12: number-family lexical and POS audit
+
+Added `docs/NUMBER_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 89 candidates. Two active: `number`, `numbers`; both have POS metadata. No metadata-only candidates. Report separates plural/verb inflection from the broader Latin numerus branch and compounds. No production changes.

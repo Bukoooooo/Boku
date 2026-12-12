@@ -91,3 +91,6 @@ Etymology-DB graph integrity: all 51,833 target parent-tag references resolve, a
 
 
 Etymology-DB graph review queue is complete: 112 locator/hash-only items, split into 61 missing English subject records and 51 inconsistent related-term IDs. The queue is an artifact from run 49033574664; it contains no lexical forms and does not auto-repair endpoints.
+
+
+Etymology-DB target scope now includes either endpoint: 92,374 rows have a Boku word as English subject and 244,568 have a Boku word as English related endpoint. The union is 330,467 rows, including 238,093 related-endpoint-only rows (202,780 English subjects, 35,313 other languages). This broadens potential graph coverage substantially; preserve relation direction and do not auto-promote to word families.

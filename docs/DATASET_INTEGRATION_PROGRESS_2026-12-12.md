@@ -212,6 +212,8 @@ The target-scoped definition audit shows that core is the safer default. Core ha
 The general normalizer now defaults to `core_with_full_fallback`: use a unique core definition where available, quarantine every duplicate core word key, and use full only for target words absent from core when the full table has exactly one row. This yields 9,629 expected unique definitions (9,587 core plus 42 fallback); 1,307 core duplicate keys and 57 full-only duplicate keys remain review-only. Explicit `core` and `full` modes remain available for comparison.
 
 
+- CatVar is marked research-only in the source manifest, and the normalizer blocks CatVar assertions from JSONL export unless an explicit OSL review override is set.
+
 **Branch safety:** `main` advanced independently by one user commit (`Add Boku Pulse neon gradient theme (#89)`). Research branch is 264 ahead / 1 behind; no merge or rebase has been performed. All research work remains isolated.
 
 

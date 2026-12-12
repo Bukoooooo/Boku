@@ -83,6 +83,7 @@ for table in table_names:
         value_hashes={name:set() for name in field_types if pa.types.is_string(pf.schema_arrow.field(name).type) or pa.types.is_large_string(pf.schema_arrow.field(name).type)}
         target_members={name:set() for name in field_types}
         metadata_counts={name:Counter() for name in field_types if name.casefold() in metadata_fields}
+        rating_value_counts=Counter()
         row_hashes=set()
         duplicate_rows=0
         row_no=0
@@ -110,7 +111,31 @@ for table in table_names:
                         stat["list_length_sum"]+=len(value)
                         stat["list_length_min"]=len(value) if stat["list_length_min"] is None else min(stat["list_length_min"],len(value))
                         stat["list_length_max"]=len(value) if stat["list_length_max"] is None else max(stat["list_length_max"],len(value))
-                        if name.casefold() in member_field_names:
+                        if table=="category_antonyms" and name in {"opposite_names","opposite_members"}:
+                            for member_index,member in enumerate(value):
+                                if not isinstance(member,str) or ":" not in member:
+                                    stat["invalid_rating_tokens"]=stat.get("invalid_rating_tokens",0)+1
+                                    review_items.append({"dataset_id":"linguabase","source_file":path,
+                                      "source_record_locator":f"row:{row_no}","source_record_hash":rh,
+                                      "reason":"Category-antonym token lacks the documented term:rating format.",
+                                      "field":name,"item_index":member_index,"status":"needs_review"})
+                                    continue
+                                form,raw_rating=member.rsplit(":",1)
+                                if not raw_rating.isdigit() or not 1<=int(raw_rating)<=7 or not form.strip():
+                                    stat["invalid_rating_tokens"]=stat.get("invalid_rating_tokens",0)+1
+                                    review_items.append({"dataset_id":"linguabase","source_file":path,
+                                      "source_record_locator":f"row:{row_no}","source_record_hash":rh,
+                                      "reason":"Category-antonym rating is not an integer from 1 through 7.",
+                                      "field":name,"item_index":member_index,"status":"needs_review"})
+                                    continue
+                                rating_value_counts[raw_rating]+=1
+                                stat["valid_rating_tokens"]=stat.get("valid_rating_tokens",0)+1
+                                if name=="opposite_members":
+                                    candidate=norm(form)
+                                    if candidate and candidate in TARGETS:
+                                        stat["target_member_occurrences"]+=1
+                                        target_members[name].add(candidate)
+                        elif name.casefold() in member_field_names:
                             for member in value:
                                 candidate=None
                                 if isinstance(member,str):
@@ -174,6 +199,7 @@ for table in table_names:
             "sha256":file_sha(local),"rows":pf.metadata.num_rows,
             "columns":list(field_types),"field_stats":field_stats,
             "metadata_value_counts":{name:dict(counts) for name,counts in metadata_counts.items()},
+            "rating_value_counts":dict(rating_value_counts),
             "duplicate_full_rows":duplicate_rows,
             "unique_full_row_hashes":len(row_hashes)
         })

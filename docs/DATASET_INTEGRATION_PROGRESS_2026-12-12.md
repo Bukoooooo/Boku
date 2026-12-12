@@ -171,3 +171,8 @@ The expanded field-level audit now covers `sense_associations.core` and `topics.
 - The topics table has 301,357 good and 69,030 maybe verdicts across target-relevant rows; content ratings include 8 X, 2,909 R, 37,463 PG-13, 75,206 PG and 254,800 G, plus one unlisted E10+ value. Do not silently interpret E10+ or expose content-rated topic material without an explicit audience policy.
 
 No lexical forms or payloads were exported. The review queue remains locator/hash-only.
+
+
+## Linguabase semantic normalization
+
+A dedicated semantic adapter is running against the core senses, ranked associations, antonyms and sense-associations tables. It adds a standalone `sense_label` assertion kind, preserves association rank and antonym axis/strength, skips all conflicting duplicate keys, and sends unmatched sense labels and malformed/self items to a locator/hash-only review queue. The broad topics table and audience labels remain deferred; neither is automatically approved or exposed.

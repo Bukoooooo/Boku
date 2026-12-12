@@ -876,8 +876,8 @@
     {
       "family_id": "decide",
       "etymological_base": "Latin decidere (cut off, determine), from de- + caedere (cut)",
-      "interpretation": "Decide derives from Latin decidere, literally cut off. Decision derives from Latin decisionem, a noun of action from decidere. Decisive follows the Latin decisivus branch; indecisive adds in- to decisive; decisiveness adds -ness; undecided is un- + decided. The family therefore contains related but distinct borrowing and English derivational paths.",
-      "review_recommendation": "Use decide as a central modern English anchor but preserve decision as a historical borrowing and the decisive/indecisive/decisiveness branches separately. Avoid inventing direct English edges from decide to every member.",
+      "interpretation": "Decide derives from Latin decidere, literally cut off. Decision derives from Latin decisionem, a noun of action from decidere. Decisive follows the Latin decisivus branch; indecisive adds in- to decisive; decisiveness adds -ness; undecided is un- + decided. The family therefore contains related but distinct borrowing and English derivational paths. Decisional is explicitly decision + -al, with decision noun as immediate base.",
+      "review_recommendation": "Use decide as a central modern English anchor but preserve decision as a historical borrowing and the decisive/indecisive/decisiveness branches separately. Avoid inventing direct English edges from decide to every member. Preserve decision#noun → decisional#adjective; do not attach decisional directly to decide.",
       "human_decision": "pending",
       "sources": [
         {
@@ -914,6 +914,11 @@
           "source_name": "Wiktionary: indecisiveness",
           "url": "https://en.wiktionary.org/wiki/indecisiveness",
           "claim": "Indecisiveness is a noun formed from indecisive + -ness."
+        },
+        {
+          "source_name": "Wiktionary: decisional",
+          "url": "https://en.wiktionary.org/wiki/decisional",
+          "claim": "Decisional is explicitly decision + -al; the immediate base is the noun decision, not the verb decide."
         }
       ]
     },

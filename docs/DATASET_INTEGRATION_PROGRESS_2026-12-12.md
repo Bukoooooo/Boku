@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-12  
 **Research branch:** `research/word-family-expansion-2026-12-09`  
-**Overall progress:** **35%**  
+**Overall progress:** **37%**  
 **Mode:** Dataset integration; manual word-family expansion is paused.
 
 ## Direction change and preservation
@@ -29,6 +29,8 @@
 | 10. Keep uncertain relationships in review queue | 3,441 MorphyNet candidate rows stored as unreviewed; 571 Boku coverage gaps stored separately | 35% |
 
 ## Completed findings
+
+- Additional MorphyNet quality scan found 18 blank-base rows, 4 self-edges, 32 reverse-pair collisions, 600 pair groups with multiple affix labels, and 1,609 pair groups with multiple POS paths. These are explicit review flags; no rows were deleted.
 
 - MorphyNet uploaded TSV: 225,131 rows; six fields; 2,189 additional rows repeat base/derived pairs with alternative recorded analyses.
 - MorphyNet-to-Boku exact case-insensitive coverage: 10,294 of 10,865 Boku vocabulary words appear as a source or target form; 571 are not found.

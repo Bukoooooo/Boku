@@ -973,3 +973,8 @@ Added `docs/CREATE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Six of fifte
 ## 2026-12-12: Educate family lexical/POS audit
 
 Added `docs/EDUCATE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Four of thirteen seed forms are active with POS metadata; nine are absent. Research separates historical French/Latin borrowings (`education`, `educator`) from transparent English derivatives and records the `education → educational → educationally` chain, the participial adjective `uneducated`, and the `mis-`/`re-` branches. No production data or `main` changes.
+
+
+## 2026-12-12: Nation family lexical/POS audit
+
+Added `docs/NATION_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Six of fifteen seed forms are active with POS metadata. The report distinguishes the historical Old French/Latin borrowing `nation`, the `national` derivative branch, Bentham's `international` coinage, and the `nationalize` / `denationalize` branches. POS and sense distinctions are retained; no production data or `main` changes.

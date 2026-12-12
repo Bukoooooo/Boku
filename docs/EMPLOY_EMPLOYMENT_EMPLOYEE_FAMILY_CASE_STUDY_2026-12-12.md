@@ -57,3 +57,14 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [unemployment](https://www.etymonline.com/word/unemployment)
 - [underemployment](https://www.etymonline.com/word/under-employment)
 - [misemployment](https://www.etymonline.com/word/misemployment)
+
+
+## Additional named-seed forms
+
+| Form | POS | Evidence / immediate base | Treatment |
+|---|---|---|---|
+| unemployable | adjective | Wiktionary records the adjective in the employ family. | Candidate un- + employable; preserve the adjective base. |
+| employability | noun | Wiktionary records the noun from employable + -ity. | Candidate employable#adjective → employability#noun. |
+| reemployment | noun | Wiktionary records the noun as re- + employment. | Prefixal noun based on employment, not directly on employ. |
+
+Sources: [employability](https://en.wiktionary.org/wiki/employability), [reemployment](https://en.wiktionary.org/wiki/reemployment), [unemployable](https://en.wiktionary.org/wiki/unemployable).

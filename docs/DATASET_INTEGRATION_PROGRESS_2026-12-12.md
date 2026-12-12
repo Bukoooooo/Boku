@@ -66,3 +66,6 @@ The inventory confirms additional unnormalized Linguabase semantic tables: anton
 ## Linguabase semantic documentation reviewed
 
 The README audit distinguishes four resource classes: axis-rated word antonyms; ranked word associations; ranked per-sense associations joined to model-generated sense labels; and topic/category grouping resources. Topic-level opposite pools are not lexical antonym edges. Before implementing adapters, the next step is aggregate data-level validation of token parsing, ranks, sense-label joins, duplicate rates, target coverage and sensitive-content flags. No new semantic table has been normalized yet.
+
+
+Linguabase safety-label documentation is now understood: sensitivity is scored 1–5 with 5 meaning less sensitive/safer; content rating is G/PG/PG-13/R/X/NR; some late-added phrases have only content ratings and null remaining scores. All scores are model estimates. Missing labels must not be treated as safe. A target-scoped aggregate audit is running to measure actual Boku coverage and distributions.

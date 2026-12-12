@@ -147,7 +147,8 @@ for table in table_names:
                                     for k in ("word","form","lemma","member","text"):
                                         if member.get(k):
                                             candidate=norm(member[k]);break
-                                if candidate and candidate in TARGETS:
+                                if candidate and candidate in TARGETS and not (
+                                    table=="categories" and name in {"members_core","members_loose"}):
                                     stat["target_member_occurrences"]+=1
                                     target_members[name].add(candidate)
                         elif status not in {"not_string_or_blank","count_mismatch"}:

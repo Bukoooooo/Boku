@@ -1944,3 +1944,16 @@ Added `docs/POOR_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 114 candidates
 ## 2026-12-12: wealth-family lexical and POS audit
 
 Added `docs/WEALTH_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 132 candidates. Only `wealth` is active and has POS metadata. No metadata-only candidates. Report records weal + -th origin, wealthy derivatives, and wealth compounds; distinguishes wealth from rich etymologically. No production changes.
+
+
+## 2026-12-12: good-family lexical and POS audit
+
+Added `docs/GOOD_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 116 candidates. Three active: `good`, `better`, `best`; all have POS metadata. Report records Old English gōd, suppletive comparative/superlative from a distinct Germanic root, goodness/goodly, and betterment from the verb. No production changes.
+
+## 2026-12-12: bad-family lexical and POS audit
+
+Added `docs/BAD_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 100 candidates. Four active: `bad`, `worse`, `worst`, `badly`; all have POS metadata. Report records uncertain bad origin and the historical suppletive worse/worst forms from the old evil/ill paradigm, plus badly/badness. No production changes.
+
+## 2026-12-12: better-family lexical and POS audit
+
+Added `docs/BETTER_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 82 candidates. Only `better` is active and has POS metadata. Report records the *bat- comparative/verb branch, betterment, and bettor as a separate homograph. No production changes.

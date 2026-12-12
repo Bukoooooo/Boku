@@ -1376,3 +1376,12 @@
 - Preserved *depend*'s French/Latin borrowing history; *dependable = depend + -able*; *independent = in- + dependent*; *independence = independent + -ence*; and *independently = independent + -ly*.
 - Kept *dependence* as a French/Medieval Latin borrowing, distinguished it from *dependency*, and documented dependent/dependant spelling and POS distinctions.
 - Recorded *dependability*'s complex source segmentation and *dependably* as a separate adverb formation. All decisions remain pending; no vocabulary, metadata, family membership, graph edge, approval, or production data changed.
+
+
+## 2026-12-12: Happy, run, and read lexical/POS coverage audit
+
+- Added [HAPPY_RUN_READ_FAMILY_LEXICAL_POS_COVERAGE_AUDIT_2026-12-12.md](HAPPY_RUN_READ_FAMILY_LEXICAL_POS_COVERAGE_AUDIT_2026-12-12.md).
+- Reconciled 24 named expected lemmas against active Boku vocabulary: 10 present with POS metadata, 14 absent (happy 2, run 5, read 7).
+- Expanded external evidence with Oxford and Cambridge POS/word-family corroboration and Etymonline formation/history records.
+- Preserved layered immediate bases, polysemy, lexicalized nouns, irregular inflection, and the two competing analyses for *unhappily*.
+- No missing vocabulary entries imported; all human decisions remain pending; no graph edges or production data changed.

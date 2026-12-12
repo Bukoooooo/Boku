@@ -808,3 +808,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Verified the immediate-base structure: `entrepreneur#noun → entrepreneurial#adj → entrepreneurially#adv`; `entrepreneurial#adj → entrepreneurialism#noun`; and the separate `entrepreneur#noun → entrepreneurship#noun` suffixal branch.
 - Exact Boku lookup: all five curated spellings are active with POS metadata. `entrepreneurism` is absent from active vocabulary and metadata and is not automatically added to the curated group.
 - Updated the lexical/POS progress index. No vocabulary, POS metadata, family memberships, graph edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Hope curated-family lexical/POS audit
+
+- Added `docs/HOPE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` for the five curated forms and the related nouns `hopefulness` and `hopelessness`.
+- Confirmed the noun-selected chain `hope#noun → hopeful#adj → hopefully#adv` and the separate chain `hope#noun → hopeless#adj → hopelessly#adv`. Morphological selection evidence rules out using the homophonous verb sense as the direct base of *hopeful*.
+- Exact Boku lookup: `hope#noun/verb`, `hopefully#adv`, and `hopeless#adj` are present. `hopeful`, `hopelessly`, `hopefulness`, and `hopelessness` are absent from active vocabulary and POS metadata.
+- Updated the lexical/POS progress index. No vocabulary, POS metadata, curated membership, graph edges, approvals, production data, or `main` changes.

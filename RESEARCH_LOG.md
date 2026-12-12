@@ -1866,3 +1866,16 @@ Added `docs/LEARN_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 125 candidate
 ## 2026-12-12: study-family lexical and POS audit
 
 Added `docs/STUDY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 148 candidates. Two active: `study`, `studied`; both have POS metadata. No metadata-only candidates. Report records Old French/Latin studium route, studious branch, student as a separate borrowing, and study compounds. No production changes.
+
+
+## 2026-12-12: love-family lexical and POS audit
+
+Added `docs/LOVE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 108 candidates. Four active: `love`, `loving`, `lover`, `lovely`; all have POS metadata. Report records Old English lufu/lufian, lover agent noun, lovely from love + -ly, loveliness from lovely + -ness, and loveless branch. No production changes.
+
+## 2026-12-12: hate-family lexical and POS audit
+
+Added `docs/HATE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 108 candidates. Only `hate` is active and has POS metadata. No metadata-only candidates. Report records Old English hatian/hete, hateful/hater/hatred branches and hate mail/crime/speech compounds. No production changes.
+
+## 2026-12-12: fear-family lexical and POS audit
+
+Added `docs/FEAR_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 80 candidates. Two active: `fear`, `fearful`; both have POS metadata. No metadata-only candidates. Report distinguishes noun/verb histories, fearful/fearless/fearsome branches, and afraid as an unrelated French/Vulgar Latin-derived adjective. No production changes.

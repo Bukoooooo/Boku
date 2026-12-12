@@ -427,3 +427,14 @@ Added a source-by-source design note to the pipeline specification. Antonyms, ra
 ### Locator-only duplicate review queue completed
 
 The duplicate audit now emits a 13,009-item review queue covering every row in each duplicated target key group (including the first row), with private source revision, source file, Parquet row locator, source-row SHA-256, reason and `needs_review` status. It contains no lexical forms or raw records. Of the 13,009 queued rows, 12,949 belong to duplicate keys with differing non-key payloads and 60 belong to duplicate keys whose non-key payloads are identical. Queue distribution: 2,639 rows each from vocabulary, associations, senses and scores_labels; 2,453 from antonyms. No row is auto-selected or approved.
+
+
+## Etymology-DB upstream release discovery (2026-12-13)
+
+The missing private export is available as a separate Parquet download linked from the upstream public repository README: `droher/etymology-db`. The upstream repository commit is `35bf42b83b5911e7778e3ed0d0837dc9d12537f9` (2023-12-05); README says the downloadable data was last generated 2023-12-05. It describes 4.2M+ etymological relationships, 2.0M+ terms, 3,300+ languages/dialects and 31 relation types. The README explicitly warns that Wiktionary-parsed rows have not been individually validated.
+
+The published data licence is CC BY-SA 3.0; the repository code is Apache-2.0. Do not use the repository's GitHub licence badge as the data licence. The documented Parquet schema has 11 columns: `term_id`, `lang`, `term`, `reltype`, `related_term_id`, `related_lang`, `related_term`, `position`, `group_tag`, `parent_tag`, `parent_position`. The group tags encode nested etymological structures and must not be flattened into ordinary pairwise family edges.
+
+Code/README cross-checks identified relation-label discrepancies to validate against the actual file: README lists `root` while the code enum uses `has_root`; README lists `has_suffix_with_root` while the code enum currently assigns the suffix-root parser `has_prefix_with_root`. Preserve observed source labels and queue unexpected values rather than silently remapping. The code's language mapping also mixes source section language names with mapped related-language names; inspect actual Parquet values before applying language filters.
+
+A dedicated workflow now attempts to download the published Parquet link on an ephemeral GitHub runner and inspect its schema, checksum, English target coverage, relation types and nested-group fields. It writes aggregate metadata only; the raw Parquet file is not committed to Boku or uploaded to the private HF repo. Etymology-DB remains blocked from normalization until the download and schema audit succeed.

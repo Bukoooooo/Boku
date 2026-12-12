@@ -1412,3 +1412,12 @@
 - Added Oxford POS/definition corroboration for educate, education, educational, educationally, educative, and re-educate; expanded historical source records.
 - Preserved Latin/French borrowing history for education, educator, educable, and educative; documented layered -al/-ly/-ity branches and participial uneducated.
 - Kept miseducation and reeducation as noun-based prefixal branches; no missing words imported and no edges approved.
+
+
+## 2026-12-12: Produce-family lexical/POS coverage audit
+
+- Added [PRODUCE_FAMILY_LEXICAL_POS_COVERAGE_AUDIT_2026-12-12.md](PRODUCE_FAMILY_LEXICAL_POS_COVERAGE_AUDIT_2026-12-12.md).
+- Reconciled all nine expected forms: eight active with POS metadata, one missing (*reproducible*).
+- Added Oxford POS/definition evidence for reproducible, reproduce, reproduction, and productive; expanded Longman and Etymonline corroboration.
+- Preserved Latin/French borrowing history for product, production, and productive; documented productivity's productive + -ity path.
+- Kept reproduction's noun-based re- + production path distinct from its alternative historical noun-of-action account; distinguished reproducible/reproduceable/reproductible. No missing word imported or edge approved.

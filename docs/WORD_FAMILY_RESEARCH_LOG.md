@@ -1207,3 +1207,11 @@
 - Confirmed *decisively* = decisive + -ly, *decisiveness* = decisive + -ness, and *indecisiveness* = indecisive + -ness. *Indecisively* is listed as a derived term but remains pending direct immediate-base verification; *decisional* remains unresolved.
 - Confirmed *movability*'s modern analysis as move + -ability while preserving movable's Old French history; confirmed *immovably* = immovable + -ly, *immovability* = immovable + -ity, *unmovable* = un- + movable, and *unmovably* = unmovable + -ly. Kept *remover* pending.
 - Added the direct source records to the primary named-family evidence ledger. All human decisions remain pending; no graph edges, seed memberships, or production data were changed.
+
+
+## 2026-12-12: Completed read-family adverb and unread sense audit
+
+- Confirmed *readably* = readable + -ly.
+- Verified *unread* = un- + read and has three POS categories: adjective (“not having been read”), verb (“undo the process of reading”), and computing noun (an unread message).
+- Updated the read-family case study and primary evidence ledger to preserve the distinct POS/sense records.
+- All human decisions remain pending; no vocabulary or graph data changed.

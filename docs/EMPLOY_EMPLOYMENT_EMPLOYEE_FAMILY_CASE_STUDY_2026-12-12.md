@@ -68,3 +68,11 @@ Online Etymology Dictionary, accessed 2026-12-12:
 | reemployment | noun | Wiktionary records the noun as re- + employment. | Prefixal noun based on employment, not directly on employ. |
 
 Sources: [employability](https://en.wiktionary.org/wiki/employability), [reemployment](https://en.wiktionary.org/wiki/reemployment), [unemployable](https://en.wiktionary.org/wiki/unemployable).
+
+
+## 2026-12-12 lexical/POS follow-up
+
+- Wiktionary gives **employable** as an English adjective formed from *employ + -able*, with a separate noun use for a person fit for employment. The adjective is the relevant base for **employability**, explicitly *employable + -ity*. Keep the noun use POS-distinct; do not attach employability to the noun meaning “an employable person.” [employable](https://en.wiktionary.org/wiki/employable) · [employability](https://en.wiktionary.org/wiki/employability)
+- **Reemployment** is explicitly *re- + employment*, confirming a noun-based prefix branch rather than a direct *employ → reemployment* edge. [reemployment](https://en.wiktionary.org/wiki/reemployment)
+- The present checks do not independently establish the exact immediate base for **unemployable**; retain the existing candidate status pending a direct entry-level check.
+- No graph edge or human decision was approved.

@@ -709,3 +709,10 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Added `docs/PRODUCE_FAMILY_REPRODUCTIVE_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` for `reproductive`, `reproductively`, `reproduction`, `reproductible`, `reproducibility`, `reproducible`, and `reproduceable`.
 - Preserved the two immediate-base analyses for `reproduction` (re- + production versus noun of action from reproduce), the adjective/adverb chain `reproductive → reproductively`, and the distinct `reproductible` / `reproduceable` analyses.
 - Exact Boku lookup: `reproduction#noun` and `reproduce#verb` are present; the other checked forms are absent from active vocabulary and POS metadata. Updated the lexical validation handoff to close this targeted follow-up. No entries, edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Necessary-family exact dataset reconciliation
+
+- Extended `docs/NECESSARY_FAMILY_LEXICAL_SPOT_CHECK_2026-12-12.md` with exact active-vocabulary/POS lookups for all eight seed lemmas plus `necessitousness`.
+- Confirmed `necessary#adjective/noun`, `necessarily#adverb`, `unnecessary#adjective`, and `necessity#noun` are active; `necessitate`, `necessitous`, `necessitously`, `unnecessariness`, and `necessitousness` are absent from active vocabulary and POS metadata.
+- Preserved the warning that shared Latin `necessitas` does not establish a modern direct English `necessity → necessitate` edge. Updated the lexical validation handoff. No words, edges, approvals, production data, or `main` changes.

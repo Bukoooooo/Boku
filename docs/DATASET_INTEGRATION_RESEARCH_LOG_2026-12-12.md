@@ -26,7 +26,7 @@ The private repository contains 190 indexed files across eight collections, with
 | Linguabase | 73 | 13 related tables, 22 Parquet files across core/full tiers, plus paired compressed TSV exports. Core/full tiers overlap. | Definitions, familiarity, sense labels, semantic associations, topics, broad family candidates and word coverage. |
 | MorphoSeg English | 7 | Train 291,315; validation 36,417; test 36,421; extra val file 28,398. The extra val schema has only word and segments. | Segmentation alternatives, segment roles/POS, underlying segments and source metadata. |
 | MorphyNet | 2 | Derivational TSV: 225,131 data rows, six columns, no header. No inflectional file is included in this private copy. | Directed derivational edges with base/derived POS, affix and relation type. |
-| Open English WordNet | 73 | 128,009 headword keys, 107,526 synset keys and 39 frame keys in this snapshot. Exact upstream release is not yet confirmed. | Sense-level definitions, POS, synonyms and semantic relations. |
+| Open English WordNet | 73 | 128,009 headword keys, 107,519 synset keys and 39 frame keys in this snapshot. Exact upstream release is not yet confirmed. | Sense-level definitions, POS, synonyms and semantic relations. |
 | UniMorph English | 6 | eng: 652,477 rows; eng.args: 115,523; eng.derivations.tsv: 225,130; eng.segmentations: 649,594. These are different tables, not one interchangeable record set. | Inflection paradigms/features, derivation candidates and morphological segmentations. |
 
 ### Linguabase Parquet row counts
@@ -255,3 +255,17 @@ The structural audit's UniMorph header detector was also corrected after noticin
 - Relation review queue stores hashes and row locators only.
 - Normalization preview defaults to aggregate-only output; JSONL assertion writing requires an explicit ASSERTION_JSONL path.
 - The assertion schema passes Draft 2020-12 schema validation plus positive and negative self-tests.
+
+
+## Open English WordNet nested structure
+
+The nested JSON inspection covered all 45 synset category files and 27 entry files in the private snapshot:
+- 128,009 lexical-entry keys across entry JSON files.
+- 107,519 synset records across category JSON files.
+- 39 verb-frame records.
+- Entry records contain POS-keyed sense lists; each sense carries an identifier and synset identifier.
+- Synset records contain definitions, examples, members, ILI identifiers, POS, and relation fields.
+
+Relation fields present in the private synset snapshot include hypernym, part/substance/member meronymy, entails, causes, similar, also, attribute, domain topic/region, and exemplifies. Their field-presence counts are recorded in the nested schema audit. WordNet is therefore suitable for sense-linked definitions and typed semantic relations, but not as a derivational morphology source.
+
+The normalizer now joins lexical senses to synset definitions and preserves both sense and synset identifiers. It also has a synset-relation adapter that resolves source and target synsets to their lexical senses before emitting semantic-relation candidates. This avoids flattening a synset-level relation into unqualified word-only edges. The adapter retains source POS, sense IDs, synset IDs, relation type and source-file provenance. All outputs remain unreviewed candidates.

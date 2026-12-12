@@ -417,3 +417,8 @@ Payload comparison shows these are not safe to collapse automatically:
 A further 756 target words have duplicated antonym `(word, axis)` keys; all 756 are among the 1,307 words duplicated in the other four tables. The table-level duplicate pattern is strongly correlated, but the cause is not yet established. Preserve source rows and row locators; do not select an arbitrary first/last record or join these tables naively.
 
 The next step is a locator-only duplicate review queue (dataset revision, file, row number, row hash and reason, no lexical forms) so conflicting rows can be reconciled against the private snapshot. The normalizer does not yet adapt these semantic tables, so this finding blocks any claim that Linguabase semantic coverage is ready for import.
+
+
+## Provisional Linguabase semantic adapter contract
+
+Added a source-by-source design note to the pipeline specification. Antonyms, ranked associations, sense associations, sense inventories, per-word safety labels and topic/category pools each require distinct representations. The current assertion schema can preserve some relation attributes through `source_fields`, but new assertion kinds/sidecars are needed for sense inventories, word metadata and topic groups. No new Linguabase semantic assertions are being emitted until duplicate-key and sense-label issues are reconciled.

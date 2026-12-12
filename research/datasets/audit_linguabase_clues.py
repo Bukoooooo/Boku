@@ -59,6 +59,10 @@ def audit_tier(tier):
     main_words = set()
     other_words = set()
     meanings_per_word = Counter()
+    main_rows = 0
+    other_meaning_rows = 0
+    missing_meaning_rows = 0
+    missing_meaning_words = set()
     key_counts = Counter()
     first_signatures = {}
     first_queue_item = {}
@@ -90,8 +94,13 @@ def audit_tier(tier):
             meaning = norm(data["meaning"][i])
             if meaning == "main":
                 main_words.add(key_word)
-            else:
+                main_rows += 1
+            elif meaning:
                 other_words.add(key_word)
+                other_meaning_rows += 1
+            else:
+                missing_meaning_words.add(key_word)
+                missing_meaning_rows += 1
             meanings_per_word[key_word] += 1
 
             senses = data["senses"][i] or []
@@ -187,7 +196,10 @@ def audit_tier(tier):
         "target_words_with_main_row": len(main_words),
         "target_words_with_non_main_rows": len(other_words),
         "target_words_with_only_non_main_rows": len(other_words - main_words),
-        "main_rows": sum(1 for _ in []),  # replaced below using aggregate counters
+        "target_words_with_missing_meaning_rows": len(missing_meaning_words),
+        "main_rows": main_rows,
+        "other_meaning_rows": other_meaning_rows,
+        "missing_meaning_rows": missing_meaning_rows
         "unique_word_meaning_keys": len(key_counts),
         "duplicate_word_meaning_keys": sum(v > 1 for v in key_counts.values()),
         "duplicate_rows": sum(v for v in key_counts.values() if v > 1),

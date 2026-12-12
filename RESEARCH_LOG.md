@@ -1467,3 +1467,16 @@ Added `docs/SEND_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 76 candidates.
 ## 2026-12-12: spend-family lexical and POS audit
 
 Added `docs/SPEND_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 86 candidates. Three active: `spend`, `spending`, `spendthrift`; all have POS metadata. No metadata-only candidates. Report distinguishes spent and spender as absent, spendthrift as compound, and over/under/misspend prefixed verbs. No production changes.
+
+
+## 2026-12-12: swing-family lexical and POS audit
+
+Added `docs/SWING_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 75 candidates. Only `swing` is active and has POS metadata. No metadata-only candidates. Report records swing/swung, swinger as agent noun, and compounds; deeper root remains uncertain. No production changes.
+
+## 2026-12-12: stick-family lexical and POS audit
+
+Added `docs/STICK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 85 candidates. Three active: `stick`, `stuck`, `sticky`; all have POS metadata. No metadata-only candidates. Report distinguishes inflection, sticker, sticky/-iness and compounds. No production changes.
+
+## 2026-12-12: strike-family lexical and POS audit
+
+Added `docs/STRIKE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 85 candidates. Only `strike` is active and has POS metadata. No metadata-only candidates. Report distinguishes strike/struck/stricken, striker and lexicalized strike compounds. No production changes.

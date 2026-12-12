@@ -211,6 +211,11 @@ def main():
 
     counts = Counter()
     relation_counts = Counter()
+    candidate_form_hashes = set()
+    candidate_form_hashes_by_side = {"subject":set(),"related":set()}
+    candidate_form_hashes_by_relation = {}
+    candidate_single_token_hashes = set()
+    candidate_multiword_hashes = set()
     review = []
     failures = []
     jsonl = open(args.jsonl,"w",encoding="utf-8") if args.jsonl else None
@@ -260,7 +265,23 @@ def main():
                 counts["schema_validation_failures"] += 1
                 continue
             counts["candidate_assertions"] += 1
-            relation_counts[str(record["reltype"] or "unknown")] += 1
+            relation_type=str(record["reltype"] or "unknown")
+            relation_counts[relation_type] += 1
+            if not structural:
+                for side,form,language in (
+                    ("subject",record["term"],record["lang"]),
+                    ("related",record["related_term"],record["related_lang"])
+                ):
+                    normalized=norm(form)
+                    if norm(language)=="english" and normalized and normalized not in targets:
+                        form_hash=sha256_text(normalized)
+                        candidate_form_hashes.add(form_hash)
+                        candidate_form_hashes_by_side[side].add(form_hash)
+                        candidate_form_hashes_by_relation.setdefault(side+":"+relation_type,set()).add(form_hash)
+                        if len(normalized.split())>1:
+                            candidate_multiword_hashes.add(form_hash)
+                        else:
+                            candidate_single_token_hashes.add(form_hash)
             if subject_target and related_target:
                 counts["both_endpoints_in_boku_scope"] += 1
             elif subject_target:
@@ -300,6 +321,17 @@ def main():
         "candidate_assertions":counts["candidate_assertions"],
         "counts":dict(sorted(counts.items())),
         "relation_type_counts":dict(sorted(relation_counts.items())),
+        "candidate_endpoint_form_counts":{
+            "unique_non_target_english_forms_union":len(candidate_form_hashes),
+            "unique_non_target_english_subject_forms":len(candidate_form_hashes_by_side["subject"]),
+            "unique_non_target_english_related_forms":len(candidate_form_hashes_by_side["related"]),
+            "single_token_non_target_english_forms":len(candidate_single_token_hashes),
+            "multiword_non_target_english_forms":len(candidate_multiword_hashes),
+            "unique_non_target_english_forms_by_endpoint_and_relation":{
+                key:len(values) for key,values in sorted(candidate_form_hashes_by_relation.items())
+            },
+            "interpretation":"Unique normalized English endpoint forms outside the Boku target set, counted by source endpoint and relation type. Hash counts only; no forms exported. These are unreviewed candidates, not approved dictionary headwords."
+        },
         "review_queue_items":len(review),
         "schema_validation_failures":len(failures),
         "jsonl_written":bool(args.jsonl),

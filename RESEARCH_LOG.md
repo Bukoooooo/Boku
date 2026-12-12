@@ -730,3 +730,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Added `docs/PARTICIPIAL_FORMS_POS_SENSE_RECONCILIATION_2026-12-12.md` for `educated`, `differentiated`, `unread`, `underwritten`, and `recreated`.
 - Confirmed `educated` is active with adjective+verb POS; `differentiated` is active with adjective POS only, while the external lexical entry also lists its verb-form use; `unread`, `underwritten`, and `recreated` are absent from active vocabulary and metadata.
 - Updated the durable validation handoff to record completion of the 483-word full coverage revalidation and the targeted participial check. No POS records, vocabulary, graph edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Word-level morphology annotation coverage and validation contract
+
+- Added `docs/BOKU_WORD_MORPHOLOGY_ANNOTATION_COVERAGE_AND_VALIDATION_CONTRACT_2026-12-12.md` after scanning all `word-metadata.json` entries.
+- Found exactly two morphology objects (`beautiful` and `beautifully`), both marked verified; checked all segment offsets against exact spellings and confirmed the layered adjective-to-adverb sequence.
+- Documented why visual spelling chunks, morphological segmentation, derivational edges, family membership, and inflection must remain separate. Proposed a schema/validator/test sequence before expanding annotations.
+- Updated `docs/LEXICAL_POS_VALIDATION_PROGRESS_2026-12-12.md`. No metadata, vocabulary, edges, approvals, production data, website branch, or `main` changes.

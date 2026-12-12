@@ -38,6 +38,7 @@
 | Perform curated family | `PERFORM_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 | Inform curated family | `INFORM_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 | Predict curated family | `PREDICT_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
+| Responsible curated family | `RESPONSIBLE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` |
 
 The reports above address the high-priority examples in `NAMED_FAMILY_RESEARCH_COVERAGE_AND_NEXT_AUDIT_2026-12-12.md`. They are targeted checks, not a claim that every member of every named family has been exhaustively reviewed.
 
@@ -124,3 +125,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Predict curated-family follow-up
 
 `PREDICT_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks the six curated forms and related derivatives. It preserves the key chronology that *prediction* predates the English verb *predict*, the possible back-formation history of *predict*, and the layered chains through *predictable* and *unpredictable*. Exact Boku lookup finds *predict*, *prediction*, *predictable*, and *unpredictable* active; *predictably* and *unpredictably* are absent. No words, metadata, edges, approvals, production data, or `main` changes.
+
+
+## Responsible curated-family follow-up
+
+`RESPONSIBLE_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks the five curated forms plus *irresponsibility*. It preserves the French/Latin history of *responsible*, the distinct immediate bases for *responsibility* and *irresponsibility*, and the assimilated negative prefix *ir-*. Exact Boku lookup finds *responsible*, *responsibility*, and *irresponsible* active; *responsibly*, *irresponsibly*, and *irresponsibility* are absent. No words, metadata, edges, approvals, production data, or `main` changes.

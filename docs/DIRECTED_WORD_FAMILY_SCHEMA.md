@@ -117,6 +117,7 @@ The case studies show that a single generic `derivation` label is not sufficient
 | `blend` | `work + alcoholic → workaholic` | Preserve blend source and analogical model. |
 | `loan_translation` | Old English `underwrite`, modeled on Latin `subscribere` | Record the English morphemes and the source-language model separately. |
 | `analogical_formation` | `belief` spelling influenced by `believe` | A spelling/formation note is not automatically a direct derivational edge. |
+| `complex_suffixation` / `alternative_bracketing` | `learnability` = learn + -ability; `workability` = work + -ability; `playability` = play + -ability or playable + -ity | Preserve source-supported alternative segmentations and the exact immediate base; do not mechanically split every -ability word into -able + -ity. |
 
 Historical borrowing should remain a separately labelled relation layer, not be presented as productive English derivation. Examples include `creation`, `creator`, `education`, `educator`, `connection`, `movement`, `decision`, `possibility`, `information`, and `formation`. A source may show that two English words share a Latin base without showing that one English lemma was formed from the other.
 
@@ -129,7 +130,9 @@ The source audit also repeatedly found that a target's immediate base differs fr
 - `unhappy → unhappiness`, not `happy → unhappiness`.
 - `successful → unsuccessful`, then `unsuccessful → unsuccessfully`.
 
-Therefore, the edge model should retain the exact immediate base and avoid generating a flattened all-to-anchor family tree. The subtype proposal is a design recommendation only; it does not change the current graph schema or approve any candidate edges.
+Therefore, the edge model should retain the exact immediate base and avoid generating a flattened all-to-anchor family tree. A recurring suffix-boundary issue is **-ability**. Sources do not always analyze these forms as adjective + -ity: Wiktionary explicitly gives *learnability* = learn + -ability and *workability* = work + -ability; *playability* has competing analyses (play + -ability or playable + -ity); *usability* likewise has competing segmentations. The data model should permit a single complex suffix or multiple source-attributed analyses, rather than forcing one universal split. Un- forms may attach to the resulting noun (*unworkability* = un- + workability), which is a different immediate base from the verb.
+
+The subtype proposal is a design recommendation only; it does not change the current graph schema or approve any candidate edges.
 
 ## 4. Family boundaries are explicit records
 

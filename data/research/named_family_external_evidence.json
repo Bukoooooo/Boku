@@ -1572,6 +1572,41 @@
           "source_name": "Wiktionary: reorganizational",
           "url": "https://en.wiktionary.org/wiki/reorganizational",
           "claim": "Reorganizational is an adjective formed from reorganization + -al."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: organize",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/organize",
+          "claim": "Confirms verb POS, inflectional forms, and Middle English borrowing history from Medieval Latin organizare, Latin organum."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: organizer",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/organizer",
+          "claim": "Confirms organizer noun POS and the organize word-family association."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: organizational",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/organizational",
+          "claim": "Confirms adjective POS and word-family association with organize and organization."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: organizationally",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/us/definition/english/organizationally",
+          "claim": "Confirms adverb POS and word-family association."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: disorganization",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/disorganization",
+          "claim": "Confirms noun POS and British spelling variant disorganisation."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: reorganize",
+          "url": "https://www.oxfordlearnersdictionaries.co.uk/definition/english/reorganize",
+          "claim": "Confirms verb POS, transitive/intransitive use, and British spelling reorganise."
+        },
+        {
+          "source_name": "Oxford Advanced Learner's Dictionary: organized",
+          "url": "https://www.oxfordlearnersdictionaries.com/us/definition/english/organized",
+          "claim": "Confirms adjective POS, distinct from verb participle uses, and word-family contrast with disorganized."
         }
       ]
     },

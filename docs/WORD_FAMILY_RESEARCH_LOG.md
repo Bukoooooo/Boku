@@ -1148,3 +1148,11 @@
 - Confirmed all 254 unique curated member words across all 40 groups are mentioned in their mapped research notes.
 - This is documentation coverage only. Individual words may still be marked as borrowings, inflections, participles, rare/technical forms, or unresolved candidates; mention does not equal source adjudication or graph approval.
 - No curated membership or production data changed.
+
+
+## 2026-12-12: Full named-seed lemma documentation coverage and source count refresh
+
+- Ran exact-token coverage checks across all 31 named-family case-study mappings: all 332 expected seed lemmas are now mentioned in their corresponding research notes.
+- Revalidated both structured evidence ledgers: 31 named-family notes with 258 source records, plus 24 curated-only notes with 98 source records.
+- Combined total: 55 family-specific notes and 356 source records. All 55 human decisions remain pending.
+- The checks measure documentation/source coverage only; they do not establish that every form is a valid lemma, approve any edge, or authorize production import.

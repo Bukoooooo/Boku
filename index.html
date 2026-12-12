@@ -4683,12 +4683,21 @@ $('collectionAddSelected').addEventListener('click',()=>openCollectionPicker([..
 $('collectionClearSelection').addEventListener('click',()=>{collectionSelection.clear();render()});
 $('collectionSelectPage').addEventListener('click',()=>{document.querySelectorAll('#wordList [data-collection-select]').forEach(input=>{collectionSelection.add(input.dataset.collectionSelect);input.checked=true});updateCollectionSelection()});
 $('wordList').addEventListener('change',e=>{const input=e.target.closest('[data-collection-select]');if(!input)return;if(input.checked)collectionSelection.add(input.dataset.collectionSelect);else collectionSelection.delete(input.dataset.collectionSelect);updateCollectionSelection()});
-$('collectionGrid').addEventListener('click',e=>{const button=e.target.closest('[data-open-collection]');if(button){openCollectionStudyPage(button.dataset.openCollection)}});
+
 $('collectionStudyClose').addEventListener('click',closeCollectionStudyPage);
 $('collectionStudyCards').addEventListener('click',e=>{const remove=e.target.closest('[data-collection-remove]');if(!remove)return;const [id,word]=remove.dataset.collectionRemove.split('|');const c=customCollections.find(x=>x.id===id);if(c)c.words=c.words.filter(x=>x!==word);persist();if(c)openCollectionStudyPage(c.id)});
 $('collectionStudyRename').addEventListener('click',()=>{const c=customCollections.find(x=>x.id===activeCollectionId);if(!c)return;const name=prompt('Rename collection:',c.name);if(name&&name.trim()){c.name=name.trim();persist();openCollectionStudyPage(c.id);renderCollections()}});
 $('collectionStudyDelete').addEventListener('click',()=>{const c=customCollections.find(x=>x.id===activeCollectionId);if(!c)return;if(confirm('Delete "'+c.name+'" and its collection list?')){customCollections=customCollections.filter(x=>x.id!==c.id);closeCollectionStudyPage();persist();renderCollections()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('collectionStudyPage').classList.contains('hidden'))closeCollectionStudyPage()});
+</script>
+<script>
+// Keep collection opening independent of the grid's render lifecycle.
+document.addEventListener('click',event=>{
+ const card=event.target.closest('[data-open-collection]');
+ if(!card)return;
+ event.preventDefault();
+ if(typeof openCollectionStudyPage==='function')openCollectionStudyPage(card.dataset.openCollection);
+});
 </script>
 <script>
 if ('serviceWorker' in navigator) {

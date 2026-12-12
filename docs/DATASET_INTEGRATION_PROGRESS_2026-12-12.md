@@ -30,6 +30,8 @@ This percentage measures research and pipeline readiness, not the percentage of 
 
 - Linguabase clues core/full coverage and quality audit completed and artifact verified: 10,893 core target words, 10,992 full, one missing from both; 15,295 locator/hash-only duplicate/outlier review items.
 
+- Consolidated locator/hash-only review queue index published at `docs/DATASET_REVIEW_QUEUE_INDEX_2026-12-13.md`; queue totals are separate scopes and must not be added together.
+
 ## In progress
 
 - General Boku-scoped normalization preview completed successfully in run `49038572284`: 771,594 candidate assertions for 10,993 target words; schema validation and artifact upload passed. Aggregate-only output, no JSONL and no production import.

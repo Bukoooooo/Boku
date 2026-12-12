@@ -1224,3 +1224,10 @@
 - Confirmed *uncaring* = un- + caring. Kept *carer* pending a direct lexical source check.
 - Confirmed *helpfully* = helpful + -ly, *helpfulness* = helpful + -ness, *helplessly* = helpless + -ly, *helplessness* = helpless + -ness, and *unhelpful* = un- + helpful. Oxford confirms *unhelpfully* as an adverb; its exact immediate formation and *unhelpfulness*'s immediate-base line remain pending direct checks.
 - Recorded the source rows in the primary named-family evidence ledger. All human decisions remain pending; no graph edges, seed memberships, or production data changed.
+
+
+## 2026-12-12: Corrected learnability bracketing and verified learned derivatives
+
+- Wiktionary explicitly analyzes *learnability* as learn + -ability, not learnable + -ity. Updated the immediate-base analysis accordingly.
+- Verified *learnedness* = learned + -ness and *learnedly* = learned + -ly.
+- Updated the learn-family case study and primary evidence ledger. All human decisions remain pending.

@@ -41,7 +41,7 @@ def doc_audit(path):
         "headings": [x.strip("# ").strip() for x in text.splitlines()
                      if x.lstrip().startswith("#")][:25],
         "licence_indicators": sorted(set(re.findall(
-            r"CC[- ]BY[- ]SA(?:[- ]\d(?:\.\d)?)?|CC0|MIT|Apache[- ]2\.0|GPL|ODbL|Public Domain|Creative Commons|Wikimedia",
+            r"CC[- ]BY[- ]SA(?:[- ]\d(?:\.\d)?)?|CC0|\\bMIT\\b|Apache[- ]2\.0|GPL|ODbL|Public Domain|Creative Commons|Wikimedia|Open Software License(?: version)? 1\.1|OSL[- ]1\.1",
             text, re.I))),
         "attribution_mentioned": bool(re.search(r"attribution|citation|cite", text, re.I)),
         "share_alike_mentioned": bool(re.search(r"share.?alike", text, re.I)),

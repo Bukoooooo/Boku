@@ -1337,3 +1337,16 @@ Added `docs/RIDE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 81 candidates.
 ## 2026-12-12: rise-family lexical and POS audit
 
 Added `docs/RISE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 82 candidates. Seven active: `rise`, `rose`, `risen`, `rising`, `arise`, `sunrise`, `sunset`; all have POS metadata. Report distinguishes rose homonyms, arise and sunrise formation, and flags sunset as a false-positive control. No production changes.
+
+
+## 2026-12-12: lay-family lexical and POS audit
+
+Added `docs/LAY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 90 candidates. Nine active entries include `lay`, `laid`, `laying`, `layer`, `layout` plus four unrelated controls (`relate`, `related`, `relation`, `relative`); all have POS metadata. Report separates lay (cause to lie), lie's past tense lay, the unrelated lay adjective/noun, and Latin relation lookalikes. No production changes.
+
+## 2026-12-12: lie-family lexical and POS audit
+
+Added `docs/LIE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 82 candidates. Nine active entries: `lie`, `lay`, `lying`, `liar`, `lieutenant`, `belie`, `belief`, `believer`, `believing`; all have POS metadata. Report separates the two lie verbs (falsehood vs recline), distinguishes lay/lain, and flags lieutenant/belief-branch false positives. No production changes.
+
+## 2026-12-12: lead-family lexical and POS audit
+
+Added `docs/LEAD_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 93 candidates. Four active: `lead`, `leading`, `leader`, `leadership`; all have POS metadata. `misleading` is metadata-only (adjective). Report separates lead (guide) from lead (metal), with pronunciation/sense distinctions and the leader/leadership derivation chain. No production changes.

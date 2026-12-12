@@ -1259,3 +1259,16 @@ Added `docs/BUILD_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 65 candidates
 ## 2026-12-12: bring-family lexical and POS audit
 
 Added `docs/BRING_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 67 candidates. Only `bring` is active and has POS metadata. No metadata-only candidates. Report records brought/brought irregular forms and warns against overgenerating phrasal verb derivatives. No production changes.
+
+
+## 2026-12-12: write-family lexical and POS audit
+
+Added `docs/WRITE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 89 candidates. Five active: `write`, `written`, `writing`, `writer`, `handwriting`; all have POS metadata. Report distinguishes irregular inflection, direct agent noun, compound branches, and phrase-derived forms. No production changes.
+
+## 2026-12-12: draw-family lexical and POS audit
+
+Added `docs/DRAW_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 76 candidates. Nine active: `draw`, `drew`, `drawn`, `drawing`, `drawer`, `drawers`, `drawback`, `withdraw`, `withdrawal`; all have POS metadata. Report records the draw/drew/drawn paradigm, the withdraw compound, and downstream withdrawal noun. No production changes.
+
+## 2026-12-12: cut-family lexical and POS audit
+
+Added `docs/CUT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 88 candidates. Four active: `cut`, `cutting`, `cutter`, `cutoff`; all have POS metadata. Report notes the invariant cut paradigm, cutter agent noun, and phrasal compounds. No production changes.

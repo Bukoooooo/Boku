@@ -353,3 +353,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 | Necessary-family missing derivatives POS follow-up | `NECESSARY_FAMILY_MISSING_DERIVATIVES_POS_FOLLOWUP_2026-12-12.md` |
 
 | Beauty-family missing derivatives POS follow-up | `BEAUTY_FAMILY_MISSING_DERIVATIVES_POS_FOLLOWUP_2026-12-12.md` |
+
+
+## Create-family recreate / recreation / procreate follow-up
+
+`CREATE_RECREATE_PROCREATE_SENSE_DIRECTION_FOLLOWUP_2026-12-12.md` separates the two *recreate* verb senses and the leisure versus re-creation noun senses. It confirms `recreational = recreation + -al` from the leisure/refreshment noun, while preserving the unresolved back-formation/Latin-origin alternatives for *procreate*. *Procreative* is supported as *procreate + -ive*. No lexical/POS metadata, family memberships, graph edges, approvals, or production data changed.

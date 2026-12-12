@@ -1324,3 +1324,16 @@ Added `docs/THROW_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 60 candidates
 ## 2026-12-12: fly-family lexical and POS audit
 
 Added `docs/FLY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 77 candidates. Three active: `fly`, `flies`, `flying`; all have POS metadata. No metadata-only candidates. Report disambiguates the two historical verbs fly (soar/flee) and the insect noun, with distinct modern paradigms. No production changes.
+
+
+## 2026-12-12: drive-family lexical and POS audit
+
+Added `docs/DRIVE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 89 candidates. Six active: `drive`, `drove`, `driven`, `driving`, `driver`, `driveway`; all have POS metadata. Report records drive/drove/driven, driver agent noun, driveway compound and phrasal forms. No production changes.
+
+## 2026-12-12: ride-family lexical and POS audit
+
+Added `docs/RIDE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 81 candidates. Three active: `ride`, `riding`, `rider`; all have POS metadata. Report distinguishes verbal riding from the unrelated Yorkshire district noun and documents compounds. No production changes.
+
+## 2026-12-12: rise-family lexical and POS audit
+
+Added `docs/RISE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 82 candidates. Seven active: `rise`, `rose`, `risen`, `rising`, `arise`, `sunrise`, `sunset`; all have POS metadata. Report distinguishes rose homonyms, arise and sunrise formation, and flags sunset as a false-positive control. No production changes.

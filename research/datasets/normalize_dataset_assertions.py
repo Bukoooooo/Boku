@@ -543,7 +543,7 @@ def open_wordnet_definitions():
                     combined=json.dumps({"lemma":lemma,"pos":pos,"sense":sense,
                                          "synset":record},ensure_ascii=False)
                     emit(make_assertion("open_english_wordnet",path,
-                        f"{lemma}:{pos}:{sense_index}:{synset_id}",combined,
+                        f"entry_index:{entry_index}:pos:{pos}:sense:{sense_index}:synset:{synset_id}",combined,
                         "lexical_definition",lemma,
                         definition={"text":definition_text,"language":"en",
                                     "sense_id":sense.get("id",""),"source_pos":pos},

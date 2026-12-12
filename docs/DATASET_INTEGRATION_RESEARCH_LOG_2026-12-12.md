@@ -762,3 +762,15 @@ Pinned-source documentation confirms the Linguabase grouping tables have distinc
 - **topics** (373,382 rows): grouping/Connections-style source, single-tier. README says the same (headword,sense) pair may recur when the same idea came from more than one source topic; preserve row identity and do not collapse by headword/sense. Keep verdict, quality score, content rating and audience metadata attached. Ratings and quality signals are model estimates.
 
 The grouping schema audit previously attempted JSON parsing for category member strings, which contradicted the README. It has been corrected to use CSV-aware parsing, compare the full member count with n_members, and withhold mismatched rows from target-coverage metrics while adding locator/hash-only review items. The new run will establish whether CSV quoting resolves the internal-comma ambiguity; no raw category labels or member strings are exported.
+
+
+## Unique candidate endpoint forms and semantic sense reconciliation (2026-12-13)
+
+General normalization run 49040929969 passed with 771,594 schema-valid assertions and added privacy-safe unique endpoint-form metrics. Across derivation, inflection and broad-family assertions it found 144,163 unique normalized non-target forms. Breakdown: MorphyNet derivation 85,977 (22 multiword), UniMorph derivation 85,977 (same lineage, not additional independent forms), UniMorph inflection 11,220 (one multiword), Linguabase core target-anchor family 71,493 (14,594 multiword), and CatVar family candidates 8,030 (three multiword). Unique by assertion kind: 85,977 derivation, 11,220 inflection and 73,145 broad family. Overlap between kinds: 1,206 derivation/inflection; 17,161 derivation/family; 8,852 inflection/family. The broad-family pool includes 58,548 single-token forms and 14,597 multiword forms across Linguabase and CatVar. Counts are hashes only; no candidate forms were exported or approved.
+
+Linguabase semantic normalization run 49039638506 passed with zero schema failures and 3,122,884 assertions: 769,764 axis-specific antonyms, 1,195,453 ranked associations, 1,103,274 sense associations and 54,393 sense labels. The 27,577-item review queue distinguishes:
+- 4,214 rows whose sense label does not occur in an unambiguous word-sense inventory (true mismatch candidates).
+- 10,314 rows blocked because the word's sense inventory is duplicated: 9,667 labels occur in the union of conflicting duplicate rows but cannot be trusted; 647 occur in none of those rows.
+- 4,255 duplicated (word,sense) association keys, 2,639 duplicated sense word keys, 2,639 duplicated association word keys, and 2,453 duplicated (word,axis) antonym keys, plus within-row duplicate/self items.
+
+The earlier 14,528 unmatched-sense count mixed true mismatches with duplicated-inventory blockers. The new run separates those categories; no conflicting payloads are unioned or selected. All semantic annotations remain unapproved, and the review artifact contains only source locators, hashes and reason codes.

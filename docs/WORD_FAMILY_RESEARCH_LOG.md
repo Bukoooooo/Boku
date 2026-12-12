@@ -1163,3 +1163,10 @@
 - Added `data/research/word_family_lexical_coverage_audit.json`, joining 483 unique words from the 31 named-family seed groups and 40 curated groups with active vocabulary presence, metadata presence, POS, morphology verification, family membership, and pending review status.
 - Revalidated the snapshot: 332 named expected lemmas (148 active / 184 absent), 254 curated unique words (188 active / 66 absent), 10,865 vocabulary rows, 11,422 metadata entries, 557 metadata-only records, zero active vocabulary words missing metadata, and two verified morphology entries.
 - All 483 records remain `human_decision: pending` and `review_status: not_adjudicated`. This is a read-only research snapshot, not an import or approval list.
+
+
+## 2026-12-12: Completed necessary-family rare derivative checks
+
+- Verified *necessitous* as necessity + -ous (after Middle French *nécessiteux*), *necessitously* as necessitous + -ly, and *unnecessariness* as unnecessary + -ness.
+- These are rare/archaic or low-frequency forms; documented their POS and immediate bases and flagged them as low-priority learner-dictionary candidates.
+- Updated the boundary follow-up and primary evidence ledger. The MorphyNet necessity → necessitate candidate remains pending; no edge was approved.

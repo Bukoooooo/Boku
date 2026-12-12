@@ -642,9 +642,9 @@ def linguabase_family_candidates():
                     continue
                 source_metrics["linguabase_family_relations_seen"]+=1
                 if anchor_in_scope:
-                    source_metrics["linguabase_family_anchor_rows_in_scope"]+=1
+                    source_metrics["linguabase_family_target_anchor_edges"]+=1
                 else:
-                    source_metrics["linguabase_family_target_linked_external_rows"]+=1
+                    source_metrics["linguabase_family_external_anchor_target_edges"]+=1
                 raw=json.dumps([word,relative],ensure_ascii=False)
                 emit(make_assertion("linguabase",path,
                     f"{row_no}:relative:{relative_index}",raw,"family_candidate",word,

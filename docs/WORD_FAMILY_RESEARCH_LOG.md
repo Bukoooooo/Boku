@@ -1190,3 +1190,11 @@
 
 - Verified *developmentally* = developmental + -ly, *managerially* = managerial + -ly, and *unmanageable* = un- + manageable using Wiktionary's explicit etymology trees.
 - Updated both family case studies and the primary evidence ledger. All decisions remain pending; no active vocabulary or graph data changed.
+
+
+## 2026-12-12: Resolved play/work family segmentation and compound forms
+
+- Verified *playfully* = playful + -ly, *playfulness* = playful + -ness, and *playmate* = play + mate (compound).
+- Confirmed *playability* has two Wiktionary analyses: play + -ability or playable + -ity. Kept both rather than forcing one immediate base.
+- Verified *workability* = work + -ability, *unworkability* = un- + workability, *workwoman* = work + -woman (compound), and *workless* = work + -less.
+- Updated both case studies and the primary evidence ledger. No active data changed; all decisions remain pending.

@@ -344,3 +344,32 @@ The private-source inventory artifact at revision `7251b0194967b607fb8126efce2d0
 The current normalizer does **not** yet adapt these tables. The source manifest lists Linguabase antonyms, associations, topics and sense associations as available features, so implementation coverage currently lags the inventory/manifest. These tables must not be treated as interchangeable: word-level antonyms, broad associations, sense-specific associations, topic membership and category-level opposites are different relation families.
 
 A dedicated documentation-only audit has been added to read the relevant private README sections (columns, multi-value conventions, tier notes, provenance and caveats). It emits documentation text and README hashes only, not lexical records or examples. Adapter design remains pending that documentation review. The normalizer's current output therefore must not be described as complete Linguabase semantic coverage.
+
+
+## Linguabase semantic documentation findings (2026-12-13)
+
+The documentation-only workflow completed successfully at the pinned private revision. It inspected seven semantic/topic README files plus the senses README; it exported documentation sections and README hashes only, not lexical rows or examples.
+
+### Word-level relations
+
+- **Antonyms:** keyed by `(word, axis)`. Each `opposites` item is `term:rating`; parse at the final colon. Rating is 1–7, with 7 strongest. Axis is free text, and ratings are model estimates with near-ties. Full table has 4,030,320 rows; core has 1,594,196.
+- **Associations:** keyed by word; `associates` is a ranked list, strongest first. The README estimates roughly 116 million edges overall. Ordering is model-estimated and near-ties are common. Full table has 2,056,954 rows; core has 399,940.
+- **Sense associations:** keyed by `(word, sense)`; associates are ranked per sense. README states 99% of sense labels match the corresponding `senses` table for the same word. Full table has 6,123,433 rows; core has 1,613,541. The sense descriptor is not a WordNet sense ID; preserve it as source-specific text and verify the join rather than assuming all rows match.
+- **Senses:** keyed by word, with `sense_labels` lists. Full table has 1,561,710 rows; core has 363,842. Sense granularity is model-judged and varies by word.
+
+### Topic/category resources, not ordinary word-to-word edges
+
+- **Topics:** keyed by `(headword, sense)`, with description, member words, and audience/content signals. There are 373,382 rows and 333,136 distinct topic/member pairs. Built for grouping-puzzle use; short/ambiguous headwords are intentional. `verdict`, quality and audience fields are model estimates; content rating ranges G–X. Keep this as a topic-group resource, not a derivational family relation.
+- **Category antonyms:** category-level opposition keyed by `(category, axis)`, with opposing category names and opposing member pools; values carry 1–7 ratings. Full table has 197,447 rows. Do not convert every opposing pool member into a direct lexical antonym.
+- **Opposite pairs:** topic-to-topic opposition with member pools, score, axis, differentiation and member strength. Full table has 162,942 rows. Keep as a curated topic-pair resource, not lexical antonym edges.
+- **Categories:** inverse topic-to-members index. Member fields are comma-joined raw strings, not typed lists; careful parsing is required. Full table has 72,802 rows.
+
+### Adapter decisions pending data-level validation
+
+1. Antonyms can be represented as a distinct typed lexical relation only after validating token parsing, axis retention, rating ranges and target coverage.
+2. Associations and sense associations must remain separate ranked relation types; do not turn them into word-family edges. Preserve list rank, and preserve the sense label plus its match status for sense associations.
+3. Topic/category resources need their own group/topic assertion model or a separate resource representation. They must not be flattened into WordCard family groups.
+4. Sensitive-term screening is required before any audience-facing use. The README explicitly warns that the full semantic map includes sensitive terms; available content/sensitivity labels should be examined before exposing data to learners.
+5. All model-estimated rankings, ratings, quality scores and sense labels must remain source-estimated metadata, not objective confidence or verified truth.
+
+The normalizer currently handles Linguabase definitions and broad family candidates only. The manifest's feature list is an inventory of what the source offers, not a claim that every feature is already normalized.

@@ -1285,3 +1285,16 @@ Added `docs/DRINK_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 49 candidates
 ## 2026-12-12: sleep-family lexical and POS audit
 
 Added `docs/SLEEP_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 57 candidates. Four active: `sleep`, `sleeping`, `sleepy`, `asleep`; all have POS metadata. No metadata-only candidates. Report distinguishes inflection, sleeper, sleepy/sleepless derivatives, asleep formation and compound branches. No production changes.
+
+
+## 2026-12-12: buy-family lexical and POS audit
+
+Added `docs/BUY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 64 candidates. Three active: `buy`, `buying`, `buyer`; all have POS metadata. No metadata-only candidates. Report records bought as the irregular form and buyer as agent noun; deeper origin uncertain. No production changes.
+
+## 2026-12-12: sell-family lexical and POS audit
+
+Added `docs/SELL_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 65 candidates. Five active: `sell`, `sold`, `selling`, `seller`, `sellers`; all have POS metadata. No metadata-only candidates. Report separates inflection, agent noun, resell and phrase-derived forms. No production changes.
+
+## 2026-12-12: pay-family lexical and POS audit
+
+Added `docs/PAY_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 102 candidates. Two active: `pay`, `paid`; both have POS metadata. No metadata-only candidates. Report covers payable, payer/payee, repayment, prefixed verbs and lexicalized compounds. No production changes.

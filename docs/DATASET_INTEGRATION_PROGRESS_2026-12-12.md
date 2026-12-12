@@ -160,3 +160,14 @@ The private OEWN snapshot is now confirmed as an exact match to official `2025-e
 ### Unique Linguabase family expansion forms
 
 The refined core target-anchor audit identified 79,878 unique relative forms, of which 8,385 are already in the Boku target set and **71,493 are new candidate forms** not currently in that target set. These are hash-counted only in the audit and are not yet approved dictionary additions. The optional full tier yields 115,632 new candidate forms, but it is lower precision and remains opt-in.
+
+
+## Extended Linguabase duplicate audit: sense associations and topics
+
+The expanded field-level audit now covers `sense_associations.core` and `topics.full` as well as the five earlier tables.
+
+- Sense associations: 73,168 Boku-headword rows, 71,025 unique (word, sense) keys, 2,112 duplicated keys represented by 4,255 rows (2,143 extra rows). Every duplicate group has a different associate list; 2,065 groups share some list items. Separately, 4,863 of 73,168 rows (6.65%) have a sense label that does not match the word's sense inventory.
+- Topics: 49,266 Boku-headword rows, 42,187 unique (headword, sense) keys, 2,842 repeated keys represented by 9,921 rows (7,079 extra rows), with up to 63 rows for one key. All 2,842 duplicate groups differ in description and member list; 2,841 have at least one shared member. The README explains that a headword-sense pair may recur when the same idea comes from multiple source topics, so preserve these as distinct source-topic candidates rather than selecting or merging one.
+- The topics table has 301,357 good and 69,030 maybe verdicts across target-relevant rows; content ratings include 8 X, 2,909 R, 37,463 PG-13, 75,206 PG and 254,800 G, plus one unlisted E10+ value. Do not silently interpret E10+ or expose content-rated topic material without an explicit audience policy.
+
+No lexical forms or payloads were exported. The review queue remains locator/hash-only.

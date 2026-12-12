@@ -131,6 +131,8 @@ def scan_sense_associations(labels):
     path = "Linguabase/sense_associations/sense_associations.core.parquet"
     counts, metrics = Counter(), None
     unique_edges = set()
+    seen_keys = {}
+    unique_words = set()
     for data, m in scan(path, ["word","sense","associates"], batch_size=1000):
         metrics = m
         for word, sense, associates in zip(data["word"], data["sense"], data["associates"]):
@@ -139,6 +141,15 @@ def scan_sense_associations(labels):
                 continue
             metrics["target_rows"] += 1
             counts["target_sense_rows"] += 1
+            unique_words.add(key)
+            row_key = (key, norm(sense))
+            row_signature = hashlib.sha256(json.dumps(associates or [], ensure_ascii=False).encode()).hexdigest()
+            if row_key in seen_keys:
+                counts["duplicate_word_sense_rows"] += 1
+                if seen_keys[row_key] != row_signature:
+                    counts["conflicting_duplicate_word_sense_rows"] += 1
+            else:
+                seen_keys[row_key] = row_signature
             labelset = labels.get(key, set())
             if norm(sense) in labelset:
                 counts["sense_label_matches"] += 1
@@ -158,6 +169,8 @@ def scan_sense_associations(labels):
                 local.add((key,norm(sense),a))
                 unique_edges.add((key,norm(sense),a))
             counts["unique_target_sense_edges"] = len(unique_edges)
+    counts["unique_target_headwords"] = len(unique_words)
+    counts["unique_target_word_sense_keys"] = len(seen_keys)
     return {"file":path,"rows_in_file":metrics["rows_in_file"],
             "row_groups":metrics["row_groups"],"target_rows":metrics["target_rows"],
             "metrics":dict(sorted(counts.items()))}

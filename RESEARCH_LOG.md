@@ -783,3 +783,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Confirmed `decisional` is an adjective from `decision + -al`; `indecisively` is an adverb from `indecisive + -ly`; and `remover` is a noun from `remove + -er`. Preserved the POS/sense distinction between decisional and decisive and the multiple person/thing senses of remover.
 - Exact active-file lookup: all three target spellings are absent from Boku vocabulary and POS metadata; `decision#noun` and `remove#verb` are present, while `indecisive` is absent.
 - Updated the lexical/POS validation progress index. No words, metadata, edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Separate-family curated derivatives lexical/POS follow-up
+
+- Added `docs/SEPARATE_CURATED_DERIVATIVES_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` for twelve curated forms: `separateness`, `separableness`, `separably`, `separability`, `separatism`, `separatist`, `separatistic`, `separationist`, `separationism`, `separatrix`, `separative`, and `separatively`.
+- Exact Boku lookup confirms all twelve are active and all twelve have POS metadata. This is lexical coverage only, not edge approval.
+- Clarified the separate branches `separate → separatist → separatistic` and `separation → separationist/separationism`; retained `separatrix` and `separative` as historical borrowings and kept the immediate segmentation of `separability` provisional.
+- Updated the lexical/POS progress index. No application data, POS records, family memberships, graph edges, approvals, or `main` changes.

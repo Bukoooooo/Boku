@@ -46,7 +46,11 @@ ATTRIBUTION = {
 LINEAGE = {
     "morphynet": "morphynet-unimorph-english-derivations",
     "unimorph": "morphynet-unimorph-english-derivations",
-    "fixie": "morphynet-unimorph-english-derivations"
+    "fixie": "morphynet-unimorph-english-derivations",
+    "morphoseg": "morphoseg-wiktionary",
+    "linguabase": "linguabase",
+    "catvar": "catvar",
+    "open_english_wordnet": "open-english-wordnet"
 }
 
 def getfile(path):

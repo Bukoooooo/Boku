@@ -833,3 +833,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Confirmed `performance` as a derived noun from `perform + -ance`, distinct from inflectional/gerund `performing`; `performer` is an agent noun. Preserved the Anglo-French/Old French borrowing history of *perform* rather than forcing an English `per- + form` analysis.
 - Exact Boku lookup: `perform#verb` and `performance#noun` are active; `performer` and `performing` are absent. Related candidates `performable`, `performability`, `performative`, `outperform`, and `underperform` are also absent.
 - Updated the lexical/POS progress index. No vocabulary, POS metadata, curated membership, graph edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Inform curated-family lexical/POS audit
+
+- Added `docs/INFORM_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` for the six curated forms and related forms including `informant`, `informational`, `misinform`, and participial forms.
+- Preserved the Old French/Latin borrowing history of `inform`; distinguished the historical learned formation of `information` and `informative` from straightforward modern English suffixation; confirmed `misinformation = mis- + information` and `uninformed = un- + informed`.
+- Reconciled exact active Boku files: `inform#verb`, `information#noun`, and `informed#adjective/verb` are active; `uninformed` and `misinformation` are absent. Related forms were separately checked; no absent word is recommended for automatic import.
+- Updated the lexical/POS validation handoff. No vocabulary, metadata, curated membership, graph edges, human decisions, approvals, production data, or `main` changes.

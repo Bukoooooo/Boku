@@ -69,6 +69,12 @@ BOKU_CURATED_FAMILY_WORDS={norm(w) for group in _families.get("groups",[])
                            for w in group.get("words",[]) if norm(w)}
 TARGET_WORDS=BOKU_VOCAB_WORDS | BOKU_CURATED_FAMILY_WORDS
 NORMALIZATION_SCOPE=os.environ.get("NORMALIZATION_SCOPE","boku").strip().casefold()
+LINGUABASE_FAMILY_TIER=os.environ.get("LINGUABASE_FAMILY_TIER","core").strip().casefold()
+LINGUABASE_FAMILY_MODE=os.environ.get("LINGUABASE_FAMILY_MODE","target_anchors").strip().casefold()
+if LINGUABASE_FAMILY_TIER not in {"core","full"}:
+    raise SystemExit("LINGUABASE_FAMILY_TIER must be core or full.")
+if LINGUABASE_FAMILY_MODE not in {"target_anchors","either_endpoint"}:
+    raise SystemExit("LINGUABASE_FAMILY_MODE must be target_anchors or either_endpoint.")
 def in_scope(*forms):
     return NORMALIZATION_SCOPE=="all" or any(norm(x) in TARGET_WORDS for x in forms if x)
 
@@ -608,8 +614,10 @@ def open_wordnet_definitions():
                             object_synset_id=target_synset,licence_key="oewn"))
 
 def linguabase_family_candidates():
-    path="Linguabase/word_families/word_families.full.parquet"
+    path=f"Linguabase/word_families/word_families.{LINGUABASE_FAMILY_TIER}.parquet"
     pf=pq.ParquetFile(getfile(path))
+    source_metrics["linguabase_family_tier_"+LINGUABASE_FAMILY_TIER]=1
+    source_metrics["linguabase_family_mode_"+LINGUABASE_FAMILY_MODE]=1
     row_no=0
     for batch in pf.iter_batches(batch_size=10000,columns=["word","relatives"]):
         cols=batch.to_pydict()
@@ -620,12 +628,13 @@ def linguabase_family_candidates():
             anchor_in_scope = norm(word) in TARGET_WORDS
             if anchor_in_scope:
                 selected = enumerate(relatives)
-            else:
-                # A non-Boku anchor may list a Boku word among many relatives.
-                # Keep only the target-linked edge, not every unrelated sibling
-                # in that external anchor's family list.
+            elif LINGUABASE_FAMILY_MODE == "either_endpoint":
+                # Optional inbound evidence: retain only links to Boku targets,
+                # never every sibling in an external anchor's relatives list.
                 selected = ((i, relative) for i, relative in enumerate(relatives)
                             if relative and norm(relative) in TARGET_WORDS)
+            else:
+                continue
             for relative_index,relative in selected:
                 if not relative or norm(relative)==norm(word):
                     if relative and norm(relative)==norm(word):
@@ -698,6 +707,8 @@ def main():
         "generated_at_utc":datetime.now(timezone.utc).isoformat(),
         "private_hf_repository":REPO,"source_revision":revision,
         "normalization_scope":NORMALIZATION_SCOPE,
+        "linguabase_family_tier":LINGUABASE_FAMILY_TIER,
+        "linguabase_family_mode":LINGUABASE_FAMILY_MODE,
         "boku_vocabulary_word_count":len(BOKU_VOCAB_WORDS),
         "curated_family_word_count":len(BOKU_CURATED_FAMILY_WORDS),
         "target_word_count":len(TARGET_WORDS),

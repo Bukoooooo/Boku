@@ -816,3 +816,12 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Confirmed the noun-selected chain `hope#noun → hopeful#adj → hopefully#adv` and the separate chain `hope#noun → hopeless#adj → hopelessly#adv`. Morphological selection evidence rules out using the homophonous verb sense as the direct base of *hopeful*.
 - Exact Boku lookup: `hope#noun/verb`, `hopefully#adv`, and `hopeless#adj` are present. `hopeful`, `hopelessly`, `hopefulness`, and `hopelessness` are absent from active vocabulary and POS metadata.
 - Updated the lexical/POS progress index. No vocabulary, POS metadata, curated membership, graph edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Kind curated-family lexical/POS audit
+
+- Added `docs/KIND_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` for curated forms `kind`, `kindly`, `kindness`, `unkind`, and related `kindliness`, `unkindly`, `unkindness`.
+- Preserved POS/sense distinctions: *kind* adjective vs noun; *kindly* adjective vs adverb; *kindness* from the adjective sense; and *kindliness* as a distinct noun from *kindly*.
+- Recorded the affix-selection order `un- + kind#adjective → unkind#adjective → unkindness#noun`, and the historically layered analysis of *unkindly*.
+- Exact Boku lookup: `kind`, `kindly`, and `kindness` are active with POS metadata; `unkind`, `kindliness`, `unkindly`, and `unkindness` are absent from active vocabulary and POS metadata.
+- Updated the lexical/POS progress index. No vocabulary, POS metadata, curated membership, graph edges, approvals, production data, or `main` changes.

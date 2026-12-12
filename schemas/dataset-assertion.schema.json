@@ -1,0 +1,445 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bukoooooo.github.io/Boku/schemas/dataset-assertion.schema.json",
+  "title": "Boku Dataset Assertion",
+  "description": "A provenance-preserving normalized assertion extracted from an external lexical dataset. Assertions are research candidates, not automatically approved learner-facing facts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "assertion_id",
+    "assertion_kind",
+    "source",
+    "subject",
+    "evidence",
+    "validation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "assertion_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._:-]{7,127}$"
+    },
+    "assertion_kind": {
+      "enum": [
+        "derivation",
+        "inflection",
+        "segmentation",
+        "morpheme_definition",
+        "lexical_definition",
+        "etymology",
+        "semantic_relation",
+        "pos_assertion",
+        "family_candidate"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset_id",
+        "dataset_version",
+        "source_file",
+        "source_record_locator",
+        "licence_id"
+      ],
+      "properties": {
+        "dataset_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataset_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_record_locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_record_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "licence_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attribution_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lineage_group": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "subject": {
+      "$ref": "#/$defs/lexeme"
+    },
+    "object": {
+      "$ref": "#/$defs/lexeme"
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "relation_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "direction": {
+          "enum": [
+            "subject_to_object",
+            "symmetric",
+            "none"
+          ]
+        },
+        "affix_surface": {
+          "type": "string"
+        },
+        "affix_canonical": {
+          "type": "string"
+        },
+        "feature_bundle": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "semantic_label": {
+          "type": "string"
+        }
+      }
+    },
+    "segmentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "surface_segments"
+      ],
+      "properties": {
+        "surface_segments": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/segment"
+          }
+        },
+        "underlying_segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/segment"
+          }
+        },
+        "whole_word_pos": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "segmentation_convention": {
+          "type": "string"
+        }
+      }
+    },
+    "definition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "sense_id": {
+          "type": "string"
+        },
+        "source_pos": {
+          "type": "string"
+        }
+      }
+    },
+    "etymology": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "language_code": {
+          "type": "string"
+        },
+        "historical_form": {
+          "type": "string"
+        },
+        "attested_period": {
+          "type": "string"
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "etymology_note": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_fields"
+      ],
+      "properties": {
+        "source_fields": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null",
+              "array",
+              "object"
+            ]
+          }
+        },
+        "source_pos_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_morphology_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_relation_label": {
+          "type": "string"
+        },
+        "source_gloss": {
+          "type": "string"
+        },
+        "independent_source_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lineage_warning": {
+          "type": "string"
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "checks"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "unreviewed",
+            "candidate",
+            "accepted",
+            "rejected",
+            "conflict",
+            "insufficient_evidence"
+          ]
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "review_reason": {
+          "type": "string"
+        },
+        "reviewed_by": {
+          "type": "string"
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "lexeme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "form"
+      ],
+      "properties": {
+        "form": {
+          "type": "string",
+          "minLength": 1
+        },
+        "normalized_form": {
+          "type": "string",
+          "minLength": 1
+        },
+        "language": {
+          "type": "string",
+          "default": "en"
+        },
+        "source_pos": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "boku_pos": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "noun",
+              "verb",
+              "adjective",
+              "adverb",
+              "other",
+              "unknown"
+            ]
+          }
+        }
+      }
+    },
+    "segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "form"
+      ],
+      "properties": {
+        "form": {
+          "type": "string",
+          "minLength": 1
+        },
+        "normalized_form": {
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "prefix",
+            "root",
+            "base",
+            "suffix",
+            "interfix",
+            "compound_member",
+            "unknown"
+          ]
+        },
+        "source_role": {
+          "type": "string"
+        },
+        "source_pos": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "assertion_kind": {
+            "enum": [
+              "derivation",
+              "inflection",
+              "semantic_relation",
+              "family_candidate"
+            ]
+          }
+        },
+        "required": [
+          "assertion_kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "object",
+          "relation"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "assertion_kind": {
+            "const": "segmentation"
+          }
+        },
+        "required": [
+          "assertion_kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "segmentation"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "assertion_kind": {
+            "enum": [
+              "morpheme_definition",
+              "lexical_definition"
+            ]
+          }
+        },
+        "required": [
+          "assertion_kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "definition"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "assertion_kind": {
+            "const": "etymology"
+          }
+        },
+        "required": [
+          "assertion_kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "etymology"
+        ]
+      }
+    }
+  ]
+}

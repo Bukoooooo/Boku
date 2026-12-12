@@ -188,6 +188,33 @@
           "missing_from_both_tiers": 1,
           "review_queue_items": 15295,
           "status": "audited; clue normalization deferred pending outlier and audience review"
+        },
+        "topic_audit": {
+          "source_file": "Linguabase/topics/topics.full.parquet",
+          "source_rows": 373382,
+          "target_headword_rows": 49266,
+          "unique_headword_sense_keys": 42187,
+          "repeated_headword_sense_keys": 7079,
+          "relevant_topic_rows": 370387,
+          "target_headword_member_items": 1660714,
+          "target_headword_members_in_boku_scope": 636566,
+          "target_member_occurrences": 4242960,
+          "verdict_distribution": {
+            "good": 301357,
+            "maybe": 69030
+          },
+          "content_rating_distribution": {
+            "G": 254800,
+            "PG": 75206,
+            "PG-13": 37463,
+            "R": 2909,
+            "X": 8,
+            "E10+": 1
+          },
+          "undocumented_content_ratings": [
+            "E10+"
+          ],
+          "status": "audited; topic membership deferred; do not treat as lexical family/antonym edges"
         }
       }
     },

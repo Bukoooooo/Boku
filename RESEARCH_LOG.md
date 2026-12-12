@@ -766,3 +766,12 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Added `docs/DECIDE_FAMILY_DECISIONAL_ADVERB_NOUN_DERIVATIVES_SPOT_CHECK_2026-12-12.md` for `decisional`, `decisively`, and `decisiveness`.
 - Confirmed `decisional = decision + -al`, `decisively = decisive + -ly`, and `decisiveness = decisive + -ness`; retained the historical borrowing/learned-formation distinction for `decision` and `decisive`.
 - Exact Boku lookup: `decide#verb`, `decision#noun`, `decisive#adjective`, `decisively#adverb`, and `decidedly#adverb` are active; `decisional`, `decisiveness`, and `indecision` are absent. No words, edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Produce-family reproductive derivatives lexical/POS follow-up
+
+- Added `docs/PRODUCE_REPRODUCTIVE_DERIVATIVES_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` to complete the five-form produce-family follow-up for `reproductive`, `reproductively`, `reproduction`, `reproductible`, and `reproducibility`.
+- Preserved the source conflict for `reproductive` (`reproduce + -ive` versus `re- + productive`), the specialized noun sense, and the immediate-base chain `reproductive → reproductively`.
+- Confirmed `reproduction` as a noun of action from `reproduce`; retained `reproductible = reproduction + -able` separately from `reproduceable = reproduce + -able`, and `reproducibility = reproducible + -ity`.
+- Exact active-file lookup: `reproduction#noun` and `reproduce#verb` are present; `reproductive`, `reproductively`, `reproductible`, `reproducibility`, and `reproducible` are absent from active vocabulary and POS metadata.
+- Updated `docs/LEXICAL_POS_VALIDATION_PROGRESS_2026-12-12.md`. All findings remain research-only; no vocabulary, metadata, family edges, human decisions, approvals, production data, or `main` changes.

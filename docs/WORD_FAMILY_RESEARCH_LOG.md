@@ -1198,3 +1198,12 @@
 - Confirmed *playability* has two Wiktionary analyses: play + -ability or playable + -ity. Kept both rather than forcing one immediate base.
 - Verified *workability* = work + -ability, *unworkability* = un- + workability, *workwoman* = work + -woman (compound), and *workless* = work + -less.
 - Updated both case studies and the primary evidence ledger. No active data changed; all decisions remain pending.
+
+
+## 2026-12-12: Employ / decide / move lexical and POS spot-check
+
+- Added [EMPLOY_DECIDE_MOVE_LEXICAL_POS_SPOT_CHECK_2026-12-12.md](EMPLOY_DECIDE_MOVE_LEXICAL_POS_SPOT_CHECK_2026-12-12.md), checking forms previously marked for exact immediate-base/POS verification.
+- Confirmed *employable* = employ + -able, *employability* = employable + -ity, and *reemployment* = re- + employment. Kept *unemployable* pending direct entry-level formation evidence.
+- Confirmed *decisively* = decisive + -ly, *decisiveness* = decisive + -ness, and *indecisiveness* = indecisive + -ness. *Indecisively* is listed as a derived term but remains pending direct immediate-base verification; *decisional* remains unresolved.
+- Confirmed *movability*'s modern analysis as move + -ability while preserving movable's Old French history; confirmed *immovably* = immovable + -ly, *immovability* = immovable + -ity, *unmovable* = un- + movable, and *unmovably* = unmovable + -ly. Kept *remover* pending.
+- Added the direct source records to the primary named-family evidence ledger. All human decisions remain pending; no graph edges, seed memberships, or production data were changed.

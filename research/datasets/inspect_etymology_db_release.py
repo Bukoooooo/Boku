@@ -172,13 +172,16 @@ try:
                 mismatched_edges=missing_target_ids=ids_pointing_elsewhere=ids_absent_from_english=0
                 checked_parent_refs=resolved_parent_refs=missing_parent_refs=parent_pos_null=0
                 target_group_roots=0
-                for batch in pf.iter_batches(batch_size=50000,columns=[
-                    "lang","term","reltype","related_lang","related_term","related_term_id",
-                    "parent_tag","parent_position","group_tag"]):
+                graph_review_items=[]
+                row_no=0
+                source_columns=["term_id","lang","term","reltype","related_term_id","related_lang",
+                                "related_term","position","group_tag","parent_tag","parent_position"]
+                for batch in pf.iter_batches(batch_size=50000,columns=source_columns):
                     d=batch.to_pydict()
                     for i,(lang,term,reltype,related_lang,related_term,related_id,parent_tag,parent_pos,group_tag) in enumerate(zip(
                         d["lang"],d["term"],d["reltype"],d["related_lang"],d["related_term"],
                         d["related_term_id"],d["parent_tag"],d["parent_position"],d["group_tag"])):
+                        row_no+=1
                         if norm(lang)!="english" or norm(term) not in target: continue
                         if related_term is None and group_tag is not None:
                             target_group_roots+=1
@@ -201,11 +204,21 @@ try:
                                 if not expected: missing_target_ids+=1
                                 id_terms=all_english_id_to_terms.get(str(related_id),set())
                                 if related_norm in id_terms:
-                                    missing_target_ids+=0
+                                    pass
                                 elif id_terms:
                                     ids_pointing_elsewhere+=1
                                 else:
                                     ids_absent_from_english+=1
+                                reason=("Related Boku target has no English subject term record."
+                                        if not expected else
+                                        "Related Boku target exists as an English subject, but related_term_id is absent or inconsistent.")
+                                record={column:d[column][i] for column in source_columns}
+                                row_hash=hashlib.sha256(json.dumps(record,ensure_ascii=False,default=str).encode()).hexdigest()
+                                graph_review_items.append({
+                                    "source_file":"upstream:etymology-db.parquet",
+                                    "source_record_locator":f"row:{row_no}",
+                                    "source_record_hash":row_hash,
+                                    "reason":reason,"status":"needs_review"})
                 report["graph_integrity"]={
                     "unique_target_english_terms_with_term_id":len(term_ids_by_target),
                     "target_terms_with_multiple_term_ids":duplicate_term_id_words,
@@ -224,7 +237,12 @@ try:
                     "target_parent_tag_references_checked":checked_parent_refs,
                     "target_parent_tag_references_resolved":resolved_parent_refs,
                     "target_parent_tag_references_missing":missing_parent_refs,
-                    "target_parent_refs_with_null_parent_position":parent_pos_null
+                    "target_parent_refs_with_null_parent_position":parent_pos_null,
+                    "review_queue_items":len(graph_review_items)
+                }
+                report["graph_integrity_review_queue"]={
+                    "source_file":"upstream:etymology-db.parquet",
+                    "items":graph_review_items
                 }
 except Exception as exc:
     report["download"]={"status":"unavailable_or_failed",

@@ -841,3 +841,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Preserved the Old French/Latin borrowing history of `inform`; distinguished the historical learned formation of `information` and `informative` from straightforward modern English suffixation; confirmed `misinformation = mis- + information` and `uninformed = un- + informed`.
 - Reconciled exact active Boku files: `inform#verb`, `information#noun`, and `informed#adjective/verb` are active; `uninformed` and `misinformation` are absent. Related forms were separately checked; no absent word is recommended for automatic import.
 - Updated the lexical/POS validation handoff. No vocabulary, metadata, curated membership, graph edges, human decisions, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Predict curated-family lexical/POS audit
+
+- Added `docs/PREDICT_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` for the six curated forms and related derivatives.
+- Preserved the chronology that `prediction` predates the English verb `predict`; Etymonline treats `predict` as a possible back-formation from `prediction` or a Latin-based form. Kept `predictable → predictably` and `unpredictable → unpredictably` as layered chains, and kept `predicted` / `predicting` inflectional.
+- Exact active Boku lookup: `predict#verb`, `prediction#noun`, `predictable#adjective`, and `unpredictable#adjective` are present; `predictably` and `unpredictably` are absent. Related forms were separately checked.
+- Updated the lexical/POS validation handoff. No vocabulary, metadata, curated membership, graph edges, human decisions, approvals, production data, or `main` changes.

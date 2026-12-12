@@ -1,0 +1,56 @@
+# Lexical/POS validation progress
+
+**Date:** 2026-12-12  
+**Branch:** `research/word-family-expansion-2026-12-09`  
+**Purpose:** Durable handoff index for the move from broad named-family case studies to exact spelling, POS, sense, and immediate-base checks.  
+**Status:** Research-only. No production vocabulary, POS metadata, graph edges, approvals, or `main` changes.
+
+## Completed targeted spot-check batches
+
+| Batch | Research note |
+|---|---|
+| Employ / decide / move | `EMPLOY_DECIDE_MOVE_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
+| Govern / organize | `GOVERN_ORGANIZE_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
+| Learn | `LEARN_FAMILY_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
+| Play / work | `PLAY_WORK_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
+| Use | `USE_FAMILY_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
+| Care / help | `CARE_HELP_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
+| Nation | `NATION_FAMILY_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
+| Value | `VALUE_FAMILY_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
+| Communicate / develop / manage | `COMMUNICATE_DEVELOP_MANAGE_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
+| Connect / produce | `CONNECT_PRODUCE_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
+| Read / write / run | `READ_WRITE_RUN_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
+| Form | `FORM_FAMILY_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
+| Beauty / happy / create / differ / educate | `BEAUTY_HAPPY_CREATE_DIFFER_EDUCATE_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` |
+| Necessary | `NECESSARY_FAMILY_LEXICAL_SPOT_CHECK_2026-12-12.md` |
+
+The reports above address the high-priority examples in `NAMED_FAMILY_RESEARCH_COVERAGE_AND_NEXT_AUDIT_2026-12-12.md`. They are targeted checks, not a claim that every member of every named family has been exhaustively reviewed.
+
+## Active-dataset reconciliation
+
+`LEXICAL_POS_SPOT_CHECK_BOKU_DATASET_RECONCILIATION_2026-12-12.md` reconciles 65 unique spellings from the employ/decide/move, govern/organize, learn, play/work, and use notes against the exact active vocabulary and POS metadata snapshot:
+
+- 14 present in active vocabulary, all 14 with POS metadata.
+- 51 absent from active vocabulary, with no POS metadata entry in that snapshot.
+
+Additional family reports separately reconcile their checked spellings against the same active dataset. A source-attested form absent from Boku remains a research candidate, not a current dictionary item. Do not create a searchable WordCard target or graph edge for an absent form without a separate inclusion and human-review decision.
+
+## Follow-up queue
+
+The next pass should widen each spot-check from the listed priority examples to the remaining individual lemmas in the 31 named-family evidence ledger. Prioritize:
+
+1. **Full row-level coverage:** compare every lemma in `data/research/named_family_external_evidence.json` against `vocabulary.json` and `word-metadata.json`, including metadata-only records and POS/sense differences.
+2. **Remaining produce derivatives:** verify *reproductive*, *reproductively*, *reproduction*, *reproductible*, and *reproducibility* separately. Keep borrowed forms and English formations distinct.
+3. **Necessary family:** extend beyond the current *necessitous*, *necessitously*, and *unnecessariness* review to all remaining family members, retaining the correction that shared Latin *necessitas* does not establish a modern English *necessity → necessitate* edge.
+4. **Act / separate / possible:** perform the same exact active-vocabulary/POS join for these families; their broad case studies are not a substitute for row-level validation.
+5. **Sense-aware participles:** systematically distinguish participial inflections from lexicalized adjectives/nouns across *educated, differentiated, unread, underwritten, recreated,* and other candidates.
+6. **Coverage audit integrity:** compare the current 483-word joined coverage snapshot against all 31 named-seed groups and all 40 curated groups; report any changed counts or stale snapshots before making inclusion recommendations.
+
+## Non-negotiable review rules
+
+- Keep every human decision pending until explicit human adjudication.
+- Do not modify `main`.
+- Do not import words merely because an external dictionary attests them.
+- Do not infer derivational edges from spelling similarity, common Latin roots, semantic relatedness, or flat family membership.
+- Preserve immediate bases, POS, senses, pronunciation differences, borrowing history, and competing analyses.
+- Keep derivation, inflection, borrowing, compounds, and blends as distinct relation types.

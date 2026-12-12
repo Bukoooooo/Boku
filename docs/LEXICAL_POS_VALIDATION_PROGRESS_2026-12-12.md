@@ -358,3 +358,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Create-family recreate / recreation / procreate follow-up
 
 `CREATE_RECREATE_PROCREATE_SENSE_DIRECTION_FOLLOWUP_2026-12-12.md` separates the two *recreate* verb senses and the leisure versus re-creation noun senses. It confirms `recreational = recreation + -al` from the leisure/refreshment noun, while preserving the unresolved back-formation/Latin-origin alternatives for *procreate*. *Procreative* is supported as *procreate + -ive*. No lexical/POS metadata, family memberships, graph edges, approvals, or production data changed.
+
+
+## Depend curated-family lexical/POS audit
+
+`DEPEND_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` reconciles all seven curated spellings: every form is active in Boku and has POS metadata. It preserves the borrowing history of *dependent* and *dependence*, the English formations *dependable = depend + -able*, *independent = in- + dependent*, *independence = independent + -ence*, and *independently = independent + -ly*. It distinguishes *dependence* from *dependency*, documents dependent/dependant spelling and POS variation, and leaves all human decisions pending. No production data or graph edges changed.

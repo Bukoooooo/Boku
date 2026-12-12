@@ -616,3 +616,12 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Confirmed `differentiated` has both verb-form use (past tense/past participle of `differentiate`) and independently lexicalized adjective uses, including biological specialization and “clearly different.”
 - Confirmed Oxford explicitly labels `undifferentiated` as an adjective. Preserve its lexicalized adjective sense and the prefixal relation to the differentiated participial/adjectival form; do not draw a direct untyped edge from `different`.
 - Public lexical/POS evidence is verified; exact current Boku raw lexical rows still require the pinned-dataset check before changes. No data, graph, approval, production, or `main` changes.
+
+
+## 2026-12-12 | Educate-family lexical/POS follow-up
+
+- Added `docs/EDUCATE_FAMILY_LEXICAL_POS_FOLLOWUP_2026-12-12.md`.
+- Verified `educationally` is an adverb with immediate base `educational`, not directly `education`.
+- Verified `re-educate` is a verb formed with English `re- + educate`; Collins explicitly identifies `re-education` as derived from `re-educate`, while Wiktionary also records a compositional `re- + education` analysis. Preserve the immediate-base candidate and alternative decomposition separately.
+- Verified Oxford labels `uneducated` as an adjective; preserve its lexicalized adjective sense and participial use without inventing an `uneducate` verb.
+- Public POS/morphology evidence is verified; exact Boku raw lexical rows still require dataset alignment before any changes. No data, graph, approvals, production, or `main` changes.

@@ -1385,3 +1385,12 @@
 - Expanded external evidence with Oxford and Cambridge POS/word-family corroboration and Etymonline formation/history records.
 - Preserved layered immediate bases, polysemy, lexicalized nouns, irregular inflection, and the two competing analyses for *unhappily*.
 - No missing vocabulary entries imported; all human decisions remain pending; no graph edges or production data changed.
+
+
+## 2026-12-12: Organize-family lexical/POS coverage audit
+
+- Added [ORGANIZE_FAMILY_LEXICAL_POS_COVERAGE_AUDIT_2026-12-12.md](ORGANIZE_FAMILY_LEXICAL_POS_COVERAGE_AUDIT_2026-12-12.md).
+- Reconciled all 10 expected forms: 5 active with POS metadata, 5 missing.
+- Added Oxford POS/word-family corroboration for organize, organizer, organizational, organizationally, disorganization, reorganize, and organized.
+- Preserved borrowing history for organization/disorganization/reorganization; separated organized adjective from verb inflection; documented organizationally's adjective base and competing reorganization pathways.
+- No missing entries imported, no family edges approved, and no production data changed.

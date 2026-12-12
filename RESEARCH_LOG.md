@@ -1441,3 +1441,16 @@ Added `docs/HIT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 77 candidates. 
 ## 2026-12-12: hurt-family lexical and POS audit
 
 Added `docs/HURT_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 44 candidates. Only `hurt` is active and has POS metadata. No metadata-only candidates. Report notes invariant forms, hurtful and unhurt derivatives, and uncertainty around hurt's deeper origin. No production changes.
+
+
+## 2026-12-12: hang-family lexical and POS audit
+
+Added `docs/HANG_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 80 candidates. Two active: `hang`, `hanging`; both have POS metadata. No metadata-only candidates. Report distinguishes the two Old English verbs merged into modern hang and the hanged/hung usage split; hangar is a false positive. No production changes.
+
+## 2026-12-12: lend-family lexical and POS audit
+
+Added `docs/LEND_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 51 candidates. Three active: `lend`, `lent`, `lending`; all have POS metadata. No metadata-only candidates. Report covers the historical -d addition, lender agent noun, and loan as a related but separate borrowing. No production changes.
+
+## 2026-12-12: lose-family lexical and POS audit
+
+Added `docs/LOSE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 92 candidates. Four active: `lose`, `lost`, `loser`, `loss`; all have POS metadata. No metadata-only candidates. Report distinguishes irregular inflection, agent noun, loss abstract noun and lossless/lossy derivatives. No production changes.

@@ -724,3 +724,17 @@ New research sources include CC0, CC BY 4.0, CC BY-SA 3.0 and OSL 1.1. The OSL 1
 ### CMU Pronouncing Dictionary notice gap
 
 The `pysyllables` package describes its syllable-count dictionary as derived from the CMU Pronouncing Dictionary. The CMU upstream `cmusphinx/cmudict` repository publishes a separate Carnegie Mellon University license with its own copyright notice, two redistribution conditions and disclaimer. Boku's current third-party notice includes the pysyllables MIT license but not this separate CMU data license. Add the CMU notice before a public release; do not treat the package's MIT license as replacing the underlying dictionary's terms. Source: https://github.com/cmusphinx/cmudict/blob/master/LICENSE
+
+
+## Review queue reason-code inspection (2026-12-13)
+
+Downloaded and inspected the successful aggregate-only artifacts from general normalization run 49038572284 and Fixie/MorphoSeg role audit run 49039462224.
+
+General normalization's 2,758 review rows comprise:
+- 2,639 Linguabase core definition source rows quarantined because their Boku-target word key is duplicated.
+- 117 Linguabase full-fallback definition source rows quarantined because their full-tier key is duplicated.
+- Two malformed UniMorph segmentation rows (row 222127 has two tab fields; row 222128 has three instead of four).
+
+The 1,786 Fixie/MorphoSeg queue items carry these reason-code counts: 1,014 different surface segmentations for a shared target word; 685 multiple MorphoSeg analyses; 81 missing MorphoSeg segment-role labels; 20 role conflicts on exact surface matches; 15 unresolved role alignments on exact surface matches; and one segment/role length mismatch. Multiple reason codes can attach to one item, so these are reason counts, not mutually exclusive item totals. The queue contains hashes and source locators, not lexical forms or segment strings.
+
+The research branch currently compares as 331 commits ahead and one behind main. The main-only commit is the independent Add Boku Pulse neon gradient theme (#89) change. It remains untouched; no rebase, merge or cherry-pick was performed.

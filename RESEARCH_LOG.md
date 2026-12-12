@@ -825,3 +825,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Recorded the affix-selection order `un- + kind#adjective → unkind#adjective → unkindness#noun`, and the historically layered analysis of *unkindly*.
 - Exact Boku lookup: `kind`, `kindly`, and `kindness` are active with POS metadata; `unkind`, `kindliness`, `unkindly`, and `unkindness` are absent from active vocabulary and POS metadata.
 - Updated the lexical/POS progress index. No vocabulary, POS metadata, curated membership, graph edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Perform curated-family lexical/POS audit
+
+- Added `docs/PERFORM_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` for curated forms `perform`, `performance`, `performer`, and `performing`, plus related derivative candidates.
+- Confirmed `performance` as a derived noun from `perform + -ance`, distinct from inflectional/gerund `performing`; `performer` is an agent noun. Preserved the Anglo-French/Old French borrowing history of *perform* rather than forcing an English `per- + form` analysis.
+- Exact Boku lookup: `perform#verb` and `performance#noun` are active; `performer` and `performing` are absent. Related candidates `performable`, `performability`, `performative`, `outperform`, and `underperform` are also absent.
+- Updated the lexical/POS progress index. No vocabulary, POS metadata, curated membership, graph edges, approvals, production data, or `main` changes.

@@ -109,3 +109,8 @@ The 13,009-row duplicate queue was further characterized by field. All 1,307 dup
 
 
 The first Etymology-DB normalization run exposed 53 blank-endpoint records that did not satisfy the lexeme schema. The adapter now routes blank non-structural endpoints to review rather than manufacturing empty lexemes; structural group nodes remain separate. The corrected workflow is pending artifact verification.
+
+
+## Linguabase family-tier provenance check
+
+The word-family README distinguishes a cleaned, higher-quality `core` tier from a merged `full` candidate superset. It recommends core when precision matters. A Boku-scoped core/full volume comparison is running before changing the normalizer default; full-tier relatives must not be treated as equivalent-quality to core.

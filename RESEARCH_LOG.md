@@ -897,3 +897,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Preserved `friendly` as an adjective formed with adjectival `-ly`; mapped `friendliness` from `friendly` and `unfriendly` from `un- + friendly`; treated `comfortable` as an Anglo-French borrowing and kept `comfortably` / `uncomfortably` adjective-based adverbs.
 - Exact active Boku lookup: seven of ten curated forms are active, all with POS metadata. `friendliness`, `unfriendly`, and `uncomfortably` are absent.
 - Updated the lexical/POS validation handoff. No vocabulary, metadata, family membership, graph edges, human decisions, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Accept / apply curated-family lexical/POS audit
+
+- Added `docs/ACCEPT_APPLY_CURATED_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` covering ten curated spellings across two families.
+- Preserved French/Latin borrowing paths for `accept`, `acceptable`, `acceptance`, `apply`, `application`, and `applicant`; kept `unacceptable = un- + acceptable` and `inapplicable = in- + applicable` as immediate-base chains.
+- Exact active Boku lookup: eight of ten curated forms are present, all with POS metadata. `unacceptably` and `inapplicable` are absent.
+- Updated the lexical/POS validation handoff. No vocabulary, metadata, family membership, graph edges, human decisions, approvals, production data, or `main` changes.

@@ -865,6 +865,11 @@
           "source_name": "Wiktionary: reemployment",
           "url": "https://en.wiktionary.org/wiki/reemployment",
           "claim": "Reemployment is re- + employment."
+        },
+        {
+          "source_name": "Wiktionary: employable",
+          "url": "https://en.wiktionary.org/wiki/employable",
+          "claim": "Employable is an English adjective from employ + -able; the page also records a noun use for a person fit for employment."
         }
       ]
     },
@@ -889,6 +894,26 @@
           "source_name": "An Etymological Dictionary of Modern English, decide entry",
           "url": "https://ocw.ui.ac.id/pluginfile.php/1102/mod_folder/content/0/Origins%20-%20An%20Etymological%20Dictionary%20of%20Modern%20English.pdf#page=768",
           "claim": "The entry traces decision and decisive to Latin decisionem and decisivus from decidere, and indecisive to in- + decisive."
+        },
+        {
+          "source_name": "Wiktionary: decisively",
+          "url": "https://en.wiktionary.org/wiki/decisively",
+          "claim": "Decisively is an adverb formed from decisive + -ly."
+        },
+        {
+          "source_name": "Wiktionary: decisiveness",
+          "url": "https://en.wiktionary.org/wiki/decisiveness",
+          "claim": "Decisiveness is a noun formed from decisive + -ness."
+        },
+        {
+          "source_name": "Wiktionary: indecisive",
+          "url": "https://en.wiktionary.org/wiki/indecisive",
+          "claim": "Indecisive is formed from in- + decisive and lists indecisively among its derived terms."
+        },
+        {
+          "source_name": "Wiktionary: indecisiveness",
+          "url": "https://en.wiktionary.org/wiki/indecisiveness",
+          "claim": "Indecisiveness is a noun formed from indecisive + -ness."
         }
       ]
     },
@@ -948,6 +973,31 @@
           "source_name": "Wiktionary: removalist",
           "url": "https://en.wiktionary.org/wiki/removalist",
           "claim": "Removalist is explicitly removal + -ist, with regional and occupational noun senses."
+        },
+        {
+          "source_name": "Wiktionary: movability",
+          "url": "https://en.wiktionary.org/wiki/movability",
+          "claim": "Movability is a noun analyzed as move + -ability; the analysis coexists with movable's Old French borrowing history."
+        },
+        {
+          "source_name": "Wiktionary: immovably",
+          "url": "https://en.wiktionary.org/wiki/immovably",
+          "claim": "Immovably is an adverb formed from immovable + -ly."
+        },
+        {
+          "source_name": "Online Etymology Dictionary: immovability",
+          "url": "https://www.etymonline.com/word/immovability",
+          "claim": "Immovability is a noun from immovable + -ity."
+        },
+        {
+          "source_name": "Wiktionary: unmovable",
+          "url": "https://en.wiktionary.org/wiki/unmovable",
+          "claim": "Unmovable is an adjective formed from un- + movable, with physical and figurative senses."
+        },
+        {
+          "source_name": "Wiktionary: unmovably",
+          "url": "https://en.wiktionary.org/wiki/unmovably",
+          "claim": "Unmovably is an adverb formed from unmovable + -ly."
         }
       ]
     },

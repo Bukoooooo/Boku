@@ -8,7 +8,7 @@
 
 The curated groups currently place words in one flat list. The 55-family source audit shows that these lists can mix direct English derivatives, historical borrowings, shared Latin/Germanic roots, inflections, participles, compounds, blends, and ambiguous homographs. Treating every item as an equal direct derivative can teach incorrect word histories and can create confusing WordCard navigation.
 
-The recommended presentation has separate relation layers:
+The recommended presentation has separate relation layers. The audit also identifies **complex -ability bracketing**: *learnability* and *workability* are explicitly analyzed as verb + -ability; *playability* and *usability* have competing analyses. Do not automatically segment every -ability word as -able + -ity. Preserve source-specific alternative segmentations and immediate bases.
 
 1. **Direct English derivatives:** immediate-base relations such as *happy → happiness*, *helpful → helpfully*, *manageable → manageability*.
 2. **Inflections and participles:** forms such as *separated*, *acting*, *written*, *governing*, and *training*.
@@ -59,6 +59,9 @@ The recommended presentation has separate relation layers:
 | train | *Trainer* is an agent noun and *trainee* a recipient noun; *training/trained* are verbal noun/participle forms. |
 | govern | *Government/governor* have French/Latin histories; *governmental* is based on *government*; *governing* is a participle/verbal noun. |
 | write | *Writer* is an Old English agent noun; *written* is irregular inflection; *rewrite* is re- + write; *rewriting* is a participle/verbal noun. |
+| learn | *Learnability* is learn + -ability, not learnable + -ity; *learnedness* and *learnedly* are based on learned. |
+| play | *Playability* has competing analyses (play + -ability or playable + -ity); *playmate* is a compound. |
+| work | *Workability* is work + -ability; *unworkability* is un- + workability; *workwoman* is a compound. |
 
 ## WordCard presentation recommendation
 

@@ -61,3 +61,15 @@ Online Etymology Dictionary, accessed 2026-12-12:
 - [workaholic](https://www.etymonline.com/word/workaholic)
 - [workman](https://www.etymonline.com/word/workman)
 - [underwork](https://en.wiktionary.org/wiki/underwork)
+
+
+## Additional named-seed forms
+
+| Form | POS | Evidence / immediate base | Treatment |
+|---|---|---|---|
+| workability | noun | Wiktionary explicitly gives work + -ability. | Direct noun formation from work; do not force workable + -ity. |
+| unworkability | noun | Wiktionary explicitly gives un- + workability. | Immediate base workability#noun, not directly work. |
+| workwoman | noun | Wiktionary explicitly gives work + -woman. | Compound, not suffixation. |
+| workless | adjective | Wiktionary gives work + -less. | Direct suffixal adjective; distinguish from unworkable. |
+
+Sources: [workability](https://en.wiktionary.org/wiki/workability), [unworkability](https://en.wiktionary.org/wiki/unworkability), [workwoman](https://en.wiktionary.org/wiki/workwoman), [workless](https://en.wiktionary.org/wiki/workless).

@@ -665,3 +665,11 @@ Newly reviewed affix records remain pending at the edge level. No edge/family ap
 - Confirmed `connectable` as `connect + -able`, `reconnection` as `re- + connection` (distinct from `reconnect = re- + connect`), and `reproducible` as `reproduce + -ible` with adjective and noun uses.
 - Preserved the separate spellings/analyses `connectible` and `reproduceable` rather than normalizing suffix variants.
 - All three targets are absent from active Boku vocabulary and POS metadata in the coverage snapshot; `reproduce#verb` is present. No words, POS records, edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12 | Read / write / run lexical/POS spot-check
+
+- Added `docs/READ_WRITE_RUN_LEXICAL_POS_SPOT_CHECK_2026-12-12.md` for `readably`, `unread`, `underwriting`, `runny`, and `underrun`.
+- Confirmed `readably` is based on `readable#adjective`; preserved the three POS uses and sense/pronunciation distinctions for `unread`; separated the inflectional verb form and financial noun uses of `underwriting` and retained the historical Old English pathway of `underwrite`.
+- Confirmed `runny` as `run + -y` and `underrun` as `under- + run`, preserving their multiple senses and irregular verb forms.
+- All five targets are absent from active Boku vocabulary and POS metadata in the coverage snapshot. No words, POS records, edges, approvals, production data, or `main` changes.

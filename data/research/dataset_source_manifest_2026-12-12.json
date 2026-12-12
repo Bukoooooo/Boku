@@ -204,12 +204,27 @@
         "segment_roles",
         "morpheme_candidates"
       ],
-      "status": "available",
+      "status": "official_splits_verified_extra_val_excluded",
       "cautions": [
-        "The extra val split has a reduced schema and remains excluded from normalized assertions pending provenance resolution.",
         "segment_roles is null in the supplied split schema; role-like labels are in segment_pos.",
-        "Coverage is skewed toward documented lexemes; historical/etymological segmentation may occur."
-      ]
+        "Coverage is skewed toward documented lexemes; historical/etymological segmentation may occur.",
+        "The extra val file is not part of the official v7 train/validation/test split set: it has only word/segments columns, 28,398 rows, and 26,283 rows are not exact word+segmentation matches to any official split. Keep it excluded pending source provenance."
+      ],
+      "normalization_coverage": {
+        "official_train_rows": 291315,
+        "official_validation_rows": 36417,
+        "official_test_rows": 36421,
+        "official_total_rows": 364153,
+        "extra_val_path": "MorphoSeg-English/MorphoSeg English/val-00000-of-00001.parquet",
+        "extra_val_size_bytes": 555527,
+        "extra_val_sha256": "83324245b4bd2ff75a322132a7b2cc0a9b1de7f7ae365528827d0c5f0a71ffdb",
+        "extra_val_rows": 28398,
+        "extra_val_unique_words": 28388,
+        "extra_val_exact_row_segmentation_matches_official_splits": 2115,
+        "extra_val_rows_not_in_any_official_split": 26283,
+        "extra_val_unique_words_absent_from_official_splits": 997,
+        "shared_words_without_exact_segmentation_match": 25272
+      }
     },
     {
       "id": "morphynet",

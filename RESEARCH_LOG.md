@@ -1152,3 +1152,8 @@ Added `docs/GIVE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 74 unique s
 ## 2026-12-12: Make-family lexical and POS audit
 
 Added `docs/MAKE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 84 unique spellings/expressions: five active entries (`make`, `made`, `making`, `maker`, `makeup`), all with POS metadata; 79 absent and no metadata-only candidates. Research distinguishes verbal inflection, agent noun, prefixed verbs `remake`/`unmake`, and phrase-derived compounds such as `makeup`, `makeover`, `makeshift`, `makeweight`, and `make-work`. No vocabulary, metadata, memberships, graph edges, approvals, production data, or `main` changes.
+
+
+## 2026-12-12: Get-family lexical and POS audit
+
+Added `docs/GET_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Reconciled 104 unique spellings/expressions: two actual family entries (`get`, `forget`) plus unrelated `target` as a substring false-positive control; all three active entries have POS metadata. The report distinguishes the Old Norse borrowing `get` from inherited Old English prefixed relatives `forget` and `beget`, inflectional paradigms, lexicalized derivatives, phrasal verbs, and false positives. No vocabulary, metadata, memberships, graph edges, approvals, production data, or `main` changes.

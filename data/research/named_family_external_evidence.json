@@ -1276,8 +1276,8 @@
     {
       "family_id": "help",
       "etymological_base": "Old English helpan (help, support, benefit), from Proto-Germanic *helpanan",
-      "interpretation": "Help is inherited from Old English helpan. Helpful is help + -ful; helpless is help + -less; helper is an agent noun from help; unhelpful adds un- to helpful; helpfulness and helplessness add -ness to the respective adjectives. These are transparent English branches from the same native base.",
-      "review_recommendation": "Use help as a modern English anchor and preserve the distinct -ful, -less, -er, un-, and -ness branches. Avoid creating direct edges from help to every longer member when an intermediate English form is documented.",
+      "interpretation": "Help is inherited from Old English helpan. Helpful is help + -ful; helpless is help + -less; helper is an agent noun from help; unhelpful adds un- to helpful; helpfulness and helplessness add -ness to the respective adjectives. These are transparent English branches from the same native base. Unhelpfulness is unhelpful + -ness; the unhelpful adjective is the immediate base.",
+      "review_recommendation": "Use help as a modern English anchor and preserve the distinct -ful, -less, -er, un-, and -ness branches. Avoid creating direct edges from help to every longer member when an intermediate English form is documented. Keep unhelpfulness attached to unhelpful rather than directly to help.",
       "human_decision": "pending",
       "sources": [
         {
@@ -1339,6 +1339,11 @@
           "source_name": "Wiktionary: helpless",
           "url": "https://en.wiktionary.org/wiki/helpless",
           "claim": "Helpless is help + -less and is semantically distinct from unhelpful."
+        },
+        {
+          "source_name": "Wiktionary: unhelpfulness",
+          "url": "https://en.wiktionary.org/wiki/unhelpfulness",
+          "claim": "Unhelpfulness is explicitly unhelpful + -ness."
         }
       ]
     },

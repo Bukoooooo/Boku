@@ -1228,3 +1228,8 @@ Added `docs/HOLD_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Audited 64 candidates.
 ## 2026-12-12: keep-family lexical and POS audit
 
 Added `docs/KEEP_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Audited 52 candidates. Active: `keep`, `keeping`, `keeper`; all have POS metadata. No metadata-only candidates. Report separates irregular inflection, agent noun, lexicalized keepsake, compounds, and compounds with keeper as head. Research-only, no production data or `main` changes.
+
+
+## 2026-12-12: let-family lexical and POS audit
+
+Added `docs/LET_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Audited 52 candidates. Active entries: `let`, `letter`, `letters`; all have POS metadata. No metadata-only candidates. Only `let` belongs to the target family; letter/letters are false-positive controls. The report distinguishes the two historical homonymous verbs let (allow vs hinder) and phrase-derived formations. Research-only, no production data or `main` changes.

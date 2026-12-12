@@ -312,3 +312,8 @@ The next pass should widen each spot-check from the listed priority examples to 
 ## Get-family lexical/POS follow-up
 
 `GET_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks 32 spellings/expressions. Four active vocabulary entries were found (`get`, `forget`, plus the unrelated controls `target` and `together`), all with POS metadata; 28 checked forms are absent from both vocabulary and metadata. The report distinguishes Old English cognate compounds `beget` and `forget` from modern productive prefixation, maps irregular `got/gotten` and `begot/begotten` patterns, separates derivational `forgetful` branches, and treats phrasal verbs and phrase-derived nouns separately. No production data or `main` changes.
+
+
+## Give-family lexical/POS follow-up
+
+`GIVE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md` checks 29 spellings/variants. Seven are active (`give`, `given`, `giving`, `giver`, `forgive`, `forgiveness`, `gift`), all with POS metadata; 22 are absent from both active vocabulary and metadata. The report preserves irregular inflections, the inherited `forgive` compound, the participial base of `forgiveness`, the specialized `misgive → misgiving` branch, and the historical gift relationship plus noun-to-verb conversion. No production data or `main` changes.

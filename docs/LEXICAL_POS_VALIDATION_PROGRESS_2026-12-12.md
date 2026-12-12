@@ -39,12 +39,12 @@ Additional family reports separately reconcile their checked spellings against t
 
 The next pass should widen each spot-check from the listed priority examples to the remaining individual lemmas in the 31 named-family evidence ledger. Prioritize:
 
-1. **Full row-level coverage:** compare every lemma in `data/research/named_family_external_evidence.json` against `vocabulary.json` and `word-metadata.json`, including metadata-only records and POS/sense differences.
+1. **Full row-level coverage:** completed for all 332 named-seed lemmas and 254 curated-group words (483 unique spellings) in `FULL_NAMED_AND_CURATED_LEXICAL_COVERAGE_REVALIDATION_2026-12-12.md`; zero differences from the machine audit.
 2. **Remaining produce derivatives:** verify *reproductive*, *reproductively*, *reproduction*, *reproductible*, and *reproducibility* separately. Keep borrowed forms and English formations distinct.
 3. **Necessary family:** extend beyond the current *necessitous*, *necessitously*, and *unnecessariness* review to all remaining family members, retaining the correction that shared Latin *necessitas* does not establish a modern English *necessity → necessitate* edge.
 4. **Act / separate / possible:** exact active-vocabulary/POS reconciliation is complete in `ACT_SEPARATE_POSSIBLE_ACTIVE_DATASET_POS_RECONCILIATION_2026-12-12.md` (20/24 present; all active rows have POS metadata).
-5. **Sense-aware participles:** systematically distinguish participial inflections from lexicalized adjectives/nouns across *educated, differentiated, unread, underwritten, recreated,* and other candidates.
-6. **Coverage audit integrity:** compare the current 483-word joined coverage snapshot against all 31 named-seed groups and all 40 curated groups; report any changed counts or stale snapshots before making inclusion recommendations.
+5. **Sense-aware participles:** targeted check for *educated, differentiated, unread, underwritten,* and *recreated* completed in `PARTICIPIAL_FORMS_POS_SENSE_RECONCILIATION_2026-12-12.md`. Expand to remaining participial candidates in later passes; note Boku currently records `differentiated` as adjective only, while the external entry also has the verb-form POS.
+6. **Coverage audit integrity:** completed for the current 483-word union across all 31 named groups and 40 curated groups; stored audit metrics and every row-level membership/status/POS field match the recomputation exactly.
 
 ## Non-negotiable review rules
 

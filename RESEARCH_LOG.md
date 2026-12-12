@@ -1987,3 +1987,20 @@ Added `docs/HIGH_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 162 candidates
 ## 2026-12-12: low-family lexical and POS audit
 
 Added `docs/LOW_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 139 candidates. Three active: `low`, `lower`, `lowest`; all have POS metadata. Report records probable Old Norse lagr origin, lowly/lowness derivatives, comparative forms and compounds. No production changes.
+
+
+## 2026-12-12: big-family lexical and POS audit
+
+Added `docs/BIG_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 121 candidates. Two active: `big`, `bigger`; both have POS metadata. Report records obscure possibly Scandinavian origin, bigger/biggest inflections, bigly/bigness, and compounds. No production changes.
+
+## 2026-12-12: small-family lexical and POS audit
+
+Added `docs/SMALL_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 113 candidates. Two active: `small`, `smaller`; both have POS metadata. Report records Old English smæl “thin, slender, narrow,” comparative/superlative and smallness, plus compound expressions. No production changes.
+
+## 2026-12-12: large-family lexical and POS audit
+
+Added `docs/LARGE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 106 candidates. Five active: `large`, `largely`, `enlarge`, `enlarged`, `enlargement`; all have POS metadata. Report records Old French/Latin largus, obsolete large verb, enlarge from Old French en + large, and enlargement from enlarge + -ment. No production changes.
+
+## 2026-12-12: little-family lexical and POS audit
+
+Added `docs/LITTLE_FAMILY_LEXICAL_POS_AUDIT_2026-12-12.md`. Checked 86 candidates. Only `little` is active and has POS metadata. No metadata-only candidates. Report records Old English lytel, less/least comparison, littleness, verb little, and compound expressions. No production changes.

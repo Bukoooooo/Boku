@@ -50,7 +50,7 @@ class LinguabaseDefinitionDuplicateLogicTests(unittest.TestCase):
             (2,"BANK","second definition"),
         ],"core","definitions.core.parquet")
         normalized_key="bank"
-        expected=hashlib.sha256(json.dumps((normalized_key,),ensure_ascii=False,
+        expected=hashlib.sha256(json.dumps({"key_columns":["word"],"key":(normalized_key,)},ensure_ascii=False,
             sort_keys=True,default=str,separators=(",",":")).encode("utf-8")).hexdigest()
         self.assertEqual(queue[0]["word_key_sha256"],expected)
 

@@ -90,3 +90,8 @@ The eight-source validator now pins each source's reviewed name, attribution dec
 ## Research-source disposition pinning (2026-12-13)
 
 The eight-source validator now also pins each dataset's reviewed research disposition. This prevents a manifest edit from silently changing a source from a review-pending or specifically qualified state to an unqualified status such as `approved`. The regression test attempts that mutation for all eight sources. Workflow [49097047509](https://github.com/Bukoooooo/Boku/actions/runs/49097047509) passed all 23 research manifest tests. The legacy source identity validator remains green at [49096784071](https://github.com/Bukoooooo/Boku/actions/runs/49096784071), with 10 tests passed. These are integrity checks on documented dispositions, not legal or linguistic approval.
+
+
+## Private research snapshot identity pinning (2026-12-13)
+
+The eight-source validator now pins the private Hugging Face repository name, exact dataset revision and audit date in the manifest snapshot block. This prevents a valid-looking but different 40-character revision from silently replacing the dataset snapshot that was inspected. Regression tests mutate each snapshot identity field and require validation failure. Workflow [49097129119](https://github.com/Bukoooooo/Boku/actions/runs/49097129119) passed all 24 research manifest tests. This is a manifest consistency safeguard; it does not independently retrieve or re-audit a new private revision.

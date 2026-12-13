@@ -265,3 +265,16 @@ A source-code inspection found a further upstream dependency not captured by the
 The manifest now records the pinned generator script, the NLTK default WordNet 3.0 registry snapshot and its package checksum, and the unverified Dropbox archive reference. The active notice now includes a separate Princeton WordNet 3.0 data notice, distinct from the WordNet 3.1 database notice in the separate `moos/wordnet-db` source record. The Simple English Dictionary and Tushar Dictionary rights states remain gated. The MIT repository notices do not resolve the provenance of `words.txt`, the archive, or the generated WordNet-derived records.
 
 Primary evidence: [Tushar data_maker.py](https://github.com/tusharlock10/Dictionary/blob/feb3a96c0c32c82bf24d633f628e18839d88a3e6/data_maker.py), [Tushar dictionary.py](https://github.com/tusharlock10/Dictionary/blob/feb3a96c0c32c82bf24d633f628e18839d88a3e6/dictionary.py), [Simple English Dictionary README](https://github.com/nightblade9/simple-english-dictionary/blob/f862723761f803c1f4dbc9ac1e632a07dbcc8255/README.md), [pinned NLTK data registry](https://github.com/nltk/nltk_data/blob/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/index.xml), [Princeton WordNet licence](https://wordnet.princeton.edu/license-and-commercial-use).
+
+
+### Recovered Tushar `words.txt` and exact Moby source match
+
+The source wordlist was not merely absent from the current Tushar tree. Git history allowed recovery and exact identity verification:
+
+- Tushar's initial commit `bd85104c4db5e1f6a45913f4974cc323a2dee150` contains `words.txt` (4,862,976 bytes; Git blob SHA `57afd41899b593a8795d6fd3c798266bca0ccea4`). Tushar deleted it in commit `1025f88ba8497602f93fc1bfa476f24b11417d30`.
+- That blob SHA is exactly identical to `dwyl/english-words` `words.txt` at commit `37e6fe53d6a3c14f5a2864285f82f1cacc74915f`. The files are byte-for-byte identical, not just similar word sets.
+- The pinned dwyl README says it extracted the wordlist from InfoChimps' archived "Word List - 350,000+ Simple English Words" dataset and explicitly says copyright still belongs to the original source. The dwyl repository's Unlicense file therefore must not be treated as an independent grant over this source dataset.
+- The InfoChimps ICSS metadata identifies the dataset as Moby Word II / Moby Words II by Grady Ward. It records that the documentation/software/database are public-domain material by grant from Grady Ward in January 2001, and separately records a Project Gutenberg request to include the full header file or the schema credit. The associated Project Gutenberg header says not to remove the header and not to edit it without written permission.
+- The Tushar copy omits the Moby/Project Gutenberg header. The exact Dropbox output archive and the generated records remain unverified.
+
+The manifest now pins both the recovered Tushar blob and the byte-identical dwyl source revision. The active notice records the Moby/Grady Ward and Project Gutenberg chain and the missing-header issue. This materially narrows provenance, but does not resolve the legal scope of the public-domain grant, Project Gutenberg attribution/header conditions, or redistribution rights in the downstream generated dictionary. Keep both Simple English Dictionary and Tushar Dictionary gated pending qualified review.

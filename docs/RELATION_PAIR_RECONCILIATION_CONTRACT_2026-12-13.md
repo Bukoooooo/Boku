@@ -30,3 +30,15 @@ The first actual run should use the same pinned source revisions as the audited 
 - Shared-lineage pairs are counted once for independent corroboration.
 - Conflicting relation labels and POS/sense mismatches remain separate review categories.
 - No pair is automatically approved or imported into Boku.
+
+
+## Tool validation checkpoint
+
+The relation-pair fingerprint helper has four passing fixture tests in GitHub Actions run [49047294561](https://github.com/Bukoooooo/Boku/actions/runs/49047294561):
+
+- directional endpoint order is preserved;
+- symmetric endpoint order and endpoint-associated POS/sense metadata are canonicalized together;
+- relation labels remain part of the typed fingerprint while endpoint-pair fingerprints can surface label disagreements;
+- structural and incomplete endpoint assertions are excluded.
+
+The test run completed successfully. The actual cross-dataset pair comparison remains pending because the existing normalization artifacts contain endpoint-form hashes only. The next implementation step is to produce transient pair fingerprints inside each pinned-source CI run, upload only hash-only outputs, and compare those outputs without exporting assertion JSONL.

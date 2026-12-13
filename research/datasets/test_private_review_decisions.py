@@ -297,6 +297,59 @@ class PrivateReviewDecisionTests(unittest.TestCase):
             self.assertEqual(schema_path.read_bytes(), original_schema)
             self.assertEqual(schema_hard_link.read_bytes(), original_schema)
 
+    def test_cli_refuses_to_overwrite_existing_summary(self):
+        record = valid_record()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            decisions = root / "decisions.jsonl"
+            decisions.write_text(json.dumps(record) + "\n", encoding="utf-8")
+            summary_path = root / "summary.json"
+            summary_path.write_text('{"keep":"original"}\n', encoding="utf-8")
+            original = summary_path.read_bytes()
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    "research/datasets/validate_private_review_decisions.py",
+                    str(decisions),
+                    "--summary",
+                    str(summary_path),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(summary_path.read_bytes(), original)
+
+    def test_cli_refuses_symlink_summary_and_preserves_target(self):
+        record = valid_record()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            decisions = root / "decisions.jsonl"
+            decisions.write_text(json.dumps(record) + "\n", encoding="utf-8")
+            target = root / "protected.json"
+            target.write_text('{"keep":"original"}\n', encoding="utf-8")
+            link = root / "summary-link.json"
+            try:
+                link.symlink_to(target)
+            except (OSError, NotImplementedError):
+                self.skipTest("Symlinks are unavailable on this filesystem")
+            original = target.read_bytes()
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    "research/datasets/validate_private_review_decisions.py",
+                    str(decisions),
+                    "--summary",
+                    str(link),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(target.read_bytes(), original)
+
     def test_all_supported_dispositions_are_counted(self):
         records = []
         for index, status in enumerate(["accepted", "rejected", "needs_more_evidence", "not_applicable"]):

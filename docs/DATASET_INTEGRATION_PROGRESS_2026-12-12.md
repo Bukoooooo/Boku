@@ -542,3 +542,6 @@ The definition duplicate classifier now also verifies its source-row hashes matc
 
 
 Linguabase duplicate payload analysis was refactored to use a pure, fixture-tested classifier. CI passed (run 49057452675), then the private audit reran successfully (run 49057468947) with the same 27,185 locator/hash-only review rows and table-by-table classification. The artifact was checked to contain no lexical forms or payload fields. Exact copies are identified but not deleted; conflicts remain review-only; topic groups remain distinct.
+
+
+Linguabase semantic normalization rerun 49054718821 passed with 3,122,884 schema-valid assertions, zero schema failures and 27,577 locator/hash-only review items. It confirms the table-specific assertion totals and sense reconciliation reasons recorded in the triage document. The separate integrated graph workflow is additionally writing the semantic relation assertions to a temporary runner-local JSONL so they can be included in the aggregate graph; that raw file is deleted before the aggregate-only artifact upload.

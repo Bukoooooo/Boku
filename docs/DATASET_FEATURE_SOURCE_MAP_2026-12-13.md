@@ -31,3 +31,12 @@ Scope: research recommendation only. This map does not approve source data or au
 ## Current implementation boundary
 
 The normalized research graph is a typed, provenance-preserving candidate/review graph. It is not the production `word-families.json` flat-group format. A later approved presentation layer may derive learner-facing family links only from explicitly accepted typed edges. The current research branch must not merge, deploy or modify `main` without explicit authorization.
+
+
+## Latest export-policy and integrated-evidence correction (2026-12-13)
+
+The current policy is stricter than the historical wording in earlier sections of this document: CatVar is unconditionally excluded from graph JSONL **and** from candidate-form and relation-pair fingerprint arrays. The earlier `ALLOW_OSL_CATVAR_EXPORT` override was removed. Assertion/source counts may remain for research accounting, but CatVar lexical-form and relation-pair fingerprints are not emitted. Focused policy tests passed in [49105409547](https://github.com/Bukoooooo/Boku/actions/runs/49105409547), and the post-correction integrated workflow [49105409561](https://github.com/Bukoooooo/Boku/actions/runs/49105409561) completed successfully. Its uploaded artifact was inspected and contains only three aggregate JSON reports, with no raw lexical forms, source payloads or hash arrays. CatVar is absent from the graph source breakdown and remains withheld pending qualified OSL 1.1 review.
+
+Use run 49105409561 as the current integrated graph checkpoint: 4,628,037 unique edges, 3,973,513 candidate and 654,524 review-only, zero accepted/rejected. Strict typed relation-pair overlap with each general source is zero. The 89,101 endpoint-form overlap is a manual-review lead only, not evidence of relation equivalence. Any older graph counts or workflow IDs elsewhere in this document are historical snapshots, not current results.
+
+No licence status was upgraded, no rights conclusion was made, and no distribution model was selected. The research-only boundary remains in force.

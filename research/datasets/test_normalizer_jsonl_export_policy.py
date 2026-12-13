@@ -1,5 +1,5 @@
 import unittest
-from research.datasets.normalize_dataset_assertions import jsonl_export_allowed
+from research.datasets.source_export_policy import jsonl_export_allowed
 
 class JsonlExportPolicyTests(unittest.TestCase):
     def test_catvar_is_withheld_by_default(self):

@@ -83,6 +83,8 @@ def provenance_record(assertion):
         "attribution_id":source["attribution_id"],
         "lineage_group":source["lineage_group"],
         "source_url":source.get("source_url"),
+        "subject_source_pos":sorted(set((assertion.get("subject") or {}).get("source_pos") or [])),
+        "object_source_pos":sorted(set((assertion.get("object") or {}).get("source_pos") or [])),
     }
 
 def build_graph(assertions):

@@ -840,3 +840,7 @@ Current planning estimate: 80% research completion. This is not an import/readin
 ### Clue-bundle artifact privacy verification
 
 The clue-bundle artifact from run [49059699482](https://github.com/Bukoooooo/Boku/actions/runs/49059699482) was independently downloaded and inspected. Its 17,176 review-queue records contain only source file, source row locator, SHA-256 source-record hash, review status, tier and reason codes. All hashes are valid 64-character SHA-256 values, all locators are row-based, and every item is `needs_review`. No word, meaning, clue text or raw payload fields are present. The summary confirms 60,097 bundles, zero schema failures, automatic approval disabled and audience review pending. The local clue JSONL may be written on the ephemeral runner, but it is not part of the uploaded artifact.
+
+### Linguabase family-tier exact-overlap audit
+
+A new full-data audit is running against the pinned private snapshot. It now compares core and full family tiers by exact directed-pair hashes, separately for all pairs, target-anchor pairs and external-anchor pairs. It also records duplicate anchor rows and empty/missing-relative rows. The helper has unit tests that passed in workflow 49067051738; full-data comparison is still in progress. Only aggregate metrics are intended for the uploaded artifact; no lexical forms or hashes are exported.

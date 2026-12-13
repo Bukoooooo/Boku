@@ -5,7 +5,8 @@ from pathlib import Path
 from research.datasets.source_export_policy import (
     ALLOWED_DATASET_ASSERTIONS,
     GRAPH_ASSERTION_KINDS,
-    jsonl_export_allowed,\n    aggregate_fingerprint_allowed,
+    jsonl_export_allowed,
+    aggregate_fingerprint_allowed,
 )
 
 

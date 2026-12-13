@@ -25,7 +25,7 @@ class CandidateGraphTests(unittest.TestCase):
         edge=report["edges"][0]
         self.assertEqual(edge["source_assertion_count"],3)
         self.assertEqual(edge["source_dataset_count"],3)
-        self.assertEqual(edge["independent_lineage_count"],2)
+        self.assertEqual(edge["distinct_lineage_group_count"],2)
         self.assertFalse(edge["automatic_approval"])
 
     def test_surface_form_variants_are_not_silently_merged(self):

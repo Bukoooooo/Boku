@@ -29,7 +29,7 @@ SOFTWARE.
 
 The `syllpos` project generates part-of-speech wordlists from the Brown University Standard Corpus of Present-Day American English and also calculates syllable counts using a separate CMU pronunciation dependency.
 Source: https://github.com/mewo2/syllpos
-Reviewed generator: https://github.com/mewo2/syllpos/blob/768ded57432b8f1724fa42f7b851b73bcfbf74566/generate.py
+Reviewed generator: https://github.com/mewo2/syllpos/blob/768ded57432b8f1724fa42f7b851b73bcfbf7456/generate.py
 
 The pinned generator calls `brown.tagged_words()` for Brown-derived POS forms and calls `pronouncing.init_cmu()` / `pronouncing.pronunciations` for CMU-derived syllable counts. These are distinct data lineages. The repository does not pin the NLTK/Brown corpus archive or the `pronouncing` package version. PyPI `pronouncing` 0.1.2 is a historically plausible package that included CMU dictionary data, but its use by this generator is not confirmed. Do not conflate this unconfirmed syllpos dependency with the separate, directly pinned CMUdict 0.7b input used by the `pysyllables` generation script in Section 4.
 

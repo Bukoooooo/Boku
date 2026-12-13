@@ -31,9 +31,18 @@ class SourceManifestTests(unittest.TestCase):
         uni["lineage_groups"]="not-an-array"
         self.assertTrue(any("lineage_groups must be an array of objects" in x for x in validate_manifest(self.data)))
 
+    def test_non_string_source_id_is_reported_without_exception(self):
+        self.data["sources"][0]["id"]=[]
+        self.assertTrue(any("sources[0].id must be a non-empty string" in x for x in validate_manifest(self.data)))
+
+    def test_missing_etymology_licence_id_is_reported_without_exception(self):
+        source=next(x for x in self.data["sources"] if x["id"]=="etymology_db")
+        del source["licence_id"]
+        self.assertTrue(any("licenses must remain explicitly separate" in x for x in validate_manifest(self.data)))
+
     def test_malformed_etymology_taxonomy_is_reported_without_exception(self):
         source=next(x for x in self.data["sources"] if x["id"]=="etymology_db")
-        source["boku_scope_relation_taxonomy"]=[]
+        source["boku_scope_relation_taxonomy"]["symmetric_relation_types"]=None
         self.assertTrue(any("relation taxonomy must be an object" in x for x in validate_manifest(self.data)))
 
     def test_private_payload_and_production_gates_cannot_be_open(self):

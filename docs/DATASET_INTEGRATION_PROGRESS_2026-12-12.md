@@ -598,3 +598,6 @@ Linguabase semantic normalization reference run `49054718821` passed with zero s
 
 
 Group-resource normalizer fixture CI passed in run 49060866993, including distinct membership tiers, CSV parsing, invalid member handling, count-mismatch handling, opposite-topic roles and duplicate topic row identity. The private source preview remains in progress; its artifact will contain only aggregate counts and locator/hash review items.
+
+
+Graph identity hardening: candidate edge identity now includes both source-provided POS labels and Boku POS labels on each endpoint. A synthetic regression test ensures otherwise-identical edges with differing source POS are not merged. The graph audit uses the same identity function, so this rule applies to aggregate comparisons as well.

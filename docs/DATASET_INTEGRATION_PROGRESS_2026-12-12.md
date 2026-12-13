@@ -485,3 +485,6 @@ Dataset direct-lineage groups and shared upstream dependencies are mapped in `do
 
 
 Source-manifest safeguard expansion: the validator now pins the reviewed licence identifier for each of the eight datasets, including CC BY 4.0 for Open English WordNet, CC0 1.0 for Linguabase, OSL 1.1 for CatVar, and the separate CC BY-SA 3.0 data / Apache 2.0 code declaration for Etymology-DB. Licence changes now fail manifest CI and require an explicit review.
+
+
+Graph input scope refinement: local JSONL now contains only graph-eligible assertion kinds, reducing ephemeral payload size. Lexical definitions, segmentations, morpheme entries and standalone sense labels remain in their own audited pipelines and are explicitly declared as excluded from the graph report. CatVar remains excluded from lexical JSONL pending OSL-1.1 review while retaining its aggregate normalization/hash counts.

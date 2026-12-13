@@ -25,20 +25,23 @@ def pair_record(a):
     obj = norm_hash(a.get("object"))
     if not subject or not obj or direction == "none":
         return None
+    subject_obj, object_obj = a.get("subject") or {}, a.get("object") or {}
+    subject_meta = (subject, sorted(subject_obj.get("source_pos") or []),
+                    digest(str(subject_obj.get("sense_id"))) if subject_obj.get("sense_id") else None)
+    object_meta = (obj, sorted(object_obj.get("source_pos") or []),
+                   digest(str(object_obj.get("sense_id"))) if object_obj.get("sense_id") else None)
     if direction == "symmetric":
-        left, right = sorted((subject, obj))
+        left_meta, right_meta = sorted((subject_meta, object_meta), key=lambda x: x[0])
     else:
-        left, right = subject, obj
+        left_meta, right_meta = subject_meta, object_meta
+    left, right = left_meta[0], right_meta[0]
     source = a.get("source") or {}
-    evidence = a.get("evidence") or {}
     pair = {
         "left": left, "right": right,
         "relation_type": rel.get("relation_type", "unknown"),
         "direction": direction,
-        "subject_pos": sorted((a.get("subject") or {}).get("source_pos") or []),
-        "object_pos": sorted((a.get("object") or {}).get("source_pos") or []),
-        "subject_sense": digest(str((a.get("subject") or {}).get("sense_id"))) if (a.get("subject") or {}).get("sense_id") else None,
-        "object_sense": digest(str((a.get("object") or {}).get("sense_id"))) if (a.get("object") or {}).get("sense_id") else None,
+        "left_pos": left_meta[1], "right_pos": right_meta[1],
+        "left_sense": left_meta[2], "right_sense": right_meta[2],
     }
     pair_hash = digest(json.dumps(pair, sort_keys=True, separators=(",", ":")))
     pair_only_hash = digest(json.dumps({"left":left,"right":right,"direction":direction},

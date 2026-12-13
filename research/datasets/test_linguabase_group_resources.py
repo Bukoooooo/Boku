@@ -1,7 +1,7 @@
 import unittest
 from research.datasets.normalize_linguabase_group_resources import (
     parse_csv_members, category_resources, category_antonym_resource,
-    opposite_pair_resource
+    opposite_pair_resource, topic_resource
 )
 
 class GroupResourceNormalizerTests(unittest.TestCase):
@@ -33,6 +33,23 @@ class GroupResourceNormalizerTests(unittest.TestCase):
         self.assertEqual([x["member_role"] for x in item["group"]["members"]],
                          ["topic_a_member","topic_b_member"])
         self.assertEqual(item["metadata"]["score"],0.8)
+
+    def test_topic_group_preserves_headword_sense_and_content_metadata(self):
+        raw={"headword":"alpha","sense":"first sense","description":"demo topic",
+             "members":["alpha","beta"],"member_count":2,"content_rating":"PG-13",
+             "quality_score":0.7}
+        item,issues=topic_resource("x",4,raw,{"alpha"})
+        self.assertFalse(issues)
+        self.assertEqual(item["group"]["headword_sense"],"first sense")
+        self.assertEqual(item["metadata"]["content_rating"],"PG-13")
+        self.assertEqual(item["validation"]["audience_review_status"],"pending")
+
+    def test_category_antonym_with_invalid_token_is_not_partially_emitted(self):
+        raw={"category":"demo","axis":"temperature","opposite_names":["cold"],
+             "opposite_members":["alpha:5","broken-token"]}
+        item,issues=category_antonym_resource("x",5,raw,{"alpha"})
+        self.assertIsNone(item)
+        self.assertTrue(issues)
 
     def test_non_target_groups_are_not_exported(self):
         raw={"category":"demo","n_members":1,"members":"gamma",

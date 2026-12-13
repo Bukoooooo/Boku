@@ -49,14 +49,14 @@ This is a conservative technical scope relative to the full 1.45-million-row tab
 
 ## Questions for qualified review and upstream confirmation
 
-1. Can IDEA.org provide the full list of 70+ structured linguistic sources, including exact title, publisher, version/revision, source URL and licence/permission for each?
+1. Can IDEA.org provide the full list of 70+ structured linguistic sources, including exact title, publisher, version/revision, source URL and licence/permission for each? The project already confirms Wiktionary as one of these sources; what exact dump/revision and tables use it?
 2. Which of those sources contribute to `word_families`, specifically, and which contribute only to associations, senses, definitions, topics or other tables?
 3. Does WordNet, Roget's Thesaurus, or any other third-party lexical resource contribute copied or adapted material to the `word_families` relatives list? If WordNet is used, which release and how are Princeton's copyright notice and disclaimer preserved?
 4. Are the family relations generated entirely by IDEA.org's own algorithms/LLMs, or are some source relations copied, normalized, merged or inferred from third-party datasets?
 5. What rights basis allows IDEA.org to dedicate the entire published `word_families` table under CC0 1.0, including any third-party source material?
 6. Does the statement that third-party dictionary entries are excluded also cover all non-dictionary source materials with licence restrictions, and can the excluded-source list be provided?
 7. Can a source manifest or per-row source lineage be provided for `word_families`, even if the public export omits that metadata?
-8. Which Linguabase release/version and exact `word_families.core` files were used in Boku's pinned snapshot revision?
+8. Which Linguabase release/version and exact `word_families.core` files were used in Boku's pinned snapshot revision? Does the core table contain Wiktionary-derived text, relations, or database extracts?
 
 ## Disposition
 
@@ -85,3 +85,10 @@ Linguabase's CC0 declaration is clear, but its 70+ source provenance is not. Its
 Linguabase's How It Was Built page describes WordNet as a "public domain lexicon" among its 70+ reference sources. Princeton's official WordNet licensing page instead describes WordNet as unencumbered and commercially usable under a specific licence agreement. The official WordNet 3.0 licence states "WordNet 3.0 Copyright 2006 by Princeton University. All rights reserved," requires the copyright notice, disclaimer and statements to appear on all copies and modifications, and says copyright title remains with Princeton University. This is a permissive commercial-use licence, but it is not a CC0/public-domain dedication.
 
 This does not prove that WordNet 3.0 is the exact version used by Linguabase, or that WordNet contributes to the word_families table rather than another table. Linguabase does not identify the WordNet release or map its 70+ sources to tables. It does, however, make the public-domain characterization too broad if it refers to Princeton's WordNet database under the 3.0 licence. If WordNet material is included in any Linguabase table, the source licence notice and disclaimer may need to be preserved independently of the project's CC0 dedication. The exact release, table usage and notice treatment must be confirmed with IDEA.org.
+
+
+## Wiktionary is an explicitly named Linguabase source (2026-12-14)
+
+Linguabase's own "What other sources of semantic data are out there?" page explicitly states: "We use Wiktionary as one of our 70+ sources." It describes Wiktionary as a CC-licensed resource. Wiktionary's official copyright/licensing policy says its original text is dual-licensed under CC BY-SA 4.0 and the GNU Free Documentation License; the Wikimedia Foundation Terms of Use likewise identify CC BY-SA 4.0 for contributed text. CC BY-SA 4.0 includes attribution, share-alike and sui generis database-right provisions where applicable.
+
+This is a confirmed upstream dependency of Linguabase as a whole, but its contribution to the Boku-used word_families table is not mapped. That table is described as assembled from etymological and morphological sources, which makes Wiktionary a plausible contributor, but the table's public schema has no source field or row-level provenance. The exact Wiktionary dump/revision and any source-specific exclusions are not disclosed. If Wiktionary-derived material is incorporated into the family table in a manner covered by CC BY-SA 4.0, the CC0 declaration cannot extinguish the rights or conditions held by Wikimedia contributors. The reviewer must determine whether the table contains copied/adapted material, factual extraction protected by database rights, or only independently generated inferences from source evidence.

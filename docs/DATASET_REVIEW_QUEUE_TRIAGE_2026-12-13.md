@@ -232,3 +232,8 @@ Reason-occurrence detail from the clue review queue (occurrences can exceed rows
 ## Semantic duplicate preservation update
 
 **Updated normalization behavior (research branch):** duplicate word keys, duplicate word/axis keys, duplicate word/sense keys, duplicate sense-inventory rows, and non-empty missing/mismatched sense joins are now preserved as separate `insufficient_evidence` assertions. Empty labels, malformed items, self-relations and repeated list items within one source row remain locator/hash-only review items. The pinned-source standalone preview and integrated graph rerun are in progress; no candidate is automatically approved.
+
+
+### Semantic preservation verification
+
+Standalone preview run `49061474221` passed with zero schema failures. It emitted 3,781,826 semantic assertions: 3,122,884 candidate-status and 658,942 `insufficient_evidence` review-only assertions. The review queue contains 32,264 locator/hash reason entries. Candidate counts are unchanged from the previous normalizer; the added assertions only retain previously skipped ambiguous source evidence. The integrated graph rerun remains in progress.

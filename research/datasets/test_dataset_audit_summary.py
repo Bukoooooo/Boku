@@ -2,6 +2,7 @@
 import unittest
 from research.datasets.dataset_audit_summary import has_record_count
 
+
 class DatasetAuditSummaryTests(unittest.TestCase):
     def test_parquet_row_count_is_available(self):
         self.assertTrue(has_record_count({"rows": 123, "schema": []}))
@@ -12,8 +13,25 @@ class DatasetAuditSummaryTests(unittest.TestCase):
     def test_fixed_collection_lengths_are_available(self):
         self.assertTrue(has_record_count({"collection_lengths": {"m": 2, "w": 3}}))
 
+    def test_zero_is_a_valid_count(self):
+        self.assertTrue(has_record_count({"records": 0}))
+
     def test_schema_without_cardinality_is_not_counted(self):
         self.assertFalse(has_record_count({"path": "x.json", "schema": []}))
+
+    def test_null_count_is_not_available(self):
+        self.assertFalse(has_record_count({"rows": None}))
+
+    def test_empty_collection_lengths_are_not_available(self):
+        self.assertFalse(has_record_count({"collection_lengths": {}}))
+
+    def test_malformed_or_boolean_count_is_not_available(self):
+        self.assertFalse(has_record_count({"data_rows": "12"}))
+        self.assertFalse(has_record_count({"rows": True}))
+
+    def test_collection_lengths_require_valid_values(self):
+        self.assertFalse(has_record_count({"collection_lengths": {"m": 2, "w": None}}))
+
 
 if __name__ == "__main__":
     unittest.main()

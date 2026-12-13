@@ -560,3 +560,6 @@ The UniMorph field audit completed in run 49058002958: 649,594 rows scanned; row
 The latest Linguabase duplicate payload audit (run 49058008228) now includes per-row conflict class and differing field names in the locator/hash-only queue. The artifact was verified to contain 27,185 rows without raw words or payloads; 60 rows belong to 30 exact-identical duplicate groups, while all other rows retain conflict/topic classifications. The pure classifier tests passed, and the private audit rerun passed.
 
 The seven-table Linguabase duplicate-payload audit was rerun successfully in 49058008228, confirming the 27,185-item review queue and preserving the separate table-level conflict classifications. The uploaded artifact remains aggregate plus locator/hash-only review data.
+
+
+The legacy-source manifest validator now checks the active `THIRD_PARTY_NOTICES.md` for required attribution/licence markers for each declared source, in addition to checking the machine-readable notice and rights statuses. CI passed after this extension (run 49058372829). It separately preserves the unresolved Simple English corpus-rights and WordNet version gates; a present notice is not treated as legal clearance.

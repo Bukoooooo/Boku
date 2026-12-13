@@ -260,3 +260,83 @@ The dwyl README traces the list to InfoChimps' "Word List - 350,000+ Simple Engl
 The recovered Tushar/Dwyl `words.txt` contains **466,547 non-empty entries**. The pinned InfoChimps ICSS metadata describes **354,984 single words** and the Moby Word II header separately lists additional categories such as compounds, acronyms, names and crossword entries. A subsequent exact normalized-set comparison across 15 Moby word-list categories found 466,049 of 466,544 distinct Tushar/Dwyl entries in the category union, with 495 unmatched. These are provenance reconciliation counts, not a claim that the recovered list is identical to the 354,984-entry single-word subset or a legal conclusion. See [the Moby Word II source reconciliation](docs/MOBY_WORDLIST_SOURCE_RECONCILIATION_2026-12-13.md). The InfoChimps metadata identifies the underlying Moby Word II / Moby Words II material by Grady Ward, records a public-domain grant from Grady Ward dated January 2001, and records a Project Gutenberg request to include the full header file or the schema credit. The associated Moby Word II header says not to remove the header and not to edit it without written permission. The Tushar copy of `words.txt` does not include that header.
 
 This is a provenance notice, not a legal conclusion. The scope of the public-domain grant, the Project Gutenberg header/credit condition, the transformation through InfoChimps and dwyl, and the effect of the header's absence from Tushar's copy require qualified review. Do not treat the repository-level MIT or Unlicense declarations as a substitute for review of this underlying wordlist. The Tushar/Simple English dictionary data chain remains gated pending confirmation.
+
+
+## Research dataset attribution and source notices
+
+The following notices identify the source partitions used in Boku's dataset research. They are not a statement that every source is cleared for redistribution. Keep each source partition and its provenance separate. For any distribution, preserve the source notice and the applicable licence text or licence link. The unresolved rights and upstream-source questions listed below remain release gates.
+
+### 10. MorphyNet English derivational morphology
+
+Source: MorphyNet, English derivational forms, by Khuyagbaatar Batsuren, Gábor Bella and Fausto Giunchiglia (2021), *MorphyNet: a Large Multilingual Database of Derivational and Inflectional Morphology*, SIGMORPHON 2021.  
+Paper: https://aclanthology.org/2021.sigmorphon-1.5/  
+Project and dataset: https://github.com/kbatsuren/MorphyNet  
+Declared licence: Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0), https://creativecommons.org/licenses/by-sa/3.0/  
+Declared source provenance: English Wiktionary.
+
+Boku's English derivation partition is attributed to the MorphyNet authors and English Wiktionary contributors. The exact upstream MorphyNet commit used for Boku's private snapshot has not yet been established. MorphyNet's published method also describes enrichment using CogNet cognate-pair evidence. The exact CogNet release and the legal effect of that inferential use remain unresolved; see `docs/MORPHYNET_COGNET_ENRICHMENT_RIGHTS_AND_LINEAGE_REVIEW_2026-12-14.md` and `docs/COGNET_UPSTREAM_COMPONENT_RIGHTS_REVIEW_2026-12-14.md`. Do not treat the MorphyNet README's CC BY-SA 3.0 declaration as resolving that separate question.
+
+### 11. UniMorph English
+
+Source: UniMorph English repository, https://github.com/unimorph/eng  
+Repository README: https://github.com/unimorph/eng/blob/master/README.md  
+Declared source: Wikipedia.  
+Declared licence: Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0), https://creativecommons.org/licenses/by-sa/3.0/
+
+Attribute the UniMorph English resource to the UniMorph English project and preserve its stated Wikipedia source attribution. Boku's UniMorph features are not one undifferentiated lineage: the English derivation TSV is a reformat of the MorphyNet derivation export and shares that derivation lineage; the inflection and segmentation files remain separate UniMorph feature lineages. Do not count the derivation reformat as independent confirmation of MorphyNet. The exact upstream repository revision corresponding to Boku's private snapshot remains to be pinned.
+
+### 12. Fixie English Morpheme Segmentation Lexicon
+
+Source: Fixie Tools (2026), *Fixie English Morpheme Segmentation Lexicon*, Version 1.0, Zenodo, https://doi.org/10.5281/zenodo.24264741  
+Dataset page and suggested citation: https://ling.fixie.tools/morphology/data  
+Declared licence: Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0), https://creativecommons.org/licenses/by-sa/3.0/  
+Upstream segmentation lineage: MorphyNet, built from English Wiktionary.
+
+Suggested attribution: Fixie Tools (2026), *Fixie English Morpheme Segmentation Lexicon* (Version 1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24264741. CC BY-SA 3.0. Derived from MorphyNet: Batsuren, K., Bella, G., & Giunchiglia, F. (2021), *MorphyNet: a Large Multilingual Database of Derivational and Inflectional Morphology*, SIGMORPHON 2021.
+
+Fixie states that its affix meanings and part-of-speech-change annotations were written by Fixie Tools. Preserve that distinction from the MorphyNet-derived segmentations. Fixie is not an independent derivation-edge source. Its published dataset page requests credit to both Fixie and MorphyNet. The CogNet/MorphyNet upstream rights question remains open for the dependent segmentation lineage.
+
+### 13. MorphoSeg English
+
+Processed dataset: Brown, David West, *morphoseg-en: English Morpheme Segmentation Dataset*, https://huggingface.co/datasets/browndw/morphoseg-en  
+Underlying source: Prazak et al. (2021), *Morphological segmentation dataset from Wiktionary*, Zenodo, https://doi.org/10.5281/zenodo.5172856  
+Declared upstream data licence: Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0), https://creativecommons.org/licenses/by-sa/3.0/
+
+Suggested attribution should identify both the processed MorphoSeg English dataset and the original Zenodo Wiktionary-derived release. The processed dataset card explicitly directs downstream users to credit both. Boku's snapshot is derived from the Wiktionary-based source. The later source-assets pipeline's MIT metadata does not, by itself, establish an MIT grant for raw data assets; see `docs/MORPHOSEG_SOURCE_METADATA_AND_PROVENANCE_RECONCILIATION_2026-12-14.md`. Keep the source-assets and candidate-input rights questions open.
+
+### 14. Etymology-DB
+
+Source: Etymology-DB, https://github.com/droher/etymology-db  
+Reviewed repository revision: `35bf42b83b5911e7778e3ed0d0837dc9d12537f9`  
+Data licence declared by upstream: Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0), https://creativecommons.org/licenses/by-sa/3.0/  
+Code licence declared by upstream: Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+
+Attribute the data to the Etymology-DB project and its Wiktionary-derived source. Keep the data and code licences distinct: Apache 2.0 applies to the upstream code declaration, not automatically to the dataset. Preserve Wiktionary provenance and the exact reviewed repository revision. The upstream project says its parsed etymological relations have not been individually validated; Boku's rows remain candidates pending linguistic review.
+
+### 15. Open English WordNet
+
+Source: Open English WordNet, https://github.com/globalwordnet/english-wordnet  
+Boku-reviewed source revision: `dc343f2683279ecbb13fab4e2fd778d7b162d287`  
+Declared licence: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/  
+Related upstream resource: Princeton WordNet. Preserve the Princeton WordNet attribution and notice requirements applicable to any underlying material included in the reviewed release.
+
+Attribute the resource to the Open English WordNet project and retain the exact source revision. Do not conflate its sense-linked semantic relations with morphological derivations. The source partition's CC BY 4.0 declaration does not remove the need to preserve any applicable upstream Princeton WordNet notices.
+
+### 16. Linguabase
+
+Source: Linguabase, https://github.com/linguabase/linguabase  
+Declared project dedication: CC0 1.0 Universal, https://creativecommons.org/publicdomain/zero/1.0/  
+Attribution: Linguabase project.
+
+Linguabase declares CC0 1.0 for its contributions. Its provenance materials also describe integration of 70+ structured sources, including third-party lexical and reference resources. The exact source-to-table mapping for the word_families table is not available in the reviewed release, and the upstream declaration does not by itself establish that every third-party input is covered by the project's dedication. Preserve the separate Linguabase source partition and its internal provenance. Keep the upstream-source and WordNet/Wiktionary questions open; see `docs/LINGUABASE_CC0_UPSTREAM_SOURCE_SCOPE_REVIEW_2026-12-14.md`.
+
+### 17. CatVar 2.1 (withheld; not a distributable Boku data partition)
+
+Source: Habash and Dorr (2003), CatVar 2.1.  
+Declared licence: Open Software License 1.1 (OSL-1.1), https://opensource.org/license/osl-1-1/
+
+CatVar is listed here for provenance transparency only. It is excluded from Boku graph JSONL and lexical-form/relation-pair fingerprint exports while its OSL-1.1 applicability and composite upstream component rights are under review. Do not include CatVar-derived records in a release or learner-facing feature unless the separate review gate is resolved. Its README identifies multiple upstream components; the OSL-1.1 declaration alone does not establish that all those components were cleared for Boku's intended use. See `docs/CATVAR_UPSTREAM_COMPONENT_AND_OSL_REVIEW_2026-12-14.md`.
+
+### Research notice boundary
+
+These research-source attributions supplement the legacy notices above. They do not select a Boku distribution model, grant rights in third-party material, resolve share-alike compatibility, establish database-right permission, or approve production import. Keep the MorphyNet/UniMorph/Fixie shared derivation lineage distinct from UniMorph inflection/segmentation; keep MorphoSeg and Etymology-DB Wiktionary lineages separate; and do not infer independent corroboration from shared upstream material. All existing human/legal review gates remain in force.

@@ -46,6 +46,7 @@ def analyze_duplicate_group(name,path,key_columns,key,rows,value_columns):
             "source_record_locator":f"row:{row['row']}",
             "source_record_hash":row["row_hash"],
             "duplicate_group_hash":group_hash,
+            "duplicate_key_hash":digest({"key_columns":key_columns,"key":key}),
             "duplicate_payload_class":classification,
             "differing_payload_fields":differing_fields,
             "reason":reason,"status":"needs_review"} for row in rows]

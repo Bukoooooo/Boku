@@ -56,7 +56,7 @@ def verify_batch_directory(directory: Path, source_queue: Path | None = None,
     manifest = load_json(manifest_path)
     if not isinstance(manifest, dict) or set(manifest) != MANIFEST_FIELDS:
         fail("manifest fields do not match the required schema")
-    if manifest["schema_version"] != "1.0.0":
+    if not isinstance(manifest["schema_version"], str) or manifest["schema_version"] != "1.0.0":
         fail("unsupported manifest schema version")
     for field in ("input_queue_items", "distinct_source_rows", "batch_count",
                   "reason_bucket_count", "dataset_file_reason_groups"):
@@ -94,6 +94,15 @@ def verify_batch_directory(directory: Path, source_queue: Path | None = None,
             "reason_bucket", "tier", "item_count"
         }:
             fail("invalid batch descriptor schema")
+        for field in ("batch_id", "dataset_id", "dataset_version", "source_file", "reason_bucket"):
+            if not isinstance(descriptor[field], str) or not descriptor[field]:
+                fail("invalid batch descriptor metadata")
+        if not HEX64.fullmatch(descriptor["reason_bucket"]):
+            fail("invalid batch descriptor reason digest")
+        if descriptor["tier"] is not None and (
+            not isinstance(descriptor["tier"], str) or not descriptor["tier"]
+        ):
+            fail("invalid batch descriptor tier")
         if (not isinstance(descriptor["item_count"], int)
                 or isinstance(descriptor["item_count"], bool)
                 or descriptor["item_count"] < 1 or descriptor["item_count"] > limit):
@@ -115,9 +124,11 @@ def verify_batch_directory(directory: Path, source_queue: Path | None = None,
                           "reason_bucket", "batch_id"):
                 if not isinstance(item[field], str) or not item[field]:
                     fail("invalid batch item metadata")
-            if not HEX64.fullmatch(item["source_record_hash"]) or not HEX64.fullmatch(item["reason_bucket"]):
+            if (not isinstance(item["source_record_hash"], str)
+                    or not HEX64.fullmatch(item["source_record_hash"])
+                    or not HEX64.fullmatch(item["reason_bucket"])):
                 fail("invalid batch item digest")
-            if item["status"] not in ALLOWED_STATUSES:
+            if not isinstance(item["status"], str) or item["status"] not in ALLOWED_STATUSES:
                 fail("invalid batch item status")
             if "tier" in item and (not isinstance(item["tier"], str) or not item["tier"]):
                 fail("invalid batch item tier")

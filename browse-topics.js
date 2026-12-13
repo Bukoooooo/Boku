@@ -53,7 +53,7 @@
  alphabetNav.setAttribute('aria-label','Filter words by first letter');
  const browsePanel=document.getElementById('wordBrowsePanel');
  const browseHeading=browsePanel.querySelector('.browse-heading');
- browseHeading.insertAdjacentElement('afterend',alphabetNav);
+ document.getElementById('wordToolbar').appendChild(alphabetNav);
  function browseBaseWords(){
   const query=document.getElementById('search').value.trim().toLocaleLowerCase();
   const filter=document.getElementById('filter').value;

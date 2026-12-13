@@ -117,6 +117,7 @@ A 100% research-complete result does not imply rights clearance, editorial appro
 3. Keep the human/legal/editorial/product-owner decisions open and explicitly blocked; do not silently resolve them or import any data.
 
 ## Related records
+- `docs/DATASET_RESEARCH_FINAL_GATE_AUDIT_2026-12-13.md`
 
 - `docs/DATASET_INTEGRATION_PROGRESS_2026-12-12.md`
 - `docs/DATASET_INTEGRATION_RESEARCH_LOG_2026-12-12.md`

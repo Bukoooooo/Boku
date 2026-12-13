@@ -416,3 +416,6 @@ Closed two schema-design gaps identified in the pipeline specification:
 - Linguabase group/clue schema fixture tests passed.
 - Etymology-DB normalization run 49048003613 passed with 330,467 schema-valid assertions, 9,319 review items, zero schema failures, and a first language-aware English-English pair artifact (213,064 unique typed pairs before the later validation-status split). That artifact is superseded for reconciliation by the status-aware rerun.
 - Current status-aware Etymology-DB normalization rerun 49048533859 and refreshed general dataset normalization run 49048573438 were queued/running at the latest checkpoint. Use only their completed artifacts for final pair comparison.
+
+
+Pair-fingerprint publication control: SHA-256 pair hashes are stable and potentially guessable, so they are not described as anonymization. Standalone general and Etymology-DB workflow artifacts now exclude relation-pair hash arrays. The integrated reconciliation workflow runs both normalizers in one runner, compares the local hashes, and uploads only aggregate overlap counts. This keeps pair-level fingerprints out of public workflow artifacts.

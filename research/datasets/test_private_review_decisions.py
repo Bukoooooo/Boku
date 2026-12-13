@@ -214,7 +214,7 @@ class PrivateReviewDecisionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             decisions = root / "decisions.jsonl"
-            decisions.write_text(json.dumps(record) + "\\n", encoding="utf-8")
+            decisions.write_text(json.dumps(record) + "\n", encoding="utf-8")
             hard_link = root / "summary-hardlink.json"
             try:
                 hard_link.hardlink_to(decisions)

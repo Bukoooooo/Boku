@@ -60,7 +60,7 @@ Automated work is complete for the core eight-dataset inventory, schema validati
 
 The semantic normalizer has been extended to retain relation assertions from duplicate association keys, duplicate antonym word/axis keys, duplicate word/sense keys, duplicate sense inventories, missing sense inventories and unmatched sense labels as `insufficient_evidence` assertions. Duplicate sense-label inventory rows are also preserved with review status. These rows are not promoted to candidate status, are not merged, and keep their source row provenance and reason codes. The aggregate graph identity keeps candidate and review statuses separate.
 
-Fixture coverage for the semantic review policy and the graph's candidate/review separation has passed. The new private semantic normalization preview and integrated aggregate graph rerun are still in progress; their output counts are not yet verified. The underlying source-row and sense decisions remain human-only.
+Fixture coverage for the semantic review policy and graph candidate/review separation has passed. The private semantic preview and integrated aggregate graph rerun both completed successfully. Integrated run 49061565381 produced 4,628,037 unique edges, including 654,524 review-only edges; the aggregate artifact was inspected and contains no lexical payloads. The underlying source-row and sense decisions remain human-only.
 
 
 ## Review procedure

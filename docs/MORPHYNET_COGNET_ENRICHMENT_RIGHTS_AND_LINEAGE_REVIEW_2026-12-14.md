@@ -127,3 +127,7 @@ PanLex's current official Database License page declares CC BY-NC-SA 4.0 and say
 The UKC's public about page describes a large human-curated resource and acknowledges many source resources, but the reviewed page does not provide a single blanket data licence or a component-level rights schedule for the 2021 UKC snapshot used by CogNet. The exact UKC revision, its source-by-source licences, and the records used in CogNet v2 are not pinned in the CogNet archive metadata.
 
 This is a transitive rights-chain question for CogNet, not proof that each listed upstream licence attaches to every CogNet cognate or to every MorphyNet derivation inferred using CogNet. The CogNet v2 licence declaration and its upstream-source chain must be assessed separately. Keep the exact PanLex/UKC snapshot and permissions questions open for qualified review.
+
+## Superseding CogNet licence finding (2026-12-14)
+
+The CogNet licence question is now narrowed by direct repository history. CogNet v2's README at commit `3e6054fab8efd5fef9c73d6f316a390a6d7f350b` declares CC BY-NC-SA 4.0 and describes 8.1M pairs across 338 languages. MorphyNet's paper reports CogNet-based derivation enrichment and a 3% increase for English; its README declares CC BY-SA 3.0. The exact CogNet snapshot used remains unpinned, and the MorphyNet TSV has no per-row source field. This creates a material possible NonCommercial/ShareAlike dependency, not a final conclusion of incompatibility. See `docs/MORPHYNET_COGNET_NONCOMMERCIAL_SHAREALIKE_DEPENDENCY_REVIEW_2026-12-14.md`; LIC-14 remains open.

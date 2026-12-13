@@ -21,16 +21,19 @@ Scope: verify the ten automated research-completion gates in `DATASET_RESEARCH_C
 
 ## Current integrated graph arithmetic
 
-The inspected artifact from run 49076355475 reports:
+Use post-CatVar-correction integrated workflow [49105409561](https://github.com/Bukoooooo/Boku/actions/runs/49105409561) as the current graph checkpoint. Its aggregate-only artifact was downloaded and inspected; it contains exactly three JSON summary reports and no raw lexical forms, source payloads or underlying hash arrays.
 
 - 4,685,550 input assertions = 18,965 skipped structural/non-edge assertions + 4,666,585 edge assertions.
 - 4,628,037 unique edges = 3,973,513 candidate + 654,524 review-only.
-- 4,628,037 unique edges reconcile across assertion-kind, source-dataset, source-lineage and licence-partition totals.
+- Review-only edges: 2,180 conflicts + 652,344 insufficient-evidence.
 - Accepted edges: 0. Rejected edges: 0.
+- Edge-kind totals: 184,213 derivation; 305,625 etymology; 158,477 family_candidate; 33,454 inflection; 3,946,268 semantic_relation.
+- Source-lineage totals: 3,870,718 Linguabase; 305,625 Wiktionary-derived Etymology-DB; 234,027 Open English WordNet; 184,213 shared MorphyNet/UniMorph derivation lineage; 33,454 UniMorph inflection.
+- Duplicate source-payload records: 1,482 across 1,413 unique edges.
+- Exact cross-source edge overlap: 0. No candidate edge has multiple distinct lineage groups.
 - Raw lexical forms exported: false. Raw source payloads exported: false. Automatic approval: false. Production import: false.
-- Artifact SHA-256: `c5a449abe2855000ce60da6c37e8d9aed03c7265994611f4ed58ab88131a929a`.
 
-The candidate count is unchanged from the pre-preservation baseline. The current graph adds 645,271 unique review-only edges by preserving uncertain semantic assertions. This is intentional and does not imply approval.
+The candidate count is unchanged from the pre-preservation baseline. The 654,524 review-only edges remain unapproved and must not be interpreted as accepted relationships. CatVar is absent from the graph source breakdown and remains withheld pending qualified OSL 1.1 review. The earlier 49076355475 figures and its artifact digest are historical and must not be used as the current checkpoint.
 
 ## What remains open after the automated research gates pass
 

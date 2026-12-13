@@ -52,7 +52,7 @@ These are separate states. A green workflow, schema-valid assertion, candidate g
 
 ## D. Current checkpoint
 
-At this snapshot, the source inventory and most source-specific previews are complete. The duplicate-preserving Linguabase semantic preview passed standalone validation, while the integrated graph rerun is still pending. The consolidated final report and refreshed integrated graph artifacts are not yet complete. Human, legal and product-owner decisions remain open in the dedicated registers.
+The eight-source inventory and source-specific previews are complete. Integrated run 49061565381 passed all normalization, graph, endpoint and relation-pair stages. Its aggregate-only artifact was downloaded and inspected. The current graph report and consolidated synthesis are published. The remaining research work is a final cross-document consistency/completion-gate audit and any residual source-specific documentation gap. Human, legal and product-owner decisions remain open in the dedicated registers.
 
 See:
 - `docs/DATASET_INTEGRATION_PROGRESS_2026-12-12.md`

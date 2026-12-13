@@ -130,3 +130,6 @@ Lineage-count interpretation: graph metrics now use `distinct_lineage_group_coun
 
 
 The expanded Hugging Face file-history audit for the extra MorphoSeg `val` file is documented separately in `docs/MORPHOSEG_EXTRA_VAL_PROVENANCE_AUDIT_2026-12-13.md`. All five tracked files share the same snapshot commit, so this does not resolve the extra file's official-release status.
+
+
+Latest core semantic normalization run 49054718821 confirms 3,122,884 schema-valid assertions and zero schema failures: 769,764 antonym, 1,195,453 ranked-association, 1,103,274 sense-association and 54,393 sense-label assertions. The first three categories contribute 3,068,491 graph-eligible semantic_relation assertions; sense-label assertions remain a separate resource. The 27,577-item review queue is unchanged and remains locator/hash-only in the published artifact.

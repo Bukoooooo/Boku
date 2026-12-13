@@ -68,7 +68,7 @@
   const pages=new Set([0,pageCount-1]);
   for(let n=Math.max(0,currentBrowsePage-2);n<=Math.min(pageCount-1,currentBrowsePage+2);n++)pages.add(n);
   const ordered=[...pages].sort((a,b)=>a-b);
-  let previous=-2;
+  let previous=-1;
   return ordered.map(n=>{
    const gap=n-previous>1?'<span class="page-ellipsis" aria-hidden="true">…</span>':'';
    previous=n;

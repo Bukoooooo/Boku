@@ -44,6 +44,10 @@
       "cautions": [
         "Derivational segmentation lineage derives from MorphyNet; not independent corroboration.",
         "Roots are English base forms, not a complete Latin/Greek etymological root dictionary."
+      ],
+      "upstream_data_dependencies": [
+        "MorphyNet English",
+        "English Wiktionary"
       ]
     },
     {
@@ -100,7 +104,10 @@
           "raw_forms_exported": false,
           "note": "Hash-only candidate endpoint coverage from separate Etymology-DB preview; unreviewed, not approved headwords."
         }
-      }
+      },
+      "upstream_data_dependencies": [
+        "Wiktionary"
+      ]
     },
     {
       "id": "linguabase",
@@ -330,7 +337,10 @@
           "raw_rows_exported": false,
           "status": "excluded_pending_provenance"
         }
-      }
+      },
+      "upstream_data_dependencies": [
+        "English Wiktionary"
+      ]
     },
     {
       "id": "morphynet",
@@ -348,6 +358,9 @@
       "cautions": [
         "Private snapshot contains derivational TSV only; no inflectional file.",
         "Multiple analyses, self-edges and lexicalized/historical cases require review."
+      ],
+      "upstream_data_dependencies": [
+        "English Wiktionary"
       ]
     },
     {
@@ -384,7 +397,10 @@
         "shared_synset_payload_matches": 107519,
         "missing_or_extra_records": 0,
         "changed_records": 0
-      }
+      },
+      "upstream_data_dependencies": [
+        "Princeton WordNet"
+      ]
     },
     {
       "id": "unimorph",
@@ -425,6 +441,9 @@
           "relationship": "separate_unimorph_segmentation_export",
           "independent_corroboration": "not_applicable"
         }
+      ],
+      "upstream_data_dependencies": [
+        "MorphyNet English derivation export for derivation_reformat; UniMorph English inflection and segmentation sources for their respective features"
       ]
     }
   ],

@@ -120,3 +120,8 @@ The earlier wording above that asks to confirm the exact WordNet release and des
 Keep the existing Princeton notice and attribution. Do not treat the wrapper's MIT package license as a license for the database. This evidence narrows the discrepancy but does not amount to legal clearance or change any rights status; qualified review remains part of the release gate.
 
 Primary evidence: Princeton license page https://wordnet.princeton.edu/license-and-commercial-use ; upstream README https://github.com/moos/wordnet-db/blob/9e5cbc56523450c50d6655c8ba47bcb9fabf7935/README.md ; upstream LICENSE https://github.com/moos/wordnet-db/blob/9e5cbc56523450c50d6655c8ba47bcb9fabf7935/LICENSE .
+
+
+### Additional legacy dictionary lineage finding: NLTK WordNet 3.0
+
+The pinned Tushar Dictionary `data_maker.py` imports `nltk.corpus.wordnet` and derives definitions, POS, hypernym context, examples, synonyms and antonyms from `wn.synsets(word)`. The standard NLTK data registry identifies the default `wordnet` corpus as Princeton WordNet 3.0. The Tushar repository does not pin its NLTK/corpus runtime or include its `words.txt` input; its output archive is referenced through Dropbox but was not independently retrieved or hashed here. Boku now includes a separate WordNet 3.0 notice for this probable dependency. The exact historical generation input remains unverified, and the Tushar/Simple English data chain remains gated pending rights confirmation.

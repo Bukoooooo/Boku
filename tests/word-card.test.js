@@ -125,6 +125,20 @@ test('renders incomplete family members as explicit pending WordCards', () => {
   assert.match(html, /chunk-edit word-icon-button[^>]*disabled/);
 });
 
+test('renders the family tree collapsed by default with an accessible show and hide toggle', () => {
+  const record = WordCard.createRecord('beautiful', {}, {
+    id: 'family-toggle', word: 'beautiful', chunks: ['Bea', 'Uti', 'Ful']
+  });
+  const html = WordCard.render(record, {
+    familyHtml: '<div class="word-family"><button class="family-link">Beautifully</button></div>'
+  });
+  assert.match(html, /<details class="family-tree-toggle">/);
+  assert.doesNotMatch(html, /<details class="family-tree-toggle"[^>]*open/);
+  assert.match(html, /Show family tree/);
+  assert.match(html, /Hide family tree/);
+  assert.match(html, /data-family-word|family-link/);
+});
+
 test('supports multiple meanings without requiring them for legacy words', () => {
   const record = WordCard.createRecord('light', {}, {
     id: 'v5',

@@ -16,3 +16,8 @@ python -m research.datasets.verify_private_review_batches /private/path/to/batch
 ```
 
 Use `--dataset-id` and `--dataset-version` only when the original queue format relies on the same fallback metadata supplied during batch preparation. The source queue and generated directory must remain private. Do not commit source queues, generated batch files or individual reviewer decisions.
+
+
+## Original-source reconciliation gate
+
+The verifier now accepts `--source-queue` and compares every prepared record with the original private queue after applying the same normalization rules as the batcher. The comparison covers dataset/version/file/locator, SHA-256, reason bucket, status and tier. This detects missing, extra, altered or stale batch rows, beyond checking whether a batch directory is internally self-consistent. The dedicated workflow [49084271193](https://github.com/Bukoooooo/Boku/actions/runs/49084271193) passed all eight tests, including exact queue match and tampered source-hash rejection. Source queue and batch outputs remain private; the verifier emits only aggregate results.

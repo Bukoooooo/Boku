@@ -31,9 +31,9 @@ def main():
     report={
         "hash_algorithm":"sha256(normalized_form)",
         "inputs":{
-            "general":{"run_id":49042582108,"sha256":gh,"bytes":gb,
+            "general":{"sha256":gh,"bytes":gb,
                        "source_revision":g.get("source_revision"),"scope":g.get("scope")},
-            "etymology_db":{"run_id":49042466253,"sha256":eh,"bytes":eb,
+            "etymology_db":{"sha256":eh,"bytes":eb,
                             "source_commit":e.get("source_commit"),"source_file_sha256":e.get("source_file_sha256")}
         },
         "all_non_target_english_endpoint_forms":stats(
@@ -48,6 +48,7 @@ def main():
         },
         "interpretation":[
             "Counts are unique normalized endpoint-form hashes, not lexical forms.",
+            "Input hashes are stable and potentially guessable, not anonymization; keep the hash-array inputs local and publish only this aggregate report.",
             "These are unreviewed candidates, not approved Boku dictionary headwords.",
             "The Etymology-DB set includes English endpoints from its non-structural relation types; the general set includes derivation, inflection and broad-family candidates.",
             "Form overlap does not establish relation-pair equivalence or independent evidence.",

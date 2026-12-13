@@ -10,7 +10,9 @@ import argparse
 import hashlib
 import json
 import re
-from collections import Counter, defaultdict
+import shutil
+import tempfile
+from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
@@ -21,6 +23,29 @@ except ModuleNotFoundError:
 
 
 HEX64 = re.compile(r"^[a-f0-9]{64}$")
+ALLOWED_STATUSES = {"needs_review", "pending", "unreviewed"}
+MAX_METADATA_LENGTHS = {
+    "dataset_id": 128,
+    "dataset_version": 256,
+    "source_file": 512,
+    "source_record_locator": 1024,
+    "tier": 64,
+    "status": 32,
+}
+
+
+def reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    """Reject ambiguous JSON objects instead of silently keeping the last key."""
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON object key in queue input")
+        result[key] = value
+    return result
+
+
+def strict_json_loads(value: str) -> Any:
+    return json.loads(value, object_pairs_hook=reject_duplicate_json_keys)
 
 
 def digest(value: str) -> str:
@@ -30,7 +55,7 @@ def digest(value: str) -> str:
 def load_items(path: Path) -> list[dict[str, Any]]:
     text = path.read_text(encoding="utf-8")
     try:
-        parsed = json.loads(text)
+        parsed = strict_json_loads(text)
     except json.JSONDecodeError:
         parsed = None
     if isinstance(parsed, dict):
@@ -39,7 +64,6 @@ def load_items(path: Path) -> list[dict[str, Any]]:
             if not isinstance(items, list):
                 raise ValueError("JSON queue object items field must be an array")
         elif "source_record_locator" in parsed:
-            # A one-record JSONL file is also valid JSON as a whole.
             items = [parsed]
         else:
             raise ValueError("JSON queue object must contain an items array or one queue record")
@@ -51,13 +75,24 @@ def load_items(path: Path) -> list[dict[str, Any]]:
             if not line.strip():
                 continue
             try:
-                item = json.loads(line)
+                item = strict_json_loads(line)
             except json.JSONDecodeError as exc:
                 raise ValueError(f"invalid JSON on line {line_number}") from exc
             items.append(item)
     if any(not isinstance(item, dict) for item in items):
         raise ValueError("every queue item must be a JSON object")
     return items
+
+
+def _metadata(value: Any, field: str, fallback: str | None = None) -> str:
+    if value is None or value == "":
+        value = fallback
+    limit = MAX_METADATA_LENGTHS[field]
+    if not isinstance(value, str) or not value.strip() or len(value) > limit:
+        raise ValueError(f"queue item has invalid {field} metadata")
+    if any(ord(char) < 32 or ord(char) == 127 for char in value):
+        raise ValueError(f"queue item has invalid {field} metadata")
+    return value.strip()
 
 
 def reason_signature(item: dict[str, Any]) -> str:
@@ -67,27 +102,32 @@ def reason_signature(item: dict[str, Any]) -> str:
     else:
         reasons = item.get("reasons")
         if isinstance(reasons, list):
-            labels = sorted({str(x).strip() for x in reasons if str(x).strip()})
-            label = "|".join(labels)
+            if any(not isinstance(x, str) or not x.strip() for x in reasons):
+                raise ValueError("queue item contains invalid reason metadata")
+            label = "|".join(sorted(set(x.strip() for x in reasons)))
         else:
-            label = str(item.get("reason") or item.get("reason_category") or "unclassified").strip()
-    return digest(label or "unclassified")
+            fallback = item.get("reason") or item.get("reason_category") or "unclassified"
+            if not isinstance(fallback, str):
+                raise ValueError("queue item contains invalid reason metadata")
+            label = fallback.strip()
+    if not label or len(label) > 512 or any(ord(c) < 32 for c in label):
+        raise ValueError("queue item contains invalid reason metadata")
+    return digest(label)
 
 
 def normalize_item(item: dict[str, Any], default_dataset: str | None,
                    default_version: str | None) -> dict[str, str]:
-    dataset = item.get("dataset_id") or default_dataset
-    version = item.get("dataset_version") or default_version
-    source_file = item.get("source_file")
-    locator = item.get("source_record_locator")
+    dataset = _metadata(item.get("dataset_id"), "dataset_id", default_dataset)
+    version = _metadata(item.get("dataset_version"), "dataset_version", default_version)
+    source_file = _metadata(item.get("source_file"), "source_file")
+    locator = _metadata(item.get("source_record_locator"), "source_record_locator")
     record_hash = item.get("source_record_hash")
-    if not all(isinstance(x, str) and x.strip()
-               for x in (dataset, version, source_file, locator, record_hash)):
-        raise ValueError("queue item is missing dataset/version/file/locator/hash metadata")
-    if not HEX64.fullmatch(record_hash):
+    if not isinstance(record_hash, str) or not HEX64.fullmatch(record_hash):
         raise ValueError("queue item contains a non-SHA-256 source_record_hash")
-    tier = item.get("tier")
     status = item.get("status") or "needs_review"
+    if not isinstance(status, str) or status not in ALLOWED_STATUSES:
+        raise ValueError("queue item has an unsupported review-queue status")
+    tier_value = item.get("tier")
     result = {
         "dataset_id": dataset,
         "dataset_version": version,
@@ -95,10 +135,10 @@ def normalize_item(item: dict[str, Any], default_dataset: str | None,
         "source_record_locator": locator,
         "source_record_hash": record_hash,
         "reason_bucket": reason_signature(item),
-        "status": str(status),
+        "status": status,
     }
-    if isinstance(tier, str) and tier:
-        result["tier"] = tier
+    if tier_value is not None:
+        result["tier"] = _metadata(tier_value, "tier")
     return result
 
 
@@ -121,14 +161,12 @@ def prepare_batches(items: list[dict[str, Any]], batch_size: int,
         groups[key].append(item)
 
     batches: list[dict[str, Any]] = []
-    batch_number = 0
     group_summary = []
     for key in sorted(groups):
         records = sorted(groups[key], key=lambda x: (
             x["source_record_locator"], x["source_record_hash"]))
         for offset in range(0, len(records), batch_size):
             chunk = records[offset:offset + batch_size]
-            batch_number += 1
             batch_id = "BATCH-" + digest("|".join(key) + f"|{offset}")[:16].upper()
             batches.append({"batch_id": batch_id, "items": [
                 {**record, "batch_id": batch_id} for record in chunk
@@ -160,6 +198,33 @@ def prepare_batches(items: list[dict[str, Any]], batch_size: int,
     return batches, manifest
 
 
+def write_batches_atomically(output_dir: Path, queue_path: Path,
+                             batches: list[dict[str, Any]],
+                             manifest: dict[str, Any]) -> None:
+    if output_dir.exists() or output_dir.is_symlink():
+        raise ValueError("--output-dir must be a new directory; refusing to overwrite existing files")
+    planned = [output_dir / f"batch-{i:04d}.jsonl"
+               for i in range(1, len(batches) + 1)]
+    manifest_path = output_dir / "manifest.json"
+    ensure_distinct_output_paths([*planned, manifest_path], [queue_path])
+    parent = output_dir.parent.resolve()
+    parent.mkdir(parents=True, exist_ok=True)
+    staging = Path(tempfile.mkdtemp(prefix=f".{output_dir.name}.staging-", dir=parent))
+    try:
+        for index, batch in enumerate(batches, start=1):
+            path = staging / f"batch-{index:04d}.jsonl"
+            with path.open("x", encoding="utf-8") as handle:
+                for item in batch["items"]:
+                    handle.write(json.dumps(item, sort_keys=True) + "\n")
+        with (staging / "manifest.json").open("x", encoding="utf-8") as handle:
+            json.dump(manifest, handle, indent=2, sort_keys=True)
+            handle.write("\n")
+        staging.rename(output_dir)
+    except Exception:
+        shutil.rmtree(staging, ignore_errors=True)
+        raise
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("queue", type=Path, help="Local JSON, JSONL, or {items:[...]} queue export")
@@ -170,24 +235,11 @@ def main() -> int:
     parser.add_argument("--dataset-version", help="Fallback for queue formats without dataset_version")
     args = parser.parse_args()
 
-    if args.output_dir.exists():
-        parser.error("--output-dir must be a new directory; refusing to overwrite existing files")
     try:
         items = load_items(args.queue)
         batches, manifest = prepare_batches(items, args.batch_size,
                                             args.dataset_id, args.dataset_version)
-        planned = [args.output_dir / f"batch-{i:04d}.jsonl"
-                   for i in range(1, len(batches) + 1)]
-        manifest_path = args.output_dir / "manifest.json"
-        ensure_distinct_output_paths([*planned, manifest_path], [args.queue])
-        args.output_dir.mkdir(parents=True, exist_ok=False)
-        for path, batch in zip(planned, batches):
-            with path.open("x", encoding="utf-8") as handle:
-                for item in batch["items"]:
-                    handle.write(json.dumps(item, sort_keys=True) + "\n")
-        with manifest_path.open("x", encoding="utf-8") as handle:
-            json.dump(manifest, handle, indent=2, sort_keys=True)
-            handle.write("\n")
+        write_batches_atomically(args.output_dir, args.queue, batches, manifest)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     print(json.dumps(manifest, indent=2, sort_keys=True))

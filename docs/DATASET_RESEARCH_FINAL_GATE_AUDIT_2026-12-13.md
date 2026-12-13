@@ -193,3 +193,8 @@ Gate 7 remains a documentation-only automated PASS. CogNet v2's 2021 paper ident
 ## MorphoSeg source metadata reconciliation gate (2026-12-14)
 
 The Boku snapshot's official MorphoSeg split counts match the public dataset viewer, but the public README's counts are stale and its description does not explain the six source classes and five subcategory classes in the viewer schema. A separate source-assets repository exposes morph_candidates and wiki_morph files from morph-parser under MIT metadata; its relationship to the main MorphoSeg dataset and Boku's snapshot is not proven. Keep the existing CC BY-SA 3.0 declaration and Wiktionary lineage, but do not treat the source metadata as fully reconciled. LEX-10 remains open until the exact source/subcategory values are enumerated and the upstream pipeline/source rights are identified. No licence status or final gate is upgraded. See docs/MORPHOSEG_SOURCE_METADATA_AND_PROVENANCE_RECONCILIATION_2026-12-14.md.
+
+
+## MorphoSeg source metadata gate refinement (2026-12-14)
+
+The metadata-only audit now enumerates all source/subcategory classes from the exact Boku-pinned official splits. Every source label begins with wiki_morph; the other labels are compound overrides and synthetic boundary apostrophe/hyphen variants. Across 364,153 official rows, 341,768 are base wiki_morph and 22,385 (6.15%) carry an override/synthetic subcategory. This resolves the earlier uncertainty about whether the six classes represented six unrelated corpora: they do not. The exact candidate input hash/build revision and the source-assets MIT data-rights scope remain open. LEX-10's category enumeration is complete; LEX-11 and LIC-09 remain open. No rights status or final gate is upgraded.

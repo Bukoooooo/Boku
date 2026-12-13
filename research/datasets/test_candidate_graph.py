@@ -28,6 +28,12 @@ class CandidateGraphTests(unittest.TestCase):
         self.assertEqual(edge["independent_lineage_count"],2)
         self.assertFalse(edge["automatic_approval"])
 
+    def test_surface_form_variants_are_not_silently_merged(self):
+        a=assertion("a1","source",subject="alpha")
+        b=assertion("b1","other",subject="Alpha")
+        self.assertEqual(a["subject"]["normalized_form"],b["subject"]["normalized_form"])
+        self.assertEqual(build_graph([a,b])["counts"]["unique_candidate_edges"],2)
+
     def test_relation_kinds_and_labels_are_not_collapsed(self):
         deriv=assertion("a1","morphynet")
         infl=assertion("b1","unimorph",kind="inflection",relation="unimorph_inflection")

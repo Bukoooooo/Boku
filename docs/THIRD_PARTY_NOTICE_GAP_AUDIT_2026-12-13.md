@@ -281,3 +281,6 @@ The manifest now pins both the recovered Tushar blob and the byte-identical dwyl
 
 
 The expanded legacy-source validator workflow [49119164089](https://github.com/Bukoooooo/Boku/actions/runs/49119164089) passed. The manifest validator returned `valid: true`, and all 16 manifest tests passed, including mutation tests for the NLTK WordNet 3.0 dependency and the exact recovered Moby-derived `words.txt` blob. No redistribution clearance was granted.
+
+
+Additional historical confirmation: Tushar's initial commit contains both `exp.py` and `words.txt` in the same tree. The initial `exp.py` blob (`e43bd862deadcf0e2a09fbef48f0b124f301775b`) is byte-identical to the later `data_maker.py` blob, confirming that the recovered wordlist was co-present with the generator that reads it. The manifest and validator now pin this co-presence snapshot as well as the byte-identical Moby-derived wordlist.

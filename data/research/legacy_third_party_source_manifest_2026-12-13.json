@@ -107,8 +107,11 @@
       "rights_status": "release_version_reconciliation_required",
       "notes": [
         "Boku README identifies WordNet 3.1 while current notice text is WordNet Release 3.0.",
-        "Confirm exact data release and ensure the correct upstream notice is retained."
-      ]
+        "Confirm exact data release and ensure the correct upstream notice is retained.",
+        "The package's own MIT licence is distinct from the bundled WordNet database licence; do not apply MIT to the data."
+      ],
+      "package_code_license": "MIT (wordnet-db package code only)",
+      "data_license_evidence": "wordnet-db README identifies bundled database files as WordNet 3.1; its LICENSE file is headed WordNet Release 3.0 and reproduces the Princeton University WordNet 3.0 notice."
     }
   ]
 }

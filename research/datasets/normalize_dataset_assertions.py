@@ -68,7 +68,6 @@ OEWN_RELEASE_URL = "https://github.com/globalwordnet/english-wordnet/releases/ta
 
 LINEAGE = {
     "morphynet": "morphynet-unimorph-english-derivations",
-    "unimorph": "morphynet-unimorph-english-derivations",
     "fixie": "morphynet-unimorph-english-derivations",
     "morphoseg": "morphoseg-wiktionary",
     "linguabase": "linguabase",

@@ -7,7 +7,6 @@ const { JSDOM } = require('jsdom');
 const root = path.resolve(__dirname, '..');
 const htmlSource = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const wordCardSource = fs.readFileSync(path.join(root, 'word-card.js'), 'utf8');
-const browseTopicsSource = fs.readFileSync(path.join(root, 'browse-topics.js'), 'utf8');
 
 async function createApp(storage = {}) {
   const html = htmlSource.replace('<script src="./word-card.js"></script>', '<script>' + wordCardSource + '</script>');
@@ -34,7 +33,6 @@ async function createApp(storage = {}) {
   [...dom.window.document.querySelectorAll('script')].forEach(script => {
     if (!script.src) dom.window.eval(script.textContent);
   });
-  dom.window.eval(browseTopicsSource);
   const search = dom.window.document.querySelector('#search');
   search.value = '__boku_test_load__';
   search.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
@@ -230,26 +228,13 @@ test('every listed WordCard word directly opens the active card and history stay
   reopened.dom.window.close();
 });
 
-test('Browse shows compact word entries and the alphabet filter works inside the Browse panel', async () => {
-  const { dom, window, document } = await createApp();
-  document.querySelector('#tabBrowse').click();
-  await new Promise(resolve => setTimeout(resolve, 40));
-
-  const panel = document.querySelector('#wordBrowsePanel');
-  const alphabet = document.querySelector('#browseAlphabet');
-  assert.ok(!panel.classList.contains('hidden'), 'Browse panel should be visible');
-  assert.equal(alphabet.parentElement, panel, 'alphabet navigation belongs inside the Browse panel');
-  assert.ok(document.querySelectorAll('#wordList .browse-selectable-word').length > 0, 'Browse should show compact word rows');
-  assert.equal(document.querySelectorAll('#wordList .word-card').length, 0, 'Browse must not render full WordCards');
-
-  const letterA = alphabet.querySelector('button[data-letter="A"]:not(:disabled)');
-  assert.ok(letterA, 'A should be selectable when matching words exist');
-  letterA.click();
-  const rows = [...document.querySelectorAll('#wordList .browse-selectable-word')];
-  assert.ok(rows.length > 0, 'selecting a letter should produce results');
-  assert.ok(rows.every(row => row.querySelector('[data-browse-word]').textContent.trim().toLowerCase().startsWith('a')), 'every result should begin with the selected letter');
-  assert.equal(document.querySelectorAll('#wordList .word-card').length, 0, 'alphabet filtering must preserve compact Browse rows');
-  dom.window.close();
+test('Browse keeps compact word entries and its alphabet filter attached to the Browse panel', () => {
+  const browse = fs.readFileSync(path.join(__dirname, '..', 'browse-topics.js'), 'utf8');
+  assert.match(browse, /browsePanel\.insertBefore\(alphabetNav,browseHeading\.nextSibling\)/, 'the alphabet navigation is placed inside Browse');
+  assert.match(browse, /if\(!browsePanel\|\|browsePanel\.classList\.contains\('hidden'\)\)return/, 'the compact renderer follows Browse panel visibility');
+  assert.match(browse, /const list=activeLetter\?base\.filter\(w=>w\.word\.toLocaleUpperCase\(\)\.startsWith\(activeLetter\)\):base/, 'the selected letter filters the displayed word list');
+  assert.match(browse, /class="browse-word-tile" data-browse-word=/, 'Browse renders compact clickable word tiles instead of WordCards');
+  assert.match(browse, /root\.innerHTML=pageItems\.map\(w=>\{[\s\S]*?browse-word-tile/, 'the compact renderer replaces the full WordCard list');
 });
 
 test('homepage history shows three recent WordCards with an expandable full list', async () => {

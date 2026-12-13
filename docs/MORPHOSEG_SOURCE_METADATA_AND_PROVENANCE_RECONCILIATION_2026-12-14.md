@@ -33,9 +33,9 @@ The source and subcategory feature cardinalities are important provenance fields
 
 ## Separate source-assets repository
 
-The browndw/morphoseg-en-source-assets dataset says it exports canonical source morphology assets from a repository named morph-parser. Its manifest identifies morph_candidates.json (347,993 records; SHA-256 86072e7208d5b4e6aca0d6fd2659048722085e851b7649fe4bbe56fb61de1e53) and wiki_morph.jsonl (505,033 records; SHA-256 7991b9fffde1bc65a8c1430f05afc1af93836b78955c6c4d57b7c9b6434148f4). Later Parquet exports have separate checksums. The repository README says the files were generated 2026-03-20, and the dataset's Hugging Face metadata declares MIT. The public GitHub path github.com/browndw/morph-parser returned 404 in this review, so the source repository's code, licence and original asset history could not be independently inspected.
+The browndw/morphoseg-en-source-assets dataset exports assets from the public repository browndw/morph_parser. Its manifest identifies the raw source files morph_candidates.json (81,834,070 bytes; SHA-256 4b66abbfaa6efb17b096b751a7e17196b2324a4ddbe0844eb620b6e41ad505c8) and wiki_morph.json (607,179,656 bytes; SHA-256 348d14dd1e4f43c7930cc58e741458c88c91171c7eb36eeed9c9ec5b99c87f77). Formatted exports are morph_candidates.jsonl (347,993 records; SHA-256 86072e7208d5b4e6aca0d6fd2659048722085e851b7649fe4bbe56fb61de1e53), morph_candidates.parquet (347,993 records; SHA-256 c83022c5ce2ca926108dbe339a1b7e1983bc7c4745c57ed4ad651b24e294e0cb), wiki_morph.jsonl (505,033 records; SHA-256 7991b9fffde1bc65a8c1430f05afc1af93836b78955c6c4d57b7c9b6434148f4) and wiki_morph.parquet (505,033 records; SHA-256 d91a67226c083fb72f728823c5b5d6e86529f61639823bb3f8dca3433c7cd9f9). The assets were generated 2026-03-20, and the source-assets dataset metadata declares MIT.
 
-This source-assets repository is not proven to be the same dataset version or source pipeline as the main morphoseg-en dataset. Its presence is a provenance lead, not proof that morph_candidates appears in Boku's data. The MIT metadata may describe code or the exported package but does not, without explicit rights evidence, establish permission for underlying Wiktionary-derived or other source data.
+The later browndw/morph_parser code repository identifies the same Hub dataset and documents a v7 build pipeline that consumes morph_candidates.json as its primary segmentation input and wiki_morph.json separately as evidence enrichment. This is strong evidence for the documented post-v7 pipeline, not proof that the exact v7 files or Boku's private snapshot were built from these exact source hashes: the code repository was created four days after the v7 dataset commit and no build manifest ties the input checksums to that release. The source-assets repository's MIT metadata does not, without explicit rights evidence, establish permission for the raw data.
 
 ## Licence and attribution disposition
 
@@ -43,7 +43,7 @@ This source-assets repository is not proven to be the same dataset version or so
 - Keep MorphoSeg at its existing CC BY-SA 3.0 manifest declaration and Wiktionary lineage; do not change its rights state based on the separate source-assets repository.
 - Preserve attribution to the Zenodo source and the browndw/morphoseg-en processed release.
 - Do not treat the source-assets repository's MIT metadata as overriding or replacing the source dataset's CC BY-SA declaration.
-- Do not infer morph_candidates was included in Boku's ingested dataset without row-level source evidence.
+- Treat morph_candidates as the primary input in the later documented build pipeline, but do not claim exact v7/Boku snapshot identity until input hashes/build provenance are reconciled.
 - Keep the historical val file separate and excluded from the current official splits.
 
 ## Required follow-up
@@ -52,8 +52,8 @@ This source-assets repository is not proven to be the same dataset version or so
 2. Determine whether source values identify source files, annotation types, pipeline stages, or augmentation variants.
 3. Reconcile the README's 275,836/legacy split counts with the 364,153-row v7 viewer metadata and update source revision notes accordingly.
 4. Compare current official split Parquet hashes against the public v7 commit to establish whether the Boku snapshot is byte-identical to that revision.
-5. Determine whether morph_candidates contributes to morphoseg-en, or whether it is a separate asset collection; do not assume the relationship from co-publication.
-6. Obtain the exact morph-parser source repository URL/revision and its data/code licence notices.
+5. Confirm whether the exact morph_candidates raw hash was used for the v7 release and Boku snapshot; enumerate its source classes and trace each class to its origin.
+6. Preserve the public morph_parser repository revision a1924c2da6e54ec4b5df0ab355162411efcf47e4; identify the origin and licence of each morph_candidates source class separately from the MIT code licence.
 7. Verify the Zenodo record's exact file list, authorship, licence metadata and any upstream Wiktionary dump date/version.
 8. Preserve source/subcategory fields through research transformations until their provenance role is understood.
 
@@ -90,3 +90,8 @@ The immediate next step is to enumerate the six source labels and five subcatego
 ## Source-assets publisher licence metadata scope (2026-12-14)
 
 The morph_parser/prep/publish_source_assets.py script generates the source-assets dataset card with a hard-coded front-matter field `license: mit`. The same script exports both morph_candidates.json and wiki_morph.json to Parquet/JSONL and writes a manifest containing source file paths, byte sizes, record counts and SHA-256 hashes. The manifest does not include per-file licence identifiers, copyright holders, attribution requirements or permission evidence. The source repository's LICENSE is MIT, but the publisher script does not separate software-code licensing from the licensing of the two raw data assets. This is not proof that the MIT data declaration is invalid, but it is insufficient evidence that the raw candidate and Wiktionary-derived assets are independently MIT-licensed. Treat the MIT metadata as an unresolved data-rights claim, not as clearance or a replacement for the main dataset's CC BY-SA 3.0 notice.
+
+
+## Source-assets manifest hash correction (2026-12-14)
+
+The source-assets manifest distinguishes original raw source files from formatted exports. Raw source files: morph_candidates.json (81,834,070 bytes; SHA-256 4b66abbfaa6efb17b096b751a7e17196b2324a4ddbe0844eb620b6e41ad505c8) and wiki_morph.json (607,179,656 bytes; SHA-256 348d14dd1e4f43c7930cc58e741458c88c91171c7eb36eeed9c9ec5b99c87f77). The hashes 86072... and 7991... identify formatted JSONL exports, not original raw source files. The table above is corrected to keep these identities distinct. The source manifest contains no per-file licence or attribution fields.

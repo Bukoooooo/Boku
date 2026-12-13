@@ -980,3 +980,8 @@ The code repo was created four days after the main v7 dataset commit shown as Ma
 ## MorphoSeg source-assets MIT metadata scope audit (2026-12-14)
 
 Inspected morph_parser/prep/publish_source_assets.py. The script hard-codes `license: mit` in the generated source-assets dataset card and exports both morph_candidates.json and wiki_morph.json into Parquet/JSONL. Its manifest records source file paths, byte sizes, record counts and SHA-256 hashes, but no data-specific licence identifiers, copyright holders, attribution terms or permission evidence. The morph_parser repository's LICENSE is MIT for the code, but the publisher does not distinguish code licensing from the rights in raw data assets. This is not proof the MIT metadata is invalid, but it is not sufficient evidence that the raw data are MIT-licensed. Added LIC-09 and expanded LEX-11. No licence status changed; the main MorphoSeg CC BY-SA 3.0 declaration remains the only upstream dataset licence claim pending reconciliation.
+
+
+## MorphoSeg source-assets raw checksum correction (2026-12-14)
+
+Reopened the public source-assets manifest and distinguished original source_files from formatted_files. Original raw source files: morph_candidates.json, 81,834,070 bytes, SHA-256 4b66abbfaa6efb17b096b751a7e17196b2324a4ddbe0844eb620b6e41ad505c8; wiki_morph.json, 607,179,656 bytes, SHA-256 348d14dd1e4f43c7930cc58e741458c88c91171c7eb36eeed9c9ec5b99c87f77. Formatted JSONL and Parquet outputs have separate hashes. Corrected the MorphoSeg report so JSONL hashes are not mislabeled as raw source checksums. The manifest still contains no data-specific licence or attribution fields.

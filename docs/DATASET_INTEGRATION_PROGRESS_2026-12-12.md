@@ -715,3 +715,8 @@ The hard-link collision test fixture was corrected to write a real JSONL newline
 ## Candidate graph output-path protection (2026-12-13)
 
 A safety review found that the local lexical candidate graph builder and the aggregate graph auditor could write their outputs over an input normalized JSONL if the same path (or a hard-link alias) was supplied. Both CLIs now resolve and compare output paths against every input, including same-file checks for existing hard links, and refuse collisions before reading/writing. Regression tests cover direct-path and hard-link collisions for both tools. The candidate-graph workflow [49070910811](https://github.com/Bukoooooo/Boku/actions/runs/49070910811) passed 20 graph-builder tests and 11 aggregate-audit tests (31 total). This protects local normalized evidence from accidental destruction; it does not change graph contents or approvals.
+
+
+## Private decision JSON strictness (2026-12-13)
+
+The private decision validator now parses JSON with duplicate-key rejection for both schema and decision objects. Previously, standard JSON parsing silently retained the last duplicate key, which could make a status or identity ambiguous. An end-to-end regression test confirms duplicate-key decision records fail safely and their private values are not echoed into output. Workflow [49071274958](https://github.com/Bukoooooo/Boku/actions/runs/49071274958) passed all 13 validator tests (0.747 seconds). No real review decisions were processed.

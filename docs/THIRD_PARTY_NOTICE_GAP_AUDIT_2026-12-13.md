@@ -38,13 +38,13 @@ Documentation action completed on the research branch: both repository attributi
 - The Simple English Dictionary/Tushar Dictionary repository notices are now present; corpus-rights confirmation remains pending.
 - The eight private dataset licences and obligations are separately tracked in `data/research/dataset_source_manifest_2026-12-12.json`; this notice audit does not replace that per-assertion source provenance.
 
-## Recommended next steps
+## Remaining actions after notice additions
 
-1. Ask the project owner/legal reviewer to confirm the scope of the MIT data grants for the Simple English Dictionary repackaging chain.
-2. Add the top-English word-list CC BY 3.0 attribution notice; the upstream README's licence statement is explicit.
-3. Keep the two Simple English Dictionary repository notices and source links; obtain confirmation of the Dropbox-origin corpus rights before treating the data as cleared.
-4. Review whether the absence of a root project licence is intentional. Do not create a blanket project licence or imply that it relicenses third-party data.
-5. Keep CC BY-SA 3.0 and OSL 1.1 dataset partitions separately attributed; this report does not clear those sources for redistribution.
+1. Ask the project owner/qualified rights reviewer to confirm the scope of the MIT repository grants and the underlying Dropbox-origin corpus in the Simple English Dictionary/Tushar repackaging chain. The Moby-derived wordlist lineage and count discrepancy are documented separately in `docs/MOBY_WORDLIST_LINEAGE_RECONCILIATION_2026-12-13.md`.
+2. Keep the `syllpos` Brown-derived wordlists at `data_chain_rights_confirmation_required`; its MIT notice covers code, not automatically the extracted Brown Corpus wordlists. CMU-derived pronunciation counts remain a separate lineage.
+3. Review whether the absence of a root project licence is intentional. Do not create a blanket project licence or imply that it relicenses third-party data.
+4. Keep CC BY-SA 3.0 and OSL 1.1 dataset partitions separately attributed; this report does not clear those sources for redistribution.
+5. Preserve the WordNet 3.1 data / Princeton WordNet 3.0 notice evidence, but obtain qualified review of attribution and notice treatment under Boku's selected distribution model.
 
 The CMU, top-English and two Simple English Dictionary repository notices were added to `THIRD_PARTY_NOTICES.md` on the research branch after verification. No third-party source data or production dictionary content was changed.
 

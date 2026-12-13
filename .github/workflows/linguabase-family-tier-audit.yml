@@ -29,6 +29,8 @@ jobs:
           python-version: "3.12"
       - name: Install audit dependencies
         run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30" "pyarrow>=18"
+      - name: Test aggregate tier comparison logic
+        run: python -m unittest research.datasets.test_linguabase_family_tier_logic -v
       - name: Compare core and full family tiers
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}

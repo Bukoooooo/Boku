@@ -42,6 +42,7 @@ EXPECTED_RIGHTS_STATUS={
 }
 EXPECTED_NOTICE_STATUS={sid:"present" for sid in REQUIRED_IDS}
 EXPECTED_SYLLPOS_GENERATOR="https://github.com/mewo2/syllpos/blob/768ded57432b8f1724fa42f7b851b73bcfbf7456/generate.py"
+EXPECTED_SYLLPOS_BROWN_REGISTRY={"id":"nltk_brown_corpus_registry_package","repository":"https://github.com/nltk/nltk_data","registry_revision":"550b6625bcef1f2abff2ff770a5a0d272c9c6b2a","registry_path":"index.xml","package_id":"brown","package_name":"Brown Corpus","author":"W. N. Francis and H. Kucera","package_url":"https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/brown.zip","package_sha256":"9b275f9b3b95d7bd66ccfb7cd259f445a13bbe5d1f4107aba09fd3e8364bafa6","license_declaration":"May be used for non-commercial purposes.","evidence_scope":"Current NLTK registry package identity and checksum only; not proof of the exact Brown archive or NLTK runtime used to generate syllpos wordlists."}
 EXPECTED_TUSHAR_GENERATOR="https://github.com/tusharlock10/Dictionary/blob/feb3a96c0c32c82bf24d633f628e18839d88a3e6/data_maker.py"
 EXPECTED_TUSHAR_GENERATION_SNAPSHOT={"repository":"https://github.com/tusharlock10/Dictionary","initial_commit":"bd85104c4db5e1f6a45913f4974cc323a2dee150","script_path":"exp.py","script_blob_sha":"e43bd862deadcf0e2a09fbef48f0b124f301775b","wordlist_path":"words.txt","wordlist_blob_sha":"57afd41899b593a8795d6fd3c798266bca0ccea4","co_present_in_same_commit":True,"later_script_path":"data_maker.py","later_script_revision":"feb3a96c0c32c82bf24d633f628e18839d88a3e6","later_script_blob_sha":"e43bd862deadcf0e2a09fbef48f0b124f301775b","script_content_identical":True}
 EXPECTED_TUSHAR_WORDLIST={"path":"words.txt","tushar_initial_commit":"bd85104c4db5e1f6a45913f4974cc323a2dee150","tushar_blob_sha":"57afd41899b593a8795d6fd3c798266bca0ccea4","size_bytes":4862976,"deleted_in_commit":"1025f88ba8497602f93fc1bfa476f24b11417d30","byte_identical_source_repository":"https://github.com/dwyl/english-words","byte_identical_source_revision":"37e6fe53d6a3c14f5a2864285f82f1cacc74915f","source_blob_sha":"57afd41899b593a8795d6fd3c798266bca0ccea4","upstream_count_note":"The recovered Tushar/dwyl words.txt has 466,547 non-empty entries. The pinned InfoChimps ICSS metadata describes 354,984 single words and the Moby Word II header separately lists additional categories such as compounds, acronyms, names and crossword entries. The original InfoChimps spreadsheet/archive payload was not available for an exact row-by-row comparison, so do not claim that the 466,547-entry extracted file is identical to the 354,984-entry single-word subset."}
@@ -99,8 +100,13 @@ def validate(data,notices_text=None):
     errors.append(f"{sid}: repository differs from the reviewed upstream source identity.")
    if source.get("reviewed_revision")!=expected_revision:
     errors.append(f"{sid}: reviewed_revision differs from the pinned provenance snapshot.")
-  if sid=="syllpos" and source.get("generation_script")!=EXPECTED_SYLLPOS_GENERATOR:
-   errors.append("syllpos: generator script differs from the pinned source snapshot.")
+  if sid=="syllpos":
+   if source.get("generation_script")!=EXPECTED_SYLLPOS_GENERATOR:
+    errors.append("syllpos: generator script differs from the pinned source snapshot.")
+   deps=source.get("data_dependencies")
+   dep=next((item for item in deps if isinstance(item,dict) and item.get("id")=="nltk_brown_corpus_registry_package"),None) if isinstance(deps,list) else None
+   if not isinstance(dep,dict) or any(dep.get(k)!=v for k,v in EXPECTED_SYLLPOS_BROWN_REGISTRY.items()):
+    errors.append("syllpos: NLTK Brown Corpus registry corroboration differs from the pinned package snapshot.")
   if sid=="tushar_dictionary":
    if source.get("generator_script")!=EXPECTED_TUSHAR_GENERATOR:
     errors.append("tushar_dictionary: WordNet-backed generator script differs from the pinned source snapshot.")

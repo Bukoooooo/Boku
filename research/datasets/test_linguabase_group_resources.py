@@ -19,6 +19,15 @@ class GroupResourceNormalizerTests(unittest.TestCase):
         self.assertEqual({x["group"]["membership_tier"] for x in rows},{"full","core"})
         self.assertTrue(all(x["validation"]["audience_review_status"]=="pending" for x in rows))
 
+    def test_full_member_count_mismatch_is_not_silently_accepted(self):
+        raw={"category":"demo","n_members":3,"members":"alpha,beta",
+             "members_core":"alpha","members_loose":"beta"}
+        rows=list(category_resources("x",1,raw,{"alpha"}))
+        full_issues=[issue for item,issue in rows if issue and issue.get("reason")=="category_member_count_mismatch"]
+        emitted=[item for item,issue in rows if item]
+        self.assertEqual(len(full_issues),1)
+        self.assertEqual({x["group"]["membership_tier"] for x in emitted},{"core","loose"})
+
     def test_category_antonym_rating_and_axis_are_preserved(self):
         raw={"category":"demo","axis":"temperature","opposite_names":["cold"],
              "opposite_members":["alpha:5","beta:7"]}

@@ -1,0 +1,75 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from research.datasets.prepare_private_review_batches import prepare_batches, write_batches_atomically
+from research.datasets.verify_private_review_batches import verify_batch_directory
+
+
+def item(i, reason="duplicate"):
+    return {"dataset_id":"linguabase","dataset_version":"rev-a","source_file":"a.jsonl",
+            "source_record_locator":f"row:{i}","source_record_hash":f"{i:064x}",
+            "reason":reason,"status":"needs_review"}
+
+
+class VerifyPrivateBatchesTests(unittest.TestCase):
+    def make_directory(self, root, records=None):
+        queue = root / "queue.json"
+        queue.write_text("[]", encoding="utf-8")
+        output = root / "batches"
+        batches, manifest = prepare_batches(records if records is not None else [item(i) for i in range(3)], 2)
+        write_batches_atomically(output, queue, batches, manifest)
+        return output
+
+    def test_valid_batches_verify_with_aggregate_only_report(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report = verify_batch_directory(self.make_directory(Path(tmp)))
+            self.assertEqual(report["record_count"], 3)
+            self.assertTrue(report["verified"])
+            self.assertFalse(report["automatic_decisions_made"])
+
+    def test_tampered_manifest_count_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = self.make_directory(Path(tmp))
+            path = directory / "manifest.json"
+            manifest = json.loads(path.read_text())
+            manifest["input_queue_items"] += 1
+            path.write_text(json.dumps(manifest))
+            with self.assertRaisesRegex(ValueError, "totals"):
+                verify_batch_directory(directory)
+
+    def test_tampered_batch_hash_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = self.make_directory(Path(tmp))
+            path = directory / "batch-0001.jsonl"
+            record = json.loads(path.read_text().splitlines()[0])
+            record["source_record_hash"] = "x" * 64
+            path.write_text(json.dumps(record) + "\n")
+            with self.assertRaisesRegex(ValueError, "digest"):
+                verify_batch_directory(directory)
+
+    def test_extra_payload_field_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = self.make_directory(Path(tmp))
+            path = directory / "batch-0001.jsonl"
+            record = json.loads(path.read_text().splitlines()[0])
+            record["word"] = "private"
+            path.write_text(json.dumps(record) + "\n")
+            with self.assertRaisesRegex(ValueError, "unknown or missing"):
+                verify_batch_directory(directory)
+
+    def test_duplicate_identity_across_batches_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = self.make_directory(Path(tmp), [item(1), item(2, "other")])
+            first = json.loads((directory / "batch-0001.jsonl").read_text().splitlines()[0])
+            path = directory / "batch-0002.jsonl"
+            second = json.loads(path.read_text().splitlines()[0])
+            second["source_record_locator"] = first["source_record_locator"]
+            path.write_text(json.dumps(second) + "\n")
+            with self.assertRaisesRegex(ValueError, "duplicate source-row"):
+                verify_batch_directory(directory)
+
+
+if __name__ == "__main__":
+    unittest.main()

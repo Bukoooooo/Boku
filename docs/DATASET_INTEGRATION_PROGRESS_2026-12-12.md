@@ -527,3 +527,6 @@ The remaining owner/legal and private-source decisions are now consolidated into
 
 
 Additional definition-quality audit prepared: the general normalizer currently withholds every row for a target word with a repeated definition word key (2,639 core keys and 117 full-fallback keys). A new hash-only audit distinguishes exact repeated definition text, normalization-equivalent variants, and multiple distinct definitions, because multiple definitions may represent separate senses rather than conflicts. Its pure logic tests and CLI syntax check passed in run 49056909402. The private-data audit workflow will be run after the integrated graph pass to avoid competing downloads.
+
+
+The two repository-level MIT notices for `nightblade9/simple-english-dictionary` and `tusharlock10/Dictionary` have now also been added to `THIRD_PARTY_NOTICES.md`, with both upstream revisions and a clear caveat about the Dropbox-origin corpus. The legacy manifest now tracks `notice_status` separately from `rights_status`, so a notice can be present while the underlying data-rights question remains unresolved. The validator and tests enforce that distinction.

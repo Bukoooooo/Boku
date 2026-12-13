@@ -869,3 +869,8 @@ The endpoint comparison reports 144,163 general and 155,998 Etymology-DB non-tar
 After this run completed, the general JSONL release gate was tightened from a CatVar denylist to an explicit dataset/assertion-kind allowlist. Only MorphyNet derivation, UniMorph derivation/inflection, Linguabase broad family candidates and Open English WordNet semantic relations are allowed through that normalizer's graph JSONL gate. Unknown dataset IDs, mismatched assertion kinds, CatVar, and non-graph assertion kinds are rejected. Etymology-DB and Linguabase semantic normalizers remain separate paths. Focused tests and integrated rerun are pending at the time of this entry.
 
 The integrated artifact does not approve candidates, change licensing status or authorize production import. Overall project estimate remains 80%. No merge, rebase, deployment, production import or `main` modification occurred.
+
+
+## Explicit graph export allowlist regression result (2026-12-13)
+
+The dedicated JSONL policy workflow [49104037105](https://github.com/Bukoooooo/Boku/actions/runs/49104037105) completed successfully. The policy now admits only five audited dataset/assertion-kind pairs: MorphyNet derivation; UniMorph derivation and inflection; Linguabase broad-family candidates; and Open English WordNet semantic relations. It rejects unknown IDs, all unlisted combinations, CatVar, segmentation, morpheme entries and lexical definitions. The full integrated rerun [49104037132](https://github.com/Bukoooooo/Boku/actions/runs/49104037132) was still pending at the latest check. Branch comparison: 1,335 commits ahead and 36 behind `main`. `main` remains untouched. Overall estimate remains 80%.

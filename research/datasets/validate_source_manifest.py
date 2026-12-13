@@ -9,6 +9,8 @@ EXPECTED_IDS={
     "morphynet","open_english_wordnet","unimorph",
 }
 SHARED_DERIVATION_LINEAGE="morphynet-unimorph-english-derivations"
+MORPHOSEG_HISTORICAL_VAL_SHA256="83324245b4bd2ff75a322132a7b2cc0a9b1de7f7ae365528827d0c5f0a71ffdb"
+MORPHOSEG_HISTORICAL_VAL_COMMIT="91d52022c47ffb61509ff7e1868bb9a05dd1ab4d"
 UNIMORPH_FEATURE_LINEAGES={
     "derivation_reformat":SHARED_DERIVATION_LINEAGE,
     "inflection_paradigms":"unimorph-english-inflection",
@@ -103,6 +105,21 @@ def validate_manifest(data):
             errors.append("Etymology-DB ambiguous has_prefix_with_root label must remain flagged.")
     if "catvar" in by_id and by_id["catvar"].get("status")!="research_only_licence_review_pending":
         errors.append("CatVar must remain gated pending OSL-1.1 review.")
+    if "morphoseg" in by_id:
+        extra=(by_id["morphoseg"].get("normalization_coverage") or {}).get("extra_val") or {}
+        upstream=extra.get("upstream_identity") or {}
+        if extra.get("status")!="historical_upstream_val_excluded_pending_role_review":
+            errors.append("MorphoSeg historical val file must remain separate from current official splits pending role review.")
+        if extra.get("raw_rows_exported") is not False:
+            errors.append("MorphoSeg historical val raw rows must remain excluded from public exports.")
+        if upstream.get("identity_verified") is not True:
+            errors.append("MorphoSeg historical val upstream identity must remain verified.")
+        if upstream.get("sha256")!=MORPHOSEG_HISTORICAL_VAL_SHA256:
+            errors.append("MorphoSeg historical val SHA-256 does not match the verified upstream file.")
+        if upstream.get("revision")!=MORPHOSEG_HISTORICAL_VAL_COMMIT:
+            errors.append("MorphoSeg historical val upstream commit does not match the verified file history.")
+        if upstream.get("current_configured_split") is not False:
+            errors.append("MorphoSeg historical val must not be treated as a current configured split.")
     return errors
 
 def main():

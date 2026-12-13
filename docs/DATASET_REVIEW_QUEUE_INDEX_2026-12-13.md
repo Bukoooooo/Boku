@@ -68,3 +68,6 @@ Run `49058667667` passed. The aggregate graph contains 3,982,766 unique exact ed
 
 
 **Integrated graph audit:** [run 49058667667](https://github.com/Bukoooooo/Boku/actions/runs/49058667667) passed all normalization, graph aggregation and overlap comparison steps. It reports 3,982,766 unique exact edges, of which 9,253 remain conflict/insufficient-evidence review edges. Full metrics are in [`CANDIDATE_GRAPH_AGGREGATE_RESULTS_2026-12-13.md`](CANDIDATE_GRAPH_AGGREGATE_RESULTS_2026-12-13.md). The aggregate artifact contains no lexical forms or source payloads.
+
+
+Semantic duplicate policy update: the normalizer now emits duplicate source-key rows and unresolved non-empty sense joins as separate `insufficient_evidence` assertions instead of dropping them from graph input. The 27,577-item historical review queue remains a locator/hash-only review aid; the new standalone semantic preview (run `49061474221`) and integrated graph rerun (`49061565381`) are in progress to verify the expanded output. No semantic assertion is approved automatically.

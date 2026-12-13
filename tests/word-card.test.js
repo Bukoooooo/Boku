@@ -36,6 +36,17 @@ test('adapts legacy words into the canonical WordCard model', () => {
 });
 
 
+test('shows an outlined favorite star and a yellow filled star when saved', () => {
+  const record = WordCard.createRecord('favorite', {}, {
+    id: 'favorite-star', word: 'favorite', chunks: ['Fa', 'Vor', 'Ite']
+  });
+  const inactiveHtml = WordCard.render(record);
+  assert.match(inactiveHtml, /class="star word-icon-button " [^>]*>☆<\/button>/);
+  record.learning.favorite = true;
+  const activeHtml = WordCard.render(record);
+  assert.match(activeHtml, /class="star word-icon-button on" [^>]*>★<\/button>/);
+});
+
 test('does not repeat the group label inside the WordCard body', () => {
   const record = WordCard.createRecord('beautiful', {}, { id: 'group-label', word: 'beautiful', group: 1, chunks: ['Bea', 'Uti', 'Ful'] });
   const html = WordCard.render(record);

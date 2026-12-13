@@ -56,6 +56,27 @@ class SourceManifestTests(unittest.TestCase):
         extra["upstream_identity"]["sha256"]="0"*64
         self.assertTrue(any("MorphoSeg historical val SHA-256" in x for x in validate_manifest(self.data)))
 
+    def test_linguabase_group_resources_remain_unapproved_and_aggregate_only(self):
+        source=next(x for x in self.data["sources"] if x["id"]=="linguabase")
+        preview=source["normalization_coverage"]["group_resource_preview"]
+        self.assertEqual(preview["resource_counts"]["total"],465485)
+        self.assertFalse(preview["automatic_approval"])
+        self.assertEqual(preview["audience_review_status"],"pending")
+        self.assertFalse(preview["raw_group_payloads_exported"])
+        preview["automatic_approval"]=True
+        self.assertTrue(any("never be automatically approved" in x for x in validate_manifest(self.data)))
+
+    def test_linguabase_clue_bundles_remain_unapproved_and_text_free(self):
+        source=next(x for x in self.data["sources"] if x["id"]=="linguabase")
+        preview=source["normalization_coverage"]["clue_bundle_preview"]
+        self.assertEqual(preview["total_bundles"],60097)
+        self.assertEqual(preview["locator_hash_review_queue_items"],17176)
+        self.assertTrue(preview["all_bundles_needs_review"])
+        self.assertEqual(preview["audience_review_status"],"pending")
+        self.assertFalse(preview["raw_clue_text_exported"])
+        preview["raw_clue_text_exported"]=True
+        self.assertTrue(any("Raw Linguabase clue text" in x for x in validate_manifest(self.data)))
+
     def test_catvar_remains_release_gated(self):
         source=next(x for x in self.data["sources"] if x["id"]=="catvar")
         source["status"]="available"

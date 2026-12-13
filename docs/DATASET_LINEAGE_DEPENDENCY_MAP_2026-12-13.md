@@ -55,3 +55,16 @@ The machine-readable source manifest contains the per-source dependency declarat
 | UniMorph | `derivation`, `inflection` | Segmentation and morpheme-entry resources remain separate; derivation uses shared MorphyNet lineage. |
 
 The graph-only JSONL filter enforces these assertion-kind boundaries. It does not delete or discard the excluded resources from their dedicated normalization, segmentation, clue, or review pipelines.
+
+
+## Integrated graph lineage verification (run 49058667667)
+
+The full graph audit found 3,982,766 unique exact edges and no exact edge supported by multiple source datasets or multiple lineage groups. The source/lineage counts were:
+
+- Linguabase: 3,225,447 unique edges (`linguabase`).
+- Open English WordNet: 234,027 (`open-english-wordnet`).
+- Etymology-DB: 305,625 (`wiktionary-etymology`).
+- MorphyNet: 92,107 derivation edges.
+- UniMorph: 125,560 total, comprising 92,106 derivation edges sharing the MorphyNet/UniMorph derivation lineage and 33,454 inflection edges in a separate lineage.
+
+The combined MorphyNet/UniMorph derivation lineage therefore contributes 184,213 unique edges, but not independent corroboration. The strict edge identity found zero cross-source exact matches in this integrated graph snapshot. Endpoint-pair overlap that ignores labels/direction remains a manual-review lead only.

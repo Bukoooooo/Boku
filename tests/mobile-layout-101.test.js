@@ -41,3 +41,11 @@ test('Vocabulary Topics explicitly renders when its tab is selected', () => {
 test('Browse selection styling is driven by the persistent selection Set', () => {
   assert.match(browseTopics, /const selected=window\.BokuBrowseBridge\.collectionSelection\.has\(input\.dataset\.collectionSelect\);[\s\S]*?input\.checked=selected;[\s\S]*?row\.classList\.toggle\('is-selected',selected\)/);
 });
+
+
+test('Mobile Browse never hides the original word cards when compact rendering fails', () => {
+  assert.equal(html.includes('body.mobile-layout-101-active #wordBrowsePanel #wordList .word-card{display:none!important}'), false);
+  assert.ok(browseTopics.includes('try{renderAlphabeticalBrowse()}'));
+  assert.ok(browseTopics.includes('keeping the original WordCards visible'));
+  assert.ok(browseTopics.includes('root.querySelectorAll(".word-card").forEach(card=>{card.style.display="block"})'));
+});

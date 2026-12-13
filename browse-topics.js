@@ -126,7 +126,15 @@
   });
  };
  const originalRender=render;
- render=function(){originalRender();renderAlphabeticalBrowse()};
+ render=function(){
+  originalRender();
+  try{renderAlphabeticalBrowse()}
+  catch(error){
+   console.error("Boku mobile Browse compact renderer failed; keeping the original WordCards visible.",error);
+   const root=document.getElementById("wordList");
+   if(root)root.querySelectorAll(".word-card").forEach(card=>{card.style.display="block"});
+  }
+ };
  alphabetNav.addEventListener('click',event=>{
   const button=event.target.closest('[data-letter]');
   if(!button||button.disabled)return;

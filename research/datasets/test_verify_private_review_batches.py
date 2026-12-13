@@ -63,6 +63,28 @@ class VerifyPrivateBatchesTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "exactly match original"):
                 verify_batch_directory(directory, queue)
 
+    def test_unexpected_file_in_batch_directory_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = self.make_directory(Path(tmp))
+            (directory / "private-extra.json").write_text('{"secret":"not allowed"}')
+            with self.assertRaisesRegex(ValueError, "file inventory"):
+                verify_batch_directory(directory)
+
+    def test_symlinked_batch_file_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            directory = self.make_directory(root)
+            batch = directory / "batch-0001.jsonl"
+            target = root / "external.jsonl"
+            target.write_bytes(batch.read_bytes())
+            batch.unlink()
+            try:
+                batch.symlink_to(target)
+            except (OSError, NotImplementedError):
+                self.skipTest("Symlinks are unavailable on this filesystem")
+            with self.assertRaisesRegex(ValueError, "regular files"):
+                verify_batch_directory(directory)
+
     def test_tampered_manifest_count_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             directory = self.make_directory(Path(tmp))

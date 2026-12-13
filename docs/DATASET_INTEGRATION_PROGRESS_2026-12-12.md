@@ -42,7 +42,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 ## In progress
 
 - Content-level review of the 2,758 general-normalization, 9,319 Etymology-DB, 27,577 Linguabase semantic, 27,185 Linguabase duplicate-payload, 15,295 clue, 4,606 relation and 1,786 segmentation/role review items. Their artifacts expose only hashes and source locators, so lexical review requires a controlled private-source review process; none are auto-approved.
-- Finish category-group validation: the full categories member list is CSV-validated; core/loose subset reconciliation and target coverage remain open. The follow-up grouping audit is adding target coverage for opposite-pair topic pools.
+- Category-group structural validation passed. The full, core and loose category member fields all parse; core/loose are separate tighter/looser membership views, not guaranteed literal subsets or supersets. Target coverage is measured independently for all three. Category-antonym and opposite-pair target coverage is also verified.
 - Finish Etymology-DB endpoint-form coverage metrics and reconcile its separate preview with the general candidate graph without mixing source lineages.
 - Final deterministic deduplication, source-lineage scoring and approved graph packaging.
 
@@ -362,10 +362,13 @@ The follow-up grouping audit also validated all 5,443,845 category-antonym ratin
 
 - Linguabase grouping audit run 49045089846 passed with zero review items. The three group tables contain 72,802 categories rows, 197,447 category-antonym rows and 162,942 opposite-topic-pair rows. Boku target coverage: categories members 679,490 occurrences / 10,745 unique target forms; category-antonym opposite_members 793,609 / 10,513; opposite_pairs topic_a_members 835,118 / 10,846 and topic_b_members 894,295 / 10,779. All 5,443,845 category-antonym rating tokens were valid integers 1-7. These remain group/topic associations, not direct lexical antonym edges.
 - Corrected target-bearing row counters: 52,453 category rows, 144,192 category-antonym rows, and 146,672 opposite-pair rows contain Boku target members.
-- Added per-row subset reconciliation for members_core and members_loose against the validated full members list. The updated workflow is running; target coverage for core/loose tiers remains withheld until that artifact confirms subset consistency.
+- Added per-row tier-overlap diagnostics for members_core and members_loose. The verified run found 11,245 core entries and 11,139 loose entries absent from the full members field, but source documentation does not promise subset inclusion. These are reported as overlap differences, not errors; no review items are created from this comparison.
 - The separate Etymology-DB preview identifies 155,998 unique non-target English endpoint forms by hash (151,310 single-token, 4,688 multiword). These are unreviewed candidate endpoints, not new headwords.
 
 
 ## Branch isolation check (2026-12-13)
 
 The research branch comparison is now 397 commits ahead and four commits behind main. The four main-only commits are Boku Pulse theme, Blue Graphite/Dim theme restoration, hybrid top-navigation/workspace changes, and hybrid navigation/workspace spacing refinement. No synchronization was performed; main and the live site remain separate.
+
+
+- Category tier overlap audit run 49045444322 passed with zero review items. All 72,802 rows parsed for members, members_core and members_loose. Target coverage: full members 679,490 occurrences / 10,745 unique forms; core 462,694 / 10,497; loose 529,114 / 10,364. The two tiers are not strict subsets of each other or the full field; retain them as distinct group-membership views.

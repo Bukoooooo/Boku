@@ -356,3 +356,11 @@ The follow-up grouping audit also validated all 5,443,845 category-antonym ratin
 - General Boku-scoped normalization run 49042582108 passed: 10,993 target words; 771,594 schema-valid assertions; 2,758 review rows; Linguabase target-anchor mode retained 169,180 family edges and skipped 345,891 external-anchor rows. Aggregate-only artifact verified; no JSONL, no automatic approval, no production import.
 - Separate Etymology-DB preview run 49042466253 passed: 330,467 schema-valid assertions, 9,319 endpoint review rows, zero schema failures, source commit/hash pinned. This is a separate candidate preview and must not be blindly added to the general assertion count because canonical overlap has not been resolved.
 - Linguabase grouping-table audit script had a syntax/indentation defect after the earlier successful run. Fixed on research branch; run 49044959046 is pending artifact verification.
+
+
+## Additional verified coverage and audit corrections (2026-12-13)
+
+- Linguabase grouping audit run 49045089846 passed with zero review items. The three group tables contain 72,802 categories rows, 197,447 category-antonym rows and 162,942 opposite-topic-pair rows. Boku target coverage: categories members 679,490 occurrences / 10,745 unique target forms; category-antonym opposite_members 793,609 / 10,513; opposite_pairs topic_a_members 835,118 / 10,846 and topic_b_members 894,295 / 10,779. All 5,443,845 category-antonym rating tokens were valid integers 1-7. These remain group/topic associations, not direct lexical antonym edges.
+- Corrected target-bearing row counters: 52,453 category rows, 144,192 category-antonym rows, and 146,672 opposite-pair rows contain Boku target members.
+- Added per-row subset reconciliation for members_core and members_loose against the validated full members list. The updated workflow is running; target coverage for core/loose tiers remains withheld until that artifact confirms subset consistency.
+- The separate Etymology-DB preview identifies 155,998 unique non-target English endpoint forms by hash (151,310 single-token, 4,688 multiword). These are unreviewed candidate endpoints, not new headwords.

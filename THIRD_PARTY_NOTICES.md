@@ -90,10 +90,12 @@ Princeton University and LICENSEE agrees to preserve same.
 
 4. CMU Pronouncing Dictionary
 
-The syllable dictionary used through pysyllables is derived from the CMU Pronouncing Dictionary.
+The syllable dictionary used through pysyllables is derived from the CMU Pronouncing Dictionary. The pinned pysyllables generation script downloads `cmudict-0.7b` from the Alexir/CMUdict repository, then counts lexical stress markers in each pronunciation.
 
-Source: https://github.com/cmusphinx/cmudict
-Reviewed source revision: 74790861f652b15e4ac49015a90074ad62a27690
+Direct generator input: https://github.com/Alexir/CMUdict/blob/19b353184ea5fe46ba8b833e7ed2cd7e1d0bf9fa/cmudict-0.7b
+File blob SHA: `7efeb18b5bd77083f7b0db67f9133f3fbac453eb`
+Generation script: https://github.com/voberoi/pysyllables/blob/e1950ac306975f5d197bca7ad5ed9b0c680b0fb2/scripts/download_syllable_counts.sh
+Canonical CMUdict project context: https://github.com/cmusphinx/cmudict (reviewed revision `74790861f652b15e4ac49015a90074ad62a27690`). The Alexir repository's root BSD-3-Clause licence is separate from the CMU copyright and redistribution conditions embedded in the downloaded dictionary file. Preserve the file-level CMU notice for the derived syllable-count data. The generation script itself uses a mutable `master` URL, so this pinned historical file snapshot documents the reviewed input and does not make future regeneration reproducible.
 
 Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.
 

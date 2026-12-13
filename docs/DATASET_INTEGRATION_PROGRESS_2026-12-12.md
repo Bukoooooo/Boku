@@ -32,6 +32,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 - Reproducibility review pinned dataset audit scripts to the exact reviewed Hugging Face source revision; follow-up workflows passed.
 - Linguabase README semantics and target-scoped data-quality audit, including the expanded 27,185-row locator/hash-only duplicate review queue and field-level conflict analysis.
 - Linguabase family tier comparison: core is documented as higher-quality; the normalizer now defaults to core plus Boku target anchors, with inbound/full options explicit.
+- Full-data Linguabase core/full family-tier exact-pair reconciliation completed (run 49067051738): 1,384,925 shared pairs, 38 core-only and 4,599,903 full-only; target-anchor scope has 159,644 shared, 3 core-only and 91,937 full-only. Artifact inspected and aggregate-only. See `docs/LINGUABASE_FAMILY_TIER_RECONCILIATION_2026-12-13.md`.
 - Etymology-DB upstream release recovered, hash-verified and normalized in a dedicated workflow: 330,467 schema-valid candidates, 0 schema failures, aggregate-only output.
 - Open English WordNet private snapshot pinned to exact official 2025-edition release: all 73 JSON files hash-match; all 128,009 entry records and 107,519 synset records match exactly.
 

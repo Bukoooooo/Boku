@@ -125,17 +125,42 @@
       "reviewed_revision": "9e5cbc56523450c50d6655c8ba47bcb9fabf7935",
       "license": "Princeton WordNet licence",
       "license_uri": "https://wordnet.princeton.edu/license-and-commercial-use",
-      "license_evidence": "Upstream README identifies bundled database files as WordNet 3.1; upstream LICENSE is headed WordNet Release 3.0; Princeton's official license page says the license file is supplied with downloaded WordNet versions. Qualified rights review remains pending.",
+      "license_evidence": "The package README identifies its core database files as WordNet 3.1 and package version 3.1.14. The package.json MIT declaration is for the Node.js package code; the README directs users to the separate Princeton notice for the database. Eight database files in the pinned repository tree embed the Princeton database terms and 'WordNet 3.1 Copyright 2011' notice. The repository root LICENSE is separately headed WordNet Release 3.0 / Copyright 2006, creating an upstream version mismatch. Boku's database notice should follow the embedded 3.1 data-file notice, while the root-file mismatch remains flagged for qualified review.",
       "use_in_boku": "WordNet lexical POS data",
       "rights_status": "release_version_reconciliation_required",
       "notes": [
         "Boku identifies the POS data as WordNet 3.1; reviewed upstream wordnet-db revision identifies 3.1 database files and supplies Princeton's WordNet Release 3.0 license text.",
         "Princeton's official license page says the license file is supplied with downloaded WordNet versions; evidence supports this pairing but does not constitute formal rights clearance.",
-        "Keep the Princeton data notice; the wrapper package MIT licence applies to package code only, not the database."
+        "Keep the Princeton data notice; the wrapper package MIT licence applies to package code only, not the database.",
+        "Direct inspection of the pinned upstream tree found eight of nine dictionary data/index files with an embedded Princeton notice naming WordNet 3.1 Copyright 2011. dict/index.sense is the exception and contains index records without the header. The archive WNdb-3.1.tar.gz has Git blob SHA a4e4acba2841e1245d1e88368346ff563500bca1."
       ],
       "package_code_license": "MIT (wordnet-db package code only)",
       "data_license_evidence": "wordnet-db README identifies bundled database files as WordNet 3.1; its LICENSE file is headed WordNet Release 3.0 and reproduces the Princeton University WordNet 3.0 notice.",
-      "notice_status": "present"
+      "notice_status": "present",
+      "data_release": "WordNet 3.1",
+      "data_copyright": "WordNet 3.1 Copyright 2011 by Princeton University. All rights reserved.",
+      "data_notice_evidence": {
+        "embedded_in_files": [
+          "dict/data.adj",
+          "dict/data.adv",
+          "dict/data.noun",
+          "dict/data.verb",
+          "dict/index.adj",
+          "dict/index.adv",
+          "dict/index.noun",
+          "dict/index.verb"
+        ],
+        "embedded_header": "The eight listed files begin with the Princeton database licence notice and WordNet 3.1 Copyright 2011 statement. dict/index.sense does not begin with the notice.",
+        "upstream_data_archive": {
+          "path": "WNdb-3.1.tar.gz",
+          "git_blob_sha": "a4e4acba2841e1245d1e88368346ff563500bca1",
+          "size_bytes": 9899949
+        },
+        "upstream_package_version": "3.1.14",
+        "package_code_license": "MIT",
+        "database_notice": "Princeton University WordNet 3.1 terms embedded in the database files",
+        "mismatch": "The repository root LICENSE is headed WordNet Release 3.0 and says WordNet 3.0 Copyright 2006, while the actual 3.1 database files embed WordNet 3.1 Copyright 2011 terms. The README says the package contains WordNet 3.1 and directs users to the separate LICENSE file. Preserve this upstream inconsistency as an open release/licence reconciliation item."
+      }
     }
   ]
 }

@@ -58,6 +58,11 @@ def verify_batch_directory(directory: Path, source_queue: Path | None = None,
         fail("manifest fields do not match the required schema")
     if manifest["schema_version"] != "1.0.0":
         fail("unsupported manifest schema version")
+    for field in ("input_queue_items", "distinct_source_rows", "batch_count",
+                  "reason_bucket_count", "dataset_file_reason_groups"):
+        value = manifest[field]
+        if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+            fail("manifest count fields must be non-negative integers")
     if any(manifest[k] is not False for k in (
         "raw_source_payloads_exported", "lexical_forms_or_definitions_exported",
         "source_record_locators_in_manifest", "source_record_hashes_in_manifest",
@@ -89,6 +94,10 @@ def verify_batch_directory(directory: Path, source_queue: Path | None = None,
             "reason_bucket", "tier", "item_count"
         }:
             fail("invalid batch descriptor schema")
+        if (not isinstance(descriptor["item_count"], int)
+                or isinstance(descriptor["item_count"], bool)
+                or descriptor["item_count"] < 1 or descriptor["item_count"] > limit):
+            fail("invalid batch descriptor item count")
         path = directory / f"batch-{index:04d}.jsonl"
         if path.is_symlink() or not path.is_file():
             fail("batch entries must be regular files")

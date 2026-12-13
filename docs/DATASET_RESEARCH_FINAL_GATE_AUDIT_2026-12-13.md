@@ -213,3 +213,7 @@ Linguabase's How It Was Built page describes WordNet as a public-domain lexicon,
 ## Linguabase Wiktionary CC BY-SA 4.0 upstream dependency (2026-12-14)
 
 Linguabase's own source page explicitly says it uses Wiktionary as one of its 70+ sources. Wiktionary's official text licence is CC BY-SA 4.0 and GFDL. The Linguabase word_families table is built from etymological and morphological sources but has no row-level source field, so its Wiktionary contribution to the Boku-used core tier is unknown. CC BY-SA 4.0 includes attribution, share-alike and database-right provisions where applicable; a CC0 dedication cannot waive rights held by third-party contributors. LIC-12 remains open to identify the exact Wiktionary dump/revision and whether it contributes to word_families. No rights status is upgraded.
+
+## OEWN / Taboo Wordnet notice update (2026-12-14)
+
+The root notice now includes the Taboo Wordnet source-level CC BY 4.0 declaration, citation and upstream relationship. The explicit XML licence metadata is recorded; the J-Lex authority/scope and exact subset lineage remain open under LIC-13. This improves notice/provenance coverage only. All ten automated gates remain at their prior audited state; no new CI run is claimed here. Rights clearance, linguistic review and production authorization remain open.

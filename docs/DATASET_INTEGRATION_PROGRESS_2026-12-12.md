@@ -704,7 +704,7 @@ A further filesystem safety gap was closed: a summary path that is a distinct ha
 
 ## Current branch-isolation recheck (2026-12-13)
 
-A fresh GitHub compare reports `research/dataset-integration-2026-12-12` is **1,109 commits ahead and 24 commits behind `main`**. Current main head: `23aefcd7559acd93e51a6ee930ebb24e07009e64`; merge base: `0f0f96d01d38cfa806ff9b3550865b77b8f26e63`. The branch remains intentionally divergent. No merge, rebase, cherry-pick, deployment or write to `main` was performed. The 24 main-only commits are deliberately not pulled into this research branch; synchronization remains an explicit owner decision.
+A fresh GitHub compare reports `research/dataset-integration-2026-12-12` is **1,115 commits ahead and 24 commits behind `main`**. Current main head: `23aefcd7559acd93e51a6ee930ebb24e07009e64`; merge base: `0f0f96d01d38cfa806ff9b3550865b77b8f26e63`. The branch remains intentionally divergent. No merge, rebase, cherry-pick, deployment or write to `main` was performed. The 24 main-only commits are deliberately not pulled into this research branch; synchronization remains an explicit owner decision.
 
 
 ## Validator fixture correctness follow-up (2026-12-13)

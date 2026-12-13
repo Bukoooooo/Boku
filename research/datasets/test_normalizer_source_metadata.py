@@ -34,7 +34,33 @@ class NormalizerSourceMetadataTests(unittest.TestCase):
             alias="oewn" if source_id=="open_english_wordnet" else source_id
             self.assertEqual(values["LICENCES"][alias],source["licence_id"],source_id+" licence")
             self.assertEqual(values["ATTRIBUTION"][alias],source["attribution"],source_id+" attribution")
-            self.assertEqual(values["LINEAGE"][alias],source["lineage_group"],source_id+" lineage")
+            if source_id=="unimorph":
+                self.assertEqual(source["lineage_group"],"mixed")
+                self.assertNotIn("unimorph",values["LINEAGE"])
+            else:
+                self.assertEqual(values["LINEAGE"][alias],source["lineage_group"],source_id+" lineage")
+
+    def test_unimorph_assertions_use_feature_specific_manifest_lineages(self):
+        source=self.sources["unimorph"]
+        expected={x["feature"]:x["lineage_group"] for x in source["lineage_groups"]}
+        functions={
+            "unimorph_derivations":"derivation_reformat",
+            "unimorph_inflections":"inflection_paradigms",
+            "unimorph_segmentations":"segmentation",
+        }
+        tree=ast.parse(DATASET_NORMALIZER.read_text(encoding="utf-8"))
+        found={}
+        for node in tree.body:
+            if isinstance(node,ast.FunctionDef) and node.name in functions:
+                for child in ast.walk(node):
+                    if not isinstance(child,ast.Call) or not isinstance(child.func,ast.Name) or child.func.id!="make_assertion":
+                        continue
+                    keywords={x.arg:x.value for x in child.keywords}
+                    if "licence_key" in keywords and isinstance(keywords["licence_key"],ast.Constant) and keywords["licence_key"].value=="unimorph":
+                        value=keywords.get("lineage_group")
+                        self.assertIsInstance(value,ast.Constant,node.name+" must pin a feature lineage")
+                        found[functions[node.name]]=value.value
+        self.assertEqual(found,expected)
 
     def test_etymology_normalizer_metadata_matches_reviewed_manifest(self):
         values=literal_assignments(ETYM_NORMALIZER)

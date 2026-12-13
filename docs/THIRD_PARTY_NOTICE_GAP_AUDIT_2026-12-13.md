@@ -16,7 +16,7 @@ This is a provenance and documentation audit, not a legal opinion or licence com
 - The repository root did not expose a separate `LICENSE` file at the reviewed ref; the README itself supplies the CC BY 3.0 declaration.
 - Resolved on this research branch: the CC BY 3.0 attribution and source revision are now included in `THIRD_PARTY_NOTICES.md`.
 
-Recommended documentation action: add a discrete notice identifying the compilation author/repository, the upstream Google Books Ngram dataset (English 20120701, years 1950-2012, as stated upstream), the CC BY 3.0 licence link, and the fact that Boku uses a derived frequency ordering. Preserve a link to the exact upstream repository and reviewed commit.
+Action completed on the research branch: `THIRD_PARTY_NOTICES.md` now identifies the compilation repository, the upstream Google Books Ngram dataset (English 20120701, years 1950-2012), the CC BY 3.0 licence link, and Boku's derived frequency-ordering use. The exact upstream repository and reviewed commit are retained.
 
 ### 2. Simple English Dictionary
 

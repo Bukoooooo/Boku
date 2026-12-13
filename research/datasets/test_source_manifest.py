@@ -1,6 +1,6 @@
 import json, unittest
 from pathlib import Path
-from research.datasets.validate_source_manifest import validate_manifest, reject_duplicate_json_keys
+from research.datasets.validate_source_manifest import validate_manifest, EXPECTED_SOURCE_DECLARATIONS, EXPECTED_UPSTREAM_IDENTITIES, reject_duplicate_json_keys
 
 MANIFEST=Path("data/research/dataset_source_manifest_2026-12-12.json")
 
@@ -56,6 +56,32 @@ class SourceManifestTests(unittest.TestCase):
         uni=next(x for x in self.data["sources"] if x["id"]=="unimorph")
         uni["lineage_groups"][0]["independent_corroboration"]=True
         self.assertTrue(any("independent corroboration" in x for x in validate_manifest(self.data)))
+
+    def test_all_eight_source_names_attributions_and_lineages_are_pinned(self):
+        for source in self.data["sources"]:
+            sid=source["id"]
+            for field,index in (("name",0),("attribution",1),("lineage_group",2)):
+                original=source[field]
+                source[field]="changed declaration"
+                self.assertTrue(any(
+                    "{}: {} differs".format(sid,field) in error
+                    for error in validate_manifest(self.data)
+                ))
+                source[field]=original
+
+    def test_exact_upstream_snapshot_metadata_is_pinned(self):
+        for sid,fields in EXPECTED_UPSTREAM_IDENTITIES.items():
+            source=next(x for x in self.data["sources"] if x["id"]==sid)
+            for field,expected in fields.items():
+                original=source[field]
+                source[field]=("0"*64 if "sha256" in field else
+                               "0"*40 if "commit" in field else
+                               "changed" if isinstance(expected,str) else expected+1)
+                self.assertTrue(any(
+                    "{}: {} differs".format(sid,field) in error
+                    for error in validate_manifest(self.data)
+                ))
+                source[field]=original
 
     def test_all_eight_licence_identifiers_are_pinned(self):
         source=next(x for x in self.data["sources"] if x["id"]=="open_english_wordnet")

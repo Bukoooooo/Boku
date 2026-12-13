@@ -23,6 +23,7 @@ def valid_record():
         "status": "needs_more_evidence",
         "reason_code": "DUPLICATE_KEY",
         "reviewer_role": "linguistic_reviewer",
+        "reviewer_ref": "reviewer:linguistic-01",
         "rationale": "Source inventory conflict prevents a reliable decision.",
         "evidence_ref": "private-review-notes:batch-01:item-01",
         "reviewed_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -47,6 +48,13 @@ class PrivateReviewDecisionTests(unittest.TestCase):
         self.assertNotIn(record["rationale"], serialized)
         self.assertFalse(summary["source_record_locators_exported"])
         self.assertFalse(summary["source_record_hashes_exported"])
+
+    def test_missing_reviewer_reference_is_rejected(self):
+        record = valid_record()
+        record.pop("reviewer_ref")
+        summary, errors = validate_decisions([record], SCHEMA)
+        self.assertEqual(summary["valid_unique_decisions"], 0)
+        self.assertTrue(any(e["category"] == "schema_validation" for e in errors))
 
     def test_extra_raw_payload_field_is_rejected(self):
         record = valid_record()

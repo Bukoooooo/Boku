@@ -1,0 +1,56 @@
+# Human review and owner decision register for dataset integration
+
+Date: 2026-12-13  
+Branch: `research/dataset-integration-2026-12-12`  
+Status: open decisions only. This register does not approve source data or production changes.
+
+## Priority 0: rights and distribution decisions
+
+| ID | Decision / review | Evidence already prepared | Required resolution | Blocks |
+|---|---|---|---|---|
+| LIC-01 | Define Boku distribution model for source-derived data: bundled offline files, served data, internal-only, or downloadable export. | Per-source licence manifest, source attribution fields, licence compatibility memo. | Owner chooses intended distribution model; rights reviewer assesses the chosen model. | Any public data release. |
+| LIC-02 | CC BY-SA 3.0 treatment of MorphyNet, UniMorph, Fixie, MorphoSeg and Etymology-DB data. | Per-assertion provenance and exact lineage map; separate data/code licence treatment for Etymology-DB. | Determine collection/adaptation/database treatment and required notices/share-alike handling. | Export of these source partitions. |
+| LIC-03 | CatVar OSL 1.1 applicability and compatibility. | CatVar isolated in the source manifest; JSONL export is gated; source license text and feature scope documented. | Rights reviewer determines whether extracted lexical clusters are derivative works and permitted distribution model. | Any CatVar public export. |
+| LIC-04 | Simple English Dictionary data-chain rights. | Both repository MIT notices and revisions verified; README traces JSON data to Tushar Dictionary files uploaded to Dropbox. | Confirm rights in the underlying dictionary corpus, not only repository code/distribution. | Redistribution of Simple English Dictionary entries. |
+| LIC-05 | WordNet 3.1 data / WordNet 3.0 notice discrepancy. | `moos/wordnet-db` README identifies WordNet 3.1; bundled LICENSE is headed WordNet Release 3.0; package code MIT is separate. | Source maintainer or rights reviewer confirms applicable data notice. | Public release of WordNet-derived records until clarified. |
+| LIC-06 | Choose a licence for Boku's own application code, if open-source release is intended. | No root `LICENSE` file exists on the audited branch. | Owner explicitly chooses or confirms proprietary/no-grant status. | Reuse rights for Boku-authored code; does not override source data licences. |
+
+Completed on research branch:
+- CMU Pronouncing Dictionary redistribution notice added to `THIRD_PARTY_NOTICES.md`.
+- Top-English word-list CC BY 3.0 attribution added to `THIRD_PARTY_NOTICES.md`.
+- Existing MIT and Princeton notices retained. No root project licence was invented.
+
+## Priority 1: source-content and linguistic decisions
+
+| ID | Review | Evidence / scale | Required resolution | Blocks |
+|---|---|---|---|---|
+| LEX-01 | Etymology-DB endpoint and ID gaps | 9,319 review rows: 7,077 related endpoints without matching English subject records; 2,189 absent/inconsistent related IDs; 53 empty non-structural endpoints. Upstream says parsed relations are not individually validated. | Inspect exact private source rows at pinned commit; accept, reject or leave unresolved with recorded rationale. Never guess IDs or repair by string similarity. | Etymology edges involving affected rows. |
+| LEX-02 | Etymology relation interpretation | 29 Boku-scope labels; 84,491 `has_prefix_with_root` rows retain unresolved prefix/suffix ambiguity; 18,912 structural group nodes. | Confirm source semantics and any intended learner-facing mapping. Preserve labels verbatim until then. | Converting etymology to modern morphology. |
+| LEX-03 | Linguabase duplicate headword payloads | 1,307 duplicated target words across vocabulary, associations, senses and scores_labels; conflicting score/rank/list payloads. | Review row locators and select a source-aware policy; do not take first row, union lists, average scores or choose max rank. | Joins and import of affected headwords. |
+| LEX-04 | Linguabase sense reconciliation | 4,214 labels absent from unambiguous inventories; 9,667 labels occur in conflicting duplicate inventories; 647 labels absent from all duplicate rows. | Resolve duplicated inventories first, then review true mismatches. | Sense-linked associations and sense labels. |
+| LEX-05 | Linguabase antonym/association duplicates | Duplicate keys, duplicate tokens, self-relations and conflicting lists in 27,577-item semantic queue. | Inspect source rows and define relation-specific policy; do not infer truth from model-estimated rankings or ratings. | Learner-facing semantic relations. |
+| LEX-06 | Clue content and audience suitability | 15,295 locator/hash-only items; 13 target words have no usable clues; outliers include 5,522-character / 758-word full-tier clue. Core is precision-first but also contains outliers. | Review source text privately for relevance, copyright, age suitability and sensitive content; choose audience policy and allowed tiers. | Any clue-bundle extraction or learner display. |
+| LEX-07 | Fixie/MorphoSeg alternatives | 1,786 review rows: differing segmentations, multiple analyses, missing roles, role conflicts and one length mismatch. | Keep multiple analyses where valid; resolve only with source evidence and documented morphology policy. | Selecting a single canonical segmentation. |
+| LEX-08 | MorphyNet / UniMorph / Fixie derivation conflicts | 4,606 review rows; includes multi-analysis pairs, Fixie class conflicts, self-edge and source-only pair. Sources share derivation lineage. | Review ambiguous affix classes and preserve lineage. Do not count these exports as independent corroboration. | Canonical derivation graph decisions. |
+| LEX-09 | MorphoSeg extra validation file provenance | Extra `val` file has 28,398 rows, only 2,115 exact official-split overlaps, and no verifiable official-release history. | Obtain upstream release provenance or permanently exclude the file. | Any use of the extra file. |
+
+## Priority 2: product integration decisions
+
+| ID | Decision | Evidence | Required resolution | Blocks |
+|---|---|---|---|---|
+| PROD-01 | Define typed relationship presentation in Boku. | Current WordCard and `word-families.json` use flat family groups; they cannot represent relation type, direction, provenance or review state. | Approve a typed edge data contract and UI treatment before deriving flat family links. | Any production family expansion. |
+| PROD-02 | Choose the learner-facing scope. | Available sources include derivations, inflections, broad families, etymology, semantic relations, definitions, clues and grouping resources. | Decide which feature categories belong in Boku, separately from which source data are technically available. | Production schema and UX. |
+| PROD-03 | Approve exact candidate package and release. | Aggregate reconciliation, provenance graph builder, source manifest and review register are ready; no lexical graph was exported or approved. | Review proposed edge-level change set after Priority 0 and Priority 1 gates; explicitly approve or reject. | Any import, merge or deployment. |
+
+## Research tooling status
+
+Automated work is complete for inventory, schema validation, normalization, aggregate endpoint overlap, relation-pair overlap, lineage-aware candidate graph aggregation, and fixture CI. The graph audit now reports exact per-edge licence-set combinations as well as per-source licence counts. These metrics are not legal compatibility decisions.
+
+## Non-negotiable controls
+
+- Do not write to `main`, rebase, merge or deploy from this research branch without explicit authorization.
+- Do not expose private lexical forms, definitions, clue text or raw source rows in public artifacts.
+- Do not auto-resolve conflicting payloads, missing IDs, ambiguous labels or multiple segmentations.
+- Do not treat a source's schema-valid assertion as a linguistically validated fact.
+- Do not infer independent evidence from distinct dataset IDs or lineage groups.
+- Do not treat a completed attribution notice as a licence compatibility clearance.

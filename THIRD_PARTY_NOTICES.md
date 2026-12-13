@@ -188,3 +188,49 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, STRICT LIABILITY, OR TORT
 OTHER DEALINGS IN THE SOFTWARE.
 
 Data provenance caveat: the Simple English Dictionary README says its JSON files were repackaged from Tushar Dictionary files uploaded to Dropbox. These repository-level notices reproduce the MIT notices published by both repositories. They do not independently establish the copyright provenance or redistribution rights of every underlying dictionary entry. That corpus-rights question remains open and must be resolved before redistribution is treated as cleared.
+
+
+Tushar Dictionary generator lineage: the pinned `data_maker.py` imports `nltk.corpus.wordnet` as `wn` and calls `wn.synsets(word)` to produce definitions, POS, hypernym context, examples, synonyms and antonyms. The NLTK data registry identifies its standard `wordnet` corpus as WordNet 3.0. The Tushar repository does not pin its NLTK runtime or corpus archive, and its `words.txt` input is absent from the reviewed GitHub tree. Therefore WordNet 3.0 is the identified default dependency, not a verified hash of the exact historical generation-time input. The Dropbox archive referenced by the repository has not been independently retrieved and hashed in this audit.
+
+8. Princeton WordNet 3.0 data dependency in Tushar Dictionary
+
+The Tushar Dictionary generator uses `nltk.corpus.wordnet`. The NLTK data registry identifies the standard `wordnet` package as version 3.0 and lists Princeton University as the copyright holder. This is separate from the WordNet 3.1 database package notice in Section 3.
+
+NLTK data registry source: https://github.com/nltk/nltk_data/blob/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/index.xml
+NLTK WordNet corpus package: https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip
+Package version: 3.0
+Package SHA-256 in the pinned registry: `cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59`
+Princeton licence text: https://wordnet.princeton.edu/license-and-commercial-use
+
+WordNet Release 3.0
+
+This software and database is being provided to you, the LICENSEE, by
+Princeton University under the following license. By obtaining, using
+and/or copying this software and database, you agree that you have
+read, understood, and will comply with these terms and conditions.
+
+Permission to use, copy, modify and distribute this software and
+database and its documentation for any purpose and without fee or
+royalty is hereby granted, provided that you agree to comply with
+the following copyright notice and statements, including the disclaimer,
+and that the same appear on ALL copies of the software, database and
+documentation, including modifications that you make for internal
+use or for distribution.
+
+WordNet 3.0 Copyright 2006 by Princeton University. All rights reserved.
+
+THIS SOFTWARE AND DATABASE IS PROVIDED "AS IS" AND PRINCETON
+UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR
+IMPLIED. BY WAY OF EXAMPLE, BUT NOT LIMITATION, PRINCETON
+UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES OF MERCHANTABILITY
+OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF THE LICENSED
+SOFTWARE, DATABASE OR DOCUMENTATION WILL NOT INFRINGE ANY THIRD PARTY
+PATENTS, COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS.
+
+The name of Princeton University or Princeton may not be used in
+advertising or publicity pertaining to distribution of the software
+and/or database. Title to copyright in this software, database and
+any associated documentation shall at all times remain with
+Princeton University and LICENSEE agrees to preserve same.
+
+The exact Tushar generation environment and the source of `words.txt` remain unverified. The MIT notices above apply to the repository distributions and do not replace this separate Princeton WordNet data notice or resolve rights in the Dropbox-origin archive.

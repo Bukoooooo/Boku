@@ -515,3 +515,6 @@ Two existing notice gaps were closed on the research branch: the separate Carneg
 
 
 The legacy source manifest validation CI passed after the CMU and top-English notices were added (run 49056305298). The candidate graph builder and aggregate graph audit CI also passed after licence-set handling was added (runs 49056198283 and 49056454262). A new aggregate test confirms that exact edges backed by multiple licences retain the complete licence set rather than collapsing it to a single source licence.
+
+
+Latest graph tooling CI checkpoint on commit `07181558`: aggregate candidate graph audit tests passed in run 49056454262, including CLI import, strict edge identity, cross-source overlap, source-row/payload distinction, conflict rejection and privacy-safe aggregate output. The integrated full-data run 49056454301 is now processing the final graph-only inputs, including Linguabase semantic relations.

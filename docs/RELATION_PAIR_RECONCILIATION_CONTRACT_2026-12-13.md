@@ -67,3 +67,6 @@ CI coverage:
 - `relation-pair-audit-tests.yml` tests the fingerprint helper, including directional order, symmetric canonicalization, relation-label sensitivity, language sensitivity, and structural/missing-endpoint exclusion.
 - `relation-pair-artifact-tests.yml` tests artifact validation, overlap calculations, English-only Etymology scope, and malformed-hash rejection.
 - Actual cross-dataset counts must be taken from completed normalization workflow artifacts, not inferred from the tests.
+
+
+When both normalization previews have completed successfully, run the GitHub Actions workflow **Relation-pair artifact reconciliation** from the Actions tab. Supply the completed general normalization run ID and completed Etymology-DB normalization run ID. The workflow downloads the two named artifacts, validates the hash-only files, and uploads `boku-relation-pair-reconciliation`. It does not need access to the private Hugging Face source repository and does not download raw lexical assertions.

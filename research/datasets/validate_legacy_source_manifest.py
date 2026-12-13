@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Validate legacy third-party source provenance without granting licence clearance."""
+from __future__ import annotations
+import argparse,json,re
+from pathlib import Path
+
+REQUIRED_IDS={"top_english_wordlists","simple_english_dictionary","tushar_dictionary","pysyllables","cmudict","syllpos","wordnet_db"}
+ALLOWED_STATUS={
+ "attribution_notice_missing",
+ "data_chain_rights_confirmation_required",
+ "notice_present_but_upstream_data_notice_incomplete",
+ "notice_missing",
+ "notice_present",
+ "release_version_reconciliation_required",
+}
+
+def validate(data):
+ errors=[]
+ if data.get("schema_version")!="1.0.0":
+  errors.append("schema_version must be 1.0.0.")
+ if not isinstance(data.get("sources"),list):
+  return errors+["sources must be an array."]
+ by_id={}
+ for source in data["sources"]:
+  sid=source.get("id")
+  if not sid:
+   errors.append("Every source requires an id.")
+   continue
+  if sid in by_id:
+   errors.append(f"Duplicate source id: {sid}.")
+  by_id[sid]=source
+  for key in ("name","repository","reviewed_revision","license","license_evidence","use_in_boku","rights_status"):
+   if not source.get(key):
+    errors.append(f"{sid}: missing {key}.")
+  if not re.fullmatch(r"[0-9a-f]{40}",str(source.get("reviewed_revision",""))):
+   errors.append(f"{sid}: reviewed_revision must be a full commit SHA.")
+  if source.get("rights_status") not in ALLOWED_STATUS:
+   errors.append(f"{sid}: unknown rights_status.")
+  if source.get("rights_status") in {"notice_missing","attribution_notice_missing","data_chain_rights_confirmation_required","notice_present_but_upstream_data_notice_incomplete","release_version_reconciliation_required"} and not source.get("notes"):
+   errors.append(f"{sid}: unresolved rights status requires explanatory notes.")
+ if set(by_id)!=REQUIRED_IDS:
+  errors.append("Source IDs mismatch: missing="+",".join(sorted(REQUIRED_IDS-set(by_id)))+
+                "; unexpected="+",".join(sorted(set(by_id)-REQUIRED_IDS))+".")
+ if "simple_english_dictionary" in by_id and by_id["simple_english_dictionary"].get("rights_status")!="data_chain_rights_confirmation_required":
+  errors.append("Simple English Dictionary corpus must remain gated pending data-chain rights confirmation.")
+ if "tushar_dictionary" in by_id and by_id["tushar_dictionary"].get("rights_status")!="data_chain_rights_confirmation_required":
+  errors.append("Tushar Dictionary corpus must remain gated pending data-chain rights confirmation.")
+ if "cmudict" in by_id and by_id["cmudict"].get("rights_status")!="notice_missing":
+  errors.append("CMU dictionary notice gap must remain visible until active notice is updated.")
+ if "top_english_wordlists" in by_id and by_id["top_english_wordlists"].get("rights_status")!="attribution_notice_missing":
+  errors.append("Top-English word-list attribution gap must remain visible until active notice is updated.")
+ return errors
+
+def main():
+ ap=argparse.ArgumentParser()
+ ap.add_argument("--manifest",default="data/research/legacy_third_party_source_manifest_2026-12-13.json")
+ args=ap.parse_args()
+ data=json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+ errors=validate(data)
+ if errors:
+  raise SystemExit("\\n".join(errors))
+ print(json.dumps({"valid":True,"source_count":len(data["sources"]),"rights_clearance_granted":False},indent=2))
+
+if __name__=="__main__":
+ main()

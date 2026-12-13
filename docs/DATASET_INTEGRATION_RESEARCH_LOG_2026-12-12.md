@@ -889,3 +889,14 @@ Interpretation remains deliberately narrow: this proves the generator's Brown ta
 The NLTK data registry at revision `550b6625bcef1f2abff2ff770a5a0d272c9c6b2a` identifies package `brown` as the Brown Corpus by W. N. Francis and H. Kucera, gives package SHA-256 `9b275f9b3b95d7bd66ccfb7cd259f445a13bbe5d1f4107aba09fd3e8364bafa6`, and declares non-commercial use. This gives the Brown dependency a concrete registry/package snapshot in the Boku manifest and validator.
 
 Important scope limit: the `syllpos` generator has no dependency lockfile and does not pin NLTK, the Brown package revision, or the `pronouncing` package. The registry snapshot is current corroborating evidence, not proof that this exact archive or runtime generated the historical wordlists. The Brown-derived POS data remains `data_chain_rights_confirmation_required`; this does not grant redistribution rights. The CMU pronunciation lineage remains separate.
+
+
+## Syllpos historical CMU package route investigated (2026-12-14)
+
+The pinned `mewo2/syllpos` source commit is dated 2015-10-24. Its generator imports `pronouncing`, initializes CMU pronunciations, and consumes `pronouncing.pronunciations`; it does not identify a package version or lock its dependencies. PyPI's version-specific page for `pronouncing` 0.1.2, released 2015-06-23, explicitly says that a full copy of the CMU Pronouncing Dictionary is included in that distribution. The source archive was 912.8 kB and PyPI publishes SHA-256 `9d55afd69f27e2220524af19c6dc0e781c4fccd70b2bdea510dd8551f1fe103c`. The later 0.2.0 release history says that dictionary data was removed from the package in favor of a dependency on David L. Day's `cmudict` package on 2018-07-01.
+
+This establishes a historically available CMU-bearing package candidate that predates the reviewed syllpos commit. It does not establish that the generator installed 0.1.2, that the package archive checksum above was the actual installed distribution, or which exact CMU dictionary file/version was inside the package. The CMU data notice remains distinct from the pronouncing wrapper-code licence. The manifest now records this as `historical_candidate_not_confirmed`; it is not a new clearance or a confirmed dependency. Brown-derived POS data remains a separate dependency and its rights state remains `data_chain_rights_confirmation_required`.
+
+Evidence: [syllpos pinned generator](https://github.com/mewo2/syllpos/blob/768ded57432b8f1724fa42f7b851b73bcfbf7456/generate.py), [syllpos pinned commit metadata](https://api.github.com/repos/mewo2/syllpos/commits/768ded57432b8f1724fa42f7b851b73bcfbf7456), [PyPI pronouncing 0.1.2](https://pypi.org/project/pronouncing/0.1.2/), and [pronouncing release history](https://pronouncing.readthedocs.io/en/latest/history.html).
+
+No rights status changed. No raw corpus payload, private lexical record, production vocabulary, main branch, merge, rebase or deployment changed.

@@ -56,3 +56,6 @@ A separate local-only adapter now preserves each core/full clue source row as a 
 
 
 Linguabase topic member-count follow-up: run `49059985465` passed all 49,266 Boku-target topic rows. All member counts are valid, 2,842 duplicate (headword,sense) groups are confirmed as distinct topic-group records and remain separate, and the locator/hash-only review queue is empty. This validates structure/counts only, not topic content or audience suitability.
+
+
+The 17,176 clue-bundle review rows are broader than the earlier 15,295-item clue audit queue: they include 15,251 duplicate (word, meaning) rows, 64 rows without usable clues, 48 outlier/marker rows, and 3,721 duplicate-clue-cell reason occurrences. Reason occurrences overlap, so they must not be summed as unique review rows.

@@ -54,7 +54,7 @@ Final ten-gate verification is published in `docs/DATASET_RESEARCH_FINAL_GATE_AU
 
 ## D. Current checkpoint
 
-All ten automated research-completion gates in section A are marked PASS in `docs/DATASET_RESEARCH_FINAL_GATE_AUDIT_2026-12-13.md`. The eight-source inventory and source-specific previews are complete. Superseding integrated run 49076355475 passed the normalization, graph, endpoint and relation-pair stages. Its aggregate-only artifact was downloaded and inspected. The current graph report and consolidated synthesis are published. The final cross-document consistency and completion-gate audit is complete. All ten automated research gates pass. Remaining project work is controlled human linguistic/content review, rights and distribution decisions, and product-owner decisions recorded in the dedicated registers. These are separate from automated research completion.
+All ten automated research-completion gates in section A are marked PASS in `docs/DATASET_RESEARCH_FINAL_GATE_AUDIT_2026-12-13.md`. The eight-source inventory and source-specific previews are complete. Superseding post-CatVar-correction integrated run 49105409561 passed the normalization, graph, endpoint and relation-pair stages. Its aggregate-only artifact was downloaded and inspected. The current graph report and consolidated synthesis are published. The final cross-document consistency and completion-gate audit is complete. All ten automated research gates pass. Remaining project work is controlled human linguistic/content review, rights and distribution decisions, and product-owner decisions recorded in the dedicated registers. These are separate from automated research completion.
 
 See:
 - `docs/DATASET_INTEGRATION_PROGRESS_2026-12-12.md`

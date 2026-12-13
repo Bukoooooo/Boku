@@ -57,7 +57,7 @@ The clue audit checked all 26 clue columns in both core and full tiers. Every ta
 | Conflicting duplicate (word,meaning) keys | 1,528 | 5,952 |
 | Identical duplicate (word,meaning) keys | 0 | 0 |
 | Rows with no usable clue | 23 | 41 |
-| Target words with no usable clue anywhere | 13 | 13 |
+| Target words with no usable clue in any clue column within this tier | 13 | 13 |
 | Rows with clue outliers | 17 | 27 |
 | Outlier clue cells | 19 | 29 |
 | Duplicate clue cells within a row | 1,560 | 2,164 |

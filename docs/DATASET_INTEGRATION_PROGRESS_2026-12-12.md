@@ -433,3 +433,6 @@ Deterministic graph packaging: added a local-only candidate graph builder with e
 
 
 Latest standalone Etymology-DB preview run 49049347396 passed: 330,467 schema-valid assertions, 9,319 review items, zero schema failures, and 155,998 unique non-target English endpoint forms (hash-counted internally). Its public workflow artifact contains only aggregate preview/review files; neither candidate-form nor relation-pair hash arrays are included.
+
+
+Candidate graph builder fixture CI passed in run 49050030560, including exact deduplication, shared-lineage counting, relation-kind separation, directional/symmetric behavior, validation-status separation, duplicate-ID conflict rejection, and conservative treatment of surface-form variants.

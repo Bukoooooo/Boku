@@ -32,3 +32,17 @@ Assertion identity includes source row locator and rank/ordinal. Repeated sense 
 - The local semantic relation JSONL is not uploaded. Public artifacts contain aggregate counts and locator/hash-only review queues.
 - The full integration workflow must pass schema validation and aggregate graph reconciliation before the new source counts are treated as verified.
 - No semantic relationship is imported into the production dictionary by this change.
+
+## Verified pinned-source preview
+
+Standalone run `49061474221` passed on source revision `7251b0194967b607fb8126efce2d09b7c068e7ca` with **zero schema validation failures** and 32,264 locator/hash review items. It preserved 658,942 review-only assertions while leaving the previously validated candidate assertion counts unchanged:
+
+| Assertion kind | Total emitted | Candidate status | Review-only |
+|---|---:|---:|---:|
+| Sense labels | 68,033 | 54,393 | 13,640 |
+| Ranked associations | 1,419,260 | 1,195,453 | 223,807 |
+| Axis-specific antonyms | 803,636 | 769,764 | 33,872 |
+| Sense associations | 1,490,897 | 1,103,274 | 387,623 |
+| **Total** | **3,781,826** | **3,122,884** | **658,942** |
+
+The 32,264 review items cover duplicate word keys, duplicate word/axis and word/sense keys, duplicate sense inventories, non-empty sense-label mismatches, duplicate list items and self-relations. The queue counts reason entries, so a source row may contribute more than one review item. The uploaded artifact contains only aggregate counts and locator/hash review items; it exports no lexical forms or payloads and writes no semantic relation JSONL. The integrated graph rerun is still pending.

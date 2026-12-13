@@ -359,7 +359,33 @@
           "audience_review_status": "pending",
           "raw_clue_text_exported": false
         },
-        "pending_features_note": "These features remain pending learner-facing integration and owner/content review. Separate research-only clue, semantic and group-resource previews may exist without authorizing production use."
+        "pending_features_note": "These features remain pending learner-facing integration and owner/content review. Separate research-only clue, semantic and group-resource previews may exist without authorizing production use.",
+        "semantic_preview": {
+          "workflow_run_id": 49061474221,
+          "source_revision": "7251b0194967b607fb8126efce2d09b7c068e7ca",
+          "target_words": 10993,
+          "assertion_counts": {
+            "antonym": 803636,
+            "antonym_review_only": 33872,
+            "association": 1419260,
+            "association_review_only": 223807,
+            "sense_association": 1490897,
+            "sense_association_review_only": 387623,
+            "sense_label": 68033,
+            "sense_label_review_only": 13640,
+            "total_assertions": 3781826,
+            "candidate_status_assertions": 3122884,
+            "insufficient_evidence_assertions": 658942
+          },
+          "schema_validation_failures": 0,
+          "locator_hash_review_queue_items": 32264,
+          "duplicate_sense_inventory_rows_preserved": 14561,
+          "unique_inventory_sense_label_mismatches": 4214,
+          "automatic_approval": false,
+          "raw_lexical_forms_or_payloads_exported": false,
+          "local_semantic_relation_jsonl_written": false,
+          "interpretation": "Standalone duplicate-preservation preview verified; integrated graph rerun remains a separate validation gate."
+        }
       }
     },
     {

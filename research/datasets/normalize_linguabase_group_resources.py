@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse, csv, hashlib, io, json, os
 from collections import Counter
 from pathlib import Path
+from research.datasets.safe_output_path import ensure_distinct_output_paths
 
 REVISION="7251b0194967b607fb8126efce2d09b7c068e7ca"
 REPO="Gwizdo/Boku-Datasets"
@@ -223,10 +224,14 @@ def main():
         schema=json.load(f)
     from jsonschema import Draft202012Validator
     validator=Draft202012Validator(schema)
+    output_paths=ensure_distinct_output_paths(
+      [*([args.jsonl] if args.jsonl else []),args.aggregate_output,"group-resource-review-queue.json"],
+      ["vocabulary.json","word-families.json","schemas/group-resource.schema.json"])
     output=None
     if args.jsonl:
-        out=Path(args.jsonl);out.parent.mkdir(parents=True,exist_ok=True)
+        out=output_paths[0];out.parent.mkdir(parents=True,exist_ok=True)
         output=out.open("w",encoding="utf-8")
+    aggregate_path=output_paths[-2]
     counts=Counter(); reviews=[]; failures=[]
     builders={
       "categories":category_resources,
@@ -283,8 +288,8 @@ def main():
       "raw_group_payloads_exported":False,
       "interpretation":"Groups are not lexical antonym, derivation or family edges. All records remain needs_review with audience_review_status pending."
     }
-    Path(args.aggregate_output).write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
-    Path("group-resource-review-queue.json").write_text(json.dumps({"source_revision":REVISION,"items":reviews},indent=2)+"\n",encoding="utf-8")
+    aggregate_path.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+    output_paths[-1].write_text(json.dumps({"source_revision":REVISION,"items":reviews},indent=2)+"\n",encoding="utf-8")
     if failures:
         raise SystemExit(f"{len(failures)} group resource schema failures.")
     print(json.dumps(report,indent=2))

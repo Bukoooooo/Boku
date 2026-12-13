@@ -5,6 +5,7 @@ from research.datasets.etymology_release_integrity import (
     EXPECTED_BYTES,
     EXPECTED_SHA256,
     verify_download,
+    normalize_label,
 )
 
 
@@ -19,6 +20,11 @@ class EtymologyReleaseIntegrityTests(unittest.TestCase):
     def test_wrong_checksum_is_rejected(self):
         with self.assertRaisesRegex(RuntimeError, "SHA-256 mismatch"):
             verify_download(EXPECTED_BYTES, "0" * 64)
+
+    def test_aggregate_labels_ignore_case_and_whitespace_variants(self):
+        self.assertEqual(normalize_label("  English  "), "english")
+        self.assertEqual(normalize_label("ENGLISH"), "english")
+        self.assertEqual(normalize_label("  derived_from "), "derived_from")
 
 
 if __name__ == "__main__":

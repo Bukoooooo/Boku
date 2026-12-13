@@ -500,3 +500,6 @@ Verified CI checkpoints: source-manifest validation, including all eight pinned 
 
 
 Third-party notice review was expanded: the active notices also lack the separate CMU Pronouncing Dictionary redistribution notice referenced by pysyllables. Exact CMU text was verified against `cmusphinx/cmudict` and drafted in the proposed-additions document. The Simple English Dictionary data chain's two MIT repository notices were verified, but the README's Dropbox repackaging origin means corpus rights remain a confirmation item. Active notices were not changed.
+
+
+Linguabase semantic normalization run 49054718821 passed with 3,122,884 schema-valid assertions and zero failures. It contains 3,068,491 graph-eligible antonym, ranked-association and sense-association assertions plus 54,393 separate sense-label assertions. The review queue remains 27,577 locator/hash-only items; no lexical content was included in the artifact.

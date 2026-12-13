@@ -217,3 +217,5 @@ out=Path("etymology-db-release-audit");out.mkdir(exist_ok=True)
     "items":graph_review_items
 },indent=2)+"\n",encoding="utf-8")
 print(json.dumps(report,indent=2,ensure_ascii=False))
+if report.get("download", {}).get("status") != "verified":
+    raise SystemExit("Etymology-DB release audit failed: source bytes were unavailable or did not match the pinned release.")

@@ -336,13 +336,12 @@
         "segment_roles",
         "morpheme_candidates"
       ],
-      "status": "official_splits_verified_extra_val_excluded",
+      "status": "official_splits_verified_historical_val_identity_verified_excluded_role_unresolved",
       "cautions": [
         "segment_roles is null in the supplied split schema; role-like labels are in segment_pos.",
         "Coverage is skewed toward documented lexemes; historical/etymological segmentation may occur.",
-        "The extra val file is not part of the official v7 train/validation/test split set: it has only word/segments columns, 28,398 rows, and 26,283 rows are not exact word+segmentation matches to any official split. Keep it excluded pending source provenance.",
-        "The extra private val file (SHA-256 83324245b4bd2ff75a322132a7b2cc0a9b1de7f7ae365528827d0c5f0a71ffdb; 28,398 rows; columns only word/segments) is not an official split duplicate: 2,115 exact word+segmentation rows match official splits, 25,272 shared words have no exact segmentation match, and 997 unique words are absent from official splits. It has no segment_roles/segment_pos/source/subcategory metadata and remains excluded pending provenance.",
-        "Expanded Hugging Face file metadata confirms the extra val file, official train/validation/test files and README all share the same dataset snapshot commit 7251b0194967b607fb8126efce2d09b7c068e7ca (2026-12-12 13:54:27 UTC); this snapshot-level commit does not distinguish the extra file as an official split. The README does not name val-00000-of-00001.parquet. See docs/MORPHOSEG_EXTRA_VAL_PROVENANCE_AUDIT_2026-12-13.md."
+        "The extra val file is an exact byte-for-byte copy of the historical upstream file browndw/morphoseg-en/data/val-00000-of-00001.parquet, uploaded at upstream commit 91d52022c47ffb61509ff7e1868bb9a05dd1ab4d on 2025-10-25; SHA-256 83324245b4bd2ff75a322132a7b2cc0a9b1de7f7ae365528827d0c5f0a71ffdb. Its source identity is verified.",
+        "The current upstream metadata/configuration declares train, validation and test; the repository still contains the older val artifact and the dataset-card prose retains legacy train/val/test wording. Its continuing role is undocumented, so keep it separate from the canonical splits pending role clarification."
       ],
       "normalization_coverage": {
         "official_splits": {
@@ -359,7 +358,16 @@
           "shared_words_with_no_exact_segmentation_match": 25272,
           "unique_words_absent_from_official": 997,
           "raw_rows_exported": false,
-          "status": "excluded_pending_provenance"
+          "status": "historical_upstream_val_excluded_pending_role_review",
+          "upstream_identity": {
+            "repository": "browndw/morphoseg-en",
+            "revision": "91d52022c47ffb61509ff7e1868bb9a05dd1ab4d",
+            "path": "data/val-00000-of-00001.parquet",
+            "sha256": "83324245b4bd2ff75a322132a7b2cc0a9b1de7f7ae365528827d0c5f0a71ffdb",
+            "url": "https://huggingface.co/datasets/browndw/morphoseg-en/blob/91d52022c47ffb61509ff7e1868bb9a05dd1ab4d/data/val-00000-of-00001.parquet",
+            "identity_verified": true,
+            "current_configured_split": false
+          }
         }
       },
       "upstream_data_dependencies": [

@@ -49,3 +49,17 @@ test('Mobile Browse never hides the original word cards when compact rendering f
   assert.ok(browseTopics.includes('keeping the original WordCards visible'));
   assert.ok(browseTopics.includes('root.querySelectorAll(".word-card").forEach(card=>{card.style.display="block"})'));
 });
+
+
+test('Browse tab opens the Browse view instead of rendering into a hidden panel', () => {
+  assert.match(browseTopics, /setTimeout\(\(\)=>showWordBrowse\(\),0\)/);
+  assert.match(html, /function showWordBrowse\(\)[\s\S]*?wordBrowsePanel'\)\.classList\.remove\('hidden'\)/);
+});
+
+test('Browse uses compact word rows with independent multi-select buttons, never WordCards', () => {
+  assert.match(browseTopics, /class="browse-word-select-button[\s\S]*?data-collection-select=/);
+  assert.match(browseTopics, /selected\.has\(key\)\)selected\.delete\(key\);else selected\.add\(key\)/);
+  assert.match(browseTopics, /row\.classList\.toggle\('is-selected',selected\)/);
+  assert.match(html, /#wordBrowsePanel #wordList \.browse-word-select-button/);
+  assert.match(html, /collectionSelectPage'\)\.addEventListener\('click',\(\)=>\{document\.querySelectorAll\('#wordList \[data-collection-select\]'\)\.forEach\(button=>collectionSelection\.add\(button\.dataset\.collectionSelect\)\)/);
+});

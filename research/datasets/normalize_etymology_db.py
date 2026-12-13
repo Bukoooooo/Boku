@@ -25,7 +25,7 @@ DOWNLOAD_URL = "https://1drv.ms/u/s!AtpEocFNRNBWhhP6w5D9XfdtPH9I?e=jWRwnI&downlo
 EXPECTED_SHA256 = "8328d0308f04456b2fc82ec36b49af0abd8067b72af19ec7339422645c4837e1"
 EXPECTED_BYTES = 140335454
 LICENCE = "CC-BY-SA-3.0"
-ATTRIBUTION = "Etymology-DB project (droher/etymology-db), Wiktionary-derived dataset; CC BY-SA 3.0"
+ATTRIBUTION = "Etymology-DB project; Wiktionary-derived data"
 LINEAGE = "wiktionary-etymology"
 SOURCE_FILE = "upstream:etymology-db.parquet"
 COLUMNS = ["term_id","lang","term","reltype","related_term_id","related_lang",

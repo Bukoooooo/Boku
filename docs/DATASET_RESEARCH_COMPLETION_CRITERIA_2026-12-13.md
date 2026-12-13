@@ -1,0 +1,61 @@
+# Boku dataset research completion criteria
+
+Date: 2026-12-13  
+Branch: `research/dataset-integration-2026-12-12`  
+Purpose: define what "research complete" means without confusing it with legal clearance, editorial approval or production import.
+
+## A. Automated research completion gates
+
+The research project may be marked **100% research complete** only when all of the following are satisfied:
+
+1. **Eight-source inventory:** each dataset has a pinned source revision, structure/schema and row-count record, upstream documentation, licence ID, attribution and lineage dependencies.
+2. **Source-specific audits:** each applicable feature has a completed structural/normalization preview or an explicit documented exclusion with evidence.
+3. **Typed normalization:** derivation, inflection, segmentation, broad family, etymology, semantic relation, sense-label and group-resource types remain distinct; direction, POS, sense identity, source row and provenance are preserved.
+4. **Deterministic reconciliation:** exact duplicates, conflicting payloads, endpoint overlaps, relation-pair overlaps and shared lineage are measured using documented identity rules. No heuristic merge or inferred equivalence is used.
+5. **Integrated graph verification:** the latest normalizers pass together; aggregate graph counts reconcile; candidate and review statuses remain separate; endpoint and relation-pair comparisons complete; aggregate artifacts are inspected.
+6. **Quality and uncertainty accounting:** every unresolved structural or linguistic issue has a queue, reason, source locator/hash, safe disposition and owner/reviewer requirement. A zero structural queue is not treated as content approval.
+7. **Licence and provenance documentation:** each source's licence and attribution chain is documented; unresolved rights questions and distribution restrictions are explicit; code and data licences remain separate.
+8. **Privacy and reproducibility:** CI validates source manifests and fixtures; public artifacts contain only approved aggregate metrics and locator/hash-only queues; no raw private dataset payloads are committed or uploaded.
+9. **Consolidated reporting:** final report reconciles the eight datasets, coverage, feature roles, overlaps, candidate graph, review queues, licensing risks and all exclusions.
+10. **Branch isolation:** the research branch is internally consistent and tested. No merge, deployment or production import is implied.
+
+## B. Decisions that remain outside automated research completion
+
+These items require the project owner, a qualified rights reviewer, a linguistic/editorial reviewer, or explicit authorization. They must remain visible as blockers, but they do not require the research scripts to invent an answer.
+
+### Rights and distribution
+- Choose Boku's distribution model for source-derived data and obtain legal review of CC BY-SA 3.0 and CatVar OSL 1.1 implications.
+- Confirm the Dropbox-origin Simple English Dictionary corpus rights.
+- Reconcile the WordNet 3.1 data description with the WordNet 3.0 notice.
+- Decide whether Boku's own application code will receive a licence.
+
+### Content and linguistic review
+- Review clue and grouping resources for audience suitability, copyright and sensitive content.
+- Resolve or retain as unresolved Linguabase duplicate and sense-inventory conflicts.
+- Review Etymology-DB endpoint/ID gaps and ambiguous relation labels.
+- Review Fixie/MorphoSeg alternatives and MorphyNet/UniMorph/Fixie classification conflicts.
+- Decide whether the historical MorphoSeg `val` resource has any permitted role beyond a separate legacy benchmark.
+
+### Product ownership
+- Approve learner-facing relation taxonomy and which resource classes belong in Boku.
+- Approve any typed relationship presentation contract and migration strategy.
+- Explicitly authorize any production package, import, merge or deployment.
+
+## C. Definition of completion
+
+- **100% research complete:** all automated research gates in section A pass; all unresolved decisions in section B are documented with evidence, risk, owner and blocked action.
+- **Rights-cleared:** section B rights decisions have been resolved by the appropriate owner/reviewer for the chosen distribution model.
+- **Editorially approved:** source-content and linguistic review decisions have been made and recorded.
+- **Production-ready:** rights-cleared and editorially approved data have a reviewed import package and the owner explicitly authorizes integration.
+
+These are separate states. A green workflow, schema-valid assertion, candidate graph edge, attribution notice or 100% research completion does not by itself make data production-ready.
+
+## D. Current checkpoint
+
+At this snapshot, the source inventory and most source-specific previews are complete. The duplicate-preserving Linguabase semantic preview passed standalone validation, while the integrated graph rerun is still pending. The consolidated final report and refreshed integrated graph artifacts are not yet complete. Human, legal and product-owner decisions remain open in the dedicated registers.
+
+See:
+- `docs/DATASET_INTEGRATION_PROGRESS_2026-12-12.md`
+- `docs/DATASET_HUMAN_REVIEW_ACTION_REGISTER_2026-12-13.md`
+- `docs/DATASET_HUMAN_DECISION_REGISTER_2026-12-13.md`
+- `docs/DATASET_REVIEW_QUEUE_INDEX_2026-12-13.md`

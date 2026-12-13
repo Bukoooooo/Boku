@@ -700,3 +700,8 @@ The repaired grouping-table audit rerun [49044959046](https://github.com/Bukoooo
 ## Private-review validator hard-link protection (2026-12-13)
 
 A further filesystem safety gap was closed: a summary path that is a distinct hard link to the private input JSONL or schema is now rejected using same-file identity checks, in addition to resolved-path checks for direct paths and symlinks. A dedicated hard-link collision test confirms that both path names retain the original bytes. GitHub Actions run [49070205959](https://github.com/Bukoooooo/Boku/actions/runs/49070205959) passed all 12 validator tests (0.339 seconds). This is tooling safety only; no private review decisions were created or approved.
+
+
+## Current branch-isolation recheck (2026-12-13)
+
+A fresh GitHub compare reports `research/dataset-integration-2026-12-12` is **1,076 commits ahead and 24 commits behind `main`**. Current main head: `23aefcd7559acd93e51a6ee930ebb24e07009e64`; merge base: `0f0f96d01d38cfa806ff9b3550865b77b8f26e63`. The branch remains intentionally divergent. No merge, rebase, cherry-pick, deployment or write to `main` was performed. The 24 main-only commits are deliberately not pulled into this research branch; synchronization remains an explicit owner decision.

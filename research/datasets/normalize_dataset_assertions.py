@@ -219,10 +219,11 @@ def emit(assertion):
         })
         return
     aid = assertion["assertion_id"]
-    if out_handle:
-        if assertion["source"]["dataset_id"]=="catvar" and os.environ.get("ALLOW_OSL_CATVAR_EXPORT","0")!="1":
-            issues["catvar_assertions_withheld_from_jsonl_pending_osl_review"]+=1
-            return
+    write_jsonl = bool(out_handle)
+    if write_jsonl and assertion["source"]["dataset_id"]=="catvar" and os.environ.get("ALLOW_OSL_CATVAR_EXPORT","0")!="1":
+        issues["catvar_assertions_withheld_from_jsonl_pending_osl_review"]+=1
+        write_jsonl = False
+    if write_jsonl:
         if aid in seen_ids:
             issues["duplicate_assertion_id"] += 1
             return
@@ -255,7 +256,7 @@ def emit(assertion):
                 else:
                     candidate_form_single_token_hashes_by_source_kind[source_kind].add(form_hash)
                     candidate_form_single_token_hashes_by_kind[assertion_kind].add(form_hash)
-    if out_handle:
+    if write_jsonl:
         out_handle.write(json.dumps(assertion, ensure_ascii=False) + "\n")
 
 def morphynet():

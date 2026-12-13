@@ -64,7 +64,7 @@ report={
     "source_repository":REPO,
     "source_revision":revision,
     "hash_contract":{
-        "word_key_sha256":"sha256(canonical JSON array containing normalized word key; compatible with duplicate-payload audit)",
+        "word_key_sha256":"sha256(canonical JSON object with key_columns=['word'] and normalized word tuple; compatible with duplicate-payload audit)",
         "source_record_hash":"sha256(json.dumps([source_word,source_definition],ensure_ascii=False))",
         "normalized_definition_hash":"sha256(NFKC + casefold + collapsed whitespace definition text)",
         "exact_definition_hash":"sha256(json.dumps(source_definition,ensure_ascii=False))",

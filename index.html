@@ -2017,6 +2017,33 @@ body.layout-hybrid #addWordAction{
     grid-template-columns:270px minmax(0,1fr) 290px;
   }
 }
+/* Slightly compact the Hybrid search and keep Add Word visibly inside it. */
+@media(min-width:951px){
+  body.layout-hybrid .header-search-row{
+    width:92%;
+    height:38px;
+    margin:0 auto 2px;
+    position:relative;
+  }
+  body.layout-hybrid .header-word-search input{
+    height:38px;
+    min-height:38px;
+    padding:6px 128px 6px 16px;
+  }
+  body.layout-hybrid #addWordAction{
+    display:inline-flex!important;
+    position:absolute;
+    z-index:5;
+    top:5px;
+    right:5px;
+    left:auto;
+    min-width:108px;
+    min-height:28px;
+    height:28px;
+    padding:4px 9px;
+    font-size:11px;
+  }
+}
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><button type="button" id="mobileHeaderSearch" class="mobile-header-search" aria-label="Search words"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span>Search</span></button></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>

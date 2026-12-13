@@ -488,3 +488,6 @@ Source-manifest safeguard expansion: the validator now pins the reviewed licence
 
 
 Graph input scope refinement: local JSONL now contains only graph-eligible assertion kinds, reducing ephemeral payload size. Lexical definitions, segmentations, morpheme entries and standalone sense labels remain in their own audited pipelines and are explicitly declared as excluded from the graph report. CatVar remains excluded from lexical JSONL pending OSL-1.1 review while retaining its aggregate normalization/hash counts.
+
+
+Verified CI checkpoints: source-manifest validation, including all eight pinned licence IDs and lineage safeguards, passed in run 49055559663. Candidate graph builder tests passed in run 49055227982; aggregate graph tests and direct CLI import check passed in run 49055227973. The expanded MorphoSeg file-history audit passed in run 49054494670. The integrated graph run is being rerun with graph-only JSONL filtering and the full Linguabase semantic relation input; its output is not yet verified.

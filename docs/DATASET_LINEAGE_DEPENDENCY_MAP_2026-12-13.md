@@ -86,3 +86,13 @@ No licence status was upgraded, no rights conclusion was made, and no distributi
 ## MorphyNet's secondary CogNet enrichment dependency (2026-12-14)
 
 The direct source map above is incomplete if it treats MorphyNet English derivations as Wiktionary-only. The 2021 MorphyNet generation paper documents Wiktionary extraction followed by derivation enrichment using CogNet cognate pairs. It reports a 3% increase in English derivations. CogNet's current repository declares CC BY-NC-SA 4.0; MorphyNet's README declares CC BY-SA 3.0. The exact CogNet release used is not pinned, and the published output schema does not document a row-level enrichment marker. This creates a secondary upstream dependency and a potentially material non-commercial restriction question, but does not establish that every MorphyNet row is derived from CogNet or that the CogNet licence necessarily governs every output. The same provenance uncertainty flows to UniMorph's derivation reformat and Fixie's MorphyNet-derived segmentation lineage. Record CogNet as a secondary derivation-enrichment dependency, not as an independent Boku corroborating source. Keep the affected partitions gated pending qualified review. See docs/MORPHYNET_COGNET_ENRICHMENT_RIGHTS_AND_LINEAGE_REVIEW_2026-12-14.md.
+
+
+## Historical upstream revision candidates (2026-12-14)
+
+The current source snapshot's exact upstream commit identity is still unverified, but file-history evidence narrows the candidates:
+
+- MorphyNet English: `f6cecb96a8bda785542f1c620462f0f4ca45ba86` (2021-08-25) has 225,131 data rows, matching Boku's inventory. Its preceding 2021-08-05 version has 186,279 rows.
+- UniMorph English: `66e0e9e8e2dcd196da081a25a48e5c1fe3d8b49b` (2023-02-16) is a common-tree candidate containing `eng.derivations.tsv`, `eng.args` and `eng.segmentations`. Its derivation file has 225,132 lines and is a reformat/near-copy of the MorphyNet derivation file.
+
+These candidates strengthen, but do not replace, the lineage declarations above. The exact private snapshot files have not been byte-compared with the upstream blobs. Keep the candidate commits out of the manifest's verified upstream revision fields until a trusted private-file digest comparison is available. See `docs/MORPHYNET_UNIMORPH_UPSTREAM_REVISION_RECONCILIATION_2026-12-14.md`.

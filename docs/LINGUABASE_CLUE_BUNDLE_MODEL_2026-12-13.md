@@ -33,3 +33,8 @@ The source's quality and recommendation markers are not proof of linguistic accu
 ## Verified private normalization checkpoint
 
 Run `49059699482` passed with zero schema failures. It emitted 27,081 core and 33,016 full Boku-target bundles. The aggregate-only artifact reports 1,528 core and 5,952 full duplicate word/meaning keys; 23 core and 41 full rows have no usable clue. Its locator/hash-only review queue contains 17,176 items. All 60,097 emitted bundles remain needs-review and audience-pending. The local clue JSONL was deleted before artifact upload.
+
+
+## Preview verification
+
+The corrected adapter passed in run `49059699482`: 27,081 core and 33,016 full Boku-target bundles, zero schema failures, and 17,176 locator/hash-only review items. All emitted bundles remain `needs_review` and audience-review pending. The public artifact contains no raw clue text, meanings or lexical forms; the runner-local clue JSONL was removed before upload.

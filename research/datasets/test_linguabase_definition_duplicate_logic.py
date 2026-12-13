@@ -44,6 +44,16 @@ class LinguabaseDefinitionDuplicateLogicTests(unittest.TestCase):
         self.assertIn("word_key_sha256",text)
         self.assertIn("normalized_definition_hash",text)
 
+    def test_word_key_hash_matches_duplicate_payload_audit_key_contract(self):
+        _,queue=analyze_definition_rows([
+            (1,"Bank","first definition"),
+            (2,"BANK","second definition"),
+        ],"core","definitions.core.parquet")
+        normalized_key="bank"
+        expected=hashlib.sha256(json.dumps((normalized_key,),ensure_ascii=False,
+            sort_keys=True,default=str,separators=(",",":")).encode("utf-8")).hexdigest()
+        self.assertEqual(queue[0]["word_key_sha256"],expected)
+
     def test_source_record_hash_matches_general_normalizer_contract(self):
         word="bank"; definition="A financial institution."
         _,queue=analyze_definition_rows([(17,word,definition),(18,word,definition)],"core","definitions.core.parquet")

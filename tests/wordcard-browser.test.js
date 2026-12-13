@@ -237,6 +237,18 @@ test('Browse keeps compact word entries and a swipeable alphabet filter in the d
   assert.match(browse, /root\.innerHTML=pageItems\.map\(w=>\{[\s\S]*?browse-word-tile/, 'the compact renderer replaces the full WordCard list');
 });
 
+test('mobile Browse renders words and keeps the alphabet inside the search toolbar', async () => {
+  const { dom, window, document } = await createApp();
+  const browseSource = fs.readFileSync(path.join(root, 'browse-topics.js'), 'utf8');
+  window.eval(browseSource);
+  document.querySelector('#tabBrowse').click();
+  assert.ok(!document.querySelector('#wordToolbar').classList.contains('hidden'), 'search toolbar should be visible');
+  assert.ok(document.querySelector('#wordToolbar #browseAlphabet'), 'alphabet should be inside the search toolbar');
+  assert.ok(document.querySelector('#wordBrowsePanel').classList.contains('hidden') === false, 'Browse panel should be visible');
+  assert.ok(document.querySelectorAll('#wordList .browse-word-tile').length > 0, 'Browse should render actual dictionary words');
+  dom.window.close();
+});
+
 test('homepage history shows three recent WordCards with an expandable full list', async () => {
   const history = ['beautiful', 'beautifully', 'beauty', 'necessary', 'unnecessary'];
   const { dom, document } = await createApp({ 'simpleSpellingList.v1': { viewHistory: history } });

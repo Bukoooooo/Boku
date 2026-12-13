@@ -1,4 +1,6 @@
-import unittest
+import unittest, json
+from pathlib import Path
+from jsonschema import Draft202012Validator
 from research.datasets.normalize_linguabase_group_resources import (
     parse_csv_members, category_resources, category_antonym_resource,
     opposite_pair_resource, topic_resource
@@ -57,6 +59,27 @@ class GroupResourceNormalizerTests(unittest.TestCase):
         item,issues=opposite_pair_resource("x",6,raw,{"alpha"})
         self.assertIsNone(item)
         self.assertTrue(issues)
+
+    def test_all_resource_kinds_validate_against_group_schema(self):
+        schema=json.loads(Path("schemas/group-resource.schema.json").read_text(encoding="utf-8"))
+        validator=Draft202012Validator(schema)
+        raw={"category":"demo","n_members":2,"members":"alpha,beta",
+             "members_core":"alpha","members_loose":"beta"}
+        category=[x for x,issue in category_resources("x",1,raw,{"alpha"}) if x]
+        antonym,_=category_antonym_resource("x",2,
+            {"category":"demo","axis":"warm-cold","opposite_names":["cold"],
+             "opposite_members":["alpha:5"]},{"alpha"})
+        pair,_=opposite_pair_resource("x",3,
+            {"topic_a":"warm","topic_b":"cold","topic_a_members":["alpha"],
+             "topic_b_members":["beta"],"score":0.8},{"alpha"})
+        topic,_=topic_resource("x",4,
+            {"headword":"alpha","sense":"sense","description":"demo",
+             "members":["alpha","beta"],"member_count":2},{"alpha"})
+        resources=category+[antonym,pair,topic]
+        self.assertTrue(all(item is not None for item in resources))
+        for item in resources:
+            with self.subTest(kind=item["resource_kind"]):
+                self.assertEqual(list(validator.iter_errors(item)),[])
 
     def test_non_target_groups_are_not_exported(self):
         raw={"category":"demo","n_members":1,"members":"gamma",

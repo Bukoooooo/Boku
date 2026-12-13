@@ -201,3 +201,5 @@ The two remaining UniMorph segmentation field-count review rows are at source lo
 ## 11. UniMorph segmentation field-count review
 
 The dedicated structural audit passed in workflow run `49058002958` against the pinned UniMorph source revision. It scanned 649,594 rows in `eng.segmentations`: 649,592 have the expected four fields, one has only two fields (row 222127), and one has only three fields (row 222128). Both malformed rows' current source hashes exactly match the previously queued hashes. Neither row is safe to repair by trimming or padding: the audit classifies both as `missing_fields` and exports no field values. Keep both unresolved until the private source records are reviewed.
+
+The structural audit (run 49058002958) scanned 649,594 UniMorph segmentation rows. The two review locators have verified source hashes and are genuinely short: `row:222127` has 2 fields (2 missing), and `row:222128` has 3 fields (1 missing). Neither is an extra trailing empty column, so neither is safe to repair automatically. They remain excluded and require upstream/source-level review.

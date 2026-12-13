@@ -71,3 +71,8 @@ Run `49058667667` passed. The aggregate graph contains 3,982,766 unique exact ed
 
 
 Semantic duplicate policy update: the normalizer now emits duplicate source-key rows and unresolved non-empty sense joins as separate `insufficient_evidence` assertions instead of dropping them from graph input. The 27,577-item historical review queue remains a locator/hash-only review aid; the new standalone semantic preview (run `49061474221`) and integrated graph rerun (`49061565381`) are in progress to verify the expanded output. No semantic assertion is approved automatically.
+
+
+## MorphoSeg historical validation provenance
+
+The extra `val-00000-of-00001.parquet` file's SHA-256 exactly matches the historical upstream `browndw/morphoseg-en/data/val-00000-of-00001.parquet` file at commit `91d52022c47ffb61509ff7e1868bb9a05dd1ab4d`. Source identity is verified; the remaining question is its role because the current metadata/configuration names `train`, `validation`, `test` while the repository retains the older `val` artifact and legacy prose. It is now classified `historical_upstream_val`, kept separate and excluded from canonical splits pending role clarification. Source manifest CI pins the hash and commit.

@@ -680,3 +680,8 @@ Updated reports:
 - `docs/DATASET_RESEARCH_SYNTHESIS_2026-12-13.md`
 
 Current estimated research completion: **80%**. The final cross-document and completion-gate audit is complete; all ten automated research gates pass. Remaining work is controlled source-row linguistic/content review, rights/distribution decisions and explicit product-owner decisions. These remain separate from automated research completion. No production import, merge, deployment or `main` modification is authorized.
+
+
+## Private review validator end-to-end privacy checkpoint (2026-12-13)
+
+Added a command-line integration test for the private human-review decision validator. The test runs the actual CLI against a synthetic private JSONL fixture containing one valid decision and one malformed private line, then checks the aggregate summary and verifies that private locator/hash/rationale/evidence values and malformed payload text are absent from stdout, stderr and the summary file. The first two CI attempts exposed test-fixture construction mistakes; both were corrected without changing validator behavior. The latest dedicated workflow [49069638829](https://github.com/Bukoooooo/Boku/actions/runs/49069638829) passed all nine tests. No real private source rows or decisions were used. The research branch remains isolated; no production import, merge, deployment or `main` modification occurred.

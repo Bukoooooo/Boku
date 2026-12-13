@@ -18,10 +18,13 @@ test('mobile navigation keeps four primary tabs at the top and remaining tools i
     assert.ok(html.includes('header .header-nav #' + id + ','), id + ' is included in the mobile top-row hide rule');
   }
   assert.match(html, /<nav id="mobileBottomNav" class="mobile-bottom-nav"/, 'the mobile bottom navigation exists');
+  const bottomStart = html.indexOf('<nav id="mobileBottomNav"');
+  const bottomEnd = html.indexOf('</nav>', bottomStart);
+  const bottomNav = html.slice(bottomStart, bottomEnd);
   for (const id of ['tabBuild', 'tabPartPractice', 'tabTransform', 'tabCheat']) {
     assert.ok(html.includes('data-mobile-target="' + id + '"'), id + ' is reachable from the bottom bar');
   }
-  assert.doesNotMatch(html, /data-mobile-action="add"/, 'Add Word is absent from the bottom bar');
+  assert.doesNotMatch(bottomNav, /data-mobile-action="add"/, 'Add Word is absent from the bottom bar');
   assert.match(html, /data-mobile-action="settings"/, 'Settings is accessible from the bottom bar');
   assert.match(html, /data-mobile-target="tabBuild" aria-label="Prefixes and Suffixes"/, 'the bottom destination uses its actual Prefixes and Suffixes name');
   assert.match(html, /header \.header-search-row\{\s*display:flex!important/, 'the mobile dictionary search row is restored');

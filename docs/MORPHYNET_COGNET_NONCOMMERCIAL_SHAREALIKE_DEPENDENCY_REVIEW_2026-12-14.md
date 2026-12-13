@@ -81,3 +81,12 @@ The legal question depends on the precise nature of the extraction and inference
 ## Result
 
 A previously unresolved CogNet dependency is now supported by direct source evidence: MorphyNet reports using CogNet and reports a non-zero English derivation enrichment; CogNet v2.0 declares CC BY-NC-SA 4.0; MorphyNet declares CC BY-SA 3.0; and the published TSV does not expose row-level provenance. This is a significant rights gate, not a final legal conclusion. The exact CogNet snapshot, legal effect and affected rows remain unresolved. No source rights status is upgraded and no production data is changed.
+
+
+## Extractor-code availability and baseline reconstruction gap (2026-12-14)
+
+The MorphyNet paper's footnote 5 points to `http://github.com/kbatsuren/WiktConv` as the Wiktionary extractor source code. The MorphyNet README at the reviewed 2021 commit also says the source code of the Wiktionary extractor is available. However, the referenced `kbatsuren/WiktConv` repository currently returns not found through GitHub's public repository API, and a public repository search for `WiktConv` returns no result. The MorphyNet repository tree at the reviewed English data commit contains the README and language data files, but no extractor source code.
+
+This is an access/provenance gap, not proof that the source code never existed or was not made available at the time. An archived copy, renamed repository, or author-supplied source may exist. Until recovered, the original Wiktionary extraction rules and exact Wiktionary dump revision cannot be independently reconstructed from the cited public repository.
+
+This also blocks the strongest route to isolate CogNet-enriched English derivations: a reliable Wiktionary-only baseline must be generated from the same source dump and extraction rules, then compared against the published MorphyNet English TSV. A current or later Wiktionary dump would not be a valid substitute for that historical baseline. Add the WiktConv source code and exact Wiktionary dump/revision to the evidence required under LIC-14.

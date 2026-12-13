@@ -558,3 +558,5 @@ The UniMorph field audit completed in run 49058002958: 649,594 rows scanned; row
 
 
 The latest Linguabase duplicate payload audit (run 49058008228) now includes per-row conflict class and differing field names in the locator/hash-only queue. The artifact was verified to contain 27,185 rows without raw words or payloads; 60 rows belong to 30 exact-identical duplicate groups, while all other rows retain conflict/topic classifications. The pure classifier tests passed, and the private audit rerun passed.
+
+The seven-table Linguabase duplicate-payload audit was rerun successfully in 49058008228, confirming the 27,185-item review queue and preserving the separate table-level conflict classifications. The uploaded artifact remains aggregate plus locator/hash-only review data.

@@ -989,3 +989,6 @@ The legacy notice validator now additionally requires the top-English notice to 
 - Historical NLTK WordNet 3.0 registry evidence passed the legacy source workflow [49119509245](https://github.com/Bukoooooo/Boku/actions/runs/49119509245): manifest valid and all 17 tests passed.
 
 - Moby source-count gap recorded: Tushar/dwyl `words.txt` contains 466,547 entries, whereas the InfoChimps metadata describes 354,984 single words plus the Moby header's other categories. The source spreadsheet/archive was not retrieved, so the 466k list cannot be equated solely with the single-word subset.
+
+- Moby word-count reconciliation gate passed in workflow [49119832037](https://github.com/Bukoooooo/Boku/actions/runs/49119832037): manifest valid and all 18 tests passed.
+- Branch comparison at this checkpoint: research branch 1,474 ahead / 40 behind `main`, 159 changed files. `main` advanced independently with commit `141e5d6d67a4999c975fd2dd95796929b7aaf8fe` (MobileLayOut101 navigation/topics/browse-selection update). No research changes were applied to `main`, and no merge or deployment was performed from this branch.

@@ -1794,6 +1794,18 @@ body.layout-hybrid #addWordAction{
   body.layout-hybrid #addWordAction{min-height:42px}
 }
 
+
+/* Make Hybrid's default visual scale match 170% browser zoom. */
+html:has(body.layout-hybrid){
+  zoom:1.7;
+}
+@media(max-width:950px){
+  html:has(body.layout-hybrid){zoom:1.25}
+}
+@media(max-width:600px){
+  html:has(body.layout-hybrid){zoom:1}
+}
+
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><button type="button" id="mobileHeaderSearch" class="mobile-header-search" aria-label="Search words"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span>Search</span></button></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>

@@ -53,3 +53,6 @@ A separate local-only adapter now covers Linguabase topics, categories (full/cor
 ## Clue-bundle normalization follow-up
 
 A separate local-only adapter now preserves each core/full clue source row as a sense-aware clue bundle, including all 26 verified clue fields, senses, sense words, meaning, raw values and trailing recommendation markers. Duplicate (word, meaning) rows remain separate; outliers, duplicate clue cells, missing usable clues and unusual marker counts remain review-only. Every bundle is marked `needs_review` with audience approval pending. The adapter writes lexical clue JSONL only to a local runner file and deletes it before uploading aggregate counts and locator/hash-only review items. Fixture CI passes; private core/full normalization is running in workflow `49059699482`.
+
+
+Linguabase topic member-count follow-up: run `49059985465` passed all 49,266 Boku-target topic rows. All member counts are valid, 2,842 duplicate (headword,sense) groups are confirmed as distinct topic-group records and remain separate, and the locator/hash-only review queue is empty. This validates structure/counts only, not topic content or audience suitability.

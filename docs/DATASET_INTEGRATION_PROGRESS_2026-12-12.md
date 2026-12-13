@@ -63,7 +63,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 
 ## Safety state
 
-- This research branch has made no changes to `main`. The latest GitHub comparison checkpoint reports 967 commits ahead and 19 behind `main`; the branches remain intentionally divergent. No rebase, merge or production change was performed by this workflow.
+- This research branch has made no changes to `main`. The latest GitHub comparison checkpoint (research head `7c9ed023`, main base `2a52831c`) reports 972 commits ahead and 19 behind `main`; the branches remain intentionally divergent. No rebase, merge or production change was performed by this workflow.
 - This research work has not modified the live website or production vocabulary. The separate Boku Pulse theme change on `main` is outside this research branch.
 - No raw private dataset files have been committed to the public Boku repository.
 - No dataset changes have been merged or published.

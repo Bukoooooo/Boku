@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bukoooooo.github.io/Boku/schemas/human-review-decision.schema.json",
+  "title": "Private human review decision record",
+  "description": "A strict, locator/hash-based decision record. Store source-level decisions privately; publish only aggregate summaries.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dataset_id",
+    "dataset_version",
+    "source_file",
+    "source_record_locator",
+    "source_record_hash",
+    "status",
+    "reason_code",
+    "reviewer_role",
+    "rationale",
+    "evidence_ref",
+    "reviewed_at_utc",
+    "policy_version"
+  ],
+  "properties": {
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "dataset_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "source_file": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "source_record_locator": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024
+    },
+    "source_record_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "accepted",
+        "rejected",
+        "needs_more_evidence",
+        "not_applicable"
+      ]
+    },
+    "reason_code": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9_.-]{1,63}$"
+    },
+    "reviewer_role": {
+      "type": "string",
+      "enum": [
+        "project_owner",
+        "linguistic_reviewer",
+        "editorial_reviewer",
+        "rights_reviewer",
+        "audience_reviewer",
+        "technical_reviewer",
+        "source_maintainer",
+        "other"
+      ]
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "evidence_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "reviewed_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "policy_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "batch_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    }
+  }
+}

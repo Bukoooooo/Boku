@@ -14,6 +14,7 @@ README_URL = f"https://github.com/droher/etymology-db/blob/{UPSTREAM_COMMIT}/REA
 try:
     from research.datasets.etymology_release_integrity import (
         EXPECTED_SHA256, EXPECTED_BYTES, verify_download, normalize_label,
+        is_structural_group_node, has_missing_nonstructural_related_endpoint,
     )
 except ModuleNotFoundError:
     from etymology_release_integrity import (
@@ -113,7 +114,7 @@ try:
             checked_edges=subject_target_related_edges=matched_edges=exact_matches=normalized_variant_matches=0
             mismatched_edges=missing_target_ids=ids_pointing_elsewhere=ids_absent_from_english=0
             checked_parent_refs=resolved_parent_refs=missing_parent_refs=parent_pos_null=0
-            target_group_roots=0; row_no=0
+            target_group_roots=0; empty_nonstructural_related_endpoints=0; row_no=0
             source_columns=["term_id","lang","term","reltype","related_term_id","related_lang",
                             "related_term","position","group_tag","parent_tag","parent_position"]
             for batch in pf.iter_batches(batch_size=50000,columns=source_columns):
@@ -125,8 +126,19 @@ try:
                     subject_is_target=(norm(lang)=="english" and norm(term) in target)
                     related_is_target=(norm(related_lang)=="english" and norm(related_term) in target)
                     if subject_is_target:
-                        if related_term is None and group_tag is not None:
+                        structural_node = is_structural_group_node(reltype, related_term, group_tag)
+                        if structural_node:
                             target_group_roots+=1
+                        if has_missing_nonstructural_related_endpoint(reltype, related_term, group_tag):
+                            empty_nonstructural_related_endpoints+=1
+                            record={column:d[column][i] for column in source_columns}
+                            row_hash=hashlib.sha256(json.dumps(record,ensure_ascii=False,default=str).encode()).hexdigest()
+                            graph_review_items.append({
+                                "source_file":"upstream:etymology-db.parquet",
+                                "source_record_locator":f"row:{row_no}",
+                                "source_record_hash":row_hash,
+                                "reason":"Boku English subject has an empty related endpoint and is not a structural group node.",
+                                "status":"needs_review"})
                         if parent_tag is not None:
                             checked_parent_refs+=1
                             if str(parent_tag) in all_group_tags: resolved_parent_refs+=1
@@ -172,6 +184,7 @@ try:
                 "target_terms_seen_only_as_related_endpoint":len(related_target_terms-target_terms),
                 "target_relation_type_counts":dict(sorted(target_relation_types.items())),
                 "target_rows_with_null_related_term":null_related,
+                "target_rows_with_empty_nonstructural_related_endpoint":empty_nonstructural_related_endpoints,
                 "target_rows_with_english_related_term":target_related_english,
                 "target_rows_linking_to_another_boku_word":target_related_boku,
                 "rows_with_boku_word_as_related_english_endpoint":related_target_rows,
@@ -200,6 +213,7 @@ try:
                 "mismatched_ids_absent_from_english_subject_index":ids_absent_from_english,
                 "distinct_group_tags_in_entire_dataset":len(all_group_tags),
                 "target_group_roots_with_null_related_term":target_group_roots,
+                "empty_nonstructural_related_endpoint_review_items":empty_nonstructural_related_endpoints,
                 "target_parent_tag_references_checked":checked_parent_refs,
                 "target_parent_tag_references_resolved":resolved_parent_refs,
                 "target_parent_tag_references_missing":missing_parent_refs,

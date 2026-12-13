@@ -31,7 +31,7 @@ This map separates direct export lineage from shared upstream corpus dependency.
 ## Evidence-counting rules
 
 1. Exact duplicate derivation exports are counted once by direct lineage group.
-2. Distinct lineage groups are reported as provenance partitions, not proof of independent evidence.
+2. Distinct lineage groups are reported as provenance partitions, not proof of independent evidence. The graph builder labels these `distinct_lineage_groups` and never describes them as independent evidence.
 3. Shared upstream dependencies can make different lineage groups dependent; Wiktionary-derived resources are the main example.
 4. Source dataset count, source lineage group count and upstream dependency count are separate metrics.
 5. Exact graph overlap requires full typed edge identity, including relation label, direction, endpoint surface/normalized forms, source POS, Boku POS, available sense identifiers and validation status.

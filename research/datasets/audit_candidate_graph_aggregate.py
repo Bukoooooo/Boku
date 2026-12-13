@@ -57,24 +57,29 @@ def aggregate(db, counters, excluded_sources):
         return {str(k):int(v) for k,v in db.execute(sql)}
     by_kind=grouped("SELECT assertion_kind,COUNT(*) FROM edges GROUP BY assertion_kind")
     by_status=grouped("SELECT validation_status,COUNT(*) FROM edges GROUP BY validation_status")
-    lineage_support=grouped("""SELECT CAST(COUNT(*) AS TEXT),COUNT(*) FROM
+    lineage_support=grouped("""SELECT CAST(n AS TEXT),COUNT(*) FROM
         (SELECT edge_id,COUNT(*) AS n FROM edge_lineages GROUP BY edge_id) GROUP BY n""")
-    dataset_support=grouped("""SELECT CAST(COUNT(*) AS TEXT),COUNT(*) FROM
+    dataset_support=grouped("""SELECT CAST(n AS TEXT),COUNT(*) FROM
         (SELECT edge_id,COUNT(*) AS n FROM edge_datasets GROUP BY edge_id) GROUP BY n""")
     lineage_edges=grouped("SELECT lineage_group,COUNT(*) FROM edge_lineages GROUP BY lineage_group")
     dataset_edges=grouped("SELECT dataset_id,COUNT(*) FROM edge_datasets GROUP BY dataset_id")
     licence_edges=grouped("SELECT licence_id,COUNT(*) FROM edge_licenses GROUP BY licence_id")
     multi_lineage=int(db.execute("""SELECT COUNT(*) FROM
-        (SELECT edge_id,COUNT(*) AS n FROM edge_lineages GROUP BY edge_id HAVING n>1)""").fetchone()[0])
+        (SELECT l.edge_id,COUNT(*) AS n FROM edge_lineages l
+         JOIN edges e ON e.edge_id=l.edge_id
+         WHERE e.validation_status='candidate'
+         GROUP BY l.edge_id HAVING n>1)""").fetchone()[0])
     multi_dataset=int(db.execute("""SELECT COUNT(*) FROM
         (SELECT edge_id,COUNT(*) AS n FROM edge_datasets GROUP BY edge_id HAVING n>1)""").fetchone()[0])
     repeated_records=int(db.execute("""SELECT
         (SELECT COUNT(*) FROM edge_assertions) -
         (SELECT COUNT(*) FROM edge_records)""").fetchone()[0])
     repeated_edges=int(db.execute("""SELECT COUNT(*) FROM (
-        SELECT a.edge_id FROM edge_assertions a
-        JOIN edge_records r ON r.edge_id=a.edge_id
-        GROUP BY a.edge_id HAVING COUNT(*)>COUNT(DISTINCT r.dataset_id || '|' || r.source_file || '|' || r.source_record_hash)
+        SELECT a.edge_id,
+          COUNT(DISTINCT a.assertion_id) AS assertion_count,
+          COUNT(DISTINCT r.dataset_id || '|' || r.source_file || '|' || r.source_record_hash) AS record_count
+        FROM edge_assertions a JOIN edge_records r ON r.edge_id=a.edge_id
+        GROUP BY a.edge_id HAVING assertion_count>record_count
     )""").fetchone()[0])
     total=int(db.execute("SELECT COUNT(*) FROM edges").fetchone()[0])
     return {

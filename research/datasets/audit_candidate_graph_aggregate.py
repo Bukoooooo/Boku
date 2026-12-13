@@ -49,16 +49,16 @@ def add_assertions(db, path, counters):
         db.execute("INSERT OR IGNORE INTO edge_lineages VALUES (?,?)",(edge_id,prov["lineage_group"]))
         db.execute("INSERT OR IGNORE INTO edge_datasets VALUES (?,?)",(edge_id,prov["dataset_id"]))
         db.execute("INSERT OR IGNORE INTO edge_licenses VALUES (?,?)",(edge_id,prov["licence_id"]))
-        record_key=(prov["dataset_id"],prov["source_file"],prov["source_record_locator"])
-        prior_hash=db.execute("SELECT source_record_hash FROM source_record_hashes WHERE dataset_id=? AND source_file=? AND source_record_locator=?",record_key).fetchone()
+        record_key=(prov["dataset_id"],prov["dataset_version"],prov["source_file"],prov["source_record_locator"])
+        prior_hash=db.execute("SELECT source_record_hash FROM source_record_hashes WHERE dataset_id=? AND dataset_version=? AND source_file=? AND source_record_locator=?",record_key).fetchone()
         if prior_hash and prior_hash[0]!=prov["source_record_hash"]:
             raise ValueError(f"Conflicting source_record_hash values for source locator {record_key}.")
-        db.execute("INSERT OR IGNORE INTO source_record_hashes VALUES (?,?,?,?)",
-                   (prov["dataset_id"],prov["source_file"],prov["source_record_locator"],prov["source_record_hash"]))
-        db.execute("INSERT OR IGNORE INTO edge_records VALUES (?,?,?,?,?)",
-                   (edge_id,prov["dataset_id"],prov["source_file"],prov["source_record_locator"],prov["source_record_hash"]))
-        db.execute("INSERT OR IGNORE INTO edge_payloads VALUES (?,?,?,?)",
-                   (edge_id,prov["dataset_id"],prov["source_file"],prov["source_record_hash"]))
+        db.execute("INSERT OR IGNORE INTO source_record_hashes VALUES (?,?,?,?,?)",
+                   (prov["dataset_id"],prov["dataset_version"],prov["source_file"],prov["source_record_locator"],prov["source_record_hash"]))
+        db.execute("INSERT OR IGNORE INTO edge_records VALUES (?,?,?,?,?,?)",
+                   (edge_id,prov["dataset_id"],prov["dataset_version"],prov["source_file"],prov["source_record_locator"],prov["source_record_hash"]))
+        db.execute("INSERT OR IGNORE INTO edge_payloads VALUES (?,?,?,?,?)",
+                   (edge_id,prov["dataset_id"],prov["dataset_version"],prov["source_file"],prov["source_record_hash"]))
         db.execute("INSERT OR IGNORE INTO edge_assertions VALUES (?,?)",(edge_id,aid))
         counters["edge_assertions"]+=1
     db.commit()
@@ -104,14 +104,14 @@ def aggregate(db, counters, excluded_sources):
     repeated_edges=int(db.execute("""SELECT COUNT(*) FROM (
         SELECT a.edge_id,
           COUNT(DISTINCT a.assertion_id) AS assertion_count,
-          COUNT(DISTINCT r.dataset_id || '|' || r.source_file || '|' || r.source_record_locator) AS record_count
+          COUNT(DISTINCT r.dataset_id || '|' || r.dataset_version || '|' || r.source_file || '|' || r.source_record_locator) AS record_count
         FROM edge_assertions a JOIN edge_records r ON r.edge_id=a.edge_id
         GROUP BY a.edge_id HAVING assertion_count>record_count
     )""").fetchone()[0])
     duplicate_payload_edges=int(db.execute("""SELECT COUNT(*) FROM (
         SELECT r.edge_id,
-          COUNT(DISTINCT r.dataset_id || '|' || r.source_file || '|' || r.source_record_locator) AS record_count,
-          COUNT(DISTINCT p.dataset_id || '|' || p.source_file || '|' || p.source_record_hash) AS payload_count
+          COUNT(DISTINCT r.dataset_id || '|' || r.dataset_version || '|' || r.source_file || '|' || r.source_record_locator) AS record_count,
+          COUNT(DISTINCT p.dataset_id || '|' || p.dataset_version || '|' || p.source_file || '|' || p.source_record_hash) AS payload_count
         FROM edge_records r JOIN edge_payloads p ON p.edge_id=r.edge_id
         GROUP BY r.edge_id HAVING record_count>payload_count
     )""").fetchone()[0])
@@ -183,9 +183,9 @@ def main():
         CREATE TABLE edge_lineages(edge_id TEXT NOT NULL,lineage_group TEXT NOT NULL,PRIMARY KEY(edge_id,lineage_group));
         CREATE TABLE edge_datasets(edge_id TEXT NOT NULL,dataset_id TEXT NOT NULL,PRIMARY KEY(edge_id,dataset_id));
         CREATE TABLE edge_licenses(edge_id TEXT NOT NULL,licence_id TEXT NOT NULL,PRIMARY KEY(edge_id,licence_id));
-        CREATE TABLE source_record_hashes(dataset_id TEXT NOT NULL,source_file TEXT NOT NULL,source_record_locator TEXT NOT NULL,source_record_hash TEXT NOT NULL,PRIMARY KEY(dataset_id,source_file,source_record_locator));
-        CREATE TABLE edge_records(edge_id TEXT NOT NULL,dataset_id TEXT NOT NULL,source_file TEXT NOT NULL,source_record_locator TEXT NOT NULL,source_record_hash TEXT NOT NULL,PRIMARY KEY(edge_id,dataset_id,source_file,source_record_locator));
-        CREATE TABLE edge_payloads(edge_id TEXT NOT NULL,dataset_id TEXT NOT NULL,source_file TEXT NOT NULL,source_record_hash TEXT NOT NULL,PRIMARY KEY(edge_id,dataset_id,source_file,source_record_hash));
+        CREATE TABLE source_record_hashes(dataset_id TEXT NOT NULL,dataset_version TEXT NOT NULL,source_file TEXT NOT NULL,source_record_locator TEXT NOT NULL,source_record_hash TEXT NOT NULL,PRIMARY KEY(dataset_id,dataset_version,source_file,source_record_locator));
+        CREATE TABLE edge_records(edge_id TEXT NOT NULL,dataset_id TEXT NOT NULL,dataset_version TEXT NOT NULL,source_file TEXT NOT NULL,source_record_locator TEXT NOT NULL,source_record_hash TEXT NOT NULL,PRIMARY KEY(edge_id,dataset_id,dataset_version,source_file,source_record_locator));
+        CREATE TABLE edge_payloads(edge_id TEXT NOT NULL,dataset_id TEXT NOT NULL,dataset_version TEXT NOT NULL,source_file TEXT NOT NULL,source_record_hash TEXT NOT NULL,PRIMARY KEY(edge_id,dataset_id,dataset_version,source_file,source_record_hash));
         CREATE TABLE edge_assertions(edge_id TEXT NOT NULL,assertion_id TEXT NOT NULL,PRIMARY KEY(edge_id,assertion_id));
         """)
         for path in args.input:

@@ -1,24 +1,29 @@
-name: Relation-pair artifact reconciliation
+name: Integrated relation-pair reconciliation
 
 on:
   workflow_dispatch:
-    inputs:
-      general_run_id:
-        description: "Completed Boku dataset normalization workflow run ID"
-        required: true
-        type: string
-      etymology_run_id:
-        description: "Completed Etymology-DB normalization workflow run ID"
-        required: true
-        type: string
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/normalize_dataset_assertions.py"
+      - "research/datasets/normalize_etymology_db.py"
+      - "research/datasets/audit_relation_pair_hashes.py"
+      - "research/datasets/compare_relation_pair_artifacts.py"
+      - "schemas/dataset-assertion.schema.json"
+      - ".github/workflows/relation-pair-artifact-reconciliation.yml"
 
 permissions:
-  actions: read
   contents: read
+
+concurrency:
+  group: boku-integrated-relation-pair-reconciliation
+  cancel-in-progress: true
 
 jobs:
   reconcile:
     runs-on: ubuntu-latest
+    timeout-minutes: 180
     steps:
       - name: Check out research branch
         uses: actions/checkout@v4
@@ -26,32 +31,34 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Download general dataset normalization artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: boku-dataset-normalization-preview
-          path: general-artifact
-          repository: ${{ github.repository }}
-          run-id: ${{ inputs.general_run_id }}
-          github-token: ${{ github.token }}
-      - name: Download Etymology-DB normalization artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: boku-etymology-db-normalization-preview
-          path: etymology-artifact
-          repository: ${{ github.repository }}
-          run-id: ${{ inputs.etymology_run_id }}
-          github-token: ${{ github.token }}
-      - name: Reconcile hash-only relation pairs
+      - name: Install normalization dependencies
+        run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30" "pyarrow>=18" "jsonschema>=4.23" "requests>=2.31"
+      - name: Validate normalizer and pair fingerprint fixtures
+        run: |
+          python research/datasets/validate_dataset_assertions.py --self-test
+          python research/datasets/normalize_etymology_db.py --self-test
+          python -m unittest research.datasets.test_relation_pair_hashes -v
+          python -m unittest research.datasets.test_relation_pair_artifacts -v
+      - name: Normalize private general datasets locally
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          NORMALIZATION_SCOPE: boku
+          LINGUABASE_FAMILY_TIER: core
+          LINGUABASE_FAMILY_MODE: target_anchors
+          LINGUABASE_DEFINITION_TIER: core_with_full_fallback
+        run: python research/datasets/normalize_dataset_assertions.py
+      - name: Normalize Etymology-DB locally
+        run: python research/datasets/normalize_etymology_db.py
+      - name: Compare relation pairs in memory-backed local artifacts
         run: |
           python research/datasets/compare_relation_pair_artifacts.py \
-            --general general-artifact/relation-pair-hashes.json \
-            --etymology etymology-artifact/relation-pair-hashes.json \
+            --general dataset-audit/relation-pair-hashes.json \
+            --etymology etymology-db-normalization/relation-pair-hashes.json \
             --output relation-pair-reconciliation.json
-      - name: Upload relation-pair reconciliation report
+      - name: Upload aggregate-only reconciliation result
         uses: actions/upload-artifact@v4
         with:
-          name: boku-relation-pair-reconciliation
+          name: boku-relation-pair-reconciliation-summary
           path: relation-pair-reconciliation.json
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 7

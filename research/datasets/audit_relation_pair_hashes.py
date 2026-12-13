@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create privacy-safe relation-pair fingerprints from normalized assertion JSONL.
+"""Create hash-only relation-pair fingerprints from normalized assertion JSONL.\nFingerprints are stable and potentially guessable, not anonymization or confidentiality controls.
 
 The input is optional local/CI output from the two normalization pipelines.
 The output contains only SHA-256 fingerprints and aggregate counts, never forms.

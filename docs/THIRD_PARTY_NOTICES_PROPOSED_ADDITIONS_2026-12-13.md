@@ -1,6 +1,6 @@
 # Proposed additions to THIRD_PARTY_NOTICES.md
 
-Research draft only. These entries are not yet inserted into the repository's active notice file. Confirm data provenance and the release scope before publishing.
+Research record. The CMU Pronouncing Dictionary notice and top-English CC BY 3.0 attribution below have now been inserted into `THIRD_PARTY_NOTICES.md` on this research branch. The Simple English Dictionary entries remain proposed only, pending confirmation of rights in the repackaged corpus.
 
 ## 1. Google Books Ngram-derived top-English word lists
 

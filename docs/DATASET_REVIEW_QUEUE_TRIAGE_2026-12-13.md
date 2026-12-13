@@ -152,3 +152,21 @@ The dedicated hash-only audit passed in workflow run `49057054621` against pinne
 - This reconciles the existing 9,587 unique core words plus 42 unique full-only fallback words, for 9,629 expected definition output words. The 1,307 duplicated core keys and 57 duplicate full-only keys remain review-only.
 
 The workflow artifact is `linguabase-definition-duplicate-audit`; it contains aggregate metrics and a locator/hash-only queue, not word or definition text. This audit classifies duplicate patterns but does not decide whether multiple definitions are distinct senses or which text should be learner-facing.
+
+
+## 9. Linguabase definition duplicate word keys
+
+The dedicated hash-only audit (run 49057054621) shows that the general normalizer's duplicate-word policy is withholding mostly multi-definition rows, not exact duplicate copies.
+
+| Tier | Target rows | Target word keys | Duplicate word keys | Duplicate rows | Same definition repeated | Multiple distinct definitions | Normalization-equivalent variants |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Core | 12,226 | 10,894 | 1,307 | 2,639 | 18 groups | 1,289 groups / 2,603 rows | 0 |
+| Full fallback | 159 | 99 | 57 | 117 | 0 | 57 groups / 117 rows | 0 |
+
+Across both tiers, 1,346 duplicate word-key groups contain multiple distinct definition texts (2,720 rows). Only 18 core groups (36 rows) repeat the same definition text exactly. No normalization-equivalent-only groups were found.
+
+The current normalizer withholds all rows for every repeated word key. That removes 2,720 rows that may represent distinct senses or alternative definitions, plus 36 rows that are exact repeated copies. The audit does not prove that every distinct definition is a separate sense, but it does show that treating every repeated word key as a conflicting duplicate is too coarse.
+
+**Recommended normalization policy:** preserve each distinct definition row as a separate candidate with its own source row locator and provenance; retain exact repeated rows as separate source assertions or group them only at a later presentation layer while keeping all provenance. Do not select one definition, invent sense IDs, or merge distinct definition texts. Keep the duplicate-word review flags so these groups remain visible for editorial review.
+
+The existing general normalizer currently emits 9,587 core and 42 full-fallback definition assertions, while the audit indicates that up to 12,385 source rows are available in the target scope. A follow-up normalizer change is required to preserve multi-definition coverage. No production data has been changed.

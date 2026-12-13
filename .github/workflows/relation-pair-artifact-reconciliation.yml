@@ -49,6 +49,12 @@ jobs:
         run: python research/datasets/normalize_dataset_assertions.py
       - name: Normalize Etymology-DB locally
         run: python research/datasets/normalize_etymology_db.py
+      - name: Compare candidate endpoint forms locally
+        run: |
+          python research/datasets/compare_candidate_endpoint_hashes.py \
+            --general dataset-audit/candidate-form-hashes.json \
+            --etymology etymology-db-normalization/candidate-form-hashes.json \
+            --output candidate-endpoint-overlap.json
       - name: Compare relation pairs in memory-backed local artifacts
         run: |
           python research/datasets/compare_relation_pair_artifacts.py \
@@ -59,6 +65,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: boku-relation-pair-reconciliation-summary
-          path: relation-pair-reconciliation.json
+          path: |
+            relation-pair-reconciliation.json
+            candidate-endpoint-overlap.json
           if-no-files-found: error
           retention-days: 7

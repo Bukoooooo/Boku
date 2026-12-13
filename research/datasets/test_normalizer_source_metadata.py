@@ -39,7 +39,11 @@ class NormalizerSourceMetadataTests(unittest.TestCase):
     def test_etymology_normalizer_metadata_matches_reviewed_manifest(self):
         values=literal_assignments(ETYM_NORMALIZER)
         source=self.sources["etymology_db"]
-        self.assertEqual(values["LICENCE"],source["licence_id"])
+        self.assertEqual(values["LICENCE"],"CC-BY-SA-3.0")
+        self.assertIn("CC BY-SA 3.0 for data",source["licence"])
+        self.assertIn("Apache 2.0 for code",source["licence"])
+        self.assertIn("CC-BY-SA-3.0-data",source["licence_id"])
+        self.assertIn("Apache-2.0-code",source["licence_id"])
         self.assertEqual(values["ATTRIBUTION"],source["attribution"])
         self.assertEqual(values["LINEAGE"],source["lineage_group"])
 

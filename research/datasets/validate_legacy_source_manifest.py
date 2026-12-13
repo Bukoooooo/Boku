@@ -45,10 +45,12 @@ def validate(data):
   errors.append("Simple English Dictionary corpus must remain gated pending data-chain rights confirmation.")
  if "tushar_dictionary" in by_id and by_id["tushar_dictionary"].get("rights_status")!="data_chain_rights_confirmation_required":
   errors.append("Tushar Dictionary corpus must remain gated pending data-chain rights confirmation.")
- if "cmudict" in by_id and by_id["cmudict"].get("rights_status")!="notice_missing":
-  errors.append("CMU dictionary notice gap must remain visible until active notice is updated.")
- if "top_english_wordlists" in by_id and by_id["top_english_wordlists"].get("rights_status")!="attribution_notice_missing":
-  errors.append("Top-English word-list attribution gap must remain visible until active notice is updated.")
+ if "cmudict" in by_id and by_id["cmudict"].get("rights_status")!="notice_present":
+  errors.append("CMU dictionary notice must be marked present after adding the verified upstream text.")
+ if "top_english_wordlists" in by_id and by_id["top_english_wordlists"].get("rights_status")!="notice_present":
+  errors.append("Top-English word-list attribution must be marked present after adding the verified notice.")
+ if "pysyllables" in by_id and by_id["pysyllables"].get("rights_status")!="notice_present":
+  errors.append("pysyllables upstream data notice must be marked present after adding the CMU notice.")
  return errors
 
 def main():

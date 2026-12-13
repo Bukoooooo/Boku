@@ -448,3 +448,8 @@ Candidate graph provenance refinement: source-specific POS labels are now preser
 - Integrated candidate-form and relation-pair reconciliation run 49049537793 passed. General/Etymology candidate endpoint forms overlap by 89,172 (union 210,989). Strict typed-pair overlap is zero across general sources; ordered and unordered endpoint-pair overlap metrics are reported separately, with unresolved Etymology pairs excluded from primary counts.
 - MorphyNet/UniMorph share lineage and have 90,574 ordered endpoint-pair overlaps; these are not independent corroboration. The full source-level matrix and caveats are in the reconciliation results report.
 - The integrated artifact contains only aggregate metrics. Candidate-form and relation-pair hash arrays were generated and compared locally, not uploaded.
+
+
+## Automated research-stage completion checkpoint
+
+All currently automatable dataset inventory, normalization, aggregate candidate-form comparison, relation-pair comparison, schema validation, and deterministic graph-builder fixture work is complete on this research branch. The remaining items are not safe to auto-resolve: source-row/content review, conflicting duplicate/sense reconciliation, audience policy, license/legal decisions, and final human approval of any graph edges. No production import or merge is authorized by this checkpoint.

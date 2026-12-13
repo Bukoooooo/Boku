@@ -801,3 +801,8 @@ Extended `validate_private_review_decisions.py` with optional `--source-queue` v
 ## Source-queue overwrite protection in decision validation (2026-12-13)
 
 The decision validator's output-path guard now protects the original private source queue as well as the decision JSONL and schema. A summary path that aliases the source queue through a direct path, symlink or hard link is rejected before processing. Regression coverage confirms the original queue remains byte-for-byte unchanged. Updated private decision CI [49084499418](https://github.com/Bukoooooo/Boku/actions/runs/49084499418) passed all 21 tests. The decision validator now supports exact source-row/hash binding while preserving aggregate-only output. No private queue was processed and no reviewer decision was created. Overall project estimate remains **80%**.
+
+
+## Pseudonymous reviewer accountability (2026-12-13)
+
+The private human-review decision schema now requires a stable pseudonymous `reviewer_ref` in addition to the reviewer role. The schema explicitly prohibits storing real names, email addresses or other direct personal identifiers in this field. This supports traceable reviewer accountability while keeping direct identity details out of the decision record; any identity mapping, if needed by the project owner, must remain separately controlled and private. Regression coverage includes missing-reference rejection. Workflow [49084563501](https://github.com/Bukoooooo/Boku/actions/runs/49084563501) passed all 22 decision-validator tests. No reviewer has been assigned and no decisions were created. Overall project estimate remains **80%**.

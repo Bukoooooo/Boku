@@ -1,0 +1,51 @@
+# Boku third-party data distribution decision brief
+
+Date: 2026-12-13  
+Branch: `research/dataset-integration-2026-12-12`  
+Status: decision support only. No distribution model is selected by this document.
+
+## Decision to be made
+
+Choose how Boku will handle source-derived vocabulary and linguistic data when the research is complete. This is separate from choosing a licence for Boku-authored application code.
+
+The choice matters because Boku is designed as an offline-capable static web application. Data delivered to a browser for offline use can be copied by the recipient; it should not be treated as private merely because it is bundled inside application assets.
+
+## Options
+
+| Model | What users receive | Practical consequences | Current blockers |
+|---|---|---|---|
+| A. Bundled offline data | Selected source-derived records are included in the website/PWA and downloaded to users' devices | Best offline experience. Treat included data as redistributed; provide clear source-specific attribution, licence links, change notices and share-alike treatment where required. Keep partitions and provenance separable. | CC BY-SA adaptation/collection analysis; CatVar OSL 1.1; Simple English corpus rights; WordNet release/notice mismatch; editorial approval. |
+| B. Served data | The application fetches records from a hosted endpoint rather than bundling all records | Can reduce initial download size and permit updates without a website release. Publicly served data is still made available to users; do not assume this avoids licence obligations. Offline behavior requires caching or a limited local dataset. | Same core rights questions remain; hosting, access control, privacy and availability design are additional work. |
+| C. Internal/research-only | Candidate data and review artifacts remain in a controlled environment and are not exposed to learners | Safest interim state while source rights and linguistic decisions remain unresolved. Does not establish permission for unrestricted internal use; comply with source terms and access restrictions. | Does not deliver the expanded dataset to Boku learners. |
+| D. Downloadable data packages | Users can download selected, clearly partitioned datasets or exports | Most explicit redistribution model. Each package needs its own manifest, licence/attribution bundle, change history and compatibility review. | Requires the same legal and editorial gates as bundled data, plus packaging and release versioning. |
+
+## Research facts relevant to the decision
+
+- The eight research sources do not share one licence. The current inventory includes CC0 1.0, CC BY 4.0, CC BY-SA 3.0 and OSL 1.1. Etymology-DB data and parser code have different licences.
+- The integrated edge audit found 3,982,766 unique exact edges, each with one source licence ID in its provenance set: CC0-1.0 (3,225,447), CC BY-SA 3.0 (523,292), or CC BY 4.0 (234,027). This helps partition outputs but does not settle collection/adaptation or database-right questions.
+- CatVar remains excluded from public export pending OSL 1.1 review.
+- The Simple English Dictionary repositories publish MIT notices, but the documented Dropbox-origin corpus rights chain is not confirmed.
+- Boku's existing WordNet description and bundled notice identify different release versions (3.1 versus 3.0); the actual data release must be confirmed.
+- MorphyNet, UniMorph and Fixie share derivational lineage. MorphoSeg and Etymology-DB also share Wiktionary lineage. Provenance and lineage must remain visible in any package.
+- Linguabase is CC0 1.0, but its clue and group resources still need audience review. Licence status does not establish editorial suitability.
+- No normalized candidate graph edge has been accepted or imported into production.
+
+## Recommended staged policy for discussion
+
+1. Keep the current research-only state until the owner selects a distribution model and the rights questions are reviewed.
+2. Design future exports as separate source/licence partitions with a machine-readable manifest. Do not collapse all records into one Boku-licensed dataset.
+3. Keep CatVar, the unresolved Simple English corpus and the WordNet release-mismatch material out of public data packages until their specific blockers are resolved.
+4. For CC BY-SA sources, obtain a qualified legal assessment of the transformed relation/segmentation data and combined database before deciding whether to bundle or serve them.
+5. Treat public serving as public availability, not as a workaround for redistribution obligations.
+6. Decide the Boku application-code licence separately. A code licence does not relicense imported data.
+7. Only after rights and editorial gates pass, create a versioned candidate package and seek explicit production authorization.
+
+This staged policy is a conservative project recommendation, not a legal opinion and not an owner decision. It does not authorize a licence change, public export, merge, deployment or production import.
+
+## Decision record
+
+- Owner decision: **OPEN**
+- Selected model: **Not selected**
+- Decision date: **Not recorded**
+- Rights reviewer: **Not assigned**
+- Evidence reviewed: `docs/DATASET_LICENSE_REVIEW_2026-12-13.md`, `docs/DATASET_LICENSE_COMPATIBILITY_REVIEW_2026-12-13.md`, `docs/DATASET_HUMAN_DECISION_REGISTER_2026-12-13.md`

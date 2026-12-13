@@ -280,14 +280,14 @@ Run `49038572284` completed successfully. The aggregate artifact reports **771,5
 | UniMorph segmentations | 33,496 |
 | Open English WordNet definitions | 39,984 |
 | Open English WordNet semantic relations | 254,352 |
-| Linguabase definitions (core plus unique full fallback) | 9,629 |
+| Linguabase definitions with unique word keys (previous baseline) | 9,629 |
 | MorphoSeg segmentations | 9,550 |
 | Fixie segmentations | 2,871 |
 | CatVar family candidates | 13,249 |
 
 Other emitted assertion groups: Fixie morpheme entries 6,260; MorphoSeg morpheme entries 13,611; MorphyNet morpheme entries 1,654. MorphyNet and UniMorph derivation counts share lineage and must not be treated as independent corroboration. The corrected Linguabase scope filter skipped 345,891 external-anchor rows and emitted only 169,180 target-anchor edges.
 
-Issue counts: 2,639 core definition rows and 117 full-fallback rows withheld due to duplicate word keys; 524 Linguabase self-relations excluded; two malformed UniMorph segmentation rows queued. The review queue contains 2,758 locator/hash-only items (2,639 core definition rows, 117 fallback rows, two malformed UniMorph rows), with no lexical forms or source payloads.
+Issue counts in this previous baseline: 2,639 core definition rows and 117 full-fallback rows were withheld by the old duplicate-key policy; 524 Linguabase self-relations were excluded; two malformed UniMorph segmentation rows were queued. The review queue contained 2,758 locator/hash-only items (2,639 core definition rows, 117 fallback rows, two malformed UniMorph rows), with no lexical forms or source payloads. The definition policy has since been improved: all nonempty duplicate rows are now preserved as separate assertions with `unreviewed` status for exact repeated payloads or `insufficient_evidence` for multiple distinct definitions. The 9,629 count above is a unique-word baseline, not the current total assertion count; the latest integrated run will supply refreshed totals.
 
 
 ## Fixie/MorphoSeg role reconciliation verified (2026-12-13)
@@ -569,3 +569,8 @@ Integrated run 49056454301 has now passed all three normalization stages: genera
 
 
 Cross-table Linguabase duplicate-key reconciliation: all 1,307 core definition duplicate word keys match all 1,307 duplicate keys in `vocabulary.core.parquet` (100% overlap using a canonical normalized key hash). The 57 full-fallback duplicate keys are outside the core vocabulary duplicate set. This supports preserving multiple definition rows instead of collapsing by word, while vocabulary score conflicts remain quarantined. The overlap does not establish row-level or sense-level pairing.
+
+
+### Updated Linguabase definition assertion policy
+
+The normalizer no longer discards duplicate definition rows. It computes a hash-only profile per normalized word key, emits every nonempty row with its own source locator/hash, and adds duplicate-group metadata. Exact repeated payloads are marked `unreviewed`; multiple distinct payloads are marked `insufficient_evidence` because no source sense ID is available. The 18 exact-repeat groups and 1,289 multi-definition core groups, plus 57 multi-definition full-only groups, remain review-only. A later presentation layer may deduplicate exact payloads only while preserving all provenance; no current production change is made.

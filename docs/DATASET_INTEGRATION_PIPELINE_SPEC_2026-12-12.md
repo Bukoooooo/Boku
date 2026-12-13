@@ -22,7 +22,7 @@ Private source snapshot: `Gwizdo/Boku-Datasets@7251b0194967b607fb8126efce2d09b7c
 | Segmentation | Fixie and MorphoSeg | UniMorph segmentations | Preserve surface segments separately from underlying/original segments, source role labels and segmentation convention. |
 | Roots | Fixie underlying segments labelled root; MorphoSeg Base/Root roles | UniMorph segmentations where role can be verified | Root candidates remain source-labelled English base forms. Do not treat them as a full classical-language etymological-root dictionary. |
 | Prefixes and suffixes | Fixie affix table; MorphyNet affix inventory | MorphoSeg segment roles | Preserve role, surface/canonical form, gloss/class/POS-change when supplied, and source-specific notation. |
-| Definitions | Open English WordNet 2025-edition sense-linked synset definitions | Linguabase definitions.core with unique full-tier fallback | WordNet definitions retain sense and synset IDs, POS and source file. Linguabase prefers unique curated core definitions; full is used only for unique target words absent from core. |
+| Definitions | Open English WordNet 2025-edition sense-linked synset definitions | Linguabase definitions.core with unique full-tier fallback | WordNet definitions retain sense and synset IDs, POS and source file. Linguabase core is the default; full is used only for target words absent from core. Repeated word keys are preserved as separate assertions with duplicate-group hashes: exact repeated definition payloads are `unreviewed`, while multiple distinct definitions are `insufficient_evidence` until sense identity and learner-facing selection are reviewed. No row is selected or merged. |
 | Sense labels | Linguabase `senses.core` | Open English WordNet 2025-edition senses | New `sense_label` assertion kind keeps short descriptors separate from full dictionary definitions. Duplicate word keys are review-only. |
 | Semantic relations | Open English WordNet synset relations | Linguabase antonyms, ranked associations, sense associations | Preserve relation type, direction, rank, axis/strength and sense/synset identity. Do not mix semantic edges into morphology graphs; topics remain a separate deferred group feature. |
 | Broad word-family candidates | CatVar clusters; Linguabase word_families.core (default) | Linguabase word_families.full (explicit exploratory option) | CatVar cluster membership and Linguabase relatives remain broad family candidates, not assumed derivations. The Linguabase README says core is additionally cleaned and higher-quality; full is a merged superset with possible unreviewed look-alikes. |
@@ -62,7 +62,7 @@ Every assertion retains:
 - Inflection keys include lemma, form and the complete feature bundle. Inflections are never deduplicated against derivations merely because the word pair matches.
 - Segmentation keys include word, source, segment sequence, underlying sequence and role sequence. Different segmentations remain alternatives.
 - Morpheme entries are keyed by normalized form plus role. A root and an affix with the same spelling remain distinct roles.
-- Lexical definitions are keyed by lexeme plus sense/synset identity when available. Word-only definitions remain explicitly less sense-specific.
+- Lexical definitions are keyed by lexeme plus sense/synset identity when available. Word-only definitions remain explicitly less sense-specific. Repeated Linguabase definition rows preserve every source locator; exact duplicate payloads remain unreviewed and distinct payloads remain insufficient-evidence assertions rather than being discarded or arbitrarily selected.
 - Semantic relations retain relation type, direction and sense/synset identity.
 - Historical etymology is a separate graph and cannot be inferred from modern segmentation.
 
@@ -265,3 +265,8 @@ For Linguabase semantic edges, source rank and antonym strength ratings remain a
 
 
 To keep the ephemeral graph input small and typed, the general normalizer's optional JSONL writes only graph-eligible assertion kinds: derivation, inflection, family_candidate and semantic_relation. Linguabase semantic normalization writes semantic_relation only. Etymology-DB writes etymology assertions, with structural nodes and incomplete endpoints skipped by the graph identity function. Lexical definitions, segmentations, morpheme entries and standalone sense-label assertions remain in their own audited resource pipelines and are explicitly listed as excluded graph assertion kinds.
+
+
+### Linguabase definition duplicate handling
+
+The normalizer computes a hash-only duplicate profile per normalized target word key. Exact repeated payloads are emitted as separate `unreviewed` assertions with source provenance intact; their eventual presentation-layer deduplication is deferred. Multiple distinct payloads are emitted as separate `insufficient_evidence` assertions because the source definition table does not provide a sense ID that can disambiguate them. Every duplicate assertion carries the duplicate group hash, class, row count and distinct payload count in source fields. The separate review queue retains only locators and hashes. This preserves all source rows while preventing ambiguous definitions from being treated as learner-ready candidates.

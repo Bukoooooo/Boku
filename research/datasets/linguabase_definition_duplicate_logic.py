@@ -65,7 +65,7 @@ def analyze_definition_rows(rows, tier, source_file):
             "tier":tier,
             "reason":reason,
             "source_file":source_file,
-            "word_key_sha256":sha256_text(key),
+            "word_key_sha256":sha256_text(json.dumps((key,),ensure_ascii=False,sort_keys=True,default=str,separators=(",",":"))),
             "row_count":len(items),
             "distinct_exact_definition_count":exact_n,
             "distinct_normalized_definition_count":normalized_n,

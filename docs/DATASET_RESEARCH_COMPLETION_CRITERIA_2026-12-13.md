@@ -56,6 +56,7 @@ At this snapshot, the source inventory and most source-specific previews are com
 
 See:
 - `docs/DATASET_INTEGRATION_PROGRESS_2026-12-12.md`
+- `docs/DATASET_FEATURE_SOURCE_MAP_2026-12-13.md`
 - `docs/DATASET_HUMAN_REVIEW_ACTION_REGISTER_2026-12-13.md`
 - `docs/DATASET_HUMAN_DECISION_REGISTER_2026-12-13.md`
 - `docs/DATASET_REVIEW_QUEUE_INDEX_2026-12-13.md`

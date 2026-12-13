@@ -124,7 +124,8 @@
         "The default Boku family expansion adapter now uses the cleaned core tier and Boku target anchors only; inbound edges from external anchors and the lower-precision full tier require explicit exploratory options.",
         "Extended duplicate audit: sense_associations has 2,112 duplicated (word,sense) keys (4,255 rows; all lists conflict) and 4,863 unmatched sense labels; topics has 2,842 repeated (headword,sense) keys (9,921 rows, up to 63 per key), whose multiple source-topic variants must be preserved separately, not merged.",
         "Definitions.core and definitions.full differ for 4,785 shared target words. The normalizer defaults to unique core rows, with full used only for 42 full-only words having exactly one row; 1,307 duplicate core keys and 57 duplicate full-only keys remain review-only.",
-        "Clue audit (source revision 7251b0194967b607fb8126efce2d09b7c068e7ca): core covers 10,893 Boku target words and full 10,992; one target word is absent from both. Core has 1,528 duplicate (word,meaning) keys (3,083 rows), full 5,952 (12,168 rows), all with differing clue payloads. Thirteen target words have no usable clue cells. Forty-four rows have short-hint outliers, including a 758-word clue_E3 cell and a 709-word clue_EX cell; all duplicates/outliers remain locator/hash-only review items."
+        "Clue audit (source revision 7251b0194967b607fb8126efce2d09b7c068e7ca): core covers 10,893 Boku target words and full 10,992; one target word is absent from both. Core has 1,528 duplicate (word,meaning) keys (3,083 rows), full 5,952 (12,168 rows), all with differing clue payloads. Thirteen target words have no usable clue cells. Forty-four rows have short-hint outliers, including a 758-word clue_E3 cell and a 709-word clue_EX cell; all duplicates/outliers remain locator/hash-only review items.",
+        "Family-count reconciliation: the independent core target-anchor audit counts 169,704 raw anchor-relative edges, including 524 self-relations. The normalizer excludes those 524 self-relations, so it emits 169,180 Linguabase family_candidate assertions. The counts reconcile exactly; no unexplained loss."
       ],
       "normalization_coverage": {
         "normalized_features": [
@@ -215,6 +216,18 @@
             "E10+"
           ],
           "status": "audited; topic membership deferred; do not treat as lexical family/antonym edges"
+        },
+        "family_preview": {
+          "source": "word_families.core",
+          "target_anchor_raw_edges": 169704,
+          "self_relations_skipped": 524,
+          "emitted_family_candidate_assertions": 169180,
+          "unique_directed_family_pairs": 159647,
+          "unique_non_target_candidate_forms_hashed": 71493,
+          "unique_target_relative_forms_hashed": 8385,
+          "external_anchor_edges_skipped": 345891,
+          "mode": "target_anchors",
+          "note": "Raw edge count minus self-relations equals normalized assertions. Distinct pair count is lower because multiple source rows may express the same directed pair; candidate forms are hashed only."
         }
       }
     },

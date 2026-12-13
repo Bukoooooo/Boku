@@ -14,8 +14,10 @@ from huggingface_hub import HfApi, hf_hub_download
 from jsonschema import Draft202012Validator
 try:
     from research.datasets.audit_relation_pair_hashes import pair_record
+    from research.datasets.linguabase_definition_policy import classify_definition_group
 except ModuleNotFoundError:
     from audit_relation_pair_hashes import pair_record
+    from linguabase_definition_policy import classify_definition_group
 try:
     from research.datasets.source_export_policy import GRAPH_ASSERTION_KINDS, jsonl_export_allowed
 except ModuleNotFoundError:
@@ -542,21 +544,22 @@ def morphoseg():
                         licence_key="morphoseg"))
 
 def linguabase_definitions():
-    def key_counts(path, exclude_words=None):
+    def key_profiles(path, exclude_words=None):
         pf=pq.ParquetFile(getfile(path))
-        found=Counter()
-        for batch in pf.iter_batches(batch_size=20000,columns=["word"]):
+        definitions_by_key=defaultdict(list)
+        for batch in pf.iter_batches(batch_size=20000,columns=["word","definition"]):
             cols=batch.to_pydict()
-            for word in cols["word"]:
-                if not in_scope(word):
+            for word,definition in zip(cols["word"],cols["definition"]):
+                if not in_scope(word) or not word or not definition or not str(definition).strip():
                     continue
                 key=norm(word)
                 if exclude_words is not None and key in exclude_words:
                     continue
-                found[key]+=1
-        return found
+                definitions_by_key[key].append(str(definition))
+        return {key:classify_definition_group(values)
+                for key,values in definitions_by_key.items()}
 
-    def process(path, tier, duplicates, include_words=None, exclude_words=None):
+    def process(path, tier, profiles, include_words=None, exclude_words=None):
         pf=pq.ParquetFile(getfile(path))
         row_no=0
         for batch in pf.iter_batches(batch_size=20000,columns=["word","definition"]):
@@ -574,43 +577,70 @@ def linguabase_definitions():
                     continue
                 source_metrics["linguabase_definition_rows_in_scope"]+=1
                 raw=json.dumps([word,definition],ensure_ascii=False)
-                if duplicates.get(key,0)>1:
-                    issues["linguabase_definition_duplicate_"+tier+"_word"]+=1
-                    flag_review("linguabase",path,row_no,raw,
-                        f"Duplicate {tier} definition word key; all rows for this key are withheld from automatic selection.")
-                    continue
                 if not word or not definition or not str(definition).strip():
                     issues["linguabase_definition_empty"]+=1
                     flag_review("linguabase",path,row_no,raw,"Definition row has an empty word or definition.")
                     continue
+                profile=profiles.get(key,{"classification":"unique","row_count":1,
+                                          "distinct_payload_count":1,"payload_hashes":[]})
+                duplicate_class=profile["classification"]
+                if profile["row_count"]>1:
+                    issues["linguabase_definition_duplicate_"+tier+"_word"]+=1
+                    review_items.append({
+                        "dataset_id":"linguabase","dataset_version":revision,
+                        "source_file":path,"source_record_locator":f"row:{row_no}",
+                        "source_record_hash":stable_hash(raw),
+                        "duplicate_group_hash":stable_hash(tier+"|"+key),
+                        "duplicate_payload_class":duplicate_class,
+                        "reason":("Exact repeated definition payload; retain every source locator and provenance."
+                                  if duplicate_class=="exact_repeated_payload"
+                                  else "Multiple distinct definitions share a word key; preserve each as a separate unresolved assertion."),
+                        "status":"needs_review"
+                    })
                 source_fields={"word":word,"definition":definition,"definition_tier":tier}
-                emit(make_assertion("linguabase",path,row_no,raw,"lexical_definition",word,
+                if profile["row_count"]>1:
+                    source_fields["duplicate_group_hash"]=stable_hash(tier+"|"+key)
+                    source_fields["duplicate_payload_class"]=duplicate_class
+                    source_fields["duplicate_group_row_count"]=profile["row_count"]
+                    source_fields["distinct_definition_payload_count"]=profile["distinct_payload_count"]
+                assertion=make_assertion("linguabase",path,row_no,raw,"lexical_definition",word,
                     definition={"text":definition,"language":"en"},
-                    source_fields=source_fields,licence_key="linguabase"))
+                    source_fields=source_fields,licence_key="linguabase")
+                if duplicate_class=="multiple_distinct_payloads":
+                    assertion["validation"]["status"]="insufficient_evidence"
+                    assertion["validation"]["review_reason"]="Multiple distinct definitions share this word key; preserve the row, but sense identity and learner-facing selection are unresolved."
+                    assertion["validation"]["warnings"].append("No source sense ID is available for this duplicate word key.")
+                    source_metrics["linguabase_definition_multiple_distinct_rows_preserved"]+=1
+                elif duplicate_class=="exact_repeated_payload":
+                    assertion["validation"]["status"]="unreviewed"
+                    assertion["validation"]["review_reason"]="Exact repeated definition payload; preserve every source row and provenance record pending presentation-layer deduplication."
+                    assertion["validation"]["warnings"].append("Exact duplicate source payload is retained as a separate assertion.")
+                    source_metrics["linguabase_definition_exact_duplicate_rows_preserved"]+=1
+                emit(assertion)
                 source_metrics["linguabase_definition_tier_"+tier+"_assertions"]+=1
 
     if LINGUABASE_DEFINITION_TIER=="full":
         path="Linguabase/definitions/definitions.full.parquet"
-        full_counts=key_counts(path)
+        full_profiles=key_profiles(path)
         source_metrics["linguabase_definition_tier_full_selected"]=1
-        process(path,"full",full_counts)
+        process(path,"full",full_profiles)
         return
 
     core_path="Linguabase/definitions/definitions.core.parquet"
-    core_counts=key_counts(core_path)
-    core_words=set(core_counts)
+    core_profiles=key_profiles(core_path)
+    core_words=set(core_profiles)
     source_metrics["linguabase_definition_tier_core_selected"]=1
-    source_metrics["linguabase_definition_core_unique_words"]=sum(v==1 for v in core_counts.values())
-    source_metrics["linguabase_definition_core_duplicate_keys"]=sum(v>1 for v in core_counts.values())
-    process(core_path,"core",core_counts)
+    source_metrics["linguabase_definition_core_unique_words"]=sum(v["row_count"]==1 for v in core_profiles.values())
+    source_metrics["linguabase_definition_core_duplicate_keys"]=sum(v["row_count"]>1 for v in core_profiles.values())
+    process(core_path,"core",core_profiles)
     if LINGUABASE_DEFINITION_TIER=="core_with_full_fallback":
         full_path="Linguabase/definitions/definitions.full.parquet"
-        fallback_counts=key_counts(full_path,exclude_words=core_words)
-        fallback_words=set(fallback_counts)
+        fallback_profiles=key_profiles(full_path,exclude_words=core_words)
+        fallback_words=set(fallback_profiles)
         source_metrics["linguabase_definition_full_fallback_candidate_words"]+=len(fallback_words)
-        source_metrics["linguabase_definition_full_fallback_unique_words"]+=sum(v==1 for v in fallback_counts.values())
-        source_metrics["linguabase_definition_full_fallback_duplicate_keys"]+=sum(v>1 for v in fallback_counts.values())
-        process(full_path,"full_fallback",fallback_counts,include_words=fallback_words)
+        source_metrics["linguabase_definition_full_fallback_unique_words"]+=sum(v["row_count"]==1 for v in fallback_profiles.values())
+        source_metrics["linguabase_definition_full_fallback_duplicate_keys"]+=sum(v["row_count"]>1 for v in fallback_profiles.values())
+        process(full_path,"full_fallback",fallback_profiles,include_words=fallback_words)
 
 
 def open_wordnet_definitions():

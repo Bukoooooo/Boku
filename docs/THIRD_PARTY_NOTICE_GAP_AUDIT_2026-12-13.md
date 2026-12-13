@@ -228,3 +228,10 @@ A source-chain check of the pinned pysyllables revision `e1950ac306975f5d197bca7
 - The previously recorded `cmusphinx/cmudict` revision remains canonical project context, but it was not the URL directly used by the pinned pysyllables generation script.
 
 The legacy manifest now records this actual direct-input file snapshot under the CMU source record, and the validator pins the repository, revision, path, blob SHA and generation-script URL. The active notice distinguishes the direct mirror from canonical project context and explains that the script's `master` URL is mutable. No rights status was upgraded: this provenance correction is not a legal opinion or redistribution clearance. Future regeneration should use an explicitly pinned input commit rather than the mutable script URL.
+
+
+## syllpos generator and dual-source data lineage (2026-12-13)
+
+The pinned `syllpos` `generate.py` script was inspected directly. It imports `nltk.corpus.brown` and `pronouncing`, calls `pronouncing.init_cmu()`, derives syllable counts from `pronouncing.pronunciations`, and groups `brown.tagged_words()` into POS/syllable wordlists. This confirms that the generated wordlists combine Brown Corpus lexical/POS material with CMU pronunciation-derived syllable counts. The generator does not declare or lock versions for NLTK, the Brown corpus download, or `pronouncing`, and does not pin a CMUdict file revision. Therefore the exact generation environment is not reproducible from the pinned syllpos repository alone.
+
+The manifest and active notice now identify the generator script and dual-source lineage. The MIT licence remains a code licence only. Brown-derived wordlist rights remain `data_chain_rights_confirmation_required`; CMU pronunciation attribution/redistribution terms remain separately documented. No rights clearance or automatic data approval is inferred.

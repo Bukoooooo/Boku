@@ -48,7 +48,7 @@ The core semantic preview emitted 3,122,884 schema-valid candidate assertions wi
 
 ## 3. Linguabase clue quality and tier selection
 
-The clue audit checked all 26 clue columns in both core and full tiers. Main-meaning rows exist for every target word in both tiers.
+The clue audit checked all 26 clue columns in both core and full tiers. Every target word present in a tier has a main-meaning row; across the full target list, 10,893 words occur in both tiers, 99 occur only in full, and one occurs in neither tier.
 
 | Metric | Core | Full |
 |---|---:|---:|

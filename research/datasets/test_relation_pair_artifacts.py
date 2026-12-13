@@ -52,7 +52,10 @@ class RelationArtifactComparisonTests(unittest.TestCase):
                  "endpoint_pair_hashes_by_source":{"x":[]},"unordered_endpoint_pair_hashes_by_source":{"x":[]},
                  "lineage_group_by_source":{"x":"x"}}
         etymology={"hash_algorithm":"sha256","english_to_english_only":True,
-                   "typed_pair_hashes":[],"endpoint_pair_hashes":[]}
+                   "typed_pair_hashes":[],"endpoint_pair_hashes":[],
+                   "typed_pair_hashes_by_validation_status":{"candidate":[]},
+                   "endpoint_pair_hashes_by_validation_status":{"candidate":[]},
+                   "unordered_endpoint_pair_hashes_by_validation_status":{"candidate":[]}}
         with self.assertRaises(ValueError):
             compare(general,etymology)
 

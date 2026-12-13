@@ -87,7 +87,7 @@ def main():
     general = json.loads(Path(args.general).read_text(encoding="utf-8"))
     etymology = json.loads(Path(args.etymology).read_text(encoding="utf-8"))
     report = compare(general, etymology)
-    Path(args.output).write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+    Path(args.output).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
 
 if __name__ == "__main__":

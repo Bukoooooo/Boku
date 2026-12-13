@@ -79,7 +79,7 @@ Rights review is a separate gate from linguistic/content review. A qualified rig
 - Keep CatVar OSL 1.1 material isolated from public export until its applicability and compatibility are reviewed.
 - Keep Etymology-DB data CC BY-SA 3.0 separate from its Apache 2.0 parser code.
 - Confirm the Dropbox-origin Simple English Dictionary corpus rights; repository-level MIT notices do not independently clear the underlying corpus.
-- Resolve the WordNet 3.1 description / WordNet 3.0 notice discrepancy.
+- Preserve the WordNet 3.1 data identification and Princeton's published WordNet 3.0 license text. Princeton states that this license text is supplied with any downloaded WordNet version, including the reviewed 3.1 package. This narrows the apparent version mismatch; qualified review of attribution and notice treatment under the selected Boku distribution model remains open. See the WordNet evidence refresh in `docs/DATASET_DISTRIBUTION_MODEL_DECISION_BRIEF_2026-12-13.md`.
 - Do not add a Boku application-code licence without the owner's explicit choice.
 
 ## Private batch preparation

@@ -412,3 +412,12 @@ Source links were checked against upstream public materials. Fixie's dataset pag
 Two exact source-revision gaps remain explicit in the notices: the MorphyNet and UniMorph English revisions corresponding to Boku's private snapshot are not yet pinned. No commit was inferred from current upstream repository history. The MorphyNet/CogNet enrichment question, the Linguabase upstream-source question, MorphoSeg source-assets rights, and all other open legal gates remain unresolved.
 
 This closes a documentation-coverage task only. It does not change any manifest rights status, establish licence compatibility, approve redistribution, or authorize production import. No private dataset payload or production vocabulary was changed.
+
+
+## Open English WordNet / Taboo Wordnet notice-chain refinement (2026-12-14)
+
+The Boku-pinned OEWN README identifies Taboo Wordnet among incorporated material. The OEWN 2022 release notes state that the release added links and terms from Taboo Wordnet. The Taboo Wordnet repository's first-release XML file explicitly declares CC BY 4.0 in its `Lexicon` metadata, and its generator writes the same licence URL. There is no separate root LICENSE file at the inspected commit, but the XML is an explicit resource-level licence declaration.
+
+The Taboo Wordnet paper identifies J-Lex as an input and describes researchers providing material they could not release themselves for incorporation into Japanese Wordnet. This is consistent with the Taboo resource's own CC BY 4.0 declaration but does not independently establish every underlying permission or the exact scope of Taboo-derived material in Boku's English-only OEWN subset.
+
+The root notice now records the Taboo Wordnet citation and CC BY 4.0 resource-level declaration alongside OEWN and Princeton WordNet attribution. LIC-13 was added to the human review action register to confirm the declaration's authority/scope for the J-Lex input and identify the material present in Boku's subset. This is not a conclusion that the source is unlicensed or incompatible. The review remains open; no rights status was upgraded. See `docs/OEWN_TABOO_WORDNET_UPSTREAM_NOTICE_REVIEW_2026-12-14.md`.

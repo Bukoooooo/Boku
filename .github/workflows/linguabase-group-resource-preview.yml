@@ -1,0 +1,52 @@
+name: Linguabase group-resource normalization preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/normalize_linguabase_group_resources.py"
+      - "schemas/group-resource.schema.json"
+      - ".github/workflows/linguabase-group-resource-preview.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: boku-linguabase-group-resource-preview
+  cancel-in-progress: true
+
+jobs:
+  normalize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install private dataset and schema dependencies
+        run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30" "pyarrow>=18" "jsonschema>=4.23"
+      - name: Run local fixture checks
+        run: python research/datasets/normalize_linguabase_group_resources.py --self-test
+      - name: Normalize Boku-target grouping resources locally
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python research/datasets/normalize_linguabase_group_resources.py \
+            --jsonl group-resources.local.jsonl \
+            --aggregate-output group-resource-preview.json
+      - name: Remove local lexical group payloads
+        run: |
+          rm -f group-resources.local.jsonl
+          test ! -e group-resources.local.jsonl
+      - name: Upload aggregate-only group resource audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-linguabase-group-resource-preview
+          path: |
+            group-resource-preview.json
+            group-resource-review-queue.json
+          if-no-files-found: error
+          retention-days: 30

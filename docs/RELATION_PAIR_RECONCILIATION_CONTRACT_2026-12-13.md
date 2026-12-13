@@ -42,3 +42,28 @@ The relation-pair fingerprint helper has four passing fixture tests in GitHub Ac
 - structural and incomplete endpoint assertions are excluded.
 
 The test run completed successfully. The actual cross-dataset pair comparison remains pending because the existing normalization artifacts contain endpoint-form hashes only. The next implementation step is to produce transient pair fingerprints inside each pinned-source CI run, upload only hash-only outputs, and compare those outputs without exporting assertion JSONL.
+
+
+## Hash-only pair artifacts and reconciliation
+
+The normalizers now emit `relation-pair-hashes.json` alongside their existing aggregate previews. The general dataset normalizer records typed pair hashes and endpoint-only pair hashes grouped by dataset ID and lineage. The Etymology-DB normalizer records the same fingerprints only for rows where both endpoints are explicitly English. Etymology rows with a non-English endpoint are deliberately excluded from cross-source English lexical-pair comparison, while their source assertions and existing aggregate counts remain preserved.
+
+Both fingerprint levels include endpoint language and direction. Typed fingerprints additionally include the source relation label, endpoint POS values, and available sense identifiers. For symmetric relations, endpoint metadata is canonicalized together, including deterministic tie-breaking. No forms, definitions, or raw assertions are written to these artifacts.
+
+Run the artifact comparator after downloading both workflow artifacts:
+
+```bash
+python research/datasets/compare_relation_pair_artifacts.py \
+  --general path/to/dataset-audit/relation-pair-hashes.json \
+  --etymology path/to/etymology-db-normalization/relation-pair-hashes.json \
+  --output relation-pair-reconciliation.json
+```
+
+The comparator reports typed-pair and endpoint-pair overlap between each general source and Etymology-DB, plus a pair-overlap matrix among general sources. Endpoint-only overlap deliberately ignores relation labels, POS, and sense IDs, so it is only a queue for manual semantic reconciliation. It does not prove equivalent relation meaning or direction. Typed overlap is stricter, but still does not establish source independence or correctness.
+
+The general normalizer's lineage groups remain visible in its artifact. MorphyNet, UniMorph English derivations, and Fixie share a derivational lineage and must not be counted as independent corroboration. The Etymology-DB source is Wiktionary-derived and its README states that individual parsed rows are not validated upstream. All candidates remain unapproved. No merge, approval, or production import is performed.
+
+CI coverage:
+- `relation-pair-audit-tests.yml` tests the fingerprint helper, including directional order, symmetric canonicalization, relation-label sensitivity, language sensitivity, and structural/missing-endpoint exclusion.
+- `relation-pair-artifact-tests.yml` tests artifact validation, overlap calculations, English-only Etymology scope, and malformed-hash rejection.
+- Actual cross-dataset counts must be taken from completed normalization workflow artifacts, not inferred from the tests.

@@ -191,3 +191,6 @@ The private audit was then rerun successfully against the pinned source revision
 The audit artifact's 27,185 queue records contain only source file, row locator, source-record hash, duplicate-group hash, reason and review status. A direct artifact check found no word, definition or payload fields. The exact-payload groups remain safe to identify mechanically, but source rows and provenance are retained; no rows are deleted or merged.
 
 The audit covers all 10,993 target words: 10,894 appear in core and the remaining 99 appear in full fallback. No empty-definition rows were reported in the prior normalization preview. The current duplicate-key policy therefore leaves 1,364 target words without emitted definition assertions even though definition rows exist for them.
+
+
+The Linguabase semantic normalizer was rerun successfully in workflow run `49054718821`: 3,122,884 schema-valid assertions, zero schema failures and 27,577 locator/hash-only review items. Assertion counts were 54,393 sense labels, 1,195,453 ranked word associations, 769,764 antonym relations and 1,103,274 sense associations. The 27,577 queue records contain only dataset/version, source file, row locator, source-record hash, reason and status. No lexical forms or semantic payloads were exported. This is schema/adapter validation, not semantic truth validation.

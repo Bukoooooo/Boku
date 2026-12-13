@@ -2,7 +2,7 @@
 
 Date: 2026-12-13  
 Research branch: `research/dataset-integration-2026-12-12`  
-Latest integrated reconciliation run: `49061565381` (success; artifact inspected)
+Historical endpoint/pair comparison checkpoint: `49061565381` (success; artifact inspected); superseded for current endpoint metrics by post-CatVar-correction integrated run `49105409561`
 Earlier comparison baseline: `49049537793`  
 General dataset revision: `7251b0194967b607fb8126efce2d09b7c068e7ca`  
 Etymology-DB commit: `35bf42b83b5911e7778e3ed0d0837dc9d12537f9`
@@ -115,3 +115,7 @@ The endpoint-form and relation-pair comparisons were rerun as part of integrated
 The integrated graph changed because review-only Linguabase semantic assertions are now retained. Candidate-status graph edges remain 3,973,513; review-status graph edges are now 654,524. The refreshed graph totals and status breakdown are documented in `docs/CANDIDATE_GRAPH_AGGREGATE_AUDIT_2026-12-13.md`. The new review-only edges do not change the candidate-only endpoint/pair comparison scope.
 
 Current artifact: `boku-relation-pair-reconciliation-summary`, ID `16656025171`, GitHub digest `sha256:c5a449abe2855000ce60da6c37e8d9aed03c7265994611f4ed58ab88131a929a`. It was downloaded and inspected; it contains three aggregate-only JSON files and no lexical forms or raw source payloads.
+
+## Superseding post-CatVar-correction comparison checkpoint
+
+Use integrated workflow [49105409561](https://github.com/Bukoooooo/Boku/actions/runs/49105409561) for current graph, endpoint and relation-pair evidence. The inspected aggregate-only artifact reports 143,357 general non-target English endpoint forms and 155,998 Etymology-DB endpoint forms, with 89,101 shared (88,520 single-token and 581 multiword). Strict typed relation-pair overlap with each general source remains zero. The run's unordered/ordered endpoint overlaps remain manual-review leads only; they do not prove relation equivalence. CatVar is excluded from the current graph and fingerprint arrays pending OSL-1.1 review, so older CatVar-inclusive endpoint matrices in this document are historical comparison snapshots, not current counts. The current graph totals are 4,628,037 unique edges: 3,973,513 candidate and 654,524 review-only, with zero accepted or rejected. See `docs/NORMALIZER_PROVENANCE_AND_EXPORT_GATE_AUDIT_2026-12-13.md` for the artifact digest and complete metrics.

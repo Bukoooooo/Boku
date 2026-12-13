@@ -51,7 +51,7 @@ This is a conservative technical scope relative to the full 1.45-million-row tab
 
 1. Can IDEA.org provide the full list of 70+ structured linguistic sources, including exact title, publisher, version/revision, source URL and licence/permission for each?
 2. Which of those sources contribute to `word_families`, specifically, and which contribute only to associations, senses, definitions, topics or other tables?
-3. Does WordNet, Roget's Thesaurus, or any other third-party lexical resource contribute copied or adapted material to the `word_families` relatives list?
+3. Does WordNet, Roget's Thesaurus, or any other third-party lexical resource contribute copied or adapted material to the `word_families` relatives list? If WordNet is used, which release and how are Princeton's copyright notice and disclaimer preserved?
 4. Are the family relations generated entirely by IDEA.org's own algorithms/LLMs, or are some source relations copied, normalized, merged or inferred from third-party datasets?
 5. What rights basis allows IDEA.org to dedicate the entire published `word_families` table under CC0 1.0, including any third-party source material?
 6. Does the statement that third-party dictionary entries are excluded also cover all non-dictionary source materials with licence restrictions, and can the excluded-source list be provided?
@@ -78,4 +78,10 @@ This is a conservative technical scope relative to the full 1.45-million-row tab
 
 ## Conclusion
 
-Linguabase's CC0 declaration is clear, but its 70+ source provenance is not. The word_families table has no row-level source lineage and is described only as a merged set of morphological and etymological families. Keep the existing CC0 status and conservative core/target-anchor use, while obtaining source-to-table and rights confirmation for the third-party inputs.
+Linguabase's CC0 declaration is clear, but its 70+ source provenance is not. Its How It Was Built page calls WordNet a public-domain lexicon, while Princeton's official WordNet 3.0 licence retains Princeton copyright and requires preservation of copyright/disclaimer notices. The exact WordNet release and table-level use remain unknown. The word_families table has no row-level source lineage and is described only as a merged set of morphological and etymological families. Keep the existing CC0 status and conservative core/target-anchor use, while obtaining source-to-table and rights confirmation for the third-party inputs.
+
+## WordNet is licensed, not public-domain-dedicated (2026-12-14)
+
+Linguabase's How It Was Built page describes WordNet as a "public domain lexicon" among its 70+ reference sources. Princeton's official WordNet licensing page instead describes WordNet as unencumbered and commercially usable under a specific licence agreement. The official WordNet 3.0 licence states "WordNet 3.0 Copyright 2006 by Princeton University. All rights reserved," requires the copyright notice, disclaimer and statements to appear on all copies and modifications, and says copyright title remains with Princeton University. This is a permissive commercial-use licence, but it is not a CC0/public-domain dedication.
+
+This does not prove that WordNet 3.0 is the exact version used by Linguabase, or that WordNet contributes to the word_families table rather than another table. Linguabase does not identify the WordNet release or map its 70+ sources to tables. It does, however, make the public-domain characterization too broad if it refers to Princeton's WordNet database under the 3.0 licence. If WordNet material is included in any Linguabase table, the source licence notice and disclaimer may need to be preserved independently of the project's CC0 dedication. The exact release, table usage and notice treatment must be confirmed with IDEA.org.

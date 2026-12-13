@@ -6,7 +6,7 @@ Private source revision: `7251b0194967b607fb8126efce2d09b7c068e7ca`
 
 ## Overall progress
 
-**70% complete**
+**71% complete (estimated, after the Linguabase group-resource milestone)**
 
 This percentage measures research and pipeline readiness, not the percentage of records imported. No production import is approved or performed.
 
@@ -44,8 +44,8 @@ This percentage measures research and pipeline readiness, not the percentage of 
 ## In progress
 
 - Content-level review of the 2,758 general-normalization, 9,319 Etymology-DB, 27,577 Linguabase semantic, 27,185 Linguabase duplicate-payload, 15,295 clue, 4,606 relation and 1,786 segmentation/role review items. Their artifacts expose only hashes and source locators, so lexical review requires a controlled private-source review process; none are auto-approved. The definition normalizer now preserves all duplicate-key definition rows with separate statuses: unique rows as candidates, multiple-distinct definitions as insufficient-evidence, and exact repeated payloads as unreviewed. The general and Etymology-DB steps passed, and the Linguabase semantic normalizer has now also passed in integrated run 49058667667; candidate graph aggregation and final pair comparisons are still running.
-- Category-group structural validation passed. A new local-only group-resource normalizer now covers topic groups, full/core/loose category memberships, category-antonym groups and opposite-topic pairs. It preserves metadata, ratings, member roles and source row provenance; every record remains needs_review with audience review pending. Synthetic fixtures and schema tests pass. The pinned private-source normalization preview is running; its artifact will contain aggregate counts and locator/hash-only review items, never lexical group payloads.
-- A separate local-only clue-bundle normalizer now preserves all 26 verified clue fields, senses, sense words, raw clue values and recommendation markers. Duplicate (word, meaning) rows remain separate; all bundles are marked needs_review with audience approval pending. Its private core/full preview is running in workflow 49059699482; lexical clue JSONL is deleted before artifact upload.
+- Category-group and group-resource normalization are complete. The pinned private-source preview passed with 465,485 schema-valid resources across topic groups, core/full/loose category groups, category-antonym groups and opposite-topic pairs; zero schema failures and zero structural review-queue items. Every resource remains needs_review with audience review pending. See `docs/LINGUABASE_GROUP_RESOURCE_NORMALIZATION_AUDIT_2026-12-13.md`.
+- Clue-bundle normalization is complete. The core/full preview emitted 60,097 schema-valid bundles with zero schema failures and 17,176 locator/hash-only review items. All bundles remain needs_review and audience-review pending; no raw clue text was exported.
 - Etymology-DB endpoint-form coverage metrics and pair-level reconciliation are complete. The integrated run 49049537793 passed; the aggregate results are published at `docs/RELATION_PAIR_RECONCILIATION_RESULTS_2026-12-13.md`.
 - Final deterministic deduplication, source-lineage scoring and approved graph packaging.
 
@@ -622,3 +622,14 @@ Semantic duplicate preservation update: the Linguabase semantic normalizer now r
 ## Linguabase group-resource normalization verified
 
 Run `49060001914` passed against pinned revision `7251b0194967b607fb8126efce2d09b7c068e7ca`: 465,485 Boku-target group resources emitted and schema-validated with zero failures and zero malformed-row review items. Counts: 49,266 topic groups; 52,453 full category groups; 34,535 core category groups; 38,367 loose category groups; 144,192 category-antonym groups; 146,672 opposite-topic pairs. All remain `needs_review` with audience approval pending. The workflow did not write a lexical JSONL file; its uploaded artifact contains only aggregate counts and an empty locator/hash-only review queue.
+
+
+## Latest progress checkpoint (2026-12-13)
+
+The grouping-resource preview is now complete and documented. Workflow run [49060001914](https://github.com/Bukoooooo/Boku/actions/runs/49060001914) emitted 465,485 schema-valid resources with zero schema failures and zero structural review-queue items. This is not content or audience approval; every resource remains review-only. The human-review register and dedicated audit document have been updated.
+
+The historical MorphoSeg extra `val` file's exact SHA-256 identity and upstream historical commit are now pinned in the source manifest, and manifest CI passed in runs 49062925382 and 49063085149. It remains excluded from canonical current splits and is retained only as a separate historical research resource.
+
+The newest semantic duplicate-preservation implementation is still awaiting a fresh full-data result. Integrated reconciliation run 49061565381 and standalone semantic preview run 49061474221 remain in progress on their recorded commits. Their earlier completed semantic and graph previews are historical baselines, not verification of this newest change. Do not treat the new duplicate-preservation behavior as fully source-validated until these current runs finish and their aggregate-only artifacts are checked.
+
+Current research completion estimate: **71%**. This is a planning estimate, not a record-coverage percentage. Human/legal decisions, content review, final current-version graph verification and consolidated reporting remain outstanding. No production import, merge, deployment or `main` modification is authorized.

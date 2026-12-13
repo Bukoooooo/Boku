@@ -27,8 +27,18 @@ def compare(general, etymology):
     general_endpoints = general.get("endpoint_pair_hashes_by_source")
     if not isinstance(general_sources, dict) or not isinstance(general_endpoints, dict):
         raise ValueError("General artifact is missing source-keyed hash maps.")
-    ety_typed = load_hashes(etymology.get("typed_pair_hashes"), "Etymology typed hashes")
-    ety_endpoints = load_hashes(etymology.get("endpoint_pair_hashes"), "Etymology endpoint hashes")
+    typed_by_status = etymology.get("typed_pair_hashes_by_validation_status")
+    endpoints_by_status = etymology.get("endpoint_pair_hashes_by_validation_status")
+    if not isinstance(typed_by_status, dict) or not isinstance(endpoints_by_status, dict):
+        raise ValueError("Etymology artifact must separate relation hashes by validation status.")
+    ety_typed_by_status = {k:load_hashes(v, f"Etymology typed hashes ({k})")
+                           for k,v in typed_by_status.items()}
+    ety_endpoints_by_status = {k:load_hashes(v, f"Etymology endpoint hashes ({k})")
+                               for k,v in endpoints_by_status.items()}
+    ety_typed = ety_typed_by_status.get("candidate", set())
+    ety_endpoints = ety_endpoints_by_status.get("candidate", set())
+    ety_review_typed = set().union(*(v for k,v in ety_typed_by_status.items() if k != "candidate")) if len(ety_typed_by_status) > 1 else set()
+    ety_review_endpoints = set().union(*(v for k,v in ety_endpoints_by_status.items() if k != "candidate")) if len(ety_endpoints_by_status) > 1 else set()
     typed_by_source = {}
     endpoints_by_source = {}
     rows = {}
@@ -48,6 +58,8 @@ def compare(general, etymology):
             "etymology_endpoint_pairs": len(ety_endpoints),
             "endpoint_pair_overlap": len(endpoint_overlap),
             "endpoint_pair_jaccard": round(len(endpoint_overlap) / union, 8) if union else 0.0,
+            "review_only_typed_pair_overlap": len(typed & ety_review_typed),
+            "review_only_endpoint_pair_overlap": len(endpoints & ety_review_endpoints),
         }
     cross_general = {}
     sources = sorted(typed_by_source)
@@ -67,11 +79,16 @@ def compare(general, etymology):
         "general_source_revision": general.get("source_revision"),
         "etymology_source_commit": etymology.get("source_commit"),
         "etymology_language_scope": "English-to-English only",
+        "etymology_candidate_typed_pairs": len(ety_typed),
+        "etymology_candidate_endpoint_pairs": len(ety_endpoints),
+        "etymology_review_typed_pairs": len(ety_review_typed),
+        "etymology_review_endpoint_pairs": len(ety_review_endpoints),
         "comparison_by_general_source": rows,
         "cross_general_source_overlap": cross_general,
         "interpretation": [
             "Typed-pair overlap requires matching endpoint hashes, endpoint languages, relation label, direction, POS, and available sense identifiers.",
             "Endpoint-pair overlap ignores relation label, POS, and sense identifiers but preserves endpoint languages and source direction.",
+            "Primary Etymology overlaps include only validation status candidate. Conflict and insufficient-evidence overlaps are reported separately as review-only.",
             "Endpoint-pair overlap is only a manual review lead, not proof that two labels have equivalent meanings.",
             "No source lineage is treated as independent corroboration merely because it appears under multiple dataset IDs.",
             "No candidate is approved, merged, or imported into Boku."

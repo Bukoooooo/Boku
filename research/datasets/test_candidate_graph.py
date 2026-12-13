@@ -34,6 +34,13 @@ class CandidateGraphTests(unittest.TestCase):
         self.assertEqual(a["subject"]["normalized_form"],b["subject"]["normalized_form"])
         self.assertEqual(build_graph([a,b])["counts"]["unique_candidate_edges"],2)
 
+    def test_source_pos_differences_do_not_silently_merge_edges(self):
+        a=assertion("a1","source")
+        b=assertion("b1","other")
+        a["subject"]["source_pos"]=["NN"]
+        b["subject"]["source_pos"]=["VB"]
+        self.assertEqual(build_graph([a,b])["counts"]["unique_candidate_edges"],2)
+
     def test_source_evidence_and_etymology_are_preserved(self):
         a=assertion("a1","etymology",kind="etymology",relation="compound_of")
         a["evidence"]={"source_fields":{"term_id":"123","reltype":"compound_of","position":2},

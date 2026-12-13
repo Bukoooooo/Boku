@@ -9,6 +9,7 @@ on:
       - "research/datasets/normalize_dataset_assertions.py"
       - "research/datasets/source_export_policy.py"
       - "research/datasets/normalize_etymology_db.py"
+      - "research/datasets/normalize_linguabase_semantics.py"
       - "research/datasets/audit_relation_pair_hashes.py"
       - "research/datasets/compare_relation_pair_artifacts.py"
       - "research/datasets/compare_candidate_endpoint_hashes.py"
@@ -60,17 +61,26 @@ jobs:
         run: python research/datasets/normalize_dataset_assertions.py
       - name: Normalize Etymology-DB locally
         run: python research/datasets/normalize_etymology_db.py --jsonl etymology-db-normalization/normalized-assertions.jsonl
+      - name: Normalize Linguabase semantic relations locally
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python research/datasets/normalize_linguabase_semantics.py --self-test
+          python research/datasets/normalize_linguabase_semantics.py --jsonl dataset-audit/linguabase-semantic-assertions.jsonl
       - name: Build local aggregate candidate graph audit
         run: |
           python research/datasets/audit_candidate_graph_aggregate.py \
             --input dataset-audit/normalized-assertions.jsonl \
             --input etymology-db-normalization/normalized-assertions.jsonl \
+            --input dataset-audit/linguabase-semantic-assertions.jsonl \
             --excluded-source "catvar: withheld pending OSL-1.1 review" \
             --output candidate-graph-aggregate.json
           rm -f dataset-audit/normalized-assertions.jsonl
           rm -f etymology-db-normalization/normalized-assertions.jsonl
+          rm -f dataset-audit/linguabase-semantic-assertions.jsonl
           test ! -e dataset-audit/normalized-assertions.jsonl
           test ! -e etymology-db-normalization/normalized-assertions.jsonl
+          test ! -e dataset-audit/linguabase-semantic-assertions.jsonl
       - name: Compare candidate endpoint forms locally
         run: |
           python research/datasets/compare_candidate_endpoint_hashes.py \

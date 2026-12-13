@@ -699,7 +699,7 @@ The repaired grouping-table audit rerun [49044959046](https://github.com/Bukoooo
 
 ## Private-review validator hard-link protection (2026-12-13)
 
-A further filesystem safety gap was closed: a summary path that is a distinct hard link to the private input JSONL or schema is now rejected using same-file identity checks, in addition to resolved-path checks for direct paths and symlinks. A dedicated hard-link collision test confirms that both path names retain the original bytes. GitHub Actions run [49070205959](https://github.com/Bukoooooo/Boku/actions/runs/49070205959) passed all 12 validator tests (0.339 seconds). This is tooling safety only; no private review decisions were created or approved.
+A further filesystem safety gap was closed: a summary path that is a distinct hard link to the private input JSONL or schema is now rejected using same-file identity checks, in addition to resolved-path checks for direct paths and symlinks. A dedicated hard-link collision test confirms that both path names retain the original bytes. GitHub Actions run [49070449353](https://github.com/Bukoooooo/Boku/actions/runs/49070449353) passed all 12 validator tests (0.675 seconds), including hard-link collisions for both the input JSONL and schema. This is tooling safety only; no private review decisions were created or approved.
 
 
 ## Current branch-isolation recheck (2026-12-13)

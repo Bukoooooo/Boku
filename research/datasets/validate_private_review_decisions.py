@@ -148,12 +148,17 @@ def main() -> int:
     if args.source_queue is not None:
         try:
             source_rows = set()
+            seen_source_locators = set()
             for raw in load_items(args.source_queue):
                 item = normalize_item(raw, args.dataset_id, args.dataset_version)
-                source_rows.add((
+                locator_identity = (
                     item["dataset_id"], item["dataset_version"], item["source_file"],
-                    item["source_record_locator"], item["source_record_hash"],
-                ))
+                    item["source_record_locator"],
+                )
+                if locator_identity in seen_source_locators:
+                    raise ValueError("duplicate source-row identity in original queue")
+                seen_source_locators.add(locator_identity)
+                source_rows.add((*locator_identity, item["source_record_hash"]))
         except (OSError, ValueError) as exc:
             parser.error(f"invalid --source-queue: {exc}")
     summary, validation_errors = validate_decisions(records, schema, source_rows)

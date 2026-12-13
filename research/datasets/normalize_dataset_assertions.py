@@ -9,6 +9,10 @@ import argparse, csv, hashlib, json, os, re
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+try:
+    from research.datasets.safe_output_path import ensure_distinct_output_path
+except ModuleNotFoundError:
+    from safe_output_path import ensure_distinct_output_path
 import pyarrow.parquet as pq
 from huggingface_hub import HfApi, hf_hub_download
 from jsonschema import Draft202012Validator
@@ -203,6 +207,17 @@ review_items = []
 seen_ids = set()
 target_affixes = set()
 out_path = os.environ.get("ASSERTION_JSONL")
+if out_path:
+    protected_output_inputs = [
+        "vocabulary.json", "word-families.json", "schemas/dataset-assertion.schema.json",
+        OUT / "normalization-review-queue.json", OUT / "candidate-form-hashes.json",
+        OUT / "relation-pair-hashes.json", OUT / "normalization-preview.json",
+        OUT / "normalization-preview.md",
+    ]
+    try:
+        out_path = str(ensure_distinct_output_path(out_path, protected_output_inputs))
+    except ValueError as error:
+        raise SystemExit(f"Unsafe ASSERTION_JSONL output path: {error}")
 out_handle = open(out_path, "w", encoding="utf-8") if out_path else None
 
 def flag_review(dataset, path, row_no, raw, reason):

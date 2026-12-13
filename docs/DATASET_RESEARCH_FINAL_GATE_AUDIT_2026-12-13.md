@@ -141,3 +141,14 @@ This supersedes earlier references in this document to integrated runs 490763554
 ## Branch isolation refresh (2026-12-13)
 
 After the latest documentation updates, the live compare is **1,366 commits ahead and 36 behind** `main` (diverged). This count supersedes earlier branch-count snapshots in this document. The research branch remains `research/dataset-integration-2026-12-12`; no merge, rebase, deployment, production import or `main` write occurred.
+
+
+## Latest branch isolation and research evidence refresh (2026-12-13)
+
+Live compare after this documentation pass: **1,384 commits ahead and 36 behind** `main`, status `diverged`. The branch remains `research/dataset-integration-2026-12-12`; no merge, rebase, deployment, production import or `main` write occurred.
+
+The current integrated checkpoint remains successful run [49105409561](https://github.com/Bukoooooo/Boku/actions/runs/49105409561), with its aggregate-only artifact inspected. The focused CatVar/export-policy workflow [49105409547](https://github.com/Bukoooooo/Boku/actions/runs/49105409547) also passed. CatVar is excluded from graph JSONL and fingerprint arrays; no runtime override exists.
+
+The WordNet evidence review now distinguishes WordNet 3.1 data from the title of Princeton's published WordNet 3.0 license text. Princeton's official license page says that license is supplied as the LICENSE file in any downloaded version. This supports the current upstream pairing, but no formal rights-status change was made.
+
+Overall project estimate remains **80%**. Automated research gates remain **10/10 passed**; controlled human review, rights/distribution decisions and product-owner approvals remain separate outstanding dependencies.

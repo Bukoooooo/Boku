@@ -1,4 +1,4 @@
-import unittest
+import unittest, hashlib, json
 from research.datasets.linguabase_duplicate_payload_logic import analyze_duplicate_group
 
 def rows(*payloads):
@@ -40,6 +40,12 @@ class LinguabaseDuplicatePayloadLogicTests(unittest.TestCase):
     def test_topics_are_preserved_as_distinct_group_candidates(self):
         result=self.analyze("topics",[{"members":["a"]},{"members":["b"]}],["members"])
         self.assertIn("preserve each source row as a separate group candidate",result["queue"][0]["reason"])
+
+    def test_duplicate_key_hash_is_stable_and_key_only(self):
+        result=self.analyze("vocabulary",[{"score":1},{"score":2}],["score"])
+        expected=hashlib.sha256(json.dumps({"key_columns":["word"],"key":("bank",)},
+            ensure_ascii=False,sort_keys=True,default=str,separators=(",",":")).encode("utf-8")).hexdigest()
+        self.assertEqual(result["queue"][0]["duplicate_key_hash"],expected)
 
     def test_queue_has_no_raw_payload_or_key_values(self):
         result=self.analyze("associations",[{"items":["secret-word"]},{"items":["other-secret"]}],["items"])

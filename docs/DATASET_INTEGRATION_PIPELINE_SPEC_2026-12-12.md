@@ -248,3 +248,6 @@ The graph audit excludes CatVar assertions from JSONL while retaining CatVar in 
 
 
 Lineage-count interpretation: graph metrics now use `distinct_lineage_group_count`, not an `independent_lineage_count`. A distinct lineage group is a provenance partition only. It does not establish statistical or historical independence when two datasets share an upstream corpus such as Wiktionary.
+
+
+Source-POS identity refinement: exact graph edge identity now includes each endpoint's source POS tags as well as Boku POS. Assertions with different source POS analyses are not silently merged; symmetric relations canonicalize the endpoint and its source POS metadata together.

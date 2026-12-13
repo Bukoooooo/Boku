@@ -6,8 +6,10 @@ const test = require('node:test');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 
 test('mobile navigation uses the complete top header navigator only', () => {
-  const nav = html.match(/<div class="navtabs header-nav">([\\s\\S]*?)<\\/div><\\/div>/);
-  assert.ok(nav, 'the header navigator exists');
+  const navStart = html.indexOf('<div class="navtabs header-nav">');
+  const navEnd = html.indexOf('</div></div>', navStart);
+  assert.ok(navStart >= 0 && navEnd > navStart, 'the header navigator exists');
+  const nav = html.slice(navStart, navEnd);
   for (const id of ['tabWords', 'tabTopics', 'tabReading', 'tabBrowse', 'tabBuild', 'tabPartPractice', 'tabTransform', 'tabCheat', 'addToggle']) {
     assert.ok(nav.includes('id="' + id + '"'), id + ' must be available in the top navigator');
   }

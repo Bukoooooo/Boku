@@ -288,7 +288,8 @@ def emit(assertion):
                         candidate_form_single_token_hashes_by_source_kind[source_kind].add(form_hash)
                         candidate_form_single_token_hashes_by_kind[assertion_kind].add(form_hash)
     if write_jsonl:
-        out_handle.write(json.dumps(assertion, ensure_ascii=False) + "\n")
+        out_handle.write(json.dumps(assertion, ensure_ascii=False) + "
+")
 
 def morphynet():
     path = "MorphyNet/MorphyNet/eng.derivational.v1.tsv"
@@ -870,7 +871,8 @@ def catvar_family_candidates():
                         source_metrics["catvar_cluster_edges_out_of_scope"]+=1
                         continue
                     source_metrics["catvar_cluster_edges_in_scope"]+=1
-                    raw=line.rstrip("\n")
+                    raw=line.rstrip("
+")
                     emit(make_assertion("catvar",path,
                         f"{row_no}:member:{member_index}",raw,"family_candidate",anchor,
                         object_form=word,
@@ -934,25 +936,29 @@ def main():
         "note":"Aggregate-only by default. Assertions are unreviewed candidates and are not imported into Boku production data."
     }
     (OUT/"normalization-review-queue.json").write_text(
-        json.dumps({"source_revision":revision,"items":review_items},indent=2,ensure_ascii=False)+"\n",
+        json.dumps({"source_revision":revision,"items":review_items},indent=2,ensure_ascii=False)+"
+",
         encoding="utf-8")
     (OUT/"candidate-form-hashes.json").write_text(json.dumps({
         "source_revision":revision,
         "scope":NORMALIZATION_SCOPE,
         "target_word_count":len(TARGET_WORDS),
-        "hash_algorithm":"sha256(normalized_form)",\n        "fingerprint_policy":"Only explicit audited dataset/assertion-kind pairs; unreviewed and unknown sources are omitted.",
+        "hash_algorithm":"sha256(normalized_form)",
+        "fingerprint_policy":"Only explicit audited dataset/assertion-kind pairs; unreviewed and unknown sources are omitted.",
         "unique_non_target_forms_union":sorted(candidate_form_hashes_union),
         "unique_non_target_forms_by_source_and_kind":{
             key:sorted(values) for key,values in sorted(candidate_form_hashes_by_source_kind.items())
         },
         "single_token_non_target_forms_union":sorted(set().union(*candidate_form_single_token_hashes_by_source_kind.values()) if candidate_form_single_token_hashes_by_source_kind else set()),
         "multiword_non_target_forms_union":sorted(set().union(*candidate_form_multiword_hashes_by_source_kind.values()) if candidate_form_multiword_hashes_by_source_kind else set())
-    },indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    },indent=2,ensure_ascii=False)+"
+",encoding="utf-8")
     (OUT/"relation-pair-hashes.json").write_text(json.dumps({
         "schema_version":"1.0.0",
         "source_revision":revision,
         "scope":NORMALIZATION_SCOPE,
-        "hash_algorithm":"sha256",\n        "fingerprint_policy":"Only explicit audited dataset/assertion-kind pairs; unreviewed and unknown sources are omitted.",
+        "hash_algorithm":"sha256",
+        "fingerprint_policy":"Only explicit audited dataset/assertion-kind pairs; unreviewed and unknown sources are omitted.",
         "relation_pair_counts_by_source_and_kind":dict(sorted(relation_pair_counts_by_source_kind.items())),
         "lineage_group_by_source":dict(sorted(relation_pair_lineage_by_source.items())),
         "unique_typed_relation_pairs_by_source":{k:len(v) for k,v in sorted(relation_pair_hashes_by_source.items())},
@@ -961,8 +967,10 @@ def main():
         "endpoint_pair_hashes_by_source":{k:sorted(v) for k,v in sorted(endpoint_pair_hashes_by_source.items())},
         "unordered_endpoint_pair_hashes_by_source":{k:sorted(v) for k,v in sorted(unordered_endpoint_pair_hashes_by_source.items())},
         "language_policy":"All assertion endpoint languages are included in both typed and endpoint-pair fingerprints."
-    },indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-    (OUT/"normalization-preview.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    },indent=2,ensure_ascii=False)+"
+",encoding="utf-8")
+    (OUT/"normalization-preview.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"
+",encoding="utf-8")
     lines=["# Dataset normalization preview","",
            f"- Source revision: {revision}",
            f"- Normalization scope: {NORMALIZATION_SCOPE}",
@@ -976,7 +984,9 @@ def main():
     lines += ["","## Review queue", "", f"- Items requiring source-row review: {len(review_items):,}", "",
               "The companion JSON queue contains dataset version, file, row locator, source-row hash and reason, but no source word forms.", "",
               "No candidates are automatically accepted. Output contains aggregate counts only unless ASSERTION_JSONL is explicitly set."]
-    (OUT/"normalization-preview.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+    (OUT/"normalization-preview.md").write_text("
+".join(lines)+"
+",encoding="utf-8")
     print(f"Normalized {sum(counts.values()):,} candidate assertions; {sum(issues.values()):,} parser issues.")
 if __name__ == "__main__":
     main()

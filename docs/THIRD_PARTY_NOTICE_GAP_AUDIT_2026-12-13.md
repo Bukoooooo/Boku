@@ -47,3 +47,8 @@ Recommended documentation action after that rights check: include attribution fo
 5. Keep CC BY-SA 3.0 and OSL 1.1 dataset partitions separately attributed; this report does not clear those sources for redistribution.
 
 The CMU and top-English notices were added to `THIRD_PARTY_NOTICES.md` on the research branch after verification. No third-party source data or production dictionary content was changed.
+
+
+### WordNet release/licence reconciliation
+
+The `moos/wordnet-db` README explicitly says the package contains WordNet 3.1 core database files (and shows library version 3.1.13), while the repository's bundled `LICENSE` is headed **WordNet Release 3.0** and reproduces the Princeton University WordNet 3.0 notice. The package README says the package code is MIT and points to the separate Princeton notice for the data. Boku uses the WordNet lexical index data, not the package code as a separately distributed software dependency. Keep the data under the Princeton notice, do not apply the package MIT licence to the database, and request confirmation from the source maintainer or rights reviewer about the 3.1 data/3.0 notice pairing. The discrepancy remains open.

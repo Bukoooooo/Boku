@@ -238,3 +238,10 @@ A local-only builder is implemented in `research/datasets/build_candidate_graph.
 Each graph edge retains all contributing source assertion IDs, source row locators/hashes, dataset versions, source POS labels, complete source evidence/source_fields, Etymology-DB context where present, licenses, attribution IDs and lineage groups. Independent evidence is counted by distinct lineage group, not by dataset ID or row count. The builder rejects conflicting payloads sharing an assertion ID and never approves edges.
 
 Because graph output contains lexical forms and provenance, the CLI refuses to run unless `--allow-lexical-output` is explicitly supplied. The script is tested on synthetic fixtures only; no real lexical JSONL or candidate graph has been exported, committed or imported into Boku. Any real run must occur in a controlled private review workspace after the release and audience gates are resolved.
+
+
+## Streaming aggregate candidate graph audit
+
+The integrated reconciliation workflow now writes normalized assertion JSONL only to the ephemeral GitHub runner workspace, then streams those private files into `audit_candidate_graph_aggregate.py`, which uses temporary SQLite tables to deduplicate exact typed edges and count source datasets, license IDs, unique source records and independent lineage groups. The output report contains aggregate counts only. Both raw JSONL files are explicitly deleted before artifact upload, and the workflow checks that the paths no longer exist.
+
+The graph audit excludes CatVar assertions from JSONL while retaining CatVar in the aggregate normalizer metrics and hash-only relation comparisons. This preserves the OSL-1.1 release gate without discarding the source from internal research counts. The integrated workflow uploads only the aggregate graph report, endpoint-form overlap report and relation-pair reconciliation report. No lexical graph, raw JSONL, forms or definitions are uploaded.

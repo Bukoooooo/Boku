@@ -36,6 +36,8 @@ This percentage measures research and pipeline readiness, not the percentage of 
 - Linguabase clues core/full coverage and quality audit completed and artifact verified: 10,893 core target words, 10,992 full, one missing from both; 15,295 locator/hash-only duplicate/outlier review items.
 
 - Consolidated locator/hash-only review queue index published at `docs/DATASET_REVIEW_QUEUE_INDEX_2026-12-13.md`; queue totals are separate scopes and must not be added together.
+- Research-only clue-bundle and group-resource JSON Schemas added with passing fixture CI; no clue text or group payloads exported.
+- Hash-only relation-pair fingerprinting, candidate/review status separation, ordered/unordered pair comparison, and lineage-aware overlap reporting added. Integrated workflow publishes aggregate counts only.
 
 - Separate from dataset research, the current `main` branch WordCard foundation checks and GitHub Pages build/deployment both passed (runs `49040362681` and `49040414429`); the research branch remains unmerged.
 
@@ -43,7 +45,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 
 - Content-level review of the 2,758 general-normalization, 9,319 Etymology-DB, 27,577 Linguabase semantic, 27,185 Linguabase duplicate-payload, 15,295 clue, 4,606 relation and 1,786 segmentation/role review items. Their artifacts expose only hashes and source locators, so lexical review requires a controlled private-source review process; none are auto-approved.
 - Category-group structural validation passed. The full, core and loose category member fields all parse; core/loose are separate tighter/looser membership views, not guaranteed literal subsets or supersets. Target coverage is measured independently for all three. Category-antonym and opposite-pair target coverage is also verified.
-- Finish Etymology-DB endpoint-form coverage metrics and reconcile its separate preview with the general candidate graph without mixing source lineages.
+- Etymology-DB endpoint-form coverage metrics are complete (155,998 unique non-target English forms). Pair-level reconciliation with general datasets is running in the integrated workflow; only aggregate overlap counts will be published.
 - Final deterministic deduplication, source-lineage scoring and approved graph packaging.
 
 ## Blockers and unresolved decisions
@@ -54,7 +56,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 4. **License release gate:** CC BY-SA 3.0 and OSL 1.1 obligations need legal review; Boku has no repository LICENSE file, and existing third-party notices omit Simple English Dictionary MIT and top-English word-list CC BY 3.0 attributions identified in README. Preserve source licenses and attribution per assertion; do not assume a combined graph can be relicensed.
 5. **MorphoSeg provenance:** the extra val file remains excluded because it is not an official v7 split and its separate source/release is unverified.
 6. **Segmentation/derivation classification:** Fixie class ambiguity, shared-lineage MorphyNet/Fixie/UniMorph conflicts and the 1,786 Fixie/MorphoSeg review items require human review.
-7. **Grouping resources:** topics, categories, category antonyms and opposite pairs are not yet normalized into a group-resource model. Preserve audience/content ratings and model-estimated quality metadata; do not convert topic-level opposition into lexical antonym edges.
+7. **Grouping resources:** research-only group-resource and clue-bundle schemas are now defined and tested. Extraction/normalization adapters remain deferred until audience policy and source-row review are approved. Preserve audience/content ratings and model-estimated quality metadata; do not convert topic-level opposition into lexical antonym edges.
 
 ## Safety state
 

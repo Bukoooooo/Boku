@@ -13,7 +13,7 @@ REVISION="7251b0194967b607fb8126efce2d09b7c068e7ca"
 REPO="Gwizdo/Boku-Datasets"
 SOURCE_URL="https://huggingface.co/datasets/Gwizdo/Boku-Datasets"
 LICENCE="CC0-1.0"
-ATTRIBUTION="Linguabase"
+ATTRIBUTION="Linguabase project (provenance retained internally)"
 LINEAGE="linguabase"
 CLUE_COLUMNS=(
  "clue_W1","clue_W2","clue_W3","clue_W4","clue_W5","clue_SYN","clue_DEF",

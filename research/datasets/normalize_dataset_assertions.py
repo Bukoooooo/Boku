@@ -183,6 +183,7 @@ candidate_form_hashes_union = set()
 relation_pair_hashes_by_source = defaultdict(set)
 relation_pair_hashes_by_lineage = defaultdict(set)
 endpoint_pair_hashes_by_source = defaultdict(set)
+unordered_endpoint_pair_hashes_by_source = defaultdict(set)
 relation_pair_counts_by_source_kind = Counter()
 relation_pair_lineage_by_source = {}
 candidate_form_multiword_hashes_by_source_kind = defaultdict(set)
@@ -235,6 +236,7 @@ def emit(assertion):
         relation_pair_lineage_by_source[pair["source_id"]] = pair["lineage_group"]
         relation_pair_hashes_by_lineage[pair["lineage_group"]].add(pair["pair_hash"])
         endpoint_pair_hashes_by_source[pair["source_id"]].add(pair["pair_only_hash"])
+        unordered_endpoint_pair_hashes_by_source[pair["source_id"]].add(pair["unordered_pair_hash"])
         relation_pair_counts_by_source_kind[pair["source_id"] + ":" + pair["assertion_kind"]] += 1
     if assertion_kind in {"derivation","inflection","family_candidate"}:
         form = norm(assertion.get("object",{}).get("normalized_form"))
@@ -897,6 +899,7 @@ def main():
         "unique_typed_relation_pairs_by_lineage":{k:len(v) for k,v in sorted(relation_pair_hashes_by_lineage.items())},
         "typed_pair_hashes_by_source":{k:sorted(v) for k,v in sorted(relation_pair_hashes_by_source.items())},
         "endpoint_pair_hashes_by_source":{k:sorted(v) for k,v in sorted(endpoint_pair_hashes_by_source.items())},
+        "unordered_endpoint_pair_hashes_by_source":{k:sorted(v) for k,v in sorted(unordered_endpoint_pair_hashes_by_source.items())},
         "language_policy":"All assertion endpoint languages are included in both typed and endpoint-pair fingerprints."
     },indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     (OUT/"normalization-preview.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")

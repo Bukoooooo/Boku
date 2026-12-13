@@ -1601,9 +1601,9 @@ body.blue-graphite :focus-visible{outline-color:#05AFF2}
 
 
 /* Hybrid workspace: full-width header over left navigation, central work area and right tools rail. */
-body.layout-hybrid{display:grid;grid-template-columns:224px minmax(0,1fr) 304px;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"header header header" "left main side";align-items:start;column-gap:0;min-height:100vh;padding:0}
+body.layout-hybrid{display:grid;grid-template-columns:224px minmax(0,1fr) 304px;grid-template-rows:auto auto;grid-template-areas:"header header header" "left main side";align-items:stretch;column-gap:0;min-height:0;padding:0}
 body.layout-hybrid>header{grid-area:header;position:relative;z-index:30;width:100%;height:auto;overflow:visible}
-body.layout-hybrid>.header-nav{grid-area:left;display:block;position:sticky;top:0;align-self:start;width:100%;max-height:calc(100vh - 12px);overflow-y:auto;margin:0;padding:18px 13px 16px;border:0;border-right:1px solid var(--line);border-radius:0;background:color-mix(in srgb,var(--panel) 92%,transparent)}
+body.layout-hybrid>.header-nav{grid-area:left;display:block;position:relative;top:auto;align-self:stretch;width:100%;height:auto;max-height:none;overflow:visible;margin:0;padding:18px 13px 16px;border:0;border-right:1px solid var(--line);border-radius:0;background:color-mix(in srgb,var(--panel) 92%,transparent)}
 body.layout-hybrid>.header-nav .navtabs-main{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:100%;overflow:visible}
 body.layout-hybrid>.header-nav .navtabs-main button{display:block;width:100%;min-width:0;min-height:38px;padding:8px 10px;text-align:left;white-space:normal;font-size:12px}
 body.layout-hybrid>.header-nav #addToggle{margin:8px 0 0;text-align:center}
@@ -1611,7 +1611,7 @@ body.layout-hybrid>.header-nav .header-word-search{max-width:none;margin:16px 0 
 body.layout-hybrid>.header-nav .header-word-search input{width:100%}
 body.layout-hybrid>main{grid-area:main;min-width:0;width:100%;max-width:none;margin:0;padding:24px clamp(20px,2.2vw,34px) 22px}
 body.layout-hybrid .home-primary{width:100%;max-width:1280px;margin:0 auto}
-body.layout-hybrid>.layout-side-panel{grid-area:side;display:flex;flex-direction:column;align-self:start;min-width:0;width:100%;height:auto;max-height:calc(100vh - 12px);overflow-y:auto;gap:9px;padding:13px 12px;background:color-mix(in srgb,var(--panel) 92%,transparent);border-left:1px solid var(--line)}
+body.layout-hybrid>.layout-side-panel{grid-area:side;display:flex;flex-direction:column;align-self:stretch;min-width:0;width:100%;height:auto;min-height:0;max-height:none;overflow:visible;gap:9px;padding:13px 12px;background:color-mix(in srgb,var(--panel) 92%,transparent);border-left:1px solid var(--line)}
 body.layout-hybrid .side-panel-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:2px 2px 8px;border-bottom:1px solid var(--line)}
 body.layout-hybrid .side-panel-heading strong{font-size:15px;letter-spacing:.2px}
 body.layout-hybrid .side-panel-heading span{font-size:9px;font-weight:800;letter-spacing:1.1px;color:var(--accent)}

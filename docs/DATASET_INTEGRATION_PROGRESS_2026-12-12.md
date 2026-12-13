@@ -959,3 +959,10 @@ Two additional source-level clarifications were recorded on the research branch:
 2. **Google Books Ngram / top-English lists:** the pinned top-English README identifies Google Books Ngram English 2012 data and licenses its compilation under CC BY 3.0. Google's official Ngram Viewer documentation states that Ngram Viewer graphs and data may be freely used for any purpose, with acknowledgement appreciated. The manifest evidence and active notice now retain both the compilation attribution and Google source acknowledgement. The rights status was not changed. The refreshed manifest/notice checks passed on [run 49116924434](https://github.com/Bukoooooo/Boku/actions/runs/49116924434) and [run 49116940797](https://github.com/Bukoooooo/Boku/actions/runs/49116940797).
 
 These findings improve source-level evidence and notice accuracy only. They do not constitute legal clearance, select a distribution model, approve human linguistic review, or change the research-only boundary. No production import, merge, deployment, or `main`-branch change occurred.
+
+
+## Legacy notice-validator reconciliation (2026-12-13)
+
+The current legacy rights-state table is now explicitly restated in the notice-gap audit. Its earlier historical table had left `syllpos` labelled `notice_present` after the source-chain correction; the superseding current state is `data_chain_rights_confirmation_required` for Brown-derived wordlists, with the MIT code notice still present. All test fixtures were aligned with the gated state, and [workflow 49117094790](https://github.com/Bukoooooo/Boku/actions/runs/49117094790) passed the manifest validator and tests.
+
+The legacy notice validator now additionally requires the top-English notice to retain both the Google Ngram 2012 dataset identifier and the Google Books Ngram Viewer acknowledgement, not merely the CC BY compilation notice. The existing marker-removal regression test automatically checks each newly required marker. This is an attribution-integrity safeguard, not rights clearance.

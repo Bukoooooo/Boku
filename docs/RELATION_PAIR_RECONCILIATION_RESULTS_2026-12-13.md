@@ -100,3 +100,8 @@ The pairwise matrix above uses the general normalizer's morphology/family/WordNe
 
 
 The candidate endpoint-form union and overlap figures in this report also exclude Linguabase's separately normalized semantic tables. They include Linguabase family candidates from the general normalizer, but not the 3,068,491 semantic relation assertions described in the review triage report. Those semantic relation endpoints enter the integrated candidate graph audit, not this endpoint-form hash comparison. Do not interpret the 210,989 union as a count across every semantic resource in all eight datasets.
+
+
+## Integrated graph aggregation follow-up
+
+The later full integrated run `49058667667` also built the graph aggregate from 4,040,248 graph-eligible assertions, producing 3,982,766 unique exact edges. It found zero exact cross-source edge overlap and no mixed-licence edge sets. The full source/lineage/licence counts and review-status breakdown are documented in `docs/CANDIDATE_GRAPH_AGGREGATE_RESULTS_2026-12-13.md`. This follow-up does not change the interpretation of endpoint overlap: unordered pairs remain manual-review leads only.

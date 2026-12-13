@@ -1,7 +1,7 @@
 """Regression tests for immutable Etymology-DB release verification."""
 import unittest
 
-from research.datasets.inspect_etymology_db_release import (
+from research.datasets.etymology_release_integrity import (
     EXPECTED_BYTES,
     EXPECTED_SHA256,
     verify_download,

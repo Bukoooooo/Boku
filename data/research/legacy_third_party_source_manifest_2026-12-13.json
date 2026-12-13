@@ -108,13 +108,13 @@
       "reviewed_revision": "9e5cbc56523450c50d6655c8ba47bcb9fabf7935",
       "license": "Princeton WordNet licence",
       "license_uri": "https://wordnet.princeton.edu/license-and-commercial-use",
-      "license_evidence": "Existing Boku notice reproduces Princeton WordNet 3.0 licence text; GitHub API metadata returns NOASSERTION.",
+      "license_evidence": "Upstream README identifies bundled database files as WordNet 3.1; upstream LICENSE is headed WordNet Release 3.0; Princeton's official license page says the license file is supplied with downloaded WordNet versions. Qualified rights review remains pending.",
       "use_in_boku": "WordNet lexical POS data",
       "rights_status": "release_version_reconciliation_required",
       "notes": [
-        "Boku README identifies WordNet 3.1 while current notice text is WordNet Release 3.0.",
-        "Confirm exact data release and ensure the correct upstream notice is retained.",
-        "The package's own MIT licence is distinct from the bundled WordNet database licence; do not apply MIT to the data."
+        "Boku identifies the POS data as WordNet 3.1; reviewed upstream wordnet-db revision identifies 3.1 database files and supplies Princeton's WordNet Release 3.0 license text.",
+        "Princeton's official license page says the license file is supplied with downloaded WordNet versions; evidence supports this pairing but does not constitute formal rights clearance.",
+        "Keep the Princeton data notice; the wrapper package MIT licence applies to package code only, not the database."
       ],
       "package_code_license": "MIT (wordnet-db package code only)",
       "data_license_evidence": "wordnet-db README identifies bundled database files as WordNet 3.1; its LICENSE file is headed WordNet Release 3.0 and reproduces the Princeton University WordNet 3.0 notice.",

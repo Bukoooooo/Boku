@@ -115,6 +115,36 @@ class VerifyPrivateBatchesTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "item count"):
                 verify_batch_directory(directory)
 
+    def test_non_string_batch_status_is_rejected_cleanly(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = self.make_directory(Path(tmp))
+            path = directory / "batch-0001.jsonl"
+            record = json.loads(path.read_text().splitlines()[0])
+            record["status"] = []
+            path.write_text(json.dumps(record) + "\\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "batch item status"):
+                verify_batch_directory(directory)
+
+    def test_non_string_batch_hash_is_rejected_cleanly(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = self.make_directory(Path(tmp))
+            path = directory / "batch-0001.jsonl"
+            record = json.loads(path.read_text().splitlines()[0])
+            record["source_record_hash"] = []
+            path.write_text(json.dumps(record) + "\\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "batch item digest"):
+                verify_batch_directory(directory)
+
+    def test_malformed_manifest_descriptor_metadata_is_rejected_cleanly(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = self.make_directory(Path(tmp))
+            path = directory / "manifest.json"
+            manifest = json.loads(path.read_text())
+            manifest["batches"][0]["dataset_id"] = []
+            path.write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "batch descriptor metadata"):
+                verify_batch_directory(directory)
+
     def test_tampered_batch_hash_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             directory = self.make_directory(Path(tmp))

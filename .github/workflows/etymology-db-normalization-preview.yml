@@ -43,6 +43,5 @@ jobs:
             etymology-db-normalization/normalization-preview.json
             etymology-db-normalization/normalization-preview.md
             etymology-db-normalization/normalization-review-queue.json
-            etymology-db-normalization/candidate-form-hashes.json
           if-no-files-found: error
           retention-days: 30

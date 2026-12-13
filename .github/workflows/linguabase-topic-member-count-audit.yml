@@ -1,0 +1,40 @@
+name: Linguabase topic member-count audit
+
+on:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/linguabase_topic_member_logic.py"
+      - "research/datasets/test_linguabase_topic_member_logic.py"
+      - "research/datasets/audit_linguabase_topic_member_counts.py"
+      - ".github/workflows/linguabase-topic-member-count-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install audit dependencies
+        run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30" "pyarrow>=18"
+      - name: Run topic member-count tests
+        run: python -m unittest research.datasets.test_linguabase_topic_member_logic -v
+      - name: Audit target topic member counts without exporting content
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/audit_linguabase_topic_member_counts.py
+      - name: Upload aggregate and locator-only audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: linguabase-topic-member-count-audit
+          path: linguabase-topic-member-audit/*
+          if-no-files-found: error
+          retention-days: 30

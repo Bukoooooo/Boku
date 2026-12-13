@@ -97,3 +97,27 @@ The current policy is stricter than the historical wording in earlier sections o
 Use run 49105409561 as the current integrated graph checkpoint: 4,628,037 unique edges, 3,973,513 candidate and 654,524 review-only, zero accepted/rejected. Strict typed relation-pair overlap with each general source is zero. The 89,101 endpoint-form overlap is a manual-review lead only, not evidence of relation equivalence. Any older graph counts or workflow IDs elsewhere in this document are historical snapshots, not current results.
 
 No licence status was upgraded, no rights conclusion was made, and no distribution model was selected. The research-only boundary remains in force.
+
+
+## WordNet 3.1 data / 3.0 notice evidence refresh (2026-12-13)
+
+A direct source-file comparison now narrows the existing WordNet discrepancy:
+
+- Boku `main:word-metadata.json` identifies the POS source as Princeton WordNet **3.1** in both `_sources.partsOfSpeech` and `_sources.partsOfSpeechWordNet` (file blob `e81eab01d0dd5ba106d930a83ea929957392fc04`).
+- Boku `main:THIRD_PARTY_NOTICES.md` labels the data WordNet 3.1 but reproduces a notice headed **WordNet Release 3.0** (blob `3f3f9d88f95dd699a0704c5f83ca54a4d476960e`).
+- The reviewed upstream `moos/wordnet-db` revision is `9e5cbc56523450c50d6655c8ba47bcb9fabf7935` (2019-12-31). Its README says the package contains WordNet 3.1 core database files downloaded from Princeton's current-version page and shows `version: '3.1'` / package `3.1.14`. The upstream `index.js` also sets `exports.version = '3.1'`.
+- At that same upstream revision, `package.json` declares the wrapper package as MIT, while its separate `LICENSE` file begins `WordNet Release 3.0` and reproduces the Princeton WordNet 3.0 notice. The upstream README itself distinguishes the MIT package from the Princeton database notice.
+
+**What this establishes:** Boku's metadata and the upstream package identify the database as WordNet 3.1; the notice text distributed beside it is explicitly the WordNet 3.0 notice. It does not establish that the actual database files are WordNet 3.0, nor that the 3.0 notice is legally sufficient for the 3.1 data. The package's MIT declaration must not be treated as an MIT licence for Princeton's database.
+
+**Next evidence needed:** written clarification from the upstream package maintainer and/or Princeton rights contact identifying the correct licence/notice applicable to WordNet 3.1 and whether the bundled 3.0 notice is intended to cover it. Until then, preserve the existing notice, keep the release-version reconciliation gate open, and do not upgrade the source's rights status or publish a new data package on the assumption that the mismatch is harmless.
+
+Source references:
+- [Boku word metadata](https://github.com/Bukoooooo/Boku/blob/main/word-metadata.json)
+- [Boku third-party notices](https://github.com/Bukoooooo/Boku/blob/main/THIRD_PARTY_NOTICES.md)
+- [wordnet-db README at reviewed revision](https://github.com/moos/wordnet-db/blob/9e5cbc56523450c50d6655c8ba47bcb9fabf7935/README.md)
+- [wordnet-db package.json at reviewed revision](https://github.com/moos/wordnet-db/blob/9e5cbc56523450c50d6655c8ba47bcb9fabf7935/package.json)
+- [wordnet-db index.js at reviewed revision](https://github.com/moos/wordnet-db/blob/9e5cbc56523450c50d6655c8ba47bcb9fabf7935/index.js)
+- [wordnet-db bundled LICENSE at reviewed revision](https://github.com/moos/wordnet-db/blob/9e5cbc56523450c50d6655c8ba47bcb9fabf7935/LICENSE)
+
+This is provenance evidence only, not legal advice or rights clearance.

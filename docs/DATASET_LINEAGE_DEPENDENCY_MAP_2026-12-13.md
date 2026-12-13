@@ -96,3 +96,7 @@ The current source snapshot's exact upstream commit identity is still unverified
 - UniMorph English: `66e0e9e8e2dcd196da081a25a48e5c1fe3d8b49b` (2023-02-16) is a common-tree candidate containing `eng.derivations.tsv`, `eng.args` and `eng.segmentations`. Its derivation file has 225,132 lines and is a reformat/near-copy of the MorphyNet derivation file.
 
 These candidates strengthen, but do not replace, the lineage declarations above. The exact private snapshot files have not been byte-compared with the upstream blobs. Keep the candidate commits out of the manifest's verified upstream revision fields until a trusted private-file digest comparison is available. See `docs/MORPHYNET_UNIMORPH_UPSTREAM_REVISION_RECONCILIATION_2026-12-14.md`.
+
+## CogNet NonCommercial dependency propagation (2026-12-14)
+
+MorphyNet's derivation enrichment used CogNet as evidence and the authors report a non-zero English increase. CogNet v2 declares CC BY-NC-SA 4.0; MorphyNet declares CC BY-SA 3.0. The MorphyNet TSV does not expose row-level provenance. The UniMorph derivation file is a near-copy/reformat of MorphyNet, so it shares the same possible dependency. Fixie is a dependent segmentation resource derived from MorphyNet and must be assessed for propagation, but not assumed to contain the same CogNet-derived rows. Keep these lineages separate from UniMorph inflection/segmentation and from MorphoSeg's independent Wiktionary/Zenodo lineage. LIC-14 remains open; see `docs/MORPHYNET_COGNET_NONCOMMERCIAL_SHAREALIKE_DEPENDENCY_REVIEW_2026-12-14.md`.

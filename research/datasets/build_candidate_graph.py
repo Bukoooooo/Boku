@@ -32,6 +32,7 @@ def endpoint_record(endpoint):
         "form":form,
         "normalized_form":normalized,
         "language":language_key(endpoint.get("language")),
+        "source_pos":sorted(set(endpoint.get("source_pos") or [])),
         "boku_pos":sorted(set(endpoint.get("boku_pos") or [])),
     }
     for key in ("sense_id","synset_id"):
@@ -170,7 +171,7 @@ def build_graph(assertions):
             },
         },
         "deduplication_contract":[
-            "Only exact matches on assertion kind, source surface and normalized endpoint forms, endpoint language, Boku POS, available sense IDs, full relation payload, direction and validation status are grouped.",
+            "Only exact matches on assertion kind, source surface and normalized endpoint forms, endpoint language, source POS, Boku POS, available sense IDs, full relation payload, direction and validation status are grouped.",
             "Directional edges preserve orientation; symmetric edges canonicalize endpoint metadata together.",
             "Derivation, inflection, broad family, semantic and etymological assertion kinds remain distinct.",
             "Validation statuses remain separate; a conflict or insufficient-evidence assertion is never silently merged into a candidate edge.",

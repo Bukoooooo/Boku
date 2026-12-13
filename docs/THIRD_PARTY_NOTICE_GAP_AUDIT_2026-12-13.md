@@ -181,3 +181,20 @@ Evidence:
 - [CMUdict upstream LICENSE at reviewed revision](https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/LICENSE)
 
 This is a source-provenance correction, not legal advice or rights clearance.
+
+
+## Google Books Ngram source-terms cross-check (2026-12-13)
+
+The top-English compilation's provenance has now been checked against Google's own Ngram Viewer documentation:
+
+- At the pinned `david47k/top-english-wordlists` revision `b7585f32cee8e140001054ad5b0bbf373245c360`, the README identifies Google Ngram English dataset version 20120701 and states that the compilation is licensed under CC BY 3.0.
+- Google's official Ngram Viewer information page identifies the English 2012 dataset by persistent identifier `googlebooks-eng-all-20120701` and says Ngram Viewer graphs and data may be freely used for any purpose, with acknowledgement of Google Books Ngram Viewer and a link to the Ngram Viewer appreciated.
+- The upstream wordlist README also cautions that the lists may require filtering for a particular use. This is a data-quality warning, not a licence restriction.
+
+**Disposition:** retain the CC BY 3.0 attribution for the top-English compilation and acknowledge Google Books Ngram Viewer as the underlying source. The official Google statement provides direct support for the source's stated broad reuse position. The manifest's `notice_present` status is unchanged; this evidence does not grant a Boku-wide licence or affect the separate rights gates for other sources.
+
+Evidence:
+- [Pinned top-English README](https://github.com/david47k/top-english-wordlists/blob/b7585f32cee8e140001054ad5b0bbf373245c360/README.md)
+- [Google Books Ngram Viewer official information and release notes](https://books.google.com/ngrams/info)
+
+This is a source-terms evidence update, not legal advice or a blanket clearance of other datasets.

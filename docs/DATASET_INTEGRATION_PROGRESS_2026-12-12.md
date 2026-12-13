@@ -545,3 +545,5 @@ Linguabase duplicate payload analysis was refactored to use a pure, fixture-test
 
 
 Linguabase semantic normalization rerun 49054718821 passed with 3,122,884 schema-valid assertions, zero schema failures and 27,577 locator/hash-only review items. It confirms the table-specific assertion totals and sense reconciliation reasons recorded in the triage document. The separate integrated graph workflow is additionally writing the semantic relation assertions to a temporary runner-local JSONL so they can be included in the aggregate graph; that raw file is deleted before the aggregate-only artifact upload.
+
+The updated machine-readable source manifest, including the Linguabase definition duplicate caution and all eight pinned licence identifiers, passed validation in run 49057514289.

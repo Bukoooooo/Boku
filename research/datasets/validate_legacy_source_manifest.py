@@ -13,6 +13,15 @@ def reject_duplicate_json_keys(pairs):
  return result
 
 REQUIRED_IDS={"top_english_wordlists","simple_english_dictionary","tushar_dictionary","pysyllables","cmudict","syllpos","wordnet_db"}
+EXPECTED_LICENSES={
+ "top_english_wordlists":"CC BY 3.0",
+ "simple_english_dictionary":"MIT",
+ "tushar_dictionary":"MIT",
+ "pysyllables":"MIT",
+ "cmudict":"Carnegie Mellon University redistribution licence (custom terms)",
+ "syllpos":"MIT",
+ "wordnet_db":"Princeton WordNet licence",
+}
 ALLOWED_STATUS={
  "attribution_notice_missing",
  "data_chain_rights_confirmation_required",
@@ -56,6 +65,8 @@ def validate(data,notices_text=None):
     errors.append(f"{sid}: missing {key}.")
   if not re.fullmatch(r"[0-9a-f]{40}",str(source.get("reviewed_revision",""))):
    errors.append(f"{sid}: reviewed_revision must be a full commit SHA.")
+  if sid in EXPECTED_LICENSES and source.get("license")!=EXPECTED_LICENSES[sid]:
+   errors.append(f"{sid}: licence description differs from the reviewed source licence declaration.")
   if source.get("notice_status") not in {"present","missing","draft"}:
    errors.append(f"{sid}: notice_status must be present, missing or draft.")
   if source.get("notice_status")=="present" and notices_text is not None:

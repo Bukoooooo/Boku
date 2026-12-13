@@ -105,6 +105,37 @@ def validate_manifest(data):
             errors.append("Etymology-DB ambiguous has_prefix_with_root label must remain flagged.")
     if "catvar" in by_id and by_id["catvar"].get("status")!="research_only_licence_review_pending":
         errors.append("CatVar must remain gated pending OSL-1.1 review.")
+    if "linguabase" in by_id:
+        coverage=by_id["linguabase"].get("normalization_coverage") or {}
+        groups=coverage.get("group_resource_preview") or {}
+        expected_group_total=sum((groups.get("resource_counts") or {}).get(k,0) for k in (
+            "category_antonym_group_resources","category_group_core","category_group_full",
+            "category_group_loose","opposite_topic_pair_resources","topic_group_resources"))
+        if groups:
+            if groups.get("schema_validation_failures")!=0:
+                errors.append("Linguabase group-resource preview must have zero schema failures.")
+            if groups.get("structural_review_queue_items")!=0:
+                errors.append("Linguabase group-resource structural review queue count changed; refresh the audit.")
+            if (groups.get("resource_counts") or {}).get("total")!=expected_group_total:
+                errors.append("Linguabase group-resource total does not equal its resource-type counts.")
+            if groups.get("automatic_approval") is not False:
+                errors.append("Linguabase group resources must never be automatically approved.")
+            if groups.get("audience_review_status")!="pending":
+                errors.append("Linguabase group resources must remain audience-review pending.")
+            if groups.get("raw_group_payloads_exported") is not False:
+                errors.append("Raw Linguabase group payloads must not be exported.")
+        clues=coverage.get("clue_bundle_preview") or {}
+        if clues:
+            if clues.get("total_bundles")!=clues.get("core_bundles",0)+clues.get("full_bundles",0):
+                errors.append("Linguabase clue-bundle total does not equal core plus full bundles.")
+            if clues.get("schema_validation_failures")!=0:
+                errors.append("Linguabase clue-bundle preview must have zero schema failures.")
+            if clues.get("all_bundles_needs_review") is not True:
+                errors.append("All Linguabase clue bundles must remain needs_review.")
+            if clues.get("audience_review_status")!="pending":
+                errors.append("Linguabase clue bundles must remain audience-review pending.")
+            if clues.get("raw_clue_text_exported") is not False:
+                errors.append("Raw Linguabase clue text must not be exported.")
     if "morphoseg" in by_id:
         extra=(by_id["morphoseg"].get("normalization_coverage") or {}).get("extra_val") or {}
         upstream=extra.get("upstream_identity") or {}

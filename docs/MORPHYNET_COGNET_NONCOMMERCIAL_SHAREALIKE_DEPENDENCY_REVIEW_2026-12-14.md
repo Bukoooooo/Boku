@@ -97,3 +97,25 @@ This also blocks the strongest route to isolate CogNet-enriched English derivati
 The CogNet v2 README at the 2021-08-12 commit uses the sentence "This tool is available under" CC BY-NC-SA 4.0. A later 2023-06-15 README commit `1601560b85a27bd42f1b463ccb9a2e4d2cab41d1` changes only the word "tool" to "resource" in that licence sentence. The CogNet-v2.0.zip file is byte-identical at the Git blob level across the 2021 and 2023 trees: blob SHA `b09638b53749e78a643859e8aad63eb7970efe3d`, size 47,162,529 bytes. The repository tree at those revisions has no separate root LICENSE file; the README is the licence declaration.
 
 This later author edit strengthens the reading that CC BY-NC-SA 4.0 is intended to cover the CogNet resource/data, not merely its software tool. It does not prove which CogNet archive MorphyNet used, and it does not decide whether MorphyNet's inferential derivation output is an adaptation or protected database extraction. The potential NonCommercial/ShareAlike dependency remains a qualified-review question under LIC-14.
+
+
+## Conditional compatibility analysis under the official CC BY-NC-SA 4.0 code (2026-12-14)
+
+The official CC BY-NC-SA 4.0 legal code makes the potential interaction more specific:
+
+- Section 1 defines Adapted Material and includes sui generis database rights within Copyright and Similar Rights.
+- Section 2 grants rights to reproduce/share the licensed material, in whole or part, for NonCommercial purposes only, and to produce/share Adapted Material for NonCommercial purposes only.
+- Section 3(b) requires shared Adapted Material to be licensed under CC BY-NC-SA 4.0 or later, a ported version, or a Creative Commons-designated BY-NC-SA-compatible licence.
+- Section 4 addresses sui generis database rights: extraction/reuse of all or a substantial portion of database contents is limited to NonCommercial purposes; inclusion of all or a substantial portion in another database can make that database Adapted Material for ShareAlike purposes.
+
+Creative Commons' official compatibility page lists the permitted licences for adaptations of BY-NC-SA 4.0 material. CC BY-SA 3.0 is not listed as a BY-NC-SA 4.0 compatible licence.
+
+Official references:
+- CC BY-NC-SA 4.0 legal code: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en
+- CC ShareAlike compatibility list: https://creativecommons.org/compatible-licenses/
+
+**Conditional result:** if the CogNet-based derivation enrichment in MorphyNet constitutes Adapted Material or protected extraction of all/substantial database contents, a CC BY-SA 3.0 declaration for that adapted output would not meet the BY-NC-SA 4.0 ShareAlike licence options, and the NonCommercial restriction would remain material. That could affect commercial redistribution of the affected output.
+
+**Important limit:** the paper's reported 3% increase in English derivations is a measure of output enrichment, not a measure of the amount or substantiality of CogNet database contents extracted. It cannot be used to conclude that only 3% of CogNet was used, nor to decide whether the database-right threshold is met. The method may also be characterized as inference from evidence rather than an adaptation or extraction of protected database contents. That legal characterization is unresolved.
+
+The legal-code review therefore strengthens the need for qualified review but does not resolve the factual/legal threshold. Do not state that MorphyNet is definitely incompatible or that a violation occurred. LIC-14 remains open.

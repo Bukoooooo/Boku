@@ -479,3 +479,6 @@ Graph coverage expansion: the integrated aggregate graph audit now includes vali
 
 
 Candidate graph audit refinements: exact cross-source edge overlap matrices are included for all statuses and candidate-only edges. Edge identity now includes source POS and Boku POS; source row locators are counted separately from identical source-payload hashes, and inconsistent hashes for the same dataset-version/file/row locator are rejected. Candidate graph builder and aggregate graph fixture suites passed in run 49055227982 and 49055227973.
+
+
+Dataset direct-lineage groups and shared upstream dependencies are mapped in `docs/DATASET_LINEAGE_DEPENDENCY_MAP_2026-12-13.md`. This distinguishes same-lineage exports (MorphyNet/Fixie/UniMorph derivations) from separate but Wiktionary-dependent resources (MorphoSeg and Etymology-DB).

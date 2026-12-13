@@ -134,3 +134,16 @@ A closer review of the exact public `browndw/morph_parser` repository tree at co
 The Boku output's source/subcategory fields still show the Wiktionary-derived `wiki_morph` lineage plus compound overrides and synthetic boundary transformations. That evidence does not prove the original candidate file's complete upstream source or whether it was used in the v7 build.
 
 **Next required evidence:** obtain the source asset's original generation command/log or build manifest, identify the script and raw inputs that produced `morph_candidates.json`, and compare those input hashes with the pinned v7 release and Boku snapshot. Until then, retain `data_chain_rights_confirmation_required` for the candidate asset and keep the source-assets MIT metadata from being treated as a rights grant. No licence or production status changes.
+
+
+## Source-assets publication predates the public source-code repository contents (2026-12-14)
+
+The public commit histories sharpen the missing-generator finding:
+
+- The source-assets dataset's first publication commit is `6f3c670` on 2026-03-20 at 13:24 UTC; its manifest records source asset generation at 13:30 UTC on the same date.
+- The public `browndw/morph_parser` repository's initial commit is `7d20df77cc2eb0d7d1f60ecfbc2f8d1df8d6a050` at 2026-03-20 14:16 UTC. Its entire tree contains only `.gitignore` and `LICENSE`; it has no README, candidate file, source data, or generation script.
+- The first public code files and preparation scripts were added on 2026-03-23. The source-assets publisher script was therefore not present in the public repository when the source-assets dataset was first published.
+
+The source-assets README's statement that the assets were exported from the `morph-parser` repository is a provenance assertion, but the public repository's initial tree does not substantiate how the raw inputs were generated or obtained. A private or local pre-publication script may have existed, but no such artifact, log or build manifest was located. Do not infer that the raw candidate file was generated from `wiki_morph.json` merely because both assets were published together or because the later pipeline consumes them together.
+
+This further strengthens the unresolved status of `morph_candidates.json`: its exact generator, original upstream sources, input revision and rights chain are unknown. LIC-09 remains open. The later code is not evidence of the March 16 v7 build, and the source-assets MIT metadata remains insufficient to establish raw-data rights.

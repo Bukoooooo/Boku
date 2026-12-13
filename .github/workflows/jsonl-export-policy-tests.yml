@@ -1,0 +1,29 @@
+name: JSONL export release-gate tests
+
+on:
+  push:
+    paths:
+      - "research/datasets/source_export_policy.py"
+      - "research/datasets/test_normalizer_jsonl_export_policy.py"
+      - "research/datasets/normalize_dataset_assertions.py"
+      - ".github/workflows/jsonl-export-policy-tests.yml"
+  pull_request:
+    paths:
+      - "research/datasets/source_export_policy.py"
+      - "research/datasets/test_normalizer_jsonl_export_policy.py"
+      - "research/datasets/normalize_dataset_assertions.py"
+      - ".github/workflows/jsonl-export-policy-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test JSONL export policy
+        run: python -m unittest research.datasets.test_normalizer_jsonl_export_policy -v

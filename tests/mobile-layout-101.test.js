@@ -43,11 +43,11 @@ test('Browse selection styling is driven by the persistent selection Set', () =>
 });
 
 
-test('Mobile Browse never hides the original word cards when compact rendering fails', () => {
-  assert.equal(html.includes('body.mobile-layout-101-active #wordBrowsePanel #wordList .word-card{display:none!important}'), false);
+test('Mobile Browse never substitutes WordCards for the compact word list', () => {
   assert.ok(browseTopics.includes('try{renderAlphabeticalBrowse()}'));
-  assert.ok(browseTopics.includes('keeping the original WordCards visible'));
-  assert.ok(browseTopics.includes('root.querySelectorAll(".word-card").forEach(card=>{card.style.display="block"})'));
+  assert.ok(browseTopics.includes('The word list could not be displayed.'));
+  assert.equal(browseTopics.includes('keeping the original WordCards visible'), false);
+  assert.equal(browseTopics.includes('root.querySelectorAll(".word-card").forEach(card=>{card.style.display="block"})'), false);
 });
 
 

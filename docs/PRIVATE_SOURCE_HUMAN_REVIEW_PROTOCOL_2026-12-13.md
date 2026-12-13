@@ -92,7 +92,7 @@ Validate the private file with:
 python research/datasets/validate_private_review_decisions.py path/to/private-decisions.jsonl --summary path/to/aggregate-summary.json
 ```
 
-The input JSONL must remain in the controlled private review environment and must never be committed or uploaded. The validator writes only aggregate status/reason/dataset counts and explicit privacy flags; it does not output individual locators, hashes, rationales or source payloads. Duplicate decisions for the same source row under the same policy version are rejected. The validator and schema have a dedicated passing CI workflow: `.github/workflows/private-review-decision-tests.yml` (run 49067756800).
+The input JSONL must remain in the controlled private review environment and must never be committed or uploaded. The validator writes only aggregate status/reason/dataset counts and explicit privacy flags; it does not output individual locators, hashes, rationales or source payloads. Duplicate decisions for the same source row under the same policy version are rejected. The validator and schema have a dedicated passing CI workflow: `.github/workflows/private-review-decision-tests.yml` (latest run 49067878501, success; includes UTC-only timestamp validation).
 ## Safe publication of review results
 
 Public research documents may publish aggregate counts, status totals, reason codes and source revision identifiers. They must not include raw private forms, definitions, clue text, segmentation strings, source payloads, or reversible encodings of those values.

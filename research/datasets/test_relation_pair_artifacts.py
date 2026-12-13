@@ -9,8 +9,8 @@ class RelationArtifactComparisonTests(unittest.TestCase):
     def test_overlap_is_reported_without_claiming_equivalence(self):
         general={
             "hash_algorithm":"sha256","source_revision":"rev",
-            "typed_pair_hashes_by_source":{"morphynet":[H1,H2]},
-            "endpoint_pair_hashes_by_source":{"morphynet":[H2,H3]}
+            "typed_pair_hashes_by_source":{"morphynet":[H1,H2],"catvar":[H3]},
+            "endpoint_pair_hashes_by_source":{"morphynet":[H2,H3],"catvar":[H3]}
         }
         etymology={
             "hash_algorithm":"sha256","english_to_english_only":True,
@@ -21,6 +21,8 @@ class RelationArtifactComparisonTests(unittest.TestCase):
         self.assertEqual(report["typed_pair_overlap"],1)
         self.assertEqual(report["endpoint_pair_overlap"],1)
         self.assertEqual(report["endpoint_pair_jaccard"],0.5)
+        cross=compare(general,etymology)["cross_general_source_overlap"]["catvar|morphynet"]
+        self.assertEqual(cross["endpoint_pair_overlap"],1)
 
     def test_rejects_non_english_scoped_artifact(self):
         general={"hash_algorithm":"sha256","typed_pair_hashes_by_source":{},

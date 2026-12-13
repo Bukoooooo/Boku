@@ -59,3 +59,8 @@ A pinned set-level comparison now covers all 15 Moby Word II word-list categorie
 ## Superseding WordNet evidence correction (2026-12-13)
 
 The earlier HD-11 narrative that the apparent mismatch had been removed is superseded. Retain the upstream packaging/notice discrepancy: embedded WordNet 3.1/2011 data notice versus root LICENSE WordNet 3.0/2006. NLTK's `wordnet31` registry corroborates the 3.1 notice but does not establish Boku's historical archive. The formal rights gate remains open.
+
+
+## Brown-derived POS data clarification (2026-12-14)
+
+HD-01's rights review must explicitly include the `syllpos` Brown-derived POS wordlists. The pinned generator calls `brown.tagged_words()`; the Brown Manual identifies tagged Form C as copyrighted in its entirety and states that permission is required before any part is reproduced. NLTK's registry also labels its Brown package for non-commercial use. These facts do not determine the legal status of the transformed inventory or prove whether a separate permission applies. Keep `syllpos` at `data_chain_rights_confirmation_required` until qualified review resolves the scope. The CMU-derived syllable-count lineage is separate.

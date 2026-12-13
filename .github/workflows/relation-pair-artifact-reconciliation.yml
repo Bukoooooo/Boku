@@ -45,6 +45,7 @@ jobs:
           python -m unittest research.datasets.test_relation_pair_hashes -v
           python -m unittest research.datasets.test_relation_pair_artifacts -v
           python -m unittest research.datasets.test_candidate_endpoint_hashes -v
+          python -m unittest research.datasets.test_candidate_graph_aggregate -v
       - name: Normalize private general datasets locally
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
@@ -65,6 +66,8 @@ jobs:
             --output candidate-graph-aggregate.json
           rm -f dataset-audit/normalized-assertions.jsonl
           rm -f etymology-db-normalization/normalized-assertions.jsonl
+          test ! -e dataset-audit/normalized-assertions.jsonl
+          test ! -e etymology-db-normalization/normalized-assertions.jsonl
       - name: Compare candidate endpoint forms locally
         run: |
           python research/datasets/compare_candidate_endpoint_hashes.py \

@@ -563,3 +563,6 @@ The seven-table Linguabase duplicate-payload audit was rerun successfully in 490
 
 
 The legacy-source manifest validator now checks the active `THIRD_PARTY_NOTICES.md` for required attribution/licence markers for each declared source, in addition to checking the machine-readable notice and rights statuses. CI passed after this extension (run 49058372829). It separately preserves the unresolved Simple English corpus-rights and WordNet version gates; a present notice is not treated as legal clearance.
+
+
+Integrated run 49056454301 has now passed all three normalization stages: general private datasets, Etymology-DB, and Linguabase semantic relations. The combined graph audit is currently processing the local normalized assertions; endpoint and relation-pair comparisons and aggregate-only artifact upload remain queued behind that step. No lexical JSONL is included in the upload; the workflow deletes all three local JSONL files before artifact creation.

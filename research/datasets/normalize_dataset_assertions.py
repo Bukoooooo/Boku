@@ -205,6 +205,10 @@ def flag_review(dataset, path, row_no, raw, reason):
         "reason":reason,"status":"needs_review"
     })
 
+def jsonl_export_allowed(dataset_id, allow_osl_catvar=False):
+    """CatVar JSONL is blocked until OSL-1.1 release review is explicitly approved."""
+    return dataset_id != "catvar" or allow_osl_catvar
+
 def emit(assertion):
     error=next(schema_validator.iter_errors(assertion),None)
     if error is not None:
@@ -220,7 +224,10 @@ def emit(assertion):
         return
     aid = assertion["assertion_id"]
     write_jsonl = bool(out_handle)
-    if write_jsonl and assertion["source"]["dataset_id"]=="catvar" and os.environ.get("ALLOW_OSL_CATVAR_EXPORT","0")!="1":
+    if write_jsonl and not jsonl_export_allowed(
+        assertion["source"]["dataset_id"],
+        allow_osl_catvar=os.environ.get("ALLOW_OSL_CATVAR_EXPORT","0")=="1"
+    ):
         issues["catvar_assertions_withheld_from_jsonl_pending_osl_review"]+=1
         write_jsonl = False
     if write_jsonl:

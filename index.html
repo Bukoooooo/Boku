@@ -1690,6 +1690,110 @@ body.layout-hybrid #cryptoDashboardHome{display:none!important}
 @media(max-width:1250px) and (min-width:951px){body.layout-hybrid{grid-template-columns:224px minmax(0,1fr) 270px}body.layout-hybrid>.layout-progress-panel{padding-left:10px;padding-right:10px}}
 @media(max-width:950px){body.layout-hybrid{display:flex;flex-direction:column;min-height:100vh}body.layout-hybrid>.layout-progress-panel{order:2;width:100%;border-right:0;border-bottom:1px solid var(--line);padding:12px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}body.layout-hybrid .progress-panel-heading{grid-column:1/-1}body.layout-hybrid .progress-stat-grid{grid-column:1/-1}body.layout-hybrid .progress-panel-section{min-width:0}body.layout-hybrid>.layout-side-panel{order:4;width:100%;border-left:0;border-top:1px solid var(--line)}body.layout-hybrid>main{order:3}body.layout-hybrid>header{order:1}body.layout-hybrid>header .settings-toggle{position:static;align-self:flex-end;margin:8px 0 0}body.layout-hybrid .header-search-row{max-width:720px}}
 @media(max-width:600px){body.layout-hybrid>header .header-nav .navtabs-main{justify-content:center;gap:5px}body.layout-hybrid>header .header-nav .navtabs-main button{font-size:11px;padding:7px 9px}body.layout-hybrid .header-search-row{gap:7px}body.layout-hybrid #addToggle{min-width:96px;padding:8px 10px;font-size:12px}body.layout-hybrid>.layout-progress-panel{grid-template-columns:1fr;padding:10px 12px}body.layout-hybrid .progress-panel-section{grid-column:1/-1}}
+
+/* Hybrid proportions and precise header alignment, December 2026 */
+body.layout-hybrid{
+  grid-template-columns:clamp(290px,18vw,340px) minmax(0,1fr) clamp(310px,19vw,360px);
+  column-gap:10px;
+}
+body.layout-hybrid>.layout-progress-panel{
+  padding:20px 16px 24px;
+}
+body.layout-hybrid>.layout-side-panel{
+  padding:22px 17px;
+}
+body.layout-hybrid>main{
+  padding:24px 12px 68px;
+}
+body.layout-hybrid .home-primary{
+  width:100%;
+  max-width:none;
+  margin:0;
+}
+body.layout-hybrid .featured-word-panel{
+  width:100%;
+  max-width:none;
+}
+body.layout-hybrid #wordHistoryPanel,
+body.layout-hybrid .word-history-panel{
+  width:98%;
+  max-width:none;
+  margin-left:auto;
+  margin-right:auto;
+}
+body.layout-hybrid .header-search-row{
+  position:relative;
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:58px;
+  margin:12px auto 2px;
+}
+body.layout-hybrid .header-word-search{
+  position:absolute;
+  left:50%;
+  top:0;
+  transform:translateX(-50%);
+  width:min(620px,calc(100% - 180px));
+  max-width:620px;
+  margin:0;
+}
+body.layout-hybrid #addWordAction{
+  position:absolute;
+  left:calc(50% + 322px);
+  top:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:116px;
+  min-height:46px;
+  margin:0;
+  transform:none;
+}
+@media(min-width:1501px){
+  body.layout-hybrid{grid-template-columns:340px minmax(0,1fr) 360px}
+}
+@media(max-width:1500px) and (min-width:1251px){
+  body.layout-hybrid{grid-template-columns:300px minmax(0,1fr) 320px}
+}
+@media(max-width:1250px) and (min-width:951px){
+  body.layout-hybrid{grid-template-columns:270px minmax(0,1fr) 290px}
+  body.layout-hybrid .header-word-search{width:min(600px,calc(100% - 180px))}
+  body.layout-hybrid #addWordAction{left:calc(50% + 312px)}
+}
+@media(max-width:950px){
+  body.layout-hybrid{column-gap:0}
+  body.layout-hybrid .header-search-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    height:auto;
+    min-height:50px;
+  }
+  body.layout-hybrid .header-word-search{
+    position:relative;
+    left:auto;
+    top:auto;
+    transform:none;
+    flex:1 1 620px;
+    width:auto;
+    max-width:620px;
+  }
+  body.layout-hybrid #addWordAction{
+    position:relative;
+    left:auto;
+    top:auto;
+    flex:0 0 auto;
+    transform:none;
+  }
+}
+@media(max-width:600px){
+  body.layout-hybrid .header-search-row{flex-wrap:wrap}
+  body.layout-hybrid .header-word-search{flex-basis:100%;max-width:100%}
+  body.layout-hybrid #addWordAction{min-height:42px}
+}
+
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><button type="button" id="mobileHeaderSearch" class="mobile-header-search" aria-label="Search words"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span>Search</span></button></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>

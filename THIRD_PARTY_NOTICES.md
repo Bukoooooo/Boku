@@ -274,7 +274,7 @@ Project and dataset: https://github.com/kbatsuren/MorphyNet
 Declared licence: Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0), https://creativecommons.org/licenses/by-sa/3.0/  
 Declared source provenance: English Wiktionary.
 
-Boku's English derivation partition is attributed to the MorphyNet authors and English Wiktionary contributors. The exact upstream MorphyNet commit used for Boku's private snapshot has not yet been established. MorphyNet's published method also describes enrichment using CogNet cognate-pair evidence. The exact CogNet release and the legal effect of that inferential use remain unresolved; see `docs/MORPHYNET_COGNET_ENRICHMENT_RIGHTS_AND_LINEAGE_REVIEW_2026-12-14.md` and `docs/COGNET_UPSTREAM_COMPONENT_RIGHTS_REVIEW_2026-12-14.md`. Do not treat the MorphyNet README's CC BY-SA 3.0 declaration as resolving that separate question.
+Boku's English derivation partition is attributed to the MorphyNet authors and English Wiktionary contributors. The 2021-08-25 upstream commit `f6cecb96a8bda785542f1c620462f0f4ca45ba86` is the strongest historical candidate because its English TSV has 225,131 data rows, matching Boku's inventory; the earlier 2021-08-05 revision has 186,279 rows. The private Boku file has not been byte-compared, so this is not a verified source revision. See `docs/MORPHYNET_UNIMORPH_UPSTREAM_REVISION_RECONCILIATION_2026-12-14.md`. MorphyNet's published method also describes enrichment using CogNet cognate-pair evidence. The exact CogNet release and the legal effect of that inferential use remain unresolved; see `docs/MORPHYNET_COGNET_ENRICHMENT_RIGHTS_AND_LINEAGE_REVIEW_2026-12-14.md` and `docs/COGNET_UPSTREAM_COMPONENT_RIGHTS_REVIEW_2026-12-14.md`. Do not treat the MorphyNet README's CC BY-SA 3.0 declaration as resolving that separate question.
 
 ### 11. UniMorph English
 
@@ -283,7 +283,7 @@ Repository README: https://github.com/unimorph/eng/blob/master/README.md
 Declared source: Wikipedia.  
 Declared licence: Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0), https://creativecommons.org/licenses/by-sa/3.0/
 
-Attribute the UniMorph English resource to the UniMorph English project and preserve its stated Wikipedia source attribution. Boku's UniMorph features are not one undifferentiated lineage: the English derivation TSV is a reformat of the MorphyNet derivation export and shares that derivation lineage; the inflection and segmentation files remain separate UniMorph feature lineages. Do not count the derivation reformat as independent confirmation of MorphyNet. The exact upstream repository revision corresponding to Boku's private snapshot remains to be pinned.
+Attribute the UniMorph English resource to the UniMorph English project and preserve its stated Wikipedia source attribution. Boku's UniMorph features are not one undifferentiated lineage: the English derivation TSV is a reformat of the MorphyNet derivation export and shares that derivation lineage; the inflection and segmentation files remain separate UniMorph feature lineages. Do not count the derivation reformat as independent confirmation of MorphyNet. The UniMorph 2023-02-16 common-tree commit `66e0e9e8e2dcd196da081a25a48e5c1fe3d8b49b` contains the three reviewed English feature files and is a strong historical candidate, but the private Boku files have not been byte-compared against it. See `docs/MORPHYNET_UNIMORPH_UPSTREAM_REVISION_RECONCILIATION_2026-12-14.md`.
 
 ### 12. Fixie English Morpheme Segmentation Lexicon
 

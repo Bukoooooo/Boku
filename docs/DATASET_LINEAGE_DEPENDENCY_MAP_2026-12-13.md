@@ -46,7 +46,7 @@ The machine-readable source manifest contains the per-source dependency declarat
 | Dataset | Graph-eligible assertion kinds | Separate resources or exclusions |
 |---|---|---|
 | CatVar | None in the current local graph input | Family/POS candidates remain in internal hash-only overlap analysis; OSL-1.1 gate blocks lexical JSONL. |
-| Fixie | Derivation only if represented by a derivation assertion | Segmentation and morpheme-entry resources remain separate; Fixie derivation evidence shares MorphyNet lineage. |
+| Fixie | None in the current local graph input | Segmentation and morpheme-entry resources remain separate; the segmentation dataset derives from MorphyNet but is not itself a derivation edge export. |
 | Etymology-DB | `etymology` | Structural `group_*` nodes and incomplete endpoints are skipped as edges; historical relations remain distinct. |
 | Linguabase | `family_candidate`, `semantic_relation` | Lexical definitions and standalone sense labels are not graph edges; clue/grouping resources remain separately gated. |
 | MorphoSeg | None | Segmentation and role analyses remain separate; extra `val` file is excluded. |

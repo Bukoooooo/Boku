@@ -9,6 +9,7 @@ from pathlib import Path
 import pyarrow.parquet as pq
 import requests
 from jsonschema import Draft202012Validator
+from research.datasets.audit_relation_pair_hashes import pair_record
 
 UPSTREAM_REPOSITORY = "https://github.com/droher/etymology-db"
 UPSTREAM_COMMIT = "35bf42b83b5911e7778e3ed0d0837dc9d12537f9"
@@ -216,6 +217,9 @@ def main():
     candidate_form_hashes_by_relation = {}
     candidate_single_token_hashes = set()
     candidate_multiword_hashes = set()
+    relation_pair_hashes = set()
+    endpoint_pair_hashes = set()
+    relation_pair_counts_by_validation_status = Counter()
     review = []
     failures = []
     jsonl = open(args.jsonl,"w",encoding="utf-8") if args.jsonl else None
@@ -266,6 +270,11 @@ def main():
                 continue
             counts["candidate_assertions"] += 1
             relation_type=str(record["reltype"] or "unknown")
+            pair = pair_record(assertion)
+            if pair is not None and str(assertion["subject"].get("language","")).casefold() == "english" and str(assertion.get("object",{}).get("language","")).casefold() == "english":
+                relation_pair_hashes.add(pair["pair_hash"])
+                endpoint_pair_hashes.add(pair["pair_only_hash"])
+                relation_pair_counts_by_validation_status[assertion["validation"]["status"]] += 1
             relation_counts[relation_type] += 1
             if not structural:
                 for side,form,language in (
@@ -358,6 +367,19 @@ def main():
         "single_token_non_target_english_forms":sorted(candidate_single_token_hashes),
         "multiword_non_target_english_forms":sorted(candidate_multiword_hashes)
     },indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    (OUT/"relation-pair-hashes.json").write_text(json.dumps({
+        "schema_version":"1.0.0",
+        "source_commit":UPSTREAM_COMMIT,
+        "source_file_sha256":file_hash,
+        "hash_algorithm":"sha256",
+        "english_to_english_only":True,
+        "unique_typed_relation_pairs":len(relation_pair_hashes),
+        "unique_endpoint_pairs":len(endpoint_pair_hashes),
+        "typed_pair_hashes":sorted(relation_pair_hashes),
+        "endpoint_pair_hashes":sorted(endpoint_pair_hashes),
+        "pair_counts_by_validation_status":dict(sorted(relation_pair_counts_by_validation_status.items())),
+        "language_policy":"Only assertions with both endpoints explicitly English are included; language is also included in the fingerprints."
+    },indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
     (OUT/"normalization-preview.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     (OUT/"normalization-review-queue.json").write_text(json.dumps({
         "source_file":SOURCE_FILE,"source_sha256":file_hash,"items":review

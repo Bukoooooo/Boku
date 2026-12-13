@@ -518,3 +518,6 @@ The legacy source manifest validation CI passed after the CMU and top-English no
 
 
 Latest graph tooling CI checkpoint on commit `07181558`: aggregate candidate graph audit tests passed in run 49056454262, including CLI import, strict edge identity, cross-source overlap, source-row/payload distinction, conflict rejection and privacy-safe aggregate output. The integrated full-data run 49056454301 is now processing the final graph-only inputs, including Linguabase semantic relations.
+
+
+WordNet notice review was sharpened: `moos/wordnet-db` README identifies the bundled database as WordNet 3.1, but its bundled Princeton notice is headed WordNet Release 3.0. The package code's MIT licence is distinct from the database notice. This source-distribution discrepancy remains a rights-review item; the existing Princeton notice has not been replaced or reinterpreted.

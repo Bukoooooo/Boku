@@ -119,6 +119,11 @@ def build_graph(assertions):
             "review_reasons":set(),
         })
         provenance=provenance_record(assertion)
+        record_key=(provenance["dataset_id"],provenance["source_file"],provenance["source_record_locator"])
+        prior_hash=seen_source_records.get(record_key)
+        if prior_hash is not None and prior_hash!=provenance["source_record_hash"]:
+            raise ValueError(f"Conflicting source_record_hash values for source locator {record_key}.")
+        seen_source_records[record_key]=provenance["source_record_hash"]
         group["provenance"][aid]=provenance
         validation=assertion.get("validation") or {}
         for warning in validation.get("warnings") or []:

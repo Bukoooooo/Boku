@@ -5,6 +5,7 @@ import csv, json, os, re
 from collections import defaultdict
 from itertools import combinations
 from pathlib import Path
+from morphoseg_split_policy import CURRENT_SPLITS, HISTORICAL_SPLITS
 import pyarrow.parquet as pq
 from huggingface_hub import hf_hub_download
 
@@ -103,20 +104,19 @@ for word, relatives in zip(table.column("word").to_pylist(), table.column("relat
         if w and v:
             sets["linguabase_family"].add(v)
 
-# MorphoSeg: canonical current splits and historical val benchmark are separate.
+# MorphoSeg: use the tested policy to keep current splits and historical val separate.
 morphoseg_root = "MorphoSeg-English/MorphoSeg English/"
-for split in ("train-00000-of-00001.parquet", "validation-00000-of-00001.parquet",
-              "test-00000-of-00001.parquet"):
+for split in CURRENT_SPLITS:
     path = morphoseg_root + split
     table = read_parquet(path, ["word"])
     sets["morphoseg_current"].update(norm(x) for x in table.column("word").to_pylist() if norm(x))
 
-# Historical val is retained as a separate benchmark and excluded from canonical coverage.
-path = morphoseg_root + "val-00000-of-00001.parquet"
-table = read_parquet(path, ["word"])
-sets["morphoseg_historical_val"].update(
-    norm(x) for x in table.column("word").to_pylist() if norm(x)
-)
+for split in HISTORICAL_SPLITS:
+    path = morphoseg_root + split
+    table = read_parquet(path, ["word"])
+    sets["morphoseg_historical_val"].update(
+        norm(x) for x in table.column("word").to_pylist() if norm(x)
+    )
 
 # MorphyNet: headerless base/derived/POS/affix/type rows.
 path = "MorphyNet/MorphyNet/eng.derivational.v1.tsv"

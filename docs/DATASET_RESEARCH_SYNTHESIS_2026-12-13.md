@@ -3,11 +3,11 @@
 Date: 2026-12-13  
 Branch: `research/dataset-integration-2026-12-12`  
 Private source snapshot: `Gwizdo/Boku-Datasets@7251b0194967b607fb8126efce2d09b7c068e7ca`  
-Status: consolidated research synthesis; final integrated graph refresh is pending.
+Status: consolidated research synthesis; latest integrated graph and aggregate-only artifacts verified in run `49061565381`.
 
 ## Executive summary
 
-The eight-source inventory, source-specific schema and coverage inspections, licensing research, source adapters, typed assertion contract, lineage-aware comparison logic, and most normalization previews are complete. The source-specific outputs are reproducible and preserve provenance. The newest duplicate-preserving Linguabase semantic preview passed with zero schema failures. Its full integrated graph rerun is still processing and must finish before the refreshed combined graph counts can be treated as final.
+The eight-source inventory, source-specific schema and coverage inspections, licensing research, source adapters, typed assertion contract, lineage-aware comparison logic and integrated normalization/reconciliation are complete. The newest duplicate-preserving Linguabase semantic preview and the full integrated graph rerun both passed with zero schema failures. The aggregate graph and comparison artifacts were downloaded and inspected.
 
 This work establishes a research-grade, provenance-preserving candidate and review system. It does **not** establish that every candidate is linguistically correct, legally redistributable, editorially suitable, or ready for Boku production. No candidate is automatically accepted. No raw private dataset payload has been committed to the public repository. The live site, production vocabulary and `main` have not been changed by this research work.
 
@@ -43,9 +43,9 @@ The private inventory covers 190 indexed files across eight collections, approxi
 
 ### Current integrated rerun
 
-Run [49061565381](https://github.com/Bukoooooo/Boku/actions/runs/49061565381) has passed fixture validation and all three source normalization steps, including the updated Linguabase semantic normalizer. It is currently building the aggregate candidate graph. Candidate endpoint-form comparison, relation-pair comparison and aggregate-only artifact upload are downstream steps and have not yet been verified for this updated snapshot.
+Run [49061565381](https://github.com/Bukoooooo/Boku/actions/runs/49061565381) passed fixture validation, all three source normalization steps, aggregate candidate graph construction, candidate endpoint-form comparison, relation-pair comparison and aggregate-only artifact upload. It produced 4,628,037 unique edges: 3,973,513 candidate-status and 654,524 review-status edges, with zero accepted or rejected edges. The aggregate artifact was inspected and contains no lexical forms or raw source payloads.
 
-The earlier integrated graph run [49058667667](https://github.com/Bukoooooo/Boku/actions/runs/49058667667) is a historical baseline only: 4,040,248 input assertions, 3,982,766 unique exact edges, 3,973,513 candidate edges and 9,253 review-only edges. It predates the newest duplicate-preservation update and must not be substituted for the pending refreshed graph.
+The earlier integrated graph run [49058667667](https://github.com/Bukoooooo/Boku/actions/runs/49058667667) is retained only as the pre-preservation baseline: 3,982,766 unique edges and 9,253 review-only edges. The updated run added 645,271 unique review edges while leaving candidate edges unchanged.
 
 ## 3. Cross-source findings and interpretation
 
@@ -111,12 +111,9 @@ A 100% research-complete result does not imply rights clearance, editorial appro
 
 ## 7. Canonical evidence and next actions
 
-1. Finish run 49061565381 and inspect its aggregate-only artifact for graph counts, review/candidate status separation, source/licence/lineage metrics and privacy fields.
-2. Verify the endpoint-form and relation-pair comparison outputs from the same integrated run; refresh the historical comparison report with the new run only after validating its input/output hashes and counts.
-3. Reconcile any metric differences against the previous graph baseline and explain the impact of preserving duplicate semantic assertions.
-4. Update the progress report, review index and human decision register to one consistent checkpoint.
-5. Run the full research completion checklist and identify any remaining automated gates or source-specific audit gaps.
-6. Keep the human/legal/editorial/product-owner decisions open and explicitly blocked; do not silently resolve them or import any data.
+1. Complete the final cross-document consistency audit and verify every report points to the latest integrated run and source revisions.
+2. Re-run the research completion checklist and close any remaining automated research/documentation gaps.
+3. Keep the human/legal/editorial/product-owner decisions open and explicitly blocked; do not silently resolve them or import any data.
 
 ## Related records
 

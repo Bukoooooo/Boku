@@ -5,9 +5,12 @@ import json, os
 from pathlib import Path
 import pyarrow.parquet as pq
 from huggingface_hub import HfApi, hf_hub_download
-from research.datasets.linguabase_definition_duplicate_logic import (
-    analyze_definition_rows, normalize_word,
-)
+try:
+    from research.datasets.linguabase_definition_duplicate_logic import (
+        analyze_definition_rows, normalize_word,
+    )
+except ModuleNotFoundError:
+    from linguabase_definition_duplicate_logic import analyze_definition_rows, normalize_word
 
 REPO="Gwizdo/Boku-Datasets"
 PINNED_REVISION="7251b0194967b607fb8126efce2d09b7c068e7ca"

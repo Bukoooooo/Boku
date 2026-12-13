@@ -160,3 +160,7 @@ The pinned OEWN source identifies Taboo Wordnet as incorporated material, and it
 ## OEWN 2026 source-version candidate (2026-12-14)
 
 The Boku snapshot pins the exact OEWN 2025 core archive, but OEWN 2026 was released 2026-12-11. The upstream README reports 2026 core at 136,018 words, 107,535 synsets and 348,517 relations versus 2025 core at 135,969 words, 107,519 synsets and 355,064 relations. The newer release adds 49 words and 16 synsets but has 6,547 fewer relations. The 2026 source layout and WN-LMF 1.5 changes require parser validation; the OEWN 2026 WNDB notice has a new 2026 copyright line. Keep the pinned 2025 archive and its existing notice until a relation-level comparison and explicit source-version decision are complete. Do not import the Plus/proper-name edition by default. See docs/OEWN_2026_RELEASE_UPGRADE_EVALUATION_2026-12-14.md.
+
+## MorphyNet / CogNet noncommercial dependency (2026-12-14)
+
+MorphyNet reports using CogNet as evidence for derivation enrichment, including a 3% increase in English derivations. CogNet v2 declares CC BY-NC-SA 4.0, while MorphyNet declares CC BY-SA 3.0. The English TSV does not identify enriched rows. This may create a NonCommercial/ShareAlike dependency, but the legal effect of inference and database rights requires qualified review. Until resolved, do not treat the MorphyNet/UniMorph derivation lineage or dependent Fixie material as cleared for unrestricted commercial distribution. LIC-14 remains open. This does not itself determine the final distribution model.

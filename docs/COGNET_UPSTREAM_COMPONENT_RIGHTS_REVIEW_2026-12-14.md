@@ -1,0 +1,94 @@
+# CogNet v2 upstream component rights and provenance review
+
+Date: 2026-12-14  
+Branch: research/dataset-integration-2026-12-12  
+Status: source-chain research for qualified rights review; not a legal opinion or clearance.
+
+## Executive finding
+
+CogNet v2 is not a single-origin cognate list. Its 2021 paper identifies UKC and PanLex as the multilingual lexical databases supplying cross-language meaning pairs, with Wiktionary and Etymological WordNet supplying direct etymological evidence and Wiktionary-derived phonetic/transliteration data contributing additional evidence. The paper describes a layered evidence system rather than a simple copied word list.
+
+The CogNet v2.0 repository README at commit 819c3aeb373ec66621a7ea6b74ff082a91d8b03a declares CC BY-NC-SA 4.0. The current official PanLex Database License page also declares CC BY-NC-SA 4.0 and requires written permission for commercial use. However, PanLex's 2014 research paper described monthly snapshots as CC0 1.0 and warned that source-level rights could still limit some uses. The exact PanLex snapshot and terms applicable to the 2021 CogNet v2 build are not identified. UKC's exact 2021 revision and source-specific licence schedule are also not pinned in the CogNet materials reviewed.
+
+This establishes additional provenance and permission questions. It does not establish that every upstream licence attaches to every CogNet pair, or that every MorphyNet derivation inferred using CogNet is an adaptation of all of CogNet's inputs. Qualified review is required.
+
+## CogNet v2 construction evidence
+
+The 2021 paper, A large and evolving cognate database (published 2021-05-30), states:
+
+- CogNet v2 contains about 8.1 million sense-tagged cognate pairs across 338 languages and 35 writing systems.
+- Its second version relies on UKC and PanLex as multilingual lexical databases for pairs sharing a meaning.
+- UKC included lexicons and lexico-semantic relations for over 1,100 languages, over 2 million words and over 3 million language-specific word meanings.
+- UKC was built from human-curated wordnets and Wiktionaries converted into wordnets.
+- CogNet added about 500,000 additional words retrieved from PanLex and aligned to UKC concepts.
+- For direct etymological evidence, CogNet used Etymological WordNet and Wiktionary. Etymological WordNet had been automatically built from the 2013 Wiktionary version and supplied 94,832 cross-lingual etymological relations; Wiktionary reuse increased the total etymological relations to 673,000.
+- Human-provided Wiktionary IPA transcriptions were converted to ASJP for phonetic similarity.
+- The authors' WikTra transliteration tool was compiled from information collected from Wiktionary.
+- Geographic proximity evidence used WALS.
+
+The paper describes CogNet's output as annotated according to the type of evidence, distinguishing direct etymological evidence from indirect evidence. Its algorithm also applies transitive closure. This matters for linguistic interpretation: a cognate pair can be supported by a combination of semantic, etymological, phonetic, orthographic, geographic and transitive evidence, not necessarily a direct etymological assertion.
+
+## Source-specific rights evidence
+
+### CogNet v2.0
+
+The CogNet v2.0 archive entry was committed to kbatsuren/CogNet on 2021-03-21 at commit 819c3aeb373ec66621a7ea6b74ff082a91d8b03a. The README at that exact commit describes 8.1 million cognate pairs and declares CC BY-NC-SA 4.0. The archive Git blob SHA-1 is b09638b53749e78a643859e8aad63eb7970efe3d; this is a Git object identifier, not an independently calculated archive SHA-256.
+
+### PanLex
+
+The current official PanLex Database License page says the database is provided under CC BY-NC-SA 4.0 and that commercial use is permitted only with written permission from PanLex. The page supplies a required attribution statement for licensed PanLex material.
+
+The 2014 paper PanLex: Building a Resource for Panlingual Lexical Translation says monthly snapshots were offered under CC0 1.0. In the same passage, it cautions that the thousands of underlying sources' licence terms and ownership claims may limit some uses of PanLex snapshots. It also says each source's database record includes a licence category and any claim/grant quoted from source documentation, where present.
+
+These statements must be reconciled by snapshot date and version. The CogNet v2 paper identifies PanLex as an input but does not identify the exact PanLex snapshot, the snapshot's licence notice, or the source records contributing the additional 500,000 words. Do not assume the 2014 CC0 statement applies to the 2021 snapshot, and do not assume the current CC BY-NC-SA 4.0 page proves the exact terms for the historic snapshot without further evidence.
+
+### Universal Knowledge Core (UKC)
+
+The CogNet paper describes UKC as a curated multilingual resource built from wordnets and Wiktionaries converted into wordnets. The current UKC about page acknowledges a broad set of source resources but the reviewed page does not provide one blanket data licence or a source-by-source rights schedule for the 2021 UKC snapshot used by CogNet. The exact UKC version and the licences of the component wordnets/Wiktionaries used by CogNet v2 remain unverified.
+
+### Wiktionary and Etymological WordNet
+
+The CogNet paper states that Etymological WordNet was automatically built from the 2013 Wiktionary version and contributed 94,832 cross-lingual etymological relations. It further states that direct Wiktionary etymology reuse increased the number of relations to 673,000. Wiktionary-derived IPA and WikTra transliteration information also contribute to CogNet's evidence pipeline. The exact Wiktionary revisions, Etymological WordNet archive and applicable licence notices used in the 2021 CogNet build are not pinned in the CogNet v2 README or archive entry.
+
+## Relationship to MorphyNet
+
+MorphyNet's 2021 paper uses CogNet cognate pairs as evidence for deriving new derivational relations across languages. CogNet's source chain therefore matters to the MorphyNet rights review, but the relationship is not equivalent to copying all UKC, PanLex, Wiktionary or Etymological WordNet rows into MorphyNet. The MorphyNet paper describes inference from cognate correspondences and an observed derivation pattern in another language.
+
+Questions for counsel include whether the relevant CogNet/UKC/PanLex material is incorporated into inferred MorphyNet output in a manner that triggers licence conditions, whether any non-commercial restriction applies to the output, and whether a given output is an adaptation or an independently generated inference. Do not make that legal classification by assumption.
+
+## Open questions for qualified review
+
+1. Which exact PanLex snapshot and licence terms did CogNet v2 use when it was generated?
+2. Did CogNet use PanLex's CC0 snapshot terms, the later CC BY-NC-SA 4.0 database terms, or a separate permission arrangement for the relevant 2021 snapshot?
+3. Which PanLex source IDs contributed the approximately 500,000 words added to UKC concepts, and do their individual rights statements restrict reuse?
+4. Which exact UKC release/revision did CogNet v2 use, and what source-specific licence/permission applied to its component wordnets and Wiktionaries?
+5. Which Etymological WordNet archive and Wiktionary dump/revision supplied the 2013-based and later etymological evidence?
+6. Which CogNet output partition was used by MorphyNet: direct-only, direct-plus-transitive, or the full direct-and-indirect cognate set?
+7. Does the CogNet evidence type survive in the file consumed by MorphyNet, or was it discarded before derivation enrichment?
+8. Which licence obligations, if any, propagate to the inferentially generated MorphyNet rows and downstream UniMorph/Fixie material?
+
+## Current Boku disposition
+
+- Keep CogNet recorded as a secondary upstream dependency of MorphyNet derivation enrichment.
+- Keep CogNet v2.0 as a strong historical candidate, not a confirmed exact input identity.
+- Keep the PanLex and UKC component rights chain unresolved.
+- Do not treat PanLex's historical CC0 snapshot statement and current CC BY-NC-SA 4.0 database page as interchangeable; establish the exact 2021 snapshot and applicable terms.
+- Do not infer that every CogNet or MorphyNet row inherits every upstream source licence.
+- Keep MorphyNet English derivations, UniMorph's derivation reformat and Fixie's MorphyNet-derived segmentation gated from public/commercial distribution pending qualified review.
+- Do not propagate the CogNet issue to unrelated UniMorph inflection/segmentation features without evidence.
+- No source rights state or production approval is changed by this report.
+
+## Sources
+
+- CogNet 2021 paper: https://link.springer.com/article/10.1007/s10579-021-09544-6
+- CogNet v2.0 commit: https://github.com/kbatsuren/CogNet/commit/819c3aeb373ec66621a7ea6b74ff082a91d8b03a
+- PanLex Database License: https://panlex.org/license/
+- PanLex 2014 paper: https://scispace.com/pdf/panlex-building-a-resource-for-panlingual-lexical-v1e6jbk9ie.pdf
+- PanLex source registration documentation: https://dev.panlex.org/source-registration/
+- PanLex assimilation principles: https://dev.panlex.org/assimilation-principle/
+- UKC about page: https://ukc.datascientia.eu/about
+- CC BY-NC-SA 4.0 legal code: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+## Disposition
+
+CogNet v2's use of UKC and PanLex, and its additional Wiktionary/Etymological WordNet evidence, is confirmed by its 2021 paper. The exact UKC/PanLex snapshots and component permissions remain unresolved. Keep this as a transitive rights-chain issue for qualified review; do not assign a blanket legal effect to all CogNet or MorphyNet rows.

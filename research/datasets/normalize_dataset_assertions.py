@@ -265,7 +265,7 @@ def emit(assertion):
         pair = pair_record(assertion)
         if pair is not None:
             relation_pair_hashes_by_source[pair["source_id"]].add(pair["pair_hash"])
-            relation_pair_lineage_by_source[pair["lineage_group"]] = pair["lineage_group"]
+            relation_pair_lineage_by_source[pair["source_id"]] = pair["lineage_group"]
             relation_pair_hashes_by_lineage[pair["lineage_group"]].add(pair["pair_hash"])
             endpoint_pair_hashes_by_source[pair["source_id"]].add(pair["pair_only_hash"])
             unordered_endpoint_pair_hashes_by_source[pair["source_id"]].add(pair["unordered_pair_hash"])

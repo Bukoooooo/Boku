@@ -14,13 +14,17 @@ class RelationArtifactComparisonTests(unittest.TestCase):
         }
         etymology={
             "hash_algorithm":"sha256","english_to_english_only":True,
-            "source_commit":"commit","typed_pair_hashes":[H1],
-            "endpoint_pair_hashes":[H3]
+            "source_commit":"commit","typed_pair_hashes":[H1,H2],
+            "endpoint_pair_hashes":[H2,H3],
+            "typed_pair_hashes_by_validation_status":{"candidate":[H1],"conflict":[H2]},
+            "endpoint_pair_hashes_by_validation_status":{"candidate":[H3],"conflict":[H2]}
         }
         report=compare(general,etymology)["comparison_by_general_source"]["morphynet"]
         self.assertEqual(report["typed_pair_overlap"],1)
         self.assertEqual(report["endpoint_pair_overlap"],1)
         self.assertEqual(report["endpoint_pair_jaccard"],0.5)
+        self.assertEqual(report["review_only_typed_pair_overlap"],1)
+        self.assertEqual(report["review_only_endpoint_pair_overlap"],1)
         cross=compare(general,etymology)["cross_general_source_overlap"]["catvar|morphynet"]
         self.assertEqual(cross["endpoint_pair_overlap"],1)
 

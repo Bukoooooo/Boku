@@ -423,7 +423,7 @@ def main():
       "reports":reports,"raw_lexical_forms_or_payloads_exported":False,
       "local_semantic_relation_jsonl_written":bool(args.jsonl),
       "local_semantic_relation_jsonl_assertions":jsonl_counts["local_semantic_relation_jsonl_assertions"],
-      "interpretation":"All emitted items are unapproved candidates. Duplicate keys, unmatched senses, malformed items and self-relations remain review-only; no duplicate lists are merged. Optional semantic relation JSONL is local-only and is not part of the aggregate report artifact."
+      "interpretation":"All emitted items are unapproved. Unique, unambiguous rows remain candidate status; duplicate source keys and ambiguous/missing sense joins are preserved as insufficient_evidence assertions. Duplicate lists are never merged or selected. Optional semantic relation JSONL is local-only and is not part of the aggregate report artifact."
     }
     out=Path("linguabase-semantic-normalization-preview");out.mkdir(exist_ok=True)
     (out/"semantic-preview.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
@@ -435,7 +435,7 @@ def main():
     for k,v in sorted(assertion_counts.items()): lines.append(f"- {k}: {v:,}")
     lines += ["","## Per-table duplicate safeguards",""]
     for name,data in reports.items():
-        lines.append(f"- {name}: {data.get('duplicate_keys',0):,} duplicate keys quarantined; {data.get('duplicate_rows',0):,} rows in duplicate groups.")
+        lines.append(f"- {name}: {data.get('duplicate_keys',0):,} duplicate keys; {data.get('duplicate_rows',0):,} rows in duplicate groups are preserved with review status.")
     lines += ["","No raw lexical forms or payloads are included. No assertions are auto-approved."]
     (out/"semantic-preview.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
     if failures: raise SystemExit(f"{len(failures)} semantic assertions failed schema validation.")

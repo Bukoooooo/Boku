@@ -2110,6 +2110,23 @@ body.layout-hybrid>header #settingsToggle .settings-icon{
   body.layout-hybrid>header #settingsToggle .settings-icon{font-size:11px}
 }
 
+
+/* WordCard icon controls: labels remain available to assistive technology and tooltips. */
+.word-card .word-icon-button{display:inline-grid;place-items:center;flex:0 0 30px;width:30px;height:30px;min-width:30px;min-height:30px;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);line-height:1;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.word-card .word-icon-button:hover:not(:disabled){color:var(--accent);background:var(--panel2);border-color:var(--line)}
+.word-card .word-icon-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.word-card .word-icon-button:disabled{opacity:.35;cursor:not-allowed}
+.word-card .word-icon{display:block;width:17px;height:17px;pointer-events:none}
+.word-card .word-head{gap:7px}
+.word-card .word-listen{width:30px;height:30px;min-width:30px;min-height:30px;padding:0}
+.word-card .star.on{color:var(--accent)}
+.word-card .word-meta .part-toggle{width:26px;height:26px;min-width:26px;min-height:26px;border:1px solid var(--line);border-radius:7px;text-decoration:none}
+.word-card .chunk-edit{width:28px;height:28px;min-width:28px;min-height:28px;border:1px solid var(--line)}
+.word-card .collection-add{width:28px;height:28px;min-width:28px;min-height:28px}
+.word-card .answer-input-wrap{padding-right:42px}
+.word-card .answer-input-wrap .answer-check{width:34px;min-width:34px;height:34px;min-height:34px;padding:0;border-radius:8px}
+.word-card .answer-input-wrap .answer-check .word-icon{width:18px;height:18px}
+
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><button type="button" id="mobileHeaderSearch" class="mobile-header-search" aria-label="Search words"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span>Search</span></button></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>

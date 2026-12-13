@@ -162,6 +162,12 @@
     })).sort(function (a, b) { return a.start - b.start; });
   }
 
+
+  function icon(name) {
+    var paths = { sound: '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>', add: '<path d="M12 5v14M5 12h14"/>', heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>', heartFilled: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" fill="currentColor" stroke="currentColor"/>', edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>', morphology: '<path d="M4 7h16M4 12h10M4 17h16"/><path d="m16 10 3 2-3 2"/>', check: '<path d="m5 12 4 4L19 6"/>' };
+    return '<svg class="word-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (paths[name] || '') + '</svg>';
+  }
+
   function render(record, options) {
     var opts = options || {};
     var spelling = record.displaySpelling;
@@ -194,22 +200,22 @@
     var chunks = record.visualChunks.items.map(esc).join(' – ');
     var family = opts.familyHtml || '';
     var groupLabel = record.legacy.pendingFamily ? 'Family word · details pending' : (record.legacy.custom ? 'Your word' : 'Group ' + esc(record.legacy.group));
-    var partControl = '<span class="part-toggle" role="button" tabindex="0" data-parts-toggle="' + esc(record.id) + '" aria-label="Toggle likely prefix and suffix highlighting" aria-pressed="' + String(showParts) + '" title="' + (parts.length ? 'Toggle likely prefix and suffix highlighting' : 'No likely prefix or suffix detected yet') + '">P/S</span>';
+    var partControl = '<button type="button" class="part-toggle word-icon-button" data-parts-toggle="' + esc(record.id) + '" aria-label="Toggle prefix and suffix highlighting" aria-pressed="' + String(showParts) + '" title="' + (parts.length ? 'Toggle prefix and suffix highlighting' : 'No likely prefix or suffix detected yet') + '">' + icon('morphology') + '</button>';
 
     var pendingNotice = record.legacy.pendingFamily ? '<p class="word-pending-note">This word is connected to the family, but its vocabulary entry has not been added or verified yet.</p>' : '';
-    var chunkEdit = record.legacy.pendingFamily ? '<button class="chunk-edit" type="button" disabled title="Chunk editing is unavailable until this word has a vocabulary record">✎</button>' : '<button class="chunk-edit" data-edit="' + esc(record.id) + '" title="Edit visual spelling chunks" aria-label="Edit chunks for ' + esc(spelling) + '">✎</button>';
+    var chunkEdit = record.legacy.pendingFamily ? '<button class="chunk-edit word-icon-button" type="button" disabled aria-label="Edit chunks unavailable" title="Chunk editing is unavailable until this word has a vocabulary record">' + icon('edit') + '</button>' : '<button class="chunk-edit word-icon-button" data-edit="' + esc(record.id) + '" title="Edit visual spelling chunks" aria-label="Edit chunks for ' + esc(spelling) + '">' + icon('edit') + '</button>';
 
     return '<article class="word-card" data-id="' + esc(record.id) + '" data-word-card-version="1">' +
       '<div class="word-head"><button class="word-open" type="button" data-open-word="' + esc(record.spelling) + '" aria-label="Open ' + esc(spelling) + ' as the active WordCard"><span class="word">' + wordHtml + '</span></button>' +
-      '<button class="word-listen" type="button" data-audio="' + esc(record.id) + '" title="Listen to this word" aria-label="Listen to ' + esc(spelling) + '"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADo0lEQVR42u2bPagcdRTFf2d2xA9SaCNIVCzT2QjiB0RJGrFQ0BTaKFgoIoIWNqJYWKiNBoJIIGhIIfgqwcJGtFJT2KSxsdBXiB8ISkDUzMyxyB1yWZ/v7c7u2zc7Oxf+/IfZ2Zk5Z869/88La2y2J+n4Odvbtivbv9p+Oc4XtsXQzHYZ9SHb7/uKNen4tWmihgBcCfztti8E2CqBr6Ncsn24/d8QwBfp+EnbFwPwJf/X6qiPDkIF6atfbftUAlp5Z6tDEbsSUK6D5IGJpMr2EeAD4E6gBgpgty+7p+yLdZB8gD8BfBngqwC+sF8XfZa8pAaQ7beAj4Ab4ssvTbllj8FXtm8BzgL3zyj59VZANHFFgH8QOB/glyb53hJgeyLJkhrbrwKfADctW/K9dIEk+RuB08BDQBM/72v7XR605IFW8kejibstJL+Sdyt6IPna9gvAZ6sGf2AKSJK/HngXeAxwyH6l71R2kOzcJsn5HgH+DuAccCRF+ZUrspxVroCjY7Joz66w/RTwDnDNqiU/NwHRLteZiA7tcRPBrrZ9D/BeOn+ggbicAXxj+1HgGeDWWQcZ7S3i2kckXYhz1wZw73cTtxABEaVr288DJxd8znXTakjtfP8IiEBV274ZeCNetukQpFoF9ALsPAqYRHC6KyTbtTvaJV6s1Pb6ogoQg7VZJK1NJ4CRgJGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgJGAkYCRgE0jYKOnxHo/qbmo/d9Mbx31eeCfuK6i27R4sXYKkORYGNkGXorryqjnKe22Fq2bAoiFkULSSds/As8Ch9ufZ7z/VcChUFEmvelLbNl1sSPWBQtJW8BWh8XRkssrwBfbpTbgz6S85qBdZM+HBwmTdpVYUhP1LOVvSX+0/4nl8a+Ap4G/4vlV7/sBLfDYxjZ3yWQCjaTTwL3AtynAurcE5ODYpewQYEtJ3wB3Ax8mV2x6TcCyLLbITCT9Lulx4MXUZFaDJyC1Mgoi3gaOA98nlxj+WCBtkyslfc7lneAfBwnNKlyiF7205BK/SHoYeCV1puqNGA0mlygkvQ48APzElc0awx8Op83SpaRPwyW+SC7hQROwg0tsA8eAN+Ndtd8u0SvLSY+2T9j+bZcssU5ZY70eqrY7U8MltsIlvg6XqJfhEr2fEou4UAUJ3wH3AafSULvemNmsqcTJJzYqcTIBnyd1thpU6uwUETl5+szGJE9PkTCdPv9DfPWfZ02f/xeyLkAKP/9kXwAAAABJRU5ErkJggg==" alt="" aria-hidden="true"></button>' +
+      '<button class="word-listen word-icon-button" type="button" data-audio="' + esc(record.id) + '" title="Listen to this word" aria-label="Listen to ' + esc(spelling) + '">' + icon('sound') + '</button>' +
       '<span class="tag">' + groupLabel + '</span>' +
-      '<button class="collection-add" type="button" data-collection-add="' + esc(record.spelling) + '" title="Add to a study collection" aria-label="Add ' + esc(record.spelling) + ' to a study collection">＋ List</button>' +
-      '<button class="star ' + (record.learning.favorite ? 'on' : '') + '" data-fav="' + esc(record.id) + '" title="' + (record.learning.favorite ? 'Remove from favorites' : 'Add to favorites') + '" aria-label="' + (record.learning.favorite ? 'Remove from favorites' : 'Add to favorites') + '" aria-pressed="' + String(record.learning.favorite) + '">' + (record.learning.favorite ? '★' : '☆') + '</button></div>' +
+      '<button class="collection-add word-icon-button" type="button" data-collection-add="' + esc(record.spelling) + '" title="Add to a study collection" aria-label="Add ' + esc(record.spelling) + ' to a study collection">' + icon('add') + '</button>' +
+      '<button class="star word-icon-button ' + (record.learning.favorite ? 'on' : '') + '" data-fav="' + esc(record.id) + '" title="' + (record.learning.favorite ? 'Remove from favorites' : 'Add to favorites') + '" aria-label="' + (record.learning.favorite ? 'Remove from favorites' : 'Add to favorites') + '" aria-pressed="' + String(record.learning.favorite) + '">' + icon(record.learning.favorite ? 'heartFilled' : 'heart') + '</button></div>' +
       '<div class="word-meta">' + pos + syllable + partControl + '</div>' +
       pendingNotice +
       '<div class="chunks-row"><div class="chunks">' + chunks + '</div>' + chunkEdit + '</div>' +
       meanings +
-      '<div class="answer-row"><div class="answer-input-wrap"><input type="text" data-answer="' + esc(record.id) + '" placeholder="Type the word here..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button type="button" class="primary answer-check" data-check="' + esc(record.id) + '" title="Check spelling" aria-label="Check spelling">Check</button></div></div>' +
+      '<div class="answer-row"><div class="answer-input-wrap"><input type="text" data-answer="' + esc(record.id) + '" placeholder="Type the word here..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button type="button" class="primary answer-check" data-check="' + esc(record.id) + '" title="Check spelling" aria-label="Check spelling"><span class="visually-hidden">Check</span>' + icon('check') + '</button></div></div>' +
       '<div class="feedback" data-feedback="' + esc(record.id) + '">' + esc(record.learning.progress) + '</div>' +
       family +
       '</article>';

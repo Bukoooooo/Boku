@@ -166,8 +166,8 @@ test('the small Prefix / Suffix letter toggles verified highlighting in both Wor
   const featuredToggle = featured.querySelector('[data-parts-toggle]');
   const browseToggle = browse.querySelector('[data-parts-toggle]');
   assert.ok(featuredToggle && browseToggle, 'both cards should render the compact toggle');
-  assert.equal(featuredToggle.textContent, 'P/S');
-  assert.equal(browseToggle.textContent, 'P/S');
+  assert.equal(featuredToggle.querySelector('svg')?.getAttribute('viewBox'), '0 0 24 24');
+  assert.equal(browseToggle.querySelector('svg')?.getAttribute('viewBox'), '0 0 24 24');
   assert.equal(featuredToggle.hasAttribute('aria-disabled'), false);
   browseToggle.click();
   assert.ok(featured.querySelector('.word-part-suffix'), 'toggling the browsing card should update the selected card for the same word');
@@ -175,8 +175,8 @@ test('the small Prefix / Suffix letter toggles verified highlighting in both Wor
   featured.querySelector('[data-parts-toggle]').click();
   assert.equal(featured.querySelector('.word-part-suffix'), null, 'the selected-card toggle should switch highlighting off');
   assert.equal(browse.querySelector('.word-part-suffix'), null, 'the same word state should be reflected in the browsing card');
-  const listen = featured.querySelector('.word-listen img');
-  assert.ok(listen, 'the sound icon image remains present');
+  const listen = featured.querySelector('.word-listen svg.word-icon');
+  assert.ok(listen, 'the sound SVG icon remains present');
   dom.window.close();
 });
 

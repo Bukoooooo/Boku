@@ -90,7 +90,7 @@ test('highlights only explicitly verified morphology when enabled', () => {
   const enabled = WordCard.render(record, { showParts: true });
   const disabled = WordCard.render(record, { showParts: false });
   assert.match(enabled, /word-part-suffix/);
-  assert.ok(enabled.includes('role="button"'));
+  assert.match(enabled, /<button[^>]*data-parts-toggle=/);
   assert.equal(disabled.includes('word-part-suffix'), false);
 });
 
@@ -104,7 +104,7 @@ test('renders incomplete family members as explicit pending WordCards', () => {
   const html = WordCard.render(record);
   assert.match(html, /Family word · details pending/);
   assert.match(html, /has not been added or verified yet/);
-  assert.match(html, /chunk-edit[^>]*disabled/);
+  assert.match(html, /chunk-edit word-icon-button[^>]*disabled/);
 });
 
 test('supports multiple meanings without requiring them for legacy words', () => {
@@ -164,7 +164,7 @@ test('renders visible part of speech and the original no-waves speaker icon', ()
   const html = WordCard.render(record);
   assert.match(html, /aria-label="Part of speech">Adjective/);
   assert.match(html, /data-audio="v7"/);
-  assert.ok(html.includes('data:image/png;base64,'));
+  assert.match(html, /class="word-listen word-icon-button"/);
   assert.equal(html.includes('>i</span>'), false, 'the old information icon should not be rendered');
 });
 
@@ -238,6 +238,7 @@ test('WordCard offers a direct action to add a word to a custom collection', () 
   const html = WordCard.render(record);
   assert.match(html, /data-collection-add="beautiful"/);
   assert.match(html, /Add to a study collection/);
+  assert.match(html, /class="collection-add word-icon-button"/);
 });
 test('custom collections are persisted and selectable from Browse', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');

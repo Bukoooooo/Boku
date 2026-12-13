@@ -59,7 +59,29 @@ class CandidateGraphTests(unittest.TestCase):
         edge=build_graph([a,b])["edges"][0]
         self.assertEqual(edge["source_assertion_count"],2)
         self.assertEqual(edge["unique_source_record_count"],1)
+        self.assertEqual(edge["unique_source_payload_count"],1)
         self.assertEqual(edge["repeated_source_record_assertion_count"],1)
+        self.assertEqual(edge["duplicate_source_payload_record_count"],0)
+        self.assertEqual(edge["repeated_source_payload_assertion_count"],1)
+
+    def test_identical_payloads_at_distinct_source_rows_remain_two_records(self):
+        a=assertion("a1","source")
+        b=assertion("b1","source")
+        b["source"]["source_record_hash"]=a["source"]["source_record_hash"]
+        b["source"]["source_record_locator"]="row:2"
+        edge=build_graph([a,b])["edges"][0]
+        self.assertEqual(edge["unique_source_record_count"],2)
+        self.assertEqual(edge["unique_source_payload_count"],1)
+        self.assertEqual(edge["repeated_source_record_assertion_count"],0)
+        self.assertEqual(edge["duplicate_source_payload_record_count"],1)
+        self.assertEqual(edge["repeated_source_payload_assertion_count"],1)
+
+    def test_conflicting_hash_for_same_source_locator_stops_build(self):
+        a=assertion("a1","source")
+        b=assertion("b1","source",obj="gamma")
+        b["source"]["source_record_locator"]=a["source"]["source_record_locator"]
+        with self.assertRaises(ValueError):
+            build_graph([a,b])
 
     def test_source_pos_is_preserved_in_provenance(self):
         a=assertion("a1","source",subject_pos=["noun"])

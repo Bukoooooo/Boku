@@ -17,7 +17,7 @@
   ['geography','Geography & Places','Words for landforms, regions, and the study of places.','archipelago bay border canyon capital continent coast country desert elevation equator geography glacier gulf island latitude longitude mountain peninsula plateau region valley']
  ].map(([id,name,description,list])=>({id,name,description,words:list.split(' ')}));
  let activeTopic=null;
- function allWords(){return Array.isArray(words)?words.filter(w=>w&&w.word):[]}
+ function allWords(){const source=window.BokuBrowseBridge?.words;return Array.isArray(source)?source.filter(w=>w&&w.word):[]}
  function topicMatches(topic){const wanted=new Set(topic.words);return allWords().filter(w=>{const key=w.word.toLowerCase();if(wanted.has(key))return true;if(topic.id!=='core-english')return false;const pos=getWordMetadata(w.word).pos||[];return pos.some(p=>['article','determiner','pronoun','preposition','conjunction','auxiliary verb','interjection'].includes(String(p).toLowerCase()));}).sort((a,b)=>a.word.localeCompare(b.word,'en'))}
  function showTopics(){
   document.getElementById('wordSection').classList.add('hidden');
@@ -52,13 +52,13 @@
  alphabetNav.className='browse-alphabet';
  alphabetNav.setAttribute('aria-label','Filter words by first letter');
  const browsePanel=document.getElementById('wordBrowsePanel');
- const wordToolbar=document.getElementById('wordToolbar');
- // Keep the alphabet strip in the toolbar, where it originally lived, so it can be swiped horizontally.
- wordToolbar.appendChild(alphabetNav);
+ const searchField=document.getElementById('wordSearchField');
+ // Keep the alphabet directly inside the search field, beneath its input.
+ searchField.appendChild(alphabetNav);
  function browseBaseWords(){
   const query=document.getElementById('search').value.trim().toLocaleLowerCase();
   const filter=document.getElementById('filter').value;
-  const favs=typeof favorites!=='undefined'?favorites:new Set();
+  const favs=window.BokuBrowseBridge?.favorites||new Set();
   return allWords().filter(w=>
    (!query||w.word.toLocaleLowerCase().includes(query))&&
    (filter==='all'||(filter==='favorites'?favs.has(BokuWordCard.favoriteKey(w.word)):
@@ -100,7 +100,7 @@
   const root=document.getElementById('wordList');
   root.innerHTML=pageItems.map(w=>{
    const key=normalizeWordKey(w.word);
-   const checked=collectionSelection.has(key);
+   const checked=window.BokuBrowseBridge.collectionSelection.has(key);
    return '<article class="browse-selectable-word '+(checked?'is-selected':'')+'"><label class="browse-word-select"><input type="checkbox" data-collection-select="'+esc(key)+'" '+(checked?'checked':'')+'><span>Select</span></label><button type="button" class="browse-word-tile" data-browse-word="'+esc(w.word)+'">'+esc(displayWord(w.word))+'</button></article>';
   }).join('')||'<p class="muted browse-empty">No words match this search or letter.</p>';
   root.querySelectorAll('[data-browse-word]').forEach(button=>button.onclick=()=>openWordCard(button.dataset.browseWord,true));
@@ -120,7 +120,7 @@
   document.querySelectorAll('#wordList .browse-selectable-word').forEach(row=>{
    const input=row.querySelector('[data-collection-select]');
    if(!input)return;
-   const selected=collectionSelection.has(input.dataset.collectionSelect);
+   const selected=window.BokuBrowseBridge.collectionSelection.has(input.dataset.collectionSelect);
    input.checked=selected;
    row.classList.toggle('is-selected',selected);
   });

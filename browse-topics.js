@@ -45,54 +45,123 @@
   root.querySelectorAll('[data-topic-id]').forEach(button=>button.onclick=()=>{activeTopic=button.dataset.topicId;document.getElementById('topicSearch').value='';renderTopics()});
  }
  let currentBrowsePage=0;
- const BROWSE_PAGE_SIZE=40;
- function renderAlphabeticalBrowse(){
-  if(typeof wordView==='undefined'||wordView!=='browse')return;
-  const query=document.getElementById('search').value.trim().toLowerCase();
+ let activeLetter='';
+ const BROWSE_PAGE_SIZE=30;
+ const alphabetNav=document.createElement('nav');
+ alphabetNav.id='browseAlphabet';
+ alphabetNav.className='browse-alphabet';
+ alphabetNav.setAttribute('aria-label','Filter words by first letter');
+ const browsePanel=document.getElementById('wordBrowsePanel');
+ const browseHeading=browsePanel.querySelector('.browse-heading');
+ browseHeading.insertAdjacentElement('afterend',alphabetNav);
+ function browseBaseWords(){
+  const query=document.getElementById('search').value.trim().toLocaleLowerCase();
   const filter=document.getElementById('filter').value;
   const favs=typeof favorites!=='undefined'?favorites:new Set();
-  const list=allWords().filter(w=>(!query||w.word.toLowerCase().includes(query))&&(filter==='all'||(filter==='favorites'?favs.has(BokuWordCard.favoriteKey(w.word)):(filter==='custom'?w.custom:!w.custom&&w.group===Number(filter)))));
-  list.sort((a,b)=>a.word.localeCompare(b.word,'en',{sensitivity:'base'}));
+  return allWords().filter(w=>
+   (!query||w.word.toLocaleLowerCase().includes(query))&&
+   (filter==='all'||(filter==='favorites'?favs.has(BokuWordCard.favoriteKey(w.word)):
+    (filter==='custom'?w.custom:!w.custom&&w.group===Number(filter))))
+  ).sort((a,b)=>a.word.localeCompare(b.word,'en',{sensitivity:'base'}));
+ }
+ function pageButtons(pageCount){
+  const pages=new Set([0,pageCount-1]);
+  for(let n=Math.max(0,currentBrowsePage-2);n<=Math.min(pageCount-1,currentBrowsePage+2);n++)pages.add(n);
+  const ordered=[...pages].sort((a,b)=>a-b);
+  let previous=-2;
+  return ordered.map(n=>{
+   const gap=n-previous>1?'<span class="page-ellipsis" aria-hidden="true">…</span>':'';
+   previous=n;
+   return gap+'<button type="button" class="page-number '+(n===currentBrowsePage?'active':'')+'" data-page="'+n+'" '+(n===currentBrowsePage?'aria-current="page"':'')+'>'+ (n+1)+'</button>';
+  }).join('');
+ }
+ function renderAlphabeticalBrowse(){
+  if(typeof wordView==='undefined'||wordView!=='browse')return;
+  const base=browseBaseWords();
+  const letterCounts=new Map();
+  base.forEach(w=>{const letter=w.word.charAt(0).toLocaleUpperCase();letterCounts.set(letter,(letterCounts.get(letter)||0)+1)});
+  if(activeLetter&&!letterCounts.has(activeLetter))activeLetter='';
+  const list=activeLetter?base.filter(w=>w.word.toLocaleUpperCase().startsWith(activeLetter)):base;
   const pageCount=Math.max(1,Math.ceil(list.length/BROWSE_PAGE_SIZE));
-  currentBrowsePage=Math.min(currentBrowsePage,pageCount-1);
+  currentBrowsePage=Math.min(Math.max(0,currentBrowsePage),pageCount-1);
   const start=currentBrowsePage*BROWSE_PAGE_SIZE;
   const pageItems=list.slice(start,start+BROWSE_PAGE_SIZE);
+  const query=document.getElementById('search').value.trim();
+  const filter=document.getElementById('filter').value;
   const categoryNames={all:'All vocabulary',favorites:'Favorites',custom:'My added words',1:'Foundations',2:'Everyday',3:'Challenging',4:'Advanced',5:'Expert'};
   document.getElementById('browseTitle').textContent=query?'Search results':(filter==='all'?'Browse all words':'Browse · '+(categoryNames[filter]||'Words'));
   document.getElementById('wireframeCategory').value=filter;
+  alphabetNav.innerHTML='<button type="button" class="alphabet-all '+(!activeLetter?'active':'')+'" data-letter="" aria-pressed="'+(!activeLetter)+'">All</button>'+
+   alphabet.map(letter=>'<button type="button" data-letter="'+letter+'" class="'+(activeLetter===letter?'active':'')+'" '+(letterCounts.has(letter)?'':'disabled')+' aria-pressed="'+(activeLetter===letter)+'" aria-label="'+letter+', '+(letterCounts.get(letter)||0)+' words">'+letter+'</button>').join('');
   document.getElementById('summary').textContent=list.length
-   ?'Showing '+(start+1)+'–'+Math.min(start+BROWSE_PAGE_SIZE,list.length)+' of '+list.length.toLocaleString()+' words · '+allWords().length.toLocaleString()+' in the dictionary'
-   :'No matching words found.';
+   ?'Showing '+(start+1)+'–'+Math.min(start+BROWSE_PAGE_SIZE,list.length)+' of '+list.length.toLocaleString()+' words'+(activeLetter?' beginning with '+activeLetter:'')+' · '+base.length.toLocaleString()+' match your search and filters'
+   :'No matching words found. Try another search or letter.';
   const root=document.getElementById('wordList');
   root.innerHTML=pageItems.map(w=>{
    const key=normalizeWordKey(w.word);
    const checked=collectionSelection.has(key);
-   return '<article class="browse-selectable-word"><label class="browse-word-select"><input type="checkbox" data-collection-select="'+esc(key)+'" '+(checked?'checked':'')+'><span>Select</span></label><button type="button" class="browse-word-tile" data-browse-word="'+esc(w.word)+'">'+esc(displayWord(w.word))+'</button></article>';
-  }).join('')||'<p class="muted browse-empty">No words match this search or filter.</p>';
+   return '<article class="browse-selectable-word '+(checked?'is-selected':'')+'"><label class="browse-word-select"><input type="checkbox" data-collection-select="'+esc(key)+'" '+(checked?'checked':'')+'><span>Select</span></label><button type="button" class="browse-word-tile" data-browse-word="'+esc(w.word)+'">'+esc(displayWord(w.word))+'</button></article>';
+  }).join('')||'<p class="muted browse-empty">No words match this search or letter.</p>';
   root.querySelectorAll('[data-browse-word]').forEach(button=>button.onclick=()=>openWordCard(button.dataset.browseWord,true));
-  root.querySelectorAll('[data-collection-select]').forEach(input=>input.addEventListener('change',()=>{
-   const key=input.dataset.collectionSelect;
-   if(input.checked)collectionSelection.add(key);else collectionSelection.delete(key);
-   updateCollectionSelection();
-  }));
   const pagination=document.getElementById('wordPagination');
   pagination.style.display='flex';
-  document.getElementById('pageInfo').textContent='Page '+(currentBrowsePage+1)+' of '+pageCount;
-  document.getElementById('prevPage').disabled=currentBrowsePage===0;
-  document.getElementById('nextPage').disabled=currentBrowsePage>=pageCount-1;
+  pagination.innerHTML='<button type="button" class="page-edge" data-page-action="first" '+(currentBrowsePage===0?'disabled':'')+' aria-label="First page">«</button>'+
+   '<button type="button" class="page-edge" data-page-action="prev" '+(currentBrowsePage===0?'disabled':'')+' aria-label="Previous page">‹</button>'+
+   '<div class="page-number-list">'+pageButtons(pageCount)+'</div>'+
+   '<label class="page-jump">Go to <input id="pageNumberInput" type="number" min="1" max="'+pageCount+'" value="'+(currentBrowsePage+1)+'" inputmode="numeric" aria-label="Go to page number"><span>of '+pageCount+'</span></label>'+
+   '<button type="button" class="page-edge" data-page-action="next" '+(currentBrowsePage>=pageCount-1?'disabled':'')+' aria-label="Next page">›</button>'+
+   '<button type="button" class="page-edge" data-page-action="last" '+(currentBrowsePage>=pageCount-1?'disabled':'')+' aria-label="Last page">»</button>';
   updateCollectionSelection();
  }
-
+ const originalUpdateCollectionSelection=updateCollectionSelection;
+ updateCollectionSelection=function(){
+  originalUpdateCollectionSelection();
+  document.querySelectorAll('#wordList .browse-selectable-word').forEach(row=>{
+   const input=row.querySelector('[data-collection-select]');
+   row.classList.toggle('is-selected',Boolean(input&&input.checked));
+  });
+ };
  const originalRender=render;
  render=function(){originalRender();renderAlphabeticalBrowse()};
+ alphabetNav.addEventListener('click',event=>{
+  const button=event.target.closest('[data-letter]');
+  if(!button||button.disabled)return;
+  activeLetter=button.dataset.letter;
+  currentBrowsePage=0;
+  render();
+ });
+ document.getElementById('wordPagination').addEventListener('click',event=>{
+  const page=event.target.closest('[data-page]');
+  if(page){currentBrowsePage=Number(page.dataset.page);render();return}
+  const action=event.target.closest('[data-page-action]')?.dataset.pageAction;
+  const pageCount=Math.max(1,Math.ceil((activeLetter?browseBaseWords().filter(w=>w.word.toLocaleUpperCase().startsWith(activeLetter)):browseBaseWords()).length/BROWSE_PAGE_SIZE));
+  if(action==='first')currentBrowsePage=0;
+  if(action==='prev')currentBrowsePage=Math.max(0,currentBrowsePage-1);
+  if(action==='next')currentBrowsePage=Math.min(pageCount-1,currentBrowsePage+1);
+  if(action==='last')currentBrowsePage=pageCount-1;
+  if(action)render();
+ });
+ document.getElementById('wordPagination').addEventListener('change',event=>{
+  if(event.target.id!=='pageNumberInput')return;
+  const value=Number.parseInt(event.target.value,10);
+  const pageCount=Math.max(1,Math.ceil((activeLetter?browseBaseWords().filter(w=>w.word.toLocaleUpperCase().startsWith(activeLetter)):browseBaseWords()).length/BROWSE_PAGE_SIZE));
+  currentBrowsePage=Math.min(pageCount-1,Math.max(0,(Number.isFinite(value)?value:1)-1));
+  render();
+ });
+ document.getElementById('wordPagination').addEventListener('keydown',event=>{
+  if(event.target.id==='pageNumberInput'&&event.key==='Enter'){event.preventDefault();event.target.dispatchEvent(new Event('change',{bubbles:true}))}
+ });
+ document.getElementById('wireframeCategory').addEventListener('change',event=>{
+  document.getElementById('filter').value=event.target.value;
+  activeLetter='';currentBrowsePage=0;render();
+ });
+ document.getElementById('search').addEventListener('input',()=>{currentBrowsePage=0;activeLetter=''},true);
+ document.getElementById('filter').addEventListener('change',()=>{currentBrowsePage=0;activeLetter=''},true);
  document.getElementById('tabTopics').addEventListener('click',()=>document.body.classList.remove('mobile-browse-active'));
  document.getElementById('topicSearch').addEventListener('input',renderTopics);
- document.getElementById('search').addEventListener('input',()=>{currentBrowsePage=0;render()});
- document.getElementById('filter').addEventListener('change',()=>{currentBrowsePage=0;document.getElementById('wireframeCategory').value=document.getElementById('filter').value;render()});
- document.getElementById('prevPage').addEventListener('click',()=>{if(currentBrowsePage>0){currentBrowsePage--;render()}});
- document.getElementById('nextPage').addEventListener('click',()=>{currentBrowsePage++;render()});
  document.getElementById('tabBrowse').addEventListener('click',()=>{
-  currentBrowsePage=0;document.getElementById('search').value='';
+  currentBrowsePage=0;activeLetter='';
+  document.getElementById('search').value='';
   document.getElementById('wireframeCategory').value=document.getElementById('filter').value;
   document.body.classList.add('mobile-browse-active');
   setTimeout(render,0);
@@ -102,8 +171,6 @@
   document.body.classList.remove('mobile-browse-active');
   document.getElementById('topicsSection').classList.add('hidden');
  });
- // Clear the mobile Browse-only presentation whenever navigation leaves Browse,
- // including WordCard opens that return directly to the Home view.
  const originalShowMainTab=showMainTab;
  showMainTab=function(which){
   if(which!=='words')document.body.classList.remove('mobile-browse-active');
@@ -114,5 +181,4 @@
   document.body.classList.remove('mobile-browse-active');
   return originalShowWordHome();
  };
-
 })();

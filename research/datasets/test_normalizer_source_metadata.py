@@ -1,0 +1,55 @@
+import ast, json, unittest
+from pathlib import Path
+
+MANIFEST=Path("data/research/dataset_source_manifest_2026-12-12.json")
+DATASET_NORMALIZER=Path("research/datasets/normalize_dataset_assertions.py")
+ETYM_NORMALIZER=Path("research/datasets/normalize_etymology_db.py")
+LINGUABASE_NORMALIZERS=[
+    Path("research/datasets/normalize_linguabase_semantics.py"),
+    Path("research/datasets/normalize_linguabase_clue_bundles.py"),
+    Path("research/datasets/normalize_linguabase_group_resources.py"),
+]
+
+def literal_assignments(path):
+    tree=ast.parse(path.read_text(encoding="utf-8"),filename=str(path))
+    result={}
+    for node in tree.body:
+        if isinstance(node,ast.Assign) and len(node.targets)==1 and isinstance(node.targets[0],ast.Name):
+            try:
+                result[node.targets[0].id]=ast.literal_eval(node.value)
+            except (ValueError,TypeError):
+                pass
+    return result
+
+class NormalizerSourceMetadataTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.sources={x["id"]:x for x in json.loads(MANIFEST.read_text(encoding="utf-8"))["sources"]}
+
+    def test_general_normalizer_metadata_matches_reviewed_manifest(self):
+        values=literal_assignments(DATASET_NORMALIZER)
+        for source_id,source in self.sources.items():
+            if source_id=="etymology_db":
+                continue
+            alias="oewn" if source_id=="open_english_wordnet" else source_id
+            self.assertEqual(values["LICENCES"][alias],source["licence_id"],source_id+" licence")
+            self.assertEqual(values["ATTRIBUTION"][alias],source["attribution"],source_id+" attribution")
+            self.assertEqual(values["LINEAGE"][alias],source["lineage_group"],source_id+" lineage")
+
+    def test_etymology_normalizer_metadata_matches_reviewed_manifest(self):
+        values=literal_assignments(ETYM_NORMALIZER)
+        source=self.sources["etymology_db"]
+        self.assertEqual(values["LICENCE"],source["licence_id"])
+        self.assertEqual(values["ATTRIBUTION"],source["attribution"])
+        self.assertEqual(values["LINEAGE"],source["lineage_group"])
+
+    def test_all_linguabase_normalizers_match_reviewed_manifest(self):
+        source=self.sources["linguabase"]
+        for path in LINGUABASE_NORMALIZERS:
+            values=literal_assignments(path)
+            self.assertEqual(values["LICENCE"],source["licence_id"],str(path)+" licence")
+            self.assertEqual(values["ATTRIBUTION"],source["attribution"],str(path)+" attribution")
+            self.assertEqual(values["LINEAGE"],source["lineage_group"],str(path)+" lineage")
+
+if __name__=="__main__":
+    unittest.main()

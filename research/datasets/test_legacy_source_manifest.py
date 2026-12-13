@@ -37,9 +37,9 @@ class LegacySourceManifestTests(unittest.TestCase):
   for source in data["sources"]:
    sid=source["id"]
    original=source["rights_status"]
-   source["rights_status"]="notice_present"
+   source["rights_status"]="notice_missing"
    errors=validate(data,self.fixture_notices())
-   self.assertTrue(any(sid in error and "rights_status" in error for error in errors),
+   self.assertTrue(any(sid in error and "disposition" in error for error in errors),
                    msg="Rights disposition mutation was not rejected: {}".format(sid))
    source["rights_status"]=original
    original=source["notice_status"]

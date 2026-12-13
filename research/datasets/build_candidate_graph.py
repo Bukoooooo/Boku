@@ -34,6 +34,7 @@ def endpoint_record(endpoint):
         "language":language_key(endpoint.get("language")),
         "source_pos":sorted(set(endpoint.get("source_pos") or [])),
         "boku_pos":sorted(set(endpoint.get("boku_pos") or [])),
+        "source_pos":sorted(set(endpoint.get("source_pos") or [])),
     }
     for key in ("sense_id","synset_id"):
         if endpoint.get(key) is not None:

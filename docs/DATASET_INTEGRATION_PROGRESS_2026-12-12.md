@@ -1011,3 +1011,8 @@ A code review found that `compare_dataset_coverage.py` had combined MorphoSeg's 
 ## Moby notice-validator reconciliation (2026-12-13)
 
 The legacy source manifest workflow [49123289681](https://github.com/Bukoooooo/Boku/actions/runs/49123289681) passed after the active third-party notice was updated to retain both the 466,547 recovered Tushar/Dwyl entry count and the 354,984 Moby single-word reference count, with the 15-category union comparison and unresolved provenance/rights qualification. This restores the validator-required source-count evidence without claiming the recovered list is identical to the Moby single-word subset or changing any rights status.
+
+
+## Dataset inventory cardinality reporting correction (2026-12-13)
+
+The metadata-only structural audit previously counted only Parquet/CSV-style `rows`, `records` and `data_rows` fields when reporting how many files had usable record counts. Open English WordNet's `entries-*.json` files are dictionaries whose top-level keys are headword entries, so their cardinality was available as `top_level_keys` but was incorrectly reported as unavailable. A shared `has_record_count` policy now recognizes tabular counts, JSON dictionary key counts and fixed collection lengths. Four regression tests cover those cases and the no-count case. The private audit workflow now runs both the MorphoSeg split-policy tests and the inventory-count tests before reading source data. Latest workflow [49123579023](https://github.com/Bukoooooo/Boku/actions/runs/49123579023) is queued behind the active dataset comparison; final audit totals will be recorded after it completes.

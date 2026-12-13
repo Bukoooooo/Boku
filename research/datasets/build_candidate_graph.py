@@ -163,7 +163,7 @@ def build_graph(assertions):
             },
         },
         "deduplication_contract":[
-            "Only exact matches on assertion kind, normalized endpoints, endpoint language, Boku POS, available sense IDs, full relation payload, direction and validation status are grouped.",
+            "Only exact matches on assertion kind, source surface and normalized endpoint forms, endpoint language, Boku POS, available sense IDs, full relation payload, direction and validation status are grouped.",
             "Directional edges preserve orientation; symmetric edges canonicalize endpoint metadata together.",
             "Derivation, inflection, broad family, semantic and etymological assertion kinds remain distinct.",
             "Validation statuses remain separate; a conflict or insufficient-evidence assertion is never silently merged into a candidate edge.",

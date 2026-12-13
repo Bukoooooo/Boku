@@ -45,6 +45,16 @@ class ClueBundleNormalizerTests(unittest.TestCase):
         self.assertIn("clue_E3",missing)
         self.assertEqual(unexpected,[])
 
+    def test_no_usable_clues_and_long_clues_are_flagged(self):
+        raw={"word":"alpha","meaning":"main","senses":[],"sense_words":[],
+             **{field:None for field in CLUE_COLUMNS}}
+        bundle,reasons=build_bundle("clues.core.parquet",1,raw,"core")
+        self.assertIn("no_usable_clues",reasons)
+        raw["clue_W1"]="x"*201
+        bundle,reasons=build_bundle("clues.core.parquet",2,raw,"core")
+        self.assertTrue(any("length_or_word_count_outlier" in x for x in reasons))
+        self.assertEqual(bundle["validation"]["audience_review_status"],"pending")
+
     def test_missing_meaning_is_not_fabricated(self):
         raw={"word":"alpha","meaning":None,"senses":[],"sense_words":[],
              **{field:None for field in CLUE_COLUMNS}}

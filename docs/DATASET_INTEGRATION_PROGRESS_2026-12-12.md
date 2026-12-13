@@ -695,3 +695,8 @@ A further safety issue was closed: the CLI now refuses to write its aggregate su
 ## Linguabase grouping-table audit rerun closed (2026-12-13)
 
 The repaired grouping-table audit rerun [49044959046](https://github.com/Bukoooooo/Boku/actions/runs/49044959046) succeeded. Its artifact was downloaded and independently inspected (artifact ID 16645754903; SHA-256 `e97f1dca8436561b2c3397ba1e264df9762752604dcafd3c10fc4b7a244a3deb`). It covered 72,802 category rows, 197,447 category-antonym rows and 162,942 opposite-pair rows; all three tables reported zero duplicate full rows. The locator/hash-only member-parse review queue contained zero items. The artifact contained aggregate statistics only, with no raw category names, words or source rows. This closes the earlier stale “rerun in progress” note. It does not resolve audience suitability, licensing or product decisions and does not change the overall 80% estimate.
+
+
+## Private-review validator hard-link protection (2026-12-13)
+
+A further filesystem safety gap was closed: a summary path that is a distinct hard link to the private input JSONL or schema is now rejected using same-file identity checks, in addition to resolved-path checks for direct paths and symlinks. A dedicated hard-link collision test confirms that both path names retain the original bytes. GitHub Actions run [49070205959](https://github.com/Bukoooooo/Boku/actions/runs/49070205959) passed all 12 validator tests (0.339 seconds). This is tooling safety only; no private review decisions were created or approved.

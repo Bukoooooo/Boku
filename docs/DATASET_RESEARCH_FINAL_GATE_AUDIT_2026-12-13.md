@@ -235,3 +235,7 @@ The source-assets dataset was first committed before the public `morph_parser` r
 ## MorphyNet / CogNet NonCommercial gate (2026-12-14)
 
 A material potential rights dependency is now documented: MorphyNet used CogNet as evidence for derivation enrichment and reports a 3% English increase; CogNet v2 declares CC BY-NC-SA 4.0 while MorphyNet declares CC BY-SA 3.0. The exact CogNet snapshot and legal effect are unresolved, and the English TSV has no row-level source field. LIC-14 remains open. Keep the MorphyNet/UniMorph derivation lineage and dependent Fixie material rights-review pending. This is not a conclusion of infringement or incompatibility, and it does not change the automated gate count.
+
+## MorphyNet extractor provenance gap (2026-12-14)
+
+The MorphyNet paper points to `kbatsuren/WiktConv` for its Wiktionary extractor, but the public GitHub URL currently returns not found and no public repository is found. The MorphyNet data repository contains no extractor code. The exact historical Wiktionary dump and extraction rules are therefore not independently reproducible from the currently accessible public repositories. This prevents a confident Wiktionary-only reconstruction to isolate CogNet-enriched rows. LIC-14 remains open.

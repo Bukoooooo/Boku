@@ -154,7 +154,7 @@ The dedicated hash-only audit passed in workflow run `49057441193` against pinne
 The workflow artifact is `linguabase-definition-duplicate-audit`; it contains aggregate metrics and a locator/hash-only queue, not word or definition text. This audit classifies duplicate patterns but does not decide whether multiple definitions are distinct senses or which text should be learner-facing.
 
 
-## 9. Linguabase definition duplicate word keys
+## 12. Linguabase definition policy and preserved assertions
 
 The dedicated hash-only audit (run 49057441193) shows that the general normalizer's duplicate-word policy is withholding mostly multi-definition rows, not exact duplicate copies.
 

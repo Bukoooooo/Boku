@@ -5,7 +5,7 @@
 ## 1. Existing Boku repository state
 
 - The public repository root has no `LICENSE` file. Unless a separate license grant exists, public visibility alone does not grant general reuse rights in Boku's own code.
-- `THIRD_PARTY_NOTICES.md` currently includes MIT notices for `pysyllables` and `syllpos`, plus the Princeton WordNet 3.0 license text. However, `pysyllables` describes its syllable dictionary as derived from the CMU Pronouncing Dictionary, which has a separate Carnegie Mellon University redistribution license. The current notice does not reproduce that CMU license text. The exact CMU notice was verified from the upstream `cmusphinx/cmudict` LICENSE and a proposed addition is documented in `docs/THIRD_PARTY_NOTICES_PROPOSED_ADDITIONS_2026-12-13.md`.
+- `THIRD_PARTY_NOTICES.md` includes MIT notices for `pysyllables` and `syllpos`, plus the Princeton WordNet 3.0 license text. The separate CMU Pronouncing Dictionary redistribution notice has now been added on this research branch after verification against upstream `cmusphinx/cmudict`.
 - `README.md` identifies the top-English word-list compilation as CC BY 3.0 and the Simple English Dictionary data as repackaged from `tusharlock10/Dictionary`, but those attributions are not currently reproduced in `THIRD_PARTY_NOTICES.md`.
 - The two Simple English Dictionary repositories inspected, `nightblade9/simple-english-dictionary` and `tusharlock10/Dictionary`, each publish an MIT license. The repackaging README traces the JSON data to files uploaded to Dropbox, so the MIT status of the repository distributions should not be treated as a complete independent clearance of every upstream dictionary entry; confirm the corpus rights before redistribution.
 - The `david47k/top-english-wordlists` README states that its compilation is CC BY 3.0; no standalone LICENSE file was present in the repository root during this check.
@@ -30,7 +30,7 @@
 2. Keep CC BY-SA 3.0-derived material separately identifiable from CC BY 4.0, CC BY 3.0, CC0 and MIT material. Whether a combined Boku graph is a collection, adaptation, database adaptation, or a combination is a legal characterization question; do not assume the answer from the file format.
 3. Keep CatVar's OSL 1.1 material isolated until counsel confirms whether the license applies to the dataset as supplied and what downstream distribution would require.
 4. Do not silently relicense source-derived records under a Boku-wide license. A future Boku code license is a separate decision from the licenses on vocabulary data.
-5. Add complete source notices and links for the existing Simple English Dictionary and top-English word-list data before a public data release. Retain the existing MIT and Princeton notices.
+5. Add complete source notices and links for the Simple English Dictionary data after confirming the corpus rights. The top-English and CMU notices have been added on this research branch; retain the existing MIT and Princeton notices.
 6. Keep source-level attribution in the UI or a clearly linked credits page, and include machine-readable attribution and modification metadata in downloadable datasets.
 7. No raw source files or unreviewed candidate assertions should be published as part of this research phase.
 

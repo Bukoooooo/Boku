@@ -124,9 +124,10 @@ def main() -> int:
 
     # The aggregate output must be a new file and must not alias private inputs.
     try:
-        summary_path = ensure_distinct_output_path(
-            args.summary, [args.decisions_jsonl, args.schema]
-        )
+        protected_inputs = [args.decisions_jsonl, args.schema]
+        if args.source_queue is not None:
+            protected_inputs.append(args.source_queue)
+        summary_path = ensure_distinct_output_path(args.summary, protected_inputs)
     except ValueError as exc:
         parser.error(str(exc))
     if summary_path.exists() or args.summary.is_symlink():

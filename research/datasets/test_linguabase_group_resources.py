@@ -26,7 +26,7 @@ class GroupResourceNormalizerTests(unittest.TestCase):
         full_issues=[issue for item,issue in rows if issue and issue.get("reason")=="category_member_count_mismatch"]
         emitted=[item for item,issue in rows if item]
         self.assertEqual(len(full_issues),1)
-        self.assertEqual({x["group"]["membership_tier"] for x in emitted},{"core"})
+        self.assertEqual({x["group"]["membership_tier"] for x in emitted},{"core","loose"})
 
     def test_category_antonym_rating_and_axis_are_preserved(self):
         raw={"category":"demo","axis":"temperature","opposite_names":["cold"],

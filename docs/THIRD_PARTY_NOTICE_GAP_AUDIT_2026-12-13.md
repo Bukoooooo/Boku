@@ -25,7 +25,7 @@ Action completed on the research branch: `THIRD_PARTY_NOTICES.md` now identifies
 - That repository has a root MIT `LICENSE` (copyright 2021 nightblade9). Its README explicitly says its data files are output files from the `tusharlock10/Dictionary` repository, which were uploaded to Dropbox.
 - Reviewed `tusharlock10/Dictionary` default-branch commit: `feb3a96c0c32c82bf24d633f628e18839d88a3e6` (2020-01-06). GitHub identifies the repository's root licence as MIT.
 - The upstream data README is minimal and does not separately explain the origin or rights of the imported dictionary corpus.
-- Still unresolved: `THIRD_PARTY_NOTICES.md` does not yet include the two MIT notices for this dictionary chain because the rights scope for the Dropbox-origin corpus requires confirmation.
+- Both repository-level MIT notices have now been added to `THIRD_PARTY_NOTICES.md` on this research branch. The separate unresolved issue is whether the Dropbox-origin dictionary corpus itself is fully covered by those repository-level licences.
 
 Caution: the presence of an MIT licence in both repositories is evidence about those repository distributions, but it does not by itself settle the provenance or copyright status of every upstream dictionary entry repackaged from Dropbox. Keep the two repositories and their commits in the provenance record. A rights reviewer should confirm the scope of the MIT grants for the bundled data before the dictionary dataset is treated as cleared for redistribution.
 
@@ -35,18 +35,18 @@ Recommended documentation action after that rights check: include attribution fo
 
 - The research branch has no root `LICENSE` file at the inspected ref.
 - `THIRD_PARTY_NOTICES.md` currently contains notices for pysyllables/CMU pronunciation-derived syllable counts, syllpos/Brown POS wordlists, and Princeton WordNet lexical POS data.
-- It still lacks the Simple English Dictionary/Tushar Dictionary notices pending corpus-rights confirmation.
+- The Simple English Dictionary/Tushar Dictionary repository notices are now present; corpus-rights confirmation remains pending.
 - The eight private dataset licences and obligations are separately tracked in `data/research/dataset_source_manifest_2026-12-12.json`; this notice audit does not replace that per-assertion source provenance.
 
 ## Recommended next steps
 
 1. Ask the project owner/legal reviewer to confirm the scope of the MIT data grants for the Simple English Dictionary repackaging chain.
 2. Add the top-English word-list CC BY 3.0 attribution notice; the upstream README's licence statement is explicit.
-3. Add Simple English Dictionary attribution and both MIT notices only after the data-scope check, preserving both upstream repositories and commit identifiers.
+3. Keep the two Simple English Dictionary repository notices and source links; obtain confirmation of the Dropbox-origin corpus rights before treating the data as cleared.
 4. Review whether the absence of a root project licence is intentional. Do not create a blanket project licence or imply that it relicenses third-party data.
 5. Keep CC BY-SA 3.0 and OSL 1.1 dataset partitions separately attributed; this report does not clear those sources for redistribution.
 
-The CMU and top-English notices were added to `THIRD_PARTY_NOTICES.md` on the research branch after verification. No third-party source data or production dictionary content was changed.
+The CMU, top-English and two Simple English Dictionary repository notices were added to `THIRD_PARTY_NOTICES.md` on the research branch after verification. No third-party source data or production dictionary content was changed.
 
 
 ### WordNet release/licence reconciliation

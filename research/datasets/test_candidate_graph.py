@@ -34,6 +34,15 @@ class CandidateGraphTests(unittest.TestCase):
         self.assertEqual(a["subject"]["normalized_form"],b["subject"]["normalized_form"])
         self.assertEqual(build_graph([a,b])["counts"]["unique_candidate_edges"],2)
 
+    def test_repeated_assertions_from_same_source_record_are_counted_once(self):
+        a=assertion("a1","source")
+        b=assertion("b1","source")
+        b["source"]["source_record_hash"]=a["source"]["source_record_hash"]
+        edge=build_graph([a,b])["edges"][0]
+        self.assertEqual(edge["source_assertion_count"],2)
+        self.assertEqual(edge["unique_source_record_count"],1)
+        self.assertEqual(edge["repeated_source_record_assertion_count"],1)
+
     def test_source_pos_is_preserved_in_provenance(self):
         a=assertion("a1","source",subject_pos=["noun"])
         a["subject"]["source_pos"]=["NN"]

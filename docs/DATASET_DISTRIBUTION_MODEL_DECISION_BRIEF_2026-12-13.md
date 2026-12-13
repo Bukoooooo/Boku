@@ -25,7 +25,7 @@ The choice matters because Boku is designed as an offline-capable static web app
 - The post-CatVar-correction integrated edge audit found 4,628,037 unique exact edges: 3,973,513 candidate and 654,524 review-only. Per-edge provenance and licence partitions are retained in the aggregate research report. These metrics help trace source obligations but do not settle collection/adaptation or database-right questions.
 - CatVar remains excluded from public export pending OSL 1.1 review.
 - The Simple English Dictionary repositories publish MIT notices, but the documented Dropbox-origin corpus rights chain is not confirmed.
-- Boku metadata and the pinned upstream package identify WordNet 3.1. Princeton's official license page says its published WordNet 3.0 license text is supplied as the LICENSE file with any downloaded version, and the upstream package bundles that notice. The earlier apparent version mismatch is therefore narrowed to a license-text title distinction; qualified review of attribution and notice treatment under the selected distribution model remains open.
+- Boku metadata and the pinned upstream package identify WordNet 3.1. Eight of nine upstream database/index files embed the Princeton 3.1/2011 notice, but the package root LICENSE is headed 3.0/2006. NLTK's separate `wordnet31` registry corroborates the 3.1 notice but not Boku's historical archive. This upstream packaging/notice discrepancy remains open for qualified review.
 - MorphyNet, UniMorph and Fixie share derivational lineage. MorphoSeg and Etymology-DB also share Wiktionary lineage. Provenance and lineage must remain visible in any package.
 - Linguabase is CC0 1.0, but its clue and group resources still need audience review. Licence status does not establish editorial suitability.
 - No normalized candidate graph edge has been accepted or imported into production.
@@ -34,7 +34,7 @@ The choice matters because Boku is designed as an offline-capable static web app
 
 1. Keep the current research-only state until the owner selects a distribution model and the rights questions are reviewed.
 2. Design future exports as separate source/licence partitions with a machine-readable manifest. Do not collapse all records into one Boku-licensed dataset.
-3. Keep CatVar, the unresolved Simple English corpus and the WordNet release-mismatch material out of public data packages until their specific blockers are resolved.
+3. Keep CatVar, the unresolved Simple English corpus and WordNet data out of public packages until the specific rights and notice-chain blockers are resolved.
 4. For CC BY-SA sources, obtain a qualified legal assessment of the transformed relation/segmentation data and combined database before deciding whether to bundle or serve them.
 5. Treat public serving as public availability, not as a workaround for redistribution obligations.
 6. Decide the Boku application-code licence separately. A code licence does not relicense imported data.
@@ -97,3 +97,8 @@ Primary evidence:
 - [Boku word metadata](https://github.com/Bukoooooo/Boku/blob/main/word-metadata.json): identifies the POS data source as WordNet 3.1.
 
 This narrows the previous release/notice concern: it is a version-label distinction in the license text, not proof of a mismatched dataset release. The formal rights-review gate is retained conservatively.
+
+
+## Superseding WordNet notice-chain evidence (2026-12-13)
+
+The earlier statement that the WordNet discrepancy was narrowed to a license-title distinction is superseded. The pinned `moos/wordnet-db` revision identifies its data as WordNet 3.1 and embeds the 3.1/2011 notice in eight database/index files, while its root LICENSE is headed WordNet Release 3.0/2006. NLTK's separate `wordnet31` registry entry corroborates the 3.1/2011 notice and archive checksum, but does not prove Boku's historical archive. Princeton's official page publishes the 3.0 license text. Retain the 3.1 notice, keep the discrepancy open for qualified review, and do not treat the wrapper MIT licence as the database licence.

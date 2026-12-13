@@ -63,7 +63,7 @@ The clue audit checked all 26 clue columns in both core and full tiers. Every ta
 | Duplicate clue cells within a row | 1,560 | 2,164 |
 | Review queue rows | 3,100 | 12,195 |
 
-Tier coverage: 10,893 target words occur in both tiers; 99 occur only in full; one occurs in neither. Core is the precision-first tier and remains the default. Full is an explicit exploratory tier, not an automatic additive upgrade. Both tiers contain conflicting duplicate (word,meaning) keys and must retain source-row identity.
+Tier coverage: 10,893 target words occur in both tiers; 99 occur only in full; one occurs in neither. Core is the lower-ambiguity tier by duplicate-key counts and remains the default; this does not prove its clues are more accurate. Full is an explicit exploratory tier, not an automatic additive upgrade. Both tiers contain conflicting duplicate (word,meaning) keys and must retain source-row identity.
 
 The most extreme outlier is a full-tier clue cell with 5,522 characters and 758 words. Its text was not exported. It requires a private content, copyright, relevance and age-suitability review before any use. The core tier also has outliers, so choosing core does not eliminate content review. The content_rating and audience/sensitivity metadata are screening signals, not approval.
 

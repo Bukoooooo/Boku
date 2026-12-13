@@ -6,29 +6,44 @@
 
 The general assertion normalizer previously read `ALLOW_OSL_CATVAR_EXPORT=1` and passed that environment-controlled value into the JSONL export policy. This meant a runtime setting alone could bypass the recorded pending OSL 1.1 review disposition.
 
-The override has been removed. `jsonl_export_allowed` now unconditionally blocks CatVar graph assertion kinds. The normalizer records the withheld count and does not write CatVar assertions to its optional JSONL output. Re-enabling CatVar export requires a deliberate reviewed code/policy change, not an environment variable.
+The override has been removed. CatVar graph assertion kinds are unconditionally blocked from the general normalizer's optional JSONL output. The normalizer records the withheld count. Re-enabling CatVar export requires a deliberate reviewed code/policy change, not an environment variable.
 
-The focused JSONL export policy workflow [49098770775](https://github.com/Bukoooooo/Boku/actions/runs/49098770775) passed. The test covers CatVar derivation, family-candidate and semantic-relation blocks, plus allowed non-CatVar graph assertions and excluded non-graph assertion kinds.
+### Explicit dataset-and-assertion allowlist
+
+The initial CatVar denylist still allowed unknown dataset IDs and invalid dataset/assertion-kind combinations. Replaced it with an explicit allowlist scoped to `normalize_dataset_assertions.py`:
+
+| Dataset ID | Allowed assertion kinds |
+|---|---|
+| `morphynet` | `derivation` |
+| `unimorph` | `derivation`, `inflection` |
+| `linguabase` | `family_candidate` |
+| `open_english_wordnet` | `semantic_relation` |
+
+Every unlisted dataset or dataset/kind pair is denied, including CatVar, MorphoSeg, Fixie segmentation/morpheme records, lexical definitions and unknown IDs. Etymology-DB uses its separate normalizer and separate review/export path; it is deliberately not admitted through this general-normalizer policy. Linguabase semantic assertions also use a separate normalizer and its own local-only output path.
+
+The regression suite now verifies the complete allowed-pair set, wrong-kind rejection, unknown-ID rejection, CatVar rejection and non-graph assertion rejection.
 
 ### Attribution metadata aligned with the reviewed manifest
 
-Normalizer attribution strings had drifted from the reviewed eight-source manifest. The general normalizer and the separate Etymology-DB and Linguabase normalizers now use the manifest's reviewed attribution wording. A new AST-based test reads constants without importing network-dependent normalizer modules and checks licence identifiers, attribution and lineage declarations against the manifest.
+Normalizer attribution strings had drifted from the reviewed eight-source manifest. The general normalizer and the separate Etymology-DB and Linguabase normalizers now use the manifest's reviewed attribution wording. An AST-based test checks licence identifiers, attribution and lineage declarations against the manifest.
 
 Etymology-DB remains explicitly split: the normalizer labels the data assertions CC BY-SA 3.0; the manifest records CC BY-SA 3.0 for data and Apache 2.0 for code. The test asserts both parts rather than flattening the two licences into one.
 
 ### UniMorph lineage remains feature-specific
 
-The UniMorph dataset-wide manifest lineage is `mixed`. The normalizer no longer carries a misleading dataset-wide derivation fallback. Each UniMorph assertion call must explicitly provide its feature lineage:
-- `derivation_reformat`: shared MorphyNet/UniMorph/Fixie derivation lineage.
-- `inflection_paradigms`: UniMorph English inflection lineage.
-- `segmentation`: UniMorph English segmentation lineage.
+The UniMorph dataset-level manifest lineage remains `mixed`. The normalizer no longer carries a misleading dataset-wide derivation fallback. Each UniMorph assertion call supplies its feature lineage:
+- derivation reformat: shared MorphyNet/UniMorph/Fixie derivation lineage.
+- inflection paradigms: UniMorph English inflection lineage.
+- segmentation: UniMorph English segmentation lineage.
 
-The regression test inspects the normalizer's syntax tree and checks each feature-specific call against the manifest's lineage declarations. This prevents all UniMorph records from accidentally inheriting one lineage.
+The regression test checks each feature-specific call against the manifest.
 
-## Validation
+## Validation and integrated execution
 
-- JSONL export release-gate tests: [49098770775](https://github.com/Bukoooooo/Boku/actions/runs/49098770775), passed.
-- Integrated relation-pair workflow: [49098774693](https://github.com/Bukoooooo/Boku/actions/runs/49098774693). Its validation/test stage completed successfully, including the new source-metadata consistency tests. The subsequent private-dataset normalization and reconciliation stages were still running at the time of this report; this is not a completed end-to-end workflow result.
+- Earlier CatVar-only export gate: [49098770775](https://github.com/Bukoooooo/Boku/actions/runs/49098770775), passed.
+- Full integrated normalization and reconciliation: [49098774693](https://github.com/Bukoooooo/Boku/actions/runs/49098774693), **completed successfully**. All normalization, graph aggregation, endpoint comparison, relation-pair comparison and aggregate artifact upload steps passed.
+- The integrated artifact contains aggregate-only JSON reports. It contains no lexical forms or raw source payloads. Temporary JSONL files were removed before upload.
+- The new explicit allowlist test workflow is [49104037105](https://github.com/Bukoooooo/Boku/actions/runs/49104037105). The follow-up integrated rerun is [49104037132](https://github.com/Bukoooooo/Boku/actions/runs/49104037132); their latest observed status at this checkpoint was in progress/pending, so neither is recorded as passed yet.
 
 ## Boundaries unchanged
 

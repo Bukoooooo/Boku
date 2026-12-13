@@ -53,11 +53,11 @@ LICENCES = {
     "oewn": "CC-BY-4.0"
 }
 ATTRIBUTION = {
-    "morphynet": "Batsuren, Bella & Giunchiglia (2021), MorphyNet, DOI 10.18653/v1/2021.sigmorphon-1.5",
-    "unimorph": "UniMorph English dataset; preserve repository README and upstream source attribution",
-    "fixie": "Fixie Tools (2026), DOI 10.5281/zenodo.24264741; derived morphology lineage includes MorphyNet",
-    "morphoseg": "MorphoSeg English release and Prazak et al. (2021), DOI 10.5281/zenodo.5172856",
-    "linguabase": "Linguabase; CC0-1.0",
+    "morphynet": "Batsuren, Bella & Giunchiglia (2021), DOI 10.18653/v1/2021.sigmorphon-1.5; English Wiktionary provenance",
+    "unimorph": "UniMorph English repository and source attribution in its README",
+    "fixie": "Fixie Tools (2026), DOI 10.5281/zenodo.24264741; derived from MorphyNet by Batsuren, Bella & Giunchiglia (2021)",
+    "morphoseg": "browndw/morphoseg-en and Prazak et al. (2021), DOI 10.5281/zenodo.5172856",
+    "linguabase": "Linguabase project (provenance retained internally)",
     "catvar": "Habash & Dorr (2003), CatVar 2.1",
     "oewn": "Princeton WordNet and Open English WordNet team"
 }

@@ -68,3 +68,7 @@ The full graph audit found 3,982,766 unique exact edges and no exact edge suppor
 - UniMorph: 125,560 total, comprising 92,106 derivation edges sharing the MorphyNet/UniMorph derivation lineage and 33,454 inflection edges in a separate lineage.
 
 The combined MorphyNet/UniMorph derivation lineage therefore contributes 184,213 unique edges, but not independent corroboration. The strict edge identity found zero cross-source exact matches in this integrated graph snapshot. Endpoint-pair overlap that ignores labels/direction remains a manual-review lead only.
+
+## Current integrated graph lineage verification (run 49061565381)
+
+The updated duplicate-preserving integrated graph contains 4,628,037 unique edges. All edges still have one source dataset and one lineage group; no exact cross-source edge overlap or multi-lineage candidate edge was found. Linguabase now contributes 3,870,718 edges after 645,271 review-only semantic edges were retained. MorphyNet/UniMorph derivation lineage remains 184,213; Open English WordNet 234,027; Etymology-DB 305,625; and UniMorph inflection 33,454. Candidate edges remain 3,973,513; review-only edges are 654,524. These are provenance counts, not independent evidence or approval.

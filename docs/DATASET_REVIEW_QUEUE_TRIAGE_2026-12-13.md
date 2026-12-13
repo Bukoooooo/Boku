@@ -137,7 +137,7 @@ Latest core semantic normalization run 49054718821 confirms 3,122,884 schema-val
 
 ## 9. Linguabase definition duplicate classification
 
-The dedicated hash-only audit passed in workflow run `49057054621` against pinned revision `7251b0194967b607fb8126efce2d09b7c068e7ca`. It refines the general normalization queue by comparing exact and normalized definition hashes without exporting lexical text.
+The dedicated hash-only audit passed in workflow run `49057441193` against pinned revision `7251b0194967b607fb8126efce2d09b7c068e7ca`. It refines the general normalization queue by comparing exact and normalized definition hashes without exporting lexical text.
 
 | Tier | Target rows | Unique word keys | Duplicate word-key groups | Rows in duplicate groups | Excess rows | Exact repeated-definition groups | Multiple distinct-definition groups |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -156,7 +156,7 @@ The workflow artifact is `linguabase-definition-duplicate-audit`; it contains ag
 
 ## 9. Linguabase definition duplicate word keys
 
-The dedicated hash-only audit (run 49057054621) shows that the general normalizer's duplicate-word policy is withholding mostly multi-definition rows, not exact duplicate copies.
+The dedicated hash-only audit (run 49057441193) shows that the general normalizer's duplicate-word policy is withholding mostly multi-definition rows, not exact duplicate copies.
 
 | Tier | Target rows | Target word keys | Duplicate word keys | Duplicate rows | Same definition repeated | Multiple distinct definitions | Normalization-equivalent variants |
 |---|---:|---:|---:|---:|---:|---:|---:|

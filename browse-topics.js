@@ -101,9 +101,19 @@
   root.innerHTML=pageItems.map(w=>{
    const key=normalizeWordKey(w.word);
    const checked=window.BokuBrowseBridge.collectionSelection.has(key);
-   return '<article class="browse-selectable-word '+(checked?'is-selected':'')+'"><label class="browse-word-select"><input type="checkbox" data-collection-select="'+window.BokuBrowseBridge.esc(key)+'" '+(checked?'checked':'')+'><span>Select</span></label><button type="button" class="browse-word-tile" data-browse-word="'+window.BokuBrowseBridge.esc(w.word)+'">'+window.BokuBrowseBridge.esc(displayWord(w.word))+'</button></article>';
+   const safeKey=window.BokuBrowseBridge.esc(key);
+   const safeWord=window.BokuBrowseBridge.esc(w.word);
+   return '<article class="browse-selectable-word '+(checked?'is-selected':'')+'"><button type="button" class="browse-word-select-button '+(checked?'selected':'')+'" data-collection-select="'+safeKey+'" aria-pressed="'+checked+'" aria-label="'+(checked?'Deselect ':'Select ')+safeWord+'"><span class="select-mark" aria-hidden="true">'+(checked?'✓':'+')+'</span><span>'+(checked?'Selected':'Select')+'</span></button><button type="button" class="browse-word-tile" data-browse-word="'+safeWord+'">'+window.BokuBrowseBridge.esc(displayWord(w.word))+'</button></article>';
   }).join('')||'<p class="muted browse-empty">No words match this search or letter.</p>';
   root.querySelectorAll('[data-browse-word]').forEach(button=>button.onclick=()=>openWordCard(button.dataset.browseWord,true));
+ root.addEventListener('click',event=>{
+  const button=event.target.closest('[data-collection-select]');
+  if(!button||!root.contains(button))return;
+  const key=button.dataset.collectionSelect;
+  const selected=window.BokuBrowseBridge.collectionSelection;
+  if(selected.has(key))selected.delete(key);else selected.add(key);
+  updateCollectionSelection();
+ });
   const pagination=document.getElementById('wordPagination');
   pagination.style.display='flex';
   pagination.innerHTML='<button type="button" class="page-edge" data-page-action="first" '+(currentBrowsePage===0?'disabled':'')+' aria-label="First page">«</button>'+
@@ -118,10 +128,13 @@
  updateCollectionSelection=function(){
   originalUpdateCollectionSelection();
   document.querySelectorAll('#wordList .browse-selectable-word').forEach(row=>{
-   const input=row.querySelector('[data-collection-select]');
-   if(!input)return;
-   const selected=window.BokuBrowseBridge.collectionSelection.has(input.dataset.collectionSelect);
-   input.checked=selected;
+   const button=row.querySelector('[data-collection-select]');
+   if(!button)return;
+   const selected=window.BokuBrowseBridge.collectionSelection.has(button.dataset.collectionSelect);
+   button.classList.toggle('selected',selected);
+   button.setAttribute('aria-pressed',String(selected));
+   button.setAttribute('aria-label',(selected?'Deselect ':'Select ')+row.querySelector('[data-browse-word]')?.textContent.trim());
+   button.innerHTML='<span class="select-mark" aria-hidden="true">'+(selected?'✓':'+')+'</span><span>'+(selected?'Selected':'Select')+'</span>';
    row.classList.toggle('is-selected',selected);
   });
  };
@@ -130,9 +143,9 @@
   originalRender();
   try{renderAlphabeticalBrowse()}
   catch(error){
-   console.error("Boku mobile Browse compact renderer failed; keeping the original WordCards visible.",error);
+   console.error("Boku compact Browse list failed to render.",error);
    const root=document.getElementById("wordList");
-   if(root)root.querySelectorAll(".word-card").forEach(card=>{card.style.display="block"});
+   if(root)root.innerHTML='<p class="muted browse-empty" role="status">The word list could not be displayed. Please try Browse again.</p>';
   }
  };
  alphabetNav.addEventListener('click',event=>{
@@ -178,7 +191,9 @@
   document.getElementById('search').value='';
   document.getElementById('wireframeCategory').value=document.getElementById('filter').value;
   document.body.classList.add('mobile-browse-active');
-  setTimeout(render,0);
+  // The Browse tab must open the actual Browse view, not merely call render().
+  // render() deliberately skips a hidden Browse panel, which caused the blank list.
+  setTimeout(()=>showWordBrowse(),0);
  });
  document.getElementById('tabBrowse').addEventListener('click',()=>document.getElementById('topicsSection').classList.add('hidden'));
  document.getElementById('tabWords').addEventListener('click',()=>{

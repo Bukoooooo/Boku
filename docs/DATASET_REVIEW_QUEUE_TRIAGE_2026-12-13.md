@@ -224,3 +224,6 @@ The corrected clue-bundle normalizer passed in run `49059699482` against the pin
 Across both tier outputs, 17,176 rows are in the locator/hash-only review queue. All 60,097 bundles are marked `needs_review`, `automatic_approval=false`, and `audience_review_status=pending`, including rows without structural warnings. The artifact was checked to contain no word, meaning, clue, raw-value or text fields. The runner-local lexical JSONL was removed before artifact upload.
 
 The 23 core and 41 full rows without usable clues remain empty; no clues were fabricated. Duplicate `(word, meaning)` rows are preserved as separate bundles. The 44 outlier/marker rows need content review, including the previously identified extreme-length example. Tier row counts overlap and must not be added to infer unique words.
+
+
+Reason-occurrence detail from the clue review queue (occurrences can exceed rows because one bundle can have several reasons): duplicate `(word, meaning)` key: 15,251; repeated clue text within a row: 3,705; no usable clues: 64; length/word-count outlier field occurrences: 48. The most frequent repeated-clue fields were `clue_SYN` (3,243 occurrences), `clue_ASS` (126), `clue_L1` (104), and `clue_DEF` (100). These counts indicate redundancy/outlier review needs, not proof that the clue content is linguistically wrong.

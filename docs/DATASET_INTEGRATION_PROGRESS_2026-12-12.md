@@ -140,12 +140,12 @@ The first Etymology-DB normalization run exposed 53 blank-endpoint records that 
 
 ## Linguabase family-tier provenance check
 
-The word-family README distinguishes a cleaned, higher-quality `core` tier from a merged `full` candidate superset. It recommends core when precision matters. A Boku-scoped core/full volume comparison is running before changing the normalizer default; full-tier relatives must not be treated as equivalent-quality to core.
+The word-family README distinguishes a cleaned, higher-quality `core` tier from a merged `full` candidate superset. It recommends core when precision matters. Full-data exact pair comparison is complete in run 49067051738: core has 1,384,963 unique directed pairs; full has 5,984,828; 1,384,925 are shared, 38 are core-only and 4,599,903 are full-only. Core is 99.9973% contained in full, but full is not a strict superset. Full-tier relatives must not be treated as equivalent-quality to core. See `docs/LINGUABASE_FAMILY_TIER_RECONCILIATION_2026-12-13.md`.
 
 
 ### Linguabase family adapter scope correction
 
-The family tier comparison shows that core produces 1,401,681 edges under either-endpoint filtering, versus 6,127,155 for full. The default normalizer is now configured to use the cleaned core tier and target-anchor-only mode. Target-anchor edges are the expansion direction: each Boku word is the source headword and its listed relatives are candidate additions. Inbound edges from external anchors mostly point back to existing Boku words and can be enabled separately with `LINGUABASE_FAMILY_MODE=either_endpoint`; they are not mixed into the default expansion queue. Full tier remains an explicit exploratory option.
+The full-data audit confirms core produces 1,401,681 edges under either-endpoint filtering, versus 6,127,155 for full. It also finds 159,644 shared target-anchor pairs, 3 core-only and 91,937 full-only target-anchor pairs. The default normalizer remains configured to use the cleaned core tier and target-anchor-only mode. Target-anchor edges are the expansion direction: each Boku word is the source headword and its listed relatives are candidate additions. Inbound edges from external anchors mostly point back to existing Boku words and can be enabled separately with `LINGUABASE_FAMILY_MODE=either_endpoint`; they are not mixed into the default expansion queue. Full tier remains an explicit exploratory option. The exact comparison report is `docs/LINGUABASE_FAMILY_TIER_RECONCILIATION_2026-12-13.md`.
 
 
 ## Etymology-DB normalization preview passed (2026-12-13)

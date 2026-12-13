@@ -227,3 +227,7 @@ The later public `morph_parser` preparation scripts are dated after the v7 datas
 ## Open English WordNet 2026 upgrade candidate gate (2026-12-14)
 
 The exact Boku-pinned OEWN 2025 core remains unchanged. The upstream 2026 core was released 2026-12-11 and reports 136,018 words, 107,535 synsets and 348,517 relations versus 135,969 words, 107,519 synsets and 355,064 relations for 2025. The 2026 edition adds 49 words and 16 synsets but removes 6,547 relations. It uses updated source layout and WN-LMF 1.5; the OEWN WNDB notice changes to a 2026 copyright line while Princeton WordNet 3.1 notice remains. LEX-13 is open to compare exact archive hashes, schema compatibility and graph impact. Keep the 2025 baseline and its 2023 OEWN notice until the 2026 release is explicitly adopted. No source or production data changed.
+
+## MorphoSeg source-assets chronology correction (2026-12-14)
+
+The source-assets dataset was first committed before the public `morph_parser` repository's initial commit, whose tree contains only `.gitignore` and `LICENSE`. The public candidate-consuming and source-assets publishing code was added three days later. No public generator or build manifest ties `morph_candidates.json` to v7 or identifies its upstream source. LIC-09 remains open. This is a provenance/rights gate, not an automated test failure or pass.

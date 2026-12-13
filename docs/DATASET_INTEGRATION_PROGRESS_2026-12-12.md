@@ -969,3 +969,5 @@ The legacy notice validator now additionally requires the top-English notice to 
 
 
 - Legacy syllable-data source chain audited: the pinned pysyllables generation script downloads `Alexir/CMUdict` `cmudict-0.7b`, not directly from the separately recorded cmusphinx repository revision. The exact historical input commit and blob SHA are now recorded and validator-pinned; the mutable `master` URL is explicitly flagged. CMU file-level notice retained, no rights clearance inferred. See `docs/THIRD_PARTY_NOTICE_GAP_AUDIT_2026-12-13.md`.
+
+- Legacy CMUdict and syllpos source-chain audit completed. The pysyllables direct CMUdict file input and syllpos dual-source generator were pinned/documented, with mutable or unpinned dependencies explicitly flagged. Combined validation workflow [49117993453](https://github.com/Bukoooooo/Boku/actions/runs/49117993453) passed all 13 manifest tests. Rights remain gated; no production data or main-branch changes.

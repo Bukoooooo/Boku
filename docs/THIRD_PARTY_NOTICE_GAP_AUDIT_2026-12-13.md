@@ -238,3 +238,15 @@ The manifest and active notice now identify the generator script and dual-source
 
 
 The combined CMUdict and syllpos source-chain validation workflow [49117993453](https://github.com/Bukoooooo/Boku/actions/runs/49117993453) passed. The source-provenance validator returned valid and all 13 manifest tests passed, including exact-input and generator-script mutation tests. Earlier intermediate runs failed first on notice-marker wording and then on a fixture missing the newly required syllpos script field; both were corrected before this passing run.
+
+
+## WordNet 3.1 embedded data notice reconciliation (2026-12-13)
+
+The pinned `moos/wordnet-db` tree was inspected beyond its README and root `LICENSE`:
+
+- README identifies the core database as WordNet 3.1 and package version 3.1.14. `package.json` declares MIT for the Node.js package; README separately directs readers to the Princeton notice for the database.
+- The pinned repository contains `WNdb-3.1.tar.gz` (9,899,949 bytes; Git blob SHA `a4e4acba2841e1245d1e88368346ff563500bca1`).
+- Eight dictionary data/index files embed the Princeton terms and `WordNet 3.1 Copyright 2011` notice: `data.adj`, `data.adv`, `data.noun`, `data.verb`, `index.adj`, `index.adv`, `index.noun` and `index.verb`. `index.sense` contains index records and does not begin with that header.
+- The root `LICENSE` remains headed WordNet Release 3.0 / Copyright 2006, despite the README's 3.1 description and the embedded 3.1 notices. This upstream inconsistency is not erased or silently treated as resolved.
+
+`THIRD_PARTY_NOTICES.md` now reproduces the 3.1 / 2011 database notice actually embedded in the data files, identifies the archive blob and package version, separates package-code MIT from database terms, and flags the stale root LICENSE mismatch. The manifest records these file-level facts. The rights state remains `release_version_reconciliation_required`; this is a provenance/documentation correction, not a legal opinion or redistribution clearance.

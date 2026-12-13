@@ -1,7 +1,7 @@
 # Aggregate candidate graph audit
 
 Date: 2026-12-13  
-Integrated workflow run: `49058667667`  
+Historical baseline integrated workflow run: `49058667667` (before semantic duplicate-preservation update)  
 Research branch: `research/dataset-integration-2026-12-12`  
 General dataset revision: `7251b0194967b607fb8126efce2d09b7c068e7ca`  
 Etymology-DB commit: `35bf42b83b5911e7778e3ed0d0837dc9d12537f9`
@@ -74,7 +74,12 @@ The report artifact contains aggregate counts, source IDs, licence IDs and linea
 1. The 3,973,513 candidate-status edges are unapproved research candidates, not approved Boku dictionary relationships.
 2. The 9,253 review-status edges remain separate from candidate edges. No accepted or rejected decisions were assigned.
 3. There is no exact cross-source edge corroboration in this snapshot. Endpoint-pair overlap from the separate relation-pair report is only a manual review lead and does not prove relation equivalence.
-4. The current Linguabase semantic normalizer still skips duplicate source-key rows and unmatched/ambiguous sense joins into the review queue rather than emitting review-only edges. A follow-up change should preserve those rows as `insufficient_evidence` assertions and rerun the graph audit; this must not increase candidate counts automatically.
+4. This report is a historical graph baseline from before the semantic duplicate-preservation update. Standalone semantic preview `49061474221` has since preserved 658,942 duplicate/unresolved semantic assertions as `insufficient_evidence` with candidate counts unchanged. Integrated graph rerun `49061565381` is in progress; its result will supersede these baseline graph totals.
 5. No candidate edge was approved, merged, or imported into production. Legal review, source-row review, editorial sense mapping and audience/content decisions remain open.
 
 All changes remain on the research branch. No merge, rebase, main-branch write or production dictionary change was performed.
+
+
+## Supersession note (2026-12-13)
+
+The baseline counts above do not include the 658,942 review-only semantic assertions newly retained by the Linguabase normalizer. The candidate-status semantic counts are unchanged. Treat this document as the pre-preservation baseline until integrated run `49061565381` completes and a refreshed aggregate report is published.

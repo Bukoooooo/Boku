@@ -89,5 +89,6 @@ jobs:
             dataset-audit/normalization-preview.md
             dataset-audit/normalization-review-queue.json
             dataset-audit/candidate-form-hashes.json
+            dataset-audit/relation-pair-hashes.json
           if-no-files-found: error
           retention-days: 30

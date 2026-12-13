@@ -154,3 +154,8 @@ Primary evidence:
 - [Boku word metadata](https://github.com/Bukoooooo/Boku/blob/main/word-metadata.json): identifies the POS data source as WordNet 3.1.
 
 This narrows the previous release/notice concern: it is a version-label distinction in the license text, not proof of a mismatched dataset release. The formal rights-review gate is retained conservatively.
+
+
+### WordNet evidence supersession (2026-12-13)
+
+The WordNet row above and the earlier statement that the data/notice discrepancy remains unresolved are superseded by the source-chain refinement recorded in `docs/DATASET_LICENSE_COMPATIBILITY_REVIEW_2026-12-13.md`. Boku identifies WordNet 3.1 data; the reviewed upstream package identifies its database files as 3.1 and supplies Princeton's WordNet Release 3.0 license text; Princeton's official license page says the license file is supplied with downloaded WordNet versions. This supports an intentional pairing, not proof of a wrong data release. Retain the Princeton data notice and do not apply the wrapper's MIT package licence to the database. Keep qualified rights review pending; no rights status is upgraded.

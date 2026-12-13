@@ -95,6 +95,26 @@ class VerifyPrivateBatchesTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "totals"):
                 verify_batch_directory(directory)
 
+    def test_boolean_manifest_count_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = self.make_directory(Path(tmp))
+            path = directory / "manifest.json"
+            manifest = json.loads(path.read_text())
+            manifest["input_queue_items"] = True
+            path.write_text(json.dumps(manifest))
+            with self.assertRaisesRegex(ValueError, "non-negative integers"):
+                verify_batch_directory(directory)
+
+    def test_boolean_batch_item_count_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = self.make_directory(Path(tmp))
+            path = directory / "manifest.json"
+            manifest = json.loads(path.read_text())
+            manifest["batches"][0]["item_count"] = True
+            path.write_text(json.dumps(manifest))
+            with self.assertRaisesRegex(ValueError, "item count"):
+                verify_batch_directory(directory)
+
     def test_tampered_batch_hash_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             directory = self.make_directory(Path(tmp))

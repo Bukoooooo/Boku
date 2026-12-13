@@ -133,3 +133,8 @@ The Tushar initial-commit `words.txt` is byte-identical (same Git blob SHA) to `
 
 
 The 15-category Moby Word II reconciliation is recorded in `docs/MOBY_WORDLIST_SOURCE_RECONCILIATION_2026-12-13.md`. The recovered 466,547-row Tushar/Dwyl list has 466,049 of 466,544 distinct normalized entries in the union of 15 Moby word-list categories, leaving 495 unmatched. This strengthens source-family attribution but is not byte identity with the original Moby archive or proof that all downstream generated records derive solely from Moby. The original Project Gutenberg Etext states a public-domain grant from Grady Ward (January 2001); Infochimps metadata also records a Project Gutenberg header/schema-credit request. The Tushar input omits that header. Preserve the rights review gate; no legal conclusion or rights-state upgrade follows from the set comparison.
+
+
+## WordNet version/notice reconciliation correction (2026-12-13)
+
+The earlier evidence-refresh section described the WordNet 3.0 title as merely the version of a published license text and treated the discrepancy as narrowed. That interpretation is superseded. The pinned `moos/wordnet-db` package's README and eight database/index files identify WordNet 3.1 and embed the 3.1/2011 notice, but its root LICENSE is headed WordNet 3.0/2006. The NLTK `wordnet31` registry corroborates the 3.1 notice but does not establish Boku's historical archive. Keep `release_version_reconciliation_required` pending qualified review. The package MIT licence applies to wrapper code, not the database.

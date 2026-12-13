@@ -690,3 +690,8 @@ Added a command-line integration test for the private human-review decision vali
 ## Private review validator output-path protection (2026-12-13)
 
 A further safety issue was closed: the CLI now refuses to write its aggregate summary to the same resolved path as either the private decision JSONL or the schema file. This prevents an accidental output-path choice from destroying the original review input or schema. A dedicated end-to-end test verifies both collisions return an argument error and leave the protected file byte-for-byte unchanged. The full validator suite passed in [workflow run 49069923920](https://github.com/Bukoooooo/Boku/actions/runs/49069923920). This is a tooling safety improvement only; it does not change any source-row decisions or the 80% project estimate.
+
+
+## Linguabase grouping-table audit rerun closed (2026-12-13)
+
+The repaired grouping-table audit rerun [49044959046](https://github.com/Bukoooooo/Boku/actions/runs/49044959046) succeeded. Its artifact was downloaded and independently inspected (artifact ID 16645754903; SHA-256 `e97f1dca8436561b2c3397ba1e264df9762752604dcafd3c10fc4b7a244a3deb`). It covered 72,802 category rows, 197,447 category-antonym rows and 162,942 opposite-pair rows; all three tables reported zero duplicate full rows. The locator/hash-only member-parse review queue contained zero items. The artifact contained aggregate statistics only, with no raw category names, words or source rows. This closes the earlier stale “rerun in progress” note. It does not resolve audience suitability, licensing or product decisions and does not change the overall 80% estimate.

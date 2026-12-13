@@ -215,3 +215,16 @@ The earlier machine-readable notice/rights table in this audit is a historical s
 | wordnet-db | `release_version_reconciliation_required` | present |
 
 The `syllpos` validator expectation and every test fixture that asserts its rights disposition now use the data-chain confirmation gate. This corrects a stale test-fixture expectation left behind after the status change; it does not alter the status back to `notice_present`. The MIT code notice remains present, while the Brown-derived data rights remain unresolved.
+
+
+## pysyllables to CMUdict direct-input provenance (2026-12-13)
+
+A source-chain check of the pinned pysyllables revision `e1950ac306975f5d197bca7ad5ed9b0c680b0fb2` found that its README describes a syllable-count dictionary derived from CMU pronunciations, but its generation script reveals the direct input:
+
+- `scripts/download_syllable_counts.sh` downloads `https://raw.githubusercontent.com/Alexir/CMUdict/master/cmudict-0.7b`.
+- `scripts/prepare_syllable_counts.py` counts phoneme tokens whose final character is a stress digit and emits the bundled `pysyllables/syllable-counts.txt`.
+- The exact historical direct-input file is pinned to Alexir/CMUdict commit `19b353184ea5fe46ba8b833e7ed2cd7e1d0bf9fa`, with GitHub blob SHA `7efeb18b5bd77083f7b0db67f9133f3fbac453eb`. Its header identifies Carnegie Mellon University copyright and includes CMU source/binary redistribution conditions.
+- The Alexir repository has a separate root BSD-3-Clause licence file. Its repository-level licence is not substituted for the CMU terms embedded in the dictionary data file.
+- The previously recorded `cmusphinx/cmudict` revision remains canonical project context, but it was not the URL directly used by the pinned pysyllables generation script.
+
+The legacy manifest now records this actual direct-input file snapshot under the CMU source record, and the validator pins the repository, revision, path, blob SHA and generation-script URL. The active notice distinguishes the direct mirror from canonical project context and explains that the script's `master` URL is mutable. No rights status was upgraded: this provenance correction is not a legal opinion or redistribution clearance. Future regeneration should use an explicitly pinned input commit rather than the mutable script URL.

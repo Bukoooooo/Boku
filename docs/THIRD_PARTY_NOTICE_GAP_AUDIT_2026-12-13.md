@@ -105,3 +105,8 @@ A workflow trigger audit found that the legacy notice validator ran when its man
 ## Legacy rights/notice disposition pinning (2026-12-13)
 
 The legacy validator now pins both `rights_status` and `notice_status` for all seven sources. In particular, the two Dropbox-origin dictionary repositories remain gated for data-chain rights confirmation, and WordNet remains gated for its data-release/notice-version reconciliation. Regression tests attempt to change every source's rights or notice disposition and require validation failure. The corrected workflow [49097385693](https://github.com/Bukoooooo/Boku/actions/runs/49097385693) passed all 11 tests. An initial test fixture mutation used `notice_present` for a source already carrying that status; the fixture was corrected to a genuinely different allowed status and the rerun passed. No source rights were cleared.
+
+
+## Duplicate declaration integrity checks (2026-12-13)
+
+A further review found that the research manifest validator compared UniMorph's feature-specific lineage declarations through a dictionary and compared Etymology-DB relation-label arrays through sets. Those comparisons could silently accept repeated entries when the set of distinct values was unchanged. The validator now rejects duplicate or non-string UniMorph feature declarations and duplicate/non-string Etymology-DB symmetric and structural relation labels. Regression tests exercise both duplicate cases. The research manifest workflow [49098193051](https://github.com/Bukoooooo/Boku/actions/runs/49098193051) passed all 26 tests. This is a manifest-integrity improvement only; it does not change source lineage, licence status, or review disposition.

@@ -6,6 +6,8 @@ from research.datasets.etymology_release_integrity import (
     EXPECTED_SHA256,
     verify_download,
     normalize_label,
+    is_structural_group_node,
+    has_missing_nonstructural_related_endpoint,
 )
 
 
@@ -25,6 +27,21 @@ class EtymologyReleaseIntegrityTests(unittest.TestCase):
         self.assertEqual(normalize_label("  English  "), "english")
         self.assertEqual(normalize_label("ENGLISH"), "english")
         self.assertEqual(normalize_label("  derived_from "), "derived_from")
+
+    def test_structural_group_rows_are_not_missing_edges(self):
+        self.assertTrue(is_structural_group_node("group_derived_root", None, "g1"))
+        self.assertFalse(has_missing_nonstructural_related_endpoint(
+            "group_derived_root", None, "g1"
+        ))
+
+    def test_empty_nonstructural_endpoint_is_queued(self):
+        self.assertFalse(is_structural_group_node("derived_from", None, None))
+        self.assertTrue(has_missing_nonstructural_related_endpoint(
+            "derived_from", None, None
+        ))
+        self.assertFalse(has_missing_nonstructural_related_endpoint(
+            "derived_from", "root", None
+        ))
 
 
 if __name__ == "__main__":

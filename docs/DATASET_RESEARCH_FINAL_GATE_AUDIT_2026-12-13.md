@@ -217,3 +217,8 @@ Linguabase's own source page explicitly says it uses Wiktionary as one of its 70
 ## OEWN / Taboo Wordnet notice update (2026-12-14)
 
 The root notice now includes the Taboo Wordnet source-level CC BY 4.0 declaration, citation and upstream relationship. The explicit XML licence metadata is recorded; the J-Lex authority/scope and exact subset lineage remain open under LIC-13. This improves notice/provenance coverage only. All ten automated gates remain at their prior audited state; no new CI run is claimed here. Rights clearance, linguistic review and production authorization remain open.
+
+
+## MorphoSeg candidate-input provenance correction (2026-12-14)
+
+The later public `morph_parser` preparation scripts are dated after the v7 dataset commit and require an external `morph_candidates.json` input. The inspected repository tree contains no generator or build manifest tying that raw candidate file to v7. The prior inference that this later code documents the v7 build is superseded. LIC-09 remains open; no MIT data-rights assumption or source clearance is accepted. This is a provenance correction only and does not change any automated gate result.

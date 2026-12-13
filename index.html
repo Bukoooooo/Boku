@@ -1678,7 +1678,7 @@ body.layout-hybrid .progress-link,.layout-hybrid .progress-collection-link{displ
 body.layout-hybrid .progress-link:hover,.layout-hybrid .progress-collection-link:hover{border:0;background:var(--panel2);color:var(--accent)}
 body.layout-hybrid .progress-link span:last-child{color:var(--muted);font-size:17px}
 body.layout-hybrid .progress-collection-label{margin:12px 2px 4px;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1px}
-body.layout-hybrid .progress-collection-link{gap:8px}
+body.layout-hybrid .progress-collection-item{margin-top:7px}\nbody.layout-hybrid .progress-collection-item .progress-track{height:4px;margin:3px 8px 0}\nbody.layout-hybrid .progress-collection-link{gap:8px}
 body.layout-hybrid .progress-collection-link span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body.layout-hybrid .progress-collection-link small{flex:0 0 auto;color:var(--muted);font-size:9px}
 body.layout-hybrid .progress-empty{margin:8px 2px 0;color:var(--muted);font-size:10px;line-height:1.45}
@@ -1873,16 +1873,16 @@ body.layout-hybrid #cryptoDashboardHome{display:none!important}
 <aside class="layout-progress-panel" id="layoutProgressPanel" aria-label="My progress">
  <div class="progress-panel-heading"><div><span class="progress-eyebrow">YOUR LEARNING</span><h2>My Progress</h2></div><span class="progress-live-dot" aria-label="Updated from this browser"></span></div>
  <div class="progress-stat-grid">
-  <div class="progress-stat"><span>Words practised</span><strong id="progressAttemptedCount">0</strong></div>
-  <div class="progress-stat"><span>Mastered</span><strong id="progressMasteredCount">0</strong></div>
+  <div class="progress-stat"><span>Words checked</span><strong id="progressAttemptedCount">0</strong></div>
+  <div class="progress-stat"><span>Correct checks</span><strong id="progressMasteredCount">0</strong></div>
  </div>
  <section class="progress-panel-section">
-  <div class="progress-section-heading"><h3>Practice coverage</h3><strong id="progressCoverageLabel">0%</strong></div>
+  <div class="progress-section-heading"><h3>Sentence practice coverage</h3><strong id="progressCoverageLabel">0%</strong></div>
   <div class="progress-track" role="progressbar" aria-label="Dictionary practice coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressCoverageTrack"><i id="progressCoverageBar"></i></div>
   <p id="progressCoverageNote">Start practising words to build your progress.</p>
  </section>
  <section class="progress-panel-section">
-  <div class="progress-section-heading"><h3>Progress by level</h3><span>Practised</span></div>
+  <div class="progress-section-heading"><h3>Progress by level</h3><span>Words checked</span></div>
   <div id="progressGroupChart" class="progress-group-chart"></div>
  </section>
  <section class="progress-panel-section">
@@ -4607,7 +4607,7 @@ function renderProgressPanel(){
  setText('progressAttemptedCount',attempted.toLocaleString());
  setText('progressMasteredCount',mastered.toLocaleString());
  setText('progressCoverageLabel',coverage+'%');
- setText('progressCoverageNote',attempted.toLocaleString()+' of '+words.length.toLocaleString()+' dictionary words practised');
+ setText('progressCoverageNote',attempted.toLocaleString()+' of '+words.length.toLocaleString()+' dictionary words checked in sentence practice');
  const track=$('progressCoverageTrack'),bar=$('progressCoverageBar');
  if(track)track.setAttribute('aria-valuenow',String(coverage));
  if(bar)bar.style.width=coverage+'%';
@@ -4622,7 +4622,12 @@ function renderProgressPanel(){
  const collectionList=$('progressCollectionList');
  if(collectionList){
   const collections=customCollections.slice(0,5);
-  collectionList.innerHTML=collections.length?'<div class="progress-collection-label">YOUR COLLECTIONS</div>'+collections.map(c=>'<button type="button" class="progress-collection-link"><span>'+esc(c.name)+'</span><small>'+c.words.length.toLocaleString()+' words</small></button>').join(''):'<p class="progress-empty">Your own word lists will appear here when you create a collection.</p>';collectionList.querySelectorAll('.progress-collection-link').forEach(button=>button.addEventListener('click',()=>$('tabCollections')?.click()));
+  collectionList.innerHTML=collections.length?'<div class="progress-collection-label">YOUR COLLECTIONS</div>'+collections.map(c=>{
+   const items=c.words.map(key=>words.find(w=>w&&normalizeWordKey(w.word)===key)).filter(Boolean);
+   const checked=items.filter(w=>Object.prototype.hasOwnProperty.call(progress,w.id)).length;
+   const pct=items.length?Math.round(checked/items.length*100):0;
+   return '<div class="progress-collection-item"><button type="button" class="progress-collection-link"><span>'+esc(c.name)+'</span><small>'+checked.toLocaleString()+' / '+items.length.toLocaleString()+'</small></button><div class="progress-track"><i style="width:'+pct+'%"></i></div></div>';
+  }).join(''):'<p class="progress-empty">Your own word lists will appear here when you create a collection.</p>';collectionList.querySelectorAll('.progress-collection-link').forEach(button=>button.addEventListener('click',()=>$('tabCollections')?.click()));
  }
 }
 function updateDashboardStats(){const wordCount=document.getElementById('dashboardWordCount'),favoriteCount=document.getElementById('dashboardFavoriteCount'),historyCount=document.getElementById('dashboardHistoryCount');if(wordCount)wordCount.textContent=typeof words!=='undefined'?words.length.toLocaleString():'—';if(favoriteCount)favoriteCount.textContent=typeof favorites!=='undefined'?favorites.size.toLocaleString():'—';if(historyCount)historyCount.textContent=typeof viewHistory!=='undefined'?viewHistory.length.toLocaleString():'—';renderProgressPanel();}

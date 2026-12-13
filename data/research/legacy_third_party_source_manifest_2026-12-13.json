@@ -17,7 +17,8 @@
       "notes": [
         "Preserve attribution to the compilation and underlying Ngram data source.",
         "Proposed notice drafted in docs/THIRD_PARTY_NOTICES_PROPOSED_ADDITIONS_2026-12-13.md."
-      ]
+      ],
+      "notice_status": "present"
     },
     {
       "id": "simple_english_dictionary",
@@ -33,7 +34,8 @@
         "Repository-level MIT licence is verified.",
         "README says the data were repackaged from files uploaded to Dropbox; verify rights in the corpus itself before redistribution.",
         "Attribution and notice should identify both repositories and the repackaging chain."
-      ]
+      ],
+      "notice_status": "present"
     },
     {
       "id": "tushar_dictionary",
@@ -48,7 +50,8 @@
       "notes": [
         "Repository-level MIT licence is verified.",
         "The provenance and rights of all dictionary entries in the Dropbox-origin corpus still require confirmation."
-      ]
+      ],
+      "notice_status": "present"
     },
     {
       "id": "pysyllables",
@@ -63,7 +66,8 @@
       "notes": [
         "pysyllables describes its syllable dictionary as derived from CMU Pronouncing Dictionary.",
         "CMU's separate redistribution notice must accompany the CMU-derived dictionary data."
-      ]
+      ],
+      "notice_status": "present"
     },
     {
       "id": "cmudict",
@@ -79,7 +83,8 @@
       "notes": [
         "Include CMU copyright, conditions and disclaimer in third-party notices.",
         "Proposed full notice drafted in docs/THIRD_PARTY_NOTICES_PROPOSED_ADDITIONS_2026-12-13.md."
-      ]
+      ],
+      "notice_status": "present"
     },
     {
       "id": "syllpos",
@@ -93,7 +98,8 @@
       "rights_status": "notice_present",
       "notes": [
         "Preserve existing notice and source attribution."
-      ]
+      ],
+      "notice_status": "present"
     },
     {
       "id": "wordnet_db",

@@ -23,6 +23,25 @@ class LegacySourceManifestTests(unittest.TestCase):
   data={"schema_version":"1.0.0","sources":[valid_source(x,statuses[x]) for x in ids]}
   self.assertEqual(validate(data,self.fixture_notices()),[])
 
+ def test_all_seven_human_readable_licences_are_pinned(self):
+  ids=["top_english_wordlists","simple_english_dictionary","tushar_dictionary",
+       "pysyllables","cmudict","syllpos","wordnet_db"]
+  statuses={"top_english_wordlists":"notice_present",
+            "simple_english_dictionary":"data_chain_rights_confirmation_required",
+            "tushar_dictionary":"data_chain_rights_confirmation_required",
+            "pysyllables":"notice_present","cmudict":"notice_present",
+            "syllpos":"notice_present","wordnet_db":"release_version_reconciliation_required"}
+  data={"schema_version":"1.0.0",
+        "sources":[valid_source(x,statuses[x]) for x in ids]}
+  for source in data["sources"]:
+   original=source["license"]
+   source["license"]="CC0"
+   self.assertTrue(any(
+    "{}: licence description differs".format(source["id"]) in error
+    for error in validate(data,self.fixture_notices())
+   ))
+   source["license"]=original
+
  def test_duplicate_json_keys_are_rejected_at_nested_levels(self):
   with self.assertRaisesRegex(ValueError,"Duplicate JSON object key"):
    json.loads('{"sources":[{"id":"x","rights":{"status":"pending","status":"cleared"}}]}',

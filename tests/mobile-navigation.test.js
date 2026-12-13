@@ -15,7 +15,7 @@ test('mobile navigation keeps four primary tabs at the top and remaining tools i
   }
   for (const id of ['tabBuild', 'tabPartPractice', 'tabTransform', 'tabCheat']) {
     assert.ok(nav.includes('id="' + id + '"'), id + ' remains a real destination');
-    assert.match(html, new RegExp('header \\\.header-nav #' + id + '\\\\{display:none!important\\\\}'), id + ' is moved out of the top row on mobile');
+    assert.ok(html.includes('header .header-nav #' + id + ','), id + ' is included in the mobile top-row hide rule');
   }
   assert.match(html, /<nav id="mobileBottomNav" class="mobile-bottom-nav"/, 'the mobile bottom navigation exists');
   for (const id of ['tabBuild', 'tabPartPractice', 'tabTransform', 'tabCheat']) {

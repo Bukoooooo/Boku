@@ -8,7 +8,6 @@ on:
       - "schemas/group-resource.schema.json"
       - "schemas/clue-bundle.schema.json"
       - "research/datasets/test_resource_schemas.py"
-      - "research/datasets/test_resource_schemas.py"
       - ".github/workflows/resource-schema-tests.yml"
 
 permissions:

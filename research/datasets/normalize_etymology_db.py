@@ -9,7 +9,10 @@ from pathlib import Path
 import pyarrow.parquet as pq
 import requests
 from jsonschema import Draft202012Validator
-from research.datasets.audit_relation_pair_hashes import pair_record
+try:
+    from research.datasets.audit_relation_pair_hashes import pair_record
+except ModuleNotFoundError:
+    from audit_relation_pair_hashes import pair_record
 
 UPSTREAM_REPOSITORY = "https://github.com/droher/etymology-db"
 UPSTREAM_COMMIT = "35bf42b83b5911e7778e3ed0d0837dc9d12537f9"
@@ -379,7 +382,7 @@ def main():
         "endpoint_pair_hashes":sorted(endpoint_pair_hashes),
         "pair_counts_by_validation_status":dict(sorted(relation_pair_counts_by_validation_status.items())),
         "language_policy":"Only assertions with both endpoints explicitly English are included; language is also included in the fingerprints."
-    },indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+    },indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     (OUT/"normalization-preview.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     (OUT/"normalization-review-queue.json").write_text(json.dumps({
         "source_file":SOURCE_FILE,"source_sha256":file_hash,"items":review

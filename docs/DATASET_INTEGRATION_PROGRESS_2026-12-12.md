@@ -981,3 +981,5 @@ The legacy notice validator now additionally requires the top-English notice to 
 - Expanded legacy-source provenance validation passed in workflow [49119164089](https://github.com/Bukoooooo/Boku/actions/runs/49119164089): manifest valid and all 16 tests passed, including Tushar's exact Moby-derived input blob and NLTK WordNet 3.0 dependency pins.
 
 - Further confirmed Tushar's original initial commit contains `exp.py` and `words.txt` together; the original script blob is byte-identical to the later `data_maker.py`. This pins the actual generator/list pair in one historical source snapshot.
+
+- Final paired Tushar generator/wordlist provenance workflow [49119361520](https://github.com/Bukoooooo/Boku/actions/runs/49119361520) passed with manifest valid and all 17 tests passing.

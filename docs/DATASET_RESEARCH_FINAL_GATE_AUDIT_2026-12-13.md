@@ -95,7 +95,7 @@ The private decision validator's current dedicated CI run [49084563501](https://
 
 The private batch integrity verifier's latest dedicated run [49084663864](https://github.com/Bukoooooo/Boku/actions/runs/49084663864) passed. It checks exact source-queue reconciliation, batch inventory and record allowlists, hashes, canonical order, group homogeneity, deterministic identifiers, cross-batch row identity, symlink/unexpected-entry rejection, and strict integer count types. These are format and handoff-integrity checks only. No private queue was processed, no reviewer was assigned, and no human disposition was created.
 
-The current compare reports the research branch as **1,224 commits ahead and 31 behind `main`**. It remains intentionally divergent. No merge, rebase, deployment, production import or `main` write occurred. Automated research gates remain 10/10 PASS; the overall project estimate remains 80% because rights, linguistic/content and owner decisions are still open.
+The current compare reports the research branch as **1,614 commits ahead and 46 behind `main`**. It remains intentionally divergent. No merge, rebase, deployment, production import or `main` write occurred. Automated research gates remain 10/10 PASS; the overall project estimate remains 80% because rights, linguistic/content and owner decisions are still open.
 
 
 ## Manifest validator malformed-input hardening (2026-12-13)

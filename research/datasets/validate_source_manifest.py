@@ -4,6 +4,14 @@ from __future__ import annotations
 import argparse, json, re
 from pathlib import Path
 
+def reject_duplicate_json_keys(pairs):
+    result={}
+    for key,value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate JSON object key: {key}")
+        result[key]=value
+    return result
+
 EXPECTED_IDS={
     "catvar","fixie","etymology_db","linguabase","morphoseg",
     "morphynet","open_english_wordnet","unimorph",
@@ -194,7 +202,7 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--manifest",default="data/research/dataset_source_manifest_2026-12-12.json")
     args=ap.parse_args()
-    data=json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+    data=json.loads(Path(args.manifest).read_text(encoding="utf-8"),object_pairs_hook=reject_duplicate_json_keys)
     errors=validate_manifest(data)
     if errors:
         raise SystemExit("\n".join(errors))

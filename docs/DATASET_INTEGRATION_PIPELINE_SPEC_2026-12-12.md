@@ -262,3 +262,6 @@ Source provenance counting distinguishes unique source-row locators from unique 
 
 
 For Linguabase semantic edges, source rank and antonym strength ratings remain attached to each assertion's evidence/source_fields provenance. They are not used as intrinsic relation identity fields; identical typed relations can therefore share one edge while preserving each source row's rank/rating separately. This does not average, select or validate those model-estimated scores.
+
+
+To keep the ephemeral graph input small and typed, the general normalizer's optional JSONL writes only graph-eligible assertion kinds: derivation, inflection, family_candidate and semantic_relation. Linguabase semantic normalization writes semantic_relation only. Etymology-DB writes etymology assertions, with structural nodes and incomplete endpoints skipped by the graph identity function. Lexical definitions, segmentations, morpheme entries and standalone sense-label assertions remain in their own audited resource pipelines and are explicitly listed as excluded graph assertion kinds.

@@ -1,0 +1,69 @@
+import unittest
+from research.datasets.build_candidate_graph import build_graph, edge_identity
+
+def assertion(aid,source,relation="derived_from",direction="subject_to_object",
+              status="candidate",subject="alpha",obj="beta",kind="derivation",
+              lineage="lineage-a",subject_pos=None,object_pos=None):
+    return {
+        "assertion_id":aid,"assertion_kind":kind,
+        "source":{"dataset_id":source,"dataset_version":"v1","source_file":"fixture.tsv",
+                  "source_record_locator":"row:1","source_record_hash":aid.ljust(64,"0")[:64],
+                  "licence_id":"CC-BY-SA-3.0","attribution_id":source,"lineage_group":lineage},
+        "subject":{"form":subject,"normalized_form":subject.casefold(),"language":"en","boku_pos":subject_pos or []},
+        "object":{"form":obj,"normalized_form":obj.casefold(),"language":"English","boku_pos":object_pos or []},
+        "relation":{"relation_type":relation,"direction":direction},
+        "validation":{"status":status,"warnings":[],"review_reason":"fixture"}
+    }
+
+class CandidateGraphTests(unittest.TestCase):
+    def test_exact_edges_deduplicate_but_lineage_is_not_source_count(self):
+        a=assertion("a1","morphynet",lineage="shared")
+        b=assertion("b1","unimorph",lineage="shared")
+        c=assertion("c1","independent",lineage="independent")
+        report=build_graph([a,b,c])
+        self.assertEqual(report["counts"]["unique_candidate_edges"],1)
+        edge=report["edges"][0]
+        self.assertEqual(edge["source_assertion_count"],3)
+        self.assertEqual(edge["source_dataset_count"],3)
+        self.assertEqual(edge["independent_lineage_count"],2)
+        self.assertFalse(edge["automatic_approval"])
+
+    def test_relation_kinds_and_labels_are_not_collapsed(self):
+        deriv=assertion("a1","morphynet")
+        infl=assertion("b1","unimorph",kind="inflection",relation="unimorph_inflection")
+        ety=assertion("c1","etymology",kind="etymology",relation="derived_from")
+        report=build_graph([deriv,infl,ety])
+        self.assertEqual(report["counts"]["unique_candidate_edges"],3)
+
+    def test_directional_orientation_is_preserved(self):
+        a=assertion("a1","source",subject="alpha",obj="beta")
+        b=assertion("b1","source",subject="beta",obj="alpha")
+        self.assertNotEqual(edge_identity(a),edge_identity(b))
+
+    def test_symmetric_edges_canonicalize_endpoint_metadata(self):
+        a=assertion("a1","source",relation="cognate_of",direction="symmetric",
+                    subject="alpha",obj="beta",subject_pos=["noun"],object_pos=["verb"])
+        b=assertion("b1","other",relation="cognate_of",direction="symmetric",
+                    subject="beta",obj="alpha",subject_pos=["verb"],object_pos=["noun"])
+        self.assertEqual(edge_identity(a),edge_identity(b))
+
+    def test_validation_statuses_remain_separate(self):
+        a=assertion("a1","source",status="candidate")
+        b=assertion("b1","other",status="conflict")
+        self.assertEqual(build_graph([a,b])["counts"]["unique_candidate_edges"],2)
+
+    def test_structural_and_non_graph_assertions_are_skipped(self):
+        a=assertion("a1","source",direction="none")
+        b=assertion("b1","source",kind="segmentation")
+        report=build_graph([a,b])
+        self.assertEqual(report["counts"]["unique_candidate_edges"],0)
+        self.assertEqual(report["counts"]["non_edge_or_structural_assertions_skipped"],2)
+
+    def test_duplicate_id_conflict_stops_build(self):
+        a=assertion("a1","source")
+        b=assertion("a1","source",obj="gamma")
+        with self.assertRaises(ValueError):
+            build_graph([a,b])
+
+if __name__=="__main__":
+    unittest.main()

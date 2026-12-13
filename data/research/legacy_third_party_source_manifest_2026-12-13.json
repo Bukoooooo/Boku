@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0.0",
+  "audited_at": "2026-12-13",
+  "purpose": "Legacy and currently bundled third-party source provenance. This manifest is not a licence clearance or permission grant.",
+  "sources": [
+    {
+      "id": "top_english_wordlists",
+      "name": "top-english-wordlists",
+      "repository": "https://github.com/david47k/top-english-wordlists",
+      "reviewed_revision": "b7585f32cee8e140001054ad5b0bbf373245c360",
+      "license": "CC BY 3.0",
+      "license_uri": "https://creativecommons.org/licenses/by/3.0/",
+      "license_evidence": "Upstream README explicitly states the compilation licence; no root LICENSE file found at reviewed revision.",
+      "data_basis": "Google Books Ngram English dataset 20120701, years 1950-2012",
+      "use_in_boku": "Frequency ordering",
+      "rights_status": "attribution_notice_missing",
+      "notes": [
+        "Preserve attribution to the compilation and underlying Ngram data source.",
+        "Proposed notice drafted in docs/THIRD_PARTY_NOTICES_PROPOSED_ADDITIONS_2026-12-13.md."
+      ]
+    },
+    {
+      "id": "simple_english_dictionary",
+      "name": "Simple English Dictionary",
+      "repository": "https://github.com/nightblade9/simple-english-dictionary",
+      "reviewed_revision": "f862723761f803c1f4dbc9ac1e632a07dbcc8255",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2021 nightblade9",
+      "license_evidence": "Root LICENSE file verified; README says JSON files are output files from tusharlock10/Dictionary.",
+      "use_in_boku": "Dictionary definitions",
+      "rights_status": "data_chain_rights_confirmation_required",
+      "notes": [
+        "Repository-level MIT licence is verified.",
+        "README says the data were repackaged from files uploaded to Dropbox; verify rights in the corpus itself before redistribution.",
+        "Attribution and notice should identify both repositories and the repackaging chain."
+      ]
+    },
+    {
+      "id": "tushar_dictionary",
+      "name": "Tushar Dictionary",
+      "repository": "https://github.com/tusharlock10/Dictionary",
+      "reviewed_revision": "feb3a96c0c32c82bf24d633f628e18839d88a3e6",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2019 Tushar Jain",
+      "license_evidence": "Root LICENSE file verified.",
+      "use_in_boku": "Upstream source of Simple English Dictionary JSON data",
+      "rights_status": "data_chain_rights_confirmation_required",
+      "notes": [
+        "Repository-level MIT licence is verified.",
+        "The provenance and rights of all dictionary entries in the Dropbox-origin corpus still require confirmation."
+      ]
+    },
+    {
+      "id": "pysyllables",
+      "name": "pysyllables",
+      "repository": "https://github.com/voberoi/pysyllables",
+      "reviewed_revision": "e1950ac306975f5d197bca7ad5ed9b0c680b0fb2",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2019 Vikram Oberoi",
+      "license_evidence": "Root MIT licence and existing Boku notice.",
+      "use_in_boku": "Syllable-count implementation and data package",
+      "rights_status": "notice_present_but_upstream_data_notice_incomplete",
+      "notes": [
+        "pysyllables describes its syllable dictionary as derived from CMU Pronouncing Dictionary.",
+        "CMU's separate redistribution notice must accompany the CMU-derived dictionary data."
+      ]
+    },
+    {
+      "id": "cmudict",
+      "name": "CMU Pronouncing Dictionary",
+      "repository": "https://github.com/cmusphinx/cmudict",
+      "reviewed_revision": "74790861f652b15e4ac49015a90074ad62a27690",
+      "license": "Carnegie Mellon University redistribution licence (custom terms)",
+      "license_uri": "https://github.com/cmusphinx/cmudict/blob/master/LICENSE",
+      "copyright": "Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.",
+      "license_evidence": "Upstream LICENSE file verified.",
+      "use_in_boku": "Upstream source for syllable dictionary used by pysyllables",
+      "rights_status": "notice_missing",
+      "notes": [
+        "Include CMU copyright, conditions and disclaimer in third-party notices.",
+        "Proposed full notice drafted in docs/THIRD_PARTY_NOTICES_PROPOSED_ADDITIONS_2026-12-13.md."
+      ]
+    },
+    {
+      "id": "syllpos",
+      "name": "syllpos",
+      "repository": "https://github.com/mewo2/syllpos",
+      "reviewed_revision": "768ded57432b8f1724fa42f7b851b73bcfbf7456",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2015 Martin O'Leary",
+      "license_evidence": "Existing Boku third-party notice reproduces the MIT notice; GitHub API metadata returns NOASSERTION.",
+      "use_in_boku": "Brown Corpus-derived part-of-speech wordlists",
+      "rights_status": "notice_present",
+      "notes": [
+        "Preserve existing notice and source attribution."
+      ]
+    },
+    {
+      "id": "wordnet_db",
+      "name": "wordnet-db",
+      "repository": "https://github.com/moos/wordnet-db",
+      "reviewed_revision": "9e5cbc56523450c50d6655c8ba47bcb9fabf7935",
+      "license": "Princeton WordNet licence",
+      "license_uri": "https://wordnet.princeton.edu/license-and-commercial-use",
+      "license_evidence": "Existing Boku notice reproduces Princeton WordNet 3.0 licence text; GitHub API metadata returns NOASSERTION.",
+      "use_in_boku": "WordNet lexical POS data",
+      "rights_status": "release_version_reconciliation_required",
+      "notes": [
+        "Boku README identifies WordNet 3.1 while current notice text is WordNet Release 3.0.",
+        "Confirm exact data release and ensure the correct upstream notice is retained."
+      ]
+    }
+  ]
+}

@@ -80,7 +80,7 @@ def main():
  notices=Path(args.notices).read_text(encoding="utf-8")
  errors=validate(data,notices)
  if errors:
-  raise SystemExit("\\n".join(errors))
+  raise SystemExit("\n".join(errors))
  print(json.dumps({"valid":True,"source_count":len(data["sources"]),"rights_clearance_granted":False},indent=2))
 
 if __name__=="__main__":

@@ -4,6 +4,22 @@
  */
 (function (global) {
   'use strict';
+  var familyTreeStyles = document.createElement('style');
+  familyTreeStyles.textContent = [
+    '.word-card .family-tree-toggle{width:100%;margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line);}',
+    '.word-card .family-tree-toggle>summary{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--accent);font-size:12px;font-weight:700;cursor:pointer;list-style:none;user-select:none;}',
+    '.word-card .family-tree-toggle>summary::-webkit-details-marker{display:none;}',
+    '.word-card .family-tree-toggle>summary:before{content:"＋";font-size:14px;line-height:1;}',
+    '.word-card .family-tree-toggle[open]>summary:before{content:"−";}',
+    '.word-card .family-tree-hide{display:none;}',
+    '.word-card .family-tree-toggle[open] .family-tree-show{display:none;}',
+    '.word-card .family-tree-toggle[open] .family-tree-hide{display:inline;}',
+    '.word-card .family-tree-content{padding-top:5px;}',
+    '.word-card .family-tree-content .word-family{margin:0;padding-top:8px;justify-content:flex-start;text-align:left;gap:8px;}',
+    '@media(max-width:600px){.word-card .family-tree-toggle{margin-top:12px;padding-top:9px}.word-card .family-tree-toggle>summary{min-height:36px;padding:7px 11px}.word-card .family-tree-content .word-family{justify-content:flex-start;gap:7px;font-size:13px;}}'
+  ].join('');
+  document.head.appendChild(familyTreeStyles);
+
 
   function esc(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (char) {

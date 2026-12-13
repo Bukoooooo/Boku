@@ -60,3 +60,8 @@ Linguabase topic member-count follow-up: run `49059985465` passed all 49,266 Bok
 
 
 The 17,176 clue-bundle review rows are broader than the earlier 15,295-item clue audit queue: they include 15,251 duplicate (word, meaning) reason occurrences, 64 rows without usable clues, 44 rows with outlier/marker flags (48 field occurrences), and 3,705 duplicate-clue-cell reason occurrences. Reason occurrences overlap, so they must not be summed as unique review rows.
+
+
+## Integrated graph audit result
+
+Run `49058667667` passed. The aggregate graph contains 3,982,766 unique exact edges: 3,973,513 candidate-status and 9,253 review-status (2,180 conflict, 7,073 insufficient evidence). Zero edges were accepted/rejected, and no exact cross-source edge overlap was found. All edges currently have one source dataset and one lineage. CatVar remains excluded pending OSL 1.1 review. See `docs/CANDIDATE_GRAPH_AGGREGATE_AUDIT_2026-12-13.md`. These are research counts, not an approved import total.

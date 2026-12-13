@@ -949,3 +949,13 @@ The consolidated synthesis was reconciled with the current post-CatVar-correctio
 The WordNet source-chain review was also reflected in the synthesis and compatibility review: Boku identifies WordNet 3.1 data; the inspected upstream package identifies 3.1 database files while supplying Princeton's WordNet 3.0 license text; Princeton's official license page says that license file is supplied with downloaded WordNet versions. This supports an intentional pairing but is not legal clearance. Existing notice and attribution remain in place; no rights status changed.
 
 Live branch comparison after these documentation commits: **1,390 commits ahead and 36 behind** `main`, status `diverged`. This supersedes the earlier 1,384-ahead snapshot above. Research branch remains `research/dataset-integration-2026-12-12`; no merge, rebase, deployment, production import or `main` write occurred. Overall project estimate remains **80%**, with **10/10 automated research gates passed**. Human linguistic/audience review, qualified rights review, distribution-model choice and owner authorization remain open dependencies.
+
+
+## Legacy source-chain rights audit continuation (2026-12-13)
+
+Two additional source-level clarifications were recorded on the research branch:
+
+1. **syllpos / Brown Corpus:** the pinned `syllpos` tree contains `LICENSE.md`, whose MIT wording applies to "this code". Its README separately says the wordlists are taken from the Brown Corpus. The active notice now limits the MIT statement to code, and the manifest gates the Brown-derived wordlists under `data_chain_rights_confirmation_required`. The manifest validator and test workflow passed on [run 49116882345](https://github.com/Bukoooooo/Boku/actions/runs/49116882345).
+2. **Google Books Ngram / top-English lists:** the pinned top-English README identifies Google Books Ngram English 2012 data and licenses its compilation under CC BY 3.0. Google's official Ngram Viewer documentation states that Ngram Viewer graphs and data may be freely used for any purpose, with acknowledgement appreciated. The manifest evidence and active notice now retain both the compilation attribution and Google source acknowledgement. The rights status was not changed. The refreshed manifest/notice checks passed on [run 49116924434](https://github.com/Bukoooooo/Boku/actions/runs/49116924434) and [run 49116940797](https://github.com/Bukoooooo/Boku/actions/runs/49116940797).
+
+These findings improve source-level evidence and notice accuracy only. They do not constitute legal clearance, select a distribution model, approve human linguistic review, or change the research-only boundary. No production import, merge, deployment, or `main`-branch change occurred.

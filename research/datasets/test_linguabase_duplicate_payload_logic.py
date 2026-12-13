@@ -12,12 +12,16 @@ class LinguabaseDuplicatePayloadLogicTests(unittest.TestCase):
     def test_identical_payloads_are_classified_without_dropping_rows(self):
         result=self.analyze("senses",[{"labels":["one"]},{"labels":["one"]}],["labels"])
         self.assertEqual(result["classification"],"identical_payload")
+        self.assertEqual(result["queue"][0]["duplicate_payload_class"],"identical_payload")
+        self.assertEqual(result["queue"][0]["differing_payload_fields"],[])
         self.assertEqual(len(result["queue"]),2)
         self.assertEqual(result["differing_fields"],[])
 
     def test_list_conflicts_report_intersection_and_union(self):
         result=self.analyze("associations",[{"items":["a","b"]},{"items":["b","c"]}],["items"])
         self.assertEqual(result["classification"],"list_only_conflict")
+        self.assertEqual(result["queue"][0]["duplicate_payload_class"],"list_only_conflict")
+        self.assertEqual(result["queue"][0]["differing_payload_fields"],["items"])
         self.assertEqual(result["list_metrics"]["items_shared_items_total"],1)
         self.assertEqual(result["list_metrics"]["items_union_items_total"],3)
         self.assertEqual(len(result["queue"]),2)

@@ -2347,6 +2347,55 @@ body.layout-hybrid>header #settingsToggle .settings-icon{
  #layoutSidePanel,.layout-side-panel{display:none!important}
  body.layout-hybrid>.layout-side-panel{display:none!important}
 }
+
+/* MobileLayOut101: a single, independent mobile workspace. */
+@media(max-width:600px){
+ body.mobile-layout-101-active main{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0 10px 24px!important;
+  box-sizing:border-box!important;
+ }
+ #MobileLayOut101.mobile-layout-101{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:12px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  margin:0 auto!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+ }
+ #MobileLayOut101 > section,
+ #MobileLayOut101 > .home-layout,
+ #MobileLayOut101 > .lesson-panel{
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+ }
+ #MobileLayOut101 #layoutProgressPanel,
+ #MobileLayOut101 #layoutSidePanel,
+ #MobileLayOut101 #cryptoDashboardRail,
+ #layoutProgressPanel,
+ #layoutSidePanel,
+ #cryptoDashboardRail,
+ .layout-progress-panel,
+ .layout-side-panel{
+  display:none!important;
+ }
+ #headerControls .field:has(#layout){display:none!important}
+ body.mobile-layout-101-active.layout-three-panel main,
+ body.mobile-layout-101-active.layout-hybrid main{
+  display:block!important;
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+}
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
@@ -2367,6 +2416,7 @@ body.layout-hybrid>header #settingsToggle .settings-icon{
  <button id="addWordAction" type="button" class="primary">＋ Add Word</button>
 </div></div></header>
 <main>
+<div id="MobileLayOut101" class="mobile-layout-101" data-mobile-layout="default">
 <section id="cryptoDashboardHome" aria-label="Boku dashboard overview">
  <div class="crypto-dash-top"><div><span class="crypto-dash-kicker">BOKU · LEARNING OVERVIEW</span><h2>Your learning dashboard</h2><p>Your dictionary, practice tools and word history in one place.</p></div><span class="crypto-dash-date">YOUR WORKSPACE</span></div>
  <div class="crypto-dash-stats">
@@ -2519,6 +2569,7 @@ body.layout-hybrid>header #settingsToggle .settings-icon{
   <div class="actions"><button type="button" id="collectionApply" class="primary">Add words</button><button type="button" id="collectionCancel">Cancel</button></div>
   <p id="collectionModalFeedback" aria-live="polite"></p>
  </div>
+</div>
 </div>
 </main>
 <section id="collectionStudyPage" class="collection-study-page hidden" aria-label="Collection study page">
@@ -5301,10 +5352,10 @@ function renderProgressPanel(){
 function updateDashboardStats(){const wordCount=document.getElementById('dashboardWordCount'),favoriteCount=document.getElementById('dashboardFavoriteCount'),historyCount=document.getElementById('dashboardHistoryCount');if(wordCount)wordCount.textContent=typeof words!=='undefined'?words.length.toLocaleString():'—';if(favoriteCount)favoriteCount.textContent=typeof favorites!=='undefined'?favorites.size.toLocaleString():'—';if(historyCount)historyCount.textContent=typeof viewHistory!=='undefined'?viewHistory.length.toLocaleString():'—';renderProgressPanel();}
 function applyLayout(value){const allowed=['top','three-panel','hybrid'];const layout=allowed.includes(value)?value:'top';const nav=document.querySelector('header .header-nav');const header=document.querySelector('body>header');if(nav&&header&&nav.parentElement!==header.querySelector('.header-inner'))header.querySelector('.header-inner').appendChild(nav);document.body.classList.remove('layout-sidebar','layout-sidebar-compact','layout-three-panel','layout-tabbed','layout-hybrid','layout-command-center','layout-modular-workspace','layout-focus','layout-floating','layout-crypto-dashboard','layout-wireframe');if(layout!=='top')document.body.classList.add('layout-'+layout);updateDashboardStats();return layout;}
 const mobileLayoutQuery=window.matchMedia?window.matchMedia('(max-width:600px)'):{matches:window.innerWidth<=600,addEventListener:null,addListener:null};
-function syncLayoutForViewport(){$('layout').disabled=false;$('layout').value=applyLayout(saved.layout||'top');}
+function syncLayoutForViewport(){const isMobile=!!mobileLayoutQuery.matches;document.body.classList.toggle('mobile-layout-101-active',isMobile);$('layout').disabled=isMobile;$('layout').value=applyLayout(isMobile?'top':(saved.layout||'top'));}
 syncLayoutForViewport();
 if(mobileLayoutQuery.addEventListener)mobileLayoutQuery.addEventListener('change',syncLayoutForViewport);else if(mobileLayoutQuery.addListener)mobileLayoutQuery.addListener(syncLayoutForViewport);
-$('layout').onchange=()=>{const value=applyLayout($('layout').value);$('layout').value=value;persist();if(value==='wireframe'){wordView='home';$('wordHomeView').classList.remove('hidden');render();}};
+$('layout').onchange=()=>{if(mobileLayoutQuery.matches){$('layout').value='top';applyLayout('top');return;}const value=applyLayout($('layout').value);$('layout').value=value;persist();if(value==='wireframe'){wordView='home';$('wordHomeView').classList.remove('hidden');render();}};
 
 document.querySelectorAll('[data-layout-target]').forEach(button=>button.addEventListener('click',()=>$(button.dataset.layoutTarget)?.click()));
 $('theme').onchange=()=>{applyTheme($('theme').value);persist();};

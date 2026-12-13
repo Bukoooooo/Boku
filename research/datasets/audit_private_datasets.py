@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import pyarrow.parquet as pq
 from huggingface_hub import HfApi, hf_hub_download
-from dataset_audit_summary import has_record_count
+from dataset_audit_summary import count_delimited_rows, has_record_count
 
 REPO = "Gwizdo/Boku-Datasets"
 OUT = Path("dataset-audit")
@@ -79,12 +79,6 @@ def json_audit(path):
         r["records"] = len(obj)
         r["first_record_keys"] = list(obj[0]) if obj and isinstance(obj[0], dict) else []
     return r
-
-def count_delimited_rows(first_row, reader, header_present):
-    """Count data rows, including the first row only when it is not a header."""
-    remaining = sum(1 for _ in reader)
-    return remaining if header_present or not first_row else remaining + 1
-
 
 def delimited_audit(path):
     local = getfile(path)

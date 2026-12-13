@@ -75,6 +75,7 @@ report={
         "No source rows are selected, merged, approved or imported by this audit."
     ],
     "raw_lexical_forms_exported":False,
+    "hashes_are_anonymization":False,
 }
 out=Path("linguabase-definition-duplicate-audit")
 out.mkdir(parents=True,exist_ok=True)

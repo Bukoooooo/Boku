@@ -85,3 +85,8 @@ The legacy source validator now pins the exact upstream repository URL and revie
 ## Eight-source research manifest identity pinning (2026-12-13)
 
 The eight-source validator now pins each source's reviewed name, attribution declaration and lineage group, in addition to its licence name and identifier. It also pins the exact recorded upstream snapshot fields for Etymology-DB (repository, commit, Parquet SHA-256, byte count and row count) and Open English WordNet (2025 edition, commit and archive SHA-256). Regression tests mutate each declaration and each pinned snapshot field and require validation failure. The corrected workflow [49096952076](https://github.com/Bukoooooo/Boku/actions/runs/49096952076) passed all 22 tests. This protects the reviewed manifest from silent metadata drift; it does not independently re-download the private dataset, re-verify upstream licence grants, or clear any review gate.
+
+
+## Research-source disposition pinning (2026-12-13)
+
+The eight-source validator now also pins each dataset's reviewed research disposition. This prevents a manifest edit from silently changing a source from a review-pending or specifically qualified state to an unqualified status such as `approved`. The regression test attempts that mutation for all eight sources. Workflow [49097047509](https://github.com/Bukoooooo/Boku/actions/runs/49097047509) passed all 23 research manifest tests. The legacy source identity validator remains green at [49096784071](https://github.com/Bukoooooo/Boku/actions/runs/49096784071), with 10 tests passed. These are integrity checks on documented dispositions, not legal or linguistic approval.

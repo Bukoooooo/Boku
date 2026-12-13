@@ -60,7 +60,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 
 ## Safety state
 
-- This research branch has made no changes to `main`. `main` separately advanced by one unrelated Boku Pulse theme commit (`6e2fb796`); this research branch remains 1 commit behind `main` with its research commits kept separate. No rebase, merge or production change was performed by this workflow.
+- This research branch has made no changes to `main`. The latest GitHub comparison checkpoint reports 517 commits ahead and 8 behind `main`; the branches remain intentionally divergent. No rebase, merge or production change was performed by this workflow.
 - This research work has not modified the live website or production vocabulary. The separate Boku Pulse theme change on `main` is outside this research branch.
 - No raw private dataset files have been committed to the public Boku repository.
 - No dataset changes have been merged or published.
@@ -453,3 +453,8 @@ Candidate graph provenance refinement: source-specific POS labels are now preser
 ## Automated research-stage completion checkpoint
 
 All currently automatable dataset inventory, normalization, aggregate candidate-form comparison, relation-pair comparison, schema validation, and deterministic graph-builder fixture work is complete on this research branch. The remaining items are not safe to auto-resolve: source-row/content review, conflicting duplicate/sense reconciliation, audience policy, license/legal decisions, and final human approval of any graph edges. No production import or merge is authorized by this checkpoint.
+
+
+## Source lineage and manifest integrity
+
+The source manifest now represents UniMorph lineage per feature rather than assigning one lineage to the entire dataset. UniMorph English derivation rows share the MorphyNet/Fixie derivation lineage; UniMorph inflection and segmentation exports have separate feature-specific lineage groups. The manifest also records shared upstream dependencies, including the Wiktionary-derived relationship among MorphyNet, MorphoSeg and Etymology-DB. These upstream dependencies are not themselves proof that all datasets are identical or legally interchangeable. A new validator and five fixture tests enforce the eight-source inventory, pinned revision, attribution/licence fields, separate Etymology-DB data/code licences, CatVar's OSL review gate, non-public raw payload status, and non-authorized production import status. CI run 49052889253 passed; subsequent dependency metadata and tests are included in the latest branch commits and will be revalidated.

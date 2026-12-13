@@ -1,4 +1,4 @@
-import unittest
+import unittest, hashlib, json
 from research.datasets.linguabase_definition_duplicate_logic import analyze_definition_rows, normalize_word, normalize_definition, select_full_fallback_rows
 
 class LinguabaseDefinitionDuplicateLogicTests(unittest.TestCase):
@@ -43,6 +43,12 @@ class LinguabaseDefinitionDuplicateLogicTests(unittest.TestCase):
         self.assertNotIn("Private definition",text)
         self.assertIn("word_key_sha256",text)
         self.assertIn("normalized_definition_hash",text)
+
+    def test_source_record_hash_matches_general_normalizer_contract(self):
+        word="bank"; definition="A financial institution."
+        _,queue=analyze_definition_rows([(17,word,definition),(18,word,definition)],"core","definitions.core.parquet")
+        expected=hashlib.sha256(json.dumps([word,definition],ensure_ascii=False).encode("utf-8")).hexdigest()
+        self.assertEqual(queue[0]["rows"][0]["source_record_hash"],expected)
 
     def test_full_fallback_excludes_every_word_seen_in_core(self):
         rows=[(1,"coreword","a"),(2,"fallbackword","b"),(3,"fallbackword","c")]

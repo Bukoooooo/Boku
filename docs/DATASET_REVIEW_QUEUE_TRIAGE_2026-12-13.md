@@ -124,3 +124,6 @@ Not safe to automate without source review or owner/legal approval:
 - approve or import any candidate edge into production.
 
 All review queues remain unresolved. This is an explicit boundary, not a claim that the underlying source rows have been fully human-reviewed.
+
+
+Lineage-count interpretation: graph metrics now use `distinct_lineage_group_count`, not an `independent_lineage_count`. A distinct lineage group is a provenance partition only. It does not establish statistical or historical independence when two datasets share an upstream corpus such as Wiktionary.

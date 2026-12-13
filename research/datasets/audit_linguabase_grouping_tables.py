@@ -86,7 +86,7 @@ for table in table_names:
         rating_value_counts=Counter()
         row_hashes=set()
         table_metrics=Counter()
-        subset_metrics=Counter()
+        tier_overlap_metrics=Counter()
         duplicate_rows=0
         row_no=0
         for batch in pf.iter_batches(batch_size=5000):
@@ -207,9 +207,9 @@ for table in table_names:
                             if tier_members is None:
                                 continue
                             outside=[x for x in tier_members if norm(x) not in full_set]
-                            subset_metrics[f"{tier_name}_rows_parsed"]+=1
-                            subset_metrics[f"{tier_name}_members_not_in_members_field"]+=len(outside)
-                            subset_metrics[f"{tier_name}_member_overlap_count"]+=len(tier_members)-len(outside)
+                            tier_overlap_metrics[f"{tier_name}_rows_parsed"]+=1
+                            tier_overlap_metrics[f"{tier_name}_members_not_in_members_field"]+=len(outside)
+                            tier_overlap_metrics[f"{tier_name}_member_overlap_count"]+=len(tier_members)-len(outside)
                             # The source documentation describes these as tighter/looser
                             # cuts, but does not promise literal subset inclusion.
                             # Report overlap diagnostically; do not quarantine these rows.
@@ -254,7 +254,7 @@ for table in table_names:
             "table":table,"path":path,"size_bytes":os.path.getsize(local),
             "sha256":file_sha(local),"rows":pf.metadata.num_rows,
             "columns":list(field_types),"field_stats":field_stats,
-            "table_metrics":dict(table_metrics),"subset_metrics":dict(subset_metrics),
+            "table_metrics":dict(table_metrics),"tier_overlap_metrics":dict(tier_overlap_metrics),
             "metadata_value_counts":{name:dict(counts) for name,counts in metadata_counts.items()},
             "rating_value_counts":dict(rating_value_counts),
             "duplicate_full_rows":duplicate_rows,
@@ -281,8 +281,8 @@ for r in results:
     lines += [f"## {r['table']}",f"- File: {r['path']}",f"- Rows: {r['rows']:,}",f"- Duplicate full rows: {r['duplicate_full_rows']:,}","- Columns:"]
     for name,stat in r["field_stats"].items():
         lines.append(f"  - {name}: {stat}")
-    if r.get("subset_metrics"):
-        lines.append(f"- Subset reconciliation: {r['subset_metrics']}")
+    if r.get("tier_overlap_metrics"):
+        lines.append(f"- Tier overlap metrics: {r['tier_overlap_metrics']}")
     if r["metadata_value_counts"]:
         compact={}
         for field,counts in r["metadata_value_counts"].items():

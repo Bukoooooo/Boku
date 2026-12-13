@@ -417,13 +417,13 @@
           "feature": "inflection_paradigms",
           "lineage_group": "unimorph-english-inflection",
           "relationship": "distinct_unimorph_inflection_source",
-          "independent_corroboration": true
+          "independent_corroboration": "not_applicable"
         },
         {
           "feature": "segmentation",
           "lineage_group": "unimorph-english-segmentation",
           "relationship": "separate_unimorph_segmentation_export",
-          "independent_corroboration": true
+          "independent_corroboration": "not_applicable"
         }
       ]
     }

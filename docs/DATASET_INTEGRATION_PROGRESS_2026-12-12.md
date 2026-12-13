@@ -422,3 +422,6 @@ Pair-fingerprint publication control: SHA-256 pair hashes are stable and potenti
 
 
 Research branch isolation recheck (2026-12-13): GitHub comparison reports 482 commits ahead of main and 8 commits behind main. No merge, rebase, cherry-pick, or main-branch write was performed.
+
+
+Endpoint-hash publication control: the standalone general and Etymology-DB artifacts now exclude candidate-form hash arrays as well as relation-pair hash arrays. The integrated workflow computes both candidate-form overlap and relation-pair overlap locally, then uploads only the two aggregate reports. Hash arrays are stable fingerprints, not anonymization.

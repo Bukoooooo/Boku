@@ -395,3 +395,6 @@ Verification state at this checkpoint:
 - Earlier Etymology-DB attempt failed because the helper import assumed the repository root was on `sys.path`. The normalizer now has a script-directory fallback, and a fresh run was queued.
 - Do not treat the pair-level overlap analysis as complete until both current normalization workflows finish successfully and the artifact reconciliation workflow is run.
 - No lexical forms or raw assertions are written to the new pair-hash artifacts. No production dictionary or `main` branch changes were made.
+
+
+Pair-fingerprint correction: canonicalized the English language spellings `en`, `eng`, and `English` to the same internal language key. This is necessary because the general datasets use `en` while Etymology-DB uses the label `English`. Added a regression test, and fresh normalization runs were queued against the corrected helper.

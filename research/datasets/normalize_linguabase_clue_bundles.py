@@ -13,7 +13,7 @@ ATTRIBUTION="Linguabase"
 LINEAGE="linguabase"
 CLUE_COLUMNS=(
  "clue_W1","clue_W2","clue_W3","clue_W4","clue_W5","clue_SYN","clue_DEF",
- "clue_CAT","clue_FUN","clue_ASSOC","clue_PROP","clue_CTX","clue_FIG","clue_EX",
+ "clue_CAT","clue_FUN","clue_ASS","clue_PRO","clue_CON","clue_FIG","clue_EX",
  "clue_ACT","clue_NEG","clue_SIT","clue_LOC","clue_SND","clue_OBV",
  "clue_L1","clue_L2","clue_L3","clue_E1","clue_E2","clue_E3")
 PATHS={"core":"Linguabase/clues/clues.core.parquet",

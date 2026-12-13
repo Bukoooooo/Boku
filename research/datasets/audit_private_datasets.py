@@ -80,6 +80,12 @@ def json_audit(path):
         r["first_record_keys"] = list(obj[0]) if obj and isinstance(obj[0], dict) else []
     return r
 
+def count_delimited_rows(first_row, reader, header_present):
+    """Count data rows, including the first row only when it is not a header."""
+    remaining = sum(1 for _ in reader)
+    return remaining if header_present or not first_row else remaining + 1
+
+
 def delimited_audit(path):
     local = getfile(path)
     opener = gzip.open if path.lower().endswith(".gz") else open
@@ -97,7 +103,7 @@ def delimited_audit(path):
             header = False
         if path.startswith("UniMorph/") or "/UniMorph/" in path:
             header = path.endswith("/eng.derivations.tsv")
-        count = sum(1 for _ in reader) if header else 1 + sum(1 for _ in reader)
+        count = count_delimited_rows(first, reader, header)
     return {"path": path, "format": "delimited-text", "delimiter": "TAB" if delim == "\t" else delim,
             "header_assumed": header, "field_count": len(first),
             "columns": first[:80] if header else None, "data_rows": count}

@@ -38,6 +38,21 @@ For target-anchored pairs, 159,644 are shared, 3 are core-only and 91,937 are fu
 
 The candidate-edge total includes self-relations before those are excluded from the unique non-self pair sets. Duplicate pair occurrences are counted separately from unique directed pairs.
 
+## Count reconciliation
+
+The aggregate totals reconcile independently:
+
+- Core rows: 353,432 unique anchor forms + 4,517 duplicate anchor-row occurrences = 357,949 rows.
+- Full rows: 1,399,120 unique anchor forms + 49,336 duplicate anchor-row occurrences = 1,448,456 rows.
+- Core candidate edges: 1,384,963 unique non-self directed pairs + 16,194 duplicate pair occurrences + 524 self-relations = 1,401,681 candidate edges.
+- Full candidate edges: 5,984,828 unique non-self directed pairs + 141,189 duplicate pair occurrences + 1,138 self-relations = 6,127,155 candidate edges.
+- Core target-anchor edges: 159,647 unique pairs + 9,533 duplicate occurrences + 524 self-relations = 169,704.
+- Full target-anchor edges: 251,581 unique pairs + 45,168 duplicate occurrences + 1,138 self-relations = 297,887.
+- Core target-anchor coverage: 10,750 of 10,993 Boku target words (97.79%).
+- Full target-anchor coverage: 10,976 of 10,993 Boku target words (99.85%).
+
+These checks confirm the reported duplicate and self-relation counts account for the difference between raw candidate-edge counts and unique non-self pair counts.
+
 ## Exact directed-pair comparison
 
 | Pair scope | Core unique | Full unique | Shared | Core-only | Full-only | Union | Jaccard |

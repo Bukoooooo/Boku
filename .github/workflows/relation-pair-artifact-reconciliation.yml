@@ -1,0 +1,57 @@
+name: Relation-pair artifact reconciliation
+
+on:
+  workflow_dispatch:
+    inputs:
+      general_run_id:
+        description: "Completed Boku dataset normalization workflow run ID"
+        required: true
+        type: string
+      etymology_run_id:
+        description: "Completed Etymology-DB normalization workflow run ID"
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download general dataset normalization artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: boku-dataset-normalization-preview
+          path: general-artifact
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.general_run_id }}
+          github-token: ${{ github.token }}
+      - name: Download Etymology-DB normalization artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: boku-etymology-db-normalization-preview
+          path: etymology-artifact
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.etymology_run_id }}
+          github-token: ${{ github.token }}
+      - name: Reconcile hash-only relation pairs
+        run: |
+          python research/datasets/compare_relation_pair_artifacts.py \
+            --general general-artifact/relation-pair-hashes.json \
+            --etymology etymology-artifact/relation-pair-hashes.json \
+            --output relation-pair-reconciliation.json
+      - name: Upload relation-pair reconciliation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-relation-pair-reconciliation
+          path: relation-pair-reconciliation.json
+          if-no-files-found: error
+          retention-days: 30

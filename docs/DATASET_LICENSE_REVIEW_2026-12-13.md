@@ -151,3 +151,8 @@ Evidence:
 - Princeton WordNet license and commercial-use page: https://wordnet.princeton.edu/license-and-commercial-use
 - `moos/wordnet-db` README: https://github.com/moos/wordnet-db
 - `moos/wordnet-db` root LICENSE: https://github.com/moos/wordnet-db/blob/master/LICENSE
+
+
+## Superseding WordNet 3.1 notice-chain correction (2026-12-14)
+
+The earlier interpretation in this document that the WordNet 3.0 title may simply be the license-text version intentionally supplied for WordNet 3.1 is superseded by the later source-file inspection. The pinned `moos/wordnet-db` package identifies its database as WordNet 3.1; eight of its nine database/index files embed a Princeton WordNet 3.1 / Copyright 2011 notice, while the package root `LICENSE` is headed WordNet Release 3.0 / Copyright 2006. NLTK's separate `wordnet31` registry corroborates a 3.1/2011 notice and a package checksum, but does not prove the exact historical archive used by Boku. Princeton's official page publishes the 3.0 license text. Preserve both pieces of evidence, do not relabel the database as 3.0, and keep `wordnet_db` at `release_version_reconciliation_required` pending qualified review. The wrapper package's MIT licence is not a database licence. This correction does not change any rights status or grant redistribution permission.

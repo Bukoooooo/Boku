@@ -7,6 +7,8 @@ on:
     paths:
       - "research/datasets/build_candidate_graph.py"
       - "research/datasets/test_candidate_graph.py"
+      - "research/datasets/semantic_review_policy.py"
+      - "research/datasets/test_semantic_review_policy.py"
       - ".github/workflows/candidate-graph-tests.yml"
 
 permissions:
@@ -21,4 +23,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run deterministic candidate graph tests
-        run: python -m unittest research.datasets.test_candidate_graph -v
+        run: |
+          python -m unittest research.datasets.test_candidate_graph -v
+          python -m unittest research.datasets.test_semantic_review_policy -v

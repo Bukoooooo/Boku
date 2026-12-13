@@ -1,4 +1,6 @@
 import unittest
+import json, subprocess, sys, tempfile
+from pathlib import Path
 from research.datasets.audit_relation_pair_hashes import pair_record
 
 def assertion(subject, obj, direction="subject_to_object", relation="derived_from",
@@ -49,6 +51,19 @@ class RelationPairHashTests(unittest.TestCase):
         b["object"]["language"]="Latin"
         self.assertNotEqual(pair_record(a)["pair_hash"],pair_record(b)["pair_hash"])
         self.assertNotEqual(pair_record(a)["pair_only_hash"],pair_record(b)["pair_only_hash"])
+
+    def test_cli_refuses_output_path_equal_to_input(self):
+        record=assertion("alpha","beta")
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory); source=root/"input.jsonl"
+            source.write_text(json.dumps(record)+"\n",encoding="utf-8")
+            original=source.read_bytes()
+            result=subprocess.run(
+                [sys.executable,"research/datasets/audit_relation_pair_hashes.py",
+                 "--input",str(source),"--output",str(source)],
+                capture_output=True,text=True,check=False)
+            self.assertEqual(result.returncode,2)
+            self.assertEqual(source.read_bytes(),original)
 
     def test_structural_and_missing_endpoints_are_skipped(self):
         self.assertIsNone(pair_record(assertion("alpha","beta","none")))

@@ -229,3 +229,12 @@ The previously deferred group and clue resource models now have JSON Schema cont
 - `schemas/clue-bundle.schema.json` models one `(word, meaning)` row with senses, sense words and all 26 clue columns. It preserves raw source clue values and recommendation-star counts as separate fields, and requires explicit audience review. `clue_DEF` remains a practice clue, not a dictionary definition.
 
 Both schemas are validated by fixture tests in `research/datasets/test_resource_schemas.py` and CI workflow `.github/workflows/resource-schema-tests.yml`. These schemas do not authorize extraction, display, or WordCard integration. A future adapter must retain source row identity, preserve duplicate `(word, meaning)` rows rather than selecting one, keep topic group identity, exclude unresolved outliers from display, and apply a separately approved audience policy before any content is exposed.
+
+
+## Deterministic candidate graph packaging contract (2026-12-13)
+
+A local-only builder is implemented in `research/datasets/build_candidate_graph.py`. It groups only exact matches on assertion kind, normalized endpoints, endpoint language, Boku POS, available sense IDs, full relation payload, direction and validation status. Directional edges preserve orientation; symmetric edges canonicalize endpoint metadata together. Derivation, inflection, broad family, semantic and etymological edges remain distinct. Candidate and review statuses remain separate.
+
+Each graph edge retains all contributing source assertion IDs, source row locators/hashes, dataset versions, licenses, attribution IDs and lineage groups. Independent evidence is counted by distinct lineage group, not by dataset ID or row count. The builder rejects conflicting payloads sharing an assertion ID and never approves edges.
+
+Because graph output contains lexical forms and provenance, the CLI refuses to run unless `--allow-lexical-output` is explicitly supplied. The script is tested on synthetic fixtures only; no real lexical JSONL or candidate graph has been exported, committed or imported into Boku. Any real run must occur in a controlled private review workspace after the release and audience gates are resolved.

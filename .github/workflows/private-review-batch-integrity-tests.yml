@@ -1,0 +1,25 @@
+name: Boku private review batch integrity tests
+
+on:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/prepare_private_review_batches.py"
+      - "research/datasets/verify_private_review_batches.py"
+      - "research/datasets/test_verify_private_review_batches.py"
+      - ".github/workflows/private-review-batch-integrity-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test private review batch integrity verifier
+        run: python -m unittest research.datasets.test_verify_private_review_batches -v

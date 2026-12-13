@@ -31,4 +31,23 @@ test('mobile navigation keeps four primary tabs at the top and remaining tools i
   assert.match(html, /#mobileBottomNav\.mobile-bottom-nav\{\s*display:grid!important/, 'the bottom bar is visible on mobile');
   assert.match(html, /if\(button\.dataset\.mobileAction==='add'\)/, 'Add Word invokes the existing Add Word control');
   assert.match(html, /if\(button\.dataset\.mobileAction==='settings'\)/, 'Settings invokes the existing Settings control');
+
+test('MobileLayOut101 centers its top tabs, removes Add Word from the bottom bar, and uses five destinations', () => {
+  assert.match(html, /grid-template-columns:repeat\(4,max-content\)!important/, 'the four top tabs are centered as a fixed group');
+  assert.match(html, /#mobileBottomNav\.mobile-bottom-nav\{grid-template-columns:repeat\(5,minmax\(0,1fr\))!important\}/, 'the bottom bar has five equal destinations');
+  assert.doesNotMatch(html, /<button[^>]*data-mobile-action="add"[^>]*>[^<]*<span class="nav-icon"[^>]*>⊕<\/span><span>Add Word<\/span><\/button>/, 'Add Word is removed from the bottom navigation');
+});
+
+test('Blue Graphite uses the Multiverse dark slate background and header with blue accents', () => {
+  assert.match(html, /body\.blue-graphite\{[\s\S]*?background:linear-gradient\(135deg,#000000 0%,#0b1220 48%,#1E293B 100%\)!important/, 'Blue Graphite uses the Multiverse background gradient');
+  assert.match(html, /body\.blue-graphite header\{[\s\S]*?background:linear-gradient\(105deg,rgba\(0,0,0,\.96\),rgba\(18,29,46,\.96\) 72%,rgba\(30,41,59,\.96\)\)!important/, 'Blue Graphite uses the Multiverse dark header gradient');
+});
+
+test('Browse alphabetical navigation is laid out as a tappable grid and has a compact word-only renderer', () => {
+  const browse = fs.readFileSync(path.join(__dirname, '..', 'browse-topics.js'), 'utf8');
+  assert.match(html, /\.browse-alphabet\{[\s\S]*?grid-template-columns:repeat\(7,minmax\(0,1fr\)\)!important/, 'the alphabet fits in a visible seven-column grid');
+  assert.match(browse, /alphabetNav\.addEventListener\('click',[\s\S]*?activeLetter=button\.dataset\.letter/, 'tapping a letter changes the active Browse filter');
+  assert.match(browse, /class="browse-word-tile" data-browse-word=/, 'Browse renders compact clickable word tiles');
+  assert.match(browse, /root\.innerHTML=pageItems\.map\(w=>\{[\s\S]*?browse-word-tile/, 'the compact renderer replaces the full WordCard list');
+});
 });

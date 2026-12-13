@@ -94,6 +94,15 @@ class PrivateReviewDecisionTests(unittest.TestCase):
         self.assertEqual(errors[-1]["category"], "duplicate_decision_identity")
 
 
+    def test_same_source_locator_with_changed_hash_is_duplicate_decision(self):
+        first = valid_record()
+        second = copy.deepcopy(first)
+        second["source_record_hash"] = "b" * 64
+        summary, errors = validate_decisions([first, second], SCHEMA)
+        self.assertEqual(summary["valid_unique_decisions"], 1)
+        self.assertEqual(summary["duplicate_decision_identities"], 1)
+        self.assertEqual(errors[-1]["category"], "duplicate_decision_identity")
+
     def test_cli_end_to_end_writes_aggregate_only_summary(self):
         record = valid_record()
         private_values = [

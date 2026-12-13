@@ -167,6 +167,16 @@ class LegacySourceManifestTests(unittest.TestCase):
   errors=validate(data,self.fixture_notices())
   self.assertTrue(any("original generator and words.txt co-presence" in e for e in errors))
 
+
+ def test_tushar_moby_word_count_discrepancy_is_preserved(self):
+  ids=["top_english_wordlists","simple_english_dictionary","tushar_dictionary","pysyllables","cmudict","syllpos","wordnet_db"]
+  data={"schema_version":"1.0.0","sources":[valid_source(x,EXPECTED_RIGHTS_STATUS[x]) for x in ids]}
+  self.assertEqual(validate(data,self.fixture_notices()),[])
+  tushar=next(x for x in data["sources"] if x["id"]=="tushar_dictionary")
+  tushar["input_wordlist"]["upstream_count_note"]="Only 354,984 entries, exact source count verified."
+  errors=validate(data,self.fixture_notices())
+  self.assertTrue(any("byte-identical pinned Moby-derived source snapshot" in e for e in errors))
+
  def test_duplicate_json_keys_are_rejected_at_nested_levels(self):
   with self.assertRaisesRegex(ValueError,"Duplicate JSON object key"):
    json.loads('{"sources":[{"id":"x","rights":{"status":"pending","status":"cleared"}}]}',

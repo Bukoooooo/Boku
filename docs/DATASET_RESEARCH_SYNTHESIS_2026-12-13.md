@@ -112,9 +112,10 @@ A 100% research-complete result does not imply rights clearance, editorial appro
 
 ## 7. Canonical evidence and next actions
 
-1. Complete the final cross-document consistency audit and verify every report points to the latest integrated run and source revisions.
-2. Re-run the research completion checklist and close any remaining automated research/documentation gaps.
-3. Keep the human/legal/editorial/product-owner decisions open and explicitly blocked; do not silently resolve them or import any data.
+1. Begin controlled source-row review using `docs/PRIVATE_SOURCE_HUMAN_REVIEW_PROTOCOL_2026-12-13.md` and the locator/hash-only queues. Record each decision with reviewer, evidence and rationale; do not expose private payloads in public artifacts.
+2. Obtain owner and qualified rights-reviewer decisions for distribution model, CC BY-SA 3.0, CatVar OSL 1.1, Simple English corpus rights and the WordNet data/notice discrepancy.
+3. Obtain editorial/audience decisions for clue and group resources, ambiguous lexical relations, sense inventories and segmentation alternatives.
+4. Keep production import, branch merge and deployment blocked until the owner explicitly authorizes them after applicable rights and editorial gates pass.
 
 ## Related records
 - `docs/DATASET_RESEARCH_FINAL_GATE_AUDIT_2026-12-13.md`

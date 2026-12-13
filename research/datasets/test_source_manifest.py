@@ -62,6 +62,16 @@ class SourceManifestTests(unittest.TestCase):
         source["licence_id"]="CC-BY-SA-3.0"
         self.assertTrue(any("licence_id differs" in x for x in validate_manifest(self.data)))
 
+    def test_all_eight_human_readable_licences_are_pinned(self):
+        for source in self.data["sources"]:
+            original=source["licence"]
+            source["licence"]="MIT"
+            self.assertTrue(any(
+                "{}: licence description differs".format(source["id"]) in error
+                for error in validate_manifest(self.data)
+            ))
+            source["licence"]=original
+
     def test_etymology_data_and_code_licences_stay_separate(self):
         source=next(x for x in self.data["sources"] if x["id"]=="etymology_db")
         source["licence_id"]="Apache-2.0"

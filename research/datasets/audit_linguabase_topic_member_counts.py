@@ -6,7 +6,10 @@ from collections import Counter
 from pathlib import Path
 import pyarrow.parquet as pq
 from huggingface_hub import HfApi,hf_hub_download
-from research.datasets.linguabase_topic_member_logic import classify_topic_members
+try:
+    from research.datasets.linguabase_topic_member_logic import classify_topic_members
+except ModuleNotFoundError:
+    from linguabase_topic_member_logic import classify_topic_members
 
 REPO="Gwizdo/Boku-Datasets"
 REVISION="7251b0194967b607fb8126efce2d09b7c068e7ca"
@@ -31,14 +34,15 @@ required={"headword","sense","members","member_count"}
 missing=sorted(required-set(pf.schema_arrow.names))
 if missing: raise SystemExit(f"Topic schema missing required fields: {missing}")
 counts=Counter(); review=[]; row_no=0; duplicate_keys=Counter()
-for batch in pf.iter_batches(batch_size=2000,columns=["headword","sense","members","member_count"]):
+columns=pf.schema_arrow.names
+for batch in pf.iter_batches(batch_size=2000,columns=columns):
     d=batch.to_pydict()
     for i in range(batch.num_rows):
         row_no+=1
         headword=d["headword"][i]
         if norm(headword) not in targets: continue
         members=d["members"][i]; member_count=d["member_count"][i]; sense=d["sense"][i]
-        raw={"headword":headword,"sense":sense,"members":members,"member_count":member_count}
+        raw={name:d[name][i] for name in columns}
         rh=digest(raw)
         duplicate_keys[(norm(headword),norm(sense))]+=1
         result=classify_topic_members(member_count,members)

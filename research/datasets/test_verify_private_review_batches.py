@@ -29,6 +29,13 @@ class VerifyPrivateBatchesTests(unittest.TestCase):
             self.assertTrue(report["verified"])
             self.assertFalse(report["automatic_decisions_made"])
 
+    def test_multiple_groups_use_independent_deterministic_offsets(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            records = [item(1, "z_reason"), item(2, "a_reason"), item(3, "z_reason")]
+            report = verify_batch_directory(self.make_directory(Path(tmp), records))
+            self.assertEqual(report["record_count"], 3)
+            self.assertEqual(report["batch_count"], 2)
+
     def test_tampered_manifest_count_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             directory = self.make_directory(Path(tmp))

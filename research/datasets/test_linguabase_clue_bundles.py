@@ -2,7 +2,7 @@ import unittest
 from pathlib import Path
 import json
 from jsonschema import Draft202012Validator
-from research.datasets.normalize_linguabase_clue_bundles import clue_value, build_bundle, CLUE_COLUMNS
+from research.datasets.normalize_linguabase_clue_bundles import clue_value, build_bundle, CLUE_COLUMNS, validate_columns
 
 class ClueBundleNormalizerTests(unittest.TestCase):
     def test_star_markers_are_parsed_and_raw_value_retained(self):
@@ -35,6 +35,15 @@ class ClueBundleNormalizerTests(unittest.TestCase):
         schema=json.loads(Path("schemas/clue-bundle.schema.json").read_text(encoding="utf-8"))
         self.assertEqual(list(Draft202012Validator(schema).iter_errors(bundle)),[])
         self.assertEqual(len(bundle["clues"]),26)
+
+    def test_verified_26_column_contract(self):
+        columns=["word","meaning","senses","sense_words",*CLUE_COLUMNS]
+        self.assertEqual(validate_columns(columns),([],[]))
+        self.assertIn("clue_ASS",CLUE_COLUMNS)
+        self.assertNotIn("clue_ASSOC",CLUE_COLUMNS)
+        missing,unexpected=validate_columns(columns[:-1])
+        self.assertIn("clue_E3",missing)
+        self.assertEqual(unexpected,[])
 
     def test_missing_meaning_is_not_fabricated(self):
         raw={"word":"alpha","meaning":None,"senses":[],"sense_words":[],

@@ -461,3 +461,6 @@ The source manifest now represents UniMorph lineage per feature rather than assi
 
 
 The source review queues now have a detailed triage report at `docs/DATASET_REVIEW_QUEUE_TRIAGE_2026-12-13.md`. It separates deterministic machine checks from decisions requiring source-row review, content/audience policy, or legal approval. It also records the extra MorphoSeg `val` file's 26,283 non-overlapping rows and 997 words absent from official splits, supporting continued exclusion.
+
+
+Etymology-DB relation taxonomy audit: all 29 labels present in the Boku-scoped preview (330,467 rows) are now documented with counts and exact adapter treatment. The three group_* labels remain structural, the three cognate/doublet/etymological-related labels are symmetric, and other labels preserve source order. The ambiguous 84,491-row `has_prefix_with_root` label is retained verbatim and not guessed into prefix-root or suffix-root edges.

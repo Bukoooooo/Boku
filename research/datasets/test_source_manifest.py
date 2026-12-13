@@ -11,6 +11,26 @@ class SourceManifestTests(unittest.TestCase):
     def test_checked_in_manifest_passes(self):
         self.assertEqual(validate_manifest(self.data),[])
 
+    def test_non_object_manifest_is_reported_without_exception(self):
+        self.assertEqual(validate_manifest([]),["Manifest must be a JSON object."])
+
+    def test_malformed_snapshot_and_source_entries_are_reported_without_exception(self):
+        self.data["snapshot"]="not-an-object"
+        self.data["sources"].append("not-an-object")
+        errors=validate_manifest(self.data)
+        self.assertTrue(any("snapshot must be an object" in x for x in errors))
+        self.assertTrue(any("sources[8] must be an object" in x for x in errors))
+
+    def test_malformed_unimorph_lineage_groups_are_reported_without_exception(self):
+        uni=next(x for x in self.data["sources"] if x["id"]=="unimorph")
+        uni["lineage_groups"]="not-an-array"
+        self.assertTrue(any("lineage_groups must be an array of objects" in x for x in validate_manifest(self.data)))
+
+    def test_malformed_etymology_taxonomy_is_reported_without_exception(self):
+        source=next(x for x in self.data["sources"] if x["id"]=="etymology_db")
+        source["boku_scope_relation_taxonomy"]=[]
+        self.assertTrue(any("relation taxonomy must be an object" in x for x in validate_manifest(self.data)))
+
     def test_private_payload_and_production_gates_cannot_be_open(self):
         self.data["snapshot"]["raw_payloads_committed_to_public_boku"]=True
         self.assertTrue(any("Raw private payloads" in x for x in validate_manifest(self.data)))

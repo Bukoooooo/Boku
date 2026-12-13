@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Compare hash-only relation-pair artifacts from the general and Etymology-DB pipelines.
+
+No lexical forms, definitions, or raw assertions are read or emitted.
+"""
+from __future__ import annotations
+import argparse, hashlib, json, re
+from pathlib import Path
+
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
+
+def load_hashes(value, label):
+    if not isinstance(value, list):
+        raise ValueError(f"{label} must be a list.")
+    if any(not isinstance(x, str) or not HEX64.fullmatch(x) for x in value):
+        raise ValueError(f"{label} contains a non-SHA-256 value.")
+    if len(value) != len(set(value)):
+        raise ValueError(f"{label} contains duplicate hashes.")
+    return set(value)
+
+def compare(general, etymology):
+    if general.get("hash_algorithm") != "sha256" or etymology.get("hash_algorithm") != "sha256":
+        raise ValueError("Both artifacts must declare sha256.")
+    if etymology.get("english_to_english_only") is not True:
+        raise ValueError("Etymology artifact must explicitly be English-to-English only.")
+    general_sources = general.get("typed_pair_hashes_by_source")
+    general_endpoints = general.get("endpoint_pair_hashes_by_source")
+    if not isinstance(general_sources, dict) or not isinstance(general_endpoints, dict):
+        raise ValueError("General artifact is missing source-keyed hash maps.")
+    ety_typed = load_hashes(etymology.get("typed_pair_hashes"), "Etymology typed hashes")
+    ety_endpoints = load_hashes(etymology.get("endpoint_pair_hashes"), "Etymology endpoint hashes")
+    rows = {}
+    for source in sorted(general_sources):
+        typed = load_hashes(general_sources[source], f"{source} typed hashes")
+        endpoints = load_hashes(general_endpoints.get(source), f"{source} endpoint hashes")
+        typed_overlap = typed & ety_typed
+        endpoint_overlap = endpoints & ety_endpoints
+        union = len(endpoints | ety_endpoints)
+        rows[source] = {
+            "general_typed_pairs": len(typed),
+            "etymology_typed_pairs": len(ety_typed),
+            "typed_pair_overlap": len(typed_overlap),
+            "general_endpoint_pairs": len(endpoints),
+            "etymology_endpoint_pairs": len(ety_endpoints),
+            "endpoint_pair_overlap": len(endpoint_overlap),
+            "endpoint_pair_jaccard": round(len(endpoint_overlap) / union, 8) if union else 0.0,
+        }
+    return {
+        "schema_version": "1.0.0",
+        "hash_algorithm": "sha256",
+        "general_source_revision": general.get("source_revision"),
+        "etymology_source_commit": etymology.get("source_commit"),
+        "etymology_language_scope": "English-to-English only",
+        "comparison_by_general_source": rows,
+        "interpretation": [
+            "Typed-pair overlap requires matching endpoint hashes, endpoint languages, relation label, direction, POS, and available sense identifiers.",
+            "Endpoint-pair overlap ignores relation label, POS, and sense identifiers but preserves endpoint languages and source direction.",
+            "Endpoint-pair overlap is only a manual review lead, not proof that two labels have equivalent meanings.",
+            "No source lineage is treated as independent corroboration merely because it appears under multiple dataset IDs.",
+            "No candidate is approved, merged, or imported into Boku."
+        ]
+    }
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--general", required=True)
+    ap.add_argument("--etymology", required=True)
+    ap.add_argument("--output", default="relation-pair-reconciliation.json")
+    args = ap.parse_args()
+    general = json.loads(Path(args.general).read_text(encoding="utf-8"))
+    etymology = json.loads(Path(args.etymology).read_text(encoding="utf-8"))
+    report = compare(general, etymology)
+    Path(args.output).write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+    print(json.dumps(report, indent=2))
+
+if __name__ == "__main__":
+    main()

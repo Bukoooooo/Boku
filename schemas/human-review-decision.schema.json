@@ -14,6 +14,7 @@
     "status",
     "reason_code",
     "reviewer_role",
+    "reviewer_ref",
     "rationale",
     "evidence_ref",
     "reviewed_at_utc",
@@ -69,6 +70,12 @@
         "source_maintainer",
         "other"
       ]
+    },
+    "reviewer_ref": {
+      "type": "string",
+      "description": "Stable pseudonymous reviewer identifier. Do not store a real name, email address or other direct personal identifier.",
+      "minLength": 1,
+      "maxLength": 128
     },
     "rationale": {
       "type": "string",

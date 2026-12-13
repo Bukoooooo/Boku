@@ -34,6 +34,17 @@ class CandidateGraphTests(unittest.TestCase):
         self.assertEqual(a["subject"]["normalized_form"],b["subject"]["normalized_form"])
         self.assertEqual(build_graph([a,b])["counts"]["unique_candidate_edges"],2)
 
+    def test_source_evidence_and_etymology_are_preserved(self):
+        a=assertion("a1","etymology",kind="etymology",relation="compound_of")
+        a["evidence"]={"source_fields":{"term_id":"123","reltype":"compound_of","position":2},
+                       "source_relation_label":"compound_of","independent_source_count":1}
+        a["etymology"]={"etymology_note":"upstream parsed relation"}
+        edge=build_graph([a])["edges"][0]
+        provenance=edge["provenance"][0]
+        self.assertEqual(provenance["evidence"]["source_fields"]["term_id"],"123")
+        self.assertEqual(provenance["evidence"]["source_relation_label"],"compound_of")
+        self.assertEqual(provenance["etymology"]["etymology_note"],"upstream parsed relation")
+
     def test_repeated_assertions_from_same_source_record_are_counted_once(self):
         a=assertion("a1","source")
         b=assertion("b1","source")

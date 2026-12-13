@@ -705,3 +705,8 @@ A further filesystem safety gap was closed: a summary path that is a distinct ha
 ## Current branch-isolation recheck (2026-12-13)
 
 A fresh GitHub compare reports `research/dataset-integration-2026-12-12` is **1,076 commits ahead and 24 commits behind `main`**. Current main head: `23aefcd7559acd93e51a6ee930ebb24e07009e64`; merge base: `0f0f96d01d38cfa806ff9b3550865b77b8f26e63`. The branch remains intentionally divergent. No merge, rebase, cherry-pick, deployment or write to `main` was performed. The 24 main-only commits are deliberately not pulled into this research branch; synchronization remains an explicit owner decision.
+
+
+## Validator fixture correctness follow-up (2026-12-13)
+
+The hard-link collision test fixture was corrected to write a real JSONL newline rather than a literal backslash-n sequence. This makes the protected input a valid JSONL record before the CLI's early path-collision rejection. The updated dedicated workflow [49070656034](https://github.com/Bukoooooo/Boku/actions/runs/49070656034) passed all 12 tests (0.506 seconds). Both input-file and schema hard-link cases remain covered. No private review decisions or source rows were used.

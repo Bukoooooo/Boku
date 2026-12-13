@@ -31,12 +31,27 @@ def analyze_duplicate_group(name,path,key_columns,key,rows,value_columns):
             scalar_metrics[field+"_groups_differ"]+=1
     if not differing_fields:
         classification="identical_payload"
-    elif all(isinstance(rows[0]["payload"].get(field),list) for field in differing_fields):
-        classification="list_only_conflict"
-    elif all(not isinstance(rows[0]["payload"].get(field),list) for field in differing_fields):
-        classification="scalar_only_conflict"
     else:
-        classification="mixed_conflict"
+        # Classify across every row, not only the first row. Mixed list/scalar
+        # representations of one field must never be mistaken for list-only.
+        differing_values = {
+            field: [row["payload"].get(field) for row in rows]
+            for field in differing_fields
+        }
+        all_list_fields = all(
+            all(isinstance(value,list) for value in values)
+            for values in differing_values.values()
+        )
+        no_list_fields = all(
+            all(not isinstance(value,list) for value in values)
+            for values in differing_values.values()
+        )
+        if all_list_fields:
+            classification="list_only_conflict"
+        elif no_list_fields:
+            classification="scalar_only_conflict"
+        else:
+            classification="mixed_conflict"
     group_hash=digest({"table":name,"key_columns":key_columns,"key":key,
                        "row_hashes":sorted(row["row_hash"] for row in rows)})
     reason=("Multiple topic-group records share a headword/sense key; preserve each source row as a separate group candidate and do not collapse by headword/sense."

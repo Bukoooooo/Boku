@@ -72,7 +72,7 @@ CC0 is a public-domain dedication and waiver to the extent permitted by law, wit
 - Etymology-DB data and code licenses are recorded separately.
 - MorphyNet, UniMorph and Fixie derivation lineage is explicitly linked to avoid false independent-source counts.
 - No raw source dataset files or normalized lexical payloads have been committed to the public Boku repository.
-- CatVar assertions are blocked from optional JSONL export unless the explicit `ALLOW_OSL_CATVAR_EXPORT=1` override is set after license review.
+- CatVar is unconditionally blocked from graph JSONL and aggregate fingerprint arrays; no runtime override exists. Assertion/source counts may remain for research accounting only.
 - No research data has been merged into `main` or published to the live site.
 
 ## Official license references
@@ -88,3 +88,12 @@ CC0 is a public-domain dedication and waiver to the extent permitted by law, wit
 ## Decision still required
 
 Before any public data release, obtain a jurisdiction-aware legal review of (a) whether the extracted CC BY-SA relation/segmentation data are adaptations or part of a collection, (b) whether CatVar OSL 1.1 applies to the extracted cluster assertions and how it interacts with the other source partitions, and (c) the separate license to use for Boku's own code and original data. Until then, the technical pipeline should continue preserving source-specific license metadata and keep all outputs review-only.
+
+
+## Latest export-policy and integrated-evidence correction (2026-12-13)
+
+The current policy is stricter than the historical wording in earlier sections of this document: CatVar is unconditionally excluded from graph JSONL **and** from candidate-form and relation-pair fingerprint arrays. The earlier `ALLOW_OSL_CATVAR_EXPORT` override was removed. Assertion/source counts may remain for research accounting, but CatVar lexical-form and relation-pair fingerprints are not emitted. Focused policy tests passed in [49105409547](https://github.com/Bukoooooo/Boku/actions/runs/49105409547), and the post-correction integrated workflow [49105409561](https://github.com/Bukoooooo/Boku/actions/runs/49105409561) completed successfully. Its uploaded artifact was inspected and contains only three aggregate JSON reports, with no raw lexical forms, source payloads or hash arrays. CatVar is absent from the graph source breakdown and remains withheld pending qualified OSL 1.1 review.
+
+Use run 49105409561 as the current integrated graph checkpoint: 4,628,037 unique edges, 3,973,513 candidate and 654,524 review-only, zero accepted/rejected. Strict typed relation-pair overlap with each general source is zero. The 89,101 endpoint-form overlap is a manual-review lead only, not evidence of relation equivalence. Any older graph counts or workflow IDs elsewhere in this document are historical snapshots, not current results.
+
+No licence status was upgraded, no rights conclusion was made, and no distribution model was selected. The research-only boundary remains in force.

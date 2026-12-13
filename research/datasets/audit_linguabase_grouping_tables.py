@@ -150,6 +150,7 @@ for table in table_names:
                                 if candidate and candidate in TARGETS:
                                     stat["target_member_occurrences"]+=1
                                     target_members[name].add(candidate)
+                                    row_target_fields.add(name)
                     elif isinstance(value,str) and name.casefold() in member_field_names:
                         parsed,status=parse_serialized_members(value)
                         if table=="categories" and name=="members" and parsed is not None:
@@ -179,6 +180,7 @@ for table in table_names:
                                     table=="categories" and name in {"members_core","members_loose"}):
                                     stat["target_member_occurrences"]+=1
                                     target_members[name].add(candidate)
+                                    row_target_fields.add(name)
                         elif status not in {"not_string_or_blank","count_mismatch"}:
                             review_items.append({"dataset_id":"linguabase","source_file":path,
                               "source_record_locator":f"row:{row_no}","source_record_hash":rh,
@@ -189,6 +191,7 @@ for table in table_names:
                         if candidate and candidate in TARGETS:
                             stat["target_member_occurrences"]+=1
                             target_members[name].add(candidate)
+                            row_target_fields.add(name)
                 for field_name in row_target_fields:
                     field_stats[field_name]["target_member_rows"]+=1
                 if row_target_fields:

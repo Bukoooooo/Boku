@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://boku.invalid/schemas/group-resource.schema.json",
+  "title": "Boku Group Resource",
+  "description": "Research-only schema for Linguabase topic, category, category-opposition, and opposite-topic grouping rows. It does not turn group membership into lexical derivation or antonymy.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "resource_id",
+    "resource_kind",
+    "source",
+    "group",
+    "validation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "resource_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "resource_kind": {
+      "enum": [
+        "topic_group",
+        "category_group",
+        "category_antonym_group",
+        "opposite_topic_pair"
+      ]
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "group": {
+      "type": "object",
+      "required": [
+        "group_id",
+        "members"
+      ],
+      "properties": {
+        "group_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "headword": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/lexicalMember"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "headword_sense": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "topic_a_label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "topic_b_label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/groupMember"
+          }
+        },
+        "topic_a_members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/groupMember"
+          }
+        },
+        "topic_b_members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/groupMember"
+          }
+        },
+        "source_order": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "verdict": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quality_score": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "content_rating": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scope": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "difficulty": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sensitivity": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "audience": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "audience_profile": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "status",
+        "automatic_approval"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "candidate",
+            "needs_review",
+            "insufficient_evidence"
+          ]
+        },
+        "automatic_approval": {
+          "const": false
+        },
+        "review_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "audience_review_status": {
+          "enum": [
+            "pending",
+            "approved",
+            "rejected"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": [
+        "dataset_id",
+        "dataset_version",
+        "source_file",
+        "source_record_locator",
+        "source_record_hash",
+        "licence_id",
+        "attribution_id",
+        "lineage_group"
+      ],
+      "properties": {
+        "dataset_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataset_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_record_locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_record_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "licence_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attribution_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lineage_group": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "lexicalMember": {
+      "type": "object",
+      "required": [
+        "form",
+        "normalized_form",
+        "language"
+      ],
+      "properties": {
+        "form": {
+          "type": "string",
+          "minLength": 1
+        },
+        "normalized_form": {
+          "type": "string",
+          "minLength": 1
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "groupMember": {
+      "type": "object",
+      "required": [
+        "form",
+        "normalized_form",
+        "language",
+        "member_role"
+      ],
+      "properties": {
+        "form": {
+          "type": "string",
+          "minLength": 1
+        },
+        "normalized_form": {
+          "type": "string",
+          "minLength": 1
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1
+        },
+        "member_role": {
+          "enum": [
+            "member",
+            "opposite",
+            "topic_a_member",
+            "topic_b_member"
+          ]
+        },
+        "rating": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7
+        },
+        "source_order": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

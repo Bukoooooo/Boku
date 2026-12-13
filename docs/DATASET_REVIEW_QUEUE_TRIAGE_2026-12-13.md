@@ -206,3 +206,5 @@ The structural audit (run 49058002958) scanned 649,594 UniMorph segmentation row
 
 
 The latest duplicate-payload artifact (run `49058008228`) now adds a per-row `duplicate_payload_class` and the names of differing payload fields to each locator-only queue item. This makes the exact-identical groups distinguishable from scalar/list/mixed conflicts without exposing values. The artifact was checked: all 27,185 queue rows remain locator/hash-only and contain no word, definition, form or payload values. The source audit still reports 30 identical-payload groups (60 rows) across senses, scores_labels and antonyms; the rest remain conflict or topic-group review items.
+
+The latest seven-table duplicate-payload audit rerun passed in run 49058008228. Its aggregate report and 27,185-item locator/hash-only queue are available as the `boku-linguabase-duplicate-payload-audit` artifact; no raw lexical forms or payloads were exported.

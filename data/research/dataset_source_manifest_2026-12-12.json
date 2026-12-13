@@ -339,7 +339,8 @@
         "segment_roles is null in the supplied split schema; role-like labels are in segment_pos.",
         "Coverage is skewed toward documented lexemes; historical/etymological segmentation may occur.",
         "The extra val file is not part of the official v7 train/validation/test split set: it has only word/segments columns, 28,398 rows, and 26,283 rows are not exact word+segmentation matches to any official split. Keep it excluded pending source provenance.",
-        "The extra private val file (SHA-256 83324245b4bd2ff75a322132a7b2cc0a9b1de7f7ae365528827d0c5f0a71ffdb; 28,398 rows; columns only word/segments) is not an official split duplicate: 2,115 exact word+segmentation rows match official splits, 25,272 shared words have no exact segmentation match, and 997 unique words are absent from official splits. It has no segment_roles/segment_pos/source/subcategory metadata and remains excluded pending provenance."
+        "The extra private val file (SHA-256 83324245b4bd2ff75a322132a7b2cc0a9b1de7f7ae365528827d0c5f0a71ffdb; 28,398 rows; columns only word/segments) is not an official split duplicate: 2,115 exact word+segmentation rows match official splits, 25,272 shared words have no exact segmentation match, and 997 unique words are absent from official splits. It has no segment_roles/segment_pos/source/subcategory metadata and remains excluded pending provenance.",
+        "Expanded Hugging Face file metadata confirms the extra val file, official train/validation/test files and README all share the same dataset snapshot commit 7251b0194967b607fb8126efce2d09b7c068e7ca (2026-12-12 13:54:27 UTC); this snapshot-level commit does not distinguish the extra file as an official split. The README does not name val-00000-of-00001.parquet. See docs/MORPHOSEG_EXTRA_VAL_PROVENANCE_AUDIT_2026-12-13.md."
       ],
       "normalization_coverage": {
         "official_splits": {

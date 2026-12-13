@@ -24,7 +24,7 @@ class CandidateGraphAggregateTests(unittest.TestCase):
             from collections import Counter
             counters=Counter()
             add_assertions(db,path,counters)
-            result=aggregate(db,counters,[])
+            result=aggregate(db,counters,[],["segmentation","lexical_definition"])
             db.close()
             return result
 
@@ -89,6 +89,7 @@ class CandidateGraphAggregateTests(unittest.TestCase):
         self.assertNotIn("privateword",encoded)
         self.assertNotIn("privateform",encoded)
         self.assertFalse(result["safety"]["lexical_forms_exported"])
+        self.assertEqual(result["excluded_assertion_kinds"],["lexical_definition","segmentation"])
 
 if __name__=="__main__":
     unittest.main()

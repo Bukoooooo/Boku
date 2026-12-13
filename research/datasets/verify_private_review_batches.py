@@ -68,6 +68,8 @@ def verify_batch_directory(directory: Path) -> dict[str, Any]:
     seen_ids = set()
     observed_descriptors = []
     total = 0
+    group_offsets = {}
+    previous_group = None
     for index, descriptor in enumerate(descriptors, start=1):
         if not isinstance(descriptor, dict) or set(descriptor) != {
             "batch_id", "dataset_id", "dataset_version", "source_file",
@@ -129,6 +131,7 @@ def verify_batch_directory(directory: Path) -> dict[str, Any]:
         if descriptor != observed:
             fail("manifest descriptor does not match batch contents")
         observed_descriptors.append(observed)
+        group_offsets[group] = offset + len(records)
         total += len(records)
     if total != manifest["input_queue_items"] or total != manifest["distinct_source_rows"]:
         fail("manifest record totals do not match verified batches")

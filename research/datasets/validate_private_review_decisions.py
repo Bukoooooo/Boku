@@ -11,6 +11,20 @@ from typing import Any
 from jsonschema import Draft202012Validator, FormatChecker
 
 
+def reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    """Reject ambiguous JSON objects instead of silently keeping the last key."""
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON object key")
+        result[key] = value
+    return result
+
+
+def strict_json_loads(value: str) -> Any:
+    return json.loads(value, object_pairs_hook=reject_duplicate_json_keys)
+
+
 def validate_decisions(records: list[dict[str, Any]], schema: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
     statuses: Counter[str] = Counter()
@@ -91,7 +105,7 @@ def main() -> int:
     if path_collision:
         parser.error("--summary must not point to the private input JSONL or schema file")
 
-    schema = json.loads(args.schema.read_text(encoding="utf-8"))
+    schema = strict_json_loads(args.schema.read_text(encoding="utf-8"))
     records: list[dict[str, Any]] = []
     parse_errors: list[dict[str, Any]] = []
     with args.decisions_jsonl.open(encoding="utf-8") as handle:
@@ -99,8 +113,8 @@ def main() -> int:
             if not line.strip():
                 continue
             try:
-                records.append(json.loads(line))
-            except json.JSONDecodeError:
+                records.append(strict_json_loads(line))
+            except ValueError:
                 parse_errors.append({"line_number": line_number, "category": "invalid_json"})
 
     summary, validation_errors = validate_decisions(records, schema)

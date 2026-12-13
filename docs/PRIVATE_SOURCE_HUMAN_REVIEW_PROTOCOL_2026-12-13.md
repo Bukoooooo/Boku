@@ -82,6 +82,10 @@ Rights review is a separate gate from linguistic/content review. A qualified rig
 - Resolve the WordNet 3.1 description / WordNet 3.0 notice discrepancy.
 - Do not add a Boku application-code licence without the owner's explicit choice.
 
+## Private batch preparation
+
+Use `research/datasets/prepare_private_review_batches.py` to split a local queue export into deterministic, reason-homogeneous batches of at most 50 records. It exports only an allowlisted set of dataset/version/file/locator/hash/status/tier/batch metadata; arbitrary fields are discarded, and the aggregate manifest contains no locators or hashes. Keep both the source queue and generated batches inside the controlled private review environment. The focused tests passed in workflow 49081389773. See `docs/PRIVATE_REVIEW_BATCH_PREPARATION_2026-12-13.md` for the usage and limitations.
+
 ## Decision-record schema and validation
 
 Human decisions should be recorded in a private JSONL file using `schemas/human-review-decision.schema.json`. The schema is strict: unexpected properties are rejected, including fields that could carry raw words, definitions, clues or other source payloads. Each decision records the dataset/version, source file, stable row locator, SHA-256 source-record hash, one of the four allowed dispositions, reason code, reviewer role, rationale, evidence reference, UTC review timestamp and policy version.

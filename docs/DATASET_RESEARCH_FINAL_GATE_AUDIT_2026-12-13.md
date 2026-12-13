@@ -93,3 +93,10 @@ The private decision validator's current dedicated CI run [49084563501](https://
 The private batch integrity verifier's latest dedicated run [49084663864](https://github.com/Bukoooooo/Boku/actions/runs/49084663864) passed. It checks exact source-queue reconciliation, batch inventory and record allowlists, hashes, canonical order, group homogeneity, deterministic identifiers, cross-batch row identity, symlink/unexpected-entry rejection, and strict integer count types. These are format and handoff-integrity checks only. No private queue was processed, no reviewer was assigned, and no human disposition was created.
 
 The current compare reports the research branch as **1,224 commits ahead and 31 behind `main`**. It remains intentionally divergent. No merge, rebase, deployment, production import or `main` write occurred. Automated research gates remain 10/10 PASS; the overall project estimate remains 80% because rights, linguistic/content and owner decisions are still open.
+
+
+## Manifest validator malformed-input hardening (2026-12-13)
+
+The source manifest validators were hardened to report malformed JSON structures as validation errors rather than uncaught runtime exceptions. The eight-source manifest validator now handles non-object top-level input, malformed snapshot objects, non-object source records, malformed UniMorph lineage-group arrays and malformed Etymology-DB taxonomy objects. The legacy third-party manifest validator now handles non-object top-level input and non-object source records. Passing CI: [source manifest workflow 49087774338](https://github.com/Bukoooooo/Boku/actions/runs/49087774338), 16 tests; [legacy manifest workflow 49087790342](https://github.com/Bukoooooo/Boku/actions/runs/49087790342), 5 tests. This is validator robustness only; source evidence, licence declarations and unresolved rights status are unchanged.
+
+Latest branch compare: **1,230 ahead, 31 behind** `main`; no merge, rebase, deployment, production import or `main` write.

@@ -90,7 +90,16 @@
         "schema_validation_failures": 0,
         "endpoint_review_items": 9319,
         "exact_related_endpoint_id_matches": 235302,
-        "structural_group_nodes": 18912
+        "structural_group_nodes": 18912,
+        "unique_non_target_english_forms": {
+          "union": 155998,
+          "subject_endpoint_forms": 153732,
+          "related_endpoint_forms": 4195,
+          "single_token_forms": 151310,
+          "multiword_forms": 4688,
+          "raw_forms_exported": false,
+          "note": "Hash-only candidate endpoint coverage from separate Etymology-DB preview; unreviewed, not approved headwords."
+        }
       }
     },
     {
@@ -228,6 +237,28 @@
           "external_anchor_edges_skipped": 345891,
           "mode": "target_anchors",
           "note": "Raw edge count minus self-relations equals normalized assertions. Distinct pair count is lower because multiple source rows may express the same directed pair; candidate forms are hashed only."
+        },
+        "grouping_tables": {
+          "audit_run_id": 49045089846,
+          "target_words": 10993,
+          "category_rows": 72802,
+          "category_rows_with_target_members": 52453,
+          "category_member_occurrences": 679490,
+          "category_unique_target_members": 10745,
+          "category_antonym_rows": 197447,
+          "category_antonym_rows_with_target_members": 144192,
+          "category_antonym_member_occurrences": 793609,
+          "category_antonym_unique_target_members": 10513,
+          "category_antonym_rating_tokens": 5443845,
+          "category_antonym_invalid_rating_tokens": 0,
+          "opposite_pair_rows": 162942,
+          "opposite_pair_rows_with_target_members": 146672,
+          "topic_a_member_occurrences": 835118,
+          "topic_a_unique_target_members": 10846,
+          "topic_b_member_occurrences": 894295,
+          "topic_b_unique_target_members": 10779,
+          "review_queue_items": 0,
+          "note": "Aggregate-only grouping coverage. Category-antonym and opposite-pair data are group/topic resources, not direct word antonym edges. Core/loose category subset reconciliation is still pending."
         }
       }
     },

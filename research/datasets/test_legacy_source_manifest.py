@@ -15,6 +15,11 @@ def valid_source(sid,status="notice_present"):
  if sid=="syllpos":
   from research.datasets.validate_legacy_source_manifest import EXPECTED_SYLLPOS_GENERATOR
   record["generation_script"]=EXPECTED_SYLLPOS_GENERATOR
+ if sid=="wordnet_db":
+  from research.datasets.validate_legacy_source_manifest import EXPECTED_WORDNET_DATA
+  record["data_release"]=EXPECTED_WORDNET_DATA["data_release"]
+  record["data_copyright"]=EXPECTED_WORDNET_DATA["data_copyright"]
+  record["data_notice_evidence"]={"package_code_license":EXPECTED_WORDNET_DATA["package_code_license"],"upstream_data_archive":{"git_blob_sha":EXPECTED_WORDNET_DATA["archive_blob_sha"]}}
  if sid=="cmudict":
   from research.datasets.validate_legacy_source_manifest import EXPECTED_GENERATOR_INPUT
   record["generator_input"]=dict(EXPECTED_GENERATOR_INPUT)
@@ -115,6 +120,16 @@ class LegacySourceManifestTests(unittest.TestCase):
   syllpos["generation_script"]="https://example.invalid/generate.py"
   errors=validate(data,self.fixture_notices())
   self.assertTrue(any("syllpos: generator script differs" in e for e in errors))
+
+
+ def test_wordnet_data_release_notice_and_code_data_licences_are_pinned(self):
+  ids=["top_english_wordlists","simple_english_dictionary","tushar_dictionary","pysyllables","cmudict","syllpos","wordnet_db"]
+  data={"schema_version":"1.0.0","sources":[valid_source(x,EXPECTED_RIGHTS_STATUS[x]) for x in ids]}
+  self.assertEqual(validate(data,self.fixture_notices()),[])
+  wordnet=next(x for x in data["sources"] if x["id"]=="wordnet_db")
+  wordnet["data_copyright"]="WordNet 3.0 Copyright 2006 by Princeton University."
+  errors=validate(data,self.fixture_notices())
+  self.assertTrue(any("WordNet 3.1 embedded data notice" in e for e in errors))
 
  def test_duplicate_json_keys_are_rejected_at_nested_levels(self):
   with self.assertRaisesRegex(ValueError,"Duplicate JSON object key"):

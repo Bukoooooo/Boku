@@ -69,4 +69,6 @@ CI coverage:
 - Actual cross-dataset counts must be taken from completed normalization workflow artifacts, not inferred from the tests.
 
 
-When both normalization previews have completed successfully, run the GitHub Actions workflow **Relation-pair artifact reconciliation** from the Actions tab. Supply the completed general normalization run ID and completed Etymology-DB normalization run ID. The workflow downloads the two named artifacts, validates the hash-only files, and uploads `boku-relation-pair-reconciliation`. It does not need access to the private Hugging Face source repository and does not download raw lexical assertions.
+Run the GitHub Actions workflow **Integrated relation-pair reconciliation** from the Actions tab, or let its branch push trigger run it. It executes both normalizers in the same runner, compares the locally generated hash files, and uploads only the aggregate overlap report. No separate run IDs are required, and the pair-hash arrays are not uploaded as artifacts. The job needs the existing Hugging Face token secret for the private general datasets.
+
+SHA-256 fingerprints are stable, potentially guessable identifiers. They contain no plaintext forms, but they are not anonymization or confidentiality controls. Therefore pair-hash arrays are kept only in the workflow runner's local workspace and are not included in standalone normalization artifacts; only aggregate counts and overlap metrics leave the job.

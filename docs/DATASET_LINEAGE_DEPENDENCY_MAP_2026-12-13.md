@@ -11,7 +11,7 @@ This map separates direct export lineage from shared upstream corpus dependency.
 |---|---|---|
 | MorphyNet English derivations | `morphynet-unimorph-english-derivations` | Primary derivation export |
 | UniMorph English derivation reformat | `morphynet-unimorph-english-derivations` | Same derivation lineage as MorphyNet, not independent corroboration |
-| Fixie derivations | `morphynet-unimorph-english-derivations` | Derived from MorphyNet; not independent corroboration |
+| Fixie English segmentation | `morphynet-unimorph-english-derivations` | Derived from MorphyNet; assigned to the shared dependency group to avoid independent-evidence inflation, but emits segmentation/morpheme-entry assertions only |
 | UniMorph English inflection | `unimorph-english-inflection` | Separate feature export, not a derivation confirmation |
 | UniMorph English segmentation | `unimorph-english-segmentation` | Separate feature export, not a derivation confirmation |
 | MorphoSeg English segmentation | `morphoseg-wiktionary` | Separate segmentation resource |
@@ -23,7 +23,7 @@ This map separates direct export lineage from shared upstream corpus dependency.
 ## Shared upstream dependencies
 
 - **Wiktionary:** MorphyNet, MorphoSeg and Etymology-DB all declare Wiktionary upstream dependency. They are distinct datasets with different tasks and schemas, but agreement among them is not fully independent evidence.
-- **MorphyNet derivation export:** Fixie and UniMorph English derivation reformat share this direct derivation lineage. Do not count their matching rows as multiple independent confirmations.
+- **MorphyNet derivation export:** Fixie segmentation and UniMorph English derivation reformat are assigned to the MorphyNet dependency group. Fixie is not itself a derivation edge export. Do not count Fixie/MorphyNet agreement as independent derivational confirmation.
 - **Princeton WordNet:** Open English WordNet is a sense-oriented lexical/semantic resource. Its semantic relations must not be converted into morphological derivations.
 - **Linguabase:** Its core semantic tables contain model-derived rankings, associations, antonym axes and sense-specific associations. These are one source lineage, not multiple independent sources simply because they are stored in separate tables.
 - **CatVar:** Keep separate from guaranteed derivational families. Its OSL-1.1 release gate prevents inclusion in the local lexical graph JSONL until the license review is approved.

@@ -11,19 +11,13 @@ import pyarrow.parquet as pq
 UPSTREAM_REPO = "https://github.com/droher/etymology-db"
 UPSTREAM_COMMIT = "35bf42b83b5911e7778e3ed0d0837dc9d12537f9"
 README_URL = f"https://github.com/droher/etymology-db/blob/{UPSTREAM_COMMIT}/README.md"
-EXPECTED_SHA256 = "8328d0308f04456b2fc82ec36b49af0abd8067b72af19ec7339422645c4837e1"
-EXPECTED_BYTES = 140335454
+from research.datasets.etymology_release_integrity import (
+    EXPECTED_SHA256, EXPECTED_BYTES, verify_download,
+)
 PARQUET_URL = "https://1drv.ms/u/s!AtpEocFNRNBWhhP6w5D9XfdtPH9I?e=jWRwnI"
 def norm(x):
     return " ".join(str(x or "").strip().casefold().split())
 
-def verify_download(size, sha256):
-    """Reject mutable or unexpected upstream release bytes before parsing."""
-    if size != EXPECTED_BYTES:
-        raise RuntimeError(f"Unexpected Etymology-DB size: {size} bytes (expected {EXPECTED_BYTES}).")
-    if sha256 != EXPECTED_SHA256:
-        raise RuntimeError(f"Etymology-DB SHA-256 mismatch: {sha256}")
-    return True
 with open("vocabulary.json",encoding="utf-8") as h:
     vocab=json.load(h)
 with open("word-families.json",encoding="utf-8") as h:

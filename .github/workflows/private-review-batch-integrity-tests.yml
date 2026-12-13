@@ -8,6 +8,7 @@ on:
       - "research/datasets/prepare_private_review_batches.py"
       - "research/datasets/verify_private_review_batches.py"
       - "research/datasets/test_verify_private_review_batches.py"
+      - "docs/PRIVATE_REVIEW_BATCH_INTEGRITY_2026-12-13.md"
       - ".github/workflows/private-review-batch-integrity-tests.yml"
 
 permissions:

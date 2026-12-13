@@ -36,6 +36,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 - Linguabase clues core/full coverage and quality audit completed and artifact verified: 10,893 core target words, 10,992 full, one missing from both; 15,295 locator/hash-only duplicate/outlier review items.
 
 - Consolidated locator/hash-only review queue index published at `docs/DATASET_REVIEW_QUEUE_INDEX_2026-12-13.md`; queue totals are separate scopes and must not be added together.
+- Research completion gates and private-source human-review procedures documented separately from legal, editorial and product-owner approval decisions (`docs/DATASET_RESEARCH_COMPLETION_CRITERIA_2026-12-13.md` and `docs/PRIVATE_SOURCE_HUMAN_REVIEW_PROTOCOL_2026-12-13.md`).
 - Research-only clue-bundle and group-resource JSON Schemas added with passing fixture CI; no clue text or group payloads exported.
 - Hash-only relation-pair fingerprinting, candidate/review status separation, ordered/unordered pair comparison, and lineage-aware overlap reporting added. Integrated workflow publishes aggregate counts only.
 

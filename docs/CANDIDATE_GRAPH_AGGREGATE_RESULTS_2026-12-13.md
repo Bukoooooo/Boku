@@ -88,3 +88,30 @@ See `docs/RELATION_PAIR_RECONCILIATION_RESULTS_2026-12-13.md` for the full sourc
 - All 3,973,513 candidate edges remain unapproved research candidates. Candidate status means the schema and source adapter accepted the assertion; it does not establish linguistic truth, learner suitability or editorial approval.
 - The 9,253 conflict/insufficient-evidence edges remain review-only.
 - No source was re-licensed, no mixed-licence edge was created, and no production dictionary or `main` branch was changed.
+
+
+## Latest integrated rerun (2026-12-13)
+
+A later complete run, [49098774693](https://github.com/Bukoooooo/Boku/actions/runs/49098774693), refreshed the aggregate graph after preserving the full review-status set from Linguabase semantic normalization. Its uploaded aggregate-only artifact reports:
+
+| Metric | Latest result |
+|---|---:|
+| Input assertions | 4,685,550 |
+| Non-edge/structural assertions skipped | 18,965 |
+| Graph edge assertions | 4,666,585 |
+| Unique exact edges | 4,628,037 |
+| Candidate edges | 3,973,513 |
+| Review edges | 654,524 |
+| Conflict review edges | 2,180 |
+| Insufficient-evidence review edges | 652,344 |
+| Accepted edges | 0 |
+| Rejected edges | 0 |
+| Exact cross-source edge overlaps | 0 |
+
+Latest unique-edge counts by lineage: Linguabase 3,870,718; Wiktionary-derived Etymology-DB 305,625; Open English WordNet 234,027; shared MorphyNet/UniMorph derivation lineage 184,213; UniMorph inflection 33,454. The large Linguabase share is not independent confirmation from other sources. No candidate was approved.
+
+Duplicate source-payload records: 1,482, affecting 1,413 unique edges. No repeated source record generated duplicate assertions under assertion-ID validation.
+
+The endpoint/relation-pair comparison in the same artifact reports 144,163 general endpoint forms, 155,998 Etymology-DB endpoint forms and 89,172 shared forms. Strict typed relation-pair overlap remains zero. Unordered endpoint overlap remains only a manual-review lead.
+
+The artifact contains only three aggregate JSON reports and no lexical forms or raw source payloads. Temporary normalized JSONL files were deleted before artifact upload. These results supersede the earlier aggregate table above for this run, but do not retroactively alter the historical run metrics or approve any source/edge.

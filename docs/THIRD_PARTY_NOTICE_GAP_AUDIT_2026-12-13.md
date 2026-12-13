@@ -299,3 +299,8 @@ Moby source-count reconciliation remains open: the recovered Tushar/dwyl `words.
 
 
 The Moby count-discrepancy validation workflow [49119832037](https://github.com/Bukoooooo/Boku/actions/runs/49119832037) passed: manifest valid and all 18 tests passed, including a mutation test that prevents the 466,547 versus 354,984 count discrepancy from being silently removed.
+
+
+### Moby source-list category reconciliation update (2026-12-13)
+
+The recovered Tushar/Dwyl `words.txt` input was compared against all 15 word-list files in the pinned Moby Words II mirror `elitejake/Moby-Project` commit `0a780d8d6a83909f9538b01aba8c6848b6689935`; the Constitution text file was excluded. The union contains 601,642 distinct normalized entries, of which 466,049 are shared with the 466,544 distinct Tushar/Dwyl entries. Thus 99.89% of the recovered input occurs in the Moby word-list union and 495 entries remain unmatched. 111,095 entries that were absent from Moby `SINGLE.TXT` occur in other Moby categories. This is strong set-level corroboration of the Moby/InfoChimps attribution, but not byte identity with the original archive and not proof that all downstream generated dictionary content has the same rights. The original InfoChimps spreadsheet/archive and Tushar Dropbox output archive remain unverified. Keep the existing rights state `data_chain_rights_confirmation_required`; do not treat this evidence as legal clearance. See `docs/MOBY_WORDLIST_SOURCE_RECONCILIATION_2026-12-13.md` for exact comparison rules and per-file counts.

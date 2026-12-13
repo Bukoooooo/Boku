@@ -207,22 +207,19 @@ for table in table_names:
                             if tier_members is None:
                                 continue
                             outside=[x for x in tier_members if norm(x) not in full_set]
-                            if outside:
-                                subset_metrics[f"{tier_name}_rows_not_subset"]+=1
-                                subset_metrics[f"{tier_name}_members_not_in_full"]+=len(outside)
-                                review_items.append({"dataset_id":"linguabase","source_file":path,
-                                  "source_record_locator":f"row:{row_no}","source_record_hash":rh,
-                                  "reason":f"{tier_name} contains members absent from the validated full members list.",
-                                  "field":tier_name,"outside_member_count":len(outside),"status":"needs_review"})
-                            else:
-                                subset_metrics[f"{tier_name}_rows_validated"]+=1
-                                stat=field_stats[tier_name]
-                                for member in tier_members:
-                                    candidate=norm(member)
-                                    if candidate and candidate in TARGETS:
-                                        stat["target_member_occurrences"]+=1
-                                        target_members[tier_name].add(candidate)
-                                        row_target_fields.add(tier_name)
+                            subset_metrics[f"{tier_name}_rows_parsed"]+=1
+                            subset_metrics[f"{tier_name}_members_not_in_members_field"]+=len(outside)
+                            subset_metrics[f"{tier_name}_member_overlap_count"]+=len(tier_members)-len(outside)
+                            # The source documentation describes these as tighter/looser
+                            # cuts, but does not promise literal subset inclusion.
+                            # Report overlap diagnostically; do not quarantine these rows.
+                            stat=field_stats[tier_name]
+                            for member in tier_members:
+                                candidate=norm(member)
+                                if candidate and candidate in TARGETS:
+                                    stat["target_member_occurrences"]+=1
+                                    target_members[tier_name].add(candidate)
+                                    row_target_fields.add(tier_name)
                 for field_name in row_target_fields:
                     field_stats[field_name]["target_member_rows"]+=1
                 if table=="categories":

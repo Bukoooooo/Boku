@@ -1,0 +1,24 @@
+name: Linguabase semantic review policy tests
+
+on:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/semantic_review_policy.py"
+      - "research/datasets/test_semantic_review_policy.py"
+      - ".github/workflows/semantic-review-policy-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run semantic review policy tests
+        run: python -m unittest research.datasets.test_semantic_review_policy -v

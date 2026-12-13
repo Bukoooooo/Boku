@@ -1,0 +1,23 @@
+name: Relation-pair fingerprint unit tests
+
+on:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - research/datasets/audit_relation_pair_hashes.py
+      - research/datasets/test_relation_pair_hashes.py
+      - .github/workflows/relation-pair-audit-tests.yml
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run relation-pair fingerprint tests
+        run: python -m unittest research.datasets.test_relation_pair_hashes -v

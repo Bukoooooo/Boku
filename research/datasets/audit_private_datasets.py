@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import pyarrow.parquet as pq
 from huggingface_hub import HfApi, hf_hub_download
+from dataset_audit_summary import has_record_count
 
 REPO = "Gwizdo/Boku-Datasets"
 OUT = Path("dataset-audit")
@@ -143,7 +144,7 @@ for folder in folders:
     summary.append({"dataset": folder, "files": len(ds),
                     "known_size_bytes": sum(f["size"] or 0 for f in ds),
                     "data_files_inspected": len(rs),
-                    "record_counts_available": sum(any(k in r for k in ("rows", "records", "data_rows")) for r in rs),
+                    "record_counts_available": sum(has_record_count(r) for r in rs),
                     "errors": [r for r in rs if "error" in r],
                     "documentation": [d["path"] for d in docs if d["path"].startswith(folder + "/")]})
 

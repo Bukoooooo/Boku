@@ -149,8 +149,8 @@ def build_graph(assertions):
             "source_dataset_count":len(datasets),
             "unique_source_record_count":len(unique_source_records),
             "repeated_source_record_assertion_count":len(provenance)-len(unique_source_records),
-            "independent_lineages":lineages,
-            "independent_lineage_count":len(lineages),
+            "lineage_groups":lineages,
+            "distinct_lineage_group_count":len(lineages),
             "warnings":sorted(group["warnings"]),
             "review_reasons":sorted(group["review_reasons"]),
             "automatic_approval":False,
@@ -165,7 +165,7 @@ def build_graph(assertions):
             "unique_review_edges":sum(v for k,v in by_status.items() if k!="candidate"),
             "edges_by_assertion_kind":dict(sorted(by_kind.items())),
             "edges_by_validation_status":dict(sorted(by_status.items())),
-            "edge_count_by_independent_lineage_support":{
+            "edge_count_by_distinct_lineage_group_support":{
                 str(k):v for k,v in sorted(lineage_support.items())
             },
         },
@@ -175,7 +175,7 @@ def build_graph(assertions):
             "Derivation, inflection, broad family, semantic and etymological assertion kinds remain distinct.",
             "Validation statuses remain separate; a conflict or insufficient-evidence assertion is never silently merged into a candidate edge.",
             "Duplicate source assertion IDs with identical payloads are skipped; conflicting payloads sharing an ID stop the build.",
-            "Independent evidence is counted by distinct lineage_group, not dataset ID or row count.",
+            "Distinct lineage groups are counted separately from dataset IDs and row counts; distinct groups do not prove independent upstream evidence.",
             "All source provenance and license/attribution identifiers are retained on each edge.",
             "No edge is approved automatically and no production dictionary is modified.",
         ],

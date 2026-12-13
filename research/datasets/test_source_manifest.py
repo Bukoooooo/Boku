@@ -53,6 +53,10 @@ class SourceManifestTests(unittest.TestCase):
           "83324245b4bd2ff75a322132a7b2cc0a9b1de7f7ae365528827d0c5f0a71ffdb")
         self.assertEqual(extra["upstream_identity"]["revision"],
           "91d52022c47ffb61509ff7e1868bb9a05dd1ab4d")
+        self.assertEqual(extra["upstream_identity"]["path"],"data/val-00000-of-00001.parquet")
+        self.assertFalse(extra["upstream_identity"]["current_configured_split"])
+        self.assertIn("91d52022c47ffb61509ff7e1868bb9a05dd1ab4d",
+          extra["upstream_identity"]["url"])
         extra["upstream_identity"]["sha256"]="0"*64
         self.assertTrue(any("MorphoSeg historical val SHA-256" in x for x in validate_manifest(self.data)))
 

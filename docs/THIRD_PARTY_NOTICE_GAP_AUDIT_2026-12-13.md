@@ -278,3 +278,6 @@ The source wordlist was not merely absent from the current Tushar tree. Git hist
 - The Tushar copy omits the Moby/Project Gutenberg header. The exact Dropbox output archive and the generated records remain unverified.
 
 The manifest now pins both the recovered Tushar blob and the byte-identical dwyl source revision. The active notice records the Moby/Grady Ward and Project Gutenberg chain and the missing-header issue. This materially narrows provenance, but does not resolve the legal scope of the public-domain grant, Project Gutenberg attribution/header conditions, or redistribution rights in the downstream generated dictionary. Keep both Simple English Dictionary and Tushar Dictionary gated pending qualified review.
+
+
+The expanded legacy-source validator workflow [49119164089](https://github.com/Bukoooooo/Boku/actions/runs/49119164089) passed. The manifest validator returned `valid: true`, and all 16 manifest tests passed, including mutation tests for the NLTK WordNet 3.0 dependency and the exact recovered Moby-derived `words.txt` blob. No redistribution clearance was granted.

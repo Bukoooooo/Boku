@@ -46,3 +46,5 @@ Standalone run `49061474221` passed on source revision `7251b0194967b607fb8126ef
 | **Total** | **3,781,826** | **3,122,884** | **658,942** |
 
 The 32,264 review items cover duplicate word keys, duplicate word/axis and word/sense keys, duplicate sense inventories, non-empty sense-label mismatches, duplicate list items and self-relations. The queue counts reason entries, so a source row may contribute more than one review item. The uploaded artifact contains only aggregate counts and locator/hash review items; it exports no lexical forms or payloads and writes no semantic relation JSONL. The integrated graph rerun is still pending.
+
+Artifact privacy check: the uploaded JSON and review-queue files were recursively inspected; neither contains lexical keys or source payload fields such as `word`, `sense`, `associate`, `form` or `segments`. Only aggregate metrics, source locators, row hashes and review reasons are published.

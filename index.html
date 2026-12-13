@@ -1693,6 +1693,12 @@ body.layout-hybrid .side-panel-card{
   padding:15px;
   border-radius:14px;
 }
+body.layout-hybrid .side-panel-card h3{margin:0 0 10px}
+body.layout-hybrid .side-panel-card>button{display:block;width:100%;margin:7px 0;text-align:left}
+body.layout-hybrid .side-panel-tools{background:linear-gradient(155deg,var(--panel2),var(--panel))}
+body.layout-hybrid .side-panel-tools h2{margin:5px 0 8px;font-size:20px}
+body.layout-hybrid .side-panel-tools p{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.5}
+
 @media(max-width:1120px) and (min-width:951px){
   body.layout-hybrid{grid-template-columns:minmax(0,1fr) 268px}
   body.layout-hybrid main{padding-left:24px;padding-right:24px}
@@ -1906,9 +1912,15 @@ body.layout-hybrid .side-panel-card{
  <div id="collectionStudyCards" class="collection-study-cards"></div>
 </section>
 <aside class="layout-side-panel" id="layoutSidePanel" aria-label="Study shortcuts">
- <div class="side-panel-card"><span class="side-panel-eyebrow">BOKU WORKSPACE</span><h2>Your learning desk</h2><p>Keep your dictionary, word discovery and practice tools close while you study.</p></div>
- <div class="side-panel-card"><h3>Quick access</h3><button type="button" data-layout-target="tabWords">⌂ Home</button><button type="button" data-layout-target="tabTopics">▦ Vocabulary topics</button><button type="button" data-layout-target="tabBrowse">⌕ Browse dictionary</button><button type="button" data-layout-target="tabPartPractice">✎ Prefix &amp; suffix practice</button></div>
- <div class="side-panel-card side-panel-tip"><h3>A useful routine</h3><p>Choose a word, study its chunks, listen to it, then type it from memory. Revisit its family when you want to explore related words.</p></div>
+ <div class="side-panel-card side-panel-tools">
+  <span class="side-panel-eyebrow">BOKU WORKSPACE</span><h2>Workspace tools</h2>
+  <p>Shortcuts to the tools available in the header.</p>
+  <button type="button" data-side-action="search">⌕ Search the dictionary</button>
+  <button type="button" data-side-action="settings">⚙ Open settings</button>
+  <button type="button" data-side-action="add">＋ Add a WordCard</button>
+ </div>
+ <div class="side-panel-card"><h3>Quick navigation</h3><button type="button" data-layout-target="tabWords">⌂ Home</button><button type="button" data-layout-target="tabTopics">▦ Vocabulary topics</button><button type="button" data-layout-target="tabReading">▤ Reading Library</button><button type="button" data-layout-target="tabCollections">▣ My Collections</button><button type="button" data-layout-target="tabBrowse">⌕ Browse dictionary</button><button type="button" data-layout-target="tabPartPractice">✎ Prefix &amp; suffix practice</button></div>
+ <div class="side-panel-card side-panel-tip"><h3>Continue learning</h3><p>Open a WordCard, explore its word family, listen to the pronunciation, and practise spelling it from memory.</p><button type="button" data-layout-target="tabTransform">Explore spelling transformations</button></div>
 </aside>
 <aside id="cryptoDashboardRail" aria-label="Dashboard side panel">
  <section class="crypto-rail-card"><span class="crypto-rail-label">YOUR LIBRARY</span><h3>Build your vocabulary</h3><p>Explore new words and keep useful discoveries close at hand.</p><div class="crypto-rail-divider" aria-hidden="true"></div><p>Explore the dictionary at your own pace.</p><button type="button" class="crypto-rail-link" data-layout-target="tabBrowse">Open dictionary <span>↗</span></button></section>
@@ -4536,6 +4548,12 @@ function editChunks(id){const w=resolveWordRecord(id);if(!w||w.pendingFamily)ret
 $('toggleWordHistory').onclick=()=>{showAllWordHistory=!showAllWordHistory;renderWordHistory()};
 $('search').oninput=()=>{currentPage=0;if($('search').value.trim()&&wordView!=='browse')showWordBrowse();else if(!$('search').value.trim()&&$('filter').value==='all'&&wordView==='browse')showWordHome();else render()};$('filter').onchange=()=>{currentPage=0;if($('filter').value!=='all'&&wordView!=='browse')showWordBrowse();else if($('filter').value==='all'&&!$('search').value.trim()&&wordView==='browse')showWordHome();else render()};$('tabBrowse').onclick=showWordBrowse;$('tabTopics').onclick=()=>showMainTab('topics');$('browseHome').onclick=showWordHome;document.querySelectorAll('[data-home-category]').forEach(b=>b.onclick=()=>{$('filter').value=b.dataset.homeCategory;$('search').value='';currentPage=0;showWordBrowse()});
 $('settingsToggle').onclick=()=>{const panel=$('headerControls'),opening=panel.classList.contains('hidden');panel.classList.toggle('hidden',!opening);$('settingsToggle').setAttribute('aria-expanded',String(opening));};
+document.querySelectorAll('[data-side-action]').forEach(button=>button.addEventListener('click',()=>{
+ const action=button.dataset.sideAction;
+ if(action==='search'){$('headerWordSearch').focus();$('headerWordSearch').scrollIntoView({behavior:'smooth',block:'center'});}
+ if(action==='settings'){$('settingsToggle').click();$('settingsToggle').scrollIntoView({behavior:'smooth',block:'center'});}
+ if(action==='add')$('addToggle').click();
+}));
 
 const headerSearch=$('headerWordSearch'),headerSuggestions=$('headerWordSuggestions');
 let headerSuggestionItems=[],headerSuggestionIndex=-1;

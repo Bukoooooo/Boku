@@ -48,3 +48,8 @@ The remaining owner/legal/content decisions are tracked in `docs/DATASET_HUMAN_D
 ## Group-resource normalization follow-up
 
 A separate local-only adapter now covers Linguabase topics, categories (full/core/loose memberships), category-antonym groups and opposite-topic pairs. It preserves source row identity, complete group members, topic/sense labels, axis/rating/order and audience/content metadata. These are group resources, not lexical antonym or derivation edges. All emitted resources are marked `needs_review` with audience approval pending. Synthetic schema fixtures pass; private source normalization is running in workflow `49059095551`. Its artifact will be aggregate-only plus locator/hash-only parse review items. This group-resource audit is separate from the earlier structural grouping-table audit with zero parse issues.
+
+
+## Clue-bundle normalization follow-up
+
+A separate local-only adapter now preserves each core/full clue source row as a sense-aware clue bundle, including all 26 verified clue fields, senses, sense words, meaning, raw values and trailing recommendation markers. Duplicate (word, meaning) rows remain separate; outliers, duplicate clue cells, missing usable clues and unusual marker counts remain review-only. Every bundle is marked `needs_review` with audience approval pending. The adapter writes lexical clue JSONL only to a local runner file and deletes it before uploading aggregate counts and locator/hash-only review items. Fixture CI passes; private core/full normalization is running in workflow `49059699482`.

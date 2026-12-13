@@ -10,6 +10,9 @@ on:
       - "research/datasets/compare_dataset_coverage.py"
       - "research/datasets/morphoseg_split_policy.py"
       - "research/datasets/test_morphoseg_split_policy.py"
+      - "research/datasets/audit_private_datasets.py"
+      - "research/datasets/dataset_audit_summary.py"
+      - "research/datasets/test_dataset_audit_summary.py"
       - ".github/workflows/dataset-inventory.yml"
 
 permissions:
@@ -37,6 +40,9 @@ jobs:
 
       - name: Test dataset coverage policies
         run: python -m unittest research.datasets.test_morphoseg_split_policy -v
+
+      - name: Test dataset inventory count summaries
+        run: python -m unittest research.datasets.test_dataset_audit_summary -v
 
       - name: Inspect private datasets
         env:

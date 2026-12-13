@@ -116,3 +116,21 @@ The source values therefore show one base lineage (wiki_morph) plus three transf
 The subcategory column has 22,385 non-null values (6.15% of official rows) and 341,768 null values. Its five values are compound_override (970), compound_override|synthetic_boundary_apostrophe (23), compound_override|synthetic_boundary_hyphen (43), synthetic_boundary_apostrophe (6,367) and synthetic_boundary_hyphen (14,982). Thus the output metadata strongly supports the dataset card's Wiktionary base lineage, while making the compound overrides and synthetic punctuation variants explicit.
 
 This does not prove the exact morph_candidates.json hash or build revision used for v7. The later morph_parser code pipeline consumes morph_candidates as the candidate input and wiki_morph as separate evidence, but the Boku output's preserved source labels are all wiki_morph plus documented transformations. This suggests the candidate file is a derived candidate inventory rather than a separate external corpus; confirm against the exact raw candidate asset before upgrading the lineage claim.
+
+
+## Superseding temporal and generator-provenance correction (2026-12-14)
+
+A closer review of the exact public `browndw/morph_parser` repository tree at commit `a1924c2da6e54ec4b5df0ab355162411efcf47e4` narrows what the later pipeline proves:
+
+1. The Hugging Face v7 dataset commit identified in the earlier audit is dated 2026-03-16.
+2. The public `morph_parser` repository's `morph_parser/prep/build_training_data.py` and `morph_parser/prep/publish_source_assets.py` are first present in commit `ddfd958568f7308955e7f4a4859e72fb642170af`, dated 2026-03-23. This is after the v7 dataset commit.
+3. At the inspected `a1924c2` tree, `build_training_data.py` requires an external `--input` path to `morph_candidates.json`. `publish_source_assets.py` likewise requires external `--morph-candidates` and `--wiki-morph` inputs and only serializes, hashes and publishes those inputs. It does not generate `morph_candidates.json`.
+4. `candidate_inventory.py` analyzes an already existing candidate JSON file; it is not a candidate generator. `audit_wiktionary.py` reads `wiki_morph` and an already existing candidate file for comparison; it also does not generate the candidate file.
+5. The README's "Current Workflow" still refers to `src/data_prep.py`, `src/augment_edge_cases.py` and `src/merge_edge_cases.py`, but those paths are absent from the inspected repository tree. The README workflow is therefore not an executable description of the exact inspected tree.
+6. No candidate-generation script, source build manifest or input lineage record tying the raw `morph_candidates.json` hash to the 2026-03-16 v7 dataset was found in the inspected tree.
+
+**Superseding interpretation:** the March 23 code demonstrates that a later public preparation workflow consumes `morph_candidates.json` as a primary candidate input and uses `wiki_morph.json` as separate evidence. It does not prove that this workflow generated the March 16 v7 release, nor does it establish the upstream origin of the candidate JSON. The earlier phrase "strong, documented candidate input to the v7 pipeline" is too strong and is superseded. The defensible statement is that the source-assets repository published a `morph_candidates.json` asset on March 20 and later code (March 23) documents consuming such an asset; the exact generator and its relation to v7 remain unknown.
+
+The Boku output's source/subcategory fields still show the Wiktionary-derived `wiki_morph` lineage plus compound overrides and synthetic boundary transformations. That evidence does not prove the original candidate file's complete upstream source or whether it was used in the v7 build.
+
+**Next required evidence:** obtain the source asset's original generation command/log or build manifest, identify the script and raw inputs that produced `morph_candidates.json`, and compare those input hashes with the pinned v7 release and Boku snapshot. Until then, retain `data_chain_rights_confirmation_required` for the candidate asset and keep the source-assets MIT metadata from being treated as a rights grant. No licence or production status changes.

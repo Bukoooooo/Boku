@@ -151,3 +151,7 @@ The Linguabase CC0 declaration is an upstream claim, not proof that all 70+ thir
 ## Linguabase Wiktionary source and CC BY-SA 4.0 question (2026-12-14)
 
 Linguabase's public source page expressly confirms Wiktionary is one of its 70+ inputs. Wiktionary text is dual-licensed under CC BY-SA 4.0 and GFDL, whereas Linguabase declares CC0 1.0 for its release. The word_families table has no row-level source provenance and is described as assembled from etymological and morphological sources, so the exact contribution of Wiktionary to the family table is unknown. Counsel must determine whether any CC BY-SA 4.0 material is copied/adapted or database-extracted into the family table and whether its conditions apply to the relevant Boku output. Keep the core/target-anchor-only adapter and source partition controls. See docs/LINGUABASE_CC0_UPSTREAM_SOURCE_SCOPE_REVIEW_2026-12-14.md.
+
+## OEWN / Taboo Wordnet upstream notice update (2026-12-14)
+
+The pinned OEWN source identifies Taboo Wordnet as incorporated material, and its 2022 release notes identify new links and terms from that source. Taboo Wordnet's XML metadata explicitly declares CC BY 4.0. Preserve its citation and source-level licence declaration in addition to OEWN and Princeton WordNet notices. The J-Lex input permission chain and exact Taboo-derived scope in Boku's English-only subset remain open under LIC-13. This does not change the distribution decision or any source rights status.

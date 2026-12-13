@@ -12,6 +12,7 @@ from pathlib import Path
 import pyarrow.parquet as pq
 from huggingface_hub import HfApi, hf_hub_download
 from jsonschema import Draft202012Validator
+from research.datasets.audit_relation_pair_hashes import pair_record
 
 REPO = "Gwizdo/Boku-Datasets"
 TOKEN = os.environ.get("HF_TOKEN")
@@ -176,6 +177,10 @@ source_metrics = Counter()
 candidate_form_hashes_by_source_kind = defaultdict(set)
 candidate_form_hashes_by_kind = defaultdict(set)
 candidate_form_hashes_union = set()
+relation_pair_hashes_by_source = defaultdict(set)
+relation_pair_hashes_by_lineage = defaultdict(set)
+endpoint_pair_hashes_by_source = defaultdict(set)
+relation_pair_counts_by_source_kind = Counter()
 candidate_form_multiword_hashes_by_source_kind = defaultdict(set)
 candidate_form_single_token_hashes_by_source_kind = defaultdict(set)
 candidate_form_hashes_in_target_by_source_kind = defaultdict(set)
@@ -220,6 +225,12 @@ def emit(assertion):
     dataset_id = assertion["source"]["dataset_id"]
     assertion_kind = assertion["assertion_kind"]
     counts[dataset_id + ":" + assertion_kind] += 1
+    pair = pair_record(assertion)
+    if pair is not None:
+        relation_pair_hashes_by_source[pair["source_id"]].add(pair["pair_hash"])
+        relation_pair_hashes_by_lineage[pair["lineage_group"]].add(pair["pair_hash"])
+        endpoint_pair_hashes_by_source[pair["source_id"]].add(pair["pair_only_hash"])
+        relation_pair_counts_by_source_kind[pair["source_id"] + ":" + pair["assertion_kind"]] += 1
     if assertion_kind in {"derivation","inflection","family_candidate"}:
         form = norm(assertion.get("object",{}).get("normalized_form"))
         if form:
@@ -870,6 +881,18 @@ def main():
         "single_token_non_target_forms_union":sorted(set().union(*candidate_form_single_token_hashes_by_source_kind.values()) if candidate_form_single_token_hashes_by_source_kind else set()),
         "multiword_non_target_forms_union":sorted(set().union(*candidate_form_multiword_hashes_by_source_kind.values()) if candidate_form_multiword_hashes_by_source_kind else set())
     },indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    (OUT/"relation-pair-hashes.json").write_text(json.dumps({
+        "schema_version":"1.0.0",
+        "source_revision":revision,
+        "scope":NORMALIZATION_SCOPE,
+        "hash_algorithm":"sha256",
+        "relation_pair_counts_by_source_and_kind":dict(sorted(relation_pair_counts_by_source_kind.items())),
+        "unique_typed_relation_pairs_by_source":{k:len(v) for k,v in sorted(relation_pair_hashes_by_source.items())},
+        "unique_typed_relation_pairs_by_lineage":{k:len(v) for k,v in sorted(relation_pair_hashes_by_lineage.items())},
+        "typed_pair_hashes_by_source":{k:sorted(v) for k,v in sorted(relation_pair_hashes_by_source.items())},
+        "endpoint_pair_hashes_by_source":{k:sorted(v) for k,v in sorted(endpoint_pair_hashes_by_source.items())},
+        "language_policy":"All assertion endpoint languages are included in both typed and endpoint-pair fingerprints."
+    },indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
     (OUT/"normalization-preview.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     lines=["# Dataset normalization preview","",
            f"- Source revision: {revision}",

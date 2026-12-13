@@ -43,3 +43,8 @@ Dataset direct-lineage groups and shared upstream dependencies are mapped in `do
 
 
 The remaining owner/legal/content decisions are tracked in `docs/DATASET_HUMAN_DECISION_REGISTER_2026-12-13.md`. It records why the current research outputs remain unapproved and what evidence is required before any production packaging.
+
+
+## Group-resource normalization follow-up
+
+A separate local-only adapter now covers Linguabase topics, categories (full/core/loose memberships), category-antonym groups and opposite-topic pairs. It preserves source row identity, complete group members, topic/sense labels, axis/rating/order and audience/content metadata. These are group resources, not lexical antonym or derivation edges. All emitted resources are marked `needs_review` with audience approval pending. Synthetic schema fixtures pass; private source normalization is running in workflow `49059095551`. Its artifact will be aggregate-only plus locator/hash-only parse review items. This group-resource audit is separate from the earlier structural grouping-table audit with zero parse issues.

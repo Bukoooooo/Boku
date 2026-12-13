@@ -18,3 +18,25 @@ def verify_download(size, sha256):
 def normalize_label(value):
     """Canonicalize a label for aggregate counting without changing source assertions."""
     return " ".join(str(value or "").strip().casefold().split())
+
+STRUCTURAL_RELATION_TYPES = frozenset({
+    "group_affix_root",
+    "group_derived_root",
+    "group_related_root",
+})
+
+
+def is_structural_group_node(reltype, related_term, group_tag):
+    """Identify an explicit structural group row, not an ordinary missing edge."""
+    return (
+        normalize_label(reltype) in STRUCTURAL_RELATION_TYPES
+        and not str(related_term or "").strip()
+        and group_tag is not None
+    )
+
+
+def has_missing_nonstructural_related_endpoint(reltype, related_term, group_tag):
+    """Identify an empty related endpoint that is not a structural group node."""
+    return not str(related_term or "").strip() and not is_structural_group_node(
+        reltype, related_term, group_tag
+    )

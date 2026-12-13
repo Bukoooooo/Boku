@@ -133,3 +133,22 @@ The expanded Hugging Face file-history audit for the extra MorphoSeg `val` file 
 
 
 Latest core semantic normalization run 49054718821 confirms 3,122,884 schema-valid assertions and zero schema failures: 769,764 antonym, 1,195,453 ranked-association, 1,103,274 sense-association and 54,393 sense-label assertions. The first three categories contribute 3,068,491 graph-eligible semantic_relation assertions; sense-label assertions remain a separate resource. The 27,577-item review queue is unchanged and remains locator/hash-only in the published artifact.
+
+
+## 9. Linguabase definition duplicate classification
+
+The dedicated hash-only audit passed in workflow run `49057054621` against pinned revision `7251b0194967b607fb8126efce2d09b7c068e7ca`. It refines the general normalization queue by comparing exact and normalized definition hashes without exporting lexical text.
+
+| Tier | Target rows | Unique word keys | Duplicate word-key groups | Rows in duplicate groups | Excess rows | Exact repeated-definition groups | Multiple distinct-definition groups |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Core | 12,226 | 10,894 | 1,307 | 2,639 | 1,332 | 18 | 1,289 |
+| Full fallback only | 159 | 99 | 57 | 117 | 60 | 0 | 57 |
+
+- Core: 18 duplicate-key groups contain exact repeated definition text (18 excess rows). These can be recognized deterministically as exact duplicate payloads, while retaining every source locator and provenance record.
+- Core: 1,289 groups contain multiple distinct normalized definition texts. These may be separate senses or alternative definitions, not necessarily errors. The source table has no sense key in this audit, so do not select, union or merge these definitions automatically.
+- Full fallback: all 57 repeated word-key groups contain multiple distinct definitions. They remain withheld from fallback.
+- Normalization-equivalent variants (case/whitespace-only definition variants) were zero in both tiers.
+- The 99 full-only target words divide into 42 with exactly one row (eligible for the existing unique fallback policy) and 57 with multiple rows (withheld).
+- This reconciles the existing 9,587 unique core words plus 42 unique full-only fallback words, for 9,629 expected definition output words. The 1,307 duplicated core keys and 57 duplicate full-only keys remain review-only.
+
+The workflow artifact is `linguabase-definition-duplicate-audit`; it contains aggregate metrics and a locator/hash-only queue, not word or definition text. This audit classifies duplicate patterns but does not decide whether multiple definitions are distinct senses or which text should be learner-facing.

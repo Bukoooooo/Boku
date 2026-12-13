@@ -28,6 +28,11 @@ class SourceManifestTests(unittest.TestCase):
         source["licence_id"]="Apache-2.0"
         self.assertTrue(any("licenses must remain explicitly separate" in x for x in validate_manifest(self.data)))
 
+    def test_etymology_ambiguous_relation_label_stays_flagged(self):
+        source=next(x for x in self.data["sources"] if x["id"]=="etymology_db")
+        source["boku_scope_relation_taxonomy"]["ambiguous_relation_labels"]=[]
+        self.assertTrue(any("ambiguous has_prefix_with_root" in x for x in validate_manifest(self.data)))
+
     def test_shared_upstream_dependencies_are_recorded(self):
         source=next(x for x in self.data["sources"] if x["id"]=="morphoseg")
         source["upstream_data_dependencies"]=[]

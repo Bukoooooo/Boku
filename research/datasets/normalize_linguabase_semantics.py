@@ -108,7 +108,7 @@ def validate(assertion,source_file,failures):
 
 def write_local_semantic_assertion(assertion, jsonl, counts):
     if jsonl is not None and assertion.get("assertion_kind")=="semantic_relation":
-        jsonl.write(json.dumps(assertion,ensure_ascii=False)+"\\n")
+        jsonl.write(json.dumps(assertion,ensure_ascii=False)+"\n")
         counts["local_semantic_relation_jsonl_assertions"]+=1
 
 def self_test():

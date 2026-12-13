@@ -52,8 +52,9 @@
  alphabetNav.className='browse-alphabet';
  alphabetNav.setAttribute('aria-label','Filter words by first letter');
  const browsePanel=document.getElementById('wordBrowsePanel');
- const browseHeading=browsePanel.querySelector('.browse-heading');
- browsePanel.insertBefore(alphabetNav,browseHeading.nextSibling);
+ const wordToolbar=document.getElementById('wordToolbar');
+ // Keep the alphabet strip in the toolbar, where it originally lived, so it can be swiped horizontally.
+ wordToolbar.appendChild(alphabetNav);
  function browseBaseWords(){
   const query=document.getElementById('search').value.trim().toLocaleLowerCase();
   const filter=document.getElementById('filter').value;

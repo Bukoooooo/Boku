@@ -75,3 +75,10 @@ The integrated graph run [49076355475](https://github.com/Bukoooooo/Boku/actions
 ## Cross-register reconciliation checkpoint (2026-12-13)
 
 The current evidence and queue-count consistency review is recorded in [`DATASET_REGISTER_RECONCILIATION_2026-12-13.md`](DATASET_REGISTER_RECONCILIATION_2026-12-13.md). It refreshes the latest manifest, private-review and integrated graph run references; confirms that overlapping queue counts are not additive; and preserves all human, rights, audience and product-owner decisions as unresolved. Branch compare at the start of this documentation reconciliation: 1,248 ahead and 31 behind `main`; the reconciliation itself then added documentation-only commits. No merge, rebase, deployment, production import or `main` write occurred.
+
+
+## Post-CatVar-correction integrated checkpoint (2026-12-13)
+
+The latest integrated reconciliation is [49105409561](https://github.com/Bukoooooo/Boku/actions/runs/49105409561), completed successfully after the aggregate-fingerprint gate correction. Its inspected aggregate-only artifact contains no raw lexical forms, source payloads or hash arrays. The current graph remains 4,628,037 unique edges: 3,973,513 candidate and 654,524 review (2,180 conflict; 652,344 insufficient-evidence), with zero accepted or rejected. Strict typed relation-pair overlap with each general source is zero. Endpoint-form overlap is 89,101 (143,357 general forms; 155,998 Etymology-DB forms), and must remain a manual-review lead only. CatVar remains withheld pending OSL-1.1 review. The current report and corrected figures are recorded in `docs/NORMALIZER_PROVENANCE_AND_EXPORT_GATE_AUDIT_2026-12-13.md`.
+
+This automation checkpoint does not reduce or resolve any human-review, rights, audience, product-owner or production-authorization dependency. The overall project estimate remains 80%; all ten automated research gates remain passed. The research branch remains isolated from `main`.

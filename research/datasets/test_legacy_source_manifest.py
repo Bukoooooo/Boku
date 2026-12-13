@@ -1,6 +1,6 @@
 import unittest
 import json
-from research.datasets.validate_legacy_source_manifest import validate, NOTICE_MARKERS, EXPECTED_SOURCE_IDENTITY, EXPECTED_RIGHTS_STATUS, EXPECTED_NOTICE_STATUS, reject_duplicate_json_keys
+from research.datasets.validate_legacy_source_manifest import validate, NOTICE_MARKERS, EXPECTED_SOURCE_IDENTITY, EXPECTED_RIGHTS_STATUS, EXPECTED_NOTICE_STATUS, EXPECTED_SYLLPOS_PRONOUNCING_CANDIDATE, reject_duplicate_json_keys
 
 def valid_source(sid,status="notice_present"):
  licenses={"top_english_wordlists":"CC BY 3.0",
@@ -13,9 +13,9 @@ def valid_source(sid,status="notice_present"):
          "reviewed_revision":revision,"license":licenses[sid],"license_evidence":"verified",
          "use_in_boku":"fixture","rights_status":status,"notice_status":"present","notes":["fixture note"]}
  if sid=="syllpos":
-  from research.datasets.validate_legacy_source_manifest import EXPECTED_SYLLPOS_GENERATOR, EXPECTED_SYLLPOS_BROWN_REGISTRY
+  from research.datasets.validate_legacy_source_manifest import EXPECTED_SYLLPOS_GENERATOR, EXPECTED_SYLLPOS_BROWN_REGISTRY, EXPECTED_SYLLPOS_PRONOUNCING_CANDIDATE
   record["generation_script"]=EXPECTED_SYLLPOS_GENERATOR
-  record["data_dependencies"]=[dict(EXPECTED_SYLLPOS_BROWN_REGISTRY)]
+  record["data_dependencies"]=[dict(EXPECTED_SYLLPOS_BROWN_REGISTRY),dict(EXPECTED_SYLLPOS_PRONOUNCING_CANDIDATE)]
  if sid=="tushar_dictionary":
   from research.datasets.validate_legacy_source_manifest import EXPECTED_TUSHAR_GENERATOR, EXPECTED_TUSHAR_NLTK, EXPECTED_TUSHAR_WORDLIST, EXPECTED_TUSHAR_GENERATION_SNAPSHOT
   record["generator_script"]=EXPECTED_TUSHAR_GENERATOR
@@ -128,6 +128,16 @@ class LegacySourceManifestTests(unittest.TestCase):
   errors=validate(data,self.fixture_notices())
   self.assertTrue(any("syllpos: generator script differs" in e for e in errors))
 
+
+ def test_syllpos_historical_pronouncing_cmu_distribution_candidate_is_pinned(self):
+  ids=["top_english_wordlists","simple_english_dictionary","tushar_dictionary","pysyllables","cmudict","syllpos","wordnet_db"]
+  data={"schema_version":"1.0.0","sources":[valid_source(x,EXPECTED_RIGHTS_STATUS[x]) for x in ids]}
+  self.assertEqual(validate(data,self.fixture_notices()),[])
+  syllpos=next(x for x in data["sources"] if x["id"]=="syllpos")
+  dep=next(x for x in syllpos["data_dependencies"] if x["id"]=="pronouncing_0_1_2_cmu_dictionary_distribution")
+  dep["source_distribution_sha256"]="0"*64
+  errors=validate(data,self.fixture_notices())
+  self.assertTrue(any("historical pronouncing 0.1.2 CMU distribution candidate" in e for e in errors))
 
  def test_syllpos_brown_registry_package_evidence_is_pinned(self):
   ids=["top_english_wordlists","simple_english_dictionary","tushar_dictionary","pysyllables","cmudict","syllpos","wordnet_db"]

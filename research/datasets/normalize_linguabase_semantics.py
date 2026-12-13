@@ -5,6 +5,10 @@ import argparse, hashlib, json, os, io
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+try:
+    from research.datasets.safe_output_path import ensure_distinct_output_path
+except ModuleNotFoundError:
+    from safe_output_path import ensure_distinct_output_path
 import pyarrow.parquet as pq
 from huggingface_hub import HfApi, hf_hub_download
 from jsonschema import Draft202012Validator
@@ -144,6 +148,17 @@ def main():
     parser.add_argument("--self-test",action="store_true")
     parser.add_argument("--jsonl",help="Optional local-only semantic relation JSONL; never upload or commit this file.")
     args=parser.parse_args()
+    if args.jsonl:
+        protected = [
+            "vocabulary.json", "word-families.json", "schemas/dataset-assertion.schema.json",
+            "linguabase-semantic-normalization/semantic-preview.json",
+            "linguabase-semantic-normalization/semantic-review-queue.json",
+            "linguabase-semantic-normalization/semantic-preview.md",
+        ]
+        try:
+            args.jsonl = str(ensure_distinct_output_path(args.jsonl, protected))
+        except ValueError as error:
+            parser.error(str(error))
     if args.self_test:
         self_test()
         return

@@ -503,3 +503,6 @@ Third-party notice review was expanded: the active notices also lack the separat
 
 
 Linguabase semantic normalization run 49054718821 passed with 3,122,884 schema-valid assertions and zero failures. It contains 3,068,491 graph-eligible antonym, ranked-association and sense-association assertions plus 54,393 separate sense-label assertions. The review queue remains 27,577 locator/hash-only items; no lexical content was included in the artifact.
+
+
+A machine-readable legacy third-party source manifest now pins the reviewed upstream revisions for the word-frequency, dictionary, syllable, POS and WordNet sources. Its validator enforces that missing notices, uncertain dictionary data rights and WordNet release-version discrepancies remain explicit. CI validation was added; this manifest does not grant licence clearance.

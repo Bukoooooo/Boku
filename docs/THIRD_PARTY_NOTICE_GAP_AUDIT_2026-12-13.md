@@ -198,3 +198,20 @@ Evidence:
 - [Google Books Ngram Viewer official information and release notes](https://books.google.com/ngrams/info)
 
 This is a source-terms evidence update, not legal advice or a blanket clearance of other datasets.
+
+
+## Current-state reconciliation after syllpos rights correction (2026-12-13)
+
+The earlier machine-readable notice/rights table in this audit is a historical snapshot and is superseded for `syllpos` by the later Brown Corpus source-chain finding above and the current legacy manifest. The current disposition is:
+
+| Source | Current rights state | Current notice state |
+|---|---|---|
+| top-english-wordlists | `notice_present` | present |
+| Simple English Dictionary | `data_chain_rights_confirmation_required` | present |
+| Tushar Dictionary | `data_chain_rights_confirmation_required` | present |
+| pysyllables | `notice_present` | present |
+| CMU Pronouncing Dictionary | `notice_present` | present |
+| syllpos / Brown-derived wordlists | `data_chain_rights_confirmation_required` | present |
+| wordnet-db | `release_version_reconciliation_required` | present |
+
+The `syllpos` validator expectation and every test fixture that asserts its rights disposition now use the data-chain confirmation gate. This corrects a stale test-fixture expectation left behind after the status change; it does not alter the status back to `notice_present`. The MIT code notice remains present, while the Brown-derived data rights remain unresolved.

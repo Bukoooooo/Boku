@@ -233,7 +233,7 @@ Both schemas are validated by fixture tests in `research/datasets/test_resource_
 
 ## Deterministic candidate graph packaging contract (2026-12-13)
 
-A local-only builder is implemented in `research/datasets/build_candidate_graph.py`. It groups only exact matches on assertion kind, normalized endpoints, endpoint language, Boku POS, available sense IDs, full relation payload, direction and validation status. Directional edges preserve orientation; symmetric edges canonicalize endpoint metadata together. Derivation, inflection, broad family, semantic and etymological edges remain distinct. Candidate and review statuses remain separate.
+A local-only builder is implemented in `research/datasets/build_candidate_graph.py`. It groups only exact matches on assertion kind, source surface and normalized endpoint forms, endpoint language, Boku POS, available sense IDs, full relation payload, direction and validation status. Directional edges preserve orientation; symmetric edges canonicalize endpoint metadata together. Derivation, inflection, broad family, semantic and etymological edges remain distinct. Candidate and review statuses remain separate.
 
 Each graph edge retains all contributing source assertion IDs, source row locators/hashes, dataset versions, licenses, attribution IDs and lineage groups. Independent evidence is counted by distinct lineage group, not by dataset ID or row count. The builder rejects conflicting payloads sharing an assertion ID and never approves edges.
 

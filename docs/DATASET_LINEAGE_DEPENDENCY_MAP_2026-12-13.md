@@ -100,3 +100,7 @@ These candidates strengthen, but do not replace, the lineage declarations above.
 ## CogNet NonCommercial dependency propagation (2026-12-14)
 
 MorphyNet's derivation enrichment used CogNet as evidence and the authors report a non-zero English increase. CogNet v2 declares CC BY-NC-SA 4.0; MorphyNet declares CC BY-SA 3.0. The MorphyNet TSV does not expose row-level provenance. The UniMorph derivation file is a near-copy/reformat of MorphyNet, so it shares the same possible dependency. Fixie is a dependent segmentation resource derived from MorphyNet and must be assessed for propagation, but not assumed to contain the same CogNet-derived rows. Keep these lineages separate from UniMorph inflection/segmentation and from MorphoSeg's independent Wiktionary/Zenodo lineage. LIC-14 remains open; see `docs/MORPHYNET_COGNET_NONCOMMERCIAL_SHAREALIKE_DEPENDENCY_REVIEW_2026-12-14.md`.
+
+## MorphyNet Wiktionary extractor source gap (2026-12-14)
+
+The MorphyNet paper points to `kbatsuren/WiktConv` as the Wiktionary extractor, but the public GitHub repository currently returns not found and no public repository is found. The MorphyNet data repository contains data files, not the extractor. The exact historical Wiktionary dump/revision and extraction rules remain unknown. This blocks a reproducible Wiktionary-only baseline for isolating CogNet-enriched derivations; see `docs/MORPHYNET_COGNET_NONCOMMERCIAL_SHAREALIKE_DEPENDENCY_REVIEW_2026-12-14.md` and LIC-14.

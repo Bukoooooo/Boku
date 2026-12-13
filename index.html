@@ -2199,6 +2199,38 @@ body.layout-hybrid>header #settingsToggle .settings-icon{
  }
 }
 
+
+/* Mobile Browse cleanup and pagination */
+@media(max-width:600px){
+ header .header-inner>p{display:none!important}
+ body.mobile-browse-active #layoutSidePanel{display:none!important}
+}
+#wordPagination{
+ display:flex!important;align-items:center;justify-content:space-between;gap:10px;
+ margin:12px 0;padding:10px 12px;background:var(--panel);
+ border:1px solid var(--line);border-radius:12px
+}
+#wordPagination button{min-height:38px;padding:7px 12px}
+#wordPagination button:disabled{opacity:.4;cursor:default}
+#pageInfo{flex:1;text-align:center}
+.browse-selectable-word{
+ display:flex;align-items:center;gap:10px;min-width:0;
+ padding:8px 10px;background:var(--panel);border:1px solid var(--line);
+ border-radius:11px
+}
+.browse-selectable-word .browse-word-tile{
+ flex:1;min-height:38px;padding:5px 4px;border:0;background:transparent
+}
+.browse-selectable-word .browse-word-tile:hover{background:transparent}
+.browse-word-select{display:flex;align-items:center;gap:5px;flex:0 0 auto;
+ color:var(--muted);font-size:12px;white-space:nowrap}
+.browse-word-select input{width:19px;height:19px;min-height:19px;padding:0;margin:0;accent-color:var(--accent)}
+@media(max-width:600px){
+ #wordPagination{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));z-index:10}
+ .browse-selectable-word{gap:7px;padding:7px 8px}
+ .browse-word-select{font-size:11px}
+}
+
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
@@ -2246,7 +2278,7 @@ body.layout-hybrid>header #settingsToggle .settings-icon{
  <div id="wordHistoryList" class="word-history-list"><p class="word-history-empty">Words you open will appear here, newest first.</p></div><div class="word-history-actions"><button type="button" id="toggleWordHistory" class="hidden">Show all history</button></div>
 </section>
 </div></div><section id="wordBrowsePanel" class="word-browse-panel hidden" aria-label="Word search and category results">
-<div class="browse-heading"><h2 id="browseTitle">Browse words</h2><select id="wireframeCategory" aria-label="Choose vocabulary category"><option value="all">All vocabulary</option><option value="1">Foundations</option><option value="2">Everyday</option><option value="3">Challenging</option><option value="4">Advanced</option><option value="5">Expert</option><option value="favorites">Favorites</option><option value="custom">My added words</option></select><button type="button" id="browseHome">← Back to Home</button></div><div class="summary" id="summary"></div><div class="collection-toolbar"><strong><span id="collectionSelectionCount">0</span> words selected</strong><button type="button" id="collectionSelectPage">Select page</button><button type="button" id="collectionClearSelection">Clear selection</button><button type="button" id="collectionAddSelected" class="primary" disabled>Add selected to collection</button></div>
+<div class="browse-heading"><h2 id="browseTitle">Browse words</h2><select id="wireframeCategory" aria-label="Choose vocabulary category"><option value="all">All vocabulary</option><option value="1">Foundations</option><option value="2">Everyday</option><option value="3">Challenging</option><option value="4">Advanced</option><option value="5">Expert</option><option value="favorites">Favorites</option><option value="custom">My added words</option></select></div><div class="summary" id="summary"></div><div class="collection-toolbar"><strong><span id="collectionSelectionCount">0</span> words selected</strong><button type="button" id="collectionSelectPage">Select page</button><button type="button" id="collectionClearSelection">Clear selection</button><button type="button" id="collectionAddSelected" class="primary" disabled>Create list from selected</button></div>
  <nav id="wordPagination" class="pagination" aria-label="Vocabulary pages">
   <button id="prevPage" type="button">← Previous</button>
   <span id="pageInfo" class="small" aria-live="polite"></span>
@@ -5501,7 +5533,7 @@ if ('serviceWorker' in navigator) {
 <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile navigation">
  <button type="button" data-target="tabWords" class="active" aria-label="Home"><span class="nav-icon">⌂</span><span>Home</span></button>
  <button type="button" data-target="tabTopics" aria-label="Vocabulary Topics"><span class="nav-icon">▦</span><span>Topics</span></button>
- <button type="button" data-target="tabBrowse" aria-label="Search"><span class="nav-icon">⌕</span><span>Search</span></button>
+ <button type="button" data-target="tabBrowse" aria-label="Browse"><span class="nav-icon">⌕</span><span>Browse</span></button>
  <button type="button" data-target="tabPartPractice" aria-label="Suffix and Prefix Practice List"><span class="nav-icon">✎</span><span>Practice</span></button>
  <button type="button" id="mobileMoreToggle" aria-expanded="false" aria-controls="mobileMorePanel"><span class="nav-icon">☰</span><span>More</span></button>
 </nav>

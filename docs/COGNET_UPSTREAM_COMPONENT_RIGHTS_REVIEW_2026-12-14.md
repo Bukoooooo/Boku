@@ -92,3 +92,7 @@ Questions for counsel include whether the relevant CogNet/UKC/PanLex material is
 ## Disposition
 
 CogNet v2's use of UKC and PanLex, and its additional Wiktionary/Etymological WordNet evidence, is confirmed by its 2021 paper. The exact UKC/PanLex snapshots and component permissions remain unresolved. Keep this as a transitive rights-chain issue for qualified review; do not assign a blanket legal effect to all CogNet or MorphyNet rows.
+
+## CogNet v2 licence and MorphyNet downstream-use finding (2026-12-14)
+
+The public CogNet repository's 2021 README explicitly declares CC BY-NC-SA 4.0. The 2021-03-21 CogNet-v2.0.zip archive is present in the repository history, and the 2021-08-12 README describes v2 as 8.1M cognates across 338 languages. MorphyNet's paper uses CogNet as evidence for derivation enrichment and reports a 3% increase for English, while MorphyNet's README declares CC BY-SA 3.0. The precise CogNet archive used and the legal effect of using it as inference evidence remain unresolved. See `docs/MORPHYNET_COGNET_NONCOMMERCIAL_SHAREALIKE_DEPENDENCY_REVIEW_2026-12-14.md`; LIC-14 remains open.

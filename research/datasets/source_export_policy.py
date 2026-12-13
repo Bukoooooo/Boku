@@ -1,7 +1,7 @@
-"""Explicit source-and-relation release gates for local graph assertion JSONL."""
+"""Explicit source/relation gates for local graph export and fingerprints."""
 
-# This policy applies only to normalize_dataset_assertions.py. Sources handled
-# by dedicated normalizers (notably Etymology-DB) have separate release gates.
+# These gates apply only to normalize_dataset_assertions.py. Dedicated
+# normalizers (notably Etymology-DB) retain separate release policies.
 GRAPH_ASSERTION_KINDS = {
     "derivation", "inflection", "family_candidate", "semantic_relation",
 }
@@ -15,9 +15,14 @@ ALLOWED_DATASET_ASSERTIONS = {
 
 
 def jsonl_export_allowed(dataset_id, assertion_kind):
-    """Allow only audited dataset/kind pairs; deny unknowns and malformed inputs."""
+    """Allow only audited dataset/kind pairs; deny unknown and malformed inputs."""
     if not isinstance(dataset_id, str) or not isinstance(assertion_kind, str):
         return False
     if assertion_kind not in GRAPH_ASSERTION_KINDS:
         return False
     return assertion_kind in ALLOWED_DATASET_ASSERTIONS.get(dataset_id, ())
+
+
+def aggregate_fingerprint_allowed(dataset_id, assertion_kind):
+    """Allow fingerprints only for the same audited pairs as graph JSONL."""
+    return jsonl_export_allowed(dataset_id, assertion_kind)

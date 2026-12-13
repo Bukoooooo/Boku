@@ -1,6 +1,6 @@
 import unittest
 import json
-from research.datasets.validate_legacy_source_manifest import validate, NOTICE_MARKERS, reject_duplicate_json_keys
+from research.datasets.validate_legacy_source_manifest import validate, NOTICE_MARKERS, EXPECTED_SOURCE_IDENTITY, reject_duplicate_json_keys
 
 def valid_source(sid,status="notice_present"):
  licenses={"top_english_wordlists":"CC BY 3.0",
@@ -8,8 +8,9 @@ def valid_source(sid,status="notice_present"):
            "pysyllables":"MIT",
            "cmudict":"Carnegie Mellon University redistribution licence (custom terms)",
            "syllpos":"MIT","wordnet_db":"Princeton WordNet licence"}
- return {"id":sid,"name":sid,"repository":"https://example.invalid/repo",
-         "reviewed_revision":"a"*40,"license":licenses[sid],"license_evidence":"verified",
+ repository,revision=EXPECTED_SOURCE_IDENTITY[sid]
+ return {"id":sid,"name":sid,"repository":repository,
+         "reviewed_revision":revision,"license":licenses[sid],"license_evidence":"verified",
          "use_in_boku":"fixture","rights_status":status,"notice_status":"present","notes":["fixture note"]}
 
 class LegacySourceManifestTests(unittest.TestCase):
@@ -27,6 +28,27 @@ class LegacySourceManifestTests(unittest.TestCase):
             "wordnet_db":"release_version_reconciliation_required"}
   data={"schema_version":"1.0.0","sources":[valid_source(x,statuses[x]) for x in ids]}
   self.assertEqual(validate(data,self.fixture_notices()),[])
+
+ def test_all_seven_upstream_repositories_and_revisions_are_pinned(self):
+  ids=["top_english_wordlists","simple_english_dictionary","tushar_dictionary",
+       "pysyllables","cmudict","syllpos","wordnet_db"]
+  statuses={"top_english_wordlists":"notice_present",
+            "simple_english_dictionary":"data_chain_rights_confirmation_required",
+            "tushar_dictionary":"data_chain_rights_confirmation_required",
+            "pysyllables":"notice_present","cmudict":"notice_present",
+            "syllpos":"notice_present","wordnet_db":"release_version_reconciliation_required"}
+  data={"schema_version":"1.0.0",
+        "sources":[valid_source(x,statuses[x]) for x in ids]}
+  for source in data["sources"]:
+   sid=source["id"]
+   original=source["repository"]
+   source["repository"]="https://example.invalid/replaced"
+   self.assertTrue(any("{}: repository differs".format(sid) in e for e in validate(data,self.fixture_notices())))
+   source["repository"]=original
+   original=source["reviewed_revision"]
+   source["reviewed_revision"]="0"*40
+   self.assertTrue(any("{}: reviewed_revision differs".format(sid) in e for e in validate(data,self.fixture_notices())))
+   source["reviewed_revision"]=original
 
  def test_all_seven_human_readable_licences_are_pinned(self):
   ids=["top_english_wordlists","simple_english_dictionary","tushar_dictionary",

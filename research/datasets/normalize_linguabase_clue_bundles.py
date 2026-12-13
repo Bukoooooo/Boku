@@ -4,7 +4,10 @@ from __future__ import annotations
 import argparse, hashlib, json, os, re
 from collections import Counter
 from pathlib import Path
-from research.datasets.safe_output_path import ensure_distinct_output_paths
+try:
+    from research.datasets.safe_output_path import ensure_distinct_output_paths
+except ModuleNotFoundError:
+    from safe_output_path import ensure_distinct_output_paths
 
 REVISION="7251b0194967b607fb8126efce2d09b7c068e7ca"
 REPO="Gwizdo/Boku-Datasets"

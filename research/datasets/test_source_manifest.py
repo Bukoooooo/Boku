@@ -1,6 +1,6 @@
 import json, unittest
 from pathlib import Path
-from research.datasets.validate_source_manifest import validate_manifest
+from research.datasets.validate_source_manifest import validate_manifest, reject_duplicate_json_keys
 
 MANIFEST=Path("data/research/dataset_source_manifest_2026-12-12.json")
 
@@ -10,6 +10,11 @@ class SourceManifestTests(unittest.TestCase):
 
     def test_checked_in_manifest_passes(self):
         self.assertEqual(validate_manifest(self.data),[])
+
+    def test_duplicate_json_keys_are_rejected_at_nested_levels(self):
+        with self.assertRaisesRegex(ValueError,"Duplicate JSON object key"):
+            json.loads('{"sources":[{"id":"a","nested":{"status":"pending","status":"approved"}}]}',
+                       object_pairs_hook=reject_duplicate_json_keys)
 
     def test_non_object_manifest_is_reported_without_exception(self):
         self.assertEqual(validate_manifest([]),["Manifest must be a JSON object."])

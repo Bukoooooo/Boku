@@ -100,3 +100,8 @@ The eight-source validator now pins the private Hugging Face repository name, ex
 ## Notice-file CI trigger coverage (2026-12-13)
 
 A workflow trigger audit found that the legacy notice validator ran when its manifest, validator or tests changed, but not when `THIRD_PARTY_NOTICES.md` itself changed. That left a gap where an edit could remove a required notice marker without automatically running the check. The legacy workflow now includes `THIRD_PARTY_NOTICES.md` in its push path filters. The workflow triggered on the workflow-file change and passed [run 49097233017](https://github.com/Bukoooooo/Boku/actions/runs/49097233017), including all 10 tests. Future notice-file edits on this research branch will trigger the validator. This is CI coverage, not a change to notice content or rights status.
+
+
+## Legacy rights/notice disposition pinning (2026-12-13)
+
+The legacy validator now pins both `rights_status` and `notice_status` for all seven sources. In particular, the two Dropbox-origin dictionary repositories remain gated for data-chain rights confirmation, and WordNet remains gated for its data-release/notice-version reconciliation. Regression tests attempt to change every source's rights or notice disposition and require validation failure. The corrected workflow [49097385693](https://github.com/Bukoooooo/Boku/actions/runs/49097385693) passed all 11 tests. An initial test fixture mutation used `notice_present` for a source already carrying that status; the fixture was corrected to a genuinely different allowed status and the rerun passed. No source rights were cleared.

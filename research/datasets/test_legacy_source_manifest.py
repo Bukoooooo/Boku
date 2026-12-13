@@ -24,7 +24,7 @@ class LegacySourceManifestTests(unittest.TestCase):
             "simple_english_dictionary":"data_chain_rights_confirmation_required",
             "tushar_dictionary":"data_chain_rights_confirmation_required",
             "pysyllables":"notice_present",
-            "cmudict":"notice_present","syllpos":"notice_present",
+            "cmudict":"notice_present","syllpos":"data_chain_rights_confirmation_required",
             "wordnet_db":"release_version_reconciliation_required"}
   data={"schema_version":"1.0.0","sources":[valid_source(x,statuses[x]) for x in ids]}
   self.assertEqual(validate(data,self.fixture_notices()),[])

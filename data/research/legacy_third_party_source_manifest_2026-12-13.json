@@ -57,7 +57,8 @@
         "The Dropbox data.7z archive is referenced in the source code and repackaging README, but its bytes and hash were not independently verified. Keep the entire dictionary data chain gated.",
         "Recovered the deleted Tushar words.txt from its initial commit. Its 4,862,976-byte blob SHA exactly matches dwyl/english-words words.txt at revision 37e6fe53d6a3c14f5a2864285f82f1cacc74915f. The dwyl README traces the list to InfoChimps Moby Word II / Grady Ward and says copyright remains with the original source.",
         "InfoChimps metadata records a public-domain grant from Grady Ward and a Project Gutenberg request to include the full header or schema credit. The Tushar copy omits the Moby/Project Gutenberg header; preserve this as an unresolved attribution/rights condition pending qualified review.",
-        "The original Tushar initial commit co-locates exp.py and words.txt; exp.py is byte-identical to the later data_maker.py. This proves the recovered wordlist was present alongside the generator that reads it, though the generation-time NLTK corpus archive remains unpinned."
+        "The original Tushar initial commit co-locates exp.py and words.txt; exp.py is byte-identical to the later data_maker.py. This proves the recovered wordlist was present alongside the generator that reads it, though the generation-time NLTK corpus archive remains unpinned.",
+        "Count reconciliation remains open: recovered words.txt contains 466,547 entries, while the InfoChimps ICSS description identifies 354,984 single words and the Moby header lists additional word categories. The original InfoChimps spreadsheet/archive was not retrieved to explain the difference."
       ],
       "notice_status": "present",
       "generator_script": "https://github.com/tusharlock10/Dictionary/blob/feb3a96c0c32c82bf24d633f628e18839d88a3e6/data_maker.py",
@@ -100,7 +101,8 @@
         "source_blob_sha": "57afd41899b593a8795d6fd3c798266bca0ccea4",
         "upstream_description": "dwyl README traces the list to InfoChimps 'Word List - 350,000+ Simple English Words', itself described in InfoChimps metadata as Moby Word II / Moby Words II by Grady Ward.",
         "upstream_rights_evidence": "InfoChimps metadata states that the Moby documentation/software/database are public-domain material by grant from Grady Ward in January 2001, and records a Project Gutenberg request to include the full header file or the schema credit. The dwyl repository also contains the Moby Word II Project Gutenberg header and credits.",
-        "rights_caveat": "The exact Tushar words.txt bytes are proven identical to the pinned dwyl file, but the Tushar source does not preserve the Moby/Project Gutenberg header. The scope of the public-domain grant and any applicable Project Gutenberg header/attribution conditions require qualified review before redistribution."
+        "rights_caveat": "The exact Tushar words.txt bytes are proven identical to the pinned dwyl file, but the Tushar source does not preserve the Moby/Project Gutenberg header. The scope of the public-domain grant and any applicable Project Gutenberg header/attribution conditions require qualified review before redistribution.",
+        "upstream_count_note": "The recovered Tushar/dwyl words.txt has 466,547 non-empty entries. The pinned InfoChimps ICSS metadata describes 354,984 single words and the Moby Word II header separately lists additional categories such as compounds, acronyms, names and crossword entries. The original InfoChimps spreadsheet/archive payload was not available for an exact row-by-row comparison, so do not claim that the 466,547-entry extracted file is identical to the 354,984-entry single-word subset."
       },
       "generation_snapshot": {
         "repository": "https://github.com/tusharlock10/Dictionary",

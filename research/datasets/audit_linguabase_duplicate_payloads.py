@@ -7,6 +7,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 import pyarrow.parquet as pq
 from huggingface_hub import hf_hub_download
+try:
+    from research.datasets.linguabase_duplicate_payload_logic import analyze_duplicate_group
+except ModuleNotFoundError:
+    from linguabase_duplicate_payload_logic import analyze_duplicate_group
 REPO="Gwizdo/Boku-Datasets"
 HF_REVISION="7251b0194967b607fb8126efce2d09b7c068e7ca"
 TOKEN=os.environ.get("HF_TOKEN")
@@ -46,31 +50,12 @@ def audit(name,path,key_columns,value_columns):
     dup={k:v for k,v in groups.items() if len(v)>1}
     fields=Counter(); classes=Counter(); list_stats=Counter(); scalar_stats=Counter(); queue=[]
     for key,rows in dup.items():
-        diff=[]
-        for field in value_columns:
-            if len({digest(r["payload"].get(field)) for r in rows})>1:
-                fields[field]+=1; diff.append(field); values=[r["payload"].get(field) for r in rows]
-                if all(isinstance(x,list) for x in values):
-                    normed=[{canonical(v) for v in x} for x in values]
-                    shared=set.intersection(*normed) if normed else set()
-                    union=set.union(*normed) if normed else set()
-                    list_stats[field+"_groups_differ"]+=1
-                    list_stats[field+"_groups_with_intersection"]+=bool(shared)
-                    list_stats[field+"_shared_items_total"]+=len(shared)
-                    list_stats[field+"_union_items_total"]+=len(union)
-                else: scalar_stats[field+"_groups_differ"]+=1
-        if not diff: classes["identical_payload"]+=1
-        elif all(isinstance(rows[0]["payload"].get(f),list) for f in diff): classes["list_only_conflict"]+=1
-        elif all(not isinstance(rows[0]["payload"].get(f),list) for f in diff): classes["scalar_only_conflict"]+=1
-        else: classes["mixed_conflict"]+=1
-        group_hash=digest({"table":name,"key_columns":key_columns,"key":key,"row_hashes":sorted(r["row_hash"] for r in rows)})
-        reason=("Multiple topic-group records share a headword/sense key; preserve each source row as a separate group candidate and do not collapse by headword/sense."
-                if name=="topics" else
-                "Duplicate payload group retained; inspect private source rows before reconciliation.")
-        for r in rows:
-            queue.append({"dataset_id":"linguabase","source_file":path,"source_record_locator":f"row:{r['row']}",
-              "source_record_hash":r["row_hash"],"duplicate_group_hash":group_hash,
-              "reason":reason,"status":"needs_review"})
+        result=analyze_duplicate_group(name,path,key_columns,key,rows,value_columns)
+        classes[result["classification"]]+=1
+        fields.update(result["differing_fields"])
+        list_stats.update(result["list_metrics"])
+        scalar_stats.update(result["scalar_metrics"])
+        queue.extend(result["queue"])
     return {"target_rows":target_rows,"unique_target_keys":len(groups),"duplicate_keys":len(dup),
       "duplicate_rows":sum(len(v) for v in dup.values()),"duplicate_rows_beyond_first":sum(len(v)-1 for v in dup.values()),
       "max_rows_per_key":max((len(v) for v in dup.values()),default=1),"conflict_classes":dict(sorted(classes.items())),

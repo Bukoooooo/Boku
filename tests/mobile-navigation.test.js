@@ -23,6 +23,9 @@ test('mobile navigation keeps four primary tabs at the top and remaining tools i
   }
   assert.match(html, /data-mobile-action="add"/, 'Add Word is accessible from the bottom bar');
   assert.match(html, /data-mobile-action="settings"/, 'Settings is accessible from the bottom bar');
+  assert.match(html, /data-mobile-target="tabBuild" aria-label="Prefixes and Suffixes"/, 'the bottom destination uses its actual Prefixes and Suffixes name');
+  assert.match(html, /header \.header-search-row\{\s*display:flex!important/, 'the mobile dictionary search row is restored');
+  assert.match(html, /header \.header-word-search\{\s*display:block!important/, 'the dictionary search input is visible on mobile');
   assert.match(html, /#layoutSidePanel,\.layout-side-panel\{display:none!important/, 'the mistaken Study Tools dock is removed');
   assert.match(html, /#mobileBottomNav\.mobile-bottom-nav\{\s*display:grid!important/, 'the bottom bar is visible on mobile');
   assert.match(html, /if\(button\.dataset\.mobileAction==='add'\)/, 'Add Word invokes the existing Add Word control');

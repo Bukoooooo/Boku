@@ -1,0 +1,24 @@
+name: Relation-pair artifact reconciliation tests
+
+on:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/compare_relation_pair_artifacts.py"
+      - "research/datasets/test_relation_pair_artifacts.py"
+      - ".github/workflows/relation-pair-artifact-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run hash-only artifact comparison tests
+        run: python -m unittest research.datasets.test_relation_pair_artifacts -v

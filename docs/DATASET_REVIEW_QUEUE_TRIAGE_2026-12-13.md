@@ -147,7 +147,7 @@ The dedicated hash-only audit passed in workflow run `49057054621` against pinne
 - Core: 18 duplicate-key groups contain exact repeated definition text (18 excess rows). These can be recognized deterministically as exact duplicate payloads, while retaining every source locator and provenance record.
 - Core: 1,289 groups contain multiple distinct normalized definition texts. These may be separate senses or alternative definitions, not necessarily errors. The source table has no sense key in this audit, so do not select, union or merge these definitions automatically.
 - Full fallback: all 57 repeated word-key groups contain multiple distinct definitions. They remain withheld from fallback.
-- Normalization-equivalent variants (case/whitespace-only definition variants) were zero in both tiers.
+- Normalization-equivalent variants (case/whitespace-only definition variants) were zero in both tiers. The artifact contains 1,364 duplicate-key groups and 2,756 row locators across core and full fallback, with only SHA-256 hashes and source locators; it has no word or definition text.
 - The 99 full-only target words divide into 42 with exactly one row (eligible for the existing unique fallback policy) and 57 with multiple rows (withheld).
 - This reconciles the existing 9,587 unique core words plus 42 unique full-only fallback words, for 9,629 expected definition output words. The 1,307 duplicated core keys and 57 duplicate full-only keys remain review-only.
 

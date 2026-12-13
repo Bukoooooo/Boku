@@ -65,3 +65,6 @@ The 17,176 clue-bundle review rows are broader than the earlier 15,295-item clue
 ## Integrated graph audit result
 
 Run `49058667667` passed. The aggregate graph contains 3,982,766 unique exact edges: 3,973,513 candidate-status and 9,253 review-status (2,180 conflict, 7,073 insufficient evidence). Zero edges were accepted/rejected, and no exact cross-source edge overlap was found. All edges currently have one source dataset and one lineage. CatVar remains excluded pending OSL 1.1 review. See `docs/CANDIDATE_GRAPH_AGGREGATE_AUDIT_2026-12-13.md`. These are research counts, not an approved import total.
+
+
+**Integrated graph audit:** [run 49058667667](https://github.com/Bukoooooo/Boku/actions/runs/49058667667) passed all normalization, graph aggregation and overlap comparison steps. It reports 3,982,766 unique exact edges, of which 9,253 remain conflict/insufficient-evidence review edges. Full metrics are in [`CANDIDATE_GRAPH_AGGREGATE_RESULTS_2026-12-13.md`](CANDIDATE_GRAPH_AGGREGATE_RESULTS_2026-12-13.md). The aggregate artifact contains no lexical forms or source payloads.

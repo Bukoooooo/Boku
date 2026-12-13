@@ -32,7 +32,10 @@ test('mobile navigation keeps four primary tabs at the top and remaining tools i
   assert.match(html, /header \.header-nav \.navtabs-main\{[^}]*flex-wrap:wrap!important[^}]*justify-content:center!important/, 'the mobile top navigation wraps and stays centered as a group');
   assert.match(html, /#layoutSidePanel,\.layout-side-panel\{display:none!important/, 'the mistaken Study Tools dock is removed');
   assert.match(html, /#mobileBottomNav\.mobile-bottom-nav\{\s*display:grid!important/, 'the bottom bar is visible on mobile');
-  assert.doesNotMatch(html, /data-mobile-action="add"/, 'Add Word is not in the mobile bottom navigation');
+  const bottomStart = html.indexOf('<nav id="mobileBottomNav"');
+  const bottomEnd = html.indexOf('</nav>', bottomStart);
+  const bottomNav = html.slice(bottomStart, bottomEnd);
+  assert.doesNotMatch(bottomNav, /data-mobile-action="add"/, 'Add Word is not in the mobile bottom navigation');
   assert.match(html, /grid-template-columns:repeat\(5,minmax\(0,1fr\)\)!important/, 'the five remaining bottom items share the bar evenly');
   assert.match(html, /header \.header-nav\{\s*display:flex!important;align-items:center!important;justify-content:center!important/, 'the mobile navigation container itself is centered');
   assert.match(html, /header \.header-nav \.navtabs-main\{[\s\S]*?width:fit-content!important;max-width:100%!important;min-width:0!important;\s*margin:0 auto!important;gap:8px!important;overflow:visible!important/, 'the tab group has a centered intrinsic width');

@@ -1,0 +1,50 @@
+# Boku dataset research final gate audit
+
+Date: 2026-12-13  
+Branch: `research/dataset-integration-2026-12-12`  
+Scope: verify the ten automated research-completion gates in `DATASET_RESEARCH_COMPLETION_CRITERIA_2026-12-13.md`. This audit does not resolve owner, legal, editorial or production decisions.
+
+## Gate results
+
+| # | Completion gate | Result | Evidence and boundary |
+|---:|---|---|---|
+| 1 | Eight-source inventory | PASS | Pinned private source snapshot `7251b0194967b607fb8126efce2d09b7c068e7ca`; manifest CI passed in run 49063772977. The inventory and research log record file counts, formats, schemas, source docs, row counts, licences, attribution and lineage. |
+| 2 | Source-specific audits | PASS | Every source feature has a completed audit/preview or an explicit exclusion. Evidence includes Etymology-DB normalization, Linguabase semantic/definition/clue/group previews, Morphoseg historical-file provenance, Fixie/MorphoSeg role review, MorphyNet/UniMorph relation analysis, UniMorph malformed-row audit, Open English WordNet exact-release verification, and CatVar's documented OSL-1.1 exclusion. |
+| 3 | Typed normalization | PASS | Versioned assertion schema and adapters preserve derivation, inflection, segmentation, morpheme entries, definitions, etymology, semantic relations, sense labels, POS assertions and broad family candidates as distinct types. Direction, POS, sense IDs, source locators/hashes, licence, attribution and lineage are retained. Fixture suites passed. |
+| 4 | Deterministic reconciliation | PASS | Exact graph identity, duplicate-payload classification, endpoint-form hashes, ordered/unordered relation-pair comparisons and shared-lineage accounting are implemented and tested. Strict typed overlap and broader endpoint overlap are explicitly distinguished. |
+| 5 | Integrated graph verification | PASS | Integrated run 49061565381 completed all normalization, graph, endpoint comparison, relation-pair comparison and artifact upload steps successfully. Current graph: 4,628,037 unique edges; 3,973,513 candidate and 654,524 review-only; zero accepted/rejected. |
+| 6 | Quality and uncertainty accounting | PASS | Review index, detailed triage, action register, decision register and private-source review protocol account for unresolved source rows, reason codes, locator/hash evidence, safe dispositions and required reviewer/owner roles. Queues remain open; this gate requires transparent accounting, not fabricated resolution. |
+| 7 | Licence and provenance documentation | PASS | Per-source licence and attribution inventory, lineage map, compatibility review, third-party notice gap audit and per-assertion provenance are documented. CatVar, CC BY-SA and legacy corpus rights questions remain explicit release blockers, not assumed clearances. |
+| 8 | Privacy and reproducibility | PASS | Source-manifest validation passed. Current integrated graph artifact and earlier definition/clue/group artifacts were downloaded and inspected. The current graph artifact has exactly three aggregate JSON files, no lexical forms or raw payloads, and its reported SHA-256 digest was independently verified. Arithmetic checks passed for input, edge status, assertion-kind, dataset, lineage and licence totals. |
+| 9 | Consolidated reporting | PASS | Eight-source synthesis, current graph report, relation-pair report, feature-to-source map, queue index, lineage map, licensing review and completion criteria are published and cross-linked. |
+| 10 | Branch isolation | PASS | All research changes were committed to `research/dataset-integration-2026-12-12`. No research merge, rebase, deployment, production import or `main` write was performed. The branch remains intentionally divergent from `main`; current divergence is recorded in the progress report. |
+
+## Current integrated graph arithmetic
+
+The inspected artifact from run 49061565381 reports:
+
+- 4,685,550 input assertions = 18,965 skipped structural/non-edge assertions + 4,666,585 edge assertions.
+- 4,628,037 unique edges = 3,973,513 candidate + 654,524 review-only.
+- 4,628,037 unique edges reconcile across assertion-kind, source-dataset, source-lineage and licence-partition totals.
+- Accepted edges: 0. Rejected edges: 0.
+- Raw lexical forms exported: false. Raw source payloads exported: false. Automatic approval: false. Production import: false.
+- Artifact SHA-256: `c5a449abe2855000ce60da6c37e8d9aed03c7265994611f4ed58ab88131a929a`.
+
+The candidate count is unchanged from the pre-preservation baseline. The current graph adds 645,271 unique review-only edges by preserving uncertain semantic assertions. This is intentional and does not imply approval.
+
+## What remains open after the automated research gates pass
+
+These are substantive decisions/reviews, not failed CI gates:
+
+1. **Lexical and linguistic review:** unresolved locator/hash-only queues across definitions, Etymology-DB, Linguabase semantic relations, duplicate payloads, clues, derivation and segmentation.
+2. **Audience/content review:** all 60,097 clue bundles and 465,485 group resources remain review-only and must not be learner-facing without approval.
+3. **Rights and distribution:** confirm the intended Boku distribution model; obtain qualified review of CC BY-SA 3.0 and CatVar OSL 1.1 treatment; confirm the Dropbox-origin Simple English corpus rights and WordNet version/notice discrepancy.
+4. **Product-owner decisions:** approve learner-facing relation taxonomy, decide how broad family candidates are presented, choose Boku's own code licence if any, and explicitly authorize any production import, merge or deployment.
+
+No automated result can substitute for these decisions. They remain visible in the human decision and action registers.
+
+## Completion interpretation
+
+All ten automated research-completion gates pass at this snapshot. This means the research pipeline, analysis, reconciliation, privacy controls and reporting are complete enough to hand over for controlled human/legal/product review. It does **not** mean all queued source rows have been linguistically reviewed, that source data is rights-cleared, or that Boku is production-ready.
+
+The overall project progress estimate therefore remains separate from automated research-gate completion. See `docs/DATASET_INTEGRATION_PROGRESS_2026-12-12.md` for the project-level estimate and `docs/DATASET_RESEARCH_COMPLETION_CRITERIA_2026-12-13.md` for the separate approval states.

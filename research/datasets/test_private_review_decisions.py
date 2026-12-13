@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from datetime import datetime, timezone
 
-from research.datasets.validate_private_review_decisions import validate_decisions
+from research.datasets.validate_private_review_decisions import validate_decisions, strict_json_loads
 
 
 SCHEMA = json.loads(Path("schemas/human-review-decision.schema.json").read_text(encoding="utf-8"))
@@ -31,6 +31,10 @@ def valid_record():
 
 
 class PrivateReviewDecisionTests(unittest.TestCase):
+    def test_strict_json_loader_rejects_nested_duplicate_keys(self):
+        with self.assertRaisesRegex(ValueError, "duplicate JSON object key"):
+            strict_json_loads('{"outer":{"status":"accepted","status":"rejected"}}')
+
     def test_valid_record_emits_aggregate_counts_only(self):
         record = valid_record()
         summary, errors = validate_decisions([record], SCHEMA)

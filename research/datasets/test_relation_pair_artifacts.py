@@ -10,7 +10,8 @@ class RelationArtifactComparisonTests(unittest.TestCase):
         general={
             "hash_algorithm":"sha256","source_revision":"rev",
             "typed_pair_hashes_by_source":{"morphynet":[H1,H2],"catvar":[H3]},
-            "endpoint_pair_hashes_by_source":{"morphynet":[H2,H3],"catvar":[H3]}
+            "endpoint_pair_hashes_by_source":{"morphynet":[H2,H3],"catvar":[H3]},
+            "lineage_group_by_source":{"morphynet":"shared-lineage","catvar":"shared-lineage"}
         }
         etymology={
             "hash_algorithm":"sha256","english_to_english_only":True,
@@ -27,6 +28,8 @@ class RelationArtifactComparisonTests(unittest.TestCase):
         self.assertEqual(report["review_only_endpoint_pair_overlap"],1)
         cross=compare(general,etymology)["cross_general_source_overlap"]["catvar|morphynet"]
         self.assertEqual(cross["endpoint_pair_overlap"],1)
+        self.assertTrue(cross["same_lineage"])
+        self.assertEqual(cross["shared_lineage_group"],"shared-lineage")
 
     def test_rejects_non_english_scoped_artifact(self):
         general={"hash_algorithm":"sha256","typed_pair_hashes_by_source":{},
@@ -38,7 +41,7 @@ class RelationArtifactComparisonTests(unittest.TestCase):
 
     def test_rejects_malformed_hashes(self):
         general={"hash_algorithm":"sha256","typed_pair_hashes_by_source":{"x":["not-a-hash"]},
-                 "endpoint_pair_hashes_by_source":{"x":[]}}
+                 "endpoint_pair_hashes_by_source":{"x":[]},"lineage_group_by_source":{"x":"x"}}
         etymology={"hash_algorithm":"sha256","english_to_english_only":True,
                    "typed_pair_hashes":[],"endpoint_pair_hashes":[]}
         with self.assertRaises(ValueError):

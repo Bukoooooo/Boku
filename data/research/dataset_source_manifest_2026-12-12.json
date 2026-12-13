@@ -239,7 +239,7 @@
           "note": "Raw edge count minus self-relations equals normalized assertions. Distinct pair count is lower because multiple source rows may express the same directed pair; candidate forms are hashed only."
         },
         "grouping_tables": {
-          "audit_run_id": 49045089846,
+          "audit_run_id": 49045613707,
           "target_words": 10993,
           "category_rows": 72802,
           "category_rows_with_target_members": 52453,
@@ -287,7 +287,8 @@
             "core_only_rows": 67041,
             "loose_only_rows": 67037,
             "review_items_from_tier_comparison": 0,
-            "interpretation": "Treat members, members_core and members_loose as separate group-membership views. Public source documentation calls them tighter/looser cuts but does not promise strict subset relationships. Non-overlap is diagnostic, not an error."
+            "interpretation": "Treat members, members_core and members_loose as separate group-membership views. Public source documentation calls them tighter/looser cuts but does not promise strict subset relationships. Non-overlap is diagnostic, not an error.",
+            "output_metric_name": "tier_overlap_metrics"
           }
         }
       }

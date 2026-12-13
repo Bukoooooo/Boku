@@ -5,7 +5,7 @@ from pathlib import Path
 from research.datasets.source_export_policy import (
     ALLOWED_DATASET_ASSERTIONS,
     GRAPH_ASSERTION_KINDS,
-    jsonl_export_allowed,
+    jsonl_export_allowed,\n    aggregate_fingerprint_allowed,
 )
 
 
@@ -49,6 +49,14 @@ class JsonlExportPolicyTests(unittest.TestCase):
                 "etymology", "sense_label", "group_resource",
             ):
                 self.assertFalse(jsonl_export_allowed(dataset_id, assertion_kind))
+
+    def test_unreviewed_sources_do_not_emit_aggregate_fingerprints(self):
+        self.assertFalse(aggregate_fingerprint_allowed("catvar", "family_candidate"))
+        self.assertFalse(aggregate_fingerprint_allowed("unknown_dataset", "derivation"))
+        self.assertTrue(aggregate_fingerprint_allowed("morphynet", "derivation"))
+        self.assertTrue(aggregate_fingerprint_allowed("unimorph", "inflection"))
+        self.assertTrue(aggregate_fingerprint_allowed("linguabase", "family_candidate"))
+        self.assertTrue(aggregate_fingerprint_allowed("open_english_wordnet", "semantic_relation"))
 
     def test_malformed_inputs_are_rejected_without_exceptions(self):
         for dataset_id, assertion_kind in (

@@ -242,3 +242,12 @@ Standalone preview run `49061474221` passed with zero schema failures. It emitte
 ## Latest clue/group preview verification (2026-12-13)
 
 The latest clue-bundle preview [49076414445](https://github.com/Bukoooooo/Boku/actions/runs/49076414445) passed with 60,097 emitted bundles, 17,176 locator/hash-only review items and zero schema failures. All bundles remain audience-review pending; the artifact contains aggregate metrics and locator/hash-only reasons, not clue text or lexical forms. The latest group-resource preview [49076419049](https://github.com/Bukoooooo/Boku/actions/runs/49076419049) passed with 465,485 distinct resources, zero schema failures and zero structural review-queue items. The category-group total is 125,355, split into core/full/loose views (34,535/52,453/38,367). All resources remain `needs_review` and audience-review pending. The zero-item structural queue does not constitute content approval. See `docs/LINGUABASE_PREVIEW_AND_RECONCILIATION_2026-12-13.md` for artifact hashes and details.
+
+
+## Superseding integrated reconciliation checkpoint (2026-12-13)
+
+Use post-correction integrated workflow [49105409561](https://github.com/Bukoooooo/Boku/actions/runs/49105409561) as the current graph, endpoint and relation-pair evidence. It completed every stage successfully, and its aggregate-only artifact was downloaded and inspected. The artifact contains exactly three JSON summary reports and no raw lexical forms, source payloads or underlying hash arrays.
+
+Verified current graph: 4,628,037 unique edges; 3,973,513 candidate; 654,524 review-only (2,180 conflicts; 652,344 insufficient-evidence); zero accepted or rejected. CatVar is absent from the graph source breakdown and remains withheld pending OSL-1.1 review. Endpoint comparison: 143,357 general non-target English forms, 155,998 Etymology-DB forms and 89,101 overlaps. Strict typed relation-pair overlap with each general source is zero; endpoint overlaps are manual-review leads only. See `docs/NORMALIZER_PROVENANCE_AND_EXPORT_GATE_AUDIT_2026-12-13.md` for the complete verified metrics and artifact digest.
+
+This supersedes earlier references in this document to integrated runs 49076355475 and 49061565381 as the latest run. Earlier run references remain historical checkpoints. No candidate was approved, no human queue was processed, and no rights, audience, product-owner or production decision was inferred. Overall project estimate remains 80%; automated research gates remain 10/10 passed.

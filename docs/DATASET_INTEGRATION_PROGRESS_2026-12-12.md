@@ -45,7 +45,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 
 - Content-level review of the 2,758 general-normalization, 9,319 Etymology-DB, 27,577 Linguabase semantic, 27,185 Linguabase duplicate-payload, 15,295 clue, 4,606 relation and 1,786 segmentation/role review items. Their artifacts expose only hashes and source locators, so lexical review requires a controlled private-source review process; none are auto-approved.
 - Category-group structural validation passed. The full, core and loose category member fields all parse; core/loose are separate tighter/looser membership views, not guaranteed literal subsets or supersets. Target coverage is measured independently for all three. Category-antonym and opposite-pair target coverage is also verified.
-- Etymology-DB endpoint-form coverage metrics are complete (155,998 unique non-target English forms). Pair-level reconciliation with general datasets is running in the integrated workflow; only aggregate overlap counts will be published.
+- Etymology-DB endpoint-form coverage metrics and pair-level reconciliation are complete. The integrated run 49049537793 passed; the aggregate results are published at `docs/RELATION_PAIR_RECONCILIATION_RESULTS_2026-12-13.md`.
 - Final deterministic deduplication, source-lineage scoring and approved graph packaging.
 
 ## Blockers and unresolved decisions
@@ -439,3 +439,12 @@ Candidate graph builder fixture CI passed in run 49050030560, including exact de
 
 
 Candidate graph provenance refinement: source-specific POS labels are now preserved per source assertion in the provenance bundle, without being used to conflate or overwrite Boku POS. Latest graph test run 49050188667 passed.
+
+
+## Integrated reconciliation completion
+
+- General private-dataset normalization run 49049343711 passed with 771,594 candidate assertions, 10,993 target words, and aggregate-only output.
+- Etymology-DB normalization run 49049347396 passed with 330,467 schema-valid assertions, 0 schema failures, 9,319 review items, and 155,998 unique non-target English endpoint forms.
+- Integrated candidate-form and relation-pair reconciliation run 49049537793 passed. General/Etymology candidate endpoint forms overlap by 89,172 (union 210,989). Strict typed-pair overlap is zero across general sources; ordered and unordered endpoint-pair overlap metrics are reported separately, with unresolved Etymology pairs excluded from primary counts.
+- MorphyNet/UniMorph share lineage and have 90,574 ordered endpoint-pair overlaps; these are not independent corroboration. The full source-level matrix and caveats are in the reconciliation results report.
+- The integrated artifact contains only aggregate metrics. Candidate-form and relation-pair hash arrays were generated and compared locally, not uploaded.

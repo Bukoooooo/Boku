@@ -37,3 +37,6 @@ Etymology-DB's 29 Boku-scoped relation labels, conservative direction rules, str
 
 
 Dataset direct-lineage groups and shared upstream dependencies are mapped in `docs/DATASET_LINEAGE_DEPENDENCY_MAP_2026-12-13.md`. This distinguishes same-lineage exports (MorphyNet/Fixie/UniMorph derivations) from separate but Wiktionary-dependent resources (MorphoSeg and Etymology-DB).
+
+
+The remaining owner/legal/content decisions are tracked in `docs/DATASET_HUMAN_DECISION_REGISTER_2026-12-13.md`. It records why the current research outputs remain unapproved and what evidence is required before any production packaging.

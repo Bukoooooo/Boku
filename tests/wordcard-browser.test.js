@@ -228,16 +228,16 @@ test('every listed WordCard word directly opens the active card and history stay
   reopened.dom.window.close();
 });
 
-test('Browse keeps compact word entries and a swipeable alphabet filter in the dictionary toolbar', () => {
+test('Browse keeps compact word entries and a swipeable alphabet filter inside the search field', () => {
   const browse = fs.readFileSync(path.join(__dirname, '..', 'browse-topics.js'), 'utf8');
-  assert.match(browse, /wordToolbar\.appendChild\(alphabetNav\)/, 'the alphabet navigation stays in the dictionary toolbar');
+  assert.match(browse, /searchField\.appendChild\(alphabetNav\)/, 'the alphabet navigation stays inside the search field');
   assert.match(browse, /if\(!browsePanel\|\|browsePanel\.classList\.contains\('hidden'\)\)return/, 'the compact renderer follows Browse panel visibility');
   assert.match(browse, /const list=activeLetter\?base\.filter\(w=>w\.word\.toLocaleUpperCase\(\)\.startsWith\(activeLetter\)\):base/, 'the selected letter filters the displayed word list');
   assert.match(browse, /class="browse-word-tile" data-browse-word=/, 'Browse renders compact clickable word tiles instead of WordCards');
   assert.match(browse, /root\.innerHTML=pageItems\.map\(w=>\{[\s\S]*?browse-word-tile/, 'the compact renderer replaces the full WordCard list');
 });
 
-test('mobile Browse renders words and keeps the alphabet inside the search toolbar', async () => {
+test('mobile Browse renders words and keeps the alphabet inside the search field', async () => {
   const { dom, window, document } = await createApp();
   const browseSource = fs.readFileSync(path.join(root, 'browse-topics.js'), 'utf8');
   window.eval(browseSource);

@@ -830,11 +830,11 @@ Workflow run [49061474221](https://github.com/Bukoooooo/Boku/actions/runs/490614
 
 The source manifest now records completed clue, group-resource and semantic preview metrics separately from production integration. Its validator enforces count reconciliation, zero schema failures, review-only status, audience-review pending, and no raw payload/text export. Manifest CI passed in run [49063623590](https://github.com/Bukoooooo/Boku/actions/runs/49063623590). The MorphoSeg historical `val` file identity is pinned to its exact upstream historical commit and SHA-256, while remaining excluded from canonical current splits.
 
-### Integrated graph rerun still pending
+### Integrated graph rerun completed and artifact verified
 
-Integrated reconciliation run [49061565381](https://github.com/Bukoooooo/Boku/actions/runs/49061565381) has now completed fixture validation and all three normalization stages, including the duplicate-preserving Linguabase semantic normalizer. It is currently building the local aggregate candidate graph. Endpoint comparison, relation-pair comparison and aggregate-only artifact upload remain pending. Do not treat the prior 3,982,766-edge graph as the final graph for the duplicate-preservation policy until this rerun succeeds and its artifact is inspected.
+Integrated reconciliation run [49061565381](https://github.com/Bukoooooo/Boku/actions/runs/49061565381) passed fixture validation, all three normalization stages, aggregate graph construction, endpoint-form comparison, relation-pair comparison and aggregate-only artifact upload. The artifact was downloaded and inspected. It contains 4,628,037 unique edges: 3,973,513 candidate and 654,524 review-only, with zero accepted/rejected edges. The 645,271-edge increase over the prior graph consists of newly preserved review-only semantic edges; candidate edges remain unchanged. The current aggregate graph, endpoint and relation-pair metrics are documented in `docs/CANDIDATE_GRAPH_AGGREGATE_AUDIT_2026-12-13.md` and `docs/RELATION_PAIR_RECONCILIATION_RESULTS_2026-12-13.md`. No raw lexical payloads were uploaded.
 
-Current planning estimate: 73% research completion. This is not an import/readiness percentage. Remaining work includes the integrated graph rerun, refreshed cross-dataset reports, final consolidated research report, and clearly bounded human/legal/content decisions. Research remains confined to this branch; no main-branch change, merge, production import or deployment is authorized.
+Current planning estimate: 80% research completion. This is not an import/readiness percentage. Remaining work includes final cross-document consistency checks, residual source-specific research gaps, and clearly bounded human/legal/content decisions. Research remains confined to this branch; no main-branch change, merge, production import or deployment is authorized.
 
 
 ### Clue-bundle artifact privacy verification

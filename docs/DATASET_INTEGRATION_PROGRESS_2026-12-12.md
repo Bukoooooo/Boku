@@ -6,7 +6,7 @@ Private source revision: `7251b0194967b607fb8126efce2d09b7c068e7ca`
 
 ## Overall progress
 
-**71% complete (estimated, after the Linguabase group-resource milestone)**
+**73% complete (estimated, after the duplicate-preserving semantic normalization milestone)**
 
 This percentage measures research and pipeline readiness, not the percentage of records imported. No production import is approved or performed.
 
@@ -23,7 +23,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 - Source-specific adapters for derivations, inflections, segmentations, root/affix candidates, lexical definitions, broad family candidates and WordNet semantic relations.
 - Source/attribution manifest and pipeline specification.
 - Separate path-filtered workflows for inventory/coverage, relation audit, nested JSON inspection, general and Etymology-DB normalization, Linguabase semantic/clue/grouping/duplicate audits, and MorphoSeg role/extra-file provenance.
-- General Boku-scoped normalization passed with 771,594 schema-valid candidates; Linguabase semantic normalization passed with 3,122,884 schema-valid candidates and zero validation failures.
+- General Boku-scoped normalization passed with 771,594 schema-valid candidates; the latest duplicate-preserving Linguabase semantic preview passed with 3,781,826 schema-valid assertions, zero validation failures, 3,122,884 candidate-status assertions and 658,942 insufficient-evidence assertions.
 - Etymology-DB separate preview passed with 330,467 schema-valid candidates and zero validation failures.
 - Privacy-safe unique candidate endpoint metrics identify 144,163 distinct non-target forms across derivation, inflection and broad-family candidate kinds; no forms were exported or approved.
 - Linguabase grouping-table documentation, category CSV member parsing and count validation completed; all 72,802 category rows parsed and matched n_members, with 679,490 Boku-target member occurrences across 10,745 unique target words.
@@ -43,7 +43,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 
 ## In progress
 
-- Content-level review of the 2,758 general-normalization, 9,319 Etymology-DB, 27,577 Linguabase semantic, 27,185 Linguabase duplicate-payload, 15,295 clue, 4,606 relation and 1,786 segmentation/role review items. Their artifacts expose only hashes and source locators, so lexical review requires a controlled private-source review process; none are auto-approved. The definition normalizer now preserves all duplicate-key definition rows with separate statuses: unique rows as candidates, multiple-distinct definitions as insufficient-evidence, and exact repeated payloads as unreviewed. The general and Etymology-DB steps passed, and the Linguabase semantic normalizer has now also passed in integrated run 49058667667; candidate graph aggregation and final pair comparisons are still running.
+- Content-level review of the 2,758 general-normalization, 9,319 Etymology-DB, 27,577 Linguabase semantic, 27,185 Linguabase duplicate-payload, 15,295 clue, 4,606 relation and 1,786 segmentation/role review items. Their artifacts expose only hashes and source locators, so lexical review requires a controlled private-source review process; none are auto-approved. The definition normalizer now preserves all duplicate-key definition rows with separate statuses: unique rows as candidates, multiple-distinct definitions as insufficient-evidence, and exact repeated payloads as unreviewed. The general and Etymology-DB steps passed, and the latest standalone duplicate-preserving semantic preview passed in run 49061474221; the integrated graph rerun 49061565381 is still processing the updated semantic assertions.
 - Category-group and group-resource normalization are complete. The pinned private-source preview passed with 465,485 schema-valid resources across topic groups, core/full/loose category groups, category-antonym groups and opposite-topic pairs; zero schema failures and zero structural review-queue items. Every resource remains needs_review with audience review pending. See `docs/LINGUABASE_GROUP_RESOURCE_NORMALIZATION_AUDIT_2026-12-13.md`.
 - Clue-bundle normalization is complete. The core/full preview emitted 60,097 schema-valid bundles with zero schema failures and 17,176 locator/hash-only review items. All bundles remain needs_review and audience-review pending; no raw clue text was exported.
 - Etymology-DB endpoint-form coverage metrics and pair-level reconciliation are complete. The integrated run 49049537793 passed; the aggregate results are published at `docs/RELATION_PAIR_RECONCILIATION_RESULTS_2026-12-13.md`.
@@ -639,3 +639,12 @@ Current research completion estimate: **71%**. This is a planning estimate, not 
 
 
 Semantic duplicate-preservation standalone verification passed in run `49061474221`: zero schema failures, 32,264 locator/hash review items, 658,942 review-only assertions preserved, and 3,122,884 candidate assertions unchanged. The updated semantic report is in `docs/LINGUABASE_SEMANTIC_DUPLICATE_PRESERVATION_2026-12-13.md`. The integrated rerun `49061565381` is still running to verify graph aggregation and final relation-pair comparisons with the newly retained review-only edges.
+
+
+## Duplicate-preserving semantic normalization checkpoint (2026-12-13)
+
+The updated Linguabase semantic normalizer completed its standalone pinned-source preview in [workflow run 49061474221](https://github.com/Bukoooooo/Boku/actions/runs/49061474221). It emitted 3,781,826 schema-valid assertions with zero schema failures: 3,122,884 candidate-status and 658,942 insufficient-evidence assertions. It retained duplicate word, word-axis, word-sense and sense-inventory source rows with review status rather than discarding them; unresolved non-empty sense joins are also retained as insufficient evidence. The locator/hash-only review queue now contains 32,264 items. The artifact was inspected and contains no raw lexical forms or semantic payloads; no automatic approval occurred.
+
+The updated source manifest records the semantic, clue and group-resource preview metrics and now validates the count arithmetic and privacy/review gates in CI (run 49063623590, success). The integrated graph rerun [49061565381](https://github.com/Bukoooooo/Boku/actions/runs/49061565381) remains a separate pending verification step; its previous graph baseline must not be presented as the final graph for the duplicate-preservation policy.
+
+Current research completion estimate: **73%**. This remains a planning estimate. Integrated graph verification, final cross-dataset comparison refresh, consolidated reporting, and human/legal/content decisions remain outstanding.

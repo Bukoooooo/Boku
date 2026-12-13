@@ -2397,31 +2397,31 @@ body.layout-hybrid>header #settingsToggle .settings-icon{
  }
 }
 
-/* MobileLayOut101 feedback fixes: restore a compact bottom Study Tools dock. */
+/* MobileLayOut101: four primary tabs above, remaining destinations in the bottom app bar. */
 @media(max-width:600px){
- body.mobile-layout-101-active{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
- body.mobile-layout-101-active main{padding-bottom:100px!important}
- #layoutSidePanel.layout-side-panel{
-  display:flex!important;position:fixed!important;left:8px!important;right:8px!important;
-  bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;z-index:120!important;
-  width:auto!important;max-width:none!important;min-width:0!important;
-  flex-direction:row!important;align-items:center!important;gap:8px!important;
-  margin:0!important;padding:8px!important;overflow-x:auto!important;overflow-y:hidden!important;
-  background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:14px!important;
-  box-shadow:0 8px 28px rgba(0,0,0,.38)!important;scrollbar-width:none!important;
-  -webkit-overflow-scrolling:touch!important
+ body.mobile-layout-101-active{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+ body.mobile-layout-101-active main{padding-bottom:20px!important}
+ header .header-nav{display:block!important}
+ header .header-nav .navtabs-main{display:flex!important;flex-wrap:nowrap!important;overflow-x:hidden!important;justify-content:space-between!important}
+ header .header-nav #tabBuild,
+ header .header-nav #tabPartPractice,
+ header .header-nav #tabTransform,
+ header .header-nav #tabCheat,
+ header .header-nav #addToggle{display:none!important}
+ #settingsToggle{display:none!important}
+ #layoutSidePanel,.layout-side-panel{display:none!important}
+ #mobileBottomNav.mobile-bottom-nav{
+  display:grid!important;position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+  z-index:1000!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:2px!important;
+  padding:6px 5px calc(6px + env(safe-area-inset-bottom,0px))!important;
+  background:var(--panel)!important;border-top:1px solid var(--line)!important;
+  box-shadow:0 -8px 24px rgba(0,0,0,.2)!important
  }
- #layoutSidePanel::-webkit-scrollbar{display:none}
- #layoutSidePanel .side-panel-heading{display:flex!important;flex:0 0 auto!important;align-items:center!important;padding:0 5px!important}
- #layoutSidePanel .side-panel-heading strong{font-size:10px!important;letter-spacing:.08em!important}
- #layoutSidePanel .side-panel-heading span,
- #layoutSidePanel .side-panel-card .side-panel-eyebrow,
- #layoutSidePanel .side-panel-card h2,
- #layoutSidePanel .side-panel-card p,
- #layoutSidePanel .side-panel-tip{display:none!important}
- #layoutSidePanel .side-panel-card{display:flex!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;gap:6px!important;min-width:0!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
- #layoutSidePanel .side-panel-card button{flex:0 0 auto!important;min-height:38px!important;padding:7px 9px!important;font-size:11px!important;white-space:nowrap!important}
+ #mobileBottomNav button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;min-height:54px!important;padding:4px 1px!important;border:0!important;border-radius:9px!important;background:transparent!important;color:var(--muted)!important;font-size:9px!important;line-height:1.1!important;white-space:nowrap!important}
+ #mobileBottomNav button .nav-icon{font-size:18px!important;line-height:1!important}
+ #mobileBottomNav button.active{background:var(--panel2)!important;color:var(--accent)!important;font-weight:800!important}
 }
+@media(min-width:601px){#mobileBottomNav{display:none!important}}
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
@@ -5723,6 +5723,34 @@ if ('serviceWorker' in navigator) {
 <script src="./browse-topics.js"></script>
 <script src="./novel-library.js"></script>
 
+<nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="More Boku sections">
+ <button type="button" data-mobile-target="tabBuild"><span class="nav-icon" aria-hidden="true">＋</span><span>Build</span></button>
+ <button type="button" data-mobile-target="tabPartPractice"><span class="nav-icon" aria-hidden="true">✎</span><span>Practice</span></button>
+ <button type="button" data-mobile-target="tabTransform"><span class="nav-icon" aria-hidden="true">↔</span><span>Transform</span></button>
+ <button type="button" data-mobile-target="tabCheat"><span class="nav-icon" aria-hidden="true">?</span><span>Rules</span></button>
+ <button type="button" data-mobile-action="add"><span class="nav-icon" aria-hidden="true">⊕</span><span>Add Word</span></button>
+ <button type="button" data-mobile-action="settings"><span class="nav-icon" aria-hidden="true">⚙</span><span>Settings</span></button>
+</nav>
+<script>
+(function(){
+ const bar=document.getElementById('mobileBottomNav');
+ if(!bar)return;
+ bar.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(!button)return;
+  const target=button.dataset.mobileTarget;
+  if(target){document.getElementById(target)?.click();bar.querySelectorAll('button[data-mobile-target]').forEach(item=>item.classList.toggle('active',item===button));return;}
+  if(button.dataset.mobileAction==='add')document.getElementById('addToggle')?.click();
+  if(button.dataset.mobileAction==='settings')document.getElementById('settingsToggle')?.click();
+ });
+ document.querySelectorAll('.header-nav .navtabs-main button').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+   const active=bar.querySelector('[data-mobile-target="'+tab.id+'"]');
+   if(active)bar.querySelectorAll('button[data-mobile-target]').forEach(item=>item.classList.toggle('active',item===active));
+  });
+ });
+})();
+</script>
 </body></html>
 
 

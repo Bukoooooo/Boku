@@ -814,3 +814,24 @@ The general normalization preview (run 49042582108) and separate Etymology-DB pr
 ## 2026-12-13 semantic preservation correction
 
 The earlier semantic normalization checkpoint described duplicate and ambiguous source rows as review-only queue entries that were not emitted as assertions. The normalizer has since been changed to preserve those rows as separate `insufficient_evidence` assertions. Standalone run `49061474221` passed with zero schema failures, 658,942 review-only assertions and 32,264 locator/hash review items; candidate-status counts remained unchanged. See `docs/LINGUABASE_SEMANTIC_DUPLICATE_PRESERVATION_2026-12-13.md`.
+
+
+## Latest verified research checkpoints (2026-12-13)
+
+### Linguabase group-resource normalization
+
+Workflow run [49060001914](https://github.com/Bukoooooo/Boku/actions/runs/49060001914) completed successfully against pinned private source revision `7251b0194967b607fb8126efce2d09b7c068e7ca`. It emitted 465,485 schema-valid group resources across topic groups, core/full/loose category groups, category-antonym groups and opposite-topic pairs. Schema failures: 0. Structural review-queue items: 0. All resources remain unapproved and audience-review pending. The artifact was inspected and contains aggregate counts only. Full breakdown: `docs/LINGUABASE_GROUP_RESOURCE_NORMALIZATION_AUDIT_2026-12-13.md`.
+
+### Duplicate-preserving semantic normalization
+
+Workflow run [49061474221](https://github.com/Bukoooooo/Boku/actions/runs/49061474221) completed successfully against the same pinned revision. It emitted 3,781,826 schema-valid assertions with zero schema failures: 3,122,884 candidate-status assertions and 658,942 `insufficient_evidence` assertions. Counts by kind: 803,636 antonyms (33,872 review-only), 1,419,260 ranked associations (223,807 review-only), 1,490,897 sense associations (387,623 review-only), and 68,033 sense labels (13,640 review-only). The locator/hash-only review queue contains 32,264 items. The artifact was downloaded and inspected; it contains no raw lexical forms or semantic payloads, and optional local semantic JSONL was not written. Duplicate source keys and ambiguous/missing sense joins are preserved rather than silently discarded or merged. No assertions are automatically approved.
+
+### Manifest safeguards and source provenance
+
+The source manifest now records completed clue, group-resource and semantic preview metrics separately from production integration. Its validator enforces count reconciliation, zero schema failures, review-only status, audience-review pending, and no raw payload/text export. Manifest CI passed in run [49063623590](https://github.com/Bukoooooo/Boku/actions/runs/49063623590). The MorphoSeg historical `val` file identity is pinned to its exact upstream historical commit and SHA-256, while remaining excluded from canonical current splits.
+
+### Integrated graph rerun still pending
+
+Integrated reconciliation run [49061565381](https://github.com/Bukoooooo/Boku/actions/runs/49061565381) is still in progress at the semantic-normalization step. It has completed the general dataset and Etymology-DB normalization steps and fixture validation. The aggregate graph, endpoint comparison, relation-pair comparison and aggregate-only upload have not yet run. Do not treat the prior 3,982,766-edge graph as the final graph for the duplicate-preservation policy until this rerun succeeds and its artifact is inspected.
+
+Current planning estimate: 73% research completion. This is not an import/readiness percentage. Remaining work includes the integrated graph rerun, refreshed cross-dataset reports, final consolidated research report, and clearly bounded human/legal/content decisions. Research remains confined to this branch; no main-branch change, merge, production import or deployment is authorized.

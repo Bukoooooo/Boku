@@ -276,7 +276,7 @@ def main():
             counts["candidate_assertions"] += 1
             relation_type=str(record["reltype"] or "unknown")
             pair = pair_record(assertion)
-            if pair is not None and str(assertion["subject"].get("language","")).casefold() == "english" and str(assertion.get("object",{}).get("language","")).casefold() == "english":
+            if pair is not None and norm(assertion["subject"].get("language","")) == "english" and norm(assertion.get("object",{}).get("language","")) == "english":
                 relation_pair_hashes.add(pair["pair_hash"])
                 endpoint_pair_hashes.add(pair["pair_only_hash"])
                 validation_status = assertion["validation"]["status"]

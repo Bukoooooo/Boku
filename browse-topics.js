@@ -17,7 +17,7 @@
   ['geography','Geography & Places','Words for landforms, regions, and the study of places.','archipelago bay border canyon capital continent coast country desert elevation equator geography glacier gulf island latitude longitude mountain peninsula plateau region valley']
  ].map(([id,name,description,list])=>({id,name,description,words:list.split(' ')}));
  let activeTopic=null;
- function allWords(){return Array.isArray(words)?words.filter(w=>w&&w.word):[]}
+ function allWords(){const source=window.BokuBrowseBridge?.words;return Array.isArray(source)?source.filter(w=>w&&w.word):[]}
  function topicMatches(topic){const wanted=new Set(topic.words);return allWords().filter(w=>{const key=w.word.toLowerCase();if(wanted.has(key))return true;if(topic.id!=='core-english')return false;const pos=getWordMetadata(w.word).pos||[];return pos.some(p=>['article','determiner','pronoun','preposition','conjunction','auxiliary verb','interjection'].includes(String(p).toLowerCase()));}).sort((a,b)=>a.word.localeCompare(b.word,'en'))}
  function showTopics(){
   document.getElementById('wordSection').classList.add('hidden');
@@ -35,13 +35,13 @@
   if(activeTopic){
    const topic=topicData.find(t=>t.id===activeTopic);
    const matches=topicMatches(topic).filter(w=>!query||w.word.toLowerCase().includes(query));
-   root.innerHTML='<div class="topic-word-heading"><h3>'+esc(topic.name)+'</h3><button type="button" id="topicBack">← All topics</button></div><p class="lesson-intro">'+esc(topic.description)+'</p><p class="summary">'+matches.length+' matching words currently in Boku</p><div class="browse-word-grid">'+matches.map(w=>'<button type="button" class="browse-word-tile" data-topic-word="'+esc(w.word)+'">'+esc(displayWord(w.word))+'</button>').join('')+'</div>'+(matches.length?'':'<p class="topic-empty">No matching words are currently in the dictionary. More vocabulary can be added to this topic as Boku grows.</p>');
+   root.innerHTML='<div class="topic-word-heading"><h3>'+window.BokuBrowseBridge.esc(topic.name)+'</h3><button type="button" id="topicBack">← All topics</button></div><p class="lesson-intro">'+window.BokuBrowseBridge.esc(topic.description)+'</p><p class="summary">'+matches.length+' matching words currently in Boku</p><div class="browse-word-grid">'+matches.map(w=>'<button type="button" class="browse-word-tile" data-topic-word="'+window.BokuBrowseBridge.esc(w.word)+'">'+window.BokuBrowseBridge.esc(displayWord(w.word))+'</button>').join('')+'</div>'+(matches.length?'':'<p class="topic-empty">No matching words are currently in the dictionary. More vocabulary can be added to this topic as Boku grows.</p>');
    document.getElementById('topicBack').onclick=()=>{activeTopic=null;document.getElementById('topicSearch').value='';renderTopics()};
    root.querySelectorAll('[data-topic-word]').forEach(button=>button.onclick=()=>{showMainTab('words');openWordCard(button.dataset.topicWord,true)});
    return;
   }
   const visible=topicData.filter(t=>(t.name+' '+t.description+' '+t.words.join(' ')).toLowerCase().includes(query));
-  root.innerHTML='<div class="topic-grid">'+visible.map(t=>'<button type="button" class="topic-card" data-topic-id="'+t.id+'"><strong>'+esc(t.name)+'</strong><span>'+esc(t.description)+'</span><small>'+topicMatches(t).length+' words in dictionary · Explore →</small></button>').join('')+'</div>';
+  root.innerHTML='<div class="topic-grid">'+visible.map(t=>'<button type="button" class="topic-card" data-topic-id="'+t.id+'"><strong>'+window.BokuBrowseBridge.esc(t.name)+'</strong><span>'+window.BokuBrowseBridge.esc(t.description)+'</span><small>'+topicMatches(t).length+' words in dictionary · Explore →</small></button>').join('')+'</div>';
   root.querySelectorAll('[data-topic-id]').forEach(button=>button.onclick=()=>{activeTopic=button.dataset.topicId;document.getElementById('topicSearch').value='';renderTopics()});
  }
  let currentBrowsePage=0;
@@ -52,13 +52,13 @@
  alphabetNav.className='browse-alphabet';
  alphabetNav.setAttribute('aria-label','Filter words by first letter');
  const browsePanel=document.getElementById('wordBrowsePanel');
- const wordToolbar=document.getElementById('wordToolbar');
- // Keep the alphabet strip in the toolbar, where it originally lived, so it can be swiped horizontally.
- wordToolbar.appendChild(alphabetNav);
+ const searchField=document.getElementById('wordSearchField');
+ // Keep the alphabet directly inside the search field, beneath its input.
+ searchField.appendChild(alphabetNav);
  function browseBaseWords(){
   const query=document.getElementById('search').value.trim().toLocaleLowerCase();
   const filter=document.getElementById('filter').value;
-  const favs=typeof favorites!=='undefined'?favorites:new Set();
+  const favs=window.BokuBrowseBridge?.favorites||new Set();
   return allWords().filter(w=>
    (!query||w.word.toLocaleLowerCase().includes(query))&&
    (filter==='all'||(filter==='favorites'?favs.has(BokuWordCard.favoriteKey(w.word)):
@@ -100,8 +100,8 @@
   const root=document.getElementById('wordList');
   root.innerHTML=pageItems.map(w=>{
    const key=normalizeWordKey(w.word);
-   const checked=collectionSelection.has(key);
-   return '<article class="browse-selectable-word '+(checked?'is-selected':'')+'"><label class="browse-word-select"><input type="checkbox" data-collection-select="'+esc(key)+'" '+(checked?'checked':'')+'><span>Select</span></label><button type="button" class="browse-word-tile" data-browse-word="'+esc(w.word)+'">'+esc(displayWord(w.word))+'</button></article>';
+   const checked=window.BokuBrowseBridge.collectionSelection.has(key);
+   return '<article class="browse-selectable-word '+(checked?'is-selected':'')+'"><label class="browse-word-select"><input type="checkbox" data-collection-select="'+window.BokuBrowseBridge.esc(key)+'" '+(checked?'checked':'')+'><span>Select</span></label><button type="button" class="browse-word-tile" data-browse-word="'+window.BokuBrowseBridge.esc(w.word)+'">'+window.BokuBrowseBridge.esc(displayWord(w.word))+'</button></article>';
   }).join('')||'<p class="muted browse-empty">No words match this search or letter.</p>';
   root.querySelectorAll('[data-browse-word]').forEach(button=>button.onclick=()=>openWordCard(button.dataset.browseWord,true));
   const pagination=document.getElementById('wordPagination');
@@ -120,7 +120,7 @@
   document.querySelectorAll('#wordList .browse-selectable-word').forEach(row=>{
    const input=row.querySelector('[data-collection-select]');
    if(!input)return;
-   const selected=collectionSelection.has(input.dataset.collectionSelect);
+   const selected=window.BokuBrowseBridge.collectionSelection.has(input.dataset.collectionSelect);
    input.checked=selected;
    row.classList.toggle('is-selected',selected);
   });

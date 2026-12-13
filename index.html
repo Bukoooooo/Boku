@@ -2312,7 +2312,7 @@ body.layout-hybrid>header #settingsToggle .settings-icon{
 #wordToolbar:not(.hidden){display:grid!important;grid-template-columns:minmax(0,1fr) 190px;align-items:end;gap:10px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
 #wordToolbar .field:first-child{grid-column:2;grid-row:1;flex:initial;min-width:0}
 #wordToolbar .field:nth-child(2){grid-column:1;grid-row:1;flex:initial;min-width:0}
-#wordToolbar .browse-alphabet{grid-column:1/-1;grid-row:2;width:100%;min-width:0;margin:0;flex:initial}
+#wordSearchField .browse-alphabet{grid-column:1/-1;grid-row:2;width:100%;min-width:0;margin:0;flex:initial}
 .browse-selectable-word.is-selected{background:color-mix(in srgb,var(--accent) 9%,var(--panel))!important;border-color:color-mix(in srgb,var(--accent) 38%,var(--line))!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 18%,transparent)!important}
 .browse-selectable-word.is-selected .browse-word-tile{color:var(--text);font-weight:750}
 @media(max-width:600px){
@@ -2321,9 +2321,9 @@ body.layout-hybrid>header #settingsToggle .settings-icon{
  #wordToolbar .field:nth-child(2){grid-column:1;grid-row:1}
  #wordToolbar .field label{font-size:10px;margin:0 0 4px}
  #wordToolbar input,#wordToolbar select{width:100%;min-width:0;height:38px;min-height:38px;padding:6px 8px;font-size:12px}
- #wordToolbar .browse-alphabet{grid-column:1/-1;grid-row:2;gap:4px;padding:6px;margin:0}
- #wordToolbar .browse-alphabet button{flex:0 0 30px;width:30px;min-width:30px;height:31px;min-height:31px;padding:4px;font-size:11px}
- #wordToolbar .browse-alphabet button.alphabet-all{flex-basis:38px;width:38px;min-width:38px}
+ #wordSearchField .browse-alphabet{grid-column:1/-1;grid-row:2;gap:4px;padding:6px;margin:0}
+ #wordSearchField .browse-alphabet button{flex:0 0 30px;width:30px;min-width:30px;height:31px;min-height:31px;padding:4px;font-size:11px}
+ #wordSearchField .browse-alphabet button.alphabet-all{flex-basis:38px;width:38px;min-width:38px}
 }
 
 
@@ -2466,7 +2466,7 @@ body.layout-hybrid>header #settingsToggle .settings-icon{
  #mobileBottomNav.mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
  #mobileBottomNav [data-mobile-action="add"]{display:none!important}
  #wordToolbar:not(.hidden){display:flex!important;flex-wrap:wrap!important}
- #wordToolbar .browse-alphabet{flex:1 0 100%!important;width:100%!important;max-width:none!important}
+ #wordSearchField .browse-alphabet{flex:1 0 100%!important;width:100%!important;max-width:none!important}
  .browse-alphabet{
   display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;
   gap:5px!important;width:100%!important;box-sizing:border-box!important;
@@ -2525,18 +2525,18 @@ body.blue-graphite .header-nav{border-color:rgba(203,213,225,.16)!important}
 
 /* Mobile Browse recovery: keep the alphabet strip swipeable and make compact word rows visible. */
 @media(max-width:600px){
- body.mobile-layout-101-active #wordToolbar .browse-alphabet{
+ body.mobile-layout-101-active #wordSearchField .browse-alphabet{
   display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;
   gap:4px!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;
   overflow-y:hidden!important;overscroll-behavior-x:contain!important;
   -webkit-overflow-scrolling:touch!important;scrollbar-width:thin!important;
   white-space:nowrap!important;touch-action:pan-x!important;
  }
- body.mobile-layout-101-active #wordToolbar .browse-alphabet button{
+ body.mobile-layout-101-active #wordSearchField .browse-alphabet button{
   flex:0 0 32px!important;width:32px!important;min-width:32px!important;
   min-height:32px!important;height:32px!important;padding:4px!important;
  }
- body.mobile-layout-101-active #wordToolbar .browse-alphabet button.alphabet-all{
+ body.mobile-layout-101-active #wordSearchField .browse-alphabet button.alphabet-all{
   flex-basis:40px!important;width:40px!important;min-width:40px!important;
  }
  body.mobile-layout-101-active #wordBrowsePanel #wordList{
@@ -2587,7 +2587,7 @@ body.blue-graphite .header-nav{border-color:rgba(203,213,225,.16)!important}
 </section>
 <section class="toolbar separated hidden" id="wordToolbar">
  <div class="field"><label for="filter">Category</label><select id="filter"><option value="all">All words</option><option value="favorites">★ Favorites</option><option value="1">Group 1 · Foundations</option><option value="2">Group 2 · Everyday</option><option value="3">Group 3 · Challenging</option><option value="4">Group 4 · Advanced</option><option value="5">Group 5 · Expert</option><option value="custom">My added words</option></select></div>
- <div class="field"><label for="search">Search the dictionary</label><input id="search" type="search" placeholder="Search words..." autocomplete="off" enterkeyhint="search"></div>
+ <div class="field" id="wordSearchField"><label for="search">Search the dictionary</label><input id="search" type="search" placeholder="Search words..." autocomplete="off" enterkeyhint="search"></div>
 </section>
 
 <section id="wordSection">
@@ -4988,6 +4988,8 @@ const progress=saved.progress||{};
 const partOverrides=saved.partOverrides||{};
 let customCollections=Array.isArray(saved.customCollections)?saved.customCollections.filter(c=>c&&typeof c.id==='string'&&typeof c.name==='string'&&Array.isArray(c.words)).map(c=>({id:c.id,name:c.name,words:[...new Set(c.words.map(normalizeWordKey).filter(Boolean))]})):[];
 let collectionSelection=new Set();let collectionPickerWords=[];let activeCollectionId=null;
+// Explicit bridge for the separate Browse script and offline/mobile rendering.
+window.BokuBrowseBridge={get words(){return words},get favorites(){return favorites},get collectionSelection(){return collectionSelection},get esc(){return esc}};
 let highlightPartsDefault=Boolean(saved.highlightPartsDefault);
 
 

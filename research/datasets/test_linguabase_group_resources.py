@@ -81,6 +81,14 @@ class GroupResourceNormalizerTests(unittest.TestCase):
             with self.subTest(kind=item["resource_kind"]):
                 self.assertEqual(list(validator.iter_errors(item)),[])
 
+    def test_duplicate_topic_keys_keep_distinct_source_rows(self):
+        raw={"headword":"alpha","sense":"same sense","description":"topic",
+             "members":["alpha","beta"],"member_count":2}
+        first,_=topic_resource("topics.parquet",10,raw,{"alpha"})
+        second,_=topic_resource("topics.parquet",11,raw,{"alpha"})
+        self.assertNotEqual(first["resource_id"],second["resource_id"])
+        self.assertEqual(first["group"]["headword_sense"],second["group"]["headword_sense"])
+
     def test_non_target_groups_are_not_exported(self):
         raw={"category":"demo","n_members":1,"members":"gamma",
              "members_core":"gamma","members_loose":"gamma"}

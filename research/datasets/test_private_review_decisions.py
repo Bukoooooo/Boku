@@ -138,6 +138,36 @@ class PrivateReviewDecisionTests(unittest.TestCase):
         self.assertEqual(summary["valid_unique_decisions"], 0)
         self.assertEqual(errors[0]["category"], "source_row_not_in_queue")
 
+    def test_cli_rejects_malformed_schema_without_traceback(self):
+        record = valid_record()
+        invalid_schemas = [[], {"type": "not-a-json-schema-type"}]
+        for invalid_schema in invalid_schemas:
+            with self.subTest(schema=invalid_schema), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                decisions = root / "decisions.jsonl"
+                schema_path = root / "schema.json"
+                summary_path = root / "summary.json"
+                decisions.write_text(json.dumps(record) + "\\n", encoding="utf-8")
+                schema_path.write_text(json.dumps(invalid_schema), encoding="utf-8")
+                result = subprocess.run(
+                    [
+                        sys.executable,
+                        "research/datasets/validate_private_review_decisions.py",
+                        str(decisions),
+                        "--schema",
+                        str(schema_path),
+                        "--summary",
+                        str(summary_path),
+                    ],
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                self.assertEqual(result.returncode, 2)
+                self.assertIn("invalid decision schema", result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+                self.assertFalse(summary_path.exists())
+
     def test_cli_end_to_end_writes_aggregate_only_summary(self):
         record = valid_record()
         private_values = [

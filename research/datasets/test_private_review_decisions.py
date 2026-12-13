@@ -102,7 +102,7 @@ class PrivateReviewDecisionTests(unittest.TestCase):
             root = Path(directory)
             decisions = root / "decisions.jsonl"
             summary_path = root / "summary.json"
-            malformed_private_line = '{"private_payload":"DO_NOT_ECHO_THIS"}'
+            malformed_private_line = '{"private_payload":"DO_NOT_ECHO_THIS"'
             decisions.write_text(
                 json.dumps(record) + "\n" + malformed_private_line + "\n",
                 encoding="utf-8",

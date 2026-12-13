@@ -212,6 +212,20 @@ def main():
     args=ap.parse_args()
     if not args.allow_lexical_output:
         raise SystemExit("Refusing to write lexical graph output without --allow-lexical-output.")
+
+    # The graph contains lexical forms and provenance. Never let its output
+    # overwrite any normalized input, including through symlink or hard-link aliases.
+    output_path=Path(args.output).resolve()
+    protected_paths={Path(name).resolve() for name in args.input}
+    path_collision=output_path in protected_paths
+    if not path_collision and output_path.exists():
+        for protected_path in protected_paths:
+            if protected_path.exists() and output_path.samefile(protected_path):
+                path_collision=True
+                break
+    if path_collision:
+        ap.error("--output must not point to any input JSONL file")
+
     assertions=[]
     for name in args.input:
         with Path(name).open(encoding="utf-8") as handle:

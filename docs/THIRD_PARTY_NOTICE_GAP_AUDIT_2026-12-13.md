@@ -250,3 +250,18 @@ The pinned `moos/wordnet-db` tree was inspected beyond its README and root `LICE
 - The root `LICENSE` remains headed WordNet Release 3.0 / Copyright 2006, despite the README's 3.1 description and the embedded 3.1 notices. This upstream inconsistency is not erased or silently treated as resolved.
 
 `THIRD_PARTY_NOTICES.md` now reproduces the 3.1 / 2011 database notice actually embedded in the data files, identifies the archive blob and package version, separates package-code MIT from database terms, and flags the stale root LICENSE mismatch. The manifest records these file-level facts. The rights state remains `release_version_reconciliation_required`; this is a provenance/documentation correction, not a legal opinion or redistribution clearance.
+
+
+## Tushar Dictionary generator and NLTK WordNet 3.0 lineage (2026-12-13)
+
+A source-code inspection found a further upstream dependency not captured by the repository-level MIT notices:
+
+- At pinned Tushar revision `feb3a96c0c32c82bf24d633f628e18839d88a3e6`, `data_maker.py` imports `nltk.corpus.wordnet as wn`, reads a local `words.txt`, and calls `wn.synsets(word)`. It derives definition text, POS, hypernym context, examples, synonyms and antonyms from WordNet synsets and lemmas.
+- The pinned Tushar repository tree does not contain `words.txt`, the generated data directory, a requirements/lockfile or a pinned NLTK corpus version. Its `dictionary.py` references a Dropbox `data.7z` archive, and the Simple English Dictionary README identifies its JSON files as outputs from that Tushar repository and links the same archive.
+- The pinned NLTK data registry snapshot `550b6625bcef1f2abff2ff770a5a0d272c9c6b2a` identifies the standard NLTK corpus package `wordnet` as version 3.0, with Princeton University copyright and the Princeton WordNet licence. The registry records package SHA-256 `cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59`.
+- This supports WordNet 3.0 as the standard/default dependency expected by the unversioned import, but does not prove that this exact archive hash or NLTK runtime was used when the Dropbox data was generated.
+- The Dropbox archive bytes were not independently retrieved or hashed in this audit. This is a verification limitation, not a claim that the link is expired.
+
+The manifest now records the pinned generator script, the NLTK default WordNet 3.0 registry snapshot and its package checksum, and the unverified Dropbox archive reference. The active notice now includes a separate Princeton WordNet 3.0 data notice, distinct from the WordNet 3.1 database notice in the separate `moos/wordnet-db` source record. The Simple English Dictionary and Tushar Dictionary rights states remain gated. The MIT repository notices do not resolve the provenance of `words.txt`, the archive, or the generated WordNet-derived records.
+
+Primary evidence: [Tushar data_maker.py](https://github.com/tusharlock10/Dictionary/blob/feb3a96c0c32c82bf24d633f628e18839d88a3e6/data_maker.py), [Tushar dictionary.py](https://github.com/tusharlock10/Dictionary/blob/feb3a96c0c32c82bf24d633f628e18839d88a3e6/dictionary.py), [Simple English Dictionary README](https://github.com/nightblade9/simple-english-dictionary/blob/f862723761f803c1f4dbc9ac1e632a07dbcc8255/README.md), [pinned NLTK data registry](https://github.com/nltk/nltk_data/blob/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/index.xml), [Princeton WordNet licence](https://wordnet.princeton.edu/license-and-commercial-use).

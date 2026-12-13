@@ -318,6 +318,20 @@ Attribute the data to the Etymology-DB project and its Wiktionary-derived source
 Source: Open English WordNet, https://github.com/globalwordnet/english-wordnet  
 Boku-reviewed source revision: `dc343f2683279ecbb13fab4e2fd778d7b162d287`  
 Declared licence: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/  
+**Source notice from the reviewed release's `WNDB_License.txt` (retained for this distribution):**
+
+This software and database is being provided to you, the LICENSEE, by the Open English Wordnet team under the Creative Commons Attribution 4.0 International License (CC-BY 4.0).
+
+Open English WordNet 2023 Copyright 2023 by the Open English Wordnet team.
+
+Permission to use, copy, modify and distribute this software and database and its documentation for any purpose and without fee or royalty is hereby granted, provided that you agree to comply with the following copyright notice and statements, including the disclaimer, and that the same appear on ALL copies of the software, database and documentation, including modifications that you make for internal use or for distribution.
+
+WordNet 3.1 Copyright 2011 by Princeton University. All rights reserved.
+
+THIS SOFTWARE AND DATABASE IS PROVIDED "AS IS" AND PRINCETON UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED. BY WAY OF EXAMPLE, BUT NOT LIMITATION, PRINCETON UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES OF MERCHANTABILITY OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF THE LICENSED SOFTWARE, DATABASE OR DOCUMENTATION WILL NOT INFRINGE ANY THIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS.
+
+The name of Princeton University or Princeton may not be used in advertising or publicity pertaining to distribution of the software and/or database. Title to copyright in this software, database and any associated documentation shall at all times remain with Princeton University and LICENSEE agrees to preserve same.
+
 The Open English WordNet README says the resource incorporates material from Princeton WordNet and Taboo WordNet. Preserve attribution to the Open English WordNet project and the applicable Princeton WordNet and Taboo WordNet source notices for the reviewed release. The Princeton-derived component has its own licence/notice conditions; do not assume the OEWN CC BY 4.0 declaration replaces them.
 
 Attribute the resource to the Open English WordNet project and retain the exact source revision. The canonical English WordNet citation is McCrae, Rademaker, Bond, Rudnicka and Fellbaum (2019), *English WordNet 2019: An Open-Source WordNet for English*. The reviewed README also identifies Taboo WordNet as incorporated material. Do not conflate its sense-linked semantic relations with morphological derivations. The source partition's CC BY 4.0 declaration does not remove the need to preserve applicable upstream notices.

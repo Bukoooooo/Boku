@@ -37,6 +37,14 @@ class LinguabaseDuplicatePayloadLogicTests(unittest.TestCase):
         self.assertIn("labels",result["differing_fields"])
         self.assertIn("score",result["differing_fields"])
 
+    def test_type_conflict_is_mixed_even_when_first_row_is_a_list(self):
+        result=self.analyze("associations",[{"items":["a"]},{"items":"a"}],["items"])
+        self.assertEqual(result["classification"],"mixed_conflict")
+
+    def test_type_conflict_is_mixed_even_when_first_row_is_a_scalar(self):
+        result=self.analyze("associations",[{"items":"a"},{"items":["a"]}],["items"])
+        self.assertEqual(result["classification"],"mixed_conflict")
+
     def test_topics_are_preserved_as_distinct_group_candidates(self):
         result=self.analyze("topics",[{"members":["a"]},{"members":["b"]}],["members"])
         self.assertIn("preserve each source row as a separate group candidate",result["queue"][0]["reason"])

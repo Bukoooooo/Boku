@@ -1,0 +1,46 @@
+# Dataset register reconciliation checkpoint
+
+Date: 2026-12-13
+Branch: `research/dataset-integration-2026-12-12`
+Scope: cross-document evidence reconciliation only.
+
+## Result
+
+The review queue index, human decision register, human action register, execution plan, completion criteria, final gate audit and progress report were compared. The substantive queue counts and unresolved decision states are compatible when their scopes are kept distinct. Queue counts are not additive: several audits intentionally inspect overlapping source rows for different reasons.
+
+No private source queue was processed. No reviewer was assigned. No human disposition, rights clearance, audience approval, product-owner decision or production authorization was created.
+
+## Evidence references refreshed
+
+| Evidence | Current verified reference | Interpretation |
+|---|---|---|
+| Eight-source manifest validator | [49091058439](https://github.com/Bukoooooo/Boku/actions/runs/49091058439), 19 tests passed | Latest duplicate-key, malformed-structure and source-ID validation checkpoint |
+| Legacy manifest validator | [49091035088](https://github.com/Bukoooooo/Boku/actions/runs/49091035088), 7 tests passed | Latest legacy manifest validation checkpoint |
+| Private decision validator | [49084563501](https://github.com/Bukoooooo/Boku/actions/runs/49084563501), 22 tests passed | Decision-record format, privacy, source-queue identity and path-safety checks |
+| Private review batch integrity | [49084663864](https://github.com/Bukoooooo/Boku/actions/runs/49084663864), passed | Batch/source-queue reconciliation and inventory integrity |
+| Integrated graph | [49076355475](https://github.com/Bukoooooo/Boku/actions/runs/49076355475) | Supersedes the older integrated graph run cited in some registers |
+| Clue bundle preview | [49076414445](https://github.com/Bukoooooo/Boku/actions/runs/49076414445) | 60,097 pending bundles; 17,176 locator/hash-only review items |
+| Group resource preview | [49076419049](https://github.com/Bukoooooo/Boku/actions/runs/49076419049) | 465,485 resources; zero structural queue items; all remain audience-review pending |
+
+The action register's older integrated graph reference 49061565381 and decision-validator reference 49071808033 are historical checkpoints, not the latest evidence. The final gate audit's earlier branch count of 1,244 ahead / 31 behind is superseded by the current compare below.
+
+## Queue interpretation cross-check
+
+- The queue index reports separate scopes for general normalization (2,758), Etymology-DB (9,319), Linguabase semantic tables (32,264), duplicate payloads (27,185), duplicate headwords (13,009), clue audit (15,295), clue-bundle preview (17,176), segmentation roles (1,786), and derivation conflicts (4,606).
+- These counts must not be summed. The duplicate-headword audit is a narrower overlapping view; the semantic, definition, clue and payload queues cover different reasons and may refer to overlapping records.
+- The 14,561 sense-association rows blocked by duplicate inventories are not proven mismatches. The 4,214 unmatched labels are a separate count against unambiguous inventories.
+- The 17,176 clue-bundle review items are locator/hash-only. The 60,097 emitted clue bundles are a separate total and remain audience-review pending.
+- The 465,485 group resources have zero structural queue items, but this is not content approval. All remain `needs_review`.
+- The action register's 64 rows without usable clues reconcile to 23 core plus 41 full-tier rows. This is a quality metric, not an additional review queue.
+
+## Decision-state cross-check
+
+The decision register's HD-01 through HD-11 remain open or safely constrained as written. The action register's LIC-01 through LIC-06, LEX-01 through LEX-09 and PROD-01 through PROD-03 remain unresolved. No register entry was changed to accepted, cleared, approved or complete based on automated checks.
+
+## Current branch isolation
+
+GitHub compare against `main`: **1,248 commits ahead, 31 behind**, status `diverged`. The branch remains `research/dataset-integration-2026-12-12`. No merge, rebase, deployment, production import or `main` write was performed.
+
+## Project status
+
+The overall research project estimate remains **80%**. Automated research-completion gates remain **10/10 passed**. The remaining 20% is not a CI backlog: it depends on controlled linguistic/content review, qualified rights and distribution decisions, and product-owner approvals. Production readiness is not claimed.

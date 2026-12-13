@@ -51,6 +51,13 @@ class GroupResourceNormalizerTests(unittest.TestCase):
         self.assertIsNone(item)
         self.assertTrue(issues)
 
+    def test_opposite_topic_invalid_member_is_not_silently_dropped(self):
+        raw={"topic_a":"warm","topic_b":"cold","topic_a_members":["alpha",None],
+             "topic_b_members":["beta"],"score":0.8}
+        item,issues=opposite_pair_resource("x",6,raw,{"alpha"})
+        self.assertIsNone(item)
+        self.assertTrue(issues)
+
     def test_non_target_groups_are_not_exported(self):
         raw={"category":"demo","n_members":1,"members":"gamma",
              "members_core":"gamma","members_loose":"gamma"}

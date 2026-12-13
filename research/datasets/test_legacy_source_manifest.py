@@ -3,8 +3,13 @@ import json
 from research.datasets.validate_legacy_source_manifest import validate, NOTICE_MARKERS, reject_duplicate_json_keys
 
 def valid_source(sid,status="notice_present"):
+ licenses={"top_english_wordlists":"CC BY 3.0",
+           "simple_english_dictionary":"MIT","tushar_dictionary":"MIT",
+           "pysyllables":"MIT",
+           "cmudict":"Carnegie Mellon University redistribution licence (custom terms)",
+           "syllpos":"MIT","wordnet_db":"Princeton WordNet licence"}
  return {"id":sid,"name":sid,"repository":"https://example.invalid/repo",
-         "reviewed_revision":"a"*40,"license":"MIT","license_evidence":"verified",
+         "reviewed_revision":"a"*40,"license":licenses[sid],"license_evidence":"verified",
          "use_in_boku":"fixture","rights_status":status,"notice_status":"present","notes":["fixture note"]}
 
 class LegacySourceManifestTests(unittest.TestCase):

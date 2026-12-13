@@ -83,3 +83,17 @@ The paper cites CogNet publications from 2019 and 2021 and reports the 8.1-milli
 ## Disposition
 
 The CogNet dependency is confirmed as part of MorphyNet's published derivation-enrichment method. The exact CogNet release, affected English rows and legal effect on the MorphyNet output remain unresolved. Keep the rights question open and do not treat the MorphyNet CC BY-SA 3.0 README as sufficient by itself to resolve the upstream enrichment dependency.
+
+## Historical CogNet v2.0 candidate identified (2026-12-14)
+
+A source-history check identified a concrete candidate for the CogNet version used by MorphyNet:
+
+- The CogNet v2.0 archive entry was committed to kbatsuren/CogNet on 2021-03-21 at commit 819c3aeb373ec66621a7ea6b74ff082a91d8b03a.
+- The README at that exact commit describes CogNet v2 as 8.1 million cognate pairs and declares CC BY-NC-SA 4.0.
+- The MorphyNet paper published 2021-08-05 also describes CogNet as an 8.1-million-pair database.
+- MorphyNet's English derivational TSV was added to its repository on 2021-08-05 (commit b4293fb68c540644e3963f03a9f122d00bd00012); a later English coverage upgrade was committed 2021-08-25 (commit f6cecb96a8bda785542f1c620462f0f4ca45ba86).
+- The MorphyNet README at both the initial English-file commit and the later coverage-upgrade commit links CC BY-SA 3.0.
+
+The dates and matching 8.1-million-pair description make CogNet v2.0 a strong historical candidate, not a confirmed input identity. No explicit MorphyNet build manifest, dependency lock, exact CogNet archive checksum, or author statement was found tying commit 819c3aeb... to the actual enrichment run. Do not promote the candidate to a confirmed version. The CogNet v2.0 archive itself is 45 MB and its repository entry points to a Google Drive download; the archive bytes/checksum have not been independently retrieved in this review.
+
+This evidence sharpens the issue: the CC BY-NC-SA 4.0 declaration is present in the CogNet README at the exact candidate archive commit, not merely in today's README. It still does not answer whether the NC-SA terms attach to MorphyNet's inferred output. Qualified review remains necessary.

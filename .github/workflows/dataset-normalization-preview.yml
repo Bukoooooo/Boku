@@ -43,6 +43,7 @@ on:
       - "research/datasets/normalize_dataset_assertions.py"
       - "research/datasets/validate_dataset_assertions.py"
       - "schemas/dataset-assertion.schema.json"
+      - "research/datasets/audit_relation_pair_hashes.py"
       - ".github/workflows/dataset-normalization-preview.yml"
 
 permissions:

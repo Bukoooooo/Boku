@@ -52,3 +52,19 @@ The CMU, top-English and two Simple English Dictionary repository notices were a
 ### WordNet release/licence reconciliation
 
 The `moos/wordnet-db` README explicitly says the package contains WordNet 3.1 core database files (and shows library version 3.1.13), while the repository's bundled `LICENSE` is headed **WordNet Release 3.0** and reproduces the Princeton University WordNet 3.0 notice. The package README says the package code is MIT and points to the separate Princeton notice for the data. Boku uses the WordNet lexical index data, not the package code as a separately distributed software dependency. Keep the data under the Princeton notice, do not apply the package MIT licence to the database, and request confirmation from the source maintainer or rights reviewer about the 3.1 data/3.0 notice pairing. The discrepancy remains open.
+
+## Machine-readable notice and rights-state reconciliation (2026-12-13)
+
+The legacy third-party source manifest was compared directly with the active `THIRD_PARTY_NOTICES.md`. All seven manifest entries have `notice_status: present`, and each source is identifiable in the notice file. This confirms notice-file coverage only; it does not establish that every underlying data corpus is cleared for redistribution.
+
+| Source | Notice state | Rights state | Remaining interpretation |
+|---|---|---|---|
+| top-english-wordlists | present | notice_present | CC BY 3.0 attribution is recorded; preserve upstream compilation and Google Books Ngram provenance. |
+| pysyllables | present | notice_present | MIT notice is present; CMU-derived syllable data has its separate upstream notice. |
+| CMU Pronouncing Dictionary | present | notice_present | Custom redistribution conditions and disclaimer are present. |
+| syllpos | present | notice_present | Existing MIT notice remains present. |
+| Simple English Dictionary | present | data_chain_rights_confirmation_required | Repository-level MIT notices do not independently clear the Dropbox-origin corpus. |
+| Tushar Dictionary | present | data_chain_rights_confirmation_required | Underlying dictionary-entry provenance and rights remain unconfirmed. |
+| wordnet-db | present | release_version_reconciliation_required | Boku README identifies WordNet 3.1 while the included Princeton notice is headed WordNet Release 3.0. |
+
+The manifest validator's latest regression run [49091035088](https://github.com/Bukoooooo/Boku/actions/runs/49091035088) passed 7 tests. The manifest intentionally keeps `notice_status` separate from `rights_status`; no rights status was upgraded by this cross-check. No licence file, production data, website content or branch merge was changed.

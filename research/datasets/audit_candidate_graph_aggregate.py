@@ -9,7 +9,10 @@ from __future__ import annotations
 import argparse, hashlib, json, sqlite3, tempfile
 from collections import Counter
 from pathlib import Path
-from research.datasets.build_candidate_graph import edge_identity, provenance_record, canonical
+try:
+    from research.datasets.build_candidate_graph import edge_identity, provenance_record, canonical
+except ModuleNotFoundError:
+    from build_candidate_graph import edge_identity, provenance_record, canonical
 
 def sha(value):
     return hashlib.sha256(value.encode("utf-8")).hexdigest()

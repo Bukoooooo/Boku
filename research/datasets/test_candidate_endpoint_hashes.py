@@ -1,7 +1,25 @@
 import unittest
+import json, subprocess, sys, tempfile
+from pathlib import Path
 from research.datasets.compare_candidate_endpoint_hashes import stats
 
 class CandidateEndpointOverlapTests(unittest.TestCase):
+    def test_cli_refuses_output_path_equal_to_input(self):
+        general={"hash_algorithm":"sha256(normalized_form)"}
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory); source=root/"general.json"
+            source.write_text(json.dumps(general),encoding="utf-8")
+            original=source.read_bytes()
+            etymology=root/"etymology.json"
+            etymology.write_text("{}",encoding="utf-8")
+            result=subprocess.run(
+                [sys.executable,"research/datasets/compare_candidate_endpoint_hashes.py",
+                 "--general",str(source),"--etymology",str(etymology),
+                 "--output",str(source)],
+                capture_output=True,text=True,check=False)
+            self.assertEqual(result.returncode,2)
+            self.assertEqual(source.read_bytes(),original)
+
     def test_overlap_union_and_directional_only_counts(self):
         report=stats(["a","b","c"],["b","c","d"])
         self.assertEqual(report,{

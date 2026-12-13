@@ -108,3 +108,8 @@ This is a later 2023 UKC English release, not the exact 2021 UKC snapshot used b
 ## Licence wording and archive identity refinement (2026-12-14)
 
 The CogNet README at the 2021-08-12 revision says "This tool is available under" CC BY-NC-SA 4.0. The 2023-06-15 README update changes only "tool" to "resource" in that licence sentence. The CogNet-v2.0.zip archive remains identical at Git blob SHA `b09638b53749e78a643859e8aad63eb7970efe3d` across both trees. This later author edit strengthens the reading that the NC-SA declaration covers the CogNet data resource. It still does not establish which exact archive MorphyNet consumed or determine the legal effect of using cognate pairs as evidence for inferred derivations. See `docs/MORPHYNET_COGNET_NONCOMMERCIAL_SHAREALIKE_DEPENDENCY_REVIEW_2026-12-14.md`; LIC-14 remains open.
+
+
+## CogNet v2.0 archive and licence statement contemporaneous with MorphyNet (2026-12-14)
+
+The CogNet README update commit `3e6054fab8efd5fef9c73d6f316a390a6d7f350b` (2021-08-12) expressly describes 8.1 million cognate pairs and declares CC BY-NC-SA 4.0. Its tree contains `CogNet-v2.0.zip` (47,162,529 bytes; Git blob SHA-1 `b09638b53749e78a643859e8aad63eb7970efe3d`), the same blob as the March 2021 archive entry. This is a contemporaneous licence statement and data archive candidate for MorphyNet's August 2021 enrichment. The MorphyNet paper was published 2021-08-05 and its English TSV received a coverage update 2021-08-25, so the timing and 8.1M scale are consistent. No MorphyNet build manifest or author statement ties this exact archive to the enrichment run; keep it a strong candidate, not confirmed identity. The blob SHA-1 is not a SHA-256 checksum, and no independent archive hash was computed.

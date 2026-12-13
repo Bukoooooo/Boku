@@ -74,6 +74,13 @@ class SourceManifestTests(unittest.TestCase):
         self.data["snapshot"]["production_import_authorized"]=True
         self.assertTrue(any("Production import" in x for x in validate_manifest(self.data)))
 
+    def test_morphynet_cognet_enrichment_dependency_is_recorded(self):
+        source=next(x for x in self.data["sources"] if x["id"]=="morphynet")
+        dependency="CogNet (derivation-enrichment evidence; exact release used by MorphyNet is not pinned)"
+        self.assertIn(dependency,source["upstream_data_dependencies"])
+        source["upstream_data_dependencies"].remove(dependency)
+        self.assertTrue(any("CogNet derivation-enrichment dependency" in x for x in validate_manifest(self.data)))
+
     def test_unimorph_derivation_lineage_cannot_claim_independent_support(self):
         uni=next(x for x in self.data["sources"] if x["id"]=="unimorph")
         uni["lineage_groups"][0]["independent_corroboration"]=True

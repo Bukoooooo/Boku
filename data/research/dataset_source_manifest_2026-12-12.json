@@ -454,10 +454,12 @@
       "status": "available",
       "cautions": [
         "Private snapshot contains derivational TSV only; no inflectional file.",
-        "Multiple analyses, self-edges and lexicalized/historical cases require review."
+        "Multiple analyses, self-edges and lexicalized/historical cases require review.",
+        "The 2021 generation paper states that derivation enrichment uses CogNet cognate pairs and reports a 3% increase for English; the current CogNet repository declares CC BY-NC-SA 4.0 while MorphyNet's README declares CC BY-SA 3.0. The exact CogNet release used and legal effect on enriched output are unresolved. The published MorphyNet derivation schema does not document a per-row enrichment/source flag, so affected rows cannot be assumed isolated."
       ],
       "upstream_data_dependencies": [
-        "Wiktionary"
+        "Wiktionary",
+        "CogNet (derivation-enrichment evidence; exact release used by MorphyNet is not pinned)"
       ]
     },
     {

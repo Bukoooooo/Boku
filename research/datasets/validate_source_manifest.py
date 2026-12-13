@@ -53,6 +53,7 @@ UNIMORPH_FEATURE_LINEAGES={
     "inflection_paradigms":"unimorph-english-inflection",
     "segmentation":"unimorph-english-segmentation",
 }
+EXPECTED_MORPHYNET_COGNET_DEPENDENCY="CogNet (derivation-enrichment evidence; exact release used by MorphyNet is not pinned)"
 EXPECTED_SOURCE_STATUSES={
  "catvar":"research_only_licence_review_pending",
  "fixie":"available",
@@ -154,6 +155,10 @@ def validate_manifest(data):
     for sid in ("fixie","morphynet"):
         if sid in by_id and by_id[sid]["lineage_group"]!=SHARED_DERIVATION_LINEAGE:
             errors.append(f"{sid}: derivation lineage must match {SHARED_DERIVATION_LINEAGE}.")
+    if "morphynet" in by_id:
+        deps=by_id["morphynet"].get("upstream_data_dependencies",[])
+        if EXPECTED_MORPHYNET_COGNET_DEPENDENCY not in deps:
+            errors.append("morphynet: CogNet derivation-enrichment dependency and unresolved release identity must be recorded.")
     if {"morphynet","morphoseg","etymology_db"}.issubset(by_id):
         if "Wiktionary" not in by_id["morphynet"].get("upstream_data_dependencies",[]):
             errors.append("morphynet: shared Wiktionary upstream dependency is not recorded.")

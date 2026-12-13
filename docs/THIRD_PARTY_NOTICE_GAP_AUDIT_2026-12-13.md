@@ -68,3 +68,10 @@ The legacy third-party source manifest was compared directly with the active `TH
 | wordnet-db | present | release_version_reconciliation_required | Boku README identifies WordNet 3.1 while the included Princeton notice is headed WordNet Release 3.0. |
 
 The manifest validator's latest regression run [49091035088](https://github.com/Bukoooooo/Boku/actions/runs/49091035088) passed 7 tests. The manifest intentionally keeps `notice_status` separate from `rights_status`; no rights status was upgraded by this cross-check. No licence file, production data, website content or branch merge was changed.
+
+
+## Validator coverage hardening (2026-12-13)
+
+A cross-manifest validator audit found that the research-source validator pinned each source's `licence_id`, and the legacy validator checked notice markers and rights states, but neither also pinned the human-readable licence declaration. A description could therefore drift while its stable identifier or notice marker still passed.
+
+The validators now compare the exact reviewed licence declaration for all eight research datasets and all seven legacy sources. Regression tests deliberately mutate each source's licence description and require validation failure. The research manifest workflow passed with 20 tests; the legacy manifest workflow passed with 8 tests. The legacy fixture was aligned with the reviewed source-specific declarations after its first test run exposed the fixture mismatch. These checks improve manifest integrity only: they do not establish legal compatibility, grant rights clearance, or upgrade any source's rights status.

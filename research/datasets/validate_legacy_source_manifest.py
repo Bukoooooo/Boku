@@ -55,7 +55,7 @@ NOTICE_MARKERS={
  "simple_english_dictionary":("https://github.com/nightblade9/simple-english-dictionary","Copyright (c) 2021 nightblade9","MIT License","Permission is hereby granted"),
  "tushar_dictionary":("https://github.com/tusharlock10/Dictionary","Copyright (c) 2019 Tushar Jain","MIT License","Permission is hereby granted"),
  "pysyllables":("https://github.com/voberoi/pysyllables","Copyright (c) 2019 Vikram Oberoi","MIT License","Permission is hereby granted"),
- "cmudict":("https://github.com/cmusphinx/cmudict","https://github.com/Alexir/CMUdict","19b353184ea5fe46ba8b833e7ed2cd7e1d0bf9fa","7efeb18b5bd77083f7b0db67f9133f3fbac453eb","Carnegie Mellon University","Redistribution and use in source and binary forms","THIS SOFTWARE IS PROVIDED BY CARNEGIE MELLON UNIVERSITY"),
+ "cmudict":("https://github.com/cmusphinx/cmudict","https://github.com/Alexir/CMUdict","https://github.com/Alexir/CMUdict/blob/19b353184ea5fe46ba8b833e7ed2cd7e1d0bf9fa/cmudict-0.7b","https://github.com/voberoi/pysyllables/blob/e1950ac306975f5d197bca7ad5ed9b0c680b0fb2/scripts/download_syllable_counts.sh","19b353184ea5fe46ba8b833e7ed2cd7e1d0bf9fa","7efeb18b5bd77083f7b0db67f9133f3fbac453eb","Carnegie Mellon University","Copyright (C) 1993-2015","Redistribution and use in source and binary forms","THIS SOFTWARE IS PROVIDED BY CARNEGIE MELLON UNIVERSITY"),
  "syllpos":("https://github.com/mewo2/syllpos","Copyright (c) 2015 Martin O'Leary","MIT License","Permission is hereby granted"),
  "wordnet_db":("https://github.com/moos/wordnet-db","WordNet 3.1 lexical index data","WordNet Release 3.0","Princeton University"),
 }

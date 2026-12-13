@@ -5,14 +5,14 @@ Branch: `research/dataset-integration-2026-12-12`
 
 The batch preparation utility creates deterministic, privacy-minimized review batches. This companion verifier independently checks a prepared directory before it is handed to a reviewer.
 
-It validates the manifest schema and privacy flags, exact batch-file inventory, per-record allowlist, required metadata and SHA-256 digests, allowed pending statuses, canonical record order, batch size, group homogeneity, deterministic batch IDs, unique source-row identities across the complete batch set, and all manifest counts/descriptors.
+It validates the manifest schema and privacy flags, exact batch-file inventory, per-record allowlist, required metadata and SHA-256 digests, allowed pending statuses, canonical record order, batch size, group homogeneity, deterministic batch IDs, unique source-row identities across the complete batch set, and all manifest counts/descriptors. When given the original private queue, it also independently normalizes the queue using the batch-preparation rules and requires an exact match of every row locator, source hash, reason bucket, status, tier and dataset/file/version field. This catches missing, extra, altered or stale batch rows that a self-consistent manifest alone cannot detect.
 
 The verifier emits aggregate counts only. It does not read source payloads, lexical forms, definitions or clues, and it makes no review decisions. It is intended as a pre-handoff integrity check, not as proof that source content is linguistically correct or legally distributable.
 
 Run in the controlled private review environment:
 
 ```bash
-python -m research.datasets.verify_private_review_batches /private/path/to/batches
+python -m research.datasets.verify_private_review_batches /private/path/to/batches --source-queue /private/path/to/original-queue.json
 ```
 
-The generated directory must remain private. Do not commit source queues, generated batch files or individual reviewer decisions.
+Use `--dataset-id` and `--dataset-version` only when the original queue format relies on the same fallback metadata supplied during batch preparation. The source queue and generated directory must remain private. Do not commit source queues, generated batch files or individual reviewer decisions.

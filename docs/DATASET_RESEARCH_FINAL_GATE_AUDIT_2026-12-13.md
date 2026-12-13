@@ -159,3 +159,12 @@ Overall project estimate remains **80%**. Automated research gates remain **10/1
 ## Private review validator schema hardening (2026-12-13)
 
 The private decision validator now checks the configured JSON Schema before reading or validating decision records. Non-object JSON and invalid JSON Schema definitions are rejected through a clean command-line validation error, without a traceback or summary artifact. Regression workflow [49127750860](https://github.com/Bukoooooo/Boku/actions/runs/49127750860) passed all 23 private decision validator tests. This is input/schema robustness only; it does not validate reviewer decisions or create any human dispositions. The private review batch verifier's malformed-metadata regression workflow [49127560953](https://github.com/Bukoooooo/Boku/actions/runs/49127560953) also passed all 15 tests. No private queue was processed and no raw decision data was published.
+
+
+## Latest branch isolation and WordNet evidence refresh (2026-12-13)
+
+Live compare after the latest research updates: **1,580 commits ahead and 46 behind** `main`, status `diverged`. The branch remains `research/dataset-integration-2026-12-12`; no merge, rebase, deployment, production import or `main` write occurred. The latest branch commit at this checkpoint is `400e66fd9187f5e1ecd59caaad5d73e74024c143`.
+
+The legacy source manifest update triggered validation workflow [49129957084](https://github.com/Bukoooooo/Boku/actions/runs/49129957084), which completed successfully. The validator reported `valid: true`, seven pinned legacy sources, and `rights_clearance_granted: false`; all 18 unit tests passed. This confirms manifest structure and preservation of unresolved rights gates, not legal clearance.
+
+WordNet evidence now includes NLTK's separate `wordnet31` registry entry with the Princeton 3.1/2011 notice and archive hash, while the upstream `moos/wordnet-db` root LICENSE remains 3.0/2006 despite its 3.1 database files. Keep `release_version_reconciliation_required`; no rights state changed. Overall project estimate remains **80%** and automated research gates remain **10/10 passed**. Human linguistic/content review, rights/distribution clearance and product-owner approvals remain open.

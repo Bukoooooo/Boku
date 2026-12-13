@@ -147,7 +147,7 @@ class PrivateReviewDecisionTests(unittest.TestCase):
                 decisions = root / "decisions.jsonl"
                 schema_path = root / "schema.json"
                 summary_path = root / "summary.json"
-                decisions.write_text(json.dumps(record) + "\\n", encoding="utf-8")
+                decisions.write_text(json.dumps(record) + "\n", encoding="utf-8")
                 schema_path.write_text(json.dumps(invalid_schema), encoding="utf-8")
                 result = subprocess.run(
                     [

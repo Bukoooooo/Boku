@@ -222,3 +222,8 @@ The root notice now includes the Taboo Wordnet source-level CC BY 4.0 declaratio
 ## MorphoSeg candidate-input provenance correction (2026-12-14)
 
 The later public `morph_parser` preparation scripts are dated after the v7 dataset commit and require an external `morph_candidates.json` input. The inspected repository tree contains no generator or build manifest tying that raw candidate file to v7. The prior inference that this later code documents the v7 build is superseded. LIC-09 remains open; no MIT data-rights assumption or source clearance is accepted. This is a provenance correction only and does not change any automated gate result.
+
+
+## Open English WordNet 2026 upgrade candidate gate (2026-12-14)
+
+The exact Boku-pinned OEWN 2025 core remains unchanged. The upstream 2026 core was released 2026-12-11 and reports 136,018 words, 107,535 synsets and 348,517 relations versus 135,969 words, 107,519 synsets and 355,064 relations for 2025. The 2026 edition adds 49 words and 16 synsets but removes 6,547 relations. It uses updated source layout and WN-LMF 1.5; the OEWN WNDB notice changes to a 2026 copyright line while Princeton WordNet 3.1 notice remains. LEX-13 is open to compare exact archive hashes, schema compatibility and graph impact. Keep the 2025 baseline and its 2023 OEWN notice until the 2026 release is explicitly adopted. No source or production data changed.

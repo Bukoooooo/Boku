@@ -288,7 +288,7 @@
           "topic_b_member_occurrences": 894295,
           "topic_b_unique_target_members": 10779,
           "review_queue_items": 0,
-          "note": "Aggregate-only grouping coverage. Category-antonym and opposite-pair data are group/topic resources, not direct word antonym edges. Core/loose category subset reconciliation is still pending.",
+          "note": "Aggregate-only grouping coverage. Category-antonym and opposite-pair data are group/topic resources, not direct word antonym edges. members_core and members_loose are distinct membership views and are not guaranteed literal subsets of each other or of members.",
           "members_core": {
             "rows_parsed": 72802,
             "target_member_occurrences": 462694,
@@ -320,7 +320,46 @@
             "interpretation": "Treat members, members_core and members_loose as separate group-membership views. Public source documentation calls them tighter/looser cuts but does not promise strict subset relationships. Non-overlap is diagnostic, not an error.",
             "output_metric_name": "tier_overlap_metrics"
           }
-        }
+        },
+        "group_resource_preview": {
+          "workflow_run_id": 49060001914,
+          "source_revision": "7251b0194967b607fb8126efce2d09b7c068e7ca",
+          "target_words": 10993,
+          "source_rows": {
+            "categories": 72802,
+            "category_antonyms": 197447,
+            "opposite_pairs": 162942,
+            "topics": 373382
+          },
+          "resource_counts": {
+            "category_antonym_group_resources": 144192,
+            "category_group_core": 34535,
+            "category_group_full": 52453,
+            "category_group_loose": 38367,
+            "category_group_resources": 125355,
+            "opposite_topic_pair_resources": 146672,
+            "topic_group_resources": 49266,
+            "total": 465485
+          },
+          "schema_validation_failures": 0,
+          "structural_review_queue_items": 0,
+          "automatic_approval": false,
+          "audience_review_status": "pending",
+          "raw_group_payloads_exported": false
+        },
+        "clue_bundle_preview": {
+          "workflow_run_id": 49059699482,
+          "source_revision": "7251b0194967b607fb8126efce2d09b7c068e7ca",
+          "core_bundles": 27081,
+          "full_bundles": 33016,
+          "total_bundles": 60097,
+          "schema_validation_failures": 0,
+          "locator_hash_review_queue_items": 17176,
+          "all_bundles_needs_review": true,
+          "audience_review_status": "pending",
+          "raw_clue_text_exported": false
+        },
+        "pending_features_note": "These features remain pending learner-facing integration and owner/content review. Separate research-only clue, semantic and group-resource previews may exist without authorizing production use."
       }
     },
     {

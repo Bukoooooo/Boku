@@ -184,6 +184,7 @@ relation_pair_hashes_by_source = defaultdict(set)
 relation_pair_hashes_by_lineage = defaultdict(set)
 endpoint_pair_hashes_by_source = defaultdict(set)
 relation_pair_counts_by_source_kind = Counter()
+relation_pair_lineage_by_source = {}
 candidate_form_multiword_hashes_by_source_kind = defaultdict(set)
 candidate_form_single_token_hashes_by_source_kind = defaultdict(set)
 candidate_form_hashes_in_target_by_source_kind = defaultdict(set)
@@ -231,6 +232,7 @@ def emit(assertion):
     pair = pair_record(assertion)
     if pair is not None:
         relation_pair_hashes_by_source[pair["source_id"]].add(pair["pair_hash"])
+        relation_pair_lineage_by_source[pair["source_id"]] = pair["lineage_group"]
         relation_pair_hashes_by_lineage[pair["lineage_group"]].add(pair["pair_hash"])
         endpoint_pair_hashes_by_source[pair["source_id"]].add(pair["pair_only_hash"])
         relation_pair_counts_by_source_kind[pair["source_id"] + ":" + pair["assertion_kind"]] += 1
@@ -890,6 +892,7 @@ def main():
         "scope":NORMALIZATION_SCOPE,
         "hash_algorithm":"sha256",
         "relation_pair_counts_by_source_and_kind":dict(sorted(relation_pair_counts_by_source_kind.items())),
+        "lineage_group_by_source":dict(sorted(relation_pair_lineage_by_source.items())),
         "unique_typed_relation_pairs_by_source":{k:len(v) for k,v in sorted(relation_pair_hashes_by_source.items())},
         "unique_typed_relation_pairs_by_lineage":{k:len(v) for k,v in sorted(relation_pair_hashes_by_lineage.items())},
         "typed_pair_hashes_by_source":{k:sorted(v) for k,v in sorted(relation_pair_hashes_by_source.items())},

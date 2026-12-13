@@ -617,3 +617,8 @@ Branch isolation checkpoint after the integrated graph audit: `research/dataset-
 
 
 Semantic duplicate preservation update: the Linguabase semantic normalizer now retains duplicate word, word-axis, word-sense and duplicate sense-inventory rows as separate `insufficient_evidence` assertions, rather than dropping them from the normalized graph input. Missing or mismatched sense joins are likewise retained as review-only assertions when a nonempty source label exists. Empty labels, malformed list items and self-relations remain locator/hash review items without fabricated edges. Assertion identity now includes sense ordinal so repeated labels within one source row cannot collide. Fixture CI passed; standalone semantic normalization and the next integrated reconciliation are running to verify real-source schema validity and aggregate counts.
+
+
+## Linguabase group-resource normalization verified
+
+Run `49060001914` passed against pinned revision `7251b0194967b607fb8126efce2d09b7c068e7ca`: 465,485 Boku-target group resources emitted and schema-validated with zero failures and zero malformed-row review items. Counts: 49,266 topic groups; 52,453 full category groups; 34,535 core category groups; 38,367 loose category groups; 144,192 category-antonym groups; 146,672 opposite-topic pairs. All remain `needs_review` with audience approval pending. The workflow did not write a lexical JSONL file; its uploaded artifact contains only aggregate counts and an empty locator/hash-only review queue.

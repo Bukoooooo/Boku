@@ -8,6 +8,7 @@ import hashlib
 
 def classify_definition_group(definitions):
     """Return hash-only classification for one normalized word-key group."""
+    definitions=list(definitions)
     hashes=sorted({hashlib.sha256(str(value).encode("utf-8")).hexdigest()
                    for value in definitions if value is not None and str(value).strip()})
     row_count=sum(1 for value in definitions if value is not None and str(value).strip())

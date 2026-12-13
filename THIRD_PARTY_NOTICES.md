@@ -234,3 +234,19 @@ any associated documentation shall at all times remain with
 Princeton University and LICENSEE agrees to preserve same.
 
 The exact Tushar generation environment and the source of `words.txt` remain unverified. The MIT notices above apply to the repository distributions and do not replace this separate Princeton WordNet data notice or resolve rights in the Dropbox-origin archive.
+
+
+9. Moby Word II source wordlist used by Tushar Dictionary
+
+The historical `words.txt` input in Tushar Dictionary's initial commit is byte-identical to `dwyl/english-words` `words.txt` at revision `37e6fe53d6a3c14f5a2864285f82f1cacc74915f` (Git blob SHA `57afd41899b593a8795d6fd3c798266bca0ccea4`, 4,862,976 bytes). Tushar later deleted this file from its repository.
+
+Tushar initial input snapshot: https://github.com/tusharlock10/Dictionary/blob/bd85104c4db5e1f6a45913f4974cc323a2dee150/words.txt
+Byte-identical list source: https://github.com/dwyl/english-words/blob/37e6fe53d6a3c14f5a2864285f82f1cacc74915f/words.txt
+Source README: https://github.com/dwyl/english-words/blob/37e6fe53d6a3c14f5a2864285f82f1cacc74915f/README.md
+Moby Word II header: https://github.com/dwyl/english-words/blob/37e6fe53d6a3c14f5a2864285f82f1cacc74915f/word_list_moby_README.txt
+InfoChimps source metadata: https://github.com/infochimps-labs/wukong-example-data/blob/master/text/word_list-moby_all/infochimps_word-list---350000-words.icss.yaml
+Project Gutenberg eText #3201: https://www.gutenberg.org/ebooks/3201
+
+The dwyl README traces the list to InfoChimps' "Word List - 350,000+ Simple English Words" dataset and says copyright remains with the original source. The InfoChimps metadata identifies the underlying Moby Word II / Moby Words II material by Grady Ward, records a public-domain grant from Grady Ward dated January 2001, and records a Project Gutenberg request to include the full header file or the schema credit. The associated Moby Word II header says not to remove the header and not to edit it without written permission. The Tushar copy of `words.txt` does not include that header.
+
+This is a provenance notice, not a legal conclusion. The scope of the public-domain grant, the Project Gutenberg header/credit condition, the transformation through InfoChimps and dwyl, and the effect of the header's absence from Tushar's copy require qualified review. Do not treat the repository-level MIT or Unlicense declarations as a substitute for review of this underlying wordlist. The Tushar/Simple English dictionary data chain remains gated pending confirmation.

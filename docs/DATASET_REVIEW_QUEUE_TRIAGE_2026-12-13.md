@@ -78,7 +78,7 @@ The role audit found:
 - Among exact surface matches: 1,402 role agreements, 20 role conflicts and 15 unresolved alignments.
 - 685 MorphoSeg target words have multiple analyses.
 
-The 1,786-item queue is 1,014 differing surface segmentations, 685 multiple analyses, 81 missing-role rows, 20 role conflicts, 15 unresolved alignments and one role-length mismatch. Multiple analyses and different segmentations are not necessarily errors. Keep alternatives; do not choose one based only on frequency. Fixie derives from MorphyNet, and MorphoSeg and MorphyNet share Wiktionary lineage, so agreement is useful but not fully independent corroboration.
+The queue contains 1,786 unique review items. Reason counts are overlapping, not additive: 1,014 differing surface segmentations, 685 multiple analyses, 81 missing-role rows, 20 role conflicts, 15 unresolved alignments and one role-length mismatch (1,816 reason occurrences across the 1,786 items). Multiple analyses and different segmentations are not necessarily errors. Keep alternatives; do not choose one based only on frequency. Fixie derives from MorphyNet, and MorphoSeg and MorphyNet share Wiktionary lineage, so agreement is useful but not fully independent corroboration.
 
 ## 5. Extra MorphoSeg `val` file
 

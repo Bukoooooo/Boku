@@ -111,7 +111,11 @@ def verify_batch_directory(directory: Path) -> dict[str, Any]:
             fail("batch contains mixed review groups")
         if any(x["batch_id"] != descriptor["batch_id"] for x in records):
             fail("batch ID mismatch")
-        if previous_group is not None and group < previous_group:\n            fail("manifest batches are not in canonical group order")\n        previous_group = group\n        offset = group_offsets.get(group, 0)\n        expected_id = "BATCH-" + digest("|".join(group) + f"|{offset}")[:16].upper()
+        if previous_group is not None and group < previous_group:
+            fail("manifest batches are not in canonical group order")
+        previous_group = group
+        offset = group_offsets.get(group, 0)
+        expected_id = "BATCH-" + digest("|".join(group) + f"|{offset}")[:16].upper()
         if descriptor["batch_id"] != expected_id or expected_id in seen_ids:
             fail("batch ID is invalid or duplicated")
         seen_ids.add(expected_id)

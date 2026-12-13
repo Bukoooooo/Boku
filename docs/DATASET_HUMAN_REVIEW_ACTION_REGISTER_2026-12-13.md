@@ -40,7 +40,7 @@ Completed on research branch:
 |---|---|---|---|---|
 | PROD-01 | Define typed relationship presentation in Boku. | Current WordCard and `word-families.json` use flat family groups; they cannot represent relation type, direction, provenance or review state. | Approve a typed edge data contract and UI treatment before deriving flat family links. | Any production family expansion. |
 | PROD-02 | Choose the learner-facing scope. | Available sources include derivations, inflections, broad families, etymology, semantic relations, definitions, clues and grouping resources. | Decide which feature categories belong in Boku, separately from which source data are technically available. | Production schema and UX. |
-| PROD-03 | Approve exact candidate package and release. | Aggregate reconciliation, provenance graph builder, source manifest and review register are ready; no lexical graph was exported or approved. | Review proposed edge-level change set after Priority 0 and Priority 1 gates; explicitly approve or reject. | Any import, merge or deployment. |
+| PROD-03 | Approve exact candidate package and release. | Integrated aggregate graph audit completed with 3,982,766 unique edges (3,973,513 candidate; 9,253 review-only), source/licence provenance counts and zero exact cross-source edge overlap. No lexical graph was exported or approved. | Review proposed edge-level change set after Priority 0 and Priority 1 gates; explicitly approve or reject. | Any import, merge or deployment. |
 
 ## Research tooling status
 

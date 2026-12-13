@@ -22,7 +22,7 @@ The choice matters because Boku is designed as an offline-capable static web app
 ## Research facts relevant to the decision
 
 - The eight research sources do not share one licence. The current inventory includes CC0 1.0, CC BY 4.0, CC BY-SA 3.0 and OSL 1.1. Etymology-DB data and parser code have different licences.
-- The integrated edge audit found 3,982,766 unique exact edges, each with one source licence ID in its provenance set: CC0-1.0 (3,225,447), CC BY-SA 3.0 (523,292), or CC BY 4.0 (234,027). This helps partition outputs but does not settle collection/adaptation or database-right questions.
+- The post-CatVar-correction integrated edge audit found 4,628,037 unique exact edges: 3,973,513 candidate and 654,524 review-only. Per-edge provenance and licence partitions are retained in the aggregate research report. These metrics help trace source obligations but do not settle collection/adaptation or database-right questions.
 - CatVar remains excluded from public export pending OSL 1.1 review.
 - The Simple English Dictionary repositories publish MIT notices, but the documented Dropbox-origin corpus rights chain is not confirmed.
 - Boku metadata and the pinned upstream package identify WordNet 3.1. Princeton's official license page says its published WordNet 3.0 license text is supplied as the LICENSE file with any downloaded version, and the upstream package bundles that notice. The earlier apparent version mismatch is therefore narrowed to a license-text title distinction; qualified review of attribution and notice treatment under the selected distribution model remains open.

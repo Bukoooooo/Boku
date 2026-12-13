@@ -28,6 +28,11 @@ class SourceManifestTests(unittest.TestCase):
         source["licence_id"]="Apache-2.0"
         self.assertTrue(any("licenses must remain explicitly separate" in x for x in validate_manifest(self.data)))
 
+    def test_shared_upstream_dependencies_are_recorded(self):
+        source=next(x for x in self.data["sources"] if x["id"]=="morphoseg")
+        source["upstream_data_dependencies"]=[]
+        self.assertTrue(any("upstream_data_dependencies" in x for x in validate_manifest(self.data)))
+
     def test_catvar_remains_release_gated(self):
         source=next(x for x in self.data["sources"] if x["id"]=="catvar")
         source["status"]="available"

@@ -539,3 +539,6 @@ Linguabase definition duplicate audit run 49057054621 completed successfully. Co
 
 
 The definition duplicate classifier now also verifies its source-row hashes match the general normalizer's existing contract. Its fixture suite passed in run 49057194028; the full private-data audit is still queued behind the integrated graph run.
+
+
+Linguabase duplicate payload analysis was refactored to use a pure, fixture-tested classifier. CI passed (run 49057452675), then the private audit reran successfully (run 49057468947) with the same 27,185 locator/hash-only review rows and table-by-table classification. The artifact was checked to contain no lexical forms or payload fields. Exact copies are identified but not deleted; conflicts remain review-only; topic groups remain distinct.

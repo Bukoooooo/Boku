@@ -75,6 +75,16 @@ def aggregate(db, counters, excluded_sources):
     lineage_edges=grouped("SELECT lineage_group,COUNT(*) FROM edge_lineages GROUP BY lineage_group")
     dataset_edges=grouped("SELECT dataset_id,COUNT(*) FROM edge_datasets GROUP BY dataset_id")
     licence_edges=grouped("SELECT licence_id,COUNT(*) FROM edge_licenses GROUP BY licence_id")
+    exact_overlap=grouped("""SELECT d1.dataset_id || '|' || d2.dataset_id,COUNT(*)
+        FROM edge_datasets d1 JOIN edge_datasets d2
+          ON d1.edge_id=d2.edge_id AND d1.dataset_id<d2.dataset_id
+        GROUP BY d1.dataset_id,d2.dataset_id""")
+    exact_candidate_overlap=grouped("""SELECT d1.dataset_id || '|' || d2.dataset_id,COUNT(*)
+        FROM edge_datasets d1 JOIN edge_datasets d2
+          ON d1.edge_id=d2.edge_id AND d1.dataset_id<d2.dataset_id
+        JOIN edges e ON e.edge_id=d1.edge_id
+        WHERE e.validation_status='candidate'
+        GROUP BY d1.dataset_id,d2.dataset_id""")
     multi_lineage=int(db.execute("""SELECT COUNT(*) FROM
         (SELECT l.edge_id,COUNT(*) AS n FROM edge_lineages l
          JOIN edges e ON e.edge_id=l.edge_id
@@ -133,6 +143,8 @@ def aggregate(db, counters, excluded_sources):
         "edges_by_source_lineage":dict(sorted(lineage_edges.items())),
         "edges_by_source_dataset":dict(sorted(dataset_edges.items())),
         "edges_by_source_licence_id":dict(sorted(licence_edges.items())),
+        "cross_source_exact_edge_overlap":dict(sorted(exact_overlap.items())),
+        "cross_source_exact_candidate_edge_overlap":dict(sorted(exact_candidate_overlap.items())),
         "excluded_sources":sorted(excluded_sources),
         "safety":{
             "lexical_forms_exported":False,
@@ -143,11 +155,13 @@ def aggregate(db, counters, excluded_sources):
             "hashes_are_anonymization":False,
         },
         "interpretation":[
-            "Exact identity requires assertion kind, source surface and normalized endpoints, language, Boku POS, available sense IDs, full relation payload, direction and validation status.",
+            "Exact identity requires assertion kind, source surface and normalized endpoints, language, source POS, Boku POS, available sense IDs, full relation payload, direction and validation status.",
             "Directional edges preserve orientation; symmetric edges canonicalize endpoint metadata together.",
             "Distinct lineage groups are counted separately from dataset IDs and row counts; shared upstream dependencies may still make groups non-independent.",
             "Candidate, accepted, rejected and review statuses remain separate.",
-            "Repeated assertions from one source record are counted separately from unique source records.",
+            "Repeated assertions within one source row are counted separately from distinct row locators; identical row payload hashes are reported separately.",
+            "Cross-source overlap counts require exact edge identity, including relation label, direction, POS and validation status; no semantic equivalence is inferred.",
+            "Dataset and licence support counts are non-exclusive because one exact edge may have provenance from multiple sources or licence identifiers.",
             "This is an aggregate research audit. It does not approve any edge or determine legal compatibility."
         ]
     }

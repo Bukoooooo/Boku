@@ -4,7 +4,7 @@ from research.datasets.validate_legacy_source_manifest import validate
 def valid_source(sid,status="notice_present"):
  return {"id":sid,"name":sid,"repository":"https://example.invalid/repo",
          "reviewed_revision":"a"*40,"license":"MIT","license_evidence":"verified",
-         "use_in_boku":"fixture","rights_status":status,"notes":["fixture note"]}
+         "use_in_boku":"fixture","rights_status":status,"notice_status":"present","notes":["fixture note"]}
 
 class LegacySourceManifestTests(unittest.TestCase):
  def test_all_required_sources_validate_without_granting_clearance(self):

@@ -58,3 +58,8 @@
 ## 6. Release gate
 
 **Do not merge the research branch, import candidate assertions into production vocabulary, or publish a combined data export until the license decisions above are resolved.** This document records issues and evidence; it does not grant rights or make a legal compatibility ruling.
+
+
+## Integrated edge-level licence provenance observation
+
+The integrated candidate graph audit (run `49058667667`) found 3,982,766 unique exact edges. Each edge had a single source licence ID in its provenance set: CC0-1.0 (3,225,447), CC BY-SA 3.0 (523,292), or CC BY 4.0 (234,027). No exact edge combined source assertions under different licence IDs. This is useful for partitioning and legal review, but it is not a legal compatibility decision: source collections may still be subject to attribution, share-alike, database-right, redistribution and downstream-use obligations even when no individual edge is multi-licensed.

@@ -155,3 +155,8 @@ Linguabase's public source page expressly confirms Wiktionary is one of its 70+ 
 ## OEWN / Taboo Wordnet upstream notice update (2026-12-14)
 
 The pinned OEWN source identifies Taboo Wordnet as incorporated material, and its 2022 release notes identify new links and terms from that source. Taboo Wordnet's XML metadata explicitly declares CC BY 4.0. Preserve its citation and source-level licence declaration in addition to OEWN and Princeton WordNet notices. The J-Lex input permission chain and exact Taboo-derived scope in Boku's English-only subset remain open under LIC-13. This does not change the distribution decision or any source rights status.
+
+
+## OEWN 2026 source-version candidate (2026-12-14)
+
+The Boku snapshot pins the exact OEWN 2025 core archive, but OEWN 2026 was released 2026-12-11. The upstream README reports 2026 core at 136,018 words, 107,535 synsets and 348,517 relations versus 2025 core at 135,969 words, 107,519 synsets and 355,064 relations. The newer release adds 49 words and 16 synsets but has 6,547 fewer relations. The 2026 source layout and WN-LMF 1.5 changes require parser validation; the OEWN 2026 WNDB notice has a new 2026 copyright line. Keep the pinned 2025 archive and its existing notice until a relation-level comparison and explicit source-version decision are complete. Do not import the Plus/proper-name edition by default. See docs/OEWN_2026_RELEASE_UPGRADE_EVALUATION_2026-12-14.md.

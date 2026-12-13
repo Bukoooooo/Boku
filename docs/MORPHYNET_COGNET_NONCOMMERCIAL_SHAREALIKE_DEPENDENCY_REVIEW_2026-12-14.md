@@ -90,3 +90,10 @@ The MorphyNet paper's footnote 5 points to `http://github.com/kbatsuren/WiktConv
 This is an access/provenance gap, not proof that the source code never existed or was not made available at the time. An archived copy, renamed repository, or author-supplied source may exist. Until recovered, the original Wiktionary extraction rules and exact Wiktionary dump revision cannot be independently reconstructed from the cited public repository.
 
 This also blocks the strongest route to isolate CogNet-enriched English derivations: a reliable Wiktionary-only baseline must be generated from the same source dump and extraction rules, then compared against the published MorphyNet English TSV. A current or later Wiktionary dump would not be a valid substitute for that historical baseline. Add the WiktConv source code and exact Wiktionary dump/revision to the evidence required under LIC-14.
+
+
+## CogNet licence wording clarification in later upstream history (2026-12-14)
+
+The CogNet v2 README at the 2021-08-12 commit uses the sentence "This tool is available under" CC BY-NC-SA 4.0. A later 2023-06-15 README commit `1601560b85a27bd42f1b463ccb9a2e4d2cab41d1` changes only the word "tool" to "resource" in that licence sentence. The CogNet-v2.0.zip file is byte-identical at the Git blob level across the 2021 and 2023 trees: blob SHA `b09638b53749e78a643859e8aad63eb7970efe3d`, size 47,162,529 bytes. The repository tree at those revisions has no separate root LICENSE file; the README is the licence declaration.
+
+This later author edit strengthens the reading that CC BY-NC-SA 4.0 is intended to cover the CogNet resource/data, not merely its software tool. It does not prove which CogNet archive MorphyNet used, and it does not decide whether MorphyNet's inferential derivation output is an adaptation or protected database extraction. The potential NonCommercial/ShareAlike dependency remains a qualified-review question under LIC-14.

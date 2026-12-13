@@ -54,12 +54,19 @@ def pair_record(a):
     pair_only_hash = digest(json.dumps({"left":left,"right":right,"direction":direction,
                                         "left_language":left_meta[1],"right_language":right_meta[1]},
                                        sort_keys=True,separators=(",",":")))
+    unordered_endpoints = sorted(
+        [(subject_meta[0], subject_meta[1]), (object_meta[0], object_meta[1])],
+        key=lambda x: json.dumps(x, sort_keys=True)
+    )
+    unordered_pair_hash = digest(json.dumps({"endpoints":unordered_endpoints},
+                                            sort_keys=True,separators=(",",":")))
     return {
         "source_id": source.get("dataset_id", "unknown"),
         "lineage_group": source.get("lineage_group", source.get("dataset_id", "unknown")),
         "assertion_kind": a.get("assertion_kind", "unknown"),
         "pair_hash": pair_hash,
         "pair_only_hash": pair_only_hash,
+        "unordered_pair_hash": unordered_pair_hash,
     }
 
 def main():

@@ -12,6 +12,11 @@ def reject_duplicate_json_keys(pairs):
         result[key]=value
     return result
 
+EXPECTED_PRIVATE_SNAPSHOT={
+    "private_huggingface_repository":"Gwizdo/Boku-Datasets",
+    "revision":"7251b0194967b607fb8126efce2d09b7c068e7ca",
+    "audited_at":"2026-12-12",
+}
 EXPECTED_IDS={
     "catvar","fixie","etymology_db","linguabase","morphoseg",
     "morphynet","open_english_wordnet","unimorph",
@@ -92,6 +97,9 @@ def validate_manifest(data):
     revision=snapshot.get("revision","")
     if not re.fullmatch(r"[0-9a-f]{40}",revision):
         errors.append("snapshot.revision must be a full 40-character commit SHA.")
+    for field,expected_value in EXPECTED_PRIVATE_SNAPSHOT.items():
+        if snapshot.get(field)!=expected_value:
+            errors.append(f"snapshot.{field} differs from the pinned private dataset audit snapshot.")
     if snapshot.get("raw_payloads_committed_to_public_boku") is not False:
         errors.append("Raw private payloads must remain uncommitted.")
     if snapshot.get("production_import_authorized") is not False:

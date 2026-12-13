@@ -32,6 +32,13 @@ class RelationPairHashTests(unittest.TestCase):
         self.assertNotEqual(a["pair_hash"],b["pair_hash"])
         self.assertEqual(a["pair_only_hash"],b["pair_only_hash"])
 
+    def test_language_is_part_of_pair_identity(self):
+        a=assertion("alpha","beta")
+        b=assertion("alpha","beta")
+        b["object"]["language"]="Latin"
+        self.assertNotEqual(pair_record(a)["pair_hash"],pair_record(b)["pair_hash"])
+        self.assertNotEqual(pair_record(a)["pair_only_hash"],pair_record(b)["pair_only_hash"])
+
     def test_structural_and_missing_endpoints_are_skipped(self):
         self.assertIsNone(pair_record(assertion("alpha","beta","none")))
         self.assertIsNone(pair_record(assertion("alpha",None)))

@@ -33,7 +33,7 @@ def clue_value(field,value):
         return {"source_field":field,"raw_value":None if value is None else str(value),
           "recommendation_stars":0,"usable":False,"normalized_display_text":None},None
     raw=str(value).strip()
-    match=re.search(r"(\\*+)$",raw)
+    match=re.search(r"(\*+)$",raw)
     stars=len(match.group(1)) if match else 0
     clean=raw[:match.start()].rstrip() if match else raw
     if stars>20:

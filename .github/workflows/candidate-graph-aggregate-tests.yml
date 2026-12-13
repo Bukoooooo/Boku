@@ -22,6 +22,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Verify aggregate audit CLI imports
+        run: python research/datasets/audit_candidate_graph_aggregate.py --help
       - name: Run aggregate graph audit tests
         run: |
           python -m unittest research.datasets.test_candidate_graph -v

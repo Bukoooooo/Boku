@@ -18,7 +18,7 @@ No private source queue was processed. No reviewer was assigned. No human dispos
 | Legacy manifest validator | [49091035088](https://github.com/Bukoooooo/Boku/actions/runs/49091035088), 7 tests passed | Latest legacy manifest validation checkpoint |
 | Private decision validator | [49084563501](https://github.com/Bukoooooo/Boku/actions/runs/49084563501), 22 tests passed | Decision-record format, privacy, source-queue identity and path-safety checks |
 | Private review batch integrity | [49084663864](https://github.com/Bukoooooo/Boku/actions/runs/49084663864), passed | Batch/source-queue reconciliation and inventory integrity |
-| Integrated graph | [49076355475](https://github.com/Bukoooooo/Boku/actions/runs/49076355475) | Supersedes the older integrated graph run cited in some registers |
+| Historical interim integrated graph | [49076355475](https://github.com/Bukoooooo/Boku/actions/runs/49076355475) | Later superseded by post-CatVar-correction run 49105409561 below |
 | Clue bundle preview | [49076414445](https://github.com/Bukoooooo/Boku/actions/runs/49076414445) | 60,097 pending bundles; 17,176 locator/hash-only review items |
 | Group resource preview | [49076419049](https://github.com/Bukoooooo/Boku/actions/runs/49076419049) | 465,485 resources; zero structural queue items; all remain audience-review pending |
 

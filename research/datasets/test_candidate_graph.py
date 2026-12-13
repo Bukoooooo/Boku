@@ -1,4 +1,9 @@
 import unittest
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
 from research.datasets.build_candidate_graph import build_graph, edge_identity
 
 def assertion(aid,source,relation="derived_from",direction="subject_to_object",
@@ -172,6 +177,42 @@ class CandidateGraphTests(unittest.TestCase):
         report=build_graph([a,b,c])
         self.assertEqual(report["counts"]["unique_candidate_edges"],0)
         self.assertEqual(report["counts"]["non_edge_or_structural_assertions_skipped"],3)
+
+    def test_cli_refuses_output_path_equal_to_input(self):
+        record=assertion("cli1","source")
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            input_path=root/"normalized.jsonl"
+            input_path.write_text(json.dumps(record)+"\\n",encoding="utf-8")
+            original=input_path.read_bytes()
+            result=subprocess.run(
+                [sys.executable,"research/datasets/build_candidate_graph.py",
+                 "--input",str(input_path),"--output",str(input_path),
+                 "--allow-lexical-output"],
+                capture_output=True,text=True,check=False)
+            self.assertEqual(result.returncode,2)
+            self.assertEqual(input_path.read_bytes(),original)
+
+    def test_cli_refuses_output_hard_link_to_input(self):
+        record=assertion("cli2","source")
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            input_path=root/"normalized.jsonl"
+            input_path.write_text(json.dumps(record)+"\\n",encoding="utf-8")
+            output_path=root/"graph.json"
+            try:
+                output_path.hardlink_to(input_path)
+            except (OSError,NotImplementedError):
+                self.skipTest("Hard links are unavailable on this filesystem")
+            original=input_path.read_bytes()
+            result=subprocess.run(
+                [sys.executable,"research/datasets/build_candidate_graph.py",
+                 "--input",str(input_path),"--output",str(output_path),
+                 "--allow-lexical-output"],
+                capture_output=True,text=True,check=False)
+            self.assertEqual(result.returncode,2)
+            self.assertEqual(input_path.read_bytes(),original)
+            self.assertEqual(output_path.read_bytes(),original)
 
     def test_duplicate_id_conflict_stops_build(self):
         a=assertion("a1","source")

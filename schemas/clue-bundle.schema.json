@@ -1,0 +1,512 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://boku.invalid/schemas/clue-bundle.schema.json",
+  "title": "Boku Clue Bundle",
+  "description": "Research-only, sense-aware Linguabase practice-hint bundle. Clues are not dictionary definitions and require audience review before display.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "bundle_id",
+    "source",
+    "word",
+    "meaning",
+    "senses",
+    "sense_words",
+    "clues",
+    "validation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "bundle_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "word": {
+      "$ref": "#/$defs/lexicalMember"
+    },
+    "meaning": {
+      "type": "string",
+      "minLength": 1
+    },
+    "senses": {
+      "type": "array",
+      "items": {}
+    },
+    "sense_words": {
+      "type": "array",
+      "items": {}
+    },
+    "clues": {
+      "type": "object",
+      "properties": {
+        "clue_W1": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        },
+        "clue_W2": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        },
+        "clue_W3": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        },
+        "clue_W4": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        },
+        "clue_W5": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        },
+        "clue_SYN": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        },
+        "clue_DEF": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        },
+        "clue_CAT": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        },
+        "clue_FUN": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        },
+        "clue_ASSOC": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        },
+        "clue_PROP": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        },
+        "clue_CTX": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        },
+        "clue_FIG": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        },
+        "clue_EX": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        },
+        "clue_ACT": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        },
+        "clue_NEG": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        },
+        "clue_SIT": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        },
+        "clue_LOC": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        },
+        "clue_SND": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        },
+        "clue_OBV": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        },
+        "clue_L1": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        },
+        "clue_L2": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        },
+        "clue_L3": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        },
+        "clue_E1": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        },
+        "clue_E2": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        },
+        "clue_E3": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/clueValue"
+            }
+          ]
+        }
+      },
+      "required": [
+        "clue_W1",
+        "clue_W2",
+        "clue_W3",
+        "clue_W4",
+        "clue_W5",
+        "clue_SYN",
+        "clue_DEF",
+        "clue_CAT",
+        "clue_FUN",
+        "clue_ASSOC",
+        "clue_PROP",
+        "clue_CTX",
+        "clue_FIG",
+        "clue_EX",
+        "clue_ACT",
+        "clue_NEG",
+        "clue_SIT",
+        "clue_LOC",
+        "clue_SND",
+        "clue_OBV",
+        "clue_L1",
+        "clue_L2",
+        "clue_L3",
+        "clue_E1",
+        "clue_E2",
+        "clue_E3"
+      ],
+      "additionalProperties": false
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "status",
+        "automatic_approval",
+        "audience_review_status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "candidate",
+            "needs_review",
+            "insufficient_evidence"
+          ]
+        },
+        "automatic_approval": {
+          "const": false
+        },
+        "audience_review_status": {
+          "enum": [
+            "pending",
+            "approved",
+            "rejected"
+          ]
+        },
+        "review_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": [
+        "dataset_id",
+        "dataset_version",
+        "source_file",
+        "source_record_locator",
+        "source_record_hash",
+        "licence_id",
+        "attribution_id",
+        "lineage_group"
+      ],
+      "properties": {
+        "dataset_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataset_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_record_locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_record_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "licence_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attribution_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lineage_group": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "lexicalMember": {
+      "type": "object",
+      "required": [
+        "form",
+        "normalized_form",
+        "language"
+      ],
+      "properties": {
+        "form": {
+          "type": "string",
+          "minLength": 1
+        },
+        "normalized_form": {
+          "type": "string",
+          "minLength": 1
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "clueValue": {
+      "type": "object",
+      "required": [
+        "source_field",
+        "raw_value",
+        "recommendation_stars",
+        "usable"
+      ],
+      "properties": {
+        "source_field": {
+          "enum": [
+            "clue_W1",
+            "clue_W2",
+            "clue_W3",
+            "clue_W4",
+            "clue_W5",
+            "clue_SYN",
+            "clue_DEF",
+            "clue_CAT",
+            "clue_FUN",
+            "clue_ASSOC",
+            "clue_PROP",
+            "clue_CTX",
+            "clue_FIG",
+            "clue_EX",
+            "clue_ACT",
+            "clue_NEG",
+            "clue_SIT",
+            "clue_LOC",
+            "clue_SND",
+            "clue_OBV",
+            "clue_L1",
+            "clue_L2",
+            "clue_L3",
+            "clue_E1",
+            "clue_E2",
+            "clue_E3"
+          ]
+        },
+        "raw_value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "recommendation_stars": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "usable": {
+          "type": "boolean"
+        },
+        "normalized_display_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

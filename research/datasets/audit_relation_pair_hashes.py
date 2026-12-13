@@ -33,7 +33,7 @@ def pair_record(a):
                    sorted(object_obj.get("source_pos") or []),
                    digest(str(object_obj.get("sense_id"))) if object_obj.get("sense_id") else None)
     if direction == "symmetric":
-        left_meta, right_meta = sorted((subject_meta, object_meta), key=lambda x: x[0])
+        left_meta, right_meta = sorted((subject_meta, object_meta), key=lambda x: json.dumps(x, sort_keys=True))
     else:
         left_meta, right_meta = subject_meta, object_meta
     left, right = left_meta[0], right_meta[0]

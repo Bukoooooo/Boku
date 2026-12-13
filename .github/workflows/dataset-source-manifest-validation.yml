@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate source provenance and release gates
-        run: |
-          python research/datasets/validate_source_manifest.py
-          python -m unittest research.datasets.test_source_manifest -v
+      - name: Validate dataset source manifest and rights gates
+        run: python research/datasets/validate_source_manifest.py
+      - name: Run dataset source manifest regression tests
+        run: python -m unittest research.datasets.test_source_manifest -v

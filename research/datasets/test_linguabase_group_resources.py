@@ -22,7 +22,7 @@ class GroupResourceNormalizerTests(unittest.TestCase):
     def test_full_member_count_mismatch_is_not_silently_accepted(self):
         raw={"category":"demo","n_members":3,"members":"alpha,beta",
              "members_core":"alpha","members_loose":"beta"}
-        rows=list(category_resources("x",1,raw,{"alpha","beta"}))
+        rows=list(category_resources("x",1,raw,{"alpha"}))
         full_issues=[issue for item,issue in rows if issue and issue.get("reason")=="category_member_count_mismatch"]
         emitted=[item for item,issue in rows if item]
         self.assertEqual(len(full_issues),1)

@@ -273,3 +273,8 @@ To keep the ephemeral graph input small and typed, the general normalizer's opti
 ### Linguabase definition duplicate handling
 
 The normalizer computes a hash-only duplicate profile per normalized target word key. Exact repeated payloads are emitted as separate `unreviewed` assertions with source provenance intact; their eventual presentation-layer deduplication is deferred. Multiple distinct payloads are emitted as separate `insufficient_evidence` assertions because the source definition table does not provide a sense ID that can disambiguate them. Every duplicate assertion carries the duplicate group hash, class, row count and distinct payload count in source fields. The separate review queue retains only locators and hashes. This preserves all source rows while preventing ambiguous definitions from being treated as learner-ready candidates.
+
+
+## Linguabase semantic duplicate handling
+
+The semantic normalizer now preserves duplicate word, word/axis and word/sense rows as separate `insufficient_evidence` assertions. Missing or mismatched sense joins with a non-empty source label are also retained as review-only assertions. Empty labels, malformed items, self-relations and duplicate list items within a single source row remain review queue items without fabricated edges. The aggregate graph keeps review-only assertions separate from candidate edges. See `docs/LINGUABASE_SEMANTIC_DUPLICATE_PRESERVATION_2026-12-13.md`.

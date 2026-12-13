@@ -4,7 +4,7 @@ import hashlib, json, re, unicodedata
 from collections import Counter, defaultdict
 
 def normalize_word(value):
-    return re.sub(r"\\s+"," ",str(value or "").strip().casefold())
+    return re.sub(r"\s+"," ",str(value or "").strip().casefold())
 
 def normalize_definition(value):
     text=unicodedata.normalize("NFKC",str(value or ""))
@@ -24,7 +24,7 @@ def analyze_definition_rows(rows, tier, source_file):
         row_count+=1
         raw_definition=str(definition or "")
         normalized_definition=normalize_definition(raw_definition)
-        raw_pair=json.dumps([word,definition],ensure_ascii=False,separators=(",",":"))
+        raw_pair=json.dumps([word,definition],ensure_ascii=False)
         groups[key].append({
             "row_locator":f"row:{row_no}",
             "source_record_hash":sha256_text(raw_pair),
@@ -45,9 +45,9 @@ def analyze_definition_rows(rows, tier, source_file):
         normalized_counts=Counter(x["normalized_definition_hash"] for x in items)
         exact_n=len(exact_counts)
         normalized_n=len(normalized_counts)
-        definition_distribution[str(normalized_n)]+=1
         if len(items)<=1:
             continue
+        definition_distribution[str(normalized_n)]+=1
         duplicate_rows+=len(items)
         exact_duplicate_row_excess+=sum(n-1 for n in exact_counts.values() if n>1)
         normalized_duplicate_row_excess+=len(items)-normalized_n

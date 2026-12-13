@@ -199,7 +199,7 @@
     }).join('');
     var chunks = record.visualChunks.items.map(esc).join(' – ');
     var family = opts.familyHtml || '';
-    var partControl = '<button type="button" class="part-toggle word-icon-button" data-parts-toggle="' + esc(record.id) + '" aria-label="Toggle prefix and suffix highlighting" aria-pressed="' + String(showParts) + '" title="' + (parts.length ? 'Toggle prefix and suffix highlighting' : 'No likely prefix or suffix detected yet') + '">' + 'P/S</button>';
+    var partControl = '<span class="part-toggle" role="button" tabindex="0" data-parts-toggle="' + esc(record.id) + '" aria-label="Toggle likely prefix and suffix highlighting" aria-pressed="' + String(showParts) + '" title="' + (parts.length ? 'Toggle prefix and suffix highlighting' : 'No likely prefix or suffix detected yet') + '">P/S</span>';
 
     var pendingNotice = record.legacy.pendingFamily ? '<p class="word-pending-note">This word is connected to the family, but its vocabulary entry has not been added or verified yet.</p>' : '';
     var chunkEdit = record.legacy.pendingFamily ? '<button class="chunk-edit word-icon-button" type="button" disabled aria-label="Edit chunks unavailable" title="Chunk editing is unavailable until this word has a vocabulary record">' + icon('edit') + '</button>' : '<button class="chunk-edit word-icon-button" data-edit="' + esc(record.id) + '" title="Edit visual spelling chunks" aria-label="Edit chunks for ' + esc(spelling) + '">' + icon('edit') + '</button>';

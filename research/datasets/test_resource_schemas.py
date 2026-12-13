@@ -47,7 +47,7 @@ class ResourceSchemaTests(unittest.TestCase):
         self.group_validator.validate(row)
 
     def test_clue_bundle_requires_all_fields_and_pending_audience_review(self):
-        fields=["clue_W1","clue_W2","clue_W3","clue_W4","clue_W5","clue_SYN","clue_DEF","clue_CAT","clue_FUN","clue_ASSOC","clue_PROP","clue_CTX","clue_FIG","clue_EX","clue_ACT","clue_NEG","clue_SIT","clue_LOC","clue_SND","clue_OBV","clue_L1","clue_L2","clue_L3","clue_E1","clue_E2","clue_E3"]
+        fields=["clue_W1","clue_W2","clue_W3","clue_W4","clue_W5","clue_SYN","clue_DEF","clue_CAT","clue_FUN","clue_ASS","clue_PRO","clue_CON","clue_FIG","clue_EX","clue_ACT","clue_NEG","clue_SIT","clue_LOC","clue_SND","clue_OBV","clue_L1","clue_L2","clue_L3","clue_E1","clue_E2","clue_E3"]
         clues={name:None for name in fields}
         clues["clue_W1"]={"source_field":"clue_W1","raw_value":"animal***","recommendation_stars":3,"usable":True,"normalized_display_text":"animal"}
         row={

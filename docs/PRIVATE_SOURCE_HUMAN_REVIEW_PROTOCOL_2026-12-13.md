@@ -82,6 +82,17 @@ Rights review is a separate gate from linguistic/content review. A qualified rig
 - Resolve the WordNet 3.1 description / WordNet 3.0 notice discrepancy.
 - Do not add a Boku application-code licence without the owner's explicit choice.
 
+## Decision-record schema and validation
+
+Human decisions should be recorded in a private JSONL file using `schemas/human-review-decision.schema.json`. The schema is strict: unexpected properties are rejected, including fields that could carry raw words, definitions, clues or other source payloads. Each decision records the dataset/version, source file, stable row locator, SHA-256 source-record hash, one of the four allowed dispositions, reason code, reviewer role, rationale, evidence reference, UTC review timestamp and policy version.
+
+Validate the private file with:
+
+```bash
+python research/datasets/validate_private_review_decisions.py path/to/private-decisions.jsonl --summary path/to/aggregate-summary.json
+```
+
+The input JSONL must remain in the controlled private review environment and must never be committed or uploaded. The validator writes only aggregate status/reason/dataset counts and explicit privacy flags; it does not output individual locators, hashes, rationales or source payloads. Duplicate decisions for the same source row under the same policy version are rejected. The validator and schema have a dedicated passing CI workflow: `.github/workflows/private-review-decision-tests.yml` (run 49067756800).
 ## Safe publication of review results
 
 Public research documents may publish aggregate counts, status totals, reason codes and source revision identifiers. They must not include raw private forms, definitions, clue text, segmentation strings, source payloads, or reversible encodings of those values.

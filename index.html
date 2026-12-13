@@ -4142,7 +4142,7 @@ let viewHistory=Array.isArray(saved.viewHistory)?saved.viewHistory.filter(value=
 const MAX_VIEW_HISTORY=50;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function persist(){localStorage.setItem(KEY,JSON.stringify({favorites:[...favorites],custom,chunkEdits,progress,partOverrides,highlightPartsDefault,theme:$('theme')?.value||saved.theme||'dark',layout:$('layout')?.value||saved.layout||'top',selectedWordId,selectedPendingWord:selectedPendingWord?.word||null,viewHistory,customCollections}))}
+function persist(){localStorage.setItem(KEY,JSON.stringify({favorites:[...favorites],custom,chunkEdits,progress,partOverrides,highlightPartsDefault,theme:$('theme')?.value||saved.theme||'dark',layout:$('layout')?.value||saved.layout||'top',selectedWordId,selectedPendingWord:selectedPendingWord?.word||null,viewHistory,customCollections}));renderProgressPanel()}
 function wordParts(word){
  const lower=word.toLowerCase();
  const expand=(kind)=>morphs.filter(x=>x[0]===kind).flatMap(x=>x[1].split('/').map(v=>kind==='prefix'?v.trim().replace(/-$/,''):v.trim().replace(/^-/,''))).filter(Boolean);
@@ -4622,7 +4622,7 @@ function renderProgressPanel(){
  const collectionList=$('progressCollectionList');
  if(collectionList){
   const collections=customCollections.slice(0,5);
-  collectionList.innerHTML=collections.length?'<div class="progress-collection-label">YOUR COLLECTIONS</div>'+collections.map(c=>'<button type="button" class="progress-collection-link" data-layout-target="tabCollections"><span>'+esc(c.name)+'</span><small>'+c.words.length.toLocaleString()+' words</small></button>').join(''):'<p class="progress-empty">Your own word lists will appear here when you create a collection.</p>';
+  collectionList.innerHTML=collections.length?'<div class="progress-collection-label">YOUR COLLECTIONS</div>'+collections.map(c=>'<button type="button" class="progress-collection-link"><span>'+esc(c.name)+'</span><small>'+c.words.length.toLocaleString()+' words</small></button>').join(''):'<p class="progress-empty">Your own word lists will appear here when you create a collection.</p>';collectionList.querySelectorAll('.progress-collection-link').forEach(button=>button.addEventListener('click',()=>$('tabCollections')?.click()));
  }
 }
 function updateDashboardStats(){const wordCount=document.getElementById('dashboardWordCount'),favoriteCount=document.getElementById('dashboardFavoriteCount'),historyCount=document.getElementById('dashboardHistoryCount');if(wordCount)wordCount.textContent=typeof words!=='undefined'?words.length.toLocaleString():'—';if(favoriteCount)favoriteCount.textContent=typeof favorites!=='undefined'?favorites.size.toLocaleString():'—';if(historyCount)historyCount.textContent=typeof viewHistory!=='undefined'?viewHistory.length.toLocaleString():'—';renderProgressPanel();}

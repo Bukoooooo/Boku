@@ -29,6 +29,16 @@ class CandidateGraphTests(unittest.TestCase):
         self.assertFalse(edge["automatic_approval"])
         self.assertEqual(report["counts"]["edge_count_by_licence_set"]['["CC-BY-SA-3.0"]'],1)
 
+    def test_mixed_licence_edges_keep_all_source_licences(self):
+        a=assertion("a1","source",lineage="lineage-a")
+        b=assertion("b1","other",lineage="lineage-b")
+        b["source"]["licence_id"]="CC0-1.0"
+        report=build_graph([a,b])
+        edge=report["edges"][0]
+        self.assertEqual(edge["source_assertion_count"],2)
+        self.assertEqual({p["licence_id"] for p in edge["provenance"]},{"CC-BY-SA-3.0","CC0-1.0"})
+        self.assertEqual(report["counts"]["edge_count_by_licence_set"]['["CC-BY-SA-3.0","CC0-1.0"]'],1)
+
     def test_surface_form_variants_are_not_silently_merged(self):
         a=assertion("a1","source",subject="alpha")
         b=assertion("b1","other",subject="Alpha")

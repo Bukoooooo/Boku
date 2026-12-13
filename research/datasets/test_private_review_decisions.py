@@ -130,6 +130,41 @@ class PrivateReviewDecisionTests(unittest.TestCase):
                 self.assertNotIn(private_value, result.stderr)
                 self.assertNotIn(private_value, summary_path.read_text(encoding="utf-8"))
 
+
+    def test_cli_success_exit_code_and_aggregate_only_output(self):
+        record = valid_record()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            decisions = root / "decisions.jsonl"
+            summary_path = root / "summary.json"
+            decisions.write_text(json.dumps(record) + "\n", encoding="utf-8")
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    "research/datasets/validate_private_review_decisions.py",
+                    str(decisions),
+                    "--summary",
+                    str(summary_path),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            summary = json.loads(summary_path.read_text(encoding="utf-8"))
+            self.assertEqual(summary["valid_unique_decisions"], 1)
+            self.assertEqual(summary["invalid_json_lines"], 0)
+            self.assertEqual(summary["error_categories"], {})
+            for private_value in (
+                record["source_record_locator"],
+                record["source_record_hash"],
+                record["rationale"],
+                record["evidence_ref"],
+            ):
+                self.assertNotIn(private_value, result.stdout)
+                self.assertNotIn(private_value, result.stderr)
+                self.assertNotIn(private_value, summary_path.read_text(encoding="utf-8"))
+
     def test_all_supported_dispositions_are_counted(self):
         records = []
         for index, status in enumerate(["accepted", "rejected", "needs_more_evidence", "not_applicable"]):

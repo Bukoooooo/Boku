@@ -41,6 +41,7 @@ EXPECTED_RIGHTS_STATUS={
  "wordnet_db":"release_version_reconciliation_required",
 }
 EXPECTED_NOTICE_STATUS={sid:"present" for sid in REQUIRED_IDS}
+EXPECTED_GENERATOR_INPUT={"repository":"https://github.com/Alexir/CMUdict","revision":"19b353184ea5fe46ba8b833e7ed2cd7e1d0bf9fa","path":"cmudict-0.7b","blob_sha":"7efeb18b5bd77083f7b0db67f9133f3fbac453eb","generation_script":"https://github.com/voberoi/pysyllables/blob/e1950ac306975f5d197bca7ad5ed9b0c680b0fb2/scripts/download_syllable_counts.sh","generation_script_input":"https://raw.githubusercontent.com/Alexir/CMUdict/master/cmudict-0.7b"}
 ALLOWED_STATUS={
  "attribution_notice_missing",
  "data_chain_rights_confirmation_required",
@@ -54,7 +55,7 @@ NOTICE_MARKERS={
  "simple_english_dictionary":("https://github.com/nightblade9/simple-english-dictionary","Copyright (c) 2021 nightblade9","MIT License","Permission is hereby granted"),
  "tushar_dictionary":("https://github.com/tusharlock10/Dictionary","Copyright (c) 2019 Tushar Jain","MIT License","Permission is hereby granted"),
  "pysyllables":("https://github.com/voberoi/pysyllables","Copyright (c) 2019 Vikram Oberoi","MIT License","Permission is hereby granted"),
- "cmudict":("https://github.com/cmusphinx/cmudict","Carnegie Mellon University","Redistribution and use in source and binary forms","THIS SOFTWARE IS PROVIDED BY CARNEGIE MELLON UNIVERSITY"),
+ "cmudict":("https://github.com/cmusphinx/cmudict","https://github.com/Alexir/CMUdict","19b353184ea5fe46ba8b833e7ed2cd7e1d0bf9fa","7efeb18b5bd77083f7b0db67f9133f3fbac453eb","Carnegie Mellon University","Redistribution and use in source and binary forms","THIS SOFTWARE IS PROVIDED BY CARNEGIE MELLON UNIVERSITY"),
  "syllpos":("https://github.com/mewo2/syllpos","Copyright (c) 2015 Martin O'Leary","MIT License","Permission is hereby granted"),
  "wordnet_db":("https://github.com/moos/wordnet-db","WordNet 3.1 lexical index data","WordNet Release 3.0","Princeton University"),
 }
@@ -92,6 +93,10 @@ def validate(data,notices_text=None):
     errors.append(f"{sid}: repository differs from the reviewed upstream source identity.")
    if source.get("reviewed_revision")!=expected_revision:
     errors.append(f"{sid}: reviewed_revision differs from the pinned provenance snapshot.")
+  if sid=="cmudict":
+   actual=source.get("generator_input")
+   if not isinstance(actual,dict) or any(actual.get(k)!=v for k,v in EXPECTED_GENERATOR_INPUT.items()):
+    errors.append("cmudict: actual pysyllables generator input differs from the pinned file-level provenance snapshot.")
   if source.get("notice_status") not in {"present","missing","draft"}:
    errors.append(f"{sid}: notice_status must be present, missing or draft.")
   if source.get("notice_status")=="present" and notices_text is not None:

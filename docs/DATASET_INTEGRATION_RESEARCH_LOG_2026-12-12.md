@@ -666,10 +666,11 @@ Run `49038607268` successfully compared the extra private `val-00000-of-00001.pa
 The file is not a duplicate of an official split and is not demonstrably from the same release. Its many alternate segmentations and lack of role/POS/source metadata make it unsafe to blend with the verified v7 splits. Keep it excluded from normalization; the 997 apparently novel words remain unverified coverage candidates, not accepted vocabulary additions. The audit exported hashes and counts only, no word forms or segmentations.
 
 
-## MorphoSeg extra val file comparison resolved as non-official
+## MorphoSeg historical upstream val file
 
-The private HF snapshot contains an additional file `MorphoSeg-English/MorphoSeg English/val-00000-of-00001.parquet` (555,527 bytes, SHA-256 `83324245b4bd2ff75a322132a7b2cc0a9b1de7f7ae365528827d0c5f0a71ffdb`). It has 28,398 rows and only `word` and `segments` columns, unlike the official v7 splits with role/source metadata. Compared using common columns, only 2,115 row+segmentation pairs match the official train/validation/test union; 26,283 rows do not. Of 28,388 unique words, 997 are absent from official splits and 25,272 shared words have no exact segmentation match. The file is therefore not a duplicate or a simple subset of the official v7 splits. Keep it excluded until its separate source/release is identified.
+The private HF snapshot contains `MorphoSeg-English/MorphoSeg English/val-00000-of-00001.parquet` (555,527 bytes, 28,398 rows, columns `word` and `segments`, SHA-256 `83324245b4bd2ff75a322132a7b2cc0a9b1de7f7ae365528827d0c5f0a71ffdb`). Its SHA-256 exactly matches the historical public upstream file `browndw/morphoseg-en/data/val-00000-of-00001.parquet`, uploaded at commit `91d52022c47ffb61509ff7e1868bb9a05dd1ab4d` on 2025-10-25. Provenance is verified.
 
+The file remains separate from the current configured train/validation/test splits. The upstream repository retains this older `val` artifact, while the current metadata/configuration names `train`, `validation`, `test`; legacy README prose still describes `train`, `val`, `test`. Exact comparison found 2,115 row+segmentation matches to the current official split union and 26,283 rows not found there. Of 28,388 unique words, 997 are absent from current official splits and 25,272 shared words have no exact segmentation match. Keep it excluded from canonical training/validation/test pending clarification of its historical role. See `docs/MORPHOSEG_EXTRA_VAL_PROVENANCE_AUDIT_2026-12-13.md`.
 
 ## General normalization preview verified (2026-12-13)
 

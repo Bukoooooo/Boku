@@ -75,6 +75,12 @@ def aggregate(db, counters, excluded_sources, excluded_assertion_kinds):
     lineage_edges=grouped("SELECT lineage_group,COUNT(*) FROM edge_lineages GROUP BY lineage_group")
     dataset_edges=grouped("SELECT dataset_id,COUNT(*) FROM edge_datasets GROUP BY dataset_id")
     licence_edges=grouped("SELECT licence_id,COUNT(*) FROM edge_licenses GROUP BY licence_id")
+    licence_sets=Counter()
+    edge_licence_map={}
+    for edge_id,licence_id in db.execute("SELECT edge_id,licence_id FROM edge_licenses ORDER BY edge_id,licence_id"):
+        edge_licence_map.setdefault(edge_id,[]).append(licence_id)
+    for licences in edge_licence_map.values():
+        licence_sets[canonical(licences)]+=1
     exact_overlap=grouped("""SELECT d1.dataset_id || '|' || d2.dataset_id,COUNT(*)
         FROM edge_datasets d1 JOIN edge_datasets d2
           ON d1.edge_id=d2.edge_id AND d1.dataset_id<d2.dataset_id
@@ -143,6 +149,7 @@ def aggregate(db, counters, excluded_sources, excluded_assertion_kinds):
         "edges_by_source_lineage":dict(sorted(lineage_edges.items())),
         "edges_by_source_dataset":dict(sorted(dataset_edges.items())),
         "edges_by_source_licence_id":dict(sorted(licence_edges.items())),
+        "edge_count_by_licence_set":dict(sorted(licence_sets.items())),
         "cross_source_exact_edge_overlap":dict(sorted(exact_overlap.items())),
         "cross_source_exact_candidate_edge_overlap":dict(sorted(exact_candidate_overlap.items())),
         "excluded_sources":sorted(excluded_sources),
@@ -162,7 +169,7 @@ def aggregate(db, counters, excluded_sources, excluded_assertion_kinds):
             "Candidate, accepted, rejected and review statuses remain separate.",
             "Repeated assertions within one source row are counted separately from distinct row locators; identical row payload hashes are reported separately.",
             "Cross-source overlap counts require exact edge identity, including relation label, direction, POS and validation status; no semantic equivalence is inferred.",
-            "Dataset and licence support counts are non-exclusive because one exact edge may have provenance from multiple sources or licence identifiers.",
+            "Dataset and licence support counts are non-exclusive because one exact edge may have provenance from multiple sources or licence identifiers. Licence-set counts retain the complete sorted set per exact edge.",
             "This is an aggregate research audit. It does not approve any edge or determine legal compatibility."
         ]
     }

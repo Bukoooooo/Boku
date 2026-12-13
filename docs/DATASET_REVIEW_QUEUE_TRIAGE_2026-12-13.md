@@ -210,3 +210,17 @@ The latest duplicate-payload artifact (run `49058008228`) now adds a per-row `du
 The latest seven-table duplicate-payload audit rerun passed in run 49058008228. Its aggregate report and 27,185-item locator/hash-only queue are available as the `boku-linguabase-duplicate-payload-audit` artifact; no raw lexical forms or payloads were exported.
 
 Cross-table key reconciliation: all 1,307 core definition duplicate word keys exactly match all 1,307 duplicate word keys in Linguabase `vocabulary.core.parquet` (100% overlap by canonical normalized word-key hash). The 57 full-fallback duplicate keys are outside that core vocabulary duplicate set, as expected for fallback-only words. This alignment also preserves exact per-word row multiplicity: 1,282 keys have 2 rows in each table, and 25 keys have 3 rows in each table. This strongly suggests a shared multi-record structure, potentially sense-level, rather than unrelated accidental duplicates. It still does not prove row-to-row pairing or provide sense IDs. Therefore, do not collapse these records by word alone: preserve distinct definitions separately, and keep the conflicting vocabulary score rows quarantined pending a scoring aggregation policy.
+
+
+## 13. Linguabase clue-bundle extraction preview
+
+The corrected clue-bundle normalizer passed in run `49059699482` against the pinned source revision. It validated the actual 26 source field names (`clue_ASS`, `clue_PRO`, `clue_CON` included) and emitted all target rows into runner-local JSONL, with zero schema failures. Summary:
+
+| Tier | Target rows / bundles | Duplicate word-meaning keys | Duplicate rows | Data-quality review rows | Outlier/marker rows | No usable clues |
+|---|---:|---:|---:|---:|---:|---:|
+| Core | 27,081 | 1,528 | 3,083 | 4,323 | 17 | 23 |
+| Full | 33,016 | 5,952 | 12,168 | 12,853 | 27 | 41 |
+
+Across both tier outputs, 17,176 rows are in the locator/hash-only review queue. All 60,097 bundles are marked `needs_review`, `automatic_approval=false`, and `audience_review_status=pending`, including rows without structural warnings. The artifact was checked to contain no word, meaning, clue, raw-value or text fields. The runner-local lexical JSONL was removed before artifact upload.
+
+The 23 core and 41 full rows without usable clues remain empty; no clues were fabricated. Duplicate `(word, meaning)` rows are preserved as separate bundles. The 44 outlier/marker rows need content review, including the previously identified extreme-length example. Tier row counts overlap and must not be added to infer unique words.

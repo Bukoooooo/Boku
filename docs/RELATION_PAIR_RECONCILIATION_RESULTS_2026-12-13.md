@@ -92,3 +92,8 @@ These overlaps are candidate pairings only. Linguabase family edges are broad an
 - Only after those gates: run the local candidate graph builder under controlled review and decide which, if any, edges may be packaged for production.
 
 All work described here remains on the research branch. No merge, rebase, main-branch write, or production dictionary change was performed.
+
+
+## Scope note on Linguabase semantic tables
+
+The pairwise matrix above uses the general normalizer's morphology/family/WordNet assertions and the separate Etymology-DB assertions. It does not include the separately normalized Linguabase antonym, ranked-association or sense-association tables. Those semantic relations are now included in the streaming aggregate candidate graph audit, which reports strict cross-source exact-edge overlaps across all included sources. Its output is published separately as `candidate-graph-aggregate.json` in the integrated workflow artifact. The two reports therefore answer different questions and their counts must not be added.

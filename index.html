@@ -2137,6 +2137,68 @@ body.layout-hybrid>header #settingsToggle .settings-icon{
 
 /* Keep the complete mobile header clear of the device status area. */
 @media(max-width:600px){body.layout-hybrid>header{padding-top:calc(44px + env(safe-area-inset-top, 0px))!important}}
+
+/* Mobile search: center the complete search control and place Add Word inside it. */
+@media(max-width:600px){
+ body.layout-hybrid .header-search-row{
+  display:block!important;
+  position:relative!important;
+  grid-column:1/-1!important;
+  grid-row:4!important;
+  width:min(480px,calc(100vw - 40px))!important;
+  max-width:480px!important;
+  height:44px!important;
+  min-height:44px!important;
+  margin:8px auto 4px!important;
+  padding:4px!important;
+  box-sizing:border-box!important;
+  border:1px solid var(--line)!important;
+  border-radius:12px!important;
+  background:var(--panel2)!important;
+ }
+ body.layout-hybrid .header-word-search{
+  display:block!important;
+  position:static!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  transform:none!important;
+ }
+ body.layout-hybrid .header-word-search input{
+  display:block!important;
+  width:100%!important;
+  height:34px!important;
+  min-height:34px!important;
+  padding:4px 112px 4px 34px!important;
+  box-sizing:border-box!important;
+  border:0!important;
+  border-radius:8px!important;
+  background-color:transparent!important;
+  font-size:13px!important;
+ }
+ body.layout-hybrid #addWordAction{
+  display:inline-flex!important;
+  position:absolute!important;
+  z-index:6!important;
+  top:50%!important;
+  right:7px!important;
+  left:auto!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+  min-width:96px!important;
+  width:auto!important;
+  min-height:30px!important;
+  height:30px!important;
+  margin:0!important;
+  padding:4px 9px!important;
+  border-radius:8px!important;
+  font-size:11px!important;
+  line-height:1!important;
+  transform:translateY(-50%)!important;
+ }
+}
+
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><button type="button" id="mobileHeaderSearch" class="mobile-header-search" aria-label="Search words"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span>Search</span></button></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>

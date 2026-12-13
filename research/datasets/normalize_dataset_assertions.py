@@ -23,9 +23,9 @@ except ModuleNotFoundError:
     from audit_relation_pair_hashes import pair_record
     from linguabase_definition_policy import classify_definition_group
 try:
-    from research.datasets.source_export_policy import GRAPH_ASSERTION_KINDS, jsonl_export_allowed
+    from research.datasets.source_export_policy import GRAPH_ASSERTION_KINDS, jsonl_export_allowed, aggregate_fingerprint_allowed
 except ModuleNotFoundError:
-    from source_export_policy import GRAPH_ASSERTION_KINDS, jsonl_export_allowed
+    from source_export_policy import GRAPH_ASSERTION_KINDS, jsonl_export_allowed, aggregate_fingerprint_allowed
 
 REPO = "Gwizdo/Boku-Datasets"
 TOKEN = os.environ.get("HF_TOKEN")
@@ -258,31 +258,35 @@ def emit(assertion):
     dataset_id = assertion["source"]["dataset_id"]
     assertion_kind = assertion["assertion_kind"]
     counts[dataset_id + ":" + assertion_kind] += 1
-    pair = pair_record(assertion)
-    if pair is not None:
-        relation_pair_hashes_by_source[pair["source_id"]].add(pair["pair_hash"])
-        relation_pair_lineage_by_source[pair["source_id"]] = pair["lineage_group"]
-        relation_pair_hashes_by_lineage[pair["lineage_group"]].add(pair["pair_hash"])
-        endpoint_pair_hashes_by_source[pair["source_id"]].add(pair["pair_only_hash"])
-        unordered_endpoint_pair_hashes_by_source[pair["source_id"]].add(pair["unordered_pair_hash"])
-        relation_pair_counts_by_source_kind[pair["source_id"] + ":" + pair["assertion_kind"]] += 1
-    if assertion_kind in {"derivation","inflection","family_candidate"}:
-        form = norm(assertion.get("object",{}).get("normalized_form"))
-        if form:
-            form_hash = stable_hash(form)
-            source_kind = dataset_id + ":" + assertion_kind
-            if form in TARGET_WORDS:
-                candidate_form_hashes_in_target_by_source_kind[source_kind].add(form_hash)
-            else:
-                candidate_form_hashes_by_source_kind[source_kind].add(form_hash)
-                candidate_form_hashes_by_kind[assertion_kind].add(form_hash)
-                candidate_form_hashes_union.add(form_hash)
-                if len(form.split()) > 1:
-                    candidate_form_multiword_hashes_by_source_kind[source_kind].add(form_hash)
-                    candidate_form_multiword_hashes_by_kind[assertion_kind].add(form_hash)
+    # Keep source counts for research accounting, but do not emit potentially
+    # guessable lexical/relationship fingerprints for sources not cleared by
+    # the explicit export policy (notably CatVar pending OSL-1.1 review).
+    if aggregate_fingerprint_allowed(dataset_id, assertion_kind):
+        pair = pair_record(assertion)
+        if pair is not None:
+            relation_pair_hashes_by_source[pair["source_id"]].add(pair["pair_hash"])
+            relation_pair_lineage_by_source[pair["lineage_group"]] = pair["lineage_group"]
+            relation_pair_hashes_by_lineage[pair["lineage_group"]].add(pair["pair_hash"])
+            endpoint_pair_hashes_by_source[pair["source_id"]].add(pair["pair_only_hash"])
+            unordered_endpoint_pair_hashes_by_source[pair["source_id"]].add(pair["unordered_pair_hash"])
+            relation_pair_counts_by_source_kind[pair["source_id"] + ":" + pair["assertion_kind"]] += 1
+        if assertion_kind in {"derivation","inflection","family_candidate"}:
+            form = norm(assertion.get("object",{}).get("normalized_form"))
+            if form:
+                form_hash = stable_hash(form)
+                source_kind = dataset_id + ":" + assertion_kind
+                if form in TARGET_WORDS:
+                    candidate_form_hashes_in_target_by_source_kind[source_kind].add(form_hash)
                 else:
-                    candidate_form_single_token_hashes_by_source_kind[source_kind].add(form_hash)
-                    candidate_form_single_token_hashes_by_kind[assertion_kind].add(form_hash)
+                    candidate_form_hashes_by_source_kind[source_kind].add(form_hash)
+                    candidate_form_hashes_by_kind[assertion_kind].add(form_hash)
+                    candidate_form_hashes_union.add(form_hash)
+                    if len(form.split()) > 1:
+                        candidate_form_multiword_hashes_by_source_kind[source_kind].add(form_hash)
+                        candidate_form_multiword_hashes_by_kind[assertion_kind].add(form_hash)
+                    else:
+                        candidate_form_single_token_hashes_by_source_kind[source_kind].add(form_hash)
+                        candidate_form_single_token_hashes_by_kind[assertion_kind].add(form_hash)
     if write_jsonl:
         out_handle.write(json.dumps(assertion, ensure_ascii=False) + "\n")
 

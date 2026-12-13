@@ -131,6 +131,36 @@ class PrivateReviewDecisionTests(unittest.TestCase):
                 self.assertNotIn(private_value, summary_path.read_text(encoding="utf-8"))
 
 
+    def test_cli_rejects_duplicate_json_keys_without_echoing_values(self):
+        record = valid_record()
+        duplicate_key_line = '{"private_marker":"DO_NOT_ECHO_A","private_marker":"DO_NOT_ECHO_B"}'
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            decisions = root / "decisions.jsonl"
+            summary_path = root / "summary.json"
+            decisions.write_text(json.dumps(record) + "\n" + duplicate_key_line + "\n", encoding="utf-8")
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    "research/datasets/validate_private_review_decisions.py",
+                    str(decisions),
+                    "--summary",
+                    str(summary_path),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 1)
+            summary = json.loads(summary_path.read_text(encoding="utf-8"))
+            self.assertEqual(summary["valid_unique_decisions"], 1)
+            self.assertEqual(summary["invalid_json_lines"], 1)
+            self.assertEqual(summary["error_categories"], {"invalid_json": 1})
+            for private_value in ("DO_NOT_ECHO_A", "DO_NOT_ECHO_B"):
+                self.assertNotIn(private_value, result.stdout)
+                self.assertNotIn(private_value, result.stderr)
+                self.assertNotIn(private_value, summary_path.read_text(encoding="utf-8"))
+
     def test_cli_success_exit_code_and_aggregate_only_output(self):
         record = valid_record()
         with tempfile.TemporaryDirectory() as directory:

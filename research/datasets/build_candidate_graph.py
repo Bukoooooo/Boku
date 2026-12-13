@@ -153,7 +153,9 @@ def build_graph(assertions):
         "hash_algorithm":"sha256",
         "counts":{
             **dict(sorted(counts.items())),
-            "unique_candidate_edges":len(edges),
+            "unique_edges":len(edges),
+            "unique_candidate_edges":by_status.get("candidate",0),
+            "unique_review_edges":sum(v for k,v in by_status.items() if k!="candidate"),
             "edges_by_assertion_kind":dict(sorted(by_kind.items())),
             "edges_by_validation_status":dict(sorted(by_status.items())),
             "edge_count_by_independent_lineage_support":{

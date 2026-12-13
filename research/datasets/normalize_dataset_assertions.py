@@ -12,7 +12,10 @@ from pathlib import Path
 import pyarrow.parquet as pq
 from huggingface_hub import HfApi, hf_hub_download
 from jsonschema import Draft202012Validator
-from research.datasets.audit_relation_pair_hashes import pair_record
+try:
+    from research.datasets.audit_relation_pair_hashes import pair_record
+except ModuleNotFoundError:
+    from audit_relation_pair_hashes import pair_record
 
 REPO = "Gwizdo/Boku-Datasets"
 TOKEN = os.environ.get("HF_TOKEN")
@@ -892,7 +895,7 @@ def main():
         "typed_pair_hashes_by_source":{k:sorted(v) for k,v in sorted(relation_pair_hashes_by_source.items())},
         "endpoint_pair_hashes_by_source":{k:sorted(v) for k,v in sorted(endpoint_pair_hashes_by_source.items())},
         "language_policy":"All assertion endpoint languages are included in both typed and endpoint-pair fingerprints."
-    },indent=2,ensure_ascii=False)+"\\n",encoding="utf-8")
+    },indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     (OUT/"normalization-preview.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     lines=["# Dataset normalization preview","",
            f"- Source revision: {revision}",

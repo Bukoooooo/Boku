@@ -76,6 +76,8 @@ The current Linguabase family-tier comparison supports using core as the initial
 
 ## Suggested batch handling
 
+The local-only batch preparation utility is `research/datasets/prepare_private_review_batches.py`; its privacy boundary, allowlist and usage are documented in `docs/PRIVATE_REVIEW_BATCH_PREPARATION_2026-12-13.md`. Its focused CI suite passed in run 49081389773. It partitions an existing private locator/hash queue into deterministic, reason-homogeneous batches of at most 50 and emits no raw source payloads. This is preparation only, not a review decision.
+
 For human review, use small, reason-homogeneous batches rather than one enormous mixed queue:
 1. Start with 25-50 records from one reason code and one dataset/source file.
 2. Have the reviewer inspect the private source row and its documented context, not a public hash-only artifact alone.

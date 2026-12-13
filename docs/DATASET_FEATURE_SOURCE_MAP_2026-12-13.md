@@ -1,0 +1,33 @@
+# Boku dataset feature-to-source map
+
+Date: 2026-12-13  
+Branch: `research/dataset-integration-2026-12-12`  
+Scope: research recommendation only. This map does not approve source data or authorize production integration.
+
+| Boku feature | Primary research source | Supporting sources | Recommended interpretation and constraints |
+|---|---|---|---|
+| Directed derivational relationships | MorphyNet English | UniMorph derivation reformat; Fixie | MorphyNet is the principal typed derivation source, preserving base/derived direction, POS and affix type. UniMorph derivations and Fixie share MorphyNet lineage and are not independent corroboration. Keep ambiguous Fixie classes review-only. |
+| Inflectional paradigms and forms | UniMorph English | Linguabase broad family candidates only as exploratory evidence | Use UniMorph's feature bundles and lemma/form distinction. Do not import broad Linguabase family links as inflections. |
+| Surface segmentation and morpheme roles | Fixie | MorphoSeg English; UniMorph segmentation | Fixie is the practical learner-facing segmentation lexicon. Keep surface segmentation distinct from underlying/original segments. Preserve MorphoSeg multiple analyses and role conflicts; do not pick a winner by frequency. |
+| Prefixes, suffixes and English base/root segments | Fixie | MorphoSeg; UniMorph segmentation | Treat Fixie's roots as English base segments, not a complete Latin/Greek etymological root dictionary. Keep affix glosses and source role labels with provenance. |
+| Historical etymology and language-of-origin paths | Etymology-DB | None of the modern morphology sources should substitute for it | Preserve exact upstream relation labels, languages, IDs, direction and group hierarchy. Upstream rows are not individually validated; 9,319 endpoint/ID review items remain. Keep `has_prefix_with_root` ambiguous. |
+| Sense-linked lexical relations and synsets | Open English WordNet | Linguabase senses and semantic tables | WordNet provides sense IDs, synsets, POS and typed semantic relations. The private snapshot exactly matches the official 2025 edition. Linguabase associations and antonyms are model-derived and should remain separate from WordNet's sense-linked relations. |
+| Word antonyms and ranked associations | Linguabase | Open English WordNet for typed/sense-aware relation comparison | Keep antonym axis/strength and association rank as source metadata, not objective confidence. Preserve duplicate keys and ambiguous sense joins as insufficient evidence. Do not infer symmetry for associations. |
+| Broad lexical family candidates | Linguabase core, target-anchor mode | CatVar only as research-only candidate clusters | Linguabase family data mixes derivation, inflection and historical relatives; keep it as untyped `family_candidate` until reviewed. Core is preferred over full for precision. CatVar remains withheld from public export pending OSL 1.1 review. |
+| Definitions and vocabulary coverage | Linguabase definitions | Open English WordNet | Preserve distinct definition rows. Multiple definitions without source sense IDs remain review-only rather than being merged or discarded. |
+| Practice clues | Linguabase clue bundles | None | 60,097 core/full bundles passed schema validation, but all remain audience-review pending. Review copyright, quotation, sensitivity, age suitability and relevance before learner display. |
+| Topics and category/group resources | Linguabase | None | Keep topic groups, category memberships, category-antonym groups and opposite-topic pairs as group resources. Do not convert group membership into lexical antonym, derivation or word-family edges. All 465,485 resources remain audience-review pending. |
+| Existing pronunciation and syllable features | Existing Boku third-party sources | CMU Pronouncing Dictionary; pysyllables; syllpos | Preserve source-specific notices and attribution. The research branch adds the verified CMU notice; legacy rights gaps for the Simple English corpus and WordNet release mismatch remain separate. |
+
+## Cross-source interpretation rules
+
+1. MorphyNet, UniMorph derivation reformat and Fixie derivational segmentation share lineage. Do not count their agreement as three independent confirmations.
+2. MorphoSeg and Etymology-DB also depend on Wiktionary lineage; agreement is useful but not fully independent.
+3. Endpoint-form overlap is only a lead for review. It does not prove relation identity, direction, POS, sense or semantic equivalence.
+4. Etymological relations, modern derivations, inflections, broad family candidates, semantic relations and group membership are different data types.
+5. Schema validation and deterministic deduplication establish technical consistency, not linguistic truth, legal clearance or audience suitability.
+6. Every candidate must retain source revision, file, row locator/hash, licence, attribution, lineage, POS/sense evidence and review status.
+
+## Current implementation boundary
+
+The normalized research graph is a typed, provenance-preserving candidate/review graph. It is not the production `word-families.json` flat-group format. A later approved presentation layer may derive learner-facing family links only from explicitly accepted typed edges. The current research branch must not merge, deploy or modify `main` without explicit authorization.

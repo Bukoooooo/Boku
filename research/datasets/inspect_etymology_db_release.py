@@ -10,10 +10,20 @@ import pyarrow.parquet as pq
 
 UPSTREAM_REPO = "https://github.com/droher/etymology-db"
 UPSTREAM_COMMIT = "35bf42b83b5911e7778e3ed0d0837dc9d12537f9"
-README_URL = "https://github.com/droher/etymology-db/blob/master/README.md"
+README_URL = f"https://github.com/droher/etymology-db/blob/{UPSTREAM_COMMIT}/README.md"
+EXPECTED_SHA256 = "8328d0308f04456b2fc82ec36b49af0abd8067b72af19ec7339422645c4837e1"
+EXPECTED_BYTES = 140335454
 PARQUET_URL = "https://1drv.ms/u/s!AtpEocFNRNBWhhP6w5D9XfdtPH9I?e=jWRwnI"
 def norm(x):
     return " ".join(str(x or "").strip().casefold().split())
+
+def verify_download(size, sha256):
+    """Reject mutable or unexpected upstream release bytes before parsing."""
+    if size != EXPECTED_BYTES:
+        raise RuntimeError(f"Unexpected Etymology-DB size: {size} bytes (expected {EXPECTED_BYTES}).")
+    if sha256 != EXPECTED_SHA256:
+        raise RuntimeError(f"Etymology-DB SHA-256 mismatch: {sha256}")
+    return True
 with open("vocabulary.json",encoding="utf-8") as h:
     vocab=json.load(h)
 with open("word-families.json",encoding="utf-8") as h:
@@ -38,8 +48,12 @@ try:
         tmp.flush(); tmp.seek(0)
         if size<8 or tmp.read(4)!=b"PAR1":
             raise RuntimeError("The upstream share link did not return a Parquet file.")
-        report["download"]={"status":"downloaded","bytes":size,
-                            "sha256":digest.hexdigest(),
+        actual_sha256 = digest.hexdigest()
+        verify_download(size, actual_sha256)
+        report["download"]={"status":"verified","bytes":size,
+                            "sha256":actual_sha256,
+                            "expected_bytes":EXPECTED_BYTES,
+                            "expected_sha256":EXPECTED_SHA256,
                             "content_type":response.headers.get("content-type",""),
                             "final_host":requests.utils.urlparse(response.url).netloc}
         response.close()

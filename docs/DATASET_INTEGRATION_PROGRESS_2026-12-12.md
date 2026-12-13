@@ -24,6 +24,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 - Draft normalized assertion schema with positive/negative tests for derivation, inflection, segmentation, morpheme entries, definitions, family candidates and sense-linked semantic relations.
 - Source-specific adapters for derivations, inflections, segmentations, root/affix candidates, lexical definitions, broad family candidates and WordNet semantic relations.
 - Source/attribution manifest and pipeline specification.
+- Manifest integrity hardening: all eight research sources now have pinned licence descriptions, source names, attribution declarations and lineage groups; Etymology-DB and Open English WordNet exact upstream snapshot metadata are pinned. The seven legacy sources have exact repository URLs, reviewed commits and licence descriptions pinned, with active notice-content markers checked. Latest research manifest validation passed 22 tests (run 49096952076); latest legacy manifest validation passed 10 tests (run 49096784071). See `docs/THIRD_PARTY_NOTICE_GAP_AUDIT_2026-12-13.md`.
 - Separate path-filtered workflows for inventory/coverage, relation audit, nested JSON inspection, general and Etymology-DB normalization, Linguabase semantic/clue/grouping/duplicate audits, and MorphoSeg role/extra-file provenance.
 - General Boku-scoped normalization passed with 771,594 schema-valid candidates; the latest duplicate-preserving Linguabase semantic preview passed with 3,781,826 schema-valid assertions, zero validation failures, 3,122,884 candidate-status assertions and 658,942 insufficient-evidence assertions.
 - Etymology-DB separate preview passed with 330,467 schema-valid candidates and zero validation failures.
@@ -71,7 +72,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 
 ## Safety state
 
-- This research branch has made no changes to `main`. The latest GitHub branch-isolation checkpoint at research head `933b9698` and main base `0ce5e3fd` reported 1,040 commits ahead and 20 behind `main`; the branches remain intentionally divergent. No rebase, merge or production change was performed by this workflow.
+- This research branch has made no changes to `main`. The latest branch comparison reports 1,287 commits ahead and 31 behind `main`; the branches remain intentionally divergent. No rebase, merge or production change was performed by this workflow.
 - This research work has not modified the live website or production vocabulary. The separate Boku Pulse theme change on `main` is outside this research branch.
 - No raw private dataset files have been committed to the public Boku repository.
 - No dataset changes have been merged or published.

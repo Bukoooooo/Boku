@@ -2,7 +2,7 @@
 """Normalize Etymology-DB rows touching Boku English targets, aggregate-only by default."""
 from __future__ import annotations
 import argparse, hashlib, json, tempfile
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 

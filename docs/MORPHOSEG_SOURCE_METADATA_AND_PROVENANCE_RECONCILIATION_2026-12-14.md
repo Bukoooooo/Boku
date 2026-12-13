@@ -1,0 +1,71 @@
+# MorphoSeg source metadata and provenance reconciliation
+
+Date: 2026-12-14  
+Branch: research/dataset-integration-2026-12-12  
+Status: source metadata reconciliation; no licence clearance or production approval.
+
+## Executive finding
+
+The Boku private dataset snapshot's official MorphoSeg split row counts match the current public browndw/morphoseg-en dataset viewer, but the upstream README's stated counts are stale. The public viewer also exposes source and subcategory fields with six and five distinct values respectively, while the README describes a pipeline extracting only from wiki_morph.json and does not enumerate those categories. The exact source values and their meaning need to be inspected in the pinned Boku snapshot before source-level lineage can be considered complete.
+
+A separate browndw/morphoseg-en-source-assets repository published in March 2026 exports two source assets from a repository named morph-parser: morph_candidates and wiki_morph. Its dataset metadata declares MIT, while the main morphoseg-en dataset card says the processed corpus inherits CC BY-SA 3.0 from the 2021 Zenodo Wiktionary release. The relationship between these two public repositories, the role of morph_candidates, and the scope of the MIT metadata are not established. Do not infer that morph_candidates is included in Boku's MorphoSeg snapshot, or that MIT metadata clears the underlying raw data.
+
+## Boku's pinned snapshot evidence
+
+The Boku audit artifact for private dataset revision 7251b0194967b607fb8126efce2d09b7c068e7ca records four MorphoSeg Parquet files:
+
+| File | Rows | Schema observation |
+|---|---:|---|
+| test-00000-of-00001.parquet | 36,421 | word, segments, segment_roles (null), segment_pos, original_segments, source, subcategory |
+| train-00000-of-00001.parquet | 291,315 | same seven fields |
+| validation-00000-of-00001.parquet | 36,417 | same seven fields |
+| val-00000-of-00001.parquet | 28,398 | historical file with only word and segments |
+
+The current official split total is 364,153 rows. The separate historical val file is already pinned by exact byte identity to upstream commit 91d52022c47ffb61509ff7e1868bb9a05dd1ab4d and SHA-256 83324245b4bd2ff75a322132a7b2cc0a9b1de7f7ae365528827d0c5f0a71ffdb; it remains excluded from current train/validation/test.
+
+The audit artifact records row counts and schemas, not Parquet hashes for the current official splits. Thus matching row counts strongly suggest the same public release family but do not prove exact byte identity or upstream commit identity.
+
+## Public MorphoSeg metadata discrepancy
+
+The current public Hugging Face viewer reports train 291,315, validation 36,417 and test 36,421 rows, with source having 6 distinct values and subcategory 5 distinct values. The public README still reports 275,836 examples, with train 220,668, val 27,583 and test 27,585. Its processing section says it parsed wiki_morph.json and extracted word/segments pairs. The latest visible public commit is b09130939d0e3fa453e50e80617f9383a0e6fd29, with the message "Update best recipe: v7 augmented-all-splits (train/validation/test punctuation variants, seed99 stratified)". The commit message indicates an augmented split recipe, but the README's summary counts were not brought into line with the current viewer metadata.
+
+The source and subcategory feature cardinalities are important provenance fields. The viewer's first visible examples use source=wiki_morph, but the full six source values and five subcategory values are not enumerated in the card or the public preview inspected here. Do not assume that all records have the same source solely from the first sample rows.
+
+## Separate source-assets repository
+
+The browndw/morphoseg-en-source-assets dataset says it exports canonical source morphology assets from a repository named morph-parser. Its manifest identifies morph_candidates.json (347,993 records; SHA-256 86072e7208d5b4e6aca0d6fd2659048722085e851b7649fe4bbe56fb61de1e53) and wiki_morph.jsonl (505,033 records; SHA-256 7991b9fffde1bc65a8c1430f05afc1af93836b78955c6c4d57b7c9b6434148f4). Later Parquet exports have separate checksums. The repository README says the files were generated 2026-03-20, and the dataset's Hugging Face metadata declares MIT. The public GitHub path github.com/browndw/morph-parser returned 404 in this review, so the source repository's code, licence and original asset history could not be independently inspected.
+
+This source-assets repository is not proven to be the same dataset version or source pipeline as the main morphoseg-en dataset. Its presence is a provenance lead, not proof that morph_candidates appears in Boku's data. The MIT metadata may describe code or the exported package but does not, without explicit rights evidence, establish permission for underlying Wiktionary-derived or other source data.
+
+## Licence and attribution disposition
+
+- The main morphoseg-en dataset card identifies Zenodo DOI 10.5281/zenodo.5172856 and states CC BY-SA 3.0 per Zenodo metadata.
+- Keep MorphoSeg at its existing CC BY-SA 3.0 manifest declaration and Wiktionary lineage; do not change its rights state based on the separate source-assets repository.
+- Preserve attribution to the Zenodo source and the browndw/morphoseg-en processed release.
+- Do not treat the source-assets repository's MIT metadata as overriding or replacing the source dataset's CC BY-SA declaration.
+- Do not infer morph_candidates was included in Boku's ingested dataset without row-level source evidence.
+- Keep the historical val file separate and excluded from the current official splits.
+
+## Required follow-up
+
+1. Enumerate all six source values and five subcategory values from the exact Boku-pinned Parquet files; record counts without publishing raw lexical payloads.
+2. Determine whether source values identify source files, annotation types, pipeline stages, or augmentation variants.
+3. Reconcile the README's 275,836/legacy split counts with the 364,153-row v7 viewer metadata and update source revision notes accordingly.
+4. Compare current official split Parquet hashes against the public v7 commit to establish whether the Boku snapshot is byte-identical to that revision.
+5. Determine whether morph_candidates contributes to morphoseg-en, or whether it is a separate asset collection; do not assume the relationship from co-publication.
+6. Obtain the exact morph-parser source repository URL/revision and its data/code licence notices.
+7. Verify the Zenodo record's exact file list, authorship, licence metadata and any upstream Wiktionary dump date/version.
+8. Preserve source/subcategory fields through research transformations until their provenance role is understood.
+
+## Sources
+
+- Main MorphoSeg dataset card: https://huggingface.co/datasets/browndw/morphoseg-en
+- Main MorphoSeg viewer: https://huggingface.co/datasets/browndw/morphoseg-en/viewer/default/train
+- Main dataset v7 commit: https://huggingface.co/datasets/browndw/morphoseg-en/commit/b09130939d0e3fa453e50e80617f9383a0e6fd29
+- Separate source-assets dataset: https://huggingface.co/datasets/browndw/morphoseg-en-source-assets
+- Source-assets manifest: https://huggingface.co/datasets/browndw/morphoseg-en-source-assets/blob/main/manifest.json
+- Zenodo source cited by upstream: https://doi.org/10.5281/zenodo.5172856
+
+## Disposition
+
+The current Boku snapshot's official split counts match the public MorphoSeg viewer, but exact official-split file identity and source-field semantics remain unresolved. Keep the historical val file excluded. Retain the existing CC BY-SA 3.0 declaration and Wiktionary lineage pending source-level reconciliation. No new source is imported, no rights state is upgraded, and no production approval is inferred.

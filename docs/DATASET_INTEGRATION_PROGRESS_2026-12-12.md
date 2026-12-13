@@ -1041,3 +1041,12 @@ The standalone Etymology-DB release inspector now uses the exact upstream README
 The integrity constants and validator were extracted into side-effect-free `etymology_release_integrity.py`. This prevents importing the audit script in a unit test from launching a full download. The inspector supports both direct script execution and package import paths. Three deterministic tests cover the exact pinned release, a wrong byte count and a wrong checksum. All three passed in workflow [49124340166](https://github.com/Bukoooooo/Boku/actions/runs/49124340166); the full 140 MB release download and aggregate scan were still running when this note was written. Earlier attempts were cancelled by the workflow's single-run concurrency policy while the import design was being corrected; the latest run checks out the final helper and import fix.
 
 No lexical payload, human-review decision, licence status or production data changed.
+
+
+## Etymology-DB audit with canonical aggregate labels (2026-12-13)
+
+Workflow [49124549948](https://github.com/Bukoooooo/Boku/actions/runs/49124549948) passed all four integrity/normalization unit tests and completed the full pinned 140,335,454-byte Etymology-DB Parquet inspection. The exact expected SHA-256 was verified: `8328d0308f04456b2fc82ec36b49af0abd8067b72af19ec7339422645c4837e1`. The artifact was downloaded and inspected; artifact SHA-256: `995d58b065ae3722d8a6838883369d010067c4d407e3fdf2fd9b8cb9e5295942`.
+
+Aggregate language labels now collapse leading/trailing/repeated whitespace and case variants for counting only; source assertion labels remain preserved. This corrects the distinct subject-language count from 2,265 raw spellings to 2,212 canonical labels and related-language count from 2,701 to 2,700. The verified release remains 4,222,599 rows, 35 row groups and 30 relation labels. Boku endpoint coverage remains 10,844 distinct target terms (9,691 as subject and 10,377 as related endpoint; 1,153 occur only as related endpoints). Of 244,568 related-endpoint edges to Boku words, 235,302 IDs match exactly and 9,266 remain unresolved/mismatched; all 9,266 are represented by hashed review locators in the aggregate-only queue. All 51,833 target parent-tag references resolve; none are missing. No raw lexical forms or source rows were included in the artifact.
+
+No relation was auto-approved, no source rights status changed, and no production import, merge, deployment or `main`-branch write occurred.

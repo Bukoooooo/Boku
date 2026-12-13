@@ -53,3 +53,8 @@ The overall project progress estimate therefore remains separate from automated 
 ## Additional local-output safety check (2026-12-13)
 
 The local lexical graph builder and aggregate graph auditor now reject output paths that resolve to any normalized input JSONL, including hard-link aliases. Regression coverage passed in workflow 49070910811: 20 candidate graph tests and 11 aggregate audit tests. This supplements the private-review validator's separate input/schema overwrite protection. These safeguards preserve research inputs and do not imply source-row or product approval.
+
+
+## Private decision JSON ambiguity safeguard (2026-12-13)
+
+The private decision validator now rejects duplicate JSON object keys rather than silently accepting the last occurrence, which could otherwise make a review disposition ambiguous. The end-to-end test verifies duplicate-key records are counted as invalid without echoing their values into stdout, stderr or the aggregate summary. Workflow 49071274958 passed all 13 validator tests. This validates the private review-record format; it does not validate the truth of any decision.

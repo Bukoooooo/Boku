@@ -2062,10 +2062,58 @@ body.settings-open{overflow:hidden}
 #headerControls .field select,#headerControls .field input[type=range]{width:100%;max-width:100%}
 #headerControls .setting-check{display:flex;align-items:center;justify-content:space-between;gap:10px}
 @media(max-width:600px){body.layout-hybrid .header-search-row{width:100%;height:38px;min-height:38px}body.layout-hybrid .header-word-search input{height:28px;min-height:28px;padding:3px 7px;font-size:12px}body.layout-hybrid #addWordAction{min-width:88px;min-height:28px;height:28px;padding:3px 7px;font-size:10px}#headerControls{grid-template-columns:minmax(0,1fr);width:calc(100vw - 28px)!important;max-height:84vh;padding:14px!important}#headerControls .settings-modal-heading{grid-column:1}}
+
+/* Final Hybrid header polish: center the brand within the left workspace column. */
+@media(min-width:951px){
+  body.layout-hybrid>header .mobile-header-top{
+    justify-content:center;
+    width:100%;
+  }
+  body.layout-hybrid>header .mobile-header-top .brand-home{
+    display:block;
+    width:100%;
+  }
+  body.layout-hybrid>header .mobile-header-top .brand{
+    width:100%;
+    justify-content:center;
+    gap:8px;
+  }
+  body.layout-hybrid>header p{
+    width:100%;
+    max-width:clamp(270px,18vw,340px);
+    margin:0;
+    text-align:center;
+    justify-self:center;
+  }
+}
+body.layout-hybrid>header #settingsToggle{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  min-height:28px;
+  padding:4px 8px;
+  font-size:10px;
+  line-height:1;
+}
+body.layout-hybrid>header #settingsToggle .settings-icon{
+  display:inline-block;
+  font-size:11px;
+  line-height:1;
+}
+@media(max-width:950px){
+  body.layout-hybrid>header #settingsToggle{
+    min-height:26px;
+    padding:3px 7px;
+    font-size:10px;
+  }
+  body.layout-hybrid>header #settingsToggle .settings-icon{font-size:11px}
+}
+
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><button type="button" id="mobileHeaderSearch" class="mobile-header-search" aria-label="Search words"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span>Search</span></button></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
-<button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="headerControls">⚙ Settings</button><div id="settingsBackdrop" class="settings-backdrop hidden"></div><section id="headerControls" class="header-controls hidden" aria-label="Settings">
+<button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="headerControls"><span class="settings-icon" aria-hidden="true">⚙</span><span>Settings</span></button><div id="settingsBackdrop" class="settings-backdrop hidden"></div><section id="headerControls" class="header-controls hidden" aria-label="Settings">
  <div class="settings-modal-heading"><strong>Settings</strong><button id="settingsClose" type="button" aria-label="Close settings">×</button></div>
  <div class="field"><label for="voice">Audio voice</label><select id="voice"><option value="">Default English voice</option></select></div>
  <div class="field"><label for="layout">Layout</label><select id="layout"><option value="top">Top navigation</option><option value="three-panel">Three-panel workspace</option><option value="hybrid">Hybrid workspace</option></select></div>

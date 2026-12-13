@@ -106,6 +106,11 @@ def validate(assertion,source_file,failures):
         return False
     return True
 
+def write_local_semantic_assertion(assertion, jsonl, counts):
+    if jsonl is not None and assertion.get("assertion_kind")=="semantic_relation":
+        jsonl.write(json.dumps(assertion,ensure_ascii=False)+"\\n")
+        counts["local_semantic_relation_jsonl_assertions"]+=1
+
 def self_test():
     raw={"word":"bank","sense_labels":["financial institution","river edge"]}
     a,_=make_assertion("sense_label","bank","Linguabase/senses/senses.core.parquet",1,raw,
@@ -122,10 +127,17 @@ def self_test():
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--self-test",action="store_true")
+    parser.add_argument("--jsonl",help="Optional local-only semantic relation JSONL; never upload or commit this file.")
     args=parser.parse_args()
     if args.self_test:
         self_test()
         return
+    jsonl_counts=Counter()
+    jsonl=None
+    if args.jsonl:
+        output_path=Path(args.jsonl)
+        output_path.parent.mkdir(parents=True,exist_ok=True)
+        jsonl=output_path.open("w",encoding="utf-8")
     reports={}
     review=[]
     failures=[]
@@ -208,6 +220,7 @@ def main():
                       warning="Ranked association is a model estimate; source order is preserved and symmetry is not inferred.",record_hash=rh)
                     if validate(assertion,path,failures):
                         counts["association_assertions"]+=1; assertion_counts["association"]+=1
+                        write_local_semantic_assertion(assertion,jsonl,jsonl_counts)
         reports["associations"]={**assoc_meta,**dict(counts),"duplicate_keys_skipped":len(dup_assoc)}
     def process_antonyms():
         path=SOURCE_PATHS["antonyms"]; pf=pq.ParquetFile(fetch(path)); row_no=0
@@ -249,6 +262,7 @@ def main():
                       warning="Axis-specific antonym and strength rating are source model estimates; rating and order are preserved.",record_hash=rh)
                     if validate(assertion,path,failures):
                         counts["antonym_assertions"]+=1; assertion_counts["antonym"]+=1
+                        write_local_semantic_assertion(assertion,jsonl,jsonl_counts)
         reports["antonyms"]={**antonym_meta,**dict(counts),"duplicate_keys_skipped":len(dup_antonyms)}
     def process_sense_associations():
         path=SOURCE_PATHS["sense_associations"]; pf=pq.ParquetFile(fetch(path)); row_no=0
@@ -307,11 +321,14 @@ def main():
                       warning="Sense-specific ranked association is a model estimate; emitted only when its sense label matches the unique sense inventory.",record_hash=rh)
                     if validate(assertion,path,failures):
                         counts["sense_association_assertions"]+=1; assertion_counts["sense_association"]+=1
+                        write_local_semantic_assertion(assertion,jsonl,jsonl_counts)
         reports["sense_associations"]={**sense_assoc_meta,**dict(counts),
           "duplicate_keys_skipped":len(dup_sense_assoc)}
     process_associations()
     process_antonyms()
     process_sense_associations()
+    if jsonl is not None:
+        jsonl.close()
     report={
       "generated_at_utc":datetime.now(timezone.utc).isoformat(),
       "source_revision":HF_REVISION,"target_word_count":len(TARGETS),
@@ -319,7 +336,9 @@ def main():
       "schema_validation_failures":len(failures),"validation_failure_examples":failures[:20],
       "review_queue_items":len(review),"review_queue_reasons":dict(sorted(Counter(x["reason"] for x in review).items())),
       "reports":reports,"raw_lexical_forms_or_payloads_exported":False,
-      "interpretation":"All emitted items are unapproved candidates. Duplicate keys, unmatched senses, malformed items and self-relations remain review-only; no duplicate lists are merged."
+      "local_semantic_relation_jsonl_written":bool(args.jsonl),
+      "local_semantic_relation_jsonl_assertions":jsonl_counts["local_semantic_relation_jsonl_assertions"],
+      "interpretation":"All emitted items are unapproved candidates. Duplicate keys, unmatched senses, malformed items and self-relations remain review-only; no duplicate lists are merged. Optional semantic relation JSONL is local-only and is not part of the aggregate report artifact."
     }
     out=Path("linguabase-semantic-normalization-preview");out.mkdir(exist_ok=True)
     (out/"semantic-preview.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")

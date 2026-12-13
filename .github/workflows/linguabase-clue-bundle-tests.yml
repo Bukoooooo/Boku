@@ -1,0 +1,28 @@
+name: Linguabase clue-bundle normalizer tests
+
+on:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/normalize_linguabase_clue_bundles.py"
+      - "research/datasets/test_linguabase_clue_bundles.py"
+      - ".github/workflows/linguabase-clue-bundle-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install schema validator
+        run: python -m pip install --disable-pip-version-check "jsonschema>=4.23"
+      - name: Run clue bundle fixtures
+        run: |
+          python research/datasets/normalize_linguabase_clue_bundles.py --self-test
+          python -m unittest research.datasets.test_linguabase_clue_bundles -v

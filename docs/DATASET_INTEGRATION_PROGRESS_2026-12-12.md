@@ -509,3 +509,6 @@ A machine-readable legacy third-party source manifest now pins the reviewed upst
 
 
 The remaining owner/legal/content decisions are tracked in `docs/DATASET_HUMAN_DECISION_REGISTER_2026-12-13.md`. It records why the current research outputs remain unapproved and what evidence is required before any production packaging.
+
+
+Two existing notice gaps were closed on the research branch: the separate Carnegie Mellon University Pronouncing Dictionary redistribution notice and the top-English word-list CC BY 3.0 attribution are now included in `THIRD_PARTY_NOTICES.md`. The machine-readable legacy source manifest and validator now require both notices to remain present. The Simple English Dictionary/Tushar corpus remains on hold pending rights confirmation; no blanket MIT clearance is inferred.

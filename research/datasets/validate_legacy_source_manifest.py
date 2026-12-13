@@ -31,13 +31,13 @@ ALLOWED_STATUS={
  "release_version_reconciliation_required",
 }
 NOTICE_MARKERS={
- "top_english_wordlists":("top-english-wordlists","CC BY 3.0"),
- "simple_english_dictionary":("nightblade9/simple-english-dictionary","Copyright (c) 2021 nightblade9"),
- "tushar_dictionary":("tusharlock10/Dictionary","Copyright (c) 2019 Tushar Jain"),
- "pysyllables":("pysyllables","Copyright (c) 2019 Vikram Oberoi"),
- "cmudict":("Carnegie Mellon University","Redistribution and use in source and binary forms"),
- "syllpos":("syllpos","Copyright (c) 2015 Martin O'Leary"),
- "wordnet_db":("WordNet Release 3.0","Princeton University"),
+ "top_english_wordlists":("https://github.com/david47k/top-english-wordlists","CC BY 3.0","https://creativecommons.org/licenses/by/3.0/"),
+ "simple_english_dictionary":("https://github.com/nightblade9/simple-english-dictionary","Copyright (c) 2021 nightblade9","MIT License","Permission is hereby granted"),
+ "tushar_dictionary":("https://github.com/tusharlock10/Dictionary","Copyright (c) 2019 Tushar Jain","MIT License","Permission is hereby granted"),
+ "pysyllables":("https://github.com/voberoi/pysyllables","Copyright (c) 2019 Vikram Oberoi","MIT License","Permission is hereby granted"),
+ "cmudict":("https://github.com/cmusphinx/cmudict","Carnegie Mellon University","Redistribution and use in source and binary forms","THIS SOFTWARE IS PROVIDED BY CARNEGIE MELLON UNIVERSITY"),
+ "syllpos":("https://github.com/mewo2/syllpos","Copyright (c) 2015 Martin O'Leary","MIT License","Permission is hereby granted"),
+ "wordnet_db":("https://github.com/moos/wordnet-db","WordNet 3.1 lexical index data","WordNet Release 3.0","Princeton University"),
 }
 
 def validate(data,notices_text=None):

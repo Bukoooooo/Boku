@@ -1,0 +1,35 @@
+name: UniMorph segmentation field audit
+
+on:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/audit_unimorph_segmentation_field_counts.py"
+      - "research/datasets/unimorph_segmentation_field_logic.py"
+      - ".github/workflows/unimorph-segmentation-field-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install private dataset audit dependencies
+        run: python -m pip install huggingface_hub
+      - name: Audit malformed UniMorph rows without exporting fields
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/audit_unimorph_segmentation_field_counts.py
+      - name: Upload hash-only structural audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: unimorph-segmentation-field-audit
+          path: unimorph-segmentation-field-audit/*
+          retention-days: 30

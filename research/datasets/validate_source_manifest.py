@@ -29,9 +29,14 @@ EXPECTED_LICENCE_IDS={
 
 def validate_manifest(data):
     errors=[]
+    if not isinstance(data,dict):
+        return ["Manifest must be a JSON object."]
     if data.get("schema_version")!="1.0.0":
         errors.append("Unsupported or missing manifest schema_version.")
-    snapshot=data.get("snapshot") or {}
+    snapshot=data.get("snapshot")
+    if not isinstance(snapshot,dict):
+        errors.append("snapshot must be an object.")
+        snapshot={}
     revision=snapshot.get("revision","")
     if not re.fullmatch(r"[0-9a-f]{40}",revision):
         errors.append("snapshot.revision must be a full 40-character commit SHA.")
@@ -43,7 +48,10 @@ def validate_manifest(data):
     if not isinstance(sources,list):
         return errors+["sources must be an array."]
     by_id={}
-    for source in sources:
+    for index,source in enumerate(sources):
+        if not isinstance(source,dict):
+            errors.append(f"sources[{index}] must be an object.")
+            continue
         sid=source.get("id")
         if not sid:
             errors.append("Every source requires an id.")
@@ -79,12 +87,16 @@ def validate_manifest(data):
             errors.append("etymology_db: Wiktionary upstream dependency is not recorded.")
     if "unimorph" in by_id:
         uni=by_id["unimorph"]
-        mapping={x.get("feature"):x.get("lineage_group") for x in uni.get("lineage_groups",[])}
-        if uni["lineage_group"]!="mixed":
+        lineage_groups=uni.get("lineage_groups",[])
+        if not isinstance(lineage_groups,list) or not all(isinstance(x,dict) for x in lineage_groups):
+            errors.append("unimorph: lineage_groups must be an array of objects.")
+            lineage_groups=[]
+        mapping={x.get("feature"):x.get("lineage_group") for x in lineage_groups}
+        if uni.get("lineage_group")!="mixed":
             errors.append("unimorph: dataset-wide lineage_group must be 'mixed'.")
         if mapping!=UNIMORPH_FEATURE_LINEAGES:
             errors.append("unimorph: feature-specific lineage map does not match normalizer assertions.")
-        deriv=[x for x in uni.get("lineage_groups",[]) if x.get("feature")=="derivation_reformat"]
+        deriv=[x for x in lineage_groups if x.get("feature")=="derivation_reformat"]
         if deriv and deriv[0].get("independent_corroboration") is not False:
             errors.append("unimorph derivation must not claim independent corroboration of MorphyNet/Fixie.")
     if "etymology_db" in by_id:
@@ -92,7 +104,10 @@ def validate_manifest(data):
         lic=ety["licence_id"]
         if lic!="CC-BY-SA-3.0-data;Apache-2.0-code":
             errors.append("Etymology-DB data and code licenses must remain explicitly separate.")
-        taxonomy=ety.get("boku_scope_relation_taxonomy") or {}
+        taxonomy=ety.get("boku_scope_relation_taxonomy")
+        if not isinstance(taxonomy,dict):
+            errors.append("Etymology-DB relation taxonomy must be an object.")
+            taxonomy={}
         if taxonomy.get("boku_scope_relation_types_observed")!=29:
             errors.append("Etymology-DB Boku-scoped relation taxonomy must declare 29 observed labels.")
         if taxonomy.get("adapter_preserves_upstream_labels_verbatim") is not True:

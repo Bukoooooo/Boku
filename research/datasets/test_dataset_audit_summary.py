@@ -1,6 +1,7 @@
 """Tests for metadata-only dataset count availability classification."""
 import unittest
 from research.datasets.dataset_audit_summary import has_record_count
+from research.datasets.audit_private_datasets import count_delimited_rows
 
 
 class DatasetAuditSummaryTests(unittest.TestCase):
@@ -31,6 +32,18 @@ class DatasetAuditSummaryTests(unittest.TestCase):
 
     def test_collection_lengths_require_valid_values(self):
         self.assertFalse(has_record_count({"collection_lengths": {"m": 2, "w": None}}))
+
+    def test_empty_delimited_file_has_zero_rows(self):
+        self.assertEqual(count_delimited_rows([], iter(()), False), 0)
+
+    def test_header_only_file_has_zero_data_rows(self):
+        self.assertEqual(count_delimited_rows(["word"], iter(()), True), 0)
+
+    def test_headerless_file_counts_first_record(self):
+        self.assertEqual(count_delimited_rows(["word"], iter((["next"], ["last"])), False), 3)
+
+    def test_headered_file_excludes_header(self):
+        self.assertEqual(count_delimited_rows(["word"], iter((["next"], ["last"])), True), 2)
 
 
 if __name__ == "__main__":

@@ -34,9 +34,15 @@ def load_items(path: Path) -> list[dict[str, Any]]:
     except json.JSONDecodeError:
         parsed = None
     if isinstance(parsed, dict):
-        items = parsed.get("items")
-        if not isinstance(items, list):
-            raise ValueError("JSON queue object must contain an items array")
+        if "items" in parsed:
+            items = parsed.get("items")
+            if not isinstance(items, list):
+                raise ValueError("JSON queue object items field must be an array")
+        elif "source_record_locator" in parsed:
+            # A one-record JSONL file is also valid JSON as a whole.
+            items = [parsed]
+        else:
+            raise ValueError("JSON queue object must contain an items array or one queue record")
     elif isinstance(parsed, list):
         items = parsed
     else:

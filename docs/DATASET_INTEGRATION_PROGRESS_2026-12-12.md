@@ -38,6 +38,8 @@ This percentage measures research and pipeline readiness, not the percentage of 
 - Consolidated locator/hash-only review queue index published at `docs/DATASET_REVIEW_QUEUE_INDEX_2026-12-13.md`; queue totals are separate scopes and must not be added together.
 - Research completion gates and private-source human-review procedures documented separately from legal, editorial and product-owner approval decisions (`docs/DATASET_RESEARCH_COMPLETION_CRITERIA_2026-12-13.md` and `docs/PRIVATE_SOURCE_HUMAN_REVIEW_PROTOCOL_2026-12-13.md`).
 - Boku feature-to-source recommendation map completed, with explicit separation of derivation, inflection, segmentation, etymology, semantic relations and group resources (`docs/DATASET_FEATURE_SOURCE_MAP_2026-12-13.md`).
+
+- Linguabase definition duplicate full-data audit completed and artifact inspected (run 49058362825): 1,364 duplicate-key groups preserved as locator/hash-only evidence; no words or definition text exported.
 - Research-only clue-bundle and group-resource JSON Schemas added with passing fixture CI; no clue text or group payloads exported.
 - Hash-only relation-pair fingerprinting, candidate/review status separation, ordered/unordered pair comparison, and lineage-aware overlap reporting added. Integrated workflow publishes aggregate counts only.
 
@@ -544,7 +546,7 @@ Definition coverage impact: the prior general preview emitted 9,587 core and 42 
 Linguabase definition duplicate audit run 49057441193 completed successfully. Core has 1,307 duplicate word-key groups: 18 are exact repeated-definition groups (18 excess rows), while 1,289 contain multiple distinct definition texts and remain review-only. Full-only fallback has 57 multi-definition duplicate groups and 42 unique fallback words. No normalization-equivalent case/whitespace variants were found. This confirms the existing 9,587 unique core + 42 unique full-only fallback = 9,629 definition-word output expectation, while retaining all ambiguous groups for review. Detailed breakdown added to the review triage document.
 
 
-The definition duplicate classifier now also verifies its source-row hashes match the general normalizer's existing contract. Its fixture suite passed in run 49057194028; the full private-data audit is still queued behind the integrated graph run.
+The definition duplicate classifier now verifies its source-row hashes match the general normalizer's existing contract. Its fixture suite passed in run 49057194028, and the full private-data audit passed in run 49058362825. Its 1,364-group locator/hash-only artifact was downloaded and inspected; it contains no raw words or definition text. The audit separates 18 exact repeated-definition groups from 1,289 core multi-definition groups and 57 full-fallback multi-definition groups; multiple distinct definitions are not assumed to be conflicts.
 
 
 Linguabase duplicate payload analysis was refactored to use a pure, fixture-tested classifier. CI passed (run 49057452675), then the private audit reran successfully (run 49057468947) with the same 27,185 locator/hash-only review rows and table-by-table classification. The artifact was checked to contain no lexical forms or payload fields. Exact copies are identified but not deleted; conflicts remain review-only; topic groups remain distinct.

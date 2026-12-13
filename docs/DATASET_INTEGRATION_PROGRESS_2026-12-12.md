@@ -806,3 +806,8 @@ The decision validator's output-path guard now protects the original private sou
 ## Pseudonymous reviewer accountability (2026-12-13)
 
 The private human-review decision schema now requires a stable pseudonymous `reviewer_ref` in addition to the reviewer role. The schema explicitly prohibits storing real names, email addresses or other direct personal identifiers in this field. This supports traceable reviewer accountability while keeping direct identity details out of the decision record; any identity mapping, if needed by the project owner, must remain separately controlled and private. Regression coverage includes missing-reference rejection. Workflow [49084563501](https://github.com/Bukoooooo/Boku/actions/runs/49084563501) passed all 22 decision-validator tests. No reviewer has been assigned and no decisions were created. Overall project estimate remains **80%**.
+
+
+## Strict batch manifest numeric types (2026-12-13)
+
+The private batch verifier now rejects booleans and non-integer values in manifest totals and per-batch item counts. This prevents Python's boolean/integer equality behavior from allowing a tampered `true` count to pass as numeric one. The regression suite passed all 12 tests in [workflow 49084632079](https://github.com/Bukoooooo/Boku/actions/runs/49084632079). No private records or reviewer decisions were processed. Overall project estimate remains **80%**.

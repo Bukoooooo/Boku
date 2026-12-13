@@ -77,6 +77,19 @@ class SourceManifestTests(unittest.TestCase):
         preview["raw_clue_text_exported"]=True
         self.assertTrue(any("Raw Linguabase clue text" in x for x in validate_manifest(self.data)))
 
+    def test_linguabase_semantic_preview_counts_and_review_status_reconcile(self):
+        source=next(x for x in self.data["sources"] if x["id"]=="linguabase")
+        preview=source["normalization_coverage"]["semantic_preview"]
+        counts=preview["assertion_counts"]
+        self.assertEqual(counts["total_assertions"],3781826)
+        self.assertEqual(counts["candidate_status_assertions"]+counts["insufficient_evidence_assertions"],3781826)
+        self.assertEqual(counts["insufficient_evidence_assertions"],658942)
+        self.assertEqual(preview["locator_hash_review_queue_items"],32264)
+        self.assertFalse(preview["automatic_approval"])
+        self.assertFalse(preview["raw_lexical_forms_or_payloads_exported"])
+        counts["insufficient_evidence_assertions"]=0
+        self.assertTrue(any("review-only totals" in x for x in validate_manifest(self.data)))
+
     def test_catvar_remains_release_gated(self):
         source=next(x for x in self.data["sources"] if x["id"]=="catvar")
         source["status"]="available"

@@ -1,38 +1,54 @@
-# MorphoSeg extra validation-file provenance audit
+# MorphoSeg historical `val` file provenance audit
 
 Date: 2026-12-13  
 Private dataset revision: `7251b0194967b607fb8126efce2d09b7c068e7ca`  
-Audit run: `49054494670`
+Private audit run: `49054494670`  
+Public upstream: `browndw/morphoseg-en`
 
-## Expanded file-history result
+## Provenance result: exact upstream identity confirmed
 
-The audit now calls Hugging Face `get_paths_info(..., expand=True)`. The expanded metadata resolves the last-commit information for all five tracked files:
+The private dataset file:
 
-| File | Last commit | Last commit date |
-|---|---|---|
-| train-00000-of-00001.parquet | `7251b0194967b607fb8126efce2d09b7c068e7ca` | 2026-12-12 13:54:27 UTC |
-| validation-00000-of-00001.parquet | `7251b0194967b607fb8126efce2d09b7c068e7ca` | 2026-12-12 13:54:27 UTC |
-| test-00000-of-00001.parquet | `7251b0194967b607fb8126efce2d09b7c068e7ca` | 2026-12-12 13:54:27 UTC |
-| val-00000-of-00001.parquet | `7251b0194967b607fb8126efce2d09b7c068e7ca` | 2026-12-12 13:54:27 UTC |
-| README.md | `7251b0194967b607fb8126efce2d09b7c068e7ca` | 2026-12-12 13:54:27 UTC |
+`MorphoSeg-English/MorphoSeg English/val-00000-of-00001.parquet`
 
-All five files therefore share the same repository snapshot commit. The commit metadata does not distinguish the extra `val` file from the three named official splits, and cannot establish that the file was part of the upstream official release. The README mentions a validation split in general but does not name `val-00000-of-00001.parquet`.
+has SHA-256:
 
-## Structural and content overlap evidence
+`83324245b4bd2ff75a322132a7b2cc0a9b1de7f7ae365528827d0c5f0a71ffdb`
 
-The extra file has 28,398 rows and only two columns, `word` and `segments`. The official train, validation and test files each have seven columns, including role labels, original segments, source and subcategory.
+This exactly matches the public upstream file `data/val-00000-of-00001.parquet` in `browndw/morphoseg-en`. The upstream file page reports the same SHA-256 and 556 kB size. The file history identifies commit `91d52022c47ffb61509ff7e1868bb9a05dd1ab4d`, dated 2025-10-25, as an upload of the `val` file. <https://huggingface.co/datasets/browndw/morphoseg-en/blob/91d52022c47ffb61509ff7e1868bb9a05dd1ab4d/data/val-00000-of-00001.parquet>
 
-- Exact row-hash overlap with the union of official splits: 2,115 rows.
-- Rows not found in any official split by exact (word,segments) match: 26,283.
-- Unique words in the extra file: 28,388.
-- Unique words absent from all official splits: 997.
-- Unique words present in official splits but with no exact segmentation match: 25,272.
-- Only 2,119 unique words have any exact segmentation match; one word has both a matching and an alternate segmentation.
+The private file is therefore not an unidentified local addition. Its upstream source identity and byte-level provenance are established.
 
-These figures establish that the extra file is not a simple copy or exact union of the official splits. They do not establish whether the extra rows are valid alternate analyses, an earlier/later dataset version, or an unofficial export.
+## Why it remains a separate historical split
 
-## Decision
+The upstream repository currently retains both:
 
-Keep the extra `val` file excluded from all production and training inputs. Continue using only the three README-named official splits. Reconsider the extra file only if the upstream maintainer confirms its release role and supplies provenance or documentation that explains its distinct schema and alternate segmentations.
+- `data/val-00000-of-00001.parquet`, the historical `val` file, SHA-256 above.
+- `data/validation-00000-of-00001.parquet`, the later `validation` file, SHA-256 `d6f6b8fca7f3d4e37a60dd79c50b58a224a6a99145471e2c15426406130bafc0`.
 
-The expanded metadata improves the audit trail but does not remove the provenance blocker. No lexical rows were exported and no production data was modified.
+The historical `val` file was uploaded in the 2025-10-25 commit. The later `validation` file has its own upload history beginning 2025-10-26 and is updated in the current repository snapshot. The current dataset metadata/configuration names `train`, `validation` and `test`; the dataset-card prose still describes an older `train`, `val`, `test` split and older row counts. The current README does not list the historical `val` filename in its configured data files. <https://huggingface.co/datasets/browndw/morphoseg-en/blob/main/README.md> <https://huggingface.co/datasets/browndw/morphoseg-en/commits/main/data/validation-00000-of-00001.parquet>
+
+The documentation is therefore internally inconsistent about the historical split's continuing role. The correct classification is `historical_upstream_val`, not `official_current_validation` and not `unknown_local_file`.
+
+## Structural overlap remains material
+
+The private audit found:
+
+- 28,398 rows in the historical `val` file, with only `word` and `segments` columns.
+- 2,115 exact row-hash matches against the union of current train, validation and test.
+- 26,283 rows not found in any current official split by exact (word, segments) match.
+- 28,388 unique words, of which 997 are absent from the current official splits.
+- 25,272 words appear in current official splits but have no exact segmentation match in the historical file.
+- One word has both a matching and an alternate segmentation.
+
+These results show the historical file is not a simple copy or exact union of the current official splits. The alternate segmentation rows may be valid historical analyses, but they must not be silently merged into current training or evaluation data.
+
+## Updated decision
+
+1. Record the file as `historical_upstream_val` with its exact public upstream URL, commit and SHA-256.
+2. Keep it separate from current `train`, `validation` and `test` splits.
+3. Exclude it from default training, validation and production segmentation inputs.
+4. Retain it as a research-only optional source for future human review of alternate segmentations.
+5. A maintainer clarification is still useful to establish whether the historical split should remain available as a named legacy benchmark. It is no longer required to establish the file's provenance.
+
+No lexical rows were exported, no canonical split was changed and no production data was modified.

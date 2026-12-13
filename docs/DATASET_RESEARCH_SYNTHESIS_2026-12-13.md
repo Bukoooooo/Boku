@@ -3,11 +3,11 @@
 Date: 2026-12-13  
 Branch: `research/dataset-integration-2026-12-12`  
 Private source snapshot: `Gwizdo/Boku-Datasets@7251b0194967b607fb8126efce2d09b7c068e7ca`  
-Status: consolidated research synthesis; latest integrated graph and aggregate-only artifacts verified in run `49076355475`.
+Status: consolidated research synthesis; latest integrated graph and aggregate-only artifacts verified in run `49105409561`.
 
 ## Executive summary
 
-The eight-source inventory, source-specific schema and coverage inspections, licensing research, source adapters, typed assertion contract, lineage-aware comparison logic and integrated normalization/reconciliation are complete. The newest duplicate-preserving Linguabase semantic preview and the full integrated graph rerun both passed with zero schema failures. The aggregate graph and comparison artifacts were downloaded and inspected.
+The eight-source inventory, source-specific schema and coverage inspections, licensing research, source adapters, typed assertion contract, lineage-aware comparison logic and integrated normalization/reconciliation are complete. The newest duplicate-preserving Linguabase semantic preview and the post-CatVar-correction integrated graph rerun both passed with zero schema failures. The current aggregate graph and comparison artifacts were downloaded and inspected.
 
 This work establishes a research-grade, provenance-preserving candidate and review system. It does **not** establish that every candidate is linguistically correct, legally redistributable, editorially suitable, or ready for Boku production. No candidate is automatically accepted. No raw private dataset payload has been committed to the public repository. The live site, production vocabulary and `main` have not been changed by this research work.
 
@@ -44,7 +44,7 @@ The private inventory covers 190 indexed files across eight collections, approxi
 
 ### Current integrated rerun
 
-Run [49076355475](https://github.com/Bukoooooo/Boku/actions/runs/49076355475) passed fixture validation, all three source normalization steps, aggregate candidate graph construction, candidate endpoint-form comparison, relation-pair comparison and aggregate-only artifact upload. It produced 4,628,037 unique edges: 3,973,513 candidate-status and 654,524 review-status edges, with zero accepted or rejected edges. The aggregate artifact was inspected and contains no lexical forms or raw source payloads.
+The superseding post-correction run [49105409561](https://github.com/Bukoooooo/Boku/actions/runs/49105409561) passed fixture validation, all three source normalization steps, aggregate candidate graph construction, candidate endpoint-form comparison, relation-pair comparison and aggregate-only artifact upload. It is the canonical current checkpoint; earlier run 49076355475 remains historical. It produced 4,628,037 unique edges: 3,973,513 candidate-status and 654,524 review-status edges, with zero accepted or rejected edges. The aggregate artifact was inspected and contains no lexical forms or raw source payloads.
 
 The earlier integrated graph run [49058667667](https://github.com/Bukoooooo/Boku/actions/runs/49058667667) is retained only as the pre-preservation baseline: 3,982,766 unique edges and 9,253 review-only edges. The updated run added 645,271 unique review edges while leaving candidate edges unchanged.
 
@@ -59,13 +59,13 @@ The earlier integrated graph run [49058667667](https://github.com/Bukoooooo/Boku
 
 ### Endpoint-form and relation-pair overlap
 
-The completed prior comparison found 144,163 unique non-target English candidate forms in the general pipeline and 155,998 in Etymology-DB, with 89,172 shared normalized forms and a 210,989-form union. These are hash-derived coverage metrics, not approved dictionary headwords.
+The earlier comparison figures in this paragraph are superseded. In current run 49105409561, the general set contains 143,357 unique non-target English endpoint forms and Etymology-DB contains 155,998; overlap is 89,101 (88,520 single-token and 581 multiword). These are aggregate hash-derived coverage metrics, not published forms or approved dictionary headwords.
 
 Strict typed relation-pair overlap with Etymology-DB was zero for every general source under a contract requiring relation label, direction, endpoint metadata, POS and available sense identifiers to match. Broader unordered endpoint-pair overlap is useful only as a review lead. It does not establish equivalent meaning or modern derivation, especially because Etymology-DB includes historical borrowing, cognate, compound and other etymological relations.
 
 The general-source pair comparisons also show a large MorphyNet/UniMorph overlap due to shared lineage. Linguabase broad family edges and CatVar clusters must not be treated as guaranteed derivations. Open English WordNet relations remain sense-linked semantic relations.
 
-These are historical comparison results from run [49049537793](https://github.com/Bukoooooo/Boku/actions/runs/49049537793). Refresh comparisons after the current integrated run finishes.
+The current figures are from run [49105409561](https://github.com/Bukoooooo/Boku/actions/runs/49105409561). Strict typed-pair overlap with each general source remains zero; broader ordered endpoint overlaps are 2,278 with Linguabase, 66 with MorphyNet, 3,141 with Open English WordNet and 121 with UniMorph. Treat these only as manual-review leads.
 
 ## 4. Review queues and content risks
 
@@ -95,7 +95,7 @@ Additional scale/context:
 
 The eight sources do not share a common licence. The main dataset licences are CC0 1.0 (Linguabase), CC BY 4.0 (Open English WordNet), CC BY-SA 3.0 (MorphyNet, UniMorph, Fixie, MorphoSeg and Etymology-DB data), and OSL 1.1 (CatVar). Etymology-DB code is Apache 2.0, which does not replace the data licence.
 
-Technical safeguards preserve licence and attribution identifiers per assertion. CatVar remains withheld from public export. The existing Simple English Dictionary corpus has a Dropbox-origin rights chain that still needs confirmation. The Boku repository has no root code licence; do not invent one. Existing WordNet data/notice version mismatch also remains to be resolved.
+Technical safeguards preserve licence and attribution identifiers per assertion. CatVar remains withheld from public export. The existing Simple English Dictionary corpus has a Dropbox-origin rights chain that still needs confirmation. The Boku repository has no root code licence; do not invent one. WordNet version/notice research has since narrowed the apparent discrepancy: Boku identifies its data as WordNet 3.1, while the upstream `moos/wordnet-db` package supplies Princeton's WordNet Release 3.0 license text. Princeton's official license page states that the license is supplied with any downloaded WordNet version. This supports the upstream pairing, but does not constitute formal rights clearance; retain the existing notice and attribution pending qualified review.
 
 The licence reviews are preliminary research, not legal opinions. Before redistribution, a qualified rights reviewer must assess the intended Boku distribution model, CC BY-SA adaptation/collection treatment, CatVar OSL 1.1 scope, and the legacy corpus rights. Do not relabel all source-derived data under a single Boku licence.
 
@@ -113,7 +113,7 @@ A 100% research-complete result does not imply rights clearance, editorial appro
 ## 7. Canonical evidence and next actions
 
 1. Begin controlled source-row review using `docs/PRIVATE_SOURCE_HUMAN_REVIEW_PROTOCOL_2026-12-13.md` and the locator/hash-only queues. Record each decision with reviewer, evidence and rationale; do not expose private payloads in public artifacts.
-2. Obtain owner and qualified rights-reviewer decisions for distribution model, CC BY-SA 3.0, CatVar OSL 1.1, Simple English corpus rights and the WordNet data/notice discrepancy.
+2. Obtain owner and qualified rights-reviewer decisions for distribution model, CC BY-SA 3.0, CatVar OSL 1.1 and Simple English corpus rights. WordNet's 3.1-data/3.0-license-text distinction is documented with upstream evidence; retain it as a qualified-review item, not as an unresolved proof of incorrect versioning.
 3. Obtain editorial/audience decisions for clue and group resources, ambiguous lexical relations, sense inventories and segmentation alternatives.
 4. Keep production import, branch merge and deployment blocked until the owner explicitly authorizes them after applicable rights and editorial gates pass.
 

@@ -127,3 +127,6 @@ All review queues remain unresolved. This is an explicit boundary, not a claim t
 
 
 Lineage-count interpretation: graph metrics now use `distinct_lineage_group_count`, not an `independent_lineage_count`. A distinct lineage group is a provenance partition only. It does not establish statistical or historical independence when two datasets share an upstream corpus such as Wiktionary.
+
+
+The expanded Hugging Face file-history audit for the extra MorphoSeg `val` file is documented separately in `docs/MORPHOSEG_EXTRA_VAL_PROVENANCE_AUDIT_2026-12-13.md`. All five tracked files share the same snapshot commit, so this does not resolve the extra file's official-release status.

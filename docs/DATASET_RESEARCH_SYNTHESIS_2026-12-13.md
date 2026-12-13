@@ -119,6 +119,7 @@ A 100% research-complete result does not imply rights clearance, editorial appro
 
 ## Related records
 - `docs/DATASET_RESEARCH_FINAL_GATE_AUDIT_2026-12-13.md`
+- `docs/LINGUABASE_FAMILY_TIER_RECONCILIATION_2026-12-13.md`
 
 - `docs/DATASET_INTEGRATION_PROGRESS_2026-12-12.md`
 - `docs/DATASET_INTEGRATION_RESEARCH_LOG_2026-12-12.md`

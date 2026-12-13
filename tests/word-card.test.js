@@ -35,6 +35,13 @@ test('adapts legacy words into the canonical WordCard model', () => {
   assert.deepEqual(Array.from(record.relationships.familyGroupIds), ['family-beauty']);
 });
 
+
+test('does not repeat the group label inside the WordCard body', () => {
+  const record = WordCard.createRecord('beautiful', {}, { id: 'group-label', word: 'beautiful', group: 1, chunks: ['Bea', 'Uti', 'Ful'] });
+  const html = WordCard.render(record);
+  assert.doesNotMatch(html, /<span class="tag">Group 1<\/span>/);
+});
+
 test('keeps visual chunks separate from authentic syllable data', () => {
   const record = WordCard.createRecord('example', { syllables: 3 }, {
     id: 'v2', word: 'example', chunks: ['Ex', 'Am', 'Ple']
@@ -102,7 +109,7 @@ test('renders incomplete family members as explicit pending WordCards', () => {
     pendingFamily: true
   });
   const html = WordCard.render(record);
-  assert.match(html, /Family word · details pending/);
+  assert.doesNotMatch(html, /Family word · details pending/);
   assert.match(html, /has not been added or verified yet/);
   assert.match(html, /chunk-edit word-icon-button[^>]*disabled/);
 });

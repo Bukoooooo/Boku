@@ -284,3 +284,6 @@ The expanded legacy-source validator workflow [49119164089](https://github.com/B
 
 
 Additional historical confirmation: Tushar's initial commit contains both `exp.py` and `words.txt` in the same tree. The initial `exp.py` blob (`e43bd862deadcf0e2a09fbef48f0b124f301775b`) is byte-identical to the later `data_maker.py` blob, confirming that the recovered wordlist was co-present with the generator that reads it. The manifest and validator now pin this co-presence snapshot as well as the byte-identical Moby-derived wordlist.
+
+
+The final Tushar source-chain workflow [49119361520](https://github.com/Bukoooooo/Boku/actions/runs/49119361520) passed. The manifest validator returned `valid: true` and all 17 tests passed, including mutation coverage for the original generator/wordlist co-presence snapshot.

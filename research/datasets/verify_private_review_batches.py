@@ -50,7 +50,10 @@ def verify_batch_directory(directory: Path, source_queue: Path | None = None,
                            default_version: str | None = None) -> dict[str, Any]:
     if not directory.is_dir() or directory.is_symlink():
         fail("batch directory must be a real directory")
-    manifest = load_json(directory / "manifest.json")
+    manifest_path = directory / "manifest.json"
+    if manifest_path.is_symlink() or not manifest_path.is_file():
+        fail("manifest must be a regular file")
+    manifest = load_json(manifest_path)
     if not isinstance(manifest, dict) or set(manifest) != MANIFEST_FIELDS:
         fail("manifest fields do not match the required schema")
     if manifest["schema_version"] != "1.0.0":
@@ -68,9 +71,12 @@ def verify_batch_directory(directory: Path, source_queue: Path | None = None,
     if not isinstance(descriptors, list):
         fail("manifest batches must be an array")
     expected_files = {f"batch-{i:04d}.jsonl" for i in range(1, len(descriptors) + 1)}
-    actual_files = {p.name for p in directory.iterdir() if p.is_file() and p.name.startswith("batch-")}
-    if actual_files != expected_files:
-        fail("batch file set does not match manifest")
+    entries = list(directory.iterdir())
+    if any(p.is_symlink() or not p.is_file() for p in entries):
+        fail("batch directory may contain only regular files")
+    actual_names = {p.name for p in entries}
+    if actual_names != expected_files | {"manifest.json"}:
+        fail("batch directory file inventory does not match manifest")
     seen = set()
     seen_ids = set()
     observed_descriptors = []
@@ -84,6 +90,8 @@ def verify_batch_directory(directory: Path, source_queue: Path | None = None,
         }:
             fail("invalid batch descriptor schema")
         path = directory / f"batch-{index:04d}.jsonl"
+        if path.is_symlink() or not path.is_file():
+            fail("batch entries must be regular files")
         records = []
         for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
             if not line.strip():

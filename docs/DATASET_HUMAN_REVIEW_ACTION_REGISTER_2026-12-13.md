@@ -54,3 +54,10 @@ Automated work is complete for inventory, schema validation, normalization, aggr
 - Do not treat a source's schema-valid assertion as a linguistically validated fact.
 - Do not infer independent evidence from distinct dataset IDs or lineage groups.
 - Do not treat a completed attribution notice as a licence compatibility clearance.
+
+
+## Technical preservation update: Linguabase semantic ambiguity
+
+The semantic normalizer has been extended to retain relation assertions from duplicate association keys, duplicate antonym word/axis keys, duplicate word/sense keys, duplicate sense inventories, missing sense inventories and unmatched sense labels as `insufficient_evidence` assertions. Duplicate sense-label inventory rows are also preserved with review status. These rows are not promoted to candidate status, are not merged, and keep their source row provenance and reason codes. The aggregate graph identity keeps candidate and review statuses separate.
+
+Fixture coverage for the semantic review policy and the graph's candidate/review separation has passed. The new private semantic normalization preview and integrated aggregate graph rerun are still in progress; their output counts are not yet verified. The underlying source-row and sense decisions remain human-only.

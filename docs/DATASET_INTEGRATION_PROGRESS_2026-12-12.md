@@ -987,3 +987,5 @@ The legacy notice validator now additionally requires the top-English notice to 
 - Cross-checked the NLTK WordNet registry against a historical 2018 snapshot predating Tushar's initial 2019 commit. The default `wordnet` package was already version 3.0 and had the same MD5 as the current registry, strengthening but not proving the generation-time dependency inference.
 
 - Historical NLTK WordNet 3.0 registry evidence passed the legacy source workflow [49119509245](https://github.com/Bukoooooo/Boku/actions/runs/49119509245): manifest valid and all 17 tests passed.
+
+- Moby source-count gap recorded: Tushar/dwyl `words.txt` contains 466,547 entries, whereas the InfoChimps metadata describes 354,984 single words plus the Moby header's other categories. The source spreadsheet/archive was not retrieved, so the 466k list cannot be equated solely with the single-word subset.

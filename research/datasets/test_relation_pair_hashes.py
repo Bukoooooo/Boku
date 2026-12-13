@@ -1,0 +1,40 @@
+import unittest
+from research.datasets.audit_relation_pair_hashes import pair_record
+
+def assertion(subject, obj, direction="subject_to_object", relation="derived_from",
+              subject_pos=None, object_pos=None, subject_sense=None, object_sense=None):
+    s={"normalized_form":subject,"source_pos":subject_pos or []}
+    o={"normalized_form":obj,"source_pos":object_pos or []}
+    if subject_sense: s["sense_id"]=subject_sense
+    if object_sense: o["sense_id"]=object_sense
+    return {"source":{"dataset_id":"fixture","lineage_group":"fixture-lineage"},
+            "assertion_kind":"semantic_relation","subject":s,"object":o,
+            "relation":{"relation_type":relation,"direction":direction}}
+
+class RelationPairHashTests(unittest.TestCase):
+    def test_directional_pair_preserves_orientation(self):
+        a=pair_record(assertion("alpha","beta"))
+        b=pair_record(assertion("beta","alpha"))
+        self.assertNotEqual(a["pair_hash"],b["pair_hash"])
+        self.assertNotEqual(a["pair_only_hash"],b["pair_only_hash"])
+
+    def test_symmetric_pair_canonicalizes_endpoints_and_metadata(self):
+        a=pair_record(assertion("alpha","beta","symmetric","cognate_of",
+                                ["noun"],["verb"],"sense-a","sense-b"))
+        b=pair_record(assertion("beta","alpha","symmetric","cognate_of",
+                                ["verb"],["noun"],"sense-b","sense-a"))
+        self.assertEqual(a["pair_hash"],b["pair_hash"])
+        self.assertEqual(a["pair_only_hash"],b["pair_only_hash"])
+
+    def test_relation_label_is_part_of_typed_hash(self):
+        a=pair_record(assertion("alpha","beta","symmetric","cognate_of"))
+        b=pair_record(assertion("alpha","beta","symmetric","doublet_with"))
+        self.assertNotEqual(a["pair_hash"],b["pair_hash"])
+        self.assertEqual(a["pair_only_hash"],b["pair_only_hash"])
+
+    def test_structural_and_missing_endpoints_are_skipped(self):
+        self.assertIsNone(pair_record(assertion("alpha","beta","none")))
+        self.assertIsNone(pair_record(assertion("alpha",None)))
+
+if __name__ == "__main__":
+    unittest.main()

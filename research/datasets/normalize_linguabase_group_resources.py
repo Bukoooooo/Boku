@@ -131,8 +131,10 @@ def category_antonym_resource(path,row_no,raw,targets):
 def opposite_pair_resource(path,row_no,raw,targets):
     left=raw.get("topic_a_members") or []
     right=raw.get("topic_b_members") or []
-    left=[x for x in left if isinstance(x,str) and x.strip()]
-    right=[x for x in right if isinstance(x,str) and x.strip()]
+    if not isinstance(left,list) or not isinstance(right,list):
+        return None,[{"reason":"opposite_topic_members_not_list"}]
+    if any(not isinstance(x,str) or not x.strip() for x in left+right):
+        return None,[{"reason":"opposite_topic_member_invalid_value"}]
     if not target_filter(left+right,targets):
         return None,[]
     left_members=[member(x,"topic_a_member",i) for i,x in enumerate(left)]

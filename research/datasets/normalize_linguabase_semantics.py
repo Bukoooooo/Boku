@@ -336,29 +336,50 @@ def main():
                 else:
                     counts["raw_union_sense_label_unmatched"]+=1
                 key=(word_key,sense_key)
-                if key in dup_sense_assoc:
-                    review.append(review_item(path,row_no,raw,"duplicate_word_sense_key_with_conflicting_association_lists",rh))
-                    counts["duplicate_rows_skipped"]+=1; continue
-                if word_key in duplicate_sense_words:
+                row_review_reasons=[]
+                duplicate_sense_key=key in dup_sense_assoc
+                duplicate_inventory=word_key in duplicate_sense_words
+                if duplicate_sense_key:
+                    reason="duplicate_word_sense_key_with_conflicting_association_lists"
+                    review.append(review_item(path,row_no,raw,reason,rh))
+                    row_review_reasons.append(reason)
+                    counts["duplicate_rows_preserved_review_only"]+=1
+                if duplicate_inventory:
                     if sense_key in senses_by_word_all.get(word_key,set()):
                         reason="sense_inventory_word_key_duplicated_label_present_in_conflicting_rows"
                     else:
                         reason="sense_inventory_word_key_duplicated_label_absent_from_all_rows"
                     review.append(review_item(path,row_no,raw,reason,rh))
-                    counts["duplicate_inventory_rows_skipped"]+=1
-                    counts["unmatched_sense_rows"]+=1
+                    row_review_reasons.append(reason)
+                    counts["duplicate_inventory_rows_preserved_review_only"]+=1
+                elif word_key not in unique_sense_words:
+                    reason="word_missing_sense_inventory"
+                    review.append(review_item(path,row_no,raw,reason,rh))
+                    row_review_reasons.append(reason)
+                    counts["missing_sense_inventory_rows_preserved_review_only"]+=1
+                elif sense_key not in senses_by_word.get(word_key,set()):
+                    reason="sense_label_not_in_unique_word_sense_inventory"
+                    review.append(review_item(path,row_no,raw,reason,rh))
+                    row_review_reasons.append(reason)
+                    counts["unique_inventory_label_mismatch_rows_preserved_review_only"]+=1
+                if not sense_key:
+                    review.append(review_item(path,row_no,raw,"empty_sense_label",rh))
+                    counts["empty_sense_rows_skipped"]+=1
                     continue
-                if word_key not in unique_sense_words:
-                    review.append(review_item(path,row_no,raw,"word_missing_sense_inventory",rh))
-                    counts["missing_sense_inventory_rows"]+=1
+                if row_review_reasons:
                     counts["unmatched_sense_rows"]+=1
-                    continue
-                if sense_key not in senses_by_word.get(word_key,set()):
-                    review.append(review_item(path,row_no,raw,"sense_label_not_in_unique_word_sense_inventory",rh))
-                    counts["unique_inventory_label_mismatch_rows"]+=1
-                    counts["unmatched_sense_rows"]+=1
-                    continue
-                counts["matched_unique_inventory_rows"]+=1
+                else:
+                    counts["matched_unique_inventory_rows"]+=1
+                review_reason="; ".join(sorted(set(row_review_reasons))) if row_review_reasons else None
+                status,_=semantic_review_status(review_reason)
+                if duplicate_sense_key or duplicate_inventory:
+                    join_status="ambiguous_duplicate_source_key"
+                elif word_key not in unique_sense_words:
+                    join_status="missing_sense_inventory"
+                elif sense_key not in senses_by_word.get(word_key,set()):
+                    join_status="label_mismatch"
+                else:
+                    join_status="matched_unique_inventory"
                 local_seen=set()
                 for rank,item in enumerate(items,1):
                     obj=str(item or "").strip(); key_obj=norm(obj)
@@ -370,16 +391,24 @@ def main():
                         review.append(review_item(path,row_no,raw,"duplicate_sense_association_within_row",rh)); continue
                     local_seen.add(key_obj)
                     source_fields={"word":word,"sense":str(sense).strip(),"associate":obj,
-                      "rank":rank,"list_length":len(items),"source_tier":"core"}
+                      "rank":rank,"list_length":len(items),"source_tier":"core",
+                      "sense_inventory_join_status":join_status,
+                      "duplicate_word_sense_key":duplicate_sense_key,
+                      "duplicate_sense_inventory_word":duplicate_inventory}
                     assertion,_=make_assertion("semantic_relation",word,path,row_no,raw,source_fields,
                       object_form=obj,relation={"relation_type":"sense_association","direction":"subject_to_object",
                       "semantic_label":str(sense).strip()},
-                      warning="Sense-specific ranked association is a model estimate; emitted only when its sense label matches the unique sense inventory.",record_hash=rh)
+                      warning="Sense-specific ranked association is a model estimate; source order is preserved and unresolved sense joins remain review-only.",
+                      record_hash=rh,validation_status=status,review_reason=review_reason)
                     if validate(assertion,path,failures):
                         counts["sense_association_assertions"]+=1; assertion_counts["sense_association"]+=1
+                        if status!="candidate":
+                            counts["review_only_assertions"]+=1
+                            assertion_counts["sense_association_review_only"]+=1
                         write_local_semantic_assertion(assertion,jsonl,jsonl_counts)
         reports["sense_associations"]={**sense_assoc_meta,**dict(counts),
-          "duplicate_keys_skipped":len(dup_sense_assoc)}
+          "duplicate_keys_preserved_review_only":len(dup_sense_assoc)}
+    
     process_associations()
     process_antonyms()
     process_sense_associations()

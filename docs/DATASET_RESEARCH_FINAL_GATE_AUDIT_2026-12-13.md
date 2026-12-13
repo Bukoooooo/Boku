@@ -127,3 +127,17 @@ The eight-source manifest validator [49091058439](https://github.com/Bukoooooo/B
 ## Current branch comparison after register refresh
 
 The branch comparison is intentionally captured in the latest progress and reconciliation report rather than repeating a commit count that changes with each documentation-only update. The research branch remains separate from `main`; no merge, rebase, deployment, production import or `main` write was performed.
+
+
+## Superseding integrated reconciliation checkpoint (2026-12-13)
+
+Use post-correction integrated workflow [49105409561](https://github.com/Bukoooooo/Boku/actions/runs/49105409561) as the current graph, endpoint and relation-pair evidence. It completed every stage successfully, and its aggregate-only artifact was downloaded and inspected. The artifact contains exactly three JSON summary reports and no raw lexical forms, source payloads or underlying hash arrays.
+
+Verified current graph: 4,628,037 unique edges; 3,973,513 candidate; 654,524 review-only (2,180 conflicts; 652,344 insufficient-evidence); zero accepted or rejected. CatVar is absent from the graph source breakdown and remains withheld pending OSL-1.1 review. Endpoint comparison: 143,357 general non-target English forms, 155,998 Etymology-DB forms and 89,101 overlaps. Strict typed relation-pair overlap with each general source is zero; endpoint overlaps are manual-review leads only. See `docs/NORMALIZER_PROVENANCE_AND_EXPORT_GATE_AUDIT_2026-12-13.md` for the complete verified metrics and artifact digest.
+
+This supersedes earlier references in this document to integrated runs 49076355475 and 49061565381 as the latest run. Earlier run references remain historical checkpoints. No candidate was approved, no human queue was processed, and no rights, audience, product-owner or production decision was inferred. Overall project estimate remains 80%; automated research gates remain 10/10 passed.
+
+
+## Branch isolation refresh (2026-12-13)
+
+After the latest documentation updates, the live compare is **1,366 commits ahead and 36 behind** `main` (diverged). This count supersedes earlier branch-count snapshots in this document. The research branch remains `research/dataset-integration-2026-12-12`; no merge, rebase, deployment, production import or `main` write occurred.

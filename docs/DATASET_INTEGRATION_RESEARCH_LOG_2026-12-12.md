@@ -809,3 +809,8 @@ The verified category-tier overlap run (49045613707) parsed all 72,802 rows for 
 ## Cross-source candidate endpoint overlap (2026-12-13)
 
 The general normalization preview (run 49042582108) and separate Etymology-DB preview (run 49042466253) were compared using SHA-256 hashes of normalized English endpoint forms. General: 144,163 unique hashes; Etymology-DB: 155,998; overlap: 89,172; union: 210,989; general-only: 54,991; Etymology-only: 66,826. The union contains 192,263 single-token hashes and 18,726 multiword hashes. Etymology-DB overlaps 82,102 of the 85,977 MorphyNet derivation forms, 21,393 of 71,493 Linguabase family forms, 4,385 of 8,030 CatVar family forms, and 745 of 11,220 UniMorph inflection forms. MorphyNet and UniMorph derivation are identical shared-lineage form sets. This is form-level overlap only, not relation-pair equivalence or independent corroboration. No lexical forms were exported; all remain unreviewed candidate endpoints. Reproducible script: `research/datasets/compare_candidate_endpoint_hashes.py`.
+
+
+## 2026-12-13 semantic preservation correction
+
+The earlier semantic normalization checkpoint described duplicate and ambiguous source rows as review-only queue entries that were not emitted as assertions. The normalizer has since been changed to preserve those rows as separate `insufficient_evidence` assertions. Standalone run `49061474221` passed with zero schema failures, 658,942 review-only assertions and 32,264 locator/hash review items; candidate-status counts remained unchanged. See `docs/LINGUABASE_SEMANTIC_DUPLICATE_PRESERVATION_2026-12-13.md`.

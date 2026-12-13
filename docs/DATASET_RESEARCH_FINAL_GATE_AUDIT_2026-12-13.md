@@ -114,3 +114,7 @@ Latest compare after these commits: **1,237 ahead, 31 behind** `main`. No merge,
 Both manifest validators now require source IDs to be non-empty strings. The eight-source validator uses safe access for the Etymology-DB licence identifier and validates symmetric/structural taxonomy fields as arrays before comparing them. Latest passing regression CI: [dataset source manifest 49091058439](https://github.com/Bukoooooo/Boku/actions/runs/49091058439), 19 tests; [legacy source manifest 49091035088](https://github.com/Bukoooooo/Boku/actions/runs/49091035088), 7 tests. An intermediate regression run failed due to an outdated expected error message after the malformed taxonomy fixture changed shape; the test expectation was corrected, and the latest run passed. The source manifests and rights statuses themselves were not altered.
 
 Latest compare: **1,244 ahead, 31 behind** `main`. No merge, rebase, deployment, production import or `main` write.
+
+## Cross-register reconciliation checkpoint (2026-12-13)
+
+The current evidence and queue-count consistency review is recorded in [`DATASET_REGISTER_RECONCILIATION_2026-12-13.md`](DATASET_REGISTER_RECONCILIATION_2026-12-13.md). It refreshes the latest manifest, private-review and integrated graph run references; confirms that overlapping queue counts are not additive; and preserves all human, rights, audience and product-owner decisions as unresolved. Current branch compare: 1,248 ahead and 31 behind `main`. No merge, rebase, deployment, production import or `main` write occurred.

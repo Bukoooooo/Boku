@@ -135,6 +135,7 @@ def build_graph(assertions):
         counts["edge_assertions"]+=1
     edges=[]
     lineage_support=Counter()
+    licence_set_counts=Counter()
     by_kind=Counter()
     by_status=Counter()
     for key,group in sorted(groups.items()):
@@ -149,6 +150,7 @@ def build_graph(assertions):
         by_kind[identity["assertion_kind"]]+=1
         by_status[status]+=1
         lineage_support[len(lineages)]+=1
+        licence_set_counts[canonical(sorted({p["licence_id"] for p in provenance}))]+=1
         edges.append({
             "edge_id":digest(key),
             **identity,

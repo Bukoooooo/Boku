@@ -102,4 +102,17 @@
   document.body.classList.remove('mobile-browse-active');
   document.getElementById('topicsSection').classList.add('hidden');
  });
+ // Clear the mobile Browse-only presentation whenever navigation leaves Browse,
+ // including WordCard opens that return directly to the Home view.
+ const originalShowMainTab=showMainTab;
+ showMainTab=function(which){
+  if(which!=='words')document.body.classList.remove('mobile-browse-active');
+  return originalShowMainTab(which);
+ };
+ const originalShowWordHome=showWordHome;
+ showWordHome=function(){
+  document.body.classList.remove('mobile-browse-active');
+  return originalShowWordHome();
+ };
+
 })();

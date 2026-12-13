@@ -183,7 +183,7 @@ class CandidateGraphTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory)
             input_path=root/"normalized.jsonl"
-            input_path.write_text(json.dumps(record)+"\\n",encoding="utf-8")
+            input_path.write_text(json.dumps(record)+"\n",encoding="utf-8")
             original=input_path.read_bytes()
             result=subprocess.run(
                 [sys.executable,"research/datasets/build_candidate_graph.py",
@@ -198,7 +198,7 @@ class CandidateGraphTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory)
             input_path=root/"normalized.jsonl"
-            input_path.write_text(json.dumps(record)+"\\n",encoding="utf-8")
+            input_path.write_text(json.dumps(record)+"\n",encoding="utf-8")
             output_path=root/"graph.json"
             try:
                 output_path.hardlink_to(input_path)

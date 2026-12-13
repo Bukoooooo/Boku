@@ -14,7 +14,7 @@
 | Linguabase clue audit | 15,295 | [49038021617](https://github.com/Bukoooooo/Boku/actions/runs/49038021617) | Duplicate/outlier clue records and target-scope quality checks; only locator/hash identifiers are retained. |
 | Fixie/MorphoSeg role reconciliation | 1,786 | [49039462224](https://github.com/Bukoooooo/Boku/actions/runs/49039462224) | Different surface segmentations, multiple MorphoSeg analyses, blank role labels, role conflicts and one role-length mismatch. |
 | MorphyNet/UniMorph/Fixie derivation audit | 4,606 | [49040927886](https://github.com/Bukoooooo/Boku/actions/runs/49040927886) | 2,242 multi-analysis directed pairs; 2,359 Fixie class/conflict candidates; four MorphyNet self-edges; one MorphyNet-only directed pair. |
-| Linguabase grouping tables | 0 | [49045444322](https://github.com/Bukoooooo/Boku/actions/runs/49045444322) | All 72,802 categories rows parse across members, members_core and members_loose; category-antonym ratings and opposite-pair member pools validated. Core/loose are distinct tighter/looser views, not strict subsets; overlap differences are diagnostic, not errors. |
+| Linguabase grouping tables | 0 | [49045613707](https://github.com/Bukoooooo/Boku/actions/runs/49045444322) | All 72,802 categories rows parse across members, members_core and members_loose; category-antonym ratings and opposite-pair member pools validated. Core/loose are distinct tighter/looser views, not strict subsets; overlap differences are diagnostic, not errors. |
 
 ## Important interpretation notes
 

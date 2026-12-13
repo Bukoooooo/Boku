@@ -121,6 +121,8 @@ class CandidateGraphTests(unittest.TestCase):
                           relation="antonym",direction="symmetric")
         sense_assoc=assertion("c1","linguabase",kind="semantic_relation",
                               relation="sense_association",direction="subject_to_object")
+        antonym["source"]["source_record_hash"]=assoc["source"]["source_record_hash"]
+        sense_assoc["source"]["source_record_hash"]=assoc["source"]["source_record_hash"]
         report=build_graph([assoc,antonym,sense_assoc])
         self.assertEqual(report["counts"]["unique_candidate_edges"],3)
         self.assertEqual(report["counts"]["edges_by_assertion_kind"],{"semantic_relation":3})

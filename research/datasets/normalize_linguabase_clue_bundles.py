@@ -19,6 +19,13 @@ CLUE_COLUMNS=(
 PATHS={"core":"Linguabase/clues/clues.core.parquet",
        "full":"Linguabase/clues/clues.full.parquet"}
 
+def validate_columns(columns):
+    names=set(columns)
+    required={"word","meaning","senses","sense_words",*CLUE_COLUMNS}
+    missing=sorted(required-names)
+    unexpected=sorted(x for x in names if x.startswith("clue_") and x not in CLUE_COLUMNS)
+    return missing,unexpected
+
 def norm(value):
     return " ".join(str(value or "").strip().casefold().split())
 
@@ -148,6 +155,9 @@ def main():
         local=hf_hub_download(repo_id=REPO,repo_type="dataset",filename=path,
           revision=REVISION,token=token)
         pf=pq.ParquetFile(local)
+        missing,unexpected=validate_columns(pf.schema_arrow.names)
+        if missing or unexpected:
+            raise SystemExit(f"{tier}: clue schema mismatch; missing={missing}, unexpected={unexpected}")
         columns=["word","meaning","senses","sense_words",*CLUE_COLUMNS]
         counts=Counter(); keys=Counter(); row_no=0
         for batch in pf.iter_batches(batch_size=2000,columns=["word","meaning"]):

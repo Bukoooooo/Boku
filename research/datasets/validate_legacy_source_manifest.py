@@ -42,6 +42,7 @@ EXPECTED_RIGHTS_STATUS={
 }
 EXPECTED_NOTICE_STATUS={sid:"present" for sid in REQUIRED_IDS}
 EXPECTED_SYLLPOS_GENERATOR="https://github.com/mewo2/syllpos/blob/768ded57432b8f1724fa42f7b851b73bcfbf7456/generate.py"
+EXPECTED_WORDNET_DATA={"data_release":"WordNet 3.1","data_copyright":"WordNet 3.1 Copyright 2011 by Princeton University. All rights reserved.","package_code_license":"MIT","archive_blob_sha":"a4e4acba2841e1245d1e88368346ff563500bca1"}
 EXPECTED_GENERATOR_INPUT={"repository":"https://github.com/Alexir/CMUdict","revision":"19b353184ea5fe46ba8b833e7ed2cd7e1d0bf9fa","path":"cmudict-0.7b","blob_sha":"7efeb18b5bd77083f7b0db67f9133f3fbac453eb","generation_script":"https://github.com/voberoi/pysyllables/blob/e1950ac306975f5d197bca7ad5ed9b0c680b0fb2/scripts/download_syllable_counts.sh","generation_script_input":"https://raw.githubusercontent.com/Alexir/CMUdict/master/cmudict-0.7b"}
 ALLOWED_STATUS={
  "attribution_notice_missing",
@@ -58,7 +59,7 @@ NOTICE_MARKERS={
  "pysyllables":("https://github.com/voberoi/pysyllables","Copyright (c) 2019 Vikram Oberoi","MIT License","Permission is hereby granted"),
  "cmudict":("https://github.com/cmusphinx/cmudict","https://github.com/Alexir/CMUdict","https://github.com/Alexir/CMUdict/blob/19b353184ea5fe46ba8b833e7ed2cd7e1d0bf9fa/cmudict-0.7b","https://github.com/voberoi/pysyllables/blob/e1950ac306975f5d197bca7ad5ed9b0c680b0fb2/scripts/download_syllable_counts.sh","19b353184ea5fe46ba8b833e7ed2cd7e1d0bf9fa","7efeb18b5bd77083f7b0db67f9133f3fbac453eb","Carnegie Mellon University","Copyright (C) 1993-2015","Redistribution and use in source and binary forms","THIS SOFTWARE IS PROVIDED BY CARNEGIE MELLON UNIVERSITY"),
  "syllpos":("https://github.com/mewo2/syllpos","https://github.com/mewo2/syllpos/blob/768ded57432b8f1724fa42f7b851b73bcfbf7456/generate.py","nltk.corpus import brown","import pronouncing","pronouncing.init_cmu()","brown.tagged_words()","Copyright (c) 2015 Martin O'Leary","MIT License","Permission is hereby granted"),
- "wordnet_db":("https://github.com/moos/wordnet-db","WordNet 3.1 lexical index data","WordNet Release 3.0","Princeton University"),
+ "wordnet_db":("https://github.com/moos/wordnet-db","WordNet 3.1 lexical index data","WordNet 3.1 Copyright 2011","WNdb-3.1.tar.gz","a4e4acba2841e1245d1e88368346ff563500bca1","Princeton University"),
 }
 
 def validate(data,notices_text=None):
@@ -96,6 +97,11 @@ def validate(data,notices_text=None):
     errors.append(f"{sid}: reviewed_revision differs from the pinned provenance snapshot.")
   if sid=="syllpos" and source.get("generation_script")!=EXPECTED_SYLLPOS_GENERATOR:
    errors.append("syllpos: generator script differs from the pinned source snapshot.")
+  if sid=="wordnet_db":
+   evidence=source.get("data_notice_evidence")
+   actual={"data_release":source.get("data_release"),"data_copyright":source.get("data_copyright"),"package_code_license":evidence.get("package_code_license") if isinstance(evidence,dict) else None,"archive_blob_sha":evidence.get("upstream_data_archive",{}).get("git_blob_sha") if isinstance(evidence,dict) and isinstance(evidence.get("upstream_data_archive"),dict) else None}
+   if actual!=EXPECTED_WORDNET_DATA:
+    errors.append("wordnet_db: WordNet 3.1 embedded data notice and package/data licence separation differ from the pinned source snapshot.")
   if sid=="cmudict":
    actual=source.get("generator_input")
    if not isinstance(actual,dict) or any(actual.get(k)!=v for k,v in EXPECTED_GENERATOR_INPUT.items()):

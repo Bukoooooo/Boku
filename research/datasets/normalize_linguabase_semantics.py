@@ -8,6 +8,10 @@ from pathlib import Path
 import pyarrow.parquet as pq
 from huggingface_hub import HfApi, hf_hub_download
 from jsonschema import Draft202012Validator
+try:
+    from research.datasets.semantic_review_policy import semantic_review_status
+except ModuleNotFoundError:
+    from semantic_review_policy import semantic_review_status
 
 HF_REPO="Gwizdo/Boku-Datasets"
 HF_REVISION="7251b0194967b607fb8126efce2d09b7c068e7ca"
@@ -72,9 +76,11 @@ def review_item(path,row_no,raw,reason,record_hash=None):
       "reason":reason,"status":"needs_review"}
 
 def make_assertion(kind,word,path,row_no,raw,source_fields,object_form=None,
-                   relation=None,sense_label=None,warning=None,record_hash=None):
+                   relation=None,sense_label=None,warning=None,record_hash=None,
+                   validation_status="candidate",review_reason=None):
     rh=record_hash or row_hash(raw)
-    identity=f"{HF_REVISION}|{path}|{row_no}|{kind}|{source_fields.get('rank','')}|{norm(word)}|{norm(object_form or sense_label or '')}"
+    rank_or_ordinal=source_fields.get("rank",source_fields.get("sense_ordinal",""))
+    identity=f"{HF_REVISION}|{path}|{row_no}|{kind}|{rank_or_ordinal}|{norm(word)}|{norm(object_form or sense_label or '')}"
     assertion={
       "schema_version":"1.1.0",
       "assertion_id":"linguabase:"+sha_text(identity)[:40],
@@ -88,9 +94,11 @@ def make_assertion(kind,word,path,row_no,raw,source_fields,object_form=None,
       "subject":{"form":str(word).strip(),"normalized_form":norm(word),"language":"en"},
       "evidence":{"source_fields":source_fields,"independent_source_count":1,
         "lineage_warning":warning or "Linguabase semantic annotations are model-derived and are not independently corroborated."},
-      "validation":{"status":"candidate","checks":["source_row_preserved","target_scope_checked","schema_validated"],
+      "validation":{"status":validation_status,"checks":["source_row_preserved","target_scope_checked","schema_validated"],
         "warnings":[warning] if warning else []}
     }
+    if review_reason:
+        assertion["validation"]["review_reason"]=review_reason
     if object_form is not None:
         assertion["object"]={"form":str(object_form).strip(),"normalized_form":norm(object_form),"language":"en"}
     if relation is not None: assertion["relation"]=relation

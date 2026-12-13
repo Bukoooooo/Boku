@@ -119,7 +119,7 @@ def build_graph(assertions):
             "review_reasons":set(),
         })
         provenance=provenance_record(assertion)
-        record_key=(provenance["dataset_id"],provenance["source_file"],provenance["source_record_locator"])
+        record_key=(provenance["dataset_id"],provenance["dataset_version"],provenance["source_file"],provenance["source_record_locator"])
         prior_hash=seen_source_records.get(record_key)
         if prior_hash is not None and prior_hash!=provenance["source_record_hash"]:
             raise ValueError(f"Conflicting source_record_hash values for source locator {record_key}.")
@@ -143,8 +143,8 @@ def build_graph(assertions):
                           key=lambda p:(p["lineage_group"],p["dataset_id"],p["source_file"],p["source_record_locator"],p["assertion_id"] or ""))
         lineages=sorted({p["lineage_group"] for p in provenance})
         datasets=sorted({p["dataset_id"] for p in provenance})
-        unique_source_records={(p["dataset_id"],p["source_file"],p["source_record_locator"]) for p in provenance}
-        unique_source_payloads={(p["dataset_id"],p["source_file"],p["source_record_hash"]) for p in provenance}
+        unique_source_records={(p["dataset_id"],p["dataset_version"],p["source_file"],p["source_record_locator"]) for p in provenance}
+        unique_source_payloads={(p["dataset_id"],p["dataset_version"],p["source_file"],p["source_record_hash"]) for p in provenance}
         status=identity["validation_status"]
         by_kind[identity["assertion_kind"]]+=1
         by_status[status]+=1

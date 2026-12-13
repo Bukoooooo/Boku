@@ -103,13 +103,20 @@ for word, relatives in zip(table.column("word").to_pylist(), table.column("relat
         if w and v:
             sets["linguabase_family"].add(v)
 
-# MorphoSeg: union all available splits; the extra legacy val split remains separately countable.
+# MorphoSeg: canonical current splits and historical val benchmark are separate.
 morphoseg_root = "MorphoSeg-English/MorphoSeg English/"
 for split in ("train-00000-of-00001.parquet", "validation-00000-of-00001.parquet",
-              "test-00000-of-00001.parquet", "val-00000-of-00001.parquet"):
+              "test-00000-of-00001.parquet"):
     path = morphoseg_root + split
     table = read_parquet(path, ["word"])
-    sets["morphoseg"].update(norm(x) for x in table.column("word").to_pylist() if norm(x))
+    sets["morphoseg_current"].update(norm(x) for x in table.column("word").to_pylist() if norm(x))
+
+# Historical val is retained as a separate benchmark and excluded from canonical coverage.
+path = morphoseg_root + "val-00000-of-00001.parquet"
+table = read_parquet(path, ["word"])
+sets["morphoseg_historical_val"].update(
+    norm(x) for x in table.column("word").to_pylist() if norm(x)
+)
 
 # MorphyNet: headerless base/derived/POS/affix/type rows.
 path = "MorphyNet/MorphyNet/eng.derivational.v1.tsv"

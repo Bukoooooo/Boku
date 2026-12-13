@@ -181,6 +181,17 @@ def main():
     ap.add_argument("--excluded-source",action="append",default=[])
     ap.add_argument("--excluded-assertion-kind",action="append",default=[])
     args=ap.parse_args()
+    # The report is aggregate-only, but must never replace a lexical input JSONL.
+    output_path=Path(args.output).resolve()
+    protected_paths={Path(name).resolve() for name in args.input}
+    path_collision=output_path in protected_paths
+    if not path_collision and output_path.exists():
+        for protected_path in protected_paths:
+            if protected_path.exists() and output_path.samefile(protected_path):
+                path_collision=True
+                break
+    if path_collision:
+        ap.error("--output must not point to any input JSONL file")
     counters=Counter()
     with tempfile.TemporaryDirectory(prefix="boku-candidate-graph-audit-") as tmp:
         db=sqlite3.connect(str(Path(tmp)/"graph.sqlite3"))

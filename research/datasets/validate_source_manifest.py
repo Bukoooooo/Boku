@@ -16,6 +16,30 @@ EXPECTED_IDS={
     "catvar","fixie","etymology_db","linguabase","morphoseg",
     "morphynet","open_english_wordnet","unimorph",
 }
+EXPECTED_SOURCE_DECLARATIONS={
+ "catvar":("CatVar 2.1","Habash & Dorr (2003), CatVar 2.1","catvar"),
+ "fixie":("Fixie English Morpheme Segmentation Lexicon","Fixie Tools (2026), DOI 10.5281/zenodo.24264741; derived from MorphyNet by Batsuren, Bella & Giunchiglia (2021)","morphynet-unimorph-english-derivations"),
+ "etymology_db":("Etymology-DB","Etymology-DB project; Wiktionary-derived data","wiktionary-etymology"),
+ "linguabase":("Linguabase","Linguabase project (provenance retained internally)","linguabase"),
+ "morphoseg":("MorphoSeg English","browndw/morphoseg-en and Prazak et al. (2021), DOI 10.5281/zenodo.5172856","morphoseg-wiktionary"),
+ "morphynet":("MorphyNet English derivational forms","Batsuren, Bella & Giunchiglia (2021), DOI 10.18653/v1/2021.sigmorphon-1.5; English Wiktionary provenance","morphynet-unimorph-english-derivations"),
+ "open_english_wordnet":("Open English WordNet","Princeton WordNet and Open English WordNet team","open-english-wordnet"),
+ "unimorph":("UniMorph English","UniMorph English repository and source attribution in its README","mixed"),
+}
+EXPECTED_UPSTREAM_IDENTITIES={
+ "etymology_db":{
+  "upstream_repository":"https://github.com/droher/etymology-db",
+  "upstream_commit":"35bf42b83b5911e7778e3ed0d0837dc9d12537f9",
+  "upstream_parquet_sha256":"8328d0308f04456b2fc82ec36b49af0abd8067b72af19ec7339422645c4837e1",
+  "upstream_parquet_bytes":140335454,
+  "upstream_parquet_rows":4222599,
+ },
+ "open_english_wordnet":{
+  "version":"2025-edition",
+  "upstream_commit":"dc343f2683279ecbb13fab4e2fd778d7b162d287",
+  "upstream_archive_sha256":"7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51",
+ },
+}
 SHARED_DERIVATION_LINEAGE="morphynet-unimorph-english-derivations"
 MORPHOSEG_HISTORICAL_VAL_SHA256="83324245b4bd2ff75a322132a7b2cc0a9b1de7f7ae365528827d0c5f0a71ffdb"
 MORPHOSEG_HISTORICAL_VAL_COMMIT="91d52022c47ffb61509ff7e1868bb9a05dd1ab4d"
@@ -80,6 +104,18 @@ def validate_manifest(data):
         for field in ("name","licence","licence_id","attribution","lineage_group","status"):
             if not source.get(field):
                 errors.append(f"{sid}: missing required {field}.")
+        if sid in EXPECTED_SOURCE_DECLARATIONS:
+            expected_name,expected_attribution,expected_lineage=EXPECTED_SOURCE_DECLARATIONS[sid]
+            if source.get("name")!=expected_name:
+                errors.append(f"{sid}: source name differs from the reviewed declaration.")
+            if source.get("attribution")!=expected_attribution:
+                errors.append(f"{sid}: attribution differs from the reviewed source declaration.")
+            if source.get("lineage_group")!=expected_lineage:
+                errors.append(f"{sid}: lineage_group differs from the reviewed source declaration.")
+        if sid in EXPECTED_UPSTREAM_IDENTITIES:
+            for field,expected_value in EXPECTED_UPSTREAM_IDENTITIES[sid].items():
+                if source.get(field)!=expected_value:
+                    errors.append(f"{sid}: {field} differs from the pinned upstream identity.")
         if sid in EXPECTED_LICENCE_IDS and source.get("licence_id")!=EXPECTED_LICENCE_IDS[sid]:
             errors.append(f"{sid}: licence_id differs from the reviewed source licence declaration.")
         if sid in EXPECTED_LICENCES and source.get("licence")!=EXPECTED_LICENCES[sid]:

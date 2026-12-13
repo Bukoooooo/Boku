@@ -37,8 +37,8 @@ def compare(general, etymology):
                                for k,v in endpoints_by_status.items()}
     ety_typed = ety_typed_by_status.get("candidate", set())
     ety_endpoints = ety_endpoints_by_status.get("candidate", set())
-    ety_review_typed = set().union(*(v for k,v in ety_typed_by_status.items() if k != "candidate")) if len(ety_typed_by_status) > 1 else set()
-    ety_review_endpoints = set().union(*(v for k,v in ety_endpoints_by_status.items() if k != "candidate")) if len(ety_endpoints_by_status) > 1 else set()
+    ety_review_typed = set().union(*(v for k,v in ety_typed_by_status.items() if k != "candidate"))
+    ety_review_endpoints = set().union(*(v for k,v in ety_endpoints_by_status.items() if k != "candidate"))
     typed_by_source = {}
     endpoints_by_source = {}
     rows = {}

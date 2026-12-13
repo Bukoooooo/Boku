@@ -86,6 +86,10 @@ class CandidateGraphTests(unittest.TestCase):
                     subject="alpha",obj="beta",subject_pos=["noun"],object_pos=["verb"])
         b=assertion("b1","other",relation="cognate_of",direction="symmetric",
                     subject="beta",obj="alpha",subject_pos=["verb"],object_pos=["noun"])
+        a["subject"]["source_pos"]=["NN"]
+        a["object"]["source_pos"]=["VB"]
+        b["subject"]["source_pos"]=["VB"]
+        b["object"]["source_pos"]=["NN"]
         self.assertEqual(edge_identity(a),edge_identity(b))
 
     def test_validation_statuses_remain_separate(self):

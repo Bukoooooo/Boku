@@ -56,7 +56,7 @@ class LegacySourceManifestTests(unittest.TestCase):
             "simple_english_dictionary":"data_chain_rights_confirmation_required",
             "tushar_dictionary":"data_chain_rights_confirmation_required",
             "pysyllables":"notice_present","cmudict":"notice_present",
-            "syllpos":"notice_present","wordnet_db":"release_version_reconciliation_required"}
+            "syllpos":"data_chain_rights_confirmation_required","wordnet_db":"release_version_reconciliation_required"}
   data={"schema_version":"1.0.0",
         "sources":[valid_source(x,statuses[x]) for x in ids]}
   for source in data["sources"]:
@@ -77,7 +77,7 @@ class LegacySourceManifestTests(unittest.TestCase):
             "simple_english_dictionary":"data_chain_rights_confirmation_required",
             "tushar_dictionary":"data_chain_rights_confirmation_required",
             "pysyllables":"notice_present","cmudict":"notice_present",
-            "syllpos":"notice_present","wordnet_db":"release_version_reconciliation_required"}
+            "syllpos":"data_chain_rights_confirmation_required","wordnet_db":"release_version_reconciliation_required"}
   data={"schema_version":"1.0.0",
         "sources":[valid_source(x,statuses[x]) for x in ids]}
   for source in data["sources"]:
@@ -123,7 +123,7 @@ class LegacySourceManifestTests(unittest.TestCase):
             "simple_english_dictionary":"data_chain_rights_confirmation_required",
             "tushar_dictionary":"data_chain_rights_confirmation_required",
             "pysyllables":"notice_present","cmudict":"notice_present",
-            "syllpos":"notice_present","wordnet_db":"release_version_reconciliation_required"}
+            "syllpos":"data_chain_rights_confirmation_required","wordnet_db":"release_version_reconciliation_required"}
   data={"schema_version":"1.0.0",
         "sources":[valid_source(x,statuses[x]) for x in ids]}
   for sid, markers in NOTICE_MARKERS.items():

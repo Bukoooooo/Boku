@@ -41,3 +41,6 @@ The automated research branch is allowed to continue validating, counting, testi
 ## Updated notice completion checkpoint
 
 The research branch now includes the separate CMU Pronouncing Dictionary redistribution notice, top-English CC BY 3.0 attribution, and MIT notices for both Simple English Dictionary repositories. The machine-readable legacy manifest distinguishes `notice_status` from `rights_status`, and CI checks that declared notice markers are present in the active notice file. The Simple English corpus and WordNet release/licence mismatch remain unresolved rights decisions.
+
+
+For a more operational breakdown with priority levels, exact resolution criteria and blocked release areas, see `docs/DATASET_HUMAN_REVIEW_ACTION_REGISTER_2026-12-13.md`.

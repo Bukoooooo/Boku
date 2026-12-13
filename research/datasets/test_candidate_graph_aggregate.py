@@ -16,7 +16,9 @@ class CandidateGraphAggregateTests(unittest.TestCase):
                 CREATE TABLE edge_lineages(edge_id TEXT NOT NULL,lineage_group TEXT NOT NULL,PRIMARY KEY(edge_id,lineage_group));
                 CREATE TABLE edge_datasets(edge_id TEXT NOT NULL,dataset_id TEXT NOT NULL,PRIMARY KEY(edge_id,dataset_id));
                 CREATE TABLE edge_licenses(edge_id TEXT NOT NULL,licence_id TEXT NOT NULL,PRIMARY KEY(edge_id,licence_id));
-                CREATE TABLE edge_records(edge_id TEXT NOT NULL,dataset_id TEXT NOT NULL,source_file TEXT NOT NULL,source_record_hash TEXT NOT NULL,PRIMARY KEY(edge_id,dataset_id,source_file,source_record_hash));
+                CREATE TABLE source_record_hashes(dataset_id TEXT NOT NULL,source_file TEXT NOT NULL,source_record_locator TEXT NOT NULL,source_record_hash TEXT NOT NULL,PRIMARY KEY(dataset_id,source_file,source_record_locator));
+                CREATE TABLE edge_records(edge_id TEXT NOT NULL,dataset_id TEXT NOT NULL,source_file TEXT NOT NULL,source_record_locator TEXT NOT NULL,source_record_hash TEXT NOT NULL,PRIMARY KEY(edge_id,dataset_id,source_file,source_record_locator));
+                CREATE TABLE edge_payloads(edge_id TEXT NOT NULL,dataset_id TEXT NOT NULL,source_file TEXT NOT NULL,source_record_hash TEXT NOT NULL,PRIMARY KEY(edge_id,dataset_id,source_file,source_record_hash));
                 CREATE TABLE edge_assertions(edge_id TEXT NOT NULL,assertion_id TEXT NOT NULL,PRIMARY KEY(edge_id,assertion_id));
             """)
             from collections import Counter
@@ -26,7 +28,7 @@ class CandidateGraphAggregateTests(unittest.TestCase):
             db.close()
             return result
 
-    def test_exact_edges_and_independent_lineage_support(self):
+    def test_exact_edges_and_distinct_lineage_group_support(self):
         a=assertion("a1","morphynet",lineage="shared")
         b=assertion("b1","unimorph",lineage="shared")
         c=assertion("c1","independent",lineage="independent")
@@ -44,13 +46,32 @@ class CandidateGraphAggregateTests(unittest.TestCase):
         self.assertEqual(result["unique_candidate_edges"],1)
         self.assertEqual(result["unique_review_edges"],1)
 
-    def test_repeated_source_record_is_not_counted_as_independent(self):
+    def test_repeated_assertions_within_one_source_row_are_counted_separately(self):
         a=assertion("a1","source")
         b=assertion("b1","source")
         b["source"]["source_record_hash"]=a["source"]["source_record_hash"]
         result=self.run_fixture([a,b])
         self.assertEqual(result["repeated_source_record_assertion_count"],1)
         self.assertEqual(result["edges_with_repeated_source_record_assertions"],1)
+        self.assertEqual(result["duplicate_source_payload_record_count"],0)
+        self.assertEqual(result["repeated_source_payload_assertion_count"],1)
+
+    def test_identical_payloads_from_distinct_rows_are_not_same_source_record(self):
+        a=assertion("a1","source")
+        b=assertion("b1","source")
+        b["source"]["source_record_hash"]=a["source"]["source_record_hash"]
+        b["source"]["source_record_locator"]="row:2"
+        result=self.run_fixture([a,b])
+        self.assertEqual(result["repeated_source_record_assertion_count"],0)
+        self.assertEqual(result["duplicate_source_payload_record_count"],1)
+        self.assertEqual(result["repeated_source_payload_assertion_count"],1)
+        self.assertEqual(result["edges_with_duplicate_source_payload_records"],1)
+
+    def test_conflicting_hash_for_same_source_locator_is_rejected(self):
+        a=assertion("a1","source")
+        b=assertion("b1","source",obj="gamma")
+        with self.assertRaises(ValueError):
+            self.run_fixture([a,b])
 
     def test_structural_nodes_are_not_edges(self):
         a=assertion("a1","source",direction="none")

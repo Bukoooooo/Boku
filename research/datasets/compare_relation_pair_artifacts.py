@@ -29,10 +29,14 @@ def compare(general, etymology):
         raise ValueError("General artifact is missing source-keyed hash maps.")
     ety_typed = load_hashes(etymology.get("typed_pair_hashes"), "Etymology typed hashes")
     ety_endpoints = load_hashes(etymology.get("endpoint_pair_hashes"), "Etymology endpoint hashes")
+    typed_by_source = {}
+    endpoints_by_source = {}
     rows = {}
     for source in sorted(general_sources):
         typed = load_hashes(general_sources[source], f"{source} typed hashes")
         endpoints = load_hashes(general_endpoints.get(source), f"{source} endpoint hashes")
+        typed_by_source[source] = typed
+        endpoints_by_source[source] = endpoints
         typed_overlap = typed & ety_typed
         endpoint_overlap = endpoints & ety_endpoints
         union = len(endpoints | ety_endpoints)
@@ -45,6 +49,18 @@ def compare(general, etymology):
             "endpoint_pair_overlap": len(endpoint_overlap),
             "endpoint_pair_jaccard": round(len(endpoint_overlap) / union, 8) if union else 0.0,
         }
+    cross_general = {}
+    sources = sorted(typed_by_source)
+    for index, left in enumerate(sources):
+        for right in sources[index + 1:]:
+            typed_overlap = typed_by_source[left] & typed_by_source[right]
+            endpoint_overlap = endpoints_by_source[left] & endpoints_by_source[right]
+            union = len(endpoints_by_source[left] | endpoints_by_source[right])
+            cross_general[left + "|" + right] = {
+                "typed_pair_overlap": len(typed_overlap),
+                "endpoint_pair_overlap": len(endpoint_overlap),
+                "endpoint_pair_jaccard": round(len(endpoint_overlap) / union, 8) if union else 0.0,
+            }
     return {
         "schema_version": "1.0.0",
         "hash_algorithm": "sha256",
@@ -52,6 +68,7 @@ def compare(general, etymology):
         "etymology_source_commit": etymology.get("source_commit"),
         "etymology_language_scope": "English-to-English only",
         "comparison_by_general_source": rows,
+        "cross_general_source_overlap": cross_general,
         "interpretation": [
             "Typed-pair overlap requires matching endpoint hashes, endpoint languages, relation label, direction, POS, and available sense identifiers.",
             "Endpoint-pair overlap ignores relation label, POS, and sense identifiers but preserves endpoint languages and source direction.",

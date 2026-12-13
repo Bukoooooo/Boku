@@ -1010,3 +1010,14 @@ Linguabase's public "What other sources of semantic data are out there?" page ex
 ## Open English WordNet 2025 exact source notice check (2026-12-14)
 
 Inspected `WNDB_License.txt` at the exact OEWN 2025 upstream commit `dc343f2683279ecbb13fab4e2fd778d7b162d287` (blob `cecbc6cf2dcb20ffbcba84319affc1ed0c6dca6f`). It explicitly combines the CC BY 4.0 notice for Open English WordNet 2023 with the Princeton WordNet 3.1 Copyright 2011 notice, disclaimer, restriction on Princeton advertising/name use and copyright-retention clause. Boku's source manifest already identifies CC BY 4.0, attribution to both Princeton and OEWN, and Princeton WordNet as an upstream dependency. Updated `THIRD_PARTY_NOTICES.md` Section 15 to reproduce the full `WNDB_License.txt` notice, rather than only generically referring to upstream Princeton terms. No rights state changed; the separate `wordnet_db` 3.1 root-LICENSE mismatch remains open.
+
+
+## MorphyNet / UniMorph upstream revision narrowing (2026-12-14)
+
+A new upstream history inspection identified strong candidate revisions for the English derivation and UniMorph feature files. MorphyNet commit `f6cecb96a8bda785542f1c620462f0f4ca45ba86` (2021-08-25) contains 225,131 English derivation rows, matching the Boku private snapshot's recorded MorphyNet row count. The earlier 2021-08-05 commit `b4293fb68c540644e3963f03a9f122d00bd00012` contains 186,279 rows. The later commit is the stronger candidate, but no byte comparison with Boku's private payload was possible.
+
+UniMorph commit `66e0e9e8e2dcd196da081a25a48e5c1fe3d8b49b` (2023-02-16) is a candidate common tree containing `eng.derivations.tsv`, `eng.args` and `eng.segmentations`. The upstream Git blobs and line counts were recorded in `docs/MORPHYNET_UNIMORPH_UPSTREAM_REVISION_RECONCILIATION_2026-12-14.md`. The derivation file has the same 225,132-line size as the MorphyNet later revision; Boku's prior comparison found it to be a near-copy/reformat. This confirms shared derivation lineage, not independent corroboration.
+
+The UniMorph English README at that tree declares Wikipedia as source and CC BY-SA 3.0. The feature-specific provenance map remains: derivation reformat shares MorphyNet lineage; `eng.args` inflection and `eng.segmentations` are separate UniMorph feature lineages.
+
+Neither candidate has been upgraded to a verified upstream revision because the private files were not byte-compared. Do not add guessed commit identities to the source manifest. Keep CC BY-SA 3.0 and CogNet-related rights gates open. No production data or rights status changed.

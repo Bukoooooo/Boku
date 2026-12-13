@@ -606,3 +606,8 @@ Graph identity hardening: candidate edge identity now includes both source-provi
 ## Integrated graph audit verified
 
 Integrated workflow run `49058667667` passed all normalization, graph-audit and relation-comparison steps. Its aggregate graph report contains 4,040,248 input assertions, 3,982,766 unique exact edges, 3,973,513 candidate-status edges and 9,253 review-status edges (2,180 conflict; 7,073 insufficient evidence). There are zero accepted/rejected edges and no exact cross-source edge overlap. All edges have one source dataset and one lineage in this snapshot. CatVar remains excluded pending OSL 1.1 review. Full metrics and caveats are in `docs/CANDIDATE_GRAPH_AGGREGATE_AUDIT_2026-12-13.md`. The semantic normalizer still skips ambiguous/duplicate rows into its review queue; preserving those as review-only assertions is the next safe automation task.
+
+
+## Revised integrated graph audit completed
+
+Integrated run 49058667667 passed all stages and uploaded the aggregate-only artifact. It processed 4,040,248 graph-eligible assertions into 3,982,766 unique exact edges: 3,973,513 candidate and 9,253 review-only (2,180 conflict; 7,073 insufficient evidence), with zero accepted/rejected edges. The graph includes 3,300,997 semantic relations, 305,625 etymology edges, 184,213 derivations, 158,477 broad-family candidates and 33,454 inflections. No exact edge had support from multiple datasets or lineage groups; no exact cross-source edge overlap was found. All exact edges had a single source licence ID in this snapshot: CC0-1.0 3,225,447, CC BY-SA 3.0 523,292 and CC BY 4.0 234,027. These are provenance metrics, not licence compatibility decisions or editorial approvals. The full report is `docs/CANDIDATE_GRAPH_AGGREGATE_RESULTS_2026-12-13.md`.

@@ -863,3 +863,10 @@ Workflow [49067051738](https://github.com/Bukoooooo/Boku/actions/runs/4906705173
 - The `moos/wordnet-db` upstream README/database files still identify 3.1 while its root LICENSE identifies 3.0. Keep the inconsistency open and keep the WordNet legacy source at `release_version_reconciliation_required` pending qualified review.
 - Updated `data/research/legacy_third_party_source_manifest_2026-12-13.json`, `docs/DATASET_LICENSE_REVIEW_2026-12-13.md`, and the project progress record. No source rights state was upgraded.
 - No raw source data, lexical payload, production vocabulary, main branch, merge, rebase or deployment changed.
+
+
+## WordNet register consistency correction (2026-12-13)
+
+A cross-register review found that several older records still described the WordNet 3.1 data / 3.0 notice concern as resolved or narrowed to a licence-title distinction. That wording was superseded after confirming the pinned `moos/wordnet-db` package has WordNet 3.1 data files embedding the Princeton 3.1/2011 notice while its root `LICENSE` is headed WordNet 3.0/2006. NLTK's separate `wordnet31` registry corroborates the 3.1 notice and archive checksum, but does not prove Boku's historical archive provenance.
+
+Corrected the progress record, human review action register, human decision register, distribution-model brief and licence compatibility review to preserve the discrepancy as unresolved. The legacy source remains `release_version_reconciliation_required`; no rights state was upgraded. No production data, private lexical payload, `main`, merge, rebase or deployment changed. Documentation-only edits do not trigger the legacy manifest workflow's path filter; the previous manifest workflow [49129957084](https://github.com/Bukoooooo/Boku/actions/runs/49129957084) remains the last verified technical validation and is not claimed as a test of these prose edits.

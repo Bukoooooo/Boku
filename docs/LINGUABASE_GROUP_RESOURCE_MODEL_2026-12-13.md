@@ -25,7 +25,7 @@ Status: research-only; all resources require audience review.
 - Each resource retains source dataset/version, file, row locator/hash, CC0 licence, attribution and lineage.
 - Every resource is emitted with `status=needs_review`, `automatic_approval=false` and `audience_review_status=pending`.
 - Content/sensitivity metadata and topic ratings are preserved as source annotations. They are not interpreted as proof of suitability.
-- The normalizer writes lexical group JSONL only to an explicitly requested local file. Its workflow deletes that file before artifact upload; only aggregate counts and locator/hash-only review items are published.
+- The normalizer can write lexical group JSONL only when explicitly requested. The current preview workflow does not request a lexical JSONL file; it validates resources in memory and publishes only aggregate counts and locator/hash-only review items.
 
 ## Coverage scope
 

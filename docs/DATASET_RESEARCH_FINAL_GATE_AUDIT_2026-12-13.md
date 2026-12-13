@@ -68,3 +68,12 @@ Relation-pair fingerprinting, candidate-endpoint comparison, and relation-pair a
 ## Normalizer JSONL output-path safety (2026-12-13)
 
 Both the general private-dataset normalizer and Etymology-DB normalizer now use a shared resolved-path guard before opening optional JSONL output. It protects Boku vocabulary/family inputs, the assertion schema and fixed aggregate report/hash/queue outputs against direct, symlink and hard-link collisions. The focused safety workflow 49072191777 passed all four tests. The integrated full reconciliation was restarted as run 49072205902 after successive source changes; earlier attempts were cancelled by concurrency, so final integrated results remain pending.
+
+
+## Superseding integrated and Linguabase preview verification (2026-12-13)
+
+The older integrated run 49061565381 cited in the original gate table has been superseded by successful current run [49076355475](https://github.com/Bukoooooo/Boku/actions/runs/49076355475). The latest clue-bundle preview [49076414445](https://github.com/Bukoooooo/Boku/actions/runs/49076414445), group-resource preview [49076419049](https://github.com/Bukoooooo/Boku/actions/runs/49076419049), clue normalizer tests [49076414500](https://github.com/Bukoooooo/Boku/actions/runs/49076414500), group normalizer tests [49076419047](https://github.com/Bukoooooo/Boku/actions/runs/49076419047), and shared output-path tests [49076355492](https://github.com/Bukoooooo/Boku/actions/runs/49076355492) also passed.
+
+The new artifacts were downloaded and inspected. The integrated graph contains 4,628,037 unique edges, 3,973,513 candidate and 654,524 review-only, with zero accepted/rejected. The clue preview contains 60,097 pending bundles, 17,176 locator/hash-only review items and zero schema failures. The group preview has zero schema failures and zero structural review-queue items, but all group records remain `needs_review` and audience review remains pending. Artifact manifests, contents and digests are recorded in [the detailed checkpoint report](LINGUABASE_PREVIEW_AND_RECONCILIATION_2026-12-13.md).
+
+The fresh branch compare is 1,137 commits ahead and 29 behind `main`; branch isolation remains intact. This supersedes the earlier note that run 49072205902 was still pending. The automated checkpoint is successful, but no human review, licensing clearance, product approval or production authorization is implied.

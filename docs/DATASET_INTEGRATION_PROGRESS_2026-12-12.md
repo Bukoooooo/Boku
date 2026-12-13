@@ -550,3 +550,6 @@ The updated machine-readable source manifest, including the Linguabase definitio
 
 
 UniMorph segmentation structural audit tooling is now prepared for the two malformed rows at 222127 and 222128. The pure classifier distinguishes safe trailing-empty-field trimming from missing or extra nonempty fields; fixture and CLI compilation tests passed in run 49058015279. The private source-row audit is running separately and exports only hashes, locators and field-shape metadata.
+
+
+UniMorph segmentation structural audit run 49058002958 scanned 649,594 rows. It confirmed that the two previously queued malformed records are genuinely short (two fields and three fields, respectively), and both source hashes match the prior queue. Neither is safe to repair automatically; no lexical fields were exported.

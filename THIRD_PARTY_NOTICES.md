@@ -196,7 +196,10 @@ Tushar Dictionary generator lineage: [pinned `data_maker.py`](https://github.com
 
 The Tushar Dictionary generator uses `nltk.corpus.wordnet`. The NLTK data registry identifies the standard `wordnet` package as version 3.0 and lists Princeton University as the copyright holder. This is separate from the WordNet 3.1 database package notice in Section 3.
 
-NLTK data registry source: https://github.com/nltk/nltk_data/blob/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/index.xml
+Historical NLTK data registry source (2018-10-20): https://github.com/nltk/nltk_data/blob/d0704bafcaa5c189fffb53fec222b77acc9b2992/index.xml
+Historical registry file blob SHA: `44e9b87d6e1b2d91716e85b455d71ee975454838`
+Historical WordNet package MD5: `b3f38606f626e54c6f060548546f71f0`
+Current NLTK data registry source: https://github.com/nltk/nltk_data/blob/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/index.xml
 NLTK WordNet corpus package: https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip
 Package version: 3.0
 Package SHA-256 in the pinned registry: `cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59`

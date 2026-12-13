@@ -118,7 +118,10 @@
   originalUpdateCollectionSelection();
   document.querySelectorAll('#wordList .browse-selectable-word').forEach(row=>{
    const input=row.querySelector('[data-collection-select]');
-   row.classList.toggle('is-selected',Boolean(input&&input.checked));
+   if(!input)return;
+   const selected=collectionSelection.has(input.dataset.collectionSelect);
+   input.checked=selected;
+   row.classList.toggle('is-selected',selected);
   });
  };
  const originalRender=render;
@@ -159,6 +162,8 @@
  document.getElementById('filter').addEventListener('change',()=>{currentBrowsePage=0;activeLetter=''},true);
  document.getElementById('tabTopics').addEventListener('click',()=>document.body.classList.remove('mobile-browse-active'));
  document.getElementById('topicSearch').addEventListener('input',renderTopics);
+ // The main tab handler only changes visibility; explicitly render the topic explorer.
+ document.getElementById('tabTopics').addEventListener('click',showTopics);
  document.getElementById('tabBrowse').addEventListener('click',()=>{
   currentBrowsePage=0;activeLetter='';
   document.getElementById('search').value='';

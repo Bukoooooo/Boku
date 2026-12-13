@@ -12,6 +12,9 @@ def valid_source(sid,status="notice_present"):
  record={"id":sid,"name":sid,"repository":repository,
          "reviewed_revision":revision,"license":licenses[sid],"license_evidence":"verified",
          "use_in_boku":"fixture","rights_status":status,"notice_status":"present","notes":["fixture note"]}
+ if sid=="syllpos":
+  from research.datasets.validate_legacy_source_manifest import EXPECTED_SYLLPOS_GENERATOR
+  record["generation_script"]=EXPECTED_SYLLPOS_GENERATOR
  if sid=="cmudict":
   from research.datasets.validate_legacy_source_manifest import EXPECTED_GENERATOR_INPUT
   record["generator_input"]=dict(EXPECTED_GENERATOR_INPUT)
@@ -102,6 +105,16 @@ class LegacySourceManifestTests(unittest.TestCase):
   cmu["generator_input"]["revision"]="0"*40
   errors=validate(data,self.fixture_notices())
   self.assertTrue(any("actual pysyllables generator input" in e for e in errors))
+
+
+ def test_syllpos_generator_script_is_pinned(self):
+  ids=["top_english_wordlists","simple_english_dictionary","tushar_dictionary","pysyllables","cmudict","syllpos","wordnet_db"]
+  data={"schema_version":"1.0.0","sources":[valid_source(x,EXPECTED_RIGHTS_STATUS[x]) for x in ids]}
+  self.assertEqual(validate(data,self.fixture_notices()),[])
+  syllpos=next(x for x in data["sources"] if x["id"]=="syllpos")
+  syllpos["generation_script"]="https://example.invalid/generate.py"
+  errors=validate(data,self.fixture_notices())
+  self.assertTrue(any("syllpos: generator script differs" in e for e in errors))
 
  def test_duplicate_json_keys_are_rejected_at_nested_levels(self):
   with self.assertRaisesRegex(ValueError,"Duplicate JSON object key"):

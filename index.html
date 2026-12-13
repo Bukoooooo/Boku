@@ -1639,6 +1639,57 @@ body.layout-hybrid>.collection-study-page{grid-column:1/-1;grid-row:2}
 }
 @media(max-width:600px){body.layout-hybrid>header{padding:16px 12px 12px}body.layout-hybrid>.header-nav{padding:9px 12px}body.layout-hybrid>.header-nav .navtabs-main{justify-content:flex-start}body.layout-hybrid>.header-nav .navtabs-main button{flex:1 1 calc(50% - 6px);font-size:11px;padding:7px}body.layout-hybrid>main{padding:12px 12px 16px}body.layout-hybrid>.layout-side-panel{padding:10px 12px}}
 
+
+
+/* Hybrid learning layout: navigation and search stay in the full-width header. */
+body.layout-hybrid{grid-template-columns:252px minmax(0,1fr) 292px;grid-template-areas:"header header header" "left main side";align-items:stretch}
+body.layout-hybrid>header .header-inner{max-width:1500px;margin:0 auto;display:flex;flex-direction:column;align-items:stretch;gap:0}
+body.layout-hybrid>header .brand{justify-content:center}
+body.layout-hybrid>header .settings-toggle{position:absolute;right:clamp(16px,3vw,42px);top:14px;margin:0}
+body.layout-hybrid>header .header-nav{grid-area:auto;position:static;display:block;width:100%;max-width:1120px;margin:12px auto 0;padding:9px 0 0;border-top:1px solid var(--line);border-right:0;background:transparent;overflow:visible}
+body.layout-hybrid>header .header-nav .navtabs-main{display:flex;flex-direction:row-reverse;justify-content:flex-start;align-items:center;gap:8px;width:100%;overflow:visible;flex-wrap:wrap}
+body.layout-hybrid>header .header-nav .navtabs-main button{flex:0 0 auto;width:auto;min-height:36px;padding:8px 13px;text-align:center;font-size:13px;white-space:nowrap}
+body.layout-hybrid .hybrid-hidden-nav-control{display:none!important}\n#addWordAction{display:none}\nbody.layout-hybrid #addWordAction{display:inline-flex;flex:0 0 auto;min-width:116px;min-height:46px;margin:0;padding:9px 15px;white-space:nowrap;border-radius:12px}\nbody.layout-hybrid .header-search-row{display:flex;align-items:center;justify-content:center;gap:10px;width:min(760px,100%);margin:12px auto 2px}
+body.layout-hybrid .header-word-search{position:relative;flex:1 1 620px;max-width:620px;min-width:0;margin:0}
+body.layout-hybrid .header-word-search input{width:100%;min-height:46px;padding:10px 15px;border-radius:12px;background:var(--bg)}
+body.layout-hybrid #addToggle{display:none!important}
+body.layout-hybrid>.layout-progress-panel{grid-area:left;display:flex;flex-direction:column;align-self:stretch;min-width:0;padding:16px 13px 20px;background:color-mix(in srgb,var(--panel) 94%,transparent);border-right:1px solid var(--line);gap:14px}
+body.layout-hybrid .progress-panel-heading{display:flex;align-items:center;justify-content:space-between;padding:2px 3px 10px;border-bottom:1px solid var(--line)}
+body.layout-hybrid .progress-eyebrow{font-size:9px;font-weight:800;letter-spacing:1.3px;color:var(--accent)}
+body.layout-hybrid .progress-panel-heading h2{margin:2px 0 0;font-size:20px}
+body.layout-hybrid .progress-live-dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px color-mix(in srgb,var(--good) 15%,transparent)}
+body.layout-hybrid .progress-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+body.layout-hybrid .progress-stat{min-width:0;padding:10px;border:1px solid var(--line);border-radius:11px;background:var(--panel2)}
+body.layout-hybrid .progress-stat span{display:block;color:var(--muted);font-size:10px;line-height:1.3}
+body.layout-hybrid .progress-stat strong{display:block;margin-top:4px;font-size:23px;line-height:1.1;font-variant-numeric:tabular-nums}
+body.layout-hybrid .progress-panel-section{min-width:0;padding:12px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+body.layout-hybrid .progress-panel-section h3{margin:0;font-size:13px}
+body.layout-hybrid .progress-section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+body.layout-hybrid .progress-section-heading strong{font-size:12px;color:var(--accent)}
+body.layout-hybrid .progress-section-heading>span{font-size:9px;color:var(--muted)}
+body.layout-hybrid .progress-track{height:7px;overflow:hidden;border-radius:99px;background:var(--line)}
+body.layout-hybrid .progress-track i{display:block;width:0;height:100%;border-radius:inherit;background:var(--accent);transition:width .25s ease}
+body.layout-hybrid .progress-panel-section>p{margin:7px 0 0;color:var(--muted);font-size:10px;line-height:1.4}
+body.layout-hybrid .progress-group-chart{display:grid;gap:10px}
+body.layout-hybrid .progress-group-meta{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;font-size:10px}
+body.layout-hybrid .progress-group-meta small{color:var(--muted);font-size:9px;font-variant-numeric:tabular-nums}
+body.layout-hybrid .progress-group-row .progress-track{height:5px}
+body.layout-hybrid .progress-link,.layout-hybrid .progress-collection-link{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:34px;margin:4px 0 0;padding:6px 8px;border:0;border-radius:8px;background:var(--panel2);font-size:11px;text-align:left}
+body.layout-hybrid .progress-link:hover,.layout-hybrid .progress-collection-link:hover{border:0;background:var(--panel2);color:var(--accent)}
+body.layout-hybrid .progress-link span:last-child{color:var(--muted);font-size:17px}
+body.layout-hybrid .progress-collection-label{margin:12px 2px 4px;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1px}
+body.layout-hybrid .progress-collection-item{margin-top:7px}\nbody.layout-hybrid .progress-collection-item .progress-track{height:4px;margin:3px 8px 0}\nbody.layout-hybrid .progress-collection-link{gap:8px}
+body.layout-hybrid .progress-collection-link span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.layout-hybrid .progress-collection-link small{flex:0 0 auto;color:var(--muted);font-size:9px}
+body.layout-hybrid .progress-empty{margin:8px 2px 0;color:var(--muted);font-size:10px;line-height:1.45}
+body.layout-hybrid>.layout-side-panel{grid-area:side;align-self:stretch}
+body.layout-hybrid .side-panel-heading strong{font-size:17px}
+body.layout-hybrid .side-panel-card h2{font-size:17px}
+body.layout-hybrid .side-panel-card>button{min-height:38px;font-size:12px}
+body.layout-hybrid #cryptoDashboardHome{display:none!important}
+@media(max-width:1250px) and (min-width:951px){body.layout-hybrid{grid-template-columns:224px minmax(0,1fr) 270px}body.layout-hybrid>.layout-progress-panel{padding-left:10px;padding-right:10px}}
+@media(max-width:950px){body.layout-hybrid{display:flex;flex-direction:column;min-height:100vh}body.layout-hybrid>.layout-progress-panel{order:2;width:100%;border-right:0;border-bottom:1px solid var(--line);padding:12px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}body.layout-hybrid .progress-panel-heading{grid-column:1/-1}body.layout-hybrid .progress-stat-grid{grid-column:1/-1}body.layout-hybrid .progress-panel-section{min-width:0}body.layout-hybrid>.layout-side-panel{order:4;width:100%;border-left:0;border-top:1px solid var(--line)}body.layout-hybrid>main{order:3}body.layout-hybrid>header{order:1}body.layout-hybrid>header .settings-toggle{position:static;align-self:flex-end;margin:8px 0 0}body.layout-hybrid .header-search-row{max-width:720px}}
+@media(max-width:600px){body.layout-hybrid>header .header-nav .navtabs-main{justify-content:center;gap:5px}body.layout-hybrid>header .header-nav .navtabs-main button{font-size:11px;padding:7px 9px}body.layout-hybrid .header-search-row{gap:7px}body.layout-hybrid #addToggle{min-width:96px;padding:8px 10px;font-size:12px}body.layout-hybrid>.layout-progress-panel{grid-template-columns:1fr;padding:10px 12px}body.layout-hybrid .progress-panel-section{grid-column:1/-1}}
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><button type="button" id="mobileHeaderSearch" class="mobile-header-search" aria-label="Search words"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span>Search</span></button></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
@@ -1648,12 +1699,15 @@ body.layout-hybrid>.collection-study-page{grid-column:1/-1;grid-row:2}
  <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="blue-graphite">Blue Graphite</option><option value="multiverse">Multiverse</option><option value="hyperspace-graphite">Hyperspace Graphite</option><option value="midnight-purple">Midnight Purple</option><option value="ocean-blue">Ocean Blue</option><option value="portfolio-noir">Portfolio Noir</option><option value="darkroom">Darkroom</option></select></div>
  <div class="field"><label for="brightness">Brightness · <span id="brightLabel">100%</span></label><input id="brightness" type="range" min="65" max="125" value="100"></div>
  <div class="field setting-check"><label for="highlightPartsDefault">Highlight verified Prefix / Suffix by default</label><input id="highlightPartsDefault" type="checkbox"></div>
- </section><div class="navtabs header-nav"><div class="navtabs-main"><button id="tabWords" class="active">Home</button><button id="tabTopics" type="button">Vocabulary Topics</button><button id="tabReading" type="button">Reading Library</button><button id="tabCollections" type="button">My Collections</button><button id="tabBrowse" type="button">Browse</button><button id="tabBuild">Prefixes &amp; Suffixes</button><button id="tabPartPractice">Suffix and Prefix Practice List</button><button id="tabTransform">Spelling Transformations</button><button id="tabCheat">Spelling Rules and Explanations</button><button id="addToggle" type="button">＋ Add Word</button></div>
-<div class="header-word-search" id="headerWordSearchWrap">
- <label class="visually-hidden" for="headerWordSearch">Find a word</label>
- <input id="headerWordSearch" type="text" placeholder="Find a word..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="headerWordSuggestions">
- <div id="headerWordSuggestions" class="header-word-suggestions hidden" role="listbox" aria-label="Matching dictionary words"></div>
-</div></div></div></header>
+ </section><div class="navtabs header-nav"><div class="navtabs-main"><button id="tabWords" class="active" type="button">Home</button><button id="tabTopics" type="button">Vocabulary Topics</button><button id="tabReading" type="button">Reading Library</button><button id="tabBrowse" type="button">Browse</button><button id="tabBuild" type="button" class="hybrid-hidden-nav-control">Prefixes &amp; Suffixes</button><button id="tabPartPractice" type="button" class="hybrid-hidden-nav-control">Suffix and Prefix Practice List</button><button id="tabTransform" type="button" class="hybrid-hidden-nav-control">Spelling Transformations</button><button id="tabCheat" type="button" class="hybrid-hidden-nav-control">Spelling Rules and Explanations</button><button id="addToggle" type="button" class="hybrid-hidden-nav-control">＋ Add Word</button></div></div>
+<div class="header-search-row">
+ <div class="header-word-search" id="headerWordSearchWrap">
+  <label class="visually-hidden" for="headerWordSearch">Find a word</label>
+  <input id="headerWordSearch" type="text" placeholder="Search the dictionary..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="headerWordSuggestions">
+  <div id="headerWordSuggestions" class="header-word-suggestions hidden" role="listbox" aria-label="Matching dictionary words"></div>
+ </div>
+ <button id="addWordAction" type="button" class="primary">＋ Add Word</button>
+</div></div></header>
 <main>
 <section id="cryptoDashboardHome" aria-label="Boku dashboard overview">
  <div class="crypto-dash-top"><div><span class="crypto-dash-kicker">BOKU · LEARNING OVERVIEW</span><h2>Your learning dashboard</h2><p>Your dictionary, practice tools and word history in one place.</p></div><span class="crypto-dash-date">YOUR WORKSPACE</span></div>
@@ -1816,17 +1870,44 @@ body.layout-hybrid>.collection-study-page{grid-column:1/-1;grid-row:2}
  </div>
  <div id="collectionStudyCards" class="collection-study-cards"></div>
 </section>
-<aside class="layout-side-panel" id="layoutSidePanel" aria-label="Study shortcuts">
- <div class="side-panel-heading"><strong>Workspace</strong><span>BOKU TOOLS</span></div>
- <div class="side-panel-card side-panel-tools">
-  <span class="side-panel-eyebrow">BOKU WORKSPACE</span><h2>Workspace tools</h2>
-  <p>Shortcuts to the tools available in the header.</p>
-  <button type="button" data-side-action="search">⌕ Search the dictionary</button>
-  <button type="button" data-side-action="settings">⚙ Open settings</button>
-  <button type="button" data-side-action="add">＋ Add a WordCard</button>
+<aside class="layout-progress-panel" id="layoutProgressPanel" aria-label="My progress">
+ <div class="progress-panel-heading"><div><span class="progress-eyebrow">YOUR LEARNING</span><h2>My Progress</h2></div><span class="progress-live-dot" aria-label="Updated from this browser"></span></div>
+ <div class="progress-stat-grid">
+  <div class="progress-stat"><span>Words checked</span><strong id="progressAttemptedCount">0</strong></div>
+  <div class="progress-stat"><span>Correct checks</span><strong id="progressMasteredCount">0</strong></div>
  </div>
- <div class="side-panel-card"><h3>Quick navigation</h3><button type="button" data-layout-target="tabWords">⌂ Home</button><button type="button" data-layout-target="tabTopics">▦ Vocabulary topics</button><button type="button" data-layout-target="tabReading">▤ Reading Library</button><button type="button" data-layout-target="tabCollections">▣ My Collections</button><button type="button" data-layout-target="tabBrowse">⌕ Browse dictionary</button><button type="button" data-layout-target="tabPartPractice">✎ Prefix &amp; suffix practice</button></div>
- <div class="side-panel-card side-panel-tip"><h3>Continue learning</h3><p>Open a WordCard, explore its word family, listen to the pronunciation, and practise spelling it from memory.</p><button type="button" data-layout-target="tabTransform">Explore spelling transformations</button></div>
+ <section class="progress-panel-section">
+  <div class="progress-section-heading"><h3>Sentence practice coverage</h3><strong id="progressCoverageLabel">0%</strong></div>
+  <div class="progress-track" role="progressbar" aria-label="Dictionary practice coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressCoverageTrack"><i id="progressCoverageBar"></i></div>
+  <p id="progressCoverageNote">Start practising words to build your progress.</p>
+ </section>
+ <section class="progress-panel-section">
+  <div class="progress-section-heading"><h3>Progress by level</h3><span>Words checked</span></div>
+  <div id="progressGroupChart" class="progress-group-chart"></div>
+ </section>
+ <section class="progress-panel-section">
+  <h3>My Word Lists</h3>
+  <button type="button" class="progress-link" data-layout-target="tabTopics"><span>Vocabulary Topics</span><span>›</span></button>
+  <button type="button" id="tabCollections" class="progress-link"><span>My Collections</span><span>›</span></button>
+  <button type="button" class="progress-link" data-layout-target="tabBrowse"><span>Browse Dictionary</span><span>›</span></button>
+  <div id="progressCollectionList" class="progress-collection-list"></div>
+ </section>
+</aside>
+<aside class="layout-side-panel" id="layoutSidePanel" aria-label="Study tools">
+ <div class="side-panel-heading"><strong>Study Tools</strong><span>LEARN &amp; PRACTISE</span></div>
+ <div class="side-panel-card">
+  <span class="side-panel-eyebrow">WORD STRUCTURE</span><h2>Build Words</h2>
+  <p>Understand how prefixes and suffixes change meaning and form.</p>
+  <button type="button" data-layout-target="tabBuild">Prefixes &amp; Suffixes</button>
+  <button type="button" data-layout-target="tabPartPractice">Suffix and Prefix Practice List</button>
+ </div>
+ <div class="side-panel-card">
+  <span class="side-panel-eyebrow">SPELLING SKILLS</span><h2>Improve Spelling</h2>
+  <p>Practise spelling changes and keep useful rules close at hand.</p>
+  <button type="button" data-layout-target="tabTransform">Spelling Transformations</button>
+  <button type="button" data-layout-target="tabCheat">Spelling Rules and Explanations</button>
+ </div>
+ <div class="side-panel-card side-panel-tip"><h3>Study tip</h3><p>Study one pattern, practise it with several words, then revisit the words you found difficult.</p></div>
 </aside>
 <aside id="cryptoDashboardRail" aria-label="Dashboard side panel">
  <section class="crypto-rail-card"><span class="crypto-rail-label">YOUR LIBRARY</span><h3>Build your vocabulary</h3><p>Explore new words and keep useful discoveries close at hand.</p><div class="crypto-rail-divider" aria-hidden="true"></div><p>Explore the dictionary at your own pace.</p><button type="button" class="crypto-rail-link" data-layout-target="tabBrowse">Open dictionary <span>↗</span></button></section>
@@ -4061,7 +4142,7 @@ let viewHistory=Array.isArray(saved.viewHistory)?saved.viewHistory.filter(value=
 const MAX_VIEW_HISTORY=50;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function persist(){localStorage.setItem(KEY,JSON.stringify({favorites:[...favorites],custom,chunkEdits,progress,partOverrides,highlightPartsDefault,theme:$('theme')?.value||saved.theme||'dark',layout:$('layout')?.value||saved.layout||'top',selectedWordId,selectedPendingWord:selectedPendingWord?.word||null,viewHistory,customCollections}))}
+function persist(){localStorage.setItem(KEY,JSON.stringify({favorites:[...favorites],custom,chunkEdits,progress,partOverrides,highlightPartsDefault,theme:$('theme')?.value||saved.theme||'dark',layout:$('layout')?.value||saved.layout||'top',selectedWordId,selectedPendingWord:selectedPendingWord?.word||null,viewHistory,customCollections}));renderProgressPanel()}
 function wordParts(word){
  const lower=word.toLowerCase();
  const expand=(kind)=>morphs.filter(x=>x[0]===kind).flatMap(x=>x[1].split('/').map(v=>kind==='prefix'?v.trim().replace(/-$/,''):v.trim().replace(/^-/,''))).filter(Boolean);
@@ -4518,8 +4599,39 @@ document.addEventListener('click',event=>{if(!$('headerWordSearchWrap').contains
 
 
 function applyTheme(value){['blue-graphite','midnight-purple','ocean-blue','portfolio-noir','darkroom','multiverse','hyperspace-graphite'].forEach(name=>document.body.classList.toggle(name,value===name));const colors={'blue-graphite':'#171421','midnight-purple':'#191925','ocean-blue':'#172536','portfolio-noir':'#020203','darkroom':'#101010','multiverse':'#000000','hyperspace-graphite':'#111315'};const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=colors[value]||'#17191e';}
-function updateDashboardStats(){const wordCount=document.getElementById('dashboardWordCount'),favoriteCount=document.getElementById('dashboardFavoriteCount'),historyCount=document.getElementById('dashboardHistoryCount');if(wordCount)wordCount.textContent=typeof words!=='undefined'?words.length.toLocaleString():'—';if(favoriteCount)favoriteCount.textContent=typeof favorites!=='undefined'?favorites.size.toLocaleString():'—';if(historyCount)historyCount.textContent=typeof viewHistory!=='undefined'?viewHistory.length.toLocaleString():'—';}
-function applyLayout(value){const allowed=['top','three-panel','hybrid'];const layout=allowed.includes(value)?value:'top';const nav=document.querySelector('header .header-nav')||document.querySelector('body>.header-nav');const header=document.querySelector('body>header');const searchWrap=document.getElementById('headerWordSearchWrap');if(nav&&header){if(layout==='hybrid'){if(nav.parentElement!==document.body)document.body.insertBefore(nav,header.nextSibling);}else if(nav.parentElement!==header){header.querySelector('.header-inner').appendChild(nav);}}document.body.classList.remove('layout-sidebar','layout-sidebar-compact','layout-three-panel','layout-tabbed','layout-hybrid','layout-command-center','layout-modular-workspace','layout-focus','layout-floating','layout-crypto-dashboard','layout-wireframe');if(layout!=='top')document.body.classList.add('layout-'+layout);updateDashboardStats();return layout;}
+function renderProgressPanel(){
+ const attempted=words.filter(w=>w&&Object.prototype.hasOwnProperty.call(progress,w.id)).length;
+ const mastered=words.filter(w=>w&&Boolean(progress[w.id])).length;
+ const coverage=words.length?Math.round(attempted/words.length*100):0;
+ const setText=(id,value)=>{const el=$(id);if(el)el.textContent=String(value)};
+ setText('progressAttemptedCount',attempted.toLocaleString());
+ setText('progressMasteredCount',mastered.toLocaleString());
+ setText('progressCoverageLabel',coverage+'%');
+ setText('progressCoverageNote',attempted.toLocaleString()+' of '+words.length.toLocaleString()+' dictionary words checked in sentence practice');
+ const track=$('progressCoverageTrack'),bar=$('progressCoverageBar');
+ if(track)track.setAttribute('aria-valuenow',String(coverage));
+ if(bar)bar.style.width=coverage+'%';
+ const groupNames={1:'Foundations',2:'Everyday',3:'Challenging',4:'Advanced',5:'Expert'};
+ const chart=$('progressGroupChart');
+ if(chart)chart.innerHTML=[1,2,3,4,5].map(group=>{
+  const list=words.filter(w=>w&&Number(w.group)===group);
+  const done=list.filter(w=>Object.prototype.hasOwnProperty.call(progress,w.id)).length;
+  const pct=list.length?Math.round(done/list.length*100):0;
+  return '<div class="progress-group-row"><div class="progress-group-meta"><span>'+groupNames[group]+'</span><small>'+done.toLocaleString()+' / '+list.length.toLocaleString()+'</small></div><div class="progress-track"><i style="width:'+pct+'%"></i></div></div>';
+ }).join('');
+ const collectionList=$('progressCollectionList');
+ if(collectionList){
+  const collections=customCollections.slice(0,5);
+  collectionList.innerHTML=collections.length?'<div class="progress-collection-label">YOUR COLLECTIONS</div>'+collections.map(c=>{
+   const items=c.words.map(key=>words.find(w=>w&&normalizeWordKey(w.word)===key)).filter(Boolean);
+   const checked=items.filter(w=>Object.prototype.hasOwnProperty.call(progress,w.id)).length;
+   const pct=items.length?Math.round(checked/items.length*100):0;
+   return '<div class="progress-collection-item"><button type="button" class="progress-collection-link"><span>'+esc(c.name)+'</span><small>'+checked.toLocaleString()+' / '+items.length.toLocaleString()+'</small></button><div class="progress-track"><i style="width:'+pct+'%"></i></div></div>';
+  }).join(''):'<p class="progress-empty">Your own word lists will appear here when you create a collection.</p>';collectionList.querySelectorAll('.progress-collection-link').forEach(button=>button.addEventListener('click',()=>$('tabCollections')?.click()));
+ }
+}
+function updateDashboardStats(){const wordCount=document.getElementById('dashboardWordCount'),favoriteCount=document.getElementById('dashboardFavoriteCount'),historyCount=document.getElementById('dashboardHistoryCount');if(wordCount)wordCount.textContent=typeof words!=='undefined'?words.length.toLocaleString():'—';if(favoriteCount)favoriteCount.textContent=typeof favorites!=='undefined'?favorites.size.toLocaleString():'—';if(historyCount)historyCount.textContent=typeof viewHistory!=='undefined'?viewHistory.length.toLocaleString():'—';renderProgressPanel();}
+function applyLayout(value){const allowed=['top','three-panel','hybrid'];const layout=allowed.includes(value)?value:'top';const nav=document.querySelector('header .header-nav');const header=document.querySelector('body>header');if(nav&&header&&nav.parentElement!==header.querySelector('.header-inner'))header.querySelector('.header-inner').appendChild(nav);document.body.classList.remove('layout-sidebar','layout-sidebar-compact','layout-three-panel','layout-tabbed','layout-hybrid','layout-command-center','layout-modular-workspace','layout-focus','layout-floating','layout-crypto-dashboard','layout-wireframe');if(layout!=='top')document.body.classList.add('layout-'+layout);updateDashboardStats();return layout;}
 $('layout').value=applyLayout(saved.layout||'top');
 $('layout').onchange=()=>{const value=applyLayout($('layout').value);$('layout').value=value;persist();if(value==='wireframe'){wordView='home';$('wordHomeView').classList.remove('hidden');render();}};
 
@@ -4537,7 +4649,7 @@ function closeAddWordWindow(){
  $('addWordWindow').classList.add('hidden');
  document.body.classList.remove('add-word-open');
 }
-$('addToggle').onclick=openAddWordWindow;
+$('addToggle').onclick=openAddWordWindow;$('addWordAction').onclick=openAddWordWindow;
 $('cancelAdd').onclick=closeAddWordWindow;
 $('closeAddWord').onclick=closeAddWordWindow;
 $('addWordWindow').addEventListener('click',event=>{if(event.target.hasAttribute('data-close-add-word'))closeAddWordWindow();});

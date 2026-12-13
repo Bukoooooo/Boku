@@ -26,7 +26,7 @@ Conflicting payloads must not be resolved by selecting the first row, taking the
 
 ## 2. Linguabase semantic-table review
 
-The 27,577-item semantic queue is decomposed as follows:
+The latest semantic preview (run `49061474221`) contains 32,264 locator/hash-only review items, decomposed as follows:
 
 | Review reason | Items |
 |---|---:|
@@ -34,17 +34,17 @@ The 27,577-item semantic queue is decomposed as follows:
 | Duplicate ranked association word keys | 2,639 |
 | Duplicate sense payload word keys | 2,639 |
 | Duplicate (word,sense) association keys | 4,255 |
-| Duplicate association tokens within a row | 1,035 |
-| Duplicate sense-association tokens within a row | 6 |
+| Duplicate association tokens within a row | 1,397 |
+| Duplicate sense-association tokens within a row | 12 |
 | Duplicate antonym tokens within a row | 6 |
 | Sense labels absent from an unambiguous inventory | 4,214 |
-| Sense inventory duplicated, label present in conflicting rows | 9,667 |
-| Sense inventory duplicated, label absent from all rows | 647 |
-| Self-antonym / self-association / self-sense-association | 16 |
+| Sense inventory duplicated, label present in conflicting rows | 13,912 |
+| Sense inventory duplicated, label absent from all rows | 649 |
+| Self-antonym / self-association / self-sense-association | 88 |
 
-The 4,214 unique-inventory sense-label mismatches are genuine unresolved mismatches under the current normalized matching rule. The other 10,314 inventory-related rows are blocked by duplicated source sense inventories; they must not be treated as proven mismatches. Do not join sense associations to a duplicated sense inventory until a source-aware resolution exists.
+The 4,214 unique-inventory sense-label mismatches are genuine unresolved mismatches under the current normalized matching rule. A further 14,561 sense-association rows are blocked by duplicated source sense inventories (13,912 labels present in conflicting rows; 649 absent from all rows); they must not be treated as proven mismatches. Do not join sense associations to a duplicated sense inventory until a source-aware resolution exists.
 
-The core semantic preview emitted 3,122,884 schema-valid candidate assertions with zero schema failures. This validates the adapter shape, not the truth of model-generated sense labels, associations, antonyms or ratings. Model-estimated ratings and ranks are not objective confidence scores.
+The updated core semantic preview emitted 3,781,826 schema-valid assertions with zero schema failures: 3,122,884 candidate-status assertions and 658,942 `insufficient_evidence` assertions. It preserved duplicate source-key rows and ambiguous/missing sense joins rather than dropping or promoting them. This validates adapter shape, not the truth of model-generated sense labels, associations, antonyms or ratings. Model-estimated ratings and ranks are not objective confidence scores.
 
 ## 3. Linguabase clue quality and tier selection
 
@@ -132,7 +132,7 @@ Lineage-count interpretation: graph metrics now use `distinct_lineage_group_coun
 The expanded Hugging Face file-history audit for the extra MorphoSeg `val` file is documented separately in `docs/MORPHOSEG_EXTRA_VAL_PROVENANCE_AUDIT_2026-12-13.md`. All five tracked files share the same snapshot commit, so this does not resolve the extra file's official-release status.
 
 
-Latest core semantic normalization run 49054718821 confirms 3,122,884 schema-valid assertions and zero schema failures: 769,764 antonym, 1,195,453 ranked-association, 1,103,274 sense-association and 54,393 sense-label assertions. The first three categories contribute 3,068,491 graph-eligible semantic_relation assertions; sense-label assertions remain a separate resource. The 27,577-item review queue is unchanged and remains locator/hash-only in the published artifact.
+The earlier core semantic baseline run 49054718821 emitted 3,122,884 assertions. It has been superseded for the duplicate-preservation policy by run 49061474221, which emitted 3,781,826 assertions (3,122,884 candidate; 658,942 insufficient-evidence), zero schema failures and 32,264 locator/hash-only review items. The first three assertion kinds contribute 3,713,793 graph-eligible semantic_relation assertions; sense-label assertions remain a separate resource. The updated artifact contains no raw lexical forms or payloads.
 
 
 ## 9. Linguabase definition duplicate classification
@@ -193,7 +193,7 @@ The audit artifact's 27,185 queue records contain only source file, row locator,
 The audit covers all 10,993 target words: 10,894 appear in core and the remaining 99 appear in full fallback. No empty-definition rows were reported in the prior normalization preview. The current duplicate-key policy therefore leaves 1,364 target words without emitted definition assertions even though definition rows exist for them.
 
 
-The Linguabase semantic normalizer was rerun successfully in workflow run `49054718821`: 3,122,884 schema-valid assertions, zero schema failures and 27,577 locator/hash-only review items. Assertion counts were 54,393 sense labels, 1,195,453 ranked word associations, 769,764 antonym relations and 1,103,274 sense associations. The 27,577 queue records contain only dataset/version, source file, row locator, source-record hash, reason and status. No lexical forms or semantic payloads were exported. This is schema/adapter validation, not semantic truth validation.
+The earlier Linguabase semantic normalizer run `49054718821` is a historical baseline. The updated duplicate-preservation preview passed in run `49061474221`: 3,781,826 schema-valid assertions, zero schema failures and 32,264 locator/hash-only review items. Counts: 68,033 sense labels (13,640 review-only), 1,419,260 ranked word associations (223,807 review-only), 803,636 antonym relations (33,872 review-only), and 1,490,897 sense associations (387,623 review-only). The 3,122,884 candidate-status assertions are retained separately from 658,942 insufficient-evidence assertions. The artifact was inspected and contains no raw lexical forms or semantic payloads. This is schema/adapter validation, not semantic truth validation.
 
 The two remaining UniMorph segmentation field-count review rows are at source locators `row:222127` and `row:222128` in `UniMorph/eng-master/eng.segmentations`. Their raw fields remain unexposed; a follow-up hash-only structural check will determine whether the issue is an empty trailing field or a genuinely malformed record.
 

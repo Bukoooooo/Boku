@@ -372,3 +372,6 @@ The research branch comparison is now 403 commits ahead and four commits behind 
 
 
 - Category tier overlap audit run 49045613707 passed with zero review items. All 72,802 rows parsed for members, members_core and members_loose. Target coverage: full members 679,490 occurrences / 10,745 unique forms; core 462,694 / 10,497; loose 529,114 / 10,364. The two tiers are not strict subsets of each other or the full field; retain them as distinct group-membership views.
+
+
+- Cross-source endpoint comparison: general normalization and Etymology-DB previews contain 210,989 unique non-target English endpoint-form hashes combined, with 89,172 overlapping hashes. The sets contain 192,263 single-token and 18,726 multiword forms. This is hash-only candidate coverage, not approved headwords; form overlap does not prove relation-pair equivalence.

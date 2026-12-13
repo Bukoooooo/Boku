@@ -589,3 +589,6 @@ Linguabase topic structural follow-up run `49059985465` passed: all 49,266 Boku-
 
 
 The dedicated topic member-count audit passed (run 49059985465): all 49,266 Boku-target topic rows had valid member lists matching their `member_count`; 2,842 duplicate headword/sense groups remain separate, and the review queue was empty. The audit output contained no topic text or member forms. This is structural validation only, not audience/content approval.
+
+
+Linguabase clue-bundle normalization preview run 49059699482 passed with zero schema failures. It emitted 27,081 core and 33,016 full target bundles, all audience-review pending; 17,176 locator/hash-only review items were produced. The artifact contains no clue text, meanings or lexical forms, and local JSONL was deleted before upload. The reason breakdown and outlier/redundancy counts are in the review triage document. The first preview attempt failed on incorrect source-field names; the actual pinned schema was verified and the corrected run passed.

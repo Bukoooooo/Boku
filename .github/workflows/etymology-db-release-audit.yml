@@ -7,6 +7,7 @@ on:
       - research/dataset-integration-2026-12-12
     paths:
       - "research/datasets/inspect_etymology_db_release.py"
+      - "research/datasets/etymology_release_integrity.py"
       - "research/datasets/test_etymology_release_integrity.py"
       - ".github/workflows/etymology-db-release-audit.yml"
 

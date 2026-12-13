@@ -46,7 +46,7 @@ test('copyrighted novels are clearly marked as curated selections, not complete 
 test('Reading Library is connected to desktop and mobile navigation and offline assets', () => {
   assert.match(html, /id="tabReading"/);
   assert.match(html, /id="readingSection"/);
-  assert.match(html, /data-target="tabReading"/);
+  assert.match(html, /class="navtabs header-nav"/);
   assert.match(html, /src="\.\/novel-library\.js"/);
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
   assert.match(sw, /novel-library\.js/);

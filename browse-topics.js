@@ -76,7 +76,7 @@
   }).join('');
  }
  function renderAlphabeticalBrowse(){
-  if(typeof wordView==='undefined'||wordView!=='browse')return;
+  if(!browsePanel||browsePanel.classList.contains('hidden'))return;
   const base=browseBaseWords();
   const letterCounts=new Map();
   base.forEach(w=>{const letter=w.word.charAt(0).toLocaleUpperCase();letterCounts.set(letter,(letterCounts.get(letter)||0)+1)});

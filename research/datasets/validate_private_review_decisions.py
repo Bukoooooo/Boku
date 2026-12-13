@@ -21,6 +21,7 @@ except ModuleNotFoundError:
     from safe_output_path import ensure_distinct_output_path
 
 from jsonschema import Draft202012Validator, FormatChecker
+from jsonschema.exceptions import SchemaError
 
 
 def reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -133,7 +134,14 @@ def main() -> int:
     if summary_path.exists() or args.summary.is_symlink():
         parser.error("--summary must be a new file; refusing to overwrite existing output")
 
-    schema = strict_json_loads(args.schema.read_text(encoding="utf-8"))
+    try:
+        schema = strict_json_loads(args.schema.read_text(encoding="utf-8"))
+        if not isinstance(schema, dict):
+            raise ValueError("schema must be a JSON object")
+        Draft202012Validator.check_schema(schema)
+    except (OSError, ValueError, SchemaError):
+        parser.error("invalid decision schema")
+
     records: list[dict[str, Any]] = []
     parse_errors: list[dict[str, Any]] = []
     with args.decisions_jsonl.open(encoding="utf-8") as handle:

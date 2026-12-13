@@ -26,3 +26,8 @@ The verifier now accepts `--source-queue` and compares every prepared record wit
 ## Batch directory filesystem boundary
 
 The verifier now requires the batch directory to contain exactly the manifest and the batch files named by that manifest. It rejects unexpected files, directories and symlinks, including symlinked batch files or manifest paths. This prevents a review handoff from silently including unrelated private files or resolving a batch path outside the prepared directory. The updated CI run [49084338342](https://github.com/Bukoooooo/Boku/actions/runs/49084338342) passed all 10 tests, including extra-file and symlink rejection. The verifier remains a structural and source-integrity check only.
+
+
+## Strict manifest count typing
+
+The batch verifier now rejects booleans and other non-integer values in manifest totals and descriptor item counts. This closes a Python-specific validation edge case where `true` can compare equal to integer `1`. The updated workflow [49084632079](https://github.com/Bukoooooo/Boku/actions/runs/49084632079) passed all 12 tests, including boolean manifest-count and batch-item-count tampering.

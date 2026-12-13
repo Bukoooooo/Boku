@@ -45,8 +45,8 @@ def validate(data,notices_text=None):
    errors.append(f"sources[{index}] must be an object.")
    continue
   sid=source.get("id")
-  if not sid:
-   errors.append("Every source requires an id.")
+  if not isinstance(sid,str) or not sid.strip():
+   errors.append(f"sources[{index}].id must be a non-empty string.")
    continue
   if sid in by_id:
    errors.append(f"Duplicate source id: {sid}.")

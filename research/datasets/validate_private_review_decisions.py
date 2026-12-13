@@ -38,7 +38,7 @@ def validate_decisions(records: list[dict[str, Any]], schema: dict[str, Any]) ->
     reasons: Counter[str] = Counter()
     datasets: Counter[str] = Counter()
     source_files: set[tuple[str, str, str]] = set()
-    identities: set[tuple[str, str, str, str, str, str]] = set()
+    identities: set[tuple[str, str, str, str, str]] = set()
     errors: list[dict[str, Any]] = []
     duplicate_identities = 0
 
@@ -61,7 +61,6 @@ def validate_decisions(records: list[dict[str, Any]], schema: dict[str, Any]) ->
             record["dataset_version"],
             record["source_file"],
             record["source_record_locator"],
-            record["source_record_hash"],
             record["policy_version"],
         )
         if identity in identities:

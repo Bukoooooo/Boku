@@ -97,3 +97,8 @@ Primary evidence:
 - [Boku word metadata](https://github.com/Bukoooooo/Boku/blob/main/word-metadata.json): identifies the POS data source as WordNet 3.1.
 
 This narrows the previous release/notice concern: it is a version-label distinction in the license text, not proof of a mismatched dataset release. The formal rights-review gate is retained conservatively.
+
+
+### Etymology-DB review-queue parity verification
+
+The aggregate-only release audit and normalization review queue now reconcile exactly: 9,266 related-endpoint ID mismatch items plus 53 empty non-structural related endpoints equals 9,319 review items. The release-audit artifact from workflow [49124835626](https://github.com/Bukoooooo/Boku/actions/runs/49124835626) was downloaded and checked: 9,319 unique source row locators, zero duplicate locators, and the queue's source hash matches the verified Parquet SHA-256. Structural group nodes are explicitly excluded from the missing-endpoint classification. This verifies queue completeness at the locator/count level only; all rows remain unresolved and require source-level review.

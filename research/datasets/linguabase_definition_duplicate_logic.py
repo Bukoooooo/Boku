@@ -34,6 +34,7 @@ def analyze_definition_rows(rows, tier, source_file):
     duplicate_groups=[]
     reason_counts=Counter()
     duplicate_rows=0
+    duplicate_word_row_excess=0
     exact_duplicate_row_excess=0
     normalized_duplicate_row_excess=0
     multiple_definition_rows=0
@@ -49,6 +50,7 @@ def analyze_definition_rows(rows, tier, source_file):
             continue
         definition_distribution[str(normalized_n)]+=1
         duplicate_rows+=len(items)
+        duplicate_word_row_excess+=len(items)-1
         exact_duplicate_row_excess+=sum(n-1 for n in exact_counts.values() if n>1)
         normalized_duplicate_row_excess+=len(items)-normalized_n
         if normalized_n>1:
@@ -79,6 +81,7 @@ def analyze_definition_rows(rows, tier, source_file):
         "target_word_keys_with_rows":len(groups),
         "duplicate_word_key_count":len(duplicate_groups),
         "duplicate_word_rows":duplicate_rows,
+        "duplicate_word_row_excess":duplicate_word_row_excess,
         "same_definition_repeated_group_count":reason_counts["same_definition_repeated"],
         "normalization_equivalent_variant_group_count":reason_counts["normalization_equivalent_variants"],
         "multiple_distinct_definition_group_count":reason_counts["multiple_distinct_definitions"],

@@ -9,6 +9,11 @@ import re
 from pathlib import Path
 from typing import Any
 
+try:
+    from research.datasets.prepare_private_review_batches import load_items, normalize_item
+except ModuleNotFoundError:
+    from prepare_private_review_batches import load_items, normalize_item
+
 HEX64 = re.compile(r"^[a-f0-9]{64}$")
 ALLOWED_STATUSES = {"needs_review", "pending", "unreviewed"}
 ITEM_FIELDS = {"dataset_id", "dataset_version", "source_file", "source_record_locator",
@@ -40,7 +45,9 @@ def digest(value: str) -> str:
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
 
-def verify_batch_directory(directory: Path) -> dict[str, Any]:
+def verify_batch_directory(directory: Path, source_queue: Path | None = None,
+                           default_dataset: str | None = None,
+                           default_version: str | None = None) -> dict[str, Any]:
     if not directory.is_dir() or directory.is_symlink():
         fail("batch directory must be a real directory")
     manifest = load_json(directory / "manifest.json")
@@ -144,8 +151,33 @@ def verify_batch_directory(directory: Path) -> dict[str, Any]:
         for x in descriptors
     }):
         fail("manifest group count mismatch")
+    source_match = None
+    if source_queue is not None:
+        source_items = load_items(source_queue)
+        expected = {}
+        for raw in source_items:
+            normalized = normalize_item(raw, default_dataset, default_version)
+            identity = (normalized["dataset_id"], normalized["dataset_version"],
+                        normalized["source_file"], normalized["source_record_locator"])
+            if identity in expected:
+                fail("duplicate source-row identity in original queue")
+            expected[identity] = normalized
+        observed = {}
+        for index in range(1, len(descriptors) + 1):
+            path = directory / f"batch-{index:04d}.jsonl"
+            for line in path.read_text(encoding="utf-8").splitlines():
+                record = json.loads(line, object_pairs_hook=_unique_pairs)
+                record.pop("batch_id", None)
+                identity = (record["dataset_id"], record["dataset_version"],
+                            record["source_file"], record["source_record_locator"])
+                observed[identity] = record
+        if expected != observed:
+            fail("prepared batches do not exactly match original source queue")
+        source_match = True
     return {"verified": True, "batch_count": len(descriptors), "record_count": total,
             "reason_bucket_count": manifest["reason_bucket_count"],
+            "source_queue_compared": source_queue is not None,
+            "source_queue_exact_match": source_match,
             "raw_source_payloads_read": False, "lexical_forms_or_definitions_read": False,
             "automatic_decisions_made": False}
 
@@ -162,9 +194,14 @@ def _unique_pairs(pairs):
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("batch_directory", type=Path)
+    parser.add_argument("--source-queue", type=Path,
+                        help="Optional original private queue for exact row/hash reconciliation")
+    parser.add_argument("--dataset-id", help="Fallback dataset ID used by batch preparation")
+    parser.add_argument("--dataset-version", help="Fallback dataset version used by batch preparation")
     args = parser.parse_args()
     try:
-        report = verify_batch_directory(args.batch_directory)
+        report = verify_batch_directory(args.batch_directory, args.source_queue,
+                                        args.dataset_id, args.dataset_version)
     except (OSError, ValueError, TypeError, KeyError) as exc:
         parser.error(str(exc))
     print(json.dumps(report, sort_keys=True, indent=2))

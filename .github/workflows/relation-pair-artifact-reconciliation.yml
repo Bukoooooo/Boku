@@ -22,6 +22,8 @@ on:
       - "research/datasets/audit_candidate_graph_aggregate.py"
       - "research/datasets/test_candidate_graph_aggregate.py"
       - "research/datasets/test_normalizer_jsonl_export_policy.py"
+      - "research/datasets/safe_output_path.py"
+      - "research/datasets/test_safe_output_path.py"
       - "schemas/dataset-assertion.schema.json"
       - ".github/workflows/relation-pair-artifact-reconciliation.yml"
 
@@ -54,6 +56,7 @@ jobs:
           python -m unittest research.datasets.test_candidate_endpoint_hashes -v
           python -m unittest research.datasets.test_candidate_graph_aggregate -v
           python -m unittest research.datasets.test_normalizer_jsonl_export_policy -v
+          python -m unittest research.datasets.test_safe_output_path -v
           python -m unittest research.datasets.test_semantic_review_policy -v
           python -m unittest research.datasets.test_linguabase_definition_policy -v
       - name: Normalize private general datasets locally

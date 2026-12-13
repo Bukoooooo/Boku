@@ -107,7 +107,28 @@
       },
       "upstream_data_dependencies": [
         "Wiktionary"
-      ]
+      ],
+      "boku_scope_relation_taxonomy": {
+        "boku_scope_relation_types_observed": 29,
+        "adapter_preserves_upstream_labels_verbatim": true,
+        "symmetric_relation_types": [
+          "cognate_of",
+          "doublet_with",
+          "etymologically_related_to"
+        ],
+        "structural_relation_types": [
+          "group_affix_root",
+          "group_derived_root",
+          "group_related_root"
+        ],
+        "ambiguous_relation_labels": [
+          "has_prefix_with_root"
+        ],
+        "notes": [
+          "The full Parquet inventory has 30 observed labels; the Boku-scoped normalization preview has 29.",
+          "has_prefix_with_root is retained verbatim because upstream README/parser naming is inconsistent; no prefix-root versus suffix-root inference is made."
+        ]
+      }
     },
     {
       "id": "linguabase",

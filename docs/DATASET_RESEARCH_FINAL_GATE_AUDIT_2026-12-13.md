@@ -231,3 +231,7 @@ The exact Boku-pinned OEWN 2025 core remains unchanged. The upstream 2026 core w
 ## MorphoSeg source-assets chronology correction (2026-12-14)
 
 The source-assets dataset was first committed before the public `morph_parser` repository's initial commit, whose tree contains only `.gitignore` and `LICENSE`. The public candidate-consuming and source-assets publishing code was added three days later. No public generator or build manifest ties `morph_candidates.json` to v7 or identifies its upstream source. LIC-09 remains open. This is a provenance/rights gate, not an automated test failure or pass.
+
+## MorphyNet / CogNet NonCommercial gate (2026-12-14)
+
+A material potential rights dependency is now documented: MorphyNet used CogNet as evidence for derivation enrichment and reports a 3% English increase; CogNet v2 declares CC BY-NC-SA 4.0 while MorphyNet declares CC BY-SA 3.0. The exact CogNet snapshot and legal effect are unresolved, and the English TSV has no row-level source field. LIC-14 remains open. Keep the MorphyNet/UniMorph derivation lineage and dependent Fixie material rights-review pending. This is not a conclusion of infringement or incompatibility, and it does not change the automated gate count.

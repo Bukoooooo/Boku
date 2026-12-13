@@ -165,6 +165,49 @@ class PrivateReviewDecisionTests(unittest.TestCase):
                 self.assertNotIn(private_value, result.stderr)
                 self.assertNotIn(private_value, summary_path.read_text(encoding="utf-8"))
 
+
+    def test_cli_refuses_to_overwrite_private_input_or_schema(self):
+        record = valid_record()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            decisions = root / "decisions.jsonl"
+            decisions.write_text(json.dumps(record) + "\n", encoding="utf-8")
+            original_decisions = decisions.read_text(encoding="utf-8")
+            input_collision = subprocess.run(
+                [
+                    sys.executable,
+                    "research/datasets/validate_private_review_decisions.py",
+                    str(decisions),
+                    "--summary",
+                    str(decisions),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(input_collision.returncode, 2)
+            self.assertEqual(decisions.read_text(encoding="utf-8"), original_decisions)
+
+            schema_path = root / "schema.json"
+            schema_path.write_text(json.dumps(SCHEMA), encoding="utf-8")
+            original_schema = schema_path.read_text(encoding="utf-8")
+            schema_collision = subprocess.run(
+                [
+                    sys.executable,
+                    "research/datasets/validate_private_review_decisions.py",
+                    str(decisions),
+                    "--schema",
+                    str(schema_path),
+                    "--summary",
+                    str(schema_path),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(schema_collision.returncode, 2)
+            self.assertEqual(schema_path.read_text(encoding="utf-8"), original_schema)
+
     def test_all_supported_dispositions_are_counted(self):
         records = []
         for index, status in enumerate(["accepted", "rejected", "needs_more_evidence", "not_applicable"]):

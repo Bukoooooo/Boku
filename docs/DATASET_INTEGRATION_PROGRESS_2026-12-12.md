@@ -506,3 +506,6 @@ Linguabase semantic normalization run 49054718821 passed with 3,122,884 schema-v
 
 
 A machine-readable legacy third-party source manifest now pins the reviewed upstream revisions for the word-frequency, dictionary, syllable, POS and WordNet sources. Its validator enforces that missing notices, uncertain dictionary data rights and WordNet release-version discrepancies remain explicit. CI validation was added; this manifest does not grant licence clearance.
+
+
+The remaining owner/legal/content decisions are tracked in `docs/DATASET_HUMAN_DECISION_REGISTER_2026-12-13.md`. It records why the current research outputs remain unapproved and what evidence is required before any production packaging.

@@ -132,7 +132,7 @@ The README and target-scoped data audit establish that Linguabase semantic table
 | `scores_labels` | Separate per-word metadata assertion/sidecar | All source dimensions, score polarity, content rating, nulls and row provenance | Treat missing scores as safe or estimates as verified truth |
 | `topics`, `categories`, `category_antonyms`, `opposite_pairs` | Separate topic/group and topic-pair model | Topic key, sense label, member list, ratings, content/audience metadata | Turn topic-member or topic-opposition pools into direct word-family/antonym edges |
 
-The current assertion schema can carry axis/rating/rank in `evidence.source_fields`, but it does not yet define dedicated `sense_inventory`, `lexical_metadata` or topic-group assertion kinds. Add those only after their contracts and validation tests are specified. The existing flat WordCard family-group model is not an appropriate storage target for these relations.
+The current assertion schema can carry axis/rating/rank in `evidence.source_fields`, but sense inventory and lexical metadata remain separate resources. Linguabase clue rows now use the research-only `schemas/clue-bundle.schema.json` model; topic/category/category-antonym/opposite-topic rows now use `schemas/group-resource.schema.json`. These are not graph edges and do not enter the flat WordCard family-group model. Every clue bundle and group resource remains audience-pending and is not exposed to learners.
 
 The core-tier Boku subset is highly covered but not complete: 10,894 of 10,993 target words have core associations, senses and safety labels; 10,793 have antonym rows. The full tables may cover the remaining targets, but full-tier extraction and duplicate behavior must be measured before choosing a final scope.
 

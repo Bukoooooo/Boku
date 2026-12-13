@@ -59,7 +59,7 @@ NOTICE_MARKERS={
  "pysyllables":("https://github.com/voberoi/pysyllables","Copyright (c) 2019 Vikram Oberoi","MIT License","Permission is hereby granted"),
  "cmudict":("https://github.com/cmusphinx/cmudict","https://github.com/Alexir/CMUdict","https://github.com/Alexir/CMUdict/blob/19b353184ea5fe46ba8b833e7ed2cd7e1d0bf9fa/cmudict-0.7b","https://github.com/voberoi/pysyllables/blob/e1950ac306975f5d197bca7ad5ed9b0c680b0fb2/scripts/download_syllable_counts.sh","19b353184ea5fe46ba8b833e7ed2cd7e1d0bf9fa","7efeb18b5bd77083f7b0db67f9133f3fbac453eb","Carnegie Mellon University","Copyright (C) 1993-2015","Redistribution and use in source and binary forms","THIS SOFTWARE IS PROVIDED BY CARNEGIE MELLON UNIVERSITY"),
  "syllpos":("https://github.com/mewo2/syllpos","https://github.com/mewo2/syllpos/blob/768ded57432b8f1724fa42f7b851b73bcfbf7456/generate.py","nltk.corpus import brown","import pronouncing","pronouncing.init_cmu()","brown.tagged_words()","Copyright (c) 2015 Martin O'Leary","MIT License","Permission is hereby granted"),
- "wordnet_db":("https://github.com/moos/wordnet-db","WordNet 3.1 lexical index data","WordNet 3.1 Copyright 2011","WNdb-3.1.tar.gz","a4e4acba2841e1245d1e88368346ff563500bca1","Princeton University"),
+ "wordnet_db":("https://github.com/moos/wordnet-db","WordNet 3.1 lexical database files","WordNet 3.1 Copyright 2011","WNdb-3.1.tar.gz","a4e4acba2841e1245d1e88368346ff563500bca1","Princeton University"),
 }
 
 def validate(data,notices_text=None):

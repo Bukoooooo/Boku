@@ -1,7 +1,6 @@
 """Tests for metadata-only dataset count availability classification."""
 import unittest
-from research.datasets.dataset_audit_summary import has_record_count
-from research.datasets.audit_private_datasets import count_delimited_rows
+from research.datasets.dataset_audit_summary import count_delimited_rows, has_record_count
 
 
 class DatasetAuditSummaryTests(unittest.TestCase):

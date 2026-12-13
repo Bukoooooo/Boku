@@ -59,10 +59,15 @@ Live compare after this documentation pass: **1,384 commits ahead and 36 behind*
 
 The current integrated checkpoint remains successful run [49105409561](https://github.com/Bukoooooo/Boku/actions/runs/49105409561), with its aggregate-only artifact inspected. The focused CatVar/export-policy workflow [49105409547](https://github.com/Bukoooooo/Boku/actions/runs/49105409547) also passed. CatVar is excluded from graph JSONL and fingerprint arrays; no runtime override exists.
 
-The WordNet evidence review now distinguishes WordNet 3.1 data from the title of Princeton's published WordNet 3.0 license text. Princeton's official license page says that license is supplied as the LICENSE file in any downloaded version. This supports the current upstream pairing, but no formal rights-status change was made.
+The WordNet evidence review remains unresolved. The pinned `moos/wordnet-db` package identifies WordNet 3.1 data and embeds the 3.1/2011 notice in eight of nine database/index files, while its root LICENSE is headed WordNet 3.0/2006. NLTK's separate `wordnet31` registry corroborates the 3.1 notice but does not prove Boku's historical archive. Keep `release_version_reconciliation_required` pending qualified review; no rights status changed.
 
 Overall project estimate remains **80%**. Automated research gates remain **10/10 passed**; controlled human review, rights/distribution decisions and product-owner approvals remain separate outstanding dependencies.
 
 ## Private-review validator refresh (2026-12-13)
 
 The decision validator's latest schema-hardening run [49127750860](https://github.com/Bukoooooo/Boku/actions/runs/49127750860) passed 23 tests. The batch integrity verifier's malformed-metadata hardening run [49127560953](https://github.com/Bukoooooo/Boku/actions/runs/49127560953) passed 15 tests. Both updates are format/privacy safeguards only; no private queue was processed and no reviewer disposition was created. Current graph evidence remains post-CatVar run 49105409561. Overall research estimate remains 80% and all human, rights, audience and owner decisions remain open.
+
+
+## WordNet reconciliation correction (2026-12-14)
+
+Replaced the prior summary's suggestion that Princeton's published WordNet 3.0 license text supports an intentional 3.1 pairing. The upstream package evidence remains internally inconsistent: WordNet 3.1 data and embedded 3.1/2011 notices versus a root LICENSE headed WordNet 3.0/2006. The NLTK registry is corroboration, not proof of Boku's historical archive. The source remains `release_version_reconciliation_required` pending qualified review. No rights clearance or owner decision was inferred.

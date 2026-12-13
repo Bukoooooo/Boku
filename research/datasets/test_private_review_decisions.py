@@ -171,6 +171,40 @@ class PrivateReviewDecisionTests(unittest.TestCase):
                 self.assertNotIn(private_value, summary_path.read_text(encoding="utf-8"))
 
 
+    def test_cli_source_queue_mode_rejects_changed_hash(self):
+        record = valid_record()
+        queue_record = {
+            "dataset_id": record["dataset_id"],
+            "dataset_version": record["dataset_version"],
+            "source_file": record["source_file"],
+            "source_record_locator": record["source_record_locator"],
+            "source_record_hash": "b" * 64,
+            "status": "needs_review",
+            "reason_code": "DUPLICATE_KEY",
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            decisions = root / "decisions.jsonl"
+            queue = root / "queue.json"
+            summary_path = root / "summary.json"
+            decisions.write_text(json.dumps(record) + "\n", encoding="utf-8")
+            queue.write_text(json.dumps([queue_record]), encoding="utf-8")
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    "research/datasets/validate_private_review_decisions.py",
+                    str(decisions),
+                    "--source-queue", str(queue),
+                    "--summary", str(summary_path),
+                ],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(result.returncode, 1)
+            summary = json.loads(summary_path.read_text(encoding="utf-8"))
+            self.assertEqual(summary["valid_unique_decisions"], 0)
+            self.assertEqual(summary["error_categories"], {"source_row_not_in_queue": 1})
+            self.assertTrue(summary["source_queue_checked"])
+
     def test_cli_rejects_duplicate_json_keys_without_echoing_values(self):
         record = valid_record()
         duplicate_key_line = '{"private_marker":"DO_NOT_ECHO_A","private_marker":"DO_NOT_ECHO_B"}'

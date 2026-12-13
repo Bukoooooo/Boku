@@ -1,4 +1,6 @@
 import unittest
+import json, subprocess, sys, tempfile
+from pathlib import Path
 from research.datasets.compare_relation_pair_artifacts import compare
 
 H1="a"*64
@@ -6,6 +8,20 @@ H2="b"*64
 H3="c"*64
 
 class RelationArtifactComparisonTests(unittest.TestCase):
+    def test_cli_refuses_output_path_equal_to_input(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory); general=root/"general.json"; etymology=root/"etymology.json"
+            general.write_text("{}",encoding="utf-8")
+            etymology.write_text("{}",encoding="utf-8")
+            original=general.read_bytes()
+            result=subprocess.run(
+                [sys.executable,"research/datasets/compare_relation_pair_artifacts.py",
+                 "--general",str(general),"--etymology",str(etymology),
+                 "--output",str(general)],
+                capture_output=True,text=True,check=False)
+            self.assertEqual(result.returncode,2)
+            self.assertEqual(general.read_bytes(),original)
+
     def test_overlap_is_reported_without_claiming_equivalence(self):
         general={
             "hash_algorithm":"sha256","source_revision":"rev",

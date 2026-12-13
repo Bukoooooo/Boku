@@ -853,3 +853,13 @@ Workflow [49067051738](https://github.com/Bukoooooo/Boku/actions/runs/4906705173
 - Extended private review validator tests for UTC `Z` timestamps and non-object records with explicit checks that private payload text is not echoed in diagnostics. All tests passed in workflow run 49069183093.
 - Updated the human-review protocol, final-gate audit and progress report to cite the latest passing validator workflow.
 - All changes remain on `research/dataset-integration-2026-12-12`; `main` remains untouched. No private decisions were fabricated and no production import, merge or deployment was performed.
+
+
+## WordNet 3.1 registry evidence refinement (2026-12-13)
+
+- Queried Princeton's official WordNet license page and the version-specific NLTK data registry entry for `wordnet31`.
+- The NLTK registry identifies WordNet 3.1, Princeton Copyright 2011, and a Princeton database licence declaration; its archive SHA-256 is `2a9e7da7d0c17ad875e4171a4d28ae17ab6969c7d67f1cf0f59d65c66d0fdd37`.
+- This is corroborating evidence for the 3.1 notice only. It does not establish that Boku's legacy WordNet files came from that NLTK archive.
+- The `moos/wordnet-db` upstream README/database files still identify 3.1 while its root LICENSE identifies 3.0. Keep the inconsistency open and keep the WordNet legacy source at `release_version_reconciliation_required` pending qualified review.
+- Updated `data/research/legacy_third_party_source_manifest_2026-12-13.json`, `docs/DATASET_LICENSE_REVIEW_2026-12-13.md`, and the project progress record. No source rights state was upgraded.
+- No raw source data, lexical payload, production vocabulary, main branch, merge, rebase or deployment changed.

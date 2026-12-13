@@ -32,6 +32,16 @@ class RelationPairHashTests(unittest.TestCase):
         self.assertNotEqual(a["pair_hash"],b["pair_hash"])
         self.assertEqual(a["pair_only_hash"],b["pair_only_hash"])
 
+    def test_english_language_labels_canonicalize(self):
+        a=assertion("alpha","beta")
+        b=assertion("alpha","beta")
+        a["subject"]["language"]="en"
+        a["object"]["language"]="en"
+        b["subject"]["language"]="English"
+        b["object"]["language"]="English"
+        self.assertEqual(pair_record(a)["pair_hash"],pair_record(b)["pair_hash"])
+        self.assertEqual(pair_record(a)["pair_only_hash"],pair_record(b)["pair_only_hash"])
+
     def test_language_is_part_of_pair_identity(self):
         a=assertion("alpha","beta")
         b=assertion("alpha","beta")

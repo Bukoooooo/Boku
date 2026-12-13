@@ -36,3 +36,8 @@ The adapter is Boku-target scoped. Category and category-antonym/opposite-pair r
 Synthetic fixtures cover CSV quoting, malformed member rejection, distinct membership tiers, rating preservation, opposite-topic role separation, topic headword/sense/content metadata, non-target filtering and schema conformance. Passing fixture CI does not approve any source content.
 
 The private normalization preview is a separate workflow. Its aggregate report is the evidence for actual source row counts, target-scoped resource counts, schema failures and malformed-record review counts. No group resource is imported into the learner-facing Boku application by this adapter.
+
+
+## Topic member-count structural audit
+
+A separate hash-only audit (run `49059985465`) checked all 49,266 Boku-target topic rows at the pinned revision. Every row had a valid member list whose length matched `member_count`; there were 2,842 duplicate `(headword, sense)` groups, which remain separate source resources. The review queue was empty. This validates structural member counts only; it does not resolve duplicate payloads, content suitability or audience policy.

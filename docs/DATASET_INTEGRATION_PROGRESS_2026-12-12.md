@@ -69,7 +69,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 
 ## Safety state
 
-- This research branch has made no changes to `main`. The GitHub branch-isolation checkpoint at research head `92b3cba3` and main base `0ce5e3fd` reported 998 commits ahead and 20 behind `main`; the branches remain intentionally divergent. No rebase, merge or production change was performed by this workflow.
+- This research branch has made no changes to `main`. The latest GitHub branch-isolation checkpoint at research head `2d0270d0` and main base `0ce5e3fd` reported 1,018 commits ahead and 20 behind `main`; the branches remain intentionally divergent. No rebase, merge or production change was performed by this workflow.
 - This research work has not modified the live website or production vocabulary. The separate Boku Pulse theme change on `main` is outside this research branch.
 - No raw private dataset files have been committed to the public Boku repository.
 - No dataset changes have been merged or published.
@@ -233,7 +233,7 @@ The general normalizer now defaults to `core_with_full_fallback`: use a unique c
 
 - CatVar is marked research-only in the source manifest, and the normalizer blocks CatVar assertions from JSONL export unless an explicit OSL review override is set.
 
-**Branch safety:** latest verified comparison at research head `29211b0a` reports 999 commits ahead and 20 behind `main` (base `0ce5e3fd`). No merge or rebase has been performed. All research work remains isolated.
+**Branch safety:** latest verified comparison at research head `2d0270d0` reports 1,018 commits ahead and 20 behind `main` (base `0ce5e3fd`). No merge or rebase has been performed. All research work remains isolated.
 
 
 ## Linguabase clue audit verified (2026-12-13)

@@ -21,7 +21,7 @@ Review dispositions are exactly:
 - `needs_more_evidence`
 - `not_applicable`
 
-Every decision needs a reviewer role, source version, file, stable row locator, source-record hash, disposition, reason code, rationale and evidence reference. An unresolved item remains unresolved. A reviewer must not choose a winner based only on frequency, model score, row order, string similarity or apparent spelling similarity.
+Every decision needs a reviewer role, source version, file, stable row locator, source-record hash, disposition, reason code, rationale and evidence reference. Use `schemas/human-review-decision.schema.json` and `research/datasets/validate_private_review_decisions.py` to validate private decision records; the protocol documents the private-only input and aggregate-only output rules. An unresolved item remains unresolved. A reviewer must not choose a winner based only on frequency, model score, row order, string similarity or apparent spelling similarity.
 
 ## Recommended execution order
 

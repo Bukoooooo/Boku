@@ -155,3 +155,7 @@ The current integrated checkpoint remains successful run [49105409561](https://g
 The WordNet evidence review now distinguishes WordNet 3.1 data from the title of Princeton's published WordNet 3.0 license text. Princeton's official license page says that license is supplied as the LICENSE file in any downloaded version. This supports the current upstream pairing, but no formal rights-status change was made.
 
 Overall project estimate remains **80%**. Automated research gates remain **10/10 passed**; controlled human review, rights/distribution decisions and product-owner approvals remain separate outstanding dependencies.
+
+## Private review validator schema hardening (2026-12-13)
+
+The private decision validator now checks the configured JSON Schema before reading or validating decision records. Non-object JSON and invalid JSON Schema definitions are rejected through a clean command-line validation error, without a traceback or summary artifact. Regression workflow [49127750860](https://github.com/Bukoooooo/Boku/actions/runs/49127750860) passed all 23 private decision validator tests. This is input/schema robustness only; it does not validate reviewer decisions or create any human dispositions. The private review batch verifier's malformed-metadata regression workflow [49127560953](https://github.com/Bukoooooo/Boku/actions/runs/49127560953) also passed all 15 tests. No private queue was processed and no raw decision data was published.

@@ -287,3 +287,6 @@ Additional historical confirmation: Tushar's initial commit contains both `exp.p
 
 
 The final Tushar source-chain workflow [49119361520](https://github.com/Bukoooooo/Boku/actions/runs/49119361520) passed. The manifest validator returned `valid: true` and all 17 tests passed, including mutation coverage for the original generator/wordlist co-presence snapshot.
+
+
+Historical NLTK registry cross-check: the NLTK `index.xml` snapshot dated 2018-10-20 (`d0704bafcaa5c189fffb53fec222b77acc9b2992`) predates Tushar's initial 2019-03-04 commit. It already lists the standard `wordnet` package as version 3.0 with Princeton copyright and MD5 `b3f38606f626e54c6f060548546f71f0`, matching the current registry. This strengthens the inference that the original unversioned `nltk.corpus.wordnet` import resolved to WordNet 3.0 at the time. It still does not prove the exact NLTK runtime or corpus archive used on the generator machine.

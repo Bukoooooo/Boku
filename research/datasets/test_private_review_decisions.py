@@ -49,6 +49,13 @@ class PrivateReviewDecisionTests(unittest.TestCase):
         self.assertTrue(any(e["category"] == "schema_validation" for e in errors))
         self.assertNotIn("private lexical form", repr(errors))
 
+    def test_non_utc_timestamp_is_rejected(self):
+        record = valid_record()
+        record["reviewed_at_utc"] = "2026-12-13T10:00:00+03:00"
+        summary, errors = validate_decisions([record], SCHEMA)
+        self.assertEqual(summary["valid_unique_decisions"], 0)
+        self.assertTrue(errors)
+
     def test_invalid_hash_is_rejected(self):
         record = valid_record()
         record["source_record_hash"] = "not-a-sha256"

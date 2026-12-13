@@ -137,9 +137,6 @@ for table in table_names:
                                     if candidate and candidate in TARGETS:
                                         stat["target_member_occurrences"]+=1
                                         target_members[name].add(candidate)
-                            row_target_fields.add(name)
-                            row_target_fields.add(name)
-                                    row_target_fields.add(name)
                                         row_target_fields.add(name)
                         elif name.casefold() in member_field_names:
                             for member in value:

@@ -65,7 +65,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 
 ## Safety state
 
-- This research branch has made no changes to `main`. The latest GitHub comparison checkpoint (research head `bbcdaff9`, main base `0ce5e3fd`) reports 983 commits ahead and 20 behind `main`; the branches remain intentionally divergent. No rebase, merge or production change was performed by this workflow.
+- This research branch has made no changes to `main`. The GitHub branch-isolation checkpoint at research head `d435a2b6` and main base `0ce5e3fd` reported 990 commits ahead and 20 behind `main`; the branches remain intentionally divergent. No rebase, merge or production change was performed by this workflow.
 - This research work has not modified the live website or production vocabulary. The separate Boku Pulse theme change on `main` is outside this research branch.
 - No raw private dataset files have been committed to the public Boku repository.
 - No dataset changes have been merged or published.
@@ -642,7 +642,7 @@ Historical checkpoint note: at the time of this entry, the duplicate-preservatio
 Historical research completion checkpoint: **71%**. This is a planning estimate, not a record-coverage percentage. Human/legal decisions, content review, final current-version graph verification and consolidated reporting remain outstanding. No production import, merge, deployment or `main` modification is authorized.
 
 
-Semantic duplicate-preservation standalone verification passed in run `49061474221`: zero schema failures, 32,264 locator/hash review items, 658,942 review-only assertions preserved, and 3,122,884 candidate assertions unchanged. The updated semantic report is in `docs/LINGUABASE_SEMANTIC_DUPLICATE_PRESERVATION_2026-12-13.md`. The integrated rerun `49061565381` is still running to verify graph aggregation and final relation-pair comparisons with the newly retained review-only edges.
+Semantic duplicate-preservation standalone verification passed in run `49061474221`: zero schema failures, 32,264 locator/hash review items, 658,942 review-only assertions preserved, and 3,122,884 candidate assertions unchanged. The updated semantic report is in `docs/LINGUABASE_SEMANTIC_DUPLICATE_PRESERVATION_2026-12-13.md`. Historical checkpoint note: the integrated rerun `49061565381` was still running when this paragraph was first written; it subsequently passed graph aggregation, endpoint and relation-pair comparisons, and aggregate artifact upload. See the latest integrated reconciliation milestone below.
 
 
 ## Duplicate-preserving semantic normalization checkpoint (2026-12-13)

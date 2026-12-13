@@ -48,3 +48,8 @@ No automated result can substitute for these decisions. They remain visible in t
 All ten automated research-completion gates pass at this snapshot. This means the research pipeline, analysis, reconciliation, privacy controls and reporting are complete enough to hand over for controlled human/legal/product review. It does **not** mean all queued source rows have been linguistically reviewed, that source data is rights-cleared, or that Boku is production-ready.
 
 The overall project progress estimate therefore remains separate from automated research-gate completion. See `docs/DATASET_INTEGRATION_PROGRESS_2026-12-12.md` for the project-level estimate and `docs/DATASET_RESEARCH_COMPLETION_CRITERIA_2026-12-13.md` for the separate approval states.
+
+
+## Additional local-output safety check (2026-12-13)
+
+The local lexical graph builder and aggregate graph auditor now reject output paths that resolve to any normalized input JSONL, including hard-link aliases. Regression coverage passed in workflow 49070910811: 20 candidate graph tests and 11 aggregate audit tests. This supplements the private-review validator's separate input/schema overwrite protection. These safeguards preserve research inputs and do not imply source-row or product approval.

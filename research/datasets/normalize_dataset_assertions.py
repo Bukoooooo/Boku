@@ -16,6 +16,10 @@ try:
     from research.datasets.audit_relation_pair_hashes import pair_record
 except ModuleNotFoundError:
     from audit_relation_pair_hashes import pair_record
+try:
+    from research.datasets.source_export_policy import jsonl_export_allowed
+except ModuleNotFoundError:
+    from source_export_policy import jsonl_export_allowed
 
 REPO = "Gwizdo/Boku-Datasets"
 TOKEN = os.environ.get("HF_TOKEN")
@@ -204,10 +208,6 @@ def flag_review(dataset, path, row_no, raw, reason):
         "source_record_hash":stable_hash(raw),
         "reason":reason,"status":"needs_review"
     })
-
-def jsonl_export_allowed(dataset_id, allow_osl_catvar=False):
-    """CatVar JSONL is blocked until OSL-1.1 release review is explicitly approved."""
-    return dataset_id != "catvar" or allow_osl_catvar
 
 def emit(assertion):
     error=next(schema_validator.iter_errors(assertion),None)

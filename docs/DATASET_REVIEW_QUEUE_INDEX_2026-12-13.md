@@ -34,3 +34,6 @@ The aggregate queue metrics, exact duplicate-payload classifications, clue-tier 
 
 
 Etymology-DB's 29 Boku-scoped relation labels, conservative direction rules, structural group-node treatment, and unresolved `has_prefix_with_root` ambiguity are documented in `docs/ETYMOLOGY_DB_RELATION_TAXONOMY_AUDIT_2026-12-13.md`.
+
+
+Dataset direct-lineage groups and shared upstream dependencies are mapped in `docs/DATASET_LINEAGE_DEPENDENCY_MAP_2026-12-13.md`. This distinguishes same-lineage exports (MorphyNet/Fixie/UniMorph derivations) from separate but Wiktionary-dependent resources (MorphoSeg and Etymology-DB).

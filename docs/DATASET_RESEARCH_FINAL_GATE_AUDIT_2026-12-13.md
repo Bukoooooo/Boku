@@ -76,4 +76,11 @@ The older integrated run 49061565381 cited in the original gate table has been s
 
 The new artifacts were downloaded and inspected. The integrated graph contains 4,628,037 unique edges, 3,973,513 candidate and 654,524 review-only, with zero accepted/rejected. The clue preview contains 60,097 pending bundles, 17,176 locator/hash-only review items and zero schema failures. The group preview has zero schema failures and zero structural review-queue items, but all group records remain `needs_review` and audience review remains pending. Artifact manifests, contents and digests are recorded in [the detailed checkpoint report](LINGUABASE_PREVIEW_AND_RECONCILIATION_2026-12-13.md).
 
-The fresh branch compare is 1,137 commits ahead and 29 behind `main`; branch isolation remains intact. This supersedes the earlier note that run 49072205902 was still pending. The automated checkpoint is successful, but no human review, licensing clearance, product approval or production authorization is implied.
+At the latest compare after the documentation refresh, the research branch is 1,147 commits ahead and 29 behind `main`; branch isolation remains intact. This supersedes the earlier note that run 49072205902 was still pending. The automated checkpoint is successful, but no human review, licensing clearance, product approval or production authorization is implied.
+
+
+## Review register and queue-index refresh (2026-12-13)
+
+The locator/hash-only queue index, detailed triage, human-review action register, group-resource normalization audit and progress report were refreshed after the latest previews. The queue index now cites clue preview run 49076414445 and group preview run 49076419049; integrated graph evidence cites 49076355475. The latest group resource total is 465,485 distinct resources, with the 125,355 category-group total partitioned into core/full/loose tiers rather than counted three times. All clue bundles and group resources remain pending human/audience review. The detailed artifact contents and ZIP digests remain in `docs/LINGUABASE_PREVIEW_AND_RECONCILIATION_2026-12-13.md`.
+
+The final branch compare after these documentation-only commits is 1,147 ahead and 29 behind `main`. No merge, rebase, deployment, production import or `main` write occurred. This does not change any rights, editorial or product-owner decision status.

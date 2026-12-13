@@ -235,8 +235,9 @@ def emit(assertion):
     if write_jsonl:
         if aid in seen_ids:
             issues["duplicate_assertion_id"] += 1
-            return
-        seen_ids.add(aid)
+            write_jsonl = False
+        else:
+            seen_ids.add(aid)
     dataset_id = assertion["source"]["dataset_id"]
     assertion_kind = assertion["assertion_kind"]
     counts[dataset_id + ":" + assertion_kind] += 1

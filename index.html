@@ -415,11 +415,8 @@ header .header-word-search input{width:100%}
  .mobile-header-top .brand img{width:42px;height:42px}
  .mobile-header-top h1{font-size:20px;line-height:1.15}
  header p{display:block;margin:3px 0 0;font-size:10px;line-height:1.25}
- .mobile-header-search{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;min-height:34px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font-size:12px;font-weight:700}
- .mobile-header-search svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
  header .header-word-search{display:none}
 }
-@media(min-width:601px){.mobile-header-search{display:none}}
 
 /* Focused Prefix and Suffix practice selection */
 .practice-back-row{display:flex;justify-content:flex-start;margin:0 0 10px}.practice-back-row button{min-height:38px;padding:7px 12px;font-size:14px}.practice-progress{margin:4px 0 10px}.practice-progress .tag{display:inline-block;margin-bottom:5px}#practiceCategoryGrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:7px}#practiceCategoryGrid .practice-category-card{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;min-width:0;min-height:54px;padding:9px 12px;text-align:left;cursor:pointer}#practiceCategoryGrid .practice-category-card .morph-form{font-size:18px;line-height:1.2;overflow-wrap:anywhere}#practiceCategoryGrid .practice-category-card .tag{flex:0 0 auto;font-size:11px;padding:3px 7px}@media(max-width:600px){#practiceCategoryGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#practiceCategoryGrid .practice-category-card{min-height:48px;padding:8px 9px;gap:6px}#practiceCategoryGrid .practice-category-card .morph-form{font-size:16px}#practiceCategoryGrid .practice-category-card .tag{font-size:10px;padding:2px 6px}}
@@ -1958,7 +1955,6 @@ body.layout-hybrid #addWordAction{
   body.layout-hybrid>header .mobile-header-top{grid-column:1;grid-row:1}
   body.layout-hybrid>header .brand img{width:38px;height:38px}
   body.layout-hybrid>header .brand h1{font-size:19px}
-  body.layout-hybrid>header .mobile-header-search{display:inline-flex}
   body.layout-hybrid>header .settings-toggle{grid-column:2;grid-row:1}
   body.layout-hybrid>header p{
     grid-column:1 / -1;
@@ -2201,7 +2197,7 @@ body.layout-hybrid>header #settingsToggle .settings-icon{
 
 </style></head>
 <body>
-<header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><button type="button" id="mobileHeaderSearch" class="mobile-header-search" aria-label="Search words"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span>Search</span></button></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
+<header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
 <button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="headerControls"><span class="settings-icon" aria-hidden="true">⚙</span><span>Settings</span></button><div id="settingsBackdrop" class="settings-backdrop hidden"></div><section id="headerControls" class="header-controls hidden" aria-label="Settings">
  <div class="settings-modal-heading"><strong>Settings</strong><button id="settingsClose" type="button" aria-label="Close settings">×</button></div>
  <div class="field"><label for="voice">Audio voice</label><select id="voice"><option value="">Default English voice</option></select></div>
@@ -5524,11 +5520,9 @@ if ('serviceWorker' in navigator) {
 <script>
 (function(){
  const bar=document.getElementById('mobileBottomNav');
- const headerSearch=document.getElementById('mobileHeaderSearch');
  const panel=document.getElementById('mobileMorePanel');
  const more=document.getElementById('mobileMoreToggle');
  if(!bar||!panel||!more)return;
- if(headerSearch)headerSearch.addEventListener('click',()=>{const browse=document.getElementById('tabBrowse');if(browse)browse.click();bar.querySelectorAll('button[data-target]').forEach(b=>b.classList.toggle('active',b.dataset.target==='tabBrowse'));more.classList.remove('active');closeMore();});
  function closeMore(){panel.classList.add('hidden');more.setAttribute('aria-expanded','false')}
  const settingsPage=document.getElementById('mobileSettingsPage');
  const settingsMount=document.getElementById('mobileSettingsMount');

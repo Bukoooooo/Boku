@@ -26,9 +26,10 @@ test('desktop layout options remain available outside the mobile workspace', () 
 });
 
 
-test('MobileLayOut101 restores the bottom Study Tools dock', () => {
-  assert.match(html, /#layoutSidePanel\.layout-side-panel\{[\s\S]*?position:fixed!important[\s\S]*?bottom:[\s\S]*?z-index:120!important/, 'Study Tools are available in a fixed mobile bottom dock');
-  assert.match(html, /#layoutSidePanel \.side-panel-card button\{[\s\S]*?white-space:nowrap!important/, 'bottom tool actions remain horizontally accessible');
+test('MobileLayOut101 keeps the Study Tools side panel hidden and uses the dedicated bottom navigation', () => {
+  assert.match(html, /#layoutSidePanel,\.layout-side-panel\{display:none!important\}/, 'the redundant Study Tools side panel stays hidden');
+  assert.match(html, /<nav id="mobileBottomNav" class="mobile-bottom-nav"/, 'the dedicated mobile navigation bar is present');
+  assert.match(html, /#mobileBottomNav\.mobile-bottom-nav\{[\s\S]*?position:fixed!important[\s\S]*?bottom:0!important/, 'the bottom navigation is fixed to the phone viewport');
 });
 
 

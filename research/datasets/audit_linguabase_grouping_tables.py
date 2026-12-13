@@ -86,6 +86,7 @@ for table in table_names:
         rating_value_counts=Counter()
         row_hashes=set()
         table_metrics=Counter()
+        subset_metrics=Counter()
         duplicate_rows=0
         row_no=0
         for batch in pf.iter_batches(batch_size=5000):
@@ -192,6 +193,34 @@ for table in table_names:
                             stat["target_member_occurrences"]+=1
                             target_members[name].add(candidate)
                             row_target_fields.add(name)
+                if table=="categories":
+                    full_members,full_status=parse_serialized_members(raw_row.get("members"))
+                    expected=raw_row.get("n_members")
+                    if full_members is not None and isinstance(expected,int) and len(full_members)!=expected:
+                        full_members=None
+                    if full_members is not None:
+                        full_set={norm(x) for x in full_members}
+                        for tier_name in ("members_core","members_loose"):
+                            tier_members,tier_status=parse_serialized_members(raw_row.get(tier_name))
+                            if tier_members is None:
+                                continue
+                            outside=[x for x in tier_members if norm(x) not in full_set]
+                            if outside:
+                                subset_metrics[f"{tier_name}_rows_not_subset"]+=1
+                                subset_metrics[f"{tier_name}_members_not_in_full"]+=len(outside)
+                                review_items.append({"dataset_id":"linguabase","source_file":path,
+                                  "source_record_locator":f"row:{row_no}","source_record_hash":rh,
+                                  "reason":f"{tier_name} contains members absent from the validated full members list.",
+                                  "field":tier_name,"outside_member_count":len(outside),"status":"needs_review"})
+                            else:
+                                subset_metrics[f"{tier_name}_rows_validated"]+=1
+                                stat=field_stats[tier_name]
+                                for member in tier_members:
+                                    candidate=norm(member)
+                                    if candidate and candidate in TARGETS:
+                                        stat["target_member_occurrences"]+=1
+                                        target_members[tier_name].add(candidate)
+                                        row_target_fields.add(tier_name)
                 for field_name in row_target_fields:
                     field_stats[field_name]["target_member_rows"]+=1
                 if row_target_fields:
@@ -208,7 +237,7 @@ for table in table_names:
             "table":table,"path":path,"size_bytes":os.path.getsize(local),
             "sha256":file_sha(local),"rows":pf.metadata.num_rows,
             "columns":list(field_types),"field_stats":field_stats,
-            "table_metrics":dict(table_metrics),
+            "table_metrics":dict(table_metrics),"subset_metrics":dict(subset_metrics),
             "metadata_value_counts":{name:dict(counts) for name,counts in metadata_counts.items()},
             "rating_value_counts":dict(rating_value_counts),
             "duplicate_full_rows":duplicate_rows,
@@ -235,6 +264,8 @@ for r in results:
     lines += [f"## {r['table']}",f"- File: {r['path']}",f"- Rows: {r['rows']:,}",f"- Duplicate full rows: {r['duplicate_full_rows']:,}","- Columns:"]
     for name,stat in r["field_stats"].items():
         lines.append(f"  - {name}: {stat}")
+    if r.get("subset_metrics"):
+        lines.append(f"- Subset reconciliation: {r['subset_metrics']}")
     if r["metadata_value_counts"]:
         compact={}
         for field,counts in r["metadata_value_counts"].items():

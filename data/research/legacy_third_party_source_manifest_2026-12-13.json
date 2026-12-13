@@ -33,9 +33,11 @@
       "notes": [
         "Repository-level MIT licence is verified.",
         "README says the data were repackaged from files uploaded to Dropbox; verify rights in the corpus itself before redistribution.",
-        "Attribution and notice should identify both repositories and the repackaging chain."
+        "Attribution and notice should identify both repositories and the repackaging chain.",
+        "Additional upstream generator audit found the Tushar source code builds records from nltk.corpus.wordnet and an untracked words.txt input. The exact Dropbox archive and historical generation environment remain unverified."
       ],
-      "notice_status": "present"
+      "notice_status": "present",
+      "data_lineage_evidence": "Pinned README states that its JSON files are output files from Tushar Dictionary and identifies the Dropbox archive. Tushar's pinned data_maker.py derives definitions, examples, synonyms, antonyms and hypernym context from nltk.corpus.wordnet. The exact generated archive bytes, NLTK runtime/corpus version, and source of words.txt are not pinned. The Simple English Dictionary repository's MIT licence covers its repository distribution/code declaration but does not independently establish rights in the WordNet-derived corpus."
     },
     {
       "id": "tushar_dictionary",
@@ -49,9 +51,36 @@
       "rights_status": "data_chain_rights_confirmation_required",
       "notes": [
         "Repository-level MIT licence is verified.",
-        "The provenance and rights of all dictionary entries in the Dropbox-origin corpus still require confirmation."
+        "The provenance and rights of all dictionary entries in the Dropbox-origin corpus still require confirmation.",
+        "Pinned data_maker.py generates dictionary records from nltk.corpus.wordnet via wn.synsets(word), including definitions, POS, hypernym context, examples, synonyms and antonyms. It reads words.txt, which is absent from the reviewed repository tree.",
+        "NLTK's pinned current data registry identifies its default wordnet package as Princeton WordNet 3.0. This supports a likely WordNet 3.0 data dependency, but the Tushar repository does not pin NLTK or the generation-time corpus archive, so exact historical corpus identity remains unverified.",
+        "The Dropbox data.7z archive is referenced in the source code and repackaging README, but its bytes and hash were not independently verified. Keep the entire dictionary data chain gated."
       ],
-      "notice_status": "present"
+      "notice_status": "present",
+      "generator_script": "https://github.com/tusharlock10/Dictionary/blob/feb3a96c0c32c82bf24d633f628e18839d88a3e6/data_maker.py",
+      "generator_evidence": "The pinned data_maker.py imports nltk.corpus.wordnet as wn, reads an external local words.txt file, then calls wn.synsets(word) and derives definitions, POS, hypernym context, examples, synonyms and antonyms from the returned synsets/lemmas. The pinned repository tree does not contain words.txt, a generated data directory, requirements/lockfile, or a pinned NLTK corpus version. dictionary.py separately downloads data.7z from the Dropbox URL when local data files are absent. Thus the code establishes a WordNet-backed generation method, but not the exact historical NLTK/WordNet corpus build or source of the input word list.",
+      "data_dependencies": [
+        {
+          "id": "nltk_default_wordnet_corpus",
+          "repository": "https://github.com/nltk/nltk_data",
+          "registry_revision": "550b6625bcef1f2abff2ff770a5a0d272c9c6b2a",
+          "registry_path": "index.xml",
+          "package_id": "wordnet",
+          "package_version": "3.0",
+          "package_url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip",
+          "package_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+          "copyright": "WordNet 3.0 Copyright 2006 by Princeton University. All rights reserved.",
+          "license": "Princeton University WordNet license",
+          "evidence": "The pinned NLTK data registry lists package id wordnet as version 3.0 and gives the Princeton WordNet 3.0 copyright/licence declaration. This is current registry evidence for the default NLTK corpus identity, not proof that this exact archive hash was used when Tushar generated the Dropbox data."
+        }
+      ],
+      "external_data_archive": {
+        "url": "https://www.dropbox.com/s/qjdgnf6npiqymgs/data.7z?dl=1",
+        "referenced_by": "Tushar Dictionary dictionary.py and Simple English Dictionary README",
+        "archive_sha256": null,
+        "verification_status": "not_independently_verified",
+        "note": "The reviewed GitHub source references the Dropbox archive, but the archive bytes and generation-time contents were not independently retrieved or hashed in this audit."
+      }
     },
     {
       "id": "pysyllables",

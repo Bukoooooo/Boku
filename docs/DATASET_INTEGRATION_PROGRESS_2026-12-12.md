@@ -791,3 +791,8 @@ Extended the batch verifier with an optional `--source-queue` mode. In addition 
 ## Strict private batch directory boundary (2026-12-13)
 
 The private batch verifier now rejects symlinked manifests/batch files, unexpected files and subdirectories. A valid handoff directory must contain exactly the manifest plus the batch files enumerated by it. This avoids silently including unrelated private artifacts or following paths outside the prepared directory. The updated verifier workflow [49084338342](https://github.com/Bukoooooo/Boku/actions/runs/49084338342) passed all 10 tests, including the new filesystem-boundary cases. The source queue and generated batch files remain private; no review queue was processed and no content decision was made. Overall project estimate remains **80%**.
+
+
+## Private decision-to-source queue binding (2026-12-13)
+
+Extended `validate_private_review_decisions.py` with optional `--source-queue` validation. When enabled, each decision must match an exact dataset/version/file/row-locator/source-hash tuple from the original private queue. Unqueued locators, changed hashes and duplicate source-row identities in the source queue are rejected. The validator still emits aggregate-only summaries; no source identifiers, rationale or lexical payloads are published. Regression coverage includes direct function checks and CLI rejection of a changed source hash. Workflow [49084443055](https://github.com/Bukoooooo/Boku/actions/runs/49084443055) passed all 20 private decision tests. This guards against fabricated or stale decision references; it does not validate the linguistic truth of a reviewer's conclusion. No private queue was processed and no human decisions were created. Overall project estimate remains **80%**.

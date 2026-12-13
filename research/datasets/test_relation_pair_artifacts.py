@@ -1,0 +1,42 @@
+import unittest
+from research.datasets.compare_relation_pair_artifacts import compare
+
+H1="a"*64
+H2="b"*64
+H3="c"*64
+
+class RelationArtifactComparisonTests(unittest.TestCase):
+    def test_overlap_is_reported_without_claiming_equivalence(self):
+        general={
+            "hash_algorithm":"sha256","source_revision":"rev",
+            "typed_pair_hashes_by_source":{"morphynet":[H1,H2]},
+            "endpoint_pair_hashes_by_source":{"morphynet":[H2,H3]}
+        }
+        etymology={
+            "hash_algorithm":"sha256","english_to_english_only":True,
+            "source_commit":"commit","typed_pair_hashes":[H1],
+            "endpoint_pair_hashes":[H3]
+        }
+        report=compare(general,etymology)["comparison_by_general_source"]["morphynet"]
+        self.assertEqual(report["typed_pair_overlap"],1)
+        self.assertEqual(report["endpoint_pair_overlap"],1)
+        self.assertEqual(report["endpoint_pair_jaccard"],0.5)
+
+    def test_rejects_non_english_scoped_artifact(self):
+        general={"hash_algorithm":"sha256","typed_pair_hashes_by_source":{},
+                 "endpoint_pair_hashes_by_source":{}}
+        etymology={"hash_algorithm":"sha256","english_to_english_only":False,
+                   "typed_pair_hashes":[],"endpoint_pair_hashes":[]}
+        with self.assertRaises(ValueError):
+            compare(general,etymology)
+
+    def test_rejects_malformed_hashes(self):
+        general={"hash_algorithm":"sha256","typed_pair_hashes_by_source":{"x":["not-a-hash"]},
+                 "endpoint_pair_hashes_by_source":{"x":[]}}
+        etymology={"hash_algorithm":"sha256","english_to_english_only":True,
+                   "typed_pair_hashes":[],"endpoint_pair_hashes":[]}
+        with self.assertRaises(ValueError):
+            compare(general,etymology)
+
+if __name__ == "__main__":
+    unittest.main()

@@ -277,9 +277,12 @@ def main():
                 raw={"word":word,"axis":axis,"opposites":items}
                 rh=row_hash(raw)
                 key=(norm(word),norm(axis))
-                if key in dup_antonyms:
-                    review.append(review_item(path,row_no,raw,"duplicate_word_axis_key_with_conflicting_antonym_lists",rh))
-                    counts["duplicate_rows_skipped"]+=1; continue
+                duplicate_key=key in dup_antonyms
+                review_reason=None
+                if duplicate_key:
+                    review_reason="duplicate_word_axis_key_with_conflicting_antonym_lists"
+                    review.append(review_item(path,row_no,raw,review_reason,rh))
+                    counts["duplicate_rows_preserved_review_only"]+=1
                 if not norm(axis):
                     review.append(review_item(path,row_no,raw,"empty_antonym_axis",rh)); continue
                 local_seen=set()
@@ -298,16 +301,25 @@ def main():
                     if norm(obj) in local_seen:
                         review.append(review_item(path,row_no,raw,"duplicate_antonym_within_source_row",rh)); continue
                     local_seen.add(norm(obj))
+                    status,_=semantic_review_status(review_reason)
                     source_fields={"word":word,"axis":axis,"opposite_token":token,
-                      "strength_rating":rating,"rank":rank,"list_length":len(items),"source_tier":"core"}
+                      "strength_rating":rating,"rank":rank,"list_length":len(items),"source_tier":"core",
+                      "duplicate_source_key":duplicate_key}
                     assertion,_=make_assertion("semantic_relation",word,path,row_no,raw,source_fields,
                       object_form=obj.strip(),relation={"relation_type":"antonym","direction":"symmetric",
                       "semantic_label":str(axis).strip()},
-                      warning="Axis-specific antonym and strength rating are source model estimates; rating and order are preserved.",record_hash=rh)
+                      warning="Axis-specific antonym and strength rating are source model estimates; rating and order are preserved.",
+                      record_hash=rh,validation_status=status,review_reason=review_reason)
                     if validate(assertion,path,failures):
                         counts["antonym_assertions"]+=1; assertion_counts["antonym"]+=1
+                        if status!="candidate":
+                            counts["review_only_assertions"]+=1
+                            assertion_counts["antonym_review_only"]+=1
                         write_local_semantic_assertion(assertion,jsonl,jsonl_counts)
-        reports["antonyms"]={**antonym_meta,**dict(counts),"duplicate_keys_skipped":len(dup_antonyms)}
+        reports["antonyms"]={**antonym_meta,**dict(counts),
+          "duplicate_keys_preserved_review_only":len(dup_antonyms),
+          "duplicate_rows_preserved_review_only":antonym_meta["duplicate_rows"]}
+    
     def process_sense_associations():
         path=SOURCE_PATHS["sense_associations"]; pf=pq.ParquetFile(fetch(path)); row_no=0
         counts=Counter()

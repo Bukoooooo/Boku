@@ -313,6 +313,36 @@ class PrivateReviewDecisionTests(unittest.TestCase):
             self.assertEqual(schema_path.read_text(encoding="utf-8"), original_schema)
 
 
+    def test_cli_refuses_to_overwrite_source_queue(self):
+        record = valid_record()
+        queue_record = {
+            "dataset_id": record["dataset_id"],
+            "dataset_version": record["dataset_version"],
+            "source_file": record["source_file"],
+            "source_record_locator": record["source_record_locator"],
+            "source_record_hash": record["source_record_hash"],
+            "status": "needs_review",
+            "reason_code": "DUPLICATE_KEY",
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            decisions = root / "decisions.jsonl"
+            queue = root / "queue.json"
+            decisions.write_text(json.dumps(record) + "\n", encoding="utf-8")
+            queue.write_text(json.dumps([queue_record]), encoding="utf-8")
+            original = queue.read_bytes()
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    "research/datasets/validate_private_review_decisions.py",
+                    str(decisions), "--source-queue", str(queue),
+                    "--summary", str(queue),
+                ],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(queue.read_bytes(), original)
+
     def test_cli_refuses_hard_link_output_collisions(self):
         record = valid_record()
         with tempfile.TemporaryDirectory() as directory:

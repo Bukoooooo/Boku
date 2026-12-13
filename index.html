@@ -2327,6 +2327,25 @@ body.layout-hybrid>header #settingsToggle .settings-icon{
  #wordToolbar .browse-alphabet button.alphabet-all{flex-basis:38px;width:38px;min-width:38px}
 }
 
+
+
+/* Unified mobile navigation: keep every destination in the header and remove duplicate lower panels. */
+@media(max-width:600px){
+ body{padding-bottom:env(safe-area-inset-bottom)!important}
+ header .header-nav{display:block!important;position:static!important;top:auto!important;width:100%;max-width:none;margin:8px 0 0!important;padding:8px 0 2px!important;border-top:1px solid var(--line);background:transparent;overflow:visible!important}
+ header .header-nav .navtabs-main{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:center!important;gap:6px!important;width:100%;min-width:0;overflow-x:auto!important;overflow-y:hidden!important;padding:2px 1px 7px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+ header .header-nav .navtabs-main::-webkit-scrollbar{display:none}
+ header .header-nav .navtabs-main button,
+ header .header-nav .navtabs-main .hybrid-hidden-nav-control{display:inline-flex!important;flex:0 0 auto!important;align-items:center;justify-content:center;width:auto!important;min-width:0!important;min-height:38px!important;max-width:none!important;margin:0!important;padding:8px 11px!important;border-radius:10px;white-space:nowrap!important;text-align:center;font-size:12px!important;line-height:1.2}
+ header .header-nav #tabCheat{order:0!important}
+ header .header-nav #addToggle{margin-left:0!important}
+ header .settings-toggle{display:inline-flex!important;align-items:center;justify-content:center;min-height:34px;margin:6px 0 0 auto;padding:6px 10px;font-size:12px}
+ #settingsToggle{display:inline-flex!important}
+ #mobileBottomNav,#mobileMorePanel,#mobileSettingsPage{display:none!important}
+ .mobile-bottom-nav,.mobile-more-panel,.mobile-settings-page{display:none!important}
+ #layoutSidePanel,.layout-side-panel{display:none!important}
+ body.layout-hybrid>.layout-side-panel{display:none!important}
+}
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
@@ -5625,97 +5644,6 @@ if ('serviceWorker' in navigator) {
 
 <script src="./browse-topics.js"></script>
 <script src="./novel-library.js"></script>
-
-<nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile navigation">
- <button type="button" data-target="tabWords" class="active" aria-label="Home"><span class="nav-icon">⌂</span><span>Home</span></button>
- <button type="button" data-target="tabTopics" aria-label="Vocabulary Topics"><span class="nav-icon">▦</span><span>Topics</span></button>
- <button type="button" data-target="tabBrowse" aria-label="Browse"><span class="nav-icon">⌕</span><span>Browse</span></button>
- <button type="button" data-target="tabPartPractice" aria-label="Suffix and Prefix Practice List"><span class="nav-icon">✎</span><span>Practice</span></button>
- <button type="button" id="mobileMoreToggle" aria-expanded="false" aria-controls="mobileMorePanel"><span class="nav-icon">☰</span><span>More</span></button>
-</nav>
-<section id="mobileSettingsPage" class="mobile-settings-page" aria-hidden="true" aria-label="Settings">
- <div class="mobile-settings-header">
-  <button type="button" id="mobileSettingsClose" class="mobile-settings-close" aria-label="Close settings">← Back</button>
-  <h2>Settings</h2>
-  <span class="mobile-settings-spacer"></span>
- </div>
- <div id="mobileSettingsMount" class="mobile-settings-mount"></div>
-</section>
-<div class="mobile-more-panel hidden" id="mobileMorePanel" aria-label="More navigation">
- <button type="button" data-target="settingsToggle" class="more-settings">⚙ Settings</button>
- <button type="button" data-target="tabReading">Reading Library</button>
- <button type="button" data-target="tabCollections">My Collections</button>
- <button type="button" data-target="tabBuild">Prefixes &amp; Suffixes</button>
- <button type="button" data-target="tabTransform">Spelling Transformations</button>
- <button type="button" data-target="tabCheat">Spelling Rules and Explanations</button>
- <button type="button" data-target="addToggle" class="primary">＋ Add Word</button>
-</div>
-<script>
-(function(){
- const bar=document.getElementById('mobileBottomNav');
- const panel=document.getElementById('mobileMorePanel');
- const more=document.getElementById('mobileMoreToggle');
- if(!bar||!panel||!more)return;
- function closeMore(){panel.classList.add('hidden');more.setAttribute('aria-expanded','false')}
- const settingsPage=document.getElementById('mobileSettingsPage');
- const settingsMount=document.getElementById('mobileSettingsMount');
- const settingsClose=document.getElementById('mobileSettingsClose');
- const settingsControls=document.getElementById('headerControls');
- const settingsOriginalParent=settingsControls?.parentNode;
- const settingsOriginalNext=settingsControls?.nextSibling;
- function openMobileSettings(){
-  closeMore();
-  const toggle=document.getElementById('settingsToggle');
-  if(toggle)toggle.click();
-  const close=document.getElementById('settingsClose');
-  if(close)close.focus();
- }
- function closeMobileSettings(){
-  if(!settingsPage||!settingsControls)return;
-  settingsPage.classList.remove('open');
-  settingsPage.setAttribute('aria-hidden','true');
-  document.body.classList.remove('mobile-settings-open');
-  if(settingsOriginalParent)settingsOriginalParent.insertBefore(settingsControls,settingsOriginalNext);
-  settingsControls.classList.add('hidden');
-  if(more)more.focus();
- }
- if(settingsClose)settingsClose.addEventListener('click',closeMobileSettings);
- function activate(id){
-  if(id==='settingsToggle'){openMobileSettings();return;}
-  const target=document.getElementById(id);
-  if(!target)return;
-  closeMore();
-  target.click();
-  if(['tabWords','tabTopics','tabBrowse','tabPartPractice'].includes(id)){
-   bar.querySelectorAll('button[data-target]').forEach(b=>b.classList.toggle('active',b.dataset.target===id));
-   more.classList.remove('active');
-  }else if(id!=='settingsToggle'){
-   bar.querySelectorAll('button[data-target]').forEach(b=>b.classList.remove('active'));
-   more.classList.add('active');
-  }
- }
- bar.querySelectorAll('button[data-target]').forEach(b=>b.addEventListener('click',()=>activate(b.dataset.target)));
- panel.querySelectorAll('button[data-target]').forEach(b=>b.addEventListener('click',()=>activate(b.dataset.target)));
- more.addEventListener('click',()=>{
-  const opening=panel.classList.contains('hidden');
-  panel.classList.toggle('hidden',!opening);
-  more.setAttribute('aria-expanded',String(opening));
-  more.classList.toggle('active',opening);
- });
- document.addEventListener('click',e=>{
-  if(!panel.contains(e.target)&&!bar.contains(e.target))closeMore();
- });
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(settingsPage?.classList.contains('open'))closeMobileSettings();else closeMore()}});
- ['tabWords','tabTopics','tabBrowse','tabPartPractice'].forEach(id=>{
-  const el=document.getElementById(id);
-  if(el)el.addEventListener('click',()=>{
-   bar.querySelectorAll('button[data-target]').forEach(b=>b.classList.toggle('active',b.dataset.target===id));
-   more.classList.remove('active');
-  });
- });
-})();
-</script>
-
 
 </body></html>
 

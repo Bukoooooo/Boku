@@ -182,7 +182,22 @@
       ],
       "notice_status": "present",
       "generation_script": "https://github.com/mewo2/syllpos/blob/768ded57432b8f1724fa42f7b851b73bcfbf7456/generate.py",
-      "generation_evidence": "Pinned generate.py imports nltk.corpus.brown and pronouncing, calls pronouncing.init_cmu(), uses pronouncing.pronunciations for syllable counts, and uses brown.tagged_words() for POS-tagged forms. The repository has no dependency lockfile or explicit versions for NLTK, the Brown corpus package, or pronouncing; exact generation inputs and dependency versions are therefore not fully reproducible from this snapshot."
+      "generation_evidence": "Pinned generate.py imports nltk.corpus.brown and pronouncing, calls pronouncing.init_cmu(), uses pronouncing.pronunciations for syllable counts, and uses brown.tagged_words() for POS-tagged forms. The repository has no dependency lockfile or explicit versions for NLTK, the Brown corpus package, or pronouncing; exact generation inputs and dependency versions are therefore not fully reproducible from this snapshot. The NLTK data registry at pinned revision 550b6625bcef1f2abff2ff770a5a0d272c9c6b2a separately identifies its current brown package (Brown Corpus; W. N. Francis and H. Kucera; SHA-256 9b275f9b3b95d7bd66ccfb7cd259f445a13bbe5d1f4107aba09fd3e8364bafa6) with a non-commercial-use declaration. This is a current registry corroboration only and is not evidence that this exact archive or runtime was used by the historical syllpos generator.",
+      "data_dependencies": [
+        {
+          "id": "nltk_brown_corpus_registry_package",
+          "repository": "https://github.com/nltk/nltk_data",
+          "registry_revision": "550b6625bcef1f2abff2ff770a5a0d272c9c6b2a",
+          "registry_path": "index.xml",
+          "package_id": "brown",
+          "package_name": "Brown Corpus",
+          "author": "W. N. Francis and H. Kucera",
+          "package_url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/brown.zip",
+          "package_sha256": "9b275f9b3b95d7bd66ccfb7cd259f445a13bbe5d1f4107aba09fd3e8364bafa6",
+          "license_declaration": "May be used for non-commercial purposes.",
+          "evidence_scope": "Current NLTK registry package identity and checksum only; not proof of the exact Brown archive or NLTK runtime used to generate syllpos wordlists."
+        }
+      ]
     },
     {
       "id": "wordnet_db",

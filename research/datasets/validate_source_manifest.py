@@ -24,6 +24,16 @@ UNIMORPH_FEATURE_LINEAGES={
     "inflection_paradigms":"unimorph-english-inflection",
     "segmentation":"unimorph-english-segmentation",
 }
+EXPECTED_LICENCES={
+    "catvar":"Open Software License 1.1",
+    "fixie":"CC BY-SA 3.0",
+    "etymology_db":"CC BY-SA 3.0 for data; Apache 2.0 for code",
+    "linguabase":"CC0 1.0 Universal",
+    "morphoseg":"CC BY-SA 3.0",
+    "morphynet":"CC BY-SA 3.0",
+    "open_english_wordnet":"CC BY 4.0",
+    "unimorph":"CC BY-SA 3.0",
+}
 EXPECTED_LICENCE_IDS={
     "catvar":"OSL-1.1",
     "fixie":"CC-BY-SA-3.0",
@@ -72,6 +82,8 @@ def validate_manifest(data):
                 errors.append(f"{sid}: missing required {field}.")
         if sid in EXPECTED_LICENCE_IDS and source.get("licence_id")!=EXPECTED_LICENCE_IDS[sid]:
             errors.append(f"{sid}: licence_id differs from the reviewed source licence declaration.")
+        if sid in EXPECTED_LICENCES and source.get("licence")!=EXPECTED_LICENCES[sid]:
+            errors.append(f"{sid}: licence description differs from the reviewed source licence declaration.")
         if not isinstance(source.get("features"),list) or not source["features"]:
             errors.append(f"{sid}: features must be a non-empty array.")
         if not isinstance(source.get("cautions"),list) or not source["cautions"]:

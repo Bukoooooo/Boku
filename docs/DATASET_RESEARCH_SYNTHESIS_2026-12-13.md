@@ -1,0 +1,134 @@
+# Boku dataset integration research synthesis
+
+Date: 2026-12-13  
+Branch: `research/dataset-integration-2026-12-12`  
+Private source snapshot: `Gwizdo/Boku-Datasets@7251b0194967b607fb8126efce2d09b7c068e7ca`  
+Status: consolidated research synthesis; final integrated graph refresh is pending.
+
+## Executive summary
+
+The eight-source inventory, source-specific schema and coverage inspections, licensing research, source adapters, typed assertion contract, lineage-aware comparison logic, and most normalization previews are complete. The source-specific outputs are reproducible and preserve provenance. The newest duplicate-preserving Linguabase semantic preview passed with zero schema failures. Its full integrated graph rerun is still processing and must finish before the refreshed combined graph counts can be treated as final.
+
+This work establishes a research-grade, provenance-preserving candidate and review system. It does **not** establish that every candidate is linguistically correct, legally redistributable, editorially suitable, or ready for Boku production. No candidate is automatically accepted. No raw private dataset payload has been committed to the public repository. The live site, production vocabulary and `main` have not been changed by this research work.
+
+## 1. Eight-source inventory and recommended roles
+
+The private inventory covers 190 indexed files across eight collections, approximately 5.63 GiB of known source payload. The exact private source revision is pinned in the manifest. The table below distinguishes each source's useful role from its release constraints.
+
+| Source | Inventory and research findings | Recommended Boku role | Licence and current boundary |
+|---|---|---|---|
+| CatVar 2.1 | 7 files; main resource has 51,972 clusters, with 82,676 word occurrences and 82,675 unique words reported upstream; a separate prep-verb resource has 242 clusters. | Broad lexical-family and POS-changing family candidates only. Not a modern derivation gold standard. | OSL 1.1. Keep out of public export until a qualified rights reviewer determines how OSL applies to extracted cluster data and the intended distribution model. |
+| Fixie English Morpheme Segmentation Lexicon | 4 files; 8,740 analysed words, 171 affix/class rows, 3,940 morpheme records, 18,280 known words without shipped analyses and 2,195 words whose analysis is withheld. | Surface segmentation, underlying morphemes, prefixes, English base/root segments, suffixes and affix glosses. | CC BY-SA 3.0. Derivational segmentation derives from MorphyNet; not independent derivation corroboration. Fixie roots are not a complete Latin/Greek etymological-root dictionary. |
+| Etymology-DB | Upstream Parquet release: 4,222,599 rows, 30 observed relation labels and 2,265 subject-language labels. Boku-scope preview: 330,467 schema-valid assertions, 0 validation failures, 18,912 structural group nodes and 9,319 endpoint/ID review items. | Historical etymology, language-of-origin paths and etymological relationships, preserving multilingual endpoints and upstream relation labels. | CC BY-SA 3.0 for data; Apache 2.0 for code. Upstream says parsed relationships have not been individually validated. Preserve unresolved IDs and ambiguous labels; do not infer modern morphology. |
+| Linguabase | 73 files, 13 related tables across core/full tiers and paired compressed TSV exports. Core/full tiers overlap. Core family preview: 169,180 emitted assertions, 159,647 unique directed pairs and 71,493 unique new candidate forms by hash. | Definitions, broad family candidates, sense labels, antonyms, ranked associations, topics, clues, category/group resources and vocabulary coverage, each kept as a distinct resource type. | CC0 1.0. Data quality, duplicate rows, model-estimated ratings, content suitability and sense identity remain review concerns even though licence friction is low. |
+| MorphoSeg English | Official v7 splits total 364,153 rows: train 291,315, validation 36,417, test 36,421. An additional 28,398-row `val` file is exactly identified as a historical upstream file but is not a currently configured split. | Alternative surface and original segmentations, segment roles and morpheme candidates. Preserve multiple valid analyses. | CC BY-SA 3.0. Keep the extra historical `val` file separate and excluded from canonical splits pending owner clarification of its role. |
+| MorphyNet English | 225,131 derivational TSV data rows; six columns, no header in the source file. | Directed base-to-derived relationships with source and Boku POS, relation and affix information. | CC BY-SA 3.0. Main derivation source. UniMorph derivation reformat and Fixie derivational segmentation share this lineage. |
+| Open English WordNet | 73 JSON files exactly hash-match the official 2025 edition; 128,009 lexical entry records and 107,519 synset records match exactly, with no missing, extra or changed records. | Sense-linked definitions, synsets, POS, synonyms and typed semantic relations. | CC BY 4.0. Preserve WordNet/Princeton attribution and change notices. This is semantic/sense evidence, not morphology. |
+| UniMorph English | Six files: `eng` 652,477 rows; `eng.args` 115,523; derivations 225,130; segmentations 649,594. These are distinct resources, not interchangeable tables. | Inflection paradigms and feature bundles; separate segmentation resource; derivation reformat retained with shared MorphyNet lineage. | CC BY-SA 3.0. Do not merge inflections with derivations or count its derivation table as an independent confirmation of MorphyNet. |
+
+## 2. Normalization and technical verification
+
+### Completed source-specific work
+
+- A versioned JSON Schema and source adapters distinguish derivation, inflection, segmentation, morpheme entries, definitions, etymology, semantic relations, sense labels, POS assertions and broad family candidates.
+- Provenance includes source dataset/version, source file, stable row locator, source-record SHA-256, licence ID, attribution ID, lineage group and source-specific metadata.
+- General Boku-scoped normalization passed with 771,594 schema-valid candidate assertions.
+- Etymology-DB normalization passed with 330,467 schema-valid assertions and zero schema failures.
+- The latest duplicate-preserving Linguabase semantic preview passed with 3,781,826 schema-valid assertions and zero schema failures: 3,122,884 candidate-status assertions and 658,942 insufficient-evidence assertions.
+- Linguabase clue-bundle normalization passed with 60,097 schema-valid bundles and zero schema failures. All remain audience-review pending; no raw clue text was uploaded.
+- Linguabase group-resource normalization passed with 465,485 schema-valid resources and zero schema failures or structural review-queue items. All remain audience-review pending; no raw group payload was uploaded.
+- Morphoseg official split provenance and the separate historical `val` file identity were verified.
+- Open English WordNet was verified against the official 2025 release at file and record level.
+- Fixture tests cover assertion schema validation, graph identity, endpoint-hash comparison, relation-pair artifacts, export privacy policy and the duplicate-preserving Linguabase policies.
+
+### Current integrated rerun
+
+Run [49061565381](https://github.com/Bukoooooo/Boku/actions/runs/49061565381) has passed fixture validation and all three source normalization steps, including the updated Linguabase semantic normalizer. It is currently building the aggregate candidate graph. Candidate endpoint-form comparison, relation-pair comparison and aggregate-only artifact upload are downstream steps and have not yet been verified for this updated snapshot.
+
+The earlier integrated graph run [49058667667](https://github.com/Bukoooooo/Boku/actions/runs/49058667667) is a historical baseline only: 4,040,248 input assertions, 3,982,766 unique exact edges, 3,973,513 candidate edges and 9,253 review-only edges. It predates the newest duplicate-preservation update and must not be substituted for the pending refreshed graph.
+
+## 3. Cross-source findings and interpretation
+
+### Derivation, inflection and segmentation
+
+- MorphyNet and UniMorph derivations share 222,638 exact directed pairs with matching normalized POS/affix analyses in the audited snapshot. This is a reformat/shared-lineage match, not independent corroboration.
+- Fixie is derived from MorphyNet for derivational segmentation. Its segmentation and affix annotations are useful, but should not be counted as another independent derivation source.
+- UniMorph inflection feature bundles remain a separate relation type. A shared lemma/form pair is not sufficient to convert an inflection into a derivation.
+- Fixie/MorphoSeg comparisons retain multiple analyses, role conflicts and ambiguous affix classes for review rather than selecting a winner by frequency.
+
+### Endpoint-form and relation-pair overlap
+
+The completed prior comparison found 144,163 unique non-target English candidate forms in the general pipeline and 155,998 in Etymology-DB, with 89,172 shared normalized forms and a 210,989-form union. These are hash-derived coverage metrics, not approved dictionary headwords.
+
+Strict typed relation-pair overlap with Etymology-DB was zero for every general source under a contract requiring relation label, direction, endpoint metadata, POS and available sense identifiers to match. Broader unordered endpoint-pair overlap is useful only as a review lead. It does not establish equivalent meaning or modern derivation, especially because Etymology-DB includes historical borrowing, cognate, compound and other etymological relations.
+
+The general-source pair comparisons also show a large MorphyNet/UniMorph overlap due to shared lineage. Linguabase broad family edges and CatVar clusters must not be treated as guaranteed derivations. Open English WordNet relations remain sense-linked semantic relations.
+
+These are historical comparison results from run [49049537793](https://github.com/Bukoooooo/Boku/actions/runs/49049537793). Refresh comparisons after the current integrated run finishes.
+
+## 4. Review queues and content risks
+
+The consolidated review index is in `docs/DATASET_REVIEW_QUEUE_INDEX_2026-12-13.md`; its queue counts overlap and must not be added together.
+
+| Review area | Current known scale | Safe disposition |
+|---|---:|---|
+| General normalization | 2,758 | Preserve duplicate definitions and malformed segmentation rows with locators/hashes; no arbitrary definition selection or repair. |
+| Etymology-DB | 9,319 | Keep unmatched endpoints, unresolved IDs and empty non-structural endpoints review-only. |
+| Linguabase semantic tables | 32,264 | Preserve duplicate keys and unresolved non-empty sense joins as insufficient evidence; no arbitrary sense assignment. |
+| Linguabase duplicate payloads | 27,185 | Preserve distinct source rows and payload conflicts; do not union lists, average ratings or collapse topic records. |
+| Linguabase duplicate headwords | 13,009 | Narrower overlapping audit, not an additive queue. |
+| Clue-bundle preview | 17,176 | Locator/hash-only review; all 60,097 bundles remain audience-review pending. |
+| Earlier clue audit | 15,295 | Separate earlier audit scope, not additive to clue-bundle review. |
+| Fixie/MorphoSeg role reconciliation | 1,786 | Preserve alternative segmentations, missing roles and role conflicts. |
+| MorphyNet/UniMorph/Fixie relation audit | 4,606 | Preserve multi-analysis pairs, ambiguous classes and source conflicts. |
+
+Additional scale/context:
+- Linguabase semantic preview retained 658,942 insufficient-evidence assertions. It separated 4,214 mismatches against unambiguous sense inventories from 14,561 rows blocked by duplicate sense inventories.
+- Linguabase clue preview found 60,097 core/full bundles. All require audience/content review, including copyright/quotation, age suitability, sensitive content and relevance checks.
+- Linguabase group-resource preview found 465,485 schema-valid resources across topic groups, category groups, category-antonym groups and opposite-topic pairs. These are group resources, not lexical antonym or derivation edges.
+- Etymology-DB reports 84,491 `has_prefix_with_root` rows in Boku scope. Keep this upstream label verbatim because its prefix/suffix interpretation is ambiguous.
+- Etymology-DB's 9,319 review items include 7,077 related English endpoints without matching English subject records, 2,189 absent/inconsistent related-term IDs and 53 empty non-structural endpoints.
+- UniMorph segmentation has two rows with missing fields; neither should be repaired automatically.
+
+## 5. Licensing and distribution
+
+The eight sources do not share a common licence. The main dataset licences are CC0 1.0 (Linguabase), CC BY 4.0 (Open English WordNet), CC BY-SA 3.0 (MorphyNet, UniMorph, Fixie, MorphoSeg and Etymology-DB data), and OSL 1.1 (CatVar). Etymology-DB code is Apache 2.0, which does not replace the data licence.
+
+Technical safeguards preserve licence and attribution identifiers per assertion. CatVar remains withheld from public export. The existing Simple English Dictionary corpus has a Dropbox-origin rights chain that still needs confirmation. The Boku repository has no root code licence; do not invent one. Existing WordNet data/notice version mismatch also remains to be resolved.
+
+The licence reviews are preliminary research, not legal opinions. Before redistribution, a qualified rights reviewer must assess the intended Boku distribution model, CC BY-SA adaptation/collection treatment, CatVar OSL 1.1 scope, and the legacy corpus rights. Do not relabel all source-derived data under a single Boku licence.
+
+## 6. Research completion versus approval
+
+The project uses separate completion states:
+
+- **Research complete:** all source-specific audits, integrated normalization, graph and overlap reconciliation, privacy checks and consolidated documentation are verified. Unresolved decisions may remain documented, but must have an owner, evidence and blocked action.
+- **Rights-cleared:** the appropriate owner/legal reviewer resolves source rights and the intended distribution model.
+- **Editorially approved:** linguistic and audience/content reviewers resolve the relevant source rows and product policy.
+- **Production-ready:** rights and editorial gates pass, a reviewed import package exists, and the owner explicitly authorizes integration.
+
+A 100% research-complete result does not imply rights clearance, editorial approval or production readiness. The research branch must not merge, deploy or modify `main` without explicit authorization.
+
+## 7. Canonical evidence and next actions
+
+1. Finish run 49061565381 and inspect its aggregate-only artifact for graph counts, review/candidate status separation, source/licence/lineage metrics and privacy fields.
+2. Verify the endpoint-form and relation-pair comparison outputs from the same integrated run; refresh the historical comparison report with the new run only after validating its input/output hashes and counts.
+3. Reconcile any metric differences against the previous graph baseline and explain the impact of preserving duplicate semantic assertions.
+4. Update the progress report, review index and human decision register to one consistent checkpoint.
+5. Run the full research completion checklist and identify any remaining automated gates or source-specific audit gaps.
+6. Keep the human/legal/editorial/product-owner decisions open and explicitly blocked; do not silently resolve them or import any data.
+
+## Related records
+
+- `docs/DATASET_INTEGRATION_PROGRESS_2026-12-12.md`
+- `docs/DATASET_INTEGRATION_RESEARCH_LOG_2026-12-12.md`
+- `docs/DATASET_INTEGRATION_PIPELINE_SPEC_2026-12-12.md`
+- `docs/DATASET_FEATURE_SOURCE_MAP_2026-12-13.md`
+- `docs/DATASET_LINEAGE_DEPENDENCY_MAP_2026-12-13.md`
+- `docs/DATASET_REVIEW_QUEUE_INDEX_2026-12-13.md`
+- `docs/DATASET_REVIEW_QUEUE_TRIAGE_2026-12-13.md`
+- `docs/DATASET_HUMAN_REVIEW_ACTION_REGISTER_2026-12-13.md`
+- `docs/DATASET_HUMAN_DECISION_REGISTER_2026-12-13.md`
+- `docs/DATASET_RESEARCH_COMPLETION_CRITERIA_2026-12-13.md`
+- `docs/PRIVATE_SOURCE_HUMAN_REVIEW_PROTOCOL_2026-12-13.md`
+- `docs/DATASET_LICENSE_REVIEW_2026-12-13.md`

@@ -835,3 +835,8 @@ The source manifest now records completed clue, group-resource and semantic prev
 Integrated reconciliation run [49061565381](https://github.com/Bukoooooo/Boku/actions/runs/49061565381) has now completed fixture validation and all three normalization stages, including the duplicate-preserving Linguabase semantic normalizer. It is currently building the local aggregate candidate graph. Endpoint comparison, relation-pair comparison and aggregate-only artifact upload remain pending. Do not treat the prior 3,982,766-edge graph as the final graph for the duplicate-preservation policy until this rerun succeeds and its artifact is inspected.
 
 Current planning estimate: 73% research completion. This is not an import/readiness percentage. Remaining work includes the integrated graph rerun, refreshed cross-dataset reports, final consolidated research report, and clearly bounded human/legal/content decisions. Research remains confined to this branch; no main-branch change, merge, production import or deployment is authorized.
+
+
+### Clue-bundle artifact privacy verification
+
+The clue-bundle artifact from run [49059699482](https://github.com/Bukoooooo/Boku/actions/runs/49059699482) was independently downloaded and inspected. Its 17,176 review-queue records contain only source file, source row locator, SHA-256 source-record hash, review status, tier and reason codes. All hashes are valid 64-character SHA-256 values, all locators are row-based, and every item is `needs_review`. No word, meaning, clue text or raw payload fields are present. The summary confirms 60,097 bundles, zero schema failures, automatic approval disabled and audience review pending. The local clue JSONL may be written on the ephemeral runner, but it is not part of the uploaded artifact.

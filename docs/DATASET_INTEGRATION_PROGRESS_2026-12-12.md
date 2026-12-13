@@ -574,3 +574,6 @@ Cross-table Linguabase duplicate-key reconciliation: all 1,307 core definition d
 ### Updated Linguabase definition assertion policy
 
 The normalizer no longer discards duplicate definition rows. It computes a hash-only profile per normalized word key, emits every nonempty row with its own source locator/hash, and adds duplicate-group metadata. Exact repeated payloads are marked `unreviewed`; multiple distinct payloads are marked `insufficient_evidence` because no source sense ID is available. The 18 exact-repeat groups and 1,289 multi-definition core groups, plus 57 multi-definition full-only groups, remain review-only. A later presentation layer may deduplicate exact payloads only while preserving all provenance; no current production change is made.
+
+
+The revised Linguabase definition retention policy is covered by CI (run 49058795843, success). It verifies unique rows, exact repeated payloads, multiple distinct payloads, and empty payload handling. The normalizer now preserves every nonempty duplicate definition row with a duplicate-group fingerprint and separate review status rather than discarding all rows for a repeated word key. The latest integrated run 49058667667 is validating the revised normalizer and will refresh aggregate counts.

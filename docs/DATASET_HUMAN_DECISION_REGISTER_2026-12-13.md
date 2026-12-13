@@ -7,7 +7,7 @@ This register lists decisions that cannot be safely made by normalization, hash 
 
 | ID | Decision | Evidence already prepared | Why automation must stop | Current safe state |
 |---|---|---|---|---|
-| HD-01 | Confirm Boku's redistribution/licensing strategy for third-party lexical data | Eight-source licence manifest; pinned licence IDs; source attribution fields; licence compatibility review | CC BY-SA 3.0 obligations and OSL 1.1 terms require legal and project-owner review; source code and data licences differ for Etymology-DB | CC BY-SA sources remain research-only; CatVar lexical JSONL withheld |
+| HD-01 | Confirm Boku's redistribution/licensing strategy for third-party lexical data | Eight-source licence manifest; pinned licence IDs; source attribution fields; licence compatibility review; existing Boku repository audit (no root LICENSE, Simple English Dictionary rights chain unresolved, README WordNet 3.1 versus Princeton 3.0 notice) | CC BY-SA 3.0 obligations and OSL 1.1 terms require legal and project-owner review; source code and data licences differ for Etymology-DB | CC BY-SA sources remain research-only; CatVar lexical JSONL withheld |
 | HD-02 | Approve audience and content policy for clue/grouping resources | Core/full clue audits, ratings inventory, outlier counts, locator/hash review queue, clue/grouping schemas | Ratings are model estimates and do not establish suitability; raw clue text may include long excerpts or sensitive content | No clue or topic payload is exposed to learners |
 | HD-03 | Resolve MorphoSeg extra `val` file status with upstream maintainer | Expanded file-history audit, same-snapshot commit metadata, schema comparison, exact row/word overlap | The common snapshot commit does not prove the file is an official split; README does not name it and its schema differs | Extra file remains excluded |
 | HD-04 | Resolve conflicting Linguabase vocabulary, sense, association, antonym and score duplicates | Seven-table duplicate-payload audit, exact-identical versus conflicting group counts, semantic queue reason breakdown | Choosing a row, merging lists, averaging ratings or selecting a maximum would invent source truth | Conflicting groups remain quarantined; exact-identical copies retain all provenance |
@@ -27,3 +27,12 @@ This register lists decisions that cannot be safely made by normalization, hash 
 7. Production import requires a separate explicit authorization.
 
 The automated research branch is allowed to continue validating, counting, testing and documenting. It must not silently make any of the decisions above.
+
+
+## Existing Boku repository rights decisions
+
+| ID | Decision | Evidence | Current safe state |
+|---|---|---|---|
+| HD-09 | Choose a licence for Boku's own application code, if it is intended to be open source | Public repository currently has no root `LICENSE` file | Do not add a licence without the owner's choice; public visibility is not a reuse licence |
+| HD-10 | Confirm the complete rights chain for the Simple English Dictionary data | Repository README traces repackaged JSON data to Dropbox uploads; the repackaging repositories publish MIT but do not independently establish every entry's upstream rights | Keep its source-derived content under existing review; do not assume repository MIT status clears the full corpus |
+| HD-11 | Confirm the exact Princeton WordNet data release used by Boku | README identifies WordNet 3.1 while the existing notice contains Princeton WordNet 3.0 license text | Preserve the existing notice and verify the exact data release before redistribution |

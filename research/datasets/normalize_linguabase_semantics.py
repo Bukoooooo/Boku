@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Aggregate-only Linguabase semantic normalization with duplicate/sense safeguards."""
 from __future__ import annotations
-import argparse, hashlib, json, os
+import argparse, hashlib, json, os, io
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -122,7 +122,14 @@ def self_test():
       object_form="loan",relation={"relation_type":"antonym","direction":"symmetric","semantic_label":"financial"})
     errors=list(VALIDATOR.iter_errors(a))+list(VALIDATOR.iter_errors(b))
     if errors: raise SystemExit("Semantic assertion schema self-test failed: "+errors[0].message)
-    print(json.dumps({"sense_label":True,"antonym_relation":True,"schema_fixtures_valid":True}))
+    buffer=io.StringIO(); written=Counter()
+    write_local_semantic_assertion(a,buffer,written)
+    write_local_semantic_assertion(b,buffer,written)
+    lines=[x for x in buffer.getvalue().splitlines() if x.strip()]
+    if len(lines)!=1 or json.loads(lines[0]).get("assertion_kind")!="semantic_relation":
+        raise SystemExit("Semantic JSONL self-test failed: only semantic_relation assertions should be written.")
+    print(json.dumps({"sense_label":True,"antonym_relation":True,"schema_fixtures_valid":True,
+                      "semantic_relation_jsonl_only":True}))
 
 def main():
     parser=argparse.ArgumentParser()

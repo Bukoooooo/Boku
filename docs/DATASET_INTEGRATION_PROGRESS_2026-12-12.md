@@ -979,3 +979,5 @@ The legacy notice validator now additionally requires the top-English notice to 
 - Recovered Tushar's deleted `words.txt` from Git history and proved its blob is byte-identical to a pinned `dwyl/english-words` revision. The dwyl README traces it to InfoChimps Moby Word II / Grady Ward; InfoChimps metadata records a public-domain grant and a Project Gutenberg header/credit request. Tushar's copy omitted the header. The exact source is now pinned, but rights and header compliance remain gated.
 
 - Expanded legacy-source provenance validation passed in workflow [49119164089](https://github.com/Bukoooooo/Boku/actions/runs/49119164089): manifest valid and all 16 tests passed, including Tushar's exact Moby-derived input blob and NLTK WordNet 3.0 dependency pins.
+
+- Further confirmed Tushar's original initial commit contains `exp.py` and `words.txt` together; the original script blob is byte-identical to the later `data_maker.py`. This pins the actual generator/list pair in one historical source snapshot.

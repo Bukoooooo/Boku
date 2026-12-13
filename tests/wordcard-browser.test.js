@@ -166,6 +166,10 @@ test('the small Prefix / Suffix letter toggles verified highlighting in both Wor
   const featuredToggle = featured.querySelector('[data-parts-toggle]');
   const browseToggle = browse.querySelector('[data-parts-toggle]');
   assert.ok(featuredToggle && browseToggle, 'both cards should render the compact toggle');
+  assert.equal(featuredToggle.tagName, 'SPAN');
+  assert.equal(browseToggle.tagName, 'SPAN');
+  assert.equal(featuredToggle.className, 'part-toggle');
+  assert.equal(browseToggle.className, 'part-toggle');
   assert.equal(featuredToggle.textContent.trim(), 'P/S');
   assert.equal(browseToggle.textContent.trim(), 'P/S');
   assert.equal(featuredToggle.hasAttribute('aria-disabled'), false);

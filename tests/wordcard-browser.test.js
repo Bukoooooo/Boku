@@ -228,6 +228,28 @@ test('every listed WordCard word directly opens the active card and history stay
   reopened.dom.window.close();
 });
 
+test('Browse shows compact word entries and the alphabet filter works inside the Browse panel', async () => {
+  const { dom, window, document } = await createApp();
+  document.querySelector('#tabBrowse').click();
+  await new Promise(resolve => setTimeout(resolve, 40));
+
+  const panel = document.querySelector('#wordBrowsePanel');
+  const alphabet = document.querySelector('#browseAlphabet');
+  assert.ok(!panel.classList.contains('hidden'), 'Browse panel should be visible');
+  assert.equal(alphabet.parentElement, panel, 'alphabet navigation belongs inside the Browse panel');
+  assert.ok(document.querySelectorAll('#wordList .browse-selectable-word').length > 0, 'Browse should show compact word rows');
+  assert.equal(document.querySelectorAll('#wordList .word-card').length, 0, 'Browse must not render full WordCards');
+
+  const letterA = alphabet.querySelector('button[data-letter="A"]:not(:disabled)');
+  assert.ok(letterA, 'A should be selectable when matching words exist');
+  letterA.click();
+  const rows = [...document.querySelectorAll('#wordList .browse-selectable-word')];
+  assert.ok(rows.length > 0, 'selecting a letter should produce results');
+  assert.ok(rows.every(row => row.querySelector('[data-browse-word]').textContent.trim().toLowerCase().startsWith('a')), 'every result should begin with the selected letter');
+  assert.equal(document.querySelectorAll('#wordList .word-card').length, 0, 'alphabet filtering must preserve compact Browse rows');
+  dom.window.close();
+});
+
 test('homepage history shows three recent WordCards with an expandable full list', async () => {
   const history = ['beautiful', 'beautifully', 'beauty', 'necessary', 'unnecessary'];
   const { dom, document } = await createApp({ 'simpleSpellingList.v1': { viewHistory: history } });

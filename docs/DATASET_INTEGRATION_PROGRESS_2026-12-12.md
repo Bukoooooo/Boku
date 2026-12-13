@@ -476,3 +476,6 @@ MorphoSeg provenance follow-up: the audit now uses expanded Hugging Face file me
 
 
 Graph coverage expansion: the integrated aggregate graph audit now includes validated Linguabase antonym, ranked association and sense-association edges in addition to morphology, family, WordNet and Etymology-DB edges. Only validated semantic_relation assertions are written to a local runner JSONL; sense labels, duplicate-key rows and unmatched senses are excluded from the graph input. The JSONL is deleted before the aggregate-only artifact is uploaded.
+
+
+Candidate graph audit refinements: exact cross-source edge overlap matrices are included for all statuses and candidate-only edges. Edge identity now includes source POS and Boku POS; source row locators are counted separately from identical source-payload hashes, and inconsistent hashes for the same dataset-version/file/row locator are rejected. Candidate graph builder and aggregate graph fixture suites passed in run 49055227982 and 49055227973.

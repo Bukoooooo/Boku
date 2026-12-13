@@ -29,7 +29,7 @@ Action completed on the research branch: `THIRD_PARTY_NOTICES.md` now identifies
 
 Caution: the presence of an MIT licence in both repositories is evidence about those repository distributions, but it does not by itself settle the provenance or copyright status of every upstream dictionary entry repackaged from Dropbox. Keep the two repositories and their commits in the provenance record. A rights reviewer should confirm the scope of the MIT grants for the bundled data before the dictionary dataset is treated as cleared for redistribution.
 
-Recommended documentation action after that rights check: include attribution for both the repackaging repository and the original dictionary repository, include the applicable MIT notice(s), and describe the repackaging chain accurately. Do not attribute the dictionary corpus solely to nightblade9.
+Documentation action completed on the research branch: both repository attributions, both MIT notices and the repackaging chain are now described in `THIRD_PARTY_NOTICES.md`. The remaining task is rights confirmation for the underlying Dropbox-origin corpus. Do not attribute the dictionary corpus solely to nightblade9.
 
 ## Repository-level gap
 

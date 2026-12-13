@@ -4,6 +4,7 @@ const path = require('node:path');
 const test = require('node:test');
 
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const browseTopics = fs.readFileSync(path.join(__dirname, '..', 'browse-topics.js'), 'utf8');
 
 test('MobileLayOut101 is the single default mobile workspace', () => {
   const start = html.indexOf('<div id="MobileLayOut101"');
@@ -22,4 +23,20 @@ test('MobileLayOut101 is the single default mobile workspace', () => {
 
 test('desktop layout options remain available outside the mobile workspace', () => {
   assert.match(html, /<select id="layout">[\s\S]*?<option value="three-panel">[\s\S]*?<option value="hybrid">/, 'desktop layout options remain intact');
+});
+
+
+test('MobileLayOut101 restores the bottom Study Tools dock', () => {
+  assert.match(html, /#layoutSidePanel\.layout-side-panel\{[\s\S]*?position:fixed!important[\s\S]*?bottom:[\s\S]*?z-index:120!important/, 'Study Tools are available in a fixed mobile bottom dock');
+  assert.match(html, /#layoutSidePanel \.side-panel-card button\{[\s\S]*?white-space:nowrap!important/, 'bottom tool actions remain horizontally accessible');
+});
+
+
+test('Vocabulary Topics explicitly renders when its tab is selected', () => {
+  assert.match(browseTopics, /document\.getElementById\('tabTopics'\)\.addEventListener\('click',showTopics\)/);
+  assert.match(browseTopics, /function showTopics\(\)[\s\S]*?renderTopics\(\)/);
+});
+
+test('Browse selection styling is driven by the persistent selection Set', () => {
+  assert.match(browseTopics, /const selected=collectionSelection\.has\(input\.dataset\.collectionSelect\);[\s\S]*?input\.checked=selected;[\s\S]*?row\.classList\.toggle\('is-selected',selected\)/);
 });

@@ -2396,6 +2396,32 @@ body.layout-hybrid>header #settingsToggle .settings-icon{
   grid-template-columns:minmax(0,1fr)!important;
  }
 }
+
+/* MobileLayOut101 feedback fixes: restore a compact bottom Study Tools dock. */
+@media(max-width:600px){
+ body.mobile-layout-101-active{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+ body.mobile-layout-101-active main{padding-bottom:100px!important}
+ #layoutSidePanel.layout-side-panel{
+  display:flex!important;position:fixed!important;left:8px!important;right:8px!important;
+  bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;z-index:120!important;
+  width:auto!important;max-width:none!important;min-width:0!important;
+  flex-direction:row!important;align-items:center!important;gap:8px!important;
+  margin:0!important;padding:8px!important;overflow-x:auto!important;overflow-y:hidden!important;
+  background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:14px!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.38)!important;scrollbar-width:none!important;
+  -webkit-overflow-scrolling:touch!important
+ }
+ #layoutSidePanel::-webkit-scrollbar{display:none}
+ #layoutSidePanel .side-panel-heading{display:flex!important;flex:0 0 auto!important;align-items:center!important;padding:0 5px!important}
+ #layoutSidePanel .side-panel-heading strong{font-size:10px!important;letter-spacing:.08em!important}
+ #layoutSidePanel .side-panel-heading span,
+ #layoutSidePanel .side-panel-card .side-panel-eyebrow,
+ #layoutSidePanel .side-panel-card h2,
+ #layoutSidePanel .side-panel-card p,
+ #layoutSidePanel .side-panel-tip{display:none!important}
+ #layoutSidePanel .side-panel-card{display:flex!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;gap:6px!important;min-width:0!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+ #layoutSidePanel .side-panel-card button{flex:0 0 auto!important;min-height:38px!important;padding:7px 9px!important;font-size:11px!important;white-space:nowrap!important}
+}
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>

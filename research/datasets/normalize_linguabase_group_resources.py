@@ -17,7 +17,7 @@ REVISION="7251b0194967b607fb8126efce2d09b7c068e7ca"
 REPO="Gwizdo/Boku-Datasets"
 SOURCE_URL="https://huggingface.co/datasets/Gwizdo/Boku-Datasets"
 LICENCE="CC0-1.0"
-ATTRIBUTION="Linguabase"
+ATTRIBUTION="Linguabase project (provenance retained internally)"
 LINEAGE="linguabase"
 PATHS={
  "categories":"Linguabase/categories/categories.full.parquet",

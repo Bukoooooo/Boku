@@ -40,6 +40,15 @@ class CandidateGraphAggregateTests(unittest.TestCase):
         self.assertEqual(result["cross_source_exact_candidate_edge_overlap"]["morphynet|unimorph"],1)
         self.assertEqual(result["cross_source_exact_candidate_edge_overlap"]["independent|morphynet"],1)
 
+    def test_mixed_licence_exact_edge_reports_complete_licence_set(self):
+        a=assertion("a1","source",lineage="lineage-a")
+        b=assertion("b1","other",lineage="lineage-b")
+        b["source"]["licence_id"]="CC0-1.0"
+        result=self.run_fixture([a,b])
+        self.assertEqual(result["unique_candidate_edges"],1)
+        self.assertEqual(result["edge_count_by_licence_set"]['["CC-BY-SA-3.0","CC0-1.0"]'],1)
+        self.assertEqual(result["edges_by_source_licence_id"],{"CC-BY-SA-3.0":1,"CC0-1.0":1})
+
     def test_review_status_remains_separate_from_candidate(self):
         a=assertion("a1","source",status="candidate")
         b=assertion("b1","other",status="conflict")

@@ -159,3 +159,25 @@ This narrows the previous release/notice concern: it is a version-label distinct
 ### WordNet evidence supersession (2026-12-13)
 
 The WordNet row above and the earlier statement that the data/notice discrepancy remains unresolved are superseded by the source-chain refinement recorded in `docs/DATASET_LICENSE_COMPATIBILITY_REVIEW_2026-12-13.md`. Boku identifies WordNet 3.1 data; the reviewed upstream package identifies its database files as 3.1 and supplies Princeton's WordNet Release 3.0 license text; Princeton's official license page says the license file is supplied with downloaded WordNet versions. This supports an intentional pairing, not proof of a wrong data release. Retain the Princeton data notice and do not apply the wrapper's MIT package licence to the database. Keep qualified rights review pending; no rights status is upgraded.
+
+
+## Syllpos Brown Corpus data-chain clarification (2026-12-13)
+
+A source-level recheck refines the earlier syllpos notice assessment:
+
+- The pinned `mewo2/syllpos` revision is `768ded57432b8f1724fa42f7b851b73bcfbf7456`. Its recursive Git tree contains `LICENSE.md` (blob `99687e878e39f18f5ca5816a3f564b410409ef33`), not a root file named `LICENSE`.
+- The exact `LICENSE.md` text says, "This code is licensed under the MIT License" and reproduces Martin O'Leary's 2015 MIT notice. This verifies a code licence, not necessarily a licence for every data file in the repository.
+- The pinned README says the wordlists are "taken from" the Brown University Standard Corpus of Present-Day American English. It separately says the syllable counts are taken from CMU Pronouncing Dictionary pronunciations.
+- The Brown Corpus Manual (Francis and Kucera, revised 1979) states that copies of corpus tapes are not to be made for use outside the holding institution without written permission, and restricts reproduction of corpus samples. This is a primary historical source, but it does not by itself settle the legal status of the much smaller extracted wordlists in `syllpos`.
+- Boku's previous notice wording said both the syllpos code and wordlists were MIT-licensed. That wording overstates the evidence. The active notice now limits the MIT statement to the repository code and explicitly leaves Brown-derived wordlist rights unresolved.
+
+**Disposition:** `syllpos` now has `rights_status: data_chain_rights_confirmation_required` while its notice remains present. The validator and its fixtures pin this disposition. Do not redistribute the Brown-derived wordlists until a qualified reviewer confirms the applicable rights or an appropriate permission is obtained. The separate CMU-derived syllable-count chain remains documented under the CMU redistribution notice; no conclusion about the Brown wordlist rights is inferred from the CMU terms.
+
+Evidence:
+- [Pinned syllpos README](https://github.com/mewo2/syllpos/blob/768ded57432b8f1724fa42f7b851b73bcfbf7456/README.md)
+- [Pinned syllpos LICENSE.md](https://github.com/mewo2/syllpos/blob/768ded57432b8f1724fa42f7b851b73bcfbf7456/LICENSE.md)
+- [Pinned syllpos repository tree](https://github.com/mewo2/syllpos/tree/768ded57432b8f1724fa42f7b851b73bcfbf7456)
+- [Brown Corpus Manual, revised 1979](https://listings.lib.msu.edu/public-corpora/cd421/manuals/brown/INDEX.HTM)
+- [CMUdict upstream LICENSE at reviewed revision](https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/LICENSE)
+
+This is a source-provenance correction, not legal advice or rights clearance.

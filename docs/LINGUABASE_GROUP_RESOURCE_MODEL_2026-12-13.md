@@ -1,0 +1,38 @@
+# Linguabase grouping-resource normalization contract
+
+Date: 2026-12-13  
+Source revision: `7251b0194967b607fb8126efce2d09b7c068e7ca`  
+Status: research-only; all resources require audience review.
+
+## Scope
+
+`research/datasets/normalize_linguabase_group_resources.py` converts four Linguabase source tables into the separate `schemas/group-resource.schema.json` model:
+
+| Source table | Resource kind | Preserved structure |
+|---|---|---|
+| `topics.full` | `topic_group` | One resource per source row, retaining headword, sense, description, ordered members and all available quality/content metadata. |
+| `categories.full` | `category_group` | Three separate resources per source row where target coverage exists: full `members`, `members_core`, and `members_loose`. |
+| `category_antonyms.full` | `category_antonym_group` | Category and axis labels, opposite names, ordered opposite members and each member's 1-7 source rating. |
+| `opposite_pairs.full` | `opposite_topic_pair` | Separate topic-A and topic-B labels and member arrays, with member roles retained; source score, axis, differentiation and member-strength metadata are preserved. |
+
+## Important safeguards
+
+- Group membership is not a lexical derivation, inflection, family edge or direct antonym edge.
+- The category full/core/loose membership cuts remain distinct resources. No subset relationship is imposed.
+- Repeated topic rows sharing a headword/sense key remain separate row-level resources; they are not collapsed as duplicates.
+- Malformed category-antonym tokens or opposite-topic member lists prevent partial group emission and create locator/hash-only review items.
+- Category CSV member parsing is quote-aware. A malformed list or a full-member count mismatch is not silently repaired.
+- Each resource retains source dataset/version, file, row locator/hash, CC0 licence, attribution and lineage.
+- Every resource is emitted with `status=needs_review`, `automatic_approval=false` and `audience_review_status=pending`.
+- Content/sensitivity metadata and topic ratings are preserved as source annotations. They are not interpreted as proof of suitability.
+- The normalizer writes lexical group JSONL only to an explicitly requested local file. Its workflow deletes that file before artifact upload; only aggregate counts and locator/hash-only review items are published.
+
+## Coverage scope
+
+The adapter is Boku-target scoped. Category and category-antonym/opposite-pair resources are retained only when their member lists intersect Boku's target vocabulary or curated family anchors. Topic resources are retained when their headword is in target scope. For retained resources, the complete source group membership is preserved locally, not just the Boku-matching members.
+
+## Validation
+
+Synthetic fixtures cover CSV quoting, malformed member rejection, distinct membership tiers, rating preservation, opposite-topic role separation, topic headword/sense/content metadata, non-target filtering and schema conformance. Passing fixture CI does not approve any source content.
+
+The private normalization preview is a separate workflow. Its aggregate report is the evidence for actual source row counts, target-scoped resource counts, schema failures and malformed-record review counts. No group resource is imported into the learner-facing Boku application by this adapter.

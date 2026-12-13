@@ -56,6 +56,21 @@ class PrivateReviewDecisionTests(unittest.TestCase):
         self.assertEqual(summary["valid_unique_decisions"], 0)
         self.assertTrue(errors)
 
+    def test_utc_z_timestamp_is_accepted(self):
+        record = valid_record()
+        record["reviewed_at_utc"] = "2026-12-13T04:00:00Z"
+        summary, errors = validate_decisions([record], SCHEMA)
+        self.assertEqual(errors, [])
+        self.assertEqual(summary["valid_unique_decisions"], 1)
+
+    def test_non_object_record_is_rejected_without_echoing_input(self):
+        private_payload = "private lexical payload must not appear in diagnostics"
+        summary, errors = validate_decisions([private_payload], SCHEMA)
+        self.assertEqual(summary["valid_unique_decisions"], 0)
+        self.assertEqual(errors, [{"line_number": 1, "category": "record_not_object"}])
+        self.assertNotIn(private_payload, repr(summary))
+        self.assertNotIn(private_payload, repr(errors))
+
     def test_invalid_hash_is_rejected(self):
         record = valid_record()
         record["source_record_hash"] = "not-a-sha256"

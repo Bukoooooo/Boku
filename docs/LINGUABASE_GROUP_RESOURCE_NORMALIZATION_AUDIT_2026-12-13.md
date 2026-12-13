@@ -67,3 +67,8 @@ The aggregate artifact was downloaded and inspected. It contains only counts, sc
 ## Completion note
 
 This closes the automated structural normalization preview for the Linguabase grouping-resource tables. It does **not** close human content review, licence review, product-scope decisions, or approval for production use.
+
+
+## Latest normalization preview verification (2026-12-13)
+
+The latest normalization preview [workflow 49076419049](https://github.com/Bukoooooo/Boku/actions/runs/49076419049) passed, and its dedicated normalizer tests [49076419047](https://github.com/Bukoooooo/Boku/actions/runs/49076419047) passed. The downloaded aggregate artifact reports 465,485 distinct emitted resources: 144,192 category-antonym groups, 125,355 category groups, 146,672 opposite-topic pairs and 49,266 topic groups. The category-group total is partitioned into core 34,535, full 52,453 and loose 38,367; these are tier views of the 125,355, not additional resources. There were zero schema failures and zero structural review-queue items. All records remain `needs_review`, automatic approval is false, and audience review remains pending. Artifact ZIP SHA-256: `bbc97b1fb4e0a08e163036398997b04e9b64011505d71f916f3ac481165ee39e`. Full artifact inventory and cross-workflow evidence are in `docs/LINGUABASE_PREVIEW_AND_RECONCILIATION_2026-12-13.md`.

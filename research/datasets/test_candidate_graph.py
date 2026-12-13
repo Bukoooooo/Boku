@@ -92,6 +92,17 @@ class CandidateGraphTests(unittest.TestCase):
         b["object"]["source_pos"]=["NN"]
         self.assertEqual(edge_identity(a),edge_identity(b))
 
+    def test_linguabase_semantic_relation_types_are_preserved(self):
+        assoc=assertion("a1","linguabase",kind="semantic_relation",
+                        relation="association",direction="subject_to_object")
+        antonym=assertion("b1","linguabase",kind="semantic_relation",
+                          relation="antonym",direction="symmetric")
+        sense_assoc=assertion("c1","linguabase",kind="semantic_relation",
+                              relation="sense_association",direction="subject_to_object")
+        report=build_graph([assoc,antonym,sense_assoc])
+        self.assertEqual(report["counts"]["unique_candidate_edges"],3)
+        self.assertEqual(report["counts"]["edges_by_assertion_kind"],{"semantic_relation":3})
+
     def test_accepted_and_rejected_statuses_are_not_counted_as_review(self):
         a=assertion("a1","source",status="candidate")
         b=assertion("b1","accepted",status="accepted")

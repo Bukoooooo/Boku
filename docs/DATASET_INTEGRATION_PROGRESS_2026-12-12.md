@@ -846,3 +846,8 @@ Latest branch comparison: **1,244 commits ahead and 31 behind** `main`. The rese
 ## Cross-register reconciliation checkpoint (2026-12-13)
 
 The current evidence and queue-count consistency review is recorded in [`DATASET_REGISTER_RECONCILIATION_2026-12-13.md`](DATASET_REGISTER_RECONCILIATION_2026-12-13.md). It refreshes the latest manifest, private-review and integrated graph run references; confirms that overlapping queue counts are not additive; and preserves all human, rights, audience and product-owner decisions as unresolved. Branch compare at the start of this documentation reconciliation: 1,248 ahead and 31 behind `main`; the reconciliation itself then added documentation-only commits. No merge, rebase, deployment, production import or `main` write occurred.
+
+
+## Duplicate provenance declaration rejection (2026-12-13)
+
+Hardened `validate_source_manifest.py` against duplicate entries that could be hidden by dictionary/set reconciliation: repeated UniMorph feature-lineage declarations and repeated Etymology-DB symmetric/structural relation labels are now rejected, as are non-string labels in those declarations. Added regression tests for the duplicate cases. The final research source-manifest workflow [49098193051](https://github.com/Bukoooooo/Boku/actions/runs/49098193051) passed **26 tests**. Two intermediate CI attempts exposed test-message expectation mismatches; those assertions were corrected and the final run passed. No source declarations, lineage assignments, licence statuses or approvals were changed. Overall project estimate remains **80%**; human linguistic/content review, rights clearance and product-owner authorization remain outstanding.

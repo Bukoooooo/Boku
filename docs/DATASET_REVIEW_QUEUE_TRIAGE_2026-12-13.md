@@ -227,3 +227,8 @@ The 23 core and 41 full rows without usable clues remain empty; no clues were fa
 
 
 Reason-occurrence detail from the clue review queue (occurrences can exceed rows because one bundle can have several reasons): duplicate `(word, meaning)` key: 15,251; repeated clue text within a row: 3,705; no usable clues: 64; length/word-count outlier field occurrences: 48. The most frequent repeated-clue fields were `clue_SYN` (3,243 occurrences), `clue_ASS` (126), `clue_L1` (104), and `clue_DEF` (100). These counts indicate redundancy/outlier review needs, not proof that the clue content is linguistically wrong.
+
+
+## Semantic duplicate preservation update
+
+**Updated normalization behavior (research branch):** duplicate word keys, duplicate word/axis keys, duplicate word/sense keys, duplicate sense-inventory rows, and non-empty missing/mismatched sense joins are now preserved as separate `insufficient_evidence` assertions. Empty labels, malformed items, self-relations and repeated list items within one source row remain locator/hash-only review items. The pinned-source standalone preview and integrated graph rerun are in progress; no candidate is automatically approved.

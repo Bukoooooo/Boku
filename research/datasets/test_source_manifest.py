@@ -23,6 +23,11 @@ class SourceManifestTests(unittest.TestCase):
         uni["lineage_groups"][0]["independent_corroboration"]=True
         self.assertTrue(any("independent corroboration" in x for x in validate_manifest(self.data)))
 
+    def test_all_eight_licence_identifiers_are_pinned(self):
+        source=next(x for x in self.data["sources"] if x["id"]=="open_english_wordnet")
+        source["licence_id"]="CC-BY-SA-3.0"
+        self.assertTrue(any("licence_id differs" in x for x in validate_manifest(self.data)))
+
     def test_etymology_data_and_code_licences_stay_separate(self):
         source=next(x for x in self.data["sources"] if x["id"]=="etymology_db")
         source["licence_id"]="Apache-2.0"

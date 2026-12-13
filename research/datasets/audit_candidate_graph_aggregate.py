@@ -97,9 +97,9 @@ def aggregate(db, counters, excluded_sources):
         "unique_review_edges":sum(v for k,v in by_status.items() if k not in {"candidate","accepted","rejected"}),
         "edges_by_assertion_kind":dict(sorted(by_kind.items())),
         "edges_by_validation_status":dict(sorted(by_status.items())),
-        "edge_count_by_independent_lineage_support":dict(sorted(lineage_support.items(),key=lambda x:int(x[0]))),
+        "edge_count_by_distinct_lineage_group_support":dict(sorted(lineage_support.items(),key=lambda x:int(x[0]))),
         "edge_count_by_source_dataset_support":dict(sorted(dataset_support.items(),key=lambda x:int(x[0]))),
-        "candidate_edges_with_multiple_independent_lineages":multi_lineage,
+        "candidate_edges_with_multiple_distinct_lineage_groups":multi_lineage,
         "edges_with_multiple_source_datasets":multi_dataset,
         "repeated_source_record_assertion_count":repeated_records,
         "edges_with_repeated_source_record_assertions":repeated_edges,
@@ -118,7 +118,7 @@ def aggregate(db, counters, excluded_sources):
         "interpretation":[
             "Exact identity requires assertion kind, source surface and normalized endpoints, language, Boku POS, available sense IDs, full relation payload, direction and validation status.",
             "Directional edges preserve orientation; symmetric edges canonicalize endpoint metadata together.",
-            "Independent evidence is counted by distinct lineage_group, not by dataset ID or row count.",
+            "Distinct lineage groups are counted separately from dataset IDs and row counts; shared upstream dependencies may still make groups non-independent.",
             "Candidate, accepted, rejected and review statuses remain separate.",
             "Repeated assertions from one source record are counted separately from unique source records.",
             "This is an aggregate research audit. It does not approve any edge or determine legal compatibility."

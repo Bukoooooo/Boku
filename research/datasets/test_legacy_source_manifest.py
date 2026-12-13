@@ -9,9 +9,13 @@ def valid_source(sid,status="notice_present"):
            "cmudict":"Carnegie Mellon University redistribution licence (custom terms)",
            "syllpos":"MIT","wordnet_db":"Princeton WordNet licence"}
  repository,revision=EXPECTED_SOURCE_IDENTITY[sid]
- return {"id":sid,"name":sid,"repository":repository,
+ record={"id":sid,"name":sid,"repository":repository,
          "reviewed_revision":revision,"license":licenses[sid],"license_evidence":"verified",
          "use_in_boku":"fixture","rights_status":status,"notice_status":"present","notes":["fixture note"]}
+ if sid=="cmudict":
+  from research.datasets.validate_legacy_source_manifest import EXPECTED_GENERATOR_INPUT
+  record["generator_input"]=dict(EXPECTED_GENERATOR_INPUT)
+ return record
 
 class LegacySourceManifestTests(unittest.TestCase):
  def fixture_notices(self):
@@ -88,6 +92,16 @@ class LegacySourceManifestTests(unittest.TestCase):
     for error in validate(data,self.fixture_notices())
    ))
    source["license"]=original
+
+
+ def test_cmudict_actual_generator_input_is_pinned(self):
+  ids=["top_english_wordlists","simple_english_dictionary","tushar_dictionary","pysyllables","cmudict","syllpos","wordnet_db"]
+  data={"schema_version":"1.0.0","sources":[valid_source(x,EXPECTED_RIGHTS_STATUS[x]) for x in ids]}
+  self.assertEqual(validate(data,self.fixture_notices()),[])
+  cmu=next(x for x in data["sources"] if x["id"]=="cmudict")
+  cmu["generator_input"]["revision"]="0"*40
+  errors=validate(data,self.fixture_notices())
+  self.assertTrue(any("actual pysyllables generator input" in e for e in errors))
 
  def test_duplicate_json_keys_are_rejected_at_nested_levels(self):
   with self.assertRaisesRegex(ValueError,"Duplicate JSON object key"):

@@ -553,3 +553,5 @@ UniMorph segmentation structural audit tooling is now prepared for the two malfo
 
 
 UniMorph segmentation structural audit run 49058002958 scanned 649,594 rows. It confirmed that the two previously queued malformed records are genuinely short (two fields and three fields, respectively), and both source hashes match the prior queue. Neither is safe to repair automatically; no lexical fields were exported.
+
+The UniMorph field audit completed in run 49058002958: 649,594 rows scanned; row 222127 has 2 fields and row 222128 has 3 fields. Both source hashes match the review queue, but both records are missing fields, not trailing-empty-column cases, so they remain excluded for human/source review.

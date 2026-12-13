@@ -139,3 +139,18 @@ Source references:
 - [wordnet-db bundled LICENSE at reviewed revision](https://github.com/moos/wordnet-db/blob/9e5cbc56523450c50d6655c8ba47bcb9fabf7935/LICENSE)
 
 This is provenance evidence only, not legal advice or rights clearance.
+
+
+## Princeton license-scope clarification from official documentation (2026-12-13)
+
+A follow-up review of Princeton's current WordNet license page refines the interpretation above. Princeton states that its license is available as the `LICENSE` file in **any downloaded version** of WordNet, and the page publishes the text titled **WordNet 3.0 license**. The upstream `moos/wordnet-db` README identifies its database files as WordNet 3.1 and explicitly points to its bundled Princeton LICENSE; its bundled file is headed WordNet Release 3.0. This means the 3.0 title is the name/version of the published license text and is not, by itself, evidence that the database files are actually 3.0 or that the upstream package paired the wrong notice with 3.1 data.
+
+Current best-supported interpretation: Boku's POS data are identified as WordNet 3.1, and the WordNet 3.0 license text appears to be the Princeton notice intentionally supplied for downloaded WordNet versions, including the 3.1 database package. Do not describe the data as WordNet 3.0. Keep the source attribution and exact Princeton notice. The legacy manifest's formal rights state remains unchanged pending the project's qualified review; this research note is not a legal opinion or a rights-status upgrade.
+
+Primary evidence:
+- [Princeton WordNet license page](https://wordnet.princeton.edu/license-and-commercial-use): says the license is available as the `LICENSE` file in any downloaded WordNet version and publishes the WordNet 3.0 license.
+- [wordnet-db README at reviewed revision](https://github.com/moos/wordnet-db/blob/9e5cbc56523450c50d6655c8ba47bcb9fabf7935/README.md): identifies the core DB files as WordNet 3.1 and points to the Princeton LICENSE.
+- [wordnet-db LICENSE at reviewed revision](https://github.com/moos/wordnet-db/blob/9e5cbc56523450c50d6655c8ba47bcb9fabf7935/LICENSE): reproduces the WordNet Release 3.0 text.
+- [Boku word metadata](https://github.com/Bukoooooo/Boku/blob/main/word-metadata.json): identifies the POS data source as WordNet 3.1.
+
+This narrows the previous release/notice concern: it is a version-label distinction in the license text, not proof of a mismatched dataset release. The formal rights-review gate is retained conservatively.

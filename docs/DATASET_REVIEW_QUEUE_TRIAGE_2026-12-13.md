@@ -189,3 +189,5 @@ The private audit was then rerun successfully against the pinned source revision
 | topics | 2,842 | 9,921 | 7,079 | 2,842 distinct topic-group payload sets; preserve as separate groups |
 
 The audit artifact's 27,185 queue records contain only source file, row locator, source-record hash, duplicate-group hash, reason and review status. A direct artifact check found no word, definition or payload fields. The exact-payload groups remain safe to identify mechanically, but source rows and provenance are retained; no rows are deleted or merged.
+
+The audit covers all 10,993 target words: 10,894 appear in core and the remaining 99 appear in full fallback. No empty-definition rows were reported in the prior normalization preview. The current duplicate-key policy therefore leaves 1,364 target words without emitted definition assertions even though definition rows exist for them.

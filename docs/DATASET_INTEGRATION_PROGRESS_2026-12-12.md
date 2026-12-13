@@ -398,3 +398,12 @@ Verification state at this checkpoint:
 
 
 Pair-fingerprint correction: canonicalized the English language spellings `en`, `eng`, and `English` to the same internal language key. This is necessary because the general datasets use `en` while Etymology-DB uses the label `English`. Added a regression test, and fresh normalization runs were queued against the corrected helper.
+
+
+## 2026-12-13: Linguabase resource model contracts
+
+Closed two schema-design gaps identified in the pipeline specification:
+
+- Added `schemas/group-resource.schema.json` for topic groups, categories, category-antonym groups, and opposite-topic pairs. It preserves separate member pools, optional per-member 1-7 ratings, source order, headword/sense identity, and source quality/audience metadata. Group membership is explicitly not a lexical derivation or a direct antonym assertion.
+- Added `schemas/clue-bundle.schema.json` for sense-aware Linguabase practice hints. It requires all 26 source clue fields, preserves raw clue value and trailing recommendation-star count separately, and requires an explicit audience-review status. It keeps `clue_DEF` distinct from dictionary definitions.
+- Added fixture tests and a dedicated GitHub Actions workflow. These are contracts only: no clue text or group payloads were exported, no adapters were connected to WordCard, and no learner-facing content was approved.

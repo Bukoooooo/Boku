@@ -28,7 +28,7 @@ def analyze_definition_rows(rows, tier, source_file):
         groups[key].append({
             "row_locator":f"row:{row_no}",
             "source_record_hash":sha256_text(raw_pair),
-            "exact_definition_hash":sha256_text(raw_definition),
+            "exact_definition_hash":sha256_text(json.dumps(definition,ensure_ascii=False)),
             "normalized_definition_hash":sha256_text(normalized_definition),
         })
     duplicate_groups=[]

@@ -766,3 +766,8 @@ Prepared `docs/DATASET_DISTRIBUTION_MODEL_DECISION_BRIEF_2026-12-13.md` and link
 ## Private decision-summary output hardening (2026-12-13)
 
 The private human-review decision validator now refuses to overwrite any existing summary destination, including symlink destinations, and uses temporary-file staging plus atomic no-overwrite publication. This closes a gap where a user could accidentally replace an unrelated existing file with aggregate output. The shared output-path guard also protects the private decisions input and schema from direct, symlink and hard-link aliases. Dedicated workflow [49082086451](https://github.com/Bukoooooo/Boku/actions/runs/49082086451) passed all 16 tests, including existing-output and symlink-target preservation. No private decision files were processed, and no review decisions were created. This is tooling hardening only; overall research completion remains **80%**.
+
+
+## Private review queue identity validation tightened (2026-12-13)
+
+The batcher now treats the dataset/version/source-file/source-row locator as the unique source-row identity, so a repeated locator cannot slip through merely by presenting a different hash. An explicitly empty status or malformed explicit reason code is rejected rather than silently falling back. The updated batcher suite [49082184572](https://github.com/Bukoooooo/Boku/actions/runs/49082184572) passed all 19 tests. The earlier validator hardening suite [49082086451](https://github.com/Bukoooooo/Boku/actions/runs/49082086451) passed all 16 tests. The private review protocol and batcher guide now reflect these safeguards. No private queue was processed and no review decisions were created; overall research completion remains **80%**.

@@ -21,7 +21,7 @@ test('mobile navigation keeps four primary tabs at the top and remaining tools i
   for (const id of ['tabBuild', 'tabPartPractice', 'tabTransform', 'tabCheat']) {
     assert.ok(html.includes('data-mobile-target="' + id + '"'), id + ' is reachable from the bottom bar');
   }
-  assert.match(html, /data-mobile-action="add"/, 'Add Word is accessible from the bottom bar');
+  assert.doesNotMatch(html, /data-mobile-action="add"/, 'Add Word is absent from the bottom bar');
   assert.match(html, /data-mobile-action="settings"/, 'Settings is accessible from the bottom bar');
   assert.match(html, /data-mobile-target="tabBuild" aria-label="Prefixes and Suffixes"/, 'the bottom destination uses its actual Prefixes and Suffixes name');
   assert.match(html, /header \.header-search-row\{\s*display:flex!important/, 'the mobile dictionary search row is restored');
@@ -29,12 +29,13 @@ test('mobile navigation keeps four primary tabs at the top and remaining tools i
   assert.match(html, /header \.header-nav \.navtabs-main\{[^}]*flex-wrap:wrap!important[^}]*justify-content:center!important/, 'the mobile top navigation wraps and stays centered as a group');
   assert.match(html, /#layoutSidePanel,\.layout-side-panel\{display:none!important/, 'the mistaken Study Tools dock is removed');
   assert.match(html, /#mobileBottomNav\.mobile-bottom-nav\{\s*display:grid!important/, 'the bottom bar is visible on mobile');
-  assert.match(html, /if\(button\.dataset\.mobileAction==='add'\)/, 'Add Word invokes the existing Add Word control');
   assert.match(html, /if\(button\.dataset\.mobileAction==='settings'\)/, 'Settings invokes the existing Settings control');
+
+});
 
 test('MobileLayOut101 centers its top tabs, removes Add Word from the bottom bar, and uses five destinations', () => {
   assert.match(html, /grid-template-columns:repeat\(4,max-content\)!important/, 'the four top tabs are centered as a fixed group');
-  assert.match(html, /#mobileBottomNav\.mobile-bottom-nav\{grid-template-columns:repeat\(5,minmax\(0,1fr\))!important\}/, 'the bottom bar has five equal destinations');
+  assert.ok(html.includes('#mobileBottomNav.mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}'), 'the bottom bar has five equal destinations');
   assert.doesNotMatch(html, /<button[^>]*data-mobile-action="add"[^>]*>[^<]*<span class="nav-icon"[^>]*>⊕<\/span><span>Add Word<\/span><\/button>/, 'Add Word is removed from the bottom navigation');
 });
 
@@ -49,5 +50,4 @@ test('Browse alphabetical navigation is laid out as a tappable grid and has a co
   assert.match(browse, /alphabetNav\.addEventListener\('click',[\s\S]*?activeLetter=button\.dataset\.letter/, 'tapping a letter changes the active Browse filter');
   assert.match(browse, /class="browse-word-tile" data-browse-word=/, 'Browse renders compact clickable word tiles');
   assert.match(browse, /root\.innerHTML=pageItems\.map\(w=>\{[\s\S]*?browse-word-tile/, 'the compact renderer replaces the full WordCard list');
-});
 });

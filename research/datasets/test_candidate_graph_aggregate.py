@@ -37,6 +37,8 @@ class CandidateGraphAggregateTests(unittest.TestCase):
         self.assertEqual(result["candidate_edges_with_multiple_distinct_lineage_groups"],1)
         self.assertEqual(result["edges_by_source_dataset"]["morphynet"],1)
         self.assertEqual(result["edges_by_source_dataset"]["unimorph"],1)
+        self.assertEqual(result["cross_source_exact_candidate_edge_overlap"]["morphynet|unimorph"],1)
+        self.assertEqual(result["cross_source_exact_candidate_edge_overlap"]["independent|morphynet"],1)
 
     def test_review_status_remains_separate_from_candidate(self):
         a=assertion("a1","source",status="candidate")
@@ -45,6 +47,7 @@ class CandidateGraphAggregateTests(unittest.TestCase):
         self.assertEqual(result["unique_edges"],2)
         self.assertEqual(result["unique_candidate_edges"],1)
         self.assertEqual(result["unique_review_edges"],1)
+        self.assertEqual(result["cross_source_exact_edge_overlap"],{})
 
     def test_repeated_assertions_within_one_source_row_are_counted_separately(self):
         a=assertion("a1","source")

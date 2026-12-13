@@ -193,11 +193,12 @@ def main():
                 counts["rows_with_any_usable_clue"]+=any(x["usable"] for x in bundle["clues"].values())
                 counts["rows_without_usable_clues"]+=not any(x["usable"] for x in bundle["clues"].values())
                 counts["duplicate_word_meaning_rows"]+=duplicate
-                counts["bundles_with_review_reasons"]+=bool(reasons)
-                counts["outlier_or_marker_review_rows"]+=any(
-                  "outlier" in reason or "marker_count" in reason for reason in reasons)
-                if output: output.write(json.dumps(bundle,ensure_ascii=False)+"\n")
                 row_review_reasons=[x for x in reasons if x!="audience_review_pending"]
+                counts["bundles_with_data_quality_review_reasons"]+=bool(row_review_reasons)
+                counts["bundles_audience_review_pending"]+=1
+                counts["outlier_or_marker_review_rows"]+=any(
+                  "outlier" in reason or "marker_count" in reason for reason in row_review_reasons)
+                if output: output.write(json.dumps(bundle,ensure_ascii=False)+"\n")
                 if row_review_reasons:
                     review.append({"tier":tier,"source_file":path,
                       "source_record_locator":f"row:{row_no}","source_record_hash":sha(raw),

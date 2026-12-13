@@ -101,7 +101,7 @@ This is not enough evidence to classify the file as an official release split. I
 
 ## 7. MorphyNet / UniMorph / Fixie derivation audit
 
-The 4,606-item queue consists of 2,242 multi-analysis directed pairs; 2,359 Fixie class/conflict candidates (990 ambiguous without a MorphyNet match, 627 ambiguous with a match, 727 inflectional-only rows matching a MorphyNet derivation, and 15 derivational-only rows without a match); four MorphyNet self-edges; and one MorphyNet-only directed pair. Fixie and UniMorph derivation exports share lineage with MorphyNet. Do not treat matching rows as independent votes or silently convert ambiguous affix classes to derivations.
+The 4,606-item queue consists of 2,242 multi-analysis directed pairs; 2,359 Fixie class/conflict candidates (990 ambiguous without a MorphyNet match, 627 ambiguous with a match, 727 inflectional-only rows matching a MorphyNet derivation, and 15 derivational-only rows without a match); four MorphyNet self-edges; and one MorphyNet-only directed pair. Fixie is a segmentation resource derived from MorphyNet; UniMorph's derivation reformat shares the MorphyNet derivation lineage. Fixie role/class labels are reconciliation evidence, not derivation edges. Do not treat matching rows as independent votes or silently convert ambiguous affix classes to derivations.
 
 ## 8. Safe automated actions versus human-only decisions
 

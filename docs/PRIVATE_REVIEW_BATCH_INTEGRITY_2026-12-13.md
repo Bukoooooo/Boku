@@ -21,3 +21,8 @@ Use `--dataset-id` and `--dataset-version` only when the original queue format r
 ## Original-source reconciliation gate
 
 The verifier now accepts `--source-queue` and compares every prepared record with the original private queue after applying the same normalization rules as the batcher. The comparison covers dataset/version/file/locator, SHA-256, reason bucket, status and tier. This detects missing, extra, altered or stale batch rows, beyond checking whether a batch directory is internally self-consistent. The dedicated workflow [49084271193](https://github.com/Bukoooooo/Boku/actions/runs/49084271193) passed all eight tests, including exact queue match and tampered source-hash rejection. Source queue and batch outputs remain private; the verifier emits only aggregate results.
+
+
+## Batch directory filesystem boundary
+
+The verifier now requires the batch directory to contain exactly the manifest and the batch files named by that manifest. It rejects unexpected files, directories and symlinks, including symlinked batch files or manifest paths. This prevents a review handoff from silently including unrelated private files or resolving a batch path outside the prepared directory. The updated CI run [49084338342](https://github.com/Bukoooooo/Boku/actions/runs/49084338342) passed all 10 tests, including extra-file and symlink rejection. The verifier remains a structural and source-integrity check only.

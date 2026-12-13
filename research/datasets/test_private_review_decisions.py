@@ -103,6 +103,33 @@ class PrivateReviewDecisionTests(unittest.TestCase):
         self.assertEqual(summary["duplicate_decision_identities"], 1)
         self.assertEqual(errors[-1]["category"], "duplicate_decision_identity")
 
+    def test_decision_must_match_exact_source_queue_row_and_hash(self):
+        record = valid_record()
+        source_row = (
+            record["dataset_id"], record["dataset_version"], record["source_file"],
+            record["source_record_locator"], record["source_record_hash"],
+        )
+        summary, errors = validate_decisions([record], SCHEMA, {source_row})
+        self.assertEqual(errors, [])
+        self.assertEqual(summary["decisions_matching_source_queue"], 1)
+        self.assertTrue(summary["source_queue_checked"])
+
+        changed_hash = copy.deepcopy(record)
+        changed_hash["source_record_hash"] = "b" * 64
+        summary, errors = validate_decisions([changed_hash], SCHEMA, {source_row})
+        self.assertEqual(summary["valid_unique_decisions"], 0)
+        self.assertEqual(errors[0]["category"], "source_row_not_in_queue")
+
+    def test_decision_for_unqueued_locator_is_rejected(self):
+        record = valid_record()
+        source_row = (
+            record["dataset_id"], record["dataset_version"], record["source_file"],
+            "row:another", record["source_record_hash"],
+        )
+        summary, errors = validate_decisions([record], SCHEMA, {source_row})
+        self.assertEqual(summary["valid_unique_decisions"], 0)
+        self.assertEqual(errors[0]["category"], "source_row_not_in_queue")
+
     def test_cli_end_to_end_writes_aggregate_only_summary(self):
         record = valid_record()
         private_values = [

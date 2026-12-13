@@ -81,7 +81,14 @@ def main() -> int:
     # Never let the aggregate output overwrite the private decisions or schema.
     summary_path = args.summary.resolve()
     protected_paths = {args.decisions_jsonl.resolve(), args.schema.resolve()}
-    if summary_path in protected_paths:
+    path_collision = summary_path in protected_paths
+    if not path_collision and summary_path.exists():
+        # Resolve catches symlinks; samefile also catches distinct hard-link paths.
+        for protected_path in protected_paths:
+            if protected_path.exists() and summary_path.samefile(protected_path):
+                path_collision = True
+                break
+    if path_collision:
         parser.error("--summary must not point to the private input JSONL or schema file")
 
     schema = json.loads(args.schema.read_text(encoding="utf-8"))

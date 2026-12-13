@@ -1,0 +1,83 @@
+# MorphyNet and CogNet noncommercial share-alike dependency review
+
+Date: 2026-12-14  
+Affected Boku lineage: MorphyNet English derivations; UniMorph English derivation reformat; dependent Fixie segmentation material; Boku's shared MorphyNet/UniMorph derivation graph lineage.
+
+## Executive finding
+
+MorphyNet's published paper explicitly says that CogNet was used as evidence for derivation enrichment. The paper reports that this increased the number of derivations by 25.6% overall and by 3% for English. The CogNet repository's 2021 README describes CogNet v2 as 8.1 million cognate pairs across 338 languages and declares CC BY-NC-SA 4.0. MorphyNet's English repository README declares CC BY-SA 3.0.
+
+This creates a material potential noncommercial/share-alike dependency question. It is not a proven licence violation: the MorphyNet method uses CogNet as evidence to infer new derivational relations, and whether those outputs constitute an adaptation, database extraction, or independently inferred facts requires qualified legal analysis. However, the MorphyNet English TSV has no per-row provenance field identifying which derivations were added through CogNet enrichment. The paper says the English contribution is non-zero. Until the exact affected rows can be identified or a legal basis for the declared MorphyNet licence is confirmed, the affected derivation lineage should not be treated as cleared for unrestricted commercial distribution.
+
+## 1. MorphyNet's disclosed use of CogNet
+
+The MorphyNet paper (Batsuren, Bella and Giunchiglia, SIGMORPHON 2021) describes a derivation-enrichment stage using CogNet as evidence for cognacy. It defines cognacy evidence by whether a word pair appears in CogNet and reports that enrichment increased derivations by 25.6% overall. English had the lowest increase, but it was still 3%.
+
+Sources:
+- MorphyNet paper: https://aclanthology.org/2021.sigmorphon-1.5/
+- Paper PDF: https://aclanthology.org/2021.sigmorphon-1.5.pdf
+- The paper's figure shows the cognate database as an input to the enrichment stage.
+
+This is direct evidence that CogNet influenced the derivation output. It is not evidence that the MorphyNet English TSV is a verbatim copy of CogNet.
+
+## 2. CogNet version and licence evidence
+
+CogNet's public repository is https://github.com/kbatsuren/CogNet.
+
+At README commit `3e6054fab8efd5fef9c73d6f316a390a6d7f350b` (2021-08-12), the repository states:
+- CogNet v2 contains 8.1 million cognates.
+- It covers 338 languages and 38 writing systems.
+- It identifies 91,285 concepts.
+- Its licence is Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
+
+The repository history shows that `CogNet-v2.0.zip` was added in commit `819c3aeb373ec66621a7ea6b74ff082a91d8b03a` on 2021-03-21. At the 2021-08-12 tree, that archive has Git blob SHA `b09638b53749e78a643859e8aad63eb7970efe3d` and size 47,162,529 bytes. This is a pinned public archive identity, not a SHA-256 digest.
+
+The MorphyNet paper also describes its CogNet input as 8.1 million pairs across 338 languages, consistent with CogNet v2.0. The paper's writing-system count differs from the later README, so the exact CogNet snapshot used by MorphyNet is not proven by this match. MorphyNet does not pin a CogNet commit or archive checksum in its README.
+
+CogNet source:
+- Repository: https://github.com/kbatsuren/CogNet
+- README at reviewed revision: https://github.com/kbatsuren/CogNet/blob/3e6054fab8efd5fef9c73d6f316a390a6d7f350b/README.md
+- CogNet v2.0 archive addition: https://github.com/kbatsuren/CogNet/commit/819c3aeb373ec66621a7ea6b74ff082a91d8b03a
+- Licence: https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+## 3. MorphyNet's separate licence declaration
+
+At MorphyNet commit `f6cecb96a8bda785542f1c620462f0f4ca45ba86` (2021-08-25), the English derivation file contains 225,131 data rows. The repository README lists Wiktionary language editions as sources and declares CC BY-SA 3.0:
+- Repository: https://github.com/kbatsuren/MorphyNet
+- README at reviewed revision: https://github.com/kbatsuren/MorphyNet/blob/f6cecb96a8bda785542f1c620462f0f4ca45ba86/README.md
+- English TSV at reviewed revision: https://github.com/kbatsuren/MorphyNet/blob/f6cecb96a8bda785542f1c620462f0f4ca45ba86/eng/eng.derivational.v1.tsv
+- Licence: https://creativecommons.org/licenses/by-sa/3.0/
+
+The six TSV fields are base word, derived word, base POS, derived POS, affix and affix type. There is no source/provenance field indicating whether a row was extracted directly from Wiktionary or added through CogNet-based enrichment. The file therefore does not permit a direct row-level separation of the enriched subset.
+
+## 4. Potential licence interaction
+
+The relevant declarations differ:
+
+| Resource | Declared licence | Relevant condition |
+|---|---|---|
+| CogNet v2 | CC BY-NC-SA 4.0 | NonCommercial and ShareAlike |
+| MorphyNet English | CC BY-SA 3.0 | Attribution and ShareAlike; no NonCommercial condition in this version |
+
+The fact that MorphyNet labels its final dataset CC BY-SA 3.0 does not, by itself, establish that it can remove or supersede conditions attached to third-party material used to generate part of that dataset. Conversely, the use of CogNet as evidence does not automatically prove that every resulting derivational fact is an adaptation or database extraction under CC BY-NC-SA 4.0.
+
+The legal question depends on the precise nature of the extraction and inference, whether protected database rights or copyright are implicated, the amount and substantiality of CogNet material used, and the applicable jurisdiction. The CC BY-NC-SA 4.0 licence expressly addresses sui generis database rights where applicable, which makes the database-right analysis material.
+
+## 5. Downstream Boku lineage impact
+
+- The UniMorph English `eng.derivations.tsv` file was previously found to be a near-copy/reformat of MorphyNet's English derivation export. It is not independent corroboration and may carry the same dependency.
+- Fixie explicitly derives its segmentation lineage from MorphyNet and requests attribution to both Fixie and MorphyNet. Whether and to what extent CogNet-derived information flows into Fixie's segmentations must be reviewed; do not assume all Fixie annotations are affected equally.
+- Boku's integrated graph contains a shared MorphyNet/UniMorph derivation lineage. The 184,213 derivation edges in that lineage remain candidate/review-only. No edge has been linguistically accepted. Do not publish or use this lineage as unrestricted commercial content until the rights question is resolved.
+
+## 6. Required disposition and evidence
+
+1. Keep the exact CogNet v2.0 archive as a historical candidate, not a verified MorphyNet input revision.
+2. Obtain the MorphyNet authors' build manifest, source code or permission record identifying the exact CogNet snapshot and explaining the licensing basis for the enriched derivations.
+3. Reconstruct the Wiktionary-only derivation baseline, if the required source revision and extraction rules can be pinned, and compare it with the published MorphyNet English TSV to identify the enrichment-added rows.
+4. If row-level separation cannot be proven, treat the entire affected MorphyNet English derivation partition as rights-review pending rather than assuming only a known 3% subset can be isolated.
+5. Carry the same caution to the UniMorph derivation reformat and any Fixie material that depends on enriched derivation records.
+6. Obtain qualified legal review of CC BY-NC-SA 4.0 scope and compatibility before commercial redistribution, model/data release or production import.
+
+## Result
+
+A previously unresolved CogNet dependency is now supported by direct source evidence: MorphyNet reports using CogNet and reports a non-zero English derivation enrichment; CogNet v2.0 declares CC BY-NC-SA 4.0; MorphyNet declares CC BY-SA 3.0; and the published TSV does not expose row-level provenance. This is a significant rights gate, not a final legal conclusion. The exact CogNet snapshot, legal effect and affected rows remain unresolved. No source rights status is upgraded and no production data is changed.

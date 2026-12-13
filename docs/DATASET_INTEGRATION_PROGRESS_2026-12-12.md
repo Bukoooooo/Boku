@@ -652,3 +652,6 @@ Current research completion estimate: **73%**. This remains a planning estimate.
 
 
 MorphoSeg source-manifest validation run `49063772977` passed after pinning the historical `val` file's exact upstream SHA-256, commit, path and current-config exclusion status. The manifest now requires the historical file to remain separate and unexported until its role is clarified.
+
+
+The integrated rerun `49061565381` has now passed all three private normalization steps, including the expanded Linguabase semantic normalizer with 658,942 review-only assertions. The combined aggregate graph audit is running; endpoint and relation-pair comparisons follow it.

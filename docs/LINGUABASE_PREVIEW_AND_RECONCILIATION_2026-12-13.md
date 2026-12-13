@@ -27,7 +27,7 @@ Artifact: `boku-linguabase-clue-bundle-preview`, ID `16660332655`, 727,157 bytes
 
 Artifact: `boku-linguabase-group-resource-preview`, ID `16661307723`, 858 bytes. ZIP SHA-256: `bbc97b1fb4e0a08e163036398997b04e9b64011505d71f916f3ac481165ee39e`.
 
-Source row counts: categories 72,802; category-antonyms 197,447; opposite pairs 162,942; topics 373,382. Reported resource categories: category-antonym group resources 144,192; core category groups 34,535; full category groups 52,453; loose category groups 38,367; category group resources 125,355; opposite-topic pair resources 146,672; topic group resources 49,266.
+Source row counts: categories 72,802; category-antonyms 197,447; opposite pairs 162,942; topics 373,382. Reported resource categories: category-antonym group resources 144,192; category group resources 125,355 (partitioned into core 34,535, full 52,453 and loose 38,367); opposite-topic pair resources 146,672; topic group resources 49,266. These four resource kinds total **465,485 distinct emitted resources**. The three category-tier counts are a breakdown of the 125,355 category group resources and must not be added again.
 
 - Schema failures: 0.
 - Review queue items: 0 for the structural/member-parse checks implemented by this normalizer.

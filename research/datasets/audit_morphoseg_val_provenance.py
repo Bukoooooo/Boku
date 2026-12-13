@@ -81,7 +81,7 @@ split_paths = {
 readme_path = next((path for path in morpho if Path(path).name.casefold()=="readme.md"),None)
 tracked_paths = [p for p in [*split_paths.values(),*val_paths,readme_path] if p]
 file_history = {}
-for info in api.get_paths_info(repo_id=REPO,paths=tracked_paths,repo_type="dataset",
+for info in api.get_paths_info(repo_id=REPO,paths=tracked_paths,expand=True,repo_type="dataset",
                                revision=REVISION,token=TOKEN):
     commit=getattr(info,"last_commit",None)
     file_history[info.path]={

@@ -115,3 +115,8 @@ The aggregate-only release audit and normalization review queue now reconcile ex
 ## Superseding WordNet evidence correction (2026-12-13)
 
 The provisional interpretation in the earlier WordNet section is superseded. The upstream package's root LICENSE is headed WordNet 3.0/2006 even though its README and eight database files identify WordNet 3.1 and embed a 3.1/2011 notice. NLTK's separate `wordnet31` registry supports the 3.1 notice but does not prove Boku's historical archive provenance. Keep the discrepancy open for qualified review and retain `release_version_reconciliation_required`. No rights clearance is inferred.
+
+
+## Research dataset notice additions completed (2026-12-14)
+
+The root `THIRD_PARTY_NOTICES.md` now records source-specific attribution and licence links for the eight research dataset partitions, including the explicit CatVar withheld status and source-specific upstream caveats. The documentation gap is closed for the present research snapshot only. Exact MorphyNet and UniMorph English upstream revisions remain unpinned, and the open LIC-02, LIC-03, LIC-07 through LIC-12 questions remain open. Notice presence is not rights clearance. No item in the rights decision table is closed by this change.

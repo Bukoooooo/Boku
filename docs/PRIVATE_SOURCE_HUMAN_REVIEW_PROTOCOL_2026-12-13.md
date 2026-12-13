@@ -1,0 +1,97 @@
+# Private-source human review protocol
+
+Date: 2026-12-13  
+Branch: `research/dataset-integration-2026-12-12`  
+Pinned source snapshot: `Gwizdo/Boku-Datasets@7251b0194967b607fb8126efce2d09b7c068e7ca`
+
+## Purpose and privacy boundary
+
+This protocol describes how a qualified reviewer can resolve the locator/hash-only queues without publishing private lexical payloads. Public research artifacts must remain aggregate-only or locator/hash-only. Reviewers must inspect source rows in the private source repository at the pinned revision and must not copy raw words, definitions, clues, or segmentation payloads into public Boku documentation, issues, logs, or commits.
+
+A source hash is an identity check, not evidence that a row is correct. A schema-valid assertion is not a linguistically verified fact. A queue item may be a valid alternative, a duplicate, a missing join, a source inconsistency, or a genuine error.
+
+## Required review record
+
+For every reviewed item or explicitly reviewed group, record:
+
+- dataset ID and pinned version/revision;
+- source file, row locator and source-record hash;
+- review category/reason code;
+- disposition: `accepted`, `rejected`, `needs_more_evidence`, or `not_applicable`;
+- concise rationale referencing the source evidence without copying private lexical payloads;
+- reviewer role/identity and review date;
+- any policy or taxonomy decision used;
+- whether the decision affects only the research candidate or is proposed for product use.
+
+Do not overwrite source rows. Preserve original locators, hashes, licence IDs, attribution IDs and lineage groups. If several source rows are reviewed together, record each row locator separately.
+
+## Review sequence by queue
+
+### 1. Linguabase definitions and duplicate payloads
+
+- Inspect all rows in a duplicate word-key group before deciding whether they are repeated copies, alternate definitions or distinct senses.
+- Exact repeated payloads may be grouped for presentation only if every source locator and provenance record is retained.
+- Multiple distinct definitions without source sense IDs remain `needs_more_evidence` unless an editorial policy and reliable sense evidence resolve them.
+- Never select the first row, average or maximize scores, or union ranked association lists.
+
+### 2. Linguabase semantic relations and sense joins
+
+- Review duplicate word, word-axis and word-sense keys as source-row groups.
+- Resolve duplicate sense inventories before deciding whether a sense-association label is a true mismatch.
+- Keep all non-empty ambiguous joins as `insufficient_evidence` until a source-aware resolution is documented.
+- Treat association rank and antonym strength as source model estimates, not objective confidence.
+- Do not infer symmetry for association relations or convert topic-level opposite pools into lexical antonym edges.
+
+### 3. Linguabase clues and group resources
+
+- Review clue bundles for relevance, copyright/quotation restrictions, sensitive content, audience age suitability and model-rating reliability.
+- Empty clue fields must remain empty; do not fabricate replacements.
+- Treat `G`, `PG`, `PG-13`, `R`, `X`, `NR`, sensitivity and recommendation metadata as screening inputs, not approval.
+- Group resources remain group resources. Do not turn category, topic, category-antonym or opposite-topic membership into derivation, inflection or lexical family edges.
+- A zero structural queue means the parser/count checks passed, not that content is approved.
+
+### 4. Etymology-DB
+
+- Preserve exact upstream relation labels, endpoint languages, direction, term IDs and nested group tags.
+- Do not infer missing IDs from spelling similarity or guess an English subject record for a related endpoint.
+- Keep the 112 unresolved in-scope endpoint-ID cases and broader 9,319-item endpoint queue unresolved until source evidence is found.
+- Do not reinterpret historical etymology as modern derivation. Keep `has_prefix_with_root` ambiguous unless upstream semantics are clarified.
+
+### 5. MorphyNet, UniMorph and Fixie
+
+- Review directed base/derived pairs with both endpoint POS values and affix/class evidence.
+- Treat UniMorph derivation reformat and Fixie derivational segmentation as shared-lineage evidence, not independent votes.
+- Do not convert ambiguous affix classes to derivations or inflections without source support.
+- Keep multi-analysis pairs and class conflicts as alternatives until an explicit morphology policy resolves them.
+
+### 6. Fixie and MorphoSeg segmentations
+
+- Compare surface segmentation, underlying/original segmentation and segment-role labels separately.
+- Preserve multiple valid analyses. Do not choose a single segmentation by frequency alone.
+- Record missing role labels, role conflicts, unresolved alignments and length mismatches individually.
+- Keep the historical MorphoSeg `val` file separate from canonical train/validation/test splits pending an owner decision about its legacy role.
+
+## Licence and distribution review
+
+Rights review is a separate gate from linguistic/content review. A qualified rights reviewer should assess the actual intended Boku distribution model before any source-derived data is published.
+
+- Keep CC BY-SA 3.0 partitions identifiable and preserve attribution, licence links and change notices.
+- Keep CatVar OSL 1.1 material isolated from public export until its applicability and compatibility are reviewed.
+- Keep Etymology-DB data CC BY-SA 3.0 separate from its Apache 2.0 parser code.
+- Confirm the Dropbox-origin Simple English Dictionary corpus rights; repository-level MIT notices do not independently clear the underlying corpus.
+- Resolve the WordNet 3.1 description / WordNet 3.0 notice discrepancy.
+- Do not add a Boku application-code licence without the owner's explicit choice.
+
+## Safe publication of review results
+
+Public research documents may publish aggregate counts, status totals, reason codes and source revision identifiers. They must not include raw private forms, definitions, clue text, segmentation strings, source payloads, or reversible encodings of those values.
+
+Every accepted or rejected decision must remain traceable to the original source row and reviewer rationale. A decision in the research register does not authorize a production import. Production packaging, merge, deployment and live dictionary changes require separate explicit owner authorization.
+
+## Related registers and evidence
+
+- `docs/DATASET_REVIEW_QUEUE_INDEX_2026-12-13.md`
+- `docs/DATASET_REVIEW_QUEUE_TRIAGE_2026-12-13.md`
+- `docs/DATASET_HUMAN_REVIEW_ACTION_REGISTER_2026-12-13.md`
+- `docs/DATASET_HUMAN_DECISION_REGISTER_2026-12-13.md`
+- `docs/DATASET_RESEARCH_COMPLETION_CRITERIA_2026-12-13.md`

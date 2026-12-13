@@ -97,3 +97,15 @@ def select_full_fallback_rows(rows, core_word_keys):
     for row in rows:
         if normalize_word(row[1]) not in core_word_keys:
             yield row
+
+def definition_row_decision(word, definition, word_key_row_count):
+    """Keep nonempty multi-definition rows as separate candidates; never select a winner."""
+    reasons=[]
+    if word_key_row_count>1:
+        reasons.append("multiple_rows_for_word_key")
+    if not normalize_word(word):
+        reasons.append("empty_word")
+    if not normalize_definition(definition):
+        reasons.append("empty_definition")
+    emit=bool(normalize_word(word) and normalize_definition(definition))
+    return {"emit":emit,"review_reasons":reasons}

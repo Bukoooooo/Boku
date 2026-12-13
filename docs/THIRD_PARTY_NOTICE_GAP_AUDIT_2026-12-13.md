@@ -1,0 +1,49 @@
+# Boku third-party notice and upstream licence gap audit
+
+Date: 2026-12-13  
+Branch: `research/dataset-integration-2026-12-12`  
+Scope: public repository notice coverage for third-party data already identified in the Boku README and research source manifest.
+
+This is a provenance and documentation audit, not a legal opinion or licence compatibility determination.
+
+## Findings
+
+### 1. Top English word lists
+
+- Boku README identifies `david47k/top-english-wordlists` as the redistributed compilation source for Google Books Ngram English frequency ordering.
+- The upstream README explicitly says the compilation is licensed under Creative Commons Attribution 3.0 Unported (CC BY 3.0).
+- Reviewed upstream default-branch commit: `b7585f32cee8e140001054ad5b0bbf373245c360` (2020-07-06).
+- The repository root did not expose a separate `LICENSE` file at the reviewed ref; the README itself supplies the CC BY 3.0 declaration.
+- Current `THIRD_PARTY_NOTICES.md` does not include this source attribution or licence notice.
+
+Recommended documentation action: add a discrete notice identifying the compilation author/repository, the upstream Google Books Ngram dataset (English 20120701, years 1950-2012, as stated upstream), the CC BY 3.0 licence link, and the fact that Boku uses a derived frequency ordering. Preserve a link to the exact upstream repository and reviewed commit.
+
+### 2. Simple English Dictionary
+
+- Boku README identifies `nightblade9/simple-english-dictionary` as the source of dictionary definitions and says its data files are repackaged from `tusharlock10/Dictionary`.
+- Reviewed `nightblade9/simple-english-dictionary` default-branch commit: `f862723761f803c1f4dbc9ac1e632a07dbcc8255` (2024-07-08).
+- That repository has a root MIT `LICENSE` (copyright 2021 nightblade9). Its README explicitly says its data files are output files from the `tusharlock10/Dictionary` repository, which were uploaded to Dropbox.
+- Reviewed `tusharlock10/Dictionary` default-branch commit: `feb3a96c0c32c82bf24d633f628e18839d88a3e6` (2020-01-06). GitHub identifies the repository's root licence as MIT.
+- The upstream data README is minimal and does not separately explain the origin or rights of the imported dictionary corpus.
+- Current `THIRD_PARTY_NOTICES.md` does not include either dictionary repository's attribution or MIT notice.
+
+Caution: the presence of an MIT licence in both repositories is evidence about those repository distributions, but it does not by itself settle the provenance or copyright status of every upstream dictionary entry repackaged from Dropbox. Keep the two repositories and their commits in the provenance record. A rights reviewer should confirm the scope of the MIT grants for the bundled data before the dictionary dataset is treated as cleared for redistribution.
+
+Recommended documentation action after that rights check: include attribution for both the repackaging repository and the original dictionary repository, include the applicable MIT notice(s), and describe the repackaging chain accurately. Do not attribute the dictionary corpus solely to nightblade9.
+
+## Repository-level gap
+
+- The research branch has no root `LICENSE` file at the inspected ref.
+- `THIRD_PARTY_NOTICES.md` currently contains notices for pysyllables/CMU pronunciation-derived syllable counts, syllpos/Brown POS wordlists, and Princeton WordNet lexical POS data.
+- It does not yet contain the two source families above.
+- The eight private dataset licences and obligations are separately tracked in `data/research/dataset_source_manifest_2026-12-12.json`; this notice audit does not replace that per-assertion source provenance.
+
+## Recommended next steps
+
+1. Ask the project owner/legal reviewer to confirm the scope of the MIT data grants for the Simple English Dictionary repackaging chain.
+2. Add the top-English word-list CC BY 3.0 attribution notice; the upstream README's licence statement is explicit.
+3. Add Simple English Dictionary attribution and MIT notice only after the data-scope check, preserving both upstream repositories and commit identifiers.
+4. Review whether the absence of a root project licence is intentional. Do not create a blanket project licence or imply that it relicenses third-party data.
+5. Keep CC BY-SA 3.0 and OSL 1.1 dataset partitions separately attributed; this report does not clear those sources for redistribution.
+
+No third-party source data, production dictionary content, or existing notice text was changed by this audit.

@@ -10,7 +10,7 @@
       "reviewed_revision": "b7585f32cee8e140001054ad5b0bbf373245c360",
       "license": "CC BY 3.0",
       "license_uri": "https://creativecommons.org/licenses/by/3.0/",
-      "license_evidence": "Upstream README explicitly states the compilation licence; no root LICENSE file found at reviewed revision.",
+      "license_evidence": "Pinned upstream README identifies Google Books Ngram English dataset version 20120701 (years 1950-2012) and explicitly licenses the compilation under CC BY 3.0. Google's official Ngram Viewer information page separately states that Ngram Viewer graphs and data may be freely used for any purpose, with source acknowledgement and a link appreciated. Preserve both the compilation attribution/licence and the underlying Google source acknowledgement.",
       "data_basis": "Google Books Ngram English dataset 20120701, years 1950-2012",
       "use_in_boku": "Frequency ordering",
       "rights_status": "notice_present",

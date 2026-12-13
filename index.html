@@ -29,6 +29,7 @@ input[type=text]{min-width:0}input:focus,select:focus,button:focus-visible{outli
 .featured-word-heading strong{font-size:14px;letter-spacing:.2px}
 .featured-word-heading span{font-size:12px;color:var(--muted)}
 .featured-word-heading strong:empty,.featured-word-heading span:empty{display:none}
+.featured-word-heading:has(strong:empty):has(span:empty){display:none}
 .featured-word-panel .word-card{margin:0;border-color:var(--accent)}
 .word-open{display:inline-flex;align-items:center;min-width:0;padding:0;border:0;border-radius:4px;background:transparent;color:inherit;text-align:left;line-height:inherit;cursor:pointer;touch-action:manipulation}
 .word-open:hover{border:0;color:var(--accent)}.word-open:focus-visible{outline:2px solid var(--accent);outline-offset:3px}

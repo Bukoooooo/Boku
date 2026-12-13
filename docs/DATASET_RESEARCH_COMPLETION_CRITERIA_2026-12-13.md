@@ -26,7 +26,7 @@ These items require the project owner, a qualified rights reviewer, a linguistic
 ### Rights and distribution
 - Choose Boku's distribution model for source-derived data and obtain legal review of CC BY-SA 3.0 and CatVar OSL 1.1 implications.
 - Confirm the Dropbox-origin Simple English Dictionary corpus rights.
-- Confirm attribution and qualified-review treatment of WordNet 3.1 data with Princeton's published WordNet 3.0 license text; Princeton states that this notice is supplied with any downloaded version. The earlier apparent version mismatch is narrowed, but formal rights review remains open.
+- Complete qualified-review treatment of WordNet 3.1 data and the upstream `moos/wordnet-db` packaging mismatch. The pinned database files embed the Princeton WordNet 3.1 / Copyright 2011 notice, while the package root `LICENSE` is headed WordNet 3.0 / Copyright 2006. NLTK's separate `wordnet31` registry entry corroborates the 3.1 notice and provides a pinned archive hash, but does not prove that Boku's legacy files came from that archive. Princeton's official page currently presents the 3.0 license text. Keep `release_version_reconciliation_required` until qualified review resolves the notice chain.
 - Decide whether Boku's own application code will receive a licence.
 
 ### Content and linguistic review
@@ -70,3 +70,8 @@ See:
 The latest integrated reconciliation is [49105409561](https://github.com/Bukoooooo/Boku/actions/runs/49105409561), completed successfully after the aggregate-fingerprint gate correction. Its inspected aggregate-only artifact contains no raw lexical forms, source payloads or hash arrays. The current graph remains 4,628,037 unique edges: 3,973,513 candidate and 654,524 review (2,180 conflict; 652,344 insufficient-evidence), with zero accepted or rejected. Strict typed relation-pair overlap with each general source is zero. Endpoint-form overlap is 89,101 (143,357 general forms; 155,998 Etymology-DB forms), and must remain a manual-review lead only. CatVar remains withheld pending OSL-1.1 review. The current report and corrected figures are recorded in `docs/NORMALIZER_PROVENANCE_AND_EXPORT_GATE_AUDIT_2026-12-13.md`.
 
 This automation checkpoint does not reduce or resolve any human-review, rights, audience, product-owner or production-authorization dependency. The overall project estimate remains 80%; all ten automated research gates remain passed. The research branch remains isolated from `main`.
+
+
+## WordNet version-evidence refinement (2026-12-13)
+
+The open WordNet item is now described more precisely. The pinned `moos/wordnet-db` repository contains WordNet 3.1 database files with an embedded Princeton 3.1/2011 notice, but its root `LICENSE` remains 3.0/2006. The NLTK data registry separately lists `wordnet31` version 3.1, Princeton Copyright 2011, with archive SHA-256 `2a9e7da7d0c17ad875e4171a4d28ae17ab6969c7d67f1cf0f59d65c66d0fdd37`. This corroborates the 3.1 notice, not Boku's historical archive provenance. Retain the unresolved status and seek qualified review; no clearance is inferred.

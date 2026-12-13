@@ -45,7 +45,7 @@ The machine-readable source manifest contains the per-source dependency declarat
 
 | Dataset | Graph-eligible assertion kinds | Separate resources or exclusions |
 |---|---|---|
-| CatVar | None in the current local graph input | Family/POS candidates remain in internal hash-only overlap analysis; OSL-1.1 gate blocks lexical JSONL. |
+| CatVar | None in the current local graph input | Family/POS candidates remain outside graph JSONL and candidate-form/relation-pair fingerprint arrays; only aggregate source counts may remain for research accounting. |
 | Fixie | None in the current local graph input | Segmentation and morpheme-entry resources remain separate; the segmentation dataset derives from MorphyNet but is not itself a derivation edge export. |
 | Etymology-DB | `etymology` | Structural `group_*` nodes and incomplete endpoints are skipped as edges; historical relations remain distinct. |
 | Linguabase | `family_candidate`, `semantic_relation` | Lexical definitions and standalone sense labels are not graph edges; clue/grouping resources remain separately gated. |
@@ -72,3 +72,12 @@ The combined MorphyNet/UniMorph derivation lineage therefore contributes 184,213
 ## Current integrated graph lineage verification (run 49061565381)
 
 The updated duplicate-preserving integrated graph contains 4,628,037 unique edges. All edges still have one source dataset and one lineage group; no exact cross-source edge overlap or multi-lineage candidate edge was found. Linguabase now contributes 3,870,718 edges after 645,271 review-only semantic edges were retained. MorphyNet/UniMorph derivation lineage remains 184,213; Open English WordNet 234,027; Etymology-DB 305,625; and UniMorph inflection 33,454. Candidate edges remain 3,973,513; review-only edges are 654,524. These are provenance counts, not independent evidence or approval.
+
+
+## Latest export-policy and integrated-evidence correction (2026-12-13)
+
+The current policy is stricter than the historical wording in earlier sections of this document: CatVar is unconditionally excluded from graph JSONL **and** from candidate-form and relation-pair fingerprint arrays. The earlier `ALLOW_OSL_CATVAR_EXPORT` override was removed. Assertion/source counts may remain for research accounting, but CatVar lexical-form and relation-pair fingerprints are not emitted. Focused policy tests passed in [49105409547](https://github.com/Bukoooooo/Boku/actions/runs/49105409547), and the post-correction integrated workflow [49105409561](https://github.com/Bukoooooo/Boku/actions/runs/49105409561) completed successfully. Its uploaded artifact was inspected and contains only three aggregate JSON reports, with no raw lexical forms, source payloads or hash arrays. CatVar is absent from the graph source breakdown and remains withheld pending qualified OSL 1.1 review.
+
+Use run 49105409561 as the current integrated graph checkpoint: 4,628,037 unique edges, 3,973,513 candidate and 654,524 review-only, zero accepted/rejected. Strict typed relation-pair overlap with each general source is zero. The 89,101 endpoint-form overlap is a manual-review lead only, not evidence of relation equivalence. Any older graph counts or workflow IDs elsewhere in this document are historical snapshots, not current results.
+
+No licence status was upgraded, no rights conclusion was made, and no distribution model was selected. The research-only boundary remains in force.

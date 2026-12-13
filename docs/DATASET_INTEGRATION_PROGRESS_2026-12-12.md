@@ -427,3 +427,6 @@ Research branch isolation recheck (2026-12-13): GitHub comparison reports 496 co
 
 
 Endpoint-hash publication control: the standalone general and Etymology-DB artifacts now exclude candidate-form hash arrays as well as relation-pair hash arrays. The integrated workflow computes both candidate-form overlap and relation-pair overlap locally, then uploads only the two aggregate reports. Hash arrays are stable fingerprints, not anonymization.
+
+
+Deterministic graph packaging: added a local-only candidate graph builder with exact deduplication, separate validation statuses, symmetric/directional edge handling, full source/license/attribution provenance, and independent-lineage counting. It requires an explicit lexical-output flag and has synthetic fixture tests only. No real graph was exported or imported; packaging remains gated by human review and license decisions.

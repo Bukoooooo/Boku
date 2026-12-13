@@ -37,4 +37,4 @@ The decision-record schema remains `schemas/human-review-decision.schema.json`. 
 
 ## Tests
 
-The focused test suite covers deterministic chunking, the 50-item maximum, source/reason/tier grouping, strict field allowlisting, reason-list order independence, duplicate identities, malformed hashes, explicit dataset fallbacks, and JSON/JSONL input.
+The focused test suite passed in [workflow run 49081389773](https://github.com/Bukoooooo/Boku/actions/runs/49081389773). The focused test suite covers deterministic chunking, the 50-item maximum, source/reason/tier grouping, strict field allowlisting, reason-list order independence, duplicate identities, malformed hashes, explicit dataset fallbacks, and JSON/JSONL input.

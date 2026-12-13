@@ -4,6 +4,14 @@ from __future__ import annotations
 import argparse,json,re
 from pathlib import Path
 
+def reject_duplicate_json_keys(pairs):
+ result={}
+ for key,value in pairs:
+  if key in result:
+   raise ValueError(f"Duplicate JSON object key: {key}")
+  result[key]=value
+ return result
+
 REQUIRED_IDS={"top_english_wordlists","simple_english_dictionary","tushar_dictionary","pysyllables","cmudict","syllpos","wordnet_db"}
 ALLOWED_STATUS={
  "attribution_notice_missing",
@@ -81,7 +89,7 @@ def main():
  ap.add_argument("--manifest",default="data/research/legacy_third_party_source_manifest_2026-12-13.json")
  ap.add_argument("--notices",default="THIRD_PARTY_NOTICES.md")
  args=ap.parse_args()
- data=json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+ data=json.loads(Path(args.manifest).read_text(encoding="utf-8"),object_pairs_hook=reject_duplicate_json_keys)
  notices=Path(args.notices).read_text(encoding="utf-8")
  errors=validate(data,notices)
  if errors:

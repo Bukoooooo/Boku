@@ -75,6 +75,13 @@ def main():
                     help="Normalized assertion JSONL input; repeat for multiple sources.")
     ap.add_argument("--output", default="relation-pair-hash-audit.json")
     args = ap.parse_args()
+    output_path=Path(args.output).resolve()
+    protected_paths={Path(name).resolve() for name in args.input}
+    path_collision=output_path in protected_paths
+    if not path_collision and output_path.exists():
+        path_collision=any(p.exists() and output_path.samefile(p) for p in protected_paths)
+    if path_collision:
+        ap.error("--output must not point to any input JSONL file")
     by_source, by_lineage, pair_only_by_source = defaultdict(set), defaultdict(set), defaultdict(set)
     counts = defaultdict(int)
     for name in args.input:

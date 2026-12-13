@@ -228,9 +228,9 @@ test('every listed WordCard word directly opens the active card and history stay
   reopened.dom.window.close();
 });
 
-test('Browse keeps compact word entries and its alphabet filter attached to the Browse panel', () => {
+test('Browse keeps compact word entries and a swipeable alphabet filter in the dictionary toolbar', () => {
   const browse = fs.readFileSync(path.join(__dirname, '..', 'browse-topics.js'), 'utf8');
-  assert.match(browse, /browsePanel\.insertBefore\(alphabetNav,browseHeading\.nextSibling\)/, 'the alphabet navigation is placed inside Browse');
+  assert.match(browse, /wordToolbar\.appendChild\(alphabetNav\)/, 'the alphabet navigation stays in the dictionary toolbar');
   assert.match(browse, /if\(!browsePanel\|\|browsePanel\.classList\.contains\('hidden'\)\)return/, 'the compact renderer follows Browse panel visibility');
   assert.match(browse, /const list=activeLetter\?base\.filter\(w=>w\.word\.toLocaleUpperCase\(\)\.startsWith\(activeLetter\)\):base/, 'the selected letter filters the displayed word list');
   assert.match(browse, /class="browse-word-tile" data-browse-word=/, 'Browse renders compact clickable word tiles instead of WordCards');

@@ -205,14 +205,14 @@
           "package_version": "0.1.2",
           "release_date": "2015-06-23",
           "source_distribution": "pronouncing-0.1.2.tar.gz",
-          "source_distribution_size_bytes": 934707,
           "source_distribution_sha256": "9d55afd69f27e2220524af19c6dc0e781c4fccd70b2bdea510dd8551f1fe103c",
           "syllpos_reviewed_commit_date": "2015-10-24T17:19:54Z",
           "package_data_evidence": "The version-specific PyPI description states that a full copy of the CMU Pronouncing Dictionary is included in this distribution. The 0.1.2 source archive size is approximately 912.8 kB and its published SHA-256 is recorded here.",
           "historical_context": "This release predates the pinned syllpos source commit. The pronouncing 0.2.0 history states that dictionary data was removed from the package in favor of a dependency on David L. Day's cmudict package on 2018-07-01.",
           "licence_separation": "PyPI describes the Python module code as BSD-licensed and separately identifies the included CMU Pronouncing Dictionary. The dictionary data must be reviewed under its own CMU notice and terms, not assumed to be covered by the wrapper-code licence.",
           "evidence_scope": "A historically available candidate distribution containing CMU data, not proof that syllpos installed or used this exact pronouncing version or source archive. The syllpos repository has no dependency pin or lockfile.",
-          "status": "historical_candidate_not_confirmed"
+          "status": "historical_candidate_not_confirmed",
+          "source_distribution_displayed_size": "912.8 kB"
         }
       ]
     },

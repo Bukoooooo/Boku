@@ -163,7 +163,9 @@ def build_graph(assertions):
             **dict(sorted(counts.items())),
             "unique_edges":len(edges),
             "unique_candidate_edges":by_status.get("candidate",0),
-            "unique_review_edges":sum(v for k,v in by_status.items() if k!="candidate"),
+            "unique_accepted_edges":by_status.get("accepted",0),
+            "unique_rejected_edges":by_status.get("rejected",0),
+            "unique_review_edges":sum(v for k,v in by_status.items() if k not in {"candidate","accepted","rejected"}),
             "edges_by_assertion_kind":dict(sorted(by_kind.items())),
             "edges_by_validation_status":dict(sorted(by_status.items())),
             "edge_count_by_distinct_lineage_group_support":{

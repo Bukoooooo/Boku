@@ -55,3 +55,56 @@ Arithmetic reconciles exactly:
 - Preserve the current manifest's unresolved rights state until a qualified reviewer confirms the grant, header/credit conditions and downstream corpus rights.
 
 This note supplements, and does not replace, the Moby count-discrepancy entry in `THIRD_PARTY_NOTICE_GAP_AUDIT_2026-12-13.md` and the legacy source manifest.
+
+
+## Complete Moby word-category union follow-up (superseding the single-list-only scope)
+
+The follow-up comparison was expanded to the **15 separate Moby Word II word-list files**, excluding `USACONST.TXT` because it is constitutional text rather than a word-list category. The public Moby mirror is pinned to `elitejake/Moby-Project` commit `0a780d8d6a83909f9538b01aba8c6848b6689935` (2023-03-17). The repository keeps both the human-readable `Moby Words II/` files and original-filename `.untouched/mwords/` copies; the official Project Gutenberg documentation and file directory identify the same Moby Word II release and separate category files.
+
+The 15 files were read as text; `COMPOUND.TXT` was fetched as base64 and decoded byte-for-byte before line parsing because the GitHub text endpoint rejects its non-UTF-8 encoding. The recovered Tushar/Dwyl list and each Moby file were normalized by trimming surrounding whitespace and lowercasing. Punctuation and internal whitespace were preserved. The comparison uses exact normalized set membership only.
+
+| Measure | Count |
+|---|---:|
+| Tushar/Dwyl input rows | 466,547 |
+| Tushar/Dwyl distinct normalized entries | 466,544 |
+| Moby word-list files compared | 15 |
+| Distinct entries in the union of all 15 Moby lists | 601,642 |
+| Distinct entries shared by Tushar/Dwyl and the Moby union | 466,049 |
+| Tushar/Dwyl entries absent from every compared Moby word-list category | 495 |
+| Moby-union entries absent from Tushar/Dwyl | 135,593 |
+| Tushar/Dwyl entries shared with Moby categories other than `SINGLE.TXT` | 111,095 |
+
+The Tushar/Dwyl list therefore has **99.89% distinct-entry coverage** in the union of the 15 Moby word-list files (466,049 / 466,544). Of the 111,590 Tushar/Dwyl entries that were absent from the Moby single-word list, 111,095 occur in other Moby categories; 495 are not found in any of the 15 compared categories. The earlier single-list comparison remains valid, but its 111,590 difference must not be described as unexplained once the other Moby categories are included.
+
+Per-file row / unique-entry / Tushar-overlap counts:
+
+| Moby file | Rows | Unique normalized entries | Overlap with Tushar/Dwyl |
+|---|---:|---:|---:|
+| ACRONYMS.TXT | 6,213 | 5,691 | 5,604 |
+| COMMON.TXT | 74,550 | 73,548 | 59,023 |
+| COMPOUND.TXT | 256,772 | 253,275 | 120,438 |
+| CROSSWD.TXT | 113,809 | 113,809 | 113,807 |
+| CRSWD-D.TXT | 4,160 | 4,160 | 4,160 |
+| FICTION.TXT | 467 | 467 | 0 |
+| FREQ-INT.TXT | 1,001 | 1,001 | 0 |
+| FREQ.TXT | 1,002 | 901 | 899 |
+| KJVFREQ.TXT | 1,185 | 1,185 | 0 |
+| NAMES-F.TXT | 4,946 | 4,945 | 4,940 |
+| NAMES-M.TXT | 3,897 | 3,897 | 3,896 |
+| NAMES.TXT | 21,986 | 21,974 | 21,966 |
+| OFTENMIS.TXT | 366 | 366 | 364 |
+| PLACES.TXT | 10,196 | 10,196 | 10,196 |
+| SINGLE.TXT | 354,984 | 354,983 | 354,954 |
+
+These per-file overlaps are not additive: Moby categories overlap one another. The union count is computed using distinct normalized entries across all 15 files. The Project Gutenberg `USACONST.TXT` file is deliberately excluded from the word-list union because it is the Constitution, not a lexical category.
+
+## Updated interpretation
+
+- The complete category comparison strongly corroborates the Dwyl README's attribution of the recovered list to the Moby/InfoChimps source family: 99.89% of its distinct entries are present in the union of the pinned Moby Word II word-list files.
+- The 111,590 entries absent from `SINGLE.TXT` are largely explained by the other Moby categories, particularly the compound, crossword and common-word files. The exact source file/category for a term is not unique because categories overlap.
+- The remaining 495 unmatched distinct entries are not assigned an origin. They may reflect additional source material, transformations, or a version/format difference; the comparison alone cannot distinguish these possibilities.
+- This is strong set-level corroboration, not byte identity between the Tushar list and the Moby archive, and not proof that every downstream generated dictionary record came solely from Moby.
+- Raw lexical forms and unmatched terms were not committed, printed or uploaded. Only aggregate counts and pinned source identifiers are recorded.
+- No rights state changes. The Moby/Grady Ward grant, Project Gutenberg header/credit request, Tushar downstream generator lineage and unverified Dropbox output archive remain subject to qualified review.
+
+The remaining technical follow-up is to investigate the 495 aggregate-only unmatched entries without exporting their forms, and to obtain/hash the original InfoChimps spreadsheet/archive or exact original Moby archive if available. No production import, merge, deployment or `main` write is authorized.

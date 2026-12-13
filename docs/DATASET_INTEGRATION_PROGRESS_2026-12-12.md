@@ -685,3 +685,8 @@ Current estimated research completion: **80%**. The final cross-document and com
 ## Private review validator end-to-end privacy checkpoint (2026-12-13)
 
 Added a command-line integration test for the private human-review decision validator. The test runs the actual CLI against a synthetic private JSONL fixture containing one valid decision and one malformed private line, then checks the aggregate summary and verifies that private locator/hash/rationale/evidence values and malformed payload text are absent from stdout, stderr and the summary file. The first two CI attempts exposed test-fixture construction mistakes; both were corrected without changing validator behavior. The latest dedicated workflow [49069707797](https://github.com/Bukoooooo/Boku/actions/runs/49069707797) passed all ten tests, including both successful CLI execution and malformed-input privacy behavior. No real private source rows or decisions were used. The research branch remains isolated; no production import, merge, deployment or `main` modification occurred.
+
+
+## Private review validator output-path protection (2026-12-13)
+
+A further safety issue was closed: the CLI now refuses to write its aggregate summary to the same resolved path as either the private decision JSONL or the schema file. This prevents an accidental output-path choice from destroying the original review input or schema. A dedicated end-to-end test verifies both collisions return an argument error and leave the protected file byte-for-byte unchanged. The full validator suite passed in [workflow run 49069923920](https://github.com/Bukoooooo/Boku/actions/runs/49069923920). This is a tooling safety improvement only; it does not change any source-row decisions or the 80% project estimate.

@@ -237,6 +237,32 @@ class PrivateReviewDecisionTests(unittest.TestCase):
             self.assertEqual(decisions.read_bytes(), original)
             self.assertEqual(hard_link.read_bytes(), original)
 
+            schema_path = root / "schema.json"
+            schema_path.write_text(json.dumps(SCHEMA), encoding="utf-8")
+            schema_hard_link = root / "schema-hardlink.json"
+            try:
+                schema_hard_link.hardlink_to(schema_path)
+            except (OSError, NotImplementedError):
+                self.skipTest("Hard links are unavailable on this filesystem")
+            original_schema = schema_path.read_bytes()
+            schema_result = subprocess.run(
+                [
+                    sys.executable,
+                    "research/datasets/validate_private_review_decisions.py",
+                    str(decisions),
+                    "--schema",
+                    str(schema_path),
+                    "--summary",
+                    str(schema_hard_link),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(schema_result.returncode, 2)
+            self.assertEqual(schema_path.read_bytes(), original_schema)
+            self.assertEqual(schema_hard_link.read_bytes(), original_schema)
+
     def test_all_supported_dispositions_are_counted(self):
         records = []
         for index, status in enumerate(["accepted", "rejected", "needs_more_evidence", "not_applicable"]):

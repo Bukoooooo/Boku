@@ -1,0 +1,81 @@
+# Linguabase CC0 and upstream-source scope review
+
+Date: 2026-12-14  
+Branch: research/dataset-integration-2026-12-12  
+Status: provenance and licence-scope research for qualified review; not a legal opinion or clearance.
+
+## Executive finding
+
+Linguabase declares CC0 1.0 Universal and says it is free for commercial use with no attribution required. Its public provenance describes 70+ structured linguistic sources and specifically names WordNet, Roget's Thesaurus, the NASA Thesaurus and Library of Congress classifications among its foundations. The project also describes Wikipedia extraction, LDA/Word2Vec, 2.3 million supercomputer hours, professional lexicography, hand-curated lists and 130 million LLM inferences.
+
+The Boku-used `word_families` table is a merged set of morphological and etymological relatives. Its table README exposes only `word` and `relatives` columns; it does not provide row-level source, relation type, or source-version provenance. It says the `full` tier is a merged superset of candidate families and the `core` tier is additionally cleaned to remove false cognates and string-similarity look-alikes. The main README excludes third-party dictionary entries that the project says it does not own, but does not identify which of the 70+ sources contribute to each table or which source licences/versions apply.
+
+CC0 can waive rights held by the declarant; it cannot waive third-party rights that IDEA.org does not own or control. The CC0 declaration may be fully valid for the project's own compilation and generated material, but the exact source-to-table mapping and rights chain need confirmation before Boku treats all Linguabase family assertions as unconditionally cleared for commercial redistribution.
+
+## Public licence and provenance statements
+
+### CC0 declaration
+
+The Linguabase README and LICENSE identify CC0 1.0 Universal and describe the release as public domain, no rights reserved, no attribution required and commercial use welcome. The release includes 13 tables and more than 250 million word-to-word relationships.
+
+### 70+ source claim
+
+The Linguabase About and How It Was Built pages describe 70+ structured linguistic sources. They name WordNet, Roget's Thesaurus, NASA Thesaurus and Library of Congress classifications among the foundations. The How It Was Built page also describes Wikipedia extraction, topic modeling using 2.3 million supercomputer hours under an NSF grant, professional lexicography, hand-curated word lists and 130 million LLM inferences during 2024–2026.
+
+The public pages do not provide a complete 70+ source inventory, exact editions/revisions, a source-to-table mapping, or per-source licence/permission schedule.
+
+### Excluded third-party dictionary material
+
+The README says two internal layers are withheld because they are not the project's to give away: literary usage quotes from copyrighted books and dictionary entries compiled from third-party dictionaries such as Oxford and Merriam-Webster. It says the published definitions table is independently authored and not copied from dictionaries.
+
+This is evidence that the project recognizes source-rights limits and excludes at least some third-party material. It does not establish which of the remaining 70+ sources are included, which are excluded, or whether any third-party source contributes to the word_families table.
+
+## Word-families table evidence
+
+The current README describes `word_families` as morphological and etymological kin, including inflections, derivations and etymological relatives. The table-specific README describes:
+
+- `word` as the headword and `relatives` as a list of family members.
+- `full` as the merged superset of candidate families.
+- `core` as an additionally cleaned source, with false cognates and string-similarity look-alikes removed.
+- Family membership as a model/heuristic judgment, not definitive etymology.
+
+The published table schema contains only `word` and `relatives`; it does not include source IDs, licence IDs, relationship types, confidence/evidence labels, or per-row source references. Consequently Boku cannot map a particular relative to WordNet, Roget's, another structured resource, human lexicography, LLM inference, or another source using the public table schema alone.
+
+## Boku's current use and limits
+
+The Boku manifest records Linguabase as CC0 1.0 and identifies `broad_family_candidates` among its features. The default family adapter uses the cleaned `core` tier and Boku target anchors only. The independent core target-anchor audit records 169,704 raw edges, skips 524 self-relations, and emits 169,180 normalized Linguabase family-candidate assertions. It does not import inbound edges from external anchors or the lower-precision `full` tier by default.
+
+This is a conservative technical scope relative to the full 1.45-million-row table, but it does not resolve source rights for the core family relations. The core tier is a cleaned subset of the same composite source family table; cleaning does not itself prove that all source rights are cleared.
+
+## Questions for qualified review and upstream confirmation
+
+1. Can IDEA.org provide the full list of 70+ structured linguistic sources, including exact title, publisher, version/revision, source URL and licence/permission for each?
+2. Which of those sources contribute to `word_families`, specifically, and which contribute only to associations, senses, definitions, topics or other tables?
+3. Does WordNet, Roget's Thesaurus, or any other third-party lexical resource contribute copied or adapted material to the `word_families` relatives list?
+4. Are the family relations generated entirely by IDEA.org's own algorithms/LLMs, or are some source relations copied, normalized, merged or inferred from third-party datasets?
+5. What rights basis allows IDEA.org to dedicate the entire published `word_families` table under CC0 1.0, including any third-party source material?
+6. Does the statement that third-party dictionary entries are excluded also cover all non-dictionary source materials with licence restrictions, and can the excluded-source list be provided?
+7. Can a source manifest or per-row source lineage be provided for `word_families`, even if the public export omits that metadata?
+8. Which Linguabase release/version and exact `word_families.core` files were used in Boku's pinned snapshot revision?
+
+## Disposition
+
+- Retain CC0 1.0 as the upstream-declared licence; do not infer that the declaration is invalid.
+- Do not treat CC0 as proof that third-party rights are extinguished.
+- Keep Boku's use limited to the cleaned `core` tier and target anchors by default.
+- Keep all Linguabase-derived assertions at candidate status; no relation is accepted solely because Linguabase labels the dataset CC0.
+- Do not assign specific relation types to Linguabase relatives without linguistic validation; the table combines inflections, derivations and etymological kin.
+- Obtain source inventory, table-level mapping and rights confirmation from IDEA.org before public/commercial redistribution.
+- No rights state, distribution model or production approval changes by this report.
+
+## Sources
+
+- Linguabase dataset README: https://huggingface.co/datasets/linguabase/linguabase
+- Linguabase word_families table documentation: https://www.linguabase.org/sample-data.html
+- Linguabase About: https://www.linguabase.org/about.html
+- Linguabase How It Was Built: https://www.linguabase.org/how-it-was-built.html
+- Creative Commons CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
+
+## Conclusion
+
+Linguabase's CC0 declaration is clear, but its 70+ source provenance is not. The word_families table has no row-level source lineage and is described only as a merged set of morphological and etymological families. Keep the existing CC0 status and conservative core/target-anchor use, while obtaining source-to-table and rights confirmation for the third-party inputs.

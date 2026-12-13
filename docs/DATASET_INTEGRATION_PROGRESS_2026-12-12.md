@@ -884,3 +884,14 @@ A second pass hardened the explicit JSONL export policy against malformed runtim
 ## Export allowlist tied to the reviewed source manifest (2026-12-13)
 
 Added a regression test ensuring every dataset ID admitted by the graph JSONL allowlist exists in the reviewed eight-source manifest. This reduces the risk of policy IDs silently drifting away from the canonical source register. Focused workflow [49104639140](https://github.com/Bukoooooo/Boku/actions/runs/49104639140) passed. Integrated reconciliation rerun [49104639130](https://github.com/Bukoooooo/Boku/actions/runs/49104639130) was queued/pending at the latest check. Branch compare at this checkpoint: 1342 commits ahead and 36 behind `main`. No `main` changes, merge or production import.
+
+
+## CatVar aggregate-fingerprint withholding correction (2026-12-13)
+
+A deeper audit found that the original CatVar JSONL exclusion was incomplete: the normalizer still fed CatVar family-candidate assertions into candidate-form and typed/endpoint-pair SHA-256 fingerprint sets. Those hashes are potentially guessable and must not be treated as anonymous aggregates while OSL-1.1 review is unresolved.
+
+The normalizer now gates both relationship-pair and lexical-form fingerprint generation through `aggregate_fingerprint_allowed(dataset_id, assertion_kind)`, using the same explicit audited dataset/assertion-kind allowlist as graph JSONL. Source-level assertion counts remain available for internal research accounting, but CatVar fingerprints are excluded. Both hash report files now declare this policy. Focused policy tests include explicit CatVar/unknown-source denial and allowlisted-source checks. The focused workflow [49105409547](https://github.com/Bukoooooo/Boku/actions/runs/49105409547) passed after the correction; the integrated reconciliation [49105409561](https://github.com/Bukoooooo/Boku/actions/runs/49105409561) was still running at the latest check.
+
+**Prior artifact notice:** the earlier artifact from successful run [49098774693](https://github.com/Bukoooooo/Boku/actions/runs/49098774693), artifact ID `16671717783`, was created before this fingerprint correction and may contain CatVar-derived hashes. It is scheduled to expire on 2026-12-20. The available GitHub connection is read-only for artifact management and cannot delete it. Do not reuse or redistribute that prior artifact; only use a successful artifact produced by a run containing commit `c0c9658ec81d6587149f401cc89febf342a4fa6c` or later.
+
+No raw source files or lexical payloads were committed. No changes to `main`, no merge, no production import, and no licensing clearance are implied.

@@ -533,3 +533,6 @@ The two repository-level MIT notices for `nightblade9/simple-english-dictionary`
 
 
 Definition coverage impact: the prior general preview emitted 9,587 core and 42 full-fallback definition assertions, while withholding 2,639 core rows across 1,307 duplicate word keys and 117 fallback rows across 57 keys. The new audit is intended to distinguish repeated copies from legitimate multi-definition words before deciding whether the current all-rows-withheld policy is too conservative.
+
+
+Linguabase definition duplicate audit run 49057054621 completed successfully. Core has 1,307 duplicate word-key groups: 18 are exact repeated-definition groups (18 excess rows), while 1,289 contain multiple distinct definition texts and remain review-only. Full-only fallback has 57 multi-definition duplicate groups and 42 unique fallback words. No normalization-equivalent case/whitespace variants were found. This confirms the existing 9,587 unique core + 42 unique full-only fallback = 9,629 definition-word output expectation, while retaining all ambiguous groups for review. Detailed breakdown added to the review triage document.

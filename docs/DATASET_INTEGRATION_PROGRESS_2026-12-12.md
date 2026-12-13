@@ -349,3 +349,10 @@ The corrected CSV member parser passed on all 72,802 categories rows: 3,623,325 
 
 
 The follow-up grouping audit also validated all 5,443,845 category-antonym rating tokens across opposite_names and opposite_members as integers 1–7, with zero malformed tokens. After stripping the documented :rating suffix, opposite_members contains 793,609 Boku-target occurrences across 10,513 unique target words. In opposite_pairs, topic_a_members contains 835,118 target occurrences across 10,846 unique words, and topic_b_members contains 894,295 occurrences across 10,779 unique words. The grouping audit review queue remains empty.
+
+
+## Latest verified normalization checkpoints (2026-12-13)
+
+- General Boku-scoped normalization run 49042582108 passed: 10,993 target words; 771,594 schema-valid assertions; 2,758 review rows; Linguabase target-anchor mode retained 169,180 family edges and skipped 345,891 external-anchor rows. Aggregate-only artifact verified; no JSONL, no automatic approval, no production import.
+- Separate Etymology-DB preview run 49042466253 passed: 330,467 schema-valid assertions, 9,319 endpoint review rows, zero schema failures, source commit/hash pinned. This is a separate candidate preview and must not be blindly added to the general assertion count because canonical overlap has not been resolved.
+- Linguabase grouping-table audit script had a syntax/indentation defect after the earlier successful run. Fixed on research branch; run 49044959046 is pending artifact verification.

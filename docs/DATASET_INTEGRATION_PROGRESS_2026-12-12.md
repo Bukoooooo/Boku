@@ -566,3 +566,6 @@ The legacy-source manifest validator now checks the active `THIRD_PARTY_NOTICES.
 
 
 Integrated run 49056454301 has now passed all three normalization stages: general private datasets, Etymology-DB, and Linguabase semantic relations. The combined graph audit is currently processing the local normalized assertions; endpoint and relation-pair comparisons and aggregate-only artifact upload remain queued behind that step. No lexical JSONL is included in the upload; the workflow deletes all three local JSONL files before artifact creation.
+
+
+Cross-table Linguabase duplicate-key reconciliation: all 1,307 core definition duplicate word keys match all 1,307 duplicate keys in `vocabulary.core.parquet` (100% overlap using a canonical normalized key hash). The 57 full-fallback duplicate keys are outside the core vocabulary duplicate set. This supports preserving multiple definition rows instead of collapsing by word, while vocabulary score conflicts remain quarantined. The overlap does not establish row-level or sense-level pairing.

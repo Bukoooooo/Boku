@@ -208,3 +208,8 @@ Linguabase declares CC0 1.0, but its public provenance describes 70+ structured 
 ## Linguabase WordNet source notice gate (2026-12-14)
 
 Linguabase's How It Was Built page describes WordNet as a public-domain lexicon, but Princeton's official WordNet 3.0 licence retains Princeton copyright and requires the copyright notice/disclaimer/statements on all copies and modifications, while allowing commercial use. Linguabase's exact WordNet release and table-level use are not identified; its word_families table has no row-level provenance. No infringement or direct WordNet use in word_families is inferred. LIC-11 remains open to determine whether WordNet contributes to the family table or other tables and whether the required notice is preserved. The general Linguabase CC0 source-chain review remains open under LIC-10. No rights status is upgraded.
+
+
+## Linguabase Wiktionary CC BY-SA 4.0 upstream dependency (2026-12-14)
+
+Linguabase's own source page explicitly says it uses Wiktionary as one of its 70+ sources. Wiktionary's official text licence is CC BY-SA 4.0 and GFDL. The Linguabase word_families table is built from etymological and morphological sources but has no row-level source field, so its Wiktionary contribution to the Boku-used core tier is unknown. CC BY-SA 4.0 includes attribution, share-alike and database-right provisions where applicable; a CC0 dedication cannot waive rights held by third-party contributors. LIC-12 remains open to identify the exact Wiktionary dump/revision and whether it contributes to word_families. No rights status is upgraded.

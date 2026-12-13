@@ -45,6 +45,19 @@ class SourceManifestTests(unittest.TestCase):
         source["boku_scope_relation_taxonomy"]["symmetric_relation_types"]=None
         self.assertTrue(any("symmetric relation list does not match" in x for x in validate_manifest(self.data)))
 
+    def test_duplicate_unimorph_feature_lineage_declarations_are_rejected(self):
+        uni=next(x for x in self.data["sources"] if x["id"]=="unimorph")
+        uni["lineage_groups"].append(dict(uni["lineage_groups"][0]))
+        self.assertTrue(any("duplicate feature declarations" in x for x in validate_manifest(self.data)))
+
+    def test_duplicate_etymology_taxonomy_labels_are_rejected(self):
+        source=next(x for x in self.data["sources"] if x["id"]=="etymology_db")
+        source["boku_scope_relation_taxonomy"]["symmetric_relation_types"].append("cognate_of")
+        self.assertTrue(any("must contain unique labels" in x for x in validate_manifest(self.data)))
+        source["boku_scope_relation_taxonomy"]["symmetric_relation_types"].pop()
+        source["boku_scope_relation_taxonomy"]["structural_relation_types"].append("group_affix_root")
+        self.assertTrue(any("must contain unique labels" in x for x in validate_manifest(self.data)))
+
     def test_private_dataset_snapshot_identity_is_pinned(self):
         for field,expected in EXPECTED_PRIVATE_SNAPSHOT.items():
             original=self.data["snapshot"][field]

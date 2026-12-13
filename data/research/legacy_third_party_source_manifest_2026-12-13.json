@@ -93,11 +93,14 @@
       "reviewed_revision": "768ded57432b8f1724fa42f7b851b73bcfbf7456",
       "license": "MIT",
       "copyright": "Copyright (c) 2015 Martin O'Leary",
-      "license_evidence": "Existing Boku third-party notice reproduces the MIT notice; GitHub API metadata returns NOASSERTION.",
+      "license_evidence": "Pinned upstream tree contains LICENSE.md, whose wording licenses the code under MIT; README says bundled wordlists are taken from the Brown Corpus and syllable counts from CMUdict. The MIT text does not expressly license the corpus-derived wordlist data. Brown Corpus Manual records restrictions on copying corpus tapes and on reproduction of corpus samples; the exact rights for this extracted wordlist remain unconfirmed.",
       "use_in_boku": "Brown Corpus-derived part-of-speech wordlists",
-      "rights_status": "notice_present",
+      "rights_status": "data_chain_rights_confirmation_required",
       "notes": [
-        "Preserve existing notice and source attribution."
+        "The pinned upstream LICENSE.md says the code is licensed under MIT; do not assume this automatically licenses the separately described Brown-derived wordlists.",
+        "The upstream README says wordlists are taken from the Brown Corpus and syllable counts are taken from CMU Pronouncing Dictionary pronunciations.",
+        "The Brown Corpus Manual records restrictions on copying corpus tapes and on reproducing corpus samples; the rights applicable to the extracted POS wordlists require qualified confirmation.",
+        "The active Boku notice now distinguishes the MIT code licence from the unresolved wordlist-data rights. Retain the source attribution and keep redistribution gated."
       ],
       "notice_status": "present"
     },

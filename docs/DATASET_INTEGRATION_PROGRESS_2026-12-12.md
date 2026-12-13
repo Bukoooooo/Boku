@@ -464,3 +464,6 @@ The source review queues now have a detailed triage report at `docs/DATASET_REVI
 
 
 Etymology-DB relation taxonomy audit: all 29 labels present in the Boku-scoped preview (330,467 rows) are now documented with counts and exact adapter treatment. The three group_* labels remain structural, the three cognate/doublet/etymological-related labels are symmetric, and other labels preserve source order. The ambiguous 84,491-row `has_prefix_with_root` label is retained verbatim and not guessed into prefix-root or suffix-root edges.
+
+
+Candidate graph evidence-preservation refinement: each edge's provenance now retains the full normalized `evidence` object (including source_fields and source POS/morphology tags) and the `etymology` context when present. Synthetic CI coverage verifies these fields survive graph packaging; real source rows remain local-only and no graph has been exported.

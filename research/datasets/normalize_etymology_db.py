@@ -222,8 +222,10 @@ def main():
     candidate_multiword_hashes = set()
     relation_pair_hashes = set()
     endpoint_pair_hashes = set()
+    unordered_endpoint_pair_hashes = set()
     relation_pair_hashes_by_status = defaultdict(set)
     endpoint_pair_hashes_by_status = defaultdict(set)
+    unordered_endpoint_pair_hashes_by_status = defaultdict(set)
     relation_pair_counts_by_validation_status = Counter()
     review = []
     failures = []
@@ -279,9 +281,11 @@ def main():
             if pair is not None and norm(assertion["subject"].get("language","")) == "english" and norm(assertion.get("object",{}).get("language","")) == "english":
                 relation_pair_hashes.add(pair["pair_hash"])
                 endpoint_pair_hashes.add(pair["pair_only_hash"])
+                unordered_endpoint_pair_hashes.add(pair["unordered_pair_hash"])
                 validation_status = assertion["validation"]["status"]
                 relation_pair_hashes_by_status[validation_status].add(pair["pair_hash"])
                 endpoint_pair_hashes_by_status[validation_status].add(pair["pair_only_hash"])
+                unordered_endpoint_pair_hashes_by_status[validation_status].add(pair["unordered_pair_hash"])
                 relation_pair_counts_by_validation_status[validation_status] += 1
             relation_counts[relation_type] += 1
             if not structural:
@@ -385,8 +389,10 @@ def main():
         "unique_endpoint_pairs":len(endpoint_pair_hashes),
         "typed_pair_hashes":sorted(relation_pair_hashes),
         "endpoint_pair_hashes":sorted(endpoint_pair_hashes),
+        "unordered_endpoint_pair_hashes":sorted(unordered_endpoint_pair_hashes),
         "typed_pair_hashes_by_validation_status":{k:sorted(v) for k,v in sorted(relation_pair_hashes_by_status.items())},
         "endpoint_pair_hashes_by_validation_status":{k:sorted(v) for k,v in sorted(endpoint_pair_hashes_by_status.items())},
+        "unordered_endpoint_pair_hashes_by_validation_status":{k:sorted(v) for k,v in sorted(unordered_endpoint_pair_hashes_by_status.items())},
         "pair_counts_by_validation_status":dict(sorted(relation_pair_counts_by_validation_status.items())),
         "language_policy":"Only assertions with both endpoints explicitly English are included; language is also included in the fingerprints."
     },indent=2,ensure_ascii=False)+"\n",encoding="utf-8")

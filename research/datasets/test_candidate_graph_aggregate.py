@@ -16,9 +16,9 @@ class CandidateGraphAggregateTests(unittest.TestCase):
                 CREATE TABLE edge_lineages(edge_id TEXT NOT NULL,lineage_group TEXT NOT NULL,PRIMARY KEY(edge_id,lineage_group));
                 CREATE TABLE edge_datasets(edge_id TEXT NOT NULL,dataset_id TEXT NOT NULL,PRIMARY KEY(edge_id,dataset_id));
                 CREATE TABLE edge_licenses(edge_id TEXT NOT NULL,licence_id TEXT NOT NULL,PRIMARY KEY(edge_id,licence_id));
-                CREATE TABLE source_record_hashes(dataset_id TEXT NOT NULL,source_file TEXT NOT NULL,source_record_locator TEXT NOT NULL,source_record_hash TEXT NOT NULL,PRIMARY KEY(dataset_id,source_file,source_record_locator));
-                CREATE TABLE edge_records(edge_id TEXT NOT NULL,dataset_id TEXT NOT NULL,source_file TEXT NOT NULL,source_record_locator TEXT NOT NULL,source_record_hash TEXT NOT NULL,PRIMARY KEY(edge_id,dataset_id,source_file,source_record_locator));
-                CREATE TABLE edge_payloads(edge_id TEXT NOT NULL,dataset_id TEXT NOT NULL,source_file TEXT NOT NULL,source_record_hash TEXT NOT NULL,PRIMARY KEY(edge_id,dataset_id,source_file,source_record_hash));
+                CREATE TABLE source_record_hashes(dataset_id TEXT NOT NULL,dataset_version TEXT NOT NULL,source_file TEXT NOT NULL,source_record_locator TEXT NOT NULL,source_record_hash TEXT NOT NULL,PRIMARY KEY(dataset_id,dataset_version,source_file,source_record_locator));
+                CREATE TABLE edge_records(edge_id TEXT NOT NULL,dataset_id TEXT NOT NULL,dataset_version TEXT NOT NULL,source_file TEXT NOT NULL,source_record_locator TEXT NOT NULL,source_record_hash TEXT NOT NULL,PRIMARY KEY(edge_id,dataset_id,dataset_version,source_file,source_record_locator));
+                CREATE TABLE edge_payloads(edge_id TEXT NOT NULL,dataset_id TEXT NOT NULL,dataset_version TEXT NOT NULL,source_file TEXT NOT NULL,source_record_hash TEXT NOT NULL,PRIMARY KEY(edge_id,dataset_id,dataset_version,source_file,source_record_hash));
                 CREATE TABLE edge_assertions(edge_id TEXT NOT NULL,assertion_id TEXT NOT NULL,PRIMARY KEY(edge_id,assertion_id));
             """)
             from collections import Counter

@@ -985,3 +985,5 @@ The legacy notice validator now additionally requires the top-English notice to 
 - Final paired Tushar generator/wordlist provenance workflow [49119361520](https://github.com/Bukoooooo/Boku/actions/runs/49119361520) passed with manifest valid and all 17 tests passing.
 
 - Cross-checked the NLTK WordNet registry against a historical 2018 snapshot predating Tushar's initial 2019 commit. The default `wordnet` package was already version 3.0 and had the same MD5 as the current registry, strengthening but not proving the generation-time dependency inference.
+
+- Historical NLTK WordNet 3.0 registry evidence passed the legacy source workflow [49119509245](https://github.com/Bukoooooo/Boku/actions/runs/49119509245): manifest valid and all 17 tests passed.

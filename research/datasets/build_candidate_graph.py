@@ -134,6 +134,7 @@ def build_graph(assertions):
                           key=lambda p:(p["lineage_group"],p["dataset_id"],p["source_file"],p["source_record_locator"],p["assertion_id"] or ""))
         lineages=sorted({p["lineage_group"] for p in provenance})
         datasets=sorted({p["dataset_id"] for p in provenance})
+        unique_source_records={(p["dataset_id"],p["source_file"],p["source_record_hash"]) for p in provenance}
         status=identity["validation_status"]
         by_kind[identity["assertion_kind"]]+=1
         by_status[status]+=1
@@ -144,6 +145,8 @@ def build_graph(assertions):
             "provenance":provenance,
             "source_assertion_count":len(provenance),
             "source_dataset_count":len(datasets),
+            "unique_source_record_count":len(unique_source_records),
+            "repeated_source_record_assertion_count":len(provenance)-len(unique_source_records),
             "independent_lineages":lineages,
             "independent_lineage_count":len(lineages),
             "warnings":sorted(group["warnings"]),

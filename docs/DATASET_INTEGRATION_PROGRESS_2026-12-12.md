@@ -10,6 +10,8 @@ Private source revision: `7251b0194967b607fb8126efce2d09b7c068e7ca`
 
 This percentage measures research and pipeline readiness, not the percentage of records imported. No production import is approved or performed.
 
+**Automated research-completion gates: 100% passed.** The overall project estimate remains 80% because private-source linguistic review, rights/distribution decisions, audience/content approval and product-owner decisions remain open. These are not inferred from green CI or aggregate graph counts.
+
 ## Completed
 
 - Inventory and first-pass structural inspection of all eight private dataset collections.
@@ -66,7 +68,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 
 ## Safety state
 
-- This research branch has made no changes to `main`. The GitHub branch-isolation checkpoint at research head `d435a2b6` and main base `0ce5e3fd` reported 990 commits ahead and 20 behind `main`; the branches remain intentionally divergent. No rebase, merge or production change was performed by this workflow.
+- This research branch has made no changes to `main`. The GitHub branch-isolation checkpoint at research head `af96b5fd` and main base `0ce5e3fd` reported 995 commits ahead and 20 behind `main`; the branches remain intentionally divergent. No rebase, merge or production change was performed by this workflow.
 - This research work has not modified the live website or production vocabulary. The separate Boku Pulse theme change on `main` is outside this research branch.
 - No raw private dataset files have been committed to the public Boku repository.
 - No dataset changes have been merged or published.

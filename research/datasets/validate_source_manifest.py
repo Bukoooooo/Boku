@@ -124,6 +124,28 @@ def validate_manifest(data):
                 errors.append("Linguabase group resources must remain audience-review pending.")
             if groups.get("raw_group_payloads_exported") is not False:
                 errors.append("Raw Linguabase group payloads must not be exported.")
+        semantic=coverage.get("semantic_preview") or {}
+        if semantic:
+            counts=semantic.get("assertion_counts") or {}
+            expected_total=sum(counts.get(k,0) for k in (
+                "antonym","association","sense_association","sense_label"))
+            expected_review=sum(counts.get(k,0) for k in (
+                "antonym_review_only","association_review_only",
+                "sense_association_review_only","sense_label_review_only"))
+            if semantic.get("schema_validation_failures")!=0:
+                errors.append("Linguabase semantic preview must have zero schema failures.")
+            if counts.get("total_assertions")!=expected_total:
+                errors.append("Linguabase semantic assertion total does not equal per-kind counts.")
+            if counts.get("candidate_status_assertions",0)+counts.get("insufficient_evidence_assertions",0)!=expected_total:
+                errors.append("Linguabase semantic candidate and insufficient-evidence totals do not reconcile.")
+            if counts.get("insufficient_evidence_assertions")!=expected_review:
+                errors.append("Linguabase semantic review-only totals do not equal per-kind review counts.")
+            if semantic.get("automatic_approval") is not False:
+                errors.append("Linguabase semantic assertions must never be automatically approved.")
+            if semantic.get("raw_lexical_forms_or_payloads_exported") is not False:
+                errors.append("Raw Linguabase semantic forms and payloads must not be exported.")
+            if semantic.get("local_semantic_relation_jsonl_written") is not False:
+                errors.append("Linguabase semantic relation JSONL must remain runner-local and absent from the preview artifact.")
         clues=coverage.get("clue_bundle_preview") or {}
         if clues:
             if clues.get("total_bundles")!=clues.get("core_bundles",0)+clues.get("full_bundles",0):

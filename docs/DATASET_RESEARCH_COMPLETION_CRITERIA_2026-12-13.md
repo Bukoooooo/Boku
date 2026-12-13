@@ -26,7 +26,7 @@ These items require the project owner, a qualified rights reviewer, a linguistic
 ### Rights and distribution
 - Choose Boku's distribution model for source-derived data and obtain legal review of CC BY-SA 3.0 and CatVar OSL 1.1 implications.
 - Confirm the Dropbox-origin Simple English Dictionary corpus rights.
-- Reconcile the WordNet 3.1 data description with the WordNet 3.0 notice.
+- Confirm attribution and qualified-review treatment of WordNet 3.1 data with Princeton's published WordNet 3.0 license text; Princeton states that this notice is supplied with any downloaded version. The earlier apparent version mismatch is narrowed, but formal rights review remains open.
 - Decide whether Boku's own application code will receive a licence.
 
 ### Content and linguistic review

@@ -328,7 +328,7 @@
       "name": "MorphoSeg English",
       "licence": "CC BY-SA 3.0",
       "licence_id": "CC-BY-SA-3.0",
-      "attribution": "MorphoSeg English release and Prazak et al. (2021), DOI 10.5281/zenodo.5172856",
+      "attribution": "browndw/morphoseg-en and Prazak et al. (2021), DOI 10.5281/zenodo.5172856",
       "lineage_group": "morphoseg-wiktionary",
       "features": [
         "surface_segmentation",

@@ -7,6 +7,7 @@ const { JSDOM } = require('jsdom');
 const root = path.resolve(__dirname, '..');
 const htmlSource = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const wordCardSource = fs.readFileSync(path.join(root, 'word-card.js'), 'utf8');
+const browseTopicsSource = fs.readFileSync(path.join(root, 'browse-topics.js'), 'utf8');
 
 async function createApp(storage = {}) {
   const html = htmlSource.replace('<script src="./word-card.js"></script>', '<script>' + wordCardSource + '</script>');
@@ -33,6 +34,7 @@ async function createApp(storage = {}) {
   [...dom.window.document.querySelectorAll('script')].forEach(script => {
     if (!script.src) dom.window.eval(script.textContent);
   });
+  dom.window.eval(browseTopicsSource);
   const search = dom.window.document.querySelector('#search');
   search.value = '__boku_test_load__';
   search.dispatchEvent(new dom.window.Event('input', { bubbles: true }));

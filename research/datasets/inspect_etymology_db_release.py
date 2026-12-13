@@ -11,9 +11,14 @@ import pyarrow.parquet as pq
 UPSTREAM_REPO = "https://github.com/droher/etymology-db"
 UPSTREAM_COMMIT = "35bf42b83b5911e7778e3ed0d0837dc9d12537f9"
 README_URL = f"https://github.com/droher/etymology-db/blob/{UPSTREAM_COMMIT}/README.md"
-from research.datasets.etymology_release_integrity import (
-    EXPECTED_SHA256, EXPECTED_BYTES, verify_download,
-)
+try:
+    from research.datasets.etymology_release_integrity import (
+        EXPECTED_SHA256, EXPECTED_BYTES, verify_download,
+    )
+except ModuleNotFoundError:
+    from etymology_release_integrity import (
+        EXPECTED_SHA256, EXPECTED_BYTES, verify_download,
+    )
 PARQUET_URL = "https://1drv.ms/u/s!AtpEocFNRNBWhhP6w5D9XfdtPH9I?e=jWRwnI"
 def norm(x):
     return " ".join(str(x or "").strip().casefold().split())

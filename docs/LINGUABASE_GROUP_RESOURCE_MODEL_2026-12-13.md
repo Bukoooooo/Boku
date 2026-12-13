@@ -41,3 +41,19 @@ The private normalization preview is a separate workflow. Its aggregate report i
 ## Topic member-count structural audit
 
 A separate hash-only audit (run `49059985465`) checked all 49,266 Boku-target topic rows at the pinned revision. Every row had a valid member list whose length matched `member_count`; there were 2,842 duplicate `(headword, sense)` groups, which remain separate source resources. The review queue was empty. This validates structural member counts only; it does not resolve duplicate payloads, content suitability or audience policy.
+
+## Expected target-scope coverage from prior structural audits
+
+These are row-coverage expectations, not yet the group normalizer's verified output counts:
+
+| Resource slice | Expected target rows |
+|---|---:|
+| Category full membership | 52,453 |
+| Category core membership | 34,535 |
+| Category loose membership | 38,367 |
+| Category-antonym groups | 144,192 |
+| Opposite-topic pairs | 146,672 |
+| Topic groups | 49,266 |
+| **Total expected resources** | **465,485** |
+
+The structural audits verified member parsing and target coverage. The group-resource preview must independently confirm emitted counts and schema failures before these expectations are treated as normalized output.

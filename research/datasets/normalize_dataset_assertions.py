@@ -243,13 +243,12 @@ def emit(assertion):
         return
     aid = assertion["assertion_id"]
     write_jsonl = bool(out_handle)
-    allow_catvar_jsonl=os.environ.get("ALLOW_OSL_CATVAR_EXPORT","0")=="1"
     if write_jsonl:
         dataset_id=assertion["source"]["dataset_id"]
         assertion_kind=assertion["assertion_kind"]
-        if dataset_id=="catvar" and assertion_kind in GRAPH_ASSERTION_KINDS and not allow_catvar_jsonl:
+        if dataset_id=="catvar" and assertion_kind in GRAPH_ASSERTION_KINDS:
             issues["catvar_assertions_withheld_from_jsonl_pending_osl_review"]+=1
-        if not jsonl_export_allowed(dataset_id,assertion_kind,allow_osl_catvar=allow_catvar_jsonl):
+        if not jsonl_export_allowed(dataset_id,assertion_kind):
             write_jsonl=False
     if write_jsonl:
         if aid in seen_ids:

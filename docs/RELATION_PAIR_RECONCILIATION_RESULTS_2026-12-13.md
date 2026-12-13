@@ -2,7 +2,8 @@
 
 Date: 2026-12-13  
 Research branch: `research/dataset-integration-2026-12-12`  
-Integrated reconciliation run: `49049537793`  
+Latest integrated reconciliation run: `49061565381` (success; artifact inspected)
+Earlier comparison baseline: `49049537793`  
 General dataset revision: `7251b0194967b607fb8126efce2d09b7c068e7ca`  
 Etymology-DB commit: `35bf42b83b5911e7778e3ed0d0837dc9d12537f9`
 
@@ -105,3 +106,12 @@ The candidate endpoint-form union and overlap figures in this report also exclud
 ## Integrated graph aggregation follow-up
 
 The later full integrated run `49058667667` also built the graph aggregate from 4,040,248 graph-eligible assertions, producing 3,982,766 unique exact edges. It found zero exact cross-source edge overlap and no mixed-licence edge sets. The full source/lineage/licence counts and review-status breakdown are documented in `docs/CANDIDATE_GRAPH_AGGREGATE_RESULTS_2026-12-13.md`. This follow-up does not change the interpretation of endpoint overlap: unordered pairs remain manual-review leads only.
+
+
+## Latest integrated rerun verification
+
+The endpoint-form and relation-pair comparisons were rerun as part of integrated workflow [49061565381](https://github.com/Bukoooooo/Boku/actions/runs/49061565381), after the duplicate-preserving Linguabase semantic normalizer passed. The new aggregate comparison artifact matches the endpoint and pair counts in this report: 144,163 general endpoint hashes, 155,998 Etymology-DB endpoint hashes, 89,172 shared forms, 204,796 Etymology-DB typed candidate pairs, and zero strict typed-pair overlap with each general source. The comparison artifact contains aggregate metrics and input hashes only.
+
+The integrated graph changed because review-only Linguabase semantic assertions are now retained. Candidate-status graph edges remain 3,973,513; review-status graph edges are now 654,524. The refreshed graph totals and status breakdown are documented in `docs/CANDIDATE_GRAPH_AGGREGATE_AUDIT_2026-12-13.md`. The new review-only edges do not change the candidate-only endpoint/pair comparison scope.
+
+Current artifact: `boku-relation-pair-reconciliation-summary`, ID `16656025171`, GitHub digest `sha256:c5a449abe2855000ce60da6c37e8d9aed03c7265994611f4ed58ab88131a929a`. It was downloaded and inspected; it contains three aggregate-only JSON files and no lexical forms or raw source payloads.

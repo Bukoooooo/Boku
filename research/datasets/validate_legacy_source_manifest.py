@@ -25,12 +25,17 @@ NOTICE_MARKERS={
 
 def validate(data,notices_text=None):
  errors=[]
+ if not isinstance(data,dict):
+  return ["Manifest must be a JSON object."]
  if data.get("schema_version")!="1.0.0":
   errors.append("schema_version must be 1.0.0.")
  if not isinstance(data.get("sources"),list):
   return errors+["sources must be an array."]
  by_id={}
- for source in data["sources"]:
+ for index,source in enumerate(data["sources"]):
+  if not isinstance(source,dict):
+   errors.append(f"sources[{index}] must be an object.")
+   continue
   sid=source.get("id")
   if not sid:
    errors.append("Every source requires an id.")

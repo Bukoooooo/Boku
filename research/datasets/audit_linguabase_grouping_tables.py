@@ -99,6 +99,7 @@ for table in table_names:
                     duplicate_rows+=1
                 row_hashes.add(rh)
                 row_target_fields=set()
+                category_member_sets={}
                 for name,value in raw_row.items():
                     stat=field_stats[name]
                     if value is None:
@@ -169,6 +170,8 @@ for table in table_names:
                         if parsed is not None:
                             stat["serialized_list_rows"]+=1
                             stat["serialized_list_items"]+=len(parsed)
+                            if table=="categories" and name in {"members","members_core","members_loose"}:
+                                category_member_sets[name]={norm(member) for member in parsed if norm(member)}
                             for member in parsed:
                                 candidate=None
                                 if isinstance(member,str):
@@ -177,8 +180,7 @@ for table in table_names:
                                     for k in ("word","form","lemma","member","text"):
                                         if member.get(k):
                                             candidate=norm(member[k]);break
-                                if candidate and candidate in TARGETS and not (
-                                    table=="categories" and name in {"members_core","members_loose"}):
+                                if candidate and candidate in TARGETS:
                                     stat["target_member_occurrences"]+=1
                                     target_members[name].add(candidate)
                                     row_target_fields.add(name)
@@ -223,6 +225,24 @@ for table in table_names:
                                         row_target_fields.add(tier_name)
                 for field_name in row_target_fields:
                     field_stats[field_name]["target_member_rows"]+=1
+                if table=="categories":
+                    for field_name in ("members","members_core","members_loose"):
+                        if field_name in category_member_sets:
+                            table_metrics[f"rows_with_valid_{field_name}"]+=1
+                    comparisons=(
+                        ("members_core","members","core_not_in_full"),
+                        ("members_loose","members","loose_not_in_full"),
+                        ("members_core","members_loose","core_not_in_loose"),
+                        ("members_loose","members_core","loose_not_in_core"),
+                    )
+                    for left_name,right_name,label in comparisons:
+                        left=category_member_sets.get(left_name)
+                        right=category_member_sets.get(right_name)
+                        if left is not None and right is not None:
+                            missing=left-right
+                            table_metrics[f"{label}_rows"]+=int(bool(missing))
+                            table_metrics[f"{label}_items"]+=len(missing)
+                            table_metrics[f"{label}_fully_contained_rows"]+=int(not missing)
                 if row_target_fields:
                     table_metrics["rows_with_target_members"]+=1
         for name,hashes in value_hashes.items():
@@ -254,7 +274,7 @@ report={
  "candidate_opposite_parquet_paths":[p for p in files if "opposite" in p.casefold() and p.casefold().endswith(".parquet")],
  "review_queue_items":len(review_items),
  "raw_category_labels_or_lexical_values_exported":False,
- "interpretation":"Categories member strings are parsed as documented comma-separated CSV; rows whose parsed members count disagrees with n_members are withheld from target-coverage counts and queued by locator/hash. Typed Parquet member arrays are counted directly. No raw category names, words or source rows are exported."
+ "interpretation":"Categories full/core/loose member strings are parsed as documented comma-separated CSV. Full members are checked against n_members; core/loose are reconciled as observed sets without assuming a subset relationship. Target coverage is counted independently for all three fields. Rows whose full parsed count disagrees with n_members are withheld from target coverage and queued by locator/hash. Typed Parquet member arrays are counted directly. No raw category names, words or source rows are exported."
 }
 out=Path("linguabase-grouping-audit");out.mkdir(exist_ok=True)
 (out/"grouping-audit.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
@@ -272,6 +292,12 @@ for r in results:
             compact[field]={"unique_values":len(counts),"top_values":dict(Counter(counts).most_common(15))}
         lines.append(f"- Metadata distributions (top 15): {compact}")
     lines.append("")
+for r in results:
+    if r["table"]=="categories":
+        lines += ["### Core/loose/full member-set reconciliation"]
+        for key,value in sorted(r["table_metrics"].items()):
+            lines.append(f"- {key}: {value:,}")
+        lines.append("")
 lines += ["No raw category names, words or source rows are included."]
 (out/"grouping-audit.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
 print(json.dumps({"tables":[{"table":r["table"],"rows":r["rows"],"columns":r["columns"],"duplicate_full_rows":r["duplicate_full_rows"]} for r in results]},indent=2))

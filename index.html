@@ -2114,8 +2114,7 @@ body.layout-hybrid>header #settingsToggle .settings-icon{
 }
 
 
-/* Mobile uses the fixed Hybrid layout; the desktop layout preference stays saved. */
-@media(max-width:600px){#headerControls .field:has(#layout){display:none!important}}
+/* Keep the Layout selector available in mobile Settings so users can switch layouts. */
 
 /* WordCard icon controls: labels remain available to assistive technology and tooltips. */
 .word-card .word-icon-button{display:inline-grid;place-items:center;flex:0 0 30px;width:30px;height:30px;min-width:30px;min-height:30px;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);line-height:1;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}

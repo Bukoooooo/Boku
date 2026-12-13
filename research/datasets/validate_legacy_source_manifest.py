@@ -37,7 +37,7 @@ EXPECTED_RIGHTS_STATUS={
  "tushar_dictionary":"data_chain_rights_confirmation_required",
  "pysyllables":"notice_present",
  "cmudict":"notice_present",
- "syllpos":"notice_present",
+ "syllpos":"data_chain_rights_confirmation_required",
  "wordnet_db":"release_version_reconciliation_required",
 }
 EXPECTED_NOTICE_STATUS={sid:"present" for sid in REQUIRED_IDS}

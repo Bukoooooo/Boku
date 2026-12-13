@@ -1,0 +1,85 @@
+# MorphyNet CogNet enrichment: rights and lineage review
+
+Date: 2026-12-14  
+Branch: research/dataset-integration-2026-12-12  
+Status: source-lineage and licence-scope research for qualified review; not a legal opinion or clearance.
+
+## Executive finding
+
+MorphyNet is not accurately represented as a Wiktionary-only derivation dataset. Its original 2021 generation paper documents a Wiktionary extraction stage followed by derivation enrichment using CogNet cognate pairs. The paper formalizes the enrichment as an inference from cognate correspondences and a derivation pattern in another language. It reports that derivation enrichment increased the number of derivations by 3% for English, the lowest increase among the 15 covered languages.
+
+The current MorphyNet repository README declares CC BY-SA 3.0. The current CogNet repository README declares CC BY-NC-SA 4.0. The exact CogNet release/snapshot used to generate the published MorphyNet release is not pinned in the paper or Boku's source manifest. The published MorphyNet derivation output schema does not document a per-row flag distinguishing direct Wiktionary extraction from CogNet-supported enrichment.
+
+This creates a material rights-chain question, particularly for commercial distribution. It does not establish that CogNet's NC-SA conditions necessarily attach to every MorphyNet row: the paper describes CogNet as evidence used to infer new derivations, not as cognate records copied into MorphyNet's output. It also does not establish that the NC-SA condition is irrelevant. Qualified review is required.
+
+## Primary evidence
+
+### MorphyNet paper
+
+Batsuren, Bella and Giunchiglia, MorphyNet: a Large Multilingual Database of Derivational and Inflectional Morphology, Proceedings of the 18th SIGMORPHON Workshop (2021), DOI 10.18653/v1/2021.sigmorphon-1.5.
+
+The paper documents Wiktionary filtering and extraction; a separate enrichment stage; Figure 1 showing a Cognate Database feeding Derivation Enrichment; Section 3.2's formal rule using cognate pairs in languages A and B plus an existing derivation in B to infer a corresponding derivation in A; CogNet as the cognate database with 8.1 million pairs; and a 25.6% total increase in derivations across languages, with English at 3% and Spanish at 57%.
+
+Section 4 describes two output text files per language, one for inflections and one for derivations. The derivation schema lists source word, target word, source POS, target POS and morpheme; it does not document a per-row field marking direct extraction versus CogNet-informed enrichment.
+
+### MorphyNet repository declaration
+
+The current kbatsuren/MorphyNet README lists English Wiktionary and other language Wiktionaries as source resources and declares CC BY-SA 3.0 for the MorphyNet resource. It does not list CogNet in its short README source inventory or explain the licence relationship between the enriched output and CogNet. This repository-level declaration must be considered alongside, not instead of, the generation method described in the paper.
+
+### CogNet repository declaration
+
+The current kbatsuren/CogNet README describes CogNet v2 as 8.1 million cognate pairs across 338 languages and 91,285 concepts; says it was automatically constructed from wordnets and dictionaries in the UKC resource, with Wiktionary-derived transliteration (WikTra); and declares CC BY-NC-SA 4.0 for the CogNet resource.
+
+The paper cites CogNet publications from 2019 and 2021 and reports the 8.1-million-pair scale. The exact CogNet archive/revision consumed by the MorphyNet generation pipeline is not identified in the MorphyNet paper, current README, or Boku's pinned source manifest. Do not assume the current master README proves the exact historic release licence without verifying the archive used.
+
+## Source lineage implications for Boku
+
+| Boku source partition | Existing direct lineage | Additional dependency finding | Consequence |
+|---|---|---|---|
+| MorphyNet English derivations | Wiktionary extraction | CogNet cognate pairs are used in derivation enrichment; English enrichment reported as 3%. | Treat as mixed extraction/enrichment provenance. Exact enriched rows are not identified in the published schema. |
+| UniMorph English derivation reformat | Near-copy/reformat of MorphyNet derivations in the pinned Boku snapshot | Inherits MorphyNet's mixed Wiktionary/CogNet provenance question. | Not independent corroboration and not a way to avoid the upstream rights question. |
+| Fixie English segmentation | Derived from MorphyNet | Inherits the MorphyNet source dependency for its derived segmentation material; Fixie also declares CC BY-SA 3.0. | Preserve dependency and attribution. Do not assume Fixie's repository licence statement resolves all upstream rights. |
+| UniMorph English inflection | Separate UniMorph feature lineage | No CogNet dependency is established by this MorphyNet derivation-enrichment evidence. | Do not propagate the CogNet concern to unrelated UniMorph feature files without evidence. |
+| UniMorph English segmentation | Separate UniMorph feature lineage | No CogNet dependency is established by this MorphyNet derivation-enrichment evidence. | Keep its own source/rights analysis separate. |
+
+## Licence questions for qualified review
+
+1. Which exact CogNet release/archive and licence version were used by the MorphyNet authors during the 2021 generation process?
+2. Does the relevant CogNet licence apply to inferentially generated MorphyNet derivation records, given that CogNet cognate pairs are used as evidence but are not described as copied output records?
+3. Does the MorphyNet CC BY-SA 3.0 declaration validly cover the enriched output, including any material derived from a CC BY-NC-SA 4.0 input?
+4. If the NC-SA condition applies to any enriched output, can those rows be reliably identified and separated from direct Wiktionary-extracted rows?
+5. Does the absence of per-row enrichment provenance mean the whole English derivation file must remain gated until generation code, exact source snapshots and output can be reconciled?
+6. What is the rights impact on UniMorph's near-copy/reformat of MorphyNet derivations and Fixie's MorphyNet-derived segmentation data?
+7. Are there alternative MorphyNet versions or source builds that omit CogNet-enriched derivations and can be reconstructed from a pinned Wiktionary dump and extraction rules?
+8. Which distribution models, especially commercial learner use and offline bundled data, are permitted if any output is subject to CC BY-NC-SA 4.0?
+
+## Technical follow-up needed
+
+- Identify the exact CogNet version/archive used by the MorphyNet generation process, including commit/tag/archive checksum if recoverable.
+- Identify the exact Wiktionary dump and generation code/version used by MorphyNet.
+- Determine whether the authors retained a pre-enrichment intermediate or a provenance file marking inferred rows.
+- If no intermediate exists, evaluate whether the enrichment set can be reconstructed reproducibly from exact source snapshots and the published rule.
+- Do not label any individual MorphyNet row as CogNet-derived without source evidence.
+- Do not count CogNet as a second independent Boku derivation confirmation; it is an upstream evidence source used to generate MorphyNet output.
+
+## Current Boku disposition
+
+- The manifest records CogNet as a secondary MorphyNet derivation-enrichment dependency.
+- MorphyNet's declared source licence field remains CC BY-SA 3.0 because that is the current upstream README declaration; no licence substitution is made.
+- The manifest caution records the unresolved CC BY-NC-SA 4.0 dependency and absent row-level provenance.
+- MorphyNet, UniMorph derivation reformat and Fixie-derived segmentation remain separately identifiable and gated from public/commercial distribution pending qualified review.
+- UniMorph inflection and segmentation remain separate feature lineages; no CogNet dependency is inferred for those features.
+- No relation is accepted or imported into production.
+- No source licence is upgraded or downgraded by this report.
+- No main-branch, deployment or production changes are authorized.
+
+## Sources
+
+- MorphyNet 2021 paper: https://aclanthology.org/2021.sigmorphon-1.5/
+- MorphyNet repository README: https://github.com/kbatsuren/MorphyNet
+- CogNet repository README: https://github.com/kbatsuren/CogNet
+- CC BY-NC-SA 4.0 legal code: https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+## Disposition
+
+The CogNet dependency is confirmed as part of MorphyNet's published derivation-enrichment method. The exact CogNet release, affected English rows and legal effect on the MorphyNet output remain unresolved. Keep the rights question open and do not treat the MorphyNet CC BY-SA 3.0 README as sufficient by itself to resolve the upstream enrichment dependency.

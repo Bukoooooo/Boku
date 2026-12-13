@@ -1,0 +1,126 @@
+# Dataset review queue triage and evidence notes
+
+Snapshot: 2026-12-13  
+Source revision: `7251b0194967b607fb8126efce2d09b7c068e7ca`  
+Branch: `research/dataset-integration-2026-12-12`
+
+This document expands the locator/hash-only queue index using aggregate audit artifacts. It does not expose lexical forms, definitions, clues, segmentation strings or raw source rows. It classifies which findings are structurally deterministic and which still require private source review. Nothing here approves an assertion or authorizes a production import.
+
+## 1. Linguabase duplicate payloads
+
+The target-scoped duplicate payload audit covers seven tables. It reports 27,185 review rows, but this is not 27,185 unique words or unique conflicts.
+
+| Table | Duplicate keys | Payload classification |
+|---|---:|---|
+| vocabulary | 1,307 | All 1,307 groups conflict in familiarity score/rank and core rank |
+| associations | 1,307 | All 1,307 groups have differing ranked association lists |
+| senses | 1,307 | 1,305 conflicting sense-label groups; 2 exact identical-payload groups |
+| scores_labels | 1,307 | 1,284 scalar-conflict groups; 23 exact identical-payload groups |
+| antonyms | 1,221 | 1,216 differing opposite-list groups; 5 exact identical-payload groups |
+| sense_associations | 2,112 | All 2,112 groups have differing association lists |
+| topics | 2,842 | Repeated (headword,sense) keys represent multiple topic-group records; preserve all 9,921 rows as distinct group candidates |
+
+Exactly 30 duplicate-key groups (60 rows) are classified as identical payload copies in senses, scores_labels and antonyms. These can be recognized deterministically as byte/content-equivalent records for future processing, but their source locators and provenance should remain attached. This is not permission to delete source rows or change production data.
+
+Conflicting payloads must not be resolved by selecting the first row, taking the union of lists, averaging scalar ratings, or choosing the highest score. For example, the association duplicate groups have a combined 31,020 shared list items and 192,148 union items across groups; these aggregate intersections do not identify which source list is correct. Topics are a special case: multiple rows with the same headword/sense may describe distinct topic groups, not duplicate records.
+
+## 2. Linguabase semantic-table review
+
+The 27,577-item semantic queue is decomposed as follows:
+
+| Review reason | Items |
+|---|---:|
+| Duplicate antonym keys with conflicting lists | 2,453 |
+| Duplicate ranked association word keys | 2,639 |
+| Duplicate sense payload word keys | 2,639 |
+| Duplicate (word,sense) association keys | 4,255 |
+| Duplicate association tokens within a row | 1,035 |
+| Duplicate sense-association tokens within a row | 6 |
+| Duplicate antonym tokens within a row | 6 |
+| Sense labels absent from an unambiguous inventory | 4,214 |
+| Sense inventory duplicated, label present in conflicting rows | 9,667 |
+| Sense inventory duplicated, label absent from all rows | 647 |
+| Self-antonym / self-association / self-sense-association | 16 |
+
+The 4,214 unique-inventory sense-label mismatches are genuine unresolved mismatches under the current normalized matching rule. The other 10,314 inventory-related rows are blocked by duplicated source sense inventories; they must not be treated as proven mismatches. Do not join sense associations to a duplicated sense inventory until a source-aware resolution exists.
+
+The core semantic preview emitted 3,122,884 schema-valid candidate assertions with zero schema failures. This validates the adapter shape, not the truth of model-generated sense labels, associations, antonyms or ratings. Model-estimated ratings and ranks are not objective confidence scores.
+
+## 3. Linguabase clue quality and tier selection
+
+The clue audit checked all 26 clue columns in both core and full tiers. Main-meaning rows exist for every target word in both tiers.
+
+| Metric | Core | Full |
+|---|---:|---:|
+| Target rows | 27,081 | 33,016 |
+| Unique target words | 10,893 | 10,992 |
+| Conflicting duplicate (word,meaning) keys | 1,528 | 5,952 |
+| Identical duplicate (word,meaning) keys | 0 | 0 |
+| Rows with no usable clue | 23 | 41 |
+| Target words with no usable clue anywhere | 13 | 13 |
+| Rows with clue outliers | 17 | 27 |
+| Outlier clue cells | 19 | 29 |
+| Duplicate clue cells within a row | 1,560 | 2,164 |
+| Review queue rows | 3,100 | 12,195 |
+
+Tier coverage: 10,893 target words occur in both tiers; 99 occur only in full; one occurs in neither. Core is the precision-first tier and remains the default. Full is an explicit exploratory tier, not an automatic additive upgrade. Both tiers contain conflicting duplicate (word,meaning) keys and must retain source-row identity.
+
+The most extreme outlier is a full-tier clue cell with 5,522 characters and 758 words. Its text was not exported. It requires a private content, copyright, relevance and age-suitability review before any use. The core tier also has outliers, so choosing core does not eliminate content review. The content_rating and audience/sensitivity metadata are screening signals, not approval.
+
+## 4. Fixie and MorphoSeg role reconciliation
+
+The role audit found:
+
+- Fixie: 2,871 target rows, one per target word, with no malformed or unaligned surface/underlying token rows.
+- Official MorphoSeg splits: 9,550 target rows across 8,795 unique target words.
+- MorphoSeg: 81 rows with missing role labels (94 missing role cells) and one segment/role length mismatch.
+- 2,443 target words occur in both sources; 1,429 have an exact surface segmentation match and 1,014 have different surface segmentations.
+- Among exact surface matches: 1,402 role agreements, 20 role conflicts and 15 unresolved alignments.
+- 685 MorphoSeg target words have multiple analyses.
+
+The 1,786-item queue is 1,014 differing surface segmentations, 685 multiple analyses, 81 missing-role rows, 20 role conflicts, 15 unresolved alignments and one role-length mismatch. Multiple analyses and different segmentations are not necessarily errors. Keep alternatives; do not choose one based only on frequency. Fixie derives from MorphyNet, and MorphoSeg and MorphyNet share Wiktionary lineage, so agreement is useful but not fully independent corroboration.
+
+## 5. Extra MorphoSeg `val` file
+
+The extra `val-00000-of-00001.parquet` file is excluded from the official train/validation/test inputs.
+
+- 28,398 rows; only `word` and `segments` columns, unlike the seven-column official split schema.
+- Only 2,115 exact (word,segments) rows overlap the union of official splits; 26,283 do not.
+- 997 unique words are absent from all official splits.
+- 25,272 unique words present in official splits have no exact segmentation match in the extra file.
+- The README mentions a validation split generally but does not name this extra `val` filename.
+- Dataset file-history metadata returned no last-commit IDs or dates for the tracked files.
+
+This is not enough evidence to classify the file as an official release split. Its 26,283 non-overlapping rows are not automatically new valid examples; they may be alternate or lower-quality segmentations. Keep it excluded until upstream provenance is established.
+
+## 6. General and Etymology-DB normalization
+
+- General normalization: 2,758 review rows, comprising 2,639 duplicate core-definition rows, 117 duplicate full-fallback rows and two malformed UniMorph segmentation rows.
+- Etymology-DB: 9,319 review rows, comprising 7,077 related English endpoints without a matching English subject record, 2,189 absent/inconsistent related-term IDs and 53 empty non-structural related terms.
+- Etymology-DB upstream describes its parsed relations as not individually validated. Missing IDs and endpoint gaps must not be repaired by string similarity or guessed identifiers.
+
+## 7. MorphyNet / UniMorph / Fixie derivation audit
+
+The 4,606-item queue consists of 2,242 multi-analysis directed pairs; 2,359 Fixie class/conflict candidates (990 ambiguous without a MorphyNet match, 627 ambiguous with a match, 727 inflectional-only rows matching a MorphyNet derivation, and 15 derivational-only rows without a match); four MorphyNet self-edges; and one MorphyNet-only directed pair. Fixie and UniMorph derivation exports share lineage with MorphyNet. Do not treat matching rows as independent votes or silently convert ambiguous affix classes to derivations.
+
+## 8. Safe automated actions versus human-only decisions
+
+Safe to automate in research tooling:
+- exact source-row hash comparison and duplicate classification;
+- preserve all row locators and attribution when exact duplicate payloads are grouped;
+- count repeated assertions from the same source record separately from unique source records;
+- preserve multiple analyses, candidate/review status, source POS and lineage;
+- detect malformed schemas, missing fields, self-relations and exact sense-label mismatches;
+- keep unsupported MorphoSeg files excluded;
+- publish only aggregate metrics in public artifacts.
+
+Not safe to automate without source review or owner/legal approval:
+- choose among conflicting vocabulary scores, associations, senses, antonyms or topic groups;
+- merge lists or infer missing senses/term IDs;
+- choose one segmentation or role analysis when sources disagree;
+- approve clue text, quotations, age suitability or sensitive content;
+- reinterpret historical etymology as modern derivation;
+- decide whether CC BY-SA 3.0 or OSL 1.1 material can be redistributed in Boku;
+- approve or import any candidate edge into production.
+
+All review queues remain unresolved. This is an explicit boundary, not a claim that the underlying source rows have been fully human-reviewed.

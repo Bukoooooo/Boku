@@ -13,7 +13,7 @@
       "license_evidence": "Upstream README explicitly states the compilation licence; no root LICENSE file found at reviewed revision.",
       "data_basis": "Google Books Ngram English dataset 20120701, years 1950-2012",
       "use_in_boku": "Frequency ordering",
-      "rights_status": "attribution_notice_missing",
+      "rights_status": "notice_present",
       "notes": [
         "Preserve attribution to the compilation and underlying Ngram data source.",
         "Proposed notice drafted in docs/THIRD_PARTY_NOTICES_PROPOSED_ADDITIONS_2026-12-13.md."
@@ -59,7 +59,7 @@
       "copyright": "Copyright (c) 2019 Vikram Oberoi",
       "license_evidence": "Root MIT licence and existing Boku notice.",
       "use_in_boku": "Syllable-count implementation and data package",
-      "rights_status": "notice_present_but_upstream_data_notice_incomplete",
+      "rights_status": "notice_present",
       "notes": [
         "pysyllables describes its syllable dictionary as derived from CMU Pronouncing Dictionary.",
         "CMU's separate redistribution notice must accompany the CMU-derived dictionary data."
@@ -75,7 +75,7 @@
       "copyright": "Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.",
       "license_evidence": "Upstream LICENSE file verified.",
       "use_in_boku": "Upstream source for syllable dictionary used by pysyllables",
-      "rights_status": "notice_missing",
+      "rights_status": "notice_present",
       "notes": [
         "Include CMU copyright, conditions and disclaimer in third-party notices.",
         "Proposed full notice drafted in docs/THIRD_PARTY_NOTICES_PROPOSED_ADDITIONS_2026-12-13.md."

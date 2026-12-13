@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse, hashlib, json, os, re
 from collections import Counter
 from pathlib import Path
+from research.datasets.safe_output_path import ensure_distinct_output_paths
 
 REVISION="7251b0194967b607fb8126efce2d09b7c068e7ca"
 REPO="Gwizdo/Boku-Datasets"
@@ -139,10 +140,14 @@ def main():
     targets|={norm(w) for g in families.get("groups",[]) for w in g.get("words",[]) if norm(w)}
     schema=json.loads(Path("schemas/clue-bundle.schema.json").read_text(encoding="utf-8"))
     validator=Draft202012Validator(schema)
+    output_paths=ensure_distinct_output_paths(
+      [*([args.jsonl] if args.jsonl else []),args.aggregate_output,"clue-bundle-review-queue.json"],
+      ["vocabulary.json","word-families.json","schemas/clue-bundle.schema.json"])
     output=None
     if args.jsonl:
-        out=Path(args.jsonl);out.parent.mkdir(parents=True,exist_ok=True)
+        out=output_paths[0];out.parent.mkdir(parents=True,exist_ok=True)
         output=out.open("w",encoding="utf-8")
+    aggregate_path=output_paths[-2]
     tiers=("core","full") if args.tier=="both" else (args.tier,)
     report={"schema_version":"1.0.0","source_revision":REVISION,
       "target_word_count":len(targets),"tiers":{},"schema_failures":0,
@@ -210,8 +215,8 @@ def main():
         }
     if output: output.close()
     report["review_queue_items"]=len(review)
-    Path(args.aggregate_output).write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
-    Path("clue-bundle-review-queue.json").write_text(json.dumps(
+    aggregate_path.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+    output_paths[-1].write_text(json.dumps(
       {"source_revision":REVISION,"items":review},indent=2)+"\n",encoding="utf-8")
     if report["schema_failures"]:
         raise SystemExit(f"{report['schema_failures']} clue bundle schema failures.")

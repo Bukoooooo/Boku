@@ -1,5 +1,5 @@
 import unittest
-from research.datasets.validate_legacy_source_manifest import validate
+from research.datasets.validate_legacy_source_manifest import validate, NOTICE_MARKERS
 
 def valid_source(sid,status="notice_present"):
  return {"id":sid,"name":sid,"repository":"https://example.invalid/repo",
@@ -7,6 +7,9 @@ def valid_source(sid,status="notice_present"):
          "use_in_boku":"fixture","rights_status":status,"notice_status":"present","notes":["fixture note"]}
 
 class LegacySourceManifestTests(unittest.TestCase):
+ def fixture_notices(self):
+  return "\\n".join(marker for markers in NOTICE_MARKERS.values() for marker in markers)
+
  def test_all_required_sources_validate_without_granting_clearance(self):
   ids=["top_english_wordlists","simple_english_dictionary","tushar_dictionary",
        "pysyllables","cmudict","syllpos","wordnet_db"]
@@ -17,16 +20,24 @@ class LegacySourceManifestTests(unittest.TestCase):
             "cmudict":"notice_present","syllpos":"notice_present",
             "wordnet_db":"release_version_reconciliation_required"}
   data={"schema_version":"1.0.0","sources":[valid_source(x,statuses[x]) for x in ids]}
-  self.assertEqual(validate(data),[])
+  self.assertEqual(validate(data,self.fixture_notices()),[])
 
  def test_bad_revision_and_missing_notice_are_rejected(self):
   data={"schema_version":"1.0.0","sources":[valid_source("top_english_wordlists","notice_present")]}
   data["sources"][0]["reviewed_revision"]="main"
   data["sources"][0]["rights_status"]="attribution_notice_missing"
-  errors=validate(data)
+  errors=validate(data,self.fixture_notices())
   self.assertTrue(any("full commit SHA" in x for x in errors))
   self.assertTrue(any("Top-English" in x for x in errors))
   self.assertTrue(any("Source IDs mismatch" in x for x in errors))
+
+ def test_notice_status_present_requires_active_notice_markers(self):
+  ids=["top_english_wordlists","simple_english_dictionary","tushar_dictionary",
+       "pysyllables","cmudict","syllpos","wordnet_db"]
+  data={"schema_version":"1.0.0","sources":[valid_source(x) for x in ids]}
+  notices=self.fixture_notices().replace("Carnegie Mellon University","Missing CMU attribution")
+  errors=validate(data,notices)
+  self.assertTrue(any("cmudict: active third-party notice is missing markers" in x for x in errors))
 
 if __name__=="__main__":
  unittest.main()

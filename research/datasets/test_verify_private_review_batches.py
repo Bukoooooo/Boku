@@ -36,6 +36,33 @@ class VerifyPrivateBatchesTests(unittest.TestCase):
             self.assertEqual(report["record_count"], 3)
             self.assertEqual(report["batch_count"], 2)
 
+    def test_original_source_queue_exactly_matches_prepared_batches(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            records = [item(1), item(2), item(3, "other")]
+            directory = self.make_directory(root, records)
+            queue = root / "queue.json"
+            queue.write_text(json.dumps(records), encoding="utf-8")
+            report = verify_batch_directory(directory, queue)
+            self.assertTrue(report["source_queue_compared"])
+            self.assertTrue(report["source_queue_exact_match"])
+
+    def test_source_queue_hash_mismatch_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            records = [item(1), item(2)]
+            directory = self.make_directory(root, records)
+            queue = root / "queue.json"
+            queue.write_text(json.dumps(records), encoding="utf-8")
+            path = directory / "batch-0001.jsonl"
+            record = json.loads(path.read_text().splitlines()[0])
+            record["source_record_hash"] = "f" * 64
+            path.write_text(json.dumps(record) + "\\n" +
+                            "\\n".join(path.read_text().splitlines()[1:]) + "\\n",
+                            encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "exactly match original"):
+                verify_batch_directory(directory, queue)
+
     def test_tampered_manifest_count_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             directory = self.make_directory(Path(tmp))

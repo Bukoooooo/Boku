@@ -57,9 +57,9 @@ class VerifyPrivateBatchesTests(unittest.TestCase):
             path = directory / "batch-0001.jsonl"
             record = json.loads(path.read_text().splitlines()[0])
             record["source_record_hash"] = "f" * 64
-            path.write_text(json.dumps(record) + "\\n" +
-                            "\\n".join(path.read_text().splitlines()[1:]) + "\\n",
-                            encoding="utf-8")
+            lines = path.read_text().splitlines()
+            lines[0] = json.dumps(record)
+            path.write_text("\n".join(lines) + "\n", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "exactly match original"):
                 verify_batch_directory(directory, queue)
 

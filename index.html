@@ -2507,18 +2507,20 @@ body.blue-graphite .header-nav{border-color:rgba(203,213,225,.16)!important}
 
 /* MobileLayOut101: center the navigation container itself, not only its children. */
 @media(max-width:600px){
- header .header-nav{
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  width:100%!important;max-width:none!important;margin:12px auto 0!important;
-  padding:10px 0 0!important;box-sizing:border-box!important
+ body.mobile-layout-101-active header .header-nav{
+  display:block!important;width:100%!important;max-width:none!important;
+  margin:12px 0 0!important;padding:10px 0 0!important;
+  box-sizing:border-box!important;text-align:center!important
  }
- header .header-nav .navtabs-main{
-  display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;
-  align-items:center!important;justify-content:center!important;align-content:center!important;
-  width:fit-content!important;max-width:100%!important;min-width:0!important;
-  margin:0 auto!important;gap:8px!important;overflow:visible!important
+ body.mobile-layout-101-active header .header-nav .navtabs-main{
+  display:grid!important;grid-template-columns:repeat(4,max-content)!important;
+  justify-content:center!important;justify-items:center!important;align-items:center!important;
+  width:100%!important;max-width:none!important;margin:0 auto!important;
+  gap:7px 9px!important;overflow:visible!important
  }
- header .header-nav .navtabs-main>button{flex:0 1 auto!important;margin:0!important}
+ body.mobile-layout-101-active header .header-nav .navtabs-main>button{
+  justify-self:center!important;min-width:0!important;max-width:100%!important
+ }
 }
 </style></head>
 <body>

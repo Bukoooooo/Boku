@@ -63,3 +63,8 @@ The private decision validator now rejects duplicate JSON object keys rather tha
 ## Hash-audit output preservation (2026-12-13)
 
 Relation-pair fingerprinting, candidate-endpoint comparison, and relation-pair artifact comparison now refuse to overwrite their input artifacts through direct paths or hard-link aliases. The dedicated fingerprint and artifact-comparison workflows passed (49071004106 and 49071043708). Candidate-endpoint and candidate-form-overlap CLI regressions are included in the current integrated fixture run. No private hash arrays or lexical payloads are exported by these checks.
+
+
+## Normalizer JSONL output-path safety (2026-12-13)
+
+Both the general private-dataset normalizer and Etymology-DB normalizer now use a shared resolved-path guard before opening optional JSONL output. It protects Boku vocabulary/family inputs, the assertion schema and fixed aggregate report/hash/queue outputs against direct, symlink and hard-link collisions. The focused safety workflow 49072191777 passed all four tests. The integrated full reconciliation was restarted as run 49072205902 after successive source changes; earlier attempts were cancelled by concurrency, so final integrated results remain pending.

@@ -44,7 +44,7 @@ Completed on research branch:
 
 ## Research tooling status
 
-Automated work is complete for inventory, schema validation, normalization, aggregate endpoint overlap, relation-pair overlap, lineage-aware candidate graph aggregation, and fixture CI. The graph audit now reports exact per-edge licence-set combinations as well as per-source licence counts. These metrics are not legal compatibility decisions.
+Automated work is complete for the core eight-dataset inventory, schema validation, normalization, endpoint/relation-pair overlap, lineage-aware candidate graph aggregation, clue-bundle preview, topic member-count audit, and fixture CI. The group-resource source preview is still running in workflow 49060001914. The graph audit reports exact per-edge licence-set combinations as well as per-source licence counts. These metrics are not legal compatibility decisions.
 
 ## Non-negotiable controls
 

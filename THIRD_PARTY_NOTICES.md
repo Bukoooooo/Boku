@@ -115,7 +115,10 @@ Reviewed source revision: b7585f32cee8e140001054ad5b0bbf373245c360
 
 The upstream README states that the compilation is licensed under the Creative Commons Attribution 3.0 Unported License (CC BY 3.0): https://creativecommons.org/licenses/by/3.0/
 
-Boku uses a derived frequency ordering. This notice does not claim ownership of the underlying Google Books Ngram data.
+Underlying source: Google Books Ngram Viewer, English dataset 2012 (`googlebooks-eng-all-20120701`): https://books.google.com/ngrams/info
+Google states that Ngram Viewer graphs and data may be freely used for any purpose; acknowledgement of Google Books Ngram Viewer and a link to https://books.google.com/ngrams are appreciated.
+
+Boku uses a derived frequency ordering. This notice does not claim ownership of the underlying Google Books corpus or books.
 
 
 6. Simple English Dictionary repository

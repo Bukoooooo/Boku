@@ -65,4 +65,4 @@ Fixture coverage for the semantic review policy and graph candidate/review separ
 
 ## Review procedure
 
-The safe handling, evidence requirements, review dispositions and queue-specific procedures for inspecting private source rows are documented in `docs/PRIVATE_SOURCE_HUMAN_REVIEW_PROTOCOL_2026-12-13.md`. This protocol does not approve any queued item or authorize production use.
+The safe handling, evidence requirements, review dispositions and queue-specific procedures for inspecting private source rows are documented in `docs/PRIVATE_SOURCE_HUMAN_REVIEW_PROTOCOL_2026-12-13.md`. The recommended dependency order and execution phases are in `docs/DATASET_HUMAN_REVIEW_EXECUTION_PLAN_2026-12-13.md`. These documents do not approve any queued item or authorize production use.

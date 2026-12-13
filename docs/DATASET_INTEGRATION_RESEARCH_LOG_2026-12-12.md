@@ -882,3 +882,10 @@ Removed the remaining stale wording in the licence compatibility review that sti
 Inspected the pinned `mewo2/syllpos` generator and README at revision `768ded57432b8f1724fa42f7b851b73bcfbf7456`. The generator calls `brown.tagged_words()`, removes tag suffixes, and groups forms by Brown POS tag and CMU-derived syllable count. The README explicitly attributes the POS tags to the Brown Corpus. The Brown Manual distinguishes tagged Form C and says the tagged corpus is copyrighted in its entirety by W. N. Francis and Henry Kucera, with permission required before any part is reproduced. NLTK's registry labels its Brown package for non-commercial use, while its dataset licence index categorizes Brown packages as non-commercial/educational.
 
 Interpretation remains deliberately narrow: this proves the generator's Brown tagged-data dependency and strengthens the rights question, but does not decide whether the transformed word/tag list is covered by the manual's reproduction restriction or establish a separate permission grant. Keep the source status `data_chain_rights_confirmation_required`; do not apply the syllpos MIT code licence to Brown-derived data. CMU syllable counts remain separate. No rights status or production gate changed.
+
+
+## Syllpos Brown package registry snapshot pinned (2026-12-14)
+
+The NLTK data registry at revision `550b6625bcef1f2abff2ff770a5a0d272c9c6b2a` identifies package `brown` as the Brown Corpus by W. N. Francis and H. Kucera, gives package SHA-256 `9b275f9b3b95d7bd66ccfb7cd259f445a13bbe5d1f4107aba09fd3e8364bafa6`, and declares non-commercial use. This gives the Brown dependency a concrete registry/package snapshot in the Boku manifest and validator.
+
+Important scope limit: the `syllpos` generator has no dependency lockfile and does not pin NLTK, the Brown package revision, or the `pronouncing` package. The registry snapshot is current corroborating evidence, not proof that this exact archive or runtime generated the historical wordlists. The Brown-derived POS data remains `data_chain_rights_confirmation_required`; this does not grant redistribution rights. The CMU pronunciation lineage remains separate.

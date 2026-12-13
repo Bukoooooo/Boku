@@ -223,7 +223,7 @@ def main():
     
     def process_associations():
         path=SOURCE_PATHS["associations"]; pf=pq.ParquetFile(fetch(path)); row_no=0
-        counts=Counter(); seen_pairs=set()
+        counts=Counter()
         for batch in pf.iter_batches(batch_size=2000,columns=["word","associates"]):
             d=batch.to_pydict()
             for i in range(batch.num_rows):
@@ -231,9 +231,12 @@ def main():
                 if norm(word) not in TARGETS: continue
                 raw={"word":word,"associates":items}
                 rh=row_hash(raw)
-                if (norm(word),) in dup_assoc:
-                    review.append(review_item(path,row_no,raw,"duplicate_word_key_with_conflicting_ranked_association_lists",rh))
-                    counts["duplicate_rows_skipped"]+=1; continue
+                duplicate_key=(norm(word),) in dup_assoc
+                review_reason=None
+                if duplicate_key:
+                    review_reason="duplicate_word_key_with_conflicting_ranked_association_lists"
+                    review.append(review_item(path,row_no,raw,review_reason,rh))
+                    counts["duplicate_rows_preserved_review_only"]+=1
                 local_seen=set()
                 for rank,item in enumerate(items,1):
                     obj=str(item or "").strip(); key=norm(obj)
@@ -244,16 +247,25 @@ def main():
                     if key in local_seen:
                         review.append(review_item(path,row_no,raw,"duplicate_association_within_source_row",rh)); continue
                     local_seen.add(key)
+                    status,_=semantic_review_status(review_reason)
                     source_fields={"word":word,"associate":obj,"rank":rank,
-                      "list_length":len(items),"source_tier":"core"}
+                      "list_length":len(items),"source_tier":"core",
+                      "duplicate_source_key":duplicate_key}
                     assertion,_=make_assertion("semantic_relation",word,path,row_no,raw,source_fields,
                       object_form=obj,relation={"relation_type":"association","direction":"subject_to_object",
                       "semantic_label":"ranked_association"},
-                      warning="Ranked association is a model estimate; source order is preserved and symmetry is not inferred.",record_hash=rh)
+                      warning="Ranked association is a model estimate; source order is preserved and symmetry is not inferred.",
+                      record_hash=rh,validation_status=status,review_reason=review_reason)
                     if validate(assertion,path,failures):
                         counts["association_assertions"]+=1; assertion_counts["association"]+=1
+                        if status!="candidate":
+                            counts["review_only_assertions"]+=1
+                            assertion_counts["association_review_only"]+=1
                         write_local_semantic_assertion(assertion,jsonl,jsonl_counts)
-        reports["associations"]={**assoc_meta,**dict(counts),"duplicate_keys_skipped":len(dup_assoc)}
+        reports["associations"]={**assoc_meta,**dict(counts),
+          "duplicate_keys_preserved_review_only":len(dup_assoc),
+          "duplicate_rows_preserved_review_only":assoc_meta["duplicate_rows"]}
+    
     def process_antonyms():
         path=SOURCE_PATHS["antonyms"]; pf=pq.ParquetFile(fetch(path)); row_no=0
         counts=Counter()

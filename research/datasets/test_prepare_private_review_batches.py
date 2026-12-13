@@ -2,8 +2,11 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from research.datasets.prepare_private_review_batches import prepare_batches, load_items
+from research.datasets.prepare_private_review_batches import (
+    prepare_batches, load_items, write_batches_atomically
+)
 
 
 def queue_item(index, reason="duplicate_key", tier=None):
@@ -64,6 +67,28 @@ class PrivateReviewBatchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "non-SHA-256"):
             prepare_batches([bad], 25)
 
+    def test_invalid_status_is_rejected(self):
+        bad = queue_item(1)
+        bad["status"] = {"accepted": True}
+        with self.assertRaisesRegex(ValueError, "unsupported review-queue status"):
+            prepare_batches([bad], 25)
+
+    def test_metadata_lengths_and_types_are_checked(self):
+        bad = queue_item(1)
+        bad["source_file"] = ["not", "a", "path"]
+        with self.assertRaisesRegex(ValueError, "invalid source_file"):
+            prepare_batches([bad], 25)
+        bad = queue_item(2)
+        bad["dataset_version"] = "v" * 257
+        with self.assertRaisesRegex(ValueError, "invalid dataset_version"):
+            prepare_batches([bad], 25)
+
+    def test_invalid_reason_values_are_rejected(self):
+        bad = queue_item(1)
+        bad["reasons"] = ["valid", {"unexpected": "object"}]
+        with self.assertRaisesRegex(ValueError, "invalid reason metadata"):
+            prepare_batches([bad], 25)
+
     def test_missing_dataset_fields_can_use_explicit_fallbacks(self):
         item = queue_item(1)
         del item["dataset_id"]
@@ -79,9 +104,47 @@ class PrivateReviewBatchTests(unittest.TestCase):
             path.write_text(json.dumps(queue_item(1)) + "\n", encoding="utf-8")
             self.assertEqual(len(load_items(path)), 1)
 
+    def test_duplicate_json_keys_rejected_in_json_and_jsonl(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "queue.json"
+            path.write_text('{"items":[{"dataset_id":"a","dataset_id":"b"}]}', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "duplicate JSON object key"):
+                load_items(path)
+            path.write_text('{"dataset_id":"a","dataset_id":"b"}\n', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "duplicate JSON object key"):
+                load_items(path)
+
     def test_batch_size_is_capped_at_fifty(self):
         with self.assertRaisesRegex(ValueError, "between 1 and 50"):
             prepare_batches([queue_item(1)], 51)
+
+    def test_export_is_atomic_and_cleans_staging_on_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            queue = root / "queue.json"
+            queue.write_text("[]", encoding="utf-8")
+            output = root / "review-batches"
+            batches, manifest = prepare_batches([queue_item(1)], 25)
+            with patch("research.datasets.prepare_private_review_batches.json.dump",
+                       side_effect=OSError("simulated disk failure")):
+                with self.assertRaisesRegex(OSError, "simulated disk failure"):
+                    write_batches_atomically(output, queue, batches, manifest)
+            self.assertFalse(output.exists())
+            self.assertEqual(list(root.glob(".review-batches.staging-*")), [])
+
+    def test_existing_output_directory_is_never_overwritten(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            queue = root / "queue.json"
+            queue.write_text("[]", encoding="utf-8")
+            output = root / "existing"
+            output.mkdir()
+            sentinel = output / "keep.txt"
+            sentinel.write_text("keep", encoding="utf-8")
+            batches, manifest = prepare_batches([], 25)
+            with self.assertRaisesRegex(ValueError, "new directory"):
+                write_batches_atomically(output, queue, batches, manifest)
+            self.assertEqual(sentinel.read_text(encoding="utf-8"), "keep")
 
 
 if __name__ == "__main__":

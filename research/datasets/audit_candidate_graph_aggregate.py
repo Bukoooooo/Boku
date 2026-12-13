@@ -63,7 +63,7 @@ def add_assertions(db, path, counters):
         counters["edge_assertions"]+=1
     db.commit()
 
-def aggregate(db, counters, excluded_sources):
+def aggregate(db, counters, excluded_sources, excluded_assertion_kinds):
     def grouped(sql):
         return {str(k):int(v) for k,v in db.execute(sql)}
     by_kind=grouped("SELECT assertion_kind,COUNT(*) FROM edges GROUP BY assertion_kind")
@@ -146,6 +146,7 @@ def aggregate(db, counters, excluded_sources):
         "cross_source_exact_edge_overlap":dict(sorted(exact_overlap.items())),
         "cross_source_exact_candidate_edge_overlap":dict(sorted(exact_candidate_overlap.items())),
         "excluded_sources":sorted(excluded_sources),
+        "excluded_assertion_kinds":sorted(excluded_assertion_kinds),
         "safety":{
             "lexical_forms_exported":False,
             "source_payloads_exported":False,
@@ -171,6 +172,7 @@ def main():
     ap.add_argument("--input",action="append",required=True,help="Local normalized assertion JSONL; repeat per source file.")
     ap.add_argument("--output",required=True)
     ap.add_argument("--excluded-source",action="append",default=[])
+    ap.add_argument("--excluded-assertion-kind",action="append",default=[])
     args=ap.parse_args()
     counters=Counter()
     with tempfile.TemporaryDirectory(prefix="boku-candidate-graph-audit-") as tmp:
@@ -190,7 +192,7 @@ def main():
         """)
         for path in args.input:
             add_assertions(db,path,counters)
-        report=aggregate(db,counters,args.excluded_source)
+        report=aggregate(db,counters,args.excluded_source,args.excluded_assertion_kind)
         db.close()
     Path(args.output).write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(json.dumps({k:v for k,v in report.items() if k not in {"interpretation","safety"}},indent=2))

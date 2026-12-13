@@ -4,6 +4,7 @@
  */
 (function (global) {
   'use strict';
+  if (typeof document !== 'undefined') {
   var familyTreeStyles = document.createElement('style');
   familyTreeStyles.textContent = [
     '.word-card .family-tree-toggle{width:100%;margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line);}',
@@ -19,6 +20,7 @@
     '@media(max-width:600px){.word-card .family-tree-toggle{margin-top:12px;padding-top:9px}.word-card .family-tree-toggle>summary{min-height:36px;padding:7px 11px}.word-card .family-tree-content .word-family{justify-content:flex-start;gap:7px;font-size:13px;}}'
   ].join('');
   document.head.appendChild(familyTreeStyles);
+  }
 
 
   function esc(value) {

@@ -29,3 +29,7 @@ The names are checked against the pinned source table schema before normalizatio
 Clue text may include long excerpts, sensitive material or content unsuitable for some learners. The optional JSONL output therefore contains lexical and clue text and is written only to a local runner file. The workflow removes that file before uploading artifacts. Published artifacts contain aggregate counts and a locator/hash-only review queue, never clue text, meanings or lexical forms.
 
 The source's quality and recommendation markers are not proof of linguistic accuracy, copyright clearance, age suitability or learner value. A separate audience/content policy and human content review remain mandatory. No clue bundle is imported into Boku's learner-facing app by this adapter.
+
+## Verified private normalization checkpoint
+
+Run `49059699482` passed with zero schema failures. It emitted 27,081 core and 33,016 full Boku-target bundles. The aggregate-only artifact reports 1,528 core and 5,952 full duplicate word/meaning keys; 23 core and 41 full rows have no usable clue. Its locator/hash-only review queue contains 17,176 items. All 60,097 emitted bundles remain needs-review and audience-pending. The local clue JSONL was deleted before artifact upload.

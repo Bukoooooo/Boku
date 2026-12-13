@@ -293,3 +293,6 @@ Historical NLTK registry cross-check: the NLTK `index.xml` snapshot dated 2018-1
 
 
 The historical NLTK registry evidence and Tushar generator lineage remain pinned by passing workflow [49119509245](https://github.com/Bukoooooo/Boku/actions/runs/49119509245): source validator `valid: true`; all 17 manifest tests passed. Rights clearance remains false.
+
+
+Moby source-count reconciliation remains open: the recovered Tushar/dwyl `words.txt` contains 466,547 non-empty entries, while the pinned InfoChimps ICSS metadata describes 354,984 single words and the Moby Word II header separately lists additional categories such as compounds, acronyms, names and crossword entries. The original InfoChimps spreadsheet/archive payload was not retrieved for a row-by-row comparison. Therefore the exact Tushar list is proven identical to the dwyl list, and dwyl declares an InfoChimps/Moby source, but it is not proven that all 466,547 entries correspond only to the 354,984 single-word subset. This is an additional source-content reconciliation item, not a reason to infer broader rights.

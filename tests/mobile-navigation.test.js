@@ -32,6 +32,8 @@ test('mobile navigation keeps four primary tabs at the top and remaining tools i
   assert.match(html, /header \.header-nav \.navtabs-main\{[^}]*flex-wrap:wrap!important[^}]*justify-content:center!important/, 'the mobile top navigation wraps and stays centered as a group');
   assert.match(html, /#layoutSidePanel,\.layout-side-panel\{display:none!important/, 'the mistaken Study Tools dock is removed');
   assert.match(html, /#mobileBottomNav\.mobile-bottom-nav\{\s*display:grid!important/, 'the bottom bar is visible on mobile');
+  assert.doesNotMatch(bottomNav, /data-mobile-action="add"/, 'Add Word is not in the mobile bottom navigation');
+  assert.match(html, /grid-template-columns:repeat\(5,minmax\(0,1fr\)\)!important/, 'the five remaining bottom items share the bar evenly');
   assert.match(html, /if\(button\.dataset\.mobileAction==='settings'\)/, 'Settings invokes the existing Settings control');
 
 });

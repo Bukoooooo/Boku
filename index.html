@@ -1559,23 +1559,22 @@ body.layout-three-panel #wordBrowsePanel #wordList .browse-empty{grid-column:1/-
 
 /* Blue Graphite: an optional colour theme, separate from the original Dim theme. */
 body.blue-graphite{
-  --bg:#171421;
-  --panel:#211d2d;
-  --panel2:#2d263b;
-  --text:#f8f4fb;
-  --muted:#b9afc8;
-  --line:#493b56;
+  --bg:#080b12;
+  --panel:#111827;
+  --panel2:#1e293b;
+  --text:#f8fafc;
+  --muted:#aab6c8;
+  --line:rgba(203,213,225,.18);
   --accent:#05AFF2;
   --good:#83e2b1;
   --bad:#ff829d;
-  background:
-    radial-gradient(ellipse at 92% 0%,rgba(5,175,242,.10),transparent 34rem),
-    radial-gradient(ellipse at 5% 35%,rgba(26,82,156,.10),transparent 30rem),
-    var(--bg);
+  background:linear-gradient(135deg,#000000 0%,#0b1220 48%,#1E293B 100%);
+  background-attachment:fixed;
 }
 body.blue-graphite header{
-  background:linear-gradient(115deg,#211b2d 0%,#282039 58%,#302039 100%);
-  border-bottom-color:#424242;
+  background:linear-gradient(105deg,rgba(0,0,0,.96),rgba(18,29,46,.96) 72%,rgba(30,41,59,.96));
+  border-bottom:1px solid rgba(5,175,242,.30);
+  box-shadow:0 12px 34px rgba(0,0,0,.30);
 }
 body.blue-graphite button.primary,
 body.blue-graphite .navtabs button.active,
@@ -2505,6 +2504,24 @@ body.blue-graphite .brand img{filter:drop-shadow(0 4px 14px rgba(5,175,242,.18))
 body.blue-graphite header p{color:#aeb9c9!important}
 body.blue-graphite .header-nav{border-color:rgba(203,213,225,.16)!important}
 
+
+/* MobileLayOut101: center the navigation container itself, not only its children. */
+@media(max-width:600px){
+ body.mobile-layout-101-active header .header-nav{
+  display:block!important;width:100%!important;max-width:none!important;
+  margin:12px 0 0!important;padding:10px 0 0!important;
+  box-sizing:border-box!important;text-align:center!important
+ }
+ body.mobile-layout-101-active header .header-nav .navtabs-main{
+  display:grid!important;grid-template-columns:repeat(4,max-content)!important;
+  justify-content:center!important;justify-items:center!important;align-items:center!important;
+  width:100%!important;max-width:none!important;margin:0 auto!important;
+  gap:7px 9px!important;overflow:visible!important
+ }
+ body.mobile-layout-101-active header .header-nav .navtabs-main>button{
+  justify-self:center!important;min-width:0!important;max-width:100%!important
+ }
+}
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
@@ -5806,7 +5823,7 @@ if ('serviceWorker' in navigator) {
 <script src="./browse-topics.js"></script>
 <script src="./novel-library.js"></script>
 
-<nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="More Boku sections">
+<nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Boku sections and settings">
  <button type="button" data-mobile-target="tabBuild" aria-label="Prefixes and Suffixes"><span class="nav-icon" aria-hidden="true">＋</span><span>Prefixes &amp; Suffixes</span></button>
  <button type="button" data-mobile-target="tabPartPractice"><span class="nav-icon" aria-hidden="true">✎</span><span>Practice</span></button>
  <button type="button" data-mobile-target="tabTransform"><span class="nav-icon" aria-hidden="true">↔</span><span>Transform</span></button>
@@ -5822,7 +5839,6 @@ if ('serviceWorker' in navigator) {
   if(!button)return;
   const target=button.dataset.mobileTarget;
   if(target){document.getElementById(target)?.click();bar.querySelectorAll('button[data-mobile-target]').forEach(item=>item.classList.toggle('active',item===button));return;}
-  if(button.dataset.mobileAction==='add')document.getElementById('addToggle')?.click();
   if(button.dataset.mobileAction==='settings')document.getElementById('settingsToggle')?.click();
  });
  document.querySelectorAll('.header-nav .navtabs-main button').forEach(tab=>{

@@ -53,7 +53,7 @@
  alphabetNav.setAttribute('aria-label','Filter words by first letter');
  const browsePanel=document.getElementById('wordBrowsePanel');
  const browseHeading=browsePanel.querySelector('.browse-heading');
- document.getElementById('wordToolbar').appendChild(alphabetNav);
+ browsePanel.insertBefore(alphabetNav,browseHeading.nextSibling);
  function browseBaseWords(){
   const query=document.getElementById('search').value.trim().toLocaleLowerCase();
   const filter=document.getElementById('filter').value;
@@ -76,7 +76,7 @@
   }).join('');
  }
  function renderAlphabeticalBrowse(){
-  if(typeof wordView==='undefined'||wordView!=='browse')return;
+  if(!browsePanel||browsePanel.classList.contains('hidden'))return;
   const base=browseBaseWords();
   const letterCounts=new Map();
   base.forEach(w=>{const letter=w.word.charAt(0).toLocaleUpperCase();letterCounts.set(letter,(letterCounts.get(letter)||0)+1)});

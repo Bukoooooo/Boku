@@ -78,6 +78,12 @@ def main() -> int:
     parser.add_argument("--summary", type=Path, default=Path("private-review-decision-summary.json"))
     args = parser.parse_args()
 
+    # Never let the aggregate output overwrite the private decisions or schema.
+    summary_path = args.summary.resolve()
+    protected_paths = {args.decisions_jsonl.resolve(), args.schema.resolve()}
+    if summary_path in protected_paths:
+        parser.error("--summary must not point to the private input JSONL or schema file")
+
     schema = json.loads(args.schema.read_text(encoding="utf-8"))
     records: list[dict[str, Any]] = []
     parse_errors: list[dict[str, Any]] = []
@@ -95,8 +101,8 @@ def main() -> int:
     summary["error_categories"] = dict(sorted(Counter(
         error["category"] for error in parse_errors + validation_errors
     ).items()))
-    args.summary.parent.mkdir(parents=True, exist_ok=True)
-    args.summary.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    summary_path.parent.mkdir(parents=True, exist_ok=True)
+    summary_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
     return 1 if parse_errors or validation_errors else 0
 

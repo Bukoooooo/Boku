@@ -1,0 +1,24 @@
+name: Candidate graph deduplication tests
+
+on:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/build_candidate_graph.py"
+      - "research/datasets/test_candidate_graph.py"
+      - ".github/workflows/candidate-graph-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run deterministic candidate graph tests
+        run: python -m unittest research.datasets.test_candidate_graph -v

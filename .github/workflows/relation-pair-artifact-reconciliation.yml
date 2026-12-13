@@ -75,6 +75,11 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           python research/datasets/normalize_linguabase_semantics.py --self-test
+          set +e
+          python research/datasets/normalize_linguabase_semantics.py --jsonl schemas/dataset-assertion.schema.json
+          collision_status=$?
+          set -e
+          test "$collision_status" -eq 2
           python research/datasets/normalize_linguabase_semantics.py --jsonl dataset-audit/linguabase-semantic-assertions.jsonl
       - name: Build local aggregate candidate graph audit
         run: |

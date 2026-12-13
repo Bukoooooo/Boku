@@ -13,11 +13,11 @@ UPSTREAM_COMMIT = "35bf42b83b5911e7778e3ed0d0837dc9d12537f9"
 README_URL = f"https://github.com/droher/etymology-db/blob/{UPSTREAM_COMMIT}/README.md"
 try:
     from research.datasets.etymology_release_integrity import (
-        EXPECTED_SHA256, EXPECTED_BYTES, verify_download,
+        EXPECTED_SHA256, EXPECTED_BYTES, verify_download, normalize_label,
     )
 except ModuleNotFoundError:
     from etymology_release_integrity import (
-        EXPECTED_SHA256, EXPECTED_BYTES, verify_download,
+        EXPECTED_SHA256, EXPECTED_BYTES, verify_download, normalize_label,
     )
 PARQUET_URL = "https://1drv.ms/u/s!AtpEocFNRNBWhhP6w5D9XfdtPH9I?e=jWRwnI"
 def norm(x):
@@ -81,9 +81,9 @@ try:
                 for term_id,lang,term,reltype,related_lang,related_term,group_tag in zip(
                     d["term_id"],d["lang"],d["term"],d["reltype"],
                     d["related_lang"],d["related_term"],d["group_tag"]):
-                    if lang is not None: languages[str(lang)] += 1
-                    if related_lang is not None: related_languages[str(related_lang)] += 1
-                    if reltype is not None: reltypes[str(reltype)] += 1
+                    if normalize_label(lang): languages[normalize_label(lang)] += 1
+                    if normalize_label(related_lang): related_languages[normalize_label(related_lang)] += 1
+                    if normalize_label(reltype): reltypes[normalize_label(reltype)] += 1
                     if group_tag is not None: all_group_tags.add(str(group_tag))
                     word=norm(term)
                     if norm(lang)=="english" and term_id is not None:
@@ -100,11 +100,11 @@ try:
                         related_target_terms.add(norm(related_term))
                         if not subject_is_target:
                             related_target_only_rows+=1
-                            related_target_only_languages[str(lang or "null")]+=1
-                            related_target_only_types[str(reltype or "null")]+=1
+                            related_target_only_languages[normalize_label(lang) or "null"]+=1
+                            related_target_only_types[normalize_label(reltype) or "null"]+=1
                     if subject_is_target:
                         target_rows+=1; target_terms.add(word)
-                        target_relation_types[str(reltype or "null")] += 1
+                        target_relation_types[normalize_label(reltype) or "null"] += 1
                         if related_term is None: null_related+=1
                         if related_lang is not None and norm(related_lang)=="english":
                             target_related_english+=1

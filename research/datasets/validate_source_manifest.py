@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Validate research dataset provenance and feature-specific lineage declarations."""
+from __future__ import annotations
+import argparse, json, re
+from pathlib import Path
+
+EXPECTED_IDS={
+    "catvar","fixie","etymology_db","linguabase","morphoseg",
+    "morphynet","open_english_wordnet","unimorph",
+}
+SHARED_DERIVATION_LINEAGE="morphynet-unimorph-english-derivations"
+UNIMORPH_FEATURE_LINEAGES={
+    "derivation_reformat":SHARED_DERIVATION_LINEAGE,
+    "inflection_paradigms":"unimorph-english-inflection",
+    "segmentation":"unimorph-english-segmentation",
+}
+
+def validate_manifest(data):
+    errors=[]
+    if data.get("schema_version")!="1.0.0":
+        errors.append("Unsupported or missing manifest schema_version.")
+    snapshot=data.get("snapshot") or {}
+    revision=snapshot.get("revision","")
+    if not re.fullmatch(r"[0-9a-f]{40}",revision):
+        errors.append("snapshot.revision must be a full 40-character commit SHA.")
+    if snapshot.get("raw_payloads_committed_to_public_boku") is not False:
+        errors.append("Raw private payloads must remain uncommitted.")
+    if snapshot.get("production_import_authorized") is not False:
+        errors.append("Production import must remain unauthorized in this research manifest.")
+    sources=data.get("sources")
+    if not isinstance(sources,list):
+        return errors+["sources must be an array."]
+    by_id={}
+    for source in sources:
+        sid=source.get("id")
+        if not sid:
+            errors.append("Every source requires an id.")
+            continue
+        if sid in by_id:
+            errors.append(f"Duplicate source id: {sid}.")
+        by_id[sid]=source
+        for field in ("name","licence","licence_id","attribution","lineage_group","status"):
+            if not source.get(field):
+                errors.append(f"{sid}: missing required {field}.")
+        if not isinstance(source.get("features"),list) or not source["features"]:
+            errors.append(f"{sid}: features must be a non-empty array.")
+        if not isinstance(source.get("cautions"),list) or not source["cautions"]:
+            errors.append(f"{sid}: cautions must be a non-empty array.")
+    if set(by_id)!=EXPECTED_IDS:
+        errors.append("Source IDs mismatch: missing="+",".join(sorted(EXPECTED_IDS-set(by_id)))+
+                      "; unexpected="+",".join(sorted(set(by_id)-EXPECTED_IDS))+".")
+    for sid in ("fixie","morphynet"):
+        if sid in by_id and by_id[sid]["lineage_group"]!=SHARED_DERIVATION_LINEAGE:
+            errors.append(f"{sid}: derivation lineage must match {SHARED_DERIVATION_LINEAGE}.")
+    if "unimorph" in by_id:
+        uni=by_id["unimorph"]
+        mapping={x.get("feature"):x.get("lineage_group") for x in uni.get("lineage_groups",[])}
+        if uni["lineage_group"]!="mixed":
+            errors.append("unimorph: dataset-wide lineage_group must be 'mixed'.")
+        if mapping!=UNIMORPH_FEATURE_LINEAGES:
+            errors.append("unimorph: feature-specific lineage map does not match normalizer assertions.")
+        deriv=[x for x in uni.get("lineage_groups",[]) if x.get("feature")=="derivation_reformat"]
+        if deriv and deriv[0].get("independent_corroboration") is not False:
+            errors.append("unimorph derivation must not claim independent corroboration of MorphyNet/Fixie.")
+    if "etymology_db" in by_id:
+        lic=by_id["etymology_db"]["licence_id"]
+        if lic!="CC-BY-SA-3.0-data;Apache-2.0-code":
+            errors.append("Etymology-DB data and code licenses must remain explicitly separate.")
+    if "catvar" in by_id and by_id["catvar"].get("status")!="research_only_licence_review_pending":
+        errors.append("CatVar must remain gated pending OSL-1.1 review.")
+    return errors
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--manifest",default="data/research/dataset_source_manifest_2026-12-12.json")
+    args=ap.parse_args()
+    data=json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+    errors=validate_manifest(data)
+    if errors:
+        raise SystemExit("\n".join(errors))
+    print(json.dumps({"valid":True,"source_count":len(data["sources"]),
+                      "source_revision":data["snapshot"]["revision"],
+                      "unimorph_lineage_groups":len(data["sources"][-1].get("lineage_groups",[]))},indent=2))
+
+if __name__=="__main__":
+    main()

@@ -25,6 +25,13 @@ def main():
     ap.add_argument("--etymology",required=True,help="Etymology-DB candidate-form-hashes.json")
     ap.add_argument("--output",default="candidate-endpoint-overlap.json")
     args=ap.parse_args()
+    output_path=Path(args.output).resolve()
+    protected_paths={Path(args.general).resolve(),Path(args.etymology).resolve()}
+    path_collision=output_path in protected_paths
+    if not path_collision and output_path.exists():
+        path_collision=any(p.exists() and output_path.samefile(p) for p in protected_paths)
+    if path_collision:
+        ap.error("--output must not point to either input hash file")
     g,gh,gb=read(Path(args.general));e,eh,eb=read(Path(args.etymology))
     if g.get("hash_algorithm")!="sha256(normalized_form)" or e.get("hash_algorithm")!="sha256(normalized_form)":
         raise SystemExit("Input hash algorithms do not match sha256(normalized_form).")

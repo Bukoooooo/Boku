@@ -7,6 +7,8 @@ on:
       - research/dataset-integration-2026-12-12
     paths:
       - "research/datasets/normalize_dataset_assertions.py"
+      - "research/datasets/linguabase_definition_policy.py"
+      - "research/datasets/test_linguabase_definition_policy.py"
       - "research/datasets/source_export_policy.py"
       - "research/datasets/normalize_etymology_db.py"
       - "research/datasets/normalize_linguabase_semantics.py"
@@ -50,6 +52,7 @@ jobs:
           python -m unittest research.datasets.test_candidate_endpoint_hashes -v
           python -m unittest research.datasets.test_candidate_graph_aggregate -v
           python -m unittest research.datasets.test_normalizer_jsonl_export_policy -v
+          python -m unittest research.datasets.test_linguabase_definition_policy -v
       - name: Normalize private general datasets locally
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}

@@ -8,7 +8,7 @@ Status: source metadata reconciliation; no licence clearance or production appro
 
 The Boku private dataset snapshot's official MorphoSeg split row counts match the current public browndw/morphoseg-en dataset viewer, but the upstream README's stated counts are stale. The public viewer also exposes source and subcategory fields with six and five distinct values respectively, while the README describes a pipeline extracting only from wiki_morph.json and does not enumerate those categories. The exact source values and their meaning need to be inspected in the pinned Boku snapshot before source-level lineage can be considered complete.
 
-A separate browndw/morphoseg-en-source-assets repository published in March 2026 exports two source assets from a repository named morph-parser: morph_candidates and wiki_morph. Its dataset metadata declares MIT, while the main morphoseg-en dataset card says the processed corpus inherits CC BY-SA 3.0 from the 2021 Zenodo Wiktionary release. The relationship between these two public repositories, the role of morph_candidates, and the scope of the MIT metadata are not established. Do not infer that morph_candidates is included in Boku's MorphoSeg snapshot, or that MIT metadata clears the underlying raw data.
+A separate browndw/morphoseg-en-source-assets repository published on 2026-03-20 exports morph_candidates and wiki_morph assets from a repository named morph-parser and carries MIT dataset metadata. A later-published public code repository, browndw/morph_parser (created 2026-03-20; inspected at main commit a1924c2da6e54ec4b5df0ab355162411efcf47e4, 2026-03-23), documents a build pipeline for the same Hub dataset and matching v7 split sizes. Its build_training_data.py requires morph_candidates.json as the primary segmentation candidate input and wiki_morph.json separately for evidence enrichment; CandidateLoader preserves source and subcategory fields. This is strong evidence that morph_candidates is an input in the documented post-v7 pipeline. However, the code repository post-dates the v7 dataset commit shown as March 16, and no build manifest ties that exact code/input snapshot to the v7 files Boku ingested. Thus exact v7 input identity remains unconfirmed. The main dataset card still describes only wiki_morph.json, so the documentation and later pipeline disagree. Neither the MIT code licence nor the source-assets dataset metadata independently clears the raw candidate data.
 
 ## Boku's pinned snapshot evidence
 
@@ -69,3 +69,19 @@ This source-assets repository is not proven to be the same dataset version or so
 ## Disposition
 
 The current Boku snapshot's official split counts match the public MorphoSeg viewer, but exact official-split file identity and source-field semantics remain unresolved. Keep the historical val file excluded. Retain the existing CC BY-SA 3.0 declaration and Wiktionary lineage pending source-level reconciliation. No new source is imported, no rights state is upgraded, and no production approval is inferred.
+
+## Post-v7 parser pipeline reveals a primary candidate input (2026-12-14)
+
+A review of the public repository browndw/morph_parser materially sharpens the earlier source-assets finding:
+
+- The repository was created 2026-03-20 and was inspected at main commit a1924c2da6e54ec4b5df0ab355162411efcf47e4, committed 2026-03-23.
+- Its README identifies the same Hub dataset, browndw/morphoseg-en, and reports the same v7 split sizes: 291,315 train, 36,417 validation and 36,421 test.
+- The repository README's current workflow directs users to build training data from morph_candidates and use wiki_morph separately as evidence enrichment.
+- morph_parser/prep/build_training_data.py requires --input pointing to morph_candidates JSON and --wiki-morph pointing to raw wiki_morph JSON for etymology evidence enrichment.
+- morph_parser/prep/audit_utils.py defines CandidateLoader and copies each candidate's source and subcategory fields from the candidate JSON; build_training_data.py preserves source, subcategory, original segments and segment POS in the output Hugging Face rows.
+- morph_parser/prep/publish_source_assets.py exports both morph_candidates.json and wiki_morph.json into the source-assets repository.
+- The parser repository's LICENSE is MIT, but this is a software-code licence and does not by itself establish the rights in the raw candidate or Wiktionary data. The source-assets repository's MIT dataset metadata also needs an explicit scope determination.
+
+The code repository was created four days after the v7 dataset commit shown on Hugging Face as March 16. The README states it documents the current v7 recipe and its split counts match the public v7 viewer, but no build manifest or release commit proves that this exact source-code commit and exact source asset checksums generated the v7 files Boku ingested. Therefore treat morph_candidates as a strong, documented candidate input to the v7 pipeline, not as an independently proven exact input snapshot. This supersedes the earlier weaker assumption that morph_candidates was merely a co-published, unrelated asset. The public dataset card's claim that the processed dataset is built only from wiki_morph.json is now in tension with the later source-code workflow.
+
+The immediate next step is to enumerate the six source labels and five subcategory labels in Boku's exact pinned MorphoSeg Parquet files using the new metadata-only audit. This can identify the candidate source classes without exporting word or segmentation payloads. Then reconcile each class to the upstream source and licence, and compare the exact source-assets hashes/build manifest against the v7 release if available.

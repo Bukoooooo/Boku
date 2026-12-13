@@ -2249,7 +2249,7 @@ body.layout-hybrid>header #settingsToggle .settings-icon{
 .browse-selectable-word.is-selected .browse-word-tile{color:var(--text);font-weight:750}
 .browse-word-select{cursor:pointer;user-select:none}
 .browse-word-select input{accent-color:var(--accent);width:19px;height:19px;cursor:pointer}
-#wordPagination.pagination{display:flex!important;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin:10px 0;padding:9px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+#wordPagination.pagination{position:relative;bottom:auto;z-index:auto;display:flex!important;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin:10px 0;padding:9px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 #wordPagination .page-edge,#wordPagination .page-number{display:inline-grid;place-items:center;min-width:34px;width:auto;height:34px;min-height:34px;padding:0 8px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);font-size:13px;font-weight:650}
 #wordPagination .page-number.active{background:var(--accent);border-color:var(--accent);color:#101a32;font-weight:800}
 #wordPagination .page-edge:disabled{opacity:.3;cursor:not-allowed}
@@ -2263,6 +2263,7 @@ body.layout-hybrid>header #settingsToggle .settings-icon{
 #wordList .browse-selectable-word{min-width:0}
 #wordList .browse-word-tile{min-width:0;overflow-wrap:anywhere}
 #wordToolbar{align-items:end;gap:10px}
+#wordToolbar:not(.hidden){display:flex!important}
 #wordToolbar .field:first-child{flex:0 0 210px}
 #wordToolbar .field:nth-child(2){flex:1 1 260px;min-width:0}
 #wordToolbar input,#wordToolbar select{width:100%;min-width:0}
@@ -2278,7 +2279,7 @@ body.layout-hybrid>header #settingsToggle .settings-icon{
  body.layout-hybrid>header .header-nav .navtabs-main::-webkit-scrollbar{display:none}
  body.layout-hybrid>header .header-nav .navtabs-main button{flex:0 0 auto!important;min-height:29px!important;padding:5px 8px!important;font-size:10px!important}
  body.layout-hybrid .header-search-row{margin:4px auto 2px!important;height:40px!important;min-height:40px!important}
- #wordToolbar{display:flex!important;flex-direction:row;align-items:stretch;gap:7px;padding:9px;margin:8px 0 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+ #wordToolbar:not(.hidden){display:flex!important;flex-direction:row;align-items:stretch;gap:7px;padding:9px;margin:8px 0 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
  #wordToolbar .field{padding:0!important;margin:0!important;border:0!important;background:transparent!important;min-width:0!important}
  #wordToolbar .field:first-child{flex:0 0 122px!important;order:2}
  #wordToolbar .field:nth-child(2){flex:1 1 auto!important;order:1}
@@ -2304,7 +2305,7 @@ body.layout-hybrid>header #settingsToggle .settings-icon{
  #wordPagination .page-jump input{width:40px;min-width:40px;height:29px;min-height:29px;font-size:12px}
 }
 @media(min-width:601px){
- #wordToolbar{display:flex!important}
+ #wordToolbar:not(.hidden){display:flex!important}
 }
 
 </style></head>

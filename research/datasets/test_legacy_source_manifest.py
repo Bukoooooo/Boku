@@ -13,8 +13,9 @@ def valid_source(sid,status="notice_present"):
          "reviewed_revision":revision,"license":licenses[sid],"license_evidence":"verified",
          "use_in_boku":"fixture","rights_status":status,"notice_status":"present","notes":["fixture note"]}
  if sid=="syllpos":
-  from research.datasets.validate_legacy_source_manifest import EXPECTED_SYLLPOS_GENERATOR
+  from research.datasets.validate_legacy_source_manifest import EXPECTED_SYLLPOS_GENERATOR, EXPECTED_SYLLPOS_BROWN_REGISTRY
   record["generation_script"]=EXPECTED_SYLLPOS_GENERATOR
+  record["data_dependencies"]=[dict(EXPECTED_SYLLPOS_BROWN_REGISTRY)]
  if sid=="tushar_dictionary":
   from research.datasets.validate_legacy_source_manifest import EXPECTED_TUSHAR_GENERATOR, EXPECTED_TUSHAR_NLTK, EXPECTED_TUSHAR_WORDLIST, EXPECTED_TUSHAR_GENERATION_SNAPSHOT
   record["generator_script"]=EXPECTED_TUSHAR_GENERATOR
@@ -126,6 +127,16 @@ class LegacySourceManifestTests(unittest.TestCase):
   syllpos["generation_script"]="https://example.invalid/generate.py"
   errors=validate(data,self.fixture_notices())
   self.assertTrue(any("syllpos: generator script differs" in e for e in errors))
+
+
+ def test_syllpos_brown_registry_package_evidence_is_pinned(self):
+  ids=["top_english_wordlists","simple_english_dictionary","tushar_dictionary","pysyllables","cmudict","syllpos","wordnet_db"]
+  data={"schema_version":"1.0.0","sources":[valid_source(x,EXPECTED_RIGHTS_STATUS[x]) for x in ids]}
+  self.assertEqual(validate(data,self.fixture_notices()),[])
+  syllpos=next(x for x in data["sources"] if x["id"]=="syllpos")
+  syllpos["data_dependencies"][0]["package_sha256"]="0"*64
+  errors=validate(data,self.fixture_notices())
+  self.assertTrue(any("NLTK Brown Corpus registry corroboration" in e for e in errors))
 
 
  def test_wordnet_data_release_notice_and_code_data_licences_are_pinned(self):

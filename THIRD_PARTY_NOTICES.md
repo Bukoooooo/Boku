@@ -28,6 +28,8 @@ SOFTWARE.
 2. Brown Corpus part-of-speech wordlists
 Part-of-speech labels are also informed by wordlists from the Brown University Standard Corpus of Present-Day American English, compiled by Martin O'Leary in the syllpos project.
 Source: https://github.com/mewo2/syllpos
+Generation script: https://github.com/mewo2/syllpos/blob/768ded57432b8f1724fa42f7b851b73bcfbf7456/generate.py
+The pinned generator uses `nltk.corpus.brown` for tagged Brown Corpus words and the `pronouncing` package (`pronouncing.init_cmu()` and `pronouncing.pronunciations`) for CMU-derived syllable counts. The repository does not pin these dependency versions or the underlying downloaded corpus/package snapshots. The MIT licence applies to syllpos code; it does not establish redistribution rights for the Brown-derived wordlists. The exact dependency/data chain and Brown wordlist rights remain under review.
 The syllpos repository's LICENSE.md states that its code is licensed under the MIT License. The README describes the bundled wordlists as taken from the Brown Corpus; the repository licence does not expressly establish separate redistribution rights for those corpus-derived wordlists. Their data rights remain under review.
 
 Copyright (c) 2015 Martin O'Leary

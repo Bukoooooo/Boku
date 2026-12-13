@@ -710,3 +710,8 @@ A fresh GitHub compare reports `research/dataset-integration-2026-12-12` is **1,
 ## Validator fixture correctness follow-up (2026-12-13)
 
 The hard-link collision test fixture was corrected to write a real JSONL newline rather than a literal backslash-n sequence. This makes the protected input a valid JSONL record before the CLI's early path-collision rejection. The updated dedicated workflow [49070656034](https://github.com/Bukoooooo/Boku/actions/runs/49070656034) passed all 12 tests (0.506 seconds). Both input-file and schema hard-link cases remain covered. No private review decisions or source rows were used.
+
+
+## Candidate graph output-path protection (2026-12-13)
+
+A safety review found that the local lexical candidate graph builder and the aggregate graph auditor could write their outputs over an input normalized JSONL if the same path (or a hard-link alias) was supplied. Both CLIs now resolve and compare output paths against every input, including same-file checks for existing hard links, and refuse collisions before reading/writing. Regression tests cover direct-path and hard-link collisions for both tools. The candidate-graph workflow [49070910811](https://github.com/Bukoooooo/Boku/actions/runs/49070910811) passed 20 graph-builder tests and 11 aggregate-audit tests (31 total). This protects local normalized evidence from accidental destruction; it does not change graph contents or approvals.

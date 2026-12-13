@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import pyarrow.parquet as pq
 from huggingface_hub import hf_hub_download
+from linguabase_family_tier_logic import compare_pair_sets
 
 REPO="Gwizdo/Boku-Datasets"
 REVISION="7251b0194967b607fb8126efce2d09b7c068e7ca"
@@ -25,6 +26,8 @@ def audit(tier):
     local=hf_hub_download(repo_id=REPO,repo_type="dataset",filename=path,revision=revision,token=TOKEN)
     pf=pq.ParquetFile(local)
     target_anchors=set()
+    seen_anchors=set()
+    duplicate_anchor_rows=0
     pair_hashes=set()
     related_hashes=set()
     target_pair_hashes=set()
@@ -42,7 +45,16 @@ def audit(tier):
         d=batch.to_pydict()
         for word,relatives in zip(d["word"],d["relatives"]):
             anchor=norm(word)
-            if not anchor or not relatives: continue
+            if not anchor:
+                counts["empty_anchor_rows"]+=1
+                continue
+            if anchor in seen_anchors:
+                duplicate_anchor_rows+=1
+            else:
+                seen_anchors.add(anchor)
+            if not relatives:
+                counts["empty_or_missing_relative_rows"]+=1
+                continue
             anchor_target=anchor in targets
             if anchor_target:
                 target_anchors.add(anchor)
@@ -84,6 +96,8 @@ def audit(tier):
     return {
       "file":path,"rows_in_file":pf.metadata.num_rows,
       "target_anchor_words_with_family_rows":len(target_anchors),
+      "unique_anchor_forms_hashed":len(seen_anchors),
+      "duplicate_anchor_row_occurrences":duplicate_anchor_rows,
       "target_anchor_family_degree":{"median":statistics.median(degrees) if degrees else 0,
         "p90":sorted(degrees)[int(.9*(len(degrees)-1))] if degrees else 0,
         "max":max(degrees,default=0)},
@@ -99,11 +113,22 @@ def audit(tier):
       "external_anchor_unique_directed_pairs":len(external_pair_hashes),
       "external_anchor_duplicate_pair_occurrences":external_duplicate_pairs,
       "external_anchor_unique_related_forms_hashed":len(external_related_hashes),
-      "metrics":dict(sorted(counts.items()))
+      "metrics":dict(sorted(counts.items())),
+      "_all_pair_hashes":pair_hashes,
+      "_target_anchor_pair_hashes":target_pair_hashes,
+      "_external_anchor_pair_hashes":external_pair_hashes
     }
+core=audit("core")
+full=audit("full")
+tier_comparison={
+  "all_candidate_pairs":compare_pair_sets(core.pop("_all_pair_hashes"),full.pop("_all_pair_hashes")),
+  "target_anchor_pairs":compare_pair_sets(core.pop("_target_anchor_pair_hashes"),full.pop("_target_anchor_pair_hashes")),
+  "external_anchor_pairs":compare_pair_sets(core.pop("_external_anchor_pair_hashes"),full.pop("_external_anchor_pair_hashes"))
+}
 report={"generated_at_utc":datetime.now(timezone.utc).isoformat(),
  "source_revision":revision,"target_word_count":len(targets),
- "tiers":{"core":audit("core"),"full":audit("full")},
+ "tiers":{"core":core,"full":full},
+ "core_full_exact_pair_comparison":tier_comparison,
  "raw_lexical_forms_or_payloads_exported":False,
  "note":"Core and full tiers have different construction quality; this audit reports volume and duplicate structure, not linguistic correctness."}
 out=Path("linguabase-family-tier-audit");out.mkdir(exist_ok=True)
@@ -113,6 +138,10 @@ keys=["rows_in_file","target_anchor_words_with_family_rows","candidate_edges_aft
       "unique_directed_pairs","duplicate_pair_occurrences","unique_related_forms_hashed"]
 for key in keys:
     lines.append(f"| {key} | {report['tiers']['core'][key]:,} | {report['tiers']['full'][key]:,} |")
-lines += ["","No word forms or source payloads are included. Core is described by its README as the additionally cleaned, higher-quality tier."]
+lines += ["","## Exact core/full pair comparison","","| Pair scope | Core unique | Full unique | Shared | Core-only | Full-only | Jaccard |","|---|---:|---:|---:|---:|---:|---:|"]
+for label, key in [("All candidate pairs","all_candidate_pairs"),("Target-anchor pairs","target_anchor_pairs"),("External-anchor pairs","external_anchor_pairs")]:
+    c=report["core_full_exact_pair_comparison"][key]
+    lines.append(f"| {label} | {c['core_unique_pairs']:,} | {c['full_unique_pairs']:,} | {c['shared_unique_pairs']:,} | {c['core_only_unique_pairs']:,} | {c['full_only_unique_pairs']:,} | {c['jaccard_similarity']:.4f} |")
+lines += ["","Core and full are compared empirically; neither is assumed to be a strict subset of the other.","No word forms or source payloads are included. Core is described by its README as the additionally cleaned, higher-quality tier."]
 (out/"family-tier-audit.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
 print(json.dumps(report,indent=2))

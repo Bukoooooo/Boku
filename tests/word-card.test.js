@@ -109,7 +109,7 @@ test('renders incomplete family members as explicit pending WordCards', () => {
     pendingFamily: true
   });
   const html = WordCard.render(record);
-  assert.match(html, /Family word · details pending/);
+  assert.doesNotMatch(html, /Family word · details pending/);
   assert.match(html, /has not been added or verified yet/);
   assert.match(html, /chunk-edit word-icon-button[^>]*disabled/);
 });

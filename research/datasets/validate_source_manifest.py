@@ -167,6 +167,9 @@ def validate_manifest(data):
         if not isinstance(lineage_groups,list) or not all(isinstance(x,dict) for x in lineage_groups):
             errors.append("unimorph: lineage_groups must be an array of objects.")
             lineage_groups=[]
+        features=[x.get("feature") for x in lineage_groups]
+        if len(features)!=len(set(features)):
+            errors.append("unimorph: lineage_groups contains duplicate feature declarations.")
         mapping={x.get("feature"):x.get("lineage_group") for x in lineage_groups}
         if uni.get("lineage_group")!="mixed":
             errors.append("unimorph: dataset-wide lineage_group must be 'mixed'.")
@@ -189,9 +192,15 @@ def validate_manifest(data):
         if taxonomy.get("adapter_preserves_upstream_labels_verbatim") is not True:
             errors.append("Etymology-DB adapter must preserve upstream relation labels verbatim.")
         symmetric=taxonomy.get("symmetric_relation_types")
+        if (not isinstance(symmetric,list) or
+            len(symmetric)!=len(set(symmetric)) if isinstance(symmetric,list) else True):
+            errors.append("Etymology-DB symmetric relation list must contain unique labels.")
         if not isinstance(symmetric,list) or set(symmetric)!={"cognate_of","doublet_with","etymologically_related_to"}:
             errors.append("Etymology-DB symmetric relation list does not match adapter policy.")
         structural=taxonomy.get("structural_relation_types")
+        if (not isinstance(structural,list) or
+            len(structural)!=len(set(structural)) if isinstance(structural,list) else True):
+            errors.append("Etymology-DB structural relation list must contain unique labels.")
         if not isinstance(structural,list) or set(structural)!={"group_affix_root","group_derived_root","group_related_root"}:
             errors.append("Etymology-DB structural relation list does not match adapter policy.")
         if "has_prefix_with_root" not in taxonomy.get("ambiguous_relation_labels",[]):

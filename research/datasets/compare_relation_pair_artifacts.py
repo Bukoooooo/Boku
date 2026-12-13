@@ -128,6 +128,13 @@ def main():
     ap.add_argument("--etymology", required=True)
     ap.add_argument("--output", default="relation-pair-reconciliation.json")
     args = ap.parse_args()
+    output_path=Path(args.output).resolve()
+    protected_paths={Path(args.general).resolve(),Path(args.etymology).resolve()}
+    path_collision=output_path in protected_paths
+    if not path_collision and output_path.exists():
+        path_collision=any(p.exists() and output_path.samefile(p) for p in protected_paths)
+    if path_collision:
+        ap.error("--output must not point to either input artifact")
     general = json.loads(Path(args.general).read_text(encoding="utf-8"))
     etymology = json.loads(Path(args.etymology).read_text(encoding="utf-8"))
     report = compare(general, etymology)

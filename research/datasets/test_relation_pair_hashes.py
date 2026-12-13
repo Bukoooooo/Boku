@@ -3,8 +3,8 @@ from research.datasets.audit_relation_pair_hashes import pair_record
 
 def assertion(subject, obj, direction="subject_to_object", relation="derived_from",
               subject_pos=None, object_pos=None, subject_sense=None, object_sense=None):
-    s={"normalized_form":subject,"source_pos":subject_pos or []}
-    o={"normalized_form":obj,"source_pos":object_pos or []}
+    s={"normalized_form":subject,"source_pos":subject_pos or [],"language":"en"}
+    o={"normalized_form":obj,"source_pos":object_pos or [],"language":"en"}
     if subject_sense: s["sense_id"]=subject_sense
     if object_sense: o["sense_id"]=object_sense
     return {"source":{"dataset_id":"fixture","lineage_group":"fixture-lineage"},

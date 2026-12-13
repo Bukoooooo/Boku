@@ -1122,3 +1122,12 @@ The third-party notice gap audit now records primary Brown Corpus Manual restric
 The same consistency pass corrected a stale reference to the temporary Moby lineage draft so the notice audit now links the canonical `docs/MOBY_WORDLIST_SOURCE_RECONCILIATION_2026-12-13.md`. Evidence sources: [Brown Corpus Manual](https://listings.lib.msu.edu/public-corpora/cd421/manuals/brown/INDEX.HTM), [NLTK dataset licence index](https://github.com/nltk/nltk_data/blob/gh-pages/DATASET-LICENSES.md), and [NLTK corpus contribution guidance](https://github.com/nltk/nltk/wiki/Adding-a-corpus).
 
 This was a documentation-only update on the isolated research branch. No corpus payload, private lexical records, production vocabulary, main branch, merge, rebase or deployment changed. Overall project estimate remains **80%**; automated research gates remain **10/10 passed**, while rights/distribution clearance, human linguistic/content review and product-owner decisions remain open.
+
+
+## WordNet 3.1 registry corroboration (2026-12-13)
+
+The legacy source manifest and license review now record an additional version-specific evidence point: NLTK's data registry separately lists `wordnet31` version 3.1, with Princeton's WordNet 3.1 / Copyright 2011 notice and a Princeton-style database licence declaration. Its registry entry supplies SHA-256 `2a9e7da7d0c17ad875e4171a4d28ae17ab6969c7d67f1cf0f59d65c66d0fdd37`. This corroborates the version-specific 3.1 notice but does not prove that Boku's legacy files came from that exact archive.
+
+The pinned `moos/wordnet-db` snapshot still has an upstream mismatch: its README identifies WordNet 3.1 data and its database files embed the 3.1/2011 notice, while its root `LICENSE` is headed WordNet 3.0/2006. Princeton's official license page currently presents the 3.0 text. The package's MIT declaration remains scoped to wrapper code, not the database. Boku continues reproducing the 3.1 data notice and retains `release_version_reconciliation_required`; no rights status or clearance decision changed.
+
+This was documentation and manifest-evidence work on the research branch only. No private lexical payload, production vocabulary, main branch, merge, rebase or deployment changed. Overall project estimate remains **80%**; automated research gates remain **10/10 passed**, while qualified rights/distribution review, human linguistic/content review and product-owner decisions remain open.

@@ -1,5 +1,8 @@
 import copy
 import json
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 from datetime import datetime, timezone
@@ -85,6 +88,47 @@ class PrivateReviewDecisionTests(unittest.TestCase):
         self.assertEqual(summary["valid_unique_decisions"], 1)
         self.assertEqual(summary["duplicate_decision_identities"], 1)
         self.assertEqual(errors[-1]["category"], "duplicate_decision_identity")
+
+
+    def test_cli_end_to_end_writes_aggregate_only_summary(self):
+        record = valid_record()
+        private_values = [
+            record["source_record_locator"],
+            record["source_record_hash"],
+            record["rationale"],
+            record["evidence_ref"],
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            decisions = root / "decisions.jsonl"
+            summary_path = root / "summary.json"
+            malformed_private_line = '{"private_payload":"DO_NOT_ECHO_THIS"}'
+            decisions.write_text(
+                json.dumps(record) + "\\n" + malformed_private_line + "\\n",
+                encoding="utf-8",
+            )
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    "research/datasets/validate_private_review_decisions.py",
+                    str(decisions),
+                    "--summary",
+                    str(summary_path),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 1)
+            summary = json.loads(summary_path.read_text(encoding="utf-8"))
+            self.assertEqual(summary["valid_unique_decisions"], 1)
+            self.assertEqual(summary["invalid_json_lines"], 1)
+            self.assertEqual(summary["status_counts"], {"needs_more_evidence": 1})
+            self.assertFalse(summary["raw_decisions_exported"])
+            for private_value in private_values + ["DO_NOT_ECHO_THIS"]:
+                self.assertNotIn(private_value, result.stdout)
+                self.assertNotIn(private_value, result.stderr)
+                self.assertNotIn(private_value, summary_path.read_text(encoding="utf-8"))
 
     def test_all_supported_dispositions_are_counted(self):
         records = []

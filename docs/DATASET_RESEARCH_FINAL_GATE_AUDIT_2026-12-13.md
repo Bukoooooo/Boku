@@ -38,7 +38,7 @@ These are substantive decisions/reviews, not failed CI gates:
 
 1. **Lexical and linguistic review:** unresolved locator/hash-only queues across definitions, Etymology-DB, Linguabase semantic relations, duplicate payloads, clues, derivation and segmentation.
 2. **Audience/content review:** all 60,097 clue bundles and 465,485 group resources remain review-only and must not be learner-facing without approval.
-3. **Rights and distribution:** confirm the intended Boku distribution model; obtain qualified review of CC BY-SA 3.0 and CatVar OSL 1.1 treatment; confirm the Dropbox-origin Simple English corpus rights and WordNet version/notice discrepancy.
+3. **Rights and distribution:** confirm the intended Boku distribution model; obtain qualified review of CC BY-SA 3.0 and CatVar OSL 1.1 treatment; confirm the Dropbox-origin Simple English corpus rights and complete qualified review of WordNet 3.1 attribution/notice treatment under the selected distribution model. Princeton's official documentation says its published WordNet 3.0 license text is supplied with any downloaded version; the earlier apparent release mismatch is narrowed, but formal rights review remains open.
 4. **Product-owner decisions:** approve learner-facing relation taxonomy, decide how broad family candidates are presented, choose Boku's own code licence if any, and explicitly authorize any production import, merge or deployment.
 
 No automated result can substitute for these decisions. They remain visible in the human decision and action registers.

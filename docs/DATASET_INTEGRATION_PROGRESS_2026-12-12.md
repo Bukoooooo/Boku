@@ -419,3 +419,6 @@ Closed two schema-design gaps identified in the pipeline specification:
 
 
 Pair-fingerprint publication control: SHA-256 pair hashes are stable and potentially guessable, so they are not described as anonymization. Standalone general and Etymology-DB workflow artifacts now exclude relation-pair hash arrays. The integrated reconciliation workflow runs both normalizers in one runner, compares the local hashes, and uploads only aggregate overlap counts. This keeps pair-level fingerprints out of public workflow artifacts.
+
+
+Research branch isolation recheck (2026-12-13): GitHub comparison reports 482 commits ahead of main and 8 commits behind main. No merge, rebase, cherry-pick, or main-branch write was performed.

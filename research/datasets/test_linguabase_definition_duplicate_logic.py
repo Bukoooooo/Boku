@@ -1,5 +1,5 @@
 import unittest, hashlib, json
-from research.datasets.linguabase_definition_duplicate_logic import analyze_definition_rows, normalize_word, normalize_definition, select_full_fallback_rows
+from research.datasets.linguabase_definition_duplicate_logic import analyze_definition_rows, normalize_word, normalize_definition, select_full_fallback_rows, definition_row_decision
 
 class LinguabaseDefinitionDuplicateLogicTests(unittest.TestCase):
     def test_word_normalization_matches_normalizer(self):
@@ -49,6 +49,22 @@ class LinguabaseDefinitionDuplicateLogicTests(unittest.TestCase):
         _,queue=analyze_definition_rows([(17,word,definition),(18,word,definition)],"core","definitions.core.parquet")
         expected=hashlib.sha256(json.dumps([word,definition],ensure_ascii=False).encode("utf-8")).hexdigest()
         self.assertEqual(queue[0]["rows"][0]["source_record_hash"],expected)
+
+    def test_multiple_distinct_definition_rows_are_preserved_as_candidates(self):
+        decision=definition_row_decision("bank","A financial institution.",2)
+        self.assertTrue(decision["emit"])
+        self.assertEqual(decision["review_reasons"],["multiple_rows_for_word_key"])
+
+    def test_exact_duplicate_definition_rows_are_also_preserved_with_review_flag(self):
+        decision=definition_row_decision("bank","A financial institution.",2)
+        self.assertTrue(decision["emit"])
+        self.assertIn("multiple_rows_for_word_key",decision["review_reasons"])
+
+    def test_empty_definition_is_withheld_even_when_word_key_is_repeated(self):
+        decision=definition_row_decision("bank","   ",2)
+        self.assertFalse(decision["emit"])
+        self.assertIn("multiple_rows_for_word_key",decision["review_reasons"])
+        self.assertIn("empty_definition",decision["review_reasons"])
 
     def test_full_fallback_excludes_every_word_seen_in_core(self):
         rows=[(1,"coreword","a"),(2,"fallbackword","b"),(3,"fallbackword","c")]

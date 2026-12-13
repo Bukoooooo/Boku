@@ -22,6 +22,14 @@ class LegacySourceManifestTests(unittest.TestCase):
   data={"schema_version":"1.0.0","sources":[valid_source(x,statuses[x]) for x in ids]}
   self.assertEqual(validate(data,self.fixture_notices()),[])
 
+ def test_non_object_manifest_is_reported_without_exception(self):
+  self.assertEqual(validate([]),["Manifest must be a JSON object."])
+
+ def test_non_object_source_record_is_reported_without_exception(self):
+  data={"schema_version":"1.0.0","sources":["not-an-object"]}
+  errors=validate(data)
+  self.assertTrue(any("sources[0] must be an object" in x for x in errors))
+
  def test_bad_revision_and_missing_notice_are_rejected(self):
   data={"schema_version":"1.0.0","sources":[valid_source("top_english_wordlists","notice_present")]}
   data["sources"][0]["reviewed_revision"]="main"

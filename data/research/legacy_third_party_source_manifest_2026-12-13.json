@@ -54,11 +54,13 @@
         "The provenance and rights of all dictionary entries in the Dropbox-origin corpus still require confirmation.",
         "Pinned data_maker.py generates dictionary records from nltk.corpus.wordnet via wn.synsets(word), including definitions, POS, hypernym context, examples, synonyms and antonyms. It reads words.txt, which is absent from the reviewed repository tree.",
         "NLTK's pinned current data registry identifies its default wordnet package as Princeton WordNet 3.0. This supports a likely WordNet 3.0 data dependency, but the Tushar repository does not pin NLTK or the generation-time corpus archive, so exact historical corpus identity remains unverified.",
-        "The Dropbox data.7z archive is referenced in the source code and repackaging README, but its bytes and hash were not independently verified. Keep the entire dictionary data chain gated."
+        "The Dropbox data.7z archive is referenced in the source code and repackaging README, but its bytes and hash were not independently verified. Keep the entire dictionary data chain gated.",
+        "Recovered the deleted Tushar words.txt from its initial commit. Its 4,862,976-byte blob SHA exactly matches dwyl/english-words words.txt at revision 37e6fe53d6a3c14f5a2864285f82f1cacc74915f. The dwyl README traces the list to InfoChimps Moby Word II / Grady Ward and says copyright remains with the original source.",
+        "InfoChimps metadata records a public-domain grant from Grady Ward and a Project Gutenberg request to include the full header or schema credit. The Tushar copy omits the Moby/Project Gutenberg header; preserve this as an unresolved attribution/rights condition pending qualified review."
       ],
       "notice_status": "present",
       "generator_script": "https://github.com/tusharlock10/Dictionary/blob/feb3a96c0c32c82bf24d633f628e18839d88a3e6/data_maker.py",
-      "generator_evidence": "The pinned data_maker.py imports nltk.corpus.wordnet as wn, reads an external local words.txt file, then calls wn.synsets(word) and derives definitions, POS, hypernym context, examples, synonyms and antonyms from the returned synsets/lemmas. The pinned repository tree does not contain words.txt, a generated data directory, requirements/lockfile, or a pinned NLTK corpus version. dictionary.py separately downloads data.7z from the Dropbox URL when local data files are absent. Thus the code establishes a WordNet-backed generation method, but not the exact historical NLTK/WordNet corpus build or source of the input word list.",
+      "generator_evidence": "The pinned data_maker.py imports nltk.corpus.wordnet as wn, reads local words.txt, then calls wn.synsets(word) and derives definitions, POS, hypernym context, examples, synonyms and antonyms from the returned synsets/lemmas. The historical words.txt file is recoverable from Tushar's initial commit and its Git blob SHA is byte-identical to dwyl/english-words words.txt at revision 37e6fe53d6a3c14f5a2864285f82f1cacc74915f. The dwyl README traces that list to the InfoChimps Moby Word II / Grady Ward dataset. Tushar deleted words.txt in a subsequent commit. The exact Dropbox output archive bytes and generation-time NLTK corpus build remain unverified.",
       "data_dependencies": [
         {
           "id": "nltk_default_wordnet_corpus",
@@ -80,6 +82,19 @@
         "archive_sha256": null,
         "verification_status": "not_independently_verified",
         "note": "The reviewed GitHub source references the Dropbox archive, but the archive bytes and generation-time contents were not independently retrieved or hashed in this audit."
+      },
+      "input_wordlist": {
+        "path": "words.txt",
+        "tushar_initial_commit": "bd85104c4db5e1f6a45913f4974cc323a2dee150",
+        "tushar_blob_sha": "57afd41899b593a8795d6fd3c798266bca0ccea4",
+        "size_bytes": 4862976,
+        "deleted_in_commit": "1025f88ba8497602f93fc1bfa476f24b11417d30",
+        "byte_identical_source_repository": "https://github.com/dwyl/english-words",
+        "byte_identical_source_revision": "37e6fe53d6a3c14f5a2864285f82f1cacc74915f",
+        "source_blob_sha": "57afd41899b593a8795d6fd3c798266bca0ccea4",
+        "upstream_description": "dwyl README traces the list to InfoChimps 'Word List - 350,000+ Simple English Words', itself described in InfoChimps metadata as Moby Word II / Moby Words II by Grady Ward.",
+        "upstream_rights_evidence": "InfoChimps metadata states that the Moby documentation/software/database are public-domain material by grant from Grady Ward in January 2001, and records a Project Gutenberg request to include the full header file or the schema credit. The dwyl repository also contains the Moby Word II Project Gutenberg header and credits.",
+        "rights_caveat": "The exact Tushar words.txt bytes are proven identical to the pinned dwyl file, but the Tushar source does not preserve the Moby/Project Gutenberg header. The scope of the public-domain grant and any applicable Project Gutenberg header/attribution conditions require qualified review before redistribution."
       }
     },
     {

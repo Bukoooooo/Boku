@@ -74,3 +74,15 @@ This audit supplements:
 - `docs/THIRD_PARTY_NOTICE_GAP_AUDIT_2026-12-13.md`.
 
 No manifest rights status is upgraded by this report. No raw dictionary data, production content, website file, or `main` branch file was changed.
+
+
+## Exact archive locator and secondary-link check (2026-12-13)
+
+A fresh read of the pinned repackaging README exposed the exact external locators, which should be preserved in the evidence chain:
+
+- Dropbox archive URL recorded by the README: https://www.dropbox.com/s/qjdgnf6npiqymgs/data.7z?dl=1
+- Stack Overflow pointer recorded beside it: https://stackoverflow.com/a/54982015/
+
+The README presents Stack Overflow only as the context for the Dropbox upload ("c/o Stack Overflow"). The link is not itself a dataset licence or a primary declaration of authorship. The current public lookup did not return a verifiable answer body for that exact Stack Overflow answer ID, so this audit does not infer what it contains or treat it as corroboration. The Dropbox URL identifies an archive locator, but a locator alone does not establish the archive's creator, edition, date, contents integrity, or redistribution terms. The archive's original data source and rights chain therefore remain unresolved.
+
+Follow-up evidence should prioritize an independently verifiable copy/hash and metadata for the exact `data.7z` archive, plus a primary statement or original licence from the corpus creator/rightsholder. If the archive cannot be obtained and matched to the files in the Tushar repository, document that gap rather than treating the two repositories' MIT files as sufficient evidence.

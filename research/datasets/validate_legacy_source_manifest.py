@@ -13,8 +13,17 @@ ALLOWED_STATUS={
  "notice_present",
  "release_version_reconciliation_required",
 }
+NOTICE_MARKERS={
+ "top_english_wordlists":("top-english-wordlists","CC BY 3.0"),
+ "simple_english_dictionary":("nightblade9/simple-english-dictionary","Copyright (c) 2021 nightblade9"),
+ "tushar_dictionary":("tusharlock10/Dictionary","Copyright (c) 2019 Tushar Jain"),
+ "pysyllables":("pysyllables","Copyright (c) 2019 Vikram Oberoi"),
+ "cmudict":("Carnegie Mellon University","Redistribution and use in source and binary forms"),
+ "syllpos":("syllpos","Copyright (c) 2015 Martin O'Leary"),
+ "wordnet_db":("WordNet Release 3.0","Princeton University"),
+}
 
-def validate(data):
+def validate(data,notices_text=None):
  errors=[]
  if data.get("schema_version")!="1.0.0":
   errors.append("schema_version must be 1.0.0.")
@@ -36,6 +45,10 @@ def validate(data):
    errors.append(f"{sid}: reviewed_revision must be a full commit SHA.")
   if source.get("notice_status") not in {"present","missing","draft"}:
    errors.append(f"{sid}: notice_status must be present, missing or draft.")
+  if source.get("notice_status")=="present" and notices_text is not None:
+   missing_markers=[marker for marker in NOTICE_MARKERS.get(sid,()) if marker not in notices_text]
+   if missing_markers:
+    errors.append(f"{sid}: active third-party notice is missing markers: {missing_markers}.")
   if source.get("rights_status") not in ALLOWED_STATUS:
    errors.append(f"{sid}: unknown rights_status.")
   if source.get("rights_status") in {"notice_missing","attribution_notice_missing","data_chain_rights_confirmation_required","notice_present_but_upstream_data_notice_incomplete","release_version_reconciliation_required"} and not source.get("notes"):
@@ -61,9 +74,11 @@ def validate(data):
 def main():
  ap=argparse.ArgumentParser()
  ap.add_argument("--manifest",default="data/research/legacy_third_party_source_manifest_2026-12-13.json")
+ ap.add_argument("--notices",default="THIRD_PARTY_NOTICES.md")
  args=ap.parse_args()
  data=json.loads(Path(args.manifest).read_text(encoding="utf-8"))
- errors=validate(data)
+ notices=Path(args.notices).read_text(encoding="utf-8")
+ errors=validate(data,notices)
  if errors:
   raise SystemExit("\\n".join(errors))
  print(json.dumps({"valid":True,"source_count":len(data["sources"]),"rights_clearance_granted":False},indent=2))

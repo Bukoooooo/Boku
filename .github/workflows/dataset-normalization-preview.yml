@@ -36,16 +36,6 @@ on:
           - full
         default: core_with_full_fallback
         required: true
-  push:
-    branches:
-      - research/dataset-integration-2026-12-12
-    paths:
-      - "research/datasets/normalize_dataset_assertions.py"
-      - "research/datasets/validate_dataset_assertions.py"
-      - "schemas/dataset-assertion.schema.json"
-      - "research/datasets/audit_relation_pair_hashes.py"
-      - ".github/workflows/dataset-normalization-preview.yml"
-
 permissions:
   contents: read
 

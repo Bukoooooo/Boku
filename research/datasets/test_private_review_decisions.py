@@ -104,7 +104,7 @@ class PrivateReviewDecisionTests(unittest.TestCase):
             summary_path = root / "summary.json"
             malformed_private_line = '{"private_payload":"DO_NOT_ECHO_THIS"}'
             decisions.write_text(
-                json.dumps(record) + "\\n" + malformed_private_line + "\\n",
+                json.dumps(record) + "\n" + malformed_private_line + "\n",
                 encoding="utf-8",
             )
             result = subprocess.run(

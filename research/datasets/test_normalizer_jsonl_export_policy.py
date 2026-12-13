@@ -30,18 +30,28 @@ class JsonlExportPolicyTests(unittest.TestCase):
         self.assertFalse(jsonl_export_allowed("linguabase", "semantic_relation"))
         self.assertFalse(jsonl_export_allowed("open_english_wordnet", "family_candidate"))
 
-    def test_catvar_and_unknown_datasets_are_rejected(self):
-        for assertion_kind in GRAPH_ASSERTION_KINDS:
-            self.assertFalse(jsonl_export_allowed("catvar", assertion_kind))
-            self.assertFalse(jsonl_export_allowed("unknown_dataset", assertion_kind))
-            self.assertFalse(jsonl_export_allowed("", assertion_kind))
-
-    def test_non_graph_assertion_kinds_are_rejected(self):
+    def test_non_graph_and_review_only_sources_are_rejected(self):
+        for dataset_id in ("catvar", "fixie", "morphoseg", "unknown_dataset", ""):
+            for assertion_kind in GRAPH_ASSERTION_KINDS:
+                self.assertFalse(jsonl_export_allowed(dataset_id, assertion_kind))
         for dataset_id in ALLOWED_DATASET_ASSERTIONS:
-            self.assertFalse(jsonl_export_allowed(dataset_id, "lexical_definition"))
-            self.assertFalse(jsonl_export_allowed(dataset_id, "segmentation"))
-            self.assertFalse(jsonl_export_allowed(dataset_id, "morpheme_entry"))
-            self.assertFalse(jsonl_export_allowed(dataset_id, "etymology"))
+            for assertion_kind in (
+                "lexical_definition", "segmentation", "morpheme_entry",
+                "etymology", "sense_label", "group_resource",
+            ):
+                self.assertFalse(jsonl_export_allowed(dataset_id, assertion_kind))
+
+    def test_malformed_inputs_are_rejected_without_exceptions(self):
+        for dataset_id, assertion_kind in (
+            (None, "derivation"),
+            ([], "derivation"),
+            ({}, "derivation"),
+            ("morphynet", None),
+            ("morphynet", []),
+            ("morphynet", {}),
+            (None, None),
+        ):
+            self.assertFalse(jsonl_export_allowed(dataset_id, assertion_kind))
 
     def test_expected_pairs_are_allowed(self):
         self.assertTrue(jsonl_export_allowed("morphynet", "derivation"))

@@ -365,3 +365,24 @@ No rights status changed. No raw corpus payload, private lexical record, product
 ## Superseding WordNet 3.1 notice-chain correction (2026-12-14)
 
 The earlier interpretation in this document that the WordNet 3.0 title may simply be the license-text version intentionally supplied for WordNet 3.1 is superseded by the later source-file inspection. The pinned `moos/wordnet-db` package identifies its database as WordNet 3.1; eight of its nine database/index files embed a Princeton WordNet 3.1 / Copyright 2011 notice, while the package root `LICENSE` is headed WordNet Release 3.0 / Copyright 2006. NLTK's separate `wordnet31` registry corroborates a 3.1/2011 notice and a package checksum, but does not prove the exact historical archive used by Boku. Princeton's official page publishes the 3.0 license text. Preserve both pieces of evidence, do not relabel the database as 3.0, and keep `wordnet_db` at `release_version_reconciliation_required` pending qualified review. The wrapper package's MIT licence is not a database licence. This correction does not change any rights status or grant redistribution permission.
+
+
+## Current notice coverage and rights-state snapshot (2026-12-14)
+
+The current legacy source manifest records `notice_status: present` for all seven reviewed legacy sources. This means the notice file has source-identifiable coverage; it does not mean that the underlying data are cleared for redistribution. Current rights states are:
+
+| Source | Notice status | Rights status |
+|---|---|---|
+| top-English wordlists | present | notice_present |
+| pysyllables | present | notice_present |
+| CMU Pronouncing Dictionary | present | notice_present |
+| Simple English Dictionary | present | data_chain_rights_confirmation_required |
+| Tushar Dictionary | present | data_chain_rights_confirmation_required |
+| syllpos | present | data_chain_rights_confirmation_required |
+| WordNet database | present | release_version_reconciliation_required |
+
+The Brown-derived POS data in `syllpos` and CMU-derived pronunciation counts are separate lineages. The `pronouncing` 0.1.2 distribution is recorded only as a historically plausible, unconfirmed candidate. Do not infer that it was the actual generator dependency or that its wrapper-code licence covers CMU dictionary data.
+
+WordNet correction: the pinned `moos/wordnet-db` package identifies WordNet 3.1 data and eight of nine database/index files embed a Princeton 3.1 / Copyright 2011 notice. Its root `LICENSE` is headed WordNet Release 3.0 / Copyright 2006. NLTK's separate `wordnet31` registry corroborates the 3.1 notice but not Boku's historical archive. Keep `wordnet_db` at `release_version_reconciliation_required`; the package's MIT wrapper licence is not a database licence. This current statement supersedes earlier interpretations in this report that treated the issue as only a title distinction.
+
+The eight research datasets remain separately governed by their source-specific licences and review states. CatVar remains excluded from export pending OSL 1.1 review. Notice coverage and automated manifest validation do not substitute for qualified rights review, editorial approval, or a distribution-model decision. No rights state changed in this audit.

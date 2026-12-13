@@ -1,4 +1,4 @@
-import json, tempfile, unittest
+import json, tempfile, unittest, subprocess, sys
 from pathlib import Path
 from research.datasets.audit_candidate_graph_aggregate import aggregate, add_assertions
 import sqlite3
@@ -27,6 +27,40 @@ class CandidateGraphAggregateTests(unittest.TestCase):
             result=aggregate(db,counters,[],["segmentation","lexical_definition"])
             db.close()
             return result
+
+    def test_cli_refuses_output_path_equal_to_input(self):
+        record=assertion("aggregate-cli1","source")
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            input_path=root/"normalized.jsonl"
+            input_path.write_text(json.dumps(record)+"\n",encoding="utf-8")
+            original=input_path.read_bytes()
+            result=subprocess.run(
+                [sys.executable,"research/datasets/audit_candidate_graph_aggregate.py",
+                 "--input",str(input_path),"--output",str(input_path)],
+                capture_output=True,text=True,check=False)
+            self.assertEqual(result.returncode,2)
+            self.assertEqual(input_path.read_bytes(),original)
+
+    def test_cli_refuses_output_hard_link_to_input(self):
+        record=assertion("aggregate-cli2","source")
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            input_path=root/"normalized.jsonl"
+            input_path.write_text(json.dumps(record)+"\n",encoding="utf-8")
+            output_path=root/"aggregate.json"
+            try:
+                output_path.hardlink_to(input_path)
+            except (OSError,NotImplementedError):
+                self.skipTest("Hard links are unavailable on this filesystem")
+            original=input_path.read_bytes()
+            result=subprocess.run(
+                [sys.executable,"research/datasets/audit_candidate_graph_aggregate.py",
+                 "--input",str(input_path),"--output",str(output_path)],
+                capture_output=True,text=True,check=False)
+            self.assertEqual(result.returncode,2)
+            self.assertEqual(input_path.read_bytes(),original)
+            self.assertEqual(output_path.read_bytes(),original)
 
     def test_exact_edges_and_distinct_lineage_group_support(self):
         a=assertion("a1","morphynet",lineage="shared")

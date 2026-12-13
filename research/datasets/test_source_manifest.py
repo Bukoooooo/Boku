@@ -43,7 +43,7 @@ class SourceManifestTests(unittest.TestCase):
     def test_malformed_etymology_taxonomy_is_reported_without_exception(self):
         source=next(x for x in self.data["sources"] if x["id"]=="etymology_db")
         source["boku_scope_relation_taxonomy"]["symmetric_relation_types"]=None
-        self.assertTrue(any("relation taxonomy must be an object" in x for x in validate_manifest(self.data)))
+        self.assertTrue(any("symmetric relation list does not match" in x for x in validate_manifest(self.data)))
 
     def test_private_payload_and_production_gates_cannot_be_open(self):
         self.data["snapshot"]["raw_payloads_committed_to_public_boku"]=True

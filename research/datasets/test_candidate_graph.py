@@ -92,6 +92,17 @@ class CandidateGraphTests(unittest.TestCase):
         b["object"]["source_pos"]=["NN"]
         self.assertEqual(edge_identity(a),edge_identity(b))
 
+    def test_accepted_and_rejected_statuses_are_not_counted_as_review(self):
+        a=assertion("a1","source",status="candidate")
+        b=assertion("b1","accepted",status="accepted")
+        c=assertion("c1","rejected",status="rejected")
+        d=assertion("d1","review",status="insufficient_evidence")
+        counts=build_graph([a,b,c,d])["counts"]
+        self.assertEqual(counts["unique_candidate_edges"],1)
+        self.assertEqual(counts["unique_accepted_edges"],1)
+        self.assertEqual(counts["unique_rejected_edges"],1)
+        self.assertEqual(counts["unique_review_edges"],1)
+
     def test_validation_statuses_remain_separate(self):
         a=assertion("a1","source",status="candidate")
         b=assertion("b1","other",status="conflict")

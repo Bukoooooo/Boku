@@ -6,7 +6,7 @@
 
 | Queue | Items | Latest verified run | What is being reviewed |
 |---|---:|---|---|
-| General normalization | 2,758 | [49042582108](https://github.com/Bukoooooo/Boku/actions/runs/49040929969) | 2,639 duplicate core-definition rows, 117 duplicate full-fallback rows, and two malformed UniMorph segmentation rows. |
+| General normalization | 2,758 | [49042582108](https://github.com/Bukoooooo/Boku/actions/runs/49040929969) | 2,639 core-definition rows and 117 full-fallback rows in duplicate word-key groups, plus two malformed UniMorph segmentation rows. A later dedicated audit classifies the definition groups (run [49057054621](https://github.com/Bukoooooo/Boku/actions/runs/49057054621)). |
 | Etymology-DB | 9,319 | [49042466253](https://github.com/Bukoooooo/Boku/actions/runs/49037932202) | 7,077 related English endpoints without a matching English subject record, 2,189 absent/inconsistent related IDs, and 53 blank non-structural endpoints. The verified preview also counts 155,998 unique non-target English endpoint forms by hash; no forms are exported or approved. |
 | Linguabase semantic tables | 27,577 | [49039638506](https://github.com/Bukoooooo/Boku/actions/runs/49039638506) | Duplicate word, word-sense and antonym keys; duplicate list members; self-relations; 4,214 true sense-label mismatches; and 10,314 rows blocked by duplicated sense-inventory keys (9,667 labels present in conflicting rows, 647 absent). |
 | Linguabase duplicate payloads | 27,185 | [49041289104](https://github.com/Bukoooooo/Boku/actions/runs/49041289104) | Conflicting or repeated payload rows across seven tables. The 9,921 topic rows are multiple topic-group records sharing a headword/sense key, not ordinary duplicate errors; preserve each row and group identity. |
@@ -30,7 +30,7 @@
 
 ## Detailed triage
 
-The aggregate queue metrics, exact duplicate-payload classifications, clue-tier outliers, MorphoSeg role conflicts, extra-val exclusion evidence, and safe-versus-human-only action boundaries are documented in [`DATASET_REVIEW_QUEUE_TRIAGE_2026-12-13.md`](DATASET_REVIEW_QUEUE_TRIAGE_2026-12-13.md). Queue counts remain overlapping scopes and are not additive.
+The aggregate queue metrics, exact duplicate-payload classifications, definition duplicate groups, clue-tier outliers, MorphoSeg role conflicts, extra-val exclusion evidence, and safe-versus-human-only action boundaries are documented in [`DATASET_REVIEW_QUEUE_TRIAGE_2026-12-13.md`](DATASET_REVIEW_QUEUE_TRIAGE_2026-12-13.md). Queue counts remain overlapping scopes and are not additive.
 
 
 Etymology-DB's 29 Boku-scoped relation labels, conservative direction rules, structural group-node treatment, and unresolved `has_prefix_with_root` ambiguity are documented in `docs/ETYMOLOGY_DB_RELATION_TAXONOMY_AUDIT_2026-12-13.md`.

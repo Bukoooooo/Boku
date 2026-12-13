@@ -456,7 +456,8 @@
         "Private snapshot contains derivational TSV only; no inflectional file.",
         "Multiple analyses, self-edges and lexicalized/historical cases require review.",
         "The 2021 generation paper states that derivation enrichment uses CogNet cognate pairs and reports a 3% increase for English; the current CogNet repository declares CC BY-NC-SA 4.0 while MorphyNet's README declares CC BY-SA 3.0. The exact CogNet release used and legal effect on enriched output are unresolved. The published MorphyNet derivation schema does not document a per-row enrichment/source flag, so affected rows cannot be assumed isolated.",
-        "The CogNet v2.0 archive entry was committed to kbatsuren/CogNet on 2021-03-21 (commit 819c3aeb373ec66621a7ea6b74ff082a91d8b03a). The README at that commit describes CogNet v2 as 8.1 million cognate pairs and declares CC BY-NC-SA 4.0. This is a plausible historical candidate because MorphyNet's 2021 paper also describes 8.1 million CogNet pairs, but the MorphyNet paper/repository does not prove that this exact archive was used."
+        "The CogNet v2.0 archive entry was committed to kbatsuren/CogNet on 2021-03-21 (commit 819c3aeb373ec66621a7ea6b74ff082a91d8b03a). The README at that commit describes CogNet v2 as 8.1 million cognate pairs and declares CC BY-NC-SA 4.0. This is a plausible historical candidate because MorphyNet's 2021 paper also describes 8.1 million CogNet pairs, but the MorphyNet paper/repository does not prove that this exact archive was used.",
+        "CogNet v2.0 is a strong historical candidate: archive entry commit 819c3aeb373ec66621a7ea6b74ff082a91d8b03a (2021-03-21); README at that commit describes 8.1 million pairs and declares CC BY-NC-SA 4.0. This matches the scale described by the MorphyNet paper, but no MorphyNet build record proves this exact archive was used."
       ],
       "upstream_data_dependencies": [
         "Wiktionary",

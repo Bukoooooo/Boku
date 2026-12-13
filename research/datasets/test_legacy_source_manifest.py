@@ -1,6 +1,6 @@
 import unittest
 import json
-from research.datasets.validate_legacy_source_manifest import validate, NOTICE_MARKERS, EXPECTED_SOURCE_IDENTITY, reject_duplicate_json_keys
+from research.datasets.validate_legacy_source_manifest import validate, NOTICE_MARKERS, EXPECTED_SOURCE_IDENTITY, EXPECTED_RIGHTS_STATUS, EXPECTED_NOTICE_STATUS, reject_duplicate_json_keys
 
 def valid_source(sid,status="notice_present"):
  licenses={"top_english_wordlists":"CC BY 3.0",
@@ -28,6 +28,26 @@ class LegacySourceManifestTests(unittest.TestCase):
             "wordnet_db":"release_version_reconciliation_required"}
   data={"schema_version":"1.0.0","sources":[valid_source(x,statuses[x]) for x in ids]}
   self.assertEqual(validate(data,self.fixture_notices()),[])
+
+ def test_all_legacy_rights_and_notice_dispositions_are_pinned(self):
+  ids=["top_english_wordlists","simple_english_dictionary","tushar_dictionary",
+       "pysyllables","cmudict","syllpos","wordnet_db"]
+  data={"schema_version":"1.0.0",
+        "sources":[valid_source(x,EXPECTED_RIGHTS_STATUS[x]) for x in ids]}
+  for source in data["sources"]:
+   sid=source["id"]
+   original=source["rights_status"]
+   source["rights_status"]="notice_present"
+   errors=validate(data,self.fixture_notices())
+   self.assertTrue(any(sid in error and "rights_status" in error for error in errors),
+                   msg="Rights disposition mutation was not rejected: {}".format(sid))
+   source["rights_status"]=original
+   original=source["notice_status"]
+   source["notice_status"]="missing"
+   errors=validate(data,self.fixture_notices())
+   self.assertTrue(any(sid in error and "notice_status" in error for error in errors),
+                   msg="Notice disposition mutation was not rejected: {}".format(sid))
+   source["notice_status"]=original
 
  def test_all_seven_upstream_repositories_and_revisions_are_pinned(self):
   ids=["top_english_wordlists","simple_english_dictionary","tushar_dictionary",

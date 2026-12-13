@@ -1,5 +1,6 @@
 import unittest
-from research.datasets.validate_legacy_source_manifest import validate, NOTICE_MARKERS
+import json
+from research.datasets.validate_legacy_source_manifest import validate, NOTICE_MARKERS, reject_duplicate_json_keys
 
 def valid_source(sid,status="notice_present"):
  return {"id":sid,"name":sid,"repository":"https://example.invalid/repo",
@@ -21,6 +22,11 @@ class LegacySourceManifestTests(unittest.TestCase):
             "wordnet_db":"release_version_reconciliation_required"}
   data={"schema_version":"1.0.0","sources":[valid_source(x,statuses[x]) for x in ids]}
   self.assertEqual(validate(data,self.fixture_notices()),[])
+
+ def test_duplicate_json_keys_are_rejected_at_nested_levels(self):
+  with self.assertRaisesRegex(ValueError,"Duplicate JSON object key"):
+   json.loads('{"sources":[{"id":"x","rights":{"status":"pending","status":"cleared"}}]}',
+              object_pairs_hook=reject_duplicate_json_keys)
 
  def test_non_object_manifest_is_reported_without_exception(self):
   self.assertEqual(validate([]),["Manifest must be a JSON object."])

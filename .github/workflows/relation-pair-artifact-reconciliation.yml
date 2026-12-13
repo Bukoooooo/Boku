@@ -40,6 +40,7 @@ jobs:
           python research/datasets/normalize_etymology_db.py --self-test
           python -m unittest research.datasets.test_relation_pair_hashes -v
           python -m unittest research.datasets.test_relation_pair_artifacts -v
+          python -m unittest research.datasets.test_candidate_endpoint_hashes -v
       - name: Normalize private general datasets locally
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}

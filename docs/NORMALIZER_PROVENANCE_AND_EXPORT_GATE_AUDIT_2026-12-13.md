@@ -21,7 +21,7 @@ The initial CatVar denylist still allowed unknown dataset IDs and invalid datase
 
 Every unlisted dataset or dataset/kind pair is denied, including CatVar, MorphoSeg, Fixie segmentation/morpheme records, lexical definitions and unknown IDs. Etymology-DB uses its separate normalizer and separate review/export path; it is deliberately not admitted through this general-normalizer policy. Linguabase semantic assertions also use a separate normalizer and its own local-only output path.
 
-The regression suite now verifies the complete allowed-pair set, wrong-kind rejection, unknown-ID rejection, CatVar rejection and non-graph assertion rejection.
+The regression suite verifies the complete allowed-pair set, wrong-kind rejection, explicit exclusion of CatVar/Fixie/MorphoSeg, non-graph assertion rejection and malformed non-string identifiers. The policy returns a denial for malformed inputs rather than raising an exception.
 
 ### Attribution metadata aligned with the reviewed manifest
 

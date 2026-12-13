@@ -32,7 +32,7 @@ class CandidateGraphAggregateTests(unittest.TestCase):
         c=assertion("c1","independent",lineage="independent")
         result=self.run_fixture([a,b,c])
         self.assertEqual(result["unique_candidate_edges"],1)
-        self.assertEqual(result["candidate_edges_with_multiple_independent_lineages"],1)
+        self.assertEqual(result["candidate_edges_with_multiple_distinct_lineage_groups"],1)
         self.assertEqual(result["edges_by_source_dataset"]["morphynet"],1)
         self.assertEqual(result["edges_by_source_dataset"]["unimorph"],1)
 

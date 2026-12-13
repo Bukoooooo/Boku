@@ -2134,6 +2134,9 @@ body.layout-hybrid>header #settingsToggle .settings-icon{
 .word-card .answer-input-wrap .answer-check .word-icon{width:18px;height:18px}
 
 .brand img{width:64px;height:64px}
+
+/* Keep the complete mobile header clear of the device status area. */
+@media(max-width:600px){body.layout-hybrid>header{padding-top:calc(44px + env(safe-area-inset-top, 0px))!important}}
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a><button type="button" id="mobileHeaderSearch" class="mobile-header-search" aria-label="Search words"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span>Search</span></button></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
@@ -5086,7 +5089,7 @@ function renderProgressPanel(){
 }
 function updateDashboardStats(){const wordCount=document.getElementById('dashboardWordCount'),favoriteCount=document.getElementById('dashboardFavoriteCount'),historyCount=document.getElementById('dashboardHistoryCount');if(wordCount)wordCount.textContent=typeof words!=='undefined'?words.length.toLocaleString():'—';if(favoriteCount)favoriteCount.textContent=typeof favorites!=='undefined'?favorites.size.toLocaleString():'—';if(historyCount)historyCount.textContent=typeof viewHistory!=='undefined'?viewHistory.length.toLocaleString():'—';renderProgressPanel();}
 function applyLayout(value){const allowed=['top','three-panel','hybrid'];const layout=allowed.includes(value)?value:'top';const nav=document.querySelector('header .header-nav');const header=document.querySelector('body>header');if(nav&&header&&nav.parentElement!==header.querySelector('.header-inner'))header.querySelector('.header-inner').appendChild(nav);document.body.classList.remove('layout-sidebar','layout-sidebar-compact','layout-three-panel','layout-tabbed','layout-hybrid','layout-command-center','layout-modular-workspace','layout-focus','layout-floating','layout-crypto-dashboard','layout-wireframe');if(layout!=='top')document.body.classList.add('layout-'+layout);updateDashboardStats();return layout;}
-const mobileLayoutQuery=window.matchMedia('(max-width:600px)');
+const mobileLayoutQuery=window.matchMedia?window.matchMedia('(max-width:600px)'):{matches:window.innerWidth<=600,addEventListener:null,addListener:null};
 function syncLayoutForViewport(){const mobile=mobileLayoutQuery.matches;$('layout').disabled=mobile;$('layout').value=applyLayout(mobile?'hybrid':(saved.layout||'top'));}
 syncLayoutForViewport();
 if(mobileLayoutQuery.addEventListener)mobileLayoutQuery.addEventListener('change',syncLayoutForViewport);else if(mobileLayoutQuery.addListener)mobileLayoutQuery.addListener(syncLayoutForViewport);

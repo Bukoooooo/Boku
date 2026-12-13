@@ -54,11 +54,15 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 3. WordNet lexical part-of-speech data
-WordNet 3.1 lexical index data is distributed through the moos/wordnet-db project.
+WordNet 3.1 lexical database files are distributed through the moos/wordnet-db project.
 Source: https://github.com/moos/wordnet-db
-The WordNet database is provided under the Princeton University WordNet license:
+Reviewed repository revision: 9e5cbc56523450c50d6655c8ba47bcb9fabf7935
+Upstream package version: 3.1.14
+Data archive: WNdb-3.1.tar.gz (Git blob SHA: a4e4acba2841e1245d1e88368346ff563500bca1)
 
-WordNet Release 3.0
+The package README identifies the database files as WordNet 3.1. Eight of the nine dictionary data/index files in the reviewed repository tree embed the following Princeton University database notice. The package's MIT declaration in package.json applies to the Node.js package code, not as a replacement for the database notice.
+
+WordNet Release 3.1
 
 This software and database is being provided to you, the LICENSEE, by
 Princeton University under the following license. By obtaining, using
@@ -73,7 +77,7 @@ and that the same appear on ALL copies of the software, database and
 documentation, including modifications that you make for internal
 use or for distribution.
 
-WordNet 3.0 Copyright 2006 by Princeton University. All rights reserved.
+WordNet 3.1 Copyright 2011 by Princeton University. All rights reserved.
 
 THIS SOFTWARE AND DATABASE IS PROVIDED "AS IS" AND PRINCETON
 UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR
@@ -89,6 +93,7 @@ and/or database. Title to copyright in this software, database and
 any associated documentation shall at all times remain with
 Princeton University and LICENSEE agrees to preserve same.
 
+Upstream discrepancy retained for review: the repository root LICENSE file is headed WordNet Release 3.0 and names WordNet 3.0 Copyright 2006, while the actual WordNet 3.1 database files embed the 3.1 / 2011 notice above. The README points to that separate LICENSE file for the database. Boku records and reproduces the embedded data-file notice, but the upstream mismatch remains open for qualified review. The file dict/index.sense does not begin with an embedded notice; preserve this complete notice with any distributed database copy. This notice does not grant a Boku-wide licence or constitute legal clearance.
 
 4. CMU Pronouncing Dictionary
 

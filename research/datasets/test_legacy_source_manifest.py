@@ -16,9 +16,10 @@ def valid_source(sid,status="notice_present"):
   from research.datasets.validate_legacy_source_manifest import EXPECTED_SYLLPOS_GENERATOR
   record["generation_script"]=EXPECTED_SYLLPOS_GENERATOR
  if sid=="tushar_dictionary":
-  from research.datasets.validate_legacy_source_manifest import EXPECTED_TUSHAR_GENERATOR, EXPECTED_TUSHAR_NLTK
+  from research.datasets.validate_legacy_source_manifest import EXPECTED_TUSHAR_GENERATOR, EXPECTED_TUSHAR_NLTK, EXPECTED_TUSHAR_WORDLIST
   record["generator_script"]=EXPECTED_TUSHAR_GENERATOR
   record["data_dependencies"]=[{"id":"nltk_default_wordnet_corpus",**EXPECTED_TUSHAR_NLTK}]
+  record["input_wordlist"]=dict(EXPECTED_TUSHAR_WORDLIST)
  if sid=="wordnet_db":
   from research.datasets.validate_legacy_source_manifest import EXPECTED_WORDNET_DATA
   record["data_release"]=EXPECTED_WORDNET_DATA["data_release"]
@@ -144,6 +145,16 @@ class LegacySourceManifestTests(unittest.TestCase):
   tushar["data_dependencies"][0]["package_version"]="3.1"
   errors=validate(data,self.fixture_notices())
   self.assertTrue(any("NLTK default WordNet 3.0 dependency" in e for e in errors))
+
+
+ def test_tushar_deleted_wordlist_is_pinned_to_exact_moby_source_blob(self):
+  ids=["top_english_wordlists","simple_english_dictionary","tushar_dictionary","pysyllables","cmudict","syllpos","wordnet_db"]
+  data={"schema_version":"1.0.0","sources":[valid_source(x,EXPECTED_RIGHTS_STATUS[x]) for x in ids]}
+  self.assertEqual(validate(data,self.fixture_notices()),[])
+  tushar=next(x for x in data["sources"] if x["id"]=="tushar_dictionary")
+  tushar["input_wordlist"]["source_blob_sha"]="0"*40
+  errors=validate(data,self.fixture_notices())
+  self.assertTrue(any("byte-identical pinned Moby-derived source snapshot" in e for e in errors))
 
  def test_duplicate_json_keys_are_rejected_at_nested_levels(self):
   with self.assertRaisesRegex(ValueError,"Duplicate JSON object key"):

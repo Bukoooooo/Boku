@@ -327,3 +327,12 @@ Primary references:
 - NLTK corpus contribution guidance: https://github.com/nltk/nltk/wiki/Adding-a-corpus
 
 This narrows the evidence gap but does not change any rights status or provide legal clearance.
+
+
+## WordNet 3.1 registry corroboration and manifest validation (2026-12-13)
+
+The NLTK data registry separately lists package id `wordnet31`, version 3.1, with Princeton's WordNet 3.1 / Copyright 2011 notice and a Princeton database licence declaration. Its `wordnet31.zip` entry provides SHA-256 `2a9e7da7d0c17ad875e4171a4d28ae17ab6969c7d67f1cf0f59d65c66d0fdd37`. This is version-specific corroboration only; it does not prove that Boku's legacy WordNet files came from that exact archive.
+
+The pinned `moos/wordnet-db` package still identifies its data as 3.1 and embeds the 3.1/2011 notice in eight database files, while its root `LICENSE` is headed 3.0/2006. The Princeton page currently presents the 3.0 text. Boku retains the 3.1 notice in `THIRD_PARTY_NOTICES.md` and keeps the legacy source at `release_version_reconciliation_required` pending qualified review. The wrapper package's MIT code licence is not treated as the database licence.
+
+The manifest refresh triggered workflow [49129957084](https://github.com/Bukoooooo/Boku/actions/runs/49129957084), which reported a valid manifest, seven pinned legacy sources, no rights clearance, and 18 passing tests. This is a technical consistency check only. No rights status changed.

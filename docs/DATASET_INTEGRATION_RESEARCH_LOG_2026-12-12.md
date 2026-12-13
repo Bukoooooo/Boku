@@ -951,3 +951,8 @@ Used the GitHub repository history for kbatsuren/CogNet and kbatsuren/MorphyNet.
 ## CogNet v2.0 archive identity clarification (2026-12-14)
 
 The CogNet v2.0 ZIP repository entry has Git blob SHA-1 b09638b53749e78a643859e8aad63eb7970efe3d at commit 819c3aeb373ec66621a7ea6b74ff082a91d8b03a. Its content was retrieved by the GitHub connector as base64, but was not decoded, unpacked or independently SHA-256 hashed. This is a Git blob identifier, not an archive checksum. The README at that exact commit declares CC BY-NC-SA 4.0 and describes 8.1 million cognate pairs. This strengthens the historical candidate assessment without proving exact use by MorphyNet. Updated the source manifest and rights report to preserve that distinction.
+
+
+## MorphyNet English file revision audit (2026-12-14)
+
+Inspected the MorphyNet English derivation TSV at its initial public file commit b4293fb68c540644e3963f03a9f122d00bd00012 (2021-08-05) and its English coverage-upgrade commit f6cecb96a8bda785542f1c620462f0f4ca45ba86 (2021-08-25). The initial file has 186,279 non-empty records and Git blob SHA-1 dfb469020f420bc1b13aefd3691605a58f4e4626; the upgraded file has 225,131 records and Git blob SHA-1 fb0955d1a7b02f03e3e289555137d692ad972127. Both are exactly six tab-separated fields per row (source, target, source POS, target POS, morpheme, type), with no row-level source/enrichment marker. The README at both revisions links CC BY-SA 3.0. The Boku private snapshot revision is pinned, but the MorphyNet upstream commit/file hash is not yet recorded in the manifest. Updated the manifest caution and rights report. Exact Boku source-version reconciliation remains open.

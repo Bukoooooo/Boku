@@ -102,3 +102,17 @@ This evidence sharpens the issue: the CC BY-NC-SA 4.0 declaration is present in 
 ## Archive identity clarification (2026-12-14)
 
 The repository history identifies the CogNet-v2.0.zip archive at commit 819c3aeb373ec66621a7ea6b74ff082a91d8b03a with Git blob SHA-1 b09638b53749e78a643859e8aad63eb7970efe3d. The archive content was retrieved through the GitHub connector in base64 form during this review, but no decompression, internal file inventory or independent SHA-256 calculation was performed. The README at the same commit declares CC BY-NC-SA 4.0 and describes the v2 8.1-million-pair resource. This is a better pinned historical candidate than a current-README-only comparison, but it still does not prove the MorphyNet authors consumed this exact archive. Keep the candidate status explicitly unconfirmed.
+
+
+## MorphyNet English file revision and schema audit (2026-12-14)
+
+The GitHub file history for eng/eng.derivational.v1.tsv identifies two relevant public revisions:
+
+| Revision | Commit | Date | Non-empty records | Git blob SHA-1 |
+|---|---|---:|---:|---|
+| Initial English derivations | b4293fb68c540644e3963f03a9f122d00bd00012 | 2021-08-05 | 186,279 | dfb469020f420bc1b13aefd3691605a58f4e4626 |
+| English coverage upgrade | f6cecb96a8bda785542f1c620462f0f4ca45ba86 | 2021-08-25 | 225,131 | fb0955d1a7b02f03e3e289555137d692ad972127 |
+
+Both inspected files contain exactly six tab-separated fields per record: source word, target word, source POS, target POS, morpheme and prefix/suffix type. No per-row enrichment/source field appears in either revision. The MorphyNet README at both commit refs links CC BY-SA 3.0. The initial file commit coincides with the paper's 2021-08-05 publication date; the later file commit explicitly says "coverage upgrade on English derivations". Boku's private Hugging Face snapshot revision is pinned, but its MorphyNet upstream commit is not recorded in the current manifest. Therefore we cannot yet say whether Boku ingested the initial or upgraded public MorphyNet file, or map its rows to a specific release snapshot.
+
+This confirms the lack of a row-level marker in these two public file versions and adds a specific source-version gap to the rights review. It does not reveal which records were CogNet-enriched or prove that every row is subject to CogNet's licence.

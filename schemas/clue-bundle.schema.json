@@ -134,7 +134,7 @@
             }
           ]
         },
-        "clue_ASSOC": {
+        "clue_ASS": {
           "anyOf": [
             {
               "type": "null"
@@ -144,7 +144,7 @@
             }
           ]
         },
-        "clue_PROP": {
+        "clue_PRO": {
           "anyOf": [
             {
               "type": "null"
@@ -154,7 +154,7 @@
             }
           ]
         },
-        "clue_CTX": {
+        "clue_CON": {
           "anyOf": [
             {
               "type": "null"
@@ -315,9 +315,9 @@
         "clue_DEF",
         "clue_CAT",
         "clue_FUN",
-        "clue_ASSOC",
-        "clue_PROP",
-        "clue_CTX",
+        "clue_ASS",
+        "clue_PRO",
+        "clue_CON",
         "clue_FIG",
         "clue_EX",
         "clue_ACT",
@@ -466,9 +466,9 @@
             "clue_DEF",
             "clue_CAT",
             "clue_FUN",
-            "clue_ASSOC",
-            "clue_PROP",
-            "clue_CTX",
+            "clue_ASS",
+            "clue_PRO",
+            "clue_CON",
             "clue_FIG",
             "clue_EX",
             "clue_ACT",

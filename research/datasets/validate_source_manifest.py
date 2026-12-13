@@ -61,8 +61,8 @@ def validate_manifest(data):
             errors.append(f"sources[{index}] must be an object.")
             continue
         sid=source.get("id")
-        if not sid:
-            errors.append("Every source requires an id.")
+        if not isinstance(sid,str) or not sid.strip():
+            errors.append(f"sources[{index}].id must be a non-empty string.")
             continue
         if sid in by_id:
             errors.append(f"Duplicate source id: {sid}.")
@@ -109,7 +109,7 @@ def validate_manifest(data):
             errors.append("unimorph derivation must not claim independent corroboration of MorphyNet/Fixie.")
     if "etymology_db" in by_id:
         ety=by_id["etymology_db"]
-        lic=ety["licence_id"]
+        lic=ety.get("licence_id")
         if lic!="CC-BY-SA-3.0-data;Apache-2.0-code":
             errors.append("Etymology-DB data and code licenses must remain explicitly separate.")
         taxonomy=ety.get("boku_scope_relation_taxonomy")
@@ -120,9 +120,11 @@ def validate_manifest(data):
             errors.append("Etymology-DB Boku-scoped relation taxonomy must declare 29 observed labels.")
         if taxonomy.get("adapter_preserves_upstream_labels_verbatim") is not True:
             errors.append("Etymology-DB adapter must preserve upstream relation labels verbatim.")
-        if set(taxonomy.get("symmetric_relation_types",[]))!={"cognate_of","doublet_with","etymologically_related_to"}:
+        symmetric=taxonomy.get("symmetric_relation_types")
+        if not isinstance(symmetric,list) or set(symmetric)!={"cognate_of","doublet_with","etymologically_related_to"}:
             errors.append("Etymology-DB symmetric relation list does not match adapter policy.")
-        if set(taxonomy.get("structural_relation_types",[]))!={"group_affix_root","group_derived_root","group_related_root"}:
+        structural=taxonomy.get("structural_relation_types")
+        if not isinstance(structural,list) or set(structural)!={"group_affix_root","group_derived_root","group_related_root"}:
             errors.append("Etymology-DB structural relation list does not match adapter policy.")
         if "has_prefix_with_root" not in taxonomy.get("ambiguous_relation_labels",[]):
             errors.append("Etymology-DB ambiguous has_prefix_with_root label must remain flagged.")

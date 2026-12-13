@@ -34,6 +34,14 @@ class CandidateGraphTests(unittest.TestCase):
         self.assertEqual(a["subject"]["normalized_form"],b["subject"]["normalized_form"])
         self.assertEqual(build_graph([a,b])["counts"]["unique_candidate_edges"],2)
 
+    def test_source_pos_is_preserved_in_provenance(self):
+        a=assertion("a1","source",subject_pos=["noun"])
+        a["subject"]["source_pos"]=["NN"]
+        a["object"]["source_pos"]=["VB"]
+        edge=build_graph([a])["edges"][0]
+        self.assertEqual(edge["provenance"][0]["subject_source_pos"],["NN"])
+        self.assertEqual(edge["provenance"][0]["object_source_pos"],["VB"])
+
     def test_relation_kinds_and_labels_are_not_collapsed(self):
         deriv=assertion("a1","morphynet")
         infl=assertion("b1","unimorph",kind="inflection",relation="unimorph_inflection")

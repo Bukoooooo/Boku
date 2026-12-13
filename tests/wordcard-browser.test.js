@@ -243,7 +243,7 @@ test('mobile Browse renders words and keeps the alphabet inside the search toolb
   window.eval(browseSource);
   document.querySelector('#tabBrowse').click();
   assert.ok(!document.querySelector('#wordToolbar').classList.contains('hidden'), 'search toolbar should be visible');
-  assert.ok(document.querySelector('#wordToolbar #browseAlphabet'), 'alphabet should be inside the search toolbar');
+  assert.ok(document.querySelector('#wordSearchField #browseAlphabet'), 'alphabet should be inside the search field');
   assert.ok(document.querySelector('#wordBrowsePanel').classList.contains('hidden') === false, 'Browse panel should be visible');
   assert.ok(document.querySelectorAll('#wordList .browse-word-tile').length > 0, 'Browse should render actual dictionary words');
   dom.window.close();

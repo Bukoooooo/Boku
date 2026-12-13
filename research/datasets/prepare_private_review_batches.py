@@ -97,7 +97,9 @@ def _metadata(value: Any, field: str, fallback: str | None = None) -> str:
 
 def reason_signature(item: dict[str, Any]) -> str:
     explicit = item.get("reason_code")
-    if isinstance(explicit, str) and explicit.strip():
+    if "reason_code" in item:
+        if not isinstance(explicit, str) or not explicit.strip():
+            raise ValueError("queue item contains invalid reason metadata")
         label = explicit.strip()
     else:
         reasons = item.get("reasons")
@@ -124,7 +126,9 @@ def normalize_item(item: dict[str, Any], default_dataset: str | None,
     record_hash = item.get("source_record_hash")
     if not isinstance(record_hash, str) or not HEX64.fullmatch(record_hash):
         raise ValueError("queue item contains a non-SHA-256 source_record_hash")
-    status = item.get("status") or "needs_review"
+    status = item.get("status", "needs_review")
+    if status is None:
+        status = "needs_review"
     if not isinstance(status, str) or status not in ALLOWED_STATUSES:
         raise ValueError("queue item has an unsupported review-queue status")
     tier_value = item.get("tier")
@@ -148,11 +152,11 @@ def prepare_batches(items: list[dict[str, Any]], batch_size: int,
     if not 1 <= batch_size <= 50:
         raise ValueError("batch size must be between 1 and 50")
     groups: dict[tuple[str, ...], list[dict[str, str]]] = defaultdict(list)
-    seen: set[tuple[str, str, str, str, str]] = set()
+    seen: set[tuple[str, str, str, str]] = set()
     for raw in items:
         item = normalize_item(raw, default_dataset, default_version)
         identity = (item["dataset_id"], item["dataset_version"], item["source_file"],
-                    item["source_record_locator"], item["source_record_hash"])
+                    item["source_record_locator"])
         if identity in seen:
             raise ValueError("duplicate source-row identity in input queue")
         seen.add(identity)

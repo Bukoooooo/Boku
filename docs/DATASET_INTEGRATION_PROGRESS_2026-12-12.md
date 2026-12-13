@@ -940,3 +940,12 @@ The current integrated checkpoint remains successful run [49105409561](https://g
 The WordNet evidence review now distinguishes WordNet 3.1 data from the title of Princeton's published WordNet 3.0 license text. Princeton's official license page says that license is supplied as the LICENSE file in any downloaded version. This supports the current upstream pairing, but no formal rights-status change was made.
 
 Overall project estimate remains **80%**. Automated research gates remain **10/10 passed**; controlled human review, rights/distribution decisions and product-owner approvals remain separate outstanding dependencies.
+
+
+## Synthesis and branch-isolation refresh (2026-12-13)
+
+The consolidated synthesis was reconciled with the current post-CatVar-correction integrated run `49105409561`. The superseding endpoint metrics are 143,357 general non-target English forms, 155,998 Etymology-DB forms and 89,101 overlaps (88,520 single-token; 581 multiword). Strict typed-pair overlap remains zero. Broader ordered endpoint overlaps are review leads only. Earlier figures retained above are historical and must not be presented as current.
+
+The WordNet source-chain review was also reflected in the synthesis and compatibility review: Boku identifies WordNet 3.1 data; the inspected upstream package identifies 3.1 database files while supplying Princeton's WordNet 3.0 license text; Princeton's official license page says that license file is supplied with downloaded WordNet versions. This supports an intentional pairing but is not legal clearance. Existing notice and attribution remain in place; no rights status changed.
+
+Live branch comparison after these documentation commits: **1,390 commits ahead and 36 behind** `main`, status `diverged`. This supersedes the earlier 1,384-ahead snapshot above. Research branch remains `research/dataset-integration-2026-12-12`; no merge, rebase, deployment, production import or `main` write occurred. Overall project estimate remains **80%**, with **10/10 automated research gates passed**. Human linguistic/audience review, qualified rights review, distribution-model choice and owner authorization remain open dependencies.

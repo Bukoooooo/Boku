@@ -12,6 +12,9 @@ on:
       - "research/datasets/compare_relation_pair_artifacts.py"
       - "research/datasets/compare_candidate_endpoint_hashes.py"
       - "research/datasets/test_candidate_endpoint_hashes.py"
+      - "research/datasets/build_candidate_graph.py"
+      - "research/datasets/audit_candidate_graph_aggregate.py"
+      - "research/datasets/test_candidate_graph_aggregate.py"
       - "schemas/dataset-assertion.schema.json"
       - ".github/workflows/relation-pair-artifact-reconciliation.yml"
 
@@ -49,9 +52,19 @@ jobs:
           LINGUABASE_FAMILY_TIER: core
           LINGUABASE_FAMILY_MODE: target_anchors
           LINGUABASE_DEFINITION_TIER: core_with_full_fallback
+          ASSERTION_JSONL: dataset-audit/normalized-assertions.jsonl
         run: python research/datasets/normalize_dataset_assertions.py
       - name: Normalize Etymology-DB locally
-        run: python research/datasets/normalize_etymology_db.py
+        run: python research/datasets/normalize_etymology_db.py --jsonl etymology-db-normalization/normalized-assertions.jsonl
+      - name: Build local aggregate candidate graph audit
+        run: |
+          python research/datasets/audit_candidate_graph_aggregate.py \
+            --input dataset-audit/normalized-assertions.jsonl \
+            --input etymology-db-normalization/normalized-assertions.jsonl \
+            --excluded-source "catvar: withheld pending OSL-1.1 review" \
+            --output candidate-graph-aggregate.json
+          rm -f dataset-audit/normalized-assertions.jsonl
+          rm -f etymology-db-normalization/normalized-assertions.jsonl
       - name: Compare candidate endpoint forms locally
         run: |
           python research/datasets/compare_candidate_endpoint_hashes.py \
@@ -71,5 +84,6 @@ jobs:
           path: |
             relation-pair-reconciliation.json
             candidate-endpoint-overlap.json
+            candidate-graph-aggregate.json
           if-no-files-found: error
           retention-days: 7

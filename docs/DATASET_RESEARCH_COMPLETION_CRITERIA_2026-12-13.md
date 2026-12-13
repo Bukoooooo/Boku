@@ -50,6 +50,8 @@ These items require the project owner, a qualified rights reviewer, a linguistic
 
 These are separate states. A green workflow, schema-valid assertion, candidate graph edge, attribution notice or 100% research completion does not by itself make data production-ready.
 
+Final ten-gate verification is published in `docs/DATASET_RESEARCH_FINAL_GATE_AUDIT_2026-12-13.md`.
+
 ## D. Current checkpoint
 
 The eight-source inventory and source-specific previews are complete. Integrated run 49061565381 passed all normalization, graph, endpoint and relation-pair stages. Its aggregate-only artifact was downloaded and inspected. The current graph report and consolidated synthesis are published. The remaining research work is a final cross-document consistency/completion-gate audit and any residual source-specific documentation gap. Human, legal and product-owner decisions remain open in the dedicated registers.

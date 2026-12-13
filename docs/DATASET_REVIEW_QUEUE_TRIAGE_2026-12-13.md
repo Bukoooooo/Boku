@@ -146,10 +146,10 @@ The dedicated hash-only audit passed in workflow run `49057441193` against pinne
 
 - Core: 18 duplicate-key groups contain exact repeated definition text (18 excess rows). These can be recognized deterministically as exact duplicate payloads, while retaining every source locator and provenance record.
 - Core: 1,289 groups contain multiple distinct normalized definition texts. These may be separate senses or alternative definitions, not necessarily errors. The source table has no sense key in this audit, so do not select, union or merge these definitions automatically.
-- Full fallback: all 57 repeated word-key groups contain multiple distinct definitions. They remain withheld from fallback.
+- Full fallback: all 57 repeated word-key groups contain multiple distinct definitions. The updated normalizer preserves these rows as `insufficient_evidence` assertions; only the 42 full-only keys with one row are ordinary candidates.
 - Normalization-equivalent variants (case/whitespace-only definition variants) were zero in both tiers. The artifact contains 1,364 duplicate-key groups and 2,756 row locators across core and full fallback, with only SHA-256 hashes and source locators; it has no word or definition text.
-- The 99 full-only target words divide into 42 with exactly one row (eligible for the existing unique fallback policy) and 57 with multiple rows (withheld).
-- This reconciles the existing 9,587 unique core words plus 42 unique full-only fallback words, for 9,629 expected definition output words. The 1,307 duplicated core keys and 57 duplicate full-only keys remain review-only.
+- The 99 full-only target words divide into 42 with exactly one row and 57 with multiple distinct definitions. The 42 unique full-only keys are ordinary fallback candidates; the 57 duplicate keys are retained as `insufficient_evidence` assertions.
+- The 9,629 count is the number of keys with exactly one source row (9,587 core plus 42 full-only), not the total distinct target keys. All 10,993 target keys have at least one source definition row; 1,364 duplicate-key groups remain review-only, with 18 exact-repeat groups (36 rows) marked `unreviewed` and 1,346 multi-definition groups (2,720 rows) marked `insufficient_evidence`.
 
 The workflow artifact is `linguabase-definition-duplicate-audit`; it contains aggregate metrics and a locator/hash-only queue, not word or definition text. This audit classifies duplicate patterns but does not decide whether multiple definitions are distinct senses or which text should be learner-facing.
 

@@ -160,9 +160,10 @@ class CandidateGraphTests(unittest.TestCase):
     def test_structural_and_non_graph_assertions_are_skipped(self):
         a=assertion("a1","source",direction="none")
         b=assertion("b1","source",kind="segmentation")
-        report=build_graph([a,b])
+        c=assertion("c1","source",kind="group_resource")
+        report=build_graph([a,b,c])
         self.assertEqual(report["counts"]["unique_candidate_edges"],0)
-        self.assertEqual(report["counts"]["non_edge_or_structural_assertions_skipped"],2)
+        self.assertEqual(report["counts"]["non_edge_or_structural_assertions_skipped"],3)
 
     def test_duplicate_id_conflict_stops_build(self):
         a=assertion("a1","source")

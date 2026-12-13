@@ -58,3 +58,8 @@ The local lexical graph builder and aggregate graph auditor now reject output pa
 ## Private decision JSON ambiguity safeguard (2026-12-13)
 
 The private decision validator now rejects duplicate JSON object keys rather than silently accepting the last occurrence, which could otherwise make a review disposition ambiguous. The end-to-end test verifies duplicate-key records are counted as invalid without echoing their values into stdout, stderr or the aggregate summary. Workflow 49071274958 passed all 13 validator tests. This validates the private review-record format; it does not validate the truth of any decision.
+
+
+## Hash-audit output preservation (2026-12-13)
+
+Relation-pair fingerprinting, candidate-endpoint comparison, and relation-pair artifact comparison now refuse to overwrite their input artifacts through direct paths or hard-link aliases. The dedicated fingerprint and artifact-comparison workflows passed (49071004106 and 49071043708). Candidate-endpoint and candidate-form-overlap CLI regressions are included in the current integrated fixture run. No private hash arrays or lexical payloads are exported by these checks.

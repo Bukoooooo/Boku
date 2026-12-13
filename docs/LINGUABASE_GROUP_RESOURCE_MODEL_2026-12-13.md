@@ -57,3 +57,7 @@ These are row-coverage expectations, not yet the group normalizer's verified out
 | **Total expected resources** | **465,485** |
 
 The structural audits verified member parsing and target coverage. The group-resource preview must independently confirm emitted counts and schema failures before these expectations are treated as normalized output.
+
+## Verified private normalization checkpoint
+
+Run `49060001914` passed: 465,485 target-scoped resources validated against the group-resource schema with zero schema failures and zero review-queue items. Actual counts match the structural audit expectations exactly: 49,266 topic groups, 125,355 category membership resources (52,453 full, 34,535 core, 38,367 loose), 144,192 category-antonym groups and 146,672 opposite-topic pairs. All remain needs_review and audience-pending. The workflow did not write lexical JSONL and uploaded only the aggregate report plus an empty locator/hash-only queue.

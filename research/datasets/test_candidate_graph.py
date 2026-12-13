@@ -50,7 +50,10 @@ class CandidateGraphTests(unittest.TestCase):
     def test_validation_statuses_remain_separate(self):
         a=assertion("a1","source",status="candidate")
         b=assertion("b1","other",status="conflict")
-        self.assertEqual(build_graph([a,b])["counts"]["unique_candidate_edges"],2)
+        counts=build_graph([a,b])["counts"]
+        self.assertEqual(counts["unique_edges"],2)
+        self.assertEqual(counts["unique_candidate_edges"],1)
+        self.assertEqual(counts["unique_review_edges"],1)
 
     def test_structural_and_non_graph_assertions_are_skipped(self):
         a=assertion("a1","source",direction="none")

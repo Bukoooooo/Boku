@@ -3,7 +3,7 @@
 Date: 2026-12-13  
 Branch: `research/dataset-integration-2026-12-12`  
 Private source snapshot: `Gwizdo/Boku-Datasets@7251b0194967b607fb8126efce2d09b7c068e7ca`  
-Status: consolidated research synthesis; latest integrated graph and aggregate-only artifacts verified in run `49061565381`.
+Status: consolidated research synthesis; latest integrated graph and aggregate-only artifacts verified in run `49076355475`.
 
 ## Executive summary
 
@@ -44,7 +44,7 @@ The private inventory covers 190 indexed files across eight collections, approxi
 
 ### Current integrated rerun
 
-Run [49061565381](https://github.com/Bukoooooo/Boku/actions/runs/49061565381) passed fixture validation, all three source normalization steps, aggregate candidate graph construction, candidate endpoint-form comparison, relation-pair comparison and aggregate-only artifact upload. It produced 4,628,037 unique edges: 3,973,513 candidate-status and 654,524 review-status edges, with zero accepted or rejected edges. The aggregate artifact was inspected and contains no lexical forms or raw source payloads.
+Run [49076355475](https://github.com/Bukoooooo/Boku/actions/runs/49076355475) passed fixture validation, all three source normalization steps, aggregate candidate graph construction, candidate endpoint-form comparison, relation-pair comparison and aggregate-only artifact upload. It produced 4,628,037 unique edges: 3,973,513 candidate-status and 654,524 review-status edges, with zero accepted or rejected edges. The aggregate artifact was inspected and contains no lexical forms or raw source payloads.
 
 The earlier integrated graph run [49058667667](https://github.com/Bukoooooo/Boku/actions/runs/49058667667) is retained only as the pre-preservation baseline: 3,982,766 unique edges and 9,253 review-only edges. The updated run added 645,271 unique review edges while leaving candidate edges unchanged.
 

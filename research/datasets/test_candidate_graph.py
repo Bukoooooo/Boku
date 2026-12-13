@@ -94,6 +94,14 @@ class CandidateGraphTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_graph([a,b])
 
+    def test_source_pos_differences_keep_edges_distinct(self):
+        a=assertion("a1","source",subject="alpha",obj="beta")
+        b=assertion("b1","other",subject="alpha",obj="beta")
+        a["subject"]["source_pos"]=["NN"]
+        b["subject"]["source_pos"]=["VB"]
+        self.assertNotEqual(edge_identity(a),edge_identity(b))
+        self.assertEqual(build_graph([a,b])["counts"]["unique_edges"],2)
+
     def test_source_pos_is_preserved_in_provenance(self):
         a=assertion("a1","source",subject_pos=["noun"])
         a["subject"]["source_pos"]=["NN"]

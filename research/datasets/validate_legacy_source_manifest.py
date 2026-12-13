@@ -50,7 +50,7 @@ ALLOWED_STATUS={
  "release_version_reconciliation_required",
 }
 NOTICE_MARKERS={
- "top_english_wordlists":("https://github.com/david47k/top-english-wordlists","CC BY 3.0","https://creativecommons.org/licenses/by/3.0/"),
+ "top_english_wordlists":("https://github.com/david47k/top-english-wordlists","CC BY 3.0","https://creativecommons.org/licenses/by/3.0/","googlebooks-eng-all-20120701","Google Books Ngram Viewer"),
  "simple_english_dictionary":("https://github.com/nightblade9/simple-english-dictionary","Copyright (c) 2021 nightblade9","MIT License","Permission is hereby granted"),
  "tushar_dictionary":("https://github.com/tusharlock10/Dictionary","Copyright (c) 2019 Tushar Jain","MIT License","Permission is hereby granted"),
  "pysyllables":("https://github.com/voberoi/pysyllables","Copyright (c) 2019 Vikram Oberoi","MIT License","Permission is hereby granted"),

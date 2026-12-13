@@ -8,6 +8,8 @@ on:
       - "research/datasets/linguabase_definition_duplicate_logic.py"
       - "research/datasets/audit_linguabase_definition_duplicates.py"
       - "research/datasets/test_linguabase_definition_duplicate_logic.py"
+      - "research/datasets/linguabase_definition_policy.py"
+      - "research/datasets/test_linguabase_definition_policy.py"
       - ".github/workflows/linguabase-definition-duplicate-tests.yml"
 
 permissions:
@@ -24,4 +26,6 @@ jobs:
       - name: Compile private dataset audit CLI without accessing source data
         run: python -m py_compile research/datasets/audit_linguabase_definition_duplicates.py
       - name: Run definition duplicate classification tests
-        run: python -m unittest research.datasets.test_linguabase_definition_duplicate_logic -v
+        run: |
+          python -m unittest research.datasets.test_linguabase_definition_duplicate_logic -v
+          python -m unittest research.datasets.test_linguabase_definition_policy -v

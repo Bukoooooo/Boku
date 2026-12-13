@@ -23,3 +23,9 @@ def has_record_count(record: dict) -> bool:
                 and all(_valid_count(count) for count in value.values())):
             return True
     return False
+
+
+def count_delimited_rows(first_row, reader, header_present):
+    """Count data rows, including the first row only when it is not a header."""
+    remaining = sum(1 for _ in reader)
+    return remaining if header_present or not first_row else remaining + 1

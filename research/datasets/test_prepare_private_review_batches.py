@@ -76,7 +76,7 @@ class PrivateReviewBatchTests(unittest.TestCase):
             path = Path(directory) / "queue.json"
             path.write_text(json.dumps({"items": [queue_item(1)]}), encoding="utf-8")
             self.assertEqual(len(load_items(path)), 1)
-            path.write_text(json.dumps(queue_item(1)) + "\\n", encoding="utf-8")
+            path.write_text(json.dumps(queue_item(1)) + "\n", encoding="utf-8")
             self.assertEqual(len(load_items(path)), 1)
 
     def test_batch_size_is_capped_at_fifty(self):

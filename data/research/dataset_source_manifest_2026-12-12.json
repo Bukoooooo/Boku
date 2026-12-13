@@ -392,7 +392,7 @@
       "licence": "CC BY-SA 3.0",
       "licence_id": "CC-BY-SA-3.0",
       "attribution": "UniMorph English repository and source attribution in its README",
-      "lineage_group": "unimorph-english",
+      "lineage_group": "mixed",
       "features": [
         "inflection_paradigms",
         "morphological_feature_bundles",
@@ -403,7 +403,28 @@
       "cautions": [
         "eng.derivations.tsv is a near-copy/reformat of MorphyNet derivations in this snapshot; shared evidence lineage.",
         "eng.args and eng.segmentations are headerless; eng.derivations.tsv has a header.",
-        "Preserve inflection and derivation namespaces separately."
+        "Preserve inflection and derivation namespaces separately.",
+        "Lineage is feature-specific: English derivation rows share the MorphyNet/Fixie derivation lineage; inflection and segmentation rows use separate lineage groups. Do not assign one dataset-wide lineage to every UniMorph assertion."
+      ],
+      "lineage_groups": [
+        {
+          "feature": "derivation_reformat",
+          "lineage_group": "morphynet-unimorph-english-derivations",
+          "relationship": "shared_export_lineage_with_morphynet_and_fixie",
+          "independent_corroboration": false
+        },
+        {
+          "feature": "inflection_paradigms",
+          "lineage_group": "unimorph-english-inflection",
+          "relationship": "distinct_unimorph_inflection_source",
+          "independent_corroboration": true
+        },
+        {
+          "feature": "segmentation",
+          "lineage_group": "unimorph-english-segmentation",
+          "relationship": "separate_unimorph_segmentation_export",
+          "independent_corroboration": true
+        }
       ]
     }
   ],

@@ -16,6 +16,9 @@
 | MorphyNet/UniMorph/Fixie derivation audit | 4,606 | [49040927886](https://github.com/Bukoooooo/Boku/actions/runs/49040927886) | 2,242 multi-analysis directed pairs; 2,359 Fixie class/conflict candidates; four MorphyNet self-edges; one MorphyNet-only directed pair. |
 | Linguabase grouping tables | 0 | [49045613707](https://github.com/Bukoooooo/Boku/actions/runs/49045444322) | All 72,802 categories rows parse across members, members_core and members_loose; category-antonym ratings and opposite-pair member pools validated. Core/loose are distinct tighter/looser views, not strict subsets; overlap differences are diagnostic, not errors. |
 
+
+**UniMorph segmentation structural follow-up:** [run 49058002958](https://github.com/Bukoooooo/Boku/actions/runs/49058002958) scanned all 649,594 rows and confirmed the two queued records are missing fields (two fields and three fields, respectively). Both source hashes match the queued hashes; neither is safe to repair automatically. This is a focused follow-up to the two rows already counted in General normalization, not an additional queue.
+
 ## Important interpretation notes
 
 - These queue counts are **not additive**. The same source word or source row may appear in more than one audit because the audits answer different questions.

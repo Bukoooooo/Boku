@@ -586,3 +586,6 @@ Workflow run `49059699482` passed against pinned source revision `7251b0194967b6
 
 
 Linguabase topic structural follow-up run `49059985465` passed: all 49,266 Boku-target topic rows have valid member counts, 2,842 repeated (headword,sense) groups are preserved as separate topic resources, and the review queue is empty. This is a structural count check only; it does not approve topic content or audience suitability.
+
+
+The dedicated topic member-count audit passed (run 49059985465): all 49,266 Boku-target topic rows had valid member lists matching their `member_count`; 2,842 duplicate headword/sense groups remain separate, and the review queue was empty. The audit output contained no topic text or member forms. This is structural validation only, not audience/content approval.

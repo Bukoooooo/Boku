@@ -95,6 +95,9 @@ Review queue entries should contain hashes and stable source locators, not raw d
 - `.github/workflows/dataset-relation-audit.yml`: lightweight MorphyNet/UniMorph/Fixie relation reconciliation and locator-only queue.
 - `.github/workflows/dataset-normalization-preview.yml`: schema tests and source-specific normalization in aggregate-only mode.
 - `.github/workflows/dataset-json-schema-inspection.yml`: privacy-safe nested JSON schema inspection.
+- `.github/workflows/linguabase-group-resource-preview.yml`: local-only topic/category/category-antonym/opposite-topic normalization; aggregate-only artifact.
+- `.github/workflows/linguabase-clue-bundle-preview.yml`: local-only core/full clue bundle normalization; aggregate-only artifact.
+- `.github/workflows/linguabase-group-resource-tests.yml` and `.github/workflows/linguabase-clue-bundle-tests.yml`: fixture and schema tests.
 
 All workflows use `secrets.HF_TOKEN` to read the private dataset repository. The default artifacts contain aggregate reports and locator-only review queues. Raw dataset payloads are not committed to public Boku.
 

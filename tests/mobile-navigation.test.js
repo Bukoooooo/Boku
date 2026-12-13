@@ -9,7 +9,7 @@ test('mobile navigation uses the complete top header navigator only', () => {
   const nav = html.match(/<div class="navtabs header-nav">([\\s\\S]*?)<\\/div><\\/div>/);
   assert.ok(nav, 'the header navigator exists');
   for (const id of ['tabWords', 'tabTopics', 'tabReading', 'tabBrowse', 'tabBuild', 'tabPartPractice', 'tabTransform', 'tabCheat', 'addToggle']) {
-    assert.match(nav[1], new RegExp('id="' + id + '"'), id + ' must be available in the top navigator');
+    assert.ok(nav.includes('id="' + id + '"'), id + ' must be available in the top navigator');
   }
   assert.doesNotMatch(html, /id="mobileBottomNav"/, 'the duplicate bottom navigation is removed');
   assert.doesNotMatch(html, /id="mobileMorePanel"/, 'the bottom More panel is removed');

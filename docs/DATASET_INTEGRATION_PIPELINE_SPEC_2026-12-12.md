@@ -219,3 +219,13 @@ Use `clue_W1`–`clue_W5` for progressive short hints or `clue_L1`–`clue_L3` f
 The target-scoped core-table audit found 49,266 topic rows with a Boku-target headword and 42,187 unique `(headword, sense)` keys; 7,079 headword-sense keys recur across multiple topic rows. Those repeated keys must not be collapsed solely by headword and sense, because a headword/sense can participate in multiple topic groups. Across all relevant topic rows, the audit counted 370,387 rows relevant to Boku targets, 1,660,714 member items under target headwords, 636,566 member occurrences within Boku scope, and 4,242,960 target-member occurrences overall. The source verdict distribution was 301,357 `good` and 69,030 `maybe`.
 
 The topic content-rating distribution includes G 254,800, PG 75,206, PG-13 37,463, R 2,909, X 8, and one `E10+` value not listed in the README. This table may support a future themed vocabulary-collection feature, but it is not a word-family or antonym graph. A future adapter should preserve topic identity, headword sense, member list, verdict, quality score, rating and row provenance; apply audience filtering; and keep `maybe`/undocumented ratings review-only. Topics remain deferred from the current semantic normalizer.
+
+
+## Research-only Linguabase resource schemas (2026-12-13)
+
+The previously deferred group and clue resource models now have JSON Schema contracts:
+
+- `schemas/group-resource.schema.json` covers topic groups, category groups, category-antonym groups and opposite-topic pairs. It keeps member pools and topic sides distinct, preserves per-member category-antonym ratings and source order, and attaches verdict, quality, content-rating and audience metadata. These resources are not lexical derivation or antonym edges.
+- `schemas/clue-bundle.schema.json` models one `(word, meaning)` row with senses, sense words and all 26 clue columns. It preserves raw source clue values and recommendation-star counts as separate fields, and requires explicit audience review. `clue_DEF` remains a practice clue, not a dictionary definition.
+
+Both schemas are validated by fixture tests in `research/datasets/test_resource_schemas.py` and CI workflow `.github/workflows/resource-schema-tests.yml`. These schemas do not authorize extraction, display, or WordCard integration. A future adapter must retain source row identity, preserve duplicate `(word, meaning)` rows rather than selecting one, keep topic group identity, exclude unresolved outliers from display, and apply a separately approved audience policy before any content is exposed.

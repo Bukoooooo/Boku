@@ -1,0 +1,93 @@
+{
+  "hash_algorithm": "sha256(normalized_form)",
+  "inputs": {
+    "general": {
+      "run_id": 49042582108,
+      "artifact_id": 16646247186,
+      "candidate_hash_file_sha256": "e11a468a4d194f145c25187928811b5cf5fac43c4e60e375d885f906785f2133",
+      "bytes": 40199588,
+      "source_revision": "7251b0194967b607fb8126efce2d09b7c068e7ca"
+    },
+    "etymology_db": {
+      "run_id": 49042466253,
+      "artifact_id": 16645078378,
+      "candidate_hash_file_sha256": "e33d5d79fea09ecfb204235001a574142a785fbcd3660abad268b56b3e1d95cd",
+      "bytes": 47810976,
+      "source_commit": "35bf42b83b5911e7778e3ed0d0837dc9d12537f9",
+      "source_file_sha256": "8328d0308f04456b2fc82ec36b49af0abd8067b72af19ec7339422645c4837e1"
+    }
+  },
+  "all_non_target_english_endpoint_forms": {
+    "left_count": 144163,
+    "right_count": 155998,
+    "overlap_count": 89172,
+    "union_count": 210989,
+    "left_only_count": 54991,
+    "right_only_count": 66826
+  },
+  "single_token_forms": {
+    "left_count": 129544,
+    "right_count": 151310,
+    "overlap_count": 88591,
+    "union_count": 192263,
+    "left_only_count": 40953,
+    "right_only_count": 62719
+  },
+  "multiword_forms": {
+    "left_count": 14619,
+    "right_count": 4688,
+    "overlap_count": 581,
+    "union_count": 18726,
+    "left_only_count": 14038,
+    "right_only_count": 4107
+  },
+  "etymology_overlap_by_general_source_and_kind": {
+    "catvar:family_candidate": {
+      "left_count": 8030,
+      "right_count": 155998,
+      "overlap_count": 4385,
+      "union_count": 159643,
+      "left_only_count": 3645,
+      "right_only_count": 151613
+    },
+    "linguabase:family_candidate": {
+      "left_count": 71493,
+      "right_count": 155998,
+      "overlap_count": 21393,
+      "union_count": 206098,
+      "left_only_count": 50100,
+      "right_only_count": 134605
+    },
+    "morphynet:derivation": {
+      "left_count": 85977,
+      "right_count": 155998,
+      "overlap_count": 82102,
+      "union_count": 159873,
+      "left_only_count": 3875,
+      "right_only_count": 73896
+    },
+    "unimorph:derivation": {
+      "left_count": 85977,
+      "right_count": 155998,
+      "overlap_count": 82102,
+      "union_count": 159873,
+      "left_only_count": 3875,
+      "right_only_count": 73896
+    },
+    "unimorph:inflection": {
+      "left_count": 11220,
+      "right_count": 155998,
+      "overlap_count": 745,
+      "union_count": 166473,
+      "left_only_count": 10475,
+      "right_only_count": 155253
+    }
+  },
+  "interpretation": [
+    "Counts are unique normalized endpoint-form hashes, not lexical forms.",
+    "These are unreviewed candidates, not approved Boku dictionary headwords.",
+    "The Etymology-DB set includes English endpoints from its non-structural relation types; the general set includes derivation, inflection and broad-family candidates.",
+    "Form overlap does not establish relation-pair equivalence or independent evidence.",
+    "MorphyNet and UniMorph derivation form sets share lineage and must not be added as independent source coverage."
+  ]
+}

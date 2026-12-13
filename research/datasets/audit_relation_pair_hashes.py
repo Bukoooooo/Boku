@@ -12,6 +12,10 @@ from pathlib import Path
 def digest(value: str) -> str:
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
+def language_key(value):
+    raw = str(value or "unknown").strip().casefold()
+    return "en" if raw in {"en", "eng", "english"} else raw
+
 def norm_hash(endpoint):
     if not isinstance(endpoint, dict):
         return None
@@ -26,10 +30,10 @@ def pair_record(a):
     if not subject or not obj or direction == "none":
         return None
     subject_obj, object_obj = a.get("subject") or {}, a.get("object") or {}
-    subject_meta = (subject, str(subject_obj.get("language") or "unknown"),
+    subject_meta = (subject, language_key(subject_obj.get("language")),
                     sorted(subject_obj.get("source_pos") or []),
                     digest(str(subject_obj.get("sense_id"))) if subject_obj.get("sense_id") else None)
-    object_meta = (obj, str(object_obj.get("language") or "unknown"),
+    object_meta = (obj, language_key(object_obj.get("language")),
                    sorted(object_obj.get("source_pos") or []),
                    digest(str(object_obj.get("sense_id"))) if object_obj.get("sense_id") else None)
     if direction == "symmetric":

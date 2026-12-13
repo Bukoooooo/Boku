@@ -430,3 +430,6 @@ Endpoint-hash publication control: the standalone general and Etymology-DB artif
 
 
 Deterministic graph packaging: added a local-only candidate graph builder with exact deduplication, separate validation statuses, symmetric/directional edge handling, full source/license/attribution provenance, and independent-lineage counting. It requires an explicit lexical-output flag and has synthetic fixture tests only. No real graph was exported or imported; packaging remains gated by human review and license decisions.
+
+
+Latest standalone Etymology-DB preview run 49049347396 passed: 330,467 schema-valid assertions, 9,319 review items, zero schema failures, and 155,998 unique non-target English endpoint forms (hash-counted internally). Its public workflow artifact contains only aggregate preview/review files; neither candidate-form nor relation-pair hash arrays are included.

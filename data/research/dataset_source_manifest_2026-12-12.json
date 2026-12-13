@@ -518,5 +518,30 @@
       "automatic_approval": false,
       "note": "Either-endpoint scope; exact relation direction and language labels preserved. All candidates remain unreviewed."
     }
+  },
+  "cross_source_candidate_endpoint_overlap": {
+    "report": "docs/CANDIDATE_ENDPOINT_OVERLAP_2026-12-13.md",
+    "general_run_id": 49042582108,
+    "etymology_db_run_id": 49042466253,
+    "hash_algorithm": "sha256(normalized_form)",
+    "general_unique_hashes": 144163,
+    "etymology_unique_hashes": 155998,
+    "shared_hashes": 89172,
+    "union_hashes": 210989,
+    "general_only_hashes": 54991,
+    "etymology_only_hashes": 66826,
+    "single_token": {
+      "general": 129544,
+      "etymology_db": 151310,
+      "overlap": 88591,
+      "union": 192263
+    },
+    "multiword": {
+      "general": 14619,
+      "etymology_db": 4688,
+      "overlap": 581,
+      "union": 18726
+    },
+    "note": "Hash-only endpoint form coverage; no lexical forms exported. These are unreviewed candidates, not approved headwords. Form overlap does not establish relation-pair equivalence."
   }
 }

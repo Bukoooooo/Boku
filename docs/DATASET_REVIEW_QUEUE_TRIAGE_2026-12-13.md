@@ -194,3 +194,5 @@ The audit covers all 10,993 target words: 10,894 appear in core and the remainin
 
 
 The Linguabase semantic normalizer was rerun successfully in workflow run `49054718821`: 3,122,884 schema-valid assertions, zero schema failures and 27,577 locator/hash-only review items. Assertion counts were 54,393 sense labels, 1,195,453 ranked word associations, 769,764 antonym relations and 1,103,274 sense associations. The 27,577 queue records contain only dataset/version, source file, row locator, source-record hash, reason and status. No lexical forms or semantic payloads were exported. This is schema/adapter validation, not semantic truth validation.
+
+The two remaining UniMorph segmentation field-count review rows are at source locators `row:222127` and `row:222128` in `UniMorph/eng-master/eng.segmentations`. Their raw fields remain unexposed; a follow-up hash-only structural check will determine whether the issue is an empty trailing field or a genuinely malformed record.

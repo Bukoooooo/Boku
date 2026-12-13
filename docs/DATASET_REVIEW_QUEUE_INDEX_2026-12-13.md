@@ -31,3 +31,6 @@
 ## Detailed triage
 
 The aggregate queue metrics, exact duplicate-payload classifications, clue-tier outliers, MorphoSeg role conflicts, extra-val exclusion evidence, and safe-versus-human-only action boundaries are documented in [`DATASET_REVIEW_QUEUE_TRIAGE_2026-12-13.md`](DATASET_REVIEW_QUEUE_TRIAGE_2026-12-13.md). Queue counts remain overlapping scopes and are not additive.
+
+
+Etymology-DB's 29 Boku-scoped relation labels, conservative direction rules, structural group-node treatment, and unresolved `has_prefix_with_root` ambiguity are documented in `docs/ETYMOLOGY_DB_RELATION_TAXONOMY_AUDIT_2026-12-13.md`.

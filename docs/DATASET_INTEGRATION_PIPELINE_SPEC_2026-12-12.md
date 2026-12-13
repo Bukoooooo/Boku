@@ -251,3 +251,6 @@ Lineage-count interpretation: graph metrics now use `distinct_lineage_group_coun
 
 
 Source-POS identity refinement: exact graph edge identity now includes each endpoint's source POS tags as well as Boku POS. Assertions with different source POS analyses are not silently merged; symmetric relations canonicalize the endpoint and its source POS metadata together.
+
+
+The integrated graph audit also includes validated Linguabase antonym, ranked association and sense-association assertions. `normalize_linguabase_semantics.py --jsonl` writes only `semantic_relation` assertions to a local runner file; sense-label assertions remain outside the edge graph. Duplicate-key and unmatched-sense rows remain review-only and are not emitted. The semantic JSONL is consumed by the aggregate SQLite audit and deleted before artifact upload. Only aggregate graph counts are published.

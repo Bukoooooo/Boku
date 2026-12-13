@@ -9,7 +9,17 @@ import pyarrow.parquet as pq
 from huggingface_hub import hf_hub_download
 
 REPO = "Gwizdo/Boku-Datasets"
-REVISION = "7251b0194967b607fb8126efce2d09b7c068e7ca"
+# Use the exact immutable snapshot inspected by audit_private_datasets.py.
+AUDIT_PATH = Path("dataset-audit/audit.json")
+if not AUDIT_PATH.is_file():
+    raise SystemExit("dataset-audit/audit.json is missing; run audit_private_datasets.py first.")
+with AUDIT_PATH.open(encoding="utf-8") as audit_handle:
+    audit_metadata = json.load(audit_handle)
+if audit_metadata.get("repository") != REPO:
+    raise SystemExit("The structural audit belongs to a different Hugging Face repository.")
+REVISION = audit_metadata.get("revision")
+if not REVISION:
+    raise SystemExit("The structural audit does not record a source revision.")
 TOKEN = os.environ.get("HF_TOKEN")
 if not TOKEN:
     raise SystemExit("HF_TOKEN is not configured.")

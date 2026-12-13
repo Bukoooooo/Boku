@@ -491,3 +491,9 @@ Graph input scope refinement: local JSONL now contains only graph-eligible asser
 
 
 Verified CI checkpoints: source-manifest validation, including all eight pinned licence IDs and lineage safeguards, passed in run 49055559663. Candidate graph builder tests passed in run 49055227982; aggregate graph tests and direct CLI import check passed in run 49055227973. The expanded MorphoSeg file-history audit passed in run 49054494670. The integrated graph run is being rerun with graph-only JSONL filtering and the full Linguabase semantic relation input; its output is not yet verified.
+
+
+## Additional provenance and release-gate work
+
+- Audited current public Boku third-party notices against upstream repositories for the Simple English Dictionary and top-English word-list sources. Findings and exact reviewed commits are documented in `docs/THIRD_PARTY_NOTICE_GAP_AUDIT_2026-12-13.md`. The top-English compilation has an explicit CC BY 3.0 declaration in its upstream README. The Simple English Dictionary repositories carry MIT notices, but the repackaged corpus's upstream data provenance still needs rights confirmation. No notice or licence file was changed.
+- Candidate graph metrics are being tightened to report licence-set combinations per exact edge and to call lineage groups provenance partitions, not independent evidence. This prevents misleading independence claims and helps isolate mixed-license candidate edges for legal review.

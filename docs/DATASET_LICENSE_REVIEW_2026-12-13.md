@@ -136,3 +136,18 @@ Primary evidence:
 - [Boku word metadata](https://github.com/Bukoooooo/Boku/blob/main/word-metadata.json): identifies the POS data source as WordNet 3.1.
 
 This narrows the previous release/notice concern: it is a version-label distinction in the license text, not proof of a mismatched dataset release. The formal rights-review gate is retained conservatively.
+
+
+## WordNet 3.1 registry corroboration (2026-12-13)
+
+A further version-specific check found that the NLTK data registry separately lists package id `wordnet31`, version 3.1, with Princeton's WordNet 3.1 / Copyright 2011 notice and a Princeton-style database licence declaration. The registry gives the `wordnet31.zip` package SHA-256 as `2a9e7da7d0c17ad875e4171a4d28ae17ab6969c7d67f1cf0f59d65c66d0fdd37`. This is independent corroboration that WordNet 3.1 has a version-specific 3.1/2011 notice. It does **not** establish that Boku's legacy files were generated from this exact NLTK archive.
+
+Princeton's currently surfaced official license page still presents the WordNet 3.0 license text, while the pinned `moos/wordnet-db` database files embed a 3.1/2011 notice and its root `LICENSE` remains 3.0/2006. The upstream package README identifies its data as WordNet 3.1 and points to that root file. The contradiction therefore remains an upstream packaging/documentation inconsistency, not a reason to substitute the package's MIT code licence for the database notice.
+
+**Disposition unchanged:** retain the 3.1/2011 data notice already reproduced in `THIRD_PARTY_NOTICES.md`; retain the 3.0/2006 root-file mismatch in the evidence record; keep `wordnet_db` at `release_version_reconciliation_required` pending qualified review. No licence status is upgraded and no legal clearance is inferred.
+
+Evidence:
+- NLTK data registry, `wordnet31` entry: https://github.com/nltk/nltk_data/blob/gh-pages/index.xml
+- Princeton WordNet license and commercial-use page: https://wordnet.princeton.edu/license-and-commercial-use
+- `moos/wordnet-db` README: https://github.com/moos/wordnet-db
+- `moos/wordnet-db` root LICENSE: https://github.com/moos/wordnet-db/blob/master/LICENSE

@@ -47,7 +47,7 @@
       ],
       "upstream_data_dependencies": [
         "MorphyNet English",
-        "English Wiktionary"
+        "Wiktionary"
       ]
     },
     {
@@ -360,7 +360,7 @@
         }
       },
       "upstream_data_dependencies": [
-        "English Wiktionary"
+        "Wiktionary"
       ]
     },
     {
@@ -381,7 +381,7 @@
         "Multiple analyses, self-edges and lexicalized/historical cases require review."
       ],
       "upstream_data_dependencies": [
-        "English Wiktionary"
+        "Wiktionary"
       ]
     },
     {

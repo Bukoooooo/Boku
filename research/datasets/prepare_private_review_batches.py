@@ -178,10 +178,10 @@ def main() -> int:
         for path, batch in zip(planned, batches):
             with path.open("x", encoding="utf-8") as handle:
                 for item in batch["items"]:
-                    handle.write(json.dumps(item, sort_keys=True) + "\\n")
+                    handle.write(json.dumps(item, sort_keys=True) + "\n")
         with manifest_path.open("x", encoding="utf-8") as handle:
             json.dump(manifest, handle, indent=2, sort_keys=True)
-            handle.write("\\n")
+            handle.write("\n")
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     print(json.dumps(manifest, indent=2, sort_keys=True))

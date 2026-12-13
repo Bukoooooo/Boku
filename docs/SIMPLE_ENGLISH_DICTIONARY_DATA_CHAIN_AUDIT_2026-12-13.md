@@ -86,3 +86,12 @@ A fresh read of the pinned repackaging README exposed the exact external locator
 The README presents Stack Overflow only as the context for the Dropbox upload ("c/o Stack Overflow"). The link is not itself a dataset licence or a primary declaration of authorship. The current public lookup did not return a verifiable answer body for that exact Stack Overflow answer ID, so this audit does not infer what it contains or treat it as corroboration. The Dropbox URL identifies an archive locator, but a locator alone does not establish the archive's creator, edition, date, contents integrity, or redistribution terms. The archive's original data source and rights chain therefore remain unresolved.
 
 Follow-up evidence should prioritize an independently verifiable copy/hash and metadata for the exact `data.7z` archive, plus a primary statement or original licence from the corpus creator/rightsholder. If the archive cannot be obtained and matched to the files in the Tushar repository, document that gap rather than treating the two repositories' MIT files as sufficient evidence.
+
+
+## Independent public reference to the same Dropbox archive (2026-12-13)
+
+A separate Stack Overflow answer (question 66639014, answer 66715411) independently links the exact Dropbox URL recorded in the Tushar generator and Simple English Dictionary README. It describes the archive as the Tushar dictionary data and reproduces the entry structure at a high level. This corroborates that the Dropbox URL was publicly circulated as the Tushar dictionary download, but it is not the exact Stack Overflow answer ID cited by the Simple English Dictionary README (54982015), and it does not identify the original corpus creator, source edition, or data licence. It is secondary provenance evidence only.
+
+The public lookup attempted to open both the exact Dropbox URL and the README-cited Stack Overflow answer URL, but this research interface returned an inaccessible/internal-error response for each. That result is a limitation of this lookup path, not proof that either URL is unavailable to ordinary users. No archive bytes were obtained, no checksum or archive inventory was established, and no claim is made about the archive's current availability or contents. Keep the Dropbox-origin corpus at `data_chain_rights_confirmation_required`.
+
+Evidence: [independent Stack Overflow answer 66715411](https://stackoverflow.com/a/66715411); [exact Dropbox archive locator](https://www.dropbox.com/s/qjdgnf6npiqymgs/data.7z?dl=1).

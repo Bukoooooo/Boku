@@ -19,6 +19,7 @@ try:
 except ModuleNotFoundError:
     from etymology_release_integrity import (
         EXPECTED_SHA256, EXPECTED_BYTES, verify_download, normalize_label,
+        is_structural_group_node, has_missing_nonstructural_related_endpoint,
     )
 PARQUET_URL = "https://1drv.ms/u/s!AtpEocFNRNBWhhP6w5D9XfdtPH9I?e=jWRwnI"
 def norm(x):

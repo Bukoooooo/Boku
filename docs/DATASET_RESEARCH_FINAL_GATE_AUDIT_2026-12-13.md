@@ -57,7 +57,7 @@ The local lexical graph builder and aggregate graph auditor now reject output pa
 
 ## Private decision JSON ambiguity safeguard (2026-12-13)
 
-The private decision validator now rejects duplicate JSON object keys rather than silently accepting the last occurrence, which could otherwise make a review disposition ambiguous. The end-to-end test verifies duplicate-key records are counted as invalid without echoing their values into stdout, stderr or the aggregate summary. Workflow 49071274958 passed all 13 validator tests. This validates the private review-record format; it does not validate the truth of any decision.
+The private decision validator now rejects duplicate JSON object keys rather than silently accepting the last occurrence, which could otherwise make a review disposition ambiguous. The end-to-end test verifies duplicate-key records are counted as invalid without echoing their values into stdout, stderr or the aggregate summary. Workflow 49071808033 passed all 14 validator tests, including a nested-object duplicate-key fixture. This validates the private review-record format; it does not validate the truth of any decision.
 
 
 ## Hash-audit output preservation (2026-12-13)

@@ -111,9 +111,12 @@
         "The pinned upstream LICENSE.md says the code is licensed under MIT; do not assume this automatically licenses the separately described Brown-derived wordlists.",
         "The upstream README says wordlists are taken from the Brown Corpus and syllable counts are taken from CMU Pronouncing Dictionary pronunciations.",
         "The Brown Corpus Manual records restrictions on copying corpus tapes and on reproducing corpus samples; the rights applicable to the extracted POS wordlists require qualified confirmation.",
-        "The active Boku notice now distinguishes the MIT code licence from the unresolved wordlist-data rights. Retain the source attribution and keep redistribution gated."
+        "The active Boku notice now distinguishes the MIT code licence from the unresolved wordlist-data rights. Retain the source attribution and keep redistribution gated.",
+        "The pinned generator confirms two upstream data inputs: Brown Corpus tagged words for POS and CMU pronunciations through the unpinned pronouncing package. The generator does not pin dependency versions or a CMUdict file revision. Brown-derived wordlist data rights remain unresolved independently of the MIT code licence."
       ],
-      "notice_status": "present"
+      "notice_status": "present",
+      "generation_script": "https://github.com/mewo2/syllpos/blob/768ded57432b8f1724fa42f7b851b73bcfbf7456/generate.py",
+      "generation_evidence": "Pinned generate.py imports nltk.corpus.brown and pronouncing, calls pronouncing.init_cmu(), uses pronouncing.pronunciations for syllable counts, and uses brown.tagged_words() for POS-tagged forms. The repository has no dependency lockfile or explicit versions for NLTK, the Brown corpus package, or pronouncing; exact generation inputs and dependency versions are therefore not fully reproducible from this snapshot."
     },
     {
       "id": "wordnet_db",

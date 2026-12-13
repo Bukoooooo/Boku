@@ -6,6 +6,7 @@ on:
       - research/dataset-integration-2026-12-12
     paths:
       - "data/research/legacy_third_party_source_manifest_2026-12-13.json"
+      - "THIRD_PARTY_NOTICES.md"
       - "research/datasets/validate_legacy_source_manifest.py"
       - "research/datasets/test_legacy_source_manifest.py"
       - ".github/workflows/legacy-source-manifest-validation.yml"

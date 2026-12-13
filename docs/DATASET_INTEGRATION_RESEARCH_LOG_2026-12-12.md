@@ -900,3 +900,8 @@ This establishes a historically available CMU-bearing package candidate that pre
 Evidence: [syllpos pinned generator](https://github.com/mewo2/syllpos/blob/768ded57432b8f1724fa42f7b851b73bcfbf7456/generate.py), [syllpos pinned commit metadata](https://api.github.com/repos/mewo2/syllpos/commits/768ded57432b8f1724fa42f7b851b73bcfbf7456), [PyPI pronouncing 0.1.2](https://pypi.org/project/pronouncing/0.1.2/), and [pronouncing release history](https://pronouncing.readthedocs.io/en/latest/history.html).
 
 No rights status changed. No raw corpus payload, private lexical record, production vocabulary, main branch, merge, rebase or deployment changed.
+
+
+## WordNet cross-document summary consistency correction (2026-12-14)
+
+A final-synthesis check found that the research synthesis executive summary and the register-reconciliation summary still repeated an older interpretation that Princeton's published WordNet 3.0 license text supported an intentional pairing with WordNet 3.1 data. Corrected both current summaries to match the later source-chain finding: the pinned `moos/wordnet-db` package identifies WordNet 3.1 data and embeds the 3.1/2011 notice in eight of nine database/index files, while its root LICENSE is headed WordNet 3.0/2006. The separate NLTK `wordnet31` registry corroborates the 3.1 notice but does not prove Boku's historical archive. Keep `wordnet_db` at `release_version_reconciliation_required` pending qualified review. Older dated passages remain historical evidence of the superseded interpretation, not current disposition. No rights status changed.

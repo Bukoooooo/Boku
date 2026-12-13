@@ -375,3 +375,23 @@ The research branch comparison is now 414 commits ahead and four commits behind 
 
 
 - Cross-source endpoint comparison: general normalization and Etymology-DB previews contain 210,989 unique non-target English endpoint-form hashes combined, with 89,172 overlapping hashes. The sets contain 192,263 single-token and 18,726 multiword forms. This is hash-only candidate coverage, not approved headwords; form overlap does not prove relation-pair equivalence.
+
+
+## 2026-12-13 continuation: relation-pair reconciliation pipeline
+
+Implemented on this research branch only:
+
+- Added language-aware SHA-256 pair fingerprints to the shared relation-pair helper. Symmetric relations canonicalize endpoint metadata together with deterministic tie-breaking.
+- General dataset normalization now emits `dataset-audit/relation-pair-hashes.json`, grouped by source and lineage, with typed-pair and endpoint-pair hashes only.
+- Etymology-DB normalization now emits `etymology-db-normalization/relation-pair-hashes.json`. It includes only explicitly English-to-English pairs for comparison with the English morphology datasets; non-English endpoint rows remain in the existing normalized assertions and aggregate review process.
+- Added an artifact comparator reporting cross-source pair overlaps among general datasets and between each general dataset and Etymology-DB.
+- Added unit tests and CI workflows for pair hashing and artifact reconciliation. Latest observed test runs for both test suites completed successfully.
+- Added a manual GitHub Actions workflow to download the two completed normalization artifacts and produce a hash-only reconciliation report.
+- Updated the relation-pair contract with language policy, interpretation limits, and execution instructions.
+
+Verification state at this checkpoint:
+- General normalizer schema-validation step passed; full private Hugging Face normalization was still running.
+- Etymology-DB schema/adapter self-test passed; full upstream download and normalization was still running.
+- Earlier Etymology-DB attempt failed because the helper import assumed the repository root was on `sys.path`. The normalizer now has a script-directory fallback, and a fresh run was queued.
+- Do not treat the pair-level overlap analysis as complete until both current normalization workflows finish successfully and the artifact reconciliation workflow is run.
+- No lexical forms or raw assertions are written to the new pair-hash artifacts. No production dictionary or `main` branch changes were made.

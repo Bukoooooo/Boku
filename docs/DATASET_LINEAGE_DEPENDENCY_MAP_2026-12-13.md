@@ -39,3 +39,19 @@ This map separates direct export lineage from shared upstream corpus dependency.
 7. Etymology-DB relations remain historical/etymological unless a specific modern morphological interpretation is independently validated.
 
 The machine-readable source manifest contains the per-source dependency declarations. The source-manifest validator enforces the feature-specific UniMorph lineage map and shared Wiktionary dependency declarations. No evidence count in this map authorizes automatic approval or production import.
+
+
+## Candidate graph inclusion by dataset
+
+| Dataset | Graph-eligible assertion kinds | Separate resources or exclusions |
+|---|---|---|
+| CatVar | None in the current local graph input | Family/POS candidates remain in internal hash-only overlap analysis; OSL-1.1 gate blocks lexical JSONL. |
+| Fixie | Derivation only if represented by a derivation assertion | Segmentation and morpheme-entry resources remain separate; Fixie derivation evidence shares MorphyNet lineage. |
+| Etymology-DB | `etymology` | Structural `group_*` nodes and incomplete endpoints are skipped as edges; historical relations remain distinct. |
+| Linguabase | `family_candidate`, `semantic_relation` | Lexical definitions and standalone sense labels are not graph edges; clue/grouping resources remain separately gated. |
+| MorphoSeg | None | Segmentation and role analyses remain separate; extra `val` file is excluded. |
+| MorphyNet | `derivation` | Direct English derivation candidate edges. |
+| Open English WordNet | `semantic_relation` | Sense-linked semantic edges; not morphology. |
+| UniMorph | `derivation`, `inflection` | Segmentation and morpheme-entry resources remain separate; derivation uses shared MorphyNet lineage. |
+
+The graph-only JSONL filter enforces these assertion-kind boundaries. It does not delete or discard the excluded resources from their dedicated normalization, segmentation, clue, or review pipelines.

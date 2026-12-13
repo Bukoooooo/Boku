@@ -392,3 +392,23 @@ The eight research datasets remain separately governed by their source-specific 
 The active `THIRD_PARTY_NOTICES.md` now states explicitly that the pinned syllpos generator has two distinct data paths: `brown.tagged_words()` supplies Brown-derived POS forms, while `pronouncing.init_cmu()` / `pronouncing.pronunciations` supplies CMU-derived syllable counts. The syllpos repository does not pin either the NLTK/Brown corpus archive or the `pronouncing` package version. PyPI `pronouncing` 0.1.2 remains a historically plausible CMU-bearing candidate only, not a confirmed installed dependency. This is separate from the pysyllables generator's directly pinned CMUdict 0.7b input.
 
 The notice now also distinguishes the MIT licence for syllpos code from the rights position for extracted Brown data, records the Brown Corpus Manual's Form C copyright/permission statement and the current NLTK registry's non-commercial declaration, and retains `data_chain_rights_confirmation_required` for Brown-derived POS data. CMU-derived syllable counts remain a separate lineage. No rights status was upgraded and no dataset was cleared for redistribution.
+
+
+## Research-dataset attribution coverage expansion (2026-12-14)
+
+The root `THIRD_PARTY_NOTICES.md` now has a separate research-dataset attribution section for MorphyNet English, UniMorph English, Fixie, MorphoSeg English, Etymology-DB, Open English WordNet, Linguabase and CatVar. This supplements rather than replaces the seven legacy-source notices above.
+
+The additions preserve these boundaries:
+
+- MorphyNet, UniMorph derivation reformat and Fixie share the MorphyNet derivation lineage; Fixie is a dependent segmentation/annotation resource, not an independent derivation-edge source.
+- UniMorph inflection and segmentation remain separate feature lineages.
+- MorphoSeg English and Etymology-DB remain separate Wiktionary-derived partitions with distinct datasets and uses.
+- Open English WordNet's README identifies both Princeton WordNet and Taboo WordNet as incorporated material. Its CC BY 4.0 notice is not treated as replacing applicable upstream notices.
+- Linguabase's CC0 declaration is recorded alongside the unresolved table-level provenance of third-party inputs.
+- CatVar is named for provenance transparency only and is explicitly marked withheld, not distributable.
+
+Source links were checked against upstream public materials. Fixie's dataset page explicitly requests credit to Fixie and MorphyNet; MorphoSeg's dataset card requests credit to both the processed dataset and its Zenodo source; UniMorph's English README declares Wikipedia as source and CC BY-SA 3.0; Etymology-DB separates CC BY-SA 3.0 data from Apache 2.0 code; OEWN's README states CC BY 4.0 and identifies Princeton WordNet and Taboo WordNet material; Linguabase's current dataset documentation declares CC0 1.0.
+
+Two exact source-revision gaps remain explicit in the notices: the MorphyNet and UniMorph English revisions corresponding to Boku's private snapshot are not yet pinned. No commit was inferred from current upstream repository history. The MorphyNet/CogNet enrichment question, the Linguabase upstream-source question, MorphoSeg source-assets rights, and all other open legal gates remain unresolved.
+
+This closes a documentation-coverage task only. It does not change any manifest rights status, establish licence compatibility, approve redistribution, or authorize production import. No private dataset payload or production vocabulary was changed.

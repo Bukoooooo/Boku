@@ -246,6 +246,10 @@ test('homepage shows only the active WordCard and history until search or catego
   assert.ok(browse.classList.contains('hidden'), 'browse results must be hidden on the homepage');
   assert.equal(document.querySelectorAll('#wordList .word-card').length, 0, 'the homepage must not render a vocabulary listing');
   assert.ok(document.querySelector('#featuredWordCard .word-card'), 'the active WordCard remains on the homepage');
+  assert.equal(document.querySelector('#featuredWordGroup').textContent, 'Group 1');
+  assert.equal(document.querySelector('#featuredWordCategory').textContent, 'Foundations');
+  assert.equal(document.querySelector('.featured-word-heading strong').textContent.includes('Your active WordCard'), false);
+  assert.equal(document.querySelector('#featuredWordCard .word-card .tag'), null, 'group labels should not be repeated inside the WordCard');
   assert.ok(document.querySelector('#wordHistoryPanel'), 'viewing history remains directly below the active card');
 
   const filter = document.querySelector('#filter');
@@ -261,6 +265,8 @@ test('homepage shows only the active WordCard and history until search or catego
   listedWord.click();
   const selectedAfter = document.querySelector('#featuredWordCard .word').textContent.trim().toLowerCase();
   assert.equal(selectedAfter, targetWord, 'clicking a category word must replace the active WordCard');
+  assert.equal(document.querySelector('#featuredWordGroup').textContent, 'Group 1');
+  assert.equal(document.querySelector('#featuredWordCategory').textContent, 'Foundations');
   assert.ok(!document.querySelector('#wordHomeView').classList.contains('hidden'), 'opening a listed word should return to the homepage');
   assert.ok(browse.classList.contains('hidden'), 'the results view should close after opening a word');
   if (selectedBefore !== selectedAfter) {

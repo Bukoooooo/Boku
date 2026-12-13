@@ -761,3 +761,8 @@ A follow-up security review found that the initial batcher accepted duplicate JS
 ## Distribution-model decision brief prepared (2026-12-13)
 
 Prepared `docs/DATASET_DISTRIBUTION_MODEL_DECISION_BRIEF_2026-12-13.md` and linked it from the human decision register. It compares bundled offline data, served data, internal/research-only use and downloadable source-partitioned packages. The brief records the actual blockers (CC BY-SA characterization, CatVar OSL 1.1, Dropbox-origin Simple English corpus rights, WordNet release mismatch, and editorial approval) and recommends keeping the current research-only boundary until an owner-selected model and qualified rights review are in place. No distribution model was selected on the owner's behalf, and no licence, export, website, merge or production setting was changed. This is decision preparation, not rights clearance.
+
+
+## Private decision-summary output hardening (2026-12-13)
+
+The private human-review decision validator now refuses to overwrite any existing summary destination, including symlink destinations, and uses temporary-file staging plus atomic no-overwrite publication. This closes a gap where a user could accidentally replace an unrelated existing file with aggregate output. The shared output-path guard also protects the private decisions input and schema from direct, symlink and hard-link aliases. Dedicated workflow [49082086451](https://github.com/Bukoooooo/Boku/actions/runs/49082086451) passed all 16 tests, including existing-output and symlink-target preservation. No private decision files were processed, and no review decisions were created. This is tooling hardening only; overall research completion remains **80%**.

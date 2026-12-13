@@ -524,3 +524,6 @@ WordNet notice review was sharpened: `moos/wordnet-db` README identifies the bun
 
 
 The remaining owner/legal and private-source decisions are now consolidated into `docs/DATASET_HUMAN_REVIEW_ACTION_REGISTER_2026-12-13.md`, prioritized into rights/distribution gates, source-content/linguistic review, and product-integration decisions. It lists explicit evidence, resolution criteria and blocked release areas; it does not mark any unresolved item as approved.
+
+
+Additional definition-quality audit prepared: the general normalizer currently withholds every row for a target word with a repeated definition word key (2,639 core keys and 117 full-fallback keys). A new hash-only audit distinguishes exact repeated definition text, normalization-equivalent variants, and multiple distinct definitions, because multiple definitions may represent separate senses rather than conflicts. Its pure logic tests and CLI syntax check passed in run 49056909402. The private-data audit workflow will be run after the integrated graph pass to avoid competing downloads.

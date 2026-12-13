@@ -60,12 +60,13 @@
       "reviewed_revision": "e1950ac306975f5d197bca7ad5ed9b0c680b0fb2",
       "license": "MIT",
       "copyright": "Copyright (c) 2019 Vikram Oberoi",
-      "license_evidence": "Root MIT licence and existing Boku notice.",
+      "license_evidence": "Pinned README describes an in-memory syllable dictionary derived from CMU Pronouncing Dictionary. Its pinned generation script downloads cmudict-0.7b from Alexir/CMUdict/master, then counts lexical stress markers. This is not evidence that the separately pinned cmusphinx repository revision was the exact generator input. MIT applies to pysyllables package code; the CMU file-level notice applies to pronunciation-derived data.",
       "use_in_boku": "Syllable-count implementation and data package",
       "rights_status": "notice_present",
       "notes": [
         "pysyllables describes its syllable dictionary as derived from CMU Pronouncing Dictionary.",
-        "CMU's separate redistribution notice must accompany the CMU-derived dictionary data."
+        "CMU's separate redistribution notice must accompany the CMU-derived dictionary data.",
+        "The pinned generation script uses a mutable Alexir/CMUdict master URL. The historical file-level input is pinned in the cmudict source record; future regeneration should pin a commit."
       ],
       "notice_status": "present"
     },
@@ -77,14 +78,24 @@
       "license": "Carnegie Mellon University redistribution licence (custom terms)",
       "license_uri": "https://github.com/cmusphinx/cmudict/blob/master/LICENSE",
       "copyright": "Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.",
-      "license_evidence": "Upstream LICENSE file verified.",
+      "license_evidence": "The actual pysyllables generation input is Alexir/CMUdict cmudict-0.7b at the pinned historical file revision recorded in generator_input. Its file header identifies Carnegie Mellon University copyright and reproduces CMU source/binary redistribution conditions. The Alexir repository's separate root LICENSE is BSD-3-Clause; that repository-level licence is not substituted for the embedded CMU data-file terms. The separately pinned cmusphinx repository remains canonical upstream context, not the direct URL used by pysyllables' script.",
       "use_in_boku": "Upstream source for syllable dictionary used by pysyllables",
       "rights_status": "notice_present",
       "notes": [
         "Include CMU copyright, conditions and disclaimer in third-party notices.",
-        "Proposed full notice drafted in docs/THIRD_PARTY_NOTICES_PROPOSED_ADDITIONS_2026-12-13.md."
+        "Proposed full notice drafted in docs/THIRD_PARTY_NOTICES_PROPOSED_ADDITIONS_2026-12-13.md.",
+        "Direct generator input verified: Alexir/CMUdict cmudict-0.7b, file revision 19b353184ea5fe46ba8b833e7ed2cd7e1d0bf9fa, blob 7efeb18b5bd77083f7b0db67f9133f3fbac453eb. The pysyllables script URL itself points to mutable master."
       ],
-      "notice_status": "present"
+      "notice_status": "present",
+      "generator_input": {
+        "repository": "https://github.com/Alexir/CMUdict",
+        "revision": "19b353184ea5fe46ba8b833e7ed2cd7e1d0bf9fa",
+        "path": "cmudict-0.7b",
+        "blob_sha": "7efeb18b5bd77083f7b0db67f9133f3fbac453eb",
+        "generation_script": "https://github.com/voberoi/pysyllables/blob/e1950ac306975f5d197bca7ad5ed9b0c680b0fb2/scripts/download_syllable_counts.sh",
+        "generation_script_input": "https://raw.githubusercontent.com/Alexir/CMUdict/master/cmudict-0.7b",
+        "evidence": "The pinned pysyllables script downloads this path. The reviewed historical file header carries Carnegie Mellon copyright and CMU source/binary redistribution conditions. Alexir repository-level LICENSE is a separate BSD-3-Clause file and is not substituted for the dictionary file's embedded CMU terms."
+      }
     },
     {
       "id": "syllpos",

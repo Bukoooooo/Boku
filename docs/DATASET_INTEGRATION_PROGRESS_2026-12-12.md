@@ -648,3 +648,6 @@ The updated Linguabase semantic normalizer completed its standalone pinned-sourc
 The updated source manifest records the semantic, clue and group-resource preview metrics and now validates the count arithmetic and privacy/review gates in CI (run 49063623590, success). The integrated graph rerun [49061565381](https://github.com/Bukoooooo/Boku/actions/runs/49061565381) remains a separate pending verification step; its previous graph baseline must not be presented as the final graph for the duplicate-preservation policy.
 
 Current research completion estimate: **73%**. This remains a planning estimate. Integrated graph verification, final cross-dataset comparison refresh, consolidated reporting, and human/legal/content decisions remain outstanding.
+
+
+MorphoSeg source-manifest validation run `49063772977` passed after pinning the historical `val` file's exact upstream SHA-256, commit, path and current-config exclusion status. The manifest now requires the historical file to remain separate and unexported until its role is clarified.

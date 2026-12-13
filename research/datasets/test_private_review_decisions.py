@@ -1,35 +1,13 @@
 import copy
+import json
 import unittest
+from pathlib import Path
 from datetime import datetime, timezone
 
 from research.datasets.validate_private_review_decisions import validate_decisions
 
 
-SCHEMA = {
-    "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "type": "object",
-    "additionalProperties": False,
-    "required": [
-        "dataset_id", "dataset_version", "source_file", "source_record_locator",
-        "source_record_hash", "status", "reason_code", "reviewer_role",
-        "rationale", "evidence_ref", "reviewed_at_utc", "policy_version"
-    ],
-    "properties": {
-        "dataset_id": {"type": "string", "minLength": 1},
-        "dataset_version": {"type": "string", "minLength": 1},
-        "source_file": {"type": "string", "minLength": 1},
-        "source_record_locator": {"type": "string", "minLength": 1},
-        "source_record_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-        "status": {"enum": ["accepted", "rejected", "needs_more_evidence", "not_applicable"]},
-        "reason_code": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9_.-]{1,63}$"},
-        "reviewer_role": {"enum": ["project_owner", "linguistic_reviewer", "editorial_reviewer", "rights_reviewer", "audience_reviewer", "technical_reviewer", "source_maintainer", "other"]},
-        "rationale": {"type": "string", "minLength": 1},
-        "evidence_ref": {"type": "string", "minLength": 1},
-        "reviewed_at_utc": {"type": "string", "format": "date-time"},
-        "policy_version": {"type": "string", "minLength": 1},
-        "batch_id": {"type": "string"}
-    }
-}
+SCHEMA = json.loads(Path("schemas/human-review-decision.schema.json").read_text(encoding="utf-8"))
 
 
 def valid_record():

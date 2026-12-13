@@ -595,3 +595,6 @@ Linguabase clue-bundle normalization preview run 49059699482 passed with zero sc
 
 
 Linguabase semantic normalization reference run `49054718821` passed with zero schema failures and 27,577 locator/hash review items. It emitted 769,764 antonym, 1,195,453 ranked-association, 1,103,274 sense-association and 54,393 sense-label assertions. Duplicate source-key rows and unmatched/ambiguous sense joins remain represented in the review queue; the current integrated run has passed the semantic normalization step and is aggregating the combined graph. These counts are a prior standalone checkpoint, not a substitute for the current integrated report.
+
+
+Group-resource normalizer fixture CI passed in run 49060866993, including distinct membership tiers, CSV parsing, invalid member handling, count-mismatch handling, opposite-topic roles and duplicate topic row identity. The private source preview remains in progress; its artifact will contain only aggregate counts and locator/hash review items.

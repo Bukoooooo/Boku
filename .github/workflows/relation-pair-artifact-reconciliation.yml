@@ -12,6 +12,8 @@ on:
       - "research/datasets/source_export_policy.py"
       - "research/datasets/normalize_etymology_db.py"
       - "research/datasets/normalize_linguabase_semantics.py"
+      - "research/datasets/semantic_review_policy.py"
+      - "research/datasets/test_semantic_review_policy.py"
       - "research/datasets/audit_relation_pair_hashes.py"
       - "research/datasets/compare_relation_pair_artifacts.py"
       - "research/datasets/compare_candidate_endpoint_hashes.py"
@@ -52,6 +54,7 @@ jobs:
           python -m unittest research.datasets.test_candidate_endpoint_hashes -v
           python -m unittest research.datasets.test_candidate_graph_aggregate -v
           python -m unittest research.datasets.test_normalizer_jsonl_export_policy -v
+          python -m unittest research.datasets.test_semantic_review_policy -v
           python -m unittest research.datasets.test_linguabase_definition_policy -v
       - name: Normalize private general datasets locally
         env:

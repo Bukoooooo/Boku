@@ -116,3 +116,62 @@ Reviewed source revision: b7585f32cee8e140001054ad5b0bbf373245c360
 The upstream README states that the compilation is licensed under the Creative Commons Attribution 3.0 Unported License (CC BY 3.0): https://creativecommons.org/licenses/by/3.0/
 
 Boku uses a derived frequency ordering. This notice does not claim ownership of the underlying Google Books Ngram data.
+
+
+6. Simple English Dictionary repository
+
+Source: https://github.com/nightblade9/simple-english-dictionary
+Reviewed revision: f862723761f803c1f4dbc9ac1e632a07dbcc8255
+
+Copyright (c) 2021 nightblade9
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+7. Tushar Dictionary repository
+
+The Simple English Dictionary README identifies this repository as the source of its JSON data files.
+
+Source: https://github.com/tusharlock10/Dictionary
+Reviewed revision: feb3a96c0c32c82bf24d633f628e18839d88a3e6
+
+Copyright (c) 2019 Tushar Jain
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+Data provenance caveat: the Simple English Dictionary README says its JSON files were repackaged from Tushar Dictionary files uploaded to Dropbox. These repository-level notices reproduce the MIT notices published by both repositories. They do not independently establish the copyright provenance or redistribution rights of every underlying dictionary entry. That corpus-rights question remains open and must be resolved before redistribution is treated as cleared.

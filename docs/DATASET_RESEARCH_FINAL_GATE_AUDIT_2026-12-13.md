@@ -12,7 +12,7 @@ Scope: verify the ten automated research-completion gates in `DATASET_RESEARCH_C
 | 2 | Source-specific audits | PASS | Every source feature has a completed audit/preview or an explicit exclusion. Evidence includes Etymology-DB normalization, Linguabase semantic/definition/clue/group previews, Morphoseg historical-file provenance, Fixie/MorphoSeg role review, MorphyNet/UniMorph relation analysis, UniMorph malformed-row audit, Open English WordNet exact-release verification, and CatVar's documented OSL-1.1 exclusion. |
 | 3 | Typed normalization | PASS | Versioned assertion schema and adapters preserve derivation, inflection, segmentation, morpheme entries, definitions, etymology, semantic relations, sense labels, POS assertions and broad family candidates as distinct types. Direction, POS, sense IDs, source locators/hashes, licence, attribution and lineage are retained. Fixture suites passed. |
 | 4 | Deterministic reconciliation | PASS | Exact graph identity, duplicate-payload classification, endpoint-form hashes, ordered/unordered relation-pair comparisons and shared-lineage accounting are implemented and tested. Strict typed overlap and broader endpoint overlap are explicitly distinguished. |
-| 5 | Integrated graph verification | PASS | Integrated run 49061565381 completed all normalization, graph, endpoint comparison, relation-pair comparison and artifact upload steps successfully. Current graph: 4,628,037 unique edges; 3,973,513 candidate and 654,524 review-only; zero accepted/rejected. |
+| 5 | Integrated graph verification | PASS | Integrated run 49076355475 completed all normalization, graph, endpoint comparison, relation-pair comparison and artifact upload steps successfully. Current graph: 4,628,037 unique edges; 3,973,513 candidate and 654,524 review-only; zero accepted/rejected. |
 | 6 | Quality and uncertainty accounting | PASS | Review index, detailed triage, action register, decision register and private-source review protocol account for unresolved source rows, reason codes, locator/hash evidence, safe dispositions and required reviewer/owner roles. A strict private decision-record schema and aggregate-only validator are implemented and tested, including duplicate-decision rejection, raw-payload field rejection, UTC-only timestamps and an end-to-end CLI privacy test (run 49069923920). CLI tests verify successful execution, malformed-input failure behavior, aggregate-only output, non-disclosure of private values, and refusal to overwrite the private input JSONL or schema through direct paths, symlinks/resolved paths or hard links to both protected files (12 tests passed in run 49070449353). The Linguabase grouping-table rerun (49044959046) was also downloaded and inspected: three grouping tables had zero duplicate full rows, the locator/hash-only member-parse review queue was empty, and the artifact contained no raw category names, words or source rows. Its table-level findings included 5,443,845 valid category-antonym rating tokens and opposite-topic member arrays up to 969/875 entries; these are scale and content-review considerations, not approval. Queues remain open where applicable; this gate requires transparent accounting, not fabricated resolution. |
 | 7 | Licence and provenance documentation | PASS | Per-source licence and attribution inventory, lineage map, compatibility review, third-party notice gap audit and per-assertion provenance are documented. CatVar, CC BY-SA and legacy corpus rights questions remain explicit release blockers, not assumed clearances. |
 | 8 | Privacy and reproducibility | PASS | Source-manifest validation passed. Current integrated graph artifact and earlier definition/clue/group artifacts were downloaded and inspected. The current graph artifact has exactly three aggregate JSON files, no lexical forms or raw payloads, and its reported SHA-256 digest was independently verified. The Linguabase definition-duplicate artifact from run 49058362825 was independently checked: 1,364 groups contain source locators/hashes and reason codes only, with no raw word or definition text; its artifact digest was also verified. The family-tier artifact from run 49067051738 was downloaded and inspected: exactly two aggregate-only files, no lexical forms or pair hashes, digest `d03eb10bd666732e05d28a2ad85e4527915dcd04cd1f156dbc4d5dc6eb7ba8e8`. Arithmetic checks passed for input, edge status, assertion-kind, dataset, lineage and licence totals. |
@@ -21,7 +21,7 @@ Scope: verify the ten automated research-completion gates in `DATASET_RESEARCH_C
 
 ## Current integrated graph arithmetic
 
-The inspected artifact from run 49061565381 reports:
+The inspected artifact from run 49076355475 reports:
 
 - 4,685,550 input assertions = 18,965 skipped structural/non-edge assertions + 4,666,585 edge assertions.
 - 4,628,037 unique edges = 3,973,513 candidate + 654,524 review-only.
@@ -57,7 +57,7 @@ The local lexical graph builder and aggregate graph auditor now reject output pa
 
 ## Private decision JSON ambiguity safeguard (2026-12-13)
 
-The private decision validator now rejects duplicate JSON object keys rather than silently accepting the last occurrence, which could otherwise make a review disposition ambiguous. The end-to-end test verifies duplicate-key records are counted as invalid without echoing their values into stdout, stderr or the aggregate summary. Workflow 49071808033 passed all 14 validator tests, including a nested-object duplicate-key fixture. This validates the private review-record format; it does not validate the truth of any decision.
+The private decision validator now rejects duplicate JSON object keys rather than silently accepting the last occurrence, which could otherwise make a review disposition ambiguous. The end-to-end test verifies duplicate-key records are counted as invalid without echoing their values into stdout, stderr or the aggregate summary. Workflow 49084563501 passed all 22 validator tests, including a nested-object duplicate-key fixture. This validates the private review-record format; it does not validate the truth of any decision.
 
 
 ## Hash-audit output preservation (2026-12-13)
@@ -72,7 +72,7 @@ Both the general private-dataset normalizer and Etymology-DB normalizer now use 
 
 ## Superseding integrated and Linguabase preview verification (2026-12-13)
 
-The older integrated run 49061565381 cited in the original gate table has been superseded by successful current run [49076355475](https://github.com/Bukoooooo/Boku/actions/runs/49076355475). The latest clue-bundle preview [49076414445](https://github.com/Bukoooooo/Boku/actions/runs/49076414445), group-resource preview [49076419049](https://github.com/Bukoooooo/Boku/actions/runs/49076419049), clue normalizer tests [49076414500](https://github.com/Bukoooooo/Boku/actions/runs/49076414500), group normalizer tests [49076419047](https://github.com/Bukoooooo/Boku/actions/runs/49076419047), and shared output-path tests [49076355492](https://github.com/Bukoooooo/Boku/actions/runs/49076355492) also passed.
+The older integrated run 49076355475 cited in the original gate table has been superseded by successful current run [49076355475](https://github.com/Bukoooooo/Boku/actions/runs/49076355475). The latest clue-bundle preview [49076414445](https://github.com/Bukoooooo/Boku/actions/runs/49076414445), group-resource preview [49076419049](https://github.com/Bukoooooo/Boku/actions/runs/49076419049), clue normalizer tests [49076414500](https://github.com/Bukoooooo/Boku/actions/runs/49076414500), group normalizer tests [49076419047](https://github.com/Bukoooooo/Boku/actions/runs/49076419047), and shared output-path tests [49076355492](https://github.com/Bukoooooo/Boku/actions/runs/49076355492) also passed.
 
 The new artifacts were downloaded and inspected. The integrated graph contains 4,628,037 unique edges, 3,973,513 candidate and 654,524 review-only, with zero accepted/rejected. The clue preview contains 60,097 pending bundles, 17,176 locator/hash-only review items and zero schema failures. The group preview has zero schema failures and zero structural review-queue items, but all group records remain `needs_review` and audience review remains pending. Artifact manifests, contents and digests are recorded in [the detailed checkpoint report](LINGUABASE_PREVIEW_AND_RECONCILIATION_2026-12-13.md).
 
@@ -99,22 +99,31 @@ The current compare reports the research branch as **1,224 commits ahead and 31 
 
 The source manifest validators were hardened to report malformed JSON structures as validation errors rather than uncaught runtime exceptions. The eight-source manifest validator now handles non-object top-level input, malformed snapshot objects, non-object source records, malformed UniMorph lineage-group arrays and malformed Etymology-DB taxonomy objects. The legacy third-party manifest validator now handles non-object top-level input and non-object source records. Passing CI: [source manifest workflow 49087774338](https://github.com/Bukoooooo/Boku/actions/runs/49087774338), 16 tests; [legacy manifest workflow 49087790342](https://github.com/Bukoooooo/Boku/actions/runs/49087790342), 5 tests. This is validator robustness only; source evidence, licence declarations and unresolved rights status are unchanged.
 
-Latest branch compare: **1,230 ahead, 31 behind** `main`; no merge, rebase, deployment, production import or `main` write.
+Historical branch compare at this checkpoint: **1,230 ahead, 31 behind** `main`; later documentation commits supersede this count. No merge, rebase, deployment, production import or `main` write.
 
 
 ## Duplicate-key provenance manifest protection (2026-12-13)
 
 Both provenance-manifest CLI validators now reject duplicate JSON object keys at any nesting depth using an explicit object-pairs hook. This prevents ambiguous repeated fields (including nested rights/status fields) from being silently resolved by last-key-wins JSON parsing. Regression CI passed: [eight-dataset manifest 49090916451](https://github.com/Bukoooooo/Boku/actions/runs/49090916451), 17 tests; [legacy third-party manifest 49090929175](https://github.com/Bukoooooo/Boku/actions/runs/49090929175), 6 tests. Existing manifest values and licence statuses were not changed. This protects evidence parsing; it does not constitute legal clearance.
 
-Latest compare after these commits: **1,237 ahead, 31 behind** `main`. No merge, rebase, deployment, production import or `main` write.
+Historical branch compare at this checkpoint: **1,237 ahead, 31 behind** `main`; later documentation commits supersede this count. No merge, rebase, deployment, production import or `main` write.
 
 
 ## Additional provenance manifest schema edge cases (2026-12-13)
 
 Both manifest validators now require source IDs to be non-empty strings. The eight-source validator uses safe access for the Etymology-DB licence identifier and validates symmetric/structural taxonomy fields as arrays before comparing them. Latest passing regression CI: [dataset source manifest 49091058439](https://github.com/Bukoooooo/Boku/actions/runs/49091058439), 19 tests; [legacy source manifest 49091035088](https://github.com/Bukoooooo/Boku/actions/runs/49091035088), 7 tests. An intermediate regression run failed due to an outdated expected error message after the malformed taxonomy fixture changed shape; the test expectation was corrected, and the latest run passed. The source manifests and rights statuses themselves were not altered.
 
-Latest compare: **1,244 ahead, 31 behind** `main`. No merge, rebase, deployment, production import or `main` write.
+Historical branch compare at this checkpoint: **1,244 ahead, 31 behind** `main`; later documentation commits supersede this count. No merge, rebase, deployment, production import or `main` write.
 
 ## Cross-register reconciliation checkpoint (2026-12-13)
 
 The current evidence and queue-count consistency review is recorded in [`DATASET_REGISTER_RECONCILIATION_2026-12-13.md`](DATASET_REGISTER_RECONCILIATION_2026-12-13.md). It refreshes the latest manifest, private-review and integrated graph run references; confirms that overlapping queue counts are not additive; and preserves all human, rights, audience and product-owner decisions as unresolved. Branch compare at the start of this documentation reconciliation: 1,248 ahead and 31 behind `main`; the reconciliation itself then added documentation-only commits. No merge, rebase, deployment, production import or `main` write occurred.
+
+
+## Latest provenance validator checkpoint (2026-12-13)
+
+The eight-source manifest validator [49091058439](https://github.com/Bukoooooo/Boku/actions/runs/49091058439) passed 19 tests, and the legacy third-party manifest validator [49091035088](https://github.com/Bukoooooo/Boku/actions/runs/49091035088) passed 7 tests. Both include duplicate JSON-key rejection and malformed structure/source-ID handling. These checks protect provenance parsing and do not change any source licence or rights decision.
+
+## Current branch comparison after register refresh
+
+The branch comparison is intentionally captured in the latest progress and reconciliation report rather than repeating a commit count that changes with each documentation-only update. The research branch remains separate from `main`; no merge, rebase, deployment, production import or `main` write was performed.

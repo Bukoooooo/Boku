@@ -43,6 +43,19 @@ class SourceManifestTests(unittest.TestCase):
         source["upstream_data_dependencies"]=[]
         self.assertTrue(any("upstream_data_dependencies" in x for x in validate_manifest(self.data)))
 
+    def test_morphoseg_historical_val_identity_is_pinned_and_excluded(self):
+        source=next(x for x in self.data["sources"] if x["id"]=="morphoseg")
+        extra=source["normalization_coverage"]["extra_val"]
+        self.assertEqual(extra["status"],"historical_upstream_val_excluded_pending_role_review")
+        self.assertFalse(extra["raw_rows_exported"])
+        self.assertTrue(extra["upstream_identity"]["identity_verified"])
+        self.assertEqual(extra["upstream_identity"]["sha256"],
+          "83324245b4bd2ff75a322132a7b2cc0a9b1de7f7ae365528827d0c5f0a71ffdb")
+        self.assertEqual(extra["upstream_identity"]["revision"],
+          "91d52022c47ffb61509ff7e1868bb9a05dd1ab4d")
+        extra["upstream_identity"]["sha256"]="0"*64
+        self.assertTrue(any("MorphoSeg historical val SHA-256" in x for x in validate_manifest(self.data)))
+
     def test_catvar_remains_release_gated(self):
         source=next(x for x in self.data["sources"] if x["id"]=="catvar")
         source["status"]="available"

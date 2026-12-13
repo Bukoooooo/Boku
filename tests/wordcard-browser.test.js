@@ -175,8 +175,8 @@ test('the small Prefix / Suffix letter toggles verified highlighting in both Wor
   featured.querySelector('[data-parts-toggle]').click();
   assert.equal(featured.querySelector('.word-part-suffix'), null, 'the selected-card toggle should switch highlighting off');
   assert.equal(browse.querySelector('.word-part-suffix'), null, 'the same word state should be reflected in the browsing card');
-  const listen = featured.querySelector('.word-listen img');
-  assert.ok(listen, 'the sound icon image remains present');
+  const listen = featured.querySelector('.word-listen svg.word-icon');
+  assert.ok(listen, 'the sound SVG icon remains present');
   dom.window.close();
 });
 

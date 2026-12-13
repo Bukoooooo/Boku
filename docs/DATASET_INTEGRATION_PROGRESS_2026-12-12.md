@@ -364,3 +364,8 @@ The follow-up grouping audit also validated all 5,443,845 category-antonym ratin
 - Corrected target-bearing row counters: 52,453 category rows, 144,192 category-antonym rows, and 146,672 opposite-pair rows contain Boku target members.
 - Added per-row subset reconciliation for members_core and members_loose against the validated full members list. The updated workflow is running; target coverage for core/loose tiers remains withheld until that artifact confirms subset consistency.
 - The separate Etymology-DB preview identifies 155,998 unique non-target English endpoint forms by hash (151,310 single-token, 4,688 multiword). These are unreviewed candidate endpoints, not new headwords.
+
+
+## Branch isolation check (2026-12-13)
+
+The research branch comparison is now 397 commits ahead and four commits behind main. The four main-only commits are Boku Pulse theme, Blue Graphite/Dim theme restoration, hybrid top-navigation/workspace changes, and hybrid navigation/workspace spacing refinement. No synchronization was performed; main and the live site remain separate.

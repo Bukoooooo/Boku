@@ -48,6 +48,16 @@ UNIMORPH_FEATURE_LINEAGES={
     "inflection_paradigms":"unimorph-english-inflection",
     "segmentation":"unimorph-english-segmentation",
 }
+EXPECTED_SOURCE_STATUSES={
+ "catvar":"research_only_licence_review_pending",
+ "fixie":"available",
+ "etymology_db":"normalization_preview_passed_review_pending",
+ "linguabase":"available",
+ "morphoseg":"official_splits_verified_historical_val_identity_verified_excluded_role_unresolved",
+ "morphynet":"available",
+ "open_english_wordnet":"verified_exact_2025_edition",
+ "unimorph":"available",
+}
 EXPECTED_LICENCES={
     "catvar":"Open Software License 1.1",
     "fixie":"CC BY-SA 3.0",
@@ -104,6 +114,8 @@ def validate_manifest(data):
         for field in ("name","licence","licence_id","attribution","lineage_group","status"):
             if not source.get(field):
                 errors.append(f"{sid}: missing required {field}.")
+        if sid in EXPECTED_SOURCE_STATUSES and source.get("status")!=EXPECTED_SOURCE_STATUSES[sid]:
+            errors.append(f"{sid}: status differs from the reviewed research disposition.")
         if sid in EXPECTED_SOURCE_DECLARATIONS:
             expected_name,expected_attribution,expected_lineage=EXPECTED_SOURCE_DECLARATIONS[sid]
             if source.get("name")!=expected_name:

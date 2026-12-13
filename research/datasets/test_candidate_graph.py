@@ -27,6 +27,7 @@ class CandidateGraphTests(unittest.TestCase):
         self.assertEqual(edge["source_dataset_count"],3)
         self.assertEqual(edge["distinct_lineage_group_count"],2)
         self.assertFalse(edge["automatic_approval"])
+        self.assertEqual(report["counts"]["edge_count_by_licence_set"]['["CC-BY-SA-3.0"]'],1)
 
     def test_surface_form_variants_are_not_silently_merged(self):
         a=assertion("a1","source",subject="alpha")

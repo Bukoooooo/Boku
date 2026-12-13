@@ -583,3 +583,6 @@ The revised Linguabase definition retention policy is covered by CI (run 4905879
 ## Clue-bundle normalization verified
 
 Workflow run `49059699482` passed against pinned source revision `7251b0194967b607fb8126efce2d09b7c068e7ca`: 27,081 core and 33,016 full Boku-target bundles emitted, zero schema failures. Core has 1,528 duplicate (word, meaning) keys covering 3,083 rows; full has 5,952 duplicate keys covering 12,168 rows. There are 23 core and 41 full rows with no usable clue, plus 17 core and 27 full outlier/marker review rows. The locator/hash-only review queue contains 17,176 items across both tiers. All 60,097 bundles remain `needs_review` with audience review pending; no raw clue text or lexical forms were included in the artifact, and the local JSONL was deleted before upload.
+
+
+Linguabase topic structural follow-up run `49059985465` passed: all 49,266 Boku-target topic rows have valid member counts, 2,842 repeated (headword,sense) groups are preserved as separate topic resources, and the review queue is empty. This is a structural count check only; it does not approve topic content or audience suitability.

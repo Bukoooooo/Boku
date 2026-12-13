@@ -1,6 +1,6 @@
 # Proposed additions to THIRD_PARTY_NOTICES.md
 
-Research record. The CMU Pronouncing Dictionary notice and top-English CC BY 3.0 attribution below have now been inserted into `THIRD_PARTY_NOTICES.md` on this research branch. The Simple English Dictionary entries remain proposed only, pending confirmation of rights in the repackaged corpus.
+Research record. The CMU Pronouncing Dictionary notice, top-English CC BY 3.0 attribution, and both repository-level MIT notices for the Simple English Dictionary data chain have now been inserted into `THIRD_PARTY_NOTICES.md` on this research branch. The underlying Dropbox-origin dictionary corpus still requires rights confirmation; adding repository notices does not clear the corpus for redistribution.
 
 ## 1. Google Books Ngram-derived top-English word lists
 

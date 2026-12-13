@@ -177,33 +177,50 @@ def main():
             if norm(word) not in TARGETS: continue
             raw={"word":word,"sense_labels":labels}
             rh=row_hash(raw)
+            word_key=norm(word)
             for label in labels:
                 if str(label or "").strip():
-                    senses_by_word_all[norm(word)].add(norm(label))
-            if (norm(word),) in dup_senses:
-                review.append(review_item(path,row_no,raw,"duplicate_word_key_with_conflicting_sense_payload",rh))
-                continue
-            unique_sense_words.add(norm(word))
+                    senses_by_word_all[word_key].add(norm(label))
+            duplicate_word=(word_key,) in dup_senses
+            row_reason=None
+            if duplicate_word:
+                row_reason="duplicate_word_key_with_conflicting_sense_payload"
+                review.append(review_item(path,row_no,raw,row_reason,rh))
+            else:
+                unique_sense_words.add(word_key)
             seen=set()
             for ordinal,label in enumerate(labels,1):
                 if not str(label or "").strip():
                     review.append(review_item(path,row_no,raw,"empty_sense_label",rh))
                     continue
                 key=norm(label)
-                if key in seen:
+                duplicate_label=key in seen
+                if duplicate_label:
                     review.append(review_item(path,row_no,raw,"duplicate_sense_label_within_source_row",rh))
-                    continue
-                seen.add(key); senses_by_word[norm(word)].add(key)
+                else:
+                    seen.add(key)
+                if not duplicate_word:
+                    senses_by_word[word_key].add(key)
+                review_reason=row_reason or ("duplicate_sense_label_within_source_row" if duplicate_label else None)
+                status,_=semantic_review_status(review_reason)
                 source_fields={"word":word,"sense_label":str(label).strip(),
-                  "sense_ordinal":ordinal,"sense_count":len(labels),"source_tier":"core"}
+                  "sense_ordinal":ordinal,"sense_count":len(labels),"source_tier":"core",
+                  "duplicate_word_key":duplicate_word,"duplicate_label_within_row":duplicate_label}
                 assertion,_=make_assertion("sense_label",word,path,row_no,raw,source_fields,
-                  sense_label=str(label).strip(),warning="Source sense label is a descriptor, not a full dictionary definition.",record_hash=rh)
+                  sense_label=str(label).strip(),
+                  warning="Source sense label is a descriptor, not a full dictionary definition.",
+                  record_hash=rh,validation_status=status,review_reason=review_reason)
                 if validate(assertion,path,failures):
                     assertion_counts["sense_label"]+=1
+                    if status!="candidate":
+                        assertion_counts["sense_label_review_only"]+=1
                     sense_counts["unique_words_with_senses"]+=1
     reports["senses"]={**senses_meta,"sense_label_assertions":assertion_counts["sense_label"],
+      "sense_label_review_only_assertions":assertion_counts["sense_label_review_only"],
       "unique_words_with_sense_inventory":len(senses_by_word),
-      "duplicate_keys_skipped":len(dup_senses)}
+      "duplicate_keys_preserved_review_only":len(dup_senses),
+      "duplicate_rows_preserved_review_only":senses_meta["duplicate_rows"]}
+    
     def process_associations():
         path=SOURCE_PATHS["associations"]; pf=pq.ParquetFile(fetch(path)); row_no=0
         counts=Counter(); seen_pairs=set()

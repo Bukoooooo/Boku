@@ -29,7 +29,7 @@ The audit artifact records row counts and schemas, not Parquet hashes for the cu
 
 The current public Hugging Face viewer reports train 291,315, validation 36,417 and test 36,421 rows, with source having 6 distinct values and subcategory 5 distinct values. The public README still reports 275,836 examples, with train 220,668, val 27,583 and test 27,585. Its processing section says it parsed wiki_morph.json and extracted word/segments pairs. The latest visible public commit is b09130939d0e3fa453e50e80617f9383a0e6fd29, with the message "Update best recipe: v7 augmented-all-splits (train/validation/test punctuation variants, seed99 stratified)". The commit message indicates an augmented split recipe, but the README's summary counts were not brought into line with the current viewer metadata.
 
-The source and subcategory feature cardinalities are important provenance fields. The viewer's first visible examples use source=wiki_morph, but the full six source values and five subcategory values are not enumerated in the card or the public preview inspected here. Do not assume that all records have the same source solely from the first sample rows.
+The six source values and five subcategory values were enumerated from the exact Boku-pinned official split files using the new metadata-only audit. All six source labels begin with wiki_morph; the additional suffixes identify compound overrides and synthetic boundary apostrophe/hyphen variants. They are not six independent external corpora. Aggregate counts across train, validation and test are recorded below. The separate historical val file has no source/subcategory fields.
 
 ## Separate source-assets repository
 
@@ -48,11 +48,11 @@ The later browndw/morph_parser code repository identifies the same Hub dataset a
 
 ## Required follow-up
 
-1. Enumerate all six source values and five subcategory values from the exact Boku-pinned Parquet files; record counts without publishing raw lexical payloads.
-2. Determine whether source values identify source files, annotation types, pipeline stages, or augmentation variants.
+1. Completed: enumerate source/subcategory values in the exact Boku-pinned official splits; preserve the aggregate-only counts above. No raw lexical payloads were published.
+2. Completed for the final dataset output: source values identify the wiki_morph lineage plus compound-override and synthetic-boundary augmentation variants.
 3. Reconcile the README's 275,836/legacy split counts with the 364,153-row v7 viewer metadata and update source revision notes accordingly.
 4. Compare current official split Parquet hashes against the public v7 commit to establish whether the Boku snapshot is byte-identical to that revision.
-5. Confirm whether the exact morph_candidates raw hash was used for the v7 release and Boku snapshot; enumerate its source classes and trace each class to its origin.
+5. Still open: confirm whether the exact morph_candidates raw hash was used for v7 and Boku; reconcile its source classes against the final output's wiki_morph-plus-augmentation labels.
 6. Preserve the public morph_parser repository revision a1924c2da6e54ec4b5df0ab355162411efcf47e4; identify the origin and licence of each morph_candidates source class separately from the MIT code licence.
 7. Verify the Zenodo record's exact file list, authorship, licence metadata and any upstream Wiktionary dump date/version.
 8. Preserve source/subcategory fields through research transformations until their provenance role is understood.
@@ -95,3 +95,24 @@ The morph_parser/prep/publish_source_assets.py script generates the source-asset
 ## Source-assets manifest hash correction (2026-12-14)
 
 The source-assets manifest distinguishes original raw source files from formatted exports. Raw source files: morph_candidates.json (81,834,070 bytes; SHA-256 4b66abbfaa6efb17b096b751a7e17196b2324a4ddbe0844eb620b6e41ad505c8) and wiki_morph.json (607,179,656 bytes; SHA-256 348d14dd1e4f43c7930cc58e741458c88c91171c7eb36eeed9c9ec5b99c87f77). The hashes 86072... and 7991... identify formatted JSONL exports, not original raw source files. The table above is corrected to keep these identities distinct. The source manifest contains no per-file licence or attribution fields.
+
+
+## Exact source/subcategory value counts from Boku's pinned snapshot (2026-12-14)
+
+The metadata-only audit inspected only the source and subcategory columns from the three official MorphoSeg Parquet splits. No word, segment or original-segmentation payloads were included in the artifact.
+
+| Source label | Train | Validation | Test | Total |
+|---|---:|---:|---:|---:|
+| wiki_morph | 273,416 | 34,171 | 34,181 | 341,768 |
+| wiki_morph + compound_override | 774 | 102 | 94 | 970 |
+| wiki_morph + compound_override + synthetic_boundary_apostrophe | 18 | 2 | 3 | 23 |
+| wiki_morph + compound_override + synthetic_boundary_hyphen | 33 | 5 | 5 | 43 |
+| wiki_morph + synthetic_boundary_apostrophe | 5,114 | 605 | 648 | 6,367 |
+| wiki_morph + synthetic_boundary_hyphen | 11,960 | 1,532 | 1,490 | 14,982 |
+| **Total** | **291,315** | **36,417** | **36,421** | **364,153** |
+
+The source values therefore show one base lineage (wiki_morph) plus three transformation families: compound_override, synthetic_boundary_apostrophe and synthetic_boundary_hyphen. These families can co-occur, which is why the six source labels are combinations rather than six independent sources.
+
+The subcategory column has 22,385 non-null values (6.15% of official rows) and 341,768 null values. Its five values are compound_override (970), compound_override|synthetic_boundary_apostrophe (23), compound_override|synthetic_boundary_hyphen (43), synthetic_boundary_apostrophe (6,367) and synthetic_boundary_hyphen (14,982). Thus the output metadata strongly supports the dataset card's Wiktionary base lineage, while making the compound overrides and synthetic punctuation variants explicit.
+
+This does not prove the exact morph_candidates.json hash or build revision used for v7. The later morph_parser code pipeline consumes morph_candidates as the candidate input and wiki_morph as separate evidence, but the Boku output's preserved source labels are all wiki_morph plus documented transformations. This suggests the candidate file is a derived candidate inventory rather than a separate external corpus; confirm against the exact raw candidate asset before upgrading the lineage claim.

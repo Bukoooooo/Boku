@@ -429,7 +429,7 @@ Research branch isolation recheck (2026-12-13): GitHub comparison reports 517 co
 Endpoint-hash publication control: the standalone general and Etymology-DB artifacts now exclude candidate-form hash arrays as well as relation-pair hash arrays. The integrated workflow computes both candidate-form overlap and relation-pair overlap locally, then uploads only the two aggregate reports. Hash arrays are stable fingerprints, not anonymization.
 
 
-Deterministic graph packaging: added a local-only candidate graph builder with exact deduplication, separate validation statuses, symmetric/directional edge handling, full source/license/attribution provenance, and independent-lineage counting. It requires an explicit lexical-output flag and has synthetic fixture tests only. No real graph was exported or imported; packaging remains gated by human review and license decisions.
+Deterministic graph packaging: added a local-only candidate graph builder with exact deduplication, separate validation statuses, symmetric/directional edge handling, full source/license/attribution provenance, and distinct lineage-group counting. It requires an explicit lexical-output flag and has synthetic fixture tests only. No real graph was exported or imported; packaging remains gated by human review and license decisions.
 
 
 Latest standalone Etymology-DB preview run 49049347396 passed: 330,467 schema-valid assertions, 9,319 review items, zero schema failures, and 155,998 unique non-target English endpoint forms (hash-counted internally). Its public workflow artifact contains only aggregate preview/review files; neither candidate-form nor relation-pair hash arrays are included.
@@ -467,3 +467,6 @@ Etymology-DB relation taxonomy audit: all 29 labels present in the Boku-scoped p
 
 
 Candidate graph evidence-preservation refinement: each edge's provenance now retains the full normalized `evidence` object (including source_fields and source POS/morphology tags) and the `etymology` context when present. Synthetic CI coverage verifies these fields survive graph packaging; real source rows remain local-only and no graph has been exported.
+
+
+Lineage-count interpretation: graph metrics now use `distinct_lineage_group_count`, not an `independent_lineage_count`. A distinct lineage group is a provenance partition only. It does not establish statistical or historical independence when two datasets share an upstream corpus such as Wiktionary.

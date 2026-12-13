@@ -259,3 +259,6 @@ The integrated graph audit also includes validated Linguabase antonym, ranked as
 The aggregate graph report now also includes exact cross-source edge-overlap matrices for all statuses and for candidate edges only. These overlaps use the same strict graph identity and include source POS, so they are narrower than endpoint-only overlaps and do not imply semantic equivalence when relation labels differ. Dataset and licence support counts are non-exclusive because one edge may have provenance from multiple sources/licence identifiers.
 
 Source provenance counting distinguishes unique source-row locators from unique source-payload hashes. Multiple assertions generated from one row are counted as repeated source-record assertions; separate row locators with identical payload hashes are counted as duplicate payload records. Conflicting hashes assigned to the same dataset-version/file/row locator stop the graph build.
+
+
+For Linguabase semantic edges, source rank and antonym strength ratings remain attached to each assertion's evidence/source_fields provenance. They are not used as intrinsic relation identity fields; identical typed relations can therefore share one edge while preserving each source row's rank/rating separately. This does not average, select or validate those model-estimated scores.

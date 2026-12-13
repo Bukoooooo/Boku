@@ -719,7 +719,7 @@ A safety review found that the local lexical candidate graph builder and the agg
 
 ## Private decision JSON strictness (2026-12-13)
 
-The private decision validator now parses JSON with duplicate-key rejection for both schema and decision objects. Previously, standard JSON parsing silently retained the last duplicate key, which could make a status or identity ambiguous. An end-to-end regression test confirms duplicate-key decision records fail safely and their private values are not echoed into output. Workflow [49071274958](https://github.com/Bukoooooo/Boku/actions/runs/49071274958) passed all 13 validator tests (0.747 seconds). No real review decisions were processed.
+The private decision validator now parses JSON with duplicate-key rejection for both schema and decision objects. Previously, standard JSON parsing silently retained the last duplicate key, which could make a status or identity ambiguous. An end-to-end regression test confirms duplicate-key decision records fail safely and their private values are not echoed into output. Workflow [49071808033](https://github.com/Bukoooooo/Boku/actions/runs/49071808033) passed all 14 validator tests (0.750 seconds), including nested-object duplicate-key rejection. No real review decisions were processed.
 
 
 ## Hash-audit output-path protection (2026-12-13)

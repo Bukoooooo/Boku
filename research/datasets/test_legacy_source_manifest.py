@@ -74,6 +74,25 @@ class LegacySourceManifestTests(unittest.TestCase):
   self.assertTrue(any("Top-English" in x for x in errors))
   self.assertTrue(any("Source IDs mismatch" in x for x in errors))
 
+ def test_every_required_notice_marker_is_enforced(self):
+  ids=["top_english_wordlists","simple_english_dictionary","tushar_dictionary",
+       "pysyllables","cmudict","syllpos","wordnet_db"]
+  statuses={"top_english_wordlists":"notice_present",
+            "simple_english_dictionary":"data_chain_rights_confirmation_required",
+            "tushar_dictionary":"data_chain_rights_confirmation_required",
+            "pysyllables":"notice_present","cmudict":"notice_present",
+            "syllpos":"notice_present","wordnet_db":"release_version_reconciliation_required"}
+  data={"schema_version":"1.0.0",
+        "sources":[valid_source(x,statuses[x]) for x in ids]}
+  for sid, markers in NOTICE_MARKERS.items():
+   for marker in markers:
+    notices=self.fixture_notices().replace(marker,"")
+    errors=validate(data,notices)
+    self.assertTrue(any(
+     "{}: active third-party notice is missing markers".format(sid) in error
+     for error in errors
+    ),msg="Missing marker was not detected: {} / {}".format(sid,marker))
+
  def test_notice_status_present_requires_active_notice_markers(self):
   ids=["top_english_wordlists","simple_english_dictionary","tushar_dictionary",
        "pysyllables","cmudict","syllpos","wordnet_db"]

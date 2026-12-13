@@ -8,6 +8,8 @@ on:
     paths:
       - "research/datasets/audit_private_datasets.py"
       - "research/datasets/compare_dataset_coverage.py"
+      - "research/datasets/morphoseg_split_policy.py"
+      - "research/datasets/test_morphoseg_split_policy.py"
       - ".github/workflows/dataset-inventory.yml"
 
 permissions:
@@ -32,6 +34,9 @@ jobs:
 
       - name: Install audit dependencies
         run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30" "pyarrow>=18"
+
+      - name: Test dataset coverage policies
+        run: python -m unittest research.datasets.test_morphoseg_split_policy -v
 
       - name: Inspect private datasets
         env:

@@ -1,0 +1,70 @@
+import json, tempfile, unittest
+from pathlib import Path
+from research.datasets.audit_candidate_graph_aggregate import aggregate, add_assertions
+import sqlite3
+from research.datasets.test_candidate_graph import assertion
+
+class CandidateGraphAggregateTests(unittest.TestCase):
+    def run_fixture(self, assertions):
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"assertions.jsonl"
+            path.write_text("".join(json.dumps(x)+"\n" for x in assertions),encoding="utf-8")
+            db=sqlite3.connect(":memory:")
+            db.executescript("""
+                CREATE TABLE assertion_ids(assertion_id TEXT PRIMARY KEY,signature TEXT NOT NULL);
+                CREATE TABLE edges(edge_id TEXT PRIMARY KEY,identity_json TEXT NOT NULL,assertion_kind TEXT NOT NULL,validation_status TEXT NOT NULL);
+                CREATE TABLE edge_lineages(edge_id TEXT NOT NULL,lineage_group TEXT NOT NULL,PRIMARY KEY(edge_id,lineage_group));
+                CREATE TABLE edge_datasets(edge_id TEXT NOT NULL,dataset_id TEXT NOT NULL,PRIMARY KEY(edge_id,dataset_id));
+                CREATE TABLE edge_licenses(edge_id TEXT NOT NULL,licence_id TEXT NOT NULL,PRIMARY KEY(edge_id,licence_id));
+                CREATE TABLE edge_records(edge_id TEXT NOT NULL,dataset_id TEXT NOT NULL,source_file TEXT NOT NULL,source_record_hash TEXT NOT NULL,PRIMARY KEY(edge_id,dataset_id,source_file,source_record_hash));
+                CREATE TABLE edge_assertions(edge_id TEXT NOT NULL,assertion_id TEXT NOT NULL,PRIMARY KEY(edge_id,assertion_id));
+            """)
+            from collections import Counter
+            counters=Counter()
+            add_assertions(db,path,counters)
+            result=aggregate(db,counters,[])
+            db.close()
+            return result
+
+    def test_exact_edges_and_independent_lineage_support(self):
+        a=assertion("a1","morphynet",lineage="shared")
+        b=assertion("b1","unimorph",lineage="shared")
+        c=assertion("c1","independent",lineage="independent")
+        result=self.run_fixture([a,b,c])
+        self.assertEqual(result["unique_candidate_edges"],1)
+        self.assertEqual(result["candidate_edges_with_multiple_independent_lineages"],1)
+        self.assertEqual(result["edges_by_source_dataset"]["morphynet"],1)
+        self.assertEqual(result["edges_by_source_dataset"]["unimorph"],1)
+
+    def test_review_status_remains_separate_from_candidate(self):
+        a=assertion("a1","source",status="candidate")
+        b=assertion("b1","other",status="conflict")
+        result=self.run_fixture([a,b])
+        self.assertEqual(result["unique_edges"],2)
+        self.assertEqual(result["unique_candidate_edges"],1)
+        self.assertEqual(result["unique_review_edges"],1)
+
+    def test_repeated_source_record_is_not_counted_as_independent(self):
+        a=assertion("a1","source")
+        b=assertion("b1","source")
+        b["source"]["source_record_hash"]=a["source"]["source_record_hash"]
+        result=self.run_fixture([a,b])
+        self.assertEqual(result["repeated_source_record_assertion_count"],1)
+        self.assertEqual(result["edges_with_repeated_source_record_assertions"],1)
+
+    def test_structural_nodes_are_not_edges(self):
+        a=assertion("a1","source",direction="none")
+        result=self.run_fixture([a])
+        self.assertEqual(result["unique_edges"],0)
+        self.assertEqual(result["non_edge_or_structural_assertions_skipped"],1)
+
+    def test_report_has_no_lexical_payloads(self):
+        a=assertion("a1","source",subject="privateword",obj="privateform")
+        result=self.run_fixture([a])
+        encoded=json.dumps(result)
+        self.assertNotIn("privateword",encoded)
+        self.assertNotIn("privateform",encoded)
+        self.assertFalse(result["safety"]["lexical_forms_exported"])
+
+if __name__=="__main__":
+    unittest.main()

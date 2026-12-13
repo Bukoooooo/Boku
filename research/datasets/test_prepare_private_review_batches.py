@@ -61,6 +61,31 @@ class PrivateReviewBatchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate source-row identity"):
             prepare_batches([queue_item(1), queue_item(1)], 25)
 
+    def test_same_source_locator_with_different_hash_is_rejected(self):
+        first = queue_item(1)
+        second = queue_item(1)
+        second["source_record_hash"] = "f" * 64
+        with self.assertRaisesRegex(ValueError, "duplicate source-row identity"):
+            prepare_batches([first, second], 25)
+
+    def test_explicit_empty_status_is_rejected(self):
+        bad = queue_item(1)
+        bad["status"] = ""
+        with self.assertRaisesRegex(ValueError, "unsupported review-queue status"):
+            prepare_batches([bad], 25)
+
+    def test_explicit_null_status_uses_pending_default(self):
+        item = queue_item(1)
+        item["status"] = None
+        batches, _ = prepare_batches([item], 25)
+        self.assertEqual(batches[0]["items"][0]["status"], "needs_review")
+
+    def test_malformed_explicit_reason_code_is_rejected(self):
+        bad = queue_item(1)
+        bad["reason_code"] = ""
+        with self.assertRaisesRegex(ValueError, "invalid reason metadata"):
+            prepare_batches([bad], 25)
+
     def test_invalid_hash_is_rejected(self):
         bad = queue_item(1)
         bad["source_record_hash"] = "not-a-hash"

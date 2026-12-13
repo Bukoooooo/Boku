@@ -1649,10 +1649,10 @@ body.layout-hybrid>header .settings-toggle{position:absolute;right:clamp(16px,3v
 body.layout-hybrid>header .header-nav{grid-area:auto;position:static;display:block;width:100%;max-width:1120px;margin:12px auto 0;padding:9px 0 0;border-top:1px solid var(--line);border-right:0;background:transparent;overflow:visible}
 body.layout-hybrid>header .header-nav .navtabs-main{display:flex;flex-direction:row-reverse;justify-content:flex-start;align-items:center;gap:8px;width:100%;overflow:visible;flex-wrap:wrap}
 body.layout-hybrid>header .header-nav .navtabs-main button{flex:0 0 auto;width:auto;min-height:36px;padding:8px 13px;text-align:center;font-size:13px;white-space:nowrap}
-body.layout-hybrid .header-search-row{display:flex;align-items:center;justify-content:center;gap:10px;width:min(760px,100%);margin:12px auto 2px}
+body.layout-hybrid .hybrid-hidden-nav-control{display:none!important}\n#addWordAction{display:none}\nbody.layout-hybrid #addWordAction{display:inline-flex;flex:0 0 auto;min-width:116px;min-height:46px;margin:0;padding:9px 15px;white-space:nowrap;border-radius:12px}\nbody.layout-hybrid .header-search-row{display:flex;align-items:center;justify-content:center;gap:10px;width:min(760px,100%);margin:12px auto 2px}
 body.layout-hybrid .header-word-search{position:relative;flex:1 1 620px;max-width:620px;min-width:0;margin:0}
 body.layout-hybrid .header-word-search input{width:100%;min-height:46px;padding:10px 15px;border-radius:12px;background:var(--bg)}
-body.layout-hybrid #addToggle{flex:0 0 auto;min-width:116px;min-height:46px;margin:0;padding:9px 15px;white-space:nowrap;border-radius:12px}
+body.layout-hybrid #addToggle{display:none!important}
 body.layout-hybrid>.layout-progress-panel{grid-area:left;display:flex;flex-direction:column;align-self:stretch;min-width:0;padding:16px 13px 20px;background:color-mix(in srgb,var(--panel) 94%,transparent);border-right:1px solid var(--line);gap:14px}
 body.layout-hybrid .progress-panel-heading{display:flex;align-items:center;justify-content:space-between;padding:2px 3px 10px;border-bottom:1px solid var(--line)}
 body.layout-hybrid .progress-eyebrow{font-size:9px;font-weight:800;letter-spacing:1.3px;color:var(--accent)}
@@ -1699,14 +1699,14 @@ body.layout-hybrid #cryptoDashboardHome{display:none!important}
  <div class="field"><label for="theme">Background</label><select id="theme"><option value="dark">Dim</option><option value="blue-graphite">Blue Graphite</option><option value="multiverse">Multiverse</option><option value="hyperspace-graphite">Hyperspace Graphite</option><option value="midnight-purple">Midnight Purple</option><option value="ocean-blue">Ocean Blue</option><option value="portfolio-noir">Portfolio Noir</option><option value="darkroom">Darkroom</option></select></div>
  <div class="field"><label for="brightness">Brightness · <span id="brightLabel">100%</span></label><input id="brightness" type="range" min="65" max="125" value="100"></div>
  <div class="field setting-check"><label for="highlightPartsDefault">Highlight verified Prefix / Suffix by default</label><input id="highlightPartsDefault" type="checkbox"></div>
- </section><div class="navtabs header-nav"><div class="navtabs-main"><button id="tabWords" class="active" type="button">Home</button><button id="tabTopics" type="button">Vocabulary Topics</button><button id="tabReading" type="button">Reading Library</button><button id="tabBrowse" type="button">Browse</button></div></div>
+ </section><div class="navtabs header-nav"><div class="navtabs-main"><button id="tabWords" class="active" type="button">Home</button><button id="tabTopics" type="button">Vocabulary Topics</button><button id="tabReading" type="button">Reading Library</button><button id="tabBrowse" type="button">Browse</button><button id="tabBuild" type="button" class="hybrid-hidden-nav-control">Prefixes &amp; Suffixes</button><button id="tabPartPractice" type="button" class="hybrid-hidden-nav-control">Suffix and Prefix Practice List</button><button id="tabTransform" type="button" class="hybrid-hidden-nav-control">Spelling Transformations</button><button id="tabCheat" type="button" class="hybrid-hidden-nav-control">Spelling Rules and Explanations</button><button id="addToggle" type="button" class="hybrid-hidden-nav-control">＋ Add Word</button></div></div>
 <div class="header-search-row">
  <div class="header-word-search" id="headerWordSearchWrap">
   <label class="visually-hidden" for="headerWordSearch">Find a word</label>
   <input id="headerWordSearch" type="text" placeholder="Search the dictionary..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="headerWordSuggestions">
   <div id="headerWordSuggestions" class="header-word-suggestions hidden" role="listbox" aria-label="Matching dictionary words"></div>
  </div>
- <button id="addToggle" type="button" class="primary">＋ Add Word</button>
+ <button id="addWordAction" type="button" class="primary">＋ Add Word</button>
 </div></div></header>
 <main>
 <section id="cryptoDashboardHome" aria-label="Boku dashboard overview">
@@ -1898,14 +1898,14 @@ body.layout-hybrid #cryptoDashboardHome{display:none!important}
  <div class="side-panel-card">
   <span class="side-panel-eyebrow">WORD STRUCTURE</span><h2>Build Words</h2>
   <p>Understand how prefixes and suffixes change meaning and form.</p>
-  <button type="button" id="tabBuild">Prefixes &amp; Suffixes</button>
-  <button type="button" id="tabPartPractice">Suffix and Prefix Practice List</button>
+  <button type="button" data-layout-target="tabBuild">Prefixes &amp; Suffixes</button>
+  <button type="button" data-layout-target="tabPartPractice">Suffix and Prefix Practice List</button>
  </div>
  <div class="side-panel-card">
   <span class="side-panel-eyebrow">SPELLING SKILLS</span><h2>Improve Spelling</h2>
   <p>Practise spelling changes and keep useful rules close at hand.</p>
-  <button type="button" id="tabTransform">Spelling Transformations</button>
-  <button type="button" id="tabCheat">Spelling Rules and Explanations</button>
+  <button type="button" data-layout-target="tabTransform">Spelling Transformations</button>
+  <button type="button" data-layout-target="tabCheat">Spelling Rules and Explanations</button>
  </div>
  <div class="side-panel-card side-panel-tip"><h3>Study tip</h3><p>Study one pattern, practise it with several words, then revisit the words you found difficult.</p></div>
 </aside>
@@ -4649,7 +4649,7 @@ function closeAddWordWindow(){
  $('addWordWindow').classList.add('hidden');
  document.body.classList.remove('add-word-open');
 }
-$('addToggle').onclick=openAddWordWindow;
+$('addToggle').onclick=openAddWordWindow;$('addWordAction').onclick=openAddWordWindow;
 $('cancelAdd').onclick=closeAddWordWindow;
 $('closeAddWord').onclick=closeAddWordWindow;
 $('addWordWindow').addEventListener('click',event=>{if(event.target.hasAttribute('data-close-add-word'))closeAddWordWindow();});

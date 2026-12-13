@@ -15,7 +15,9 @@ ALLOWED_DATASET_ASSERTIONS = {
 
 
 def jsonl_export_allowed(dataset_id, assertion_kind):
-    """Allow only audited dataset/kind pairs; deny unknowns and CatVar by default."""
+    """Allow only audited dataset/kind pairs; deny unknowns and malformed inputs."""
+    if not isinstance(dataset_id, str) or not isinstance(assertion_kind, str):
+        return False
     if assertion_kind not in GRAPH_ASSERTION_KINDS:
         return False
     return assertion_kind in ALLOWED_DATASET_ASSERTIONS.get(dataset_id, ())

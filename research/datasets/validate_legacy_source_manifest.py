@@ -31,6 +31,16 @@ EXPECTED_LICENSES={
  "syllpos":"MIT",
  "wordnet_db":"Princeton WordNet licence",
 }
+EXPECTED_RIGHTS_STATUS={
+ "top_english_wordlists":"notice_present",
+ "simple_english_dictionary":"data_chain_rights_confirmation_required",
+ "tushar_dictionary":"data_chain_rights_confirmation_required",
+ "pysyllables":"notice_present",
+ "cmudict":"notice_present",
+ "syllpos":"notice_present",
+ "wordnet_db":"release_version_reconciliation_required",
+}
+EXPECTED_NOTICE_STATUS={sid:"present" for sid in REQUIRED_IDS}
 ALLOWED_STATUS={
  "attribution_notice_missing",
  "data_chain_rights_confirmation_required",
@@ -88,6 +98,10 @@ def validate(data,notices_text=None):
    missing_markers=[marker for marker in NOTICE_MARKERS.get(sid,()) if marker not in notices_text]
    if missing_markers:
     errors.append(f"{sid}: active third-party notice is missing markers: {missing_markers}.")
+  if sid in EXPECTED_RIGHTS_STATUS and source.get("rights_status")!=EXPECTED_RIGHTS_STATUS[sid]:
+   errors.append(f"{sid}: rights_status differs from the reviewed unresolved-rights disposition.")
+  if sid in EXPECTED_NOTICE_STATUS and source.get("notice_status")!=EXPECTED_NOTICE_STATUS[sid]:
+   errors.append(f"{sid}: notice_status differs from the audited notice-file coverage.")
   if source.get("rights_status") not in ALLOWED_STATUS:
    errors.append(f"{sid}: unknown rights_status.")
   if source.get("rights_status") in {"notice_missing","attribution_notice_missing","data_chain_rights_confirmation_required","notice_present_but_upstream_data_notice_incomplete","release_version_reconciliation_required"} and not source.get("notes"):

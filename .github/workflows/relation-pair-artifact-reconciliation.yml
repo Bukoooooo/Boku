@@ -74,6 +74,10 @@ jobs:
             --input etymology-db-normalization/normalized-assertions.jsonl \
             --input dataset-audit/linguabase-semantic-assertions.jsonl \
             --excluded-source "catvar: withheld pending OSL-1.1 review" \
+            --excluded-assertion-kind "lexical_definition" \
+            --excluded-assertion-kind "segmentation" \
+            --excluded-assertion-kind "morpheme_entry" \
+            --excluded-assertion-kind "sense_label" \
             --output candidate-graph-aggregate.json
           rm -f dataset-audit/normalized-assertions.jsonl
           rm -f etymology-db-normalization/normalized-assertions.jsonl

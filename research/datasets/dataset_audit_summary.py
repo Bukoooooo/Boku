@@ -1,5 +1,7 @@
 """Count-field policy for metadata-only private dataset audit summaries."""
 
+from collections import Counter
+
 COUNT_FIELDS = ("rows", "records", "data_rows", "top_level_keys", "collection_lengths")
 
 

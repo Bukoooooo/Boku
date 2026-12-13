@@ -436,3 +436,6 @@ Latest standalone Etymology-DB preview run 49049347396 passed: 330,467 schema-va
 
 
 Candidate graph builder fixture CI passed in run 49050030560, including exact deduplication, shared-lineage counting, relation-kind separation, directional/symmetric behavior, validation-status separation, duplicate-ID conflict rejection, and conservative treatment of surface-form variants.
+
+
+Candidate graph provenance refinement: source-specific POS labels are now preserved per source assertion in the provenance bundle, without being used to conflate or overwrite Boku POS. Latest graph test run 49050188667 passed.

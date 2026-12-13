@@ -19,6 +19,7 @@ PATHS={
  "categories":"Linguabase/categories/categories.full.parquet",
  "category_antonyms":"Linguabase/category_antonyms/category_antonyms.full.parquet",
  "opposite_pairs":"Linguabase/opposite_pairs/opposite_pairs.full.parquet",
+ "topics":"Linguabase/topics/topics.full.parquet",
 }
 
 def norm(value):
@@ -117,6 +118,8 @@ def category_antonym_resource(path,row_no,raw,targets):
             issues.append({"reason":"category_antonym_invalid_rating_token","item_index":i})
             continue
         members.append(member(form.strip(),"opposite",i,rating))
+    if issues:
+        return None,issues
     if not target_filter([x["form"] for x in members],targets):
         return None,issues
     group={"group_id":f"category-antonym:{row_no}:{sha([raw.get('category'),raw.get('axis')])[:16]}",
@@ -141,6 +144,27 @@ def opposite_pair_resource(path,row_no,raw,targets):
     metadata={k:raw.get(k) for k in ("score","axis","differentiation","member_strength")}
     return resource("opposite_topic_pair",path,row_no,raw,group,metadata),[]
 
+def topic_resource(path,row_no,raw,targets):
+    headword=raw.get("headword")
+    if norm(headword) not in targets:
+        return None,[]
+    raw_members=raw.get("members") or []
+    if not isinstance(raw_members,list):
+        return None,[{"reason":"topic_members_not_list"}]
+    if any(not isinstance(x,str) or not x.strip() for x in raw_members):
+        return None,[{"reason":"topic_member_invalid_value"}]
+    members=[member(x,"member",i) for i,x in enumerate(raw_members)]
+    group={"group_id":f"topic:{row_no}","label":raw.get("description"),
+      "headword":{"form":str(headword).strip(),"normalized_form":norm(headword),"language":"en"},
+      "headword_sense":raw.get("sense"),"members":members,"source_order":row_no,
+      "description":raw.get("description")}
+    metadata={k:raw.get(k) for k in (
+      "verdict","quality_score","content_rating","americana","obviousness",
+      "trivia_knowledge","age_threshold","pop_culture","known_us_adult",
+      "valence","register","member_count"
+    )}
+    return resource("topic_group",path,row_no,raw,group,metadata),[]
+
 def self_test():
     parsed,status=parse_csv_members('alpha,"beta, gamma",delta')
     assert status=="csv" and parsed==["alpha","beta, gamma","delta"]
@@ -159,9 +183,15 @@ def self_test():
           "topic_b_members":["beta"],"score":0.8,"axis":"temperature"}
     obj,issues=opposite_pair_resource("pairs.parquet",3,pair,targets)
     assert obj and len(obj["group"]["members"])==2 and not issues
+    topic={"headword":"alpha","sense":"first sense","description":"demo topic",
+      "members":["alpha","beta"],"member_count":2,"content_rating":"PG-13","quality_score":0.7}
+    obj,issues=topic_resource("topics.parquet",4,topic,targets)
+    assert obj and obj["group"]["headword_sense"]=="first sense"
+    assert obj["metadata"]["content_rating"]=="PG-13" and not issues
     print(json.dumps({"csv_quoted_commas":True,"empty_member_rejected":True,
       "category_tiers_separate":True,"antonym_ratings_preserved":True,
-      "opposite_topic_members_separate":True,"automatic_approval":False}))
+      "opposite_topic_members_separate":True,"topic_headword_sense_and_rating_preserved":True,
+      "automatic_approval":False}))
 
 def main():
     parser=argparse.ArgumentParser()
@@ -200,6 +230,7 @@ def main():
       "categories":category_resources,
       "category_antonyms":category_antonym_resource,
       "opposite_pairs":opposite_pair_resource,
+      "topics":topic_resource,
     }
     for table,path in PATHS.items():
         local=hf_hub_download(repo_id=REPO,repo_type="dataset",filename=path,
@@ -209,9 +240,7 @@ def main():
             columns=batch.to_pydict()
             for i in range(batch.num_rows):
                 row_no+=1;raw={k:columns[k][i] for k in columns}
-                built=builders[table](path,row_no,raw,targets) if table=="categories" else (
-                  category_antonym_resource(path,row_no,raw,targets) if table=="category_antonyms"
-                  else opposite_pair_resource(path,row_no,raw,targets))
+                built=builders[table](path,row_no,raw,targets)
                 if table=="categories":
                     for item,issue in built:
                         if issue:

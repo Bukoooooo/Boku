@@ -74,7 +74,12 @@
           "package_sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
           "copyright": "WordNet 3.0 Copyright 2006 by Princeton University. All rights reserved.",
           "license": "Princeton University WordNet license",
-          "evidence": "The pinned NLTK data registry lists package id wordnet as version 3.0 and gives the Princeton WordNet 3.0 copyright/licence declaration. This is current registry evidence for the default NLTK corpus identity, not proof that this exact archive hash was used when Tushar generated the Dropbox data."
+          "evidence": "The pinned NLTK data registry lists package id wordnet as version 3.0 and gives the Princeton WordNet 3.0 copyright/licence declaration. This is current registry evidence for the default NLTK corpus identity, not proof that this exact archive hash was used when Tushar generated the Dropbox data.",
+          "historical_registry_revision": "d0704bafcaa5c189fffb53fec222b77acc9b2992",
+          "historical_registry_blob_sha": "44e9b87d6e1b2d91716e85b455d71ee975454838",
+          "historical_registry_date": "2018-10-20",
+          "historical_package_md5": "b3f38606f626e54c6f060548546f71f0",
+          "historical_evidence": "The NLTK data index snapshot from 2018-10-20, predating Tushar's 2019-03-04 initial commit, already lists the standard package id wordnet as version 3.0 with Princeton copyright and the same MD5 checksum as the current registry. This supports WordNet 3.0 as the likely standard dependency available to the original generator, but does not prove the exact installed runtime or corpus file."
         }
       ],
       "external_data_archive": {

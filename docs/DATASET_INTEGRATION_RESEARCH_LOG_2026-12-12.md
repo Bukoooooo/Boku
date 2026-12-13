@@ -844,3 +844,12 @@ The clue-bundle artifact from run [49059699482](https://github.com/Bukoooooo/Bok
 ### Linguabase family-tier exact-overlap audit completed
 
 Workflow [49067051738](https://github.com/Bukoooooo/Boku/actions/runs/49067051738) passed the helper unit tests and full-data comparison against pinned source revision `7251b0194967b607fb8126efce2d09b7c068e7ca`. It found 1,384,925 exact directed pairs shared by core/full, 38 core-only and 4,599,903 full-only. Target-anchor comparison found 159,644 shared, 3 core-only and 91,937 full-only. Core is 99.9973% contained in full but not a strict subset. The artifact was downloaded and inspected: exactly two aggregate-only files, no lexical forms or pair hashes. SHA-256: `d03eb10bd666732e05d28a2ad85e4527915dcd04cd1f156dbc4d5dc6eb7ba8e8`. Full metrics and interpretation: `docs/LINGUABASE_FAMILY_TIER_RECONCILIATION_2026-12-13.md`.
+
+
+## 2026-12-13 documentation and review-validator checkpoint
+
+- Reconciled the project progress report with the completed integrated graph audit: run 49061565381 is complete, not in progress; the aggregate graph remains 4,628,037 unique edges (3,973,513 candidate and 654,524 review-only), with zero accepted or rejected edges.
+- Corrected the Linguabase sense-reconciliation description to distinguish 4,214 labels absent from unambiguous inventories from 14,561 sense-association rows blocked by duplicate inventories (13,912 labels present in conflicting rows and 649 absent from all rows). The blocked rows are not counted as proven mismatches. The detailed source is `docs/DATASET_REVIEW_QUEUE_TRIAGE_2026-12-13.md`.
+- Extended private review validator tests for UTC `Z` timestamps and non-object records with explicit checks that private payload text is not echoed in diagnostics. All tests passed in workflow run 49069183093.
+- Updated the human-review protocol, final-gate audit and progress report to cite the latest passing validator workflow.
+- All changes remain on `research/dataset-integration-2026-12-12`; `main` remains untouched. No private decisions were fabricated and no production import, merge or deployment was performed.

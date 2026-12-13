@@ -336,3 +336,16 @@ The NLTK data registry separately lists package id `wordnet31`, version 3.1, wit
 The pinned `moos/wordnet-db` package still identifies its data as 3.1 and embeds the 3.1/2011 notice in eight database files, while its root `LICENSE` is headed 3.0/2006. The Princeton page currently presents the 3.0 text. Boku retains the 3.1 notice in `THIRD_PARTY_NOTICES.md` and keeps the legacy source at `release_version_reconciliation_required` pending qualified review. The wrapper package's MIT code licence is not treated as the database licence.
 
 The manifest refresh triggered workflow [49129957084](https://github.com/Bukoooooo/Boku/actions/runs/49129957084), which reported a valid manifest, seven pinned legacy sources, no rights clearance, and 18 passing tests. This is a technical consistency check only. No rights status changed.
+
+
+### Brown tagged-corpus extraction path clarified (2026-12-14)
+
+The pinned `syllpos/generate.py` was inspected directly at commit `768ded57432b8f1724fa42f7b851b73bcfbf7456`. It imports `nltk.corpus.brown`, iterates `brown.tagged_words()`, strips Brown tag suffixes, and writes wordlists grouped by POS tag and CMU-derived syllable count. The pinned README explicitly says the POS tags form part of the Brown Corpus and describes the resulting wordlists as taken from that corpus. This confirms that the POS component is extracted from Brown's tagged representation, while the syllable-count component is separately sourced from CMU pronunciations.
+
+The Brown Corpus Manual distinguishes untagged Forms A/B from tagged Form C. Its copyright section states that the tagged corpus is copyrighted in its entirety by W. N. Francis and Henry Kucera and that permission from a copyright holder must be obtained before any part of the tagged corpus is reproduced. NLTK's current data registry separately labels its `brown` package for non-commercial use; the NLTK dataset licence index classifies `brown` and `brown_tei` as non-commercial/educational use. These statements are not interchangeable licences and should not be collapsed into an MIT grant for the `syllpos` code.
+
+This evidence sharpens the source chain but does not decide whether the transformed word/tag inventory is legally a reproduction, whether a separate permission covers that extraction, or what rights attach to the CMU-only syllable counts. Keep `syllpos` at `data_chain_rights_confirmation_required`; preserve the separate CMU lineage and require qualified review of the Brown-derived POS wordlists before redistribution.
+
+Evidence: [pinned syllpos generator](https://github.com/mewo2/syllpos/blob/768ded57432b8f1724fa42f7b851b73bcfbf7456/generate.py), [pinned syllpos README](https://github.com/mewo2/syllpos/blob/768ded57432b8f1724fa42f7b851b73bcfbf7456/README.md), [Brown Corpus Manual](https://listings.lib.msu.edu/public-corpora/cd421/manuals/brown/INDEX.HTM), [NLTK data registry](https://github.com/nltk/nltk_data/blob/gh-pages/index.xml), and [NLTK dataset licence index](https://github.com/nltk/nltk_data/blob/gh-pages/DATASET-LICENSES.md).
+
+No source rights status was upgraded. No corpus payload, private lexical records, production vocabulary, main branch, merge, rebase or deployment changed.

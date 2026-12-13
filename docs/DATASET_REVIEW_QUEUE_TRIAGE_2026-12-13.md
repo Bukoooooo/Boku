@@ -237,3 +237,8 @@ Reason-occurrence detail from the clue review queue (occurrences can exceed rows
 ### Semantic preservation verification
 
 Standalone preview run `49061474221` passed with zero schema failures. It emitted 3,781,826 semantic assertions: 3,122,884 candidate-status and 658,942 `insufficient_evidence` review-only assertions. The review queue contains 32,264 locator/hash reason entries. Candidate counts are unchanged from the previous normalizer; the added assertions only retain previously skipped ambiguous source evidence. The integrated graph rerun completed successfully in run `49061565381`, producing 4,628,037 unique edges (3,973,513 candidate-status and 654,524 review-only), with zero accepted or rejected edges. The aggregate-only artifact was inspected; no lexical payloads were exported.
+
+
+## Latest clue/group preview verification (2026-12-13)
+
+The latest clue-bundle preview [49076414445](https://github.com/Bukoooooo/Boku/actions/runs/49076414445) passed with 60,097 emitted bundles, 17,176 locator/hash-only review items and zero schema failures. All bundles remain audience-review pending; the artifact contains aggregate metrics and locator/hash-only reasons, not clue text or lexical forms. The latest group-resource preview [49076419049](https://github.com/Bukoooooo/Boku/actions/runs/49076419049) passed with 465,485 distinct resources, zero schema failures and zero structural review-queue items. The category-group total is 125,355, split into core/full/loose views (34,535/52,453/38,367). All resources remain `needs_review` and audience-review pending. The zero-item structural queue does not constitute content approval. See `docs/LINGUABASE_PREVIEW_AND_RECONCILIATION_2026-12-13.md` for artifact hashes and details.

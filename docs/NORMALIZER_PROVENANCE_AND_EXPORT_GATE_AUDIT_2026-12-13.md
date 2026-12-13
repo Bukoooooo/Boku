@@ -43,7 +43,7 @@ The regression test checks each feature-specific call against the manifest.
 - Earlier CatVar-only export gate: [49098770775](https://github.com/Bukoooooo/Boku/actions/runs/49098770775), passed.
 - Full integrated normalization and reconciliation: [49098774693](https://github.com/Bukoooooo/Boku/actions/runs/49098774693), **completed successfully**. All normalization, graph aggregation, endpoint comparison, relation-pair comparison and aggregate artifact upload steps passed.
 - The integrated artifact contains aggregate-only JSON reports. It contains no lexical forms or raw source payloads. Temporary JSONL files were removed before upload.
-- The new explicit allowlist test workflow is [49104037105](https://github.com/Bukoooooo/Boku/actions/runs/49104037105). The follow-up integrated rerun is [49104037132](https://github.com/Bukoooooo/Boku/actions/runs/49104037132); their latest observed status at this checkpoint was in progress/pending, so neither is recorded as passed yet.
+- The new explicit allowlist test workflow [49104037105](https://github.com/Bukoooooo/Boku/actions/runs/49104037105) completed successfully. The follow-up integrated rerun [49104037132](https://github.com/Bukoooooo/Boku/actions/runs/49104037132) was still queued/pending at the latest check; do not mark the integrated rerun passed until it completes.
 
 ## Boundaries unchanged
 

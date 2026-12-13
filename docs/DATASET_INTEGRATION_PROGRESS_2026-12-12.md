@@ -42,7 +42,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 - Research completion gates and private-source human-review procedures documented separately from legal, editorial and product-owner approval decisions (`docs/DATASET_RESEARCH_COMPLETION_CRITERIA_2026-12-13.md` and `docs/PRIVATE_SOURCE_HUMAN_REVIEW_PROTOCOL_2026-12-13.md`).
 - Final ten-gate research completion audit published; all automated research gates pass, with lexical, rights, audience and product-owner decisions explicitly left open (`docs/DATASET_RESEARCH_FINAL_GATE_AUDIT_2026-12-13.md`).
 - Dependency-ordered human review execution plan prepared, separating rights prerequisites, linguistic queue dependencies, audience review and product-owner approvals (`docs/DATASET_HUMAN_REVIEW_EXECUTION_PLAN_2026-12-13.md`).
-- Strict private human-review decision schema and aggregate-only validator added; tests passed in workflow 49067878501, including UTC-only timestamp validation. Private decision files are never committed or uploaded.
+- Strict private human-review decision schema and aggregate-only validator added; tests passed in workflow 49069183093, including UTC-only timestamp validation. Private decision files are never committed or uploaded.
 - Boku feature-to-source recommendation map completed, with explicit separation of derivation, inflection, segmentation, etymology, semantic relations and group resources (`docs/DATASET_FEATURE_SOURCE_MAP_2026-12-13.md`).
 
 - Linguabase definition duplicate full-data audit completed and artifact inspected (run 49058362825): 1,364 duplicate-key groups preserved as locator/hash-only evidence; no words or definition text exported.

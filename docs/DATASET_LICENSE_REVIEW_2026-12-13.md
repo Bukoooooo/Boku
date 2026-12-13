@@ -23,7 +23,7 @@ The eight research datasets do not share one license. They include CC0, CC BY 4.
 | Etymology-DB code | Apache 2.0 | Preserve license and notices; Apache 2.0 applies to code, not automatically to the parsed data. | Do not use Apache 2.0 as the data license. |
 | Open English WordNet | CC BY 4.0 | Attribution, license link, indicate modifications; no share-alike condition. The private snapshot is an exact match to official 2025-edition. | Suitable for source-specific use if attribution and change notices are retained. |
 | Linguabase | CC0 1.0 Universal | Public-domain dedication / waiver to the extent permitted; retain provenance and quality metadata as good practice. | Lowest licensing friction; quality and duplicate review still apply. |
-| Existing Boku word-frequency compilation | CC BY 3.0, as stated in the upstream word-list README | Attribution, license link, indicate changes. Upstream README identifies Google Books Ngram English 2012-07-01 as its data source. | Retain attribution to the compilation and underlying Ngram source. |
+| Existing Boku word-frequency compilation | CC BY 3.0, as stated in the upstream word-list README | Attribution, licence link, indicate changes. Upstream README identifies Google Books Ngram English 2012-07-01 as its data source. | Attribution added to `THIRD_PARTY_NOTICES.md` on this research branch. |
 | Existing Simple English Dictionary data | Both the Simple English Dictionary and referenced Tushar Dictionary repositories publish MIT licences. The README traces the data to files uploaded to Dropbox. | Include each applicable copyright and permission notice, but first confirm the licence scope for the repackaged corpus. Repository-level MIT metadata alone does not establish the rights of every upstream entry. | Hold data redistribution pending provenance/rights confirmation. |
 
 ## Important license distinctions
@@ -67,7 +67,7 @@ CC0 is a public-domain dedication and waiver to the extent permitted by law, wit
 
 - The assertion schema stores a license ID, attribution ID and lineage group on every assertion.
 - The source manifest records each dataset's license and attribution.
-- A follow-up audit verified the missing CMU Pronouncing Dictionary notice and drafted proposed additions for CMU, top-English word lists and the Simple English Dictionary chain; see `docs/THIRD_PARTY_NOTICE_GAP_AUDIT_2026-12-13.md` and `docs/THIRD_PARTY_NOTICES_PROPOSED_ADDITIONS_2026-12-13.md`. The active notice file remains unchanged.
+- A follow-up audit verified and added the CMU Pronouncing Dictionary notice and top-English CC BY 3.0 attribution to `THIRD_PARTY_NOTICES.md` on this research branch. The Simple English Dictionary chain remains pending rights confirmation; see `docs/THIRD_PARTY_NOTICE_GAP_AUDIT_2026-12-13.md` and `docs/THIRD_PARTY_NOTICES_PROPOSED_ADDITIONS_2026-12-13.md`.
 - The Open English WordNet snapshot is pinned to the exact 2025-edition release.
 - Etymology-DB data and code licenses are recorded separately.
 - MorphyNet, UniMorph and Fixie derivation lineage is explicitly linked to avoid false independent-source counts.

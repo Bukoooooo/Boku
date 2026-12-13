@@ -18,4 +18,5 @@ test('mobile navigation uses the complete top header navigator only', () => {
   assert.match(html, /header \.header-nav\{display:block!important/, 'mobile CSS must show the header navigator');
   assert.match(html, /#layoutSidePanel,\.layout-side-panel\{display:none!important/, 'the redundant mobile Study Tools side panel is hidden');
   assert.match(html, /#settingsToggle\{display:inline-flex!important\}/, 'Settings remains accessible from the header on mobile');
+  assert.match(html, /#addWordAction\{display:none!important\}/, 'the duplicate Add Word action is hidden on mobile');
 });

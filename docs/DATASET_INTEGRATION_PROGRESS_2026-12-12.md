@@ -530,3 +530,6 @@ Additional definition-quality audit prepared: the general normalizer currently w
 
 
 The two repository-level MIT notices for `nightblade9/simple-english-dictionary` and `tusharlock10/Dictionary` have now also been added to `THIRD_PARTY_NOTICES.md`, with both upstream revisions and a clear caveat about the Dropbox-origin corpus. The legacy manifest now tracks `notice_status` separately from `rights_status`, so a notice can be present while the underlying data-rights question remains unresolved. The validator and tests enforce that distinction.
+
+
+Definition coverage impact: the prior general preview emitted 9,587 core and 42 full-fallback definition assertions, while withholding 2,639 core rows across 1,307 duplicate word keys and 117 fallback rows across 57 keys. The new audit is intended to distinguish repeated copies from legitimate multi-definition words before deciding whether the current all-rows-withheld policy is too conservative.

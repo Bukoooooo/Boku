@@ -482,3 +482,6 @@ Candidate graph audit refinements: exact cross-source edge overlap matrices are 
 
 
 Dataset direct-lineage groups and shared upstream dependencies are mapped in `docs/DATASET_LINEAGE_DEPENDENCY_MAP_2026-12-13.md`. This distinguishes same-lineage exports (MorphyNet/Fixie/UniMorph derivations) from separate but Wiktionary-dependent resources (MorphoSeg and Etymology-DB).
+
+
+Source-manifest safeguard expansion: the validator now pins the reviewed licence identifier for each of the eight datasets, including CC BY 4.0 for Open English WordNet, CC0 1.0 for Linguabase, OSL 1.1 for CatVar, and the separate CC BY-SA 3.0 data / Apache 2.0 code declaration for Etymology-DB. Licence changes now fail manifest CI and require an explicit review.

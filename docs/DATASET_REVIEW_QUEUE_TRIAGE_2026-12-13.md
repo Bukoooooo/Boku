@@ -170,3 +170,22 @@ The current normalizer withholds all rows for every repeated word key. That remo
 **Recommended normalization policy:** preserve each distinct definition row as a separate candidate with its own source row locator and provenance; retain exact repeated rows as separate source assertions or group them only at a later presentation layer while keeping all provenance. Do not select one definition, invent sense IDs, or merge distinct definition texts. Keep the duplicate-word review flags so these groups remain visible for editorial review.
 
 The existing general normalizer currently emits 9,587 core and 42 full-fallback definition assertions, while the audit indicates that up to 12,385 source rows are available in the target scope. A follow-up normalizer change is required to preserve multi-definition coverage. No production data has been changed.
+
+
+## 10. Re-run and tested classification of Linguabase duplicate payloads
+
+The duplicate-payload classifier was extracted into a pure helper and covered by fixture tests (run `49057452675`, success). Tests cover identical payloads, list-only conflicts and intersection/union metrics, scalar-only conflicts, mixed conflicts, special handling for topic-group records, and locator/hash-only output.
+
+The private audit was then rerun successfully against the pinned source revision in workflow run `49057468947`. It reproduced the 27,185-item queue exactly:
+
+| Table | Duplicate keys | Duplicate rows | Duplicate rows beyond first | Classification |
+|---|---:|---:|---:|---|
+| vocabulary | 1,307 | 2,639 | 1,332 | 1,307 scalar-only conflict groups |
+| associations | 1,307 | 2,639 | 1,332 | 1,307 list-only conflict groups |
+| senses | 1,307 | 2,639 | 1,332 | 2 identical-payload groups; 1,305 list-only conflicts |
+| scores_labels | 1,307 | 2,639 | 1,332 | 23 identical-payload groups; 1,284 scalar-only conflicts |
+| antonyms | 1,221 | 2,453 | 1,232 | 5 identical-payload groups; 1,216 list-only conflicts |
+| sense_associations | 2,112 | 4,255 | 2,143 | 2,112 list-only conflict groups |
+| topics | 2,842 | 9,921 | 7,079 | 2,842 distinct topic-group payload sets; preserve as separate groups |
+
+The audit artifact's 27,185 queue records contain only source file, row locator, source-record hash, duplicate-group hash, reason and review status. A direct artifact check found no word, definition or payload fields. The exact-payload groups remain safe to identify mechanically, but source rows and provenance are retained; no rows are deleted or merged.

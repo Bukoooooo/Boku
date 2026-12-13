@@ -33,14 +33,15 @@ def compare(general, etymology):
         raise ValueError("General artifact is missing source-to-lineage mapping.")
     typed_by_status = etymology.get("typed_pair_hashes_by_validation_status")
     endpoints_by_status = etymology.get("endpoint_pair_hashes_by_validation_status")
-    if not isinstance(typed_by_status, dict) or not isinstance(endpoints_by_status, dict):
+    unordered_by_status = etymology.get("unordered_endpoint_pair_hashes_by_validation_status")
+    if not isinstance(typed_by_status, dict) or not isinstance(endpoints_by_status, dict) or not isinstance(unordered_by_status, dict):
         raise ValueError("Etymology artifact must separate relation hashes by validation status.")
     ety_typed_by_status = {k:load_hashes(v, f"Etymology typed hashes ({k})")
                            for k,v in typed_by_status.items()}
     ety_endpoints_by_status = {k:load_hashes(v, f"Etymology endpoint hashes ({k})")
                                for k,v in endpoints_by_status.items()}
     ety_unordered_by_status = {k:load_hashes(v, f"Etymology unordered endpoint hashes ({k})")
-                               for k,v in ety_unordered_by_status.items()}
+                               for k,v in unordered_by_status.items()}
     ety_typed = ety_typed_by_status.get("candidate", set())
     ety_endpoints = ety_endpoints_by_status.get("candidate", set())
     ety_unordered = ety_unordered_by_status.get("candidate", set())

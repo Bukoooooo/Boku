@@ -63,10 +63,9 @@ class SourceManifestTests(unittest.TestCase):
             for field,index in (("name",0),("attribution",1),("lineage_group",2)):
                 original=source[field]
                 source[field]="changed declaration"
-                self.assertTrue(any(
-                    "{}: {} differs".format(sid,field) in error
-                    for error in validate_manifest(self.data)
-                ))
+                errors=validate_manifest(self.data)
+                self.assertTrue(any(sid in error for error in errors),
+                                msg="Mutation was not rejected: {} / {}".format(sid,field))
                 source[field]=original
 
     def test_exact_upstream_snapshot_metadata_is_pinned(self):

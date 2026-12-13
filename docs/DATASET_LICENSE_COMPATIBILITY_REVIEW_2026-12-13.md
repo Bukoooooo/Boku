@@ -9,7 +9,7 @@
 - `README.md` identifies the top-English word-list compilation as CC BY 3.0 and the Simple English Dictionary data as repackaged from `tusharlock10/Dictionary`. The top-English CC BY 3.0 attribution has now been added to `THIRD_PARTY_NOTICES.md` on this research branch; the two repository-level MIT notices for the Simple English Dictionary chain are now present, but rights in the Dropbox-origin dictionary corpus remain unconfirmed.
 - The two Simple English Dictionary repositories inspected, `nightblade9/simple-english-dictionary` and `tusharlock10/Dictionary`, each publish an MIT license. The repackaging README traces the JSON data to files uploaded to Dropbox, so the MIT status of the repository distributions should not be treated as a complete independent clearance of every upstream dictionary entry; confirm the corpus rights before redistribution.
 - The `david47k/top-english-wordlists` README states that its compilation is CC BY 3.0; no standalone LICENSE file was present in the repository root during this check.
-- `moos/wordnet-db` publishes the Princeton WordNet 3.0 license. Boku's README calls the data WordNet 3.1, while the notice reproduces the WordNet Release 3.0 license text. Confirm the exact data release and retain the exact upstream notice.
+- `moos/wordnet-db` README identifies WordNet 3.1 database files (package 3.1.14). Eight data/index files embed the Princeton WordNet 3.1 / Copyright 2011 notice, while the repository root `LICENSE` remains headed WordNet 3.0 / Copyright 2006. `package.json` declares MIT for the package code, not as a replacement for the database notice. Boku now reproduces the embedded 3.1 data notice, but the upstream mismatch remains open for qualified review.
 
 ## 2. New research datasets
 

@@ -49,3 +49,12 @@ This staged policy is a conservative project recommendation, not a legal opinion
 - Decision date: **Not recorded**
 - Rights reviewer: **Not assigned**
 - Evidence reviewed: `docs/DATASET_LICENSE_REVIEW_2026-12-13.md`, `docs/DATASET_LICENSE_COMPATIBILITY_REVIEW_2026-12-13.md`, `docs/DATASET_HUMAN_DECISION_REGISTER_2026-12-13.md`
+
+
+## Latest export-policy and integrated-evidence correction (2026-12-13)
+
+The current policy is stricter than the historical wording in earlier sections of this document: CatVar is unconditionally excluded from graph JSONL **and** from candidate-form and relation-pair fingerprint arrays. The earlier `ALLOW_OSL_CATVAR_EXPORT` override was removed. Assertion/source counts may remain for research accounting, but CatVar lexical-form and relation-pair fingerprints are not emitted. Focused policy tests passed in [49105409547](https://github.com/Bukoooooo/Boku/actions/runs/49105409547), and the post-correction integrated workflow [49105409561](https://github.com/Bukoooooo/Boku/actions/runs/49105409561) completed successfully. Its uploaded artifact was inspected and contains only three aggregate JSON reports, with no raw lexical forms, source payloads or hash arrays. CatVar is absent from the graph source breakdown and remains withheld pending qualified OSL 1.1 review.
+
+Use run 49105409561 as the current integrated graph checkpoint: 4,628,037 unique edges, 3,973,513 candidate and 654,524 review-only, zero accepted/rejected. Strict typed relation-pair overlap with each general source is zero. The 89,101 endpoint-form overlap is a manual-review lead only, not evidence of relation equivalence. Any older graph counts or workflow IDs elsewhere in this document are historical snapshots, not current results.
+
+No licence status was upgraded, no rights conclusion was made, and no distribution model was selected. The research-only boundary remains in force.

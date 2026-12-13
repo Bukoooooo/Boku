@@ -13,6 +13,15 @@ def reject_duplicate_json_keys(pairs):
  return result
 
 REQUIRED_IDS={"top_english_wordlists","simple_english_dictionary","tushar_dictionary","pysyllables","cmudict","syllpos","wordnet_db"}
+EXPECTED_SOURCE_IDENTITY={
+ "top_english_wordlists":("https://github.com/david47k/top-english-wordlists","b7585f32cee8e140001054ad5b0bbf373245c360"),
+ "simple_english_dictionary":("https://github.com/nightblade9/simple-english-dictionary","f862723761f803c1f4dbc9ac1e632a07dbcc8255"),
+ "tushar_dictionary":("https://github.com/tusharlock10/Dictionary","feb3a96c0c32c82bf24d633f628e18839d88a3e6"),
+ "pysyllables":("https://github.com/voberoi/pysyllables","e1950ac306975f5d197bca7ad5ed9b0c680b0fb2"),
+ "cmudict":("https://github.com/cmusphinx/cmudict","74790861f652b15e4ac49015a90074ad62a27690"),
+ "syllpos":("https://github.com/mewo2/syllpos","768ded57432b8f1724fa42f7b851b73bcfbf7456"),
+ "wordnet_db":("https://github.com/moos/wordnet-db","9e5cbc56523450c50d6655c8ba47bcb9fabf7935"),
+}
 EXPECTED_LICENSES={
  "top_english_wordlists":"CC BY 3.0",
  "simple_english_dictionary":"MIT",
@@ -67,6 +76,12 @@ def validate(data,notices_text=None):
    errors.append(f"{sid}: reviewed_revision must be a full commit SHA.")
   if sid in EXPECTED_LICENSES and source.get("license")!=EXPECTED_LICENSES[sid]:
    errors.append(f"{sid}: licence description differs from the reviewed source licence declaration.")
+  if sid in EXPECTED_SOURCE_IDENTITY:
+   expected_repository,expected_revision=EXPECTED_SOURCE_IDENTITY[sid]
+   if source.get("repository")!=expected_repository:
+    errors.append(f"{sid}: repository differs from the reviewed upstream source identity.")
+   if source.get("reviewed_revision")!=expected_revision:
+    errors.append(f"{sid}: reviewed_revision differs from the pinned provenance snapshot.")
   if source.get("notice_status") not in {"present","missing","draft"}:
    errors.append(f"{sid}: notice_status must be present, missing or draft.")
   if source.get("notice_status")=="present" and notices_text is not None:

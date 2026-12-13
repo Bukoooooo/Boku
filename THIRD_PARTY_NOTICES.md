@@ -28,7 +28,7 @@ SOFTWARE.
 2. Brown Corpus part-of-speech wordlists
 Part-of-speech labels are also informed by wordlists from the Brown University Standard Corpus of Present-Day American English, compiled by Martin O'Leary in the syllpos project.
 Source: https://github.com/mewo2/syllpos
-The syllpos code and wordlists are licensed under the MIT License.
+The syllpos repository's LICENSE.md states that its code is licensed under the MIT License. The README describes the bundled wordlists as taken from the Brown Corpus; the repository licence does not expressly establish separate redistribution rights for those corpus-derived wordlists. Their data rights remain under review.
 
 Copyright (c) 2015 Martin O'Leary
 

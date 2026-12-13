@@ -35,13 +35,13 @@
   if(activeTopic){
    const topic=topicData.find(t=>t.id===activeTopic);
    const matches=topicMatches(topic).filter(w=>!query||w.word.toLowerCase().includes(query));
-   root.innerHTML='<div class="topic-word-heading"><h3>'+esc(topic.name)+'</h3><button type="button" id="topicBack">← All topics</button></div><p class="lesson-intro">'+esc(topic.description)+'</p><p class="summary">'+matches.length+' matching words currently in Boku</p><div class="browse-word-grid">'+matches.map(w=>'<button type="button" class="browse-word-tile" data-topic-word="'+esc(w.word)+'">'+esc(displayWord(w.word))+'</button>').join('')+'</div>'+(matches.length?'':'<p class="topic-empty">No matching words are currently in the dictionary. More vocabulary can be added to this topic as Boku grows.</p>');
+   root.innerHTML='<div class="topic-word-heading"><h3>'+window.BokuBrowseBridge.esc(topic.name)+'</h3><button type="button" id="topicBack">← All topics</button></div><p class="lesson-intro">'+window.BokuBrowseBridge.esc(topic.description)+'</p><p class="summary">'+matches.length+' matching words currently in Boku</p><div class="browse-word-grid">'+matches.map(w=>'<button type="button" class="browse-word-tile" data-topic-word="'+window.BokuBrowseBridge.esc(w.word)+'">'+window.BokuBrowseBridge.esc(displayWord(w.word))+'</button>').join('')+'</div>'+(matches.length?'':'<p class="topic-empty">No matching words are currently in the dictionary. More vocabulary can be added to this topic as Boku grows.</p>');
    document.getElementById('topicBack').onclick=()=>{activeTopic=null;document.getElementById('topicSearch').value='';renderTopics()};
    root.querySelectorAll('[data-topic-word]').forEach(button=>button.onclick=()=>{showMainTab('words');openWordCard(button.dataset.topicWord,true)});
    return;
   }
   const visible=topicData.filter(t=>(t.name+' '+t.description+' '+t.words.join(' ')).toLowerCase().includes(query));
-  root.innerHTML='<div class="topic-grid">'+visible.map(t=>'<button type="button" class="topic-card" data-topic-id="'+t.id+'"><strong>'+esc(t.name)+'</strong><span>'+esc(t.description)+'</span><small>'+topicMatches(t).length+' words in dictionary · Explore →</small></button>').join('')+'</div>';
+  root.innerHTML='<div class="topic-grid">'+visible.map(t=>'<button type="button" class="topic-card" data-topic-id="'+t.id+'"><strong>'+window.BokuBrowseBridge.esc(t.name)+'</strong><span>'+window.BokuBrowseBridge.esc(t.description)+'</span><small>'+topicMatches(t).length+' words in dictionary · Explore →</small></button>').join('')+'</div>';
   root.querySelectorAll('[data-topic-id]').forEach(button=>button.onclick=()=>{activeTopic=button.dataset.topicId;document.getElementById('topicSearch').value='';renderTopics()});
  }
  let currentBrowsePage=0;
@@ -101,7 +101,7 @@
   root.innerHTML=pageItems.map(w=>{
    const key=normalizeWordKey(w.word);
    const checked=window.BokuBrowseBridge.collectionSelection.has(key);
-   return '<article class="browse-selectable-word '+(checked?'is-selected':'')+'"><label class="browse-word-select"><input type="checkbox" data-collection-select="'+esc(key)+'" '+(checked?'checked':'')+'><span>Select</span></label><button type="button" class="browse-word-tile" data-browse-word="'+esc(w.word)+'">'+esc(displayWord(w.word))+'</button></article>';
+   return '<article class="browse-selectable-word '+(checked?'is-selected':'')+'"><label class="browse-word-select"><input type="checkbox" data-collection-select="'+window.BokuBrowseBridge.esc(key)+'" '+(checked?'checked':'')+'><span>Select</span></label><button type="button" class="browse-word-tile" data-browse-word="'+window.BokuBrowseBridge.esc(w.word)+'">'+window.BokuBrowseBridge.esc(displayWord(w.word))+'</button></article>';
   }).join('')||'<p class="muted browse-empty">No words match this search or letter.</p>';
   root.querySelectorAll('[data-browse-word]').forEach(button=>button.onclick=()=>openWordCard(button.dataset.browseWord,true));
   const pagination=document.getElementById('wordPagination');

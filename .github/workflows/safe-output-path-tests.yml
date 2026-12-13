@@ -1,0 +1,29 @@
+name: Boku research output path safety tests
+
+on:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/safe_output_path.py"
+      - "research/datasets/test_safe_output_path.py"
+      - "research/datasets/normalize_dataset_assertions.py"
+      - "research/datasets/normalize_etymology_db.py"
+      - ".github/workflows/safe-output-path-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run safe output path tests
+        run: python -m unittest research.datasets.test_safe_output_path -v

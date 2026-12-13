@@ -1,6 +1,6 @@
 import json, unittest
 from pathlib import Path
-from research.datasets.validate_source_manifest import validate_manifest, EXPECTED_SOURCE_DECLARATIONS, EXPECTED_UPSTREAM_IDENTITIES, reject_duplicate_json_keys
+from research.datasets.validate_source_manifest import validate_manifest, EXPECTED_PRIVATE_SNAPSHOT, EXPECTED_SOURCE_DECLARATIONS, EXPECTED_UPSTREAM_IDENTITIES, reject_duplicate_json_keys
 
 MANIFEST=Path("data/research/dataset_source_manifest_2026-12-12.json")
 
@@ -44,6 +44,15 @@ class SourceManifestTests(unittest.TestCase):
         source=next(x for x in self.data["sources"] if x["id"]=="etymology_db")
         source["boku_scope_relation_taxonomy"]["symmetric_relation_types"]=None
         self.assertTrue(any("symmetric relation list does not match" in x for x in validate_manifest(self.data)))
+
+    def test_private_dataset_snapshot_identity_is_pinned(self):
+        for field,expected in EXPECTED_PRIVATE_SNAPSHOT.items():
+            original=self.data["snapshot"][field]
+            self.data["snapshot"][field]="changed" if isinstance(expected,str) else expected+1
+            errors=validate_manifest(self.data)
+            self.assertTrue(any("snapshot.{}".format(field) in error for error in errors),
+                            msg="Snapshot identity mutation was not rejected: {}".format(field))
+            self.data["snapshot"][field]=original
 
     def test_private_payload_and_production_gates_cannot_be_open(self):
         self.data["snapshot"]["raw_payloads_committed_to_public_boku"]=True

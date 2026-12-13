@@ -4,7 +4,8 @@
 
 The following final runs completed successfully:
 
-- [Integrated relation-pair reconciliation, run 49076355475](https://github.com/Bukoooooo/Boku/actions/runs/49076355475)
+- [Historical interim integrated relation-pair reconciliation, run 49076355475](https://github.com/Bukoooooo/Boku/actions/runs/49076355475)
+- [Superseding post-CatVar-correction integrated reconciliation, run 49105409561](https://github.com/Bukoooooo/Boku/actions/runs/49105409561)
 - [Clue-bundle normalization preview, run 49076414445](https://github.com/Bukoooooo/Boku/actions/runs/49076414445)
 - [Group-resource normalization preview, run 49076419049](https://github.com/Bukoooooo/Boku/actions/runs/49076419049)
 - [Clue-bundle normalizer tests, run 49076414500](https://github.com/Bukoooooo/Boku/actions/runs/49076414500)
@@ -68,3 +69,7 @@ The artifact ZIP digests are recorded above. The raw local JSONL generated durin
 A fresh compare reports the research branch is 1,137 commits ahead and 29 commits behind `main`. It remains intentionally divergent. No merge, rebase, cherry-pick, deployment, production import or write to `main` occurred.
 
 The overall research estimate remains **80%**. These successful runs close the pending automated normalization/reconciliation checkpoint, but they do not close linguistic review, audience/content review, rights/distribution questions or product-owner approvals. No source row or candidate relation is approved by these workflows.
+
+## Superseding integrated graph and endpoint checkpoint
+
+The clue-bundle and group-resource preview runs above remain the verified preview artifacts for those resource types. For current integrated graph and endpoint/relation-pair metrics, use post-CatVar-correction run [49105409561](https://github.com/Bukoooooo/Boku/actions/runs/49105409561), not the earlier interim run 49076355475. Its inspected artifact reports 4,628,037 unique edges (3,973,513 candidate; 654,524 review-only), 143,357 general endpoint forms, 155,998 Etymology-DB endpoint forms and 89,101 shared forms. Strict typed-pair overlap remains zero. CatVar is excluded from current graph/fingerprint outputs pending OSL-1.1 review. The earlier 89,172 endpoint overlap and related matrix in this document are historical CatVar-inclusive comparison results, not current counts. No candidate or preview resource is approved by these results.

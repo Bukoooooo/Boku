@@ -21,6 +21,13 @@ def main():
     ap.add_argument("--etymology", required=True)
     ap.add_argument("--output", default="candidate-form-lineage-audit.json")
     args = ap.parse_args()
+    output_path=Path(args.output).resolve()
+    protected_paths={Path(args.general).resolve(),Path(args.etymology).resolve()}
+    path_collision=output_path in protected_paths
+    if not path_collision and output_path.exists():
+        path_collision=any(p.exists() and output_path.samefile(p) for p in protected_paths)
+    if path_collision:
+        ap.error("--output must not point to either input hash file")
     g, gh, gb = load(Path(args.general))
     e, eh, eb = load(Path(args.etymology))
     general = {k: set(v) for k, v in g["unique_non_target_forms_by_source_and_kind"].items()}

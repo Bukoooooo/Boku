@@ -121,7 +121,7 @@ class VerifyPrivateBatchesTests(unittest.TestCase):
             path = directory / "batch-0001.jsonl"
             record = json.loads(path.read_text().splitlines()[0])
             record["status"] = []
-            path.write_text(json.dumps(record) + "\\n", encoding="utf-8")
+            path.write_text(json.dumps(record) + "\n", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "batch item status"):
                 verify_batch_directory(directory)
 
@@ -131,7 +131,7 @@ class VerifyPrivateBatchesTests(unittest.TestCase):
             path = directory / "batch-0001.jsonl"
             record = json.loads(path.read_text().splitlines()[0])
             record["source_record_hash"] = []
-            path.write_text(json.dumps(record) + "\\n", encoding="utf-8")
+            path.write_text(json.dumps(record) + "\n", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "batch item digest"):
                 verify_batch_directory(directory)
 

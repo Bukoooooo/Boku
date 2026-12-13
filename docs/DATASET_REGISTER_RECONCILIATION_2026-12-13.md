@@ -50,7 +50,7 @@ The overall research project estimate remains **80%**. Automated research-comple
 
 The previous integrated graph reference above is now superseded by post-CatVar-correction run [49105409561](https://github.com/Bukoooooo/Boku/actions/runs/49105409561), which completed all normalization, graph, endpoint and relation-pair comparison steps successfully. Its aggregate-only artifact (ID `16673827488`) was downloaded and inspected: exactly three JSON summary reports, no raw lexical forms, source payloads or underlying hash arrays. The verified result is 4,628,037 unique exact edges (3,973,513 candidate; 654,524 review; zero accepted/rejected), with CatVar absent from graph source breakdown and still withheld pending OSL-1.1 review. Endpoint comparison: 143,357 general non-target English forms, 155,998 Etymology-DB forms, 89,101 overlap. Strict typed relation-pair overlap with each general source remains zero; endpoint overlaps remain manual-review leads only. See the final artifact inspection in `docs/NORMALIZER_PROVENANCE_AND_EXPORT_GATE_AUDIT_2026-12-13.md`.
 
-The research branch compare was refreshed after documentation updates: **1,361 commits ahead, 36 behind**, status `diverged`. The branch remains isolated. No human queue was processed and no human, legal, audience, product-owner or production decision was inferred. Overall project estimate remains **80%**.
+The research branch compare was refreshed after documentation updates: **1,614 commits ahead, 46 behind**, status `diverged`. The branch remains isolated. No human queue was processed and no human, legal, audience, product-owner or production decision was inferred. Overall project estimate remains **80%**.
 
 
 ## Latest branch isolation and research evidence refresh (2026-12-13)

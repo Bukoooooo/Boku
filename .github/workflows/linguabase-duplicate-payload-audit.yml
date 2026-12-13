@@ -7,6 +7,8 @@ on:
       - research/dataset-integration-2026-12-12
     paths:
       - "research/datasets/audit_linguabase_duplicate_payloads.py"
+      - "research/datasets/linguabase_duplicate_payload_logic.py"
+      - "research/datasets/test_linguabase_duplicate_payload_logic.py"
       - ".github/workflows/linguabase-duplicate-payload-audit.yml"
 
 permissions:

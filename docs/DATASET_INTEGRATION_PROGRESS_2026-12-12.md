@@ -811,3 +811,12 @@ The private human-review decision schema now requires a stable pseudonymous `rev
 ## Strict batch manifest numeric types (2026-12-13)
 
 The private batch verifier now rejects booleans and non-integer values in manifest totals and per-batch item counts. This prevents Python's boolean/integer equality behavior from allowing a tampered `true` count to pass as numeric one. The regression suite passed all 12 tests in [workflow 49084632079](https://github.com/Bukoooooo/Boku/actions/runs/49084632079). No private records or reviewer decisions were processed. Overall project estimate remains **80%**.
+
+
+## Latest private-review integrity checkpoint (2026-12-13, 11:32 +03:00)
+
+The private review handoff tooling has received a further source-evidence and filesystem-integrity pass. The decision validator now requires a pseudonymous reviewer reference, binds decisions to the exact original queue tuple when `--source-queue` is supplied, treats the stable source-row locator (not the hash) as part of decision identity, rejects duplicate JSON keys, and protects the original queue, decision input and schema from summary-output path collisions. Its latest focused workflow [49084563501](https://github.com/Bukoooooo/Boku/actions/runs/49084563501) passed 22 tests.
+
+The batch integrity verifier now independently reconciles every prepared batch row against the original private queue, rejects extra/missing/altered/stale rows, enforces an exact directory inventory, rejects symlinks and unexpected entries, and requires true integer manifest counts rather than booleans. Its latest workflow [49084663864](https://github.com/Bukoooooo/Boku/actions/runs/49084663864) passed. No private queue has been processed, no reviewer has been assigned, and no human decisions have been created. These controls make future review handoffs safer but do not count as linguistic, audience or legal review.
+
+Current branch comparison: **1,224 commits ahead and 31 behind `main`** (diverged). All work remains on `research/dataset-integration-2026-12-12`; no merge, rebase, deployment, production import or `main` write has occurred. Overall project estimate remains **80%**; automated research-completion gates remain **10/10 passed**.

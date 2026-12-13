@@ -26,3 +26,8 @@
 - MorphoSeg and MorphyNet both have Wiktionary lineage. Role agreement is useful for reconciliation but not fully independent evidence.
 - The extra private MorphoSeg `val` file is excluded rather than queued: it is not a verified official split and has many alternate segmentations. Linguabase `members_core` and `members_loose` are separate category-membership cuts; do not enforce subset relationships or queue differences as errors.
 - All candidate assertions remain separate from the live Boku vocabulary and WordCard. Do not merge, publish or import them without explicit approval and the license release gate being resolved.
+
+
+## Detailed triage
+
+The aggregate queue metrics, exact duplicate-payload classifications, clue-tier outliers, MorphoSeg role conflicts, extra-val exclusion evidence, and safe-versus-human-only action boundaries are documented in [`DATASET_REVIEW_QUEUE_TRIAGE_2026-12-13.md`](DATASET_REVIEW_QUEUE_TRIAGE_2026-12-13.md). Queue counts remain overlapping scopes and are not additive.

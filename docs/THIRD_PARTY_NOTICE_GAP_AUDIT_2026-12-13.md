@@ -40,7 +40,7 @@ Documentation action completed on the research branch: both repository attributi
 
 ## Remaining actions after notice additions
 
-1. Ask the project owner/qualified rights reviewer to confirm the scope of the MIT repository grants and the underlying Dropbox-origin corpus in the Simple English Dictionary/Tushar repackaging chain. The Moby-derived wordlist lineage and count discrepancy are documented separately in `docs/MOBY_WORDLIST_LINEAGE_RECONCILIATION_2026-12-13.md`.
+1. Ask the project owner/qualified rights reviewer to confirm the scope of the MIT repository grants and the underlying Dropbox-origin corpus in the Simple English Dictionary/Tushar repackaging chain. The Moby-derived wordlist lineage and count discrepancy are documented separately in `docs/MOBY_WORDLIST_SOURCE_RECONCILIATION_2026-12-13.md`.
 2. Keep the `syllpos` Brown-derived wordlists at `data_chain_rights_confirmation_required`; its MIT notice covers code, not automatically the extracted Brown Corpus wordlists. CMU-derived pronunciation counts remain a separate lineage.
 3. Review whether the absence of a root project licence is intentional. Do not create a blanket project licence or imply that it relicenses third-party data.
 4. Keep CC BY-SA 3.0 and OSL 1.1 dataset partitions separately attributed; this report does not clear those sources for redistribution.
@@ -311,3 +311,19 @@ The recovered Tushar/Dwyl `words.txt` input was compared against all 15 word-lis
 The Moby source-count and lineage evidence is consolidated in `docs/MOBY_WORDLIST_SOURCE_RECONCILIATION_2026-12-13.md`. It distinguishes the official 354,984-entry `SINGLE.TXT` subset from the 15-category Moby word-list union, records the 466,049 / 466,544 overlap and 495 unmatched distinct entries, and adds the primary Project Gutenberg public-domain-by-grant statement and Infochimps header/schema-credit request. The Tushar `words.txt` source is recovered and byte-identically matched to the pinned dwyl blob; the exact Dropbox output and historical generation environment remain unverified. No legal status changed.
 
 The active `THIRD_PARTY_NOTICES.md` was refreshed to remove stale wording about the recovered input being unknown and to preserve the remaining generation-time corpus/archive gaps. The legacy source manifest validation workflow [49128884140](https://github.com/Bukoooooo/Boku/actions/runs/49128884140) completed successfully after the notice update; all 18 tests passed, including the exact Tushar/Moby blob, initial generator/input co-presence, Moby count-discrepancy and WordNet source-chain checks. This validates manifest and notice consistency, not legal clearance or the truth of historical generation claims beyond the pinned evidence.
+
+
+## Brown Corpus restrictions and NLTK distribution classification (2026-12-13)
+
+A primary Brown Corpus Manual copy hosted by Michigan State University reproduces the corpus's copyright restrictions. It states that the corpus selections are largely copyrighted, restricts copying corpus tapes without written permission from Brown University's Department of Linguistics, limits print-outs to bona fide non-profit research, restricts reproduction of samples beyond short fair-use extracts without individual copyright-holder permission, and requires permission for public use by commercial publishers and other non-academic organisations. It separately states that the tagged corpus is copyrighted in its entirety by W. N. Francis and Henry Kucera and that permission from a copyright holder is required before any part is reproduced in any form.
+
+The NLTK data project's own dataset licence index classifies the `brown` and `brown_tei` packages under **Non-commercial Use Only / Educational Use**, not under its public-domain or general freely-redistributable groups. NLTK's corpus-contribution guidance also says contributors must ensure they have permission to redistribute a corpus and document that permission. This independently corroborates that the NLTK package location or NLTK software licence cannot be treated as an unrestricted grant for Brown-derived material.
+
+For Boku, this is stronger evidence of a material restriction relevant to the `syllpos` Brown-derived POS wordlists. It does not determine whether a transformed word/tag inventory containing no corpus passages is itself within the Brown Corpus restrictions, nor does it establish a separate licence for the extracted list. Keep `syllpos` at `data_chain_rights_confirmation_required`, and do not redistribute its Brown-derived POS wordlists until the specific extraction and intended Boku use are reviewed by the rightsholder or qualified counsel. The CMU pronunciation-derived syllable counts are a distinct data chain and are not covered by this Brown finding.
+
+Primary references:
+- Brown Corpus Manual, Section 5, hosted by Michigan State University: https://listings.lib.msu.edu/public-corpora/cd421/manuals/brown/INDEX.HTM
+- NLTK data dataset licence index: https://github.com/nltk/nltk_data/blob/gh-pages/DATASET-LICENSES.md
+- NLTK corpus contribution guidance: https://github.com/nltk/nltk/wiki/Adding-a-corpus
+
+This narrows the evidence gap but does not change any rights status or provide legal clearance.

@@ -5,6 +5,10 @@ import argparse, hashlib, json, tempfile
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+try:
+    from research.datasets.safe_output_path import ensure_distinct_output_path
+except ModuleNotFoundError:
+    from safe_output_path import ensure_distinct_output_path
 
 import pyarrow.parquet as pq
 import requests
@@ -183,6 +187,17 @@ def main():
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--jsonl", help="Optional candidate assertion JSONL output; do not commit raw lexical assertions.")
     args = ap.parse_args()
+    if args.jsonl:
+        protected = [
+            args.schema, "vocabulary.json", "word-families.json",
+            OUT / "candidate-form-hashes.json", OUT / "relation-pair-hashes.json",
+            OUT / "normalization-preview.json", OUT / "normalization-review-queue.json",
+            OUT / "normalization-preview.md",
+        ]
+        try:
+            args.jsonl = str(ensure_distinct_output_path(args.jsonl, protected))
+        except ValueError as error:
+            ap.error(str(error))
     schema = json.loads(Path(args.schema).read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema)

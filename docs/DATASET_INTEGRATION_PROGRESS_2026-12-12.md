@@ -601,3 +601,8 @@ Group-resource normalizer fixture CI passed in run 49060866993, including distin
 
 
 Graph identity hardening: candidate edge identity now includes both source-provided POS labels and Boku POS labels on each endpoint. A synthetic regression test ensures otherwise-identical edges with differing source POS are not merged. The graph audit uses the same identity function, so this rule applies to aggregate comparisons as well.
+
+
+## Integrated graph audit verified
+
+Integrated workflow run `49058667667` passed all normalization, graph-audit and relation-comparison steps. Its aggregate graph report contains 4,040,248 input assertions, 3,982,766 unique exact edges, 3,973,513 candidate-status edges and 9,253 review-status edges (2,180 conflict; 7,073 insufficient evidence). There are zero accepted/rejected edges and no exact cross-source edge overlap. All edges have one source dataset and one lineage in this snapshot. CatVar remains excluded pending OSL 1.1 review. Full metrics and caveats are in `docs/CANDIDATE_GRAPH_AGGREGATE_AUDIT_2026-12-13.md`. The semantic normalizer still skips ambiguous/duplicate rows into its review queue; preserving those as review-only assertions is the next safe automation task.

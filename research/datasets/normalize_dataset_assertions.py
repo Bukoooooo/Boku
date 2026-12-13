@@ -228,6 +228,7 @@ def emit(assertion):
     write_jsonl = bool(out_handle)
     if write_jsonl and not jsonl_export_allowed(
         assertion["source"]["dataset_id"],
+        assertion["assertion_kind"],
         allow_osl_catvar=os.environ.get("ALLOW_OSL_CATVAR_EXPORT","0")=="1"
     ):
         issues["catvar_assertions_withheld_from_jsonl_pending_osl_review"]+=1

@@ -100,3 +100,10 @@ The current compare reports the research branch as **1,224 commits ahead and 31 
 The source manifest validators were hardened to report malformed JSON structures as validation errors rather than uncaught runtime exceptions. The eight-source manifest validator now handles non-object top-level input, malformed snapshot objects, non-object source records, malformed UniMorph lineage-group arrays and malformed Etymology-DB taxonomy objects. The legacy third-party manifest validator now handles non-object top-level input and non-object source records. Passing CI: [source manifest workflow 49087774338](https://github.com/Bukoooooo/Boku/actions/runs/49087774338), 16 tests; [legacy manifest workflow 49087790342](https://github.com/Bukoooooo/Boku/actions/runs/49087790342), 5 tests. This is validator robustness only; source evidence, licence declarations and unresolved rights status are unchanged.
 
 Latest branch compare: **1,230 ahead, 31 behind** `main`; no merge, rebase, deployment, production import or `main` write.
+
+
+## Duplicate-key provenance manifest protection (2026-12-13)
+
+Both provenance-manifest CLI validators now reject duplicate JSON object keys at any nesting depth using an explicit object-pairs hook. This prevents ambiguous repeated fields (including nested rights/status fields) from being silently resolved by last-key-wins JSON parsing. Regression CI passed: [eight-dataset manifest 49090916451](https://github.com/Bukoooooo/Boku/actions/runs/49090916451), 17 tests; [legacy third-party manifest 49090929175](https://github.com/Bukoooooo/Boku/actions/runs/49090929175), 6 tests. Existing manifest values and licence statuses were not changed. This protects evidence parsing; it does not constitute legal clearance.
+
+Latest compare after these commits: **1,237 ahead, 31 behind** `main`. No merge, rebase, deployment, production import or `main` write.

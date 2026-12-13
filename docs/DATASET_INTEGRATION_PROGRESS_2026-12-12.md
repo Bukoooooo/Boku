@@ -48,7 +48,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 - Category-group and group-resource normalization are complete. The pinned private-source preview passed with 465,485 schema-valid resources across topic groups, core/full/loose category groups, category-antonym groups and opposite-topic pairs; zero schema failures and zero structural review-queue items. Every resource remains needs_review with audience review pending. See `docs/LINGUABASE_GROUP_RESOURCE_NORMALIZATION_AUDIT_2026-12-13.md`.
 - Clue-bundle normalization is complete. The core/full preview emitted 60,097 schema-valid bundles with zero schema failures and 17,176 locator/hash-only review items. All bundles remain needs_review and audience-review pending; no raw clue text was exported.
 - Etymology-DB endpoint-form coverage metrics and pair-level reconciliation are complete. The integrated run 49049537793 passed; the aggregate results are published at `docs/RELATION_PAIR_RECONCILIATION_RESULTS_2026-12-13.md`.
-- Final deterministic deduplication, source-lineage scoring and approved graph packaging.
+- Final integrated graph verification, deterministic deduplication, source-lineage reconciliation and research-only graph packaging. No candidate approval or production packaging is implied.
 
 ## Blockers and unresolved decisions
 

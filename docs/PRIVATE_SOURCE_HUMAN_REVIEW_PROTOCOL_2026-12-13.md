@@ -84,7 +84,7 @@ Rights review is a separate gate from linguistic/content review. A qualified rig
 
 ## Private batch preparation
 
-Use `research/datasets/prepare_private_review_batches.py` to split a local queue export into deterministic, reason-homogeneous batches of at most 50 records. It exports only an allowlisted set of dataset/version/file/locator/hash/status/tier/batch metadata; arbitrary fields are discarded, and the aggregate manifest contains no locators or hashes. Keep both the source queue and generated batches inside the controlled private review environment. The focused tests passed in workflow 49081389773. See `docs/PRIVATE_REVIEW_BATCH_PREPARATION_2026-12-13.md` for the usage and limitations.
+Use `research/datasets/prepare_private_review_batches.py` to split a local queue export into deterministic, reason-homogeneous batches of at most 50 records. It exports only an allowlisted set of dataset/version/file/locator/hash/status/tier/batch metadata; arbitrary fields are discarded, and the aggregate manifest contains no locators or hashes. Keep both the source queue and generated batches inside the controlled private review environment. The focused tests passed in [workflow 49082184572](https://github.com/Bukoooooo/Boku/actions/runs/49082184572), with 19 tests covering bounded deterministic batches, duplicate source-row locators even when hashes differ, strict status/reason metadata, duplicate JSON keys, payload allowlisting, and atomic output cleanup. See `docs/PRIVATE_REVIEW_BATCH_PREPARATION_2026-12-13.md` for usage and limitations.
 
 ## Decision-record schema and validation
 

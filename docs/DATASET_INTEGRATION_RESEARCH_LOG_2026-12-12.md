@@ -1021,3 +1021,7 @@ UniMorph commit `66e0e9e8e2dcd196da081a25a48e5c1fe3d8b49b` (2023-02-16) is a can
 The UniMorph English README at that tree declares Wikipedia as source and CC BY-SA 3.0. The feature-specific provenance map remains: derivation reformat shares MorphyNet lineage; `eng.args` inflection and `eng.segmentations` are separate UniMorph feature lineages.
 
 Neither candidate has been upgraded to a verified upstream revision because the private files were not byte-compared. Do not add guessed commit identities to the source manifest. Keep CC BY-SA 3.0 and CogNet-related rights gates open. No production data or rights status changed.
+
+## OEWN / Taboo Wordnet source notice-chain refinement (2026-12-14)
+
+The Boku-pinned OEWN README cites Taboo Wordnet as incorporated material, and OEWN's 2022 release notes identify new links and terms from it. The Taboo Wordnet first-release repository's XML metadata explicitly declares CC BY 4.0; the generator writes the same licence URL. The absence of a root LICENSE file is therefore not an absence of a resource-level licence declaration. The Taboo Wordnet paper traces its Japanese source material to J-Lex and says researchers offered material they could not release themselves for incorporation. The precise authority/scope of the CC BY 4.0 declaration for all J-Lex inputs and the Taboo-derived material in Boku's English-only OEWN snapshot remain to be confirmed. Added LIC-13 and updated the notice file. No rights state changed. See `docs/OEWN_TABOO_WORDNET_UPSTREAM_NOTICE_REVIEW_2026-12-14.md`.

@@ -28,6 +28,11 @@ class LegacySourceManifestTests(unittest.TestCase):
    json.loads('{"sources":[{"id":"x","rights":{"status":"pending","status":"cleared"}}]}',
               object_pairs_hook=reject_duplicate_json_keys)
 
+ def test_non_string_source_id_is_reported_without_exception(self):
+  data={"schema_version":"1.0.0","sources":[{"id":[]}]}
+  errors=validate(data)
+  self.assertTrue(any("sources[0].id must be a non-empty string" in x for x in errors))
+
  def test_non_object_manifest_is_reported_without_exception(self):
   self.assertEqual(validate([]),["Manifest must be a JSON object."])
 

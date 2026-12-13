@@ -614,3 +614,6 @@ Integrated run 49058667667 passed all stages and uploaded the aggregate-only art
 
 
 Branch isolation checkpoint after the integrated graph audit: `research/dataset-integration-2026-12-12` remains diverged from `main` (895 commits ahead, 13 behind). No merge, rebase or main-branch write was performed. Do not synchronize the branch automatically.
+
+
+Semantic duplicate preservation update: the Linguabase semantic normalizer now retains duplicate word, word-axis, word-sense and duplicate sense-inventory rows as separate `insufficient_evidence` assertions, rather than dropping them from the normalized graph input. Missing or mismatched sense joins are likewise retained as review-only assertions when a nonempty source label exists. Empty labels, malformed list items and self-relations remain locator/hash review items without fabricated edges. Assertion identity now includes sense ordinal so repeated labels within one source row cannot collide. Fixture CI passed; standalone semantic normalization and the next integrated reconciliation are running to verify real-source schema validity and aggregate counts.

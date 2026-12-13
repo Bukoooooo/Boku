@@ -258,7 +258,37 @@
           "topic_b_member_occurrences": 894295,
           "topic_b_unique_target_members": 10779,
           "review_queue_items": 0,
-          "note": "Aggregate-only grouping coverage. Category-antonym and opposite-pair data are group/topic resources, not direct word antonym edges. Core/loose category subset reconciliation is still pending."
+          "note": "Aggregate-only grouping coverage. Category-antonym and opposite-pair data are group/topic resources, not direct word antonym edges. Core/loose category subset reconciliation is still pending.",
+          "members_core": {
+            "rows_parsed": 72802,
+            "target_member_occurrences": 462694,
+            "unique_target_members": 10497,
+            "target_bearing_rows": 34535,
+            "members_absent_from_members_field": 11245,
+            "rows_with_members_absent_from_members_field": 11067,
+            "overlap_items_with_members_field": 1317851,
+            "rows_fully_contained_in_members_loose": 5761,
+            "note": "A separate tighter/clearly-belong tier, not guaranteed to be a literal subset of members or members_loose."
+          },
+          "members_loose": {
+            "rows_parsed": 72802,
+            "target_member_occurrences": 529114,
+            "unique_target_members": 10364,
+            "target_bearing_rows": 38367,
+            "members_absent_from_members_field": 11139,
+            "rows_with_members_absent_from_members_field": 11070,
+            "overlap_items_with_members_field": 1341920,
+            "rows_fully_contained_in_members_core": 5765,
+            "note": "A separate looser/broader membership tier, not guaranteed to be a literal superset of members or members_core."
+          },
+          "tier_relationship": {
+            "rows_with_core_fully_contained_in_loose": 5761,
+            "rows_with_loose_fully_contained_in_core": 5765,
+            "core_only_rows": 67041,
+            "loose_only_rows": 67037,
+            "review_items_from_tier_comparison": 0,
+            "interpretation": "Treat members, members_core and members_loose as separate group-membership views. Public source documentation calls them tighter/looser cuts but does not promise strict subset relationships. Non-overlap is diagnostic, not an error."
+          }
         }
       }
     },

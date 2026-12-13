@@ -497,3 +497,6 @@ Verified CI checkpoints: source-manifest validation, including all eight pinned 
 
 - Audited current public Boku third-party notices against upstream repositories for the Simple English Dictionary and top-English word-list sources. Findings and exact reviewed commits are documented in `docs/THIRD_PARTY_NOTICE_GAP_AUDIT_2026-12-13.md`. The top-English compilation has an explicit CC BY 3.0 declaration in its upstream README. The Simple English Dictionary repositories carry MIT notices, but the repackaged corpus's upstream data provenance still needs rights confirmation. No notice or licence file was changed.
 - Candidate graph metrics are being tightened to report licence-set combinations per exact edge and to call lineage groups provenance partitions, not independent evidence. This prevents misleading independence claims and helps isolate mixed-license candidate edges for legal review.
+
+
+Third-party notice review was expanded: the active notices also lack the separate CMU Pronouncing Dictionary redistribution notice referenced by pysyllables. Exact CMU text was verified against `cmusphinx/cmudict` and drafted in the proposed-additions document. The Simple English Dictionary data chain's two MIT repository notices were verified, but the README's Dropbox repackaging origin means corpus rights remain a confirmation item. Active notices were not changed.

@@ -17,6 +17,7 @@ class RelationPairHashTests(unittest.TestCase):
         b=pair_record(assertion("beta","alpha"))
         self.assertNotEqual(a["pair_hash"],b["pair_hash"])
         self.assertNotEqual(a["pair_only_hash"],b["pair_only_hash"])
+        self.assertEqual(a["unordered_pair_hash"],b["unordered_pair_hash"])
 
     def test_symmetric_pair_canonicalizes_endpoints_and_metadata(self):
         a=pair_record(assertion("alpha","beta","symmetric","cognate_of",

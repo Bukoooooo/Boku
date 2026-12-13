@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Verify private review batches against their manifest without exposing row data."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+HEX64 = re.compile(r"^[a-f0-9]{64}$")
+ALLOWED_STATUSES = {"needs_review", "pending", "unreviewed"}
+ITEM_FIELDS = {"dataset_id", "dataset_version", "source_file", "source_record_locator",
+               "source_record_hash", "reason_bucket", "status", "tier", "batch_id"}
+MANIFEST_FIELDS = {"schema_version", "input_queue_items", "distinct_source_rows", "batch_count",
+                   "batch_size_limit", "reason_bucket_count", "dataset_file_reason_groups",
+                   "batches", "raw_source_payloads_exported",
+                   "lexical_forms_or_definitions_exported",
+                   "source_record_locators_in_manifest", "source_record_hashes_in_manifest",
+                   "automatic_decisions_made"}
+
+
+def fail(message: str) -> None:
+    raise ValueError(message)
+
+
+def load_json(path: Path) -> Any:
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                fail("duplicate JSON object key")
+            result[key] = value
+        return result
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
+
+
+def digest(value: str) -> str:
+    return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+
+def verify_batch_directory(directory: Path) -> dict[str, Any]:
+    if not directory.is_dir() or directory.is_symlink():
+        fail("batch directory must be a real directory")
+    manifest = load_json(directory / "manifest.json")
+    if not isinstance(manifest, dict) or set(manifest) != MANIFEST_FIELDS:
+        fail("manifest fields do not match the required schema")
+    if manifest["schema_version"] != "1.0.0":
+        fail("unsupported manifest schema version")
+    if any(manifest[k] is not False for k in (
+        "raw_source_payloads_exported", "lexical_forms_or_definitions_exported",
+        "source_record_locators_in_manifest", "source_record_hashes_in_manifest",
+        "automatic_decisions_made"
+    )):
+        fail("manifest privacy or decision gate is not false")
+    limit = manifest["batch_size_limit"]
+    if not isinstance(limit, int) or isinstance(limit, bool) or not 1 <= limit <= 50:
+        fail("invalid manifest batch size limit")
+    descriptors = manifest["batches"]
+    if not isinstance(descriptors, list):
+        fail("manifest batches must be an array")
+    expected_files = {f"batch-{i:04d}.jsonl" for i in range(1, len(descriptors) + 1)}
+    actual_files = {p.name for p in directory.iterdir() if p.is_file() and p.name.startswith("batch-")}
+    if actual_files != expected_files:
+        fail("batch file set does not match manifest")
+    seen = set()
+    seen_ids = set()
+    observed_descriptors = []
+    total = 0
+    for index, descriptor in enumerate(descriptors, start=1):
+        if not isinstance(descriptor, dict) or set(descriptor) != {
+            "batch_id", "dataset_id", "dataset_version", "source_file",
+            "reason_bucket", "tier", "item_count"
+        }:
+            fail("invalid batch descriptor schema")
+        path = directory / f"batch-{index:04d}.jsonl"
+        records = []
+        for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+            if not line.strip():
+                fail("blank line in batch file")
+            try:
+                item = json.loads(line, object_pairs_hook=lambda pairs: _unique_pairs(pairs))
+            except (json.JSONDecodeError, ValueError) as exc:
+                raise ValueError(f"invalid JSON in batch file {index}, line {line_no}") from exc
+            if not isinstance(item, dict) or set(item) - ITEM_FIELDS or not ITEM_FIELDS - {"tier"} <= set(item):
+                fail("batch item contains unknown or missing fields")
+            for field in ("dataset_id", "dataset_version", "source_file", "source_record_locator",
+                          "reason_bucket", "batch_id"):
+                if not isinstance(item[field], str) or not item[field]:
+                    fail("invalid batch item metadata")
+            if not HEX64.fullmatch(item["source_record_hash"]) or not HEX64.fullmatch(item["reason_bucket"]):
+                fail("invalid batch item digest")
+            if item["status"] not in ALLOWED_STATUSES:
+                fail("invalid batch item status")
+            if "tier" in item and (not isinstance(item["tier"], str) or not item["tier"]):
+                fail("invalid batch item tier")
+            identity = (item["dataset_id"], item["dataset_version"], item["source_file"],
+                        item["source_record_locator"])
+            if identity in seen:
+                fail("duplicate source-row identity across batches")
+            seen.add(identity)
+            records.append(item)
+        if not records or len(records) > limit:
+            fail("empty or oversized batch")
+        first = records[0]
+        group = (first["dataset_id"], first["dataset_version"], first["source_file"],
+                 first["reason_bucket"], first.get("tier", ""))
+        if any((x["dataset_id"], x["dataset_version"], x["source_file"],
+                x["reason_bucket"], x.get("tier", "")) != group for x in records):
+            fail("batch contains mixed review groups")
+        if any(x["batch_id"] != descriptor["batch_id"] for x in records):
+            fail("batch ID mismatch")
+        expected_id = "BATCH-" + digest("|".join(group) + f"|{(index - 1) * limit}")[:16].upper()
+        if descriptor["batch_id"] != expected_id or expected_id in seen_ids:
+            fail("batch ID is invalid or duplicated")
+        seen_ids.add(expected_id)
+        if records != sorted(records, key=lambda x: (x["source_record_locator"], x["source_record_hash"])):
+            fail("batch records are not in canonical order")
+        observed = {
+            "batch_id": expected_id, "dataset_id": group[0], "dataset_version": group[1],
+            "source_file": group[2], "reason_bucket": group[3],
+            "tier": group[4] or None, "item_count": len(records)
+        }
+        if descriptor != observed:
+            fail("manifest descriptor does not match batch contents")
+        observed_descriptors.append(observed)
+        total += len(records)
+    if total != manifest["input_queue_items"] or total != manifest["distinct_source_rows"]:
+        fail("manifest record totals do not match verified batches")
+    if manifest["batch_count"] != len(descriptors):
+        fail("manifest batch count mismatch")
+    if manifest["reason_bucket_count"] != len({x["reason_bucket"] for x in descriptors}):
+        fail("manifest reason bucket count mismatch")
+    if manifest["dataset_file_reason_groups"] != len({
+        (x["dataset_id"], x["dataset_version"], x["source_file"], x["reason_bucket"], x["tier"])
+        for x in descriptors
+    }):
+        fail("manifest group count mismatch")
+    return {"verified": True, "batch_count": len(descriptors), "record_count": total,
+            "reason_bucket_count": manifest["reason_bucket_count"],
+            "raw_source_payloads_read": False, "lexical_forms_or_definitions_read": False,
+            "automatic_decisions_made": False}
+
+
+def _unique_pairs(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON object key")
+        result[key] = value
+    return result
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("batch_directory", type=Path)
+    args = parser.parse_args()
+    try:
+        report = verify_batch_directory(args.batch_directory)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        parser.error(str(exc))
+    print(json.dumps(report, sort_keys=True, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

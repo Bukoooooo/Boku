@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Stream normalized private assertions into a local SQLite graph audit.
+
+The SQLite database and input JSONL may contain lexical forms. They are temporary
+runner-local files only. The JSON report contains aggregate counts, source IDs,
+license IDs and lineage labels, never words or source payloads.
+"""
+from __future__ import annotations
+import argparse, hashlib, json, sqlite3, tempfile
+from collections import Counter
+from pathlib import Path
+from research.datasets.build_candidate_graph import edge_identity, provenance_record, canonical
+
+def sha(value):
+    return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+def add_assertions(db, path, counters):
+    for line_no,line in enumerate(Path(path).open(encoding="utf-8"),1):
+        if not line.strip():
+            continue
+        assertion=json.loads(line)
+        counters["input_assertions"]+=1
+        aid=assertion.get("assertion_id")
+        if not aid:
+            raise ValueError(f"{path} line {line_no}: assertion_id missing.")
+        signature=sha(canonical(assertion))
+        prior=db.execute("SELECT signature FROM assertion_ids WHERE assertion_id=?",(aid,)).fetchone()
+        if prior:
+            if prior[0]!=signature:
+                raise ValueError(f"Conflicting payloads share assertion_id {aid}.")
+            counters["duplicate_assertions_skipped"]+=1
+            continue
+        db.execute("INSERT INTO assertion_ids VALUES (?,?)",(aid,signature))
+        identity=edge_identity(assertion)
+        if identity is None:
+            counters["non_edge_or_structural_assertions_skipped"]+=1
+            continue
+        prov=provenance_record(assertion)
+        identity_json=canonical(identity)
+        edge_id=sha(identity_json)
+        existing=db.execute("SELECT identity_json FROM edges WHERE edge_id=?",(edge_id,)).fetchone()
+        if existing and existing[0]!=identity_json:
+            raise ValueError("SHA-256 edge ID collision detected.")
+        db.execute("INSERT OR IGNORE INTO edges(edge_id,identity_json,assertion_kind,validation_status) VALUES (?,?,?,?)",
+                   (edge_id,identity_json,identity["assertion_kind"],identity["validation_status"]))
+        db.execute("INSERT OR IGNORE INTO edge_lineages VALUES (?,?)",(edge_id,prov["lineage_group"]))
+        db.execute("INSERT OR IGNORE INTO edge_datasets VALUES (?,?)",(edge_id,prov["dataset_id"]))
+        db.execute("INSERT OR IGNORE INTO edge_licenses VALUES (?,?)",(edge_id,prov["licence_id"]))
+        db.execute("INSERT OR IGNORE INTO edge_records VALUES (?,?,?,?)",
+                   (edge_id,prov["dataset_id"],prov["source_file"],prov["source_record_hash"]))
+        db.execute("INSERT OR IGNORE INTO edge_assertions VALUES (?,?)",(edge_id,aid))
+        counters["edge_assertions"]+=1
+    db.commit()
+
+def aggregate(db, counters, excluded_sources):
+    def grouped(sql):
+        return {str(k):int(v) for k,v in db.execute(sql)}
+    by_kind=grouped("SELECT assertion_kind,COUNT(*) FROM edges GROUP BY assertion_kind")
+    by_status=grouped("SELECT validation_status,COUNT(*) FROM edges GROUP BY validation_status")
+    lineage_support=grouped("""SELECT CAST(COUNT(*) AS TEXT),COUNT(*) FROM
+        (SELECT edge_id,COUNT(*) AS n FROM edge_lineages GROUP BY edge_id) GROUP BY n""")
+    dataset_support=grouped("""SELECT CAST(COUNT(*) AS TEXT),COUNT(*) FROM
+        (SELECT edge_id,COUNT(*) AS n FROM edge_datasets GROUP BY edge_id) GROUP BY n""")
+    lineage_edges=grouped("SELECT lineage_group,COUNT(*) FROM edge_lineages GROUP BY lineage_group")
+    dataset_edges=grouped("SELECT dataset_id,COUNT(*) FROM edge_datasets GROUP BY dataset_id")
+    licence_edges=grouped("SELECT licence_id,COUNT(*) FROM edge_licenses GROUP BY licence_id")
+    multi_lineage=int(db.execute("""SELECT COUNT(*) FROM
+        (SELECT edge_id,COUNT(*) AS n FROM edge_lineages GROUP BY edge_id HAVING n>1)""").fetchone()[0])
+    multi_dataset=int(db.execute("""SELECT COUNT(*) FROM
+        (SELECT edge_id,COUNT(*) AS n FROM edge_datasets GROUP BY edge_id HAVING n>1)""").fetchone()[0])
+    repeated_records=int(db.execute("""SELECT
+        (SELECT COUNT(*) FROM edge_assertions) -
+        (SELECT COUNT(*) FROM edge_records)""").fetchone()[0])
+    repeated_edges=int(db.execute("""SELECT COUNT(*) FROM (
+        SELECT a.edge_id FROM edge_assertions a
+        JOIN edge_records r ON r.edge_id=a.edge_id
+        GROUP BY a.edge_id HAVING COUNT(*)>COUNT(DISTINCT r.dataset_id || '|' || r.source_file || '|' || r.source_record_hash)
+    )""").fetchone()[0])
+    total=int(db.execute("SELECT COUNT(*) FROM edges").fetchone()[0])
+    return {
+        "schema_version":"1.0.0",
+        "report_type":"aggregate_only_candidate_graph_audit",
+        "hash_algorithm":"sha256",
+        "input_assertions":counters["input_assertions"],
+        "duplicate_assertions_skipped":counters["duplicate_assertions_skipped"],
+        "non_edge_or_structural_assertions_skipped":counters["non_edge_or_structural_assertions_skipped"],
+        "edge_assertions":counters["edge_assertions"],
+        "unique_edges":total,
+        "unique_candidate_edges":by_status.get("candidate",0),
+        "unique_accepted_edges":by_status.get("accepted",0),
+        "unique_rejected_edges":by_status.get("rejected",0),
+        "unique_review_edges":sum(v for k,v in by_status.items() if k not in {"candidate","accepted","rejected"}),
+        "edges_by_assertion_kind":dict(sorted(by_kind.items())),
+        "edges_by_validation_status":dict(sorted(by_status.items())),
+        "edge_count_by_independent_lineage_support":dict(sorted(lineage_support.items(),key=lambda x:int(x[0]))),
+        "edge_count_by_source_dataset_support":dict(sorted(dataset_support.items(),key=lambda x:int(x[0]))),
+        "candidate_edges_with_multiple_independent_lineages":multi_lineage,
+        "edges_with_multiple_source_datasets":multi_dataset,
+        "repeated_source_record_assertion_count":repeated_records,
+        "edges_with_repeated_source_record_assertions":repeated_edges,
+        "edges_by_source_lineage":dict(sorted(lineage_edges.items())),
+        "edges_by_source_dataset":dict(sorted(dataset_edges.items())),
+        "edges_by_source_licence_id":dict(sorted(licence_edges.items())),
+        "excluded_sources":sorted(excluded_sources),
+        "safety":{
+            "lexical_forms_exported":False,
+            "source_payloads_exported":False,
+            "raw_jsonl_uploaded":False,
+            "automatic_approval":False,
+            "production_import":False,
+            "hashes_are_anonymization":False,
+        },
+        "interpretation":[
+            "Exact identity requires assertion kind, source surface and normalized endpoints, language, Boku POS, available sense IDs, full relation payload, direction and validation status.",
+            "Directional edges preserve orientation; symmetric edges canonicalize endpoint metadata together.",
+            "Independent evidence is counted by distinct lineage_group, not by dataset ID or row count.",
+            "Candidate, accepted, rejected and review statuses remain separate.",
+            "Repeated assertions from one source record are counted separately from unique source records.",
+            "This is an aggregate research audit. It does not approve any edge or determine legal compatibility."
+        ]
+    }
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--input",action="append",required=True,help="Local normalized assertion JSONL; repeat per source file.")
+    ap.add_argument("--output",required=True)
+    ap.add_argument("--excluded-source",action="append",default=[])
+    args=ap.parse_args()
+    counters=Counter()
+    with tempfile.TemporaryDirectory(prefix="boku-candidate-graph-audit-") as tmp:
+        db=sqlite3.connect(str(Path(tmp)/"graph.sqlite3"))
+        db.executescript("""
+        PRAGMA journal_mode=OFF;
+        PRAGMA synchronous=OFF;
+        CREATE TABLE assertion_ids(assertion_id TEXT PRIMARY KEY,signature TEXT NOT NULL);
+        CREATE TABLE edges(edge_id TEXT PRIMARY KEY,identity_json TEXT NOT NULL,assertion_kind TEXT NOT NULL,validation_status TEXT NOT NULL);
+        CREATE TABLE edge_lineages(edge_id TEXT NOT NULL,lineage_group TEXT NOT NULL,PRIMARY KEY(edge_id,lineage_group));
+        CREATE TABLE edge_datasets(edge_id TEXT NOT NULL,dataset_id TEXT NOT NULL,PRIMARY KEY(edge_id,dataset_id));
+        CREATE TABLE edge_licenses(edge_id TEXT NOT NULL,licence_id TEXT NOT NULL,PRIMARY KEY(edge_id,licence_id));
+        CREATE TABLE edge_records(edge_id TEXT NOT NULL,dataset_id TEXT NOT NULL,source_file TEXT NOT NULL,source_record_hash TEXT NOT NULL,PRIMARY KEY(edge_id,dataset_id,source_file,source_record_hash));
+        CREATE TABLE edge_assertions(edge_id TEXT NOT NULL,assertion_id TEXT NOT NULL,PRIMARY KEY(edge_id,assertion_id));
+        """)
+        for path in args.input:
+            add_assertions(db,path,counters)
+        report=aggregate(db,counters,args.excluded_source)
+        db.close()
+    Path(args.output).write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    print(json.dumps({k:v for k,v in report.items() if k not in {"interpretation","safety"}},indent=2))
+
+if __name__=="__main__":
+    main()

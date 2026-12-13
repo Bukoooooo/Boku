@@ -40,6 +40,7 @@ The private inventory covers 190 indexed files across eight collections, approxi
 - Morphoseg official split provenance and the separate historical `val` file identity were verified.
 - Open English WordNet was verified against the official 2025 release at file and record level.
 - Fixture tests cover assertion schema validation, graph identity, endpoint-hash comparison, relation-pair artifacts, export privacy policy and the duplicate-preserving Linguabase policies.
+- Linguabase definition duplicate full-data audit passed in run `49058362825`: 1,364 duplicate-key groups were emitted in a locator/hash-only artifact and independently inspected; no word or definition text was exported. The audit separates 18 exact repeated-definition groups, 1,289 core multi-definition groups and 57 full-fallback multi-definition groups.
 
 ### Current integrated rerun
 

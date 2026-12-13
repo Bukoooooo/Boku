@@ -85,6 +85,8 @@ def provenance_record(assertion):
         "source_url":source.get("source_url"),
         "subject_source_pos":sorted(set((assertion.get("subject") or {}).get("source_pos") or [])),
         "object_source_pos":sorted(set((assertion.get("object") or {}).get("source_pos") or [])),
+        "evidence":assertion.get("evidence") or {"source_fields":{}},
+        "etymology":assertion.get("etymology"),
     }
 
 def build_graph(assertions):

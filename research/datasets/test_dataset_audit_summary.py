@@ -1,6 +1,6 @@
 """Tests for metadata-only dataset count availability classification."""
 import unittest
-from research.datasets.dataset_audit_summary import count_delimited_rows, has_record_count
+from research.datasets.dataset_audit_summary import count_delimited_rows, has_record_count, summarize_categorical_values
 
 
 class DatasetAuditSummaryTests(unittest.TestCase):
@@ -31,6 +31,20 @@ class DatasetAuditSummaryTests(unittest.TestCase):
 
     def test_collection_lengths_require_valid_values(self):
         self.assertFalse(has_record_count({"collection_lengths": {"m": 2, "w": None}}))
+
+    def test_low_cardinality_categorical_values_are_counted(self):
+        self.assertEqual(
+            summarize_categorical_values(["wiki_morph", "manual", "wiki_morph", None]),
+            {"distinct_values": 2, "non_null_count": 3, "null_count": 1,
+             "value_counts": {"manual": 1, "wiki_morph": 2}},
+        )
+
+    def test_high_cardinality_categorical_values_are_suppressed(self):
+        self.assertIsNone(summarize_categorical_values([f"label-{i}" for i in range(21)]))
+
+    def test_long_or_non_string_values_are_suppressed(self):
+        self.assertIsNone(summarize_categorical_values(["x" * 81]))
+        self.assertIsNone(summarize_categorical_values([123]))
 
     def test_empty_delimited_file_has_zero_rows(self):
         self.assertEqual(count_delimited_rows([], iter(()), False), 0)

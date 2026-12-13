@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import pyarrow.parquet as pq
 from huggingface_hub import HfApi, hf_hub_download
-from dataset_audit_summary import count_delimited_rows, has_record_count
+from dataset_audit_summary import count_delimited_rows, has_record_count, summarize_categorical_values
 
 REPO = "Gwizdo/Boku-Datasets"
 OUT = Path("dataset-audit")
@@ -54,10 +54,24 @@ def doc_audit(path):
 def parquet_audit(path):
     local = getfile(path)
     pf = pq.ParquetFile(local)
-    return {"path": path, "format": "parquet", "rows": pf.metadata.num_rows,
-            "row_groups": pf.metadata.num_row_groups,
-            "schema": [{"name": f.name, "type": str(f.type), "nullable": f.nullable}
-                       for f in pf.schema_arrow]}
+    result = {"path": path, "format": "parquet", "rows": pf.metadata.num_rows,
+              "row_groups": pf.metadata.num_row_groups,
+              "schema": [{"name": f.name, "type": str(f.type), "nullable": f.nullable}
+                         for f in pf.schema_arrow]}
+    # Only inspect bounded categorical metadata for MorphoSeg. Never read or
+    # publish word, segment, or original-segmentation payload columns.
+    if path.startswith("MorphoSeg-English/"):
+        columns = [name for name in ("source", "subcategory") if name in pf.schema_arrow.names]
+        if columns:
+            category_table = pq.read_table(local, columns=columns)
+            summaries = {}
+            for name in columns:
+                summary = summarize_categorical_values(category_table[name].to_pylist())
+                summaries[name] = summary if summary is not None else {
+                    "status": "suppressed_non_categorical_or_high_cardinality"
+                }
+            result["categorical_value_counts"] = summaries
+    return result
 
 def json_audit(path):
     with open(getfile(path), encoding="utf-8") as h:
@@ -170,7 +184,7 @@ lines += ["", "## Data file schemas and counts", ""]
 for r in inspections:
     lines.append(f"### {r['path']}")
     for k in ("format", "rows", "records", "data_rows", "row_groups", "schema",
-              "first_row_or_columns", "note", "error"):
+              "first_row_or_columns", "categorical_value_counts", "note", "error"):
         if k in r:
             lines.append(f"- {k}: {json.dumps(r[k], ensure_ascii=False)}")
     lines.append("")

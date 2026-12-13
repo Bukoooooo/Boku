@@ -29,3 +29,29 @@ def count_delimited_rows(first_row, reader, header_present):
     """Count data rows, including the first row only when it is not a header."""
     remaining = sum(1 for _ in reader)
     return remaining if header_present or not first_row else remaining + 1
+
+ 
+def summarize_categorical_values(values, max_unique=20, max_label_chars=80):
+    """Return counts for low-cardinality string labels, never raw data rows.
+
+    Values with too many distinct labels, non-string values, or unusually long
+    labels are suppressed so this helper cannot accidentally publish lexical
+    payloads from a field that was not actually categorical metadata.
+    """
+    counts = Counter()
+    null_count = 0
+    for value in values:
+        if value is None:
+            null_count += 1
+            continue
+        if not isinstance(value, str) or len(value) > max_label_chars:
+            return None
+        counts[value] += 1
+        if len(counts) > max_unique:
+            return None
+    return {
+        "distinct_values": len(counts),
+        "non_null_count": sum(counts.values()),
+        "null_count": null_count,
+        "value_counts": dict(sorted(counts.items())),
+    }

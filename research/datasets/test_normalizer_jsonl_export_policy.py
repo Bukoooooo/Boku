@@ -1,4 +1,6 @@
+import json
 import unittest
+from pathlib import Path
 
 from research.datasets.source_export_policy import (
     ALLOWED_DATASET_ASSERTIONS,
@@ -22,6 +24,13 @@ class JsonlExportPolicyTests(unittest.TestCase):
             for assertion_kind in kinds
         }
         self.assertEqual(actual, expected)
+
+    def test_allowed_dataset_ids_exist_in_reviewed_source_manifest(self):
+        manifest = json.loads(
+            Path("data/research/dataset_source_manifest_2026-12-12.json").read_text(encoding="utf-8")
+        )
+        manifest_ids = {source["id"] for source in manifest["sources"]}
+        self.assertTrue(set(ALLOWED_DATASET_ASSERTIONS).issubset(manifest_ids))
 
     def test_wrong_kind_for_known_dataset_is_rejected(self):
         self.assertFalse(jsonl_export_allowed("morphynet", "inflection"))

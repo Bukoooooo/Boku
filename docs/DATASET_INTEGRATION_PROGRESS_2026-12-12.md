@@ -536,3 +536,6 @@ Definition coverage impact: the prior general preview emitted 9,587 core and 42 
 
 
 Linguabase definition duplicate audit run 49057054621 completed successfully. Core has 1,307 duplicate word-key groups: 18 are exact repeated-definition groups (18 excess rows), while 1,289 contain multiple distinct definition texts and remain review-only. Full-only fallback has 57 multi-definition duplicate groups and 42 unique fallback words. No normalization-equivalent case/whitespace variants were found. This confirms the existing 9,587 unique core + 42 unique full-only fallback = 9,629 definition-word output expectation, while retaining all ambiguous groups for review. Detailed breakdown added to the review triage document.
+
+
+The definition duplicate classifier now also verifies its source-row hashes match the general normalizer's existing contract. Its fixture suite passed in run 49057194028; the full private-data audit is still queued behind the integrated graph run.

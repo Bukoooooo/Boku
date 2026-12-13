@@ -254,3 +254,8 @@ Source-POS identity refinement: exact graph edge identity now includes each endp
 
 
 The integrated graph audit also includes validated Linguabase antonym, ranked association and sense-association assertions. `normalize_linguabase_semantics.py --jsonl` writes only `semantic_relation` assertions to a local runner file; sense-label assertions remain outside the edge graph. Duplicate-key and unmatched-sense rows remain review-only and are not emitted. The semantic JSONL is consumed by the aggregate SQLite audit and deleted before artifact upload. Only aggregate graph counts are published.
+
+
+The aggregate graph report now also includes exact cross-source edge-overlap matrices for all statuses and for candidate edges only. These overlaps use the same strict graph identity and include source POS, so they are narrower than endpoint-only overlaps and do not imply semantic equivalence when relation labels differ. Dataset and licence support counts are non-exclusive because one edge may have provenance from multiple sources/licence identifiers.
+
+Source provenance counting distinguishes unique source-row locators from unique source-payload hashes. Multiple assertions generated from one row are counted as repeated source-record assertions; separate row locators with identical payload hashes are counted as duplicate payload records. Conflicting hashes assigned to the same dataset-version/file/row locator stop the graph build.

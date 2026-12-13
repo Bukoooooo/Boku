@@ -25,8 +25,11 @@ def compare(general, etymology):
         raise ValueError("Etymology artifact must explicitly be English-to-English only.")
     general_sources = general.get("typed_pair_hashes_by_source")
     general_endpoints = general.get("endpoint_pair_hashes_by_source")
+    lineage_by_source = general.get("lineage_group_by_source")
     if not isinstance(general_sources, dict) or not isinstance(general_endpoints, dict):
         raise ValueError("General artifact is missing source-keyed hash maps.")
+    if not isinstance(lineage_by_source, dict):
+        raise ValueError("General artifact is missing source-to-lineage mapping.")
     typed_by_status = etymology.get("typed_pair_hashes_by_validation_status")
     endpoints_by_status = etymology.get("endpoint_pair_hashes_by_validation_status")
     if not isinstance(typed_by_status, dict) or not isinstance(endpoints_by_status, dict):
@@ -68,10 +71,14 @@ def compare(general, etymology):
             typed_overlap = typed_by_source[left] & typed_by_source[right]
             endpoint_overlap = endpoints_by_source[left] & endpoints_by_source[right]
             union = len(endpoints_by_source[left] | endpoints_by_source[right])
+            left_lineage = lineage_by_source.get(left)
+            right_lineage = lineage_by_source.get(right)
             cross_general[left + "|" + right] = {
                 "typed_pair_overlap": len(typed_overlap),
                 "endpoint_pair_overlap": len(endpoint_overlap),
                 "endpoint_pair_jaccard": round(len(endpoint_overlap) / union, 8) if union else 0.0,
+                "same_lineage": bool(left_lineage and left_lineage == right_lineage),
+                "shared_lineage_group": left_lineage if left_lineage and left_lineage == right_lineage else None,
             }
     return {
         "schema_version": "1.0.0",
@@ -79,6 +86,7 @@ def compare(general, etymology):
         "general_source_revision": general.get("source_revision"),
         "etymology_source_commit": etymology.get("source_commit"),
         "etymology_language_scope": "English-to-English only",
+        "general_lineage_group_by_source": dict(sorted(lineage_by_source.items())),
         "etymology_candidate_typed_pairs": len(ety_typed),
         "etymology_candidate_endpoint_pairs": len(ety_endpoints),
         "etymology_review_typed_pairs": len(ety_review_typed),

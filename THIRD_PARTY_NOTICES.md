@@ -238,7 +238,7 @@ The exact Tushar generation environment and the source of `words.txt` remain unv
 
 9. Moby Word II source wordlist used by Tushar Dictionary
 
-The historical `words.txt` input in Tushar Dictionary's initial commit is byte-identical to `dwyl/english-words` `words.txt` at revision `37e6fe53d6a3c14f5a2864285f82f1cacc74915f` (Git blob SHA `57afd41899b593a8795d6fd3c798266bca0ccea4`, 4,862,976 bytes). Tushar later deleted this file from its repository.
+The original Tushar initial commit contains both `exp.py` and `words.txt`; `exp.py` reads that wordlist and is byte-identical to the later `data_maker.py` script (script blob SHA `e43bd862deadcf0e2a09fbef48f0b124f301775b`). See [initial `exp.py`](https://github.com/tusharlock10/Dictionary/blob/bd85104c4db5e1f6a45913f4974cc323a2dee150/exp.py). The historical `words.txt` input in that same initial commit is byte-identical to `dwyl/english-words` `words.txt` at revision `37e6fe53d6a3c14f5a2864285f82f1cacc74915f` (Git blob SHA `57afd41899b593a8795d6fd3c798266bca0ccea4`, 4,862,976 bytes). Tushar later deleted this file from its repository.
 
 Tushar initial input snapshot: https://github.com/tusharlock10/Dictionary/blob/bd85104c4db5e1f6a45913f4974cc323a2dee150/words.txt
 Byte-identical list source: https://github.com/dwyl/english-words/blob/37e6fe53d6a3c14f5a2864285f82f1cacc74915f/words.txt

@@ -232,7 +232,7 @@ The general normalizer now defaults to `core_with_full_fallback`: use a unique c
 
 - CatVar is marked research-only in the source manifest, and the normalizer blocks CatVar assertions from JSONL export unless an explicit OSL review override is set.
 
-**Branch safety:** `main` advanced independently by one user commit (`Add Boku Pulse neon gradient theme (#89)`). Research branch is 264 ahead / 1 behind; no merge or rebase has been performed. All research work remains isolated.
+**Branch safety:** latest verified comparison at research head `29211b0a` reports 999 commits ahead and 20 behind `main` (base `0ce5e3fd`). No merge or rebase has been performed. All research work remains isolated.
 
 
 ## Linguabase clue audit verified (2026-12-13)
@@ -676,4 +676,4 @@ Updated reports:
 - `docs/RELATION_PAIR_RECONCILIATION_RESULTS_2026-12-13.md`
 - `docs/DATASET_RESEARCH_SYNTHESIS_2026-12-13.md`
 
-Current estimated research completion: **80%**. Remaining work is the final cross-document and completion-gate audit, any residual source-specific research gaps, and explicit owner/legal/editorial decisions. Those decisions remain separate from technical research completion. No production import, merge, deployment or `main` modification is authorized.
+Current estimated research completion: **80%**. The final cross-document and completion-gate audit is complete; all ten automated research gates pass. Remaining work is controlled source-row linguistic/content review, rights/distribution decisions and explicit product-owner decisions. These remain separate from automated research completion. No production import, merge, deployment or `main` modification is authorized.

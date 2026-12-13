@@ -473,3 +473,6 @@ Lineage-count interpretation: graph metrics now use `distinct_lineage_group_coun
 
 
 MorphoSeg provenance follow-up: the audit now uses expanded Hugging Face file metadata. All five tracked files share the same dataset snapshot commit and timestamp; this does not establish the extra `val` file as an official split. The README does not name the extra filename, and its two-column schema plus 26,283 non-overlapping rows remain inconsistent with the official seven-column splits. The updated evidence and exclusion rationale are in `docs/MORPHOSEG_EXTRA_VAL_PROVENANCE_AUDIT_2026-12-13.md`.
+
+
+Graph coverage expansion: the integrated aggregate graph audit now includes validated Linguabase antonym, ranked association and sense-association edges in addition to morphology, family, WordNet and Etymology-DB edges. Only validated semantic_relation assertions are written to a local runner JSONL; sense labels, duplicate-key rows and unmatched senses are excluded from the graph input. The JSONL is deleted before the aggregate-only artifact is uploaded.

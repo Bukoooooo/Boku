@@ -92,6 +92,7 @@ Princeton University and LICENSEE agrees to preserve same.
 
 The syllable dictionary used through pysyllables is derived from the CMU Pronouncing Dictionary. The pinned pysyllables generation script downloads `cmudict-0.7b` from the Alexir/CMUdict repository, then counts lexical stress markers in each pronunciation.
 
+Direct source repository: https://github.com/Alexir/CMUdict
 Direct generator input: https://github.com/Alexir/CMUdict/blob/19b353184ea5fe46ba8b833e7ed2cd7e1d0bf9fa/cmudict-0.7b
 File blob SHA: `7efeb18b5bd77083f7b0db67f9133f3fbac453eb`
 Generation script: https://github.com/voberoi/pysyllables/blob/e1950ac306975f5d197bca7ad5ed9b0c680b0fb2/scripts/download_syllable_counts.sh

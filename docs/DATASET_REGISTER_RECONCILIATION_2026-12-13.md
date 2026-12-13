@@ -16,8 +16,8 @@ No private source queue was processed. No reviewer was assigned. No human dispos
 |---|---|---|
 | Eight-source manifest validator | [49091058439](https://github.com/Bukoooooo/Boku/actions/runs/49091058439), 19 tests passed | Latest duplicate-key, malformed-structure and source-ID validation checkpoint |
 | Legacy manifest validator | [49091035088](https://github.com/Bukoooooo/Boku/actions/runs/49091035088), 7 tests passed | Latest legacy manifest validation checkpoint |
-| Private decision validator | [49084563501](https://github.com/Bukoooooo/Boku/actions/runs/49084563501), 22 tests passed | Decision-record format, privacy, source-queue identity and path-safety checks |
-| Private review batch integrity | [49084663864](https://github.com/Bukoooooo/Boku/actions/runs/49084663864), passed | Batch/source-queue reconciliation and inventory integrity |
+| Private decision validator | [49127750860](https://github.com/Bukoooooo/Boku/actions/runs/49127750860), 23 tests passed | Decision-record format, privacy, source-queue identity, path safety and malformed-schema rejection |
+| Private review batch integrity | [49127560953](https://github.com/Bukoooooo/Boku/actions/runs/49127560953), 15 tests passed | Batch/source-queue reconciliation, inventory integrity and malformed-metadata type rejection |
 | Historical interim integrated graph | [49076355475](https://github.com/Bukoooooo/Boku/actions/runs/49076355475) | Later superseded by post-CatVar-correction run 49105409561 below |
 | Clue bundle preview | [49076414445](https://github.com/Bukoooooo/Boku/actions/runs/49076414445) | 60,097 pending bundles; 17,176 locator/hash-only review items |
 | Group resource preview | [49076419049](https://github.com/Bukoooooo/Boku/actions/runs/49076419049) | 465,485 resources; zero structural queue items; all remain audience-review pending |
@@ -62,3 +62,7 @@ The current integrated checkpoint remains successful run [49105409561](https://g
 The WordNet evidence review now distinguishes WordNet 3.1 data from the title of Princeton's published WordNet 3.0 license text. Princeton's official license page says that license is supplied as the LICENSE file in any downloaded version. This supports the current upstream pairing, but no formal rights-status change was made.
 
 Overall project estimate remains **80%**. Automated research gates remain **10/10 passed**; controlled human review, rights/distribution decisions and product-owner approvals remain separate outstanding dependencies.
+
+## Private-review validator refresh (2026-12-13)
+
+The decision validator's latest schema-hardening run [49127750860](https://github.com/Bukoooooo/Boku/actions/runs/49127750860) passed 23 tests. The batch integrity verifier's malformed-metadata hardening run [49127560953](https://github.com/Bukoooooo/Boku/actions/runs/49127560953) passed 15 tests. Both updates are format/privacy safeguards only; no private queue was processed and no reviewer disposition was created. Current graph evidence remains post-CatVar run 49105409561. Overall research estimate remains 80% and all human, rights, audience and owner decisions remain open.

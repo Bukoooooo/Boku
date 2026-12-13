@@ -108,6 +108,8 @@ def stable_hash(value):
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
 def source_meta(dataset, path, row_no, raw, licence_key, lineage_group=None):
+    if licence_key == "unimorph" and not lineage_group:
+        raise ValueError("UniMorph assertions must declare a feature-specific lineage_group.")
     meta = {
         "dataset_id": dataset,
         "dataset_version": OEWN_RELEASE_TAG if dataset == "open_english_wordnet" else revision,

@@ -453,7 +453,7 @@ Candidate graph provenance refinement: source-specific POS labels are now preser
 
 ## Automated research-stage completion checkpoint
 
-All currently automatable dataset inventory, normalization, aggregate candidate-form comparison, relation-pair comparison, schema validation, and deterministic graph-builder fixture work is complete on this research branch. The remaining items are not safe to auto-resolve: source-row/content review, conflicting duplicate/sense reconciliation, audience policy, license/legal decisions, and final human approval of any graph edges. No production import or merge is authorized by this checkpoint.
+The initial integrated dataset pipeline passed in run 49049537793. It has since been extended to preserve duplicate Linguabase definitions with explicit review statuses, include the full semantic assertion set in a runner-local graph audit, and report per-edge licence combinations. The revised integrated run 49058667667 has passed general and Etymology-DB normalization and is currently processing Linguabase semantic relations before graph aggregation and pair comparisons. Separate clue-bundle normalization has passed (49059699482); group-resource normalization is running (49060001914). The topic member-count audit and duplicate-payload/definition audits have also passed. Human-only gates remain: source-row/content review, conflicting duplicate/sense reconciliation, audience policy, licence/legal decisions, and final approval of graph edges. No production import or merge is authorized by this checkpoint.
 
 
 ## Source lineage and manifest integrity

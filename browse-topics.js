@@ -106,14 +106,7 @@
    return '<article class="browse-selectable-word '+(checked?'is-selected':'')+'"><button type="button" class="browse-word-select-button '+(checked?'selected':'')+'" data-collection-select="'+safeKey+'" aria-pressed="'+checked+'" aria-label="'+(checked?'Deselect ':'Select ')+safeWord+'"><span class="select-mark" aria-hidden="true">'+(checked?'✓':'+')+'</span><span>'+(checked?'Selected':'Select')+'</span></button><button type="button" class="browse-word-tile" data-browse-word="'+safeWord+'">'+window.BokuBrowseBridge.esc(displayWord(w.word))+'</button></article>';
   }).join('')||'<p class="muted browse-empty">No words match this search or letter.</p>';
   root.querySelectorAll('[data-browse-word]').forEach(button=>button.onclick=()=>openWordCard(button.dataset.browseWord,true));
- root.addEventListener('click',event=>{
-  const button=event.target.closest('[data-collection-select]');
-  if(!button||!root.contains(button))return;
-  const key=button.dataset.collectionSelect;
-  const selected=window.BokuBrowseBridge.collectionSelection;
-  if(selected.has(key))selected.delete(key);else selected.add(key);
-  updateCollectionSelection();
- });
+
   const pagination=document.getElementById('wordPagination');
   pagination.style.display='flex';
   pagination.innerHTML='<button type="button" class="page-edge" data-page-action="first" '+(currentBrowsePage===0?'disabled':'')+' aria-label="First page">«</button>'+
@@ -138,6 +131,14 @@
    row.classList.toggle('is-selected',selected);
   });
  };
+ document.getElementById('wordList').addEventListener('click',event=>{
+  const button=event.target.closest('[data-collection-select]');
+  if(!button)return;
+  const key=button.dataset.collectionSelect;
+  const selected=window.BokuBrowseBridge.collectionSelection;
+  if(selected.has(key))selected.delete(key);else selected.add(key);
+  updateCollectionSelection();
+ });
  const originalRender=render;
  render=function(){
   originalRender();

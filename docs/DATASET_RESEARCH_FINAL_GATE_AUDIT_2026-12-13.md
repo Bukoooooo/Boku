@@ -107,3 +107,10 @@ Latest branch compare: **1,230 ahead, 31 behind** `main`; no merge, rebase, depl
 Both provenance-manifest CLI validators now reject duplicate JSON object keys at any nesting depth using an explicit object-pairs hook. This prevents ambiguous repeated fields (including nested rights/status fields) from being silently resolved by last-key-wins JSON parsing. Regression CI passed: [eight-dataset manifest 49090916451](https://github.com/Bukoooooo/Boku/actions/runs/49090916451), 17 tests; [legacy third-party manifest 49090929175](https://github.com/Bukoooooo/Boku/actions/runs/49090929175), 6 tests. Existing manifest values and licence statuses were not changed. This protects evidence parsing; it does not constitute legal clearance.
 
 Latest compare after these commits: **1,237 ahead, 31 behind** `main`. No merge, rebase, deployment, production import or `main` write.
+
+
+## Additional provenance manifest schema edge cases (2026-12-13)
+
+Both manifest validators now require source IDs to be non-empty strings. The eight-source validator uses safe access for the Etymology-DB licence identifier and validates symmetric/structural taxonomy fields as arrays before comparing them. Latest passing regression CI: [dataset source manifest 49091058439](https://github.com/Bukoooooo/Boku/actions/runs/49091058439), 19 tests; [legacy source manifest 49091035088](https://github.com/Bukoooooo/Boku/actions/runs/49091035088), 7 tests. An intermediate regression run failed due to an outdated expected error message after the malformed taxonomy fixture changed shape; the test expectation was corrected, and the latest run passed. The source manifests and rights statuses themselves were not altered.
+
+Latest compare: **1,244 ahead, 31 behind** `main`. No merge, rebase, deployment, production import or `main` write.

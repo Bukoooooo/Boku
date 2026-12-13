@@ -25,12 +25,15 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-2. Brown Corpus part-of-speech wordlists
-Part-of-speech labels are also informed by wordlists from the Brown University Standard Corpus of Present-Day American English, compiled by Martin O'Leary in the syllpos project.
+2. Brown Corpus part-of-speech wordlists and syllpos dependency distinction
+
+The `syllpos` project generates part-of-speech wordlists from the Brown University Standard Corpus of Present-Day American English and also calculates syllable counts using a separate CMU pronunciation dependency.
 Source: https://github.com/mewo2/syllpos
-Generation script: https://github.com/mewo2/syllpos/blob/768ded57432b8f1724fa42f7b851b73bcfbf7456/generate.py
-The pinned generator contains `from nltk.corpus import brown` and `import pronouncing`, calls `pronouncing.init_cmu()`, uses `pronouncing.pronunciations` for CMU-derived syllable counts, and calls `brown.tagged_words()` for POS-tagged Brown Corpus forms. The repository does not pin these dependency versions or the underlying downloaded corpus/package snapshots. The MIT licence applies to syllpos code; it does not establish redistribution rights for the Brown-derived wordlists. The exact dependency/data chain and Brown wordlist rights remain under review.
-The syllpos repository's LICENSE.md states that its code is licensed under the MIT License. The README describes the bundled wordlists as taken from the Brown Corpus; the repository licence does not expressly establish separate redistribution rights for those corpus-derived wordlists. Their data rights remain under review.
+Reviewed generator: https://github.com/mewo2/syllpos/blob/768ded57432b8f1724fa42f7b851b73bcfbf74566/generate.py
+
+The pinned generator calls `brown.tagged_words()` for Brown-derived POS forms and calls `pronouncing.init_cmu()` / `pronouncing.pronunciations` for CMU-derived syllable counts. These are distinct data lineages. The repository does not pin the NLTK/Brown corpus archive or the `pronouncing` package version. PyPI `pronouncing` 0.1.2 is a historically plausible package that included CMU dictionary data, but its use by this generator is not confirmed. Do not conflate this unconfirmed syllpos dependency with the separate, directly pinned CMUdict 0.7b input used by the `pysyllables` generation script in Section 4.
+
+The syllpos repository's LICENSE.md licenses its code under MIT. Its README describes the bundled wordlists as taken from the Brown Corpus, but the code licence does not establish redistribution rights for those extracted corpus-derived wordlists. The Brown Corpus Manual identifies the tagged Form C material as copyrighted by W. N. Francis and Henry Kucera and requires permission before reproducing any part; the current NLTK data registry separately declares the Brown package may be used for non-commercial purposes. Neither source establishes the exact historical archive/runtime used by syllpos. Keep Brown-derived POS data at `data_chain_rights_confirmation_required` pending qualified review. CMU-derived syllable counts remain a separate lineage and require their own source/notice analysis.
 
 Copyright (c) 2015 Martin O'Leary
 

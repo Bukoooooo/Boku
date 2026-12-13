@@ -174,7 +174,8 @@ header .header-nav #addToggle{margin-left:auto}
 .header-word-suggestions .suggestion-word{font-weight:700}
 .header-word-suggestions .suggestion-meta{font-size:11px;color:var(--muted);white-space:nowrap}
 @media(max-width:600px){.header-word-search{width:min(360px,100%);max-width:100%;margin:8px 0 0 auto}.header-word-search input{min-height:42px}}
-\n
+
+
 /* Clear visual hierarchy: the active WordCard is the primary workspace. */
 .featured-word-panel{padding:18px;background:color-mix(in srgb,var(--panel2) 88%,var(--accent) 12%);border:1px solid color-mix(in srgb,var(--accent) 58%,var(--line));box-shadow:0 8px 24px #0002}
 .featured-word-heading{margin:0 2px 11px}
@@ -1635,7 +1636,9 @@ body.layout-hybrid .progress-link,.layout-hybrid .progress-collection-link{displ
 body.layout-hybrid .progress-link:hover,.layout-hybrid .progress-collection-link:hover{border:0;background:var(--panel2);color:var(--accent)}
 body.layout-hybrid .progress-link span:last-child{color:var(--muted);font-size:17px}
 body.layout-hybrid .progress-collection-label{margin:12px 2px 4px;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1px}
-body.layout-hybrid .progress-collection-item{margin-top:7px}\nbody.layout-hybrid .progress-collection-item .progress-track{height:4px;margin:3px 8px 0}\nbody.layout-hybrid .progress-collection-link{gap:8px}
+body.layout-hybrid .progress-collection-item{margin-top:7px}
+body.layout-hybrid .progress-collection-item .progress-track{height:4px;margin:3px 8px 0}
+body.layout-hybrid .progress-collection-link{gap:8px}
 body.layout-hybrid .progress-collection-link span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body.layout-hybrid .progress-collection-link small{flex:0 0 auto;color:var(--muted);font-size:9px}
 body.layout-hybrid .progress-empty{margin:8px 2px 0;color:var(--muted);font-size:10px;line-height:1.45}
@@ -1677,11 +1680,16 @@ body.layout-hybrid>header .settings-toggle{position:absolute;right:clamp(16px,3v
 body.layout-hybrid>header .header-nav{grid-area:auto;position:static;display:block;width:100%;max-width:1120px;margin:12px auto 0;padding:9px 0 0;border-top:1px solid var(--line);border-right:0;background:transparent;overflow:visible}
 body.layout-hybrid>header .header-nav .navtabs-main{display:flex;flex-direction:row-reverse;justify-content:flex-start;align-items:center;gap:8px;width:100%;overflow:visible;flex-wrap:wrap}
 body.layout-hybrid>header .header-nav .navtabs-main button{flex:0 0 auto;width:auto;min-height:36px;padding:8px 13px;text-align:center;font-size:13px;white-space:nowrap}
-body.layout-hybrid .hybrid-hidden-nav-control{display:none!important}\n#addWordAction{display:none}\nbody.layout-hybrid #addWordAction{display:inline-flex;flex:0 0 auto;min-width:116px;min-height:46px;margin:0;padding:9px 15px;white-space:nowrap;border-radius:12px}\nbody.layout-hybrid .header-search-row{display:flex;align-items:center;justify-content:center;gap:10px;width:min(760px,100%);margin:12px auto 2px}
+body.layout-hybrid .hybrid-hidden-nav-control{display:none!important}
+#addWordAction{display:none}
+body.layout-hybrid #addWordAction{display:inline-flex;flex:0 0 auto;min-width:116px;min-height:46px;margin:0;padding:9px 15px;white-space:nowrap;border-radius:12px}
+body.layout-hybrid .header-search-row{display:flex;align-items:center;justify-content:center;gap:10px;width:min(760px,100%);margin:12px auto 2px}
 body.layout-hybrid .header-word-search{position:relative;flex:1 1 620px;max-width:620px;min-width:0;margin:0}
 body.layout-hybrid .header-word-search input{width:100%;min-height:46px;padding:10px 15px;border-radius:12px;background:var(--bg)}
 body.layout-hybrid #addToggle{display:none!important}
-\n\nbody.layout-hybrid>.layout-side-panel{grid-area:side;align-self:stretch}
+
+
+body.layout-hybrid>.layout-side-panel{grid-area:side;align-self:stretch}
 body.layout-hybrid .side-panel-heading strong{font-size:17px}
 body.layout-hybrid .side-panel-card h2{font-size:17px}
 body.layout-hybrid .side-panel-card>button{min-height:38px;font-size:12px}

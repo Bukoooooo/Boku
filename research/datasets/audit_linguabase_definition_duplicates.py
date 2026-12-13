@@ -63,6 +63,12 @@ report={
     "source_dataset":"linguabase",
     "source_repository":REPO,
     "source_revision":revision,
+    "hash_contract":{
+        "word_key_sha256":"sha256(canonical JSON array containing normalized word key; compatible with duplicate-payload audit)",
+        "source_record_hash":"sha256(json.dumps([source_word,source_definition],ensure_ascii=False))",
+        "normalized_definition_hash":"sha256(NFKC + casefold + collapsed whitespace definition text)",
+        "exact_definition_hash":"sha256(json.dumps(source_definition,ensure_ascii=False))",
+    },
     "target_word_count":len(target_words),
     "core_words_present":len(core_word_keys),
     "full_fallback_words_absent_from_core":len({normalize_word(w) for _,w,_ in full_rows}),

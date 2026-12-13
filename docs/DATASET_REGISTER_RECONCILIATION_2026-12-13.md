@@ -39,7 +39,7 @@ The decision register's HD-01 through HD-11 remain open or safely constrained as
 
 ## Current branch isolation
 
-GitHub compare against `main` at the start of this documentation reconciliation: **1,248 commits ahead, 31 behind**, status `diverged`. The five documentation commits made during this reconciliation are additional branch-only commits. The branch remains `research/dataset-integration-2026-12-12`. No merge, rebase, deployment, production import or `main` write was performed.
+GitHub compare against `main` at the start of this documentation reconciliation: **1,248 commits ahead, 31 behind**, status `diverged`. The subsequent documentation reconciliation commits are additional branch-only commits. The branch remains `research/dataset-integration-2026-12-12`. No merge, rebase, deployment, production import or `main` write was performed.
 
 ## Project status
 

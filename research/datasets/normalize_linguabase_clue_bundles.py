@@ -71,6 +71,8 @@ def build_bundle(path,row_no,raw,tier,duplicate_key=False):
             seen.add(key)
             if item["recommendation_stars"]>3:
                 reasons.append(field+":unexpected_recommendation_marker_count")
+    if usable==0:
+        reasons.append("no_usable_clues")
     if duplicate_key:
         reasons.append("duplicate_word_meaning_key")
     senses=raw.get("senses") or []
@@ -185,10 +187,11 @@ def main():
                 counts["outlier_or_marker_review_rows"]+=any(
                   "outlier" in reason or "marker_count" in reason for reason in reasons)
                 if output: output.write(json.dumps(bundle,ensure_ascii=False)+"\n")
-                if reasons:
+                row_review_reasons=[x for x in reasons if x!="audience_review_pending"]
+                if row_review_reasons:
                     review.append({"tier":tier,"source_file":path,
                       "source_record_locator":f"row:{row_no}","source_record_hash":sha(raw),
-                      "reasons":sorted(set(reasons)),"status":"needs_review"})
+                      "reasons":sorted(set(row_review_reasons)),"status":"needs_review"})
         report["tiers"][tier]={
           "source_rows":pf.metadata.num_rows,"target_rows":sum(keys.values()),
           "unique_word_meaning_keys":len(keys),"duplicate_word_meaning_keys":len(duplicate_keys),

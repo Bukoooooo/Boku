@@ -29,11 +29,13 @@ def validate(data):
   if sid in by_id:
    errors.append(f"Duplicate source id: {sid}.")
   by_id[sid]=source
-  for key in ("name","repository","reviewed_revision","license","license_evidence","use_in_boku","rights_status"):
+  for key in ("name","repository","reviewed_revision","license","license_evidence","use_in_boku","rights_status","notice_status"):
    if not source.get(key):
     errors.append(f"{sid}: missing {key}.")
   if not re.fullmatch(r"[0-9a-f]{40}",str(source.get("reviewed_revision",""))):
    errors.append(f"{sid}: reviewed_revision must be a full commit SHA.")
+  if source.get("notice_status") not in {"present","missing","draft"}:
+   errors.append(f"{sid}: notice_status must be present, missing or draft.")
   if source.get("rights_status") not in ALLOWED_STATUS:
    errors.append(f"{sid}: unknown rights_status.")
   if source.get("rights_status") in {"notice_missing","attribution_notice_missing","data_chain_rights_confirmation_required","notice_present_but_upstream_data_notice_incomplete","release_version_reconciliation_required"} and not source.get("notes"):
@@ -41,6 +43,9 @@ def validate(data):
  if set(by_id)!=REQUIRED_IDS:
   errors.append("Source IDs mismatch: missing="+",".join(sorted(REQUIRED_IDS-set(by_id)))+
                 "; unexpected="+",".join(sorted(set(by_id)-REQUIRED_IDS))+".")
+ for sid in ("simple_english_dictionary","tushar_dictionary"):
+  if sid in by_id and by_id[sid].get("notice_status")!="present":
+   errors.append(f"{sid}: repository MIT notice must remain present.")
  if "simple_english_dictionary" in by_id and by_id["simple_english_dictionary"].get("rights_status")!="data_chain_rights_confirmation_required":
   errors.append("Simple English Dictionary corpus must remain gated pending data-chain rights confirmation.")
  if "tushar_dictionary" in by_id and by_id["tushar_dictionary"].get("rights_status")!="data_chain_rights_confirmation_required":

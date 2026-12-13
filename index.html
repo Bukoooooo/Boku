@@ -2308,6 +2308,25 @@ body.layout-hybrid>header #settingsToggle .settings-icon{
  #wordToolbar:not(.hidden){display:flex!important}
 }
 
+
+/* Browse search area: keep search, category, and alphabet together. */
+#wordToolbar:not(.hidden){display:grid!important;grid-template-columns:minmax(0,1fr) 190px;align-items:end;gap:10px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+#wordToolbar .field:first-child{grid-column:2;grid-row:1;flex:initial;min-width:0}
+#wordToolbar .field:nth-child(2){grid-column:1;grid-row:1;flex:initial;min-width:0}
+#wordToolbar .browse-alphabet{grid-column:1/-1;grid-row:2;width:100%;min-width:0;margin:0;flex:initial}
+.browse-selectable-word.is-selected{background:color-mix(in srgb,var(--accent) 9%,var(--panel))!important;border-color:color-mix(in srgb,var(--accent) 38%,var(--line))!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 18%,transparent)!important}
+.browse-selectable-word.is-selected .browse-word-tile{color:var(--text);font-weight:750}
+@media(max-width:600px){
+ #wordToolbar:not(.hidden){display:grid!important;grid-template-columns:minmax(0,1fr) 116px;align-items:end;gap:8px;padding:9px;margin:8px 0 10px}
+ #wordToolbar .field:first-child{grid-column:2;grid-row:1}
+ #wordToolbar .field:nth-child(2){grid-column:1;grid-row:1}
+ #wordToolbar .field label{font-size:10px;margin:0 0 4px}
+ #wordToolbar input,#wordToolbar select{width:100%;min-width:0;height:38px;min-height:38px;padding:6px 8px;font-size:12px}
+ #wordToolbar .browse-alphabet{grid-column:1/-1;grid-row:2;gap:4px;padding:6px;margin:0}
+ #wordToolbar .browse-alphabet button{flex:0 0 30px;width:30px;min-width:30px;height:31px;min-height:31px;padding:4px;font-size:11px}
+ #wordToolbar .browse-alphabet button.alphabet-all{flex-basis:38px;width:38px;min-width:38px}
+}
+
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>

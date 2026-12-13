@@ -8,7 +8,7 @@ def valid_source(sid,status="notice_present"):
 
 class LegacySourceManifestTests(unittest.TestCase):
  def fixture_notices(self):
-  return "\\n".join(marker for markers in NOTICE_MARKERS.values() for marker in markers)
+  return "\n".join(marker for markers in NOTICE_MARKERS.values() for marker in markers)
 
  def test_all_required_sources_validate_without_granting_clearance(self):
   ids=["top_english_wordlists","simple_english_dictionary","tushar_dictionary",

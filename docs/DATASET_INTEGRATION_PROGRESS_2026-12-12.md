@@ -407,3 +407,12 @@ Closed two schema-design gaps identified in the pipeline specification:
 - Added `schemas/group-resource.schema.json` for topic groups, categories, category-antonym groups, and opposite-topic pairs. It preserves separate member pools, optional per-member 1-7 ratings, source order, headword/sense identity, and source quality/audience metadata. Group membership is explicitly not a lexical derivation or a direct antonym assertion.
 - Added `schemas/clue-bundle.schema.json` for sense-aware Linguabase practice hints. It requires all 26 source clue fields, preserves raw clue value and trailing recommendation-star count separately, and requires an explicit audience-review status. It keeps `clue_DEF` distinct from dictionary definitions.
 - Added fixture tests and a dedicated GitHub Actions workflow. These are contracts only: no clue text or group payloads were exported, no adapters were connected to WordCard, and no learner-facing content was approved.
+
+
+## 2026-12-13 verification update
+
+- Pair fingerprint unit tests passed after adding English-label canonicalization (en, eng, English).
+- Artifact comparator tests passed after adding candidate-only versus review-status overlap separation, cross-general-source overlap, and shared-lineage reporting.
+- Linguabase group/clue schema fixture tests passed.
+- Etymology-DB normalization run 49048003613 passed with 330,467 schema-valid assertions, 9,319 review items, zero schema failures, and a first language-aware English-English pair artifact (213,064 unique typed pairs before the later validation-status split). That artifact is superseded for reconciliation by the status-aware rerun.
+- Current status-aware Etymology-DB normalization rerun 49048533859 and refreshed general dataset normalization run 49048573438 were queued/running at the latest checkpoint. Use only their completed artifacts for final pair comparison.

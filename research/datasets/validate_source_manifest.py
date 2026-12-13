@@ -46,12 +46,23 @@ def validate_manifest(data):
             errors.append(f"{sid}: features must be a non-empty array.")
         if not isinstance(source.get("cautions"),list) or not source["cautions"]:
             errors.append(f"{sid}: cautions must be a non-empty array.")
+        if sid in {"fixie","etymology_db","morphoseg","morphynet","open_english_wordnet","unimorph"}:
+            deps=source.get("upstream_data_dependencies")
+            if not isinstance(deps,list) or not deps or not all(isinstance(x,str) and x.strip() for x in deps):
+                errors.append(f"{sid}: upstream_data_dependencies must be a non-empty string array.")
     if set(by_id)!=EXPECTED_IDS:
         errors.append("Source IDs mismatch: missing="+",".join(sorted(EXPECTED_IDS-set(by_id)))+
                       "; unexpected="+",".join(sorted(set(by_id)-EXPECTED_IDS))+".")
     for sid in ("fixie","morphynet"):
         if sid in by_id and by_id[sid]["lineage_group"]!=SHARED_DERIVATION_LINEAGE:
             errors.append(f"{sid}: derivation lineage must match {SHARED_DERIVATION_LINEAGE}.")
+    if {"morphynet","morphoseg","etymology_db"}.issubset(by_id):
+        if "English Wiktionary" not in by_id["morphynet"].get("upstream_data_dependencies",[]):
+            errors.append("morphynet: shared Wiktionary upstream dependency is not recorded.")
+        if "English Wiktionary" not in by_id["morphoseg"].get("upstream_data_dependencies",[]):
+            errors.append("morphoseg: shared Wiktionary upstream dependency is not recorded.")
+        if "Wiktionary" not in by_id["etymology_db"].get("upstream_data_dependencies",[]):
+            errors.append("etymology_db: Wiktionary upstream dependency is not recorded.")
     if "unimorph" in by_id:
         uni=by_id["unimorph"]
         mapping={x.get("feature"):x.get("lineage_group") for x in uni.get("lineage_groups",[])}
@@ -80,7 +91,7 @@ def main():
         raise SystemExit("\n".join(errors))
     print(json.dumps({"valid":True,"source_count":len(data["sources"]),
                       "source_revision":data["snapshot"]["revision"],
-                      "unimorph_lineage_groups":len(data["sources"][-1].get("lineage_groups",[]))},indent=2))
+                      "unimorph_lineage_groups":len(next(x for x in data["sources"] if x["id"]=="unimorph").get("lineage_groups",[]))},indent=2))
 
 if __name__=="__main__":
     main()

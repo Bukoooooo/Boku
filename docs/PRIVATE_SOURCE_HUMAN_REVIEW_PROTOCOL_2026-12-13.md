@@ -19,7 +19,7 @@ For every reviewed item or explicitly reviewed group, record:
 - review category/reason code;
 - disposition: `accepted`, `rejected`, `needs_more_evidence`, or `not_applicable`;
 - concise rationale referencing the source evidence without copying private lexical payloads;
-- reviewer role/identity and review date;
+- reviewer role, stable pseudonymous reviewer reference and review date; do not store a real name, email or direct personal identifier in the decision file.
 - any policy or taxonomy decision used;
 - whether the decision affects only the research candidate or is proposed for product use.
 
@@ -90,7 +90,7 @@ Before handing any generated batch set to a reviewer, run `research/datasets/ver
 
 ## Decision-record schema and validation
 
-Human decisions should be recorded in a private JSONL file using `schemas/human-review-decision.schema.json`. The schema is strict: unexpected properties are rejected, including fields that could carry raw words, definitions, clues or other source payloads. Each decision records the dataset/version, source file, stable row locator, SHA-256 source-record hash, one of the four allowed dispositions, reason code, reviewer role, rationale, evidence reference, UTC review timestamp and policy version.
+Human decisions should be recorded in a private JSONL file using `schemas/human-review-decision.schema.json`. The schema is strict: unexpected properties are rejected, including fields that could carry raw words, definitions, clues or other source payloads. Each decision records the dataset/version, source file, stable row locator, SHA-256 source-record hash, one of the four allowed dispositions, reason code, reviewer role, pseudonymous reviewer reference, rationale, evidence reference, UTC review timestamp and policy version.
 
 When the original private queue is available, validate against it as well using `--source-queue path/to/original-queue.json` (and the same `--dataset-id` / `--dataset-version` fallbacks, if any, used during batch preparation). This requires every decision to match an exact queued dataset/version/file/locator/hash tuple; the validator reports only aggregate match counts. It prevents fabricated or stale decision references, but does not establish whether the human rationale or disposition is correct.
 

@@ -57,9 +57,9 @@ def validate_manifest(data):
         if sid in by_id and by_id[sid]["lineage_group"]!=SHARED_DERIVATION_LINEAGE:
             errors.append(f"{sid}: derivation lineage must match {SHARED_DERIVATION_LINEAGE}.")
     if {"morphynet","morphoseg","etymology_db"}.issubset(by_id):
-        if "English Wiktionary" not in by_id["morphynet"].get("upstream_data_dependencies",[]):
+        if "Wiktionary" not in by_id["morphynet"].get("upstream_data_dependencies",[]):
             errors.append("morphynet: shared Wiktionary upstream dependency is not recorded.")
-        if "English Wiktionary" not in by_id["morphoseg"].get("upstream_data_dependencies",[]):
+        if "Wiktionary" not in by_id["morphoseg"].get("upstream_data_dependencies",[]):
             errors.append("morphoseg: shared Wiktionary upstream dependency is not recorded.")
         if "Wiktionary" not in by_id["etymology_db"].get("upstream_data_dependencies",[]):
             errors.append("etymology_db: Wiktionary upstream dependency is not recorded.")

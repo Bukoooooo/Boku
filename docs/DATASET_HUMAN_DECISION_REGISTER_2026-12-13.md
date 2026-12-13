@@ -44,3 +44,8 @@ The research branch now includes the separate CMU Pronouncing Dictionary redistr
 
 
 For a more operational breakdown with priority levels, exact resolution criteria and blocked release areas, see `docs/DATASET_HUMAN_REVIEW_ACTION_REGISTER_2026-12-13.md`.
+
+
+## Latest automated evidence refresh (2026-12-13)
+
+The graph evidence cited under HD-07 is superseded by successful post-CatVar-correction integrated run [49105409561](https://github.com/Bukoooooo/Boku/actions/runs/49105409561). The inspected artifact reports 4,628,037 unique edges (3,973,513 candidate; 654,524 review-only; zero accepted/rejected), zero strict typed relation-pair overlap with each general source, and 89,101 endpoint-form overlaps for manual review only. CatVar remains withheld from graph and fingerprint export pending OSL-1.1 review. These results do not close HD-07: relation taxonomy, semantic equivalence and learner-facing meaning remain owner/editorial decisions. HD-01 through HD-11 remain open or safely constrained; no decision is inferred from CI.

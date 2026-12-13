@@ -4,9 +4,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import tempfile
 from collections import Counter
 from pathlib import Path
 from typing import Any
+
+try:
+    from research.datasets.safe_output_path import ensure_distinct_output_path
+except ModuleNotFoundError:
+    from safe_output_path import ensure_distinct_output_path
 
 from jsonschema import Draft202012Validator, FormatChecker
 
@@ -92,18 +99,15 @@ def main() -> int:
     parser.add_argument("--summary", type=Path, default=Path("private-review-decision-summary.json"))
     args = parser.parse_args()
 
-    # Never let the aggregate output overwrite the private decisions or schema.
-    summary_path = args.summary.resolve()
-    protected_paths = {args.decisions_jsonl.resolve(), args.schema.resolve()}
-    path_collision = summary_path in protected_paths
-    if not path_collision and summary_path.exists():
-        # Resolve catches symlinks; samefile also catches distinct hard-link paths.
-        for protected_path in protected_paths:
-            if protected_path.exists() and summary_path.samefile(protected_path):
-                path_collision = True
-                break
-    if path_collision:
-        parser.error("--summary must not point to the private input JSONL or schema file")
+    # The aggregate output must be a new file and must not alias private inputs.
+    try:
+        summary_path = ensure_distinct_output_path(
+            args.summary, [args.decisions_jsonl, args.schema]
+        )
+    except ValueError as exc:
+        parser.error(str(exc))
+    if summary_path.exists() or args.summary.is_symlink():
+        parser.error("--summary must be a new file; refusing to overwrite existing output")
 
     schema = strict_json_loads(args.schema.read_text(encoding="utf-8"))
     records: list[dict[str, Any]] = []
@@ -123,7 +127,23 @@ def main() -> int:
         error["category"] for error in parse_errors + validation_errors
     ).items()))
     summary_path.parent.mkdir(parents=True, exist_ok=True)
-    summary_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    temporary_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=summary_path.parent,
+            prefix=f".{summary_path.name}.", suffix=".tmp", delete=False
+        ) as handle:
+            temporary_path = Path(handle.name)
+            handle.write(json.dumps(summary, indent=2) + "\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        # Atomic publication that fails rather than replacing a concurrent file.
+        os.link(temporary_path, summary_path)
+    except FileExistsError:
+        parser.error("--summary appeared during validation; refusing to overwrite existing output")
+    finally:
+        if temporary_path is not None:
+            temporary_path.unlink(missing_ok=True)
     print(json.dumps(summary, indent=2))
     return 1 if parse_errors or validation_errors else 0
 

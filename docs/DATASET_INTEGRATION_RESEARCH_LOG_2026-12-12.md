@@ -920,3 +920,9 @@ A cross-document consistency check found that the HD-11 row in `DATASET_HUMAN_DE
 No licence or rights status changed. `wordnet_db` remains `release_version_reconciliation_required`; the wrapper MIT licence is not treated as the database licence. No production import, release, merge, rebase, deployment or `main` write occurred.
 
 This was a documentation consistency correction only. It does not close the WordNet rights review or alter the overall research estimate.
+
+## Syllpos notice-lineage consistency correction (2026-12-14)
+
+Revised the Brown section of `THIRD_PARTY_NOTICES.md` to remove repeated generic caveats and explicitly separate the two syllpos generator inputs: Brown Corpus tagged words for POS forms, and the unpinned `pronouncing` dependency for CMU-derived syllable counts. The `pronouncing` 0.1.2 archive remains an unconfirmed historical candidate. The directly pinned CMUdict 0.7b source used by pysyllables is a different lineage. The notice now records the Brown Manual and NLTK registry restrictions/evidence without treating either as proof of the exact historical archive used.
+
+This is a notice/provenance clarification only. Brown-derived POS rights remain `data_chain_rights_confirmation_required`; no CMU or Brown rights status was upgraded, and no production data, `main`, merge, rebase or deployment was changed.

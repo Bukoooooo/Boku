@@ -521,3 +521,6 @@ Latest graph tooling CI checkpoint on commit `07181558`: aggregate candidate gra
 
 
 WordNet notice review was sharpened: `moos/wordnet-db` README identifies the bundled database as WordNet 3.1, but its bundled Princeton notice is headed WordNet Release 3.0. The package code's MIT licence is distinct from the database notice. This source-distribution discrepancy remains a rights-review item; the existing Princeton notice has not been replaced or reinterpreted.
+
+
+The remaining owner/legal and private-source decisions are now consolidated into `docs/DATASET_HUMAN_REVIEW_ACTION_REGISTER_2026-12-13.md`, prioritized into rights/distribution gates, source-content/linguistic review, and product-integration decisions. It lists explicit evidence, resolution criteria and blocked release areas; it does not mark any unresolved item as approved.

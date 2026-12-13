@@ -57,6 +57,16 @@ class SourceManifestTests(unittest.TestCase):
         uni["lineage_groups"][0]["independent_corroboration"]=True
         self.assertTrue(any("independent corroboration" in x for x in validate_manifest(self.data)))
 
+    def test_all_eight_research_dispositions_are_pinned(self):
+        for source in self.data["sources"]:
+            sid=source["id"]
+            original=source["status"]
+            source["status"]="approved"
+            errors=validate_manifest(self.data)
+            self.assertTrue(any(sid in error and "status" in error for error in errors),
+                            msg="Disposition mutation was not rejected: {}".format(sid))
+            source["status"]=original
+
     def test_all_eight_source_names_attributions_and_lineages_are_pinned(self):
         for source in self.data["sources"]:
             sid=source["id"]

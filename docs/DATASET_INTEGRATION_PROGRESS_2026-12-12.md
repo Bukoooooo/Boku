@@ -592,3 +592,6 @@ The dedicated topic member-count audit passed (run 49059985465): all 49,266 Boku
 
 
 Linguabase clue-bundle normalization preview run 49059699482 passed with zero schema failures. It emitted 27,081 core and 33,016 full target bundles, all audience-review pending; 17,176 locator/hash-only review items were produced. The artifact contains no clue text, meanings or lexical forms, and local JSONL was deleted before upload. The reason breakdown and outlier/redundancy counts are in the review triage document. The first preview attempt failed on incorrect source-field names; the actual pinned schema was verified and the corrected run passed.
+
+
+Linguabase semantic normalization reference run `49054718821` passed with zero schema failures and 27,577 locator/hash review items. It emitted 769,764 antonym, 1,195,453 ranked-association, 1,103,274 sense-association and 54,393 sense-label assertions. Duplicate source-key rows and unmatched/ambiguous sense joins remain represented in the review queue; the current integrated run has passed the semantic normalization step and is aggregating the combined graph. These counts are a prior standalone checkpoint, not a substitute for the current integrated report.

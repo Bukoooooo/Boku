@@ -31,3 +31,7 @@ The verifier now requires the batch directory to contain exactly the manifest an
 ## Strict manifest count typing
 
 The batch verifier now rejects booleans and other non-integer values in manifest totals and descriptor item counts. This closes a Python-specific validation edge case where `true` can compare equal to integer `1`. The updated workflow [49084632079](https://github.com/Bukoooooo/Boku/actions/runs/49084632079) passed all 12 tests, including boolean manifest-count and batch-item-count tampering.
+
+## Malformed metadata type hardening
+
+A follow-up adversarial-input review found that JSON values of the wrong type for status or source_record_hash could reach set membership or regular-expression checks before type validation. The verifier now rejects non-string values explicitly and validates descriptor metadata and reason-bucket digests before canonical ordering or identity operations. Regression cases cover array-valued status, array-valued source hash and malformed descriptor metadata. The first CI attempt exposed a newline-escaping mistake in the new test fixtures; that test-only issue was corrected. The final workflow [49127560953](https://github.com/Bukoooooo/Boku/actions/runs/49127560953) passed all **15 tests**. No private queue or reviewer decisions were processed.

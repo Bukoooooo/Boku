@@ -97,3 +97,6 @@ All work described here remains on the research branch. No merge, rebase, main-b
 ## Scope note on Linguabase semantic tables
 
 The pairwise matrix above uses the general normalizer's morphology/family/WordNet assertions and the separate Etymology-DB assertions. It does not include the separately normalized Linguabase antonym, ranked-association or sense-association tables. Those semantic relations are now included in the streaming aggregate candidate graph audit, which reports strict cross-source exact-edge overlaps across all included sources. Its output is published separately as `candidate-graph-aggregate.json` in the integrated workflow artifact. The two reports therefore answer different questions and their counts must not be added.
+
+
+The candidate endpoint-form union and overlap figures in this report also exclude Linguabase's separately normalized semantic tables. They include Linguabase family candidates from the general normalizer, but not the 3,068,491 semantic relation assertions described in the review triage report. Those semantic relation endpoints enter the integrated candidate graph audit, not this endpoint-form hash comparison. Do not interpret the 210,989 union as a count across every semantic resource in all eight datasets.

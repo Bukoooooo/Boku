@@ -1245,3 +1245,14 @@ This narrows the review priority: external-identifier changes dominate, but defi
 ## OEWN upstream copyright notice chain checked (2026-12-14)
 
 Compared the official `WNDB_License.txt` at the exact 2025 and 2026 release commits. The files are identical except the OEWN copyright line: the 2025 tag still says `Open English Wordnet 2023 Copyright 2023`, while the 2026 tag says `Open English Wordnet 2026 Copyright 2026`. Both retain CC BY 4.0 and the underlying Princeton WordNet 3.1 / Copyright 2011 notice. The source-license register now records the exact notice and a regression assertion preserves it. OEWN remains research-only and `review_required`; this comparison is not legal clearance.
+
+
+## Boku OEWN migration review handoff prepared (2026-12-14)
+
+The successful release-comparison workflow [49231867561](https://github.com/Bukoooooo/Boku/actions/runs/49231867561) now includes a locator/hash-only review queue in artifact `16725766471`:
+- 251 entry-record rows.
+- 1,081 Boku-linked synset-record rows.
+- 32 synset-link-set rows.
+- 100% remain `needs_review`.
+
+The queue contains only deterministic hashes, changed structural field paths, source pins and review statuses. It contains no lexical forms, raw synset IDs or source payloads. This completes technical preparation for a human OEWN 2026 migration review; it does not accept any change or authorize an upgrade. The 2025 baseline remains unchanged.

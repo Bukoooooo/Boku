@@ -944,7 +944,7 @@ def main():
         "scope":NORMALIZATION_SCOPE,
         "target_word_count":len(TARGET_WORDS),
         "hash_algorithm":"sha256(normalized_form)",
-        "fingerprint_policy":"Only explicit audited dataset/assertion-kind pairs; unreviewed and unknown sources are omitted.",
+        "fingerprint_policy":"Explicit audited allowlist only; MorphyNet and UniMorph derivation fingerprints are withheld pending CogNet CC BY-NC-SA 4.0 lineage resolution; unreviewed and unknown sources are omitted.",
         "unique_non_target_forms_union":sorted(candidate_form_hashes_union),
         "unique_non_target_forms_by_source_and_kind":{
             key:sorted(values) for key,values in sorted(candidate_form_hashes_by_source_kind.items())
@@ -957,7 +957,7 @@ def main():
         "source_revision":revision,
         "scope":NORMALIZATION_SCOPE,
         "hash_algorithm":"sha256",
-        "fingerprint_policy":"Only explicit audited dataset/assertion-kind pairs; unreviewed and unknown sources are omitted.",
+        "fingerprint_policy":"Explicit audited allowlist only; MorphyNet and UniMorph derivation fingerprints are withheld pending CogNet CC BY-NC-SA 4.0 lineage resolution; unreviewed and unknown sources are omitted.",
         "relation_pair_counts_by_source_and_kind":dict(sorted(relation_pair_counts_by_source_kind.items())),
         "lineage_group_by_source":dict(sorted(relation_pair_lineage_by_source.items())),
         "unique_typed_relation_pairs_by_source":{k:len(v) for k,v in sorted(relation_pair_hashes_by_source.items())},

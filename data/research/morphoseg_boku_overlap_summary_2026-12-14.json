@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-12-14",
+  "status": "research_only_no_import",
+  "dataset": "browndw/morphoseg-en",
+  "dataset_revision": "b09130939d0e3fa453e50e80617f9383a0e6fd29",
+  "license": "CC BY-SA 3.0",
+  "upstream_lineage": [
+    "Brown, David West (2025), browndw/morphoseg-en",
+    "Prazak et al. (2021), Wiktionary morphology segmentation dataset, Zenodo DOI 10.5281/zenodo.5172856"
+  ],
+  "source_sha256": {
+    "train": "71da0f94b1844029f2214b364eea6294280193849076f14001fec007670e0d6f",
+    "validation": "d6f6b8fca7f3d4e37a60dd79c50b58a224a6a99145471e2c15426406130bafc0",
+    "test": "6268a6db402741ee8cef0c1e71fa29135d62eed4f827e2a424870ca0b196bf60"
+  },
+  "split_rows": {
+    "train": 291315,
+    "validation": 36417,
+    "test": 36421,
+    "total": 364153
+  },
+  "boku_vocabulary_unique_forms": 10865,
+  "unique_source_word_forms": 360492,
+  "unique_boku_forms_found": 8687,
+  "boku_forms_not_found": 2178,
+  "boku_vocabulary_coverage_percent": 79.95398,
+  "matched_source_rows": 9440,
+  "matched_distinct_word_forms": 8687,
+  "exact_duplicate_word_segmentation_rows": 11,
+  "structurally_distinct_segmentation_groups": 0,
+  "capitalization_only_variant_groups": 683,
+  "malformed_rows": 0,
+  "source_quality": {
+    "segment_roles_null_rows": 364153,
+    "segment_pos_length_mismatches": 20,
+    "original_segments_length_mismatches": 969,
+    "boku_matched_segment_pos_length_mismatches": 1,
+    "boku_matched_original_segments_length_mismatches": 1,
+    "segment_pos_labels": {
+      "Base": 381008,
+      "Prefix": 125805,
+      "Suffix": 313165,
+      "Interfix": 3068,
+      "Infix": 13,
+      "Interifix": 2,
+      "None": 5560
+    },
+    "interpretation": "segment_pos contains segment-role labels, not lexical parts of speech; original segment_roles is null for every row. Unknown or inconsistent labels remain unknown and raw fields are preserved."
+  },
+  "curated_families": {
+    "group_count": 40,
+    "unique_forms_total": 254,
+    "forms_in_boku_vocabulary": 188,
+    "forms_found_in_morphoseg": 155,
+    "forms_missing_from_morphoseg": 33,
+    "coverage_percent": 82.44681,
+    "major_gap_groups": [
+      {
+        "base": "separate",
+        "forms_in_boku": 30,
+        "found": 11,
+        "missing": 19
+      },
+      {
+        "base": "differ",
+        "forms_in_boku": 5,
+        "found": 2,
+        "missing": 3
+      },
+      {
+        "base": "vary",
+        "forms_in_boku": 6,
+        "found": 3,
+        "missing": 3
+      },
+      {
+        "base": "depend",
+        "forms_in_boku": 7,
+        "found": 4,
+        "missing": 3
+      },
+      {
+        "base": "apply",
+        "forms_in_boku": 4,
+        "found": 2,
+        "missing": 2
+      },
+      {
+        "base": "explain",
+        "forms_in_boku": 3,
+        "found": 1,
+        "missing": 2
+      },
+      {
+        "base": "science",
+        "forms_in_boku": 3,
+        "found": 2,
+        "missing": 1
+      }
+    ],
+    "missing_forms": [
+      "applicable",
+      "application",
+      "differentiate",
+      "differentiation",
+      "differently",
+      "explanation",
+      "explanatory",
+      "independence",
+      "independent",
+      "independently",
+      "inseparability",
+      "inseparable",
+      "inseparably",
+      "scientist",
+      "separability",
+      "separable",
+      "separableness",
+      "separably",
+      "separated",
+      "separateness",
+      "separatenesses",
+      "separates",
+      "separating",
+      "separationism",
+      "separative",
+      "separatively",
+      "separativeness",
+      "separator",
+      "separators",
+      "separatory",
+      "variability",
+      "variable",
+      "variety"
+    ]
+  },
+  "exported_assertions": {
+    "count": 9440,
+    "schema": "schemas/dataset-morphology-source-assertion.schema.json",
+    "schema_validation": "passed",
+    "review_status": "unreviewed",
+    "assertion_kind": "segmentation",
+    "artifact_id": 16717624782,
+    "workflow_run_id": 49215357358
+  },
+  "excluded_unlisted_split": {
+    "file": "val-00000-of-00001.parquet",
+    "ingested": false,
+    "reason": "Not declared in pinned v7 dataset card split manifest."
+  },
+  "policy": {
+    "raw_source_rows_preserved": true,
+    "segmentation_not_derivation": true,
+    "no_automatic_edge_approval": true,
+    "production_approved": false,
+    "main_branch_modified": false
+  }
+}

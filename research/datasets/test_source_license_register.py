@@ -34,6 +34,7 @@ class SourceLicenseRegisterTests(unittest.TestCase):
             "candidate_subject_to_data_validation",
             "data_unavailable_in_mirror",
             "official_snapshot_acquired_research_only",
+            "blocked_pending_osl_external_deployment_and_embedded_source_rights_review",
         }
         for name, record in self.data["datasets"].items():
             with self.subTest(dataset=name):
@@ -59,7 +60,8 @@ class SourceLicenseRegisterTests(unittest.TestCase):
 
     def test_restricted_or_missing_sources_are_not_marked_approved(self):
         for name in ("CatVar", "MorphoSeg-English", "MorphyNet", "UniMorph", "Open-English-WordNet"):
-            self.assertEqual(self.data["datasets"][name]["integration_status"], "review_required")
+            self.assertEqual(self.data["datasets"][name]["integration_status"],
+                             "blocked_pending_osl_external_deployment_and_embedded_source_rights_review" if name=="CatVar" else "review_required")
         self.assertEqual(self.data["datasets"]["Etymology-DB"]["integration_status"], "official_snapshot_acquired_research_only")
 
 

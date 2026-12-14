@@ -550,3 +550,38 @@ The template leaves every decision blank. The allowed decisions are `accept_deri
 The generator, validator, and regression tests passed in [workflow #39](https://github.com/Bukoooooo/Boku/actions/runs/49205832827). Artifact ID `16714875593`, SHA-256 `e6be5f17e8a01ddd70e9bf42ea104a69e50195cb238310c0f77074d244efe929`, contains the 238-row template and all supporting audit/reconciliation queues. The template is included as `source-only-family-review-template.csv`.
 
 No candidate has been accepted. No automatic import, production vocabulary/family change, website change, or `main` modification occurred.
+
+
+## OEWN cross-check and evidence-ranked review order — 2026-12-14
+
+The 238-row curated-family shortlist was cross-checked against the pinned Open English WordNet entries. Headword attestation, POS comparison, direct candidate/anchor derivation pairs, and direct candidate/curated-family-base pairs are reported separately.
+
+Aggregate evidence:
+- OEWN headword attestation: **91 / 238** rows.
+- Direct OEWN derivation pair match: **32 / 238** rows.
+- Direct OEWN derivation link to a curated family base: **21 / 238** rows.
+- POS statuses: **57 match**, **25 partial match**, **5 mismatch**, **4 not comparable**, and **147 no OEWN headword**.
+
+Source-specific results:
+- Etymology-DB: 4 headword attestations, all with POS not comparable because Etymology-DB does not supply candidate POS; 66 rows have no OEWN headword. No direct OEWN derivation pair or curated-family-base relation was found in this source-only subset.
+- MorphyNet: 57 full POS matches, 25 partial matches, 5 POS mismatches, and 81 candidates without an OEWN headword. It has 32 direct derivation-pair matches and 21 direct curated-family-base matches.
+
+The 238 rows are now ordered into evidence bands:
+| Evidence band | Rows |
+|---|---:|
+| Direct OEWN relation to curated family base + full POS match | 10 |
+| Direct OEWN candidate/anchor pair + full POS match | 11 |
+| Family-base relation + partial POS match | 9 |
+| Candidate/anchor relation + partial POS match | 2 |
+| Headword + full POS, no direct pair | 36 |
+| Headword + partial POS, no direct pair | 14 |
+| Relation evidence with POS mismatch/unavailable | 2 |
+| Headword with POS mismatch | 3 |
+| Headword attested, POS unavailable | 4 |
+| No OEWN headword or relation evidence | 147 |
+
+The first two bands contain **21 strongest relation-plus-POS review leads**. They are not automatic approvals. Even a direct OEWN relation can connect different senses or historical/lexical uses; each candidate still requires manual spelling, sense, direction, lexicalization, and learner-suitability review. A headword match alone only attests lexical presence.
+
+The evidence-ranked queue and all source artifacts passed in [workflow #44](https://github.com/Bukoooooo/Boku/actions/runs/49206938176). Artifact ID `16715013331`, SHA-256 `151432392cfa32cc7dc3fb4b07d7794378e951d728a3b37303f0dfe726c0f5fd`, contains the ranked 238-row CSV, OEWN cross-check, review template, source-only priority queues, and underlying audit metadata. The raw Etymology-DB and OEWN source payloads are not included.
+
+No human decisions have been entered. No automatic import or production change has occurred.

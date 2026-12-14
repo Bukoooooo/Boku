@@ -76,3 +76,10 @@ A second refinement prevents a candidate with both POS-compatible and POS-confli
 Successful workflow [49290020214](https://github.com/Bukoooooo/Boku/actions/runs/49290020214) passed the publisher and audit tests, rebuilt the pinned source analysis, and published the 16-file private packet to the private Hugging Face repository. Private archive path: `review-queues/morphynet-family-review-queue-2026-12-14-9d48573e391d.zip`; 6,336,011 bytes; SHA-256 `9ee2e9624d87da76f4e508d0ba46f5e93a911efb619b2e6396389cf35f28846c`; publication commit `da3cf1490dc7f5192337fbf4f3327bb17d6eb025`.
 
 The public aggregate artifact `16751897194` (7,655 bytes; SHA-256 `6d98978fd9f596a58daae769927ca793b68ed992ace4fd0dd236877ea640dc6b`) was downloaded and inspected. The private CSV and sense-locator schema are not included in the public artifact. The 97-row family shortlist remains unchanged, all review decisions remain blank, and no production data is modified.
+
+
+## Decision validation added for the private sense-POS queue (2026-12-14)
+
+A validator now checks the private queue's row locators, allowed decision values, uniqueness, pseudonymous reviewer metadata, strict real UTC timestamps, and required rationale. It accepts a partially completed queue and reports pending counts without exporting lexical forms or sense locators. Its tests cover valid and pending rows, duplicate and unknown locators, invalid timezone/date values, missing rationale, and partial reviewer metadata.
+
+Workflow [49290982273](https://github.com/Bukoooooo/Boku/actions/runs/49290982273) passed and ran validation against the current 922-row private queue. Aggregate-only validation result: 922 decision records, 0 completed decisions, 922 pending, no missing decision records, validation status valid. The public artifact `16753517912` was independently inspected and contains no private queue CSV. The validator does not approve, change, or import any candidate.

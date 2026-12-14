@@ -63,7 +63,12 @@ def main():
     tree=list(api.list_repo_tree(repo_id=HF_REPO,repo_type="dataset",revision=HF_REVISION,recursive=True))
     private_paths=sorted(x.path for x in tree if getattr(x,"path","").startswith(HF_ROOT)
                          and x.path.lower().endswith(".json"))
-    private_by_name={Path(p).name:p for p in private_paths}
+    private_by_name={}
+    for private_path in private_paths:
+        basename=Path(private_path).name
+        if basename in private_by_name:
+            raise RuntimeError(f"Ambiguous private OEWN JSON basename: {basename}")
+        private_by_name[basename]=private_path
     private_objects={}
     for private_path in private_paths:
         local=hf_hub_download(repo_id=HF_REPO,repo_type="dataset",filename=private_path,

@@ -353,6 +353,10 @@ Declared licence: Open Software License 1.1 (OSL-1.1), https://opensource.org/li
 
 CatVar is listed here for provenance transparency only. It is excluded from Boku graph JSONL and lexical-form/relation-pair fingerprint exports while its OSL-1.1 applicability and composite upstream component rights are under review. Do not include CatVar-derived records in a release or learner-facing feature unless the separate review gate is resolved. Its README identifies multiple upstream components; the OSL-1.1 declaration alone does not establish that all those components were cleared for Boku's intended use. See `docs/CATVAR_UPSTREAM_COMPONENT_AND_OSL_REVIEW_2026-12-14.md`.
 
+### Historical Wiktionary source-version note for CogNet dependency
+
+The MorphyNet paper documents CogNet-based derivation enrichment. CogNet v2's paper identifies Etymological WordNet and additional Wiktionary etymological entries as direct evidence; EWN itself was mined from the 2013 English Wiktionary version. Wikimedia moved new edits from CC BY-SA 3.0 to CC BY-SA 4.0 on 2023-06-29, while older revisions remain under 3.0. The 2013 and 2021 source dates therefore predate the transition. Do not treat the current Wiktionary 4.0 policy as a retroactive licence for those historical inputs. Exact revision-level rights, EWN's own archive notice, and the CogNet/UKC/PanLex source mapping remain under LIC-15. This is a provenance caveat, not a new grant or rights clearance.
+
 ### Research notice boundary
 
 These research-source attributions supplement the legacy notices above. They do not select a Boku distribution model, grant rights in third-party material, resolve share-alike compatibility, establish database-right permission, or approve production import. Keep the MorphyNet/UniMorph/Fixie shared derivation lineage distinct from UniMorph inflection/segmentation; keep MorphoSeg and Etymology-DB Wiktionary lineages separate; and do not infer independent corroboration from shared upstream material. All existing human/legal review gates remain in force.

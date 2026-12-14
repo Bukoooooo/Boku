@@ -51,6 +51,7 @@ class OewnVocabularyImpactTests(unittest.TestCase):
         self.assertEqual(result["boku_shared_linked_synsets"], 2)
         self.assertEqual(result["boku_shared_linked_synset_payload_matches"], 1)
         self.assertEqual(result["boku_shared_linked_synset_payload_differences"], 1)
+        self.assertEqual(result["boku_shared_linked_synset_changed_field_path_counts"], {"definition": 1})
         self.assertEqual(result["boku_shared_linked_synsets_missing_from_either_payload_map"], 0)
 
     def test_counts_only_boku_lemma_entry_changes(self):
@@ -78,6 +79,7 @@ class OewnVocabularyImpactTests(unittest.TestCase):
         self.assertEqual(result["boku_shared_entry_keys"], 1)
         self.assertEqual(result["boku_shared_entry_payload_matches"], 0)
         self.assertEqual(result["boku_shared_entry_payload_differences"], 1)
+        self.assertEqual(result["boku_shared_entry_changed_field_path_counts"], {"senses": 1})
 
 
 if __name__ == "__main__":

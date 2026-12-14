@@ -8,7 +8,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from rank_morphynet_candidates import load_oewn_derivation_pairs, load_oewn_pos_map, norm
+from rank_morphynet_candidates import compare_candidate_pos_to_oewn, load_oewn_derivation_pairs, load_oewn_pos_map, norm
 
 OEWN_SOURCE = "Open English WordNet"
 OEWN_LICENSE = "CC BY 4.0 plus underlying Princeton WordNet terms"
@@ -23,17 +23,7 @@ def values(value: str) -> set[str]:
 
 
 def pos_status(candidate_pos_values: set[str], observed: set[str], in_oewn: bool) -> str:
-    if not in_oewn:
-        return "no_oewn_headword"
-    mapping = {"N": {"n"}, "V": {"v"}, "J": {"a", "s"}, "R": {"r"}}
-    expected = set().union(*(mapping.get(x, set()) for x in candidate_pos_values)) if candidate_pos_values else set()
-    if not expected:
-        return "not_comparable"
-    if expected.issubset(observed):
-        return "match"
-    if expected.intersection(observed):
-        return "partial_match"
-    return "mismatch"
+    return compare_candidate_pos_to_oewn(candidate_pos_values, observed, in_oewn)
 
 
 def crosscheck(template_path: Path, oewn_dir: Path, output_path: Path, summary_path: Path) -> dict:

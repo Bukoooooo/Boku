@@ -55,6 +55,17 @@ def validate_decisions(decision_path: Path, group_index_path: Path) -> dict:
             continue
 
         decision_counts[decision] += 1
+        if not row.get("reviewed_by", "").strip():
+            errors.append({"line": line_number, "field": "reviewed_by", "error": "reviewer identifier is required"})
+        reviewed_at = row.get("reviewed_at", "").strip()
+        if not reviewed_at:
+            errors.append({"line": line_number, "field": "reviewed_at", "error": "review timestamp is required"})
+        else:
+            from datetime import datetime
+            try:
+                datetime.fromisoformat(reviewed_at.replace("Z", "+00:00"))
+            except ValueError:
+                errors.append({"line": line_number, "field": "reviewed_at", "error": "timestamp must be ISO 8601"})
         accepted_base = row.get("accepted_family_base", "").strip()
         evidence = row.get("decision_evidence", "").strip()
         notes = row.get("reviewer_notes", "").strip()

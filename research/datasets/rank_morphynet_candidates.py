@@ -175,6 +175,96 @@ def load_oewn_words(directory: Path) -> set[str]:
     return set(load_oewn_pos_map(directory))
 
 
+def load_oewn_derivation_pairs(directory: Path) -> tuple[set[tuple[str, str]], dict]:
+    pairs = set()
+    counts = Counter()
+    for path in sorted(directory.glob("entries-*.json")):
+        with path.open(encoding="utf-8") as handle:
+            data = json.load(handle)
+        if not isinstance(data, dict):
+            continue
+        for lemma, buckets in data.items():
+            source_word = norm(lemma.replace("_", " "))
+            if not source_word or not isinstance(buckets, dict):
+                continue
+            for pos, entry in buckets.items():
+                if not isinstance(entry, dict):
+                    continue
+                for sense in entry.get("sense", []):
+                    if not isinstance(sense, dict):
+                        continue
+                    targets = sense.get("derivation", []) or []
+                    if not isinstance(targets, list):
+                        counts["non_list_derivation_fields"] += 1
+                        continue
+                    for target in targets:
+                        counts["derivation_targets_seen"] += 1
+                        if isinstance(target, str):
+                            target_lemma = target.split("%", 1)[0].replace("_", " ")
+                        elif isinstance(target, dict):
+                            target_lemma = (
+                                target.get("lemma") or target.get("target_lemma") or target.get("target") or ""
+                            )
+                        else:
+                            counts["unparsed_derivation_targets"] += 1
+                            continue
+                        target_word = norm(str(target_lemma))
+                        if not target_word:
+                            counts["unparsed_derivation_targets"] += 1
+                            continue
+                        pairs.add((source_word, target_word))
+                        counts["parsed_directed_pairs"] += 1
+    counts["unique_directed_pairs"] = len(pairs)
+    return pairs, dict(sorted(counts.items()))
+
+
+def crosscheck_morphynet_relations(
+    queue_path: Path, derivation_pairs: set[tuple[str, str]], output_path: Path
+) -> dict:
+    rows = []
+    matched_candidates = set()
+    counts = Counter()
+    with queue_path.open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            source = norm(row.get("source_word", "").replace("_", " "))
+            target = norm(row.get("target_word", "").replace("_", " "))
+            pair = (source, target)
+            reverse = (target, source)
+            if pair in derivation_pairs:
+                match = "same_direction"
+            elif reverse in derivation_pairs:
+                match = "reverse_direction"
+            else:
+                match = "no_oewn_derivation_match"
+            row["oewn_derivation_pair_match"] = match
+            rows.append(row)
+            counts["relation_rows"] += 1
+            counts[match] += 1
+            if match != "no_oewn_derivation_match":
+                matched_candidates.add(norm(row.get("candidate_word", "")))
+    if rows:
+        fields = list(rows[0].keys())
+    else:
+        fields = ["source_word", "target_word", "candidate_word", "oewn_derivation_pair_match"]
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+    return {
+        "unique_candidate_words_with_oewn_derivation_match": len(matched_candidates),
+        "matched_relation_rows": counts["same_direction"] + counts["reverse_direction"],
+        "relation_match_counts": {
+            "same_direction": counts["same_direction"],
+            "reverse_direction": counts["reverse_direction"],
+            "no_oewn_derivation_match": counts["no_oewn_derivation_match"],
+        },
+        "crosscheck_rows": counts["relation_rows"],
+        "warning": "OEWN derivation links are corroborating lexical-relation evidence only; they do not automatically validate the MorphyNet edge or learner-facing family.",
+    }
+
+
+
 def inspect_oewn_schema(directory: Path) -> dict:
     """Summarize JSON structure without exposing raw lexical entries in logs."""
     top_level_types = Counter()

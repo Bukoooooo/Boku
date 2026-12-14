@@ -68,8 +68,8 @@ class CandidateRankingTests(unittest.TestCase):
             root = Path(tmp)
             source = root / "index.csv"
             source.write_text(
-                "candidate_word,review_status,relation_count,source_pos_values,target_pos_values,candidate_pos_values,anchor_statuses\\n"
-                "adaptable,new_vocabulary_candidate_review,1,J,N,N;J,vocabulary_only_anchor\\n",
+                "candidate_word,review_status,relation_count,source_pos_values,target_pos_values,candidate_pos_values,anchor_statuses\n"
+                "adaptable,new_vocabulary_candidate_review,1,J,N,N;J,vocabulary_only_anchor\n",
                 encoding="utf-8",
             )
             output = root / "ranked.csv"

@@ -1,6 +1,6 @@
 # Dataset Integration Progress
 
-Last updated: 2026-12-14  
+Last updated: 2026-12-15  
 Branch: `research/dataset-integration-2026-12-12`  
 Private source revision: `7251b0194967b607fb8126efce2d09b7c068e7ca`
 
@@ -10,7 +10,7 @@ Private source revision: `7251b0194967b607fb8126efce2d09b7c068e7ca`
 
 This percentage measures research and pipeline readiness, not the percentage of records imported. No production import is approved or performed.
 
-**Automated research-completion gates: 100% passed.** The overall project estimate remains 80% because private-source linguistic review, rights/distribution decisions, audience/content approval and product-owner decisions remain open. These are not inferred from green CI or aggregate graph counts.
+**Automated research-completion gates: 100% passed.** The overall project estimate remains 82% because private-source linguistic review, rights/distribution decisions, audience/content approval and product-owner decisions remain open. These are not inferred from green CI or aggregate graph counts.
 
 ## Completed
 
@@ -1441,3 +1441,14 @@ A policy audit found that Linguabase `family_candidate` hashes were still allowe
 ## OEWN aggregate fingerprint withholding (2026-12-15)
 
 A source-register consistency check found that OEWN semantic-relation fingerprints were allowed in public aggregate hash artifacts despite the explicit research-only distribution gate pending qualified review of CC BY 4.0 and underlying Princeton WordNet terms. The export policy now withholds those relation and endpoint fingerprints under reason `oewn_redistribution_review_required`; local research JSONL remains separate. Regression coverage now requires the block. No source data, licence status, or production approvals changed. The dedicated JSONL export-policy workflow [49402904601](https://github.com/Bukoooooo/Boku/actions/runs/49402904601) completed successfully on 2026-12-15; the export-policy test step passed. This validates the technical gate, not legal rights or production eligibility.
+
+
+## Integrated relation-pair reconciliation verified (2026-12-15)
+
+The integrated local reconciliation workflow [49402904740](https://github.com/Bukoooooo/Boku/actions/runs/49402904740) completed all 12 steps successfully. Its aggregate-only artifact (16817398089) was downloaded and inspected. The three JSON reports contain aggregate counts and source metadata only; no lexical forms, raw source payloads or hash arrays were uploaded. The endpoint report explicitly notes that hashes are potentially guessable and are not anonymization.
+
+The graph audit reports 4,628,037 unique edges: 3,973,513 candidate, 654,524 review-only, 2,180 conflict-status and 652,344 insufficient-evidence. Accepted and rejected edge counts remain zero. Each unique edge has exactly one source dataset and one distinct lineage group in this snapshot; there is no exact cross-source edge overlap. The audit separately records 1,482 duplicate source-payload records across 1,413 edges, with zero repeated source-record assertions. These are provenance/data-quality diagnostics, not independent corroboration or grounds for automatic deletion.
+
+The Etymology-DB comparison contains 204,796 candidate typed pairs. Against the only general-source pair set admitted by the current aggregate-fingerprint policy (UniMorph inflection), exact typed-pair overlap is zero; ordered endpoint-pair overlap is 61 and unordered overlap is 1,390. The endpoint-form comparison found 745 shared normalized-form hashes between 11,220 UniMorph endpoint forms and 155,998 Etymology-DB English endpoint forms. These form/pair overlaps are manual review leads only and do not prove relation equivalence, direction or sense identity.
+
+The detailed report is docs/RELATION_PAIR_RECONCILIATION_RESULTS_2026-12-15.md. No candidate was approved or imported, no rights status changed, and no production files, website or main branch were modified. Overall completion remains 82%; automated research gates are complete, while human linguistic review, rights clearance, audience/content review and product-owner decisions remain open.

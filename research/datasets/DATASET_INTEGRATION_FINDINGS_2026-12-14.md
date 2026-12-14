@@ -209,3 +209,39 @@ This refined ranking supersedes the earlier broad four-band summary. The earlier
 The 1,702 new direct family-extension candidates are mostly single-relation evidence (1,667 have one MorphyNet relation row, 30 have two, and 5 have three). Their source POS tags include N, V, J, and R; 571 show a possible source/target POS change in the retained POS sets. These are useful review signals, not proof of validity. The 49 existing-word direct family links include 39 candidates with a possible POS change. Every one of those 49 matched Linguabase core in this snapshot, but this remains only a familiarity signal.
 
 Latest refined artifact: workflow [#10](https://github.com/Bukoooooo/Boku/actions/runs/49194288074), artifact ID `16709576708`, SHA-256 `8b6b2ea115c8ed2ca528b31878032480c3b7fdc1a5b1563a50cf109da3f7763e`, expires 2026-12-28. Unit tests passed in [CI run #13](https://github.com/Bukoooooo/Boku/actions/runs/49194288016). The artifact includes both anchor classifications in the relation-level queue and unique-candidate index, plus the refined priority CSV and summaries.
+
+
+## Curated family group mapping
+
+Candidate relations anchored by an existing curated family now retain the exact Boku family base identifier. This allows a candidate to be routed to the relevant group rather than merely labeled as connected to some family word. The unique-candidate index includes \`curated_family_bases\`; the relation-level queue includes \`anchor_family_bases\`.
+
+The latest mapping build passed in workflow [#11](https://github.com/Bukoooooo/Boku/actions/runs/49194441047), and the expanded unit tests passed in [CI run #17](https://github.com/Bukoooooo/Boku/actions/runs/49194457987). Across the current snapshot, 1,751 unique candidate-to-family-group memberships map to all 40 existing curated groups.
+
+Largest groups by candidate membership (counts can include both existing vocabulary entries and new-word candidates):
+
+| Existing family base | Candidate memberships |
+|---|---:|
+| act | 305 |
+| science | 95 |
+| vary | 70 |
+| educate | 66 |
+| create | 61 |
+| nation | 60 |
+| differ | 58 |
+| govern | 55 |
+| manage | 55 |
+| friend | 51 |
+| inform | 51 |
+| know | 48 |
+| move | 48 |
+| use | 48 |
+| write | 47 |
+| apply | 45 |
+| separate | 45 |
+| train | 45 |
+| depend | 43 |
+| employ | 32 |
+
+These counts are a review workload map, not an endorsement of every relation. In particular, the large \`act\` cluster should be split by source/target POS, affix, and sense before any family update; the same caution applies to all groups. The source relation must remain directed and the original POS/morpheme fields must remain visible during review.
+
+Latest group-mapped artifact: artifact ID \`16709364608\`, SHA-256 \`47191dfbc6becd1eda0ce4b40be4d9b95b15813831758451418f6778f4637a93\`, expires 2026-12-28. It includes the relation queue, unique index with group IDs, ranked candidates, and summaries. No family group has been modified.

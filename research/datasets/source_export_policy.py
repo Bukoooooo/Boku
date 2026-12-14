@@ -29,6 +29,15 @@ COGNET_TAINTED_DERIVATION_PAIRS = frozenset({
 })
 
 
+def aggregate_fingerprint_block_reason(dataset_id, assertion_kind):
+    """Return a stable aggregate-only reason when public fingerprints are withheld."""
+    if not jsonl_export_allowed(dataset_id, assertion_kind):
+        return "source_or_assertion_kind_not_allowlisted"
+    if (dataset_id, assertion_kind) in COGNET_TAINTED_DERIVATION_PAIRS:
+        return "cognet_noncommercial_lineage_unresolved"
+    return None
+
+
 def aggregate_fingerprint_allowed(dataset_id, assertion_kind):
     """Allow public aggregate fingerprints only when lineage/distribution gates permit them.
 
@@ -38,6 +47,4 @@ def aggregate_fingerprint_allowed(dataset_id, assertion_kind):
     until the CogNet-enriched rows are isolated or redistribution permission is resolved.
     Local research JSONL remains governed separately by jsonl_export_allowed().
     """
-    if not jsonl_export_allowed(dataset_id, assertion_kind):
-        return False
-    return (dataset_id, assertion_kind) not in COGNET_TAINTED_DERIVATION_PAIRS
+    return aggregate_fingerprint_block_reason(dataset_id, assertion_kind) is None

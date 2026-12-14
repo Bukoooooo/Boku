@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import csv
 import gzip
 import hashlib
 import json
@@ -61,6 +62,200 @@ ATTRIBUTION = (
     "Prazak et al. (2021), Wiktionary morphology segmentation dataset, "
     "Zenodo DOI 10.5281/zenodo.5172856."
 )
+FIXIE_REVISION = "fd619a80317b66db947ca4a2b86b62dcb657c1ea"
+FIXIE_FILE = "fixie-morpheme-segmentations.csv"
+FIXIE_SHA256 = "b2f0f6213cd735e0472e6fb97d6bd9c89cd3d6a56ba6ab407437775a0fbdf29f"
+FIXIE_BYTES = 434767
+FIXIE_ROWS = 8740
+FIXIE_URL = (
+    "https://huggingface.co/datasets/rodrigolmirco/"
+    "english-morpheme-segmentation/resolve/" + FIXIE_REVISION +
+    "/data/" + FIXIE_FILE
+)
+MORPHOSEG_TO_FIXIE_ROLE = {
+    "Base": "root", "Prefix": "prefix", "Suffix": "suffix",
+    "Infix": "infix", "Interfix": "interfix",
+}
+FIXIE_COLUMNS = {"word", "segmentation", "morphemes", "structure", "n_morphemes"}
+
+
+def parse_morpheme_sequence(value: str) -> list[str]:
+    return [part.strip() for part in value.split(" + ") if part.strip()]
+
+
+def download_pinned_fixie(directory: pathlib.Path) -> pathlib.Path:
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / FIXIE_FILE
+    if not path.exists():
+        request = urllib.request.Request(
+            FIXIE_URL, headers={"User-Agent": "Boku-research-audit/1.0"}
+        )
+        with urllib.request.urlopen(request, timeout=120) as response:
+            path.write_bytes(response.read())
+    if path.stat().st_size != FIXIE_BYTES:
+        raise ValueError(
+            f"Fixie byte-size mismatch: expected {FIXIE_BYTES}, got {path.stat().st_size}"
+        )
+    verify_sha256(path, FIXIE_SHA256)
+    return path
+
+
+def audit_fixie_morphoseg(
+    rows_by_split: dict[str, list[dict]],
+    fixie_rows: list[dict],
+    boku_words: set[str],
+) -> tuple[dict, list[dict]]:
+    morphoseg_by_word = collections.defaultdict(list)
+    for split in ("train", "validation", "test"):
+        for row_index, row in enumerate(rows_by_split.get(split, [])):
+            word = row.get("word")
+            if isinstance(word, str) and word.strip():
+                morphoseg_by_word[normalize_form(word)].append(
+                    (split, row_index, row)
+                )
+
+    comparisons = []
+    fixie_words = set()
+    duplicate_fixie_words = collections.Counter()
+    counts = collections.Counter()
+    for fixie_row in fixie_rows:
+        word = fixie_row.get("word", "")
+        key = normalize_form(word) if word else ""
+        if not key:
+            counts["malformed_fixie_rows"] += 1
+            continue
+        fixie_words.add(key)
+        duplicate_fixie_words[key] += 1
+        fixie_morphemes = parse_morpheme_sequence(fixie_row.get("morphemes", ""))
+        fixie_roles = [
+            part.strip().casefold()
+            for part in fixie_row.get("structure", "").split("+")
+            if part.strip()
+        ]
+        source_rows = morphoseg_by_word.get(key, [])
+        valid_underlying = []
+        valid_roles = []
+        source_ids = []
+        raw_underlying = []
+        raw_roles = []
+        for split, row_index, row in source_rows:
+            source_ids.append(f"{split}:{row_index}")
+            originals = row.get("original_segments")
+            segments = row.get("segments")
+            positions = row.get("segment_pos")
+            if (
+                isinstance(originals, list) and isinstance(segments, list)
+                and len(originals) == len(segments)
+                and all(isinstance(item, str) and item for item in originals)
+            ):
+                normalized = tuple(normalize_form(item) for item in originals)
+                valid_underlying.append(normalized)
+                raw_underlying.append(originals)
+            if (
+                isinstance(positions, list) and isinstance(segments, list)
+                and len(positions) == len(segments)
+            ):
+                mapped = [MORPHOSEG_TO_FIXIE_ROLE.get(item) for item in positions]
+                if all(mapped):
+                    normalized_roles = tuple(item.casefold() for item in mapped)
+                    valid_roles.append(normalized_roles)
+                    raw_roles.append(positions)
+
+        fixie_underlying = tuple(normalize_form(item) for item in fixie_morphemes)
+        fixie_role_sequence = tuple(fixie_roles)
+        underlying_match = bool(valid_underlying) and fixie_underlying in set(valid_underlying)
+        role_match = bool(valid_roles) and fixie_role_sequence in set(valid_roles)
+        if not source_rows:
+            status = "no_morphoseg_word_match"
+            counts["no_morphoseg_word_match"] += 1
+        elif not valid_underlying:
+            status = "incomplete_morphoseg_underlying_alignment"
+            counts["incomplete_morphoseg_underlying_alignment"] += 1
+        elif underlying_match and role_match:
+            status = "underlying_and_role_agreement"
+            counts["underlying_and_role_agreement"] += 1
+        elif underlying_match:
+            status = "underlying_agreement_role_disagreement_or_unknown"
+            counts["underlying_agreement_role_disagreement_or_unknown"] += 1
+        elif role_match:
+            status = "role_agreement_underlying_disagreement"
+            counts["role_agreement_underlying_disagreement"] += 1
+        else:
+            status = "underlying_and_role_disagreement"
+            counts["underlying_and_role_disagreement"] += 1
+
+        if source_rows:
+            counts["word_overlap"] += 1
+            counts["morphoseg_rows_for_overlapping_words"] += len(source_rows)
+        if key in boku_words:
+            counts["fixie_words_in_boku_vocabulary"] += 1
+            if source_rows:
+                counts["boku_words_in_all_three_sources"] += 1
+                if underlying_match:
+                    counts["boku_three_source_underlying_agreements"] += 1
+
+        comparisons.append({
+            "word": word,
+            "normalized_word": key,
+            "is_boku_vocabulary_word": key in boku_words,
+            "morphoseg_source_record_ids": source_ids,
+            "fixie_morphemes": fixie_morphemes,
+            "fixie_roles": fixie_roles,
+            "morphoseg_original_segment_sequences": raw_underlying,
+            "morphoseg_segment_role_sequences": raw_roles,
+            "underlying_sequence_match": underlying_match,
+            "role_sequence_match": role_match,
+            "comparison_status": status,
+            "fixie_source": "Fixie v1.0, derived from MorphyNet/Wiktionary",
+            "morphoseg_source": "MorphoSeg v7, Wiktionary-derived",
+            "independence_warning": (
+                "These sources share Wiktionary-derived lineage; agreement is not "
+                "independent corroboration."
+            ),
+        })
+
+    duplicate_forms = sum(1 for count in duplicate_fixie_words.values() if count > 1)
+    summary = {
+        "schema_version": 1,
+        "status": "research_only_cross_source_comparison",
+        "fixie_dataset": "rodrigolmirco/english-morpheme-segmentation",
+        "fixie_revision": FIXIE_REVISION,
+        "fixie_file": FIXIE_FILE,
+        "fixie_sha256": FIXIE_SHA256,
+        "fixie_rows": len(fixie_rows),
+        "fixie_unique_forms": len(fixie_words),
+        "fixie_duplicate_normalized_forms": duplicate_forms,
+        "morphoseg_revision": DATASET_REVISION,
+        "morphoseg_unique_forms": len(morphoseg_by_word),
+        "word_overlap": counts["word_overlap"],
+        "fixie_forms_without_morphoseg_match": len(fixie_words - set(morphoseg_by_word)),
+        "morphoseg_rows_for_overlapping_words": counts["morphoseg_rows_for_overlapping_words"],
+        "fixie_words_in_boku_vocabulary": counts["fixie_words_in_boku_vocabulary"],
+        "boku_words_in_all_three_sources": counts["boku_words_in_all_three_sources"],
+        "boku_three_source_underlying_agreements": counts["boku_three_source_underlying_agreements"],
+        "comparison_status_counts": {
+            key: value for key, value in sorted(counts.items())
+            if key not in {"word_overlap", "morphoseg_rows_for_overlapping_words",
+                           "fixie_words_in_boku_vocabulary", "boku_words_in_all_three_sources",
+                           "boku_three_source_underlying_agreements"}
+        },
+        "method": (
+            "Compare normalized Fixie morphemes with MorphoSeg original_segments, "
+            "and Fixie structure labels with MorphoSeg segment_pos role labels. "
+            "No lexical edge is inferred."
+        ),
+        "lineage": {
+            "fixie": "MorphyNet-derived; MorphyNet was extracted from English Wiktionary.",
+            "morphoseg": "Processed from a Wiktionary-derived morphology corpus.",
+            "independent_confirmation": False,
+        },
+        "policy": {
+            "automatic_edge_approval": False,
+            "production_approved": False,
+            "raw_rows_preserved": True,
+        },
+    }
+    return summary, comparisons
 
 
 def make_segmentation_assertion(split: str, row_index: int, row: dict, file_hash: str) -> dict:
@@ -395,6 +590,7 @@ def main() -> None:
     parser.add_argument("--vocabulary", type=pathlib.Path, required=True)
     parser.add_argument("--families", type=pathlib.Path, default=pathlib.Path("word-families.json"))
     parser.add_argument("--schema", type=pathlib.Path, default=pathlib.Path("schemas/dataset-morphology-source-assertion.schema.json"))
+    parser.add_argument("--fixie-dir", type=pathlib.Path, default=pathlib.Path("build/fixie-input"))
     parser.add_argument("--data-dir", type=pathlib.Path, default=pathlib.Path("build/morphoseg-input"))
     parser.add_argument("--output-dir", type=pathlib.Path, default=pathlib.Path("build/morphoseg-boku"))
     parser.add_argument("--download", action="store_true")
@@ -402,11 +598,13 @@ def main() -> None:
 
     if args.download:
         files = download_pinned_splits(args.data_dir)
+        fixie_path = download_pinned_fixie(args.fixie_dir)
     else:
         files = {
             split: args.data_dir / metadata["file"]
             for split, metadata in SPLITS.items()
         }
+        fixie_path = args.fixie_dir / FIXIE_FILE
 
     try:
         import pyarrow.parquet as parquet
@@ -432,6 +630,18 @@ def main() -> None:
     vocabulary = load_boku_vocabulary(args.vocabulary)
     summary, matched, ambiguous, case_variants = audit_rows(rows_by_split, vocabulary, hashes)
     validate_assertions(matched, args.schema)
+    with fixie_path.open("r", encoding="utf-8", newline="") as stream:
+        reader = csv.DictReader(stream)
+        missing_fixie_columns = FIXIE_COLUMNS - set(reader.fieldnames or [])
+        if missing_fixie_columns:
+            raise ValueError(f"Fixie CSV missing columns: {sorted(missing_fixie_columns)}")
+        fixie_rows = list(reader)
+    if len(fixie_rows) != FIXIE_ROWS:
+        raise ValueError(f"Fixie row count mismatch: expected {FIXIE_ROWS}, got {len(fixie_rows)}")
+    verify_sha256(fixie_path, FIXIE_SHA256)
+    fixie_summary, fixie_comparisons = audit_fixie_morphoseg(
+        rows_by_split, fixie_rows, vocabulary
+    )
     family_map, all_family_forms, family_groups = load_curated_family_map(args.families, vocabulary)
     matched_forms = {normalize_form(record["segmentation"]["word"]) for record in matched}
     active_family_forms = set(family_map)
@@ -465,6 +675,10 @@ def main() -> None:
     write_jsonl_gz(args.output_dir / "morphoseg_boku_ambiguous_segmentations.jsonl.gz", ambiguous)
     write_jsonl_gz(args.output_dir / "morphoseg_boku_case_variants.jsonl.gz", case_variants)
     write_jsonl_gz(args.output_dir / "morphoseg_boku_curated_family_segmentations.jsonl.gz", family_matched_records)
+    (args.output_dir / "fixie_morphoseg_overlap_summary.json").write_text(
+        json.dumps(fixie_summary, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+    )
+    write_jsonl_gz(args.output_dir / "fixie_morphoseg_word_comparisons.jsonl.gz", fixie_comparisons)
     (args.output_dir / "morphoseg_boku_curated_family_missing_forms.json").write_text(
         json.dumps(sorted(missing_family_forms), ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8"
@@ -480,6 +694,8 @@ def main() -> None:
         "case_only_variant_forms": summary["matched_forms_with_case_only_segmentation_variants"],
         "curated_family_forms_found": summary["curated_family_forms_found_in_morphoseg"],
         "curated_family_forms_missing": summary["curated_family_forms_missing_from_morphoseg"],
+        "fixie_morphoseg_word_overlap": fixie_summary["word_overlap"],
+        "fixie_underlying_role_agreements": fixie_summary["comparison_status_counts"].get("underlying_and_role_agreement", 0),
         "output_dir": str(args.output_dir),
     }, indent=2))
 

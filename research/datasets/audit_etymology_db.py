@@ -117,8 +117,8 @@ def audit_etymology_db(
     total_rows = 0
     malformed_rows = 0
     relation_types = Counter()
-    language_codes = Counter()
-    related_language_codes = Counter()
+    language_values = Counter()
+    related_language_values = Counter()
     english_rows = 0
     english_english_rows = 0
     english_cross_language_rows = 0
@@ -161,9 +161,9 @@ def audit_etymology_db(
             related_lang = (row.get("related_lang") or "").strip()
             reltype = (row.get("reltype") or "").strip()
             relation_types[reltype] += 1
-            language_codes[lang] += 1
+            language_values[lang] += 1
             if related_lang:
-                related_language_codes[related_lang] += 1
+                related_language_values[related_lang] += 1
             if not lang or not reltype or not row.get("term_id"):
                 malformed_rows += 1
 
@@ -252,19 +252,19 @@ def audit_etymology_db(
         "source_version": SOURCE_VERSION,
         "source_sha256": sha256_file(source),
         "source_size_bytes": source.stat().st_size,
-        "english_language_codes": sorted(english_codes),
+        "english_language_values": sorted(english_codes),
         "english_language_names": sorted(english_names),
         "english_language_name": language_names.get("en", "unknown"),
         "total_relation_rows": total_rows,
         "malformed_rows": malformed_rows,
         "unique_relation_types": len(relation_types),
         "relation_type_counts": dict(sorted(relation_types.items())),
-        "unique_language_codes_in_term_column": len(language_codes),
+        "unique_language_values_in_term_column": len(language_values),
         "top_term_language_values": [
-            {"value": value, "rows": count} for value, count in language_codes.most_common(30)
+            {"value": value, "rows": count} for value, count in language_values.most_common(30)
         ],
         "top_related_language_values": [
-            {"value": value, "rows": count} for value, count in related_language_codes.most_common(30)
+            {"value": value, "rows": count} for value, count in related_language_values.most_common(30)
         ],
         "english_term_rows": english_rows,
         "unique_english_term_surfaces": len(english_terms),

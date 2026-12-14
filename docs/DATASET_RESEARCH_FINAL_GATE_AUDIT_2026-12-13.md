@@ -239,3 +239,7 @@ A material potential rights dependency is now documented: MorphyNet used CogNet 
 ## MorphyNet extractor provenance gap (2026-12-14)
 
 The MorphyNet paper points to `kbatsuren/WiktConv` for its Wiktionary extractor, but the public GitHub URL currently returns not found and no public repository is found. The MorphyNet data repository contains no extractor code. The exact historical Wiktionary dump and extraction rules are therefore not independently reproducible from the currently accessible public repositories. This prevents a confident Wiktionary-only reconstruction to isolate CogNet-enriched rows. LIC-14 remains open.
+
+## Conditional CC BY-NC-SA compatibility consequence (2026-12-14)
+
+The official CC BY-NC-SA 4.0 code requires adaptations to use BY-NC-SA 4.0 or a designated compatible licence; the CC compatibility list does not list CC BY-SA 3.0 as compatible. Section 4 addresses extraction/reuse of all or a substantial portion of a database for NonCommercial purposes and ShareAlike treatment of a new database. If MorphyNet's CogNet-based derivation enrichment meets the adaptation or database-right threshold, its CC BY-SA 3.0 declaration would not satisfy the BY-NC-SA 4.0 share-alike options. This remains a conditional legal question; the reported 3% English output increase does not measure the portion of CogNet extracted. LIC-14 remains open. No legal clearance or production authorization is granted.

@@ -1,0 +1,85 @@
+# CogNet v2 upstream source-rights and provenance review
+
+Date: 2026-12-14  
+Resource: CogNet v2.0 (2021)  
+Related Boku action: LIC-15
+
+## Executive finding
+
+CogNet v2 is not a single-source database. Its published methodology says v2 uses the Universal Knowledge Core (UKC) and PanLex as its input lexical databases, and uses Etymological WordNet and Wiktionary for direct etymological evidence. The UKC itself was built from human-curated wordnets and Wiktionaries converted into wordnets. The CogNet v2 paper says it added about 500,000 words from PanLex to the UKC input vocabulary.
+
+PanLex's official database licence page states that the PanLex database contents and organization are under CC BY-NC-SA 4.0 and that commercial use is permitted only with written permission from PanLex. This independently confirms a NonCommercial restriction in one of CogNet v2's named upstream sources. The UKC source acknowledgement page lists numerous wordnets and lexical resources, including Princeton WordNet, Open English WordNet, Wiktionary and other language-specific projects. Neither the CogNet v2 paper nor the reviewed CogNet repository README provides a per-record source map for the resulting 8.1 million cognate pairs.
+
+This is an additional upstream rights and provenance question beyond CogNet's own CC BY-NC-SA 4.0 declaration. It is not a conclusion that the CogNet licence is invalid or that the authors lacked permission. The exact UKC/PanLex snapshots, the rights for individual source components and the source-to-record mapping remain unresolved.
+
+## 1. CogNet v2 source architecture
+
+The 2021 paper *A large and evolving cognate database* describes the v2 input and evidence chain:
+
+- **Input lexical databases:** UKC and PanLex.
+- **UKC:** a multilingual lexical database built from human-curated wordnets and Wiktionaries converted into wordnets.
+- **PanLex:** about 500,000 additional words retrieved from PanLex and aligned to UKC concepts, expanding the input vocabulary to about 2.5 million words.
+- **Direct etymological evidence:** Etymological WordNet (EWN), plus Wiktionary-derived etymological knowledge.
+- **EWN:** the paper describes the EWN source as built by mining the 2013 version of Wiktionary.
+- **Indirect evidence:** phonetic and orthographic similarity, including the authors' WikTra transliteration resource, which was compiled from Wiktionary information.
+
+The CogNet v2 output is described as tuples containing a meaning ID, two words, their language codes and an evidence label. The evidence label distinguishes direct etymological evidence, direct evidence with transitivity, or indirect evidence. It does not identify which particular wordnet, PanLex source, Wiktionary dump or UKC component contributed each cognate pair.
+
+## 2. PanLex licence and commercial-use condition
+
+PanLex's official database licence page states that the contents and organization of the PanLex database are provided under CC BY-NC-SA 4.0. It also states that commercial use is permitted only by obtaining written permission from PanLex.
+
+The PanLex source-registration documentation shows that source records can carry their own permission-kind metadata, including public domain, CC, permission-on-request, copyright notice, permission granted to PanLex, or no permission/licence statement. The exact PanLex source IDs and permission-kind values for the approximately 500,000 words used by CogNet v2 have not been identified.
+
+Therefore:
+- PanLex is a named, material upstream input to CogNet v2.
+- The PanLex database itself carries a CC BY-NC-SA 4.0 declaration and an express written-permission requirement for commercial use.
+- The exact PanLex snapshot and source-level permissions for the CogNet subset are not pinned.
+- Do not assume that a single aggregate PanLex licence notice resolves every source-level permission in the PanLex database.
+
+Official sources:
+- PanLex database licence: https://panlex.org/license/
+- PanLex source registration and permission metadata: https://dev.panlex.org/source-registration/
+
+## 3. UKC source chain
+
+The CogNet paper says UKC was built from high-quality, human-curated wordnets and Wiktionaries converted into wordnets. The current UKC source acknowledgement page lists resources used entirely or in part, including Princeton WordNet, Open English WordNet, Wiktionary, the Open Multilingual Wordnet, Arabic WordNet, FinnWordNet, Japanese Wordnet, and many other projects.
+
+The UKC acknowledgement page is not a versioned source manifest for the UKC snapshot used in CogNet v2. The exact UKC release or dump date used by CogNet v2 is not pinned in the reviewed CogNet README. The source acknowledgement list also does not establish which individual UKC components contributed to which CogNet rows.
+
+This matters because the UKC is an aggregation layer over many upstream wordnets and lexical resources with potentially different licences and notice requirements. The exact component permissions should be checked against the historical UKC snapshot rather than inferred from the current UKC website.
+
+Official source:
+- UKC source acknowledgements: https://ukc.datascientia.eu/about
+
+## 4. Etymological WordNet and Wiktionary chain
+
+The CogNet paper says it uses Etymological WordNet and Wiktionary as direct etymological evidence. It describes EWN as mined from the 2013 Wiktionary version, and says Wiktionary etymological entries were also used to expand the evidence set.
+
+The EWN 2013 resource is a distinct dataset with its own attribution/licence history. It should not be treated as the same source as the later Etymology-DB partition in Boku. The exact EWN archive, Wiktionary dump and extraction mapping used in CogNet v2 are not pinned in the reviewed repository README.
+
+## 5. Implications for MorphyNet and Boku
+
+MorphyNet uses CogNet as evidence for cross-lingual derivation enrichment. If the use of CogNet in MorphyNet qualifies as an adaptation or protected database extraction, the CogNet CC BY-NC-SA 4.0 terms may affect the resulting MorphyNet derivation output. PanLex is a named CogNet v2 input with its own CC BY-NC-SA 4.0 declaration and commercial written-permission requirement. UKC and EWN add further multi-source provenance questions.
+
+The possible restrictions can propagate through:
+- MorphyNet English derivations;
+- UniMorph English derivation reformat, which Boku previously found to be a near-copy/reformat of MorphyNet;
+- Fixie segmentation material derived from MorphyNet;
+- Boku's shared MorphyNet/UniMorph derivation graph lineage.
+
+No source-level mapping currently identifies which Boku edges depend on which CogNet, PanLex, UKC, EWN or Wiktionary components. Keep these records rights-review pending.
+
+## 6. Required evidence and disposition
+
+1. Obtain the exact CogNet v2.0 archive and any author-supplied build manifest or source mapping.
+2. Obtain the historical UKC snapshot/revision used by CogNet v2 and its source-to-record provenance.
+3. Identify the PanLex snapshot and the source IDs/permission-kind values for the approximately 500,000 PanLex-derived words used by CogNet v2.
+4. Determine whether written permission from PanLex is needed for any intended commercial use and whether it was obtained by the CogNet authors for their redistribution.
+5. Pin the Etymological WordNet 2013 archive and the relevant Wiktionary dump/revision.
+6. Confirm whether CogNet authors had authority to apply CC BY-NC-SA 4.0 to the whole resource and whether any upstream component notices or restrictions survive.
+7. Determine the legal effect of using CogNet as evidence for MorphyNet derivation inference, including the CC BY-NC-SA 4.0 database-rights provisions.
+
+## Result
+
+CogNet v2's own CC BY-NC-SA 4.0 declaration is reinforced by a named upstream PanLex source that carries the same licence and requires written permission for commercial use. The CogNet v2 paper also identifies a multi-source UKC/EWN/Wiktionary chain without row-level source mapping. This is a documented provenance and rights-review gate, not a finding of invalid licensing or infringement. No Boku rights status is upgraded and no production data is changed.

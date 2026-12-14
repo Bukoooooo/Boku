@@ -60,7 +60,7 @@ ATTRIBUTION = (
     "Brown, David West (2025), browndw/morphoseg-en; "
     "Prazak et al. (2021), Wiktionary morphology segmentation dataset, "
     "Zenodo DOI 10.5281/zenodo.5172856."
-}
+)
 
 
 def make_segmentation_assertion(split: str, row_index: int, row: dict, file_hash: str) -> dict:

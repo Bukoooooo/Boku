@@ -293,7 +293,7 @@ lines=["# MorphyNet and UniMorph derivation relation audit","",
 (OUT/"relation-lineage.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
 # Raw lexical forms and source locators are published only to the private HF review branch.
 PRIVATE_BRANCH = "research-relation-lineage-review-2026-12-14"
-PRIVATE_PATH = "review-queues/morphynet-unimorph-difference-review-2026-12-14.json"
+PRIVATE_PATH = "review-queues/morphynet-unimorph-difference-review-2026-12-14-v2.json"
 private_packet = build_difference_packet(
     m_only, u_only, ma, ua, mr, mh, ur, uh, revision
 )

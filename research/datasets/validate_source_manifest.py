@@ -99,6 +99,16 @@ EXPECTED_UPSTREAM_IDENTITIES={
   "publisher_dataset_page":"https://ling.fixie.tools/morphology/data",
   "segmentation_rows":8740,
   "affix_sense_rows":171,
+  "upstream_commit":"fd619a80317b66db947ca4a2b86b62dcb657c1ea",
+  "private_mirror_verification":{
+   "repository":"Gwizdo/Boku-Datasets",
+   "revision":"7251b0194967b607fb8126efce2d09b7c068e7ca",
+   "workflow_run_id":49258928524,
+   "files_compared":3,
+   "files_matched":3,
+   "files_mismatched":0,
+   "verification_scope":"All three source files in the private Fixie folder match the public Hugging Face repository's immutable commit byte-for-byte using Git blob SHA-1."
+  },
  },
  "morphoseg":{
   "upstream_doi":"10.5281/zenodo.5172856",

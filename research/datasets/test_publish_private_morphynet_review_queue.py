@@ -5,6 +5,8 @@ from research.datasets.publish_private_morphynet_review_queue import FILES, buil
 import zipfile
 import io
 
+WORKFLOW = Path('.github/workflows/morphynet-family-queue-build.yml')
+
 class PrivateMorphyNetQueuePublicationTests(unittest.TestCase):
     def test_zip_contains_exact_expected_review_materials(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -27,6 +29,24 @@ class PrivateMorphyNetQueuePublicationTests(unittest.TestCase):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text("same:" + relative, encoding="utf-8")
             self.assertEqual(build_private_zip(root), build_private_zip(root))
+
+    def test_public_artifact_is_aggregate_only(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        marker = "      - name: Upload aggregate-only review summary"
+        self.assertIn(marker, workflow)
+        public_step = workflow.split(marker, 1)[1]
+        self.assertNotIn("family-review-queue.csv", public_step)
+        self.assertNotIn("unique-candidate-index.csv", public_step)
+        self.assertNotIn("prioritized-candidates.csv", public_step)
+        self.assertNotIn("family-review-decisions-template.csv", public_step)
+        self.assertIn("morphynet-family-review-summary.json", public_step)
+
+    def test_raw_review_packet_is_published_to_private_huggingface(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn("Publish raw review materials to private Hugging Face repository", workflow)
+        self.assertIn("HF_TOKEN: ${{ secrets.HF_TOKEN }}", workflow)
+        self.assertIn("publish_private_morphynet_review_queue.py", workflow)
+        self.assertIn("private Hugging Face review packet", workflow)
 
     def test_missing_review_material_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:

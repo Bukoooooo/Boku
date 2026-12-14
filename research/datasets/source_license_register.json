@@ -145,7 +145,8 @@
         "Share adapted versions under CC BY-SA 3.0.",
         "The processed dataset is derived from Wiktionary entries; some records retain historical or etymological segmentation and surface forms lose sense context.",
         "MorphoSeg and MorphyNet share Wiktionary-derived lineage; treat them as related provenance, not independent validation.",
-        "Keep the historical val-00000-of-00001.parquet file separate from current train/validation/test splits; its upstream identity is separately verified and it is not a configured split."
+        "Keep the historical val-00000-of-00001.parquet file separate from current train/validation/test splits; its upstream identity is separately verified and it is not a configured split.",
+        "Separate source asset morph_candidates.json is not cleared by the processed dataset's CC BY-SA 3.0 notice or the source-assets repository's MIT metadata. The public source-assets manifest has no per-file rights fields; the exact candidate generator, original inputs, and relation to the v7 build are unproven. Keep this asset excluded from Boku derivations/imports until source-level rights and provenance are documented."
       ],
       "integration_status": "review_required",
       "upstream_commit": "b09130939d0e3fa453e50e80617f9383a0e6fd29",
@@ -153,6 +154,16 @@
         "data/train-00000-of-00001.parquet": "71da0f94b1844029f2214b364eea6294280193849076f14001fec007670e0d6f",
         "data/validation-00000-of-00001.parquet": "d6f6b8fca7f3d4e37a60dd79c50b58a224a6a99145471e2c15426406130bafc0",
         "data/test-00000-of-00001.parquet": "6268a6db402741ee8cef0c1e71fa29135d62eed4f827e2a424870ca0b196bf60"
+      },
+      "candidate_asset_gate": {
+        "asset": "morph_candidates.json",
+        "source_assets_repository": "https://huggingface.co/datasets/browndw/morphoseg-en-source-assets",
+        "raw_sha256": "4b66abbfaa6efb17b096b751a7e17196b2324a4ddbe0844eb620b6e41ad505c8",
+        "generator_status": "not_identified",
+        "exact_v7_input_status": "not_proven",
+        "per_file_license_status": "not_documented",
+        "source_assets_mit_scope": "unresolved_for_raw_data",
+        "integration_status": "blocked_pending_source_provenance_and_rights"
       }
     },
     "MorphyNet": {

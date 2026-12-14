@@ -1,0 +1,26 @@
+name: Dataset source-license register tests
+
+on:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/source_license_register.json"
+      - "research/datasets/test_source_license_register.py"
+      - ".github/workflows/source-license-register-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/dataset-integration-2026-12-12
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate source-license register and verified release pins
+        run: python -m unittest research.datasets.test_source_license_register -v

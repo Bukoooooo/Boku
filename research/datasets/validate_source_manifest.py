@@ -66,6 +66,8 @@ EXPECTED_UPSTREAM_IDENTITIES={
   "upstream_repository":"https://huggingface.co/datasets/linguabase/linguabase",
   "upstream_commit":"5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e",
   "upstream_release":"v1.1 (November 2026)",
+  "previous_release":"v1.0 (June 2026)",
+  "previous_release_commit":"7530924830447516554bc9643d7b7b90ef6d3dd3",
   "upstream_zenodo_concept_doi":"10.5281/zenodo.20788427",
   "related_words_release_repository":"https://github.com/michaeldouma/linguabase",
   "related_words_release_tag":"v1.1.0",

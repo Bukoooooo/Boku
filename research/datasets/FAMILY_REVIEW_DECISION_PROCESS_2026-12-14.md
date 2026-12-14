@@ -66,3 +66,6 @@ The latest artifact also includes up to three candidate definitions, up to two d
 
 
 The strict worksheet is sorted by Linguabase's publisher familiarity rank (lower rank first), then family base and candidate word. This is only a weak review-ordering signal, not a frequency or CEFR rating. Every one of the 76 rows currently has candidate and matched-anchor definitions from OEWN.
+
+
+The review rows are family-scoped. Each candidate/family row contains the exact MorphyNet source/target edge(s), POS values, morphemes, affix types, anchor words, and family-specific morphology/POS checks. Do not treat another family row for the same candidate as evidence for this group.

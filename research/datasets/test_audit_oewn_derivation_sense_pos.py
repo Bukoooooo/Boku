@@ -1,0 +1,48 @@
+import csv
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from audit_oewn_derivation_sense_pos import audit, parse_sense_key
+
+
+class OEWNDerivationSensePosTests(unittest.TestCase):
+    def test_parses_wordnet_sense_key_pos(self):
+        self.assertEqual(parse_sense_key("react%2:30:00::"), ("react", "v"))
+        self.assertEqual(parse_sense_key("active%3:00:00::"), ("active", "a"))
+        self.assertEqual(parse_sense_key("quick%5:00:00:fast:00"), ("quick", "s"))
+        self.assertIsNone(parse_sense_key("react"))
+
+    def test_candidate_pos_uses_exact_candidate_side_sense_pos(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            oewn = root / "oewn"
+            oewn.mkdir()
+            # "act" has a verb sense whose derivation points to the noun sense "action".
+            (oewn / "entries-a.json").write_text(json.dumps({
+                "act": {"v": {"sense": [{
+                    "id": "act%2:41:00::",
+                    "derivation": ["action%1:04:00::"]
+                }]}},
+                "action": {"n": {"sense": [{"id": "action%1:04:00::"}]}}
+            }), encoding="utf-8")
+            queue = root / "queue.csv"
+            fields = ["source_word", "target_word", "candidate_word", "candidate_pos"]
+            with queue.open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=fields)
+                writer.writeheader()
+                writer.writerow({"source_word": "act", "target_word": "action", "candidate_word": "action", "candidate_pos": "N"})
+                writer.writerow({"source_word": "act", "target_word": "action", "candidate_word": "act", "candidate_pos": "V"})
+                writer.writerow({"source_word": "act", "target_word": "action", "candidate_word": "action", "candidate_pos": "V"})
+            result = audit(queue, oewn)
+            self.assertEqual(result["counts"]["morphynet_rows_with_oewn_derivation_edge"], 3)
+            self.assertEqual(result["counts"]["candidate_pos_concordant_rows"], 2)
+            self.assertEqual(result["counts"]["candidate_pos_conflict_rows"], 1)
+            self.assertEqual(result["counts"]["matched_rows_with_target_sense_key_pos"], 2)
+            self.assertFalse(result["automatic_import"])
+            self.assertFalse(result["raw_lexical_forms_or_sense_identifiers_exported"])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -100,6 +100,56 @@ def download_pinned_fixie(directory: pathlib.Path) -> pathlib.Path:
     return path
 
 
+
+def strip_affix_markers(value: str) -> str:
+    return value.strip("-").casefold()
+
+
+def classify_fixie_morphoseg_comparison(record: dict) -> str:
+    status = record["comparison_status"]
+    if status == "no_morphoseg_word_match":
+        return "coverage_gap"
+    if status == "incomplete_morphoseg_underlying_alignment":
+        return "source_alignment_gap"
+    if status in {
+        "underlying_agreement_role_metadata_incomplete",
+        "underlying_agreement_role_disagreement_or_unknown",
+    }:
+        return "role_metadata_gap"
+    fixie = record.get("fixie_morphemes", [])
+    morphoseg = (
+        record.get("morphoseg_original_segment_sequences") or [[]]
+    )[0]
+    roles = record.get("fixie_roles", [])
+    if status == "role_agreement_underlying_disagreement":
+        if any("_" in token for token in morphoseg):
+            return "underscore_encoding"
+        if len(fixie) != len(morphoseg):
+            return "segment_count_difference"
+        differences = [
+            index for index, (left, right) in enumerate(zip(fixie, morphoseg))
+            if left.casefold() != right.casefold()
+        ]
+        if differences and all(
+            strip_affix_markers(fixie[index]) == strip_affix_markers(morphoseg[index])
+            for index in differences
+        ):
+            return "hyphen_marker_only"
+        changed_roles = {roles[index] for index in differences if index < len(roles)}
+        if changed_roles == {"suffix"}:
+            return "suffix_form_or_allomorph"
+        if changed_roles == {"root"}:
+            return "root_form_or_allomorph"
+        return "mixed_token_difference"
+    if status == "underlying_and_role_disagreement":
+        return (
+            "segmentation_depth_difference"
+            if len(fixie) != len(morphoseg)
+            else "same_segment_count_structural_difference"
+        )
+    return "unclassified_review"
+
+
 def audit_fixie_morphoseg(
     rows_by_split: dict[str, list[dict]],
     fixie_rows: list[dict],
@@ -242,6 +292,7 @@ def audit_fixie_morphoseg(
             "role_sequence_match": role_match,
             "partial_role_agreement": partial_role_match,
             "comparison_status": status,
+            "provisional_review_category": None,
             "fixie_source": "Fixie v1.0, derived from MorphyNet/Wiktionary",
             "morphoseg_source": "MorphoSeg v7, Wiktionary-derived",
             "independence_warning": (
@@ -249,6 +300,7 @@ def audit_fixie_morphoseg(
                 "independent corroboration."
             ),
         }
+        comparison["provisional_review_category"] = classify_fixie_morphoseg_comparison(comparison)
         comparisons.append(comparison)
         if key in boku_words and source_rows and status != "underlying_and_role_agreement":
             boku_review_queue.append(comparison)
@@ -287,6 +339,9 @@ def audit_fixie_morphoseg(
         "boku_three_source_both_agreements": counts["boku_three_source_both_agreements"],
         "boku_three_source_review_queue_rows": len(boku_review_queue),
         "boku_three_source_status_counts": dict(sorted(boku_status_counts.items())),
+        "boku_three_source_conflict_cause_counts": dict(sorted(
+            collections.Counter(record["provisional_review_category"] for record in boku_review_queue).items()
+        )),
         "comparison_status_counts": {
             key: value for key, value in sorted(counts.items())
             if key not in {"word_overlap", "morphoseg_rows_for_overlapping_words",
@@ -750,6 +805,9 @@ def main() -> None:
         record for record in curated_family_comparisons
         if record["comparison_status"] != "underlying_and_role_agreement"
     ]
+    fixie_summary["curated_family_conflict_cause_counts"] = dict(sorted(
+        collections.Counter(record["provisional_review_category"] for record in curated_family_conflicts).items()
+    ))
     fixie_words = {record["normalized_word"] for record in fixie_comparisons}
     family_three_source = set(family_map) & fixie_words
     family_both_agree = {
@@ -800,6 +858,18 @@ def main() -> None:
     write_jsonl_gz(args.output_dir / "fixie_morphoseg_word_comparisons.jsonl.gz", fixie_comparisons)
     write_jsonl_gz(args.output_dir / "fixie_morphoseg_boku_review_queue.jsonl.gz", fixie_boku_review_queue)
     write_jsonl_gz(args.output_dir / "fixie_morphoseg_curated_family_conflicts.jsonl.gz", curated_family_conflicts)
+    (args.output_dir / "fixie_morphoseg_boku_conflict_cause_summary.json").write_text(
+        json.dumps({
+            "boku_three_source_review_queue_rows": len(fixie_boku_review_queue),
+            "boku_three_source_true_conflict_rows": fixie_summary["boku_three_source_true_conflict_rows"],
+            "boku_three_source_role_metadata_incomplete_rows": fixie_summary["boku_three_source_role_metadata_incomplete_rows"],
+            "cause_counts": fixie_summary["boku_three_source_conflict_cause_counts"],
+            "curated_family_conflict_count": len(curated_family_conflicts),
+            "curated_family_cause_counts": fixie_summary["curated_family_conflict_cause_counts"],
+            "status": "provisional_review_routing_only",
+        }, ensure_ascii=False, indent=2) + "\\n",
+        encoding="utf-8"
+    )
     (args.output_dir / "morphoseg_boku_curated_family_missing_forms.json").write_text(
         json.dumps(sorted(missing_family_forms), ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8"
@@ -819,6 +889,7 @@ def main() -> None:
         "fixie_underlying_role_agreements": fixie_summary["comparison_status_counts"].get("underlying_and_role_agreement", 0),
         "boku_three_source_review_queue": fixie_summary["boku_three_source_review_queue_rows"],
         "curated_family_fixie_conflicts": fixie_summary["curated_family_forms_in_conflict_queue"],
+        "boku_conflict_cause_counts": fixie_summary["boku_three_source_conflict_cause_counts"],
         "output_dir": str(args.output_dir),
     }, indent=2))
 

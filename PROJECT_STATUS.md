@@ -1080,3 +1080,13 @@ Next work continues with evidence-backed review of the remaining high-signal aff
 - 9,440 Boku-matched MorphoSeg source rows are preserved as schema-valid, unreviewed segmentation assertions. No lexical derivation is inferred.
 - The MorphoSeg audit found zero structurally distinct segmentation alternatives among Boku-matched forms after case normalization; 683 groups were capitalization-only.
 - All findings and next steps are recorded in `docs/MORPHOSEG_BOKU_INTEGRATION_AUDIT_2026-12-14.md`. CI run `49215357358` passed. Main and production data remain unchanged.
+
+
+## 2026-12-14: Fixie–MorphoSeg cross-source checkpoint
+
+- Fixie v1.0 is pinned to public Hugging Face revision `fd619a80317b66db947ca4a2b86b62dcb657c1ea`; the downloaded 8,740-row segmentation CSV passed SHA-256 verification against the uploaded source manifest.
+- Fixie/MorphoSeg word overlap: 7,566/8,740 (86.57%). 5,832 overlapping words agree on both underlying morpheme sequence and role labels; 1,174 have no MorphoSeg word match.
+- Boku intersection: 2,412 words present in all three sources; 1,834 agree on both dimensions; 578 remain queued.
+- Curated family intersection: 107 forms in Fixie; 73 agree on both dimensions; 34 remain in the curated-family conflict queue.
+- Fixie is derived from MorphyNet, which was extracted from Wiktionary; MorphoSeg is also Wiktionary-derived. Treat agreement as correlated evidence, not independent confirmation.
+- Persistent audit: `docs/FIXIE_MORPHOSEG_CROSS_SOURCE_AUDIT_2026-12-14.md`. CI run `49216074065` passed. No production import or `main` changes.

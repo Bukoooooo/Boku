@@ -155,6 +155,7 @@ def build_queue(source: Path, known_words: set[str], family_words: set[str], fam
                     "morpheme": morpheme,
                     "affix_type": affix_type,
                     "candidate_word": candidate,
+                    "candidate_pos": target_pos if direction == "source_to_target" else source_pos,
                     "known_anchor": anchor,
                     "anchor_status": "curated_family_anchor" if norm(anchor) in family_words else "vocabulary_only_anchor",
                     "anchor_family_bases": ";".join(family_map.get(norm(anchor), [])),
@@ -198,6 +199,7 @@ def build_candidate_index(queue_path: Path, index_path: Path) -> dict:
                 "family_bases": set(),
                 "morphology_flags": set(),
                 "morphology_notes": set(),
+                "candidate_pos": set(),
                 "relation_count": 0,
             })
             item["statuses"].add(row["review_status"])
@@ -210,10 +212,12 @@ def build_candidate_index(queue_path: Path, index_path: Path) -> dict:
             item["family_bases"].update(x for x in row.get("anchor_family_bases", "").split(";") if x)
             item["morphology_flags"].add(row.get("morphology_review_flag", "unknown"))
             item["morphology_notes"].add(row.get("morphology_review_note", ""))
+            if row.get("candidate_pos"):
+                item["candidate_pos"].add(row["candidate_pos"])
             item["relation_count"] += 1
     fields = [
         "candidate_word", "review_status", "relation_count", "known_anchor_count",
-        "source_pos_values", "target_pos_values", "affix_types", "relation_directions",
+        "source_pos_values", "target_pos_values", "candidate_pos_values", "affix_types", "relation_directions",
         "anchor_statuses", "curated_family_bases", "morphology_review_flags",
         "morphology_review_notes", "source_name", "source_license", "source_url", "source_citation",
     ]
@@ -236,6 +240,7 @@ def build_candidate_index(queue_path: Path, index_path: Path) -> dict:
                 "known_anchor_count": len(item["anchors"]),
                 "source_pos_values": ";".join(sorted(item["source_pos"])),
                 "target_pos_values": ";".join(sorted(item["target_pos"])),
+                "candidate_pos_values": ";".join(sorted(item["candidate_pos"])),
                 "affix_types": ";".join(sorted(item["affix_types"])),
                 "relation_directions": ";".join(sorted(item["directions"])),
                 "anchor_statuses": ";".join(sorted(item["anchor_statuses"])),
@@ -288,6 +293,7 @@ def build_family_group_index(index_path: Path, output_path: Path) -> dict:
                     "anchor_statuses": row.get("anchor_statuses", ""),
                     "source_pos_values": row["source_pos_values"],
                     "target_pos_values": row["target_pos_values"],
+                    "candidate_pos_values": row.get("candidate_pos_values", ""),
                     "affix_types": row["affix_types"],
                     "relation_directions": row["relation_directions"],
                     "source_name": row["source_name"],

@@ -400,3 +400,8 @@ The build now downloads the pinned mirror's OEWN synset files and attaches sense
 - OEWN source and licensing attribution.
 
 These glosses help reviewers compare senses, but they do not prove the MorphyNet relation is derivational. The generated artifact contains the enriched 76-row worksheet and aggregate coverage summary, not the raw OEWN files. OEWN definitions are CC BY 4.0 with underlying Princeton WordNet terms; preserve attribution if adapting or redistributing this context.
+
+
+## Etymology-DB acquisition blocker
+
+The streaming parser, synthetic tests, and manual GitHub Actions workflow are ready, but the official Etymology-DB export could not be downloaded from the upstream README share link: the OneDrive API returned HTTP 401 and the short-link fallback returned HTTP 403 from the GitHub Actions runner. The workflow is now manual-only to avoid repeated failing runs. The real Etymology-DB dataset has not been acquired or audited, so its English relation counts and overlap with Boku remain unknown. See \`ETYMOLOGY_DB_INTEGRATION_PLAN_2026-12-14.md\` for the acquisition status and safeguards. No third-party mirror was substituted.

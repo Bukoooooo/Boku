@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-14  
 **Research branch:** `research/word-family-expansion-2026-12-09`  
-**Overall progress:** **67%**  
+**Overall progress:** **68%**  
 **Mode:** Dataset integration; manual word-family expansion is paused.
 
 ## Direction change and preservation
@@ -203,3 +203,17 @@ Review the 8 allomorph/spelling cases and 8 base-versus-affix cases against inde
 - Persistent review file: `data/research/fixie_morphoseg_boku_root_mixed_review_2026-12-14.json`.
 - All records remain review-only; no production import or edge approval.
 - Overall dataset-integration progress: 67%.
+
+
+## 2026-12-14: Suffix-form conflict review
+
+- Reviewed all 163 role-agreement / underlying-suffix differences:
+  - 148 are `-ed` versus `-d` after final silent e;
+  - 9 are `-ion` versus `-sion`;
+  - 3 are plural `-s` versus `-ies`;
+  - 3 are other cases: `consumption`, `factual`, and `reflection`.
+- The first 160 are consistent with standard spelling/allomorph conventions; they are not distinct family relationships.
+- Independent references support MorphoSeg's `-tion` in `consumption`, Fixie's `-ual` in `factual`, and MorphoSeg's `-ion` in `reflection`.
+- Persistent evidence file: `data/research/fixie_morphoseg_suffix_difference_review_2026-12-14.json`.
+- No source rows or production data changed; all candidates remain review-only.
+- Overall dataset-integration progress: 68%.

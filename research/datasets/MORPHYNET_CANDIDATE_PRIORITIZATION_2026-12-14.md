@@ -41,7 +41,7 @@ Every candidate still requires:
 - family coherence and duplicate checks;
 - source attribution and CC BY-SA 3.0 share-alike compliance for MorphyNet-derived records.
 
-Linguabase core is CC0 1.0, but its use here does not remove MorphyNet's separate CC BY-SA 3.0 obligations.
+Linguabase core is CC0 1.0, but its use here does not remove MorphyNet's separate CC BY-SA 3.0 obligations. MorphyNet's 2021 paper also reports 3% English derivation enrichment using CogNet, whose v2.0 release is licensed CC BY-NC-SA 4.0. The exact CogNet-enriched rows are not marked in the six-column English derivation file. Until those rows can be isolated or compatible permission is confirmed, treat the entire MorphyNet English derivation export as distribution-gated; UniMorph's near-identical derivation export is not a clean independent substitute.
 
 ## Automation boundary
 
@@ -99,3 +99,15 @@ The ranked output distinguishes any OEWN derivation match from a match on a cura
 - \`oewn_derivation_matched_family_bases\`: the actual Boku family group(s) connected by the matching relation.
 
 This distinction prevents a vocabulary-only edge from being mistaken for corroboration of a specific existing family. OEWN relation matches remain review evidence only, and inflection-risk flags still apply.
+
+
+## Public-output restriction for CogNet-tainted derivations
+
+The source export policy now separates local research JSONL from public aggregate fingerprints:
+
+- MorphyNet derivations and UniMorph's near-identical derivation reformat remain available for local research and human review.
+- Public endpoint and relation-pair fingerprints are withheld for both derivation sources because the CogNet-enriched portion cannot currently be isolated.
+- UniMorph inflection remains a separate feature lineage and is not blocked by this CogNet derivation gate.
+- These restrictions do not approve any candidate for Boku or resolve the underlying CC BY-NC-SA 4.0 compatibility question.
+
+The policy is regression-tested in [workflow 49262168771](https://github.com/Bukoooooo/Boku/actions/runs/49262168771).

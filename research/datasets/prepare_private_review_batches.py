@@ -143,6 +143,11 @@ def normalize_item(item: dict[str, Any], default_dataset: str | None,
     }
     if tier_value is not None:
         result["tier"] = _metadata(tier_value, "tier")
+    group_hash = item.get("review_group_hash")
+    if group_hash is not None:
+        if not isinstance(group_hash, str) or not HEX64.fullmatch(group_hash):
+            raise ValueError("queue item contains a non-SHA-256 review_group_hash")
+        result["review_group_hash"] = group_hash
     return result
 
 

@@ -98,7 +98,7 @@ def linguabase_upstream_audit():
         )
         results.append({
             "path": relative_path,
-            "size_bytes": len(payload),
+            "size_bytes": Path(local_path).stat().st_size,
             "upstream_lfs_sha256": comparison["expected"] if comparison["method"] == "git-lfs-sha256" else None,
             "upstream_git_blob_id": comparison["expected"] if comparison["method"] == "git-blob-sha1" else None,
             "private_mirror_digest": comparison["actual"],

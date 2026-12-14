@@ -2,7 +2,7 @@
 """Aggregate-only OEWN schema profiler for relation-diff implementation."""
 from __future__ import annotations
 import hashlib, json, os, tempfile, zipfile
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 import requests
 from huggingface_hub import HfApi, hf_hub_download
@@ -54,7 +54,7 @@ def serial(profile):
 
 def profile_new():
     return {"records":0,"record_keys":set(),"field_occurrences":Counter(),
-      "field_types":Counter(),"list_item_types":Counter(),"nested_keys":Counter(),"list_lengths":{}}
+      "field_types":defaultdict(Counter),"list_item_types":defaultdict(Counter),"nested_keys":defaultdict(set),"list_lengths":defaultdict(list)}
 
 def main():
     api=HfApi(token=TOKEN)

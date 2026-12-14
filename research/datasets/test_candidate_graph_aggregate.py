@@ -128,6 +128,18 @@ class CandidateGraphAggregateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.run_fixture([a,b])
 
+    def test_duplicate_payload_diagnostics_are_grouped_by_dataset_and_source_file(self):
+        a=assertion("a1","dataset-a")
+        b=assertion("b1","dataset-a")
+        b["source"]["source_record_locator"]="row:2"
+        b["source"]["source_record_hash"]=a["source"]["source_record_hash"]
+        c=assertion("c1","dataset-b")
+        result=self.run_fixture([a,b,c])
+        self.assertEqual(result["duplicate_source_payload_record_count"],1)
+        self.assertEqual(result["duplicate_payload_records_by_dataset"]["dataset-a"]["source_record_count"],2)
+        self.assertEqual(result["duplicate_payload_records_by_source_file"]["dataset-a|source.jsonl"]["duplicate_payload_record_excess"],1)
+        self.assertEqual(result["duplicate_payload_records_by_edge_source_file"]["dataset-a|source.jsonl"]["affected_edges"],1)
+
     def test_structural_nodes_are_not_edges(self):
         a=assertion("a1","source",direction="none")
         result=self.run_fixture([a])

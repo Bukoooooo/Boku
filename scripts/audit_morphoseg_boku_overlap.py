@@ -107,6 +107,8 @@ def strip_affix_markers(value: str) -> str:
 
 def classify_fixie_morphoseg_comparison(record: dict) -> str:
     status = record["comparison_status"]
+    if status == "underlying_and_role_agreement":
+        return "both_agree_no_conflict"
     if status == "no_morphoseg_word_match":
         return "coverage_gap"
     if status == "incomplete_morphoseg_underlying_alignment":
@@ -867,7 +869,7 @@ def main() -> None:
             "curated_family_conflict_count": len(curated_family_conflicts),
             "curated_family_cause_counts": fixie_summary["curated_family_conflict_cause_counts"],
             "status": "provisional_review_routing_only",
-        }, ensure_ascii=False, indent=2) + "\\n",
+        }, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8"
     )
     (args.output_dir / "morphoseg_boku_curated_family_missing_forms.json").write_text(

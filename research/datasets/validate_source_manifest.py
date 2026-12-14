@@ -79,6 +79,10 @@ EXPECTED_UPSTREAM_IDENTITIES={
  "fixie":{
   "upstream_version":"1.0",
   "upstream_doi":"10.5281/zenodo.24264741",
+  "upstream_repository":"https://huggingface.co/datasets/rodrigolmirco/english-morpheme-segmentation",
+  "publisher_dataset_page":"https://ling.fixie.tools/morphology/data",
+  "segmentation_rows":8740,
+  "affix_sense_rows":171,
  },
  "morphoseg":{
   "upstream_doi":"10.5281/zenodo.5172856",

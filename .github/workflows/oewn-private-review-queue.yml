@@ -1,0 +1,41 @@
+name: Boku private OEWN relation review queue
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/oewn_relation_diff.py"
+      - "research/datasets/compare_oewn_relation_graphs.py"
+      - "research/datasets/publish_private_oewn_review_queue.py"
+      - "research/datasets/oewn_vocabulary_impact.py"
+      - "research/datasets/test_oewn_relation_diff.py"
+      - "vocabulary.json"
+      - ".github/workflows/oewn-private-review-queue.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: boku-oewn-private-review-queue
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/dataset-integration-2026-12-12
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check "requests>=2.31" "huggingface_hub>=0.30"
+      - name: Test private review packet generation
+        run: python -m unittest research.datasets.test_oewn_relation_diff -v
+      - name: Publish human-readable review packet to private Hugging Face repository
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/publish_private_oewn_review_queue.py

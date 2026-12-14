@@ -206,7 +206,7 @@ class SourceManifestTests(unittest.TestCase):
     def test_catvar_remains_release_gated(self):
         source=next(x for x in self.data["sources"] if x["id"]=="catvar")
         source["status"]="available"
-        self.assertTrue(any("CatVar must remain gated" in x for x in validate_manifest(self.data)))
+        self.assertTrue(any("CatVar must remain blocked" in x for x in validate_manifest(self.data)))
 
 if __name__=="__main__":
     unittest.main()

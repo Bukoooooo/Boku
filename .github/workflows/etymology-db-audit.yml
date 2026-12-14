@@ -28,8 +28,6 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install audit dependencies
-        run: python -m pip install --disable-pip-version-check huggingface_hub
 
       - name: Download official pinned Etymology-DB release asset
         run: |
@@ -45,26 +43,14 @@ jobs:
           gzip --test dataset-audit/etymology-db/etymology.csv.gz
           sha256sum dataset-audit/etymology-db/etymology.csv.gz | tee dataset-audit/etymology-db/source-sha256.txt
 
-      - name: Download pinned Wiktionary language-code map
-        env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      - name: Download language-code map from the same upstream source commit
         run: |
-          python - <<'PY'
-          import os
-          import shutil
-          from pathlib import Path
-          from huggingface_hub import hf_hub_download
-          source = hf_hub_download(
-              repo_id="Gwizdo/Boku-Datasets",
-              repo_type="dataset",
-              filename="Etymology-DB/wiktionary_codes.csv",
-              revision="7251b0194967b607fb8126efce2d09b7c068e7ca",
-              token=os.environ["HF_TOKEN"],
-          )
-          target = Path("dataset-audit/etymology-db/wiktionary_codes.csv")
-          shutil.copyfile(source, target)
-          print(f"Language map bytes: {target.stat().st_size}")
-          PY
+          curl --fail --location --retry 3 --retry-delay 5 \
+            --connect-timeout 30 --max-time 120 \
+            --output dataset-audit/etymology-db/wiktionary_codes.csv \
+            https://raw.githubusercontent.com/droher/etymology-db/35bf42b83b5911e7778e3ed0d0837dc9d12537f9/wiktionary_codes.csv
+          test -s dataset-audit/etymology-db/wiktionary_codes.csv
+          echo "Language map bytes: $(stat -c '%s' dataset-audit/etymology-db/wiktionary_codes.csv)"
 
       - name: Run English relation and Boku crosswalk audit
         run: |

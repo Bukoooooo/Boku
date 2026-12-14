@@ -67,5 +67,55 @@ class OEWNReviewEvidenceTests(unittest.TestCase):
             self.assertFalse(summary["automatic_import"])
 
 
+    def test_uses_synset_glosses_when_entry_sense_has_no_definition(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            oewn = root / "oewn"
+            oewn.mkdir()
+            entries = {
+                "active": {
+                    "a": {
+                        "sense": [{
+                            "id": "active%3:00:00::",
+                            "synset": "active.a.01",
+                            "derivation": ["act%1:04:00::"],
+                        }]
+                    }
+                }
+            }
+            (oewn / "entries-a.json").write_text(json.dumps(entries), encoding="utf-8")
+            synsets = {
+                "active.a.01": {
+                    "partOfSpeech": "a",
+                    "definition": [{"text": "Engaged in action; not passive."}],
+                    "examples": [{"text": "An active participant."}],
+                    "members": ["active%3:00:00::"],
+                }
+            }
+            (oewn / "adj.1.json").write_text(json.dumps(synsets), encoding="utf-8")
+            template = root / "template.csv"
+            with template.open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=[
+                    "source_kind", "candidate_words", "known_anchors", "curated_family_bases",
+                ])
+                writer.writeheader()
+                writer.writerow({
+                    "source_kind": "morphynet",
+                    "candidate_words": "active",
+                    "known_anchors": "act",
+                    "curated_family_bases": "act",
+                })
+            output, summary_path = root / "evidence.csv", root / "summary.json"
+            summary = extract_evidence(template, oewn, output, summary_path)
+            with output.open(encoding="utf-8", newline="") as handle:
+                row = next(csv.DictReader(handle))
+            candidate = json.loads(row["oewn_candidate_senses_json"])
+            self.assertEqual(candidate[0]["definition"], "Engaged in action; not passive.")
+            self.assertEqual(candidate[0]["definitions"], ["Engaged in action; not passive."])
+            self.assertEqual(candidate[0]["examples"], ["An active participant."])
+            self.assertEqual(summary["synset_files_inspected"], 1)
+            self.assertEqual(summary["sense_records_with_definitions"], 1)
+            self.assertEqual(summary["sense_records_with_examples"], 1)
+
 if __name__ == "__main__":
     unittest.main()

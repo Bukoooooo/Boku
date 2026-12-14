@@ -44,6 +44,9 @@ class PrivateMorphyNetQueuePublicationTests(unittest.TestCase):
         self.assertNotIn("prioritized-candidates.csv", public_step)
         self.assertNotIn("family-review-decisions-template.csv", public_step)
         self.assertNotIn("oewn-sense-pos-private-review-queue.csv", public_step)
+        self.assertNotIn("family-review-sense-pos-annotated.csv", public_step)
+        self.assertNotIn("family-review-sense-pos-clean.csv", public_step)
+        self.assertNotIn("family-review-sense-pos-hold.csv", public_step)
         self.assertIn("morphynet-family-review-summary.json", public_step)
 
     def test_raw_review_packet_is_published_to_private_huggingface(self):
@@ -56,6 +59,9 @@ class PrivateMorphyNetQueuePublicationTests(unittest.TestCase):
     def test_sense_pos_review_queue_is_private_packet_material(self):
         self.assertIn("dataset-audit/oewn-sense-pos-private-review-queue.csv", FILES)
         self.assertIn("research/datasets/oewn_sense_pos_review_decision_schema.json", FILES)
+        self.assertIn("dataset-audit/family-review-sense-pos-annotated.csv", FILES)
+        self.assertIn("dataset-audit/family-review-sense-pos-clean.csv", FILES)
+        self.assertIn("dataset-audit/family-review-sense-pos-hold.csv", FILES)
 
     def test_sense_pos_schema_documents_all_review_reasons(self):
         schema_path = Path("research/datasets/oewn_sense_pos_review_decision_schema.json")

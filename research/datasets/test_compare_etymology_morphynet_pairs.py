@@ -20,7 +20,8 @@ class EtymologyMorphyNetComparisonTests(unittest.TestCase):
             root = Path(tmp)
             etymology = root / "etymology.csv.gz"
             rows = [
-                ["1", "English", "react", "has_prefix", "2", "English", "act", "0", "", "", ""],
+                ["1", "English", "react", "has_prefix_with_root", "2", "English", "act", "0", "", "", ""],
+                ["2", "English", "rewrite", "has_prefix", "5", "English", "re-", "0", "", "", ""],
                 ["3", "English", "teacher", "compound_of", "4", "English", "teach", "0", "", "", ""],
                 ["5", "English", "colour", "derived_from", "6", "English", "color", "0", "", "", ""],
                 ["7", "French", "couleur", "borrowed_from", "8", "English", "color", "0", "", "", ""],
@@ -42,12 +43,13 @@ class EtymologyMorphyNetComparisonTests(unittest.TestCase):
 
             result = compare_pairs(etymology, morphynet, codes)
             self.assertEqual(result["morphynet_unique_undirected_pairs"], 3)
-            self.assertEqual(result["affixal_morphology"]["etymology_db_unique_pairs"], 1)
-            self.assertEqual(result["affixal_morphology"]["shared_undirected_pairs_with_morphynet"], 1)
+            self.assertEqual(result["affix_component_relations"]["unique_component_edges"], 1)
+            self.assertEqual(result["lexeme_derivation_pairs"]["etymology_db_unique_pairs"], 1)
+            self.assertEqual(result["lexeme_derivation_pairs"]["shared_undirected_pairs_with_morphynet"], 1)
             self.assertEqual(result["word_formation"]["etymology_db_unique_pairs"], 1)
             self.assertEqual(result["word_formation"]["shared_undirected_pairs_with_morphynet"], 1)
             self.assertEqual(result["derived_from_requires_review"]["etymology_db_unique_pairs"], 1)
-            self.assertEqual(result["all_morphological_and_derived_from_pairs"]["etymology_db_unique_pairs"], 3)
+            self.assertEqual(result["all_comparable_lexical_pairs"]["etymology_db_unique_pairs"], 3)
             self.assertFalse(result["automatic_import"])
 
 

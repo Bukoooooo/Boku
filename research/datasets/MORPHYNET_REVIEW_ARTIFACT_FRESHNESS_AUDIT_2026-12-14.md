@@ -67,3 +67,12 @@ Results across 95,024 MorphyNet queue rows:
 These are relation-row counts, not unique words or independent corroborations. A concordant result establishes only that at least one linked OEWN sense POS is compatible with the MorphyNet candidate POS. It does not establish semantic sense equivalence, derivational direction suitability, or family validity. The audit's aggregate artifact contains no lexical forms or sense identifiers.
 
 The prior pending-execution note above is superseded by this completed run. The diagnostic does not change the pinned 97-row shortlist, decision templates, or any production data. The full review packet remains private, and human decisions and licence review are still required.
+
+
+## Private sense-POS conflict and mixed-sense review queue published (2026-12-14)
+
+A second refinement prevents a candidate with both POS-compatible and POS-conflicting OEWN senses from being counted as a clean concordance. The audit now records 32 mixed-sense rows separately and sends them to human review alongside 877 pure POS-conflict rows and 13 unmapped MorphyNet candidate-POS rows. The total private queue is 922 rows.
+
+Successful workflow [49290020214](https://github.com/Bukoooooo/Boku/actions/runs/49290020214) passed the publisher and audit tests, rebuilt the pinned source analysis, and published the 16-file private packet to the private Hugging Face repository. Private archive path: `review-queues/morphynet-family-review-queue-2026-12-14-9d48573e391d.zip`; 6,336,011 bytes; SHA-256 `9ee2e9624d87da76f4e508d0ba46f5e93a911efb619b2e6396389cf35f28846c`; publication commit `da3cf1490dc7f5192337fbf4f3327bb17d6eb025`.
+
+The public aggregate artifact `16751897194` (7,655 bytes; SHA-256 `6d98978fd9f596a58daae769927ca793b68ed992ace4fd0dd236877ea640dc6b`) was downloaded and inspected. The private CSV and sense-locator schema are not included in the public artifact. The 97-row family shortlist remains unchanged, all review decisions remain blank, and no production data is modified.

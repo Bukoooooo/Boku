@@ -478,3 +478,32 @@ Each family-specific row now preserves:
 - OEWN derivation matches and matched anchor words for that exact family.
 
 The latest group index still has 1,751 candidate/family memberships across 40 groups. It identifies 99 direct OEWN derivation matches, and the strict family-specific intersection of direct match + complete POS match + no common inflection-pattern flag remains 76 rows. The count is unchanged, but the evidence attached to each row is now correctly scoped to its family.
+
+
+## Boku-anchored Etymology-DB / MorphyNet reconciliation — 2026-12-14
+
+A second review-only pass now compares each source's candidate/anchor pairs specifically around Boku vocabulary and the 40 curated family bases. It generates two attributed CSV crosschecks: Etymology-DB lexeme-derivation candidates with MorphyNet status, and MorphyNet candidates with Etymology-DB status.
+
+| Measure | Etymology-DB | MorphyNet |
+|---|---:|---:|
+| Candidate relation rows | 86,115 | 95,024 |
+| Unique undirected candidate/anchor pairs | 83,845 | 90,374 |
+| Unique candidate word surfaces | 84,843 | 91,580 |
+| Curated family-candidate memberships | 1,665 | 1,751 |
+
+Across the two Boku-anchored queues:
+- **79,316 distinct candidate/anchor pairs are shared.**
+- **4,529 distinct Etymology-DB pairs are not present in MorphyNet.**
+- **11,058 distinct MorphyNet pairs are not present in Etymology-DB.**
+
+The row-level counts are higher because multiple source relation records can map to the same normalized candidate/anchor pair:
+- Etymology-DB: 81,506 shared relation rows and 4,609 Etymology-DB-only rows.
+- MorphyNet: 82,086 shared relation rows and 12,938 MorphyNet-only rows.
+
+The MorphyNet Boku-anchored queue contains 88,421 new-vocabulary candidate rows, 6,580 already-in-vocabulary/family review rows, and 23 multiword manual-review rows. Its morphology flags include 374 possible-inflection rows, 83 possible-inflection-or-derivation rows, and 621 possible-inflection-or-gerund rows. These flags are conservative review signals, not automatic decisions.
+
+All pair matching is undirected after normalization. It does not prove matching relation direction, POS, sense, spelling suitability, or synchronic derivational status. Both sources share Wiktionary lineage, so source overlap is not independent confirmation. Etymology-DB-only and MorphyNet-only pairs are prioritized research leads, not accepted family members.
+
+The full reconciliation passed in [workflow #35](https://github.com/Bukoooooo/Boku/actions/runs/49204711722). Artifact ID `16713858103`, SHA-256 `6abaaf50807be02ef134e2b08b564fed5ecb763d7383294458514fa2497d1586`, contains both crosscheck CSVs, the full Etymology-DB candidate queue, aggregate summaries, and source checksum. The raw source data remains excluded.
+
+No automatic import is enabled. Production vocabulary, family files, the live website, and `main` remain unchanged.

@@ -5,7 +5,7 @@ import json
 import os
 from collections import Counter
 from pathlib import Path
-from huggingface_hub import hf_hub_download
+from huggingface_hub import HfApi, hf_hub_download
 
 REPO = "Gwizdo/Boku-Datasets"
 REVISION = "research-oewn-relation-review-2026-12-14"
@@ -218,6 +218,72 @@ def audit_relation_schema_consistency(rows):
         "note": "Rules are conservative review heuristics based on common OEWN relation signatures; flagged rows require source-level inspection and are not declared invalid.",
     }
 
+def build_priority_review_packet(rows, family_data):
+    migration = compare_exemplifies_target_synsets(rows)
+    old_sources, new_sources = {}, {}
+    for row in rows:
+        if row.get("relation_type") != "exemplifies" or row.get("graph_level") != "sense":
+            continue
+        source_id = (row.get("source") or {}).get("record_id")
+        if not isinstance(source_id, str):
+            continue
+        target = row.get("target") or {}
+        if row.get("change") == "removed":
+            assoc = target.get("associated_synset") or {}
+            target_id = assoc.get("record_id")
+            if isinstance(target_id, str):
+                old_sources.setdefault(source_id, set()).add(target_id)
+        elif row.get("change") == "added" and endpoint_kind(target) == "synset":
+            target_id = target.get("record_id")
+            if isinstance(target_id, str):
+                new_sources.setdefault(source_id, set()).add(target_id)
+    unmatched_sources = (set(old_sources) - set(new_sources)) | (set(new_sources) - set(old_sources))
+    selected = []
+    seen = set()
+    for row in rows:
+        relation = row.get("relation_type")
+        source, target = row.get("source") or {}, row.get("target") or {}
+        category = None
+        rationale = None
+        if relation == "derivation":
+            category = "new_derivation_candidate"
+            rationale = "Changed OEWN derivation pair did not match an existing curated Boku family in the aggregate cross-check; requires independent linguistic and POS review."
+        elif relation == "similar" and endpoint_pos(source) == "v" and endpoint_pos(target) == "v":
+            category = "relation_schema_exception"
+            rationale = "Verb-to-verb similar relation falls outside the conservative adjective-oriented POS heuristic; inspect source records and relation semantics before deciding."
+        elif relation == "exemplifies" and row.get("graph_level") == "sense" and source.get("record_id") in unmatched_sources:
+            category = "unmatched_exemplifies_source_sense"
+            rationale = "Source sense has a target set on only one side of the 2025-to-2026 comparison; inspect whether this is a genuine semantic change or an identifier/target migration edge case."
+        if not category:
+            continue
+        key = (category, row.get("change"), source.get("record_id"), target.get("record_id"))
+        if key in seen:
+            continue
+        seen.add(key)
+        item = dict(row)
+        item["review_category"] = category
+        item["review_rationale"] = rationale
+        item["curated_family_crosscheck"] = "no_match_found" if relation == "derivation" else None
+        item["review_decision"] = None
+        item["review_notes"] = ""
+        item["review_status"] = "needs_review"
+        selected.append(item)
+    selected.sort(key=lambda r: (r["review_category"], r.get("relation_type", ""), r.get("change", ""), (r.get("source") or {}).get("record_id", ""), (r.get("target") or {}).get("record_id", "")))
+    return {
+        "schema_version": 1,
+        "visibility": "private",
+        "purpose": "Prioritized human review of selected OEWN relation changes affecting Boku vocabulary",
+        "source_private_revision": REVISION,
+        "source_private_path": REMOTE_PATH,
+        "review_policy": "No relation is accepted or imported by this packet. Reviewer decisions start blank.",
+        "summary": {
+            "total_items": len(selected),
+            "by_category": dict(sorted(Counter(x["review_category"] for x in selected).items())),
+            "all_pending": all(x["review_status"] == "needs_review" and x["review_decision"] is None for x in selected),
+        },
+        "review_items": selected,
+    }
+
 def build_triage(queue):
     rows = queue.get("review_rows", [])
     dimensions = {
@@ -307,6 +373,7 @@ def main():
     report = build_triage(queue)
     family_data = json.loads(Path("word-families.json").read_text(encoding="utf-8"))
     report["derivation_family_crosscheck"] = audit_derivation_against_curated_families(queue.get("review_rows", []), family_data)
+    priority_packet = build_priority_review_packet(queue.get("review_rows", []), family_data)
     out = Path("oewn-private-review-triage")
     out.mkdir(exist_ok=True)
     (out / "aggregate-triage.json").write_text(
@@ -353,6 +420,22 @@ def main():
     lines += ["", "## Data quality flags", ""]
     lines += [f"- {key}: {value}" for key, value in report["data_quality_flags"].items()] or ["- None"]
     (out / "aggregate-triage.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    private_path = "review-queues/oewn-priority-review-2026-12-14.json"
+    api = HfApi(token=token)
+    if api.file_exists(repo_id=REPO, repo_type="dataset", filename=private_path, revision=REVISION):
+        raise RuntimeError("Prioritized private review packet already exists; refusing to overwrite.")
+    payload = (json.dumps(priority_packet, ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
+    import hashlib
+    digest = hashlib.sha256(payload).hexdigest()
+    upload = api.upload_file(
+        path_or_fileobj=payload,
+        path_in_repo=private_path,
+        repo_id=REPO,
+        repo_type="dataset",
+        revision=REVISION,
+        commit_message="Add prioritized private OEWN review packet",
+        token=token,
+    )
     print(json.dumps({
         "status": "aggregate_triage_created",
         "total_rows": report["summary"]["total_rows"],
@@ -360,6 +443,11 @@ def main():
         "output_files": ["aggregate-triage.json", "aggregate-triage.md"],
         "raw_queue_printed": False,
         "raw_rows_uploaded_as_artifact": False,
+        "private_priority_packet": private_path,
+        "private_priority_items": priority_packet["summary"]["total_items"],
+        "private_priority_categories": priority_packet["summary"]["by_category"],
+        "private_priority_packet_sha256": digest,
+        "private_priority_packet_commit_url": getattr(upload, "commit_url", None),
     }, indent=2))
 
 if __name__ == "__main__":

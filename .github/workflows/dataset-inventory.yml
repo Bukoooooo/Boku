@@ -26,7 +26,7 @@ permissions:
 
 concurrency:
   group: boku-private-dataset-audit
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   audit:

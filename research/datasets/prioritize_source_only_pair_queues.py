@@ -125,7 +125,7 @@ def aggregate_queue(
             "morphology_review_notes": " | ".join(sorted(x for x in morphology_notes if x)),
             "morphology_status": morphology_status,
             "source_record_count": str(len(rows)),
-            "source_record_ids": ";".join(sorted(source_ids)),
+            "source_term_ids": ";".join(sorted(source_ids)),
             "source_license": ";".join(sorted(x for x in source_licenses if x)),
             "source_url": ";".join(sorted(x for x in source_urls if x)),
             "source_citation": " | ".join(sorted(x for x in source_citations if x)),
@@ -149,7 +149,7 @@ def aggregate_queue(
         "source_pos_values", "target_pos_values", "candidate_pos_values",
         "affix_types", "morphemes", "relation_directions",
         "morphology_review_flags", "morphology_review_notes", "morphology_status",
-        "source_record_count", "source_record_ids", "source_license", "source_url",
+        "source_record_count", "source_term_ids", "source_license", "source_url",
         "source_citation", "priority_band", "priority_rank",
         "review_decision", "reviewer_notes",
     ]
@@ -197,7 +197,7 @@ def build_priorities(etymology_crosscheck: Path, morphynet_crosscheck: Path, out
         "production_files_modified": False,
     }
     (output_dir / "source-only-priority-summary.json").write_text(
-        json.dumps(summary, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8"
+        json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     return summary
 

@@ -1,0 +1,311 @@
+#!/usr/bin/env python3
+"""Research-only MorphoSeg-to-Boku coverage and segmentation audit.
+
+This script preserves raw MorphoSeg rows. It does not infer lexical parentage,
+approve derivational edges, or modify learner-facing data.
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import gzip
+import hashlib
+import json
+import pathlib
+import unicodedata
+import urllib.request
+
+DATASET_REVISION = "b09130939d0e3fa453e50e80617f9383a0e6fd29"
+DATASET_BASE_URL = (
+    "https://huggingface.co/datasets/browndw/morphoseg-en/resolve/"
+    + DATASET_REVISION + "/data/"
+)
+LICENSE = "CC BY-SA 3.0"
+UPSTREAM_LINEAGE = [
+    "Brown, David West (2025), browndw/morphoseg-en",
+    "Prazak et al. (2021), Wiktionary morphology segmentation dataset, "
+    "Zenodo DOI 10.5281/zenodo.5172856",
+]
+SPLITS = {
+    "train": {
+        "file": "train-00000-of-00001.parquet",
+        "rows": 291315,
+        "sha256": "71da0f94b1844029f2214b364eea6294280193849076f14001fec007670e0d6f",
+    },
+    "validation": {
+        "file": "validation-00000-of-00001.parquet",
+        "rows": 36417,
+        "sha256": "d6f6b8fca7f3d4e37a60dd79c50b58a224a6a99145471e2c15426406130bafc0",
+    },
+    "test": {
+        "file": "test-00000-of-00001.parquet",
+        "rows": 36421,
+        "sha256": "6268a6db402741ee8cef0c1e71fa29135d62eed4f827e2a424870ca0b196bf60",
+    },
+}
+EXPECTED_COLUMNS = {
+    "word", "segments", "segment_roles", "segment_pos",
+    "original_segments", "source", "subcategory",
+}
+
+
+def normalize_form(value: str) -> str:
+    return unicodedata.normalize("NFC", value).strip().casefold()
+
+
+def load_boku_vocabulary(path: pathlib.Path) -> set[str]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, list):
+        raise ValueError("Boku vocabulary must be a JSON array.")
+    words = set()
+    for index, item in enumerate(data):
+        if not isinstance(item, list) or not item or not isinstance(item[0], str):
+            raise ValueError(f"Invalid Boku vocabulary entry at index {index}.")
+        key = normalize_form(item[0])
+        if key:
+            words.add(key)
+    return words
+
+
+def verify_sha256(path: pathlib.Path, expected: str) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    actual = digest.hexdigest()
+    if actual != expected:
+        raise ValueError(f"SHA-256 mismatch for {path.name}: {actual}")
+    return actual
+
+
+def download_pinned_splits(directory: pathlib.Path) -> dict[str, pathlib.Path]:
+    directory.mkdir(parents=True, exist_ok=True)
+    result = {}
+    for split, metadata in SPLITS.items():
+        path = directory / metadata["file"]
+        if not path.exists():
+            url = DATASET_BASE_URL + metadata["file"]
+            request = urllib.request.Request(
+                url, headers={"User-Agent": "Boku-research-audit/1.0"}
+            )
+            with urllib.request.urlopen(request, timeout=120) as response:
+                path.write_bytes(response.read())
+        verify_sha256(path, metadata["sha256"])
+        result[split] = path
+    return result
+
+
+def audit_rows(
+    rows_by_split: dict[str, list[dict]],
+    boku_words: set[str],
+    source_hashes: dict[str, str] | None = None,
+) -> tuple[dict, list[dict], list[dict]]:
+    """Audit source rows without turning segmentations into word-family edges."""
+    source_hashes = source_hashes or {}
+    split_counts = {}
+    all_forms = set()
+    matched_forms = set()
+    matched_records = []
+    per_word_analyses = collections.defaultdict(set)
+    segment_count_distribution = collections.Counter()
+    segment_pos_counts = collections.Counter()
+    segment_role_counts = collections.Counter()
+    source_counts = collections.Counter()
+    subcategory_counts = collections.Counter()
+    missing_segment_roles = 0
+    missing_segment_pos = 0
+    malformed_rows = 0
+    exact_duplicate_rows = 0
+    seen_exact = set()
+    total_rows = 0
+
+    for split in ("train", "validation", "test"):
+        rows = rows_by_split.get(split, [])
+        split_counts[split] = len(rows)
+        for row_index, row in enumerate(rows):
+            total_rows += 1
+            word = row.get("word")
+            segments = row.get("segments")
+            if not isinstance(word, str) or not word.strip():
+                malformed_rows += 1
+                continue
+            if not isinstance(segments, list) or not all(
+                isinstance(segment, str) for segment in segments
+            ):
+                malformed_rows += 1
+                continue
+
+            key = normalize_form(word)
+            all_forms.add(key)
+            analysis_key = json.dumps(segments, ensure_ascii=False, separators=(",", ":"))
+            per_word_analyses[key].add(analysis_key)
+            exact_key = (key, analysis_key)
+            if exact_key in seen_exact:
+                exact_duplicate_rows += 1
+            else:
+                seen_exact.add(exact_key)
+
+            segment_count_distribution[str(len(segments))] += 1
+            roles = row.get("segment_roles")
+            positions = row.get("segment_pos")
+            if roles is None:
+                missing_segment_roles += 1
+            elif isinstance(roles, list):
+                for value in roles:
+                    segment_role_counts[str(value)] += 1
+            if positions is None:
+                missing_segment_pos += 1
+            elif isinstance(positions, list):
+                for value in positions:
+                    segment_pos_counts[str(value)] += 1
+            if row.get("source") is not None:
+                source_counts[str(row["source"])] += 1
+            if row.get("subcategory") is not None:
+                subcategory_counts[str(row["subcategory"])] += 1
+
+            if key in boku_words:
+                matched_forms.add(key)
+                matched_records.append({
+                    "source_record_id": f"{split}:{row_index}",
+                    "split": split,
+                    "row_index": row_index,
+                    "word": word,
+                    "normalized_word": key,
+                    "raw_record": row,
+                    "review_status": "unreviewed",
+                    "assertion_kind": "segmentation",
+                    "warning": (
+                        "Segmentation is not proof of a directed lexical derivation "
+                        "or immediate-base relationship."
+                    ),
+                })
+
+    ambiguous = []
+    for key, analyses in sorted(per_word_analyses.items()):
+        if len(analyses) > 1 and key in boku_words:
+            ambiguous.append({
+                "normalized_word": key,
+                "analyses": [json.loads(value) for value in sorted(analyses)],
+                "analysis_count": len(analyses),
+                "review_status": "needs_review",
+                "warning": "Sense context is not available to resolve competing analyses.",
+            })
+
+    summary = {
+        "schema_version": 1,
+        "generated_by": "scripts/audit_morphoseg_boku_overlap.py",
+        "dataset": "browndw/morphoseg-en",
+        "dataset_revision": DATASET_REVISION,
+        "license": LICENSE,
+        "upstream_lineage": UPSTREAM_LINEAGE,
+        "status": "research_only_no_import",
+        "boku_vocabulary_unique_forms": len(boku_words),
+        "total_source_rows": total_rows,
+        "split_row_counts": split_counts,
+        "expected_split_row_counts": {
+            split: metadata["rows"] for split, metadata in SPLITS.items()
+        },
+        "source_sha256": source_hashes,
+        "unique_source_word_forms": len(all_forms),
+        "unique_boku_forms_found": len(matched_forms),
+        "boku_forms_not_found": len(boku_words - matched_forms),
+        "matched_source_rows": len(matched_records),
+        "matched_distinct_word_forms": len(matched_forms),
+        "matched_forms_with_multiple_segmentations": len(ambiguous),
+        "exact_duplicate_word_segmentation_rows": exact_duplicate_rows,
+        "malformed_rows": malformed_rows,
+        "segment_count_distribution": dict(sorted(segment_count_distribution.items())),
+        "segment_pos_label_counts": dict(sorted(segment_pos_counts.items())),
+        "segment_role_label_counts": dict(sorted(segment_role_counts.items())),
+        "rows_with_null_segment_roles": missing_segment_roles,
+        "rows_with_null_segment_pos": missing_segment_pos,
+        "source_label_counts": dict(sorted(source_counts.items())),
+        "subcategory_counts": dict(sorted(subcategory_counts.items())),
+        "excluded_unlisted_split": {
+            "file": "val-00000-of-00001.parquet",
+            "reason": "Not declared in the pinned v7 dataset card split manifest.",
+            "ingested": False,
+        },
+        "interpretation_limits": [
+            "A segmentation is not automatically a derivational relationship.",
+            "Segment order and source labels are preserved as supplied.",
+            "No immediate lexical base is inferred from a segmentation.",
+            "No POS labels are inferred from segment_pos.",
+            "Competing analyses remain unresolved without sense context.",
+            "No Boku vocabulary, metadata, family, production, or app file is modified.",
+        ],
+        "policy": {
+            "raw_source_rows_preserved": True,
+            "automatic_edge_approval": False,
+            "production_approved": False,
+            "main_branch_modified": False,
+        },
+    }
+    return summary, matched_records, ambiguous
+
+
+def write_jsonl_gz(path: pathlib.Path, records: list[dict]) -> None:
+    with gzip.open(path, "wt", encoding="utf-8", newline="\n") as stream:
+        for record in records:
+            stream.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--vocabulary", type=pathlib.Path, required=True)
+    parser.add_argument("--data-dir", type=pathlib.Path, default=pathlib.Path("build/morphoseg-input"))
+    parser.add_argument("--output-dir", type=pathlib.Path, default=pathlib.Path("build/morphoseg-boku"))
+    parser.add_argument("--download", action="store_true")
+    args = parser.parse_args()
+
+    if args.download:
+        files = download_pinned_splits(args.data_dir)
+    else:
+        files = {
+            split: args.data_dir / metadata["file"]
+            for split, metadata in SPLITS.items()
+        }
+
+    try:
+        import pyarrow.parquet as parquet
+    except ImportError as exc:
+        raise SystemExit("pyarrow is required: install the pinned CI dependency.") from exc
+
+    rows_by_split = {}
+    hashes = {}
+    for split, path in files.items():
+        metadata = SPLITS[split]
+        hashes[split] = verify_sha256(path, metadata["sha256"])
+        table = parquet.read_table(path)
+        columns = set(table.column_names)
+        missing = EXPECTED_COLUMNS - columns
+        if missing:
+            raise ValueError(f"{split} is missing expected columns: {sorted(missing)}")
+        if table.num_rows != metadata["rows"]:
+            raise ValueError(
+                f"{split} row count mismatch: expected {metadata['rows']}, got {table.num_rows}"
+            )
+        rows_by_split[split] = table.to_pylist()
+
+    vocabulary = load_boku_vocabulary(args.vocabulary)
+    summary, matched, ambiguous = audit_rows(rows_by_split, vocabulary, hashes)
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    (args.output_dir / "morphoseg_boku_overlap_summary.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    write_jsonl_gz(args.output_dir / "morphoseg_boku_matched_segmentations.jsonl.gz", matched)
+    write_jsonl_gz(args.output_dir / "morphoseg_boku_ambiguous_segmentations.jsonl.gz", ambiguous)
+    print(json.dumps({
+        "status": summary["status"],
+        "total_source_rows": summary["total_source_rows"],
+        "unique_source_word_forms": summary["unique_source_word_forms"],
+        "unique_boku_forms_found": summary["unique_boku_forms_found"],
+        "boku_forms_not_found": summary["boku_forms_not_found"],
+        "matched_source_rows": summary["matched_source_rows"],
+        "ambiguous_matched_forms": summary["matched_forms_with_multiple_segmentations"],
+        "output_dir": str(args.output_dir),
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()

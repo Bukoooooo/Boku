@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, '..');
 const htmlSource = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const wordCardSource = fs.readFileSync(path.join(root, 'word-card.js'), 'utf8');
 
-async function createApp(storage = {}) {
+async function createApp(storage = {}, options = {}) {
   const html = htmlSource.replace('<script src="./word-card.js"></script>', '<script>' + wordCardSource + '</script>');
   const speech = { spoken: [], getVoices: () => [], cancel() {}, speak(item) { this.spoken.push(item.text); } };
   const dom = new JSDOM(html, {
@@ -33,6 +33,7 @@ async function createApp(storage = {}) {
   [...dom.window.document.querySelectorAll('script')].forEach(script => {
     if (!script.src) dom.window.eval(script.textContent);
   });
+  if (!options.skipDesktopBrowse) dom.window.eval(fs.readFileSync(path.join(root, 'desktop-browse.js'), 'utf8'));
   const search = dom.window.document.querySelector('#search');
   search.value = '__boku_test_load__';
   search.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
@@ -228,14 +229,16 @@ test('every listed WordCard word directly opens the active card and history stay
   reopened.dom.window.close();
 });
 
-test('desktop Browse keeps the original full WordCards and Previous/Next pagination', async () => {
+test('desktop Browse is rebuilt as full WordCards with search, alphabet, filters, selection, and paging', async () => {
   const { dom, document } = await createApp();
   document.querySelector('#tabBrowse').click();
-  assert.ok(!document.querySelector('#wordBrowsePanel').classList.contains('hidden'), 'Browse panel should be visible');
-  assert.ok(document.querySelector('#wordList .word-card'), 'desktop Browse should render full WordCards');
-  assert.ok(document.querySelector('#prevPage') && document.querySelector('#nextPage'), 'original Previous/Next controls should remain');
-  assert.ok(document.querySelector('#pageInfo').textContent.startsWith('Page '), 'original page indicator should remain');
-  assert.equal(document.querySelector('#wordList .browse-selectable-word'), null, 'desktop Browse should not be replaced with compact rows');
+  const panel = document.querySelector('#wordBrowsePanel');
+  assert.ok(!panel.classList.contains('hidden'), 'Browse panel should be visible');
+  assert.ok(document.querySelector('#wordList .word-card'), 'desktop Browse should render full universal WordCards');
+  assert.ok(document.querySelector('#prevPage') && document.querySelector('#nextPage'), 'Previous/Next controls should be present');
+  assert.match(document.querySelector('#pageInfo').textContent, /^Page 1 of [1-9]/, 'page indicator should show a real page count');
+  assert.ok(document.querySelector('#wordList .desktop-browse-result-select'), 'each full WordCard should have a separate collection selector');
+  assert.equal(document.querySelector('#wordList .browse-word-tile'), null, 'desktop Browse must not use compact word tiles');
   const alphabet = document.querySelector('#browseAlphabet');
   assert.equal(alphabet.querySelectorAll('[data-browse-letter]').length, 27, 'desktop Browse should show All and A–Z navigation');
   const letter = [...alphabet.querySelectorAll('[data-browse-letter]')].find(button => button.dataset.browseLetter && !button.disabled);
@@ -247,11 +250,33 @@ test('desktop Browse keeps the original full WordCards and Previous/Next paginat
   assert.ok(alphabet.querySelector('[data-browse-letter="'+selectedLetter+'"]').classList.contains('active'), 'selected letter should be visibly active');
   alphabet.querySelector('[data-browse-letter=""]').click();
   assert.ok([...document.querySelectorAll('#wordList .word-card')].length > 0, 'All should restore the unfiltered WordCards');
+
+  const search = document.querySelector('#search');
+  search.value = 'beautiful';
+  search.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  const matches = [...document.querySelectorAll('#wordList .word-card .word')].map(node => node.textContent.trim().toLowerCase());
+  assert.ok(matches.includes('beautiful') && matches.includes('beautifully'), 'search should filter full WordCards by spelling');
+  search.value = '';
+  search.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+
+  const category = document.querySelector('#filter');
+  category.value = '1';
+  category.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  assert.ok(document.querySelector('#wordList .word-card'), 'category filters should continue rendering full WordCards');
+  category.value = 'all';
+  category.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+
+  const before = document.querySelectorAll('#wordList [data-collection-select]').length;
+  document.querySelector('#collectionSelectPage').click();
+  assert.equal(Number(document.querySelector('#collectionSelectionCount').textContent), before, 'Select this page should add every visible result to collection selection');
+  assert.equal(document.querySelector('#collectionAddSelected').disabled, false, 'Create collection should enable after selecting words');
+  document.querySelector('#collectionClearSelection').click();
+  assert.equal(Number(document.querySelector('#collectionSelectionCount').textContent), 0, 'Clear selection should clear the selection state');
   dom.window.close();
 });
 
 test('mobile Browse renders words and keeps the alphabet inside the search field', async () => {
-  const { dom, window, document } = await createApp();
+  const { dom, window, document } = await createApp({}, { skipDesktopBrowse: true });
   Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 });
   window.matchMedia = query => ({ matches: query.includes('max-width:600px'), media: query, addListener() {}, removeListener() {} });
   const browseSource = fs.readFileSync(path.join(root, 'browse-topics.js'), 'utf8');

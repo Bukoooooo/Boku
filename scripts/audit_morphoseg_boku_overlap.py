@@ -304,6 +304,7 @@ def audit_fixie_morphoseg(
             "raw_fixie_record": fixie_row,
             "normalized_word": key,
             "is_boku_vocabulary_word": key in boku_words,
+            "boku_parts_of_speech": boku_pos_metadata.get(key, []) if key in boku_words else [],
             "morphoseg_source_record_ids": source_ids,
             "morphoseg_source_labels": source_labels,
             "morphoseg_subcategories": source_subcategories,

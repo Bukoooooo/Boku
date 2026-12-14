@@ -1,0 +1,45 @@
+name: Boku OEWN relation graph comparison
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/oewn_relation_diff.py"
+      - "research/datasets/compare_oewn_relation_graphs.py"
+      - "research/datasets/test_oewn_relation_diff.py"
+      - "vocabulary.json"
+      - ".github/workflows/oewn-relation-graph-comparison.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: boku-oewn-relation-graph-comparison
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/dataset-integration-2026-12-12
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check "requests>=2.31" "huggingface_hub>=0.30"
+      - name: Test graph extraction and directed edge diff
+        run: python -m unittest research.datasets.test_oewn_relation_diff -v
+      - name: Compare pinned private 2025 snapshot with official 2026 release
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/compare_oewn_relation_graphs.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: boku-oewn-relation-graph-diff
+          path: oewn-relation-diff/
+          if-no-files-found: error
+          retention-days: 30

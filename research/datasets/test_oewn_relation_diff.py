@@ -12,8 +12,17 @@ class RelationGraphTests(unittest.TestCase):
         before=extract_graphs({},{"a":{"hypernym":["b"]},"b":{"hypernym":[]}})
         after=extract_graphs({},{"a":{"hypernym":[]},"b":{"hypernym":["a"]}})
         diff=compare_graphs(before,after)
-        self.assertEqual(diff["levels"]["synset"]["removed_edge_count"],1)
-        self.assertEqual(diff["levels"]["synset"]["added_edge_count"],1)
+        self.assertEqual(diff["levels"]["synset"]["removed_edge_count"],2)
+        self.assertEqual(diff["levels"]["synset"]["added_edge_count"],2)
+
+    def test_inverse_edges_are_expanded_when_target_exists(self):
+        graph=extract_graphs({},{"a":{"hypernym":["b"]},"b":{}})
+        self.assertIn(("b","hyponym","a"),graph["synset"]["edges"])
+    def test_sense_to_synset_exemplifies_has_no_backlink(self):
+        entries={"test":{"n":{"sense":[{"id":"s1","synset":"y","exemplifies":["z"]}]}}}
+        graph=extract_graphs(entries,{"y":{},"z":{}})
+        self.assertIn(("s1","exemplifies","z"),graph["sense"]["edges"])
+        self.assertNotIn(("z","is_exemplified_by","s1"),graph["synset"]["edges"])
     def test_duplicate_targets_are_set_deduplicated(self):
         graph=extract_graphs({},{"a":{"hypernym":["b","b"]}})
         self.assertEqual(len(graph["synset"]["edges"]),1)

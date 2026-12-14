@@ -61,16 +61,27 @@
       "upstream": "https://huggingface.co/datasets/linguabase/linguabase",
       "evidence": "CC0 1.0; Linguabase v1.1 (November 2026), exact Hugging Face dataset commit 5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e, and versioned Zenodo concept DOI. The publisher explicitly withholds copyrighted literary usage quotes and third-party dictionary entries.",
       "conditions": [
-        "Retain source and provenance metadata as a project quality practice.",
-        "Do not attempt to reconstruct or import the private literary-quote material.",
-        "The publisher describes Linguabase as a rich map, not ground truth; it is not hand-verified end to end.",
-        "The full tier includes a deliberately noisy low-familiarity tail, capitalization variants, multi-word expressions, profanity, slurs, and sexual or otherwise sensitive terms; filter before audience-facing use.",
-        "Word-family relatives include morphological and etymological kin, so they must not be treated as verified derivational families without relation-type and POS review."
+        "CC0 1.0 is the publisher's declared licence; preserve dataset attribution and source notes.",
+        "The publisher warns that the dataset is not ground truth and contains noisy, low-familiarity, sensitive, and multi-word material.",
+        "The private mirror is not byte-identical to either the pinned v1.0 or v1.1 release; do not label it as either release or assume file-level provenance until the modified files are explained.",
+        "The publisher withholds copyrighted literary usage quotes and third-party dictionary entries; preserve those exclusions.",
+        "Do not import unreviewed family, sense, or semantic relation edges directly into Boku."
       ],
       "integration_status": "candidate_subject_to_data_validation",
       "source": "Linguabase v1.1 (November 2026), IDEA.org",
       "doi": "https://doi.org/10.5281/zenodo.20788427",
-      "upstream_commit": "5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e"
+      "upstream_commit": "5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e",
+      "private_mirror_version_status": "modified_or_mixed_not_byte_identical_to_v1_0_or_v1_1",
+      "private_mirror_verification": {
+        "private_revision": "7251b0194967b607fb8126efce2d09b7c068e7ca",
+        "workflow_run_id": 49257969714,
+        "files_compared": 60,
+        "v1_0_exact_matches": 8,
+        "v1_1_exact_matches": 20,
+        "files_matching_both": 8,
+        "v1_1_only": 12,
+        "neither_release_or_modified": 40
+      }
     },
     "MorphoSeg-English": {
       "license": "CC BY-SA 3.0",

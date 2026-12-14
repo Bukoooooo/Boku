@@ -338,3 +338,21 @@ Most direct curated-family corroboration is concentrated in these groups:
 Of the 7,804 matched relation rows, 7,474 had no common inflection-pattern flag, 311 were flagged as possible inflection/gerund, 15 as possible inflection/derivation, and 4 as possible inflection. Therefore, even an OEWN derivation match does not waive the inflection review gate. OEWN links are useful independent relation evidence, not an automatic acceptance rule.
 
 The anchor-specific cross-check passed in [workflow #26](https://github.com/Bukoooooo/Boku/actions/runs/49195765052), with unit tests passing in [CI run #35](https://github.com/Bukoooooo/Boku/actions/runs/49195765074). Artifact ID \`16710307606\`, SHA-256 \`2dfb9c83e01cbcce1109e3fc86722a6ed8eb7666c8bc6cba47a993ffac8ada96\`, expires 2026-12-28.
+
+
+## Human family-review decision workflow
+
+A separate decision process is now available:
+- \`research/datasets/prepare_family_review_template.py\` generates a review worksheet.
+- \`research/datasets/family_review_decision_schema.json\` defines the decision row shape.
+- \`research/datasets/validate_family_review_decisions.py\` validates completed decisions.
+- \`research/datasets/test_prepare_family_review_template.py\` and \`research/datasets/test_validate_family_review_decisions.py\` cover the workflow.
+- \`research/datasets/FAMILY_REVIEW_DECISION_PROCESS_2026-12-14.md\` documents the review rules.
+
+The latest build generated a **1,751-row decision template spanning all 40 curated family groups**. Each row represents a candidate/family membership. Review decisions are blank; the template includes relation evidence, candidate POS, inflection flags, Linguabase familiarity metadata, OEWN headword/POS/derivation signals, and source attribution.
+
+Supported decisions are: accept derivational, reject inflection, reject non-derivational, reject lexical, ambiguous, and defer. Acceptance requires explicit evidence and the exact family base. Potential inflection requires a documented override; OEWN POS mismatch requires an explanation. Multiword candidates cannot be accepted into the current single-word groups. Every completed decision requires a reviewer identifier and ISO 8601 timestamp.
+
+The validator checks the exact candidate/family pair against the current group index, not merely whether the family name exists. It does not produce a production patch or change any vocabulary/family files. CI passed in [run #46](https://github.com/Bukoooooo/Boku/actions/runs/49196281242); the build/template artifact was produced by [workflow #29](https://github.com/Bukoooooo/Boku/actions/runs/49196108695), artifact ID \`16709389727\`, SHA-256 \`0ac046d642bff9931e0d7f805c8604e0f2d9fbf06ded3c1c2616a0abcb9b930d\`, expiring 2026-12-28.
+
+This completes the research-side pipeline from source extraction through a validated human-review process. Human lexical decisions and any later approved family patch remain future work. No automatic import is enabled.

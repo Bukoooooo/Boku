@@ -26,7 +26,7 @@ def eligible(row: dict[str, str], source_kind: str) -> bool:
     statuses = {x for x in (row.get("review_statuses") or "").split(";") if x}
     if shapes.intersection({"affix_or_bound_form", "multiword", "hyphenated_compound"}):
         return False
-    if "manual_review_multiword" in statuses:
+    if statuses.intersection({"manual_review_multiword", "manual_review_hyphenated_compound"}):
         return False
     if source_kind == "etymology_db" and shapes and "single_token" not in shapes:
         return False

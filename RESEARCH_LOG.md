@@ -2112,3 +2112,7 @@ Added provisional cause-based triage for all 34 Fixie/MorphoSeg curated-family c
 ## 2026-12-14: Independent evidence added to priority conflict triage
 
 Added external spelling/lexical references to 8 priority curated-family differences. Cambridge spelling guidance supports the final-e + -d surface spelling for activated, educated and moved; NSW/OCR guidance supports the -sion form in decision; Etymonline/Wiktionary derive employment from employ + -ment and Etymonline derives strengthen from strength + -en. The MorphoSeg employe and strong_th forms remain flagged for source-level review. No automatic corrections or approvals.
+
+## 2026-12-14: External evidence for remaining curated-family conflicts
+
+Added external evidence for dependent/different (-ent), impossible (assimilated in-/im-), possibility (-ity), training (verbal noun from train), known (irregular participle), varied (regular -ed inflection with y→i), information/informed (immediate inform base vs deeper in- + form analysis), and irresponsible/responsibility (immediate responsible base vs deeper response + -ible analysis). Usage and variation remain unresolved as direct English derivations. No source rows or edges were changed; all review records remain unapproved.

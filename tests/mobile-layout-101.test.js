@@ -63,3 +63,11 @@ test('Browse uses compact word rows with independent multi-select buttons, never
   assert.match(html, /#wordBrowsePanel #wordList \.browse-word-select-button/);
   assert.match(html, /collectionSelectPage'\)\.addEventListener\('click',\(\)=>\{document\.querySelectorAll\('#wordList \[data-collection-select\]'\)\.forEach\(button=>collectionSelection\.add\(button\.dataset\.collectionSelect\)\)/);
 });
+
+
+test('Browse uses native multi-select checkboxes and a single-column word list', () => {
+  assert.match(browseTopics, /type="checkbox" data-collection-select=/);
+  assert.match(browseTopics, /collectionSelection\.has\(input\.dataset\.collectionSelect\)/);
+  assert.match(html, /#wordBrowsePanel #wordList\{display:grid!important;grid-template-columns:1fr!important\}/);
+  assert.match(html, /#wordBrowsePanel #wordList \.browse-word-checkbox input/);
+});

@@ -36,14 +36,14 @@ class OEWNDerivationSensePosTests(unittest.TestCase):
                 }]}}
             }), encoding="utf-8")
             queue = root / "queue.csv"
-            fields = ["source_word", "target_word", "candidate_word", "candidate_pos"]
+            fields = ["source_word", "target_word", "candidate_word", "candidate_pos", "source_pos", "target_pos", "morpheme", "affix_type", "relation_direction"]
             with queue.open("w", encoding="utf-8", newline="") as handle:
                 writer = csv.DictWriter(handle, fieldnames=fields)
                 writer.writeheader()
-                writer.writerow({"source_word": "act", "target_word": "action", "candidate_word": "action", "candidate_pos": "N"})
-                writer.writerow({"source_word": "act", "target_word": "action", "candidate_word": "act", "candidate_pos": "V"})
-                writer.writerow({"source_word": "act", "target_word": "action", "candidate_word": "action", "candidate_pos": "R"})
-                writer.writerow({"source_word": "affix", "target_word": "unknown", "candidate_word": "unknown", "candidate_pos": "X"})
+                writer.writerow({"source_word": "act", "target_word": "action", "candidate_word": "action", "candidate_pos": "N", "source_pos": "V", "target_pos": "N", "morpheme": "ion", "affix_type": "suffix", "relation_direction": "source_to_target"})
+                writer.writerow({"source_word": "act", "target_word": "action", "candidate_word": "act", "candidate_pos": "V", "source_pos": "V", "target_pos": "N", "morpheme": "ion", "affix_type": "suffix", "relation_direction": "source_to_target"})
+                writer.writerow({"source_word": "act", "target_word": "action", "candidate_word": "action", "candidate_pos": "R", "source_pos": "V", "target_pos": "N", "morpheme": "ion", "affix_type": "suffix", "relation_direction": "source_to_target"})
+                writer.writerow({"source_word": "affix", "target_word": "unknown", "candidate_word": "unknown", "candidate_pos": "X", "source_pos": "N", "target_pos": "N", "morpheme": "unknown", "affix_type": "prefix", "relation_direction": "source_to_target"})
             review_queue = root / "private-review.csv"
             result = audit(queue, oewn, review_queue)
             self.assertEqual(result["counts"]["morphynet_rows_with_oewn_derivation_edge"], 4)
@@ -53,6 +53,10 @@ class OEWNDerivationSensePosTests(unittest.TestCase):
             self.assertEqual(result["counts"].get("matched_rows_without_candidate_sense_pos", 0), 0)
             self.assertEqual(result["private_human_review_queue_rows"], 3)
             self.assertEqual(result["counts"]["candidate_pos_mixed_sense_pos_rows"], 1)
+            self.assertEqual(result["private_human_review_queue_unique_candidates"], 2)
+            self.assertEqual(result["private_human_review_queue_unique_relation_pairs"], 2)
+            self.assertEqual(result["private_human_review_queue_candidate_pos_counts"], {"R": 1, "X": 1, "N": 1})
+            self.assertEqual(result["private_human_review_queue_affix_type_counts"], {"prefix": 1, "suffix": 2})
             with review_queue.open(encoding="utf-8", newline="") as handle:
                 review_rows = list(csv.DictReader(handle))
             self.assertEqual({row["review_reason"] for row in review_rows}, {

@@ -3,10 +3,22 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from rank_morphynet_candidates import load_oewn_words, rank_candidates
+from rank_morphynet_candidates import inspect_oewn_schema, load_oewn_words, rank_candidates
 
 
 class CandidateRankingTests(unittest.TestCase):
+    def test_oewn_schema_inspection_reports_field_names_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "entries-a.json").write_text(
+                '{"apple":[{"pos":"n","senses":[{"id":"sense1"}]}],"run":[{"poskey":"v"}]}',
+                encoding="utf-8",
+            )
+            summary = inspect_oewn_schema(root)
+            self.assertEqual(summary["files_inspected"], 1)
+            self.assertEqual(summary["possible_pos_field_names"], {"pos": 1, "poskey": 1})
+            self.assertFalse(summary["raw_lexical_values_emitted"])
+
     def test_family_anchor_evidence_precedes_broad_discovery_signals(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

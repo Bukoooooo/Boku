@@ -245,3 +245,24 @@ Largest groups by candidate membership (counts can include both existing vocabul
 These counts are a review workload map, not an endorsement of every relation. In particular, the large \`act\` cluster should be split by source/target POS, affix, and sense before any family update; the same caution applies to all groups. The source relation must remain directed and the original POS/morpheme fields must remain visible during review.
 
 Latest group-mapped artifact: artifact ID \`16709364608\`, SHA-256 \`47191dfbc6becd1eda0ce4b40be4d9b95b15813831758451418f6778f4637a93\`, expires 2026-12-28. It includes the relation queue, unique index with group IDs, ranked candidates, and summaries. No family group has been modified.
+
+
+## Inflection-risk screening
+
+The MorphyNet relation queue now includes a conservative morphology review flag. It does not remove rows, relabel the source, or assert that a form is inflectional. It flags common potentially inflectional patterns for explicit review, including:
+- noun/verb same-POS `-s` or `-es`;
+- verb-to-verb `-ed`;
+- verb `-ing` forms that may be participles, gerunds, or lexicalized derivatives;
+- adjective-to-adjective `-er` or `-est`.
+
+On the current 95,024 relation review rows:
+- 374 were flagged as possible inflection;
+- 621 were flagged as possible inflection or gerund;
+- 83 were flagged as possible inflection or derivation;
+- 93,946 did not match these limited common patterns.
+
+At the unique-word level, 971 candidate surfaces had at least one possible-inflection/ambiguous flag (373 possible inflection, 515 possible inflection/gerund, 83 possible inflection/derivation). These counts overlap with the family and priority categories; they are not additional words to add to the total.
+
+This is deliberately a narrow heuristic, not a comprehensive inflection detector. A row without a flag is not proven derivational. Every candidate still needs POS, sense, and morphology review. The original MorphyNet source POS, target POS, morpheme, affix type, direction, and provenance remain intact.
+
+The flagged queue was generated successfully in [workflow #14](https://github.com/Bukoooooo/Boku/actions/runs/49194726247), with unit tests passing in [CI run #20](https://github.com/Bukoooooo/Boku/actions/runs/49194726161). Artifact ID `16709747255`, SHA-256 `2fb6d5f0ad9ea287b572de9ea336cef5c66c2c43340480ab376594fac20b388d`, expires 2026-12-28.

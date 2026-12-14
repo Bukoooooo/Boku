@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "purpose": "Upstream license and provenance register for datasets mirrored in Gwizdo/Boku-Datasets. This is a research control, not legal advice or a declaration that all sources are approved for redistribution.",
+  "datasets": {
+    "CatVar": {
+      "license": "Open Software License 1.1",
+      "source": "Categorial Variation Database",
+      "upstream": "https://www.cs.cmu.edu/~ark/QA-data/",
+      "evidence": "Mirrored README and LICENSE identify Open Software License version 1.1.",
+      "conditions": [
+        "Preserve notices and attribution.",
+        "Review reciprocal licensing and distribution requirements before incorporating records into Boku."
+      ],
+      "integration_status": "review_required"
+    },
+    "English-Morpheme-Segmentation": {
+      "license": "CC BY-SA 3.0",
+      "source": "Fixie English Morpheme Segmentation Lexicon, derived from MorphyNet",
+      "upstream": "https://ling.fixie.tools/morphology/data",
+      "doi": "https://doi.org/10.5281/zenodo.24264741",
+      "evidence": "Upstream publisher states 8,740 words, CC BY-SA 3.0, and derivation from MorphyNet.",
+      "conditions": [
+        "Credit Fixie Tools and MorphyNet.",
+        "Share adapted versions under CC BY-SA 3.0.",
+        "Do not treat as independent evidence from MorphyNet."
+      ],
+      "integration_status": "review_required"
+    },
+    "Etymology-DB": {
+      "data_license": "CC BY-SA 3.0",
+      "code_license": "Apache License 2.0",
+      "upstream": "https://github.com/linguistic-interpretation/etymology-db",
+      "evidence": "Mirrored README separates data and code licenses.",
+      "conditions": [
+        "Data requires share-alike compliance and attribution.",
+        "Code license does not replace the data license."
+      ],
+      "integration_status": "data_unavailable_in_mirror",
+      "mirror_limitation": "Only wiktionary_codes.csv is present in the private mirror; it contains language-code mappings, not etymology relations."
+    },
+    "Linguabase": {
+      "license": "CC0 1.0 Universal",
+      "upstream": "https://huggingface.co/datasets/linguabase/linguabase",
+      "evidence": "Mirrored LICENSE and README identify CC0 1.0. README states copyrighted literary usage quotes are kept private.",
+      "conditions": [
+        "Retain source and provenance metadata as a project quality practice.",
+        "Do not attempt to reconstruct or import the private literary-quote material."
+      ],
+      "integration_status": "candidate_subject_to_data_validation"
+    },
+    "MorphoSeg-English": {
+      "license": "CC BY-SA 3.0",
+      "source": "Wiktionary-derived corpus",
+      "upstream": "https://huggingface.co/datasets/rodrigolmirco/morphoseg-en",
+      "doi": "https://doi.org/10.5281/zenodo.5172856",
+      "evidence": "Mirrored README specifies the Zenodo source, CC BY-SA 3.0, and attribution to both the Zenodo release and downstream repository.",
+      "conditions": [
+        "Credit the original Zenodo release and processed repository.",
+        "Share adapted versions under CC BY-SA 3.0."
+      ],
+      "integration_status": "review_required"
+    },
+    "MorphyNet": {
+      "license": "CC BY-SA 3.0",
+      "source": "English Wiktionary",
+      "upstream": "https://github.com/kbatsuren/MorphyNet",
+      "paper": "https://aclanthology.org/2021.sigmorphon-1.5/",
+      "evidence": "Upstream repository identifies the English derivational file, 225,131 derivational entries, Wiktionary source, and CC BY-SA 3.0.",
+      "conditions": [
+        "Credit MorphyNet and the cited paper.",
+        "Credit the underlying Wiktionary source as required.",
+        "Share adapted versions under CC BY-SA 3.0."
+      ],
+      "integration_status": "review_required"
+    },
+    "Open-English-WordNet": {
+      "license": "CC BY 4.0, with underlying Princeton WordNet license terms",
+      "source": "Open English WordNet, derived from Princeton WordNet",
+      "upstream": "https://github.com/globalwordnet/english-wordnet",
+      "license_url": "https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/LICENSE.md",
+      "evidence": "Official project states CC BY 4.0 development and derivation from Princeton WordNet.",
+      "conditions": [
+        "Attribute both Princeton WordNet and the Open English WordNet team.",
+        "Preserve applicable underlying WordNet license notice."
+      ],
+      "integration_status": "review_required",
+      "mirror_limitation": "The mirrored snapshot's exact upstream release/version is not yet pinned in its audit metadata."
+    },
+    "UniMorph": {
+      "license": "CC BY-SA 3.0",
+      "source": "Wikipedia, as stated in the mirrored English repository README",
+      "upstream": "https://github.com/unimorph/eng",
+      "evidence": "Mirrored README identifies Wikipedia as source and links CC BY-SA 3.0.",
+      "conditions": [
+        "Preserve attribution and share-alike obligations.",
+        "Verify provenance of the derivations export separately from the standard inflection file."
+      ],
+      "integration_status": "review_required",
+      "redundancy_warning": "The mirrored English derivations file has 225,130 rows and shows near-total relation-pair overlap with MorphyNet. Do not count it as an independent source or add its counts to MorphyNet."
+    }
+  }
+}

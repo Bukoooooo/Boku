@@ -120,7 +120,7 @@ def main() -> None:
     args = parser.parse_args()
     result = validate_decisions(args.decisions, args.etymology_db, args.morphynet)
     args.summary.parent.mkdir(parents=True, exist_ok=True)
-    args.summary.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    args.summary.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
     if result["error_count"]:
         raise SystemExit(1)

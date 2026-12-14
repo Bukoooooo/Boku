@@ -15,6 +15,13 @@ OUT.mkdir(exist_ok=True)
 TOKEN = os.environ.get("HF_TOKEN")
 if not TOKEN:
     raise SystemExit("HF_TOKEN is not configured.")
+LICENSE_REGISTER_PATH = Path("research/datasets/source_license_register.json")
+if not LICENSE_REGISTER_PATH.is_file():
+    raise SystemExit("The upstream source/license register is missing.")
+with LICENSE_REGISTER_PATH.open(encoding="utf-8") as register_handle:
+    license_register = json.load(register_handle)
+if license_register.get("schema_version") != 1 or not isinstance(license_register.get("datasets"), dict):
+    raise SystemExit("The upstream source/license register has an unsupported schema.")
 api = HfApi(token=TOKEN)
 info = api.dataset_info(REPO, files_metadata=True)
 revision = info.sha
@@ -167,6 +174,7 @@ report = {"repository": REPO, "revision": revision,
           "collections_found": folders, "file_count": len(files),
           "known_total_size_bytes": sum(f["size"] or 0 for f in files),
           "collection_summary": summary, "documentation_licence_audit": docs,
+          "upstream_source_license_register": license_register,
           "data_file_inspections": inspections,
           "raw_payloads_committed": False, "raw_payloads_artifacted": False}
 (OUT / "audit.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -188,7 +196,9 @@ for r in inspections:
         if k in r:
             lines.append(f"- {k}: {json.dumps(r[k], ensure_ascii=False)}")
     lines.append("")
-lines += ["## Documentation and licence indicators", ""]
+lines += ["## Upstream source and licence register", "",
+          json.dumps(license_register, indent=2, ensure_ascii=False), "",
+          "## Documentation and licence indicators", ""]
 for d in docs:
     lines.append(f"### {d['path']}")
     lines.append(json.dumps({k:v for k,v in d.items() if k != "path"}, ensure_ascii=False))

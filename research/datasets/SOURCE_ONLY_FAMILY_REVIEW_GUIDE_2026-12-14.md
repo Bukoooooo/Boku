@@ -1,0 +1,66 @@
+# Source-only family review guide — 2026-12-14
+
+## What to review
+
+Use `source-only-family-review-oewn-priority.csv` from the latest Etymology-DB audit artifact. It contains 238 single-token candidate/anchor pairs linked to an existing curated Boku family base, ordered by OEWN evidence.
+
+The first 21 rows are the strongest relation-plus-POS review leads:
+- Priority 1: direct OEWN derivation relation to a curated family base and a full POS match.
+- Priority 2: direct OEWN derivation relation to the Boku anchor and a full POS match.
+
+The remaining rows are still available for review but have weaker or incomplete lexical/relation evidence. In particular:
+- Etymology-DB contributes 70 rows, but only 4 candidates have OEWN headwords, none with comparable POS or direct OEWN derivation-pair evidence.
+- MorphyNet contributes 168 rows, with OEWN headword/POS and relation evidence varying by row.
+- Bound forms and multiword candidates are excluded from this compact shortlist and remain in the full source-only queues.
+
+## Decision values
+
+- `accept_derivational`: accept only after confirming a useful synchronic derivation.
+- `reject_inflection`: reject an inflectional or grammatical form.
+- `reject_non_derivational`: reject an etymological, semantic, orthographic, or otherwise unsuitable relation.
+- `reject_lexical`: reject an unsuitable/non-English/non-standalone lexical item.
+- `ambiguous`: retain because the evidence is mixed; explain why.
+- `defer`: retain because a specific piece of evidence is missing.
+
+## Required fields
+
+For every decided row:
+- `review_decision`
+- `reviewed_by`: reviewer identifier/handle
+- `reviewed_at`: ISO 8601 timestamp, for example `2026-12-14T12:30:00Z`
+
+For `accept_derivational`:
+- `accepted_family_base` must be one of the row's `curated_family_bases`.
+- `decision_evidence` must explain the derivation and evidence, including POS, affix/morpheme, spelling, sense, and why the form is not merely an inflection.
+- If a MorphyNet possible-inflection flag is present, set `override_inflection_flag=true` and explain the override in `reviewer_notes`.
+
+For rejection decisions, provide evidence or reviewer notes. For `ambiguous` and `defer`, reviewer notes are required. Do not mark a candidate accepted just because OEWN contains its headword or a derivation edge.
+
+## Evidence interpretation
+
+- OEWN headword presence is lexical attestation, not proof of the candidate's relation to the Boku family base.
+- OEWN derivation edges are useful separate relation evidence, but can connect different senses or lexicalized forms.
+- A full POS match means the source candidate POS is represented in OEWN; it does not prove sense identity.
+- A partial POS match means only some candidate POS values are represented; explain the mismatch before accepting.
+- A POS mismatch requires explicit explanation and should normally be rejected, deferred, or marked ambiguous unless strong evidence resolves it.
+- Etymology-DB does not provide candidate POS. Its four OEWN-attested rows therefore remain POS-not-comparable.
+- MorphyNet and Etymology-DB share Wiktionary lineage. Their overlap is not independent corroboration.
+- No common inflection-pattern flag is only a heuristic result, not proof of derivation.
+
+## Validation
+
+After editing the ranked CSV, save the completed decisions as a CSV and run:
+
+```bash
+python research/datasets/validate_source_only_family_review.py \
+  --decisions path/to/completed-source-only-review.csv \
+  --etymology-db path/to/etymology-db-only-pair-priority.csv \
+  --morphynet path/to/morphynet-only-pair-priority.csv \
+  --summary path/to/source-only-review-validation.json
+```
+
+The validator checks the exact source/pair against the current curated-family shortlist, supported decisions, accepted family base, evidence, reviewer identity/timestamp, and inflection overrides. A valid decision file remains a review proposal only.
+
+## Production boundary
+
+This review process does not edit `vocabulary.json`, `word-families.json`, the website, or `main`. Any later production proposal requires a separate explicit approval and its own validation.

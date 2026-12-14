@@ -33,7 +33,7 @@ def generate_template(group_index_path: Path, ranked_path: Path, output_path: Pa
         "morphology_review_flags", "morphology_review_notes",
         "linguabase_core_match", "linguabase_familiarity_score",
         "linguabase_familiarity_rank", "oewn_headword_match", "oewn_pos_values",
-        "oewn_pos_status", "oewn_derivation_pair_match",
+        "oewn_pos_status", "oewn_derivation_matched_pos_values", "oewn_derivation_matched_pos_status", "oewn_derivation_pair_match",
         "oewn_derivation_curated_family_match", "oewn_derivation_matched_family_bases",
         "oewn_derivation_matched_anchor_words", "oewn_derivation_match_relation_count",
         "source_name", "source_license", "source_url", "source_citation",
@@ -58,7 +58,7 @@ def generate_template(group_index_path: Path, ranked_path: Path, output_path: Pa
             if oewn_confirmed_only:
                 if (
                     group_row.get("oewn_derivation_curated_family_match") != "yes"
-                    or group_row.get("oewn_pos_status") != "match"
+                    or group_row.get("oewn_derivation_matched_pos_status") != "match"
                     or group_row.get("morphology_review_flags") != "no_common_inflection_pattern_flag"
                 ):
                     continue
@@ -86,6 +86,8 @@ def generate_template(group_index_path: Path, ranked_path: Path, output_path: Pa
                 "oewn_headword_match": group_row.get("oewn_headword_match", ranked_row.get("oewn_headword_match", "")),
                 "oewn_pos_values": group_row.get("oewn_pos_values", ranked_row.get("oewn_pos_values", "")),
                 "oewn_pos_status": group_row.get("oewn_pos_status", ""),
+                "oewn_derivation_matched_pos_values": group_row.get("oewn_derivation_matched_pos_values", ""),
+                "oewn_derivation_matched_pos_status": group_row.get("oewn_derivation_matched_pos_status", ""),
                 "oewn_derivation_pair_match": group_row.get("oewn_derivation_curated_family_match", ""),
                 "oewn_derivation_curated_family_match": group_row.get("oewn_derivation_curated_family_match", ""),
                 "oewn_derivation_matched_family_bases": group_row.get("oewn_derivation_matched_family_bases", ""),

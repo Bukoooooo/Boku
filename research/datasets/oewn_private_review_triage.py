@@ -284,6 +284,30 @@ def build_priority_review_packet(rows, family_data):
         "review_items": selected,
     }
 
+def publish_private_review_guide(api, token):
+    path = "review-guides/oewn-relation-review-guide-2026-12-14.md"
+    payload = "# OEWN relation review guide for Boku\n\n**Visibility:** Private reviewer guidance  \n**Source comparison:** OEWN 2025 pinned snapshot to OEWN 2026-edition  \n**Decision policy:** No automatic acceptance, rejection, or import.\n\n## Review outcomes\n\nUse exactly one decision for each item:\n\n- `accept`: the relation is directly supported by the source records and the linguistic evidence meets the criteria below.\n- `reject`: the relation is demonstrably incorrect, unrelated, or only a spelling resemblance.\n- `defer`: evidence is incomplete, ambiguous, or depends on unresolved target identity or sense interpretation.\n- `needs_more_evidence`: a specific missing source or check has been identified.\n\nLeave the decision blank until a reviewer has examined the item. Do not treat the default `needs_review` status as a decision.\n\n## Acceptance checks\n\nBefore accepting a derivation or family relation:\n\n1. Confirm the source and target records, lemmas, senses, and parts of speech.\n2. Confirm that the relationship is genuinely derivational or lexical, not merely an inflection, spelling similarity, shared substring, or accidental homograph.\n3. Check the definitions and sense context on both endpoints.\n4. Confirm that the relationship is appropriate for the specific Boku family base, rather than merely related in topic or meaning.\n5. Record the evidence source and a concise explanation of the decision.\n6. Preserve dataset attribution and licensing information. OEWN 2026 is distributed under CC BY 4.0; retain the required Princeton WordNet and OEWN team attribution when using its data.\n\nA matching inverse edge is a graph-consistency check, not independent semantic evidence. A POS-compatible edge is necessary where the relation requires it, but is not sufficient for acceptance.\n\n## Category-specific guidance\n\n### New derivation candidates\n\nThe 29 unique changed derivation pairs did not match an existing curated Boku family in the automated cross-check. This does not prove that they are wrong or that they should form new families. Review the sense definitions, POS, derivational direction, and whether the pair belongs in an existing family or a separate family.\n\n### Similar relation POS exceptions\n\nThe four verb-to-verb `similar` rows are flagged by a conservative POS heuristic. Treat them as investigation leads, not invalid records. Confirm the source relation definition and inspect both synsets before deciding.\n\n### Exemplifies target changes\n\nFor the 19 source senses with a target set on only one side of the release comparison, inspect the original source sense and the associated synset targets in both releases. Determine whether the difference is a real semantic change, an omitted target, or a target-resolution/migration edge case.\n\n## Required reviewer fields\n\nFor each reviewed item, record:\n\n- `review_decision`: one of the four outcomes above.\n- `review_notes`: concise rationale, including the sense-level reasoning.\n- `evidence_refs`: source URLs, release record references, or documented dictionary evidence.\n- `reviewer` and `reviewed_at`: reviewer identity and date.\n\nAn `accept` decision without evidence references and a clear rationale must be returned to `defer`.\n\n## Integration safeguards\n\n- Keep raw review rows, lexical forms, definitions, and OEWN record IDs in the private dataset repository.\n- Public GitHub reports may contain aggregate counts and hashes only.\n- Do not modify `main`, the live website, or production vocabulary during research.\n- Do not import any candidate solely because it appears in this packet.\n- Any later integration must be a separately reviewed change on a development/research branch, with attribution and tests, and must receive explicit approval before production use.\n".encode("utf-8")
+    import hashlib
+    digest = hashlib.sha256(payload).hexdigest()
+    if api.file_exists(repo_id=REPO, repo_type="dataset", filename=path, revision=REVISION):
+        existing = hf_hub_download(
+            repo_id=REPO, repo_type="dataset", filename=path,
+            revision=REVISION, token=token, force_download=True,
+        )
+        if Path(existing).read_bytes() != payload:
+            raise RuntimeError("A different private review guide already exists; refusing to overwrite.")
+        return {"path": path, "status": "already_published_identical", "sha256": digest, "commit_url": None}
+    result = api.upload_file(
+        path_or_fileobj=io.BytesIO(payload),
+        path_in_repo=path,
+        repo_id=REPO,
+        repo_type="dataset",
+        revision=REVISION,
+        commit_message="Add private OEWN relation review guide",
+        token=token,
+    )
+    return {"path": path, "status": "published", "sha256": digest, "commit_url": getattr(result, "commit_url", None)}
+
 def build_triage(queue):
     rows = queue.get("review_rows", [])
     dimensions = {
@@ -427,6 +451,7 @@ def main():
     (out / "aggregate-triage.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     private_path = "review-queues/oewn-priority-review-2026-12-14.json"
     api = HfApi(token=token)
+    review_guide = publish_private_review_guide(api, token)
     payload = (json.dumps(priority_packet, ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
     import hashlib
     digest = hashlib.sha256(payload).hexdigest()
@@ -463,6 +488,7 @@ def main():
         "private_priority_categories": priority_packet["summary"]["by_category"],
         "private_priority_packet_sha256": digest,
         "private_priority_packet_commit_url": getattr(upload, "commit_url", None),
+        "private_review_guide": review_guide,
     }, indent=2))
 
 if __name__ == "__main__":

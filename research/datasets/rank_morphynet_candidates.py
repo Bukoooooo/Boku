@@ -22,7 +22,7 @@ def norm(value: str | None) -> str:
     return re.sub(r"\s+", " ", (value or "").strip().casefold())
 
 
-def rank_candidates(index_path: Path, core_metadata: dict[str, dict], oewn_pos_map: dict[str, set[str]], output_path: Path) -> dict:
+def rank_candidates(index_path: Path, core_metadata: dict[str, dict], oewn_pos_map: dict[str, set[str]], oewn_derivation_candidates: set[str], output_path: Path) -> dict:
     rows = []
     with index_path.open(encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
@@ -63,6 +63,7 @@ def rank_candidates(index_path: Path, core_metadata: dict[str, dict], oewn_pos_m
             target_pos = {x for x in row.get("target_pos_values", "").split(";") if x}
             row.update({
                 "linguabase_core_match": "yes" if in_core else "no",
+                "oewn_derivation_pair_match": "yes" if word in oewn_derivation_candidates else "no",
                 "oewn_headword_match": "yes" if in_oewn else "no",
                 "oewn_pos_values": ";".join(sorted(oewn_pos)),
                 "oewn_pos_status": oewn_pos_status,
@@ -112,6 +113,8 @@ def rank_candidates(index_path: Path, core_metadata: dict[str, dict], oewn_pos_m
     core_matches = sum(row["linguabase_core_match"] == "yes" for row in rows)
     oewn_matches = sum(row["oewn_headword_match"] == "yes" for row in rows)
     oewn_by_band = Counter(row["priority_band"] for row in rows if row["oewn_headword_match"] == "yes")
+    oewn_derivation_matches = sum(row["oewn_derivation_pair_match"] == "yes" for row in rows)
+    derivation_matches_by_band = Counter(row["priority_band"] for row in rows if row["oewn_derivation_pair_match"] == "yes")
     return {
         "unique_candidates_ranked": len(rows),
         "linguabase_core_matches": core_matches,
@@ -119,6 +122,8 @@ def rank_candidates(index_path: Path, core_metadata: dict[str, dict], oewn_pos_m
         "oewn_headword_matches": oewn_matches,
         "oewn_headword_match_pct": round(100 * oewn_matches / len(rows), 2) if rows else 0,
         "oewn_pos_status_counts": dict(sorted(Counter(row["oewn_pos_status"] for row in rows).items())),
+        "oewn_derivation_candidate_matches": oewn_derivation_matches,
+        "oewn_derivation_candidate_matches_by_priority_band": dict(sorted(derivation_matches_by_band.items())),
         "oewn_matches_by_priority_band": dict(sorted(oewn_by_band.items())),
         "priority_band_counts": dict(sorted(bands.items())),
         "priority_policy": {
@@ -304,11 +309,27 @@ def inspect_oewn_schema(directory: Path) -> dict:
 
 
 
+
+def _matched_candidate_words(queue_path: Path, derivation_pairs: set[tuple[str, str]]) -> set[str]:
+    candidates = set()
+    with queue_path.open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            source = norm(row.get("source_word", "").replace("_", " "))
+            target = norm(row.get("target_word", "").replace("_", " "))
+            if (source, target) in derivation_pairs or (target, source) in derivation_pairs:
+                candidate = norm(row.get("candidate_word", ""))
+                if candidate:
+                    candidates.add(candidate)
+    return candidates
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--index", type=Path, default=Path("dataset-audit/morphynet-unique-candidate-index.csv"))
     parser.add_argument("--core-parquet", type=Path, required=True)
     parser.add_argument("--oewn-dir", type=Path, required=True)
+    parser.add_argument("--relation-queue", type=Path, default=Path("dataset-audit/morphynet-family-review-queue.csv"))
+    parser.add_argument("--derivation-crosscheck", type=Path, default=Path("dataset-audit/morphynet-oewn-derivation-crosscheck.csv"))
     parser.add_argument("--output", type=Path, default=Path("dataset-audit/morphynet-prioritized-candidates.csv"))
     parser.add_argument("--summary", type=Path, default=Path("dataset-audit/morphynet-priority-summary.json"))
     args = parser.parse_args()
@@ -334,7 +355,17 @@ def main() -> None:
                 "n_words": n_words,
             }
     oewn_pos_map = load_oewn_pos_map(args.oewn_dir)
-    summary = rank_candidates(args.index, core_metadata, oewn_pos_map, args.output)
+    derivation_pairs, derivation_source_counts = load_oewn_derivation_pairs(args.oewn_dir)
+    derivation_crosscheck = crosscheck_morphynet_relations(
+        args.relation_queue, derivation_pairs, args.derivation_crosscheck
+    )
+    summary = rank_candidates(
+        args.index, core_metadata, oewn_pos_map,
+        {word for word in []} | _matched_candidate_words(args.relation_queue, derivation_pairs),
+        args.output,
+    )
+    summary["oewn_derivation_source_counts"] = derivation_source_counts
+    summary["oewn_derivation_crosscheck"] = derivation_crosscheck
     summary["linguabase_core_unique_words"] = len(core_metadata)
     summary["oewn_unique_headwords"] = len(oewn_pos_map)
     summary["oewn_schema_inspection"] = inspect_oewn_schema(args.oewn_dir)

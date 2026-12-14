@@ -41,6 +41,7 @@ The manifest now validates the exact repository commits and file identities that
 
 ## Validation
 
-- Manifest validation: [GitHub Actions run 49252852668](https://github.com/Bukoooooo/Boku/actions/runs/49252852668)
-- Result: manifest and rights gates passed; 27 regression tests passed.
+- Manifest validation after the CatVar block and exact source pins: [GitHub Actions run 49253156734](https://github.com/Bukoooooo/Boku/actions/runs/49253156734)
+- Source-license register tests after the CatVar block: [GitHub Actions run 49253163244](https://github.com/Bukoooooo/Boku/actions/runs/49253163244)
+- Result: manifest and rights gates passed; all 27 manifest regression tests and all 5 source-license register tests passed.
 - Branch: `research/dataset-integration-2026-12-12`

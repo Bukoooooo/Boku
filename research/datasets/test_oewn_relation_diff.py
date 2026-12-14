@@ -1,5 +1,5 @@
 import unittest
-from research.datasets.oewn_relation_diff import extract_graphs, compare_graphs, sense_target_resolution
+from research.datasets.oewn_relation_diff import extract_graphs, compare_graphs, relation_source_overlap, sense_target_resolution
 
 class RelationGraphTests(unittest.TestCase):
     def test_synset_and_sense_edges_are_separate(self):
@@ -35,6 +35,15 @@ class RelationGraphTests(unittest.TestCase):
         result=sense_target_resolution(entries,{"y":{},"z":{}})
         self.assertEqual(result["antonym"],{"sense":1})
         self.assertEqual(result["exemplifies"],{"synset":1})
+
+    def test_relation_source_overlap_detects_target_type_migration(self):
+        before={"test":{"n":{"sense":[{"id":"s1","synset":"y","exemplifies":["s2"]}]}}}
+        after={"test":{"n":{"sense":[{"id":"s1","synset":"y","exemplifies":["z"]}]}}}
+        result=relation_source_overlap(before,after,"exemplifies")
+        self.assertEqual(result["shared_source_senses"],1)
+        self.assertEqual(result["shared_sources_with_target_set_changes"],1)
+        self.assertEqual(result["before_target_count"],1)
+        self.assertEqual(result["after_target_count"],1)
     def test_invalid_relation_target_is_reported(self):
         graph=extract_graphs({},{"a":{"hypernym":["b",None]}})
         self.assertEqual(graph["synset"]["malformed"]["synset:hypernym:invalid_target"],1)

@@ -101,3 +101,17 @@ The 6,914 "at least one compatible sense" total equals 6,882 clean + 32 mixed. T
 ## Count reconciliation after review-queue refinement
 
 The first diagnostic artifact (run `49288310789`) reported 7,791 target-sense-key rows and 1,067 multi-POS rows. The later queue-building implementation (run [49291758458](https://github.com/Bukoooooo/Boku/actions/runs/49291758458)) is the current authoritative snapshot: it retains all 7,804 exact-edge rows with target sense-key POS and candidate locators, and reports 1,068 rows with multiple candidate-side sense POS values. The 7,791 figure was the earlier mapped-POS subset (6,914 compatible + 877 conflict); the 13 unmapped MorphyNet POS rows are now counted separately while retaining their OEWN sense-key evidence. Use the later run's summary for all current counts.
+
+
+## Strict shortlist split into private clean and hold views (2026-12-14)
+
+The 97-row strict shortlist was joined to the exact MorphyNet relation keys in the private sense-POS queue. The successful build workflow [49293167243](https://github.com/Bukoooooo/Boku/actions/runs/49293167243) passed all tests and published three additional private worksheets:
+- Annotated 97-row copy with `sense_pos_review_status`, reasons and flagged-edge count.
+- 93-row view with no sense-POS conflict flag on the exact matched relation edge.
+- 4-row hold view for candidate-side sense-POS conflict.
+
+The public aggregate artifact `16752099463` was downloaded and inspected. It confirms all 97 shortlist rows had an exact OEWN-matched relation edge; 4 rows (4 unique candidates) were flagged for POS conflict and 93 were unflagged. No mixed or unmapped rows occurred in this 97-row subset. The public artifact contains no annotated, clean, or hold CSV.
+
+The 19-file private packet is `review-queues/morphynet-family-review-queue-2026-12-14-b070941bb9e2.zip`, 6,347,892 bytes, SHA-256 `1945beffd20ce326cc86ae5bc406ea5770c5b821058cee57c21e43f02ecf7f46`, publication commit `6bc3e40eea0c7ee5b26e934d99f4b3936253da7a`.
+
+The original 97-row worksheet is preserved unchanged. The 93-row view means only that no conflict flag was found in this particular diagnostic; it is not linguistic approval, source-rights clearance, or permission to import. All 97 remain human-review-only.

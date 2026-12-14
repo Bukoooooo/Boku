@@ -138,11 +138,16 @@ def audit_fixie_morphoseg(
         source_rows = morphoseg_by_word.get(key, [])
         valid_underlying = []
         valid_roles = []
+        partial_roles = []
         source_ids = []
         raw_underlying = []
         raw_roles = []
+        source_labels = []
+        source_subcategories = []
         for split, row_index, row in source_rows:
             source_ids.append(f"{split}:{row_index}")
+            source_labels.append(row.get("source"))
+            source_subcategories.append(row.get("subcategory"))
             originals = row.get("original_segments")
             segments = row.get("segments")
             positions = row.get("segment_pos")
@@ -163,11 +168,19 @@ def audit_fixie_morphoseg(
                     normalized_roles = tuple(item.casefold() for item in mapped)
                     valid_roles.append(normalized_roles)
                     raw_roles.append(positions)
+                elif any(mapped):
+                    partial_roles.append(tuple(mapped))
+                    raw_roles.append(positions)
 
         fixie_underlying = tuple(normalize_form(item) for item in fixie_morphemes)
         fixie_role_sequence = tuple(fixie_roles)
         underlying_match = bool(valid_underlying) and fixie_underlying in set(valid_underlying)
         role_match = bool(valid_roles) and fixie_role_sequence in set(valid_roles)
+        partial_role_match = any(
+            len(fixie_role_sequence) == len(candidate)
+            and all(expected == actual for expected, actual in zip(fixie_role_sequence, candidate) if actual)
+            for candidate in partial_roles
+        )
         if not source_rows:
             status = "no_morphoseg_word_match"
             counts["no_morphoseg_word_match"] += 1
@@ -177,6 +190,9 @@ def audit_fixie_morphoseg(
         elif underlying_match and role_match:
             status = "underlying_and_role_agreement"
             counts["underlying_and_role_agreement"] += 1
+        elif underlying_match and partial_role_match:
+            status = "underlying_agreement_role_metadata_incomplete"
+            counts["underlying_agreement_role_metadata_incomplete"] += 1
         elif underlying_match:
             status = "underlying_agreement_role_disagreement_or_unknown"
             counts["underlying_agreement_role_disagreement_or_unknown"] += 1
@@ -200,6 +216,8 @@ def audit_fixie_morphoseg(
                     counts["boku_three_source_underlying_agreements"] += 1
                 if role_match:
                     counts["boku_three_source_role_agreements"] += 1
+                if partial_role_match:
+                    counts["boku_three_source_role_metadata_incomplete_rows"] += 1
                 if underlying_match and role_match:
                     counts["boku_three_source_both_agreements"] += 1
 
@@ -214,12 +232,15 @@ def audit_fixie_morphoseg(
             "normalized_word": key,
             "is_boku_vocabulary_word": key in boku_words,
             "morphoseg_source_record_ids": source_ids,
+            "morphoseg_source_labels": source_labels,
+            "morphoseg_subcategories": source_subcategories,
             "fixie_morphemes": fixie_morphemes,
             "fixie_roles": fixie_roles,
             "morphoseg_original_segment_sequences": raw_underlying,
             "morphoseg_segment_role_sequences": raw_roles,
             "underlying_sequence_match": underlying_match,
             "role_sequence_match": role_match,
+            "partial_role_agreement": partial_role_match,
             "comparison_status": status,
             "fixie_source": "Fixie v1.0, derived from MorphyNet/Wiktionary",
             "morphoseg_source": "MorphoSeg v7, Wiktionary-derived",
@@ -254,6 +275,8 @@ def audit_fixie_morphoseg(
         "boku_words_in_all_three_sources": counts["boku_words_in_all_three_sources"],
         "boku_three_source_underlying_agreements": counts["boku_three_source_underlying_agreements"],
         "boku_three_source_role_agreements": counts["boku_three_source_role_agreements"],
+        "boku_three_source_role_metadata_incomplete_rows": counts["boku_three_source_role_metadata_incomplete_rows"],
+        "boku_three_source_true_conflict_rows": len(boku_review_queue) - counts["boku_three_source_role_metadata_incomplete_rows"],
         "boku_three_source_both_agreements": counts["boku_three_source_both_agreements"],
         "boku_three_source_review_queue_rows": len(boku_review_queue),
         "boku_three_source_status_counts": dict(sorted(boku_status_counts.items())),
@@ -262,7 +285,7 @@ def audit_fixie_morphoseg(
             if key not in {"word_overlap", "morphoseg_rows_for_overlapping_words",
                            "fixie_words_in_boku_vocabulary", "boku_words_in_all_three_sources",
                            "boku_three_source_underlying_agreements", "boku_three_source_role_agreements",
-                           "boku_three_source_both_agreements"}
+                           "boku_three_source_both_agreements", "boku_three_source_role_metadata_incomplete_rows"}
         },
         "method": (
             "Compare normalized Fixie morphemes with MorphoSeg original_segments, "
@@ -457,6 +480,8 @@ def audit_rows(
     subcategory_counts = collections.Counter()
     missing_segment_roles = 0
     missing_segment_pos = 0
+    rows_with_null_segment_pos_elements = 0
+    segment_pos_null_elements = 0
     malformed_rows = 0
     segment_pos_length_mismatches = 0
     original_segments_length_mismatches = 0
@@ -523,6 +548,10 @@ def audit_rows(
             if positions is None:
                 missing_segment_pos += 1
             elif isinstance(positions, list):
+                null_count = sum(value is None for value in positions)
+                segment_pos_null_elements += null_count
+                if null_count:
+                    rows_with_null_segment_pos_elements += 1
                 for value in positions:
                     segment_pos_counts[str(value)] += 1
             if row.get("source") is not None:
@@ -600,6 +629,8 @@ def audit_rows(
         "segment_role_label_counts": dict(sorted(segment_role_counts.items())),
         "rows_with_null_segment_roles": missing_segment_roles,
         "rows_with_null_segment_pos": missing_segment_pos,
+        "rows_with_null_segment_pos_elements": rows_with_null_segment_pos_elements,
+        "segment_pos_null_elements": segment_pos_null_elements,
         "source_label_counts": dict(sorted(source_counts.items())),
         "subcategory_counts": dict(sorted(subcategory_counts.items())),
         "excluded_unlisted_split": {

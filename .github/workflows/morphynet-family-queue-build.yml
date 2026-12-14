@@ -132,7 +132,7 @@ jobs:
           python -m unittest discover -s research/datasets -p 'test_validate_oewn_sense_pos_review_decisions.py' -v
           python research/datasets/validate_oewn_sense_pos_review_decisions.py --queue dataset-audit/oewn-sense-pos-private-review-queue.csv --decisions dataset-audit/oewn-sense-pos-private-review-queue.csv --summary dataset-audit/oewn-sense-pos-review-validation-summary.json
           python -m unittest discover -s research/datasets -p 'test_audit_oewn_sense_pos_shortlist_impact.py' -v
-          python research/datasets/audit_oewn_sense_pos_shortlist_impact.py --shortlist dataset-audit/family-review-priority-shortlist.csv --review-queue dataset-audit/oewn-sense-pos-private-review-queue.csv --summary dataset-audit/oewn-sense-pos-shortlist-impact-summary.json
+          python research/datasets/audit_oewn_sense_pos_shortlist_impact.py --shortlist dataset-audit/family-review-priority-shortlist.csv --review-queue dataset-audit/oewn-sense-pos-private-review-queue.csv --summary dataset-audit/oewn-sense-pos-shortlist-impact-summary.json --annotated-output dataset-audit/family-review-sense-pos-annotated.csv --clean-output dataset-audit/family-review-sense-pos-clean.csv --hold-output dataset-audit/family-review-sense-pos-hold.csv
       - name: Publish raw review materials to private Hugging Face repository
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}

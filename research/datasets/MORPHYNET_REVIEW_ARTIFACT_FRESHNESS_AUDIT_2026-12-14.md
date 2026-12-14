@@ -44,3 +44,10 @@ No candidate decision was entered. No vocabulary, family data, website, or `main
 ## Final count and scope reconciliation (2026-12-14)
 
 The versioned private publication in run `49275933779` resolves the artifact freshness question: 97 rows across 33 groups were regenerated from the pinned source, enriched with candidate and matched-anchor definitions, and published privately; aggregate-only public artifact `16745431337` was uploaded. The 76-row figure was a stale policy note and has been corrected in `research/datasets/FAMILY_REVIEW_DECISION_PROCESS_2026-12-14.md`. The remaining technical limitation is sense-level POS: OEWN relation extraction currently normalizes the linked lemmas and discards the target sense identifier/POS encoded in relation targets, so exact relation sense-POS agreement is not established. All 97 rows remain human-review-only; no decisions or imports were made.
+
+
+## Sense-level POS audit extension (2026-12-14)
+
+A new aggregate-only diagnostic was added in `research/datasets/audit_oewn_derivation_sense_pos.py`, with a focused test fixture and a workflow step. Unlike the prior lemma-pair/headword-POS comparison, it resolves the exact OEWN derivation source sense and target sense key, identifies which endpoint is the MorphyNet candidate, and compares that candidate-side OEWN sense POS with the candidate POS on the MorphyNet relation row. WordNet sense-key POS codes 1–5 are mapped to noun, verb, adjective, adverb, and adjective satellite. Both directed orientations are checked without losing candidate-endpoint identity.
+
+The script emits aggregate counts only; raw lexical forms and sense identifiers stay in memory. It is diagnostic only and does not alter the 97-row shortlist or any decisions. The implementation and test are committed on the research branch, but no successful workflow run or private-source aggregate output has yet been verified for this new step. Therefore the prior 97-row shortlist remains the baseline, and sense-level validation is still pending execution. See `docs/OEWN_DERIVATION_SENSE_POS_AUDIT_2026-12-14.md`.

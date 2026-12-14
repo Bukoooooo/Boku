@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-14  
 **Research branch:** `research/word-family-expansion-2026-12-09`  
-**Overall progress:** **69%**  
+**Overall progress:** **70%**  
 **Mode:** Dataset integration; manual word-family expansion is paused.
 
 ## Direction change and preservation
@@ -236,3 +236,16 @@ Review the 8 allomorph/spelling cases and 8 base-versus-affix cases against inde
 - Renamed the 563 non-metadata review items as **review cases**, not "true conflicts". The queue includes orthographic/allomorphic differences and compatible segmentation-depth differences, so the stronger term would overstate the evidence.
 - 15 records are pure role-metadata gaps; two additional records (`accused`, `democracy`) have partial role labels plus sequence/boundary differences and remain review items.
 - Updated the audit output field names and tests accordingly.
+
+
+## 2026-12-14: Same-count structural review checkpoint
+
+- Triaged all 29 same-segment-count structural differences:
+  - 12 compound-versus-prefix boundary cases;
+  - 10 Greek combining-form or deeper-analysis cases;
+  - 3 -man compound-versus-suffix cases;
+  - 3 trans- prefix-versus-base role cases;
+  - 1 partial-role-metadata plus inflectional-allomorph case (`accused`).
+- Per-word rationales are stored in `data/research/fixie_morphoseg_boku_same_count_review_2026-12-14.json`.
+- These remain provisional structural classifications; no family edge or source annotation is approved.
+- Overall dataset-integration progress: 70%.

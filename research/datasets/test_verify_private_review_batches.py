@@ -201,7 +201,7 @@ class VerifyPrivateBatchesTests(unittest.TestCase):
             path = directory / "batch-0001.jsonl"
             record = json.loads(path.read_text().splitlines()[0])
             record["review_group_hash"] = "b" * 64
-            path.write_text(json.dumps(record) + "\\n", encoding="utf-8")
+            path.write_text(json.dumps(record) + "\n", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "exactly match original"):
                 verify_batch_directory(directory, queue)
 
@@ -213,7 +213,7 @@ class VerifyPrivateBatchesTests(unittest.TestCase):
             path = directory / "batch-0001.jsonl"
             record = json.loads(path.read_text().splitlines()[0])
             record["review_group_hash"] = "not-a-hash"
-            path.write_text(json.dumps(record) + "\\n", encoding="utf-8")
+            path.write_text(json.dumps(record) + "\n", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "review-group digest"):
                 verify_batch_directory(directory)
 

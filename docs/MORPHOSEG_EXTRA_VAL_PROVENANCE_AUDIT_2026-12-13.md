@@ -52,3 +52,19 @@ These results show the historical file is not a simple copy or exact union of th
 5. A maintainer clarification is still useful to establish whether the historical split should remain available as a named legacy benchmark. It is no longer required to establish the file's provenance.
 
 No lexical rows were exported, no canonical split was changed and no production data was modified.
+
+
+## Re-run against the pinned Boku private snapshot (2026-12-14)
+
+The provenance audit was rerun against private snapshot `7251b0194967b607fb8126efce2d09b7c068e7ca` using the explicit current-versus-historical split policy.
+
+- Workflow: [49277597291](https://github.com/Bukoooooo/Boku/actions/runs/49277597291), successful.
+- Head SHA: `7e3a2a341f9f58730b37f73b6f086f405dc754bc`.
+- Aggregate artifact ID: `16748405037`; SHA-256: `ac1d49945bf2cf68de894c32e3a5afe4b77a626c18b699d5995bcc439f21f24c`.
+- Exactly one historical `val` candidate was found. It remains outside the current `train`, `validation`, `test` union.
+- The historical file is 28,398 rows and its SHA-256 remains `83324245b4bd2ff75a322132a7b2cc0a9b1de7f7ae365528827d0c5f0a71ffdb`, confirming the previously established upstream identity.
+- Exact (word, segments) row-hash overlap with the current official split union: 2,115 rows; 26,283 historical rows do not occur in the current split union.
+- At the unique-word level, 28,388 historical words were found; 997 are absent from current official splits, 2,119 have at least one exact segmentation match, and 25,272 shared words have no exact segmentation match. One word has both a matching and an alternate segmentation.
+- The pinned README mentions the word `val` but does not mention the extra filename. All five tracked files report the same private-snapshot commit as their last commit in the mirror.
+
+The audit uses only metadata, hashes, schemas and aggregate overlap counts. No lexical rows or segmentation strings are exported. The historical file remains research-only and excluded from current training, validation, test and production inputs.

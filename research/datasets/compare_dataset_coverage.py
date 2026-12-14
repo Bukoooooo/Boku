@@ -6,6 +6,7 @@ from collections import defaultdict
 from itertools import combinations
 from pathlib import Path
 from morphoseg_split_policy import CURRENT_SPLITS, HISTORICAL_SPLITS
+from dataset_comparison import compare_relation_sets, pairwise_set_overlaps
 import pyarrow.parquet as pq
 from huggingface_hub import hf_hub_download
 
@@ -106,17 +107,22 @@ for word, relatives in zip(table.column("word").to_pylist(), table.column("relat
 
 # MorphoSeg: use the tested policy to keep current splits and historical val separate.
 morphoseg_root = "MorphoSeg-English/MorphoSeg English/"
+morphoseg_split_sets = {}
 for split in CURRENT_SPLITS:
     path = morphoseg_root + split
     table = read_parquet(path, ["word"])
-    sets["morphoseg_current"].update(norm(x) for x in table.column("word").to_pylist() if norm(x))
+    split_words = {norm(x) for x in table.column("word").to_pylist() if norm(x)}
+    morphoseg_split_sets[split] = split_words
+    sets["morphoseg_current"].update(split_words)
 
 for split in HISTORICAL_SPLITS:
     path = morphoseg_root + split
     table = read_parquet(path, ["word"])
-    sets["morphoseg_historical_val"].update(
-        norm(x) for x in table.column("word").to_pylist() if norm(x)
-    )
+    historical_words = {norm(x) for x in table.column("word").to_pylist() if norm(x)}
+    morphoseg_split_sets[split] = historical_words
+    sets["morphoseg_historical_val"].update(historical_words)
+
+morphoseg_split_overlaps = pairwise_set_overlaps(morphoseg_split_sets)
 
 # MorphyNet: headerless base/derived/POS/affix/type rows.
 path = "MorphyNet/MorphyNet/eng.derivational.v1.tsv"
@@ -193,14 +199,20 @@ pairwise.sort(key=lambda x: (-x["intersection"], x["dataset_a"], x["dataset_b"])
 relation_pairs = {}
 for name, pairs in relations.items():
     relation_pairs[name] = len(pairs)
-morphynet_pairs = {tuple(sorted(p)) for p in relations.get("morphynet", set())}
-unimorph_deriv_pairs = {tuple(sorted(p)) for p in relations.get("unimorph_derivation", set())}
-relation_comparison = {
-    "morphynet_unique_directed_pairs": len(relations.get("morphynet", set())),
-    "unimorph_derivation_unique_directed_pairs": len(relations.get("unimorph_derivation", set())),
-    "morphynet_unimorph_derivation_undirected_overlap": len(morphynet_pairs & unimorph_deriv_pairs),
-    "note": "Linguabase family relation-pair matching is deferred to a streaming validator because relatives include broad etymological kin; lexical coverage is measured separately."
-}
+relation_comparison = compare_relation_sets(
+    relations.get("morphynet", set()),
+    relations.get("unimorph_derivation", set()),
+)
+relation_comparison["dataset_pair"] = "MorphyNet vs UniMorph English derivations"
+relation_comparison["lineage_warning"] = (
+    "The near-total pair overlap and identical unique-word cardinality indicate strong "
+    "redundancy. Treat these as non-independent evidence until upstream provenance is "
+    "verified; do not add their counts together."
+)
+relation_comparison["linguabase_note"] = (
+    "Linguabase relatives include broad etymological kin; lexical coverage is measured "
+    "separately and relation-pair matching remains deferred to a streaming validator."
+)
 report = {
     "generated_at_utc": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
     "source_revision": REVISION,
@@ -210,6 +222,7 @@ report = {
     "dataset_coverage": coverage,
     "top_pairwise_word_overlaps": pairwise[:30],
     "relation_comparison": relation_comparison,
+    "morphoseg_split_pairwise_overlaps": morphoseg_split_overlaps,
     "catvar_cluster_counts": cluster_counts,
     "unavailable": {
         "etymology_db": "The actual Etymology-DB relationship Parquet is not mirrored in the private HF folder; it is handled by the separate upstream-verified Etymology-DB audit and normalization workflow."
@@ -231,7 +244,12 @@ lines += ["", "## Largest pairwise word-set overlaps", "",
 for x in pairwise[:30]:
     lines.append(f"| {x['dataset_a']} | {x['dataset_b']} | {x['intersection']:,} | {x['jaccard_pct']}% |")
 lines += ["", "## Relation-pair comparison", "", json.dumps(relation_comparison, indent=2),
-          "", "## Known data gap", "", report["unavailable"]["etymology_db"], "",
+          "", "## MorphoSeg split overlap audit", "",
+          "| Split A | Split B | Shared unique words | Jaccard |",
+          "|---|---|---:|---:|"]
+for x in morphoseg_split_overlaps:
+    lines.append(f"| {x['set_a']} | {x['set_b']} | {x['intersection']:,} | {x['jaccard_pct']}% |")
+lines += ["", "## Known data gap", "", report["unavailable"]["etymology_db"], "",
           "This report measures lexical overlap, not semantic equivalence or relation correctness. Dataset lineage and relation types must be reviewed before merging."]
 (OUT / "coverage.md").write_text("\n".join(lines), encoding="utf-8")
 print(f"Compared {len(source_sets)} dataset word sets against {len(boku_words)} Boku vocabulary words.")

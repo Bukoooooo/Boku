@@ -231,6 +231,7 @@ for word, item in sorted(queue_by_word.items()):
 report = {
     "generated_at_utc": datetime.now(timezone.utc).isoformat(),
     "source_revision": REVISION, "target_word_count": len(TARGETS),
+    "morphoseg_row_locator_scheme": "one_based_global_parquet_row_number_per_split",
     "fixie": {
         "path": fixie_path, "target_rows": fixie_target_rows,
         "unique_target_words": len(fixie_words), "malformed_or_unaligned_rows": fixie_malformed,

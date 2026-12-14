@@ -686,7 +686,7 @@ def main() -> None:
     write_jsonl_gz(args.output_dir / "morphoseg_boku_case_variants.jsonl.gz", case_variants)
     write_jsonl_gz(args.output_dir / "morphoseg_boku_curated_family_segmentations.jsonl.gz", family_matched_records)
     (args.output_dir / "fixie_morphoseg_overlap_summary.json").write_text(
-        json.dumps(fixie_summary, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+        json.dumps(fixie_summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     write_jsonl_gz(args.output_dir / "fixie_morphoseg_word_comparisons.jsonl.gz", fixie_comparisons)
     (args.output_dir / "morphoseg_boku_curated_family_missing_forms.json").write_text(

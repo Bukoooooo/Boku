@@ -107,7 +107,7 @@ A hash-only Boku edge review queue was generated:
 ## Workflow and artifact
 
 - Successful final run: https://github.com/Bukoooooo/Boku/actions/runs/49242417421
-- Aggregate-only artifact: https://github.com/Bukoooooo/Boku/actions/runs/49241265365/artifacts/16730086584
+- Aggregate-only artifact: https://github.com/Bukoooooo/Boku/actions/runs/49242417421/artifacts/16730086584
 
 ## Next review tasks
 

@@ -112,7 +112,8 @@ class SourceManifestTests(unittest.TestCase):
             source=next(x for x in self.data["sources"] if x["id"]==sid)
             for field,expected in fields.items():
                 original=source[field]
-                source[field]=("0"*64 if "sha256" in field else
+                source[field]=({"tampered": True} if isinstance(expected,dict) else
+                               "0"*64 if "sha256" in field else
                                "0"*40 if "commit" in field else
                                "changed" if isinstance(expected,str) else expected+1)
                 self.assertTrue(any(

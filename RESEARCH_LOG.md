@@ -2120,3 +2120,7 @@ Added external evidence for dependent/different (-ent), impossible (assimilated 
 ## 2026-12-14: MorphoSeg underscore-encoding audit
 
 Added a source-wide audit of underscore-bearing `original_segments` and a regression test ensuring they remain opaque. 7,448 source rows contain such tokens; 209 Boku-matched forms are affected. Common tokens include `gen_ese_is`, `act_ion`, `see_th`, `strong_th`, `ad_opt`, `ad_rest`, and `grow_th`. The public dataset card does not define underscore semantics. All source tokens are preserved; no hidden sub-boundary is inferred. CI run 49216691217 passed with artifact 16718827931.
+
+## 2026-12-14: Boku three-source metadata-gap separation
+
+Refined the 578-row Fixie/MorphoSeg Boku queue into 563 substantive conflicts and 15 role-metadata gaps (14 partial labels, one no usable labels). The latter are no longer counted as linguistic disagreements. Dataset-wide, 5,560 segment_pos elements are null across 4,554 rows; Boku-matched MorphoSeg rows contain 91 null elements across 78 rows. All 578 queue rows are wiki_morph with no subcategory override. CI run 49217081582 passed with artifact 16718439448.

@@ -36,13 +36,25 @@ class OEWNSensePosShortlistImpactTests(unittest.TestCase):
             self.write(review, ["candidate_word", "source_word", "target_word", "candidate_pos", "review_reason"], [
                 {"candidate_word": "candidate", "source_word": "anchor", "target_word": "candidate", "candidate_pos": "N", "review_reason": "candidate_sense_pos_conflict"},
             ])
-            result = audit(shortlist, review)
+            annotated = root / "annotated.csv"
+            clean = root / "clean.csv"
+            hold = root / "hold.csv"
+            result = audit(shortlist, review, annotated, clean, hold)
             self.assertEqual(result["strict_shortlist_rows"], 3)
             self.assertEqual(result["shortlist_rows_with_oewn_matched_edges"], 2)
             self.assertEqual(result["shortlist_rows_without_oewn_matched_edges"], 1)
-            self.assertEqual(result["shortlist_rows_with_sense_pos_review_flags"], 1)
+            self.assertEqual(result["shortlist_rows_with_sense_pos_review_flags"], 2)
             self.assertEqual(result["shortlist_rows_without_sense_pos_review_flags"], 1)
-            self.assertEqual(result["flagged_shortlist_row_reason_counts"], {"candidate_sense_pos_conflict": 1})
+            self.assertEqual(result["flagged_shortlist_row_reason_counts"], {
+                "candidate_sense_pos_conflict": 1, "no_oewn_matched_edge": 1
+            })
+            with clean.open(encoding="utf-8", newline="") as handle:
+                clean_rows = list(csv.DictReader(handle))
+            with hold.open(encoding="utf-8", newline="") as handle:
+                hold_rows = list(csv.DictReader(handle))
+            self.assertEqual(len(clean_rows), 1)
+            self.assertEqual(len(hold_rows), 2)
+            self.assertTrue(all(row["sense_pos_review_status"] == "hold_for_sense_pos_review" for row in hold_rows))
             self.assertEqual(result["unique_candidates_with_sense_pos_review_flags"], 1)
             self.assertFalse(result["shortlist_modified"])
             self.assertFalse(result["automatic_import"])

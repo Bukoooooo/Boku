@@ -13,7 +13,10 @@
         "OSL 1.1 section 5 treats external network deployment of a derivative work as distribution, which may be relevant to a deployed Boku application; obtain qualified legal review before any such use.",
         "The CatVar README identifies embedded material from WordNet 1.6, Brown Corpus, ENGLEX, NOMLEX, LCS Verb Lexicon, and LDOCE. Their source-specific rights and compatibility with OSL 1.1 are not resolved by CatVar's top-level licence notice.",
         "CatVar includes WordNet 1.6-derived components, so overlap with Open English WordNet has shared WordNet lineage and is not independent validation.",
-        "Keep CatVar excluded from Boku imports and public deployment until both the OSL external-deployment issue and embedded-source rights are resolved."
+        "Keep CatVar excluded from Boku imports and public deployment until both the OSL external-deployment issue and embedded-source rights are resolved.",
+        "CatVar 2.1's main database carries source signatures; preserve them as lineage metadata, not as proof of a licence grant or exclusive source attribution.",
+        "The supplementary catvar2.prep.signed resource is an LCS-only verb-preposition database. The original CatVar paper explicitly keeps it separate because verb-preposition clusters are not typically morphological relations; do not import it as word-family or prefix/suffix evidence.",
+        "Keep main CatVar and the prep-verb supplement as separate source partitions. Do not conflate their cluster, pair, row or unique-word counts."
       ],
       "integration_status": "blocked_pending_osl_external_deployment_and_embedded_source_rights_review"
     },

@@ -70,6 +70,113 @@ def _linked_synsets(boku_words: set[str], entries: dict[str, Any]) -> dict[str, 
     return linked
 
 
+
+def _locator_hash(value: str) -> str:
+    return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+
+def build_boku_impact_review_queue(
+    boku_words: set[str],
+    official_entries: dict[str, Any],
+    private_entries: dict[str, Any],
+    official_synsets: dict[str, Any],
+    private_synsets: dict[str, Any],
+) -> dict[str, Any]:
+    """Build a locator/hash-only queue for Boku-scoped OEWN 2025/2026 changes."""
+    official_by_word: dict[str, dict[str, Any]] = defaultdict(dict)
+    private_by_word: dict[str, dict[str, Any]] = defaultdict(dict)
+    for key, record in official_entries.items():
+        lemma = _entry_lemma(key)
+        if lemma in boku_words:
+            official_by_word[lemma][key] = record
+    for key, record in private_entries.items():
+        lemma = _entry_lemma(key)
+        if lemma in boku_words:
+            private_by_word[lemma][key] = record
+
+    entry_rows = []
+    for word in sorted(set(official_by_word) | set(private_by_word)):
+        official = official_by_word.get(word, {})
+        private = private_by_word.get(word, {})
+        for key in sorted(set(official) | set(private)):
+            left = official.get(key)
+            right = private.get(key)
+            if left is not None and right is not None and canonical_hash(left) == canonical_hash(right):
+                continue
+            entry_rows.append({
+                "record_type": "entry",
+                "boku_term_locator_sha256": _locator_hash(word),
+                "entry_locator_sha256": _locator_hash(key),
+                "official_record_sha256": canonical_hash(left) if left is not None else None,
+                "private_record_sha256": canonical_hash(right) if right is not None else None,
+                "changed_field_paths": sorted(
+                    changed_field_paths(left, right) if left is not None and right is not None
+                    else {"record_presence"}
+                ),
+                "review_status": "needs_review",
+            })
+
+    official_links = _linked_synsets(boku_words, official_entries)
+    private_links = _linked_synsets(boku_words, private_entries)
+    linked_terms_by_synset: dict[str, set[str]] = defaultdict(set)
+    for word, ids in official_links.items():
+        for sid in ids:
+            linked_terms_by_synset[sid].add(word)
+    for word, ids in private_links.items():
+        for sid in ids:
+            linked_terms_by_synset[sid].add(word)
+
+    synset_rows = []
+    linked_ids = set(linked_terms_by_synset)
+    for sid in sorted(linked_ids):
+        left = official_synsets.get(sid)
+        right = private_synsets.get(sid)
+        if left is not None and right is not None and canonical_hash(left) == canonical_hash(right):
+            continue
+        synset_rows.append({
+            "record_type": "synset",
+            "synset_locator_sha256": _locator_hash(sid),
+            "linked_boku_term_locator_sha256s": sorted(
+                _locator_hash(word) for word in linked_terms_by_synset[sid]
+            ),
+            "official_record_sha256": canonical_hash(left) if left is not None else None,
+            "private_record_sha256": canonical_hash(right) if right is not None else None,
+            "changed_field_paths": sorted(
+                changed_field_paths(left, right) if left is not None and right is not None
+                else {"record_presence"}
+            ),
+            "review_status": "needs_review",
+        })
+
+    link_set_rows = []
+    for word in sorted(set(official_links) | set(private_links)):
+        official_ids = official_links.get(word, set())
+        private_ids = private_links.get(word, set())
+        if official_ids == private_ids:
+            continue
+        link_set_rows.append({
+            "record_type": "synset_link_set",
+            "boku_term_locator_sha256": _locator_hash(word),
+            "official_linked_synset_locator_sha256s": sorted(_locator_hash(sid) for sid in official_ids),
+            "private_linked_synset_locator_sha256s": sorted(_locator_hash(sid) for sid in private_ids),
+            "review_status": "needs_review",
+        })
+
+    return {
+        "schema_version": 1,
+        "policy": "locator_hash_only_no_lexical_forms_or_synset_identifiers",
+        "entry_review_rows": entry_rows,
+        "synset_review_rows": synset_rows,
+        "synset_link_set_review_rows": link_set_rows,
+        "summary": {
+            "entry_review_rows": len(entry_rows),
+            "synset_review_rows": len(synset_rows),
+            "synset_link_set_review_rows": len(link_set_rows),
+            "all_rows_need_review": True,
+        },
+    }
+
+
 def compare_boku_synsets(
     boku_words: set[str],
     official_entries: dict[str, Any],

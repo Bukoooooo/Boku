@@ -540,8 +540,8 @@ The complete priority build and tests passed in [workflow #38](https://github.co
 
 ## Compact curated-family human-review shortlist — 2026-12-14
 
-A decision template now contains **238 single-token source-only pairs linked to existing curated Boku families**:
-- 70 Etymology-DB-only pairs.
+A decision template now contains **233 single-token source-only pairs linked to existing curated Boku families**:
+- 65 Etymology-DB-only pairs.
 - 168 MorphyNet-only pairs.
 - Bound forms, multiword candidates, and vocabulary-only anchors are excluded from this compact shortlist; they remain in the full priority queues.
 
@@ -557,16 +557,16 @@ No candidate has been accepted. No automatic import, production vocabulary/famil
 The 238-row curated-family shortlist was cross-checked against the pinned Open English WordNet entries. Headword attestation, POS comparison, direct candidate/anchor derivation pairs, and direct candidate/curated-family-base pairs are reported separately.
 
 Aggregate evidence:
-- OEWN headword attestation: **91 / 238** rows.
+- OEWN headword attestation: **90 / 233** rows.
 - Direct OEWN derivation pair match: **32 / 238** rows.
 - Direct OEWN derivation link to a curated family base: **21 / 238** rows.
-- POS statuses: **57 match**, **25 partial match**, **5 mismatch**, **4 not comparable**, and **147 no OEWN headword**.
+- POS statuses: **57 match**, **25 partial match**, **5 mismatch**, **4 not comparable**, and **143 no OEWN headword**.
 
 Source-specific results:
-- Etymology-DB: 4 headword attestations, all with POS not comparable because Etymology-DB does not supply candidate POS; 66 rows have no OEWN headword. No direct OEWN derivation pair or curated-family-base relation was found in this source-only subset.
+- Etymology-DB: 3 headword attestations, all with POS not comparable because Etymology-DB does not supply candidate POS; 62 rows have no OEWN headword. No direct OEWN derivation pair or curated-family-base relation was found in this source-only subset.
 - MorphyNet: 57 full POS matches, 25 partial matches, 5 POS mismatches, and 81 candidates without an OEWN headword. It has 32 direct derivation-pair matches and 21 direct curated-family-base matches.
 
-The 238 rows are now ordered into evidence bands:
+The 233 rows are now ordered into evidence bands:
 | Evidence band | Rows |
 |---|---:|
 | Direct OEWN relation to curated family base + full POS match | 10 |
@@ -582,6 +582,9 @@ The 238 rows are now ordered into evidence bands:
 
 The first two bands contain **21 strongest relation-plus-POS review leads**. They are not automatic approvals. Even a direct OEWN relation can connect different senses or historical/lexical uses; each candidate still requires manual spelling, sense, direction, lexicalization, and learner-suitability review. A headword match alone only attests lexical presence.
 
-The evidence-ranked queue and all source artifacts passed in [workflow #44](https://github.com/Bukoooooo/Boku/actions/runs/49206938176). Artifact ID `16715013331`, SHA-256 `151432392cfa32cc7dc3fb4b07d7794378e951d728a3b37303f0dfe726c0f5fd`, contains the ranked 238-row CSV, OEWN cross-check, review template, source-only priority queues, and underlying audit metadata. The raw Etymology-DB and OEWN source payloads are not included.
+The evidence-ranked queue and all source artifacts passed in [workflow #64](https://github.com/Bukoooooo/Boku/actions/runs/49208448174). Artifact ID `16716070696`, SHA-256 `00181a0c8bee4a845a49064fb6f866f36f5ff10b6f889ef91b6f41b56cb3eed5`, contains the ranked 238-row CSV, OEWN cross-check, review template, source-only priority queues, and underlying audit metadata. The raw Etymology-DB and OEWN source payloads are not included.
 
 No human decisions have been entered. No automatic import or production change has occurred.
+
+
+The sense-evidence packet now joins the pinned entry shards to the companion POS-specific synset shards. It covers 233 review rows and 350 requested terms, finding 86 candidate terms, 116 anchors, and 39 family bases with OEWN entries. It contains 219 candidate sense records and 3,396 definition-bearing sense records across candidate/anchor/family-base evidence. The mirror provides no sense examples in these shards. The mirror dataset revision is pinned in the workflow; its upstream OEWN release label is not identified in the mirrored metadata, so the revision is reproducible but should not be mislabeled as a specific upstream annual release.

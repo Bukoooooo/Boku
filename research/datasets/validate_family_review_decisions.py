@@ -31,6 +31,10 @@ def read_rows(path: Path) -> list[dict[str, str]]:
 def validate_decisions(decision_path: Path, group_index_path: Path) -> dict:
     group_rows = read_rows(group_index_path)
     valid_bases = {row["family_base"] for row in group_rows}
+    valid_pairs = {
+        (row["family_base"].casefold(), row["candidate_word"].casefold())
+        for row in group_rows
+    }
     rows = read_rows(decision_path)
     errors = []
     seen = set()
@@ -48,6 +52,8 @@ def validate_decisions(decision_path: Path, group_index_path: Path) -> dict:
 
         if base not in valid_bases:
             errors.append({"line": line_number, "field": "family_base", "error": "family base is not in the current curated family index"})
+        if pair not in valid_pairs:
+            errors.append({"line": line_number, "field": "candidate_word", "error": "candidate is not linked to this family in the current review index"})
         if not word:
             errors.append({"line": line_number, "field": "candidate_word", "error": "candidate word is required"})
         if decision not in ALLOWED_DECISIONS:
@@ -73,12 +79,16 @@ def validate_decisions(decision_path: Path, group_index_path: Path) -> dict:
         flags = {x for x in row.get("morphology_review_flags", "").split(";") if x}
 
         if decision == "accept_derivational":
+            if any(ch.isspace() for ch in word):
+                errors.append({"line": line_number, "field": "review_decision", "error": "multiword candidates cannot be accepted into single-word family groups"})
             if accepted_base != base:
                 errors.append({"line": line_number, "field": "accepted_family_base", "error": "accepted family base must equal the reviewed family base"})
             if not evidence:
                 errors.append({"line": line_number, "field": "decision_evidence", "error": "acceptance requires explicit derivational evidence"})
             if flags.intersection(INFLECTION_FLAGS) and not (override and notes):
                 errors.append({"line": line_number, "field": "override_inflection_flag", "error": "possible inflection requires an explicit override and reviewer explanation"})
+            if "missing_pos_review" in flags and not notes:
+                errors.append({"line": line_number, "field": "reviewer_notes", "error": "missing POS requires reviewer explanation"})
             if row.get("oewn_pos_status") == "mismatch" and not notes:
                 errors.append({"line": line_number, "field": "reviewer_notes", "error": "OEWN POS mismatch requires reviewer explanation"})
         else:

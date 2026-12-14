@@ -131,7 +131,7 @@ class FamilyReviewDefinitionEnrichmentTests(unittest.TestCase):
             self.assertEqual(summary["family_base_rows_with_truncated_definition_context"], 2)
             self.assertIn("truncation totals", summary["definition_truncation_policy"])
             self.assertIn("explicitly labelled fallback", summary["candidate_pos_selection_policy"])
-            self.assertEqual(rows[0]["oewn_matched_anchor_words"], "act")
+            self.assertEqual(rows[0]["oewn_matched_anchor_words"], "act;action;activity;actor")
             candidate_context = json.loads(rows[0]["oewn_candidate_definitions"])
             anchor_context = json.loads(rows[0]["oewn_matched_anchor_definitions"])
             self.assertIn("the trait of being active", rows[0]["oewn_candidate_definitions"])

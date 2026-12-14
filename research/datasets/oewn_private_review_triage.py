@@ -427,20 +427,29 @@ def main():
     (out / "aggregate-triage.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     private_path = "review-queues/oewn-priority-review-2026-12-14.json"
     api = HfApi(token=token)
-    if api.file_exists(repo_id=REPO, repo_type="dataset", filename=private_path, revision=REVISION):
-        raise RuntimeError("Prioritized private review packet already exists; refusing to overwrite.")
     payload = (json.dumps(priority_packet, ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
     import hashlib
     digest = hashlib.sha256(payload).hexdigest()
-    upload = api.upload_file(
-        path_or_fileobj=io.BytesIO(payload),
-        path_in_repo=private_path,
-        repo_id=REPO,
-        repo_type="dataset",
-        revision=REVISION,
-        commit_message="Add prioritized private OEWN review packet",
-        token=token,
-    )
+    if api.file_exists(repo_id=REPO, repo_type="dataset", filename=private_path, revision=REVISION):
+        existing_path = hf_hub_download(
+            repo_id=REPO, repo_type="dataset", filename=private_path,
+            revision=REVISION, token=token, force_download=True,
+        )
+        if Path(existing_path).read_bytes() != payload:
+            raise RuntimeError("A different prioritized private review packet already exists; refusing to overwrite.")
+        upload = None
+        packet_status = "already_published_identical"
+    else:
+        upload = api.upload_file(
+            path_or_fileobj=io.BytesIO(payload),
+            path_in_repo=private_path,
+            repo_id=REPO,
+            repo_type="dataset",
+            revision=REVISION,
+            commit_message="Add prioritized private OEWN review packet",
+            token=token,
+        )
+        packet_status = "published"
     print(json.dumps({
         "status": "aggregate_triage_created",
         "total_rows": report["summary"]["total_rows"],
@@ -449,6 +458,7 @@ def main():
         "raw_queue_printed": False,
         "raw_rows_uploaded_as_artifact": False,
         "private_priority_packet": private_path,
+        "private_priority_packet_status": packet_status,
         "private_priority_items": priority_packet["summary"]["total_items"],
         "private_priority_categories": priority_packet["summary"]["by_category"],
         "private_priority_packet_sha256": digest,

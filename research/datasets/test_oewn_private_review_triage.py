@@ -1,5 +1,5 @@
 import unittest
-from research.datasets.oewn_private_review_triage import build_triage, endpoint_kind, endpoint_pos, compare_exemplifies_target_synsets, audit_inverse_pair_consistency
+from research.datasets.oewn_private_review_triage import build_triage, endpoint_kind, endpoint_pos, compare_exemplifies_target_synsets, audit_inverse_pair_consistency, audit_derivation_against_curated_families
 
 class PrivateReviewTriageTests(unittest.TestCase):
     def test_endpoint_classification(self):
@@ -71,6 +71,23 @@ class PrivateReviewTriageTests(unittest.TestCase):
         self.assertEqual(result["similar|removed|both_directions_present"], 1)
         self.assertEqual(result["similar|added|unique_pairs"], 1)
         self.assertEqual(result["similar|added|both_directions_present"], 0)
+
+    def test_derivation_crosscheck_matches_curated_family(self):
+        rows = [{
+            "relation_type":"derivation","change":"removed",
+            "source":{"record_id":"sense-a","associated_synset":{"members":["create"]}},
+            "target":{"record_id":"sense-b","associated_synset":{"members":["creation"]}},
+            "affected_boku_terms":["create"]
+        },{
+            "relation_type":"derivation","change":"removed",
+            "source":{"record_id":"sense-b","associated_synset":{"members":["creation"]}},
+            "target":{"record_id":"sense-a","associated_synset":{"members":["create"]}},
+            "affected_boku_terms":["create"]
+        }]
+        families = {"groups":[{"base":"create","words":["create","creation","creative"]}]}
+        result = audit_derivation_against_curated_families(rows, families)
+        self.assertEqual(result["counts"]["unique_derivation_pairs"], 1)
+        self.assertEqual(result["counts"]["pairs_matching_existing_curated_family"], 1)
 
     def test_non_pending_status_is_flagged(self):
         result = build_triage({"review_rows":[

@@ -52,7 +52,7 @@ test('Mobile Browse never substitutes WordCards for the compact word list', () =
 
 
 test('Browse tab opens the Browse view instead of rendering into a hidden panel', () => {
-  assert.match(browseTopics, /setTimeout\(\(\)=>showWordBrowse\(\),0\)/);
+  assert.match(browseTopics, /setTimeout\(\(\)=>\{[\s\S]*?showWordBrowse\(\);[\s\S]*?renderAlphabeticalBrowse\(\);[\s\S]*?\},0\)/);
   assert.match(html, /function showWordBrowse\(\)[\s\S]*?wordBrowsePanel'\)\.classList\.remove\('hidden'\)/);
 });
 

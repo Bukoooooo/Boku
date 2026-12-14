@@ -252,7 +252,7 @@ def audit_etymology_db(
         "source_version": SOURCE_VERSION,
         "source_sha256": sha256_file(source),
         "source_size_bytes": source.stat().st_size,
-        "english_language_values": sorted(english_codes),
+        "english_language_codes": sorted(english_codes),
         "english_language_names": sorted(english_names),
         "english_language_name": language_names.get("en", "unknown"),
         "total_relation_rows": total_rows,

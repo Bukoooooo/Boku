@@ -129,7 +129,11 @@ def audit(queue_path: Path, oewn_dir: Path, review_queue_path: Path | None = Non
         elif observed & expected:
             counts["candidate_pos_concordant_rows"] += 1
             comparable_counts["concordant"] += 1
-            review_reason = ""
+            if observed - expected:
+                counts["candidate_pos_mixed_sense_pos_rows"] += 1
+                review_reason = "candidate_sense_pos_mixed"
+            else:
+                review_reason = ""
         else:
             counts["candidate_pos_conflict_rows"] += 1
             comparable_counts["conflict"] += 1

@@ -1256,3 +1256,6 @@ The successful release-comparison workflow [49231867561](https://github.com/Buko
 - 100% remain `needs_review`.
 
 The queue contains only deterministic hashes, changed structural field paths, source pins and review statuses. It contains no lexical forms, raw synset IDs or source payloads. This completes technical preparation for a human OEWN 2026 migration review; it does not accept any change or authorize an upgrade. The 2025 baseline remains unchanged.
+
+
+The Boku OEWN review-queue artifact was independently rechecked after download: all 6,004 locator/record-hash fields are valid 64-character SHA-256 values, every row is still `needs_review`, and every entry/synset record row has a nonempty changed-field-path list. No raw lexical forms or synset IDs were found in the queue. The full dataset source/license audit [49231713393](https://github.com/Bukoooooo/Boku/actions/runs/49231713393) is also rerunning against the updated source register; its coverage and source/license tests have passed so far, with the final coverage comparison still in progress.

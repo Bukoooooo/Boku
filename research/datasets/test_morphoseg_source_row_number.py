@@ -1,7 +1,7 @@
 """Tests for MorphoSeg audit source-locator stability."""
 import unittest
 
-from research.datasets.audit_morphoseg_fixie_roles import source_row_number
+from research.datasets.morphoseg_audit_utils import source_row_number
 
 
 class MorphoSegSourceRowNumberTests(unittest.TestCase):

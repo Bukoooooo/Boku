@@ -61,7 +61,24 @@ jobs:
           ))
           PY
           )
-          python research/datasets/rank_morphynet_candidates.py --core-parquet "$LINGUABASE_CORE"
+          mkdir -p dataset-audit/oewn
+          python - <<'PY'
+          import os
+          import shutil
+          from pathlib import Path
+          from huggingface_hub import hf_hub_download
+          output = Path("dataset-audit/oewn")
+          for letter in "0abcdefghijklmnopqrstuvwxyz":
+              source = hf_hub_download(
+                  repo_id="Gwizdo/Boku-Datasets",
+                  repo_type="dataset",
+                  filename=f"Open-English-WordNet/entries-{letter}.json",
+                  revision="7251b0194967b607fb8126efce2d09b7c068e7ca",
+                  token=os.environ["HF_TOKEN"],
+              )
+              shutil.copyfile(source, output / f"entries-{letter}.json")
+          PY
+          python research/datasets/rank_morphynet_candidates.py --core-parquet "$LINGUABASE_CORE" --oewn-dir dataset-audit/oewn
       - name: Publish aggregate summary to job log
         run: |
           python - <<'PY'
@@ -87,6 +104,9 @@ jobs:
           group_index = summary["curated_family_group_index"]
           lines.extend([
               f"- Linguabase core matches (weak familiarity signal): {priority['linguabase_core_matches']:,} ({priority['linguabase_core_match_pct']}%)",
+              f"- Open English WordNet headword matches (lexical attestation only): {priority['oewn_headword_matches']:,} ({priority['oewn_headword_match_pct']}%)",
+              f"- OEWN-attested outside-core candidates: {priority['priority_band_counts'].get('oewn_attested_outside_core', 0):,}",
+              f"- No OEWN headword match: {priority['priority_band_counts'].get('no_oewn_headword_match', 0):,}",
               f"- Existing Boku family-link priority: {priority['priority_band_counts'].get('existing_boku_family_link', 0):,}",
               f"- Linguabase-core discovery priority: {priority['priority_band_counts'].get('linguabase_core_discovery', 0):,}",
               f"- Outside-core discovery priority: {priority['priority_band_counts'].get('outside_core_discovery', 0):,}",

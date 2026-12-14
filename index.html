@@ -2590,6 +2590,23 @@ body.blue-graphite .header-nav{border-color:rgba(203,213,225,.16)!important}
  body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-word-tile{min-height:38px;font-size:14px}
 }
 
+
+/* Reliable Browse list: native checkboxes use the existing delegated change handler. */
+#wordBrowsePanel #wordList{display:grid!important;grid-template-columns:1fr!important;gap:6px!important}
+#wordBrowsePanel #wordList .browse-selectable-word{display:flex!important;align-items:center;gap:12px;min-width:0;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+#wordBrowsePanel #wordList .browse-word-checkbox{display:inline-flex;align-items:center;gap:6px;flex:0 0 88px;min-height:36px;font-size:12px;font-weight:650;cursor:pointer}
+#wordBrowsePanel #wordList .browse-word-checkbox input{width:19px;height:19px;min-width:19px;min-height:19px;margin:0;accent-color:var(--accent);cursor:pointer}
+#wordBrowsePanel #wordList .browse-word-tile{flex:1;min-width:0;min-height:36px;padding:4px 6px;border:0;background:transparent;text-align:left;font-size:14px;font-weight:650}
+#wordBrowsePanel #wordList .browse-selectable-word.is-selected{background:color-mix(in srgb,var(--accent) 14%,var(--panel))!important;border-color:var(--accent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 25%,transparent)!important}
+#wordBrowsePanel #wordList .browse-selectable-word.is-selected .browse-word-tile{font-weight:800}
+@media(max-width:600px){
+ body.mobile-layout-101-active #wordBrowsePanel #wordList{grid-template-columns:1fr!important}
+ body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-selectable-word{display:flex!important;visibility:visible!important;opacity:1!important}
+ body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-word-checkbox{flex-basis:84px;min-height:42px}
+ body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-word-checkbox input{width:21px;height:21px}
+ body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-word-tile{display:block!important;visibility:visible!important;opacity:1!important;min-height:42px}
+}
+
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>

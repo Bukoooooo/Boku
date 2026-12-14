@@ -165,3 +165,19 @@ Verified by successful [workflow #49208625835](https://github.com/Bukoooooo/Boku
 The full test suite for the Etymology-DB pipeline passed, and the separate MorphyNet family-queue tests passed. The workflow artifact is ID `16715058662`, SHA-256 `cebddc0561bd749ba10fea23d7a0a95fa87879a7d52f155a1bc59a56ec228cb8`, expires 2026-12-28.
 
 This is a review-quality safeguard, not a linguistic rejection. Hyphenated forms may be legitimate lexical items, but they need separate compound/orthographic review before they can be linked as ordinary derivational family members.
+
+
+## OEWN adjective POS equivalence correction — 2026-12-14
+
+A second POS audit found that MorphyNet's `J` category was mapped to the set `{a, s}` and the previous comparison incorrectly required both OEWN labels to be present. In OEWN, `a` (adjective) and `s` (satellite adjective) are alternative realizations of the adjective category. The comparison now treats each source POS category as satisfied when any valid OEWN equivalent is present; additional OEWN POS values do not invalidate a match. If a candidate has multiple source POS categories, each category still needs at least one corresponding OEWN POS.
+
+The shared helper is used by both candidate ranking and source-only OEWN cross-checking, and by the curated-family group index. Regression tests cover `J` with `a`, `J` with `s`, mixed `J;N`, and genuinely partial `J;N` evidence. The Etymology audit workflow now also runs the shared ranking-helper tests.
+
+Verified in successful [workflow #49209382437](https://github.com/Bukoooooo/Boku/actions/runs/49209382437):
+- Compact review rows: 221.
+- Direct OEWN relation plus full POS: 32 rows (19 family-base links, 13 anchor-pair links), up from 21.
+- The 11 former partial-POS relation leads are now full matches.
+- 77 MorphyNet rows have a full POS match overall; 1 row remains partial because source POS is `N;V` while OEWN only attests `N`.
+- The source-only POS status counts are 77 full matches, 1 partial, 5 mismatches, 135 no OEWN headwords, and 3 not-comparable Etymology-DB rows.
+
+The remaining partial row is `believing`; it is not promoted into the 32 relation/full-POS set. The correction changes evidence classification only, not source relation records or production vocabulary.

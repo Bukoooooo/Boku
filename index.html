@@ -2778,6 +2778,17 @@ body.browse-view-active .header-search-row{display:none!important}
  body.layout-wireframe #wordBrowsePanel.desktop-browse-root #wordList.desktop-browse-results{grid-template-columns:minmax(0,1fr)!important}
 }
 </style>
+
+<style id="desktop-browse-word-only">
+@media(min-width:601px){
+ #wordBrowsePanel .desktop-browse-selection{display:none!important}
+ #wordBrowsePanel .desktop-browse-results-label{letter-spacing:.16em}
+ #wordBrowsePanel #wordList.browse-word-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;align-items:stretch}
+ #wordBrowsePanel #wordList .desktop-browse-word{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font-size:14px;font-weight:650;text-align:center;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+ #wordBrowsePanel #wordList .desktop-browse-word:hover{background:var(--panel2);border-color:var(--accent);transform:translateY(-1px)}
+ #wordBrowsePanel #wordList .desktop-browse-word:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+}
+</style>
 </head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
@@ -2835,7 +2846,7 @@ body.browse-view-active .header-search-row{display:none!important}
   <div class="desktop-browse-selection-copy"><strong>Build a word collection</strong><span><b id="collectionSelectionCount">0</b> selected</span></div>
   <div class="desktop-browse-selection-actions browse-selection-tools"><button type="button" id="collectionSelectPage">Select this page</button><button type="button" id="collectionClearSelection">Clear selection</button><button type="button" id="collectionAddSelected" class="primary browse-create-list" disabled>Create a list from selected words</button></div>
  </div>
- <div class="desktop-browse-results-heading"><p id="summary" aria-live="polite">Loading dictionary words…</p><span class="desktop-browse-results-label">WORDCARDS</span></div>
+ <div class="desktop-browse-results-heading"><p id="summary" aria-live="polite">Loading dictionary words…</p><span class="desktop-browse-results-label">WORDS</span></div>
  <select id="wireframeCategory" class="hidden" aria-hidden="true" tabindex="-1"><option value="all">All vocabulary</option><option value="1">Foundations</option><option value="2">Everyday</option><option value="3">Challenging</option><option value="4">Advanced</option><option value="5">Expert</option><option value="favorites">Favorites</option><option value="custom">My added words</option></select>
  <div id="wordList" class="desktop-browse-results browse-word-grid" aria-live="polite"></div>
  <nav id="wordPagination" class="desktop-browse-pagination browse-pagination pagination" aria-label="Dictionary pages"><button id="prevPage" type="button">← Previous</button><span id="pageInfo" aria-live="polite">Page 1 of 1</span><button id="nextPage" type="button">Next →</button></nav>

@@ -113,3 +113,23 @@ MorphoSeg annotation-level overlap is now being added to the audit. The current 
 The successful baseline audit is GitHub Actions run [#38](https://github.com/Bukoooooo/Boku/actions/runs/49191370976). The directed relation and split-overlap audit is run [#39](https://github.com/Bukoooooo/Boku/actions/runs/49191819784). Later runs add the source/license register checks and the final split-integrity report.
 
 **Safety boundary:** This work is confined to the research branch. It does not modify `main`, the deployed website, or the production vocabulary dataset.
+
+
+## Source-aware MorphyNet family candidate pipeline (implementation milestone)
+
+A review-only candidate queue generator has been added:
+
+- `research/datasets/morphynet_family_queue.py`
+- `research/datasets/test_morphynet_family_queue.py`
+- `research/datasets/MORPHYNET_FAMILY_QUEUE_SPEC_2026-12-14.md`
+- `.github/workflows/morphynet-family-queue-tests.yml`
+
+The parser uses the official six-column English MorphyNet derivational format: source word, target word, source POS, target POS, morpheme, and prefix/suffix type. It preserves direction and original POS labels. It does not infer POS, normalize relation direction, add inflections, or edit production data.
+
+The queue compares the endpoints against Boku vocabulary and curated-family membership separately. Existing vocabulary entries can therefore be proposed for family-link review without being mislabeled as new words. New lexical candidates and already-present vocabulary family-link candidates receive different statuses. Multiword candidates are retained for manual review. Malformed rows, self-relations, and unknown affix types are counted rather than silently accepted.
+
+Every queued row carries MorphyNet source identity, CC BY-SA 3.0, upstream URL, paper citation, and warnings that UniMorph derivations and Fixie are not independent corroborating sources. A JSON summary explicitly records that automatic import is disabled and production files are unchanged.
+
+CI initially caught an escaped-tab delimiter bug in the new parser. The parser and fixture were corrected, then the failed job was rerun against the updated research branch. GitHub Actions run [#1](https://github.com/Bukoooooo/Boku/actions/runs/49193431327) passed on its rerun; both unit tests succeeded. This is a useful guardrail: the first CI failure was fixed before proceeding.
+
+**Important status:** the parser and tests are implemented, but the full private-mirror candidate queue has not yet been generated. No candidate count or word additions are claimed at this stage. The next step is a controlled, attribution-preserving workflow run against the pinned private-mirror snapshot, with the candidate CSV retained as a review artifact and aggregate counts in the job summary. No production vocabulary, family JSON, main branch, or deployed website has been modified.

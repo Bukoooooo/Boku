@@ -60,3 +60,15 @@ Historical relations such as `borrowed_from`, `inherited_from`, and `cognate_of`
 ## Snapshot-count discrepancy to resolve during acquisition
 
 The upstream repository's README download section describes 4.2+ million relationships, 2.0+ million terms, and 3,300+ languages/dialects, while the repository's About metadata describes 3.8 million entries, 1.8 million terms, and 2,900 languages. The release page identifies the December 2023 snapshot as tag `2023-12` at commit `35bf42b`. Treat the published counts as approximate and inconsistent metadata, not as expected row-count assertions. The acquisition audit must calculate exact row, term, language, and relation-type counts from the pinned file itself and preserve the discrepancy in its provenance report.
+
+
+## Acquisition status — blocked by upstream download access
+
+The streaming audit implementation and synthetic tests are now in the research branch:
+- \`research/datasets/audit_etymology_db.py\`
+- \`research/datasets/test_audit_etymology_db.py\`
+- \`.github/workflows/etymology-db-source-audit.yml\`
+
+The workflow attempts the official README CSV share link, verifies the gzip payload, downloads the language-code map at pinned upstream commit \`35bf42b\`, and then creates an attributed English-English Boku crosswalk. The first download attempt failed because the OneDrive share API returned HTTP 401 and the short-link fallback returned HTTP 403 from the GitHub Actions runner. The CSV was therefore not acquired, and the parser has not yet been run against the real 4.2M-row source.
+
+Do not treat the synthetic test fixture as real dataset coverage. The actual Etymology-DB relation counts, English coverage, relation-type counts, and Boku overlap remain unknown until the official CSV or Parquet file is accessible. The workflow is retained for a future retry; no third-party mirror has been substituted and no Etymology-DB rows have been imported.

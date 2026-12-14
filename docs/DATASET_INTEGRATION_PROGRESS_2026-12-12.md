@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-14  
 **Research branch:** `research/word-family-expansion-2026-12-09`  
-**Overall progress:** **61%**  
+**Overall progress:** **62%**  
 **Mode:** Dataset integration; manual word-family expansion is paused.
 
 ## Direction change and preservation
@@ -132,3 +132,13 @@ Review the 8 allomorph/spelling cases and 8 base-versus-affix cases against inde
 - Etymonline derives `strengthen` from `strength + -en`; MorphoSeg's `strong_th` remains an unresolved source encoding.
 - Source references and per-word evidence notes are attached to the triage JSON. All records remain `needs_review`.
 - Overall dataset-integration progress: 61%.
+
+
+## 2026-12-14: External evidence for boundary and reanalysis cases
+
+- Added independent lexical/spelling evidence for the 8 base-versus-affix and 4 prefix/root reanalysis groups.
+- Confirmed support for `depend + -ent`, `differ + -ent`, `possible + -ity`, `train + -ing`, and the irregular/inflectional classification of `known` and `varied`.
+- Clarified that `information`/`informed` and `irresponsible`/`responsibility` can be represented at immediate English and deeper etymological levels; avoid flattening those into one edge.
+- `usage` and `variation` remain unresolved as immediate English derivations despite historical relationships to `use` and `vary`.
+- Evidence URLs and per-word notes are stored in the conflict-triage JSON. All records remain unreviewed.
+- Overall dataset-integration progress: 62%.

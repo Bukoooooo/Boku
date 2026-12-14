@@ -6,7 +6,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import requests
 from huggingface_hub import HfApi, hf_hub_download
-from oewn_relation_diff import compare_graphs, extract_graphs, relation_source_overlap, sense_target_resolution, summarize_boku_scope
+from oewn_relation_diff import build_boku_edge_review_queue, compare_graphs, extract_graphs, relation_source_overlap, sense_target_resolution, summarize_boku_scope
 
 HF_REPO="Gwizdo/Boku-Datasets"
 HF_REVISION="7251b0194967b607fb8126efce2d09b7c068e7ca"
@@ -74,6 +74,7 @@ def main():
     vocab=json.loads(Path("vocabulary.json").read_text(encoding="utf-8"))
     words={" ".join(row[0].casefold().replace("_"," ").split()) for row in vocab}
     scope=summarize_boku_scope(words,private_entries,official_entries,private,official)
+    edge_queue=build_boku_edge_review_queue(words,private_entries,official_entries,private,official)
     report={
       "policy":"aggregate_counts_and_sha256_locators_only_no_words_or_raw_record_ids",
       "private_release":{"revision":HF_REVISION,"entry_records":len(private_entries),"synset_records":len(private_synsets)},
@@ -89,10 +90,13 @@ def main():
         "boku_vocabulary":relation_source_overlap(private_entries,official_entries,"exemplifies",words)
       },
       "boku_scoped_relation_impact":scope,
+      "boku_relation_edge_review_queue_summary":edge_queue["summary"],
       "raw_lexical_forms_or_record_identifiers_exported":False,
       "interpretation":"A relation edge is a directed (record ID, relation field, target ID) triple. Synset and sense edges are counted separately. Inverse relation directions are retained, not collapsed."
     }
     out=Path("oewn-relation-diff");out.mkdir(exist_ok=True)
     (out/"relation-diff.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+    (out/"boku-relation-edge-review-queue.json").write_text(json.dumps(edge_queue,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(report,indent=2))
+    print(json.dumps({"boku_relation_edge_review_queue_summary":edge_queue["summary"]},indent=2))
 if __name__=="__main__": main()

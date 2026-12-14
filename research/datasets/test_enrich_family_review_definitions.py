@@ -84,8 +84,16 @@ class FamilyReviewDefinitionEnrichmentTests(unittest.TestCase):
             self.assertEqual(rows[0]["review_priority_order"], "1")
             self.assertEqual(rows[1]["candidate_word"], "acceptability")
             self.assertEqual(rows[0]["oewn_matched_anchor_words"], "act")
+            candidate_context = json.loads(rows[0]["oewn_candidate_definitions"])
+            anchor_context = json.loads(rows[0]["oewn_matched_anchor_definitions"])
             self.assertIn("the trait of being active", rows[0]["oewn_candidate_definitions"])
             self.assertIn("a deed or action", rows[0]["oewn_matched_anchor_definitions"])
+            self.assertEqual(candidate_context[0]["synset_id"], "synset3")
+            self.assertEqual(candidate_context[0]["sense_key"], "1:07:00::")
+            self.assertEqual(candidate_context[0]["lemma"], "activeness")
+            self.assertEqual(anchor_context[0]["definitions"][0]["synset_id"], "synset1")
+            self.assertIn("synset-linked sense context", summary["warning"])
+            self.assertIn("sense_locator_policy", summary)
             self.assertFalse(summary["automatic_import"])
 
 

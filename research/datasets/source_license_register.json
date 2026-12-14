@@ -33,13 +33,21 @@
       "data_license": "CC BY-SA 3.0",
       "code_license": "Apache License 2.0",
       "upstream": "https://github.com/droher/etymology-db",
-      "evidence": "Mirrored README separates data and code licenses.",
+      "evidence": "Upstream README and pinned 2023-12 GitHub release identify the data as CC BY-SA 3.0 and code as Apache 2.0. Official release asset etymology.csv.gz was acquired for a research-only audit: 143,436,769 bytes; SHA-256 e36eba331b73075fd74c8281b96eb3b31bebc510dad091ddeb815453a49d594d; upstream source commit 35bf42b83b5911e7778e3ed0d0837dc9d12537f9.",
       "conditions": [
         "Data requires share-alike compliance and attribution.",
         "Code license does not replace the data license."
       ],
-      "integration_status": "data_unavailable_in_mirror",
-      "mirror_limitation": "Only wiktionary_codes.csv is present in the private mirror; it contains language-code mappings, not etymology relations."
+      "integration_status": "official_snapshot_acquired_research_only",
+      "mirror_limitation": "The pinned private mirror contains only wiktionary_codes.csv; the relation export was acquired separately from the official upstream GitHub release for ephemeral research audit. The raw archive is not committed to Boku.",
+      "snapshot": {
+        "release_tag": "2023-12",
+        "generated": "2023-12-05",
+        "upstream_commit": "35bf42b83b5911e7778e3ed0d0837dc9d12537f9",
+        "asset_url": "https://github.com/droher/etymology-db/releases/download/2023-12/etymology.csv.gz",
+        "size_bytes": 143436769,
+        "sha256": "e36eba331b73075fd74c8281b96eb3b31bebc510dad091ddeb815453a49d594d"
+      }
     },
     "Linguabase": {
       "license": "CC0 1.0 Universal",

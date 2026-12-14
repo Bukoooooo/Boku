@@ -2690,7 +2690,61 @@ body.browse-view-active .header-search-row{display:none!important}
  }
 }
 
-</style></head>
+</style>
+<style id="desktop-browse-rebuild-styles">
+@media(min-width:601px){
+ #wordBrowsePanel.desktop-browse-root{display:block!important;width:min(1380px,100%);min-width:0;margin:22px auto 40px;padding:0 0 28px;background:transparent;border:0;overflow:visible}
+ #wordBrowsePanel.desktop-browse-root.hidden{display:none!important}
+ #wordBrowsePanel.desktop-browse-root #wordToolbar{display:block!important;margin:0 0 16px;padding:0;background:transparent;border:0}
+ #wordBrowsePanel .desktop-browse-search{padding:24px 26px 18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,var(--panel),var(--panel2));box-shadow:0 12px 32px rgba(0,0,0,.12)}
+ #wordBrowsePanel .desktop-browse-search-copy{margin-bottom:18px}
+ #wordBrowsePanel .desktop-browse-eyebrow{display:block;margin-bottom:7px;color:var(--accent);font-size:10px;font-weight:850;letter-spacing:.18em}
+ #wordBrowsePanel .desktop-browse-search-copy h2{margin:0;color:var(--text);font-size:clamp(25px,3vw,34px);letter-spacing:-.035em}
+ #wordBrowsePanel .desktop-browse-search-copy p{margin:6px 0 0;color:var(--muted);font-size:13px}
+ #wordBrowsePanel .desktop-browse-search-controls{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:12px;align-items:end}
+ #wordBrowsePanel .desktop-browse-searchbox{display:flex;align-items:center;gap:12px;min-width:0;min-height:52px;padding:0 15px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--muted);font-size:23px}
+ #wordBrowsePanel .desktop-browse-searchbox:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 17%,transparent)}
+ #wordBrowsePanel .desktop-browse-searchbox input{width:100%;min-width:0;min-height:48px;padding:0;border:0;outline:0;background:transparent;color:var(--text);font-size:15px;box-shadow:none}
+ #wordBrowsePanel .desktop-browse-filter{display:grid;gap:5px;color:var(--muted);font-size:11px;font-weight:700}
+ #wordBrowsePanel .desktop-browse-filter select{width:100%;min-height:52px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font-size:13px}
+ #wordBrowsePanel .desktop-browse-alphabet{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
+ #wordBrowsePanel .desktop-browse-alphabet button{flex:1;min-width:0;min-height:36px;padding:4px 2px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);font-size:12px;font-weight:750}
+ #wordBrowsePanel .desktop-browse-alphabet button:hover:not(:disabled){background:var(--panel);border-color:var(--line);color:var(--text)}
+ #wordBrowsePanel .desktop-browse-alphabet button.active{background:var(--accent);border-color:var(--accent);color:#111827}
+ #wordBrowsePanel .desktop-browse-alphabet button:disabled{opacity:.2;cursor:not-allowed}
+ #wordBrowsePanel .desktop-browse-selection{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 12px;padding:12px 15px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+ #wordBrowsePanel .desktop-browse-selection-copy{display:flex;align-items:center;gap:14px;min-width:0}
+ #wordBrowsePanel .desktop-browse-selection-copy strong{font-size:13px}
+ #wordBrowsePanel .desktop-browse-selection-copy span{color:var(--muted);font-size:12px}
+ #wordBrowsePanel .desktop-browse-selection-copy b{color:var(--text);font-variant-numeric:tabular-nums}
+ #wordBrowsePanel .desktop-browse-selection-actions{display:flex;align-items:center;gap:7px}
+ #wordBrowsePanel .desktop-browse-selection-actions button{min-height:35px;padding:6px 11px;font-size:12px}
+ #wordBrowsePanel .desktop-browse-results-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 2px 10px}
+ #wordBrowsePanel .desktop-browse-results-heading p{margin:0;color:var(--muted);font-size:12px}
+ #wordBrowsePanel .desktop-browse-results-label{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.14em}
+ #wordBrowsePanel .desktop-browse-results{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:12px;width:100%;min-width:0;margin:0}
+ #wordBrowsePanel .desktop-browse-result{display:flex;flex-direction:column;gap:7px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:border-color .16s,background .16s}
+ #wordBrowsePanel .desktop-browse-result:focus-within{border-color:var(--accent)}
+ #wordBrowsePanel .desktop-browse-result.is-selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--panel))}
+ #wordBrowsePanel .desktop-browse-result-select{display:flex;align-items:center;gap:7px;min-height:22px;padding:0 3px;color:var(--muted);font-size:11px;font-weight:650;cursor:pointer}
+ #wordBrowsePanel .desktop-browse-result-select input{width:16px;height:16px;min-height:16px;margin:0;accent-color:var(--accent)}
+ #wordBrowsePanel .desktop-browse-result .word-card{width:100%;height:100%;min-width:0;margin:0}
+ #wordBrowsePanel .desktop-browse-empty{grid-column:1/-1;padding:34px 20px;border:1px dashed var(--line);border-radius:14px;background:var(--panel);text-align:center}
+ #wordBrowsePanel .desktop-browse-empty strong{display:block;margin-bottom:5px;color:var(--text);font-size:16px}
+ #wordBrowsePanel .desktop-browse-empty p{margin:0;color:var(--muted);font-size:13px}
+ #wordBrowsePanel .desktop-browse-pagination{display:flex;align-items:center;justify-content:center;gap:16px;margin:18px 0 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+ #wordBrowsePanel .desktop-browse-pagination button{min-width:112px;min-height:38px;padding:7px 13px}
+ #wordBrowsePanel .desktop-browse-pagination button:disabled{opacity:.35;cursor:not-allowed}
+ #wordBrowsePanel .desktop-browse-pagination span{min-width:100px;color:var(--muted);font-size:12px;text-align:center;font-variant-numeric:tabular-nums}
+}
+@media(min-width:601px) and (max-width:980px){
+ #wordBrowsePanel .desktop-browse-results{grid-template-columns:minmax(0,1fr)}
+ #wordBrowsePanel .desktop-browse-search-controls{grid-template-columns:minmax(0,1fr) 190px}
+ #wordBrowsePanel .desktop-browse-alphabet{gap:1px}
+ #wordBrowsePanel .desktop-browse-alphabet button{font-size:11px}
+}
+</style>
+</head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>
 <button id="settingsToggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="headerControls"><span class="settings-icon" aria-hidden="true">⚙</span><span>Settings</span></button><div id="settingsBackdrop" class="settings-backdrop hidden"></div><section id="headerControls" class="header-controls hidden" aria-label="Settings">
@@ -2732,30 +2786,25 @@ body.browse-view-active .header-search-row{display:none!important}
  <div class="word-history-heading"><strong>Viewing History</strong><span id="wordHistoryHint">Previous WordCards appear here</span></div>
  <div id="wordHistoryList" class="word-history-list"><p class="word-history-empty">Words you open will appear here, newest first.</p></div><div class="word-history-actions"><button type="button" id="toggleWordHistory" class="hidden">Show all history</button></div>
 </section>
-</div></div><section id="wordBrowsePanel" class="word-browse-panel hidden" aria-label="Browse dictionary">
-<section id="wordToolbar" class="toolbar separated hidden" aria-label="Browse search controls">
-<section id="wordSearchField" class="browse-search-section" aria-label="Search and filter vocabulary">
- <div class="browse-search-heading"><label for="search">Search words</label><span id="browseTitle">Browse all words</span></div>
- <div class="browse-search-combined">
-  <input id="search" type="search" placeholder="Search the dictionary..." autocomplete="off" enterkeyhint="search" aria-label="Search dictionary words">
-  <select id="filter" aria-label="Choose vocabulary category">
-   <option value="all">All categories</option><option value="favorites">★ Favorites</option><option value="1">Foundations</option><option value="2">Everyday</option><option value="3">Challenging</option><option value="4">Advanced</option><option value="5">Expert</option><option value="custom">My added words</option>
-  </select>
+</div></div><section id="wordBrowsePanel" class="word-browse-panel desktop-browse-root hidden" aria-label="Browse dictionary">
+ <section id="wordToolbar" class="desktop-browse-toolbar hidden" aria-label="Browse search controls">
+  <div id="wordSearchField" class="desktop-browse-search">
+   <div class="desktop-browse-search-copy"><span class="desktop-browse-eyebrow">THE DICTIONARY</span><h2 id="browseTitle">Explore the words</h2><p>Search the dictionary or browse alphabetically.</p></div>
+   <div class="desktop-browse-search-controls">
+    <label class="desktop-browse-searchbox" for="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search any word..." autocomplete="off" enterkeyhint="search" aria-label="Search dictionary words"></label>
+    <label class="desktop-browse-filter"><span>Collection</span><select id="filter" aria-label="Filter dictionary words"><option value="all">All words</option><option value="favorites">★ Favorites</option><option value="1">Foundations</option><option value="2">Everyday</option><option value="3">Challenging</option><option value="4">Advanced</option><option value="5">Expert</option><option value="custom">My added words</option></select></label>
+   </div>
+   <nav id="browseAlphabet" class="desktop-browse-alphabet" aria-label="Browse by first letter"></nav>
+  </div>
+ </section>
+ <div class="desktop-browse-selection">
+  <div class="desktop-browse-selection-copy"><strong>Build a word collection</strong><span><b id="collectionSelectionCount">0</b> selected</span></div>
+  <div class="desktop-browse-selection-actions"><button type="button" id="collectionSelectPage">Select this page</button><button type="button" id="collectionClearSelection">Clear selection</button><button type="button" id="collectionAddSelected" class="primary" disabled>Create collection</button></div>
  </div>
- <nav id="browseAlphabet" class="browse-alphabet" aria-label="Filter words by first letter"></nav>
-</section>
-</section>
-<div class="browse-create-list-area">
- <button type="button" id="collectionAddSelected" class="primary browse-create-list" disabled>Create a list from selected words</button>
- <div class="browse-selection-tools"><strong><span id="collectionSelectionCount">0</span> words selected</strong><button type="button" id="collectionClearSelection">Clear selection</button><button type="button" id="collectionSelectPage" class="hidden">Select page</button></div>
-</div>
-<div class="summary" id="summary" aria-live="polite"></div>
-<select id="wireframeCategory" class="hidden" aria-hidden="true" tabindex="-1"><option value="all">All vocabulary</option><option value="1">Foundations</option><option value="2">Everyday</option><option value="3">Challenging</option><option value="4">Advanced</option><option value="5">Expert</option><option value="favorites">Favorites</option><option value="custom">My added words</option></select>
-<nav id="wordPagination" class="pagination browse-pagination" aria-label="Vocabulary pages">
- <button id="prevPage" type="button">← Previous</button><span id="pageInfo" class="small" aria-live="polite"></span><button id="nextPage" type="button">Next →</button>
-</nav>
-<div id="wordList" class="browse-word-grid"></div>
-</section>
+ <div class="desktop-browse-results-heading"><p id="summary" aria-live="polite">Loading dictionary words…</p><span class="desktop-browse-results-label">WORDCARDS</span></div>
+ <select id="wireframeCategory" class="hidden" aria-hidden="true" tabindex="-1"><option value="all">All vocabulary</option><option value="1">Foundations</option><option value="2">Everyday</option><option value="3">Challenging</option><option value="4">Advanced</option><option value="5">Expert</option><option value="favorites">Favorites</option><option value="custom">My added words</option></select>
+ <div id="wordList" class="desktop-browse-results" aria-live="polite"></div>
+ <nav id="wordPagination" class="desktop-browse-pagination" aria-label="Dictionary pages"><button id="prevPage" type="button">← Previous</button><span id="pageInfo" aria-live="polite">Page 1 of 1</span><button id="nextPage" type="button">Next →</button></nav>
 </section>
 <section id="topicsSection" class="hidden">
  <div class="lesson-panel topic-explorer">
@@ -5135,7 +5184,7 @@ const partOverrides=saved.partOverrides||{};
 let customCollections=Array.isArray(saved.customCollections)?saved.customCollections.filter(c=>c&&typeof c.id==='string'&&typeof c.name==='string'&&Array.isArray(c.words)).map(c=>({id:c.id,name:c.name,words:[...new Set(c.words.map(normalizeWordKey).filter(Boolean))]})):[];
 let collectionSelection=new Set();let collectionPickerWords=[];let activeCollectionId=null;
 // Explicit bridge for the separate Browse script and offline/mobile rendering.
-window.BokuBrowseBridge={get words(){return words},get favorites(){return favorites},get collectionSelection(){return collectionSelection},get esc(){return esc}};
+window.BokuBrowseBridge={get words(){return words},get favorites(){return favorites},get collectionSelection(){return collectionSelection},get esc(){return esc},renderCard(word){return renderWordCard(word)},bindCardActions(container){bindWordCardActions(container)},openWord(spelling){openWordCard(spelling,true)},updateSelection(){updateCollectionSelection()},normalizeWordKey(value){return normalizeWordKey(value)},showMainTab(which){showMainTab(which)}};
 let highlightPartsDefault=Boolean(saved.highlightPartsDefault);
 
 
@@ -5459,33 +5508,10 @@ function openWordCard(target,fromBrowseList){
 }
 function openFamilyWord(target,fromBrowseList){openWordCard(target,fromBrowseList);}
 let wordView='home';
-function showWordHome(){wordView='home';$('wordHomeView').classList.remove('hidden');$('wordToolbar').classList.add('hidden');$('wordBrowsePanel').classList.add('hidden');$('tabWords').classList.add('active');$('tabBrowse').classList.remove('active');window.scrollTo({top:0,behavior:'smooth'});}
-function showWordBrowse(){showMainTab('words');wordView='browse';$('wordHomeView').classList.add('hidden');$('wordToolbar').classList.remove('hidden');$('wordBrowsePanel').classList.remove('hidden');$('tabWords').classList.remove('active');$('tabBrowse').classList.add('active');render();window.scrollTo({top:0,behavior:'smooth'});}
-let activeBrowseLetter='';
-const browseAlphabetLetters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-function renderBrowseAlphabet(base){
- const nav=$('browseAlphabet');if(!nav)return;
- const counts=new Map();
- base.forEach(w=>{const letter=String(w.word||'').charAt(0).toLocaleUpperCase('en-US');if(/^[A-Z]$/.test(letter))counts.set(letter,(counts.get(letter)||0)+1)});
- if(activeBrowseLetter&&!counts.has(activeBrowseLetter))activeBrowseLetter='';
- nav.innerHTML='<button type="button" data-browse-letter="" class="alphabet-all '+(!activeBrowseLetter?'active':'')+'" aria-pressed="'+(!activeBrowseLetter)+'">All</button>'+
-  browseAlphabetLetters.map(letter=>'<button type="button" data-browse-letter="'+letter+'" '+(counts.has(letter)?'':'disabled')+' class="'+(activeBrowseLetter===letter?'active':'')+'" aria-label="'+letter+', '+(counts.get(letter)||0)+' words" aria-pressed="'+(activeBrowseLetter===letter)+'">'+letter+'</button>').join('');
-}
-function render(){
- const q=$('search').value.trim().toLowerCase(),f=$('filter').value,browsing=wordView==='browse'||document.body.classList.contains('layout-wireframe');$('wordBrowsePanel').classList.toggle('hidden',!browsing);
- if(browsing){
-  const base=words.filter(w=>(!q||w.word.toLowerCase().includes(q))&&(f==='all'||(f==='favorites'?favorites.has(BokuWordCard.favoriteKey(w.word)):(f==='custom'?w.custom:!w.custom&&w.group===+f))));
-  renderBrowseAlphabet(base);
-  const list=activeBrowseLetter?base.filter(w=>w.word.toLocaleUpperCase('en-US').startsWith(activeBrowseLetter)):base;
-  const pageCount=Math.max(1,Math.ceil(list.length/WORDS_PER_PAGE));currentPage=Math.min(currentPage,pageCount-1);
-  const start=currentPage*WORDS_PER_PAGE,end=Math.min(start+WORDS_PER_PAGE,list.length),pageItems=list.slice(start,end),names={all:'All words',favorites:'Favorites',custom:'My added words',1:'Foundations',2:'Everyday',3:'Challenging',4:'Advanced',5:'Expert'};
-  $('browseTitle').textContent=q?'Search results for "'+$('search').value.trim()+'"':(f==='all'?'Browse all words':'Category: '+names[f]);
-  $('summary').textContent=list.length?('Showing '+(start+1)+'–'+end+' of '+list.length.toLocaleString()+' matching words'+(activeBrowseLetter?' · '+activeBrowseLetter+' words':'')+' · '+base.length.toLocaleString()+' match your filters · '+words.length.toLocaleString()+' total'):('No matching words'+(activeBrowseLetter?' beginning with '+activeBrowseLetter:'')+' · '+base.length.toLocaleString()+' match your filters · '+words.length.toLocaleString()+' total');
-  $('wordList').innerHTML=pageItems.map(w=>{const card=renderWordCard(w);const checked=collectionSelection.has(normalizeWordKey(w.word));return card.replace('<div class="word-head">','<label class="collection-select"><input type="checkbox" data-collection-select="'+esc(normalizeWordKey(w.word))+'" '+(checked?'checked':'')+'> Select</label><div class="word-head">')}).join('')||'<p class="muted">No words match this filter.</p>';updateCollectionSelection();$('pageInfo').textContent='Page '+(currentPage+1)+' of '+pageCount;$('prevPage').disabled=currentPage===0;$('nextPage').disabled=currentPage>=pageCount-1;bindWordCardActions($('wordList'));
-  $('collectionSelectPage').classList.toggle('hidden',pageItems.length===0);
- }else{$('summary').textContent='';$('wordList').innerHTML='';$('pageInfo').textContent='';$('browseAlphabet').innerHTML='';$('collectionSelectPage').classList.add('hidden')}
- renderSelectedWord();renderWordHistory();
-}
+function showWordHome(){wordView='home';$('wordHomeView').classList.remove('hidden');$('wordToolbar').classList.add('hidden');$('wordBrowsePanel').classList.add('hidden');$('tabWords').classList.add('active');$('tabBrowse').classList.remove('active');window.dispatchEvent(new Event('boku:word-home'));window.scrollTo({top:0,behavior:'smooth'});}
+function showWordBrowse(){showMainTab('words');wordView='browse';$('wordHomeView').classList.add('hidden');$('wordToolbar').classList.remove('hidden');$('wordBrowsePanel').classList.remove('hidden');$('tabWords').classList.remove('active');$('tabBrowse').classList.add('active');render();window.dispatchEvent(new Event('boku:desktop-browse-open'));window.scrollTo({top:0,behavior:'smooth'});}
+function render(){renderSelectedWord();renderWordHistory();window.dispatchEvent(new Event('boku:app-render'));}
+
 function bindWordCardActions(container){
  if(!container)return;
  // Bind the tiny morphology letter directly after each card render.
@@ -5565,7 +5591,7 @@ function check(id,card){
 }
 function editChunks(id){const w=resolveWordRecord(id);if(!w||w.pendingFamily)return;const current=w.chunks.join('|');const answer=prompt(`Edit the chunks for "${w.word}". Separate chunks with |\\nExample: Bea|Uti|Ful`,current);if(answer===null)return;const parts=answer.split('|').map(x=>x.trim()).filter(Boolean);if(!parts.length||parts.join('').toLowerCase()!==w.word.toLowerCase()){alert('The chunks must join together to spell the word exactly.');return}if(w.custom){const item=custom.find(x=>x.word===w.word);item.chunks=parts}else{chunkEdits[w.word]=parts.join('|')}persist();location.reload()}
 $('toggleWordHistory').onclick=()=>{showAllWordHistory=!showAllWordHistory;renderWordHistory()};
-$('search').oninput=()=>{currentPage=0;activeBrowseLetter='';if($('search').value.trim()&&wordView!=='browse')showWordBrowse();else if(!$('search').value.trim()&&$('filter').value==='all'&&wordView==='browse')showWordHome();else render()};$('filter').onchange=()=>{currentPage=0;activeBrowseLetter='';if($('filter').value!=='all'&&wordView!=='browse')showWordBrowse();else if($('filter').value==='all'&&!$('search').value.trim()&&wordView==='browse')showWordHome();else render()};$('browseAlphabet').addEventListener('click',event=>{if(window.matchMedia&&window.matchMedia('(max-width:600px)').matches)return;const button=event.target.closest('[data-browse-letter]');if(!button||button.disabled)return;activeBrowseLetter=button.dataset.browseLetter||'';currentPage=0;render()});$('tabBrowse').onclick=showWordBrowse;$('tabTopics').onclick=()=>showMainTab('topics');document.querySelectorAll('[data-home-category]').forEach(b=>b.onclick=()=>{$('filter').value=b.dataset.homeCategory;$('search').value='';currentPage=0;showWordBrowse()});
+$('tabBrowse').onclick=showWordBrowse;$('tabTopics').onclick=()=>showMainTab('topics');document.querySelectorAll('[data-home-category]').forEach(b=>b.onclick=()=>{$('filter').value=b.dataset.homeCategory;$('search').value='';currentPage=0;showWordBrowse()});
 function setSettingsOpen(opening){const panel=$('headerControls'),backdrop=$('settingsBackdrop');panel.classList.toggle('hidden',!opening);backdrop.classList.toggle('hidden',!opening);document.body.classList.toggle('settings-open',opening);$('settingsToggle').setAttribute('aria-expanded',String(opening));}
 $('settingsToggle').onclick=()=>setSettingsOpen($('headerControls').classList.contains('hidden'));
 $('settingsClose').onclick=()=>setSettingsOpen(false);
@@ -6011,6 +6037,7 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 
+<script src="./desktop-browse.js"></script>
 <script src="./browse-topics.js"></script>
 <script src="./novel-library.js"></script>
 

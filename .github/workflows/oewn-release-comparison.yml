@@ -9,6 +9,7 @@ on:
       - "research/datasets/compare_oewn_release.py"
       - "research/datasets/oewn_vocabulary_impact.py"
       - "research/datasets/test_oewn_vocabulary_impact.py"
+      - "vocabulary.json"
       - ".github/workflows/oewn-release-comparison.yml"
 
 permissions:

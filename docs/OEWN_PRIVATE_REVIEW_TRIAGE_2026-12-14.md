@@ -13,6 +13,14 @@ Generated from the private Hugging Face review packet. This public report contai
 | Synset-level | 246 |
 | All pending review | true |
 
+## Prioritized private reviewer packet
+
+- Total items: 81
+- new_derivation_candidate: 58
+- relation_schema_exception: 4
+- unmatched_exemplifies_source_sense: 19
+- All decisions blank and pending: true
+
 ## Relation schema review flags
 
 - similar|unexpected_pos_pair|v->v: 4

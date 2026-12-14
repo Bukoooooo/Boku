@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-12  
 **Research branch:** `research/word-family-expansion-2026-12-09`  
-**Overall progress:** **52%**  
+**Overall progress:** **56%**  
 **Mode:** Dataset integration; manual word-family expansion is paused.
 
 ## Direction change and preservation
@@ -18,15 +18,15 @@
 | Task | Status | Progress |
 |---|---|---:|
 | 1. Pause manual family investigations and preserve findings | Automatic push trigger paused; one pre-existing run remains in progress | 90% |
-| 2. Inspect all three datasets and documentation | MorphyNet and Fixie inspected; MorphoSeg pinned revision, split schema and row-level audit pipeline prepared; full Parquet execution pending | 85% |
+| 2. Inspect all three datasets and documentation | MorphyNet, Fixie and all 364,153 declared MorphoSeg rows inspected; v7 revision and split manifest verified | 95% |
 | 3. Audit licensing and attribution | Declared licences and attribution requirements recorded; combined-release compatibility review remains | 70% |
-| 4. Analyse formats, coverage, quality and limitations | MorphyNet and Fixie profiled; MorphoSeg pinned schema and reproducible Parquet audit implemented; row-level results pending | 68% |
-| 5. Compare with Boku vocabulary, families and morphology data | MorphyNet exact join complete; Fixie comparison complete in part; MorphoSeg-to-Boku audit code and export pipeline prepared, execution pending | 72% |
-| 6. Identify overlap, missing data, conflicts and unsupported relations | MorphyNet anomalies and Fixie/MorphyNet class conflicts recorded; MorphoSeg source-quality flags recorded, row-level cross-source comparisons pending | 60% |
-| 7. Design safe combination and deduplication | Initial normalized model and merge rules drafted; row-preserving candidate sidecar generated | 45% |
-| 8. Preserve attribution and evidence per relationship | Source manifest and row-level source provenance committed; Fixie/MorphoSeg row IDs pending | 60% |
+| 4. Analyse formats, coverage, quality and limitations | MorphyNet, Fixie and MorphoSeg profiled; Parquet quality, label and alignment anomalies quantified | 80% |
+| 5. Compare with Boku vocabulary, families and morphology data | MorphyNet exact join complete; MorphoSeg exact vocabulary and curated-family joins complete; full Fixie/MorphoSeg relation comparison remains | 80% |
+| 6. Identify overlap, missing data, conflicts and unsupported relations | MorphoSeg coverage gaps, capitalization-only variants, role-label and alignment anomalies quantified; cross-source conflict review pending | 75% |
+| 7. Design safe combination and deduplication | MorphoSeg source assertions are schema-valid and preserve raw rows, lineage and unresolved segmentation; cross-source merge rules pending | 55% |
+| 8. Preserve attribution and evidence per relationship | MorphoSeg assertions include source IDs, revision, hashes, CC BY-SA attribution and upstream lineage; Fixie row-level join pending | 80% |
 | 9. Produce integration plan and validation pipeline | Research-only MorphoSeg Parquet validator, Boku overlap audit, unit tests and isolated Actions workflow added; execution pending | 50% |
-| 10. Keep uncertain relationships in review queue | 3,441 MorphyNet candidate rows stored as unreviewed; 571 Boku coverage gaps stored separately | 35% |
+| 10. Keep uncertain relationships in review queue | 3,441 MorphyNet rows and 9,440 MorphoSeg segmentation assertions remain unreviewed; no production edges approved | 55% |
 
 ## Completed findings
 
@@ -68,3 +68,19 @@ Complete MorphoSeg row-level parsing and cross-dataset overlap analysis before a
 - The unlisted `val-00000-of-00001.parquet` remains excluded. No segmentations are converted into derivation edges; no vocabulary, metadata, family membership, learner-facing data, production graph, or `main` content is changed.
 - The workflow is enabled. A new run has not yet been observed in the available Actions run listing, so Parquet row-level metrics and CI test results remain pending. Do not mark this task complete until a successful artifact is inspected.
 - Overall dataset-integration progress: 52%.
+
+## 2026-12-14: MorphoSeg full row-level integration milestone
+
+- Completed a pinned v7 parse of all 364,153 declared rows across train (291,315), validation (36,417), and test (36,421). All three SHA-256 hashes and row counts passed. The unlisted extra `val` file remains excluded.
+- Exact normalized vocabulary join: 8,687 of 10,865 Boku forms found (79.95%); 2,178 not found. The matched rows comprise 9,440 source assertions.
+- Curated family comparison: 155 of 188 active family forms found (82.45%) across 40 groups; 33 missing forms are stored in `data/research/morphoseg_boku_curated_family_missing_forms_2026-12-14.json`.
+- Corrected capitalization-only duplicate handling: zero structurally distinct competing segmentations; 683 capitalization-only variant groups; 11 exact duplicate rows.
+- Source-quality scan: all 364,153 `segment_roles` values are null; `segment_pos` contains segment-role labels rather than lexical POS; 20 rows have a segment_pos/segments length mismatch and 969 have an original_segments/segments length mismatch. In Boku-matched rows, one record has each mismatch.
+- All 9,440 Boku-matched records were exported as source-attributed segmentation assertions and passed `schemas/dataset-morphology-source-assertion.schema.json` validation. All remain unreviewed and unresolved; no derivational edges are inferred.
+- Persistent outputs: `data/research/morphoseg_boku_overlap_summary_2026-12-14.json`, `data/research/morphoseg_boku_curated_family_missing_forms_2026-12-14.json`, and `docs/MORPHOSEG_BOKU_INTEGRATION_AUDIT_2026-12-14.md`.
+- CI: workflow run `49215357358` passed unit tests, pinned downloads, data audit and schema validation. Artifact ID `16717624782`.
+- Overall dataset-integration progress: 56%.
+
+## Updated next checkpoint
+
+Compare MorphoSeg against Fixie at word and segmentation level, retaining the declared upstream lineage and avoiding double-counting correlated evidence. Then review the 33 curated-family coverage gaps and the source alignment anomalies. No production import is authorized.

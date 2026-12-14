@@ -141,8 +141,11 @@ def build_queue(source: Path, known_words: set[str], family_words: set[str], fam
                     continue
                 seen.add(key)
                 multiword = bool(re.search(r"\s", candidate_norm))
+                hyphenated = any(character in candidate_norm for character in "-‐‑‒–—")
                 if multiword:
                     status = "manual_review_multiword"
+                elif hyphenated:
+                    status = "manual_review_hyphenated_compound"
                 elif candidate_norm in known_words:
                     status = "already_in_vocabulary_family_review"
                 else:
@@ -174,6 +177,8 @@ def build_queue(source: Path, known_words: set[str], family_words: set[str], fam
                 counts["morphology_flag:" + morphology_flag] += 1
                 if multiword:
                     counts["multiword_candidates"] += 1
+                if hyphenated:
+                    counts["hyphenated_compound_candidates"] += 1
                 if not source_pos or not target_pos:
                     counts["missing_pos_candidates"] += 1
     return dict(sorted(counts.items()))

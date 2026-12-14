@@ -308,6 +308,29 @@ def publish_private_review_guide(api, token):
     )
     return {"path": path, "status": "published", "sha256": digest, "commit_url": getattr(result, "commit_url", None)}
 
+def validate_review_decisions(packet):
+    allowed = {"accept", "reject", "defer", "needs_more_evidence"}
+    issues = []
+    for index, item in enumerate(packet.get("review_items", [])):
+        decision = item.get("review_decision")
+        if decision is None:
+            if item.get("review_status") != "needs_review":
+                issues.append({"item_index": index, "issue": "blank_decision_requires_needs_review_status"})
+            continue
+        if decision not in allowed:
+            issues.append({"item_index": index, "issue": "unsupported_decision"})
+            continue
+        notes = item.get("review_notes")
+        if not isinstance(notes, str) or not notes.strip():
+            issues.append({"item_index": index, "issue": "decision_requires_rationale"})
+        if decision == "accept":
+            refs = item.get("evidence_refs")
+            if not isinstance(refs, list) or not any(isinstance(x, str) and x.strip() for x in refs):
+                issues.append({"item_index": index, "issue": "accept_requires_evidence_refs"})
+            if not item.get("reviewer") or not item.get("reviewed_at"):
+                issues.append({"item_index": index, "issue": "accept_requires_reviewer_and_date"})
+    return {"valid": not issues, "item_count": len(packet.get("review_items", [])), "issue_count": len(issues), "issues": issues}
+
 def build_triage(queue):
     rows = queue.get("review_rows", [])
     dimensions = {
@@ -398,6 +421,9 @@ def main():
     family_data = json.loads(Path("word-families.json").read_text(encoding="utf-8"))
     report["derivation_family_crosscheck"] = audit_derivation_against_curated_families(queue.get("review_rows", []), family_data)
     priority_packet = build_priority_review_packet(queue.get("review_rows", []), family_data)
+    decision_validation = validate_review_decisions(priority_packet)
+    if not decision_validation["valid"]:
+        raise RuntimeError("Generated private review packet failed decision validation.")
     report["priority_review_summary"] = priority_packet["summary"]
     out = Path("oewn-private-review-triage")
     out.mkdir(exist_ok=True)
@@ -485,6 +511,7 @@ def main():
         "private_priority_packet": private_path,
         "private_priority_packet_status": packet_status,
         "private_priority_items": priority_packet["summary"]["total_items"],
+        "private_priority_decision_validation": {k: v for k, v in decision_validation.items() if k != "issues"},
         "private_priority_categories": priority_packet["summary"]["by_category"],
         "private_priority_packet_sha256": digest,
         "private_priority_packet_commit_url": getattr(upload, "commit_url", None),

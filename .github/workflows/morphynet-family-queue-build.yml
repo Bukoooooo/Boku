@@ -21,6 +21,8 @@ on:
       - "research/datasets/test_validate_oewn_sense_pos_review_decisions.py"
       - "research/datasets/audit_oewn_sense_pos_shortlist_impact.py"
       - "research/datasets/test_audit_oewn_sense_pos_shortlist_impact.py"
+      - "research/datasets/audit_family_shortlist_evidence_quality.py"
+      - "research/datasets/test_audit_family_shortlist_evidence_quality.py"
       - "vocabulary.json"
       - "word-families.json"
       - ".github/workflows/morphynet-family-queue-build.yml"
@@ -133,6 +135,8 @@ jobs:
           python research/datasets/validate_oewn_sense_pos_review_decisions.py --queue dataset-audit/oewn-sense-pos-private-review-queue.csv --decisions dataset-audit/oewn-sense-pos-private-review-queue.csv --summary dataset-audit/oewn-sense-pos-review-validation-summary.json
           python -m unittest discover -s research/datasets -p 'test_audit_oewn_sense_pos_shortlist_impact.py' -v
           python research/datasets/audit_oewn_sense_pos_shortlist_impact.py --shortlist dataset-audit/family-review-priority-shortlist.csv --review-queue dataset-audit/oewn-sense-pos-private-review-queue.csv --summary dataset-audit/oewn-sense-pos-shortlist-impact-summary.json --annotated-output dataset-audit/family-review-sense-pos-annotated.csv --clean-output dataset-audit/family-review-sense-pos-clean.csv --hold-output dataset-audit/family-review-sense-pos-hold.csv
+          python -m unittest discover -s research/datasets -p 'test_audit_family_shortlist_evidence_quality.py' -v
+          python research/datasets/audit_family_shortlist_evidence_quality.py --shortlist dataset-audit/family-review-priority-shortlist-with-definitions.csv --sense-pos-clean dataset-audit/family-review-sense-pos-clean.csv --summary dataset-audit/family-review-evidence-quality-summary.json
       - name: Publish raw review materials to private Hugging Face repository
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
@@ -201,6 +205,7 @@ jobs:
             dataset-audit/oewn-derivation-sense-pos-summary.json
             dataset-audit/oewn-sense-pos-review-validation-summary.json
             dataset-audit/oewn-sense-pos-shortlist-impact-summary.json
+            dataset-audit/family-review-evidence-quality-summary.json
             research/datasets/family_review_decision_schema.json
           retention-days: 30
           if-no-files-found: error

@@ -82,3 +82,17 @@ The public artifact was independently opened and checked: it contains only aggre
 A separate validator and regression suite now check any future decisions against the private queue. It rejects duplicate or out-of-queue row locators, unsupported dispositions/reasons, incomplete reviewer metadata, non-UTC or impossible timestamps, and missing rationale. It allows a partially completed queue while reporting remaining pending rows. It never makes or applies decisions.
 
 Workflow [49290982273](https://github.com/Bukoooooo/Boku/actions/runs/49290982273) passed the validator tests and ran the validator against the current private queue. Public aggregate validation artifact `oewn-sense-pos-review-validation-summary.json` reports: 922 queue rows, 922 decision records, 0 completed decisions, 922 pending, 0 rows missing a decision record, and `validation_status: valid`. The public artifact `16753517912` (8,034 bytes; SHA-256 `32e5ce3c0000098a5e50ae731a9e6194a709425732181aa836146fa098ff24d9`) was inspected and contains aggregate summaries only. The decision validator and test are `research/datasets/validate_oewn_sense_pos_review_decisions.py` and `research/datasets/test_validate_oewn_sense_pos_review_decisions.py`.
+
+
+## Aggregate prioritization profile for the private queue (2026-12-14)
+
+The audit now distinguishes clean concordance from mixed-sense cases and reports category-only workload statistics. The verified artifact from workflow [49291758458](https://github.com/Bukoooooo/Boku/actions/runs/49291758458), artifact `16753048087` (8,158 bytes; SHA-256 `6f73b96e75b83211425ac162f8c66bbf5b674ab36ec8ff3de9d34eaaaa2a833b`), reports:
+- 6,882 clean POS-concordant rows.
+- 32 mixed rows with at least one compatible and one conflicting candidate sense POS.
+- 877 rows with POS conflict and no compatible candidate sense.
+- 13 rows with unmapped candidate POS.
+- 922 private review rows spanning 805 unique candidate words and 784 unique relation pairs.
+- Candidate POS categories: N 459, J 223, V 203, R 24, U 13.
+- All 922 review rows are suffix relations; 418 are source-to-target and 504 target-to-source.
+
+The 6,914 "at least one compatible sense" total equals 6,882 clean + 32 mixed. The mixed 32 remain in the private review queue. The category breakdown contains no words or sense locators and is included in the aggregate-only public summary. Decision validation remains valid with 922 pending and zero decisions entered.

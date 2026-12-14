@@ -73,6 +73,7 @@ class FamilyReviewTemplateTests(unittest.TestCase):
             with priority_output.open(encoding="utf-8", newline="") as handle:
                 priority_rows = list(csv.DictReader(handle))
             self.assertEqual(priority["template_rows"], 1)
+            self.assertEqual(priority["family_group_count"], 1)
             self.assertEqual(priority_rows[0]["family_base"], "act")
 
 

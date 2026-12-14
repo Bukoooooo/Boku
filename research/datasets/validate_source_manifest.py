@@ -65,7 +65,7 @@ EXPECTED_UPSTREAM_IDENTITIES={
    "row_level_source_flag_available":False,
    "exact_historical_release_used_by_morphynet":"not proven; v2.0 is a strong historical candidate because its 8.1 million-pair scale matches the paper"
   }],
-  "public_distribution_gate":"Do not import the English derivation file into Boku until the CogNet CC BY-NC-SA 4.0 compatibility and Boku's non-commercial status are reviewed. Non-commercial use may be possible under CogNet terms; commercial use is not cleared. MorphyNet's six-column derivation rows do not provide a documented per-row enrichment/source marker, so affected rows cannot currently be isolated."
+  "public_distribution_gate":"Do not import the English derivation file into Boku until the CogNet CC BY-NC-SA 4.0 compatibility and Boku's non-commercial status are reviewed. Non-commercial use may be possible under CogNet terms; commercial use is not cleared. MorphyNet's six-column derivation rows do not provide a documented per-row CogNet-enrichment/source marker, so affected rows cannot currently be isolated."
  },
  "unimorph":{
   "upstream_repository":"https://github.com/unimorph/eng",

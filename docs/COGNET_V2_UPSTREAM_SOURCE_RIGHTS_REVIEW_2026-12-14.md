@@ -332,3 +332,8 @@ The two historical Git blobs for eng/eng.derivational.v1.tsv were retrieved by t
 This is an exact release-to-release TSV comparison, not a linguistic validation or a classification of why individual rows changed. It does not establish which additions are new Wiktionary extraction, CogNet derivation enrichment, correction, deduplication, or other processing. The paper's 2021 Table 3 count of 200,365 is not equal to either Git snapshot's row count, so the paper table and repository commit snapshots remain unreconciled. The later current README count of 225,131 matches the coverage-upgrade commit row count.
 
 This result provides a concrete target for the missing build provenance: the authors' build process should explain the 50,286 additions, 11,244 removals, initial duplicate cleanup, and the paper-to-repository count difference. Do not attribute any of these deltas to CogNet enrichment without row-level provenance or a reproducible rebuild. LIC-07 remains open; no licence or production status changes.
+
+
+## English TSV revision delta: prefix/suffix breakdown (2026-12-14)
+
+The exact-line additions/removals were further grouped by the released TSV's own final type column, using unique complete rows only. Of 50,286 added rows, 35,893 are labelled suffix and 14,393 prefix. Of 11,244 removed rows, 7,099 are labelled suffix and 4,145 prefix. These are descriptive counts of the file's existing type field only. They do not explain why a row changed, validate its morphology, or identify CogNet-derived entries. No lexical payload was included in the report. LIC-07 remains open; do not attribute these changes to any upstream source or enrichment stage without reproducible provenance.

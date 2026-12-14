@@ -179,7 +179,8 @@
         "The exact CogNet release used by the MorphyNet build is not proven; the pinned v2.0 archive is a strong historical candidate, not a definitive build input.",
         "The English derivation file has no documented per-row enrichment/source marker. Do not include it in Boku until the licensing scope and the app's non-commercial status are clarified; commercial use is not cleared.",
         "The MorphyNet inflection file uses a separate inflection-enrichment method; the CogNet dependency described in the paper concerns derivation enrichment.",
-        "MorphyNet's derivation enrichment uses CogNet cognate evidence; CogNet is separately licensed CC BY-NC-SA 4.0. The exact historical CogNet release is not proven, but v2.0 is a strong historical candidate. Do not assume MorphyNet's top-level CC BY-SA 3.0 notice clears the CogNet-enriched component."
+        "MorphyNet's derivation enrichment uses CogNet cognate evidence; CogNet is separately licensed CC BY-NC-SA 4.0. The exact historical CogNet release is not proven, but v2.0 is a strong historical candidate. Do not assume MorphyNet's top-level CC BY-SA 3.0 notice clears the CogNet-enriched component.",
+        "The paper's 3% English enrichment effect is a paper-era aggregate increase, not the share of current English derivation rows known to depend on CogNet. The pinned snapshot has no row-level enrichment marker; do not estimate or label affected rows by multiplying current row counts by 3%."
       ],
       "integration_status": "review_required",
       "redundancy_warning": "In the 2026-12-14 private snapshot audit, all 222,638 unique directed pairs in UniMorph's English derivations export were present in MorphyNet; MorphyNet had one additional unique directed pair. Treat as non-independent exports and never add their counts together.",
@@ -193,12 +194,15 @@
           "archive_git_blob_sha": "b09638b53749e78a643859e8aad63eb7970efe3d",
           "license": "CC BY-NC-SA 4.0",
           "role": "Cognate evidence for MorphyNet derivation enrichment",
-          "paper_reported_english_enrichment": "3% (not a row count)",
+          "paper_reported_english_enrichment": "3% (aggregate increase reported in the 2021 paper; not a row count or the fraction of current rows with CogNet provenance)",
           "row_level_source_flag_available": false,
-          "exact_historical_release_used_by_morphynet": "not proven; v2.0 is a strong historical candidate because its 8.1 million-pair scale matches the paper"
+          "exact_historical_release_used_by_morphynet": "not proven; v2.0 is a strong historical candidate because its 8.1 million-pair scale matches the paper",
+          "row_level_provenance_marker_available": false,
+          "affected_english_rows_isolatable": false,
+          "version_scope_caveat": "The 2021 paper reports 200,365 English derivational entries and a 3% enrichment effect; the current upstream README and pinned Boku snapshot report 225,131 English derivational entries. Do not project the paper percentage onto the later snapshot or infer which rows are CogNet-enriched."
         }
       },
-      "public_distribution_gate": "Do not import the English derivation file into Boku until the CogNet CC BY-NC-SA 4.0 compatibility and Boku's non-commercial status are reviewed. Non-commercial use may be possible under CogNet terms; commercial use is not cleared. The six-column derivation file has no documented per-row enrichment/source marker, so affected rows cannot currently be isolated.",
+      "public_distribution_gate": "Do not import or publicly deploy the English derivation file until qualified review resolves the CogNet CC BY-NC-SA 4.0 dependency, exact historical CogNet release, and Boku's intended use. The 2021 paper's 3% English enrichment effect is not a row-level fraction; the six-column file has no documented per-row enrichment marker, so affected rows cannot currently be isolated.",
       "cognet_dependency": {
         "version": "v2.0",
         "upstream": "https://github.com/kbatsuren/CogNet",

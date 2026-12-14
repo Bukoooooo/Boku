@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from rank_morphynet_candidates import inspect_oewn_schema, load_oewn_pos_map, load_oewn_words, rank_candidates
+from rank_morphynet_candidates import inspect_oewn_schema, load_oewn_derivation_pairs, load_oewn_pos_map, load_oewn_words, rank_candidates
 
 
 class CandidateRankingTests(unittest.TestCase):
@@ -18,6 +18,17 @@ class CandidateRankingTests(unittest.TestCase):
             self.assertEqual(summary["files_inspected"], 1)
             self.assertEqual(summary["possible_pos_field_names"], {})
             self.assertFalse(summary["raw_lexical_values_emitted"])
+
+    def test_oewn_derivation_pairs_are_extracted_from_sense_links(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "entries-t.json").write_text(
+                '{"teacher":{"n":{"sense":[{"id":"teacher%1:18:00::","derivation":["teach%2:32:00::"]}]}}}',
+                encoding="utf-8",
+            )
+            pairs, counts = load_oewn_derivation_pairs(root)
+            self.assertIn(("teacher", "teach"), pairs)
+            self.assertEqual(counts["unique_directed_pairs"], 1)
 
     def test_oewn_pos_map_reads_pos_buckets(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -50,7 +61,7 @@ class CandidateRankingTests(unittest.TestCase):
                 "teacher": {"familiarity_score": 0.9, "familiarity_rank": 10, "is_mwe": False, "n_words": 1},
                 "friendly": {"familiarity_score": 0.7, "familiarity_rank": 20, "is_mwe": False, "n_words": 1},
             }
-            summary = rank_candidates(source, metadata, {"teacher": {"n"}, "friendly": {"a"}, "artistry": {"n"}}, output)
+            summary = rank_candidates(source, metadata, {"teacher": {"n"}, "friendly": {"a"}, "artistry": {"n"}}, {"teacher", "artistry"}, output)
             with output.open(encoding="utf-8", newline="") as handle:
                 rows = list(csv.DictReader(handle))
             self.assertEqual(rows[0]["candidate_word"], "careful")
@@ -66,6 +77,8 @@ class CandidateRankingTests(unittest.TestCase):
             self.assertEqual(summary["unique_candidates_ranked"], 7)
             self.assertEqual(summary["linguabase_core_matches"], 2)
             self.assertEqual(summary["oewn_headword_matches"], 3)
+            self.assertEqual(summary["oewn_derivation_candidate_matches"], 2)
+            self.assertEqual(rows[2]["oewn_derivation_pair_match"], "yes")
             self.assertEqual(rows[2]["oewn_pos_status"], "match")
             self.assertEqual(rows[3]["oewn_pos_status"], "mismatch")
             self.assertFalse(summary["automatic_import"])

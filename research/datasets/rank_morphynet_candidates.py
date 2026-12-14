@@ -307,7 +307,6 @@ def build_family_group_index_from_relations(
 ) -> dict:
     """Build family-specific rows directly from relation edges, avoiding cross-family evidence mixing."""
     grouped = {}
-    pos_map = {"N": {"n"}, "V": {"v"}, "J": {"a", "s"}, "R": {"r"}}
     with queue_path.open(encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
             candidate = norm(row.get("candidate_word", ""))

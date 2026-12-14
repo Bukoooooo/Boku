@@ -41,8 +41,8 @@ class EtymologyMorphyNetReconciliationTests(unittest.TestCase):
 
             morphynet = root / "morphynet.tsv"
             morphynet.write_text(
-                "act\\tactive\\tN\\tJ\\t-ive\\tsuffix\\n"
-                "science\\tscientific\\tN\\tJ\\t-ific\\tsuffix\\n",
+                "act\tactive\tN\tJ\t-ive\tsuffix\n"
+                "science\tscientific\tN\tJ\t-ific\tsuffix\n",
                 encoding="utf-8",
             )
             vocabulary = root / "vocabulary.json"
@@ -53,7 +53,7 @@ class EtymologyMorphyNetReconciliationTests(unittest.TestCase):
                 {"base": "science", "words": ["science"]},
             ]}), encoding="utf-8")
             codes = root / "codes.csv"
-            codes.write_text("en,English\\n", encoding="utf-8")
+            codes.write_text("en,English\n", encoding="utf-8")
 
             output = root / "out"
             summary = build_reconciliation(

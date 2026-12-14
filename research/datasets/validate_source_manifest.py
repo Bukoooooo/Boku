@@ -106,7 +106,7 @@ UNIMORPH_FEATURE_LINEAGES={
 }
 EXPECTED_MORPHYNET_COGNET_DEPENDENCY="CogNet (derivation-enrichment evidence; exact release used by MorphyNet is not pinned)"
 EXPECTED_SOURCE_STATUSES={
- "catvar":"research_only_licence_review_pending",
+ "catvar":"blocked_pending_osl_external_deployment_and_embedded_source_rights_review",
  "fixie":"available",
  "etymology_db":"normalization_preview_passed_review_pending",
  "linguabase":"available",
@@ -268,8 +268,8 @@ def validate_manifest(data):
             errors.append("Etymology-DB structural relation list does not match adapter policy.")
         if "has_prefix_with_root" not in taxonomy.get("ambiguous_relation_labels",[]):
             errors.append("Etymology-DB ambiguous has_prefix_with_root label must remain flagged.")
-    if "catvar" in by_id and by_id["catvar"].get("status")!="research_only_licence_review_pending":
-        errors.append("CatVar must remain gated pending OSL-1.1 review.")
+    if "catvar" in by_id and by_id["catvar"].get("status")!="blocked_pending_osl_external_deployment_and_embedded_source_rights_review":
+        errors.append("CatVar must remain blocked pending OSL-1.1 external-deployment and embedded-source rights review.")
     if "linguabase" in by_id:
         coverage=by_id["linguabase"].get("normalization_coverage") or {}
         groups=coverage.get("group_resource_preview") or {}

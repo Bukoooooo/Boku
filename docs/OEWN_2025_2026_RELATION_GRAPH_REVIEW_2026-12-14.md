@@ -89,7 +89,11 @@ A hash-only Boku edge review queue was generated:
 - 2,201 rows total: 1,407 removed and 794 added.
 - 246 synset-edge rows and 1,955 sense-edge rows.
 - Every row is marked `needs_review`.
-- Each row contains relation type, change direction, hashed edge/source/target locators and hashed affected Boku-term locators. No raw words or record IDs are included.
+- The public GitHub artifact contains relation type, change direction, hashed edge/source/target locators and hashed affected Boku-term locators only. No raw words or record IDs are included.
+- A separate human-readable review packet was successfully written to the private Hugging Face dataset repository, on branch `research-oewn-relation-review-2026-12-14`, at `review-queues/oewn-relation-review-2026-12-14.json`.
+- Private queue commit: https://huggingface.co/datasets/Gwizdo/Boku-Datasets/commit/3036f671b9d82e7b4020e419a1cd3a7633b35552
+- Private queue SHA-256: `63f1fa376f165d824a24048ebb32d60df87672baf819cfe03f7d9ce00b86f134`.
+- The private packet includes record IDs, affected Boku terms, POS, synset/member context and definitions for review. It was not printed in logs or uploaded as a public artifact.
 
 ## Safety and validation
 
@@ -106,6 +110,6 @@ A hash-only Boku edge review queue was generated:
 
 ## Next review tasks
 
-1. Resolve the 2,201 hash-only Boku edge review rows against the private snapshot, prioritizing the `exemplifies` target migration and Boku-linked hypernym/similar changes.
+1. Review the 2,201-row private queue, prioritizing the `exemplifies` target migration and Boku-linked hypernym/similar changes.
 2. Check POS consistency and relation validity for the affected Boku-linked synsets.
 3. Keep 2025 as the reference until semantic review and licensing/attribution checks are complete.

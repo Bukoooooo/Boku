@@ -68,11 +68,13 @@ Other stored sense relation changes are comparatively small: `derivation` -22, `
 
 Boku baseline: **10,927 unique normalized vocabulary terms**.
 
-| Boku-linked graph area | 2025 | 2026 | Removed | Added | Net |
+| Boku-linked graph area | 2025 scoped edges | 2026 scoped edges | Actual removed edges | Actual added edges | Retained edges losing/gaining Boku linkage |
 |---|---:|---:|---:|---:|---:|
-| Synset edges touching Boku-linked synsets | 168,102 | 168,112 | 136 | 146 | +10 |
-| Sense edges touching Boku-linked senses | 64,582 | 63,923 | 1,307 | 648 | -659 |
-| **Combined** | **232,684** | **232,035** | **1,443** | **794** | **-649** |
+| Synset edges touching Boku-linked synsets | 168,102 | 168,112 | 100 | 146 | 36 lost / 2 gained |
+| Sense edges touching Boku-linked senses | 64,582 | 63,923 | 1,307 | 648 | 0 / 0 |
+| **Combined** | **232,684** | **232,035** | **1,407** | **794** | **36 lost / 2 gained** |
+
+The before/after scoped edge totals also reflect changes in which synsets are linked to Boku terms. The 36 retained synset edges that lose Boku linkage and 2 that gain linkage are not deleted or newly created graph edges; they change scope because the Boku-to-synset links changed. The hash-only review queue below contains actual added/removed graph edges, not these retained scope-only changes.
 
 Boku-linked sense relation changes are dominated by the same `exemplifies` target shift:
 - 622 old `exemplifies` edges and 622 generated `is_exemplified_by` edges are no longer present in the expanded sense graph.
@@ -83,9 +85,15 @@ Boku-linked synset changes include 53 removed and 57 added hypernym edges (and m
 
 These are impact counts for relations touching synsets or senses linked to Boku terms, not a count of unique Boku words whose learner-facing display changes. No automatic vocabulary or relation import is justified by these aggregate results.
 
+A hash-only Boku edge review queue was generated:
+- 2,201 rows total: 1,407 removed and 794 added.
+- 246 synset-edge rows and 1,955 sense-edge rows.
+- Every row is marked `needs_review`.
+- Each row contains relation type, change direction, hashed edge/source/target locators and hashed affected Boku-term locators. No raw words or record IDs are included.
+
 ## Safety and validation
 
-- Nine unit tests cover separate sense/synset edges, inverse expansion, sense-to-synset `exemplifies`, duplicate targets, non-relation metadata and malformed targets.
+- Eleven unit tests cover separate sense/synset edges, inverse expansion, sense-to-synset `exemplifies`, duplicate targets, non-relation metadata and malformed targets.
 - The final comparison workflow passed, including tests and the release-total assertions.
 - The output artifact contains aggregate counts and SHA-256 edge locators only. It does not publish lexical forms or raw record identifiers.
 - No raw dataset files were added to the public repository.
@@ -93,11 +101,11 @@ These are impact counts for relations touching synsets or senses linked to Boku 
 
 ## Workflow and artifact
 
-- Successful final run: https://github.com/Bukoooooo/Boku/actions/runs/49241486582
-- Aggregate-only artifact: https://github.com/Bukoooooo/Boku/actions/runs/49241265365/artifacts/16729691137
+- Successful final run: https://github.com/Bukoooooo/Boku/actions/runs/49241960701
+- Aggregate-only artifact: https://github.com/Bukoooooo/Boku/actions/runs/49241265365/artifacts/16728983052
 
 ## Next review tasks
 
-1. Create a private, hash-locator-only queue for the 6,625 sense-to-synset `exemplifies` endpoint changes, including Boku-linked examples.
-2. Review the Boku-linked hypernym and similar-edge changes, prioritizing POS consistency and relation validity.
+1. Resolve the 2,201 hash-only Boku edge review rows against the private snapshot, prioritizing the `exemplifies` target migration and Boku-linked hypernym/similar changes.
+2. Check POS consistency and relation validity for the affected Boku-linked synsets.
 3. Keep 2025 as the reference until semantic review and licensing/attribution checks are complete.

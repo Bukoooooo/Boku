@@ -172,5 +172,19 @@ class PrivateReviewBatchTests(unittest.TestCase):
             self.assertEqual(sentinel.read_text(encoding="utf-8"), "keep")
 
 
+    def test_review_group_hash_is_preserved_only_in_private_batch_items(self):
+        item = queue_item(1)
+        item["review_group_hash"] = "a" * 64
+        batches, manifest = prepare_batches([item], 25)
+        self.assertEqual(batches[0]["items"][0]["review_group_hash"], "a" * 64)
+        self.assertNotIn("review_group_hash", manifest)
+
+    def test_invalid_review_group_hash_is_rejected(self):
+        item = queue_item(1)
+        item["review_group_hash"] = "not-a-sha256"
+        with self.assertRaisesRegex(ValueError, "review_group_hash"):
+            prepare_batches([item], 25)
+
+
 if __name__ == "__main__":
     unittest.main()

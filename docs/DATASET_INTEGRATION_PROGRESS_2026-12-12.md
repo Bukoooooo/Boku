@@ -1367,3 +1367,21 @@ The aggregate evidence-quality audit and workflow summary now carry the candidat
 A review of the shortlist schema found a more important issue in the first fallback-label implementation: it had used `oewn_pos_values`, which describes POS observed for the candidate lemma in OEWN, rather than the MorphyNet relation's `candidate_pos_values`. The enricher now maps MorphyNet POS codes to OEWN POS labels (N→n, V→v, J→a/s, R→r) and uses those expected values to select candidate glosses. It records the mapped expected POS alongside the lemma's available OEWN POS values and labels any cross-POS fallback explicitly. The regression fixture now deliberately gives a noun-only lemma a verb relation POS while setting the separate OEWN POS field to a conflicting value, proving that the relation POS drives selection.
 
 The first CI attempts exposed an incomplete fixture update; the test was corrected rather than treating those failures as passing. The dedicated MorphyNet test workflow [49301979042](https://github.com/Bukoooooo/Boku/actions/runs/49301979042) now passes, including the revised definition-enrichment regression test. The full review-queue build [49301979055](https://github.com/Bukoooooo/Boku/actions/runs/49301979055) is still running, so end-to-end output and aggregate fallback counts remain pending. No review decisions, vocabulary imports, family approvals, or production edits were made.
+
+
+## End-to-end review-queue build verified (2026-12-14)
+
+The corrected build completed successfully in [workflow run 49301979055](https://github.com/Bukoooooo/Boku/actions/runs/49301979055), and the dedicated test workflow passed in [run 49301979042](https://github.com/Bukoooooo/Boku/actions/runs/49301979042). The build executed the private review packet tests, MorphyNet queue generation, Linguabase ranking, human-review template generation, OEWN sense-POS audit, private Hugging Face publication, and aggregate-only artifact upload.
+
+The run's aggregate evidence-quality summary reports:
+- 97 strict shortlist rows across 33 curated family groups.
+- 97/97 candidate glosses have an exact mapped MorphyNet-to-OEWN POS match; zero POS fallbacks and zero missing candidate definitions.
+- 97/97 matched-anchor definitions and 97/97 family-base definitions.
+- 97/97 rows have MorphyNet relation evidence; 6 have multiple relation edges.
+- 4 shortlist rows remain flagged for candidate-sense POS conflict; the other 93 have no such flag. The 93-row view is not an approval list.
+- 97 rows have no common inflection-pattern flag, which is not proof that every proposal is derivational.
+- The broader sense-POS audit remains 922 pending rows (877 conflicts, 32 mixed, 13 unmapped), with zero human decisions recorded.
+
+The uploaded public artifact `boku-morphynet-family-review-aggregate-summary` (artifact ID `16760252447`) was downloaded and inspected. It contains aggregate JSON summaries and the decision schema only; it contains no row-level lexical forms or sense locators. Raw review materials were published to the private Hugging Face repository. No vocabulary imports or family approvals were made, and no production files were modified.
+
+This is a verified pipeline milestone, not completion of linguistic or rights review. Next work remains human review of the 93 unflagged proposals and 4 held proposals, sense-level semantic checking, and source-rights clearance before any Boku content promotion.

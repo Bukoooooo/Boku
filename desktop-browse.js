@@ -54,8 +54,8 @@
   const categoryLabel=filter.options[filter.selectedIndex]?.text||'All words';
   title.textContent=search.value.trim()?'Search results':filter.value==='all'?'Explore the words':categoryLabel;
   summary.textContent=matching.length
-   ?'Showing '+(start+1)+'–'+Math.min(start+pageSize,matching.length)+' of '+matching.length.toLocaleString()+' words'+(activeLetter?' beginning with '+activeLetter:'')+' · '+base.length.toLocaleString()+' match your filters · '+bridge.words.length.toLocaleString()+' in the dictionary'
-   :'No words found. Try another search, category, or letter.';
+   ?'Showing '+(start+1)+'–'+Math.min(start+pageSize,matching.length)+' of '+matching.length.toLocaleString()+' words'+(activeLetter?' beginning with '+activeLetter:'')+' · '+base.length.toLocaleString()+' match your filters · '+bridge.words.length.toLocaleString()+' total dictionary words'
+   :'No words found. Try another search, category, or letter. · '+bridge.words.length.toLocaleString()+' total dictionary words';
   const selected=bridge.collectionSelection;
   list.innerHTML=visibleWords.map(word=>{
    const key=keyFor(word.word);
@@ -74,8 +74,8 @@
   selectPage.classList.toggle('hidden',visibleWords.length===0);
  }
  function reset(){page=0;activeLetter='';render();}
- search.addEventListener('input',()=>{if(panel.classList.contains('hidden')&&search.value.trim())bridge.showBrowse();reset()});
- filter.addEventListener('change',()=>{if(panel.classList.contains('hidden')&&filter.value!=='all')bridge.showBrowse();reset()});
+ search.addEventListener('input',()=>{if(panel.classList.contains('hidden')&&search.value.trim())bridge.showBrowse();else if(!panel.classList.contains('hidden')&&!search.value.trim()&&filter.value==='all'){bridge.showHome();return}reset()});
+ filter.addEventListener('change',()=>{if(panel.classList.contains('hidden')&&filter.value!=='all')bridge.showBrowse();else if(!panel.classList.contains('hidden')&&filter.value==='all'&&!search.value.trim()){bridge.showHome();return}reset()});
  alphabet.addEventListener('click',event=>{
   const button=event.target.closest('[data-browse-letter]');
   if(!button||button.disabled)return;

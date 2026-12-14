@@ -2108,3 +2108,7 @@ Pinned Fixie v1.0 to Hugging Face revision `fd619a80317b66db947ca4a2b86b62dcb657
 ## 2026-12-14: Curated-family cross-source conflict triage
 
 Added provisional cause-based triage for all 34 Fixie/MorphoSeg curated-family conflicts: 10 coverage gaps, 8 orthographic/allomorphic differences, 8 base-versus-affix boundary differences, 4 prefix/root reanalyses, 2 boundary-encoding/atomic-base cases, 1 suffix decomposition difference, and 1 prefix-versus-atomic-base case. Each record retains both source sequences and remains `needs_review`; no source is preferred and no production edge is approved. Triage file: `data/research/fixie_morphoseg_curated_family_conflict_triage_2026-12-14.json`. Overall dataset-integration progress: 60%.
+
+## 2026-12-14: Independent evidence added to priority conflict triage
+
+Added external spelling/lexical references to 8 priority curated-family differences. Cambridge spelling guidance supports the final-e + -d surface spelling for activated, educated and moved; NSW/OCR guidance supports the -sion form in decision; Etymonline/Wiktionary derive employment from employ + -ment and Etymonline derives strengthen from strength + -en. The MorphoSeg employe and strong_th forms remain flagged for source-level review. No automatic corrections or approvals.

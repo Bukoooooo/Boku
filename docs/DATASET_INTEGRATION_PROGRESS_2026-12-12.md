@@ -6,7 +6,7 @@ Private source revision: `7251b0194967b607fb8126efce2d09b7c068e7ca`
 
 ## Overall progress
 
-**80% complete (estimated, after successful integrated graph and relation-pair reconciliation)**
+**82% complete (estimated, after source-lineage and release-evidence reconciliation)**
 
 This percentage measures research and pipeline readiness, not the percentage of records imported. No production import is approved or performed.
 
@@ -19,6 +19,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 
 - Inventory and first-pass structural inspection of all eight private dataset collections.
 - Documentation and licence review, including the CatVar OSL 1.1 distinction and the separate data/code licences for Etymology-DB.
+- Etymology-DB source and interpretation audit completed (2026-12-15): rechecked the exact pinned upstream README and Apache 2.0 code-licence file, confirmed the separate CC BY-SA 3.0 data declaration, documented the publisher's no-systematic-validation caveat and mixed historical/morphological/structural relation taxonomy, and checked the Boku adapter's review-only safeguards. No row-level decisions or rights clearance were made. See `docs/ETYMOLOGY_DB_SOURCE_AND_INTERPRETATION_AUDIT_2026-12-15.md`.
 - Parquet/JSON/CSV/TSV schema and record-count audit, including corrected UniMorph header handling.
 - Boku vocabulary and curated-family lexical coverage comparison across the datasets.
 

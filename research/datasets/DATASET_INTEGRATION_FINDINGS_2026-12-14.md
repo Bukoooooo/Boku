@@ -266,3 +266,18 @@ At the unique-word level, 971 candidate surfaces had at least one possible-infle
 This is deliberately a narrow heuristic, not a comprehensive inflection detector. A row without a flag is not proven derivational. Every candidate still needs POS, sense, and morphology review. The original MorphyNet source POS, target POS, morpheme, affix type, direction, and provenance remain intact.
 
 The flagged queue was generated successfully in [workflow #14](https://github.com/Bukoooooo/Boku/actions/runs/49194726247), with unit tests passing in [CI run #20](https://github.com/Bukoooooo/Boku/actions/runs/49194726161). Artifact ID `16709747255`, SHA-256 `2fb6d5f0ad9ea287b572de9ea336cef5c66c2c43340480ab376594fac20b388d`, expires 2026-12-28.
+
+
+## Open English WordNet lexical headword attestation
+
+The ranking workflow now checks candidate surfaces against the pinned private-mirror Open English WordNet entry files. This is a lexical headword-presence signal only. It does not verify MorphyNet's derivational relation, POS, sense, or family membership.
+
+On the 91,580 unique candidate surfaces:
+- 19,489 (21.28%) match an OEWN headword.
+- 2,476 are outside Linguabase core but have an OEWN headword.
+- 60,898 have neither a Linguabase-core match nor an OEWN headword match.
+- The OEWN match count includes candidates already in Boku and candidates in direct curated-family extension bands; priority-band counts should be interpreted separately.
+
+The new signal is useful because OEWN and MorphyNet have different primary lexical lineages, but it is not independent derivational confirmation. OEWN is derived from Princeton WordNet; CatVar also includes WordNet 1.6-derived material, so WordNet lineage overlaps must still be respected. The exact upstream OEWN release year/version remains unpinned in the source register, even though the private mirror revision used for this run is fixed.
+
+The latest lexical-attestation build passed in [workflow #16](https://github.com/Bukoooooo/Boku/actions/runs/49194918397), and the updated tests passed in [CI run #23](https://github.com/Bukoooooo/Boku/actions/runs/49194905740). Artifact ID `16710365588`, SHA-256 `759329fbb01a9d300ee7a4fe983f88d17b5da35dd1bfbe86f38ba607d899603e`, expires 2026-12-28. It includes the group-specific family review index, morphology flags, Linguabase metadata, and OEWN headword-match indicator. No OEWN raw files are included in the artifact.

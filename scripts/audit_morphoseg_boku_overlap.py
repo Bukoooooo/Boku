@@ -275,8 +275,15 @@ def audit_fixie_morphoseg(
         "boku_words_in_all_three_sources": counts["boku_words_in_all_three_sources"],
         "boku_three_source_underlying_agreements": counts["boku_three_source_underlying_agreements"],
         "boku_three_source_role_agreements": counts["boku_three_source_role_agreements"],
-        "boku_three_source_role_metadata_incomplete_rows": counts["boku_three_source_role_metadata_incomplete_rows"],
-        "boku_three_source_true_conflict_rows": len(boku_review_queue) - counts["boku_three_source_role_metadata_incomplete_rows"],
+        "boku_three_source_partial_role_observations": counts["boku_three_source_role_metadata_incomplete_rows"],
+        "boku_three_source_role_metadata_incomplete_rows": (
+            boku_status_counts["underlying_agreement_role_metadata_incomplete"]
+            + boku_status_counts["underlying_agreement_role_disagreement_or_unknown"]
+        ),
+        "boku_three_source_true_conflict_rows": (
+            boku_status_counts["role_agreement_underlying_disagreement"]
+            + boku_status_counts["underlying_and_role_disagreement"]
+        ),
         "boku_three_source_both_agreements": counts["boku_three_source_both_agreements"],
         "boku_three_source_review_queue_rows": len(boku_review_queue),
         "boku_three_source_status_counts": dict(sorted(boku_status_counts.items())),
@@ -285,7 +292,7 @@ def audit_fixie_morphoseg(
             if key not in {"word_overlap", "morphoseg_rows_for_overlapping_words",
                            "fixie_words_in_boku_vocabulary", "boku_words_in_all_three_sources",
                            "boku_three_source_underlying_agreements", "boku_three_source_role_agreements",
-                           "boku_three_source_both_agreements", "boku_three_source_role_metadata_incomplete_rows"}
+                           "boku_three_source_both_agreements", "boku_three_source_partial_role_observations"}
         },
         "method": (
             "Compare normalized Fixie morphemes with MorphoSeg original_segments, "
@@ -482,6 +489,8 @@ def audit_rows(
     missing_segment_pos = 0
     rows_with_null_segment_pos_elements = 0
     segment_pos_null_elements = 0
+    matched_rows_with_null_segment_pos_elements = 0
+    matched_segment_pos_null_elements = 0
     malformed_rows = 0
     segment_pos_length_mismatches = 0
     original_segments_length_mismatches = 0
@@ -552,6 +561,9 @@ def audit_rows(
                 segment_pos_null_elements += null_count
                 if null_count:
                     rows_with_null_segment_pos_elements += 1
+                    if key in boku_words:
+                        matched_rows_with_null_segment_pos_elements += 1
+                        matched_segment_pos_null_elements += null_count
                 for value in positions:
                     segment_pos_counts[str(value)] += 1
             if row.get("source") is not None:
@@ -631,6 +643,8 @@ def audit_rows(
         "rows_with_null_segment_pos": missing_segment_pos,
         "rows_with_null_segment_pos_elements": rows_with_null_segment_pos_elements,
         "segment_pos_null_elements": segment_pos_null_elements,
+        "boku_matched_rows_with_null_segment_pos_elements": matched_rows_with_null_segment_pos_elements,
+        "boku_matched_segment_pos_null_elements": matched_segment_pos_null_elements,
         "source_label_counts": dict(sorted(source_counts.items())),
         "subcategory_counts": dict(sorted(subcategory_counts.items())),
         "excluded_unlisted_split": {

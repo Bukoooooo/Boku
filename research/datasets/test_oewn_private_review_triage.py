@@ -1,5 +1,5 @@
 import unittest
-from research.datasets.oewn_private_review_triage import build_triage, endpoint_kind, endpoint_pos, compare_exemplifies_target_synsets, audit_inverse_pair_consistency, audit_derivation_against_curated_families, audit_relation_schema_consistency
+from research.datasets.oewn_private_review_triage import build_triage, endpoint_kind, endpoint_pos, compare_exemplifies_target_synsets, audit_inverse_pair_consistency, audit_derivation_against_curated_families, audit_relation_schema_consistency, build_priority_review_packet
 
 class PrivateReviewTriageTests(unittest.TestCase):
     def test_endpoint_classification(self):
@@ -98,6 +98,27 @@ class PrivateReviewTriageTests(unittest.TestCase):
         self.assertEqual(result["review_flags"]["similar|unexpected_pos_pair|v->v"], 1)
         self.assertEqual(result["review_flags"], {"similar|unexpected_pos_pair|v->v": 1})
         self.assertIn("not declared invalid", result["note"])
+    def test_priority_packet_selects_only_review_leads_and_keeps_decisions_blank(self):
+        rows = [
+            {"relation_type":"derivation","change":"added","graph_level":"sense",
+             "source":{"record_type":"sense","record_id":"s1","part_of_speech":"v","associated_synset":{"members":["create"]}},
+             "target":{"record_type":"sense","record_id":"s2","part_of_speech":"n","associated_synset":{"members":["creation"]}},
+             "affected_boku_terms":["create"],"review_status":"needs_review"},
+            {"relation_type":"similar","change":"added","graph_level":"synset",
+             "source":{"record_type":"synset","record_id":"s3","part_of_speech":"v"},
+             "target":{"record_type":"synset","record_id":"s4","part_of_speech":"v"},
+             "affected_boku_terms":["run"],"review_status":"needs_review"},
+            {"relation_type":"hypernym","change":"added","graph_level":"synset",
+             "source":{"record_type":"synset","record_id":"s5","part_of_speech":"n"},
+             "target":{"record_type":"synset","record_id":"s6","part_of_speech":"n"},
+             "affected_boku_terms":["animal"],"review_status":"needs_review"},
+        ]
+        packet = build_priority_review_packet(rows, {"groups":[]})
+        self.assertEqual(packet["summary"]["total_items"], 2)
+        self.assertEqual(packet["summary"]["by_category"]["new_derivation_candidate"], 1)
+        self.assertEqual(packet["summary"]["by_category"]["relation_schema_exception"], 1)
+        self.assertTrue(packet["summary"]["all_pending"])
+        self.assertTrue(all(x["review_decision"] is None for x in packet["review_items"]))
     def test_non_pending_status_is_flagged(self):
         result = build_triage({"review_rows":[
             {"relation_type":"similar","change":"added","graph_level":"sense",

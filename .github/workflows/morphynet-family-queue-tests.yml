@@ -22,6 +22,10 @@ on:
       - "research/datasets/test_morphynet_family_queue.py"
       - "research/datasets/rank_morphynet_candidates.py"
       - "research/datasets/test_rank_morphynet_candidates.py"
+      - "research/datasets/prepare_family_review_template.py"
+      - "research/datasets/validate_family_review_decisions.py"
+      - "research/datasets/test_validate_family_review_decisions.py"
+      - "research/datasets/family_review_decision_schema.json"
       - ".github/workflows/morphynet-family-queue-tests.yml"
 
 permissions:

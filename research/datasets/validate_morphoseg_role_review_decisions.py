@@ -68,13 +68,17 @@ def validate(decisions_path: Path, packet_path: Path) -> dict:
             if missing:
                 errors.append({"line": line_number, "error": "required_fields_missing"})
             pair_id = row.get("pair_id", "")
-            if pair_id not in packet:
+            valid_pair_id = isinstance(pair_id, str) and re.fullmatch(r"[0-9a-f]{64}", pair_id)
+            if not valid_pair_id:
+                errors.append({"line": line_number, "error": "pair_id_invalid"})
+            elif pair_id not in packet:
                 errors.append({"line": line_number, "error": "pair_id_not_in_current_private_packet"})
-            if pair_id in seen:
-                errors.append({"line": line_number, "error": "duplicate_pair_decision"})
-            seen.add(pair_id)
+            if isinstance(pair_id, str):
+                if pair_id in seen:
+                    errors.append({"line": line_number, "error": "duplicate_pair_decision"})
+                seen.add(pair_id)
             decision = row.get("review_decision", "")
-            if decision not in ALLOWED:
+            if not isinstance(decision, str) or decision not in ALLOWED:
                 errors.append({"line": line_number, "error": "unsupported_decision"})
                 continue
             counts[decision] += 1
@@ -99,7 +103,7 @@ def validate(decisions_path: Path, packet_path: Path) -> dict:
                     errors.append({"line": line_number, "error": "reviewer_notes_required"})
             custom = row.get("custom_role_sequence")
             if decision == "accept_custom_analysis":
-                if not isinstance(custom, list) or not custom or any(role not in ROLES for role in custom):
+                if not isinstance(custom, list) or not custom or any(not isinstance(role, str) or role not in ROLES for role in custom):
                     errors.append({"line": line_number, "error": "custom_role_sequence_invalid"})
                 elif pair_id in packet:
                     item = packet[pair_id]

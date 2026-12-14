@@ -255,3 +255,10 @@ CogNet v2 uses UKC and PanLex, including about 500,000 words from PanLex, and us
 ## CogNet v2 PanLex count uncertainty (2026-12-14)
 
 The CogNet v2 paper gives two approximate PanLex counts: 500,000 in Section 5 and 800,000 in Section 10. The exact amount and source mapping are unresolved. LIC-15 remains open; neither count is used as a verified quantity.
+
+
+## Superseding CogNet v2 Wiktionary/EWN provenance and licence-version clarification (2026-12-14)
+
+The CogNet v2 paper's direct-evidence chain is now documented more precisely. It says Etymological WordNet contributed 94,832 cross-lingual etymological relations and was mined from the 2013 English Wiktionary version; separate Wiktionary etymological entries expanded the evidence pool to about 673,000. The output evidence field records direct etymological, direct with transitivity or indirect evidence, but does not identify the contributing EWN/Wiktionary source record, page revision, UKC component or PanLex source ID. The paper's 29.3% direct-only and 50.1% transitive-closure figures are aggregate proportions, not row-level provenance. EWN and additional Wiktionary evidence share a Wiktionary lineage and are not independent corroboration.
+
+The official Wikimedia transition to CC BY-SA 4.0 took effect 2023-06-29 for new edits; older revisions remain CC BY-SA 3.0. The 2013 EWN source and 2021 CogNet paper predate this transition, so the current 4.0 Wiktionary policy must not be applied retroactively. Exact Wiktionary dump/page revisions and per-entry external notices remain unknown. The EWN 2013 archive is commonly identified as CC BY-SA 3.0 by secondary records, but its own archive licence/readme has not yet been directly verified. PanLex/UKC source snapshots and per-record mapping remain open under LIC-15. No rights status or automated gate result changes.

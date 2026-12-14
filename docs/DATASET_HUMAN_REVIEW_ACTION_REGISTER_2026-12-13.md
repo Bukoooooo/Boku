@@ -176,3 +176,12 @@ The MorphyNet paper specifies that derivational enrichment uses CogNet cognate p
 The 2021 MorphyNet paper explicitly identifies the accompanying Wiktionary extractor source as `kbatsuren/WiktConv` (Section 4, footnote 5). The paper's pipeline separates Wiktionary filtering/extraction from enrichment and final resource generation. The WiktConv URL returned 404 from GitHub's public repository and contents endpoints when checked on 2026-12-14. This does not prove deletion or explain the cause; it means the paper-cited repository could not be retrieved publicly at the cited address during this review.
 
 **Action:** Seek an archived source snapshot or author-provided copy of WiktConv, plus separate evidence for the CogNet-based derivation-enrichment code and the complete build configuration. Do not claim the extractor was never released. Do not assume WiktConv contains the CogNet enrichment stage merely because it is the named Wiktionary extractor. LIC-07 remains open; no rights status changes.
+
+
+## LIC-07 correction and clarification: paper's explicit companion-code statement (2026-12-14)
+
+The full paper says that MorphyNet's data and source code of the Wiktionary extractor were made freely available, and explicitly cites `kbatsuren/WiktConv` in footnote 5. The paper's Figure 1 and Section 3 distinguish extraction from enrichment and resource generation. Thus, the accurate statement is not that no extractor was published: a companion extractor repository was explicitly cited, but its cited GitHub URL currently returns 404 in the public checks. The paper does not identify a separate enrichment-code repository in the cited passages, and it remains uncertain whether the CogNet-based enrichment implementation was included in WiktConv or elsewhere.
+
+The paper's English derivation count is 200,365 in its 2021 Table 3. Boku's current inspected file snapshot has 225,131 data rows. These counts refer to different snapshots/contexts and are not reconciled by this evidence. The paper reports a 3% English derivation increase from enrichment, but no row-level enriched partition has been recovered.
+
+**Action:** retain separate evidence requests for WiktConv source recovery, the CogNet enrichment implementation, exact CogNet snapshot/build inputs, and row-level source/enriched partition. Do not conflate the paper's 2021 count with the later Boku-inspected file. LIC-07 remains open; no rights status changes.

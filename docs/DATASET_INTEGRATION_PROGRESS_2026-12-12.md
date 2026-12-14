@@ -1287,3 +1287,19 @@ Successful private-source workflow [49288310789](https://github.com/Bukoooooo/Bo
 The 6,914 concordant rows are not approvals. The counts are relation rows, not unique words or independent corroborations; matching POS does not establish semantic sense equivalence or learner-facing family suitability. OEWN and MorphyNet lineage and licensing restrictions remain. The diagnostic did not alter the 97-row human-review shortlist, make decisions, or import words. The public artifact contains aggregate counts only; raw review materials remain private.
 
 This completes the bounded sense-level POS diagnostic milestone. The next priority is to turn the 877 POS conflicts and 13 unmapped rows into a private, evidence-bearing human review queue, while keeping the existing shortlist unchanged; continue rights-chain review separately. No production files, website, or `main` branch were modified.
+
+
+## OEWN sense-POS conflict review queue prepared and privately published (2026-12-14)
+
+The sense-level POS diagnostic was strengthened to distinguish clean POS concordance from mixed-sense evidence. A candidate relation row is now separately flagged when at least one linked OEWN candidate sense matches the MorphyNet candidate POS but another linked sense conflicts. This avoids treating multi-sense POS ambiguity as a clean match.
+
+The successful, tested workflow [49290020214](https://github.com/Bukoooooo/Boku/actions/runs/49290020214) produced:
+- 6,914 rows with at least one compatible candidate-side sense POS (including the mixed rows below).
+- 877 rows with candidate-side POS conflict and no compatible sense.
+- 32 mixed rows with both compatible and conflicting candidate-side senses.
+- 13 rows with unmapped MorphyNet candidate POS.
+- 922 total private human-review rows (877 conflict + 32 mixed + 13 unmapped).
+
+The 922-row evidence-bearing CSV and decision schema were published in the private Hugging Face packet `review-queues/morphynet-family-review-queue-2026-12-14-9d48573e391d.zip` (16 files; 6,336,011 bytes; SHA-256 `9ee2e9624d87da76f4e508d0ba46f5e93a911efb619b2e6396389cf35f28846c`). Private publication commit: `da3cf1490dc7f5192337fbf4f3327bb17d6eb025`. The public aggregate-only artifact `16751897194` was downloaded and inspected; it contains no private queue or sense locators.
+
+This is a completed review-preparation milestone, not a linguistic approval. The queue decisions remain blank. The 97-row shortlist, vocabulary, family database, website, and `main` are unchanged. Next: validate the review queue schema and evidence quality, then continue the remaining source-rights and semantic-sense gates.

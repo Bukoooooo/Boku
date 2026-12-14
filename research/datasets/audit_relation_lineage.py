@@ -328,6 +328,8 @@ published_path = hf_hub_download(
 published_packet = json.loads(Path(published_path).read_text(encoding="utf-8"))
 if published_packet.get("summary", {}).get("total_items") != private_packet["summary"]["total_items"]:
     raise RuntimeError("Published private lineage packet failed count verification.")
+if published_packet.get("summary", {}).get("all_pending") is not True or any(x.get("review_decision") is not None for x in published_packet.get("review_items", [])):
+    raise RuntimeError("Published private lineage packet contains a non-pending review decision.")
 
 print(json.dumps({
     "status": "relation_lineage_audit_complete",
@@ -337,6 +339,7 @@ print(json.dumps({
     "private_review_items": private_packet["summary"]["total_items"],
     "private_packet_status": private_status,
     "private_packet_json_valid": True,
+    "private_packet_all_pending": published_packet["summary"]["all_pending"],
     "private_packet_sha256": private_digest,
     "private_packet_commit_url": private_commit_url,
     "raw_forms_printed": False,

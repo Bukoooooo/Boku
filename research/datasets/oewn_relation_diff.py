@@ -236,13 +236,21 @@ def summarize_boku_scope(words, before_entries, after_entries, before_graph, aft
         old=before_graph[level]["edges"]; new=after_graph[level]["edges"]
         old_scope={e for e in old if e[0] in src_before or e[2] in (syn_before if level=="synset" else sense_before)}
         new_scope={e for e in new if e[0] in src_after or e[2] in (syn_after if level=="synset" else sense_after)}
-        removed=old_scope-new_scope; added=new_scope-old_scope
+        removed_actual={e for e in old-new if e[0] in (src_before|src_after) or e[2] in (syn_before|syn_after) if level=="synset"}
+        added_actual={e for e in new-old if e[0] in (src_before|src_after) or e[2] in (syn_before|syn_after) if level=="synset"}
+        if level=="sense":
+            removed_actual={e for e in old-new if e[0] in (src_before|src_after) or e[2] in (sense_before|sense_after)}
+            added_actual={e for e in new-old if e[0] in (src_before|src_after) or e[2] in (sense_before|sense_after)}
+        retained_losing=(old_scope-new_scope)&old&new
+        retained_gaining=(new_scope-old_scope)&old&new
         result[level]={
           "boku_source_record_count_before":len(src_before),"boku_source_record_count_after":len(src_after),
           "before_edges_touching_boku_records":len(old_scope),"after_edges_touching_boku_records":len(new_scope),
-          "removed_edges_touching_boku_records":len(removed),
-          "added_edges_touching_boku_records":len(added),
-          "removed_edges_by_relation":dict(sorted(Counter(e[1] for e in removed).items())),
-          "added_edges_by_relation":dict(sorted(Counter(e[1] for e in added).items())),
+          "removed_edges_touching_boku_records":len(removed_actual),
+          "added_edges_touching_boku_records":len(added_actual),
+          "retained_edges_losing_boku_linkage":len(retained_losing),
+          "retained_edges_gaining_boku_linkage":len(retained_gaining),
+          "removed_edges_by_relation":dict(sorted(Counter(e[1] for e in removed_actual).items())),
+          "added_edges_by_relation":dict(sorted(Counter(e[1] for e in added_actual).items())),
         }
     return result

@@ -10,7 +10,7 @@ SYNSET_RELATIONS={
 SENSE_RELATIONS={
  "agent","also","antonym","body_part","by_means_of","derivation","destination","event",
  "exemplifies","instrument","location","material","participle","pertainym","property",
- "result","sent","similar","state","subcat","undergoer","uses","vehicle",
+ "result","similar","state","undergoer","uses","vehicle",
 }
 
 def _edges(records, fields, level):

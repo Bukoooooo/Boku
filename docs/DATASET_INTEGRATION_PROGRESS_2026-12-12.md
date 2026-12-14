@@ -1332,3 +1332,12 @@ The file-level comparison is from workflow [49257969714](https://github.com/Buko
 
 
 The expanded Linguabase file-level source-status regression tests passed in workflow [49292362407](https://github.com/Bukoooooo/Boku/actions/runs/49292362407), including assertions that the Boku-used `vocabulary.core` and `word_families.core` files are neither byte-identical v1.0 nor v1.1, while `word_families.full` matches v1.1 only.
+
+
+## Sense-level review applied to the strict 97-row shortlist (2026-12-14)
+
+The exact-edge join found that 4 of the 97 strict family shortlist rows (4 unique candidates) have a candidate-side OEWN sense POS conflict. The other 93 had no conflict flag in this diagnostic. All 97 had an exact OEWN-matched relation edge; none were mixed or unmapped. This is a diagnostic filter only, not acceptance or proof of sense equivalence.
+
+Successful workflow [49293167243](https://github.com/Bukoooooo/Boku/actions/runs/49293167243) passed tests and published a private annotated 97-row worksheet, a 93-row no-conflict view, and a 4-row hold view. The versioned 19-file packet is `review-queues/morphynet-family-review-queue-2026-12-14-b070941bb9e2.zip` (6,347,892 bytes; SHA-256 `1945beffd20ce326cc86ae5bc406ea5770c5b821058cee57c21e43f02ecf7f46`). Public aggregate artifact `16752099463` was independently inspected and contains no private row-level worksheet.
+
+The original 97-row shortlist remains unchanged. All 97 are still human-review-only, and the 93-row view must not be treated as import-approved. No vocabulary, family data, website or `main` changes occurred.

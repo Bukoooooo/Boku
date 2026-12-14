@@ -120,7 +120,10 @@ jobs:
             --summary dataset-audit/family-review-priority-shortlist-summary.json
           python research/datasets/enrich_family_review_definitions.py --oewn-dir dataset-audit/oewn
       - name: Audit exact OEWN derivation sense POS for MorphyNet candidates
-        run: |\n          python -m unittest research.datasets.test_audit_oewn_derivation_sense_pos -v\n          python research/datasets/audit_oewn_derivation_sense_pos.py \\\n            --queue dataset-audit/morphynet-family-review-queue.csv \\\n            --oewn-dir dataset-audit/oewn \\\n            --summary dataset-audit/oewn-derivation-sense-pos-summary.json\n      - name: Publish raw review materials to private Hugging Face repository
+        run: |
+          python -m unittest research.datasets.test_audit_oewn_derivation_sense_pos -v
+          python research/datasets/audit_oewn_derivation_sense_pos.py --queue dataset-audit/morphynet-family-review-queue.csv --oewn-dir dataset-audit/oewn --summary dataset-audit/oewn-derivation-sense-pos-summary.json
+      - name: Publish raw review materials to private Hugging Face repository
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python research/datasets/publish_private_morphynet_review_queue.py

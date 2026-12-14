@@ -1196,3 +1196,12 @@ Current compact source-only review set:
 - Hyphenated compounds, multiword forms and bound forms remain in separate review lanes.
 
 This is a research-readiness milestone, not a linguistic, legal or product approval. No candidate has been accepted, no source licence has been cleared, and no production vocabulary, family JSON, website or `main` branch has been changed. The overall estimate remains 80%; automated research gates remain 10/10 passed. Human linguistic review, rights/distribution clearance, audience review and owner decisions remain open.
+
+
+## OEWN exact 2025/2026 archive comparison workflows passed (2026-12-14)
+
+Both release-comparison workflows completed successfully after a small fail-closed safeguard was added to reject ambiguous duplicate JSON basenames in the private mirror:
+- 2026 core comparison: [run 49230271456](https://github.com/Bukoooooo/Boku/actions/runs/49230271456), artifact ID `16724870960`.
+- 2025 baseline comparison: [run 49230279857](https://github.com/Bukoooooo/Boku/actions/runs/49230279857), artifact ID `16724788057`.
+
+The workflows verified the exact pinned official archive sizes and SHA-256 digests, compared the archives against the pinned private snapshot, and uploaded aggregate-only artifacts. Detailed artifact interpretation remains open; do not infer the 2026 upgrade decision from successful execution alone. Keep the 2025 snapshot unchanged pending review of record/graph differences, parser compatibility and notices. No production files, website, or `main` branch were modified.

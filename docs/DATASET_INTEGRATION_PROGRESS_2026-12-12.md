@@ -1217,3 +1217,17 @@ The source/license register now pins the verified 2025 tag, commit, archive size
 
 
 The dedicated source-license register regression workflow passed on rerun [49230517149](https://github.com/Bukoooooo/Boku/actions/runs/49230517149), attempt 2. All five tests passed, including the new assertion that the private OEWN mirror is the exact 2025 release and that this research-only snapshot remains `review_required`. The first attempt exposed two stale Etymology-DB status assertions; the tests were corrected to reflect the already-acquired official snapshot, then rerun successfully. This was a test-fixture correction only; no licence clearance was inferred.
+
+
+## Boku-scoped OEWN 2026 impact audit completed (2026-12-14)
+
+The release comparison now measures how the 2026 changes affect Boku's existing 10,927-word vocabulary, not just the global OEWN archive. The tested, aggregate-only workflow [49231164832](https://github.com/Bukoooooo/Boku/actions/runs/49231164832) passed and produced artifact `16724549873`.
+
+- 10,204 Boku terms have OEWN entries in both releases; 723 have none in either.
+- No Boku term gained or lost entry-key coverage.
+- 250 Boku terms have changed entry payloads (251 changed shared entry records).
+- 32 Boku terms have changed linked-synset sets.
+- 1,158 Boku terms have at least one changed linked-synset payload.
+- Across synsets linked from Boku terms, 1,052 shared synset payloads differ; 13 synsets are official-2026-only and 16 are private-2025-only.
+
+This establishes that the 2026 release is not a drop-in upgrade for Boku even though its entry coverage is unchanged. Keep the verified 2025 snapshot as baseline. The next work is a field-level, Boku-scoped classification of changed records and an impact review; no vocabulary or family data is automatically updated. No production or `main` change occurred.

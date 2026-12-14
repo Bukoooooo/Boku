@@ -155,8 +155,8 @@ def linguabase_upstream_audit():
             "size_bytes": actual["size_bytes"],
             "private_mirror_sha256": actual["sha256"],
             "private_mirror_git_blob_sha1": actual["git_blob_sha1"],
-            "v1_0": version_results["v1.0"],
-            "v1_1": version_results["v1.1"],
+            "v1.0": version_results["v1.0"],
+            "v1.1": version_results["v1.1"],
             "version_classification": classification,
         })
 

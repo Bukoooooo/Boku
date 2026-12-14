@@ -45,11 +45,22 @@
     "status_counts": {
       "both_agree": 1834,
       "role_agrees_underlying_differs": 219,
-      "underlying_agrees_role_metadata_incomplete": 15,
+      "underlying_agrees_role_metadata_incomplete": 14,
+      "underlying_agrees_role_metadata_missing": 1,
       "neither_agrees": 344
     },
     "true_cross_source_conflicts": 563,
-    "role_metadata_incomplete_rows": 15
+    "role_metadata_incomplete_rows": 15,
+    "cause_counts": {
+      "hyphen_marker_only": 1,
+      "mixed_token_difference": 9,
+      "role_metadata_gap": 15,
+      "root_form_or_allomorph": 12,
+      "same_segment_count_structural_difference": 29,
+      "segmentation_depth_difference": 308,
+      "suffix_form_or_allomorph": 163,
+      "underscore_encoding": 41
+    }
   },
   "curated_families": {
     "active_forms_in_fixie": 107,
@@ -265,7 +276,14 @@
         "comparison_status": "underlying_and_role_disagreement",
         "review_status": "needs_review"
       }
-    ]
+    ],
+    "conflict_cause_counts": {
+      "coverage_gap": 10,
+      "root_form_or_allomorph": 2,
+      "segmentation_depth_difference": 14,
+      "suffix_form_or_allomorph": 4,
+      "underscore_encoding": 4
+    }
   },
   "policy": {
     "all_cross_source_conflicts_unreviewed": true,
@@ -274,6 +292,6 @@
     "production_approved": false,
     "main_branch_modified": false
   },
-  "workflow_run_id": 49217081582,
-  "artifact_id": 16718439448
+  "workflow_run_id": 49217572874,
+  "artifact_id": 16719776476
 }

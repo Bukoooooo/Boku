@@ -104,7 +104,8 @@
         "CatVar also contains a WordNet 1.6-derived component; treat CatVar/Open English WordNet overlap as shared WordNet lineage, not independent confirmation."
       ],
       "integration_status": "review_required",
-      "mirror_limitation": "The mirrored snapshot's exact upstream release/version is not yet pinned in its audit metadata."
+      "mirror_revision": "7251b0194967b607fb8126efce2d09b7c068e7ca",
+      "mirror_limitation": "The private mirror revision is pinned for reproducibility, but its metadata does not identify the exact upstream OEWN annual release/version."
     },
     "UniMorph": {
       "license": "CC BY-SA 3.0",

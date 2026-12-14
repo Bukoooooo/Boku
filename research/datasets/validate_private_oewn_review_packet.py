@@ -10,7 +10,7 @@ from oewn_private_review_triage import validate_review_decisions
 
 REPO = "Gwizdo/Boku-Datasets"
 REVISION = "research-oewn-relation-review-2026-12-14"
-PRIVATE_PATH = "review-queues/oewn-priority-review-2026-12-14.json"
+PRIVATE_PATH = "review-queues/oewn-priority-review-2026-12-14-v2.json"
 
 def build_public_summary(packet):
     validation = validate_review_decisions(packet)

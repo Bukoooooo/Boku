@@ -24,6 +24,29 @@ def norm(value: str | None) -> str:
     return re.sub(r"\s+", " ", (value or "").strip().casefold())
 
 
+def compare_candidate_pos_to_oewn(candidate_pos_values: set[str], observed_pos: set[str], in_oewn: bool = True) -> str:
+    if not in_oewn:
+        return "no_oewn_headword"
+    pos_alternatives = {
+        "N": {"n"},
+        "V": {"v"},
+        "J": {"a", "s"},
+        "R": {"r"},
+    }
+    expected_groups = [
+        pos_alternatives[pos] for pos in sorted(candidate_pos_values)
+        if pos in pos_alternatives
+    ]
+    if not expected_groups:
+        return "not_comparable"
+    matched_groups = sum(bool(group.intersection(observed_pos)) for group in expected_groups)
+    if matched_groups == len(expected_groups):
+        return "match"
+    if matched_groups:
+        return "partial_match"
+    return "mismatch"
+
+
 def rank_candidates(index_path: Path, core_metadata: dict[str, dict], oewn_pos_map: dict[str, set[str]], oewn_derivation_candidates: dict[str, dict], output_path: Path) -> dict:
     rows = []
     with index_path.open(encoding="utf-8", newline="") as handle:
@@ -38,18 +61,7 @@ def rank_candidates(index_path: Path, core_metadata: dict[str, dict], oewn_pos_m
             derivation_family_bases = set(derivation_detail.get("family_bases", set()))
             derivation_relation_count = int(derivation_detail.get("relation_count", 0))
             candidate_pos = {x for x in row.get("candidate_pos_values", "").split(";") if x}
-            pos_map = {"N": {"n"}, "V": {"v"}, "J": {"a", "s"}, "R": {"r"}}
-            expected_oewn_pos = set().union(*(pos_map.get(pos, set()) for pos in candidate_pos)) if candidate_pos else set()
-            if not in_oewn:
-                oewn_pos_status = "no_oewn_headword"
-            elif not expected_oewn_pos:
-                oewn_pos_status = "not_comparable"
-            elif expected_oewn_pos.issubset(oewn_pos):
-                oewn_pos_status = "match"
-            elif expected_oewn_pos.intersection(oewn_pos):
-                oewn_pos_status = "partial_match"
-            else:
-                oewn_pos_status = "mismatch"
+            oewn_pos_status = compare_candidate_pos_to_oewn(candidate_pos, oewn_pos, in_oewn)
             status = row["review_status"]
             anchor_types = {x for x in row.get("anchor_statuses", "").split(";") if x}
             has_curated_family_anchor = "curated_family_anchor" in anchor_types

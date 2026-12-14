@@ -35,6 +35,12 @@ def aggregate_fingerprint_block_reason(dataset_id, assertion_kind):
         return "source_or_assertion_kind_not_allowlisted"
     if (dataset_id, assertion_kind) in COGNET_TAINTED_DERIVATION_PAIRS:
         return "cognet_noncommercial_lineage_unresolved"
+    # Linguabase family rows have no row-level source/licence lineage. Its CC0
+    # declaration cannot by itself clear the named third-party inputs (including
+    # Wiktionary and WordNet) for this specific table. Keep even guessable hashes
+    # private until source-to-table rights are confirmed.
+    if (dataset_id, assertion_kind) == ("linguabase", "family_candidate"):
+        return "linguabase_family_upstream_rights_unresolved"
     return None
 
 

@@ -59,7 +59,7 @@ A valid review file is still only a human-reviewed proposal. A separate, explici
 
 ## Strict priority worksheet
 
-The build also creates a smaller \`family-review-priority-shortlist.csv\` containing only candidate/family rows with a direct OEWN derivation match on that exact family base, a matching OEWN POS, and no common inflection-pattern flag. The latest strict all-POS snapshot has 76 rows across 33 groups (69 new-to-Boku candidates and 7 existing Boku words). An earlier 97-row count used a more permissive any-POS-intersection rule and is superseded. These still require human review and the same decision/validator rules as the full worksheet.
+The build also creates a smaller \`family-review-priority-shortlist.csv\` containing only candidate/family rows with a direct OEWN derivation match on that exact family base, a matching OEWN POS, and no common inflection-pattern flag. The refreshed pinned-source build (run 49275532208, commit 4ed5d0949728e4c4538ed37be2002ce4feed5abd) produced 97 strict shortlist rows across 33 groups. The 76-row figure in an earlier note was not reproduced and is superseded by this refreshed output. The build completed queue generation and definition enrichment, but private publication failed safely because the existing archive path already contained different bytes. A versioned immutable archive path is now being used for the next build. These rows still require human review and the same decision/validator rules as the full worksheet.
 
 
 The latest artifact also includes up to three candidate definitions, up to two definitions for each exact matched anchor, and up to two family-base definitions from Open English WordNet. These glosses are sense context only and do not replace human review.

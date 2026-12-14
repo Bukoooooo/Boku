@@ -29,6 +29,22 @@ def load_boku_vocabulary_words(value: Any) -> set[str]:
     return words
 
 
+def changed_field_paths(left: Any, right: Any, prefix: str = "") -> set[str]:
+    """Return structural field paths that differ, never field values."""
+    if isinstance(left, dict) and isinstance(right, dict):
+        paths: set[str] = set()
+        for key in set(left) | set(right):
+            path = f"{prefix}.{key}" if prefix else str(key)
+            if key not in left or key not in right:
+                paths.add(path)
+            else:
+                paths.update(changed_field_paths(left[key], right[key], path))
+        return paths
+    if canonical_hash(left) == canonical_hash(right):
+        return set()
+    return {prefix or "$"}
+
+
 def _entry_lemma(entry_key: str) -> str:
     if not isinstance(entry_key, str) or not entry_key:
         raise ValueError("OEWN entry keys must be non-empty strings")
@@ -69,6 +85,7 @@ def compare_boku_synsets(
     shared_ids = official_ids & private_ids
     official_only_ids = official_ids - private_ids
     private_only_ids = private_ids - official_ids
+    changed_field_path_counts: dict[str, int] = defaultdict(int)
     payload_matches = sum(
         canonical_hash(official_synsets[sid]) == canonical_hash(private_synsets[sid])
         for sid in shared_ids if sid in official_synsets and sid in private_synsets
@@ -89,7 +106,11 @@ def compare_boku_synsets(
             if sid in official_synsets and sid in private_synsets:
                 if canonical_hash(official_synsets[sid]) != canonical_hash(private_synsets[sid]):
                     terms_with_payload_changes.add(word)
-                    break
+    for sid in shared_ids:
+        if sid in official_synsets and sid in private_synsets:
+            if canonical_hash(official_synsets[sid]) != canonical_hash(private_synsets[sid]):
+                for field_path in changed_field_paths(official_synsets[sid], private_synsets[sid]):
+                    changed_field_path_counts[field_path] += 1
     return {
         "boku_terms_with_official_synset_links": len(terms_official),
         "boku_terms_with_private_synset_links": len(terms_private),
@@ -104,6 +125,7 @@ def compare_boku_synsets(
         "boku_shared_linked_synset_payload_matches": payload_matches,
         "boku_shared_linked_synset_payload_differences": payload_differences,
         "boku_shared_linked_synsets_missing_from_either_payload_map": len(shared_ids) - comparable_shared,
+        "boku_shared_linked_synset_changed_field_path_counts": dict(sorted(changed_field_path_counts.items())),
     }
 
 
@@ -131,6 +153,7 @@ def compare_boku_entries(
     shared_keys = official_only_keys = private_only_keys = 0
     payload_matches = payload_differences = 0
     terms_with_key_changes = terms_with_payload_changes = 0
+    changed_field_path_counts: dict[str, int] = defaultdict(int)
 
     for word in shared_terms:
         official = official_by_word[word]
@@ -150,6 +173,8 @@ def compare_boku_entries(
             else:
                 payload_differences += 1
                 changed = True
+                for field_path in changed_field_paths(official[key], private[key]):
+                    changed_field_path_counts[field_path] += 1
         if changed:
             terms_with_payload_changes += 1
 
@@ -172,4 +197,5 @@ def compare_boku_entries(
         "boku_private_only_entry_keys": private_only_keys,
         "boku_shared_entry_payload_matches": payload_matches,
         "boku_shared_entry_payload_differences": payload_differences,
+        "boku_shared_entry_changed_field_path_counts": dict(sorted(changed_field_path_counts.items())),
     }

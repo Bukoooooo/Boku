@@ -6,7 +6,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import requests
 from huggingface_hub import HfApi, hf_hub_download
-from oewn_relation_diff import compare_graphs, extract_graphs, summarize_boku_scope
+from oewn_relation_diff import compare_graphs, extract_graphs, sense_target_resolution, summarize_boku_scope
 
 HF_REPO="Gwizdo/Boku-Datasets"
 HF_REVISION="7251b0194967b607fb8126efce2d09b7c068e7ca"
@@ -80,6 +80,10 @@ def main():
       "official_release":{"tag":"2026-edition","commit":"31eff7383c1e4e23e795047ee6ffa5299cc21155","archive_sha256":EXPECTED_SHA256,"entry_records":len(official_entries),"synset_records":len(official_synsets)},
       "official_metadata_relation_totals":{"2025":expected_before,"2026":expected_after},
       "relation_graph_diff":diff,
+      "sense_relation_target_resolution":{
+        "private_2025":sense_target_resolution(private_entries,private_synsets),
+        "official_2026":sense_target_resolution(official_entries,official_synsets)
+      },
       "boku_scoped_relation_impact":scope,
       "raw_lexical_forms_or_record_identifiers_exported":False,
       "interpretation":"A relation edge is a directed (record ID, relation field, target ID) triple. Synset and sense edges are counted separately. Inverse relation directions are retained, not collapsed."

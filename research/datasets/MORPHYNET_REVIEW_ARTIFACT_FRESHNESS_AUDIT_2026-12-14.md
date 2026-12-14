@@ -83,3 +83,10 @@ The public aggregate artifact `16751897194` (7,655 bytes; SHA-256 `6d98978fd9f59
 A validator now checks the private queue's row locators, allowed decision values, uniqueness, pseudonymous reviewer metadata, strict real UTC timestamps, and required rationale. It accepts a partially completed queue and reports pending counts without exporting lexical forms or sense locators. Its tests cover valid and pending rows, duplicate and unknown locators, invalid timezone/date values, missing rationale, and partial reviewer metadata.
 
 Workflow [49290982273](https://github.com/Bukoooooo/Boku/actions/runs/49290982273) passed and ran validation against the current 922-row private queue. Aggregate-only validation result: 922 decision records, 0 completed decisions, 922 pending, no missing decision records, validation status valid. The public artifact `16753517912` was independently inspected and contains no private queue CSV. The validator does not approve, change, or import any candidate.
+
+
+## Aggregate review-priority profile added (2026-12-14)
+
+The audit summary now separates clean concordance from mixed-sense matches and adds non-lexical workload breakdowns. In artifact `16753048087` from workflow [49291758458](https://github.com/Bukoooooo/Boku/actions/runs/49291758458): 6,882 rows are clean POS-concordant; 32 are mixed (compatible and conflicting candidate senses); 877 are pure POS conflicts; 13 have unmapped candidate POS. The 922 private review rows cover 805 unique candidates and 784 unique relation pairs. All 922 are suffix cases; 418 have source-to-target relation direction and 504 target-to-source. Candidate POS counts are N 459, J 223, V 203, R 24, U 13.
+
+These category counts are prioritization aids only. They do not establish correctness, sense equivalence, or rights clearance. The public artifact remains aggregate-only and the private queue remains unpublished to the public repository.

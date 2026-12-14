@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Create aggregate-only triage statistics from the private OEWN review queue."""
+from __future__ import annotations
+import json
+import os
+from collections import Counter
+from pathlib import Path
+from huggingface_hub import hf_hub_download
+
+REPO = "Gwizdo/Boku-Datasets"
+REVISION = "research-oewn-relation-review-2026-12-14"
+REMOTE_PATH = "review-queues/oewn-relation-review-2026-12-14.json"
+
+def endpoint_kind(endpoint):
+    if not isinstance(endpoint, dict):
+        return "missing"
+    kind = endpoint.get("record_type")
+    if kind in {"sense", "synset"}:
+        return kind
+    if "associated_synset" in endpoint or "synset_id" in endpoint:
+        return "sense"
+    if "members" in endpoint or "part_of_speech" in endpoint:
+        return "synset"
+    return "unresolved"
+
+def endpoint_pos(endpoint):
+    if not isinstance(endpoint, dict):
+        return "unknown"
+    pos = endpoint.get("part_of_speech")
+    if not pos and isinstance(endpoint.get("associated_synset"), dict):
+        pos = endpoint["associated_synset"].get("part_of_speech")
+    return pos if pos in {"n", "v", "a", "s", "r"} else "unknown"
+
+def build_triage(queue):
+    rows = queue.get("review_rows", [])
+    dimensions = {
+        "by_relation": Counter(),
+        "by_change": Counter(),
+        "by_graph_level": Counter(),
+        "by_source_pos": Counter(),
+        "by_target_pos": Counter(),
+        "by_endpoint_pair": Counter(),
+        "by_relation_change": Counter(),
+        "by_relation_graph_level": Counter(),
+        "by_relation_pos_pair": Counter(),
+        "by_relation_endpoint_pair": Counter(),
+    }
+    coverage = Counter()
+    invalid = Counter()
+    for row in rows:
+        relation = row.get("relation_type", "unknown")
+        change = row.get("change", "unknown")
+        level = row.get("graph_level", "unknown")
+        source, target = row.get("source"), row.get("target")
+        sp, tp = endpoint_pos(source), endpoint_pos(target)
+        sk, tk = endpoint_kind(source), endpoint_kind(target)
+        dimensions["by_relation"][relation] += 1
+        dimensions["by_change"][change] += 1
+        dimensions["by_graph_level"][level] += 1
+        dimensions["by_source_pos"][sp] += 1
+        dimensions["by_target_pos"][tp] += 1
+        dimensions["by_endpoint_pair"][f"{sk}->{tk}"] += 1
+        dimensions["by_relation_change"][f"{relation}|{change}"] += 1
+        dimensions["by_relation_graph_level"][f"{relation}|{level}"] += 1
+        dimensions["by_relation_pos_pair"][f"{relation}|{sp}->{tp}"] += 1
+        dimensions["by_relation_endpoint_pair"][f"{relation}|{sk}->{tk}"] += 1
+        terms = row.get("affected_boku_terms")
+        coverage["rows_with_boku_term"] += bool(terms)
+        coverage["affected_term_memberships"] += len(terms) if isinstance(terms, list) else 0
+        coverage["rows_with_multiple_boku_terms"] += isinstance(terms, list) and len(terms) > 1
+        if row.get("review_status") != "needs_review":
+            invalid["non_pending_status"] += 1
+        if level not in {"sense", "synset"}:
+            invalid["unknown_graph_level"] += 1
+        if change not in {"added", "removed"}:
+            invalid["unknown_change"] += 1
+        if relation == "exemplifies":
+            coverage["exemplifies_rows"] += 1
+    result = {
+        "schema_version": 1,
+        "visibility": "public_aggregate_only",
+        "source": {
+            "dataset": REPO,
+            "private_revision": REVISION,
+            "private_path": REMOTE_PATH,
+        },
+        "summary": {
+            "total_rows": len(rows),
+            "all_rows_pending": all(r.get("review_status") == "needs_review" for r in rows),
+            "removed_rows": sum(r.get("change") == "removed" for r in rows),
+            "added_rows": sum(r.get("change") == "added" for r in rows),
+            "sense_rows": sum(r.get("graph_level") == "sense" for r in rows),
+            "synset_rows": sum(r.get("graph_level") == "synset" for r in rows),
+        },
+        "coverage": dict(coverage),
+        "dimensions": {name: dict(sorted(counter.items())) for name, counter in dimensions.items()},
+        "data_quality_flags": dict(sorted(invalid.items())),
+        "privacy": {
+            "contains_lexical_forms": False,
+            "contains_record_ids": False,
+            "contains_definitions": False,
+            "contains_row_samples": False,
+            "contains_only_aggregate_counts": True,
+        },
+    }
+    return result
+
+def main():
+    token = os.environ.get("HF_TOKEN")
+    if not token:
+        raise SystemExit("HF_TOKEN is required")
+    path = hf_hub_download(
+        repo_id=REPO, repo_type="dataset", filename=REMOTE_PATH,
+        revision=REVISION, token=token,
+    )
+    queue = json.loads(Path(path).read_text(encoding="utf-8"))
+    report = build_triage(queue)
+    out = Path("oewn-private-review-triage")
+    out.mkdir(exist_ok=True)
+    (out / "aggregate-triage.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    lines = [
+        "# OEWN private review queue: aggregate triage",
+        "",
+        "This report contains aggregate counts only. It contains no words, OEWN record IDs, definitions, or row samples.",
+        "",
+        f"- Total rows: {report['summary']['total_rows']}",
+        f"- Removed: {report['summary']['removed_rows']}",
+        f"- Added: {report['summary']['added_rows']}",
+        f"- Sense-level: {report['summary']['sense_rows']}",
+        f"- Synset-level: {report['summary']['synset_rows']}",
+        f"- All rows still pending: {report['summary']['all_rows_pending']}",
+        "",
+        "## By relation",
+    ]
+    for key, value in report["dimensions"]["by_relation"].items():
+        lines.append(f"- {key}: {value}")
+    lines += ["", "## By relation and change"]
+    for key, value in report["dimensions"]["by_relation_change"].items():
+        lines.append(f"- {key}: {value}")
+    lines += ["", "## POS pair by relation"]
+    for key, value in report["dimensions"]["by_relation_pos_pair"].items():
+        lines.append(f"- {key}: {value}")
+    lines += ["", "## Endpoint type pair by relation"]
+    for key, value in report["dimensions"]["by_relation_endpoint_pair"].items():
+        lines.append(f"- {key}: {value}")
+    lines += ["", "## Data quality flags", ""]
+    lines += [f"- {key}: {value}" for key, value in report["data_quality_flags"].items()] or ["- None"]
+    (out / "aggregate-triage.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(json.dumps({
+        "status": "aggregate_triage_created",
+        "total_rows": report["summary"]["total_rows"],
+        "all_rows_pending": report["summary"]["all_rows_pending"],
+        "output_files": ["aggregate-triage.json", "aggregate-triage.md"],
+        "raw_queue_printed": False,
+        "raw_rows_uploaded_as_artifact": False,
+    }, indent=2))
+
+if __name__ == "__main__":
+    main()

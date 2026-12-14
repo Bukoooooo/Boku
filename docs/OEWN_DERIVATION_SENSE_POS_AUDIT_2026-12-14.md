@@ -36,3 +36,24 @@ The test fixture covers noun/verb sense-key decoding, candidate-at-source and ca
 - The private MorphyNet review packet remains private.
 - No candidate decision or automatic import is made.
 - `vocabulary.json`, `word-families.json`, website files, and `main` remain untouched.
+
+
+## Verified execution results (2026-12-14)
+
+- Workflow run: [49288310789](https://github.com/Bukoooooo/Boku/actions/runs/49288310789), completed successfully.
+- Head commit: `f175d7c07d5b65ada6fa74330bd89fd570996477`.
+- Public aggregate-only artifact: `16751895846`, 7,588 bytes, SHA-256 `fc33c2dd901aebdd2981ba0117ef1dedc8b5a0f8287f6d1364f06e44ad65a5ae`.
+- Queue rows inspected: 95,024.
+- OEWN derivation sense records indexed: 73,540.
+- MorphyNet rows with an exact OEWN derivation edge for the same normalized lemma pair: 7,804.
+- Candidate-side sense POS concordant: 6,914.
+- Candidate-side sense POS conflict: 877.
+- Matched rows with target sense-key POS: 7,791.
+- Matched rows with a candidate sense locator: 7,791.
+- Matched rows with multiple candidate-side sense POS values: 1,067.
+- Matched rows with unmapped MorphyNet candidate POS: 13.
+- No matched row lacked a candidate-side sense POS in this pinned snapshot.
+
+The 7,804 exact lemma-pair matches therefore separate into 7,791 rows with a comparable candidate-side sense POS (6,914 concordant; 877 conflicting) and 13 with an unmapped MorphyNet POS. The counts are queue-row counts, not unique words or independent confirmations. The aggregate output contains no lexical forms or sense identifiers.
+
+The run also passed the focused test suite and completed private review-material publication. The 97-row family shortlist is unchanged; this diagnostic is not a shortlist filter or an approval rule. Semantic sense equivalence, derivational direction suitability, lineage dependence, licensing, and human review remain unresolved.

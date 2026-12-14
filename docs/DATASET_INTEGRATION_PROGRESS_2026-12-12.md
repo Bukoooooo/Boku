@@ -1350,3 +1350,10 @@ The original 97-row shortlist remains unchanged. All 97 are still human-review-o
 ## Full private dataset audit rerun passed with updated rights gates (2026-12-14)
 
 Workflow [49292362528](https://github.com/Bukoooooo/Boku/actions/runs/49292362528) reran the complete 8-collection inventory, coverage, relation/split and source-license checks after the Linguabase file-level mirror classifications and MorphyNet–CogNet rights clarification were added. All test and audit steps passed. Artifact `16753957997` was downloaded and inspected; the 10,927-word coverage baseline is unchanged, the key Linguabase file statuses remain as documented, and raw private payloads are neither committed nor artifacted.
+
+
+## OEWN candidate-gloss POS fallback made explicit (2026-12-14)
+
+The family-review definition enricher now records the candidate's preferred POS values, the POS values actually available for that lemma, and whether the selected glosses are an exact POS match or a fallback because no exact-POS gloss exists. Each selected gloss also carries its selection status and both preferred and available POS sets. Aggregate summaries count fallback and no-definition rows. This closes a reviewer-visibility gap in the previous behaviour, where the code could silently fall back to glosses from another POS.
+
+A regression fixture now deliberately requests a verb gloss for a noun-only lemma and asserts that the noun definition is labelled `pos_fallback_no_exact_match`, with the requested and available POS values preserved. The implementation and test are committed on `research/dataset-integration-2026-12-12` (implementation commit `8436a005`; test commit `d6750fa9`). GitHub has not returned a workflow run for the test commit yet, so this change is not reported as CI-passed. The fallback remains reviewer context only; it does not infer POS compatibility or semantic equivalence. No production files, vocabulary entries, or family approvals were changed.

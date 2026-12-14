@@ -81,6 +81,19 @@ def extract_graphs(entries,synsets):
     _expand_inverse(sense_graph,SENSE_INVERSES,set(senses))
     return {"synset":synset_graph,"sense":sense_graph}
 
+def sense_target_resolution(entries,synsets):
+    senses=_sense_records(entries)
+    counts=defaultdict(Counter)
+    for sense in senses.values():
+        for rel in SENSE_RELATIONS:
+            targets=sense.get(rel,[])
+            if not isinstance(targets,list): continue
+            for target in targets:
+                if not isinstance(target,str): continue
+                kind="sense" if target in senses else ("synset" if target in synsets else "unresolved")
+                counts[rel][kind]+=1
+    return {rel:dict(sorted(values.items())) for rel,values in sorted(counts.items())}
+
 def _hash(value):
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
@@ -142,10 +155,13 @@ def summarize_boku_scope(words, before_entries, after_entries, before_graph, aft
         old=before_graph[level]["edges"]; new=after_graph[level]["edges"]
         old_scope={e for e in old if e[0] in src_before or e[2] in (syn_before if level=="synset" else sense_before)}
         new_scope={e for e in new if e[0] in src_after or e[2] in (syn_after if level=="synset" else sense_after)}
+        removed=old_scope-new_scope; added=new_scope-old_scope
         result[level]={
           "boku_source_record_count_before":len(src_before),"boku_source_record_count_after":len(src_after),
           "before_edges_touching_boku_records":len(old_scope),"after_edges_touching_boku_records":len(new_scope),
-          "removed_edges_touching_boku_records":len(old_scope-new_scope),
-          "added_edges_touching_boku_records":len(new_scope-old_scope),
+          "removed_edges_touching_boku_records":len(removed),
+          "added_edges_touching_boku_records":len(added),
+          "removed_edges_by_relation":dict(sorted(Counter(e[1] for e in removed).items())),
+          "added_edges_by_relation":dict(sorted(Counter(e[1] for e in added).items())),
         }
     return result

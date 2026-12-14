@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-12-14",
+  "status": "research_only_root_and_mixed_conflict_review",
+  "total_records": 21,
+  "summary": {
+    "root_form_or_allomorph": 12,
+    "mixed_token_difference": 9,
+    "likely_morphoseg_root_or_analysis_supported": 8,
+    "likely_fixie_root_or_analysis_supported": 6,
+    "both_source_segmentations_suspect": 2,
+    "prefix_allomorph_or_surface_form": 4,
+    "historical_immediate_base_unresolved": 1
+  },
+  "records": [
+    {
+      "word": "bathing",
+      "category": "root_form_or_allomorph",
+      "fixie": [
+        "bath",
+        "-ing"
+      ],
+      "morphoseg": [
+        "bathe",
+        "-ing"
+      ],
+      "disposition": "morphoseg_underlying_base_supported",
+      "rationale": "Etymonline identifies bathing as a verbal noun from bathe. Fixie's bath is a surface spelling/stem variant; the underlying base bathe is supported.",
+      "sources": [
+        "https://www.etymonline.com/word/bathing"
+      ],
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "broker",
+      "category": "root_form_or_allomorph",
+      "fixie": [
+        "broke",
+        "-er"
+      ],
+      "morphoseg": [
+        "brook",
+        "-er"
+      ],
+      "disposition": "both_segmentations_suspect",
+      "rationale": "Broker is a lexicalized borrowing from Anglo-French brocour. Neither broke nor brook is supported as its modern English base; OUP specifically rejects the brook etymology.",
+      "sources": [
+        "https://www.etymonline.com/word/broker",
+        "https://blog.oup.com/2023/11/from-broke-to-broker/"
+      ],
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "brokerage",
+      "category": "root_form_or_allomorph",
+      "fixie": [
+        "broke",
+        "-er",
+        "-age"
+      ],
+      "morphoseg": [
+        "brook",
+        "-er",
+        "-age"
+      ],
+      "disposition": "both_segmentations_suspect",
+      "rationale": "Brokerage is broker + -age. The base broker is borrowed from Anglo-French brocour, not broke/brook + -er.",
+      "sources": [
+        "https://www.etymonline.com/word/brokerage",
+        "https://www.etymonline.com/word/broker"
+      ],
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "conversion",
+      "category": "root_form_or_allomorph",
+      "fixie": [
+        "converse",
+        "-ion"
+      ],
+      "morphoseg": [
+        "convert",
+        "-ion"
+      ],
+      "disposition": "morphoseg_root_supported",
+      "rationale": "Etymonline traces conversion to Latin convertere. The convert root is supported; Fixie's converse root is not supported by this source.",
+      "sources": [
+        "https://www.etymonline.com/word/conversion"
+      ],
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "diversion",
+      "category": "root_form_or_allomorph",
+      "fixie": [
+        "diverse",
+        "-ion"
+      ],
+      "morphoseg": [
+        "divert",
+        "-ion"
+      ],
+      "disposition": "morphoseg_root_supported",
+      "rationale": "Etymonline traces diversion to Latin divertere and explicitly links it to divert.",
+      "sources": [
+        "https://www.etymonline.com/word/diversion"
+      ],
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "employment",
+      "category": "root_form_or_allomorph",
+      "fixie": [
+        "employ",
+        "-ment"
+      ],
+      "morphoseg": [
+        "employe",
+        "-ment"
+      ],
+      "disposition": "fixie_root_supported",
+      "rationale": "Etymonline derives employment from employ + -ment. MorphoSeg's employe token is not the ordinary English verb base.",
+      "sources": [
+        "https://www.etymonline.com/word/employment"
+      ],
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "lesser",
+      "category": "root_form_or_allomorph",
+      "fixie": [
+        "les",
+        "-er"
+      ],
+      "morphoseg": [
+        "less",
+        "-er"
+      ],
+      "disposition": "morphoseg_root_supported",
+      "rationale": "Etymonline explicitly derives lesser from less + -er. Fixie's les is a surface spelling reduction, not the base form.",
+      "sources": [
+        "https://www.etymonline.com/word/lesser"
+      ],
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "productive",
+      "category": "root_form_or_allomorph",
+      "fixie": [
+        "product",
+        "-ive"
+      ],
+      "morphoseg": [
+        "produce",
+        "-ive"
+      ],
+      "disposition": "fixie_root_likely_supported",
+      "rationale": "Etymonline traces productive to Latin productivus, from the product- stem. This supports product as the relevant stem more strongly than produce.",
+      "sources": [
+        "https://www.etymonline.com/word/productive"
+      ],
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "productivity",
+      "category": "root_form_or_allomorph",
+      "fixie": [
+        "product",
+        "-ive",
+        "-ity"
+      ],
+      "morphoseg": [
+        "produce",
+        "-ive",
+        "-ity"
+      ],
+      "disposition": "fixie_root_likely_supported",
+      "rationale": "Etymonline derives productivity from productive + -ity and traces productive to the product- stem.",
+      "sources": [
+        "https://www.etymonline.com/word/productivity"
+      ],
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "residential",
+      "category": "root_form_or_allomorph",
+      "fixie": [
+        "resident",
+        "-ial"
+      ],
+      "morphoseg": [
+        "residence",
+        "-ial"
+      ],
+      "disposition": "fixie_root_supported",
+      "rationale": "Etymonline explicitly derives residential from resident + -ial.",
+      "sources": [
+        "https://www.etymonline.com/word/residential"
+      ],
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "rider",
+      "category": "root_form_or_allomorph",
+      "fixie": [
+        "rid",
+        "-er"
+      ],
+      "morphoseg": [
+        "ride",
+        "-er"
+      ],
+      "disposition": "morphoseg_underlying_base_supported",
+      "rationale": "Etymonline identifies rider as an agent noun from ride. Fixie's rid is a surface spelling form after dropping final e.",
+      "sources": [
+        "https://www.etymonline.com/word/rider"
+      ],
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "unemployment",
+      "category": "root_form_or_allomorph",
+      "fixie": [
+        "un-",
+        "employ",
+        "-ment"
+      ],
+      "morphoseg": [
+        "un-",
+        "employe",
+        "-ment"
+      ],
+      "disposition": "fixie_root_supported",
+      "rationale": "Employment is employ + -ment; the un- prefix attaches to that word. MorphoSeg's employe is not the ordinary English verb base.",
+      "sources": [
+        "https://www.etymonline.com/word/employment"
+      ],
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "accession",
+      "category": "mixed_token_difference",
+      "fixie": [
+        "access",
+        "-ion"
+      ],
+      "morphoseg": [
+        "accede",
+        "-sion"
+      ],
+      "disposition": "morphoseg_root_historically_supported",
+      "rationale": "Etymonline derives accession from Latin accessionem, a noun of action from accedere (accede). Fixie's access analysis may be a later surface reanalysis.",
+      "sources": [
+        "https://www.etymonline.com/word/accession"
+      ],
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "bureaucracy",
+      "category": "mixed_token_difference",
+      "fixie": [
+        "bureaucrat",
+        "-cy"
+      ],
+      "morphoseg": [
+        "bureau",
+        "-cracy"
+      ],
+      "disposition": "morphoseg_analysis_supported",
+      "rationale": "Etymonline traces bureaucracy to bureau + Greek -cracy. Bureaucrat is derived from bureaucracy, so Fixie's bureaucrat + -cy reverses the historical formation.",
+      "sources": [
+        "https://www.etymonline.com/word/bureaucracy"
+      ],
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "designation",
+      "category": "mixed_token_difference",
+      "fixie": [
+        "design",
+        "-ation"
+      ],
+      "morphoseg": [
+        "designate",
+        "-ion"
+      ],
+      "disposition": "historical_source_not_enough_to_choose",
+      "rationale": "Etymonline traces designation to Latin designationem, a noun of action from designare. The source does not establish a single modern English immediate base between the two proposed segmentations.",
+      "sources": [
+        "https://www.etymonline.com/word/designation"
+      ],
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "embodiment",
+      "category": "mixed_token_difference",
+      "fixie": [
+        "en-",
+        "body",
+        "-ment"
+      ],
+      "morphoseg": [
+        "em-",
+        "body",
+        "-ment"
+      ],
+      "disposition": "prefix_allomorph_or_surface_form",
+      "rationale": "Etymonline identifies embody as em- (in) + body. The en-/em- difference is a prefix-form issue, not a different root family.",
+      "sources": [
+        "https://www.etymonline.com/word/embody"
+      ],
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "embody",
+      "category": "mixed_token_difference",
+      "fixie": [
+        "en-",
+        "body"
+      ],
+      "morphoseg": [
+        "em-",
+        "body"
+      ],
+      "disposition": "prefix_allomorph_or_surface_form",
+      "rationale": "Etymonline identifies embody as em- (in) + body. Keep the surface form and underlying prefix representation distinct.",
+      "sources": [
+        "https://www.etymonline.com/word/embody"
+      ],
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "irregular",
+      "category": "mixed_token_difference",
+      "fixie": [
+        "in-",
+        "regular"
+      ],
+      "morphoseg": [
+        "ir-",
+        "regular"
+      ],
+      "disposition": "assimilated_prefix_allomorph",
+      "rationale": "Etymonline explicitly describes ir- as an assimilated form of in- in irregular.",
+      "sources": [
+        "https://www.etymonline.com/word/irregular"
+      ],
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "irrelevant",
+      "category": "mixed_token_difference",
+      "fixie": [
+        "in-",
+        "relevant"
+      ],
+      "morphoseg": [
+        "ir-",
+        "relevant"
+      ],
+      "disposition": "assimilated_prefix_allomorph",
+      "rationale": "Etymonline explicitly describes irrelevant as an assimilated form of in- + relevant; the -n assimilates before r.",
+      "sources": [
+        "https://www.etymonline.com/word/irrelevant"
+      ],
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "handling",
+      "category": "mixed_token_difference",
+      "fixie": [
+        "handle",
+        "-ing"
+      ],
+      "morphoseg": [
+        "hand",
+        "-ling"
+      ],
+      "disposition": "fixie_base_supported",
+      "rationale": "Etymonline traces handling to Old English handlung from handlian; Dictionary.com explicitly analyzes it as handle + -ing. The MorphoSeg hand + -ling split is not supported by these sources.",
+      "sources": [
+        "https://www.etymonline.com/word/handling",
+        "https://www.dictionary.com/browse/handling"
+      ],
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "wrestling",
+      "category": "mixed_token_difference",
+      "fixie": [
+        "wrestle",
+        "-ing"
+      ],
+      "morphoseg": [
+        "wrest",
+        "-ling"
+      ],
+      "disposition": "fixie_base_supported",
+      "rationale": "Etymonline identifies wrestling as a verbal noun from wrestle. The MorphoSeg wrest + -ling analysis is not supported by this source.",
+      "sources": [
+        "https://www.etymonline.com/word/wrestle"
+      ],
+      "review_status": "needs_review",
+      "production_approved": false
+    }
+  ]
+}

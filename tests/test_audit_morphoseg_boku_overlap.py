@@ -132,10 +132,12 @@ class MorphoSegAuditTests(unittest.TestCase):
             "structure": "prefix+root+suffix",
             "n_morphemes": "3",
         }]
-        summary, comparisons = audit_fixie_morphoseg(rows, fixie, {"unhappy"})
+        summary, comparisons, review_queue = audit_fixie_morphoseg(rows, fixie, {"unhappy"})
         self.assertEqual(summary["word_overlap_unique_forms"], 1)
         self.assertEqual(summary["boku_words_in_all_three_sources"], 1)
+        self.assertEqual(summary["boku_three_source_both_agreements"], 1)
         self.assertEqual(comparisons[0]["comparison_status"], "underlying_and_role_agreement")
+        self.assertEqual(review_queue, [])
         self.assertFalse(summary["lineage"]["independent_confirmation"])
 
     def test_non_boku_words_are_not_exported_as_matched(self):

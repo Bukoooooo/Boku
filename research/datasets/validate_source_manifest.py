@@ -113,10 +113,10 @@ EXPECTED_UPSTREAM_IDENTITIES={
   "upstream_zenodo_record_id":24264741,
   "upstream_zenodo_publication_date":"2026-11-15",
   "upstream_zenodo_file_metadata":[
-   {"key":"fixie-morpheme-segmentations.csv","size_bytes":434767,"zenodo_md5":"md5:1dd013695c252a271b922484c2fd3eb1"},
-   {"key":"fixie-morpheme-affixes.csv","size_bytes":11164,"zenodo_md5":"md5:d98ab2ab918beee32d2604007f121ce8"},
-   {"key":"morphology-lexicon.json","size_bytes":706547,"zenodo_md5":"md5:3dad8b302c21becba4d0f39bf6c74db4"},
-   {"key":"README.md","size_bytes":3453,"zenodo_md5":"md5:f34103b15a19f90cf85b194a4e5e759d"}
+   {"key":"fixie-morpheme-segmentations.csv","size_bytes":434767,"zenodo_md5":"md5:1dd013695c252a271b922484c2fd3eb1","sha256":"b2f0f6213cd735e0472e6fb97d6bd9c89cd3d6a56ba6ab407437775a0fbdf29f"},
+   {"key":"fixie-morpheme-affixes.csv","size_bytes":11164,"zenodo_md5":"md5:d98ab2ab918beee32d2604007f121ce8","sha256":"13ead6131452556e07eaa5babfd61625a623354d5cf87e0643efcc22007c7d31"},
+   {"key":"morphology-lexicon.json","size_bytes":706547,"zenodo_md5":"md5:3dad8b302c21becba4d0f39bf6c74db4","sha256":"5666b87c2f35d8a484a5fb3b0277c2e8922a212bb3593fc643c457201790d682"},
+   {"key":"README.md","size_bytes":3453,"zenodo_md5":"md5:f34103b15a19f90cf85b194a4e5e759d","sha256":"4d9f2a6df5042f6157a6166f4656092693ca53df9bcbf4c020f9344551d724c0"}
   ],
   "upstream_doi":"10.5281/zenodo.24264741",
   "upstream_repository":"https://huggingface.co/datasets/rodrigolmirco/english-morpheme-segmentation",

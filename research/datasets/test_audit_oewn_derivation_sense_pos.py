@@ -53,6 +53,8 @@ class OEWNDerivationSensePosTests(unittest.TestCase):
             self.assertEqual(result["counts"].get("matched_rows_without_candidate_sense_pos", 0), 0)
             self.assertEqual(result["private_human_review_queue_rows"], 3)
             self.assertEqual(result["counts"]["candidate_pos_mixed_sense_pos_rows"], 1)
+            self.assertEqual(result["counts"]["candidate_pos_clean_concordant_rows"], 1)
+            self.assertEqual(result["pos_comparison"], {"concordant_only": 1, "conflict": 1, "mixed": 1})
             self.assertEqual(result["private_human_review_queue_unique_candidates"], 2)
             self.assertEqual(result["private_human_review_queue_unique_relation_pairs"], 2)
             self.assertEqual(result["private_human_review_queue_candidate_pos_counts"], {"R": 1, "X": 1, "N": 1})

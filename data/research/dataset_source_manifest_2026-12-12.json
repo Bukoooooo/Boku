@@ -63,7 +63,11 @@
       ],
       "upstream_version": "1.0",
       "upstream_doi": "10.5281/zenodo.24264741",
-      "upstream_pin_scope": "Versioned Zenodo dataset citation; archive checksum and record-version DOI still need to be added to complete byte-level pinning."
+      "upstream_pin_scope": "Version 1.0 is pinned by its publisher-suggested Zenodo citation and public Hugging Face dataset identity. The publisher documents 8,740 segmentation rows and 171 affix-sense rows. Exact Hugging Face commit and archive checksum remain to be independently pinned.",
+      "upstream_repository": "https://huggingface.co/datasets/rodrigolmirco/english-morpheme-segmentation",
+      "publisher_dataset_page": "https://ling.fixie.tools/morphology/data",
+      "segmentation_rows": 8740,
+      "affix_sense_rows": 171
     },
     {
       "id": "etymology_db",

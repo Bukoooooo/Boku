@@ -5,9 +5,9 @@
   "total_conflicts": 34,
   "categories": {
     "coverage_gap": 10,
+    "root_form_or_allomorph": 2,
     "segmentation_depth_difference": 14,
     "suffix_form_or_allomorph": 4,
-    "root_form_or_allomorph": 2,
     "underscore_encoding": 4
   },
   "decision_policy": "Categories are provisional review routing labels produced from source sequence and role comparisons. They are not linguistic decisions or approvals; all records remain needs_review.",

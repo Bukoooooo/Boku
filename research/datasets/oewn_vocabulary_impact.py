@@ -32,7 +32,7 @@ def load_boku_vocabulary_words(value: Any) -> set[str]:
 def _entry_lemma(entry_key: str) -> str:
     if not isinstance(entry_key, str) or not entry_key:
         raise ValueError("OEWN entry keys must be non-empty strings")
-    return entry_key.split("%", 1)[0].casefold()
+    return " ".join(entry_key.split("%", 1)[0].replace("_", " ").casefold().split())
 
 
 def compare_boku_entries(

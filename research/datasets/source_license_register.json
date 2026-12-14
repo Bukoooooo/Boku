@@ -117,14 +117,33 @@
       "source": "English Wiktionary",
       "upstream": "https://github.com/kbatsuren/MorphyNet",
       "paper": "https://aclanthology.org/2021.sigmorphon-1.5/",
-      "evidence": "Upstream repository identifies the English derivational file, 225,131 derivational entries, Wiktionary source, and CC BY-SA 3.0.",
+      "evidence": "MorphyNet's repository declares CC BY-SA 3.0 and its paper describes derivation enrichment using CogNet cognate evidence. CogNet's own README at the historical v2.0 candidate commit declares CC BY-NC-SA 4.0. The MorphyNet paper reports a 3% English derivation enrichment effect, but the exact CogNet release used and row-level source flags are not identified.",
       "conditions": [
-        "Credit MorphyNet and the cited paper.",
-        "Credit the underlying Wiktionary source as required.",
-        "Share adapted versions under CC BY-SA 3.0."
+        "Credit MorphyNet and the cited paper; credit underlying Wiktionary as required.",
+        "Share adapted MorphyNet material under CC BY-SA 3.0 where that is the applicable source licence.",
+        "MorphyNet derivation enrichment uses CogNet cognate pairs. CogNet v2.0 declares CC BY-NC-SA 4.0; this creates a potential non-commercial restriction on enriched derivation rows.",
+        "The exact CogNet release used by the MorphyNet build is not proven; the pinned v2.0 archive is a strong historical candidate, not a definitive build input.",
+        "The English derivation file has no documented per-row enrichment/source marker. Do not treat the whole file as cleared for public/commercial redistribution until the licensing scope is clarified or affected rows can be isolated.",
+        "The MorphyNet inflection file uses a separate inflection-enrichment method; the CogNet dependency described in the paper concerns derivation enrichment."
       ],
       "integration_status": "review_required",
-      "redundancy_warning": "In the 2026-12-14 private snapshot audit, all 222,638 unique directed pairs in UniMorph's English derivations export were present in MorphyNet; MorphyNet had one additional unique directed pair. Treat as non-independent exports and never add their counts together."
+      "redundancy_warning": "In the 2026-12-14 private snapshot audit, all 222,638 unique directed pairs in UniMorph's English derivations export were present in MorphyNet; MorphyNet had one additional unique directed pair. Treat as non-independent exports and never add their counts together.",
+      "upstream_dependencies": {
+        "CogNet": {
+          "version": "v2.0",
+          "repository": "https://github.com/kbatsuren/CogNet",
+          "historical_candidate_commit": "819c3aeb373ec66621a7ea6b74ff082a91d8b03a",
+          "current_reference_commit": "1601560b85a27bd42f1b463ccb9a2e4d2cab41d1",
+          "archive_path": "CogNet-v2.0.zip",
+          "archive_git_blob_sha": "b09638b53749e78a643859e8aad63eb7970efe3d",
+          "license": "CC BY-NC-SA 4.0",
+          "role": "Cognate evidence for MorphyNet derivation enrichment",
+          "paper_reported_english_enrichment": "3% (not a row count)",
+          "row_level_source_flag_available": false,
+          "exact_historical_release_used_by_morphynet": "not proven; v2.0 is a strong historical candidate because its 8.1 million-pair scale matches the paper"
+        }
+      },
+      "public_distribution_gate": "Do not include the English derivation file in public or commercial Boku vocabulary until the CogNet CC BY-NC-SA 4.0 compatibility issue is resolved. The six-column MorphyNet derivation file has no documented per-row enrichment/source marker, so affected rows cannot currently be isolated."
     },
     "Open-English-WordNet": {
       "license": "CC BY 4.0, with underlying Princeton WordNet license terms",

@@ -46,9 +46,14 @@
       "evidence": "Mirrored LICENSE and README identify CC0 1.0. README states copyrighted literary usage quotes are kept private.",
       "conditions": [
         "Retain source and provenance metadata as a project quality practice.",
-        "Do not attempt to reconstruct or import the private literary-quote material."
+        "Do not attempt to reconstruct or import the private literary-quote material.",
+        "The publisher describes Linguabase as a rich map, not ground truth; it is not hand-verified end to end.",
+        "The full tier includes a deliberately noisy low-familiarity tail, capitalization variants, multi-word expressions, profanity, slurs, and sexual or otherwise sensitive terms; filter before audience-facing use.",
+        "Word-family relatives include morphological and etymological kin, so they must not be treated as verified derivational families without relation-type and POS review."
       ],
-      "integration_status": "candidate_subject_to_data_validation"
+      "integration_status": "candidate_subject_to_data_validation",
+      "source": "Linguabase v1.1 (November 2026), IDEA.org",
+      "doi": "https://doi.org/10.5281/zenodo.20788427"
     },
     "MorphoSeg-English": {
       "license": "CC BY-SA 3.0",

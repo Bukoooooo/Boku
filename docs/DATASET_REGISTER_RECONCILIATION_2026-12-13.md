@@ -71,3 +71,7 @@ The decision validator's latest schema-hardening run [49127750860](https://githu
 ## WordNet reconciliation correction (2026-12-14)
 
 Replaced the prior summary's suggestion that Princeton's published WordNet 3.0 license text supports an intentional 3.1 pairing. The upstream package evidence remains internally inconsistent: WordNet 3.1 data and embedded 3.1/2011 notices versus a root LICENSE headed WordNet 3.0/2006. The NLTK registry is corroboration, not proof of Boku's historical archive. The source remains `release_version_reconciliation_required` pending qualified review. No rights clearance or owner decision was inferred.
+
+## MorphyNet / CogNet dependency register note (2026-12-14)
+
+MorphyNet English remains `rights_review_pending`. The paper documents CogNet-based derivation enrichment; CogNet v2 declares CC BY-NC-SA 4.0 while MorphyNet declares CC BY-SA 3.0. The exact CogNet snapshot and affected rows are not identified, and the English TSV has no row-level provenance. UniMorph's derivation reformat shares the MorphyNet lineage; Fixie may inherit dependent segmentation material. This is an open rights issue, not a source-status upgrade or legal finding. Keep all three source partitions distinct and maintain LIC-14.

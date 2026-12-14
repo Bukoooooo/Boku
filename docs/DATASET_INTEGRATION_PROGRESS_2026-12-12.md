@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-14  
 **Research branch:** `research/word-family-expansion-2026-12-09`  
-**Overall progress:** **59%**  
+**Overall progress:** **60%**  
 **Mode:** Dataset integration; manual word-family expansion is paused.
 
 ## Direction change and preservation
@@ -22,11 +22,11 @@
 | 3. Audit licensing and attribution | Declared licences and attribution requirements recorded; combined-release compatibility review remains | 70% |
 | 4. Analyse formats, coverage, quality and limitations | MorphyNet, Fixie and MorphoSeg profiled; Parquet quality, label and alignment anomalies quantified | 80% |
 | 5. Compare with Boku vocabulary, families and morphology data | MorphyNet exact join complete; MorphoSeg exact vocabulary and curated-family joins complete; Fixie/MorphoSeg cross-source comparison and Boku joins complete | 90% |
-| 6. Identify overlap, missing data, conflicts and unsupported relations | Fixie/MorphoSeg overlap and conflict classes quantified; 578 Boku three-source rows and 34 curated-family conflicts queued for review | 82% |
+| 6. Identify overlap, missing data, conflicts and unsupported relations | 578 Boku three-source rows and 34 curated-family conflicts categorized into provisional coverage, allomorphy, boundary, and reanalysis queues | 86% |
 | 7. Design safe combination and deduplication | MorphoSeg assertions and Fixie/MorphoSeg comparison sidecars preserve raw rows and shared lineage; conflict resolution rules remain pending | 65% |
 | 8. Preserve attribution and evidence per relationship | Both sources pinned to revisions and verified hashes; Fixie/MorphoSeg comparisons retain row IDs, licensing and lineage | 90% |
 | 9. Produce integration plan and validation pipeline | Research-only MorphoSeg Parquet validator, Boku overlap audit, unit tests and isolated Actions workflow added; execution pending | 50% |
-| 10. Keep uncertain relationships in review queue | 3,441 MorphyNet rows, 9,440 MorphoSeg assertions and 578 Fixie/MorphoSeg Boku conflicts remain unreviewed; no production edges approved | 65% |
+| 10. Keep uncertain relationships in review queue | 3,441 MorphyNet rows, 9,440 MorphoSeg assertions, 578 Boku cross-source conflicts and 34 family conflicts remain unreviewed; 34 family conflicts have provisional triage labels | 68% |
 
 ## Completed findings
 
@@ -101,3 +101,23 @@ Compare MorphoSeg against Fixie at word and segmentation level, retaining the de
 ## Updated next checkpoint
 
 Review the 34 curated-family conflicts first, then triage the remaining 578 Boku three-source records by disagreement cause. Distinguish spelling/allomorph differences, segmentation depth, historical analyses, and missing source coverage. No production import or graph-edge approval.
+
+
+## 2026-12-14: Curated-family conflict triage checkpoint
+
+- Categorized all 34 Fixie/MorphoSeg curated-family conflicts without approving either source:
+  - 10 source coverage gaps;
+  - 8 orthographic/allomorphic form differences;
+  - 2 boundary-encoding or atomic-base cases;
+  - 1 suffix decomposition difference;
+  - 8 base-versus-affix boundary differences;
+  - 1 prefix-versus-atomic-base difference;
+  - 4 prefix/root reanalysis cases.
+- Each record retains Fixie and MorphoSeg sequences, its curated family base, a short rationale, and `needs_review` status.
+- Persistent triage file: `data/research/fixie_morphoseg_curated_family_conflict_triage_2026-12-14.json`.
+- The triage labels are provisional routing aids, not linguistic decisions. All 34 remain unreviewed and production-ineligible.
+- Overall dataset-integration progress: 60%.
+
+## Updated next checkpoint
+
+Review the 8 allomorph/spelling cases and 8 base-versus-affix cases against independent lexical evidence, then inspect the 4 prefix/root reanalyses and 2 underscore boundary cases. Continue to keep source-coverage gaps separate from disagreements.

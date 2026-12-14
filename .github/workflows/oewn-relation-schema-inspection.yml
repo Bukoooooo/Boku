@@ -1,0 +1,42 @@
+name: Boku OEWN relation schema inspection
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/inspect_oewn_relation_schema.py"
+      - ".github/workflows/oewn-relation-schema-inspection.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: boku-oewn-relation-schema-inspection
+  cancel-in-progress: true
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check "requests>=2.31" "huggingface_hub>=0.30"
+      - name: Inspect pinned OEWN schemas
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/inspect_oewn_relation_schema.py
+      - name: Upload aggregate schema profile
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-oewn-relation-schema
+          path: oewn-relation-schema/
+          if-no-files-found: error
+          retention-days: 30

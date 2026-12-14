@@ -107,3 +107,25 @@ The CogNet v2 paper gives two different approximate PanLex contribution counts:
 - Section 10 says CogNet v2 extended its input lexical database by about **800,000 words** retrieved from PanLex.
 
 The paper does not explain in the reviewed text whether these numbers refer to different stages (for example, raw PanLex candidates versus aligned/retained additions), different snapshots, or an editorial inconsistency. Do not treat either figure as the exact number of PanLex records in CogNet v2. The source-to-record mapping and exact PanLex snapshot remain unavailable. This discrepancy is recorded in LIC-15 and must be resolved from the original CogNet build materials or author clarification.
+
+
+## PanLex licence layering and historical snapshot caveat (2026-12-14)
+
+PanLex's public materials describe more than one rights layer, so the database-level CC BY-NC-SA 4.0 page must not be applied indiscriminately to every individual fact without source mapping:
+
+1. **Current database-level page:** PanLex's official Database License page says the contents and organization of the PanLex database are provided under CC BY-NC-SA 4.0 and says commercial use of those materials requires written permission from PanLex. The page's footer carries a 2017 copyright date.
+2. **2014 snapshot statement:** the 2014 PanLex paper says Long Now Foundation offered monthly PanLex snapshots under CC0 1.0 Universal, but explicitly warns that source-level licence terms and ownership claims may limit both PanLex's uses and downstream uses of snapshots.
+3. **Assimilated-fact statement:** PanLex's current assimilation principles say assimilated data are made freely available under CC0, while preserving source provenance and ownership/licensing information.
+4. **Per-source metadata:** PanLex's source-registration documentation records a permission-kind for each source, including CC/CC0, permission-on-request, PanLex-specific permission, copyright notice, and cases where no licence statement is recorded.
+5. **2017 project statement:** a Long Now Foundation article says PanLex data are free for noncommercial use and commercial use requires permission, consistent with the current database-level NC condition.
+
+These statements are not necessarily mutually exclusive: the database's compilation/organization, assimilated factual assertions, and individual source materials can carry different rights and permissions. But the reviewed CogNet v2 paper does not identify the PanLex snapshot date or source IDs for the PanLex-derived input words. CogNet's output records do not preserve those PanLex source IDs. The 500,000 / 800,000 figures in the paper are not a source-level rights map.
+
+**Corrected interpretation:** PanLex's current database-level licence page is a material NC-SA signal for the PanLex database and commercial distribution, but it is not sufficient to determine the rights in every individual PanLex-derived word or source record. The 2014 CC0 statement and PanLex's source-level permission model must be considered alongside the current database licence. The exact PanLex snapshot and source IDs used by CogNet v2 are needed before deciding which terms apply to the CogNet-derived evidence.
+
+Sources:
+- PanLex Database License: https://panlex.org/license/
+- PanLex 2014 paper, access section: https://link.springer.com/article/10.1007/s10579-021-09544-6 (the PanLex 2014 paper is cited in the CogNet paper; the direct 2014 source is also available at https://jpdev.pro/jpdev/pub/pubs/etc/panlex-lrec2014.pdf)
+- PanLex assimilation principles: https://dev.panlex.org/assimilation-principle/
+- PanLex source registration and per-source permission metadata: https://dev.panlex.org/source-registration/
+- Long Now Foundation's 2017 PanLex overview: https://longnow.org/ideas/panlex/

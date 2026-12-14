@@ -27,14 +27,20 @@ def rank_candidates(index_path: Path, core_metadata: dict[str, dict], output_pat
             metadata = core_metadata.get(word)
             in_core = metadata is not None
             status = row["review_status"]
+            anchor_types = {x for x in row.get("anchor_statuses", "").split(";") if x}
+            has_curated_family_anchor = "curated_family_anchor" in anchor_types
             if status == "manual_review_multiword":
-                band, rank = "manual_multiword_review", 4
+                band, rank = "manual_multiword_review", 6
+            elif status == "already_in_vocabulary_family_review" and has_curated_family_anchor:
+                band, rank = "existing_word_curated_family_link", 1
+            elif status == "new_vocabulary_candidate_review" and has_curated_family_anchor:
+                band, rank = "new_word_curated_family_extension", 2
             elif status == "already_in_vocabulary_family_review":
-                band, rank = "existing_boku_family_link", 1
+                band, rank = "existing_word_vocabulary_relation_review", 3
             elif in_core:
-                band, rank = "linguabase_core_discovery", 2
+                band, rank = "linguabase_core_discovery", 4
             else:
-                band, rank = "outside_core_discovery", 3
+                band, rank = "outside_core_discovery", 5
             source_pos = {x for x in row.get("source_pos_values", "").split(";") if x}
             target_pos = {x for x in row.get("target_pos_values", "").split(";") if x}
             row.update({
@@ -85,10 +91,12 @@ def rank_candidates(index_path: Path, core_metadata: dict[str, dict], output_pat
         "linguabase_core_match_pct": round(100 * core_matches / len(rows), 2) if rows else 0,
         "priority_band_counts": dict(sorted(bands.items())),
         "priority_policy": {
-            "1": "Existing Boku vocabulary word not yet represented in a curated family.",
-            "2": "New single-word candidate found in Linguabase core; sort by publisher familiarity rank, then relation count.",
-            "3": "New single-word candidate outside Linguabase core.",
-            "4": "Multiword candidate requiring manual review.",
+            "1": "Existing Boku word directly linked to a curated family anchor.",
+            "2": "New single-word candidate directly linked to a curated family anchor.",
+            "3": "Existing Boku word linked only to a vocabulary-only anchor; family root/group needs review.",
+            "4": "New single-word candidate found in Linguabase core; sort by publisher familiarity rank, then relation count.",
+            "5": "New single-word candidate outside Linguabase core.",
+            "6": "Multiword candidate requiring manual review.",
         },
         "warning": (
             "Linguabase familiarity score/rank is a weak publisher-provided signal, not "

@@ -50,7 +50,7 @@ jobs:
       - name: Download pinned language-code mapping from the same upstream commit
         run: |
           curl --fail --location --retry 4 --retry-all-errors \
-            "https://raw.githubusercontent.com/droher/etymology-db/35bf42b/wiktionary_codes.csv" \
+            "https://raw.githubusercontent.com/droher/etymology-db/35bf42b83b5911e7778e3ed0d0837dc9d12537f9/wiktionary_codes.csv" \
             --output dataset-audit/etymology-db/wiktionary_codes.csv
       - name: Audit English relations and Boku overlap
         run: |

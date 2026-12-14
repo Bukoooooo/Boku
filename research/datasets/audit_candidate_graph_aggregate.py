@@ -121,6 +121,43 @@ def aggregate(db, counters, excluded_sources, excluded_assertion_kinds):
         FROM edge_records r JOIN edge_payloads p ON p.edge_id=r.edge_id
         GROUP BY r.edge_id HAVING record_count>payload_count
     )""").fetchone()[0])
+    duplicate_payload_by_dataset={}
+    for dataset_id,record_count,payload_count,edge_count in db.execute("""
+        SELECT dataset_id,COUNT(*),COUNT(DISTINCT source_file || '|' || source_record_hash),
+               COUNT(DISTINCT edge_id)
+        FROM edge_records GROUP BY dataset_id ORDER BY dataset_id
+    """):
+        # The grouping above is an overview of row/payload diversity. Exact
+        # duplicate counts are calculated within edge + dataset + source file.
+        duplicate_payload_by_dataset[dataset_id]={
+            "source_record_count":int(record_count),
+            "distinct_file_payload_count":int(payload_count),
+            "edges_with_records":int(edge_count),
+        }
+    duplicate_payload_by_source_file={}
+    for dataset_id,source_file,record_count,payload_count,edge_count in db.execute("""
+        SELECT dataset_id,source_file,COUNT(*),COUNT(DISTINCT source_record_hash),
+               COUNT(DISTINCT edge_id)
+        FROM edge_records GROUP BY dataset_id,source_file ORDER BY dataset_id,source_file
+    """):
+        duplicate_payload_by_source_file[dataset_id+"|"+source_file]={
+            "source_record_count":int(record_count),
+            "distinct_payload_count":int(payload_count),
+            "duplicate_payload_record_excess":int(record_count-payload_count),
+            "edges_with_records":int(edge_count),
+        }
+    duplicate_payload_by_edge_source={}
+    for dataset_id,source_file,edge_id,record_count,payload_count in db.execute("""
+        SELECT dataset_id,source_file,edge_id,COUNT(*),COUNT(DISTINCT source_record_hash)
+        FROM edge_records GROUP BY dataset_id,source_file,edge_id
+        HAVING COUNT(*)>COUNT(DISTINCT source_record_hash)
+    """):
+        key=dataset_id+"|"+source_file
+        item=duplicate_payload_by_edge_source.setdefault(key,{
+            "affected_edges":0,"duplicate_payload_record_excess":0
+        })
+        item["affected_edges"]+=1
+        item["duplicate_payload_record_excess"]+=int(record_count-payload_count)
     total=int(db.execute("SELECT COUNT(*) FROM edges").fetchone()[0])
     return {
         "schema_version":"1.0.0",
@@ -146,6 +183,9 @@ def aggregate(db, counters, excluded_sources, excluded_assertion_kinds):
         "duplicate_source_payload_record_count":duplicate_payload_records,
         "repeated_source_payload_assertion_count":repeated_payload_assertions,
         "edges_with_duplicate_source_payload_records":duplicate_payload_edges,
+        "duplicate_payload_records_by_dataset":duplicate_payload_by_dataset,
+        "duplicate_payload_records_by_source_file":duplicate_payload_by_source_file,
+        "duplicate_payload_records_by_edge_source_file":duplicate_payload_by_edge_source,
         "edges_by_source_lineage":dict(sorted(lineage_edges.items())),
         "edges_by_source_dataset":dict(sorted(dataset_edges.items())),
         "edges_by_source_licence_id":dict(sorted(licence_edges.items())),

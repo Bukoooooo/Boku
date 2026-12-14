@@ -14,6 +14,8 @@ on:
       - "research/datasets/validate_family_review_decisions.py"
       - "research/datasets/test_validate_family_review_decisions.py"
       - "research/datasets/family_review_decision_schema.json"
+      - "research/datasets/audit_etymology_db.py"
+      - "research/datasets/test_audit_etymology_db.py"
       - ".github/workflows/morphynet-family-queue-tests.yml"
   pull_request:
     branches:
@@ -48,3 +50,4 @@ jobs:
           python -m unittest discover -s research/datasets -p "test_*morphynet*.py" -v
           python -m unittest discover -s research/datasets -p "test_validate_family_review_decisions.py" -v
           python -m unittest discover -s research/datasets -p "test_prepare_family_review_template.py" -v
+          python -m unittest discover -s research/datasets -p "test_audit_etymology_db.py" -v

@@ -217,7 +217,7 @@ def audit_rows(
     rows_by_split: dict[str, list[dict]],
     boku_words: set[str],
     source_hashes: dict[str, str] | None = None,
-) -> tuple[dict, list[dict], list[dict]]:
+) -> tuple[dict, list[dict], list[dict], list[dict]]:
     """Audit source rows without turning segmentations into word-family edges."""
     source_hashes = source_hashes or {}
     split_counts = {}

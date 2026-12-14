@@ -8,7 +8,7 @@ import gzip
 import json
 from pathlib import Path
 
-from audit_etymology_db import AFFIXAL_RELATIONS, WORD_FORMATION_RELATIONS, load_codes
+from audit_etymology_db import AFFIX_COMPONENT_RELATIONS, LEXEME_DERIVATION_RELATIONS, WORD_FORMATION_RELATIONS, load_codes
 from morphynet_family_queue import norm
 
 SOURCE_COMMIT = "35bf42b83b5911e7778e3ed0d0837dc9d12537f9"
@@ -38,7 +38,8 @@ def compare_pairs(etymology_path: Path, morphynet_path: Path, codes_path: Path) 
             if key:
                 morphynet_pairs.add(key)
 
-    etymology_affixal = set()
+    etymology_affix_components = set()
+    etymology_lexeme_derivation = set()
     etymology_word_formation = set()
     etymology_derived_from = set()
     total_rows = 0
@@ -58,14 +59,16 @@ def compare_pairs(etymology_path: Path, morphynet_path: Path, codes_path: Path) 
             if not key:
                 continue
             reltype = (row.get("reltype") or "").strip()
-            if reltype in AFFIXAL_RELATIONS:
-                etymology_affixal.add(key)
+            if reltype in AFFIX_COMPONENT_RELATIONS:
+                etymology_affix_components.add(key)
+            elif reltype in LEXEME_DERIVATION_RELATIONS:
+                etymology_lexeme_derivation.add(key)
             elif reltype in WORD_FORMATION_RELATIONS:
                 etymology_word_formation.add(key)
             elif reltype == "derived_from":
                 etymology_derived_from.add(key)
 
-    etymology_all = etymology_affixal | etymology_word_formation | etymology_derived_from
+    etymology_all = etymology_lexeme_derivation | etymology_word_formation | etymology_derived_from
 
     def metrics(pairs: set[tuple[str, str]]) -> dict:
         shared = pairs & morphynet_pairs
@@ -82,10 +85,15 @@ def compare_pairs(etymology_path: Path, morphynet_path: Path, codes_path: Path) 
         "total_etymology_db_rows_scanned": total_rows,
         "english_english_rows_scanned": english_english_rows,
         "morphynet_unique_undirected_pairs": len(morphynet_pairs),
-        "affixal_morphology": metrics(etymology_affixal),
+        "affix_component_relations": {
+            "unique_component_edges": len(etymology_affix_components),
+            "morphynet_comparison": "not_comparable_as_lexeme_pairs",
+            "reason": "These relation types connect a word to an affix/bound component, not necessarily to a lexical base word.",
+        },
+        "lexeme_derivation_pairs": metrics(etymology_lexeme_derivation),
         "word_formation": metrics(etymology_word_formation),
         "derived_from_requires_review": metrics(etymology_derived_from),
-        "all_morphological_and_derived_from_pairs": metrics(etymology_all),
+        "all_comparable_lexical_pairs": metrics(etymology_all),
         "pair_direction_policy": "Undirected normalized lexical pairs; source direction is not asserted to be equivalent.",
         "lineage_warning": (
             "Both datasets are Wiktionary-derived. Pair overlap measures redundancy/coverage, "

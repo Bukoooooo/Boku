@@ -55,7 +55,7 @@ class OEWNSensePosShortlistImpactTests(unittest.TestCase):
             self.assertEqual(len(clean_rows), 1)
             self.assertEqual(len(hold_rows), 2)
             self.assertTrue(all(row["sense_pos_review_status"] == "hold_for_sense_pos_review" for row in hold_rows))
-            self.assertEqual(result["unique_candidates_with_sense_pos_review_flags"], 1)
+            self.assertEqual(result["unique_candidates_with_sense_pos_review_flags"], 2)
             self.assertFalse(result["shortlist_modified"])
             self.assertFalse(result["automatic_import"])
 

@@ -32,6 +32,57 @@ EXPECTED_SOURCE_DECLARATIONS={
  "unimorph":("UniMorph English","UniMorph English repository and source attribution in its README","mixed"),
 }
 EXPECTED_UPSTREAM_IDENTITIES={
+ "catvar":{
+  "upstream_repository":"https://github.com/nizarhabash1/catvar",
+  "upstream_default_branch":"master",
+  "upstream_commit":"849925e11458ee59c77175759a21d023698d2255",
+  "upstream_file_blob_shas":{
+   "catvar21.signed":"7d3c11b6e71425a35a1fba555595931ff334eedc",
+   "catvar2.prep.signed":"9e51f3d3699d8c7f2666d13c98fec0e913f4f29f",
+   "English-Morph.txt":"42412416fce41d6bc5e26c395e2c7c9e992334f5",
+  },
+ },
+ "morphynet":{
+  "upstream_repository":"https://github.com/kbatsuren/MorphyNet",
+  "upstream_default_branch":"main",
+  "upstream_commit":"378144f64df58c78db5245af19d16a511ccecf3a",
+  "upstream_file_blob_shas":{
+   "eng/eng.derivational.v1.tsv":"fb0955d1a7b02f03e3e289555137d692ad972127",
+   "eng/eng.inflectional.v1.tsv":"e6554a86035c5a68935236e650dabf97c3611054",
+  },
+ },
+ "unimorph":{
+  "upstream_repository":"https://github.com/unimorph/eng",
+  "upstream_default_branch":"master",
+  "upstream_commit":"66e0e9e8e2dcd196da081a25a48e5c1fe3d8b49b",
+  "upstream_file_blob_shas":{
+   "eng":"8eae5ed242e87e50f6bd182133277f50fe93cef3",
+   "eng.args":"aa1f9e975d810038d7611e8eccf3c6145fbb3838",
+   "eng.derivations.tsv":"16f721ea85638b32cde27b20ead61365df38d078",
+   "eng.segmentations":"b1db231a4427de06992cbf590abc6326188dfc5b",
+  },
+ },
+ "linguabase":{
+  "upstream_repository":"https://huggingface.co/datasets/linguabase/linguabase",
+  "upstream_release":"v1.1 (November 2026)",
+  "upstream_zenodo_concept_doi":"10.5281/zenodo.20788427",
+  "related_words_release_repository":"https://github.com/michaeldouma/linguabase",
+  "related_words_release_tag":"v1.1.0",
+  "related_words_release_commit":"348785ea6e388c186eadf2b25fbd4c16131efad0",
+  "related_words_release_assets":{
+   "related-words.txt":"sha256:1c6ee05c2384c845f8b5a57dc215df8bcbdc82aa7ee43a89df2b19948c956dbb",
+   "related-words-400k.txt.gz":"sha256:587589807691a40c682951b28efe30800970e23e8380fa488350530878a59152",
+   "related-words-deep.txt.gz":"sha256:1f012d72523aefce9610f04225a2318cb6c397fcae0c9c39f812db1f023f5cca",
+  },
+ },
+ "fixie":{
+  "upstream_version":"1.0",
+  "upstream_doi":"10.5281/zenodo.24264741",
+ },
+ "morphoseg":{
+  "upstream_doi":"10.5281/zenodo.5172856",
+  "processed_dataset_repository":"https://huggingface.co/datasets/browndw/morphoseg-en",
+ },
  "etymology_db":{
   "upstream_repository":"https://github.com/droher/etymology-db",
   "upstream_commit":"35bf42b83b5911e7778e3ed0d0837dc9d12537f9",

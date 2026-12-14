@@ -53,7 +53,7 @@ def main():
     out = Path("oewn-private-review-validation")
     out.mkdir(exist_ok=True)
     (out / "validation-summary.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     print(json.dumps({
         "status": "review_validation_complete",

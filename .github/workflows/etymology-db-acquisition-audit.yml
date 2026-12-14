@@ -258,6 +258,7 @@ jobs:
               f"- OEWN direct derivation-pair matches: {s['oewn_direct_pair_match_rows']:,}",
               f"- OEWN curated-family-base matches: {s['oewn_curated_family_base_match_rows']:,}",
               f"- POS comparison statuses: {s['oewn_pos_status_counts']}",
+              f"- OEWN evidence counts by source: {s['evidence_counts_by_source']}",
               "- OEWN evidence is a review signal, not automatic derivational approval.",
           ]
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:

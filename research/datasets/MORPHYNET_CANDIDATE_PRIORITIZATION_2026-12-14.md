@@ -70,3 +70,8 @@ Latest snapshot:
 A candidate may have both curated-family and vocabulary-only anchor types; counts by anchor type can therefore overlap. The six priority-band counts are mutually exclusive and sum to the 91,580 unique candidate surfaces.
 
 The full details and provenance are in \`DATASET_INTEGRATION_FINDINGS_2026-12-14.md\`. No candidate is automatically accepted.
+
+
+## Possible-inflection flags
+
+The relation-level queue and unique candidate index also carry conservative morphology-review flags for common potentially inflectional patterns (\`-s/-es\`, \`-ed\`, \`-ing\`, adjective \`-er/-est\`). These are flags only: no source row is removed or relabeled. A flagged row needs review before family inclusion, and an unflagged row is not thereby proven derivational. This heuristic is not a comprehensive inflection detector.

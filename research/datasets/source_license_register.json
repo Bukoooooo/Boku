@@ -85,7 +85,7 @@
           "private_mirror_verification_workflow_run_id": 49258928524
         }
       },
-      "verification_note": "All four Zenodo files were downloaded and verified against Zenodo's file sizes and MD5 checksums, then byte-compared with the pinned Hugging Face commit fd619a80317b66db947ca4a2b86b62dcb657c1ea; all four matched. Their SHA-256 values are recorded. The three dataset files in the private mirror were independently byte-verified against the same Hugging Face commit."
+      "verification_note": "All four Zenodo files were downloaded and verified against Zenodo's published sizes and MD5 checksums, then byte-compared with the pinned Hugging Face commit fd619a80317b66db947ca4a2b86b62dcb657c1ea; all four matched. Their SHA-256 values are recorded. The three dataset files in the private mirror were independently byte-verified against the same Hugging Face commit."
     },
     "Etymology-DB": {
       "data_license": "CC BY-SA 3.0",

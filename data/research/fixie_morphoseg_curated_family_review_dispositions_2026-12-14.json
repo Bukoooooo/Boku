@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-12-14",
+  "status": "provisional_research_dispositions",
+  "total_forms": 34,
+  "summary": {
+    "source_coverage_gaps": 10,
+    "likely_surface_or_allomorph_conventions": 4,
+    "likely_source_form_anomalies": 2,
+    "underscore_encoding_unresolved": 4,
+    "segmentation_depth_or_prefix_analysis": 14
+  },
+  "policy": "Dispositions summarize external evidence and source comparison for review routing only. No family edge, vocabulary addition, or production import is approved.",
+  "records": [
+    {
+      "word": "differentiation",
+      "curated_family_base": "differ",
+      "provisional_disposition": "coverage_gap",
+      "rationale": "MorphoSeg has no word row; retain as a source coverage gap.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "differently",
+      "curated_family_base": "differ",
+      "provisional_disposition": "coverage_gap",
+      "rationale": "MorphoSeg has no word row; retain as a source coverage gap.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "explanation",
+      "curated_family_base": "explain",
+      "provisional_disposition": "coverage_gap",
+      "rationale": "MorphoSeg has no word row; retain as a source coverage gap.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "independence",
+      "curated_family_base": "depend",
+      "provisional_disposition": "coverage_gap",
+      "rationale": "MorphoSeg has no word row; retain as a source coverage gap.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "independent",
+      "curated_family_base": "depend",
+      "provisional_disposition": "coverage_gap",
+      "rationale": "MorphoSeg has no word row; retain as a source coverage gap.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "independently",
+      "curated_family_base": "depend",
+      "provisional_disposition": "coverage_gap",
+      "rationale": "MorphoSeg has no word row; retain as a source coverage gap.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "separated",
+      "curated_family_base": "separate",
+      "provisional_disposition": "coverage_gap",
+      "rationale": "MorphoSeg has no word row; retain as a source coverage gap.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "separates",
+      "curated_family_base": "separate",
+      "provisional_disposition": "coverage_gap",
+      "rationale": "MorphoSeg has no word row; retain as a source coverage gap.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "separating",
+      "curated_family_base": "separate",
+      "provisional_disposition": "coverage_gap",
+      "rationale": "MorphoSeg has no word row; retain as a source coverage gap.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "variable",
+      "curated_family_base": "vary",
+      "provisional_disposition": "coverage_gap",
+      "rationale": "MorphoSeg has no word row; retain as a source coverage gap.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "activated",
+      "curated_family_base": "act",
+      "provisional_disposition": "likely_same_inflection_different_surface_notation",
+      "rationale": "Final-e spelling rule supports -d as surface spelling and -ed as the underlying past-tense suffix.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "decision",
+      "curated_family_base": "decide",
+      "provisional_disposition": "likely_suffix_allomorph",
+      "rationale": "External morphology references support -sion as a related nominalizing suffix form after decide.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "educated",
+      "curated_family_base": "educate",
+      "provisional_disposition": "likely_same_inflection_different_surface_notation",
+      "rationale": "Final-e spelling rule supports -d as surface spelling and -ed as the underlying past-tense suffix.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "employment",
+      "curated_family_base": "employ",
+      "provisional_disposition": "likely_morphoseg_source_form_anomaly",
+      "rationale": "Independent etymology supports employ + -ment; employe is a separate noun, not the ordinary verb base.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "moved",
+      "curated_family_base": "move",
+      "provisional_disposition": "likely_same_inflection_different_surface_notation",
+      "rationale": "Final-e spelling rule supports -d as surface spelling and -ed as the underlying past-tense suffix.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "strengthen",
+      "curated_family_base": "strong",
+      "provisional_disposition": "underscore_encoding_unresolved",
+      "rationale": "Independent etymology supports strength + -en; MorphoSeg strong_th is an opaque source token.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "strengthening",
+      "curated_family_base": "strong",
+      "provisional_disposition": "underscore_encoding_unresolved",
+      "rationale": "Independent etymology supports strength + -en; the -ing form is inflectional/nominalized and strong_th remains opaque.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "unemployment",
+      "curated_family_base": "employ",
+      "provisional_disposition": "likely_morphoseg_source_form_anomaly",
+      "rationale": "Independent etymology supports un- + employ + -ment; employe is a separate noun, not the ordinary verb base.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "action",
+      "curated_family_base": "act",
+      "provisional_disposition": "underscore_encoding_unresolved",
+      "rationale": "MorphoSeg original_segments contains act_ion while the segment role is Base; underscore semantics are undocumented.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "reaction",
+      "curated_family_base": "act",
+      "provisional_disposition": "underscore_encoding_unresolved",
+      "rationale": "MorphoSeg original_segments contains act_ion inside a Base segment; underscore semantics are undocumented.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "activation",
+      "curated_family_base": "compatible_decomposition_depths",
+      "provisional_disposition": "compatible_decomposition_depths",
+      "rationale": "Immediate English base is activate; Fixie groups -ate + -ion as -ation, while MorphoSeg separates them.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "dependent",
+      "curated_family_base": "depend",
+      "provisional_disposition": "likely_suffix_derivation_morphoseg_undersegmented",
+      "rationale": "External morphology references explicitly show depend + -ent → dependent.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "different",
+      "curated_family_base": "differ",
+      "provisional_disposition": "likely_suffix_derivation_morphoseg_undersegmented",
+      "rationale": "External morphology references explicitly show differ + -ent → different.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "impossible",
+      "curated_family_base": "possible",
+      "provisional_disposition": "likely_prefix_derivation_morphoseg_undersegmented",
+      "rationale": "Underlying in- + possible is supported; the prefix surfaces as im- before p.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "known",
+      "curated_family_base": "know",
+      "provisional_disposition": "irregular_inflection_not_derivation",
+      "rationale": "Known is the irregular past participle of know; do not treat -n as a productive derivational suffix.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "possibility",
+      "curated_family_base": "possible",
+      "provisional_disposition": "likely_suffix_derivation_morphoseg_undersegmented",
+      "rationale": "Cambridge explicitly gives possible + -ity → possibility.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "information",
+      "curated_family_base": "inform",
+      "provisional_disposition": "compatible_immediate_base_and_deeper_etymology",
+      "rationale": "Inform is the immediate English base; in- + form is a deeper historical decomposition.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "informed",
+      "curated_family_base": "inform",
+      "provisional_disposition": "inflectional_form_with_deeper_etymology",
+      "rationale": "Informed is an inflectional form of inform; MorphoSeg records a deeper in- + form analysis.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "irresponsible",
+      "curated_family_base": "responsible",
+      "provisional_disposition": "compatible_immediate_base_and_deeper_etymology",
+      "rationale": "Immediate English formation is ir- + responsible; MorphoSeg decomposes responsible further.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "responsibility",
+      "curated_family_base": "responsible",
+      "provisional_disposition": "compatible_immediate_base_and_deeper_etymology",
+      "rationale": "Immediate English formation is responsible + -ity; MorphoSeg decomposes responsible further.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "training",
+      "curated_family_base": "train",
+      "provisional_disposition": "inflectional_or_nominalized_form",
+      "rationale": "Etymonline identifies training as a verbal noun from train; preserve POS and inflection/nominalization distinction.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "usage",
+      "curated_family_base": "use",
+      "provisional_disposition": "historical_relation_immediate_base_unresolved",
+      "rationale": "Historical sources trace usage through French to Latin usus; this does not independently prove a direct modern use + -age edge.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "variation",
+      "curated_family_base": "vary",
+      "provisional_disposition": "historical_relation_immediate_base_unresolved",
+      "rationale": "Historical sources trace variation through French/Latin; vary + -ation is plausible as a surface analysis but immediate derivation remains unresolved.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "varied",
+      "curated_family_base": "vary",
+      "provisional_disposition": "inflectional_form_not_derivation",
+      "rationale": "Varied is the past-tense/past-participle form of vary with regular y → i spelling change before -ed.",
+      "review_status": "needs_review",
+      "production_approved": false
+    }
+  ]
+}

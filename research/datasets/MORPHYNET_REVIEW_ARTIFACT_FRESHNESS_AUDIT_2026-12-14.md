@@ -51,3 +51,19 @@ The versioned private publication in run `49275933779` resolves the artifact fre
 A new aggregate-only diagnostic was added in `research/datasets/audit_oewn_derivation_sense_pos.py`, with a focused test fixture and a workflow step. Unlike the prior lemma-pair/headword-POS comparison, it resolves the exact OEWN derivation source sense and target sense key, identifies which endpoint is the MorphyNet candidate, and compares that candidate-side OEWN sense POS with the candidate POS on the MorphyNet relation row. WordNet sense-key POS codes 1–5 are mapped to noun, verb, adjective, adverb, and adjective satellite. Both directed orientations are checked without losing candidate-endpoint identity.
 
 The script emits aggregate counts only; raw lexical forms and sense identifiers stay in memory. It is diagnostic only and does not alter the 97-row shortlist or any decisions. The implementation and test are committed on the research branch, but no successful workflow run or private-source aggregate output has yet been verified for this new step. Therefore the prior 97-row shortlist remains the baseline, and sense-level validation is still pending execution. See `docs/OEWN_DERIVATION_SENSE_POS_AUDIT_2026-12-14.md`.
+
+
+## Sense-level POS audit executed and inspected (2026-12-14)
+
+The diagnostic introduced above has now executed successfully against the pinned private MorphyNet queue and OEWN 2025 entry JSON. Workflow [49288310789](https://github.com/Bukoooooo/Boku/actions/runs/49288310789) completed successfully, including the focused test suite and private review-material publication. Aggregate-only artifact `16751895846` (7,588 bytes; SHA-256 `fc33c2dd901aebdd2981ba0117ef1dedc8b5a0f8287f6d1364f06e44ad65a5ae`) was downloaded and inspected.
+
+Results across 95,024 MorphyNet queue rows:
+- 7,804 rows have an exact OEWN derivation edge for the same normalized lemma pair.
+- 7,791 of those have a candidate-side sense POS that can be compared: 6,914 are POS-concordant and 877 conflict.
+- 13 matched rows have an unmapped MorphyNet candidate POS.
+- 1,067 matched rows have multiple candidate-side sense POS values.
+- All 7,791 comparable rows have target sense-key POS and a candidate sense locator.
+
+These are relation-row counts, not unique words or independent corroborations. A concordant result establishes only that at least one linked OEWN sense POS is compatible with the MorphyNet candidate POS. It does not establish semantic sense equivalence, derivational direction suitability, or family validity. The audit's aggregate artifact contains no lexical forms or sense identifiers.
+
+The prior pending-execution note above is superseded by this completed run. The diagnostic does not change the pinned 97-row shortlist, decision templates, or any production data. The full review packet remains private, and human decisions and licence review are still required.

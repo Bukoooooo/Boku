@@ -14,7 +14,7 @@ This increased from 21 after correcting the OEWN adjective mapping. Boku's Morph
 
 All 32 are MorphyNet-derived candidate/family links. They are not 32 Etymology-DB confirmations. MorphyNet and Etymology-DB share Wiktionary lineage; OEWN has a distinct WordNet lineage.
 
-The earlier [top-21 triage](SOURCE_ONLY_FAMILY_TOP21_TRIAGE_2026-12-14.md) remains valid as the first subset. This document adds the 11 leads promoted by the POS correction.
+The earlier [top-21 triage](SOURCE_ONLY_FAMILY_TOP21_TRIAGE_2026-12-14.md) remains valid for those 21 candidates, all of which are included here. Their relative order changed when the 11 partial-POS leads were promoted; use this top-32 document for the current ranking. This document adds the 11 newly promoted leads.
 
 ## Additional 11 leads
 

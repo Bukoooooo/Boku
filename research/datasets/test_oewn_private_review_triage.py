@@ -1,5 +1,5 @@
 import unittest
-from research.datasets.oewn_private_review_triage import build_triage, endpoint_kind, endpoint_pos, compare_exemplifies_target_synsets
+from research.datasets.oewn_private_review_triage import build_triage, endpoint_kind, endpoint_pos, compare_exemplifies_target_synsets, audit_inverse_pair_consistency
 
 class PrivateReviewTriageTests(unittest.TestCase):
     def test_endpoint_classification(self):
@@ -47,6 +47,18 @@ class PrivateReviewTriageTests(unittest.TestCase):
         self.assertEqual(result["source_senses_with_old_and_new_targets"], 2)
         self.assertEqual(result["identical_target_synset_sets"], 1)
         self.assertEqual(result["disjoint_target_synset_sets"], 1)
+
+    def test_inverse_pair_audit_deduplicates_hypernym_and_hyponym(self):
+        rows = [
+            {"relation_type":"hypernym","change":"added","source":{"record_id":"child"},"target":{"record_id":"parent"}},
+            {"relation_type":"hyponym","change":"added","source":{"record_id":"parent"},"target":{"record_id":"child"}},
+            {"relation_type":"hypernym","change":"removed","source":{"record_id":"child2"},"target":{"record_id":"parent2"}},
+        ]
+        result = audit_inverse_pair_consistency(rows)["hypernym_hyponym"]
+        self.assertEqual(result["added|unique_semantic_pairs"], 1)
+        self.assertEqual(result["added|both_inverse_directions_present"], 1)
+        self.assertEqual(result["removed|unique_semantic_pairs"], 1)
+        self.assertEqual(result["removed|one_direction_only"], 1)
 
     def test_non_pending_status_is_flagged(self):
         result = build_triage({"review_rows":[

@@ -44,3 +44,8 @@ The earlier [top-21 triage](SOURCE_ONLY_FAMILY_TOP21_TRIAGE_2026-12-14.md) remai
 ## Human-review boundary
 
 These are model-assisted notes, not human decisions. Do not copy them into `review_decision`, `reviewed_by`, or `reviewed_at`. The official review CSV remains blank until a human reviewer checks the lexical status, spelling, immediate derivational path, POS, sense, and learner suitability. No vocabulary or family data is imported by this triage.
+
+
+## Excluded borderline case: `believing`
+
+`believing` is deliberately not in the 32-row pack. MorphyNet supplies candidate POS `N;V` with the `-ing` suffix and flags `possible_inflection_or_gerund`; OEWN attests only the noun POS, and no direct OEWN derivation pair is present. It is already in Boku. Treat this as an existing-word family-link question, likely gerund/participle or lexicalized noun, not a new derivational family addition. Any acceptance would require explicit human explanation and the documented inflection override; the current evidence does not justify promotion.

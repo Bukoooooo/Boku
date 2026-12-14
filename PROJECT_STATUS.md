@@ -1090,3 +1090,11 @@ Next work continues with evidence-backed review of the remaining high-signal aff
 - Curated family intersection: 107 forms in Fixie; 73 agree on both dimensions; 34 remain in the curated-family conflict queue.
 - Fixie is derived from MorphyNet, which was extracted from Wiktionary; MorphoSeg is also Wiktionary-derived. Treat agreement as correlated evidence, not independent confirmation.
 - Persistent audit: `docs/FIXIE_MORPHOSEG_CROSS_SOURCE_AUDIT_2026-12-14.md`. CI run `49216074065` passed. No production import or `main` changes.
+
+
+## 2026-12-14: Boku cross-source metadata-gap checkpoint
+
+- The Boku three-source review queue contains 578 records: 563 substantive conflicts and 15 incomplete MorphoSeg role-metadata records.
+- 14 records have partial role labels; one has no usable labels. These are not counted as linguistic conflicts.
+- The remaining conflicts are 219 underlying-form differences despite role agreement, and 344 structural/role disagreements.
+- The distinction is enforced by tests in the MorphoSeg/Fixie integration workflow. CI run `49217081582` passed.

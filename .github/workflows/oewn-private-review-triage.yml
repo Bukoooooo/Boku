@@ -1,0 +1,45 @@
+name: Boku OEWN private review triage
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/oewn_private_review_triage.py"
+      - "research/datasets/test_oewn_private_review_triage.py"
+      - ".github/workflows/oewn-private-review-triage.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: boku-oewn-private-review-triage
+  cancel-in-progress: true
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/dataset-integration-2026-12-12
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install private dataset client
+        run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30"
+      - name: Test aggregate triage logic
+        run: python -m unittest research.datasets.test_oewn_private_review_triage -v
+      - name: Build aggregate-only triage report from private packet
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/oewn_private_review_triage.py
+      - name: Upload aggregate-only report
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-oewn-private-review-triage
+          path: oewn-private-review-triage/
+          if-no-files-found: error
+          retention-days: 30

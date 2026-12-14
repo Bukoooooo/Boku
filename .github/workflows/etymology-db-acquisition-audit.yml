@@ -20,6 +20,8 @@ on:
       - "research/datasets/test_source_only_family_review.py"
       - "research/datasets/crosscheck_source_only_review_with_oewn.py"
       - "research/datasets/test_crosscheck_source_only_review_with_oewn.py"
+      - "research/datasets/rank_morphynet_candidates.py"
+      - "research/datasets/test_rank_morphynet_candidates.py"
       - "research/datasets/rank_source_only_family_review_oewn.py"
       - "research/datasets/test_rank_source_only_family_review_oewn.py"
       - "research/datasets/extract_oewn_review_evidence.py"
@@ -48,6 +50,7 @@ jobs:
           python -m unittest discover -s research/datasets -p "test_prioritize_source_only_pair_queues.py" -v
           python -m unittest discover -s research/datasets -p "test_source_only_family_review.py" -v
           python -m unittest discover -s research/datasets -p "test_crosscheck_source_only_review_with_oewn.py" -v
+          python -m unittest discover -s research/datasets -p "test_rank_morphynet_candidates.py" -v
           python -m unittest discover -s research/datasets -p "test_rank_source_only_family_review_oewn.py" -v
           python -m unittest discover -s research/datasets -p "test_extract_oewn_review_evidence.py" -v
       - name: Install private dataset download client

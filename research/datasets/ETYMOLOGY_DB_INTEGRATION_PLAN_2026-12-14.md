@@ -55,3 +55,8 @@ Historical relations such as `borrowed_from`, `inherited_from`, and `cognate_of`
 - Candidate queue generated without raw payload publication.
 - Human review rules and automated tests pass.
 - No production data or website changes.
+
+
+## Snapshot-count discrepancy to resolve during acquisition
+
+The upstream repository's README download section describes 4.2+ million relationships, 2.0+ million terms, and 3,300+ languages/dialects, while the repository's About metadata describes 3.8 million entries, 1.8 million terms, and 2,900 languages. The release page identifies the December 2023 snapshot as tag `2023-12` at commit `35bf42b`. Treat the published counts as approximate and inconsistent metadata, not as expected row-count assertions. The acquisition audit must calculate exact row, term, language, and relation-type counts from the pinned file itself and preserve the discrepancy in its provenance report.

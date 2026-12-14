@@ -233,18 +233,33 @@ jobs:
           mkdir -p dataset-audit/oewn
           python - <<'PY'
           import os, shutil
+          import re
           from pathlib import Path
-          from huggingface_hub import hf_hub_download
+          from huggingface_hub import HfApi, hf_hub_download
+          repo_id = "Gwizdo/Boku-Datasets"
+          revision = "7251b0194967b607fb8126efce2d09b7c068e7ca"
+          token = os.environ["HF_TOKEN"]
           output = Path("dataset-audit/oewn")
           for letter in "0abcdefghijklmnopqrstuvwxyz":
               source = hf_hub_download(
-                  repo_id="Gwizdo/Boku-Datasets",
+                  repo_id=repo_id,
                   repo_type="dataset",
                   filename=f"Open-English-WordNet/entries-{letter}.json",
-                  revision="7251b0194967b607fb8126efce2d09b7c068e7ca",
-                  token=os.environ["HF_TOKEN"],
+                  revision=revision,
+                  token=token,
               )
               shutil.copyfile(source, output / f"entries-{letter}.json")
+          api = HfApi(token=token)
+          for filename in api.list_repo_files(repo_id=repo_id, repo_type="dataset", revision=revision):
+              name = Path(filename).name
+              if re.match(r"(noun|verb|adj|adv)\\..+\\.json$", name):
+                  source = hf_hub_download(
+                      repo_id=repo_id, repo_type="dataset", filename=filename,
+                      revision=revision, token=token,
+                  )
+                  shutil.copyfile(source, output / name)
+          print(f"Downloaded {len(list(output.glob('entries-*.json')))} OEWN entry shards and "
+                f"{sum(1 for pattern in ('noun.*.json','verb.*.json','adj.*.json','adv.*.json') for _ in output.glob(pattern))} synset shards.")
           PY
       - name: Inspect pinned OEWN synset companion files
         env:

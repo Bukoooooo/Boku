@@ -111,7 +111,24 @@ def audit_inverse_pair_consistency(rows):
             else:
                 counts[change + "|one_direction_only"] += 1
         result[label] = dict(sorted(counts.items()))
+    symmetric = {}
+    for row in rows:
+        if row.get("relation_type") not in {"similar", "also"}:
+            continue
+        source = (row.get("source") or {}).get("record_id")
+        target = (row.get("target") or {}).get("record_id")
+        if not isinstance(source, str) or not isinstance(target, str):
+            continue
+        pair = tuple(sorted((source, target)))
+        key = (row.get("relation_type"), row.get("change"), pair)
+        symmetric.setdefault(key, set()).add((source, target))
+    sym_counts = Counter()
+    for (relation, change, _pair), directions in symmetric.items():
+        sym_counts[f"{relation}|{change}|unique_pairs"] += 1
+        sym_counts[f"{relation}|{change}|both_directions_present"] += int(len(directions) == 2)
+    result["symmetric_relations"] = dict(sorted(sym_counts.items()))
     return result
+
 
 def build_triage(queue):
     rows = queue.get("review_rows", [])
@@ -226,6 +243,8 @@ def main():
     for relation, values in report["inverse_pair_consistency"].items():
         lines.append(f"- {relation}")
         lines.extend(f"  - {key}: {value}" for key, value in values.items())
+    lines += ["", "## Symmetric relation pair consistency", ""]
+    lines += [f"- {key}: {value}" for key, value in report["inverse_pair_consistency"]["symmetric_relations"].items()]
     lines += ["", "## By relation and change"]
     for key, value in report["dimensions"]["by_relation_change"].items():
         lines.append(f"- {key}: {value}")

@@ -7,17 +7,18 @@ from rank_morphynet_candidates import rank_candidates
 
 
 class CandidateRankingTests(unittest.TestCase):
-    def test_core_familiarity_rank_orders_core_candidates(self):
+    def test_family_anchor_evidence_precedes_broad_discovery_signals(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             source = root / "index.csv"
             source.write_text(
-                "candidate_word,review_status,relation_count,source_pos_values,target_pos_values\n"
-                "teacher,new_vocabulary_candidate_review,2,V,N\n"
-                "teach,already_in_vocabulary_family_review,1,V,V\n"
-                "multi word,manual_review_multiword,1,N,N\n"
-                "zoology,new_vocabulary_candidate_review,4,N,N\n"
-                "friendly,new_vocabulary_candidate_review,1,J,R\n",
+                "candidate_word,review_status,relation_count,source_pos_values,target_pos_values,anchor_statuses\n"
+                "teacher,new_vocabulary_candidate_review,2,V,N,vocabulary_only_anchor\n"
+                "teach,already_in_vocabulary_family_review,1,V,V,vocabulary_only_anchor\n"
+                "multi word,manual_review_multiword,1,N,N,vocabulary_only_anchor\n"
+                "zoology,new_vocabulary_candidate_review,4,N,N,vocabulary_only_anchor\n"
+                "friendly,new_vocabulary_candidate_review,1,J,R,vocabulary_only_anchor\n"
+                "careful,new_vocabulary_candidate_review,1,N,J,curated_family_anchor\n",
                 encoding="utf-8",
             )
             output = root / "ranked.csv"
@@ -28,13 +29,14 @@ class CandidateRankingTests(unittest.TestCase):
             summary = rank_candidates(source, metadata, output)
             with output.open(encoding="utf-8", newline="") as handle:
                 rows = list(csv.DictReader(handle))
-            self.assertEqual(rows[0]["candidate_word"], "teach")
-            self.assertEqual(rows[1]["candidate_word"], "teacher")
-            self.assertEqual(rows[2]["candidate_word"], "friendly")
-            self.assertEqual(rows[1]["linguabase_core_match"], "yes")
-            self.assertEqual(rows[1]["linguabase_familiarity_rank"], "10")
+            self.assertEqual(rows[0]["candidate_word"], "careful")
+            self.assertEqual(rows[0]["priority_band"], "new_word_curated_family_extension")
+            self.assertEqual(rows[1]["candidate_word"], "teach")
+            self.assertEqual(rows[1]["priority_band"], "existing_word_vocabulary_relation_review")
+            self.assertEqual(rows[2]["candidate_word"], "teacher")
+            self.assertEqual(rows[3]["candidate_word"], "friendly")
             self.assertEqual(rows[-1]["candidate_word"], "multi word")
-            self.assertEqual(summary["unique_candidates_ranked"], 5)
+            self.assertEqual(summary["unique_candidates_ranked"], 6)
             self.assertEqual(summary["linguabase_core_matches"], 2)
             self.assertFalse(summary["automatic_import"])
 

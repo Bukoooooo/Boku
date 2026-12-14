@@ -282,7 +282,7 @@ report = {
     "source_license_and_lineage_controls": license_summary,
     "catvar_cluster_counts": cluster_counts,
     "unavailable": {
-        "etymology_db": "The actual Etymology-DB relationship Parquet is not mirrored in the private HF folder; it is handled by the separate upstream-verified Etymology-DB audit and normalization workflow."
+        "etymology_db": "The private mirror contains only wiktionary_codes.csv, not the actual etymology.csv.gz or Parquet relation export. The upstream project lists CSV and Parquet exports, but this run has not pinned or acquired that relation snapshot; no Etymology-DB relation coverage is claimed."
     },
     "safety": "Only aggregate counts are written. No source records, word lists, or raw data are emitted."
 }

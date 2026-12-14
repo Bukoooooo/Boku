@@ -124,9 +124,12 @@ def enrich_shortlist(
         writer.writerows(rows)
     summary = {
         "shortlist_rows_enriched": len(rows),
-        "rows_with_candidate_definitions": sum(bool(row["oewn_candidate_definitions"] not in {"[]", ""}) for row in rows),
-        "rows_with_matched_anchor_definitions": sum(bool(row["oewn_matched_anchor_definitions"] not in {"[]", ""}) for row in rows),
-        "unique_oe wn_headwords_with_definitions": len(definitions),
+        "rows_with_candidate_definitions": sum(bool(json.loads(row["oewn_candidate_definitions"])) for row in rows),
+        "rows_with_matched_anchor_definitions": sum(
+            any(item.get("definitions") for item in json.loads(row["oewn_matched_anchor_definitions"]))
+            for row in rows
+        ),
+        "unique_oewn_headwords_with_definitions": len(definitions),
         "definition_limit_per_candidate": 3,
         "definition_limit_per_anchor": 2,
         "automatic_import": False,

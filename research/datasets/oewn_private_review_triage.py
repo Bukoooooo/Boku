@@ -130,6 +130,58 @@ def audit_inverse_pair_consistency(rows):
     return result
 
 
+def audit_derivation_against_curated_families(rows, family_data):
+    word_to_family = {}
+    family_words = {}
+    for group in family_data.get("groups", []):
+        base = group.get("base")
+        words = group.get("words", [])
+        if not isinstance(base, str) or not isinstance(words, list):
+            continue
+        normalized = {" ".join(str(w).replace("_", " ").casefold().split()) for w in words if isinstance(w, str)}
+        family_words[base] = normalized
+        for word in normalized:
+            word_to_family[word] = base
+    pairs = {}
+    for row in rows:
+        if row.get("relation_type") != "derivation":
+            continue
+        source = row.get("source") or {}
+        target = row.get("target") or {}
+        source_id, target_id = source.get("record_id"), target.get("record_id")
+        if not isinstance(source_id, str) or not isinstance(target_id, str):
+            continue
+        pair_key = tuple(sorted((source_id, target_id)))
+        source_synset = source.get("associated_synset") or {}
+        target_synset = target.get("associated_synset") or {}
+        source_members = {" ".join(str(w).replace("_", " ").casefold().split()) for w in source_synset.get("members", []) if isinstance(w, str)}
+        target_members = {" ".join(str(w).replace("_", " ").casefold().split()) for w in target_synset.get("members", []) if isinstance(w, str)}
+        affected = {" ".join(str(w).replace("_", " ").casefold().split()) for w in row.get("affected_boku_terms", []) if isinstance(w, str)}
+        boku_anchors = (source_members | target_members) & affected
+        matched = False
+        for anchor in boku_anchors:
+            family = word_to_family.get(anchor)
+            if not family:
+                continue
+            members = family_words.get(family, set())
+            opposite = target_members if anchor in source_members else source_members
+            if opposite & members:
+                matched = True
+        state = pairs.setdefault(pair_key, {"change": row.get("change"), "boku_anchor": False, "same_curated_family": False})
+        state["boku_anchor"] = state["boku_anchor"] or bool(boku_anchors)
+        state["same_curated_family"] = state["same_curated_family"] or matched
+    counts = Counter()
+    for state in pairs.values():
+        counts["unique_derivation_pairs"] += 1
+        counts[state["change"] + "_pairs"] += 1
+        counts["pairs_with_boku_anchor"] += bool(state["boku_anchor"])
+        counts["pairs_matching_existing_curated_family"] += bool(state["same_curated_family"])
+        counts["pairs_not_matching_existing_curated_family"] += not state["same_curated_family"]
+    return {
+        "counts": dict(sorted(counts.items())),
+        "method": "Deduplicates reciprocal derivation edges by unordered sense-ID pair; checks synset member forms against existing word-families.json groups, anchored by Boku terms. Aggregate only; not an approval decision.",
+    }
+
 def build_triage(queue):
     rows = queue.get("review_rows", [])
     dimensions = {
@@ -216,6 +268,8 @@ def main():
     )
     queue = json.loads(Path(path).read_text(encoding="utf-8"))
     report = build_triage(queue)
+    family_data = json.loads(Path("word-families.json").read_text(encoding="utf-8"))
+    report["derivation_family_crosscheck"] = audit_derivation_against_curated_families(queue.get("review_rows", []), family_data)
     out = Path("oewn-private-review-triage")
     out.mkdir(exist_ok=True)
     (out / "aggregate-triage.json").write_text(
@@ -237,6 +291,9 @@ def main():
     ]
     for key, value in report["dimensions"]["by_relation"].items():
         lines.append(f"- {key}: {value}")
+    lines += ["", "## Derivation links vs curated families", ""]
+    lines += [f"- {key}: {value}" for key, value in report["derivation_family_crosscheck"]["counts"].items()]
+    lines += ["", report["derivation_family_crosscheck"]["method"], ""]
     lines += ["", "## Exemplifies target migration", ""]
     lines += [f"- {key}: {value}" for key, value in report["exemplifies_target_migration"].items()]
     lines += ["", "## Inverse-pair consistency", ""]

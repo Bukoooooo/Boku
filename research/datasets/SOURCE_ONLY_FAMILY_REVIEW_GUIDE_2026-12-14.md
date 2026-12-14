@@ -64,3 +64,17 @@ The validator checks the exact source/pair against the current curated-family sh
 ## Production boundary
 
 This review process does not edit `vocabulary.json`, `word-families.json`, the website, or `main`. Any later production proposal requires a separate explicit approval and its own validation.
+
+
+## Sense-context evidence packet
+
+The latest audit artifact also includes `source-only-family-review-evidence-packet.csv`. It joins each shortlisted candidate, matched anchor, and curated family base to OEWN sense records and their synset definitions. It preserves sense IDs, synset IDs, POS, and OEWN derivation targets.
+
+In the latest successful run:
+- 238 review rows were enriched.
+- 91 rows had candidate-side OEWN definitions.
+- All 238 rows had at least one definition among candidate, anchor, or family-base senses.
+- 3,473 candidate/anchor/family-base sense records carried definitions.
+- No examples were available in the selected records.
+
+Use the definition packet to inspect possible sense differences, not to infer that two words share a sense or that a derivation is valid. The 21 highest-priority relation-plus-full-POS rows remain the first review leads, but every row requires human linguistic review. Preserve OEWN and Princeton WordNet attribution.

@@ -80,6 +80,7 @@ def build_reconciliation(
     edb_words = set()
     edb_family_memberships = set()
     edb_statuses = Counter()
+    edb_unique_status_pairs: dict[str, set[tuple[str, str]]] = {}
     with etymology_queue.open(encoding="utf-8", newline="") as src, etymology_output.open(
         "w", encoding="utf-8", newline=""
     ) as dst:
@@ -100,6 +101,7 @@ def build_reconciliation(
             edb_pairs.add(key)
             edb_words.add(norm(row.get("candidate_term", "")))
             edb_statuses[status] += 1
+            edb_unique_status_pairs.setdefault(status, set()).add(key)
             for base in (row.get("anchor_family_bases") or "").split(";"):
                 if base.strip():
                     edb_family_memberships.add((norm(base), norm(row.get("candidate_term", ""))))
@@ -110,6 +112,7 @@ def build_reconciliation(
     morphynet_candidate_words = set()
     morphynet_family_memberships = set()
     morphynet_statuses = Counter()
+    morphynet_unique_status_pairs: dict[str, set[tuple[str, str]]] = {}
     with morphynet_raw_queue.open(encoding="utf-8", newline="") as src, morphynet_output.open(
         "w", encoding="utf-8", newline=""
     ) as dst:
@@ -128,6 +131,7 @@ def build_reconciliation(
             morphynet_candidate_pairs.add(key)
             morphynet_candidate_words.add(norm(row.get("candidate_word", "")))
             morphynet_statuses[status] += 1
+            morphynet_unique_status_pairs.setdefault(status, set()).add(key)
             for base in (row.get("anchor_family_bases") or "").split(";"):
                 if base.strip():
                     morphynet_family_memberships.add((norm(base), norm(row.get("candidate_word", ""))))
@@ -142,12 +146,18 @@ def build_reconciliation(
         "etymology_db_boku_unique_candidate_anchor_pairs": len(edb_pairs),
         "etymology_db_boku_unique_candidate_words": len(edb_words),
         "etymology_db_boku_family_candidate_memberships": len(edb_family_memberships),
-        "etymology_db_boku_pair_status_counts": dict(sorted(edb_statuses.items())),
+        "etymology_db_boku_pair_status_row_counts": dict(sorted(edb_statuses.items())),
+        "etymology_db_boku_unique_pair_status_counts": {
+            status: len(pairs) for status, pairs in sorted(edb_unique_status_pairs.items())
+        },
         "morphynet_boku_candidate_rows": morphynet_rows,
         "morphynet_boku_unique_candidate_anchor_pairs": len(morphynet_candidate_pairs),
         "morphynet_boku_unique_candidate_words": len(morphynet_candidate_words),
         "morphynet_boku_family_candidate_memberships": len(morphynet_family_memberships),
-        "morphynet_boku_pair_status_counts": dict(sorted(morphynet_statuses.items())),
+        "morphynet_boku_pair_status_row_counts": dict(sorted(morphynet_statuses.items())),
+        "morphynet_boku_unique_pair_status_counts": {
+            status: len(pairs) for status, pairs in sorted(morphynet_unique_status_pairs.items())
+        },
         "morphynet_queue_build_counts": build_counts,
         "pair_policy": "Undirected normalized lexical pairs; relation direction, POS, sense, and derivational correctness still require review.",
         "lineage_warning": "Both sources are Wiktionary-derived and are not independent corroboration.",

@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-14  
 **Research branch:** `research/word-family-expansion-2026-12-09`  
-**Overall progress:** **62%**  
+**Overall progress:** **63%**  
 **Mode:** Dataset integration; manual word-family expansion is paused.
 
 ## Direction change and preservation
@@ -142,3 +142,14 @@ Review the 8 allomorph/spelling cases and 8 base-versus-affix cases against inde
 - `usage` and `variation` remain unresolved as immediate English derivations despite historical relationships to `use` and `vary`.
 - Evidence URLs and per-word notes are stored in the conflict-triage JSON. All records remain unreviewed.
 - Overall dataset-integration progress: 62%.
+
+
+## 2026-12-14: MorphoSeg underscore-encoding audit
+
+- Added source-wide counting and a unit test to ensure underscore-bearing `original_segments` tokens are preserved literally and never split automatically.
+- The completed audit found 7,448 rows with underscore-bearing original segments; 209 Boku-matched forms are affected.
+- Common tokens include `gen_ese_is`, `act_ion`, `see_th`, `strong_th`, `ad_opt`, `ad_rest`, and `grow_th`.
+- The public dataset card does not define underscore semantics. Treat them as opaque source encoding until upstream documentation or record-level context resolves the convention.
+- All 9,440 source assertions remain schema-valid; underscore-bearing records include an explicit review note.
+- CI run `49216691217` passed; artifact ID `16718827931`.
+- Overall dataset-integration progress: 63%.

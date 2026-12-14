@@ -74,6 +74,31 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         self.assertEqual(record["upstream_commit"], "fd619a80317b66db947ca4a2b86b62dcb657c1ea")
         self.assertEqual(record["private_mirror_verification"]["files_matched"], 3)
 
+    def test_fixie_zenodo_record_files_are_fully_byte_verified(self):
+        record = self.data["datasets"]["English-Morpheme-Segmentation"]
+        zenodo = record["zenodo_record"]
+        self.assertEqual(zenodo["record_id"], 24264741)
+        self.assertEqual(zenodo["version"], "1.0")
+        self.assertEqual(zenodo["publication_date"], "2026-11-15")
+        self.assertEqual(len(zenodo["files"]), 4)
+        self.assertTrue(all(len(item["sha256"]) == 64 for item in zenodo["files"]))
+        verification = zenodo["verification"]
+        self.assertEqual(verification["zenodo_files_downloaded"], 4)
+        self.assertEqual(verification["zenodo_sizes_and_md5_verified"], 4)
+        self.assertEqual(verification["pinned_huggingface_files_byte_identical"], 4)
+        self.assertEqual(verification["private_mirror_data_files_byte_identical"], 3)
+        self.assertIn("all four matched", record["verification_note"])
+
+    def test_cognet_candidate_pin_is_explicit_but_not_overclaimed(self):
+        record = self.data["datasets"]["MorphyNet"]
+        cognet = record["upstream_dependencies"]["CogNet"]
+        self.assertEqual(cognet["version"], "v2.0")
+        self.assertEqual(cognet["historical_candidate_commit"], "819c3aeb373ec66621a7ea6b74ff082a91d8b03a")
+        self.assertEqual(cognet["archive_git_blob_sha"], "b09638b53749e78a643859e8aad63eb7970efe3d")
+        self.assertFalse(cognet["row_level_source_flag_available"])
+        self.assertIn("not proven", cognet["exact_historical_release_used_by_morphynet"])
+        self.assertIn("CC BY-NC-SA 4.0", record["public_distribution_gate"])
+
     def test_linguabase_exact_upstream_release_is_pinned(self):
         record = self.data["datasets"]["Linguabase"]
         self.assertEqual(record["upstream_commit"], "5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e")

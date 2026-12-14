@@ -100,6 +100,23 @@ External references help resolve several of the 8 role-agreement / underlying-fo
 
 These references strengthen the triage but do not automatically approve any annotation. Source URLs and per-word notes are attached to the triage JSON.
 
+## Additional independent evidence for boundary and reanalysis cases
+
+The following external references refine, but do not automatically settle, the provisional classifications:
+
+- **dependent / different:** the NSW morphology sequence explicitly uses `depend → dependent` and `differ → different` under the `-ent` suffix. This supports Fixie's suffix segmentation; MorphoSeg's whole-word Base label is a difference in segmentation depth.
+- **impossible:** etymological sources support underlying `in- + possible`, with the prefix surfacing as `im-` before `p`. Fixie's underlying prefix notation and the surface spelling are compatible.
+- **possibility:** Cambridge explicitly gives `possible + -ity → possibility`; MorphoSeg's whole-word Base label is not evidence against the suffix.
+- **known:** British Council and U.S. government irregular-verb references list `know → knew → known`. This is an irregular inflection, not a productive derivational `-n` suffix.
+- **training:** Etymonline identifies `training` as a verbal noun from `train`, supporting the relationship while leaving the inflection/nominalization type explicit.
+- **usage:** Etymonline traces `usage` through Anglo-French/Old French to Latin `usus`. This confirms historical relation to `use`, but does not independently establish a productive modern English `use + -age` derivation. Keep the immediate-base edge unresolved.
+- **variation:** Etymonline traces the word through Old French `variacion` and Latin `variationem` from `variare`. Fixie's `vary + -ation` is a plausible surface analysis, but the historical path alone does not prove that immediate English derivation.
+- **varied:** `varied` is the past-tense/past-participle form of `vary`; the spelling change `y → i` before `-ed` is regular. Treat this as inflection, not derivation.
+- **information / informed:** Etymonline traces `information` to Latin `informationem` from `informare`, and `inform` to `in- + formare`. Fixie's `inform + -ation` is the immediate English formation; MorphoSeg's `in- + form + -ation` reflects a deeper etymological decomposition. These levels may be compatible.
+- **irresponsible / responsibility:** Etymonline and the OED support `ir- + responsible` and `responsible + -ity` as immediate English formations. MorphoSeg's `response + -ible` decomposition is a deeper analysis of `responsible`, not a reason to replace the immediate base.
+
+Per-word source URLs and the evidence assessment are attached in the triage JSON. These findings refine the queue but do not auto-approve any family edge.
+
 ## Interpretation and next steps
 
 - The 796 role-agreement / underlying-difference cases are often allomorph or spelling-form differences; review the underlying forms before deciding whether they are true conflicts.
@@ -108,7 +125,8 @@ These references strengthen the triage but do not automatically approve any anno
 - The 1,174 word-form gaps are coverage differences, not evidence of invalid words.
 - Fixie and MorphoSeg share Wiktionary-derived lineage, so agreement must not be counted as two independent attestations.
 - External evidence now supports a common suffix interpretation for the 3 final-e past-tense forms and the -sion form; it supports employ + -ment and strength + -en as bases for the other 4 priority forms.
-- Next: review the 8 base-versus-affix cases, then inspect the 4 prefix/root reanalyses and 2 boundary-encoding cases.
+- External evidence now supports the Fixie segmentations for dependent/different, impossible, and possibility; identifies known and varied as inflectional; supports training from train; and clarifies the deeper analyses for information/informed and irresponsible/responsibility.
+- Keep usage and variation's immediate base relation unresolved, and inspect the 2 boundary-encoding cases next.
 - After the curated-family set, review the remaining 578 Boku three-source records by cause. Keep all candidates unreviewed until source and linguistic evidence supports a decision.
 
 **Decision boundary:** This audit does not approve any derivational edge, immediate-base relation, family membership, vocabulary addition, or production import.

@@ -22,14 +22,19 @@
       "source": "Fixie English Morpheme Segmentation Lexicon, derived from MorphyNet",
       "upstream": "https://ling.fixie.tools/morphology/data",
       "doi": "https://doi.org/10.5281/zenodo.24264741",
-      "evidence": "Upstream publisher states 8,740 words, CC BY-SA 3.0, and derivation from MorphyNet.",
+      "evidence": "Fixie Tools publisher's Version 1.0 citation points to Zenodo DOI 10.5281/zenodo.24264741. Its public Hugging Face mirror documents 8,740 word segmentations and 171 prefix/suffix senses. The publisher says segmentations derive from MorphyNet, and affix meanings/POS-change annotations were authored by Fixie Tools.",
       "conditions": [
         "Credit Fixie Tools and MorphyNet.",
         "Share adapted versions under CC BY-SA 3.0.",
-        "Do not treat as independent evidence from MorphyNet.",
-        "The upstream dataset excludes MorphoLex analyses because MorphoLex is under a non-commercial license."
+        "Do not treat as independent evidence from MorphyNet or Wiktionary-derived derivation sources.",
+        "The published dataset excludes MorphoLex-EN-only analyses because MorphoLex is under a non-commercial licence.",
+        "The structure field labels prefix, root and suffix; the root labels are English base forms, not a complete Latin/Greek etymological root dictionary."
       ],
-      "integration_status": "review_required"
+      "integration_status": "review_required",
+      "huggingface_repository": "https://huggingface.co/datasets/rodrigolmirco/english-morpheme-segmentation",
+      "upstream_version": "1.0",
+      "segmentation_rows": 8740,
+      "affix_sense_rows": 171
     },
     "Etymology-DB": {
       "data_license": "CC BY-SA 3.0",

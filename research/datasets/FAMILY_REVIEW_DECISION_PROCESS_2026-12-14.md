@@ -37,7 +37,7 @@ For rejection decisions, provide evidence or reviewer notes. For \`ambiguous\` a
 - OEWN derivation-pair matches are independent relation evidence, but still not automatic acceptance.
 - Linguabase core/familiarity metadata is a weak familiarity signal, not a correctness or learner-level label.
 - Possible-inflection flags are conservative heuristics. A flagged candidate may be accepted only with an explicit override and explanation; an unflagged candidate still requires manual morphology review.
-- OEWN POS status is strict: `match` means every candidate POS observed in MorphyNet is represented in OEWN; `partial_match` means only some are represented; `mismatch` means none are represented. A partial match is not a full match and is excluded from the strict OEWN-confirmed shortlist. Both partial and full disagreements remain review signals, not automatic rejection.
+- OEWN POS status is strict: `match` means every candidate POS observed in the family group is represented in OEWN; `partial_match` means only some are represented; `mismatch` means none are represented. A partial match is not a full match and is excluded from the strict OEWN-confirmed shortlist. The index also records POS values from the exact relation edge(s) that match an OEWN derivation pair (`oewn_derivation_matched_pos_values` and `oewn_derivation_matched_pos_status`). The strict shortlist requires both the full family-group all-POS match and the matched-edge POS match, plus a direct family-base relation match and no common inflection-pattern flag. Both partial and full disagreements remain review signals, not automatic rejection.
 - Relation counts are evidence-navigation aids, not independent votes.
 
 ## Validation

@@ -22,6 +22,7 @@
   const query=search.value.trim().toLocaleLowerCase('en-US');
   const category=filter.value;
   const favorites=bridge.favorites||new Set();
+  const seen=new Set();
   return bridge.words.filter(word=>{
    if(!word||!word.word)return false;
    const spelling=String(word.word);
@@ -29,7 +30,10 @@
    const matchesCategory=category==='all'||
     (category==='favorites'?favorites.has(keyFor(spelling)):
      category==='custom'?Boolean(word.custom):!word.custom&&Number(word.group)===Number(category));
-   return matchesQuery&&matchesCategory;
+   const key=keyFor(spelling);
+   if(!matchesQuery||!matchesCategory||seen.has(key))return false;
+   seen.add(key);
+   return true;
   }).sort((a,b)=>a.word.localeCompare(b.word,'en',{sensitivity:'base'}));
  }
  function renderAlphabet(words){
@@ -52,10 +56,10 @@
   const start=page*pageSize;
   visibleWords=matching.slice(start,start+pageSize);
   const categoryLabel=filter.options[filter.selectedIndex]?.text||'All words';
-  title.textContent=search.value.trim()?'Search results':filter.value==='all'?'Explore the words':categoryLabel;
+  title.textContent=search.value.trim()?'Search results':filter.value==='all'?'Explore the words':'Category: '+categoryLabel;
   summary.textContent=matching.length
    ?'Showing '+(start+1)+'–'+Math.min(start+pageSize,matching.length)+' of '+matching.length.toLocaleString()+' words'+(activeLetter?' beginning with '+activeLetter:'')+' · '+base.length.toLocaleString()+' match your filters · '+bridge.words.length.toLocaleString()+' total dictionary words'
-   :'No words found. Try another search, category, or letter. · '+bridge.words.length.toLocaleString()+' total dictionary words';
+   :'No matching words. Try another search, category, or letter. · '+bridge.words.length.toLocaleString()+' total dictionary words';
   const selected=bridge.collectionSelection;
   list.innerHTML=visibleWords.map(word=>{
    const key=keyFor(word.word);

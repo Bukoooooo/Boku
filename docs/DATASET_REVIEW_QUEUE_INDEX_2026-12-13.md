@@ -111,3 +111,12 @@ A local grouping preflight predicts 233 homogeneous batches with a 50-record max
 ## Superseding actual-artifact review handoff verification (2026-12-14)
 
 The relation review queue is now end-to-end verified against the actual artifact in [run 49184143915](https://github.com/Bukoooooo/Boku/actions/runs/49184143915). It produced 11,378 source-row records from 4,606 pair-level items, prepared 233 batches at a 50-record maximum, and passed exact source-queue reconciliation. Source counts: MorphyNet 4,512; UniMorph derivations 4,507; Fixie 2,359. The verifier confirmed no raw lexical fields exported and no automatic decisions. The temporary queue/batch files were deleted from the runner; no private review artifact was uploaded. All records remain needs_review. This supersedes the earlier estimate-only status above.
+
+
+## Completed private relation-review queue preparation and integrity check (2026-12-14)
+
+The artifact from workflow run 49040927886 was downloaded and processed locally after the flattener's optional-empty-source correction. The artifact ZIP digest is sha256:4b45b16a93f7233d13ca8376fd3bb80d770bbcd7ed24c462ffca31ef30b94dec; its source revision is 7251b0194967b607fb8126efce2d09b7c068e7ca.
+
+The 4,606 pair-level review items were flattened into 11,378 unique source-row review records: 4,512 MorphyNet, 4,507 UniMorph derivation and 2,359 Fixie. There are 2,242 multi-source pair items, three source files, seven reason buckets and eight dataset/file/reason groups. The local batch set contains 233 homogeneous batches with a 50-record maximum; 225 batches contain 50 records. The independent integrity pass checked the manifest schema and privacy flags, exact file inventory, unique source-row identities, canonical batch ordering and IDs, per-batch homogeneity and exact source-queue reconciliation. It returned verified=true, source_queue_exact_match=true, 11,378 records, zero missing/extra/altered rows.
+
+The private manifest contains no row locators or source hashes. No lexical forms, definitions or raw source payloads were read or exported. The private JSONL queue and batch files were kept outside the repository and were not committed. This completes queue preparation only: every item remains needs_review, no linguistic decision was made, and a qualified reviewer must inspect the original private source rows. This supersedes the earlier preflight-only statement above; the earlier estimate of 233 batches is now confirmed by an actual artifact run.

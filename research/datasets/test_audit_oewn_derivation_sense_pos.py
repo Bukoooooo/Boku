@@ -24,8 +24,12 @@ class OEWNDerivationSensePosTests(unittest.TestCase):
                 "act": {"v": {"sense": [{
                     "id": "act%2:41:00::",
                     "derivation": ["action%1:04:00::"]
+                }, {
+                    "id": "act%2:41:01::",
+                    "derivation": ["action%2:41:00::"]
                 }]}},
-                "action": {"n": {"sense": [{"id": "action%1:04:00::"}]}},
+                "action": {"n": {"sense": [{"id": "action%1:04:00::"}]},
+                           "v": {"sense": [{"id": "action%2:41:00::"}]}},
                 "affix": {"n": {"sense": [{
                     "id": "affix%1:00:00::",
                     "derivation": [{"lemma": "unknown"}]
@@ -38,7 +42,7 @@ class OEWNDerivationSensePosTests(unittest.TestCase):
                 writer.writeheader()
                 writer.writerow({"source_word": "act", "target_word": "action", "candidate_word": "action", "candidate_pos": "N"})
                 writer.writerow({"source_word": "act", "target_word": "action", "candidate_word": "act", "candidate_pos": "V"})
-                writer.writerow({"source_word": "act", "target_word": "action", "candidate_word": "action", "candidate_pos": "V"})
+                writer.writerow({"source_word": "act", "target_word": "action", "candidate_word": "action", "candidate_pos": "R"})
                 writer.writerow({"source_word": "affix", "target_word": "unknown", "candidate_word": "unknown", "candidate_pos": "X"})
             review_queue = root / "private-review.csv"
             result = audit(queue, oewn, review_queue)
@@ -47,11 +51,13 @@ class OEWNDerivationSensePosTests(unittest.TestCase):
             self.assertEqual(result["counts"]["candidate_pos_conflict_rows"], 1)
             self.assertEqual(result["counts"]["matched_rows_with_target_sense_key_pos"], 3)
             self.assertEqual(result["counts"].get("matched_rows_without_candidate_sense_pos", 0), 0)
-            self.assertEqual(result["private_human_review_queue_rows"], 2)
+            self.assertEqual(result["private_human_review_queue_rows"], 3)
+            self.assertEqual(result["counts"]["candidate_pos_mixed_sense_pos_rows"], 1)
             with review_queue.open(encoding="utf-8", newline="") as handle:
                 review_rows = list(csv.DictReader(handle))
             self.assertEqual({row["review_reason"] for row in review_rows}, {
-                "candidate_sense_pos_conflict", "unmapped_morphynet_candidate_pos"
+                "candidate_sense_pos_conflict", "unmapped_morphynet_candidate_pos",
+                "candidate_sense_pos_mixed"
             })
             self.assertTrue(all(not row["review_decision"] for row in review_rows))
             self.assertFalse(result["automatic_import"])

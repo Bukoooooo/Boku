@@ -1062,3 +1062,7 @@ The MorphyNet paper's footnote 5 points to `kbatsuren/WiktConv` as the Wiktionar
 ## MorphyNet English version-count reconciliation (2026-12-14)
 
 The paper's Table 3 reports 200,365 English derivation entries and its text reports a 3% CogNet-based English enrichment for that evaluated version. The public GitHub file at the 2021-08-05 commit has 186,279 rows; the 2021-08-25 coverage-upgrade commit has 225,131 rows, matching Boku's private snapshot count. The paper's 3% figure cannot be applied directly to the later 225,131-row file. The 38,852-row increase between the two GitHub files has no row-level provenance and cannot be attributed to CogNet. The exact affected subset remains unknown; do not estimate it from the 3% statistic.
+
+## CogNet v2 upstream source-chain review (2026-12-14)
+
+The CogNet v2 paper identifies UKC and PanLex as input lexical databases and states that about 500,000 additional words were retrieved from PanLex. It also uses Etymological WordNet and Wiktionary as direct etymological evidence. PanLex's official database licence is CC BY-NC-SA 4.0 and commercial use requires written permission. UKC is built from human-curated wordnets and Wiktionary-derived wordnets; the current UKC acknowledgement page lists many component resources. CogNet output evidence labels do not identify per-record source resources. Exact historical UKC/PanLex snapshots and source-to-record mapping remain unknown. Added `docs/COGNET_V2_UPSTREAM_SOURCE_RIGHTS_REVIEW_2026-12-14.md` and open action LIC-15.

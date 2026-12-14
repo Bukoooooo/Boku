@@ -2136,3 +2136,7 @@ Added per-word provisional dispositions for all 34 curated-family conflicts. The
 ## 2026-12-14: Independent evidence for root and mixed-token conflicts
 
 Reviewed 21 root/mixed Boku disagreements. Seven analyses were better supported by MorphoSeg, seven by Fixie, two (broker/brokerage) were suspect in both sources, four were compatible prefix allomorphs, and one (designation) remained unresolved. Independent sources identify broker as a borrowing from Anglo-French brocour and brokerage as broker + -age; they also support employ + -ment, bureau + -cracy, handle + -ing, and wrestle + -ing. Full review notes and sources: data/research/fixie_morphoseg_boku_root_mixed_review_2026-12-14.json. No production decisions made.
+
+## 2026-12-14: Suffix-form conflict review
+
+Reviewed all 163 suffix-form differences: 148 -ed/-d final-e spellings, 9 -ion/-sion nominalizer forms, 3 plural -s/-ies spellings, and 3 other cases (consumption, factual, reflection). The first 160 are standard spelling/allomorph differences; external sources support MorphoSeg -tion in consumption, Fixie -ual in factual, and MorphoSeg -ion in reflection. Full evidence: data/research/fixie_morphoseg_suffix_difference_review_2026-12-14.json.

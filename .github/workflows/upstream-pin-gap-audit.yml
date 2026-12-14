@@ -27,6 +27,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Test upstream pin audit logic
+        run: python -m unittest research.datasets.test_upstream_pin_gap_audit research.datasets.test_upstream_file_integrity
       - name: Audit public upstream metadata and archive identities
         run: python research/datasets/audit_upstream_pin_gaps.py
       - name: Upload aggregate-only pin audit

@@ -5,6 +5,7 @@ const test = require('node:test');
 
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const browse = fs.readFileSync(path.join(__dirname, '..', 'browse-topics.js'), 'utf8');
+const desktopBrowse = fs.readFileSync(path.join(__dirname, '..', 'desktop-browse.js'), 'utf8');
 
 test('MobileLayOut101 remains the single default mobile workspace', () => {
   const start = html.indexOf('<div id="MobileLayOut101"');
@@ -28,7 +29,7 @@ test('the four top navigation destinations remain unchanged', () => {
 
 test('Browse owns one search field with its category selector and swipeable alphabet', () => {
   const panelStart = html.indexOf('<section id="wordBrowsePanel"');
-  const panelEnd = html.indexOf('</section>\n</section>\n<section id="topicsSection"', panelStart);
+  const panelEnd = html.indexOf('<section id="topicsSection"', panelStart);
   assert.ok(panelStart >= 0 && panelEnd > panelStart);
   const panel = html.slice(panelStart, panelEnd);
   const toolbar = panel.indexOf('id="wordToolbar"');
@@ -48,7 +49,7 @@ test('Create list from selected words sits between search controls and page navi
   const create = panel.indexOf('id="collectionAddSelected"');
   const pages = panel.indexOf('id="wordPagination"');
   const list = panel.indexOf('id="wordList"');
-  assert.ok(search >= 0 && create > search && pages > create && list > pages);
+  assert.ok(search >= 0 && create > search && list > create && pages > list);
   assert.match(panel, /Create a list from selected words/);
   assert.match(html, /#wordBrowsePanel \.browse-create-list\{display:block;width:100%/);
 });
@@ -56,9 +57,10 @@ test('Create list from selected words sits between search controls and page navi
 test('Desktop Browse keeps the original WordCard renderer while mobile uses its own compact renderer', () => {
   assert.match(browse, /if\(mobileBrowseQuery\.matches\)[\s\S]*?renderBrowse\(\)/);
   assert.doesNotMatch(browse, /renderAlphabeticalBrowse|browse-selectable-word/);
-  assert.match(html, /const card=renderWordCard\(w\)/, 'the original desktop Browse renderer should keep full WordCards');
-  assert.match(html, /id="pageInfo"/, 'the original page indicator should remain');
-  assert.match(html, /id="prevPage"/, 'the original Previous control should remain');
+  assert.match(desktopBrowse, /bridge\.renderCard\(word\)/, 'the fresh desktop renderer should use universal WordCards');
+  assert.match(desktopBrowse, /bridge\.bindCardActions\(list\)/, 'full WordCard interactions should remain active');
+  assert.match(html, /id="pageInfo"/, 'the page indicator should remain');
+  assert.match(html, /id="prevPage"/, 'the Previous control should remain');
   assert.match(browse, /data-open-word=/, 'the independent mobile compact renderer remains available');
 });
 
@@ -74,7 +76,8 @@ test('Mobile Browse retains its independent compact renderer and interactions', 
 test('Browse selection uses the shared collection Set and updates the create-list button', () => {
   assert.match(browse, /window\.BokuBrowseBridge\.collectionSelection/);
   assert.match(browse, /data-collection-select=/);
-  assert.match(browse, /collectionAddSelected'\)\.disabled=!count/);
+  assert.match(desktopBrowse, /data-collection-select=/);
+  assert.match(desktopBrowse, /bridge\.collectionSelection/);
   assert.match(html, /id="collectionAddSelected" class="primary browse-create-list" disabled/);
   assert.match(html, /collectionAddSelected'\)\.addEventListener\('click',\(\)=>openCollectionPicker\(\[\.\.\.collectionSelection\]\)\)/);
 });

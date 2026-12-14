@@ -1160,3 +1160,8 @@ Retrieved the Git blobs for the English derivation file at the initial commit b4
 Initial snapshot: 186,279 rows, 186,089 unique complete lines, 190 duplicate rows. Coverage-upgrade snapshot: 225,131 rows, all unique complete lines. Exact set comparison: 50,286 additions, 11,244 removals, 174,982 retained exact rows, net increase 38,852. The 2021 paper's Table 3 count of 200,365 does not match either repository commit snapshot; current README's 225,131 count matches the later commit.
 
 This is the first precise, reproducible change inventory across the two public English file snapshots. It does not explain the cause or linguistic validity of changed rows. In particular, it does not distinguish new Wiktionary extraction, CogNet-based inference, corrections, deduplication, or other transformations. No delta was assigned to CogNet enrichment. Follow-up: request build scripts, exact Wiktionary and CogNet snapshots, deduplication/correction rules, and row-level provenance sufficient to reproduce the change. LIC-07 remains open. No source data or production vocabulary changed.
+
+
+## English TSV revision delta: prefix/suffix breakdown (2026-12-14)
+
+The exact-line additions/removals were further grouped by the released TSV's own final type column, using unique complete rows only. Of 50,286 added rows, 35,893 are labelled suffix and 14,393 prefix. Of 11,244 removed rows, 7,099 are labelled suffix and 4,145 prefix. These are descriptive counts of the file's existing type field only. They do not explain why a row changed, validate its morphology, or identify CogNet-derived entries. No lexical payload was included in the report. LIC-07 remains open; do not attribute these changes to any upstream source or enrichment stage without reproducible provenance.

@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import pyarrow.parquet as pq
 from huggingface_hub import HfApi, hf_hub_download
-from research.datasets.morphoseg_audit_utils import source_row_number
+from morphoseg_audit_utils import source_row_number
 
 REPO = "Gwizdo/Boku-Datasets"
 REVISION = "7251b0194967b607fb8126efce2d09b7c068e7ca"

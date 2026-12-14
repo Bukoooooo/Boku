@@ -8,6 +8,10 @@ from pathlib import Path
 import pyarrow.parquet as pq
 from huggingface_hub import HfApi, hf_hub_download
 from dataset_audit_summary import count_delimited_rows, has_record_count, summarize_categorical_values
+try:
+    from research.datasets.upstream_file_integrity import compare_upstream_digest
+except ModuleNotFoundError:
+    from upstream_file_integrity import compare_upstream_digest
 
 REPO = "Gwizdo/Boku-Datasets"
 OUT = Path("dataset-audit")
@@ -31,6 +35,10 @@ morphoseg_source = next((x for x in source_manifest.get("sources", []) if x.get(
 morphoseg_upstream_hashes = morphoseg_source.get("upstream_file_sha256", {})
 if not morphoseg_upstream_hashes:
     raise SystemExit("MorphoSeg upstream file SHA-256 pins are missing from the source manifest.")
+linguabase_source = next((x for x in source_manifest.get("sources", []) if x.get("id") == "linguabase"), {})
+linguabase_upstream_commit = linguabase_source.get("upstream_commit")
+if not isinstance(linguabase_upstream_commit, str) or not re.fullmatch(r"[0-9a-f]{40}", linguabase_upstream_commit):
+    raise SystemExit("Linguabase exact upstream commit pin is missing from the source manifest.")
 api = HfApi(token=TOKEN)
 snapshot = source_manifest.get("snapshot", {})
 if snapshot.get("private_huggingface_repository") != REPO:
@@ -60,6 +68,61 @@ if set(folders) != set(license_register["datasets"]):
 def getfile(path):
     return hf_hub_download(repo_id=REPO, repo_type="dataset", filename=path,
                            revision=revision, token=TOKEN)
+
+def linguabase_upstream_audit():
+    upstream_repo = "linguabase/linguabase"
+    upstream_info = HfApi().dataset_info(
+        repo_id=upstream_repo, revision=linguabase_upstream_commit, files_metadata=True
+    )
+    if upstream_info.sha != linguabase_upstream_commit:
+        raise SystemExit("Linguabase upstream commit did not resolve to the pinned immutable revision.")
+    upstream_files = {item.rfilename: item for item in (upstream_info.siblings or [])}
+    results = []
+    private_files = [item for item in files if item["folder"] == "Linguabase"]
+    for item in private_files:
+        relative_path = item["path"].split("/", 1)[1]
+        upstream_item = upstream_files.get(relative_path)
+        if upstream_item is None:
+            results.append({"path": relative_path, "status": "missing_upstream_file",
+                            "matches": False})
+            continue
+        lfs = getattr(upstream_item, "lfs", None)
+        if isinstance(lfs, dict):
+            lfs_sha256 = lfs.get("sha256") or lfs.get("oid")
+        else:
+            lfs_sha256 = getattr(lfs, "sha256", None) or getattr(lfs, "oid", None)
+        blob_id = getattr(upstream_item, "blob_id", None)
+        local_path = getfile(item["path"])
+        payload = Path(local_path).read_bytes()
+        comparison = compare_upstream_digest(
+            payload, lfs_sha256=lfs_sha256, blob_id=blob_id
+        )
+        results.append({
+            "path": relative_path,
+            "size_bytes": len(payload),
+            "upstream_lfs_sha256": comparison["expected"] if comparison["method"] == "git-lfs-sha256" else None,
+            "upstream_git_blob_id": comparison["expected"] if comparison["method"] == "git-blob-sha1" else None,
+            "private_mirror_digest": comparison["actual"],
+            "digest_method": comparison["method"],
+            "status": comparison["status"],
+            "matches": comparison["matches"],
+        })
+    comparable = [x for x in results if x.get("matches") is not None]
+    return {
+        "upstream_repository": upstream_repo,
+        "upstream_commit": linguabase_upstream_commit,
+        "private_repository": REPO,
+        "private_revision": revision,
+        "private_files_found": len(private_files),
+        "upstream_files_at_revision": len(upstream_files),
+        "files_compared": len(comparable),
+        "files_matched": sum(x["matches"] is True for x in comparable),
+        "files_mismatched": sum(x["matches"] is False for x in comparable),
+        "files_without_upstream_digest": sum(x.get("status") == "missing_upstream_digest" for x in results),
+        "missing_upstream_files": sum(x.get("status") == "missing_upstream_file" for x in results),
+        "file_results": results,
+        "raw_lexical_data_included": False,
+    }
 
 def doc_audit(path):
     local = getfile(path)
@@ -200,6 +263,8 @@ for f in files:
     except Exception as e:
         inspections.append({"path": p, "error": f"{type(e).__name__}: {e}"})
 
+linguabase_verification = linguabase_upstream_audit()
+
 summary = []
 for folder in folders:
     ds = [f for f in files if f["folder"] == folder]
@@ -218,6 +283,7 @@ report = {"repository": REPO, "revision": revision,
           "collection_summary": summary, "documentation_licence_audit": docs,
           "upstream_source_license_register": license_register,
           "data_file_inspections": inspections,
+          "linguabase_upstream_file_verification": linguabase_verification,
           "raw_payloads_committed": False, "raw_payloads_artifacted": False}
 (OUT / "audit.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 lines = ["# Boku private dataset structural audit", "",
@@ -238,7 +304,16 @@ for r in inspections:
         if k in r:
             lines.append(f"- {k}: {json.dumps(r[k], ensure_ascii=False)}")
     lines.append("")
-lines += ["## Upstream source and licence register", "",
+lines += ["## Linguabase upstream byte-identity audit", "",
+          f"- Upstream commit: {linguabase_verification['upstream_commit']}",
+          f"- Private files: {linguabase_verification['private_files_found']}",
+          f"- Files compared: {linguabase_verification['files_compared']}",
+          f"- Exact matches: {linguabase_verification['files_matched']}",
+          f"- Mismatches: {linguabase_verification['files_mismatched']}",
+          f"- Missing upstream files: {linguabase_verification['missing_upstream_files']}",
+          f"- Files without upstream digest: {linguabase_verification['files_without_upstream_digest']}",
+          "- Raw lexical payloads are not included.", "",
+          "## Upstream source and licence register", "",
           json.dumps(license_register, indent=2, ensure_ascii=False), "",
           "## Documentation and licence indicators", ""]
 for d in docs:

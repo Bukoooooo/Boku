@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import pyarrow.parquet as pq
 from huggingface_hub import HfApi, hf_hub_download
+from research.datasets.morphoseg_audit_utils import source_row_number
 
 REPO = "Gwizdo/Boku-Datasets"
 REVISION = "7251b0194967b607fb8126efce2d09b7c068e7ca"
@@ -25,10 +26,6 @@ def digest(value):
 
 def split_plus(value):
     return tuple(norm(x) for x in str(value or "").split("+") if norm(x))
-
-def source_row_number(batch_offset, row_index):
-    """Return a one-based row number stable across Arrow record batches."""
-    return batch_offset + row_index + 1
 
 def role_fixie(value):
     value = norm(value)

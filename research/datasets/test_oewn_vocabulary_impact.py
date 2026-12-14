@@ -3,6 +3,7 @@ import unittest
 from research.datasets.oewn_vocabulary_impact import (
     compare_boku_entries,
     compare_boku_synsets,
+    build_boku_impact_review_queue,
     load_boku_vocabulary_words,
 )
 
@@ -53,6 +54,33 @@ class OewnVocabularyImpactTests(unittest.TestCase):
         self.assertEqual(result["boku_shared_linked_synset_payload_differences"], 1)
         self.assertEqual(result["boku_shared_linked_synset_changed_field_path_counts"], {"definition": 1})
         self.assertEqual(result["boku_shared_linked_synsets_missing_from_either_payload_map"], 0)
+
+    def test_builds_hash_only_review_queue_without_source_values(self):
+        words = {"alpha", "beta"}
+        official_entries = {
+            "alpha": {"n": {"sense": [{"synset": "s1"}]}},
+            "beta": {"n": {"sense": [{"synset": "s2"}]}},
+        }
+        private_entries = {
+            "alpha": {"n": {"sense": [{"synset": "s1"}]}},
+            "beta": {"n": {"sense": [{"synset": "s3"}]}},
+        }
+        official_synsets = {"s1": {"definition": "new"}, "s2": {"definition": "same"}}
+        private_synsets = {"s1": {"definition": "old"}, "s3": {"definition": "same"}}
+        queue = build_boku_impact_review_queue(
+            words, official_entries, private_entries, official_synsets, private_synsets
+        )
+        self.assertEqual(queue["summary"]["entry_review_rows"], 1)
+        self.assertEqual(queue["summary"]["synset_review_rows"], 3)
+        self.assertEqual(queue["summary"]["synset_link_set_review_rows"], 1)
+        serialized = str(queue)
+        for raw_value in ("alpha", "beta", "s1", "s2", "s3", "new", "old"):
+            self.assertNotIn(raw_value, serialized)
+        self.assertTrue(all(
+            row["review_status"] == "needs_review"
+            for name in ("entry_review_rows", "synset_review_rows", "synset_link_set_review_rows")
+            for row in queue[name]
+        ))
 
     def test_counts_only_boku_lemma_entry_changes(self):
         words = {"alpha", "beta", "gamma", "missing"}

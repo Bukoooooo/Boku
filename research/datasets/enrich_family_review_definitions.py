@@ -74,9 +74,24 @@ def load_oewn_definitions(directory: Path) -> dict[str, list[dict[str, str]]]:
 
 def _select_definitions(definitions, word: str, preferred_pos: set[str], limit: int = 3) -> list[dict[str, str]]:
     found = definitions.get(norm(word), [])
+    available_pos = sorted({item["pos"] for item in found if item.get("pos")})
     matching = [item for item in found if not preferred_pos or item["pos"] in preferred_pos]
-    selected = matching or found
-    return selected[:limit]
+    exact_match = bool(matching) if preferred_pos else False
+    selected = matching if matching else found
+    status = (
+        "exact_preferred_pos_match" if exact_match
+        else "pos_fallback_no_exact_match" if preferred_pos and found
+        else "no_preferred_pos_filter"
+    )
+    return [
+        {
+            **item,
+            "selection_status": status,
+            "preferred_pos_values": sorted(preferred_pos),
+            "available_lemma_pos_values": available_pos,
+        }
+        for item in selected[:limit]
+    ]
 
 
 def enrich_shortlist(
@@ -108,9 +123,19 @@ def enrich_shortlist(
                     "word": anchor,
                     "definitions": _select_definitions(definitions, anchor, set(), limit=2),
                 })
+            candidate_definitions = _select_definitions(definitions, candidate, candidate_pos, limit=3)
+            candidate_available_pos = sorted({
+                item["pos"] for item in definitions.get(norm(candidate), []) if item.get("pos")
+            })
+            candidate_has_exact_pos = any(pos in candidate_pos for pos in candidate_available_pos)
+            row["oewn_candidate_definition_selection_status"] = (
+                "exact_preferred_pos_match" if candidate_has_exact_pos
+                else "pos_fallback_no_exact_match" if candidate_available_pos
+                else "no_definition_found"
+            )
+            row["oewn_candidate_available_pos_values"] = ";".join(candidate_available_pos)
             row["oewn_candidate_definitions"] = json.dumps(
-                _select_definitions(definitions, candidate, candidate_pos, limit=3),
-                ensure_ascii=False,
+                candidate_definitions, ensure_ascii=False,
             )
             row["oewn_matched_anchor_words"] = ";".join(anchors)
             row["oewn_matched_anchor_definitions"] = json.dumps(anchor_context, ensure_ascii=False)
@@ -157,6 +182,15 @@ def enrich_shortlist(
         ),
         "unique_oewn_headwords_with_definitions": len(definitions),
         "definition_limit_per_candidate": 3,
+        "candidate_pos_fallback_rows": sum(
+            row.get("oewn_candidate_definition_selection_status") == "pos_fallback_no_exact_match"
+            for row in rows
+        ),
+        "candidate_no_definition_rows": sum(
+            row.get("oewn_candidate_definition_selection_status") == "no_definition_found"
+            for row in rows
+        ),
+        "candidate_pos_selection_policy": "Candidate glosses are filtered to preferred OEWN POS when available. If no exact POS gloss exists, all available POS glosses may be shown as an explicitly labelled fallback; this is context for human review, not a match or approval."
         "definition_limit_per_anchor": 2,
         "automatic_import": False,
         "production_files_modified": False,

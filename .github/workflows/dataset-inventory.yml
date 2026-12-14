@@ -12,6 +12,8 @@ on:
       - "research/datasets/test_morphoseg_split_policy.py"
       - "research/datasets/audit_private_datasets.py"
       - "research/datasets/dataset_audit_summary.py"
+      - "research/datasets/dataset_comparison.py"
+      - "research/datasets/test_dataset_comparison.py"
       - "research/datasets/test_dataset_audit_summary.py"
       - ".github/workflows/dataset-inventory.yml"
 
@@ -43,6 +45,9 @@ jobs:
 
       - name: Test dataset inventory count summaries
         run: python -m unittest research.datasets.test_dataset_audit_summary -v
+
+      - name: Test relation and split comparison helpers
+        run: python -m unittest research.datasets.test_dataset_comparison -v
 
       - name: Inspect private datasets
         env:

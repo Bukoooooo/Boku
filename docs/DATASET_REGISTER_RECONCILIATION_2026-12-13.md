@@ -79,3 +79,7 @@ MorphyNet English remains `rights_review_pending`. The paper documents CogNet-ba
 ## CogNet v2 upstream source-chain note (2026-12-14)
 
 CogNet v2's source chain includes UKC, PanLex, Etymological WordNet and Wiktionary. The paper states that about 500,000 words were retrieved from PanLex; PanLex's official database licence is CC BY-NC-SA 4.0 and requires written permission for commercial use. UKC aggregates many wordnets and Wiktionary-derived resources. The historical UKC/PanLex snapshots and per-record provenance are not pinned. LIC-15 is open; do not treat CogNet's aggregate licence declaration as proof that every upstream component is independently cleared.
+
+## CogNet v2 / PanLex / UKC source-rights note (2026-12-14)
+
+CogNet v2's named upstream chain includes UKC, PanLex, Etymological WordNet and Wiktionary. PanLex's current database-level page declares CC BY-NC-SA 4.0 and requires written permission for commercial use, while PanLex's 2014 paper and assimilation principles describe CC0 for snapshots/assimilated facts and source-specific rights that may limit reuse. The exact PanLex snapshot and source IDs used by CogNet are unknown. The paper itself gives inconsistent approximate PanLex input counts (500,000 in Section 5; 800,000 in Section 10). A later 2023 UKC English catalogue record declares CC BY-NC-SA and lists multiple provenance sources, but it is not the 2021 UKC snapshot used by CogNet v2. LIC-15 remains open; do not treat these later sources as exact historical provenance.

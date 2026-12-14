@@ -71,7 +71,23 @@ Of the 188 active curated-family forms, 107 occur in Fixie. For those 107:
   - 8 have matching roles but different underlying segments;
   - 16 disagree on both.
 
-The 34 word/base/status records are preserved in `data/research/fixie_morphoseg_curated_family_conflicts_2026-12-14.json`. Examples include `action`, `activation`, `dependent`, `different`, `impossible`, `information`, `responsibility`, `training`, and `usage`. The 10 coverage gaps include `differentiation`, `differently`, `explanation`, `independence`, `independent`, `independently`, `separated`, `separates`, `separating`, and `variable`.
+The 34 word/base/status records are preserved in `data/research/fixie_morphoseg_curated_family_conflicts_2026-12-14.json`. A provisional cause-based triage is stored in `data/research/fixie_morphoseg_curated_family_conflict_triage_2026-12-14.json`. Examples include `action`, `activation`, `dependent`, `different`, `impossible`, `information`, `responsibility`, `training`, and `usage`. The 10 coverage gaps include `differentiation`, `differently`, `explanation`, `independence`, `independent`, `independently`, `separated`, `separates`, `separating`, and `variable`.
+
+## Provisional triage of the 34 curated-family conflicts
+
+The 34 conflicts have been separated into review routes, without deciding which dataset is correct:
+
+| Provisional route | Forms |
+|---|---:|
+| MorphoSeg coverage gap | 10 |
+| Orthographic / allomorphic form difference | 8 |
+| Base-versus-affix boundary difference | 8 |
+| Prefix/root reanalysis | 4 |
+| Boundary encoding / atomic base | 2 |
+| Suffix decomposition difference | 1 |
+| Prefix-versus-atomic-base difference | 1 |
+
+The labels are routing aids only. The allomorph cases may reflect different conventions for surface versus underlying forms; the base-boundary cases may reflect different segmentation depth; the prefix/root cases may reflect historical versus synchronic analyses. All 34 remain `needs_review`.
 
 ## Interpretation and next steps
 
@@ -80,6 +96,7 @@ The 34 word/base/status records are preserved in `data/research/fixie_morphoseg_
 - The 36 underlying-agreement / role-difference cases need a closer look at missing or mismatched role labels.
 - The 1,174 word-form gaps are coverage differences, not evidence of invalid words.
 - Fixie and MorphoSeg share Wiktionary-derived lineage, so agreement must not be counted as two independent attestations.
-- Next: prioritize the 34 curated-family conflicts, then review the remaining 578 Boku three-source records by cause. Keep all candidates unreviewed until source and linguistic evidence supports a decision.
+- Next: review the 8 allomorph/spelling cases and 8 base-versus-affix cases against independent lexical evidence, then inspect the 4 prefix/root reanalyses and 2 boundary-encoding cases.
+- After the curated-family set, review the remaining 578 Boku three-source records by cause. Keep all candidates unreviewed until source and linguistic evidence supports a decision.
 
 **Decision boundary:** This audit does not approve any derivational edge, immediate-base relation, family membership, vocabulary addition, or production import.

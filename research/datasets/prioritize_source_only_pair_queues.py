@@ -100,6 +100,8 @@ def aggregate_queue(
         if source_kind == "etymology_db":
             if "multiword" in candidate_shapes:
                 rank, band = 5, "manual_multiword_review"
+            elif "hyphenated_compound" in candidate_shapes:
+                rank, band = 5, "manual_hyphenated_compound_review"
             elif "affix_or_bound_form" in candidate_shapes:
                 rank, band = (3, "curated_family_bound_form_review") if has_curated else (4, "vocabulary_only_bound_form_review")
             else:

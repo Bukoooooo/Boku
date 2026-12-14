@@ -27,13 +27,13 @@ jobs:
           python-version: "3.12"
       - name: Run Etymology-DB parser tests
         run: python -m unittest discover -s research/datasets -p "test_audit_etymology_db.py" -v
-      - name: Download publisher-linked official CSV snapshot
+      - name: Download pinned official GitHub release CSV snapshot
         run: |
           set -euo pipefail
           mkdir -p dataset-audit/etymology-db
           curl --fail --location --retry 4 --retry-all-errors \
             --user-agent "Boku-Research-Audit/1.0" \
-            "https://api.onedrive.com/v1.0/shares/u!aHR0cHM6Ly8xZHJ2Lm1zL3UvcyFBdHBFb2NGTlJOQldoQWU3Y28wSkZ2YWMtT2ZBP2U9d25KZTRy/root/content" \
+            "https://github.com/droher/etymology-db/releases/download/2023-12/etymology.csv.gz" \
             --output /tmp/etymology.csv.gz
           python - <<'PY'
           import gzip
@@ -42,34 +42,16 @@ jobs:
           with p.open("rb") as f:
               magic = f.read(2)
           if magic != b"\\x1f\\x8b":
-              raise SystemExit(
-                  "Official OneDrive link did not return a gzip payload. "
-                  "No HTML/interstitial response will be treated as source data."
-              )
+              raise SystemExit("Pinned GitHub release asset is not a gzip payload.")
           with gzip.open(p, "rb") as f:
               f.read(1)
           print(f"Validated gzip stream; bytes={p.stat().st_size}")
           PY
-      - name: Install private dataset download client
-        run: python -m pip install --disable-pip-version-check huggingface_hub
-      - name: Download pinned language-code mapping
-        env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      - name: Download pinned language-code mapping from the same upstream commit
         run: |
-          python - <<'PY'
-          import os
-          from huggingface_hub import hf_hub_download
-          from pathlib import Path
-          source = hf_hub_download(
-              repo_id="Gwizdo/Boku-Datasets",
-              repo_type="dataset",
-              filename="Etymology-DB/wiktionary_codes.csv",
-              revision="7251b0194967b607fb8126efce2d09b7c068e7ca",
-              token=os.environ["HF_TOKEN"],
-          )
-          Path("dataset-audit/etymology-db").mkdir(parents=True, exist_ok=True)
-          Path("dataset-audit/etymology-db/wiktionary_codes.csv").write_bytes(Path(source).read_bytes())
-          PY
+          curl --fail --location --retry 4 --retry-all-errors \
+            "https://raw.githubusercontent.com/droher/etymology-db/35bf42b/wiktionary_codes.csv" \
+            --output dataset-audit/etymology-db/wiktionary_codes.csv
       - name: Audit English relations and Boku overlap
         run: |
           python research/datasets/audit_etymology_db.py \

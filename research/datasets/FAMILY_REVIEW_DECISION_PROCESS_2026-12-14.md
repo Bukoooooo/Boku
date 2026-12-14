@@ -1,0 +1,57 @@
+# Boku family review decision process — 2026-12-14
+
+## Scope
+
+This process applies to candidate-to-existing-family links generated from the pinned MorphyNet source and cross-checked with Linguabase and Open English WordNet. It is a research review workflow only. No decision file is imported into production automatically.
+
+The generated template contains one row per candidate/family-base membership, not one row per unique word. A word linked to two existing family groups appears twice and must be reviewed separately for each group.
+
+## Decision values
+
+- \`accept_derivational\`: accept the candidate into the stated family after confirming it is a useful synchronic derivation.
+- \`reject_inflection\`: reject because the relation is inflectional or grammatical rather than a derivational family member.
+- \`reject_non_derivational\`: reject because the relation is etymological, semantic, orthographic, or otherwise not a suitable derivational family link.
+- \`reject_lexical\`: reject because the candidate is not a suitable English lexical item for Boku.
+- \`ambiguous\`: retain for further research; explain the ambiguity.
+- \`defer\`: do not decide yet; explain what evidence is missing.
+
+## Required fields
+
+Every decided row must include:
+- \`review_decision\`
+- \`reviewed_by\`: a reviewer identifier or handle
+- \`reviewed_at\`: ISO 8601 timestamp
+
+For \`accept_derivational\`:
+- \`accepted_family_base\` must exactly equal the reviewed \`family_base\`.
+- \`decision_evidence\` must explain the derivational relationship, including POS and affix/orthographic reasoning where relevant.
+- If a possible-inflection flag is present, set \`override_inflection_flag=true\` and explain why the form is lexicalized/derivational rather than an inflection.
+- If OEWN POS status is \`mismatch\`, explain the mismatch in \`reviewer_notes\`.
+
+For rejection decisions, provide evidence or reviewer notes. For \`ambiguous\` and \`defer\`, reviewer notes are required. Multiword candidates cannot be accepted into the current single-word family groups.
+
+## Evidence interpretation
+
+- MorphyNet provides the relation candidate and source POS/morpheme evidence; its CC BY-SA 3.0 attribution and share-alike obligations remain attached.
+- OEWN headword presence is lexical attestation, not proof of the relation.
+- OEWN derivation-pair matches are independent relation evidence, but still not automatic acceptance.
+- Linguabase core/familiarity metadata is a weak familiarity signal, not a correctness or learner-level label.
+- Possible-inflection flags are conservative heuristics. A flagged candidate may be accepted only with an explicit override and explanation; an unflagged candidate still requires manual morphology review.
+- POS mismatch is a review signal, not an automatic rejection.
+- Relation counts are evidence-navigation aids, not independent votes.
+
+## Validation
+
+Run:
+
+\`\`\`bash
+python research/datasets/validate_family_review_decisions.py \\
+  --decisions path/to/completed-family-review-decisions.csv \\
+  --group-index path/to/morphynet-curated-family-review-index.csv
+\`\`\`
+
+The validator checks the exact candidate/family pair against the current group index, supported decision values, reviewer identity/timestamp, evidence requirements, inflection overrides, POS mismatch notes, and single-word acceptance. It writes a JSON summary and exits nonzero if any row fails.
+
+## Production boundary
+
+A valid review file is still only a human-reviewed proposal. A separate, explicitly approved change must create any proposed family patch, and a further review must validate it. This tool never modifies \`vocabulary.json\`, \`word-families.json\`, the website, or \`main\`.

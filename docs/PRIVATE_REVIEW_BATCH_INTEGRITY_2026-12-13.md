@@ -35,3 +35,7 @@ The batch verifier now rejects booleans and other non-integer values in manifest
 ## Malformed metadata type hardening
 
 A follow-up adversarial-input review found that JSON values of the wrong type for status or source_record_hash could reach set membership or regular-expression checks before type validation. The verifier now rejects non-string values explicitly and validates descriptor metadata and reason-bucket digests before canonical ordering or identity operations. Regression cases cover array-valued status, array-valued source hash and malformed descriptor metadata. The first CI attempt exposed a newline-escaping mistake in the new test fixtures; that test-only issue was corrected. The final workflow [49127560953](https://github.com/Bukoooooo/Boku/actions/runs/49127560953) passed all **15 tests**. No private queue or reviewer decisions were processed.
+
+## Cross-source review group hash (2026-12-14)
+
+The private batch schema now optionally preserves `review_group_hash`, a SHA-256 pair identifier that links source-row records from different datasets back to the same relation-pair audit item. It is retained in private batch JSONL records and deliberately omitted from the aggregate manifest. The verifier validates its format and, when the original source queue is supplied, requires an exact match. This value is potentially guessable and is not anonymization; private batch files must remain in the controlled review environment. It contains no lexical forms.

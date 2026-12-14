@@ -144,6 +144,11 @@ def enrich_shortlist(
             preferred_oewn_pos = _oewn_preferred_pos(candidate_pos)
             anchors = sorted(x for x in matched_anchors.get((norm(candidate), base.casefold()), set()) if x)
             anchor_context = []
+            anchor_context_counts = {
+                "available": len(anchors),
+                "selected": min(len(anchors), 3),
+                "truncated": len(anchors) > 3,
+            }
             for anchor in anchors[:3]:
                 anchor_counts = _definition_selection_counts(definitions, anchor, set(), limit=2)
                 anchor_context.append({
@@ -171,6 +176,7 @@ def enrich_shortlist(
                 candidate_definitions, ensure_ascii=False,
             )
             row["oewn_matched_anchor_words"] = ";".join(anchors)
+            row["oewn_matched_anchor_context_counts"] = json.dumps(anchor_context_counts)
             row["oewn_matched_anchor_definitions"] = json.dumps(anchor_context, ensure_ascii=False)
             base_definition_counts = _definition_selection_counts(definitions, base, set(), limit=2)
             row["oewn_family_base_definition_counts"] = json.dumps(base_definition_counts)
@@ -226,6 +232,15 @@ def enrich_shortlist(
         "candidate_total_selected_definitions": sum(
             json.loads(row["oewn_candidate_definition_counts"])["selected"] for row in rows
         ),
+        "rows_with_truncated_matched_anchor_list": sum(
+            json.loads(row["oewn_matched_anchor_context_counts"])["truncated"] for row in rows
+        ),
+        "matched_anchor_words_available_total": sum(
+            json.loads(row["oewn_matched_anchor_context_counts"])["available"] for row in rows
+        ),
+        "matched_anchor_words_with_definition_context_total": sum(
+            json.loads(row["oewn_matched_anchor_context_counts"])["selected"] for row in rows
+        ),
         "anchor_rows_with_any_truncated_definition_context": sum(
             any(item.get("definition_counts", {}).get("truncated") for item in json.loads(row["oewn_matched_anchor_definitions"]))
             for row in rows
@@ -243,7 +258,7 @@ def enrich_shortlist(
         ),
         "candidate_pos_selection_policy": "MorphyNet candidate POS codes are mapped to OEWN POS (N→n, V→v, J→a/s, R→r). Candidate glosses are filtered to those expected OEWN POS values when available. If no exact POS gloss exists, all available POS glosses may be shown as an explicitly labelled fallback; this is context for human review, not a match or approval.",
         "definition_limit_per_anchor": 2,
-        "definition_truncation_policy": "The private reviewer packet keeps the configured small gloss limits but records available, selected, and truncated counts for each candidate, matched anchor, and family base so omitted senses are visible. The aggregate summary reports truncation totals; it does not expose lexical forms or glosses.",
+        "definition_truncation_policy": "The private reviewer packet keeps configured small gloss limits and records available, selected, and truncated counts for candidate, matched-anchor, and family-base glosses. It also records whether the matched-anchor list itself exceeds the three-anchor context limit. The aggregate summary reports truncation totals; it does not expose lexical forms or glosses.",
         "automatic_import": False,
         "production_files_modified": False,
         "ordering": "Linguabase publisher familiarity rank ascending, then family base and candidate word; this is a weak prioritization signal, not a frequency or CEFR label.",

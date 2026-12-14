@@ -57,25 +57,57 @@ Historical relations such as `borrowed_from`, `inherited_from`, and `cognate_of`
 - No production data or website changes.
 
 
-## Snapshot-count discrepancy to resolve during acquisition
+## Acquisition complete — 2026-12-14
 
-The upstream repository's README download section describes 4.2+ million relationships, 2.0+ million terms, and 3,300+ languages/dialects, while the repository's About metadata describes 3.8 million entries, 1.8 million terms, and 2,900 languages. The release page identifies the December 2023 snapshot as tag `2023-12` at commit `35bf42b`. Treat the published counts as approximate and inconsistent metadata, not as expected row-count assertions. The acquisition audit must calculate exact row, term, language, and relation-type counts from the pinned file itself and preserve the discrepancy in its provenance report.
+The official GitHub release asset was acquired and audited successfully. The README's OneDrive share link was not usable from the runner and returned an HTML/interstitial response, so the workflow now uses the official versioned GitHub release asset directly.
 
+Pinned source:
+- Release tag: `2023-12`
+- Full upstream commit: `35bf42b83b5911e7778e3ed0d0837dc9d12537f9`
+- Release asset URL: `https://github.com/droher/etymology-db/releases/download/2023-12/etymology.csv.gz`
+- Size: 143,436,769 bytes
+- SHA-256: `e36eba331b73075fd74c8281b96eb3b31bebc510dad091ddeb815453a49d594d`
+- Data license: CC BY-SA 3.0
 
-## Acquisition status — blocked by upstream download access
+Measured snapshot:
+- 4,222,599 relation rows; 0 malformed rows.
+- 30 relation types present in the actual export (the README describes 31).
+- 2,212 distinct language-name values in the term-language column.
+- 926,694 English term rows and 360,838 unique English term surfaces.
+- 615,503 English-English relation rows and 311,123 English cross-language relation rows.
+- 9,691 unique English term surfaces overlap Boku vocabulary or curated family words.
+- 221,558 review-only candidate relation rows and 161,604 unique candidate term surfaces.
 
-The streaming audit implementation and synthetic tests are now in the research branch:
-- \`research/datasets/audit_etymology_db.py\`
-- \`research/datasets/test_audit_etymology_db.py\`
-- \`.github/workflows/etymology-db-source-audit.yml\`
+The source's `lang` and `related_lang` columns contain language names, not just ISO codes. The audit now supports both names and the pinned language-code mapping. The README's 4.2+ million relation description is consistent with the measured 4,222,599 rows; the repository About metadata's smaller 3.8 million figure is not the measured count for this release.
 
-The workflow attempts the official README CSV share link, verifies the gzip payload, downloads the language-code map at pinned upstream commit \`35bf42b\`, and then creates an attributed English-English Boku crosswalk. The first download attempt failed because the OneDrive share API returned HTTP 401 and the short-link fallback returned HTTP 403 from the GitHub Actions runner. The CSV was therefore not acquired, and the parser has not yet been run against the real 4.2M-row source.
+## Relation classification and MorphyNet comparison
 
-Do not treat the synthetic test fixture as real dataset coverage. The actual Etymology-DB relation counts, English coverage, relation-type counts, and Boku overlap remain unknown until the official CSV or Parquet file is accessible. The workflow is retained for a future retry; no third-party mirror has been substituted and no Etymology-DB rows have been imported.
+The review queue separates:
+- Lexeme derivation: `has_prefix_with_root`, `has_suffix_with_root`, and `back-formation_from`.
+- Affix-component edges: `has_prefix`, `has_suffix`, `has_confix`, and `has_affix`. These link words to affixes/bound forms, not necessarily lexical base words.
+- Word formation: compounds, blends, clippings, abbreviations, and initialisms.
+- Ambiguous `derived_from`.
+- Historical/semantic relations such as borrowing, inheritance, cognates, doublets, and semantic loans.
+- Structural nodes remain separate and are not candidate lexical words.
 
+The pinned MorphyNet comparison uses normalized undirected lexical pairs:
+- MorphyNet: 222,603 unique undirected pairs.
+- Etymology-DB lexeme-derivation: 211,663 pairs; 195,244 shared (92.24%), 16,419 Etymology-DB-only, and 27,359 MorphyNet-only.
+- Etymology-DB word formation: 63,966 pairs; 1,091 shared (1.71%).
+- Ambiguous `derived_from`: 129 pairs; 0 shared.
+- All comparable Etymology-DB lexical pairs: 275,573; 196,194 shared (71.19%).
+- Affix-component edges: 280,558 unique edges, excluded from lexical-pair comparison.
 
-## Acquisition implementation status — 2026-12-14
+Both sources derive from Wiktionary. Their overlap measures redundancy and coverage, not independent corroboration or proof of a valid derivational family. The high overlap is a warning not to count Etymology-DB and MorphyNet as two independent votes. The 16,419 source-only lexeme-derivation pairs remain research leads, not approved additions.
 
-A dedicated GitHub Actions workflow now acquires the official `2023-12` CSV release asset from GitHub, validates the gzip signature and stream, downloads `wiktionary_codes.csv` from the pinned upstream commit, and runs the review-only English crosswalk audit. It uploads only the attributed candidate queue, aggregate audit summary, language-code map, and SHA-256 record; the 143 MB raw release asset remains in the ephemeral runner and is not committed or uploaded.
+The full audit and comparison passed in [workflow #25](https://github.com/Bukoooooo/Boku/actions/runs/49203685061). The artifact (ID `16713307326`, SHA-256 `1d6a0bc7e181ae6c9247f8dee8d79eff6c92ae883ce88a03d40dde8d8c3e5f2e`) contains the metadata-only candidate queue, summary, language-code map, checksum, and MorphyNet comparison. The raw release asset is not committed or uploaded.
 
-The first attempt through the README's short OneDrive share URL returned an HTML/interstitial response rather than gzip data. The workflow correctly rejected it before parsing. The acquisition workflow was then changed to use the exact official GitHub release asset URL. This is the preferred, directly versioned source path. The workflow run must pass before any source-coverage claims are added.
+## Remaining work and safety boundary
+
+1. Build a source-aware candidate shortlist from the lexeme-derivation category, with the exact relation type and anchor-family membership retained.
+2. Reconcile the 16,419 Etymology-DB-only pairs and 27,359 MorphyNet-only pairs as source-difference queues, not independent evidence.
+3. Review candidate POS, senses, spelling, direction, lexicalization, and learner suitability before proposing any family change.
+4. Keep word formation, affix components, ambiguous `derived_from`, and historical/semantic etymology separate from ordinary derivational families.
+5. Preserve CC BY-SA 3.0 attribution and share-alike obligations for any adapted/redistributed data.
+
+The workflow and tests are in `.github/workflows/etymology-db-acquisition-audit.yml`, `research/datasets/audit_etymology_db.py`, `research/datasets/compare_etymology_morphynet_pairs.py`, and their tests. Automatic import remains disabled. No production vocabulary, family data, website, or `main` changes were made.

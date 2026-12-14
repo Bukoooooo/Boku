@@ -63,11 +63,21 @@
       ],
       "upstream_version": "1.0",
       "upstream_doi": "10.5281/zenodo.24264741",
-      "upstream_pin_scope": "Version 1.0 is pinned by its publisher-suggested Zenodo citation and public Hugging Face dataset identity. The publisher documents 8,740 segmentation rows and 171 affix-sense rows. Exact Hugging Face commit and archive checksum remain to be independently pinned.",
+      "upstream_pin_scope": "Version 1.0 is pinned by the publisher's Zenodo citation; public Hugging Face repository commit and all three mirrored source files are pinned and byte-verified. Zenodo archive checksum remains outstanding.",
       "upstream_repository": "https://huggingface.co/datasets/rodrigolmirco/english-morpheme-segmentation",
       "publisher_dataset_page": "https://ling.fixie.tools/morphology/data",
       "segmentation_rows": 8740,
-      "affix_sense_rows": 171
+      "affix_sense_rows": 171,
+      "upstream_commit": "fd619a80317b66db947ca4a2b86b62dcb657c1ea",
+      "private_mirror_verification": {
+        "repository": "Gwizdo/Boku-Datasets",
+        "revision": "7251b0194967b607fb8126efce2d09b7c068e7ca",
+        "workflow_run_id": 49258928524,
+        "files_compared": 3,
+        "files_matched": 3,
+        "files_mismatched": 0,
+        "verification_scope": "All three source files in the private Fixie folder match the public Hugging Face repository's immutable commit byte-for-byte using Git blob SHA-1."
+      }
     },
     {
       "id": "etymology_db",

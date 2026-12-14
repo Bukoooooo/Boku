@@ -106,6 +106,8 @@ jobs:
               f"- Linguabase core matches (weak familiarity signal): {priority['linguabase_core_matches']:,} ({priority['linguabase_core_match_pct']}%)",
               f"- Open English WordNet headword matches (lexical attestation only): {priority['oewn_headword_matches']:,} ({priority['oewn_headword_match_pct']}%)",
               f"- OEWN POS comparisons: {priority['oewn_pos_status_counts']}",
+              f"- Candidates with an OEWN derivation-pair match: {priority['oewn_derivation_candidate_matches']:,}",
+              f"- OEWN derivation relation cross-check: {priority['oewn_derivation_crosscheck']}",
               f"- OEWN-attested outside-core candidates: {priority['priority_band_counts'].get('oewn_attested_outside_core', 0):,}",
               f"- No OEWN headword match: {priority['priority_band_counts'].get('no_oewn_headword_match', 0):,}",
               f"- Existing Boku family-link priority: {priority['priority_band_counts'].get('existing_boku_family_link', 0):,}",
@@ -129,5 +131,6 @@ jobs:
             dataset-audit/morphynet-curated-family-review-index.csv
             dataset-audit/morphynet-prioritized-candidates.csv
             dataset-audit/morphynet-priority-summary.json
+            dataset-audit/morphynet-oewn-derivation-crosscheck.csv
           retention-days: 14
           if-no-files-found: error

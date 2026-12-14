@@ -13,6 +13,8 @@ on:
       - "research/datasets/test_compare_etymology_morphynet_pairs.py"
       - "research/datasets/build_etymology_morphynet_reconciliation.py"
       - "research/datasets/test_build_etymology_morphynet_reconciliation.py"
+      - "research/datasets/prioritize_source_only_pair_queues.py"
+      - "research/datasets/test_prioritize_source_only_pair_queues.py"
       - "research/datasets/ETYMOLOGY_DB_INTEGRATION_PLAN_2026-12-14.md"
 
 permissions:
@@ -34,6 +36,7 @@ jobs:
           python -m unittest discover -s research/datasets -p "test_audit_etymology_db.py" -v
           python -m unittest discover -s research/datasets -p "test_compare_etymology_morphynet_pairs.py" -v
           python -m unittest discover -s research/datasets -p "test_build_etymology_morphynet_reconciliation.py" -v
+          python -m unittest discover -s research/datasets -p "test_prioritize_source_only_pair_queues.py" -v
       - name: Install private dataset download client
         run: python -m pip install --disable-pip-version-check huggingface_hub
       - name: Download pinned official GitHub release CSV snapshot
@@ -168,6 +171,27 @@ jobs:
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
               out.write("\n".join(lines) + "\n")
           PY
+      - name: Prioritize source-only candidate/anchor pairs
+        run: |
+          python research/datasets/prioritize_source_only_pair_queues.py \
+            --etymology-crosscheck dataset-audit/etymology-db/etymology-db-lexeme-derivation-boku-crosscheck.csv \
+            --morphynet-crosscheck dataset-audit/etymology-db/morphynet-boku-lexeme-pair-crosscheck.csv \
+            --output-dir dataset-audit/etymology-db
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          s = json.loads(Path("dataset-audit/etymology-db/source-only-priority-summary.json").read_text(encoding="utf-8"))
+          lines = [
+              "## Prioritized source-only pair review queues",
+              f"- Etymology-DB-only unique pairs: {s['etymology_db_only']['unique_source_only_candidate_anchor_pairs']:,}",
+              f"- Etymology-DB priority bands: {s['etymology_db_only']['priority_band_counts']}",
+              f"- MorphyNet-only unique pairs: {s['morphynet_only']['unique_source_only_candidate_anchor_pairs']:,}",
+              f"- MorphyNet priority bands: {s['morphynet_only']['priority_band_counts']}",
+              "- Queues are deduplicated by undirected candidate/anchor pair and remain review-only.",
+          ]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+              out.write("\n".join(lines) + "\n")
+          PY
       - name: Upload attributed metadata and review queue
         uses: actions/upload-artifact@v4
         with:
@@ -181,5 +205,8 @@ jobs:
             dataset-audit/etymology-db/etymology-morphynet-boku-reconciliation-summary.json
             dataset-audit/etymology-db/etymology-db-lexeme-derivation-boku-crosscheck.csv
             dataset-audit/etymology-db/morphynet-boku-lexeme-pair-crosscheck.csv
+            dataset-audit/etymology-db/source-only-priority-summary.json
+            dataset-audit/etymology-db/etymology-db-only-pair-priority.csv
+            dataset-audit/etymology-db/morphynet-only-pair-priority.csv
           retention-days: 14
           if-no-files-found: error

@@ -92,3 +92,19 @@ This does not prove that WordNet 3.0 is the exact version used by Linguabase, or
 Linguabase's own "What other sources of semantic data are out there?" page explicitly states: "We use Wiktionary as one of our 70+ sources." It describes Wiktionary as a CC-licensed resource. Wiktionary's official copyright/licensing policy says its original text is dual-licensed under CC BY-SA 4.0 and the GNU Free Documentation License; the Wikimedia Foundation Terms of Use likewise identify CC BY-SA 4.0 for contributed text. CC BY-SA 4.0 includes attribution, share-alike and sui generis database-right provisions where applicable.
 
 This is a confirmed upstream dependency of Linguabase as a whole, but its contribution to the Boku-used word_families table is not mapped. That table is described as assembled from etymological and morphological sources, which makes Wiktionary a plausible contributor, but the table's public schema has no source field or row-level provenance. The exact Wiktionary dump/revision and any source-specific exclusions are not disclosed. If Wiktionary-derived material is incorporated into the family table in a manner covered by CC BY-SA 4.0, the CC0 declaration cannot extinguish the rights or conditions held by Wikimedia contributors. The reviewer must determine whether the table contains copied/adapted material, factual extraction protected by database rights, or only independently generated inferences from source evidence.
+
+
+## Private-mirror file-level release reconciliation (2026-12-14)
+
+The pinned private mirror was compared file-by-file against the public Linguabase v1.0 and v1.1 commits in workflow [49257969714](https://github.com/Bukoooooo/Boku/actions/runs/49257969714), artifact `16736872062`. The audit compared 60 files against each upstream release: 8 matched both releases, 12 matched v1.1 only, and 40 matched neither release or were modified.
+
+The Boku-relevant files are not all clean release copies:
+- `vocabulary/vocabulary.core.parquet` and `vocabulary/vocabulary.core.tsv.gz`: neither release / modified.
+- `vocabulary/vocabulary.full.parquet` and `vocabulary/vocabulary.full.tsv.gz`: neither release / modified.
+- `word_families/word_families.core.parquet` and `word_families/word_families.core.tsv.gz`: neither release / modified.
+- `word_families/word_families.full.parquet` and `word_families/word_families.full.tsv.gz`: v1.1 only.
+- `vocabulary/README.md`: neither release / modified; `word_families/README.md`: v1.1 only.
+
+This means the private `vocabulary.core` used for familiarity prioritization and the cleaned `word_families.core` tier used by Boku's conservative adapter cannot be described as byte-identical v1.0 or v1.1 files. The full family table is v1.1-only, but the core family file is not. This does not prove that the CC0 declaration is invalid or that modified files contain third-party material; it means the private mirror's exact transformation and source lineage are not established by the upstream release hashes.
+
+The source register now records these per-file classifications and a regression test preserves them. Until the changes are explained and tied to the upstream source, keep the current CC0 status as publisher-declared but do not treat the private mirror's modified vocabulary/core-family files as a clean, verified release snapshot or as cleared for product import. Continue using Linguabase only as a weak research discovery signal, not as correctness or family approval evidence.

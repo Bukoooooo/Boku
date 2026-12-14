@@ -71,7 +71,7 @@ def crosscheck(template_path: Path, oewn_dir: Path, output_path: Path, summary_p
                         matched_bases.add(base)
             pair_match = bool(pair_directions)
             family_match = bool(matched_bases)
-            if status in {"match", "partial_match"}:
+            if all_candidates_present:
                 headword_matches += 1
             if pair_match:
                 direct_pair_matches += 1

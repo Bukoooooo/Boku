@@ -1,0 +1,154 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from flatten_relation_review_queue import flatten_relation_queue, write_jsonl_exclusive
+
+
+REVISION = "a" * 40
+HASH_A = "1" * 64
+HASH_B = "2" * 64
+GROUP = "3" * 64
+
+
+def fixtures():
+    lineage = {
+        "source_revision": REVISION,
+        "morphynet": {"path": "MorphyNet/MorphyNet/eng.derivational.v1.tsv"},
+        "unimorph_derivations": {"path": "UniMorph/eng-master/eng.derivations.tsv"},
+        "fixie_derivations": {"path": "Fixie/english-segmentations.csv"},
+    }
+    queue = {
+        "source_revision": REVISION,
+        "items": [{
+            "pair_hash": GROUP,
+            "reason_codes": ["cross_source_derivation", "insufficient_context"],
+            "status": "needs_review",
+            "sources": {
+                "morphynet": {
+                    "row_locators": ["row:12"],
+                    "source_record_hashes": [HASH_A],
+                },
+                "unimorph": {
+                    "row_locators": ["row:34"],
+                    "source_record_hashes": [HASH_B],
+                },
+            },
+        }],
+    }
+    return lineage, queue
+
+
+class FlattenRelationQueueTests(unittest.TestCase):
+    def test_flattens_each_source_row_and_preserves_group_hash(self):
+        lineage, queue = fixtures()
+        records, summary = flatten_relation_queue(lineage, queue)
+        self.assertEqual(len(records), 2)
+        self.assertEqual({item["dataset_id"] for item in records}, {"morphynet", "unimorph"})
+        self.assertEqual({item["review_group_hash"] for item in records}, {GROUP})
+        self.assertEqual({item["dataset_version"] for item in records}, {REVISION})
+        self.assertEqual(summary["pair_review_items"], 1)
+        self.assertEqual(summary["source_row_review_records"], 2)
+        self.assertEqual(summary["multi_source_pair_items"], 1)
+        self.assertFalse(summary["raw_lexical_fields_exported"])
+        self.assertTrue(all(item["status"] == "needs_review" for item in records))
+
+    def test_maps_all_three_sources(self):
+        lineage, queue = fixtures()
+        queue["items"][0]["sources"]["fixie"] = {
+            "row_locators": ["row:56"],
+            "source_record_hashes": [HASH_A],
+        }
+        records, summary = flatten_relation_queue(lineage, queue)
+        self.assertEqual(len(records), 3)
+        self.assertEqual(summary["source_row_records_by_dataset"], {"fixie": 1, "morphynet": 1, "unimorph": 1})
+
+    def test_rejects_revision_mismatch(self):
+        lineage, queue = fixtures()
+        queue["source_revision"] = "b" * 40
+        with self.assertRaisesRegex(ValueError, "do not match"):
+            flatten_relation_queue(lineage, queue)
+
+    def test_rejects_unknown_source(self):
+        lineage, queue = fixtures()
+        queue["items"][0]["sources"]["unknown"] = {
+            "row_locators": ["row:1"],
+            "source_record_hashes": [HASH_A],
+        }
+        with self.assertRaisesRegex(ValueError, "unknown sources"):
+            flatten_relation_queue(lineage, queue)
+
+    def test_rejects_locator_hash_length_mismatch(self):
+        lineage, queue = fixtures()
+        queue["items"][0]["sources"]["morphynet"]["source_record_hashes"] = []
+        with self.assertRaisesRegex(ValueError, "mismatched"):
+            flatten_relation_queue(lineage, queue)
+
+    def test_rejects_invalid_pair_hash(self):
+        lineage, queue = fixtures()
+        queue["items"][0]["pair_hash"] = "not-a-hash"
+        with self.assertRaisesRegex(ValueError, "pair_hash"):
+            flatten_relation_queue(lineage, queue)
+
+    def test_rejects_invalid_source_hash(self):
+        lineage, queue = fixtures()
+        queue["items"][0]["sources"]["morphynet"]["source_record_hashes"] = ["bad"]
+        with self.assertRaisesRegex(ValueError, "source hash"):
+            flatten_relation_queue(lineage, queue)
+
+    def test_rejects_invalid_row_locator(self):
+        lineage, queue = fixtures()
+        queue["items"][0]["sources"]["morphynet"]["row_locators"] = ["row:0"]
+        with self.assertRaisesRegex(ValueError, "row locator"):
+            flatten_relation_queue(lineage, queue)
+
+    def test_rejects_duplicate_source_row_identity(self):
+        lineage, queue = fixtures()
+        queue["items"].append({
+            "pair_hash": "4" * 64,
+            "reason_codes": ["other_reason"],
+            "status": "needs_review",
+            "sources": {
+                "morphynet": {
+                    "row_locators": ["row:12"],
+                    "source_record_hashes": [HASH_A],
+                },
+            },
+        })
+        with self.assertRaisesRegex(ValueError, "duplicate source-row identity"):
+            flatten_relation_queue(lineage, queue)
+
+    def test_rejects_unexpected_payload_fields(self):
+        lineage, queue = fixtures()
+        queue["items"][0]["word"] = "private lexical payload"
+        with self.assertRaisesRegex(ValueError, "unexpected or missing fields"):
+            flatten_relation_queue(lineage, queue)
+
+    def test_output_is_jsonl_and_exclusive(self):
+        lineage, queue = fixtures()
+        records, _ = flatten_relation_queue(lineage, queue)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            lineage_path = root / "lineage.json"
+            queue_path = root / "queue.json"
+            output_path = root / "private-queue.jsonl"
+            lineage_path.write_text(json.dumps(lineage), encoding="utf-8")
+            queue_path.write_text(json.dumps(queue), encoding="utf-8")
+            written = write_jsonl_exclusive(output_path, records, [lineage_path, queue_path])
+            parsed = [json.loads(line) for line in written.read_text(encoding="utf-8").splitlines()]
+            self.assertEqual(parsed, records)
+            with self.assertRaises(FileExistsError):
+                write_jsonl_exclusive(output_path, records, [lineage_path, queue_path])
+            with self.assertRaises(ValueError):
+                write_jsonl_exclusive(lineage_path, records, [lineage_path, queue_path])
+
+    def test_rejects_malformed_source_path(self):
+        lineage, queue = fixtures()
+        lineage["morphynet"]["path"] = "../private.tsv"
+        with self.assertRaisesRegex(ValueError, "safe relative path"):
+            flatten_relation_queue(lineage, queue)
+
+
+if __name__ == "__main__":
+    unittest.main()

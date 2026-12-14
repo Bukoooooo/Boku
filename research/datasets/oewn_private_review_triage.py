@@ -113,7 +113,7 @@ def audit_inverse_pair_consistency(rows):
         result[label] = dict(sorted(counts.items()))
     symmetric = {}
     for row in rows:
-        if row.get("relation_type") not in {"similar", "also"}:
+        if row.get("relation_type") not in {"similar", "also", "derivation"}:
             continue
         source = (row.get("source") or {}).get("record_id")
         target = (row.get("target") or {}).get("record_id")

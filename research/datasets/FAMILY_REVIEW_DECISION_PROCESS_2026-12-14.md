@@ -55,3 +55,8 @@ The validator checks the exact candidate/family pair against the current group i
 ## Production boundary
 
 A valid review file is still only a human-reviewed proposal. A separate, explicitly approved change must create any proposed family patch, and a further review must validate it. This tool never modifies \`vocabulary.json\`, \`word-families.json\`, the website, or \`main\`.
+
+
+## Strict priority worksheet
+
+The build also creates a smaller \`family-review-priority-shortlist.csv\` containing only candidate/family rows with a direct OEWN derivation match on that exact family base, a matching OEWN POS, and no common inflection-pattern flag. The latest snapshot has 97 rows across 33 groups. These still require human review and the same decision/validator rules as the full worksheet.

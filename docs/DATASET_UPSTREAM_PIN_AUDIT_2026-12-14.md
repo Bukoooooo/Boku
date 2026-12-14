@@ -53,10 +53,10 @@ The manifest now validates the exact repository commits and file identities that
 ## Validation
 
 - Manifest validation and all 27 regression tests after Fixie/CogNet pin updates: [GitHub Actions run 49261738008](https://github.com/Bukoooooo/Boku/actions/runs/49261738008)
-- Source-license register tests after Fixie Zenodo checksum and CogNet dependency updates: [GitHub Actions run 49261598885](https://github.com/Bukoooooo/Boku/actions/runs/49261598885)
+- Latest source-license register tests, including the explicit UniMorph derivation gate: [GitHub Actions run 49264185582](https://github.com/Bukoooooo/Boku/actions/runs/49264185582) (12 tests)
 - Fixie Zenodo-to-Hugging-Face direct download and byte identity: [GitHub Actions run 49261258861](https://github.com/Bukoooooo/Boku/actions/runs/49261258861); [aggregate-only artifact](https://github.com/Bukoooooo/Boku/actions/runs/49261258861/artifacts/16739015446); 4/4 files matched.
 - MorphoSeg private mirror byte verification: [GitHub Actions run 49254299079](https://github.com/Bukoooooo/Boku/actions/runs/49254299079)
-- Result: manifest and rights gates passed; all 27 manifest regression tests and all 8 source-license register tests passed.
+- Result: manifest and rights gates passed; all 27 manifest regression tests and all 12 source-license register tests passed.
 - Branch: `research/dataset-integration-2026-12-12`
 
 

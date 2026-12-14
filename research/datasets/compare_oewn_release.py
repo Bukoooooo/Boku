@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import requests
 from huggingface_hub import HfApi, hf_hub_download
-from oewn_vocabulary_impact import (compare_boku_entries, compare_boku_synsets, load_boku_vocabulary_words)
+from oewn_vocabulary_impact import (build_boku_impact_review_queue, compare_boku_entries, compare_boku_synsets, load_boku_vocabulary_words)
 
 HF_REPO="Gwizdo/Boku-Datasets"
 HF_REVISION="7251b0194967b607fb8126efce2d09b7c068e7ca"
@@ -136,6 +136,9 @@ def main():
     boku_words=load_boku_vocabulary_words(vocabulary_data)
     boku_vocabulary_impact=compare_boku_entries(boku_words,official_entries,private_entries)
     boku_synset_impact=compare_boku_synsets(boku_words,official_entries,private_entries,official_synsets,private_synsets)
+    boku_review_queue=build_boku_impact_review_queue(boku_words,official_entries,private_entries,official_synsets,private_synsets)
+    boku_review_queue["official_release"]={"tag":UPSTREAM_TAG,"commit":UPSTREAM_COMMIT}
+    boku_review_queue["private_snapshot"]={"revision":HF_REVISION}
     matched=sum(x["private_match_found"] for x in report_files)
     official_names={Path(n).name for n in official_paths}
     private_names=set(private_by_name)
@@ -159,12 +162,14 @@ def main():
       "global_synset_comparison":global_synset_comparison,
       "boku_vocabulary_entry_impact":boku_vocabulary_impact,
       "boku_vocabulary_synset_impact":boku_synset_impact,
+      "boku_vocabulary_review_queue_summary":boku_review_queue["summary"],
       "file_comparisons":report_files,
       "raw_lexical_forms_or_synset_identifiers_exported":False,
       "interpretation":"Exact file hashes and in-memory top-level key/canonical record comparisons are used to assess release identity. No lexical forms or synset identifiers are emitted."
     }
     out=Path("oewn-release-comparison");out.mkdir(exist_ok=True)
     (out/"release-comparison.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+    (out/"boku-2026-impact-review-queue.json").write_text(json.dumps(boku_review_queue,indent=2)+"\n",encoding="utf-8")
     lines=["# Open English WordNet release comparison","",
       f"- Official release: {UPSTREAM_TAG} ({UPSTREAM_COMMIT})",
       f"- Private snapshot revision: {HF_REVISION}",
@@ -176,7 +181,8 @@ def main():
       f"- Global entry comparison: {json.dumps(global_entry_comparison,sort_keys=True)}",
       f"- Global synset comparison: {json.dumps(global_synset_comparison,sort_keys=True)}",
       f"- Boku vocabulary entry impact: {json.dumps(boku_vocabulary_impact,sort_keys=True)}",
-      f"- Boku vocabulary synset impact: {json.dumps(boku_synset_impact,sort_keys=True)}","","## Per-file comparison","",
+      f"- Boku vocabulary synset impact: {json.dumps(boku_synset_impact,sort_keys=True)}",
+      f"- Boku hash-only review queue: {json.dumps(boku_review_queue["summary"],sort_keys=True)}","","## Per-file comparison","",
       "| File | Type | Exact hash | Official keys | Private keys | Shared keys | Payload matches | Payload differences |",
       "|---|---|---:|---:|---:|---:|---:|---:|"]
     for x in report_files:

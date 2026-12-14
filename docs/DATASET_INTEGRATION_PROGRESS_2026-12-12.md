@@ -1,6 +1,6 @@
 # Dataset integration progress
 
-**Last updated:** 2026-12-12  
+**Last updated:** 2026-12-14  
 **Research branch:** `research/word-family-expansion-2026-12-09`  
 **Overall progress:** **56%**  
 **Mode:** Dataset integration; manual word-family expansion is paused.

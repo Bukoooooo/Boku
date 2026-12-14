@@ -1303,3 +1303,8 @@ The successful, tested workflow [49290020214](https://github.com/Bukoooooo/Boku/
 The 922-row evidence-bearing CSV and decision schema were published in the private Hugging Face packet `review-queues/morphynet-family-review-queue-2026-12-14-9d48573e391d.zip` (16 files; 6,336,011 bytes; SHA-256 `9ee2e9624d87da76f4e508d0ba46f5e93a911efb619b2e6396389cf35f28846c`). Private publication commit: `da3cf1490dc7f5192337fbf4f3327bb17d6eb025`. The public aggregate-only artifact `16751897194` was downloaded and inspected; it contains no private queue or sense locators.
 
 This is a completed review-preparation milestone, not a linguistic approval. The queue decisions remain blank. The 97-row shortlist, vocabulary, family database, website, and `main` are unchanged. Next: validate the review queue schema and evidence quality, then continue the remaining source-rights and semantic-sense gates.
+
+
+## Private review decision validation gate tested (2026-12-14)
+
+The new decision validator passed its regression suite and was run against the current private OEWN sense-POS queue in successful workflow [49290982273](https://github.com/Bukoooooo/Boku/actions/runs/49290982273). It confirms all 922 queue rows have corresponding decision records, all 922 remain pending, zero decisions have been entered, and the packet is structurally valid. It rejects duplicate/out-of-queue row locators, unsupported dispositions, incomplete reviewer metadata, invalid UTC timestamps, and missing rationale. The public aggregate artifact `16753517912` was downloaded and inspected; it contains only aggregate JSON summaries, not the private review CSV. The private packet remains in Hugging Face; no human review has been fabricated and no production import is possible through this validator.

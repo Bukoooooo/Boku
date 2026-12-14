@@ -41,7 +41,7 @@ jobs:
           p = Path("/tmp/etymology.csv.gz")
           with p.open("rb") as f:
               magic = f.read(2)
-          if magic != b"\\x1f\\x8b":
+          if magic != b"\x1f\x8b":
               raise SystemExit("Pinned GitHub release asset is not a gzip payload.")
           with gzip.open(p, "rb") as f:
               f.read(1)

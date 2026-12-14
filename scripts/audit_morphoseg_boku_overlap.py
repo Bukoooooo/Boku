@@ -154,11 +154,30 @@ def classify_fixie_morphoseg_comparison(record: dict) -> str:
     return "unclassified_review"
 
 
+
+def load_boku_pos_metadata(path: pathlib.Path) -> tuple[dict[str, list[str]], dict]:
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    source_notes = raw.get("_sources", {}) if isinstance(raw, dict) else {}
+    metadata = {}
+    for word, details in raw.items():
+        if word.startswith("_") or not isinstance(details, dict):
+            continue
+        pos = details.get("pos")
+        if isinstance(pos, list):
+            metadata[normalize_form(word)] = sorted({
+                value.strip() for value in pos
+                if isinstance(value, str) and value.strip()
+            })
+    return metadata, source_notes
+
+
 def audit_fixie_morphoseg(
     rows_by_split: dict[str, list[dict]],
     fixie_rows: list[dict],
     boku_words: set[str],
+    boku_pos_metadata: dict[str, list[str]] | None = None,
 ) -> tuple[dict, list[dict]]:
+    boku_pos_metadata = boku_pos_metadata or {}
     morphoseg_by_word = collections.defaultdict(list)
     for split in ("train", "validation", "test"):
         for row_index, row in enumerate(rows_by_split.get(split, [])):
@@ -351,6 +370,12 @@ def audit_fixie_morphoseg(
         "boku_three_source_both_agreements": counts["boku_three_source_both_agreements"],
         "boku_three_source_review_queue_rows": len(boku_review_queue),
         "boku_three_source_status_counts": dict(sorted(boku_status_counts.items())),
+        "boku_review_queue_pos_missing_rows": boku_review_pos_missing,
+        "boku_review_queue_pos_counts": dict(sorted(boku_review_pos_counts.items())),
+        "boku_review_queue_pos_counts_by_category": {
+            category: dict(sorted(pos_counts.items()))
+            for category, pos_counts in sorted(boku_review_pos_by_category.items())
+        },
         "boku_three_source_conflict_cause_counts": dict(sorted(
             collections.Counter(record["provisional_review_category"] for record in boku_review_queue).items()
         )),
@@ -746,6 +771,7 @@ def write_jsonl_gz(path: pathlib.Path, records: list[dict]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--vocabulary", type=pathlib.Path, required=True)
+    parser.add_argument("--word-metadata", type=pathlib.Path, default=pathlib.Path("word-metadata.json"))
     parser.add_argument("--families", type=pathlib.Path, default=pathlib.Path("word-families.json"))
     parser.add_argument("--schema", type=pathlib.Path, default=pathlib.Path("schemas/dataset-morphology-source-assertion.schema.json"))
     parser.add_argument("--fixie-dir", type=pathlib.Path, default=pathlib.Path("build/fixie-input"))
@@ -786,6 +812,7 @@ def main() -> None:
         rows_by_split[split] = table.to_pylist()
 
     vocabulary = load_boku_vocabulary(args.vocabulary)
+    boku_pos_metadata, boku_pos_source_notes = load_boku_pos_metadata(args.word_metadata)
     summary, matched, ambiguous, case_variants = audit_rows(rows_by_split, vocabulary, hashes)
     validate_assertions(matched, args.schema)
     with fixie_path.open("r", encoding="utf-8", newline="") as stream:
@@ -798,8 +825,9 @@ def main() -> None:
         raise ValueError(f"Fixie row count mismatch: expected {FIXIE_ROWS}, got {len(fixie_rows)}")
     verify_sha256(fixie_path, FIXIE_SHA256)
     fixie_summary, fixie_comparisons, fixie_boku_review_queue = audit_fixie_morphoseg(
-        rows_by_split, fixie_rows, vocabulary
+        rows_by_split, fixie_rows, vocabulary, boku_pos_metadata
     )
+    fixie_summary["boku_pos_metadata_source"] = boku_pos_source_notes.get("partsOfSpeech")
     family_map, all_family_forms, family_groups = load_curated_family_map(args.families, vocabulary)
     for record in fixie_comparisons:
         bases = family_map.get(record["normalized_word"])
@@ -876,6 +904,9 @@ def main() -> None:
             "boku_three_source_non_metadata_review_rows": fixie_summary["boku_three_source_non_metadata_review_rows"],
             "boku_three_source_partial_role_in_non_metadata_cases": fixie_summary["boku_three_source_partial_role_in_non_metadata_cases"],
             "boku_three_source_role_metadata_incomplete_rows": fixie_summary["boku_three_source_role_metadata_incomplete_rows"],
+            "boku_review_queue_pos_missing_rows": fixie_summary["boku_review_queue_pos_missing_rows"],
+            "boku_review_queue_pos_counts": fixie_summary["boku_review_queue_pos_counts"],
+            "boku_review_queue_pos_counts_by_category": fixie_summary["boku_review_queue_pos_counts_by_category"],
             "cause_counts": fixie_summary["boku_three_source_conflict_cause_counts"],
             "curated_family_conflict_count": len(curated_family_conflicts),
             "curated_family_cause_counts": fixie_summary["curated_family_conflict_cause_counts"],

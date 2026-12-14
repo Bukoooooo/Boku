@@ -61,7 +61,7 @@ def build_queue(source: Path, known_words: set[str], family_words: set[str], out
     with source.open(encoding="utf-8-sig", newline="") as src, output.open(
         "w", encoding="utf-8", newline=""
     ) as dst:
-        reader = csv.reader(src, delimiter="\\t")
+        reader = csv.reader(src, delimiter="\t")
         fields = [
             "source_word", "target_word", "source_pos", "target_pos",
             "morpheme", "affix_type", "candidate_word", "known_anchor",
@@ -168,7 +168,7 @@ def main() -> None:
         ],
     }
     args.summary.parent.mkdir(parents=True, exist_ok=True)
-    args.summary.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    args.summary.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({"summary": str(args.summary), "queue": str(args.output), "counts": counts}, indent=2))
 
 

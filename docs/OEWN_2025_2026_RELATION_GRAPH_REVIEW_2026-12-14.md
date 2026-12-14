@@ -78,7 +78,7 @@ These are impact counts for relations touching synsets or senses linked to Boku 
 
 ## Safety and validation
 
-- Five-plus unit tests cover separate sense/synset edges, inverse expansion, sense-to-synset `exemplifies`, duplicate targets, non-relation metadata and malformed targets.
+- Seven unit tests cover separate sense/synset edges, inverse expansion, sense-to-synset `exemplifies`, duplicate targets, non-relation metadata and malformed targets.
 - The final comparison workflow passed, including tests and the release-total assertions.
 - The output artifact contains aggregate counts and SHA-256 edge locators only. It does not publish lexical forms or raw record identifiers.
 - No raw dataset files were added to the public repository.
@@ -87,7 +87,7 @@ These are impact counts for relations touching synsets or senses linked to Boku 
 ## Workflow and artifact
 
 - Successful final run: https://github.com/Bukoooooo/Boku/actions/runs/49241265365
-- Aggregate-only artifact: https://github.com/Bukoooooo/Boku/actions/runs/49241265365/artifacts/16730211988
+- Aggregate-only artifact: https://github.com/Bukoooooo/Boku/actions/runs/49241265365/artifacts/16728528687
 
 ## Next review tasks
 

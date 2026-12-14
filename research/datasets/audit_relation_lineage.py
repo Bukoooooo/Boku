@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Compare MorphyNet and UniMorph derivations; emit aggregate metrics and locator-only review queue."""
 from __future__ import annotations
-import csv, hashlib, json, os, itertools
+import csv, hashlib, json, os, itertools, io
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
-from huggingface_hub import hf_hub_download
+from huggingface_hub import HfApi, hf_hub_download
+from relation_lineage_review_packet import build_difference_packet
 
 REPO = "Gwizdo/Boku-Datasets"
 REVISION = "7251b0194967b607fb8126efce2d09b7c068e7ca"
@@ -290,4 +291,46 @@ lines=["# MorphyNet and UniMorph derivation relation audit","",
        "## Review queue","",
        "The companion JSON contains pair hashes, source row locators, and row hashes. It deliberately omits source forms; resolve entries against the private Hugging Face files. No candidate is automatically approved."]
 (OUT/"relation-lineage.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
-print(f"Compared {len(shared):,} shared directed pairs; emitted {len(queue):,} locator-only review items.")
+# Raw lexical forms and source locators are published only to the private HF review branch.
+PRIVATE_BRANCH = "research-relation-lineage-review-2026-12-14"
+PRIVATE_PATH = "review-queues/morphynet-unimorph-difference-review-2026-12-14.json"
+private_packet = build_difference_packet(
+    m_only, u_only, ma, ua, mr, mh, ur, uh, revision
+)
+private_payload = (json.dumps(private_packet, ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
+private_digest = hashlib.sha256(private_payload).hexdigest()
+api = HfApi(token=TOKEN)
+api.create_branch(repo_id=REPO, repo_type="dataset", branch=PRIVATE_BRANCH,
+                  revision="main", exist_ok=True)
+if api.file_exists(repo_id=REPO, repo_type="dataset", filename=PRIVATE_PATH, revision=PRIVATE_BRANCH):
+    existing = hf_hub_download(repo_id=REPO, repo_type="dataset", filename=PRIVATE_PATH,
+                               revision=PRIVATE_BRANCH, token=TOKEN, force_download=True)
+    if Path(existing).read_bytes() != private_payload:
+        raise RuntimeError("A different private lineage review packet already exists; refusing to overwrite.")
+    private_status = "already_published_identical"
+    private_commit_url = None
+else:
+    uploaded = api.upload_file(
+        path_or_fileobj=io.BytesIO(private_payload),
+        path_in_repo=PRIVATE_PATH,
+        repo_id=REPO,
+        repo_type="dataset",
+        revision=PRIVATE_BRANCH,
+        commit_message="Add private MorphyNet-UniMorph difference review packet",
+        token=TOKEN,
+    )
+    private_status = "published"
+    private_commit_url = getattr(uploaded, "commit_url", None)
+
+print(json.dumps({
+    "status": "relation_lineage_audit_complete",
+    "shared_directed_pairs": len(shared),
+    "morphynet_only_directed_pairs": len(m_only),
+    "unimorph_only_directed_pairs": len(u_only),
+    "private_review_items": private_packet["summary"]["total_items"],
+    "private_packet_status": private_status,
+    "private_packet_sha256": private_digest,
+    "private_packet_commit_url": private_commit_url,
+    "raw_forms_printed": False,
+    "public_queue_contains_raw_forms": False,
+}, indent=2))

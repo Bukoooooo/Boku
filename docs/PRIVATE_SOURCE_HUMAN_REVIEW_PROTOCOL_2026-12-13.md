@@ -114,3 +114,7 @@ Every accepted or rejected decision must remain traceable to the original source
 - `docs/DATASET_HUMAN_REVIEW_ACTION_REGISTER_2026-12-13.md`
 - `docs/DATASET_HUMAN_DECISION_REGISTER_2026-12-13.md`
 - `docs/DATASET_RESEARCH_COMPLETION_CRITERIA_2026-12-13.md`
+
+## Cross-source relation grouping key (2026-12-14)
+
+For relation-pair review queues flattened into source-row records, `review_group_hash` is an optional private linkage key. It allows reviewers to associate the MorphyNet, UniMorph and Fixie source rows belonging to the same pair without copying word forms into the queue. The key is a hash of normalized lexical endpoints and may be guessable; it is not anonymization. Keep it only in private review queues/batch files, never in public reports or manifests. Reviewers must still inspect the original source rows and record decisions separately; the hash is not evidence of linguistic correctness.

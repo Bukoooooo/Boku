@@ -11,7 +11,7 @@ The upstream project is [droher/etymology-db](https://github.com/droher/etymolog
 - Data is CC BY-SA 3.0; code is Apache 2.0.
 - The upstream README provides separate Gzipped CSV and Parquet downloads.
 
-The private `Gwizdo/Boku-Datasets` mirror currently contains only `wiktionary_codes.csv` for this collection. It does not contain the actual relation export. No Etymology-DB relationship coverage is included in the current Boku audit.
+The private `Gwizdo/Boku-Datasets` mirror contains only `wiktionary_codes.csv` for this collection. The official upstream GitHub release `2023-12` (tag commit `35bf42b`) also publishes `etymology.csv.gz` and `etymology.parquet` as release assets. The preferred acquisition path is the pinned GitHub release asset `https://github.com/droher/etymology-db/releases/download/2023-12/etymology.csv.gz`, with the language-code map fetched from the same upstream commit. No Etymology-DB relationship coverage is included in the completed Boku audit until the asset is downloaded, checksummed, and parsed.
 
 ## Why this source must not be imported as one generic word-family list
 
@@ -72,3 +72,10 @@ The streaming audit implementation and synthetic tests are now in the research b
 The workflow attempts the official README CSV share link, verifies the gzip payload, downloads the language-code map at pinned upstream commit \`35bf42b\`, and then creates an attributed English-English Boku crosswalk. The first download attempt failed because the OneDrive share API returned HTTP 401 and the short-link fallback returned HTTP 403 from the GitHub Actions runner. The CSV was therefore not acquired, and the parser has not yet been run against the real 4.2M-row source.
 
 Do not treat the synthetic test fixture as real dataset coverage. The actual Etymology-DB relation counts, English coverage, relation-type counts, and Boku overlap remain unknown until the official CSV or Parquet file is accessible. The workflow is retained for a future retry; no third-party mirror has been substituted and no Etymology-DB rows have been imported.
+
+
+## Acquisition implementation status — 2026-12-14
+
+A dedicated GitHub Actions workflow now acquires the official `2023-12` CSV release asset from GitHub, validates the gzip signature and stream, downloads `wiktionary_codes.csv` from the pinned upstream commit, and runs the review-only English crosswalk audit. It uploads only the attributed candidate queue, aggregate audit summary, language-code map, and SHA-256 record; the 143 MB raw release asset remains in the ephemeral runner and is not committed or uploaded.
+
+The first attempt through the README's short OneDrive share URL returned an HTML/interstitial response rather than gzip data. The workflow correctly rejected it before parsing. The acquisition workflow was then changed to use the exact official GitHub release asset URL. This is the preferred, directly versioned source path. The workflow run must pass before any source-coverage claims are added.

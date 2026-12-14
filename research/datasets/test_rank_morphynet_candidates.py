@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from rank_morphynet_candidates import rank_candidates
+from rank_morphynet_candidates import load_oewn_words, rank_candidates
 
 
 class CandidateRankingTests(unittest.TestCase):
@@ -17,6 +17,7 @@ class CandidateRankingTests(unittest.TestCase):
                 "teach,already_in_vocabulary_family_review,1,V,V,vocabulary_only_anchor\n"
                 "multi word,manual_review_multiword,1,N,N,vocabulary_only_anchor\n"
                 "zoology,new_vocabulary_candidate_review,4,N,N,vocabulary_only_anchor\n"
+                "artistry,new_vocabulary_candidate_review,1,N,N,vocabulary_only_anchor\n"
                 "friendly,new_vocabulary_candidate_review,1,J,R,vocabulary_only_anchor\n"
                 "careful,new_vocabulary_candidate_review,1,N,J,curated_family_anchor\n",
                 encoding="utf-8",
@@ -26,7 +27,7 @@ class CandidateRankingTests(unittest.TestCase):
                 "teacher": {"familiarity_score": 0.9, "familiarity_rank": 10, "is_mwe": False, "n_words": 1},
                 "friendly": {"familiarity_score": 0.7, "familiarity_rank": 20, "is_mwe": False, "n_words": 1},
             }
-            summary = rank_candidates(source, metadata, output)
+            summary = rank_candidates(source, metadata, {"artistry"}, output)
             with output.open(encoding="utf-8", newline="") as handle:
                 rows = list(csv.DictReader(handle))
             self.assertEqual(rows[0]["candidate_word"], "careful")
@@ -35,9 +36,13 @@ class CandidateRankingTests(unittest.TestCase):
             self.assertEqual(rows[1]["priority_band"], "existing_word_vocabulary_relation_review")
             self.assertEqual(rows[2]["candidate_word"], "teacher")
             self.assertEqual(rows[3]["candidate_word"], "friendly")
+            self.assertEqual(rows[4]["candidate_word"], "artistry")
+            self.assertEqual(rows[4]["priority_band"], "oewn_attested_outside_core")
+            self.assertEqual(rows[5]["candidate_word"], "zoology")
             self.assertEqual(rows[-1]["candidate_word"], "multi word")
-            self.assertEqual(summary["unique_candidates_ranked"], 6)
+            self.assertEqual(summary["unique_candidates_ranked"], 7)
             self.assertEqual(summary["linguabase_core_matches"], 2)
+            self.assertEqual(summary["oewn_headword_matches"], 1)
             self.assertFalse(summary["automatic_import"])
 
 

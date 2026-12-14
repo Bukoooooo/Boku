@@ -1,5 +1,6 @@
 import unittest
-from research.datasets.oewn_private_review_triage import build_triage, endpoint_kind, endpoint_pos, compare_exemplifies_target_synsets, audit_inverse_pair_consistency, audit_derivation_against_curated_families, audit_relation_schema_consistency, build_priority_review_packet, validate_review_decisions
+import json
+from research.datasets.oewn_private_review_triage import build_triage, endpoint_kind, endpoint_pos, compare_exemplifies_target_synsets, audit_inverse_pair_consistency, audit_derivation_against_curated_families, audit_relation_schema_consistency, build_priority_review_packet, validate_review_decisions, serialize_json_payload
 
 class PrivateReviewTriageTests(unittest.TestCase):
     def test_endpoint_classification(self):
@@ -128,6 +129,10 @@ class PrivateReviewTriageTests(unittest.TestCase):
         self.assertIn("accept_requires_evidence_refs", [x["issue"] for x in result["issues"]])
         complete = {"review_items":[{"review_decision":"accept","review_notes":"Direct derivation supported by source evidence.","evidence_refs":["https://example.org/source"],"reviewer":"reviewer","reviewed_at":"2026-12-14"}]}
         self.assertTrue(validate_review_decisions(complete)["valid"])
+    def test_priority_packet_serialization_is_valid_json(self):
+        packet = {"review_items":[{"review_decision":None,"review_status":"needs_review"}]}
+        encoded = serialize_json_payload(packet)
+        self.assertEqual(json.loads(encoded.decode("utf-8")), packet)
     def test_non_pending_status_is_flagged(self):
         result = build_triage({"review_rows":[
             {"relation_type":"similar","change":"added","graph_level":"sense",

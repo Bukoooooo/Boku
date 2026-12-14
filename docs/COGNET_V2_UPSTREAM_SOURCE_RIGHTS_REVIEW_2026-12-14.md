@@ -188,3 +188,18 @@ References:
 - https://archive.org/download/etymwn-20130208/etymwn-20130208.zip
 
 No rights status changed and no production data changed.
+
+
+## CogNet v2 input-source granularity and provenance loss (2026-12-14)
+
+The primary CogNet v2 paper gives a more precise account of the upstream chain and a material limitation in the distributed output:
+
+- The paper says CogNet v2 uses both UKC and PanLex as input lexical databases. It describes UKC as built from human-curated wordnets and Wiktionaries converted into wordnets, and says approximately 500,000 additional PanLex words were aligned to UKC concepts for the input vocabulary. It does not state that all UKC or PanLex data share one blanket licence.
+- PanLex's own source-registration documentation says each fact in its database can be traced to a particular source and that source records carry a permission category and rights text. The published 2015 PanLex system paper reports heterogeneous source permission categories, including copyright, CC, public domain, request, PanLex-specific permission, and unknown. Consequently, a database-level licence statement must not be assumed to clear every underlying PanLex source or every source record imported into CogNet.
+- CogNet v2's published TSV tuple is only (meaningID, word1, language1, word2, language2, evidence). The paper explains that meaningID is a shared-meaning identifier and evidence is a coarse class (direct etymological, direct with transitivity, or indirect). The schema as described does not expose the original PanLex source ID, UKC component/synset source, Wiktionary page revision, or EWN record ID for each output pair. This is a provenance-compression boundary: it prevents Boku from reliably allocating rights at row level using the CogNet TSV alone.
+- The paper distinguishes EWN's 94,832 relations, mined from 2013 Wiktionary, from the additional Wiktionary entries that expand etymological evidence to approximately 673,000 relations. These are related Wiktionary lineages, not independent corroborating sources.
+- The current UKC website reports that fine-grained provenance for words, concepts, lexical gaps and relations was added in October 2023. This is useful evidence that richer provenance exists in the current UKC platform, but it does not prove that the 2021 CogNet v2 output preserves those provenance fields or that historical source mapping is recoverable from Boku's pinned CogNet snapshot.
+
+Required follow-up under LIC-07 / LIC-15: obtain the exact CogNet v2 archive and version used by the MorphyNet build; request or recover row-level source provenance for the UKC and PanLex input records; identify PanLex source IDs and each source's permission/rights text; identify UKC component resources and their applicable notices; and obtain the precise Wiktionary/EWN revisions and any external-material exceptions. If the upstream authors cannot provide that mapping, document the unresolvable provenance loss and keep the affected MorphyNet-derived English derivation partition withheld from redistribution pending qualified rights review.
+
+No licence state is upgraded. No source data, graph edges or production vocabulary are changed.

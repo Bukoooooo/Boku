@@ -24,7 +24,7 @@ class MorphoSegAuditTests(unittest.TestCase):
             "validation": [],
             "test": [],
         }
-        summary, matched, ambiguous = audit_rows(rows, {"beautifully"})
+        summary, matched, ambiguous, case_variants = audit_rows(rows, {"beautifully"})
         self.assertEqual(summary["unique_boku_forms_found"], 1)
         self.assertEqual(len(matched), 1)
         self.assertEqual(matched[0]["raw_record"]["segments"], ["beauti", "ful", "ly"])
@@ -44,11 +44,31 @@ class MorphoSegAuditTests(unittest.TestCase):
             "validation": [],
             "test": [],
         }
-        summary, matched, ambiguous = audit_rows(rows, {"reform"})
+        summary, matched, ambiguous, case_variants = audit_rows(rows, {"reform"})
         self.assertEqual(summary["matched_source_rows"], 2)
         self.assertEqual(len(ambiguous), 1)
         self.assertEqual(ambiguous[0]["analysis_count"], 2)
         self.assertEqual(ambiguous[0]["review_status"], "needs_review")
+
+
+    def test_capitalization_only_variants_are_not_structural_ambiguities(self):
+        rows = {
+            "train": [
+                {"word": "Angel", "segments": ["Angel"], "segment_roles": None,
+                 "segment_pos": ["Base"], "original_segments": ["Angel"],
+                 "source": "a", "subcategory": None},
+                {"word": "angel", "segments": ["angel"], "segment_roles": None,
+                 "segment_pos": ["Base"], "original_segments": ["angel"],
+                 "source": "b", "subcategory": None},
+            ],
+            "validation": [],
+            "test": [],
+        }
+        summary, matched, ambiguous, case_variants = audit_rows(rows, {"angel"})
+        self.assertEqual(ambiguous, [])
+        self.assertEqual(len(case_variants), 1)
+        self.assertEqual(summary["matched_forms_with_multiple_segmentations"], 0)
+        self.assertEqual(summary["matched_forms_with_case_only_segmentation_variants"], 1)
 
     def test_non_boku_words_are_not_exported_as_matched(self):
         rows = {
@@ -58,7 +78,7 @@ class MorphoSegAuditTests(unittest.TestCase):
             "validation": [],
             "test": [],
         }
-        summary, matched, ambiguous = audit_rows(rows, {"known"})
+        summary, matched, ambiguous, case_variants = audit_rows(rows, {"known"})
         self.assertEqual(matched, [])
         self.assertEqual(summary["boku_forms_not_found"], 1)
         self.assertEqual(ambiguous, [])

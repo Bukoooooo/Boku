@@ -298,3 +298,10 @@ This refines the earlier negative repository finding: the MorphyNet data reposit
 The paper's own English derivational count in Table 3 is 200,365 entries for its 2021 paper snapshot, whereas the current Boku-inspected MorphyNet English file snapshot has 225,131 data rows. These are different snapshots/counting contexts and must not be treated as a contradiction or as a direct row-count reconciliation without release-version and schema analysis. The paper reports a 3% derivation increase for English due to enrichment, but does not provide a row-level marker or exact English enriched-row list in the published TSV inspected by Boku.
 
 No licence conclusion follows from this source-availability clarification. LIC-07 and LIC-15 remain open; no production eligibility or rights state changes.
+
+
+## MorphyNet English count cross-check against current upstream README (2026-12-14)
+
+The current public MorphyNet README reports 225,131 English derivational forms/instances, matching the 225,131 data rows in the Boku-inspected English file snapshot. The 2021 SIGMORPHON paper's Table 3 reports 200,365 English derivational entries. The later README therefore corroborates that 225,131 is not merely a Boku-local counting anomaly; it reflects a later published MorphyNet dataset state. This does not identify the exact commit/release at which the count changed or explain which records were added, removed, or reclassified.
+
+The paper's English 3% derivation-enrichment figure belongs to its 2021 paper snapshot and cannot be projected onto the later 225,131-row README/file snapshot without a versioned source/enriched partition. Keep the 200,365 and 225,131 counts explicitly version/context-labelled. Do not infer that the 24,766-row difference is all CogNet enrichment. LIC-07 remains open; no source rights or production status changes.

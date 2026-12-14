@@ -41,3 +41,19 @@ The decision-record schema remains `schemas/human-review-decision.schema.json`. 
 ## Tests
 
 The focused test suite passed in [workflow run [49082184572](https://github.com/Bukoooooo/Boku/actions/runs/49082184572)](https://github.com/Bukoooooo/Boku/actions/runs/49081865386), with all 19 tests passing. Coverage includes deterministic chunking, the 50-item maximum, homogeneous grouping, output allowlisting, duplicate identities, malformed hashes, metadata type/length checks, status validation including explicitly empty values, duplicate source locators even when hashes differ, malformed explicit reason codes, duplicate JSON-key rejection, JSON/JSONL inputs, and atomic-export cleanup on simulated write failure. The earlier batcher suite also passed in [run 49081389773](https://github.com/Bukoooooo/Boku/actions/runs/49081389773).
+
+## Relation-pair audit queue flattening and cross-source grouping (2026-12-14)
+
+The `boku-derivation-relation-audit` artifact from workflow run `49040927886` contains `relation-lineage.json` and `relation-review-queue.json`. The pair-level queue contains 4,606 review items and nested source row locators/hashes. A local preflight of the artifact resolved 11,378 unique source-row review records: 4,512 MorphyNet, 4,507 UniMorph derivations and 2,359 Fixie rows. It found 2,243 multi-source pair items, three source files, eight reason groups, no duplicate source-row identities, and aligned locator/hash arrays. No lexical forms are present in the artifact.
+
+New helper: `research/datasets/flatten_relation_review_queue.py`. It joins the queue with the lineage file's source revision and file paths, then writes a private JSONL queue with one record per source row. It carries `review_group_hash` (the pair hash) so rows from different source datasets can be correlated without exporting lexical forms. The hash is a linkage identifier, not anonymization. Keep the generated queue and batches in the controlled private review environment; never commit or publish them.
+
+Suggested local workflow after downloading/extracting the audit artifact:
+
+```bash
+python -m research.datasets.flatten_relation_review_queue --lineage relation-lineage.json --queue relation-review-queue.json --output private-review-queue.jsonl
+python -m research.datasets.prepare_private_review_batches private-review-queue.jsonl --output-dir private-review-batches --batch-size 50
+python -m research.datasets.verify_private_review_batches private-review-batches --source-queue private-review-queue.jsonl
+```
+
+A local preflight using the current grouping rules predicts 233 homogeneous batches at a 50-record maximum. This is an aggregate estimate, not a claim that the committed batcher/verifier has been run against this artifact. The workflow tests cover synthetic inputs; the private artifact still needs to be flattened, batched and verified in the controlled review environment. No linguistic decisions are made by this process.

@@ -1137,3 +1137,10 @@ The paper's Table 3 gives 200,365 English derivational entries in the 2021 paper
 ## MorphyNet current README count confirmation (2026-12-14)
 
 Current public kbatsuren/MorphyNet README reports 225,131 English derivational entries, matching the Boku-inspected English file's 225,131 data rows. The 2021 paper's Table 3 reports 200,365 English derivational entries. This confirms that the larger count is present in a later upstream dataset state, rather than being solely a Boku-local inventory difference. The exact release/commit where the count changed and the record-level delta are not yet established. Do not attribute the 24,766 difference to CogNet enrichment: the paper's 3% English enrichment statistic refers to its paper-era snapshot and no row-level enriched partition has been recovered. Next work: trace the English derivation file history across subsequent updates and compare count-changing revisions without exposing private lexical payloads. No production data changed; LIC-07 remains open.
+
+
+## WiktConv public issue confirms repository deletion and private code offer (2026-12-14)
+
+Inspected MorphyNet GitHub issue #8, “WiktConv deleted”. A user opened it on 2024-09-20, stating the source-code repository had been deleted and asking whether it remained available. The issue was closed by owner Khuyagbaatar Batsuren on 2024-09-30. The owner's comment says some of the code can be shared privately by email. This establishes maintainer-confirmed public unavailability by September 2024 and a historical offer of private code sharing. It does not explain the deletion, establish the present availability of the offer, define which code is available, or establish redistribution rights. No email/contact was sent.
+
+Follow-up is to prepare a permission-gated request for WiktConv source/version, CogNet derivation-enrichment implementation, full build/dependency configuration, exact CogNet input snapshot, row-level enrichment partition, and written licence/redistribution conditions. No contact without explicit user authorization. LIC-07 and LIC-15 remain open. No production data changed.

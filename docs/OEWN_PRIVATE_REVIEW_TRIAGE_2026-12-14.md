@@ -232,7 +232,7 @@ A decision validator now checks allowed outcomes, rationale, and evidence requir
 - Validator workflow: https://github.com/Bukoooooo/Boku/actions/runs/49249425165
 - Validator artifact: https://github.com/Bukoooooo/Boku/actions/runs/49249425165/artifacts/16733187100
 - Latest triage workflow: https://github.com/Bukoooooo/Boku/actions/runs/49249341116
-- Latest triage artifact: https://github.com/Bukoooooo/Boku/actions/runs/49249341116/artifacts/16733180213
+- Latest triage artifact: https://github.com/Bukoooooo/Boku/actions/runs/49249341116/artifacts/16733067358
 - Unit tests: 11 passed in the latest triage run.
 
 The private packet is not included in public GitHub artifacts. The validator workflow can be run again after private reviewer decisions are entered.

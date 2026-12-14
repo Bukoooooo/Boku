@@ -2,7 +2,7 @@
 import unittest
 
 from research.datasets.dataset_comparison import (
-    compare_annotated_splits, compare_relation_sets, pairwise_set_overlaps,
+    compare_annotated_splits, compare_relation_sets, pairwise_set_overlaps, wordnet_entry_paths,
 )
 
 
@@ -44,7 +44,25 @@ class RelationComparisonTests(unittest.TestCase):
         self.assertEqual(result["annotations_only_in_a"], 1)
         self.assertEqual(result["annotations_only_in_b"], 2)
 
-    def test_pairwise_set_overlaps_are_sorted_and_aggregate_only(self):
+
+    def test_wordnet_paths_come_only_from_audited_entries_files(self):
+        audit = {"data_file_inspections": [
+            {"path": "Open-English-WordNet/entries-z.json"},
+            {"path": "Open-English-WordNet/entries-a.json"},
+            {"path": "Open-English-WordNet/senses-a.json"},
+            {"path": "Other/entries-b.json"},
+            {"path": "Open-English-WordNet/entries-a.json"},
+            {"path": None},
+        ]}
+        self.assertEqual(wordnet_entry_paths(audit), [
+            "Open-English-WordNet/entries-a.json",
+            "Open-English-WordNet/entries-z.json",
+        ])
+
+    def test_wordnet_path_selection_returns_empty_for_missing_audit_inventory(self):
+        self.assertEqual(wordnet_entry_paths({}), [])
+        self.assertEqual(wordnet_entry_paths({"data_file_inspections": None}), [])
+\n    def test_pairwise_set_overlaps_are_sorted_and_aggregate_only(self):
         result = pairwise_set_overlaps({
             "train": {"a", "b", "c"},
             "validation": {"c", "d"},

@@ -6,7 +6,7 @@ from collections import defaultdict
 from itertools import combinations
 from pathlib import Path
 from morphoseg_split_policy import CURRENT_SPLITS, HISTORICAL_SPLITS
-from dataset_comparison import compare_annotated_splits, compare_relation_sets, pairwise_set_overlaps
+from dataset_comparison import compare_annotated_splits, compare_relation_sets, pairwise_set_overlaps, wordnet_entry_paths
 import pyarrow.parquet as pq
 from huggingface_hub import hf_hub_download
 
@@ -183,12 +183,8 @@ with open(getfile(path), encoding="utf-8", errors="replace", newline="") as h:
 # Open English WordNet: use the exact entries-* files recorded by the
 # immutable structural audit. Do not guess shard names or silently suppress
 # missing/corrupt files, which would make coverage look smaller than it is.
-wordnet_entry_paths = sorted(
-    item["path"] for item in audit_metadata.get("data_file_inspections", [])
-    if item.get("path", "").startswith("Open-English-WordNet/entries-")
-    and item.get("path", "").endswith(".json")
-)
-if not wordnet_entry_paths:
+audited_wordnet_entry_paths = wordnet_entry_paths(audit_metadata)
+if not audited_wordnet_entry_paths:
     raise SystemExit(
         "The structural audit lists no Open English WordNet entries-* JSON files; "
         "refusing to report a misleading zero-coverage result."

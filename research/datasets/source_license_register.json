@@ -10,7 +10,8 @@
       "conditions": [
         "Preserve notices and attribution.",
         "Review reciprocal licensing and distribution requirements before incorporating records into Boku.",
-        "The database incorporates multiple upstream resources; review their source-specific provenance and redistribution terms, not only CatVar's top-level OSL notice."
+        "The database incorporates multiple upstream resources; review their source-specific provenance and redistribution terms, not only CatVar's top-level OSL notice.",
+        "CatVar includes a WordNet 1.6-derived component, so overlap with Open English WordNet has shared WordNet lineage and is not independent validation."
       ],
       "integration_status": "review_required"
     },
@@ -91,7 +92,8 @@
       "conditions": [
         "Attribute both Princeton WordNet and the Open English WordNet team.",
         "Preserve applicable underlying WordNet license notice.",
-        "Confirm the mirrored snapshot's release year before publishing derived content; the upstream project publishes versioned releases."
+        "Confirm the mirrored snapshot's release year before publishing derived content; the upstream project publishes versioned releases.",
+        "CatVar also contains a WordNet 1.6-derived component; treat CatVar/Open English WordNet overlap as shared WordNet lineage, not independent confirmation."
       ],
       "integration_status": "review_required",
       "mirror_limitation": "The mirrored snapshot's exact upstream release/version is not yet pinned in its audit metadata."

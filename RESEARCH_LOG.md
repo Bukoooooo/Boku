@@ -2124,3 +2124,7 @@ Added a source-wide audit of underscore-bearing `original_segments` and a regres
 ## 2026-12-14: Boku three-source metadata-gap separation
 
 Refined the 578-row Fixie/MorphoSeg Boku queue into 563 substantive conflicts and 15 role-metadata gaps (14 partial labels, one no usable labels). The latter are no longer counted as linguistic disagreements. Dataset-wide, 5,560 segment_pos elements are null across 4,554 rows; Boku-matched MorphoSeg rows contain 91 null elements across 78 rows. All 578 queue rows are wiki_morph with no subcategory override. CI run 49217081582 passed with artifact 16718439448.
+
+## 2026-12-14: Automated Boku conflict-cause classification
+
+Automated provisional routing of the 578-row Boku queue: 163 suffix-form/allomorph, 41 underscore encoding, 12 root-form/allomorph, 9 mixed token, 1 hyphen-marker-only, 308 segmentation-depth, 29 same-count structural, and 15 role-metadata gaps. The 34 curated-family conflicts classify as 10 coverage gaps, 14 segmentation-depth, 4 suffix-form/allomorph, 2 root-form/allomorph, and 4 underscore-encoding. All queue records are wiki_morph with no subcategory override. CI run 49217572874 passed; artifact 16719776476.

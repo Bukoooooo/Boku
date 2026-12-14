@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from audit_etymology_db import audit_etymology_db
+from audit_etymology_db import audit_etymology_db, term_shape
 
 
 FIELDS = [
@@ -16,6 +16,14 @@ FIELDS = [
 
 
 class EtymologyDBAuditTests(unittest.TestCase):
+    def test_term_shape_separates_hyphenated_compounds_from_single_tokens(self):
+        self.assertEqual(term_shape("know-it-all"), "hyphenated_compound")
+        self.assertEqual(term_shape("co-responsibility"), "hyphenated_compound")
+        self.assertEqual(term_shape("train‑mate"), "hyphenated_compound")
+        self.assertEqual(term_shape("-preneur"), "affix_or_bound_form")
+        self.assertEqual(term_shape("act of"), "multiword")
+        self.assertEqual(term_shape("counteractive"), "single_token")
+
     def test_english_language_name_alias_is_recognized(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

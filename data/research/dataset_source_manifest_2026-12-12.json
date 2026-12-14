@@ -93,8 +93,18 @@
         }
       ],
       "declared_total_rows": 364153,
+      "verified_revision": "b09130939d0e3fa453e50e80617f9383a0e6fd29",
+      "verified_row_counts": {"train": 291315, "validation": 36417, "test": 36421},
+      "boku_rows_parsed_in_ci": 364153,
       "readme_prose_total_rows": 275836,
-      "parquet_rows_locally_verified": false,
+      "parquet_rows_locally_verified": true,
+      "boku_vocabulary_forms_found": 8687,
+      "boku_vocabulary_forms_not_found": 2178,
+      "schema_validated_boku_matched_assertions": 9440,
+      "curated_family_forms_found": 155,
+      "curated_family_forms_missing": 33,
+      "workflow_run_id": 49215357358,
+      "artifact_id": 16717624782,
       "verified_current_split_files": true,
       "extra_unlisted_files": [
         {

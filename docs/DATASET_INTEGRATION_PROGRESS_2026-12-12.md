@@ -14,6 +14,9 @@ This percentage measures research and pipeline readiness, not the percentage of 
 
 ## Completed
 
+- Integrated eight-collection structural and coverage audit completed successfully (workflow `49279278350`): 8 private collections, 190 files, about 5.63 GiB inventoried, 96 data-file inspections and zero structural inspection errors. The aggregate report is `docs/DATASET_COVERAGE_AND_LINEAGE_AUDIT_2026-12-14.md`; the public artifact is metadata/count-only. It found all 222,638 UniMorph derivation pairs inside MorphyNet (plus one MorphyNet-only pair), so the exports are non-independent. Important baseline caveat: this coverage run used 10,927 Boku words from the audited checkout, while the separate MorphoSeg/Fixie role audit used 10,993; coverage percentages are historical until the target vocabulary revision/count is reconciled and rerun.
+
+
 - Inventory and first-pass structural inspection of all eight private dataset collections.
 - Documentation and licence review, including the CatVar OSL 1.1 distinction and the separate data/code licences for Etymology-DB.
 - Parquet/JSON/CSV/TSV schema and record-count audit, including corrected UniMorph header handling.

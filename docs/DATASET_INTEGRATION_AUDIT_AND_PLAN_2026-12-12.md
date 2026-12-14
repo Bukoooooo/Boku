@@ -319,12 +319,12 @@ A draft JSON Schema is now stored at `schemas/dataset-morphology-source-assertio
 
 ## 12. Immediate next work
 
-- Parse the MorphoSeg Parquet files with a compatible Parquet reader; reconcile the stale prose counts and the orphaned val file.
-- Compare Fixie and MorphoSeg rows against Boku vocabulary and the existing 40 family groups.
-- Reconstruct candidate segmentation edges without confusing affix segmentation with lexical parentage.
-- Measure overlap and disagreement across all three datasets, grouped by upstream lineage.
-- Build a candidate sidecar with source-row provenance and review states.
-- Create a source-specific attribution and licensing manifest.
+- **Completed 2026-12-14:** Parsed all 364,153 declared MorphoSeg rows at pinned v7 revision; verified all split hashes and counts; excluded the unlisted val file.
+- **Completed 2026-12-14:** Joined MorphoSeg to Boku vocabulary and 40 curated family groups; stored 9,440 schema-valid, source-attributed segmentation assertions and 33 active family coverage gaps.
+- **Next:** Compare Fixie and MorphoSeg word/segment records and group matches by upstream lineage; do not count shared MorphyNet/Wiktionary-derived data as independent confirmation.
+- **Next:** Review the 33 missing curated-family forms and the 20 segment-role / 969 original-segment alignment mismatches; preserve raw values and do not auto-correct.
+- **Next:** Build cross-source conflict queues for competing segmentation, affix allomorphy, derivation/inflection boundaries, and historical versus synchronic analyses.
+- **Completed:** Source-specific attribution and licensing manifest now records the pinned MorphoSeg revision, verified hashes, row counts and audit outputs.
 - Add tests for derivation/inflection separation, surface/underlying spelling, layered derivation, duplicate pair alternatives, and unresolved analyses.
 
 ## 13. Sources

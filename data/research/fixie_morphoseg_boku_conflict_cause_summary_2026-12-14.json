@@ -23,5 +23,16 @@
     "suffix_form_or_allomorph": 4,
     "underscore_encoding": 4
   },
-  "note": "Categories are generated from source sequence/role comparisons and are review-routing labels, not linguistic decisions. All records remain unreviewed."
+  "note": "Categories are generated from source sequence/role comparisons and are review-routing labels, not linguistic decisions. All records remain unreviewed.",
+  "suffix_form_or_allomorph_breakdown": {
+    "final_e_ed_vs_d": 148,
+    "ion_vs_sion": 9,
+    "plural_s_vs_ies": 3,
+    "other": 3,
+    "examples_other": [
+      "consumption",
+      "factual",
+      "reflection"
+    ]
+  }
 }

@@ -89,8 +89,9 @@ class FamilyReviewDefinitionEnrichmentTests(unittest.TestCase):
                 ])
                 writer.writeheader()
                 for candidate in ["acceptability", "activeness"]:
+                  for anchor in ["act", "action", "actor", "activity"]:
                     writer.writerow({
-                        "candidate_word": candidate, "known_anchor": "act",
+                        "candidate_word": candidate, "known_anchor": anchor,
                         "anchor_status": "curated_family_anchor",
                         "anchor_family_bases": "act",
                         "oewn_derivation_pair_match": "same_direction",
@@ -120,6 +121,13 @@ class FamilyReviewDefinitionEnrichmentTests(unittest.TestCase):
             self.assertEqual(summary["candidate_total_available_definitions"], 5)
             self.assertEqual(summary["candidate_total_selected_definitions"], 4)
             self.assertEqual(summary["anchor_rows_with_any_truncated_definition_context"], 2)
+            self.assertEqual(summary["rows_with_truncated_matched_anchor_list"], 2)
+            self.assertEqual(summary["matched_anchor_words_available_total"], 8)
+            self.assertEqual(summary["matched_anchor_words_with_definition_context_total"], 6)
+            self.assertEqual(
+                json.loads(rows[0]["oewn_matched_anchor_context_counts"]),
+                {"available": 4, "selected": 3, "truncated": True},
+            )
             self.assertEqual(summary["family_base_rows_with_truncated_definition_context"], 2)
             self.assertIn("truncation totals", summary["definition_truncation_policy"])
             self.assertIn("explicitly labelled fallback", summary["candidate_pos_selection_policy"])

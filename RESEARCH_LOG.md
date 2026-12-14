@@ -2140,3 +2140,7 @@ Reviewed 21 root/mixed Boku disagreements. Seven analyses were better supported 
 ## 2026-12-14: Suffix-form conflict review
 
 Reviewed all 163 suffix-form differences: 148 -ed/-d final-e spellings, 9 -ion/-sion nominalizer forms, 3 plural -s/-ies spellings, and 3 other cases (consumption, factual, reflection). The first 160 are standard spelling/allomorph differences; external sources support MorphoSeg -tion in consumption, Fixie -ual in factual, and MorphoSeg -ion in reflection. Full evidence: data/research/fixie_morphoseg_suffix_difference_review_2026-12-14.json.
+
+## 2026-12-14: Segmentation-depth review checkpoint
+
+Analyzed the 344 structural Boku cross-source cases: 7 underscore-encoding, 29 same-segment-count boundary/role differences, and 308 segment-count differences. Of the 308, 163 are Fixie multi-morpheme vs MorphoSeg single Base, 91 have more MorphoSeg segments, and 54 have fewer MorphoSeg segments but more than one. Detailed count pairs and examples: data/research/fixie_morphoseg_boku_segmentation_depth_review_2026-12-14.json. These are review-routing patterns, not correctness judgments.

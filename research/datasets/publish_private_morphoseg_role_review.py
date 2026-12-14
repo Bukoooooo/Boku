@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Publish source-bearing Fixie/MorphoSeg review rows to the private HF mirror only."""
+from __future__ import annotations
+import hashlib
+import io
+import json
+import os
+import zipfile
+from pathlib import Path
+from huggingface_hub import HfApi, hf_hub_download
+
+REPO = "Gwizdo/Boku-Datasets"
+BRANCH = "research-morphoseg-fixie-role-review-2026-12-14"
+REVISION_TAG = os.environ.get("GITHUB_SHA", "local")[:12]
+PRIVATE_PATH = f"review-queues/morphoseg-fixie-role-review-2026-12-14-{REVISION_TAG}.zip"
+FILES = ["morphoseg-fixie-private-review/role-review.json",
+         "morphoseg-fixie-private-review/README.md"]
+
+
+def build_private_zip(root: Path) -> bytes:
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+        for relative in FILES:
+            source = root / relative
+            if not source.is_file():
+                raise FileNotFoundError(f"Required private review material is missing: {relative}")
+            info = zipfile.ZipInfo(relative, date_time=(2026, 12, 14, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o100644 << 16
+            archive.writestr(info, source.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+    return buffer.getvalue()
+
+
+def publish(payload: bytes, token: str) -> tuple[str, str | None]:
+    api = HfApi(token=token)
+    api.create_branch(repo_id=REPO, repo_type="dataset", branch=BRANCH,
+                      revision="main", exist_ok=True)
+    if api.file_exists(repo_id=REPO, repo_type="dataset", filename=PRIVATE_PATH, revision=BRANCH):
+        existing_path = hf_hub_download(repo_id=REPO, repo_type="dataset",
+            filename=PRIVATE_PATH, revision=BRANCH, token=token, force_download=True)
+        if Path(existing_path).read_bytes() != payload:
+            raise RuntimeError("A different private role-review packet already exists; refusing to overwrite.")
+        return "already_published_identical", None
+    result = api.upload_file(path_or_fileobj=io.BytesIO(payload), path_in_repo=PRIVATE_PATH,
+        repo_id=REPO, repo_type="dataset", revision=BRANCH,
+        commit_message="Publish private MorphoSeg and Fixie role-review packet", token=token)
+    return "published", getattr(result, "commit_url", None)
+
+
+def main():
+    token = os.environ.get("HF_TOKEN")
+    if not token:
+        raise SystemExit("HF_TOKEN is required")
+    packet_path = Path("morphoseg-fixie-private-review/role-review.json")
+    packet = json.loads(packet_path.read_text(encoding="utf-8"))
+    payload = build_private_zip(Path("."))
+    status, commit_url = publish(payload, token)
+    print(json.dumps({
+        "status": status, "private_repository": REPO, "private_branch": BRANCH,
+        "private_path": PRIVATE_PATH, "review_items": len(packet.get("items", [])),
+        "archive_bytes": len(payload), "archive_sha256": hashlib.sha256(payload).hexdigest(),
+        "commit_url": commit_url, "public_artifact_contains_raw_review_rows": False
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()

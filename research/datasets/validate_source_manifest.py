@@ -50,6 +50,22 @@ EXPECTED_UPSTREAM_IDENTITIES={
    "eng/eng.derivational.v1.tsv":"fb0955d1a7b02f03e3e289555137d692ad972127",
    "eng/eng.inflectional.v1.tsv":"e6554a86035c5a68935236e650dabf97c3611054",
   },
+  "upstream_dependencies":[{
+   "id":"cognet",
+   "version":"v2.0",
+   "repository":"https://github.com/kbatsuren/CogNet",
+   "historical_candidate_commit":"819c3aeb373ec66621a7ea6b74ff082a91d8b03a",
+   "current_reference_commit":"1601560b85a27bd42f1b463ccb9a2e4d2cab41d1",
+   "archive_path":"CogNet-v2.0.zip",
+   "archive_git_blob_sha":"b09638b53749e78a643859e8aad63eb7970efe3d",
+   "archive_size_bytes":47162529,
+   "license":"CC BY-NC-SA 4.0",
+   "role":"Cognate evidence used by MorphyNet derivation enrichment",
+   "paper_reported_english_enrichment":"3% (reported by MorphyNet paper; not a row count)",
+   "row_level_source_flag_available":false,
+   "exact_historical_release_used_by_morphynet":"not proven; v2.0 is a strong historical candidate because its 8.1 million-pair scale matches the paper"
+  }],
+  "public_distribution_gate":"Do not include CogNet-enriched derivation rows in public or commercial Boku vocabulary until the CC BY-NC-SA 4.0 compatibility issue is resolved; MorphyNet's six-column derivation rows do not provide a documented per-row enrichment/source marker, so the affected rows cannot currently be isolated."
  },
  "unimorph":{
   "upstream_repository":"https://github.com/unimorph/eng",

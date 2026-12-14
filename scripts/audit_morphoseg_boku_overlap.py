@@ -367,6 +367,7 @@ def main() -> None:
     summary["curated_family_forms_in_boku_vocabulary"] = len(active_family_forms)
     summary["curated_family_forms_found_in_morphoseg"] = len(found_family_forms)
     summary["curated_family_forms_missing_from_morphoseg"] = len(missing_family_forms)
+    summary["curated_family_forms_missing_from_morphoseg_list"] = sorted(missing_family_forms)
     summary["curated_family_source_rows"] = len(family_matched_records)
     summary["curated_family_group_coverage"] = family_groups
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -377,6 +378,10 @@ def main() -> None:
     write_jsonl_gz(args.output_dir / "morphoseg_boku_ambiguous_segmentations.jsonl.gz", ambiguous)
     write_jsonl_gz(args.output_dir / "morphoseg_boku_case_variants.jsonl.gz", case_variants)
     write_jsonl_gz(args.output_dir / "morphoseg_boku_curated_family_segmentations.jsonl.gz", family_matched_records)
+    (args.output_dir / "morphoseg_boku_curated_family_missing_forms.json").write_text(
+        json.dumps(sorted(missing_family_forms), ensure_ascii=False, indent=2) + "\\n",
+        encoding="utf-8"
+    )
     print(json.dumps({
         "status": summary["status"],
         "total_source_rows": summary["total_source_rows"],

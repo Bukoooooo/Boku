@@ -292,7 +292,8 @@
           "https://en.wiktionary.org/wiki/strengthen"
         ],
         "note": "Etymonline explicitly derives strengthen from strength + -en. The underscore-bearing MorphoSeg token remains unresolved."
-      }
+      },
+      "source_encoding_note": "MorphoSeg contains an underscore-bearing original_segments token. The public dataset card describes the segment arrays but does not define underscore semantics. Similar examples visible in the dataset viewer include gen_ese_is and wag_le. The token is preserved literally; no sub-boundary is inferred."
     },
     {
       "word": "strengthening",
@@ -318,7 +319,8 @@
           "https://en.wiktionary.org/wiki/strengthen"
         ],
         "note": "Do not treat strong_th as a new lexical base or approved segmentation until the source encoding is understood."
-      }
+      },
+      "source_encoding_note": "MorphoSeg contains an underscore-bearing original_segments token. The public dataset card describes the segment arrays but does not define underscore semantics. Similar examples visible in the dataset viewer include gen_ese_is and wag_le. The token is preserved literally; no sub-boundary is inferred."
     },
     {
       "word": "unemployment",
@@ -359,7 +361,8 @@
       ],
       "rationale": "MorphoSeg stores the sequence as one Base token containing an underscore.",
       "review_status": "needs_review",
-      "production_approved": false
+      "production_approved": false,
+      "source_encoding_note": "MorphoSeg contains an underscore-bearing original_segments token. The public dataset card describes the segment arrays but does not define underscore semantics. Similar examples visible in the dataset viewer include gen_ese_is and wag_le. The token is preserved literally; no sub-boundary is inferred."
     },
     {
       "word": "reaction",
@@ -376,7 +379,8 @@
       ],
       "rationale": "MorphoSeg stores act_ion as one Base token; prefix role agrees.",
       "review_status": "needs_review",
-      "production_approved": false
+      "production_approved": false,
+      "source_encoding_note": "MorphoSeg contains an underscore-bearing original_segments token. The public dataset card describes the segment arrays but does not define underscore semantics. Similar examples visible in the dataset viewer include gen_ese_is and wag_le. The token is preserved literally; no sub-boundary is inferred."
     },
     {
       "word": "activation",

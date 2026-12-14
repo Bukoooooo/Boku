@@ -170,3 +170,21 @@ Sources:
 - CogNet v2 paper: https://link.springer.com/article/10.1007/s10579-021-09544-6
 
 No source licence has been upgraded or downgraded in Boku's manifest. The CogNet/PanLex NC-SA and source-chain questions remain open.
+
+
+
+## Etymological Wordnet 2013 archive notice corroboration (2026-12-14)
+
+The original Internet Archive download and metadata endpoints could not be inspected directly in this review. Two separate public repositories reproduce the archive's identifying README text and the CC BY-SA 3.0 declaration, including the direct archive URL:
+
+1. xiyueal/Seed-resources, repository commit e5aec4b3103e492a5e377c772928cc4d445d3545, file LICENSES.md blob 55f4d86ed2a0dbef040f3a69eab88a7be07b1b41. Its Etymological Wordnet 2013-02-08 entry names Gerard de Melo and English Wiktionary contributors, identifies the Archive.org ZIP URL, describes the source as mostly mined from English Wiktionary with manual additions, and reproduces the credits and CC-BY-SA 3.0 notice plus the licence text.
+2. nikita-moor/etymological-dictionary, repository commit f514f6e5a3b3fc4117d8d7b609ca68aa4e1b998f, file readme.md blob 15c7997f971db93dd3015f50ade931adcc73fcf6. Its README independently identifies the same Etymological Wordnet 2013-02-08 archive, attributes extraction to Gerard de Melo from English Wiktionary, labels it CC-BY-SA 3.0 and provides the download link. The commit signature is verified by GitHub.
+
+This is stronger corroboration than a single catalogue entry, but both are third-party reproductions rather than the original archive or a statement from the original rights holder. They do not prove that the exact CogNet build used this archive, that every item is covered by the same licence, or that the licence grant covers all manually added material. Keep the EWN 2013 CC BY-SA 3.0 attribution as a well-supported provisional source notice, while retaining the exact archive/build identity and authority questions under LIC-15.
+
+References:
+- https://github.com/xiyueal/Seed-resources/blob/e5aec4b3103e492a5e377c772928cc4d445d3545/LICENSES.md
+- https://github.com/nikita-moor/etymological-dictionary/blob/f514f6e5a3b3fc4117d8d7b609ca68aa4e1b998f/readme.md
+- https://archive.org/download/etymwn-20130208/etymwn-20130208.zip
+
+No rights status changed and no production data changed.

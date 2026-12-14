@@ -89,6 +89,17 @@ The 34 conflicts have been separated into review routes, without deciding which 
 
 The labels are routing aids only. The allomorph cases may reflect different conventions for surface versus underlying forms; the base-boundary cases may reflect different segmentation depth; the prefix/root cases may reflect historical versus synchronic analyses. All 34 remain `needs_review`.
 
+## Independent lexical evidence for priority differences
+
+External references help resolve several of the 8 role-agreement / underlying-form differences:
+
+- **activated, educated, moved:** Cambridge's regular past-tense spelling rule says verbs ending in silent `-e` take written `-d`. This supports treating MorphoSeg's `-d` and Fixie's underlying `-ed` as orthographic representations of the same inflectional suffix, not as different family relations.
+- **decision:** The NSW morphology sequence groups `-ion`, `-tion`, and `-sion` as related nominalizing suffix forms and gives `decide → decision`; the OCR spelling guide also lists `decide → decision` under `-sion`. The source difference is likely an allomorph/boundary convention.
+- **employment, unemployment:** Etymonline and Wiktionary derive `employment` from `employ + -ment`. Etymonline lists `employe` separately as a noun from French `employé`. This supports Fixie's `employ` base and flags MorphoSeg's `employe` segment as a probable source-form anomaly.
+- **strengthen, strengthening:** Etymonline derives `strengthen` from `strength + -en`. The MorphoSeg `strong_th` token remains an unresolved encoding or internal segmentation issue; do not treat it as a new base.
+
+These references strengthen the triage but do not automatically approve any annotation. Source URLs and per-word notes are attached to the triage JSON.
+
 ## Interpretation and next steps
 
 - The 796 role-agreement / underlying-difference cases are often allomorph or spelling-form differences; review the underlying forms before deciding whether they are true conflicts.
@@ -96,7 +107,8 @@ The labels are routing aids only. The allomorph cases may reflect different conv
 - The 36 underlying-agreement / role-difference cases need a closer look at missing or mismatched role labels.
 - The 1,174 word-form gaps are coverage differences, not evidence of invalid words.
 - Fixie and MorphoSeg share Wiktionary-derived lineage, so agreement must not be counted as two independent attestations.
-- Next: review the 8 allomorph/spelling cases and 8 base-versus-affix cases against independent lexical evidence, then inspect the 4 prefix/root reanalyses and 2 boundary-encoding cases.
+- External evidence now supports a common suffix interpretation for the 3 final-e past-tense forms and the -sion form; it supports employ + -ment and strength + -en as bases for the other 4 priority forms.
+- Next: review the 8 base-versus-affix cases, then inspect the 4 prefix/root reanalyses and 2 boundary-encoding cases.
 - After the curated-family set, review the remaining 578 Boku three-source records by cause. Keep all candidates unreviewed until source and linguistic evidence supports a decision.
 
 **Decision boundary:** This audit does not approve any derivational edge, immediate-base relation, family membership, vocabulary addition, or production import.

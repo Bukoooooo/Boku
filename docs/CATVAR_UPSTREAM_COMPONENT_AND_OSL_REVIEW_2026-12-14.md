@@ -54,6 +54,24 @@ These clauses make a hosted Boku feature a relevant scenario to put before couns
 7. Can CatVar be technically and legally isolated from CC BY-SA, CC BY, CC0 and legacy source partitions without imposing incompatible terms or misleading recipients?
 8. If the upstream component rights cannot be established, should CatVar be excluded entirely, or can a separately permissioned subset be identified with reliable component-level provenance?
 
+## Additional source-structure finding (2026-12-15)
+
+The official CatVar 2.1 README exposes source signatures on the main database rows and documents the source bit/signature mapping. Its main resource is a composite of WordNet 1.6, Brown Corpus, ENGLEX, NOMLEX, LCS, LDOCE and Habash extensions. The README also describes a separate supplementary verb-preposition database, built solely from the LCS verb/preposition lexicon. The original CatVar paper explicitly says this supplementary database is kept separate because verb-preposition clusters are not typically morphologically related.
+
+This matters to Boku's feature model:
+- Keep the main CatVar database and the prep-verb supplement as distinct source partitions.
+- Never convert prep-verb cluster membership into a WordCard word-family or prefix/suffix relation.
+- Preserve the main database's source signature as provenance. A source signature is a lineage hint, not a licence grant or proof that a row contains only one upstream source.
+- Do not use CatVar membership as independent corroboration for WordNet 1.6-derived relations.
+- Do not infer that the signature can resolve embedded-source rights without exact component-level permission evidence.
+
+Primary evidence:
+- Official CatVar 2.1 README and source inventory: https://github.com/nizarhabash1/catvar
+- Official CatVar project description: https://clipdemos.umiacs.umd.edu/catvar/
+- Habash and Dorr, 2003 paper: https://aclanthology.org/2003.mtsummit-systems.9/
+
+The README reports 63,146 clusters and 109,807 words for the second release, while its detailed file inventory reports 51,972 clusters and 82,675 unique words for the main CatVar file and a separate 242-cluster/261-unique-word prep-verb file. These are different release/profile scopes, not interchangeable totals. The prep-verb source table also describes 635 pair records, so row counts, pair counts, cluster counts and unique-word counts must not be conflated.
+
 ## Technical and product controls retained
 
 - CatVar remains excluded from graph JSONL and aggregate fingerprint arrays; no runtime override is authorized.

@@ -79,6 +79,23 @@ class FlattenRelationQueueTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown sources"):
             flatten_relation_queue(lineage, queue)
 
+    def test_empty_optional_source_entry_is_ignored_for_group_count(self):
+        lineage, queue = fixtures()
+        queue["items"][0]["sources"]["unimorph"]["row_locators"] = []
+        queue["items"][0]["sources"]["unimorph"]["source_record_hashes"] = []
+        records, summary = flatten_relation_queue(lineage, queue)
+        self.assertEqual(len(records), 1)
+        self.assertEqual(summary["multi_source_pair_items"], 0)
+        self.assertEqual(summary["source_row_records_by_dataset"], {"morphynet": 1})
+
+    def test_pair_with_only_empty_source_entries_is_rejected(self):
+        lineage, queue = fixtures()
+        for meta in queue["items"][0]["sources"].values():
+            meta["row_locators"] = []
+            meta["source_record_hashes"] = []
+        with self.assertRaisesRegex(ValueError, "no source-row locators"):
+            flatten_relation_queue(lineage, queue)
+
     def test_rejects_locator_hash_length_mismatch(self):
         lineage, queue = fixtures()
         queue["items"][0]["sources"]["morphynet"]["source_record_hashes"] = []

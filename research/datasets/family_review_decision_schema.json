@@ -5,10 +5,17 @@
   "required": [
     "family_base",
     "candidate_word",
-    "review_decision",
-    "decision_evidence"
+    "review_decision"
   ],
   "properties": {
+    "family_base": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidate_word": {
+      "type": "string",
+      "minLength": 1
+    },
     "review_decision": {
       "enum": [
         "accept_derivational",
@@ -41,5 +48,39 @@
       "type": "string"
     }
   },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "review_decision": {
+            "const": "accept_derivational"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "accepted_family_base",
+          "decision_evidence"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "review_decision": {
+            "enum": [
+              "ambiguous",
+              "defer"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reviewer_notes"
+        ]
+      }
+    }
+  ],
   "additionalProperties": true
 }

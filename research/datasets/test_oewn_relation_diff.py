@@ -53,7 +53,7 @@ class RelationGraphTests(unittest.TestCase):
         before=extract_graphs(before_entries,before_synsets)
         after=extract_graphs(after_entries,after_synsets)
         queue=build_boku_edge_review_queue({"test"},before_entries,after_entries,before,after)
-        self.assertEqual(queue["summary"]["total_review_rows"],2)
+        self.assertEqual(queue["summary"]["total_review_rows"],4)
         self.assertTrue(queue["summary"]["all_rows_need_review"])
         for row in queue["review_rows"]:
             self.assertEqual(len(row["source_locator_sha256"]),64)

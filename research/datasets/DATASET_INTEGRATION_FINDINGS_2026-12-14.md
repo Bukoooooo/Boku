@@ -507,3 +507,32 @@ All pair matching is undirected after normalization. It does not prove matching 
 The full reconciliation passed in [workflow #35](https://github.com/Bukoooooo/Boku/actions/runs/49204711722). Artifact ID `16713858103`, SHA-256 `6abaaf50807be02ef134e2b08b564fed5ecb763d7383294458514fa2497d1586`, contains both crosscheck CSVs, the full Etymology-DB candidate queue, aggregate summaries, and source checksum. The raw source data remains excluded.
 
 No automatic import is enabled. Production vocabulary, family files, the live website, and `main` remain unchanged.
+
+
+## Source-only candidate priority queues — 2026-12-14
+
+The Boku-anchored crosschecks now produce deduplicated priority files with one row per undirected normalized candidate/anchor pair. The original source directions, relation types, POS/morpheme fields where available, anchor-family links, source identifiers, licenses, and citations are aggregated into each row.
+
+### Etymology-DB-only queue
+
+- 4,529 unique source-only candidate/anchor pairs from 4,609 relation rows.
+- 70 single-token pairs anchored to curated Boku families.
+- 4,423 single-token pairs anchored only to Boku vocabulary.
+- 1 curated-family bound-form pair and 12 vocabulary-only bound-form pairs, explicitly demoted to manual review.
+- 23 multiword pairs, explicitly marked for manual review.
+- Etymology-DB does not supply the POS evidence needed for an inflection screen, so no inflection-free claim is made for this queue.
+
+### MorphyNet-only queue
+
+- 11,058 unique source-only candidate/anchor pairs from 12,938 relation rows.
+- 162 curated-family pairs with no common inflection-pattern flag.
+- 6 curated-family pairs with morphology review flags.
+- 10,376 vocabulary-only pairs with no common inflection-pattern flag.
+- 506 vocabulary-only pairs with morphology review flags.
+- 8 multiword pairs, explicitly marked for manual review.
+
+A missing common inflection-pattern flag is not proof of derivation. POS and morpheme information are preserved for review, and all flagged rows remain visible. The priority bands are triage order only, not automatic accept/reject decisions.
+
+The bound-form correction was prompted by an Etymology-DB-only `-preneur` candidate linked to `entrepreneur`. Because `-preneur` is a bound form rather than a standalone lexical word, the priority generator now places it in a manual bound-form review band instead of treating it as a top single-word family extension.
+
+The complete priority build and tests passed in [workflow #38](https://github.com/Bukoooooo/Boku/actions/runs/49205432044). Artifact ID `16714691188`, SHA-256 `e86f5fed312f62cd09498b816f2cda00c531446e3d4a716ace7c484fae1cf094`, contains the Etymology-DB audit, both Boku-anchored crosschecks, both deduplicated source-only priority queues, and their summaries. No automatic import or production change was made.

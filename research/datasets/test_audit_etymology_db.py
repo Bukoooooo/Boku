@@ -33,7 +33,7 @@ class EtymologyDBAuditTests(unittest.TestCase):
                 writer.writerow(FIELDS)
                 writer.writerows(rows)
             vocabulary = root / "vocabulary.json"
-            vocabulary.write_text(json.dumps(["accept", "science"]), encoding="utf-8")
+            vocabulary.write_text(json.dumps([["accept"], ["science"]]), encoding="utf-8")
             families = root / "families.json"
             families.write_text(json.dumps({"groups": [{"base": "act", "words": ["act"]}]}), encoding="utf-8")
             codes = root / "codes.csv"

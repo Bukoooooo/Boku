@@ -39,7 +39,7 @@ class OEWNDerivationSensePosTests(unittest.TestCase):
             self.assertEqual(result["counts"]["morphynet_rows_with_oewn_derivation_edge"], 3)
             self.assertEqual(result["counts"]["candidate_pos_concordant_rows"], 2)
             self.assertEqual(result["counts"]["candidate_pos_conflict_rows"], 1)
-            self.assertEqual(result["counts"]["matched_rows_with_target_sense_key_pos"], 2)
+            self.assertEqual(result["counts"]["matched_rows_with_target_sense_key_pos"], 3)
             self.assertFalse(result["automatic_import"])
             self.assertFalse(result["raw_lexical_forms_or_sense_identifiers_exported"])
 

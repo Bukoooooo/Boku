@@ -82,14 +82,12 @@ The 34 conflicts have been separated into review routes, without deciding which 
 | Provisional route | Forms |
 |---|---:|
 | MorphoSeg coverage gap | 10 |
-| Orthographic / allomorphic form difference | 8 |
-| Base-versus-affix boundary difference | 8 |
-| Prefix/root reanalysis | 4 |
-| Boundary encoding / atomic base | 2 |
-| Suffix decomposition difference | 1 |
-| Prefix-versus-atomic-base difference | 1 |
+| Segmentation-depth difference | 14 |
+| Suffix-form / allomorph difference | 4 |
+| Root-form / allomorph difference | 2 |
+| Underscore encoding | 4 |
 
-The labels are routing aids only. The allomorph cases may reflect different conventions for surface versus underlying forms; the base-boundary cases may reflect different segmentation depth; the prefix/root cases may reflect historical versus synchronic analyses. All 34 remain `needs_review`.
+The labels are routing aids only. The suffix and root cases may reflect spelling/allomorph conventions; the depth cases may reflect different granularity; the underscore cases preserve source-specific tokens. All 34 remain `needs_review`.
 
 ## Independent lexical evidence for priority differences
 
@@ -125,9 +123,9 @@ The two `act_ion` cases and the `strong_th` cases contain underscore-bearing Mor
 
 ## Role-metadata gap audit
 
-The 15 underlying-sequence matches that could not receive a complete role comparison are metadata gaps, not proven linguistic disagreements: 14 MorphoSeg rows have some null `segment_pos` elements and one (`interface`) has no usable role labels. The full MorphoSeg source contains 5,560 null `segment_pos` elements across 4,554 rows; among Boku-matched MorphoSeg rows, 91 null elements occur across 78 rows. The 578-row Fixie/MorphoSeg Boku queue therefore contains 563 substantive conflicts and 15 role-metadata gaps. The 563 substantive conflicts split into 219 role-agreement/underlying-form differences and 344 cases where neither sequence nor roles agree.
+The 15 underlying-sequence matches that could not receive a complete role comparison are metadata gaps, not proven linguistic disagreements: 14 MorphoSeg rows have some null `segment_pos` elements and one (`interface`) has no usable role labels. The full MorphoSeg source contains 5,560 null `segment_pos` elements across 4,554 rows; among Boku-matched MorphoSeg rows, 91 null elements occur across 78 rows. The 578-row Fixie/MorphoSeg Boku queue therefore contains 563 substantive conflicts and 15 role-metadata gaps. The 563 substantive conflicts split into 219 role-agreement/underlying-form differences and 344 cases where neither sequence nor roles agree. Automated cause routing further classifies the queue as 163 suffix-form/allomorph differences, 41 underscore-encoding cases, 12 root-form/allomorph differences, 9 mixed token differences, 1 hyphen-marker-only case, 308 segmentation-depth differences, 29 same-segment-count structural differences, and 15 role-metadata gaps.
 
-All 578 queue records use the `wiki_morph` source label and have no `subcategory` override. The disagreements are not explained by the synthetic-boundary or compound-override subcategories.
+All 578 queue records use the `wiki_morph` source label and have no `subcategory` override. The disagreements are not explained by the synthetic-boundary or compound-override subcategories. The cause counts are persisted in `data/research/fixie_morphoseg_boku_conflict_cause_summary_2026-12-14.json`.
 
 ## Interpretation and next steps
 

@@ -5,7 +5,9 @@
   "required": [
     "family_base",
     "candidate_word",
-    "review_decision"
+    "review_decision",
+    "reviewed_by",
+    "reviewed_at"
   ],
   "properties": {
     "family_base": {

@@ -46,3 +46,21 @@ def pairwise_set_overlaps(named_sets: dict[str, set[str]]) -> list[dict]:
             "jaccard_pct": round(100 * intersection / union, 2) if union else 0,
         })
     return sorted(rows, key=lambda row: (-row["intersection"], row["set_a"], row["set_b"]))
+
+
+def compare_annotated_splits(left_name: str, left: dict, right_name: str, right: dict) -> dict:
+    """Compare (word, segmentation) annotations while returning counts only."""
+    left_pairs = {(word, segments) for word, values in left.items() for segments in values}
+    right_pairs = {(word, segments) for word, values in right.items() for segments in values}
+    shared_words = set(left) & set(right)
+    identical_words = sum(1 for word in shared_words if left[word] == right[word])
+    return {
+        "split_a": left_name,
+        "split_b": right_name,
+        "shared_words": len(shared_words),
+        "words_with_identical_annotation_sets": identical_words,
+        "words_with_different_annotation_sets": len(shared_words) - identical_words,
+        "identical_word_segmentation_pairs": len(left_pairs & right_pairs),
+        "annotations_only_in_a": len(left_pairs - right_pairs),
+        "annotations_only_in_b": len(right_pairs - left_pairs),
+    }

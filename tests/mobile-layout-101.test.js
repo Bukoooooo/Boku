@@ -43,7 +43,7 @@ test('Browse owns one search field with its category selector and swipeable alph
 
 test('Create list from selected words sits between search controls and page navigation', () => {
   const panelStart = html.indexOf('<section id="wordBrowsePanel"');
-  const panelEnd = html.indexOf('</section>\n</section>\n<section id="topicsSection"', panelStart);
+  const panelEnd = html.indexOf('<section id="topicsSection"', panelStart);
   const panel = html.slice(panelStart, panelEnd);
   const search = panel.indexOf('id="wordToolbar"');
   const create = panel.indexOf('id="collectionAddSelected"');

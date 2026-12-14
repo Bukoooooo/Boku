@@ -81,3 +81,22 @@ A follow-up successful run [49278224688](https://github.com/Bukoooooo/Boku/actio
 - [Private Hugging Face publication commit](https://huggingface.co/datasets/Gwizdo/Boku-Datasets/commit/e9b0accdb7f875cee0cb2753f19280a539f6d5f2)
 
 The public GitHub artifact remains aggregate-only and does not contain these source-bearing rows. The packet includes attribution and licence notices for Fixie (CC BY-SA 3.0, DOI 10.5281/zenodo.24264741) and MorphoSeg (CC BY-SA 3.0, DOI 10.5281/zenodo.5172856). No role decisions are prefilled; all 35 remain `needs_human_review`. The 1,786-item hash/locator-only aggregate queue remains separate and is not itself a 1,786-row source-bearing public export.
+
+
+## Pair-level decision workflow added and latest private packet published (2026-12-14)
+
+The 35 records now carry stable pair IDs derived from the normalized word and both source-record hashes. A strict decision schema and validator were added:
+
+- Schema: `research/datasets/morphoseg_role_review_decision_schema.json`
+- Validator: `research/datasets/validate_morphoseg_role_review_decisions.py`
+- Test suite: 9 tests covering current-packet membership, duplicate decisions, strict UTC timestamps, custom-role sequence length, required rationale/notes, unexpected payload fields, duplicate JSON keys and malformed value types.
+- All validator, publisher and row-locator tests passed in [workflow 49278835896](https://github.com/Bukoooooo/Boku/actions/runs/49278835896).
+
+The latest immutable packet supersedes the earlier 72a0 archive and includes the pair-level IDs and decision schema:
+- Private branch: `research-morphoseg-fixie-role-review-2026-12-14`
+- Path: `review-queues/morphoseg-fixie-role-review-2026-12-14-bff3d8fcd1b0.zip`
+- 35 review pairs; 8,118 bytes
+- SHA-256: `f94d4a7611af9cd3094c2a5d0f2d948e0cbc8dfab8648c9add17074b0ed3e27b`
+- [Private publication commit](https://huggingface.co/datasets/Gwizdo/Boku-Datasets/commit/df5b63a4a8b4b4ec2327daceb183f59d90d5b6ae)
+
+The validator accepts one JSONL decision per pair, verifies that the pair ID belongs to the exact private packet, requires a pseudonymous reviewer reference and UTC-Z timestamp, and checks evidence/notes according to the disposition. Its output is aggregate-only. No decisions have been entered, no role was auto-resolved and no production data was modified.

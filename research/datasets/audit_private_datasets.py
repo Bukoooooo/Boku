@@ -9,9 +9,9 @@ import pyarrow.parquet as pq
 from huggingface_hub import HfApi, hf_hub_download
 from dataset_audit_summary import count_delimited_rows, has_record_count, summarize_categorical_values
 try:
-    from research.datasets.upstream_file_integrity import compute_file_digests
+    from research.datasets.upstream_file_integrity import compute_file_digests, gzip_content_sha256
 except ModuleNotFoundError:
-    from upstream_file_integrity import compute_file_digests
+    from upstream_file_integrity import compute_file_digests, gzip_content_sha256
 
 REPO = "Gwizdo/Boku-Datasets"
 OUT = Path("dataset-audit")
@@ -145,6 +145,28 @@ def linguabase_upstream_audit():
                 "expected_size_bytes": upstream_size,
                 "size_matches": upstream_size == actual["size_bytes"] if upstream_size is not None else None,
             }
+        canonical_tsv_content = {}
+        if relative_path.endswith(".tsv.gz"):
+            private_text = gzip_content_sha256(local_path)
+            for version, commit in commits.items():
+                if relative_path not in upstream_maps[version]:
+                    canonical_tsv_content[version] = {"matches": False, "status": "missing_upstream_file"}
+                    continue
+                upstream_local = hf_hub_download(
+                    repo_id=upstream_repo, repo_type="dataset", filename=relative_path,
+                    revision=commit
+                )
+                upstream_text = gzip_content_sha256(upstream_local)
+                content_matches = private_text["uncompressed_sha256"] == upstream_text["uncompressed_sha256"]
+                canonical_tsv_content[version] = {
+                    "matches": content_matches,
+                    "status": "match" if content_matches else "mismatch",
+                    "private_uncompressed_sha256": private_text["uncompressed_sha256"],
+                    "upstream_uncompressed_sha256": upstream_text["uncompressed_sha256"],
+                    "private_uncompressed_size_bytes": private_text["uncompressed_size_bytes"],
+                    "upstream_uncompressed_size_bytes": upstream_text["uncompressed_size_bytes"],
+                    "uncompressed_size_matches": private_text["uncompressed_size_bytes"] == upstream_text["uncompressed_size_bytes"],
+                }
         m0 = version_results["v1.0"]["matches"]
         m1 = version_results["v1.1"]["matches"]
         if m0 is True and m1 is True:
@@ -165,6 +187,7 @@ def linguabase_upstream_audit():
             "v1.0": version_results["v1.0"],
             "v1.1": version_results["v1.1"],
             "version_classification": classification,
+            "canonical_tsv_content": canonical_tsv_content,
         })
 
     from collections import Counter
@@ -181,6 +204,7 @@ def linguabase_upstream_audit():
             "file_sizes_matched": sum(x.get("size_matches") is True for x in rows),
             "file_sizes_mismatched": sum(x.get("size_matches") is False for x in rows),
         }
+    tsv_rows = [x for x in results if x.get("canonical_tsv_content")]
     return {
         "upstream_repository": upstream_repo,
         "upstream_commits": commits,
@@ -191,6 +215,15 @@ def linguabase_upstream_audit():
         "v1_0": version_summary("v1.0"),
         "v1_1": version_summary("v1.1"),
         "version_classification_counts": dict(sorted(classes.items())),
+        "canonical_tsv_files_compared": len(tsv_rows),
+        "canonical_tsv_content_matches": {
+            version: sum(x["canonical_tsv_content"].get(version, {}).get("matches") is True for x in tsv_rows)
+            for version in ("v1.0", "v1.1")
+        },
+        "canonical_tsv_content_mismatches": {
+            version: sum(x["canonical_tsv_content"].get(version, {}).get("matches") is False for x in tsv_rows)
+            for version in ("v1.0", "v1.1")
+        },
         "file_results": results,
         "raw_lexical_data_included": False,
     }

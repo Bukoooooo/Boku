@@ -156,3 +156,44 @@ These are aggregate comparisons of entry and synset payloads, not a linguistic e
 ### Consequence
 
 The 2026 upgrade would affect content connected to a substantial portion of Boku's existing vocabulary even though entry-key coverage is unchanged. Keep 2025 as the authoritative baseline. A 2026 migration would require a Boku-scoped review of the 32 link-set changes and the 1,158 terms with changed linked synset payloads, followed by field-level classification and graph-impact review. No automatic vocabulary or family changes are authorized.
+
+
+## Field-level classification of Boku-scoped changes (2026-12-14)
+
+The aggregate comparison now counts changed structural field paths without emitting source values. Successful tested run [49231403880](https://github.com/Bukoooooo/Boku/actions/runs/49231403880) produced artifact `16724328258`.
+
+### Changed Boku entry payload paths
+
+Across the 251 changed shared Boku entry records:
+- `n.sense`: 175 records
+- `v.sense`: 65 records
+- `a.sense`: 38 records
+- `r.sense`: 9 records
+- POS-bucket-level `a`: 2 records
+- POS-bucket-level `s`: 3 records
+
+Path counts overlap only where a record has multiple changed paths; they are counts of records with a changed path, not counts of changed values. The `a` and `s` entries represent whole POS-bucket differences rather than a more specific nested field path.
+
+### Changed Boku-linked synset payload paths
+
+Across 1,052 changed shared synset records:
+- `wikidata`: 947
+- `example`: 44
+- `members`: 27
+- `definition`: 19
+- `hypernym`: 19
+- `similar`: 16
+- `also`: 8
+- `ili`: 6
+- `entails`: 1
+
+These path counts overlap because one synset can change in multiple fields. The dominant change is in the `wikidata` field; the audit also detects a smaller set of definition, example, membership and relation changes. This is a useful review-priority signal, not a conclusion that all 1,158 affected Boku terms have learner-visible changes. A field-level count does not evaluate the quality or appropriateness of individual changed values.
+
+### Updated migration triage
+
+1. Prioritize the 19 definition-path and 44 example-path changes for linguistic review.
+2. Review the 27 membership changes and relation-path changes (`hypernym`, `similar`, `also`, `entails`) for family/semantic graph impact.
+3. Treat the 947 `wikidata` changes and 6 `ili` changes as external-identifier/provenance review unless downstream Boku behavior depends on them.
+4. Separately review the 32 terms with changed synset link sets and the 5 whole POS-bucket entry changes.
+
+The 2025 snapshot remains the baseline. This audit does not promote the 2026 edition or alter production content.

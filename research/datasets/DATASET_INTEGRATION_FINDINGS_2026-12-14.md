@@ -1,0 +1,96 @@
+# Boku dataset integration findings — 2026-12-14
+
+## Scope and reproducibility
+
+This report records the metadata-only audit of the private Hugging Face mirror `Gwizdo/Boku-Datasets` at revision `7251b0194967b607fb8126efce2d09b7c068e7ca`.
+
+- 8 dataset collections
+- 190 files
+- 6,042,845,469 known bytes (about 5.63 GiB)
+- 133 data-file inspections
+- 111 inspections with a usable structural record/count
+- 0 data-file inspection errors
+- Boku baseline: 10,927 vocabulary entries; 40 curated family groups; 254 unique family words
+
+All generated artifacts contain aggregate counts and structural metadata only. Raw dataset payloads are not committed or uploaded as workflow artifacts.
+
+## Vocabulary and family overlap
+
+Coverage means normalized word-string overlap only. It does not establish semantic equivalence, spelling correctness, part-of-speech agreement, family membership correctness, or licensing permission.
+
+| Dataset view | Unique words | Boku words matched | Boku coverage | Curated family words matched |
+|---|---:|---:|---:|---:|
+| CatVar | 74,097 | 10,514 | 96.22% | 233 / 254 |
+| CatVar prep-verb | 261 | 137 | 1.25% | 0 / 254 |
+| Fixie segmentation | 8,740 | 2,844 | 26.03% | 134 / 254 |
+| Linguabase word families | 1,414,313 | 10,927 | 100.00% | 254 / 254 |
+| Linguabase vocabulary core | 395,225 | 10,829 | 99.10% | 244 / 254 |
+| Linguabase vocabulary full | 1,927,707 | 10,927 | 100.00% | 254 / 254 |
+| MorphoSeg current train/validation/test union | 360,498 | 8,733 | 79.92% | 217 / 254 |
+| MorphoSeg historical val | 28,388 | 426 | 3.90% | 12 / 254 |
+| MorphyNet | 258,466 | 10,342 | 94.65% | 244 / 254 |
+| Open English WordNet | 127,311 | 10,204 | 93.38% | 236 / 254 |
+| UniMorph derivations | 258,466 | 10,342 | 94.65% | 244 / 254 |
+| UniMorph inflection | 578,293 | 9,986 | 91.39% | 209 / 254 |
+| UniMorph segmentation | 575,485 | 9,984 | 91.37% | 209 / 254 |
+
+## Relation-source redundancy
+
+The audit found:
+
+- MorphyNet: 222,639 unique directed relation pairs.
+- UniMorph English derivations: 222,638 unique directed relation pairs.
+- Shared directed pairs: 222,638.
+- MorphyNet-only directed pairs: 1.
+- UniMorph-only directed pairs: 0.
+
+For this snapshot, every unique directed pair in the UniMorph derivations export is also present in MorphyNet. These exports must not be counted as independent sources or added together. The source/license register records this observed redundancy.
+
+Fixie separately states that its segmentation lexicon is derived from MorphyNet. It can provide useful segmentation annotations, but not independent evidence of the underlying derivational relationship.
+
+## MorphoSeg split integrity
+
+The canonical split files are train, validation, and test. The legacy `val` file is explicitly classified as historical and kept separate.
+
+| Split comparison | Shared unique words | Jaccard |
+|---|---:|---:|
+| Current train / current validation | 546 | 0.17% |
+| Current train / current test | 588 | 0.18% |
+| Current validation / current test | 76 | 0.10% |
+| Historical val / current train | 21,828 | 7.39% |
+| Historical val / current validation | 2,757 | 4.45% |
+| Historical val / current test | 2,849 | 4.60% |
+
+The historical validation set has substantial word overlap with current training and must not be used as a clean holdout. The canonical splits also have small non-zero overlap that should be reviewed before evaluation. Shared surface forms may represent duplicate records, homographs, or differing analyses; aggregate overlap alone cannot distinguish these cases.
+
+## Source licensing and provenance controls
+
+The machine-readable register is `research/datasets/source_license_register.json`.
+
+| Collection | License / status | Main control |
+|---|---|---|
+| CatVar | Open Software License 1.1; review required | Also incorporates several named lexical/corpus resources. Review source-specific rights and attribution. |
+| Fixie | CC BY-SA 3.0; review required | Credit Fixie and MorphyNet; share adapted versions alike; derived from MorphyNet. |
+| Etymology-DB | Data CC BY-SA 3.0; code Apache 2.0 | Relationship data is absent from the private mirror; only language-code mappings are present. |
+| Linguabase | CC0 1.0; candidate subject to validation | Preserve provenance as a project practice; do not reconstruct private literary-quote material. |
+| MorphoSeg-English | CC BY-SA 3.0; review required | Attribute both Zenodo source and processed release; share-alike applies. |
+| MorphyNet | CC BY-SA 3.0; review required | Credit MorphyNet, its paper, and underlying Wiktionary source. |
+| Open English WordNet | CC BY 4.0 plus underlying Princeton WordNet terms; review required | Attribute both Princeton WordNet and Open English WordNet; pin exact mirrored release. |
+| UniMorph | CC BY-SA 3.0; review required | Preserve attribution/share-alike; separately verify derivations-export provenance. |
+
+No source is automatically approved for integration by this audit. License compatibility, attribution display, and share-alike obligations must be resolved before redistributing adapted material.
+
+## Unresolved work
+
+1. Pin the exact upstream revision/release for each mirrored collection, especially Open English WordNet.
+2. Obtain the actual Etymology-DB relation export and run its separate normalization/quality audit.
+3. Investigate the single MorphyNet-only derivation pair and the source/label differences hidden by lexical pair matching.
+4. Review MorphoSeg split overlaps at row/analysis level without exporting word lists.
+5. Build a source-aware, POS-aware family candidate queue; keep inflectional forms separate from derivational families.
+6. Validate candidate additions against existing Boku entries, provenance, licensing, and human review requirements.
+
+## CI
+
+The successful baseline audit is GitHub Actions run [#38](https://github.com/Bukoooooo/Boku/actions/runs/49191370976). The directed relation and split-overlap audit is run [#39](https://github.com/Bukoooooo/Boku/actions/runs/49191819784). Later runs add the source/license register checks and the final split-integrity report.
+
+**Safety boundary:** This work is confined to the research branch. It does not modify `main`, the deployed website, or the production vocabulary dataset.

@@ -9,7 +9,7 @@ from validate_family_review_decisions import validate_decisions
 FIELDS = [
     "family_base", "candidate_word", "review_decision", "accepted_family_base",
     "decision_evidence", "reviewer_notes", "override_inflection_flag",
-    "morphology_review_flags", "oewn_pos_status",
+    "morphology_review_flags", "oewn_pos_status", "reviewed_by", "reviewed_at",
 ]
 
 
@@ -24,9 +24,9 @@ class FamilyDecisionValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             group = root / "groups.csv"
-            self.write_csv(group, [{"family_base": "act", "candidate_word": "action", "review_decision": "", "accepted_family_base": "", "decision_evidence": "", "reviewer_notes": "", "override_inflection_flag": "false", "morphology_review_flags": "", "oewn_pos_status": "match"}])
+            self.write_csv(group, [{"family_base": "act", "candidate_word": "action", "review_decision": "", "accepted_family_base": "", "decision_evidence": "", "reviewer_notes": "", "override_inflection_flag": "false", "morphology_review_flags": "", "oewn_pos_status": "match", "reviewed_by": "tester", "reviewed_at": "2026-12-14T02:00:00Z"}])
             decisions = root / "decisions.csv"
-            self.write_csv(decisions, [{"family_base": "act", "candidate_word": "action", "review_decision": "accept_derivational", "accepted_family_base": "act", "decision_evidence": "Noun derived from verb with documented suffix", "reviewer_notes": "", "override_inflection_flag": "false", "morphology_review_flags": "", "oewn_pos_status": "match"}])
+            self.write_csv(decisions, [{"family_base": "act", "candidate_word": "action", "review_decision": "accept_derivational", "accepted_family_base": "act", "decision_evidence": "Noun derived from verb with documented suffix", "reviewer_notes": "", "override_inflection_flag": "false", "morphology_review_flags": "", "oewn_pos_status": "match", "reviewed_by": "tester", "reviewed_at": "2026-12-14T02:00:00Z"}])
             summary = validate_decisions(decisions, group)
             self.assertEqual(summary["error_count"], 0)
 
@@ -51,7 +51,7 @@ class FamilyDecisionValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             group = root / "groups.csv"
-            row = {"family_base": "act", "candidate_word": "active", "review_decision": "", "accepted_family_base": "", "decision_evidence": "", "reviewer_notes": "", "override_inflection_flag": "false", "morphology_review_flags": "", "oewn_pos_status": "mismatch"}
+            row = {"family_base": "act", "candidate_word": "active", "review_decision": "", "accepted_family_base": "", "decision_evidence": "", "reviewer_notes": "", "override_inflection_flag": "false", "morphology_review_flags": "", "oewn_pos_status": "mismatch", "reviewed_by": "tester", "reviewed_at": "2026-12-14T02:00:00Z"}
             self.write_csv(group, [row])
             decisions = root / "decisions.csv"
             row.update({"review_decision": "accept_derivational", "accepted_family_base": "act", "decision_evidence": "Adjective formed from verb"})

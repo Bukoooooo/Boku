@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install private dataset download client
-        run: python -m pip install --disable-pip-version-check huggingface_hub
+        run: python -m pip install --disable-pip-version-check huggingface_hub pyarrow
       - name: Download pinned MorphyNet source and build review queue
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
@@ -44,6 +44,23 @@ jobs:
           PY
           )
           python research/datasets/morphynet_family_queue.py --source "$MORPHYNET_SOURCE"
+      - name: Download Linguabase core and rank candidates
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          LINGUABASE_CORE=$(python - <<'PY'
+          import os
+          from huggingface_hub import hf_hub_download
+          print(hf_hub_download(
+              repo_id="Gwizdo/Boku-Datasets",
+              repo_type="dataset",
+              filename="Linguabase/vocabulary/vocabulary.core.parquet",
+              revision="7251b0194967b607fb8126efce2d09b7c068e7ca",
+              token=os.environ["HF_TOKEN"],
+          ))
+          PY
+          )
+          python research/datasets/rank_morphynet_candidates.py --core-parquet "$LINGUABASE_CORE"
       - name: Publish aggregate summary to job log
         run: |
           python - <<'PY'
@@ -65,6 +82,14 @@ jobs:
               "",
               "The full attributed review queue is retained in the workflow artifact, not printed in logs.",
           ]
+          priority = json.loads(Path("dataset-audit/morphynet-priority-summary.json").read_text(encoding="utf-8"))
+          lines.extend([
+              f"- Linguabase core matches (weak familiarity signal): {priority['linguabase_core_matches']:,} ({priority['linguabase_core_match_pct']}%)",
+              f"- Existing Boku family-link priority: {priority['priority_band_counts'].get('existing_boku_family_link', 0):,}",
+              f"- Linguabase-core discovery priority: {priority['priority_band_counts'].get('linguabase_core_discovery', 0):,}",
+              f"- Outside-core discovery priority: {priority['priority_band_counts'].get('outside_core_discovery', 0):,}",
+              "- Linguabase core is a weak discovery signal, not a correctness label.",
+          ])
           with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
               out.write("\n".join(lines) + "\n")
           PY
@@ -76,5 +101,7 @@ jobs:
             dataset-audit/morphynet-family-review-queue.csv
             dataset-audit/morphynet-family-review-summary.json
             dataset-audit/morphynet-unique-candidate-index.csv
+            dataset-audit/morphynet-prioritized-candidates.csv
+            dataset-audit/morphynet-priority-summary.json
           retention-days: 14
           if-no-files-found: error

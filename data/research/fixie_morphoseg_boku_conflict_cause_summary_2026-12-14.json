@@ -3,7 +3,6 @@
   "generated_on": "2026-12-14",
   "status": "provisional_review_routing_only",
   "boku_three_source_review_queue_rows": 578,
-  "boku_three_source_true_conflict_rows": 563,
   "boku_three_source_role_metadata_incomplete_rows": 15,
   "cause_counts": {
     "hyphen_marker_only": 1,
@@ -54,5 +53,7 @@
       "5_vs_4": 1,
       "4_vs_2": 1
     }
-  }
+  },
+  "boku_three_source_non_metadata_review_rows": 563,
+  "boku_three_source_partial_role_in_non_metadata_cases": 2
 }

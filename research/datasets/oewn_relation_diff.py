@@ -44,11 +44,42 @@ def _sense_records(entries):
                     result[sid]=sense
     return result
 
+SYNSET_INVERSES={
+ "hypernym":"hyponym","hyponym":"hypernym",
+ "instance_hypernym":"instance_hyponym","instance_hyponym":"instance_hypernym",
+ "causes":"is_caused_by","is_caused_by":"causes",
+ "entails":"is_entailed_by","is_entailed_by":"entails",
+ "domain_region":"has_domain_region","has_domain_region":"domain_region",
+ "domain_topic":"has_domain_topic","has_domain_topic":"domain_topic",
+ "exemplifies":"is_exemplified_by","is_exemplified_by":"exemplifies",
+ "mero_member":"holo_member","holo_member":"mero_member",
+ "mero_part":"holo_part","holo_part":"mero_part",
+ "mero_substance":"holo_substance","holo_substance":"mero_substance",
+ "attribute":"attribute","similar":"similar",
+}
+SENSE_INVERSES={
+ "domain_region":"has_domain_region","has_domain_region":"domain_region",
+ "domain_topic":"has_domain_topic","has_domain_topic":"domain_topic",
+ "antonym":"antonym","also":"also","derivation":"derivation","similar":"similar",
+ "exemplifies":"is_exemplified_by","is_exemplified_by":"exemplifies",
+}
+
+def _expand_inverse(graph, inverse_map, valid_targets):
+    edges=set(graph["edges"])
+    for source,rel,target in tuple(edges):
+        inverse=inverse_map.get(rel)
+        if inverse and target in valid_targets:
+            edges.add((target,inverse,source))
+    graph["edges"]=edges
+    graph["per_type"]=Counter(rel for _,rel,_ in edges)
+
 def extract_graphs(entries,synsets):
-    return {
-      "synset":_edges(synsets,SYNSET_RELATIONS,"synset"),
-      "sense":_edges(_sense_records(entries),SENSE_RELATIONS,"sense"),
-    }
+    senses=_sense_records(entries)
+    synset_graph=_edges(synsets,SYNSET_RELATIONS,"synset")
+    sense_graph=_edges(senses,SENSE_RELATIONS,"sense")
+    _expand_inverse(synset_graph,SYNSET_INVERSES,set(synsets))
+    _expand_inverse(sense_graph,SENSE_INVERSES,set(senses))
+    return {"synset":synset_graph,"sense":sense_graph}
 
 def _hash(value):
     return hashlib.sha256(value.encode("utf-8")).hexdigest()

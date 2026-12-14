@@ -20,6 +20,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 - Inventory and first-pass structural inspection of all eight private dataset collections.
 - Documentation and licence review, including the CatVar OSL 1.1 distinction and the separate data/code licences for Etymology-DB.
 - Etymology-DB source and interpretation audit completed (2026-12-15): rechecked the exact pinned upstream README and Apache 2.0 code-licence file, confirmed the separate CC BY-SA 3.0 data declaration, documented the publisher's no-systematic-validation caveat and mixed historical/morphological/structural relation taxonomy, and checked the Boku adapter's review-only safeguards. No row-level decisions or rights clearance were made. See `docs/ETYMOLOGY_DB_SOURCE_AND_INTERPRETATION_AUDIT_2026-12-15.md`.
+- Etymology-DB identifier failure-mode audit completed (2026-12-15): verified the pinned UUIDv5/Base64url algorithm against upstream `elements.py` and reproduced the documented diacritic-sensitive orphan-ID example from upstream issue #15. This narrows LEX-01 triage but does not quantify affected Boku rows or authorize normalization; exact IDs remain unchanged and review-only. See `docs/ETYMOLOGY_DB_IDENTIFIER_DIACRITIC_AUDIT_2026-12-15.md`.
 - Parquet/JSON/CSV/TSV schema and record-count audit, including corrected UniMorph header handling.
 - Boku vocabulary and curated-family lexical coverage comparison across the datasets.
 

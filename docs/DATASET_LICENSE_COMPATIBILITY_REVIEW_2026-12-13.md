@@ -186,3 +186,7 @@ MorphyNet's paper explicitly uses CogNet as cognacy evidence for derivation enri
 ## CogNet v2 upstream PanLex / UKC source chain (2026-12-14)
 
 CogNet v2 uses UKC and PanLex as input lexical databases and about 500,000 additional words from PanLex. PanLex's official database licence is CC BY-NC-SA 4.0 and requires written permission for commercial use. UKC was built from human-curated wordnets and Wiktionaries converted into wordnets; its current acknowledgements list many source projects. CogNet also uses Etymological WordNet and Wiktionary as direct etymological evidence. The exact historical source snapshots and per-row provenance are not available in the reviewed materials. This adds an upstream rights/authority question beyond CogNet's own CC BY-NC-SA 4.0 declaration. LIC-15 remains open; no source status is upgraded.
+
+## UKC 2023 English catalogue cross-check (2026-12-14)
+
+The LiveLanguage catalogue's English UKC Lexicon record (created/updated 2023-04-17) declares CC BY-NC-SA and lists Wiktionary 2022.01, CogNet 2.1, MorphyNet 2.0, Princeton WordNet 2.1, KinDiv and UniMet as provenance. The current UKC About page lists many more upstream wordnet and lexical-resource projects. This confirms a later UKC English release is a multi-source NC-SA resource, but it is not the 2021 UKC snapshot used by CogNet v2. Do not use the 2023 record as a proxy for the historical snapshot. The exact 2021 UKC licence and source-to-record mapping remain open under LIC-15.

@@ -6,6 +6,7 @@ import argparse
 import csv
 import json
 import re
+from datetime import datetime
 from collections import Counter
 from pathlib import Path
 
@@ -75,6 +76,10 @@ def validate(queue_path: Path, decisions_path: Path) -> dict:
             raise ValueError("Completed decision is missing reviewer_id")
         if not UTC_PATTERN.fullmatch(timestamp):
             raise ValueError("Completed decision requires a strict UTC timestamp ending in Z")
+        try:
+            datetime.strptime(timestamp, "%Y-%m-%dT%H:%M:%SZ")
+        except ValueError as exc:
+            raise ValueError("Completed decision timestamp is not a valid UTC date-time") from exc
         if not rationale:
             raise ValueError("Completed decision is missing evidence_or_rationale")
         decision_counts[decision] += 1

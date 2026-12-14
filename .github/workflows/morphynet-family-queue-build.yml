@@ -152,6 +152,7 @@ jobs:
               "- Linguabase core is a weak discovery signal, not a correctness label.",
               f"- Curated family groups with candidate links: {group_index['family_group_count']:,}",
               f"- Candidate-to-family memberships: {group_index['candidate_family_memberships']:,}",
+              f"- Family-scoped strict shortlist eligibility: {group_index['strict_shortlist_eligible']:,}",
               f"- Human review template rows: {review_template['template_rows']:,}",
               f"- Strict OEWN-confirmed family shortlist rows: {priority_template['template_rows']:,}",
               f"- Priority rows with OEWN candidate definitions: {definition_context['rows_with_candidate_definitions']:,}",

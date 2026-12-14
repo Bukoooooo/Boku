@@ -89,6 +89,8 @@ The 34 conflicts have been separated into review routes, without deciding which 
 
 The labels are routing aids only. The suffix and root cases may reflect spelling/allomorph conventions; the depth cases may reflect different granularity; the underscore cases preserve source-specific tokens. All 34 remain `needs_review`.
 
+A second evidence pass has assigned provisional dispositions to all 34 forms: 10 source-coverage gaps, 4 likely surface/allomorph conventions, 2 likely source-form anomalies (`employment`, `unemployment`), 4 unresolved underscore encodings, and 14 segmentation-depth, prefix-analysis, or inflection/nominalization cases. The per-word evidence and rationale are stored in `data/research/fixie_morphoseg_curated_family_review_dispositions_2026-12-14.json`. These dispositions do not approve edges.
+
 ## Independent lexical evidence for priority differences
 
 External references help resolve several of the 8 role-agreement / underlying-form differences:

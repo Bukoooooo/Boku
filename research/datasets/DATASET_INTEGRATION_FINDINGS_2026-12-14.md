@@ -48,6 +48,17 @@ For this snapshot, every unique directed pair in the UniMorph derivations export
 
 Fixie separately states that its segmentation lexicon is derived from MorphyNet. It can provide useful segmentation annotations, but not independent evidence of the underlying derivational relationship.
 
+### Exact directed-pair difference handoff
+
+The one MorphyNet-only directed pair has now been isolated into a private, human-readable review packet. The comparison remains 222,638 shared directed pairs, one MorphyNet-only pair, and zero UniMorph-only pairs. The private packet preserves the source/target forms, original POS/affix analyses, source row locators, and source-record hashes; the public artifact remains hash/aggregate-only.
+
+- Canonical private packet: [MorphyNet-UniMorph difference review v2](https://huggingface.co/datasets/Gwizdo/Boku-Datasets/blob/research-relation-lineage-review-2026-12-14/review-queues/morphynet-unimorph-difference-review-2026-12-14-v2.json)
+- Private packet SHA-256: `4c355f86d4f3bbe7527d0c8630b1568df6d13a26bb739dd542502f7bce3b26ea`
+- JSON re-download validation: passed in workflow [49251070522](https://github.com/Bukoooooo/Boku/actions/runs/49251070522).
+- Aggregate artifact: [relation-lineage audit](https://github.com/Bukoooooo/Boku/actions/runs/49251070522/artifacts/16734120504).
+
+The earlier unversioned private packet path is superseded; use v2. No source is treated as an independent vote, and the one pair remains `needs_review` with no decision.
+
 ## MorphoSeg split integrity
 
 The canonical split files are train, validation, and test. The legacy `val` file is explicitly classified as historical and kept separate.

@@ -285,6 +285,176 @@ def crosscheck_morphynet_relations(
 
 
 
+def build_family_group_index_from_relations(
+    queue_path: Path,
+    oewn_pos_map: dict[str, set[str]],
+    derivation_pairs: set[tuple[str, str]],
+    output_path: Path,
+) -> dict:
+    """Build family-specific rows directly from relation edges, avoiding cross-family evidence mixing."""
+    grouped = {}
+    pos_map = {"N": {"n"}, "V": {"v"}, "J": {"a", "s"}, "R": {"r"}}
+    with queue_path.open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            candidate = norm(row.get("candidate_word", ""))
+            if not candidate:
+                continue
+            source = norm(row.get("source_word", "").replace("_", " "))
+            target = norm(row.get("target_word", "").replace("_", " "))
+            pair_match = (source, target) in derivation_pairs or (target, source) in derivation_pairs
+            for base in (x for x in row.get("anchor_family_bases", "").split(";") if x):
+                key = (base.casefold(), candidate)
+                item = grouped.setdefault(key, {
+                    "family_base": base,
+                    "candidate_word": row.get("candidate_word", ""),
+                    "review_status": row.get("review_status", ""),
+                    "source_pos": set(),
+                    "target_pos": set(),
+                    "candidate_pos": set(),
+                    "affix_types": set(),
+                    "morphemes": set(),
+                    "relation_directions": set(),
+                    "anchor_statuses": set(),
+                    "anchor_words": set(),
+                    "source_words": set(),
+                    "target_words": set(),
+                    "morphology_flags": set(),
+                    "morphology_notes": set(),
+                    "relation_evidence": [],
+                    "relation_count": 0,
+                    "oewn_derivation_match_relation_count": 0,
+                    "oewn_matched_anchor_words": set(),
+                })
+                item["source_pos"].update(x for x in row.get("source_pos", "").split(";") if x)
+                item["target_pos"].update(x for x in row.get("target_pos", "").split(";") if x)
+                if row.get("candidate_pos"):
+                    item["candidate_pos"].add(row["candidate_pos"])
+                if row.get("affix_type"):
+                    item["affix_types"].add(row["affix_type"])
+                if row.get("morpheme"):
+                    item["morphemes"].add(row["morpheme"])
+                if row.get("relation_direction"):
+                    item["relation_directions"].add(row["relation_direction"])
+                if row.get("anchor_status"):
+                    item["anchor_statuses"].add(row["anchor_status"])
+                if row.get("known_anchor"):
+                    item["anchor_words"].add(row["known_anchor"])
+                    if pair_match:
+                        item["oewn_matched_anchor_words"].add(row["known_anchor"])
+                if row.get("source_word"):
+                    item["source_words"].add(row["source_word"])
+                if row.get("target_word"):
+                    item["target_words"].add(row["target_word"])
+                if row.get("morphology_review_flag"):
+                    item["morphology_flags"].add(row["morphology_review_flag"])
+                if row.get("morphology_review_note"):
+                    item["morphology_notes"].add(row["morphology_review_note"])
+                item["relation_count"] += 1
+                if pair_match:
+                    item["oewn_derivation_match_relation_count"] += 1
+                item["relation_evidence"].append({
+                    "source_word": row.get("source_word", ""),
+                    "target_word": row.get("target_word", ""),
+                    "source_pos": row.get("source_pos", ""),
+                    "target_pos": row.get("target_pos", ""),
+                    "candidate_pos": row.get("candidate_pos", ""),
+                    "morpheme": row.get("morpheme", ""),
+                    "affix_type": row.get("affix_type", ""),
+                    "relation_direction": row.get("relation_direction", ""),
+                    "known_anchor": row.get("known_anchor", ""),
+                    "oewn_derivation_pair_match": "yes" if pair_match else "no",
+                })
+
+    rows = []
+    group_counts = {}
+    for (_, candidate), item in grouped.items():
+        oewn_pos = oewn_pos_map.get(candidate, set())
+        expected = set().union(*(pos_map.get(pos, set()) for pos in item["candidate_pos"])) if item["candidate_pos"] else set()
+        if candidate not in oewn_pos_map:
+            pos_status = "no_oewn_headword"
+        elif not expected:
+            pos_status = "not_comparable"
+        elif expected.issubset(oewn_pos):
+            pos_status = "match"
+        elif expected.intersection(oewn_pos):
+            pos_status = "partial_match"
+        else:
+            pos_status = "mismatch"
+        morphology_flags = item["morphology_flags"] or {"unknown_morphology_status"}
+        base = item["family_base"]
+        status_counts = group_counts.setdefault(base, Counter())
+        status_counts[item["review_status"]] += 1
+        rows.append({
+            "family_base": base,
+            "candidate_word": item["candidate_word"],
+            "review_status": item["review_status"],
+            "relation_count": str(item["relation_count"]),
+            "known_anchor_count": str(len(item["anchor_words"])),
+            "known_anchor_words": ";".join(sorted(item["anchor_words"])),
+            "source_words": ";".join(sorted(item["source_words"])),
+            "target_words": ";".join(sorted(item["target_words"])),
+            "source_pos_values": ";".join(sorted(item["source_pos"])),
+            "target_pos_values": ";".join(sorted(item["target_pos"])),
+            "candidate_pos_values": ";".join(sorted(item["candidate_pos"])),
+            "affix_types": ";".join(sorted(item["affix_types"])),
+            "morphemes": ";".join(sorted(item["morphemes"])),
+            "relation_directions": ";".join(sorted(item["relation_directions"])),
+            "anchor_statuses": ";".join(sorted(item["anchor_statuses"])),
+            "morphology_review_flags": ";".join(sorted(morphology_flags)),
+            "morphology_review_notes": " | ".join(sorted(x for x in item["morphology_notes"] if x)),
+            "oewn_headword_match": "yes" if candidate in oewn_pos_map else "no",
+            "oewn_pos_values": ";".join(sorted(oewn_pos)),
+            "oewn_pos_status": pos_status,
+            "oewn_derivation_curated_family_match": "yes" if item["oewn_derivation_match_relation_count"] else "no",
+            "oewn_derivation_matched_family_bases": base if item["oewn_derivation_match_relation_count"] else "",
+            "oewn_derivation_matched_anchor_words": ";".join(sorted(item["oewn_matched_anchor_words"])),
+            "oewn_derivation_match_relation_count": str(item["oewn_derivation_match_relation_count"]),
+            "morphynet_relation_evidence": json.dumps(item["relation_evidence"], ensure_ascii=False),
+            "source_name": SOURCE_NAME,
+            "source_license": SOURCE_LICENSE,
+            "source_url": SOURCE_URL,
+            "source_citation": SOURCE_CITATION,
+        })
+    rows.sort(key=lambda row: (
+        row["family_base"].casefold(),
+        0 if row["review_status"] == "already_in_vocabulary_family_review" else 1,
+        norm(row["candidate_word"]),
+    ))
+    fields = list(rows[0].keys()) if rows else [
+        "family_base", "candidate_word", "review_status", "relation_count",
+        "known_anchor_count", "known_anchor_words", "source_words", "target_words",
+        "source_pos_values", "target_pos_values", "candidate_pos_values",
+        "affix_types", "morphemes", "relation_directions", "anchor_statuses",
+        "morphology_review_flags", "morphology_review_notes", "oewn_headword_match",
+        "oewn_pos_values", "oewn_pos_status", "oewn_derivation_curated_family_match",
+        "oewn_derivation_matched_family_bases", "oewn_derivation_matched_anchor_words",
+        "oewn_derivation_match_relation_count", "morphynet_relation_evidence",
+        "source_name", "source_license", "source_url", "source_citation",
+    ]
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+    return {
+        "family_group_count": len(group_counts),
+        "candidate_family_memberships": len(rows),
+        "candidate_memberships_by_family": {
+            base: dict(sorted(counts.items()))
+            for base, counts in sorted(group_counts.items())
+        },
+        "direct_oewn_derivation_matches": sum(
+            row["oewn_derivation_curated_family_match"] == "yes" for row in rows
+        ),
+        "strict_pos_matches": sum(row["oewn_pos_status"] == "match" for row in rows),
+        "morphology_flags_by_family_membership": dict(sorted(Counter(
+            flag for row in rows for flag in row["morphology_review_flags"].split(";") if flag
+        ).items())),
+        "evidence_scope": "All relation evidence and POS/morphology signals are restricted to the exact candidate/family-base pair.",
+    }
+
+
+
 def inspect_oewn_schema(directory: Path) -> dict:
     """Summarize JSON structure without exposing raw lexical entries in logs."""
     top_level_types = Counter()

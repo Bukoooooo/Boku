@@ -29,7 +29,7 @@ class MorphoSegAuditTests(unittest.TestCase):
         self.assertEqual(len(matched), 1)
         self.assertEqual(matched[0]["raw_record"]["segments"], ["beauti", "ful", "ly"])
         self.assertEqual(matched[0]["assertion_kind"], "segmentation")
-        self.assertIn("not proof", matched[0]["warning"])
+        self.assertIn("does not establish", matched[0]["review_notes"][0])
         self.assertEqual(ambiguous, [])
         self.assertFalse(summary["policy"]["production_approved"])
 

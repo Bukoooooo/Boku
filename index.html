@@ -2787,24 +2787,24 @@ body.browse-view-active .header-search-row{display:none!important}
  <div id="wordHistoryList" class="word-history-list"><p class="word-history-empty">Words you open will appear here, newest first.</p></div><div class="word-history-actions"><button type="button" id="toggleWordHistory" class="hidden">Show all history</button></div>
 </section>
 </div></div><section id="wordBrowsePanel" class="word-browse-panel desktop-browse-root hidden" aria-label="Browse dictionary">
- <section id="wordToolbar" class="desktop-browse-toolbar hidden" aria-label="Browse search controls">
-  <div id="wordSearchField" class="desktop-browse-search">
+ <section id="wordToolbar" class="desktop-browse-toolbar toolbar separated hidden" aria-label="Browse search controls">
+  <div id="wordSearchField" class="desktop-browse-search browse-search-section">
    <div class="desktop-browse-search-copy"><span class="desktop-browse-eyebrow">THE DICTIONARY</span><h2 id="browseTitle">Explore the words</h2><p>Search the dictionary or browse alphabetically.</p></div>
-   <div class="desktop-browse-search-controls">
+   <div class="desktop-browse-search-controls browse-search-combined">
     <label class="desktop-browse-searchbox" for="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search any word..." autocomplete="off" enterkeyhint="search" aria-label="Search dictionary words"></label>
     <label class="desktop-browse-filter"><span>Collection</span><select id="filter" aria-label="Filter dictionary words"><option value="all">All words</option><option value="favorites">★ Favorites</option><option value="1">Foundations</option><option value="2">Everyday</option><option value="3">Challenging</option><option value="4">Advanced</option><option value="5">Expert</option><option value="custom">My added words</option></select></label>
    </div>
-   <nav id="browseAlphabet" class="desktop-browse-alphabet" aria-label="Browse by first letter"></nav>
+   <nav id="browseAlphabet" class="desktop-browse-alphabet browse-alphabet" aria-label="Browse by first letter"></nav>
   </div>
  </section>
- <div class="desktop-browse-selection">
+ <div class="desktop-browse-selection browse-create-list-area">
   <div class="desktop-browse-selection-copy"><strong>Build a word collection</strong><span><b id="collectionSelectionCount">0</b> selected</span></div>
-  <div class="desktop-browse-selection-actions"><button type="button" id="collectionSelectPage">Select this page</button><button type="button" id="collectionClearSelection">Clear selection</button><button type="button" id="collectionAddSelected" class="primary" disabled>Create collection</button></div>
+  <div class="desktop-browse-selection-actions browse-selection-tools"><button type="button" id="collectionSelectPage">Select this page</button><button type="button" id="collectionClearSelection">Clear selection</button><button type="button" id="collectionAddSelected" class="primary" disabled>Create collection</button></div>
  </div>
  <div class="desktop-browse-results-heading"><p id="summary" aria-live="polite">Loading dictionary words…</p><span class="desktop-browse-results-label">WORDCARDS</span></div>
  <select id="wireframeCategory" class="hidden" aria-hidden="true" tabindex="-1"><option value="all">All vocabulary</option><option value="1">Foundations</option><option value="2">Everyday</option><option value="3">Challenging</option><option value="4">Advanced</option><option value="5">Expert</option><option value="favorites">Favorites</option><option value="custom">My added words</option></select>
- <div id="wordList" class="desktop-browse-results" aria-live="polite"></div>
- <nav id="wordPagination" class="desktop-browse-pagination" aria-label="Dictionary pages"><button id="prevPage" type="button">← Previous</button><span id="pageInfo" aria-live="polite">Page 1 of 1</span><button id="nextPage" type="button">Next →</button></nav>
+ <div id="wordList" class="desktop-browse-results browse-word-grid" aria-live="polite"></div>
+ <nav id="wordPagination" class="desktop-browse-pagination browse-pagination pagination" aria-label="Dictionary pages"><button id="prevPage" type="button">← Previous</button><span id="pageInfo" aria-live="polite">Page 1 of 1</span><button id="nextPage" type="button">Next →</button></nav>
 </section>
 <section id="topicsSection" class="hidden">
  <div class="lesson-panel topic-explorer">
@@ -5574,8 +5574,6 @@ function bindWordCardActions(container){
  });
 }
 $('wireframeCategory').onchange=()=>{$('filter').value=$('wireframeCategory').value;currentPage=0;render();};
-$('prevPage').onclick=()=>{if(currentPage>0){currentPage--;render();$('wordSection').scrollIntoView({behavior:'smooth',block:'start'})}};
-$('nextPage').onclick=()=>{currentPage++;render();$('wordSection').scrollIntoView({behavior:'smooth',block:'start'})};
 function check(id,card){
  const w=resolveWordRecord(id);
  const scope=card||document;

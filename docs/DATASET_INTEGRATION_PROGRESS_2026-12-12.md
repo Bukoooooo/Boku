@@ -22,6 +22,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 - Parquet/JSON/CSV/TSV schema and record-count audit, including corrected UniMorph header handling.
 - Boku vocabulary and curated-family lexical coverage comparison across the datasets.
 
+- Improved OEWN review-context enrichment to retain synset IDs, member sense keys and lemmas alongside each gloss, with regression tests wired into the MorphyNet review workflow. This improves traceability but does not automatically choose the correct sense or establish semantic derivation; human sense selection remains mandatory. The new test has not yet been verified by a completed workflow run.
 - Added a human semantic/morphological review protocol for the 93-row sense-POS no-conflict shortlist. It explicitly separates derivation from inflection, requires sense-specific semantic continuity and direction evidence, treats MorphyNet/UniMorph duplicate edges as non-independent, and keeps rights clearance and product approval as separate gates. No decisions were made and no data were imported. See `docs/MORPHYNET_FAMILY_SEMANTIC_REVIEW_PROTOCOL_2026-12-14.md`.
 
 - MorphyNet/UniMorph derivation reconciliation: 222,638 exact directed pairs and matching normalized POS/affix analyses.

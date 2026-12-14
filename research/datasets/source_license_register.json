@@ -42,6 +42,36 @@
         "files_compared": 3,
         "files_matched": 3,
         "files_mismatched": 0
+      },
+      "zenodo_record": {
+        "doi": "10.5281/zenodo.24264741",
+        "record_id": 24264741,
+        "version": "1.0",
+        "publication_date": "2026-11-15",
+        "license": "CC BY-SA 3.0",
+        "files": [
+          {
+            "key": "fixie-morpheme-segmentations.csv",
+            "size_bytes": 434767,
+            "md5": "1dd013695c252a271b922484c2fd3eb1"
+          },
+          {
+            "key": "fixie-morpheme-affixes.csv",
+            "size_bytes": 11164,
+            "md5": "d98ab2ab918beee32d2604007f121ce8"
+          },
+          {
+            "key": "morphology-lexicon.json",
+            "size_bytes": 706547,
+            "md5": "3dad8b302c21becba4d0f39bf6c74db4"
+          },
+          {
+            "key": "README.md",
+            "size_bytes": 3453,
+            "md5": "f34103b15a19f90cf85b194a4e5e759d"
+          }
+        ],
+        "verification_note": "All four Zenodo files expose publisher MD5 checksums and sizes. Three source data files in the pinned Hugging Face release and private mirror were already byte-verified; a direct Zenodo-to-Hugging-Face byte comparison is being run separately."
       }
     },
     "Etymology-DB": {
@@ -124,7 +154,8 @@
         "MorphyNet derivation enrichment uses CogNet cognate pairs. CogNet v2.0 declares CC BY-NC-SA 4.0; this creates a potential non-commercial restriction on enriched derivation rows.",
         "The exact CogNet release used by the MorphyNet build is not proven; the pinned v2.0 archive is a strong historical candidate, not a definitive build input.",
         "The English derivation file has no documented per-row enrichment/source marker. Do not include it in Boku until the licensing scope and the app's non-commercial status are clarified; commercial use is not cleared.",
-        "The MorphyNet inflection file uses a separate inflection-enrichment method; the CogNet dependency described in the paper concerns derivation enrichment."
+        "The MorphyNet inflection file uses a separate inflection-enrichment method; the CogNet dependency described in the paper concerns derivation enrichment.",
+        "MorphyNet's derivation enrichment uses CogNet cognate evidence; CogNet is separately licensed CC BY-NC-SA 4.0. The exact historical CogNet release is not proven, but v2.0 is a strong historical candidate. Do not assume MorphyNet's top-level CC BY-SA 3.0 notice clears the CogNet-enriched component."
       ],
       "integration_status": "review_required",
       "redundancy_warning": "In the 2026-12-14 private snapshot audit, all 222,638 unique directed pairs in UniMorph's English derivations export were present in MorphyNet; MorphyNet had one additional unique directed pair. Treat as non-independent exports and never add their counts together.",
@@ -143,7 +174,20 @@
           "exact_historical_release_used_by_morphynet": "not proven; v2.0 is a strong historical candidate because its 8.1 million-pair scale matches the paper"
         }
       },
-      "public_distribution_gate": "Do not import the English derivation file into Boku until the CogNet CC BY-NC-SA 4.0 compatibility and Boku's non-commercial status are reviewed. Non-commercial use may be possible under CogNet terms; commercial use is not cleared. The six-column derivation file has no documented per-row enrichment/source marker, so affected rows cannot currently be isolated."
+      "public_distribution_gate": "Do not import the English derivation file into Boku until the CogNet CC BY-NC-SA 4.0 compatibility and Boku's non-commercial status are reviewed. Non-commercial use may be possible under CogNet terms; commercial use is not cleared. The six-column derivation file has no documented per-row enrichment/source marker, so affected rows cannot currently be isolated.",
+      "cognet_dependency": {
+        "version": "v2.0",
+        "upstream": "https://github.com/kbatsuren/CogNet",
+        "historical_candidate_commit": "819c3aeb373ec66621a7ea6b74ff082a91d8b03a",
+        "current_reference_commit": "1601560b85a27bd42f1b463ccb9a2e4d2cab41d1",
+        "archive_path": "CogNet-v2.0.zip",
+        "archive_git_blob_sha": "b09638b53749e78a643859e8aad63eb7970efe3d",
+        "archive_size_bytes": 47162529,
+        "license": "CC BY-NC-SA 4.0",
+        "evidence": "MorphyNet's 2021 paper cites CogNet and reports 3% English derivation enrichment. CogNet v2.0 is a strong historical candidate because it contains 8.1 million cognate pairs and the pinned archive predates the MorphyNet release; however, the MorphyNet paper does not explicitly identify the exact CogNet release/build input.",
+        "row_level_source_flag_available": false,
+        "integration_gate": "Do not import the English derivation file into public or commercial Boku outputs until CogNet compatibility and Boku's non-commercial status are reviewed. The six-column derivation rows do not expose a documented per-row CogNet enrichment marker, so affected rows cannot currently be isolated."
+      }
     },
     "Open-English-WordNet": {
       "license": "CC BY 4.0, with underlying Princeton WordNet license terms",

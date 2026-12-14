@@ -97,3 +97,13 @@ Sources:
 - LiveLanguage English UKC Lexicon (2023-04-17): https://datascientiafoundation.github.io/LiveLanguage/datasets/eng-ukc-lexicon-/
 - UKC current About page and source acknowledgements: https://ukc.datascientia.eu/about
 - UKC homepage notice about fine-grained provenance from October 2023: https://ukc.datascientia.eu/
+
+
+## PanLex contribution-count discrepancy within the CogNet v2 paper (2026-12-14)
+
+The CogNet v2 paper gives two different approximate PanLex contribution counts:
+
+- Section 5 says about **500,000 additional words** were retrieved from PanLex and aligned with UKC concepts, bringing the input vocabulary to about 2.5 million words.
+- Section 10 says CogNet v2 extended its input lexical database by about **800,000 words** retrieved from PanLex.
+
+The paper does not explain in the reviewed text whether these numbers refer to different stages (for example, raw PanLex candidates versus aligned/retained additions), different snapshots, or an editorial inconsistency. Do not treat either figure as the exact number of PanLex records in CogNet v2. The source-to-record mapping and exact PanLex snapshot remain unavailable. This discrepancy is recorded in LIC-15 and must be resolved from the original CogNet build materials or author clarification.

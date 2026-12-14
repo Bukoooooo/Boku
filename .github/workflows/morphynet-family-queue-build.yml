@@ -13,6 +13,8 @@ on:
       - "research/datasets/enrich_family_review_definitions.py"
       - "research/datasets/family_review_decision_schema.json"
       - "research/datasets/MORPHYNET_FAMILY_QUEUE_SPEC_2026-12-14.md"
+      - "research/datasets/publish_private_morphynet_review_queue.py"
+      - "research/datasets/test_publish_private_morphynet_review_queue.py"
       - "vocabulary.json"
       - "word-families.json"
       - ".github/workflows/morphynet-family-queue-build.yml"
@@ -32,6 +34,8 @@ jobs:
           python-version: "3.12"
       - name: Install private dataset download client
         run: python -m pip install --disable-pip-version-check huggingface_hub pyarrow
+      - name: Test private review packet builder
+        run: python -m unittest research.datasets.test_publish_private_morphynet_review_queue -v
       - name: Download pinned MorphyNet source and build review queue
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
@@ -111,6 +115,10 @@ jobs:
             --output dataset-audit/family-review-priority-shortlist.csv \
             --summary dataset-audit/family-review-priority-shortlist-summary.json
           python research/datasets/enrich_family_review_definitions.py --oewn-dir dataset-audit/oewn
+      - name: Publish raw review materials to private Hugging Face repository
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python research/datasets/publish_private_morphynet_review_queue.py
       - name: Publish aggregate summary to job log
         run: |
           python - <<'PY'
@@ -130,7 +138,7 @@ jobs:
               "- Automatic import: disabled",
               "- Production files modified: no",
               "",
-              "The full attributed review queue is retained in the workflow artifact, not printed in logs.",
+              "The full attributed review queue is retained only in the private Hugging Face review packet; public GitHub artifacts contain aggregate summaries only.",
           ]
           priority = json.loads(Path("dataset-audit/morphynet-priority-summary.json").read_text(encoding="utf-8"))
           group_index = priority["curated_family_group_index"]
@@ -162,24 +170,16 @@ jobs:
           with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
               out.write("\n".join(lines) + "\n")
           PY
-      - name: Upload attributed review queue
+      - name: Upload aggregate-only review summary
         uses: actions/upload-artifact@v4
         with:
-          name: boku-morphynet-family-review-queue
+          name: boku-morphynet-family-review-aggregate-summary
           path: |
-            dataset-audit/morphynet-family-review-queue.csv
             dataset-audit/morphynet-family-review-summary.json
-            dataset-audit/morphynet-unique-candidate-index.csv
-            dataset-audit/morphynet-curated-family-review-index.csv
-            dataset-audit/morphynet-prioritized-candidates.csv
             dataset-audit/morphynet-priority-summary.json
-            dataset-audit/morphynet-oewn-derivation-crosscheck.csv
-            dataset-audit/family-review-decisions-template.csv
             dataset-audit/family-review-template-summary.json
-            dataset-audit/family-review-priority-shortlist.csv
             dataset-audit/family-review-priority-shortlist-summary.json
-            dataset-audit/family-review-priority-shortlist-with-definitions.csv
             dataset-audit/family-review-priority-shortlist-definitions-summary.json
             research/datasets/family_review_decision_schema.json
-          retention-days: 14
+          retention-days: 30
           if-no-files-found: error

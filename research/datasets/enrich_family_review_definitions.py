@@ -86,6 +86,17 @@ def load_oewn_definitions(directory: Path) -> dict[str, list[dict[str, str]]]:
     return dict(definitions)
 
 
+def _definition_selection_counts(definitions, word: str, preferred_pos: set[str], limit: int) -> dict[str, int | bool]:
+    found = definitions.get(norm(word), [])
+    matching = [item for item in found if not preferred_pos or item["pos"] in preferred_pos]
+    selected = matching if matching else found
+    return {
+        "available": len(selected),
+        "selected": min(len(selected), limit),
+        "truncated": len(selected) > limit,
+    }
+
+
 def _select_definitions(definitions, word: str, preferred_pos: set[str], limit: int = 3) -> list[dict[str, str]]:
     found = definitions.get(norm(word), [])
     available_pos = sorted({item["pos"] for item in found if item.get("pos")})
@@ -134,10 +145,15 @@ def enrich_shortlist(
             anchors = sorted(x for x in matched_anchors.get((norm(candidate), base.casefold()), set()) if x)
             anchor_context = []
             for anchor in anchors[:3]:
+                anchor_counts = _definition_selection_counts(definitions, anchor, set(), limit=2)
                 anchor_context.append({
                     "word": anchor,
+                    "definition_counts": anchor_counts,
                     "definitions": _select_definitions(definitions, anchor, set(), limit=2),
                 })
+            candidate_definition_counts = _definition_selection_counts(
+                definitions, candidate, preferred_oewn_pos, limit=3
+            )
             candidate_definitions = _select_definitions(definitions, candidate, preferred_oewn_pos, limit=3)
             candidate_available_pos = sorted({
                 item["pos"] for item in definitions.get(norm(candidate), []) if item.get("pos")
@@ -150,11 +166,14 @@ def enrich_shortlist(
             )
             row["oewn_candidate_available_pos_values"] = ";".join(candidate_available_pos)
             row["oewn_candidate_expected_pos_values"] = ";".join(sorted(preferred_oewn_pos))
+            row["oewn_candidate_definition_counts"] = json.dumps(candidate_definition_counts)
             row["oewn_candidate_definitions"] = json.dumps(
                 candidate_definitions, ensure_ascii=False,
             )
             row["oewn_matched_anchor_words"] = ";".join(anchors)
             row["oewn_matched_anchor_definitions"] = json.dumps(anchor_context, ensure_ascii=False)
+            base_definition_counts = _definition_selection_counts(definitions, base, set(), limit=2)
+            row["oewn_family_base_definition_counts"] = json.dumps(base_definition_counts)
             row["oewn_family_base_definitions"] = json.dumps(
                 _select_definitions(definitions, base, set(), limit=2),
                 ensure_ascii=False,
@@ -198,6 +217,22 @@ def enrich_shortlist(
         ),
         "unique_oewn_headwords_with_definitions": len(definitions),
         "definition_limit_per_candidate": 3,
+        "candidate_rows_with_truncated_definition_context": sum(
+            json.loads(row["oewn_candidate_definition_counts"])["truncated"] for row in rows
+        ),
+        "candidate_total_available_definitions": sum(
+            json.loads(row["oewn_candidate_definition_counts"])["available"] for row in rows
+        ),
+        "candidate_total_selected_definitions": sum(
+            json.loads(row["oewn_candidate_definition_counts"])["selected"] for row in rows
+        ),
+        "anchor_rows_with_any_truncated_definition_context": sum(
+            any(item.get("definition_counts", {}).get("truncated") for item in json.loads(row["oewn_matched_anchor_definitions"]))
+            for row in rows
+        ),
+        "family_base_rows_with_truncated_definition_context": sum(
+            json.loads(row["oewn_family_base_definition_counts"])["truncated"] for row in rows
+        ),
         "candidate_pos_fallback_rows": sum(
             row.get("oewn_candidate_definition_selection_status") == "pos_fallback_no_exact_match"
             for row in rows
@@ -208,6 +243,7 @@ def enrich_shortlist(
         ),
         "candidate_pos_selection_policy": "MorphyNet candidate POS codes are mapped to OEWN POS (N→n, V→v, J→a/s, R→r). Candidate glosses are filtered to those expected OEWN POS values when available. If no exact POS gloss exists, all available POS glosses may be shown as an explicitly labelled fallback; this is context for human review, not a match or approval.",
         "definition_limit_per_anchor": 2,
+        "definition_truncation_policy": "The private reviewer packet keeps the configured small gloss limits but records available, selected, and truncated counts for each candidate, matched anchor, and family base so omitted senses are visible. The aggregate summary reports truncation totals; it does not expose lexical forms or glosses."
         "automatic_import": False,
         "production_files_modified": False,
         "ordering": "Linguabase publisher familiarity rank ascending, then family base and candidate word; this is a weak prioritization signal, not a frequency or CEFR label.",

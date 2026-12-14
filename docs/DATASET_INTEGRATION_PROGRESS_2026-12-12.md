@@ -1180,3 +1180,19 @@ An independent integrity pass reconciled every prepared row against the original
 ## Uploaded reviewer package archive recheck (2026-12-14)
 
 Independently inspected the uploaded reviewer ZIP: SHA-256 `fef60f19417fa7f30dab137ccd8c3a083cbf23771efe01e7e4de722fcf77024d`, 1,070,623 bytes. All 233 batch files and manifest are present, with the handoff README. Recomputed deterministic IDs and group ordering, verified descriptor alignment, 11,378 unique source-row locator identities, eight homogeneous groups, 50-item cap, manifest totals and privacy allowlist. All 11,378 statuses remain `needs_review`; no lexical forms or definitions were present. This is an archive-level integrity check, distinct from the prior exact source-queue reconciliation. No reviewer decisions or rights clearance were inferred. Overall project estimate remains 80%; automated gates 10/10 passed; human review, rights/distribution clearance and owner decisions remain open.
+
+## Etymology-DB/OEWN focused review pack and latest CI checkpoint (2026-12-14)
+
+The canonical Etymology-DB acquisition workflow now completes the full research-only chain: pinned official source acquisition, source/MorphyNet reconciliation, Boku-anchored candidate queues, OEWN headword/POS/relation cross-check, synset-definition enrichment, Linguabase-core familiarity enrichment, and a focused human-review pack.
+
+Latest verified run: [49211000818](https://github.com/Bukoooooo/Boku/actions/runs/49211000818), run number 93, completed successfully on commit `22b08d4eb3f4ee0d3de019d89b8bfdd021b0c34c`. The artifact is ID `16716786465`, SHA-256 `8f12ad6d54563f6c69d081ef251df51d01e077a97f0247c78d52588ae8f4be6f`, with 14-day retention.
+
+Current compact source-only review set:
+- 221 single-token candidate/anchor rows: 65 Etymology-DB and 156 MorphyNet.
+- 32 strongest direct OEWN relation plus full-POS leads: 19 direct family-base links and 13 direct anchor-pair links.
+- All 32 have direct OEWN relation evidence and full POS matches; 30 also match Linguabase core v1.1.
+- 23 curated family bases are represented.
+- The focused CSV keeps every human decision field blank. Model-assisted triage notes are guidance only, not reviewer decisions.
+- Hyphenated compounds, multiword forms and bound forms remain in separate review lanes.
+
+This is a research-readiness milestone, not a linguistic, legal or product approval. No candidate has been accepted, no source licence has been cleared, and no production vocabulary, family JSON, website or `main` branch has been changed. The overall estimate remains 80%; automated research gates remain 10/10 passed. Human linguistic review, rights/distribution clearance, audience review and owner decisions remain open.

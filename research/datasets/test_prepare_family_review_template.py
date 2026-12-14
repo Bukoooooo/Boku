@@ -1,4 +1,5 @@
 import csv
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -74,7 +75,7 @@ class FamilyReviewTemplateTests(unittest.TestCase):
                 rows = list(csv.DictReader(handle))
             self.assertEqual(summary["template_rows"], 2)
             self.assertEqual(rows[0]["morphemes"], "ion")
-            self.assertIn('"source_word": "act"', rows[0]["morphynet_relation_evidence"])
+            self.assertEqual(json.loads(rows[0]["morphynet_relation_evidence"])[0]["source_word"], "act")
             self.assertEqual(rows[0]["oewn_pos_status"], "match")
             self.assertEqual(rows[0]["review_decision"], "")
             self.assertEqual(rows[0]["accepted_family_base"], "")

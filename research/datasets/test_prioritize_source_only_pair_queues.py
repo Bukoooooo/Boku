@@ -69,5 +69,43 @@ class SourceOnlyPriorityQueueTests(unittest.TestCase):
             self.assertFalse(summary["automatic_import"])
 
 
+    def test_hyphenated_compounds_are_demoted_to_manual_review(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            edb = root / "edb.csv"
+            self.write_csv(edb, [
+                "candidate_term", "candidate_term_shape", "known_anchor", "morphynet_pair_status",
+                "anchor_status", "anchor_family_bases", "reltype", "term_id", "related_term_id",
+                "source_license", "source_url", "source_citation", "relation_direction",
+            ], [{
+                "candidate_term": "know-it-all",
+                "candidate_term_shape": "hyphenated_compound",
+                "known_anchor": "know",
+                "morphynet_pair_status": "etymology_db_only_vs_morphynet",
+                "anchor_status": "curated_family_anchor",
+                "anchor_family_bases": "know",
+                "reltype": "has_prefix_with_root",
+                "term_id": "1", "related_term_id": "2",
+                "source_license": "CC BY-SA 3.0", "source_url": "edb",
+                "source_citation": "cite", "relation_direction": "related_to_term",
+            }])
+            morphynet = root / "morphynet.csv"
+            self.write_csv(morphynet, [
+                "candidate_word", "known_anchor", "etymology_db_pair_status",
+                "anchor_status", "anchor_family_bases", "affix_type", "morpheme",
+                "source_pos", "target_pos", "candidate_pos", "relation_direction",
+                "morphology_review_flag", "morphology_review_note", "source_license",
+                "source_url", "source_citation",
+            ], [])
+            output_dir = root / "out"
+            build_priorities(edb, morphynet, output_dir)
+            with (output_dir / "etymology-db-only-pair-priority.csv").open(
+                encoding="utf-8", newline=""
+            ) as handle:
+                rows = list(csv.DictReader(handle))
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["priority_rank"], "5")
+            self.assertEqual(rows[0]["priority_band"], "manual_hyphenated_compound_review")
+
 if __name__ == "__main__":
     unittest.main()

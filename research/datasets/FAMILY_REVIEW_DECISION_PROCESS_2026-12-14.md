@@ -63,3 +63,6 @@ The build also creates a smaller \`family-review-priority-shortlist.csv\` contai
 
 
 The latest artifact also includes up to three candidate definitions, up to two definitions for each exact matched anchor, and up to two family-base definitions from Open English WordNet. These glosses are sense context only and do not replace human review.
+
+
+The strict worksheet is sorted by Linguabase's publisher familiarity rank (lower rank first), then family base and candidate word. This is only a weak review-ordering signal, not a frequency or CEFR rating. Every one of the 76 rows currently has candidate and matched-anchor definitions from OEWN.

@@ -156,11 +156,13 @@ jobs:
               f"- Etymology-DB lexeme candidate rows: {s['etymology_db_boku_candidate_rows']:,}",
               f"- Etymology-DB unique candidate/anchor pairs: {s['etymology_db_boku_unique_candidate_anchor_pairs']:,}",
               f"- Etymology-DB family-candidate memberships: {s['etymology_db_boku_family_candidate_memberships']:,}",
-              f"- Etymology-DB pair status: {s['etymology_db_boku_pair_status_counts']}",
+              f"- Etymology-DB pair status rows: {s['etymology_db_boku_pair_status_row_counts']}",
+              f"- Etymology-DB distinct pair status: {s['etymology_db_boku_unique_pair_status_counts']}",
               f"- MorphyNet Boku candidate rows: {s['morphynet_boku_candidate_rows']:,}",
               f"- MorphyNet unique candidate/anchor pairs: {s['morphynet_boku_unique_candidate_anchor_pairs']:,}",
               f"- MorphyNet family-candidate memberships: {s['morphynet_boku_family_candidate_memberships']:,}",
-              f"- MorphyNet pair status: {s['morphynet_boku_pair_status_counts']}",
+              f"- MorphyNet pair status rows: {s['morphynet_boku_pair_status_row_counts']}",
+              f"- MorphyNet distinct pair status: {s['morphynet_boku_unique_pair_status_counts']}",
               "- All candidate rows remain review-only; no automatic import.",
           ]
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:

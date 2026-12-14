@@ -246,6 +246,24 @@ jobs:
               )
               shutil.copyfile(source, output / f"entries-{letter}.json")
           PY
+      - name: Inspect pinned OEWN synset companion files
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          files = api.list_repo_files(
+              repo_id="Gwizdo/Boku-Datasets",
+              repo_type="dataset",
+              revision="7251b0194967b607fb8126efce2d09b7c068e7ca",
+          )
+          matches = [p for p in files if p.startswith("Open-English-WordNet/") and "synset" in p.casefold()]
+          print(f"OEWN synset companion files found: {len(matches)}")
+          for name in matches[:80]:
+              print(name)
+          PY
       - name: Cross-check compact review shortlist against OEWN
         run: |
           python research/datasets/crosscheck_source_only_review_with_oewn.py \

@@ -52,6 +52,10 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         self.assertEqual(snapshot["total_json_files"], 73)
         self.assertEqual(snapshot["sha256"], "7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51")
         self.assertIn("not the 2026 edition", record["mirror_limitation"])
+        notice = record["verified_notice_evidence"]
+        self.assertIn("2023 Copyright 2023", notice["notice_2025"])
+        self.assertIn("2026 Copyright 2026", notice["notice_2026"])
+        self.assertIn("WordNet 3.1 / Copyright 2011", notice["difference"])
 
     def test_restricted_or_missing_sources_are_not_marked_approved(self):
         for name in ("CatVar", "MorphoSeg-English", "MorphyNet", "UniMorph", "Open-English-WordNet"):

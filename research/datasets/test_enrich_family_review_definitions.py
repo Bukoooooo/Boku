@@ -49,7 +49,7 @@ class FamilyReviewDefinitionEnrichmentTests(unittest.TestCase):
             shortlist = root / "shortlist.csv"
             with shortlist.open("w", encoding="utf-8", newline="") as handle:
                 writer = csv.DictWriter(handle, fieldnames=[
-                    "family_base", "candidate_word", "oewn_pos_values",
+                    "family_base", "candidate_word", "candidate_pos_values", "oewn_pos_values",
                     "linguabase_familiarity_rank",
                 ])
                 writer.writeheader()
@@ -59,7 +59,7 @@ class FamilyReviewDefinitionEnrichmentTests(unittest.TestCase):
                 })
                 writer.writerow({
                     "family_base": "act", "candidate_word": "activeness",
-                    "oewn_pos_values": "n", "linguabase_familiarity_rank": "10",
+                    "candidate_pos_values": "N", "oewn_pos_values": "v", "linguabase_familiarity_rank": "10",
                 })
             crosscheck = root / "crosscheck.csv"
             with crosscheck.open("w", encoding="utf-8", newline="") as handle:
@@ -81,10 +81,13 @@ class FamilyReviewDefinitionEnrichmentTests(unittest.TestCase):
                 rows = list(csv.DictReader(handle))
             self.assertEqual(summary["shortlist_rows_enriched"], 2)
             self.assertEqual(rows[0]["candidate_word"], "activeness")
+            self.assertEqual(rows[0]["oewn_candidate_definition_selection_status"], "exact_preferred_pos_match")
+            self.assertEqual(rows[0]["oewn_candidate_expected_pos_values"], "n")
             self.assertEqual(rows[0]["review_priority_order"], "1")
             self.assertEqual(rows[1]["candidate_word"], "acceptability")
             self.assertEqual(rows[1]["oewn_candidate_definition_selection_status"], "pos_fallback_no_exact_match")
             self.assertEqual(rows[1]["oewn_candidate_available_pos_values"], "n")
+            self.assertEqual(rows[1]["oewn_candidate_expected_pos_values"], "v")
             fallback_context = json.loads(rows[1]["oewn_candidate_definitions"])
             self.assertEqual(fallback_context[0]["selection_status"], "pos_fallback_no_exact_match")
             self.assertEqual(fallback_context[0]["preferred_pos_values"], ["v"])

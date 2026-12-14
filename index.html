@@ -2650,6 +2650,46 @@ body.browse-view-active .header-search-row{display:none!important}
  #wordBrowsePanel .browse-word-entry button{font-size:13px}
 }
 
+
+/* Browse polish: keep the alphabet strip compact and prevent theme gaps on long pages. */
+@media(max-width:600px){
+ body.mobile-layout-101-active #wordToolbar.toolbar.separated:not(.hidden){
+  display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+  padding:0!important;margin:0 0 12px!important;box-sizing:border-box!important
+ }
+ body.mobile-layout-101-active #wordSearchField.browse-search-section{
+  display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+  box-sizing:border-box!important;overflow:hidden!important
+ }
+ body.mobile-layout-101-active #wordBrowsePanel .browse-alphabet{
+  display:flex!important;flex-flow:row nowrap!important;justify-content:flex-start!important;
+  align-items:center!important;gap:5px!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  height:44px!important;overflow-x:auto!important;overflow-y:hidden!important;
+  white-space:nowrap!important;box-sizing:border-box!important;
+  padding:4px 2px 7px!important;margin:8px 0 0!important;
+  touch-action:pan-x!important;overscroll-behavior-x:contain!important;
+  scrollbar-width:none!important;-webkit-overflow-scrolling:touch
+ }
+ body.mobile-layout-101-active #wordBrowsePanel .browse-alphabet::-webkit-scrollbar{display:none!important}
+ body.mobile-layout-101-active #wordBrowsePanel .browse-alphabet button{
+  display:inline-flex!important;flex:0 0 32px!important;align-items:center!important;
+  justify-content:center!important;width:32px!important;min-width:32px!important;
+  max-width:32px!important;height:32px!important;min-height:32px!important;
+  padding:0!important;box-sizing:border-box!important
+ }
+ html,body.mobile-layout-101-active{
+  background-color:var(--bg)!important;
+  background-image:none!important
+ }
+ body.mobile-layout-101-active main,
+ body.mobile-layout-101-active #MobileLayOut101,
+ body.mobile-layout-101-active #wordBrowsePanel{
+  background-color:var(--bg)!important;
+  background-image:none!important
+ }
+}
+
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>

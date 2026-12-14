@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-14  
 **Research branch:** `research/word-family-expansion-2026-12-09`  
-**Overall progress:** **60%**  
+**Overall progress:** **61%**  
 **Mode:** Dataset integration; manual word-family expansion is paused.
 
 ## Direction change and preservation
@@ -121,3 +121,14 @@ Review the 34 curated-family conflicts first, then triage the remaining 578 Boku
 ## Updated next checkpoint
 
 Review the 8 allomorph/spelling cases and 8 base-versus-affix cases against independent lexical evidence, then inspect the 4 prefix/root reanalyses and 2 underscore boundary cases. Continue to keep source-coverage gaps separate from disagreements.
+
+
+## 2026-12-14: Independent evidence added to priority conflict triage
+
+- Reviewed the 8 role-agreement / underlying-form differences against external lexical and spelling references.
+- Cambridge spelling guidance supports treating `-d` after final silent `e` as the surface spelling of the regular `-ed` past-tense suffix for `activated`, `educated`, and `moved`.
+- NSW morphology guidance and the OCR spelling guide support `-sion` as a related nominalizing suffix form in `decide → decision`.
+- Etymonline and Wiktionary derive `employment` from `employ + -ment`; Etymonline treats `employe` separately as a noun from French `employé`. This flags MorphoSeg's `employe` token as a probable source-form anomaly.
+- Etymonline derives `strengthen` from `strength + -en`; MorphoSeg's `strong_th` remains an unresolved source encoding.
+- Source references and per-word evidence notes are attached to the triage JSON. All records remain `needs_review`.
+- Overall dataset-integration progress: 61%.

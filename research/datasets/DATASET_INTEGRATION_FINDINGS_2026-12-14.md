@@ -158,3 +158,25 @@ The 86,734 new-vocabulary candidate count is a broad discovery pool, not an appr
 The parser unit-test workflow also passed after the candidate-index change: [CI run #6](https://github.com/Bukoooooo/Boku/actions/runs/49193783179). The extraction workflow run #5 passed all steps and uploaded all three outputs: relation-level CSV, unique-candidate index CSV, and JSON summary.
 
 **Next milestone:** reduce the 86,734-word discovery pool into a ranked, learner-suitable review queue. Linguabase core membership may be used as one weak familiarity signal only, alongside POS transitions, affix type, relation evidence count, and existing Boku vocabulary. It must not be treated as a correctness label or automatic acceptance criterion.
+
+
+## Linguabase-assisted candidate prioritization (research-only)
+
+A second ranking pass was added in `research/datasets/rank_morphynet_candidates.py`, with tests in `research/datasets/test_rank_morphynet_candidates.py`. The build workflow now downloads the pinned Linguabase vocabulary-core Parquet file and produces a prioritized CSV plus a machine-readable summary. Both the parser and ranking tests passed in [CI run #8](https://github.com/Bukoooooo/Boku/actions/runs/49193952146); the combined extraction and ranking workflow passed in [run #6](https://github.com/Bukoooooo/Boku/actions/runs/49193932952).
+
+Results for 91,580 unique candidate surfaces:
+
+| Priority band | Unique candidates | Meaning |
+|---|---:|---|
+| Existing Boku family-link review | 4,823 | Already in Boku vocabulary, but not yet in a curated family |
+| Linguabase-core discovery | 22,114 | New single-word candidates also found in Linguabase core |
+| Outside-core discovery | 64,620 | New single-word candidates not found in Linguabase core |
+| Multiword manual review | 23 | Requires separate multiword analysis |
+
+Linguabase core matched 26,940 candidate surfaces (29.42% of the full index). This total includes existing Boku family-link candidates; the 22,114 core-discovery band contains only new-to-Boku candidates.
+
+The prioritization uses four transparent bands, not a predictive score. Existing Boku words that need family links are reviewed first, then new candidates with a Linguabase-core match, then candidates outside the core, with multiword candidates held for manual review. Relation count can order candidates within a band but is not treated as independent evidence.
+
+**Interpretation guardrail:** Linguabase core is a weak discovery/familiarity signal only. It is not a frequency measure, learner-level guarantee, correctness label, or proof of derivation. Its publisher cautions that Linguabase is not end-to-end hand-verified. CC0 1.0 applies to Linguabase; MorphyNet candidate rows remain attributed CC BY-SA 3.0 source-derived data. No candidate was automatically accepted or imported.
+
+The latest ranked artifact is from workflow [#6](https://github.com/Bukoooooo/Boku/actions/runs/49193932952), artifact ID `16709378462`, SHA-256 `f7b436fb867f3fd27e033fa36ea4f28a34bc8e329179c4e196e936f6581c355a`, expiring 2026-12-28. It contains the relation-level queue, unique-candidate index, prioritized candidate CSV, and both JSON summaries.

@@ -5510,7 +5510,7 @@ function openFamilyWord(target,fromBrowseList){openWordCard(target,fromBrowseLis
 let wordView='home';
 function showWordHome(){wordView='home';$('wordHomeView').classList.remove('hidden');$('wordToolbar').classList.add('hidden');$('wordBrowsePanel').classList.add('hidden');$('tabWords').classList.add('active');$('tabBrowse').classList.remove('active');window.dispatchEvent(new Event('boku:word-home'));window.scrollTo({top:0,behavior:'smooth'});}
 function showWordBrowse(){showMainTab('words');wordView='browse';$('wordHomeView').classList.add('hidden');$('wordToolbar').classList.remove('hidden');$('wordBrowsePanel').classList.remove('hidden');$('tabWords').classList.remove('active');$('tabBrowse').classList.add('active');render();window.dispatchEvent(new Event('boku:desktop-browse-open'));window.scrollTo({top:0,behavior:'smooth'});}
-function render(){renderSelectedWord();renderWordHistory();window.dispatchEvent(new Event('boku:app-render'));}
+function render(){renderSelectedWord();renderWordHistory();$('summary').textContent=words.length?words.length.toLocaleString()+' total dictionary words':'Loading dictionary words…';window.dispatchEvent(new Event('boku:app-render'));}
 
 function bindWordCardActions(container){
  if(!container)return;

@@ -3,7 +3,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
-from audit_morphoseg_boku_overlap import audit_rows, normalize_form
+from audit_morphoseg_boku_overlap import audit_rows, normalize_form, audit_fixie_morphoseg, load_boku_pos_metadata
 
 
 class MorphoSegAuditTests(unittest.TestCase):
@@ -179,7 +179,10 @@ class MorphoSegAuditTests(unittest.TestCase):
             "structure": "prefix+root+suffix",
             "n_morphemes": "3",
         }]
-        summary, comparisons, review_queue = audit_fixie_morphoseg(rows, fixie, {"unhappy"})
+        summary, comparisons, review_queue = audit_fixie_morphoseg(
+            rows, fixie, {"unhappy"}, {"unhappy": ["adjective"]}
+        )
+        self.assertEqual(comparisons[0]["boku_parts_of_speech"], ["adjective"])
         self.assertEqual(comparisons[0]["comparison_status"], "underlying_agreement_role_metadata_incomplete")
         self.assertTrue(comparisons[0]["partial_role_agreement"])
         self.assertEqual(summary["boku_three_source_role_metadata_incomplete_rows"], 1)
@@ -217,6 +220,22 @@ class MorphoSegAuditTests(unittest.TestCase):
         }
         self.assertEqual(classify_fixie_morphoseg_comparison(depth_case), "segmentation_depth_difference")
         self.assertEqual(classify_fixie_morphoseg_comparison(underscore_depth_case), "underscore_encoding")
+
+
+    def test_boku_pos_metadata_loader_preserves_wordnet_parts_of_speech(self):
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "word-metadata.json"
+            path.write_text(json.dumps({
+                "_sources": {"partsOfSpeech": "Princeton WordNet 3.1"},
+                "Happy": {"pos": ["adjective", "adverb"]},
+                "go": {"pos": ["verb"]},
+            }), encoding="utf-8")
+            metadata, sources = load_boku_pos_metadata(path)
+        self.assertEqual(metadata["happy"], ["adjective", "adverb"])
+        self.assertEqual(metadata["go"], ["verb"])
+        self.assertEqual(sources["partsOfSpeech"], "Princeton WordNet 3.1")
 
     def test_non_boku_words_are_not_exported_as_matched(self):
         rows = {

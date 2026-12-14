@@ -93,3 +93,8 @@ The batch size is a workflow suggestion, not a claim about how many rows can be 
 A queue is not complete because it has been exported, counted, schema-validated or assigned. It is complete only when every item has an auditable disposition or is explicitly retained as unresolved with a named owner and blocked action.
 
 Research automation remains complete. Rights-cleared, editorially approved and production-ready remain separate states. No production import, merge, deployment or `main` modification is authorized by this plan.
+
+
+## Relation review queue readiness milestone (2026-12-14)
+
+The MorphyNet/UniMorph/Fixie derivation relation queue is structurally ready for human review. Actual-artifact workflow [49184143915](https://github.com/Bukoooooo/Boku/actions/runs/49184143915) flattened 4,606 pair-level items into 11,378 unique source-row records, prepared 233 batches (maximum 50), and verified an exact match to the source queue. The temporary batches were deleted after verification, so a qualified reviewer must regenerate and retain them privately when beginning review. No review decisions have been made; all records remain needs_review. The next human step is to select a reviewer and carry out linguistic/content review batch by batch, using the original pair queue to correlate cross-source rows and the source snapshot pinned in the lineage metadata.

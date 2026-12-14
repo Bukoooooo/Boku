@@ -60,6 +60,18 @@ class PrivateReviewTriageTests(unittest.TestCase):
         self.assertEqual(result["removed|unique_semantic_pairs"], 1)
         self.assertEqual(result["removed|one_direction_only"], 1)
 
+    def test_symmetric_relation_audit_deduplicates_reverse_edges(self):
+        rows = [
+            {"relation_type":"similar","change":"removed","source":{"record_id":"a"},"target":{"record_id":"b"}},
+            {"relation_type":"similar","change":"removed","source":{"record_id":"b"},"target":{"record_id":"a"}},
+            {"relation_type":"similar","change":"added","source":{"record_id":"c"},"target":{"record_id":"d"}},
+        ]
+        result = audit_inverse_pair_consistency(rows)["symmetric_relations"]
+        self.assertEqual(result["similar|removed|unique_pairs"], 1)
+        self.assertEqual(result["similar|removed|both_directions_present"], 1)
+        self.assertEqual(result["similar|added|unique_pairs"], 1)
+        self.assertEqual(result["similar|added|both_directions_present"], 0)
+
     def test_non_pending_status_is_flagged(self):
         result = build_triage({"review_rows":[
             {"relation_type":"similar","change":"added","graph_level":"sense",

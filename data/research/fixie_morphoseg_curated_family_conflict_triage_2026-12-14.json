@@ -167,7 +167,14 @@
       ],
       "rationale": "Roles agree; suffix spelling differs (-ed versus -d).",
       "review_status": "needs_review",
-      "production_approved": false
+      "production_approved": false,
+      "independent_evidence": {
+        "assessment": "Likely same regular past-tense suffix with different surface/underlying notation: a verb ending in silent -e takes written -d, while the morphological suffix is conventionally -ed.",
+        "independent_sources": [
+          "https://dictionary.cambridge.org/grammar/british-grammar/plurals"
+        ],
+        "note": "Cambridge gives the rule: if the base ends in -e, add -d. Keep Fixie's -ed and MorphoSeg's -d as orthographic representations of the same inflectional suffix."
+      }
     },
     {
       "word": "decision",
@@ -183,7 +190,15 @@
       ],
       "rationale": "Roles agree; suffix boundary/form differs (-ion versus -sion).",
       "review_status": "needs_review",
-      "production_approved": false
+      "production_approved": false,
+      "independent_evidence": {
+        "assessment": "Likely an allomorph/boundary convention rather than a different family relation: -sion is a recognized form of the nominalizing suffix family and is associated with bases ending in -de.",
+        "independent_sources": [
+          "https://education.nsw.gov.au/content/dam/main-education/en/home/teaching-and-learning/curriculum/literacy-and-numeracy/professional-learning/myplfile/morphemes-suggested-sequence.pdf",
+          "https://ocr-live-prd95.cambridgeassessment.org.uk/Images/579482-guide-to-spelling-punctuation-and-grammar-spag-.pdf"
+        ],
+        "note": "The NSW morphology sequence identifies -ion/-tion/-sion as related suffix forms and specifically uses decide→decision; the OCR guide also gives decide→decision under -sion spelling."
+      }
     },
     {
       "word": "educated",
@@ -199,7 +214,14 @@
       ],
       "rationale": "Roles agree; suffix spelling differs (-ed versus -d).",
       "review_status": "needs_review",
-      "production_approved": false
+      "production_approved": false,
+      "independent_evidence": {
+        "assessment": "Likely same regular past-tense suffix with different surface/underlying notation for a base ending in silent -e.",
+        "independent_sources": [
+          "https://dictionary.cambridge.org/grammar/british-grammar/plurals"
+        ],
+        "note": "The final-e spelling rule supports -d as the written attachment; it does not establish a different morphological relationship."
+      }
     },
     {
       "word": "employment",
@@ -215,7 +237,15 @@
       ],
       "rationale": "Roles agree; root form differs (employ versus employe).",
       "review_status": "needs_review",
-      "production_approved": false
+      "production_approved": false,
+      "independent_evidence": {
+        "assessment": "Independent etymology supports employ + -ment. MorphoSeg's employe + -ment is not supported as the ordinary modern base and should be flagged as a probable source-form anomaly, not accepted as a new base.",
+        "independent_sources": [
+          "https://www.etymonline.com/word/employment",
+          "https://en.wiktionary.org/wiki/employment"
+        ],
+        "note": "Etymonline and Wiktionary derive employment from employ + -ment. Etymonline treats employe as a separate noun from French employé."
+      }
     },
     {
       "word": "moved",
@@ -231,7 +261,14 @@
       ],
       "rationale": "Roles agree; suffix spelling differs (-ed versus -d).",
       "review_status": "needs_review",
-      "production_approved": false
+      "production_approved": false,
+      "independent_evidence": {
+        "assessment": "Likely same regular past-tense suffix with different surface/underlying notation for a base ending in silent -e.",
+        "independent_sources": [
+          "https://dictionary.cambridge.org/grammar/british-grammar/plurals"
+        ],
+        "note": "The final-e spelling rule supports -d as the written attachment; retain the distinction between surface spelling and morpheme identity."
+      }
     },
     {
       "word": "strengthen",
@@ -247,7 +284,15 @@
       ],
       "rationale": "Roles agree; MorphoSeg root contains underscore encoding and a different surface/underlying form.",
       "review_status": "needs_review",
-      "production_approved": false
+      "production_approved": false,
+      "independent_evidence": {
+        "assessment": "Independent etymology supports strength + -en. MorphoSeg's strong_th token may be a special encoding or alternative internal decomposition; do not interpret it as a normal base without inspecting source conventions.",
+        "independent_sources": [
+          "https://www.etymonline.com/word/strengthen",
+          "https://en.wiktionary.org/wiki/strengthen"
+        ],
+        "note": "Etymonline explicitly derives strengthen from strength + -en. The underscore-bearing MorphoSeg token remains unresolved."
+      }
     },
     {
       "word": "strengthening",
@@ -265,7 +310,15 @@
       ],
       "rationale": "Roles agree; same root encoding issue as strengthen.",
       "review_status": "needs_review",
-      "production_approved": false
+      "production_approved": false,
+      "independent_evidence": {
+        "assessment": "The same independent analysis supports strength + -en + -ing; the MorphoSeg strong_th token remains an encoding/alignment question.",
+        "independent_sources": [
+          "https://www.etymonline.com/word/strengthen",
+          "https://en.wiktionary.org/wiki/strengthen"
+        ],
+        "note": "Do not treat strong_th as a new lexical base or approved segmentation until the source encoding is understood."
+      }
     },
     {
       "word": "unemployment",
@@ -283,7 +336,15 @@
       ],
       "rationale": "Roles agree; root form differs (employ versus employe).",
       "review_status": "needs_review",
-      "production_approved": false
+      "production_approved": false,
+      "independent_evidence": {
+        "assessment": "Independent etymology of employment supports employ as the base; the MorphoSeg employe token is likely the same source-form anomaly seen in employment.",
+        "independent_sources": [
+          "https://www.etymonline.com/word/employment",
+          "https://en.wiktionary.org/wiki/employment"
+        ],
+        "note": "Keep un- + employ + -ment as the externally supported analysis candidate; do not import automatically."
+      }
     },
     {
       "word": "action",

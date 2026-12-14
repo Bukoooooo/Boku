@@ -130,6 +130,18 @@ The 15 underlying-sequence matches that could not receive a complete role compar
 
 All 578 queue records use the `wiki_morph` source label and have no `subcategory` override. The disagreements are not explained by the synthetic-boundary or compound-override subcategories. The cause counts are persisted in `data/research/fixie_morphoseg_boku_conflict_cause_summary_2026-12-14.json`.
 
+## Independent evidence for root and mixed-token conflicts
+
+A focused review of 21 root-form and mixed-token cases found several useful distinctions:
+
+- **MorphoSeg-supported analyses:** `bathing` from `bathe`; `conversion` from the convert family; `diversion` from divert; `lesser` from less + -er; `rider` from ride; `accession` from accede; and `bureaucracy` from bureau + -cracy.
+- **Fixie-supported analyses:** `employment`/`unemployment` from employ + -ment; `productive`/`productivity` from the product- stem; `residential` from resident + -ial; `handling` from handle; and `wrestling` from wrestle.
+- **Both source analyses suspect:** `broker` and `brokerage`. Independent etymology traces broker to Anglo-French `brocour`, not to broke or brook; brokerage is broker + -age. Both source segmentations incorrectly split the borrowed word broker into a root plus `-er`.
+- **Compatible prefix forms:** `embody`/`embodiment` use em-/en- surface/underlying prefix forms; `irregular`/`irrelevant` use the assimilated `ir-` form of `in-`.
+- **Unresolved:** `designation` is traced to Latin `designare`; the external source does not establish a single immediate modern English base between the two source segmentations.
+
+The 21 records and source URLs are preserved in `data/research/fixie_morphoseg_boku_root_mixed_review_2026-12-14.json`. These are provisional dispositions, not approvals.
+
 ## Interpretation and next steps
 
 - The 796 role-agreement / underlying-difference cases are often allomorph or spelling-form differences; review the underlying forms before deciding whether they are true conflicts.

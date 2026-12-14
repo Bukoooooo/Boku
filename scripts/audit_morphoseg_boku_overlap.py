@@ -336,9 +336,17 @@ def audit_fixie_morphoseg(
             boku_status_counts["underlying_agreement_role_metadata_incomplete"]
             + boku_status_counts["underlying_agreement_role_disagreement_or_unknown"]
         ),
-        "boku_three_source_true_conflict_rows": (
+        "boku_three_source_non_metadata_review_rows": (
             boku_status_counts["role_agreement_underlying_disagreement"]
             + boku_status_counts["underlying_and_role_disagreement"]
+        ),
+        "boku_three_source_partial_role_in_non_metadata_cases": sum(
+            1 for record in boku_review_queue
+            if record["partial_role_agreement"]
+            and record["comparison_status"] not in {
+                "underlying_agreement_role_metadata_incomplete",
+                "underlying_agreement_role_disagreement_or_unknown",
+            }
         ),
         "boku_three_source_both_agreements": counts["boku_three_source_both_agreements"],
         "boku_three_source_review_queue_rows": len(boku_review_queue),
@@ -865,7 +873,8 @@ def main() -> None:
     (args.output_dir / "fixie_morphoseg_boku_conflict_cause_summary.json").write_text(
         json.dumps({
             "boku_three_source_review_queue_rows": len(fixie_boku_review_queue),
-            "boku_three_source_true_conflict_rows": fixie_summary["boku_three_source_true_conflict_rows"],
+            "boku_three_source_non_metadata_review_rows": fixie_summary["boku_three_source_non_metadata_review_rows"],
+            "boku_three_source_partial_role_in_non_metadata_cases": fixie_summary["boku_three_source_partial_role_in_non_metadata_cases"],
             "boku_three_source_role_metadata_incomplete_rows": fixie_summary["boku_three_source_role_metadata_incomplete_rows"],
             "cause_counts": fixie_summary["boku_three_source_conflict_cause_counts"],
             "curated_family_conflict_count": len(curated_family_conflicts),
@@ -893,6 +902,7 @@ def main() -> None:
         "fixie_underlying_role_agreements": fixie_summary["comparison_status_counts"].get("underlying_and_role_agreement", 0),
         "boku_three_source_review_queue": fixie_summary["boku_three_source_review_queue_rows"],
         "curated_family_fixie_conflicts": fixie_summary["curated_family_forms_in_conflict_queue"],
+        "boku_non_metadata_review_rows": fixie_summary["boku_three_source_non_metadata_review_rows"],
         "boku_conflict_cause_counts": fixie_summary["boku_three_source_conflict_cause_counts"],
         "output_dir": str(args.output_dir),
     }, indent=2))

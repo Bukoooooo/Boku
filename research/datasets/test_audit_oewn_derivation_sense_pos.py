@@ -25,7 +25,11 @@ class OEWNDerivationSensePosTests(unittest.TestCase):
                     "id": "act%2:41:00::",
                     "derivation": ["action%1:04:00::"]
                 }]}},
-                "action": {"n": {"sense": [{"id": "action%1:04:00::"}]}}
+                "action": {"n": {"sense": [{"id": "action%1:04:00::"}]}},
+                "affix": {"n": {"sense": [{
+                    "id": "affix%1:00:00::",
+                    "derivation": [{"lemma": "unknown"}]
+                }]}}
             }), encoding="utf-8")
             queue = root / "queue.csv"
             fields = ["source_word", "target_word", "candidate_word", "candidate_pos"]
@@ -35,11 +39,13 @@ class OEWNDerivationSensePosTests(unittest.TestCase):
                 writer.writerow({"source_word": "act", "target_word": "action", "candidate_word": "action", "candidate_pos": "N"})
                 writer.writerow({"source_word": "act", "target_word": "action", "candidate_word": "act", "candidate_pos": "V"})
                 writer.writerow({"source_word": "act", "target_word": "action", "candidate_word": "action", "candidate_pos": "V"})
+                writer.writerow({"source_word": "affix", "target_word": "unknown", "candidate_word": "unknown", "candidate_pos": "N"})
             result = audit(queue, oewn)
-            self.assertEqual(result["counts"]["morphynet_rows_with_oewn_derivation_edge"], 3)
+            self.assertEqual(result["counts"]["morphynet_rows_with_oewn_derivation_edge"], 4)
             self.assertEqual(result["counts"]["candidate_pos_concordant_rows"], 2)
             self.assertEqual(result["counts"]["candidate_pos_conflict_rows"], 1)
             self.assertEqual(result["counts"]["matched_rows_with_target_sense_key_pos"], 3)
+            self.assertEqual(result["counts"]["matched_rows_without_candidate_sense_pos"], 1)
             self.assertFalse(result["automatic_import"])
             self.assertFalse(result["raw_lexical_forms_or_sense_identifiers_exported"])
 

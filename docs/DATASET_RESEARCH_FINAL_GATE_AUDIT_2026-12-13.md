@@ -247,3 +247,7 @@ The official CC BY-NC-SA 4.0 code requires adaptations to use BY-NC-SA 4.0 or a 
 ## MorphyNet version-specific enrichment statistic (2026-12-14)
 
 The 3% English CogNet enrichment figure belongs to the paper's evaluated version (Table 3 reports 200,365 English derivation entries). Boku's 225,131-row candidate matches a later 2021-08-25 coverage-upgrade file. The paper's 3% figure cannot be applied to this later snapshot, and the extra rows have no row-level provenance. LIC-14 remains open; the affected subset cannot currently be quantified.
+
+## CogNet v2 upstream source-rights gate (2026-12-14)
+
+CogNet v2 uses UKC and PanLex, including about 500,000 words from PanLex, and uses Etymological WordNet/Wiktionary as direct etymological evidence. PanLex's official database licence is CC BY-NC-SA 4.0 and requires written permission for commercial use; UKC aggregates multiple wordnets and Wiktionary-derived resources. Exact historical snapshots and per-row provenance are not pinned. LIC-15 remains open. No source rights status or automated gate result changes.

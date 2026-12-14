@@ -2,7 +2,7 @@
 
 ## What to review
 
-Use `source-only-family-review-oewn-priority.csv` from the latest Etymology-DB audit artifact. It contains 233 single-token candidate/anchor pairs linked to an existing curated Boku family base, ordered by OEWN evidence.
+Use `source-only-family-review-oewn-priority.csv` from the latest Etymology-DB audit artifact. It contains 221 single-token candidate/anchor pairs linked to an existing curated Boku family base, ordered by OEWN evidence.
 
 The first 21 rows are the strongest relation-plus-POS review leads:
 - Priority 1: direct OEWN derivation relation to a curated family base and a full POS match.
@@ -10,7 +10,7 @@ The first 21 rows are the strongest relation-plus-POS review leads:
 
 The remaining rows are still available for review but have weaker or incomplete lexical/relation evidence. In particular:
 - Etymology-DB contributes 65 rows, but only 3 candidates have OEWN headwords, none with comparable POS or direct OEWN derivation-pair evidence.
-- MorphyNet contributes 168 rows, with OEWN headword/POS and relation evidence varying by row.
+- MorphyNet contributes 156 rows, with OEWN headword/POS and relation evidence varying by row.
 - Bound forms, multiword candidates, and hyphenated compounds are excluded from this compact shortlist and remain in the full source-only queues.
 
 ## Decision values
@@ -43,7 +43,7 @@ For rejection decisions, provide evidence or reviewer notes. For `ambiguous` and
 - A full POS match means the source candidate POS is represented in OEWN; it does not prove sense identity.
 - A partial POS match means only some candidate POS values are represented; explain the mismatch before accepting.
 - A POS mismatch requires explicit explanation and should normally be rejected, deferred, or marked ambiguous unless strong evidence resolves it.
-- Etymology-DB does not provide candidate POS. Its four OEWN-attested rows therefore remain POS-not-comparable.
+- Etymology-DB does not provide candidate POS. Its three OEWN-attested rows therefore remain POS-not-comparable.
 - MorphyNet and Etymology-DB share Wiktionary lineage. Their overlap is not independent corroboration.
 - No common inflection-pattern flag is only a heuristic result, not proof of derivation.
 
@@ -71,10 +71,10 @@ This review process does not edit `vocabulary.json`, `word-families.json`, the w
 The latest audit artifact also includes `source-only-family-review-evidence-packet.csv`. It joins each shortlisted candidate, matched anchor, and curated family base to OEWN sense records and their synset definitions. It preserves sense IDs, synset IDs, POS, and OEWN derivation targets.
 
 In the latest successful run:
-- 238 review rows were enriched.
-- 91 rows had candidate-side OEWN definitions.
-- All 238 rows had at least one definition among candidate, anchor, or family-base senses.
-- 3,473 candidate/anchor/family-base sense records carried definitions.
+- 221 review rows were enriched.
+- 86 rows had candidate-side OEWN definitions.
+- All 221 rows had at least one definition among candidate, anchor, or family-base senses.
+- 3,183 candidate/anchor/family-base sense records carried definitions.
 - No examples were available in the selected records.
 
 Use the definition packet to inspect possible sense differences, not to infer that two words share a sense or that a derivation is valid. The 21 highest-priority relation-plus-full-POS rows remain the first review leads, but every row requires human linguistic review. Preserve OEWN and Princeton WordNet attribution.
@@ -82,3 +82,8 @@ Use the definition packet to inspect possible sense differences, not to infer th
 ## Preliminary triage notes
 
 A separate model-assisted, non-binding triage of the 21 strongest relation-plus-full-POS leads is documented in [docs/SOURCE_ONLY_FAMILY_TOP21_TRIAGE_2026-12-14.md](../../docs/SOURCE_ONLY_FAMILY_TOP21_TRIAGE_2026-12-14.md). It distinguishes 17 new-headword candidates from 4 existing Boku words that need family-link review. It does not fill or replace the human decision CSV.
+
+
+## Hyphenated compound safeguard
+
+The latest source-only audit classifies hyphenated forms separately from ordinary single-token words. They remain in the full review queues but are demoted to `manual_hyphenated_compound_review` and excluded from the compact single-word shortlist. In the current source-only pair queues this affects 201 Etymology-DB pairs and 427 MorphyNet pairs. The correction removed 5 Etymology-DB and 12 MorphyNet rows from the compact shortlist; none of the 21 strongest relation-plus-full-POS leads were removed.

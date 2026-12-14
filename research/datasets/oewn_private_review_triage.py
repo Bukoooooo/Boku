@@ -11,6 +11,10 @@ from huggingface_hub import HfApi, hf_hub_download
 REPO = "Gwizdo/Boku-Datasets"
 REVISION = "research-oewn-relation-review-2026-12-14"
 REMOTE_PATH = "review-queues/oewn-relation-review-2026-12-14.json"
+PRIVATE_PRIORITY_PATH = "review-queues/oewn-priority-review-2026-12-14-v2.json"
+
+def serialize_json_payload(value):
+    return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
 def endpoint_kind(endpoint):
     if not isinstance(endpoint, dict):
@@ -275,6 +279,7 @@ def build_priority_review_packet(rows, family_data):
         "purpose": "Prioritized human review of selected OEWN relation changes affecting Boku vocabulary",
         "source_private_revision": REVISION,
         "source_private_path": REMOTE_PATH,
+        "supersedes_private_path": "review-queues/oewn-priority-review-2026-12-14.json",
         "review_policy": "No relation is accepted or imported by this packet. Reviewer decisions start blank.",
         "summary": {
             "total_items": len(selected),
@@ -475,10 +480,10 @@ def main():
     lines += ["", "## Data quality flags", ""]
     lines += [f"- {key}: {value}" for key, value in report["data_quality_flags"].items()] or ["- None"]
     (out / "aggregate-triage.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    private_path = "review-queues/oewn-priority-review-2026-12-14.json"
+    private_path = PRIVATE_PRIORITY_PATH
     api = HfApi(token=token)
     review_guide = publish_private_review_guide(api, token)
-    payload = (json.dumps(priority_packet, ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
+    payload = serialize_json_payload(priority_packet)
     import hashlib
     digest = hashlib.sha256(payload).hexdigest()
     if api.file_exists(repo_id=REPO, repo_type="dataset", filename=private_path, revision=REVISION):

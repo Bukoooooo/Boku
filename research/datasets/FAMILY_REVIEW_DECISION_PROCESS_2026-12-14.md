@@ -32,7 +32,7 @@ For rejection decisions, provide evidence or reviewer notes. For \`ambiguous\` a
 
 ## Evidence interpretation
 
-- MorphyNet provides the relation candidate and source POS/morpheme evidence; its CC BY-SA 3.0 attribution and share-alike obligations remain attached.
+- MorphyNet provides the relation candidate and source POS/morpheme evidence; its CC BY-SA 3.0 attribution and share-alike obligations remain attached. Its English derivation file also has an unresolved CogNet v2.0 historical dependency (CC BY-NC-SA 4.0); the exact enriched rows are not identified. Human review does not clear redistribution rights, and no accepted row may be publicly redistributed until this dependency is resolved.
 - OEWN headword presence is lexical attestation, not proof of the relation.
 - OEWN derivation-pair matches are independent relation evidence, but still not automatic acceptance.
 - Linguabase core/familiarity metadata is a weak familiarity signal, not a correctness or learner-level label.

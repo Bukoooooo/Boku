@@ -56,14 +56,13 @@ test('Browse tab opens the Browse view instead of rendering into a hidden panel'
   assert.match(html, /function showWordBrowse\(\)[\s\S]*?wordBrowsePanel'\)\.classList\.remove\('hidden'\)/);
 });
 
-test('Browse uses compact word rows with independent multi-select buttons, never WordCards', () => {
-  assert.match(browseTopics, /class="browse-word-select-button[\s\S]*?data-collection-select=/);
-  assert.match(browseTopics, /selected\.has\(key\)\)selected\.delete\(key\);else selected\.add\(key\)/);
-  assert.match(browseTopics, /row\.classList\.toggle\('is-selected',selected\)/);
-  assert.match(html, /#wordBrowsePanel #wordList \.browse-word-select-button/);
-  assert.match(html, /collectionSelectPage'\)\.addEventListener\('click',\(\)=>\{document\.querySelectorAll\('#wordList \[data-collection-select\]'\)\.forEach\(button=>collectionSelection\.add\(button\.dataset\.collectionSelect\)\)/);
+test('Browse uses compact checkbox rows with multi-select, never WordCards', () => {
+  assert.match(browseTopics, /type="checkbox" data-collection-select=/);
+  assert.match(browseTopics, /selected\\.has\\(key\\)\\)selected\\.delete\\(key\\);else selected\\.add\\(key\\)/);
+  assert.match(browseTopics, /row\\.classList\\.toggle\\('is-selected',selected\\)/);
+  assert.match(html, /#wordBrowsePanel #wordList \\.browse-word-checkbox input/);
+  assert.match(html, /collectionSelectPage'\\)\\.addEventListener\\('click',\\(\\)=>\\{document\\.querySelectorAll\\('#wordList \\[data-collection-select\\]'\\)\\.forEach\\(button=>collectionSelection\\.add\\(button\\.dataset\\.collectionSelect\\)\\)/);
 });
-
 
 test('Browse uses native multi-select checkboxes and a single-column word list', () => {
   assert.match(browseTopics, /type="checkbox" data-collection-select=/);

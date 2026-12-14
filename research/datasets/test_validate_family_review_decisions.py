@@ -34,7 +34,7 @@ class FamilyDecisionValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             group = root / "groups.csv"
-            row = {"family_base": "act", "candidate_word": "acted", "review_decision": "", "accepted_family_base": "", "decision_evidence": "", "reviewer_notes": "", "override_inflection_flag": "false", "morphology_review_flags": "possible_inflection", "oewn_pos_status": "match"}
+            row = {"family_base": "act", "candidate_word": "acted", "review_decision": "", "accepted_family_base": "", "decision_evidence": "", "reviewer_notes": "", "override_inflection_flag": "false", "morphology_review_flags": "possible_inflection", "oewn_pos_status": "match", "reviewed_by": "tester", "reviewed_at": "2026-12-14T02:00:00Z"}
             self.write_csv(group, [row])
             decisions = root / "decisions.csv"
             row.update({"review_decision": "accept_derivational", "accepted_family_base": "act", "decision_evidence": "Participle lexicalized as adjective"})

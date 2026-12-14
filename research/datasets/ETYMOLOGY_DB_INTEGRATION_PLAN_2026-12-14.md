@@ -111,3 +111,12 @@ The full audit and comparison passed in [workflow #27](https://github.com/Bukooo
 5. Preserve CC BY-SA 3.0 attribution and share-alike obligations for any adapted/redistributed data.
 
 The workflow and tests are in `.github/workflows/etymology-db-acquisition-audit.yml`, `research/datasets/audit_etymology_db.py`, `research/datasets/compare_etymology_morphynet_pairs.py`, and their tests. Automatic import remains disabled. No production vocabulary, family data, website, or `main` changes were made.
+
+
+## Official acquisition workflow — 2026-12-14
+
+The GitHub release API confirms the official `2023-12` release asset `etymology.csv.gz` (asset ID `157026029`) is 143,436,769 bytes. The pinned download URL is `https://github.com/droher/etymology-db/releases/download/2023-12/etymology.csv.gz`. The first workflow attempt successfully downloaded the exact expected byte size, passed gzip integrity validation, and calculated SHA-256 `e36eba331b73075fd74c8281b96eb3b31bebc510dad091ddeb815453a49d594d`.
+
+The first attempt then failed because the pinned private Hugging Face mirror revision did not contain the assumed `Etymology-DB/wiktionary_codes.csv` path. This was a mirror-path assumption failure, not a dataset download failure. The workflow has been corrected to obtain `wiktionary_codes.csv` directly from the same pinned upstream source commit (`35bf42b83b5911e7778e3ed0d0837dc9d12537f9`) via raw.githubusercontent.com. This keeps the language mapping and relation export on the same source lineage and removes the unnecessary private HF dependency from this workflow.
+
+The corrected workflow is `.github/workflows/etymology-db-audit.yml`. It validates the archive size and gzip integrity, runs the streaming English/Boku audit, and publishes only the language map, checksum, aggregate summary, and attributed review queue as a short-lived Actions artifact. The raw 143 MB archive is temporary runner data and is not committed.

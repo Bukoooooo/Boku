@@ -125,7 +125,7 @@ def main() -> None:
     args = parser.parse_args()
     result = audit(args.shortlist, args.sense_pos_clean)
     args.summary.parent.mkdir(parents=True, exist_ok=True)
-    args.summary.write_text(json.dumps(result, indent=2) + "\\n", encoding="utf-8")
+    args.summary.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
 
 

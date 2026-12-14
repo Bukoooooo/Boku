@@ -88,6 +88,30 @@ class MorphoSegAuditTests(unittest.TestCase):
         self.assertEqual(len(all_forms), 5)
         self.assertEqual(groups[0]["forms_in_boku_vocabulary"], 2)
 
+
+    def test_segmentation_assertion_preserves_provenance_and_unknown_classification(self):
+        from audit_morphoseg_boku_overlap import make_segmentation_assertion
+        row = {
+            "word": "unhappy",
+            "segments": ["un", "hap", "y"],
+            "segment_roles": None,
+            "segment_pos": ["Prefix", "Base", "Suffix"],
+            "original_segments": ["un-", "hap", "-y"],
+            "source": "wiki_morph",
+            "subcategory": None,
+        }
+        assertion = make_segmentation_assertion("train", 12, row, "a" * 64)
+        self.assertEqual(assertion["assertion_kind"], "segmentation")
+        self.assertEqual(assertion["review_status"], "unreviewed")
+        self.assertEqual(assertion["source"]["record_id"], "train:12")
+        self.assertEqual(assertion["source"]["file_sha256"], "a" * 64)
+        self.assertEqual(
+            [part["role"] for part in assertion["segmentation"]["segments"]],
+            ["prefix", "base", "suffix"],
+        )
+        self.assertEqual(assertion["segmentation"]["analysis_type"], "unresolved")
+        self.assertEqual(assertion["segmentation"]["segments"][0]["underlying"], "un-")
+
     def test_non_boku_words_are_not_exported_as_matched(self):
         rows = {
             "train": [{"word": "unlisted", "segments": ["un", "listed"],

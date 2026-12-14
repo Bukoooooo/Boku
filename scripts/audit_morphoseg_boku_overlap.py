@@ -144,6 +144,8 @@ def classify_fixie_morphoseg_comparison(record: dict) -> str:
             return "root_form_or_allomorph"
         return "mixed_token_difference"
     if status == "underlying_and_role_disagreement":
+        if any("_" in token for token in morphoseg):
+            return "underscore_encoding"
         return (
             "segmentation_depth_difference"
             if len(fixie) != len(morphoseg)

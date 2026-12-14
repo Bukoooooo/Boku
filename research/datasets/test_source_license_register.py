@@ -64,6 +64,8 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         self.assertEqual(record["segmentation_rows"], 8740)
         self.assertEqual(record["affix_sense_rows"], 171)
         self.assertIn("rodrigolmirco/english-morpheme-segmentation", record["huggingface_repository"])
+        self.assertEqual(record["upstream_commit"], "fd619a80317b66db947ca4a2b86b62dcb657c1ea")
+        self.assertEqual(record["private_mirror_verification"]["files_matched"], 3)
 
     def test_linguabase_exact_upstream_release_is_pinned(self):
         record = self.data["datasets"]["Linguabase"]

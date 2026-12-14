@@ -135,6 +135,36 @@ def compare_graphs(before,after):
       "combined_net_change":sum(len(after[x]["edges"])-len(before[x]["edges"]) for x in ("synset","sense")),
     }
 
+def relation_source_overlap(before_entries,after_entries,relation,words=None):
+    def source_map(entries):
+        result={}
+        for lemma,buckets in entries.items():
+            normalized=" ".join(str(lemma).replace("_"," ").casefold().split())
+            if words is not None and normalized not in words: continue
+            if not isinstance(buckets,dict): continue
+            for entry in buckets.values():
+                if not isinstance(entry,dict): continue
+                for sense in entry.get("sense",[]) or []:
+                    if not isinstance(sense,dict): continue
+                    sid=sense.get("id"); targets=sense.get(relation)
+                    if isinstance(sid,str) and isinstance(targets,list) and targets:
+                        result[sid]=set(t for t in targets if isinstance(t,str))
+        return result
+    before=source_map(before_entries); after=source_map(after_entries)
+    shared=set(before)&set(after)
+    changed={sid for sid in shared if before[sid]!=after[sid]}
+    return {
+      "source_senses_before":len(before),"source_senses_after":len(after),
+      "shared_source_senses":len(shared),
+      "before_only_source_senses":len(set(before)-set(after)),
+      "after_only_source_senses":len(set(after)-set(before)),
+      "shared_sources_with_target_set_changes":len(changed),
+      "shared_sources_with_identical_target_sets":len(shared-changed),
+      "before_target_count":sum(len(v) for v in before.values()),
+      "after_target_count":sum(len(v) for v in after.values()),
+      "sample_changed_source_locator_hashes":[_hash(x) for x in sorted(changed)[:20]],
+    }
+
 def summarize_boku_scope(words, before_entries, after_entries, before_graph, after_graph):
     def linked(entries):
         result=set()

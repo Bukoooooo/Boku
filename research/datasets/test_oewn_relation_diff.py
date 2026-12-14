@@ -1,5 +1,5 @@
 import unittest
-from research.datasets.oewn_relation_diff import extract_graphs, compare_graphs, relation_source_overlap, sense_target_resolution
+from research.datasets.oewn_relation_diff import build_boku_edge_review_queue, extract_graphs, compare_graphs, relation_source_overlap, sense_target_resolution
 
 class RelationGraphTests(unittest.TestCase):
     def test_synset_and_sense_edges_are_separate(self):
@@ -44,6 +44,22 @@ class RelationGraphTests(unittest.TestCase):
         self.assertEqual(result["shared_sources_with_target_set_changes"],1)
         self.assertEqual(result["before_target_count"],1)
         self.assertEqual(result["after_target_count"],1)
+
+    def test_boku_edge_queue_contains_only_hash_locators(self):
+        before_entries={"test":{"n":{"sense":[{"id":"s1","synset":"y","antonym":["s2"]}]}}}
+        after_entries={"test":{"n":{"sense":[{"id":"s1","synset":"y","antonym":["s3"]}]}}}
+        before_synsets={"y":{}}
+        after_synsets={"y":{}}
+        before=extract_graphs(before_entries,before_synsets)
+        after=extract_graphs(after_entries,after_synsets)
+        queue=build_boku_edge_review_queue({"test"},before_entries,after_entries,before,after)
+        self.assertEqual(queue["summary"]["total_review_rows"],2)
+        self.assertTrue(queue["summary"]["all_rows_need_review"])
+        for row in queue["review_rows"]:
+            self.assertEqual(len(row["source_locator_sha256"]),64)
+            self.assertEqual(len(row["target_locator_sha256"]),64)
+            self.assertEqual(len(row["edge_locator_sha256"]),64)
+            self.assertNotIn("test",str(row))
     def test_invalid_relation_target_is_reported(self):
         graph=extract_graphs({},{"a":{"hypernym":["b",None]}})
         self.assertEqual(graph["synset"]["malformed"]["synset:hypernym:invalid_target"],1)

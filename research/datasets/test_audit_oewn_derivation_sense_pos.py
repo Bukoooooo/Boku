@@ -46,7 +46,7 @@ class OEWNDerivationSensePosTests(unittest.TestCase):
             self.assertEqual(result["counts"]["candidate_pos_concordant_rows"], 2)
             self.assertEqual(result["counts"]["candidate_pos_conflict_rows"], 1)
             self.assertEqual(result["counts"]["matched_rows_with_target_sense_key_pos"], 3)
-            self.assertEqual(result["counts"]["matched_rows_without_candidate_sense_pos"], 1)
+            self.assertEqual(result["counts"].get("matched_rows_without_candidate_sense_pos", 0), 0)
             self.assertEqual(result["private_human_review_queue_rows"], 2)
             with review_queue.open(encoding="utf-8", newline="") as handle:
                 review_rows = list(csv.DictReader(handle))

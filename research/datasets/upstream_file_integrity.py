@@ -61,7 +61,7 @@ def compute_file_digests(path, *, chunk_size: int = 8 * 1024 * 1024) -> dict:
     size = file_path.stat().st_size
     sha256 = hashlib.sha256()
     git_sha1 = hashlib.sha1()
-    git_sha1.update(b"blob " + str(size).encode("ascii") + b"\\0")
+    git_sha1.update(b"blob " + str(size).encode("ascii") + b"\0")
     with file_path.open("rb") as handle:
         while True:
             chunk = handle.read(chunk_size)

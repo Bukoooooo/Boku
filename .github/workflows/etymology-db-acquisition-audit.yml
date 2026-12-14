@@ -22,6 +22,8 @@ on:
       - "research/datasets/test_crosscheck_source_only_review_with_oewn.py"
       - "research/datasets/rank_source_only_family_review_oewn.py"
       - "research/datasets/test_rank_source_only_family_review_oewn.py"
+      - "research/datasets/extract_oewn_review_evidence.py"
+      - "research/datasets/test_extract_oewn_review_evidence.py"
       - "research/datasets/ETYMOLOGY_DB_INTEGRATION_PLAN_2026-12-14.md"
 
 permissions:
@@ -47,6 +49,7 @@ jobs:
           python -m unittest discover -s research/datasets -p "test_source_only_family_review.py" -v
           python -m unittest discover -s research/datasets -p "test_crosscheck_source_only_review_with_oewn.py" -v
           python -m unittest discover -s research/datasets -p "test_rank_source_only_family_review_oewn.py" -v
+          python -m unittest discover -s research/datasets -p "test_extract_oewn_review_evidence.py" -v
       - name: Install private dataset download client
         run: python -m pip install --disable-pip-version-check huggingface_hub
       - name: Download pinned official GitHub release CSV snapshot
@@ -287,6 +290,29 @@ jobs:
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
               out.write("\n".join(lines) + "\n")
           PY
+      - name: Extract OEWN sense evidence packet
+        run: |
+          python research/datasets/extract_oewn_review_evidence.py \
+            --template dataset-audit/etymology-db/source-only-family-review-oewn-priority.csv \
+            --oewn-dir dataset-audit/oewn \
+            --output dataset-audit/etymology-db/source-only-family-review-evidence-packet.csv \
+            --summary dataset-audit/etymology-db/source-only-family-review-evidence-summary.json
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          s = json.loads(Path("dataset-audit/etymology-db/source-only-family-review-evidence-summary.json").read_text(encoding="utf-8"))
+          lines = [
+              "## OEWN sense evidence packet",
+              f"- Review rows enriched: {s['review_rows_enriched']:,}",
+              f"- Unique requested terms: {s['unique_requested_terms']:,}",
+              f"- Candidate terms with OEWN entries: {s['unique_candidate_terms_with_oewn_entries']:,}",
+              f"- Candidate sense records: {s['candidate_sense_records']:,}",
+              f"- Sense records with definitions: {s['sense_records_with_definitions']:,}",
+              "- Definitions and examples are reviewer aids, not automatic family approvals.",
+          ]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+              out.write("\n".join(lines) + "\n")
+          PY
       - name: Upload attributed metadata and review queue
         uses: actions/upload-artifact@v4
         with:
@@ -309,5 +335,7 @@ jobs:
             dataset-audit/etymology-db/source-only-family-review-oewn-summary.json
             dataset-audit/etymology-db/source-only-family-review-oewn-priority.csv
             dataset-audit/etymology-db/source-only-family-review-oewn-priority-summary.json
+            dataset-audit/etymology-db/source-only-family-review-evidence-packet.csv
+            dataset-audit/etymology-db/source-only-family-review-evidence-summary.json
           retention-days: 14
           if-no-files-found: error

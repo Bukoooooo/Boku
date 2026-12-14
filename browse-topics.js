@@ -157,6 +157,8 @@
   document.body.classList.remove('browse-view-active','mobile-browse-active');
   return originalShowWordHome();
  };
+ document.getElementById('topicSearch').addEventListener('input',renderTopics);
+ document.getElementById('tabTopics').addEventListener('click',showTopics);
  document.getElementById('tabTopics').addEventListener('click',()=>document.body.classList.remove('browse-view-active','mobile-browse-active'));
  document.getElementById('tabReading').addEventListener('click',()=>document.body.classList.remove('browse-view-active','mobile-browse-active'));
 })();

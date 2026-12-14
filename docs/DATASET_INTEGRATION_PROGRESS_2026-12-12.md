@@ -1436,3 +1436,8 @@ The public artifact contains metadata, checksums, and file identities only; it c
 ## Linguabase aggregate-fingerprint withholding (2026-12-15)
 
 A policy audit found that Linguabase `family_candidate` hashes were still allowed into public aggregate fingerprint outputs despite unresolved source-to-table lineage and third-party rights questions under LIC-10/11/12. The source export policy now blocks those hashes with reason `linguabase_family_upstream_rights_unresolved`. Regression coverage was updated to require the block. This applies to public aggregate fingerprints only; local research JSONL behavior is unchanged. The CC0 declaration remains recorded as publisher-declared, not invalidated, and no rows were approved or imported. The dedicated JSONL export-policy workflow [49402383233](https://github.com/Bukoooooo/Boku/actions/runs/49402383233) completed successfully on 2026-12-15; its policy test step passed. This validates the guard and regression fixture, not legal rights or production eligibility.
+
+
+## OEWN aggregate fingerprint withholding (2026-12-15)
+
+A source-register consistency check found that OEWN semantic-relation fingerprints were allowed in public aggregate hash artifacts despite the explicit research-only distribution gate pending qualified review of CC BY 4.0 and underlying Princeton WordNet terms. The export policy now withholds those relation and endpoint fingerprints under reason `oewn_redistribution_review_required`; local research JSONL remains separate. Regression coverage now requires the block. No source data, licence status, or production approvals changed. CI validation is pending.

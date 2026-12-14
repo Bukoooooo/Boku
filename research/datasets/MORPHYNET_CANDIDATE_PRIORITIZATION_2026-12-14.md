@@ -87,3 +87,15 @@ Current snapshot: 19,489 of 91,580 candidate surfaces match an OEWN headword (21
 ## OEWN part-of-speech comparison
 
 The pipeline now records the candidate endpoint POS separately from the relation's source and target POS, then compares it with OEWN's POS buckets. The current snapshot yields 18,698 matches, 764 mismatches, 72,099 candidates with no OEWN headword, and 19 not-comparable cases. A mismatch is a manual-review signal, not an automatic rejection; an absent OEWN headword is not proof that a word is invalid.
+
+
+## OEWN derivation-link corroboration
+
+Sense-level OEWN derivation links were compared with MorphyNet relation pairs. The current snapshot has 7,804 matching relation rows and 7,158 candidate words with at least one matching relation. Only 99 unique candidates have a matching OEWN derivation edge that is specifically anchored to an existing curated family word (13 existing Boku words and 86 new candidates), across 33 of the 40 family groups.
+
+The ranked output distinguishes any OEWN derivation match from a match on a curated-family anchor:
+- \`oewn_derivation_pair_match\`: some relation involving the candidate matched an OEWN derivation link.
+- \`oewn_derivation_curated_family_match\`: the matching relation itself is anchored to a curated family word.
+- \`oewn_derivation_matched_family_bases\`: the actual Boku family group(s) connected by the matching relation.
+
+This distinction prevents a vocabulary-only edge from being mistaken for corroboration of a specific existing family. OEWN relation matches remain review evidence only, and inflection-risk flags still apply.

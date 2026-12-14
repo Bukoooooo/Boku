@@ -253,3 +253,22 @@ Sources:
 ## Result and disposition update
 
 CogNet's own explicit CC BY-NC-SA 4.0 declaration is now directly confirmed from the author's repository, and the MorphyNet paper directly confirms that CogNet was used to infer additional derivations. This is stronger than a merely possible upstream connection. The exact CogNet version used by the MorphyNet build and the row-level enriched subset remain unpinned. The effect of CogNet's non-commercial/share-alike terms on MorphyNet's CC BY-SA 3.0 release and Boku's downstream partitions remains a qualified-review question, not a legal conclusion. Keep LIC-07 and LIC-15 open. No rights state is upgraded and no production data is changed.
+
+## MorphyNet source repository and release chronology cross-check (2026-12-14)
+
+The public MorphyNet Git repository was inspected at its current main branch. Its tree contains the released language data files and README, but no extraction/enrichment scripts, CogNet dependency file, build manifest, or row-level derivation provenance. This is an important negative finding: the public repository is a data distribution repository, not a reproducible build repository for the enrichment pipeline.
+
+The English derivation file history provides a more precise public release chronology:
+- Initial English derivation file commit: `b4293fb68c540644e3963f03a9f122d00bd00012`, 2021-08-05 11:23:48 UTC, message “English derivations”.
+- Coverage-upgrade commit: `f6cecb96a8bda785542f1c620462f0f4ca45ba86`, 2021-08-25 16:54:36 UTC, message “coverage upgrade on English derivations”.
+- The current repository file is 8,169,109 bytes and the Boku-inspected private snapshot contains 225,131 data rows. The public repository currently does not preserve an enrichment-origin column.
+
+The paper's derivation-enrichment rule is more specific than a general statement that CogNet was used. It describes inferring a target-language derivation when (a) source words in two languages are cognates, (b) the corresponding derived words are cognates, (c) the affixes are cognates, and (d) a derivational relation is attested in one language. The paper formalizes the relation using CogNet cognacy predicates and a derivation predicate. This means CogNet's role is inferential: its cognate pairs are used to transfer derivational evidence cross-linguistically. It does not mean every published MorphyNet row is a direct copy of a CogNet pair.
+
+The public MorphyNet repository tree and its commit history do not identify the CogNet snapshot used by the August 2021 English release or its coverage upgrade. The chronology is compatible with the March 2021 CogNet v2.0 archive, but chronology alone is not a version pin. No reproducible script, build log, or per-row marker was located.
+
+Disposition remains unchanged:
+- Do not classify every MorphyNet English row as CogNet-derived.
+- Do not infer that the CogNet dependency is irrelevant because the release README names Wiktionary as the source.
+- Keep the English derivation partition and downstream UniMorph/Fixie lineage withheld pending qualified review.
+- Ask the MorphyNet authors for the exact CogNet archive/version, enrichment script/build log, and either the enriched-row IDs or a reproducible way to regenerate that partition.

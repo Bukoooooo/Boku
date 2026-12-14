@@ -374,6 +374,7 @@ def main():
     family_data = json.loads(Path("word-families.json").read_text(encoding="utf-8"))
     report["derivation_family_crosscheck"] = audit_derivation_against_curated_families(queue.get("review_rows", []), family_data)
     priority_packet = build_priority_review_packet(queue.get("review_rows", []), family_data)
+    report["priority_review_summary"] = priority_packet["summary"]
     out = Path("oewn-private-review-triage")
     out.mkdir(exist_ok=True)
     (out / "aggregate-triage.json").write_text(
@@ -395,6 +396,10 @@ def main():
     ]
     for key, value in report["dimensions"]["by_relation"].items():
         lines.append(f"- {key}: {value}")
+    lines += ["", "## Prioritized private reviewer packet", ""]
+    lines += [f"- Total items: {report["priority_review_summary"]["total_items"]}"]
+    lines += [f"- {key}: {value}" for key, value in report["priority_review_summary"]["by_category"].items()]
+    lines += ["- All decisions blank and pending: " + str(report["priority_review_summary"]["all_pending"]), ""]
     lines += ["", "## Relation schema review flags", ""]
     lines += [f"- {key}: {value}" for key, value in report["relation_schema_audit"]["review_flags"].items()] or ["- None"]
     lines += ["", "## Derivation links vs curated families", ""]

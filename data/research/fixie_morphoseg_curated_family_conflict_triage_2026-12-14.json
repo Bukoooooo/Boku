@@ -410,7 +410,14 @@
       ],
       "rationale": "Fixie splits a suffix; MorphoSeg records the full form as one Base.",
       "review_status": "needs_review",
-      "production_approved": false
+      "production_approved": false,
+      "independent_evidence": {
+        "assessment": "The Fixie base-plus-suffix analysis is supported: the -ent suffix is productive and morphology teaching references explicitly use depend → dependent.",
+        "independent_sources": [
+          "https://education.nsw.gov.au/content/dam/main-education/en/home/teaching-and-learning/curriculum/literacy-and-numeracy/professional-learning/myplfile/morphemes-suggested-sequence.pdf"
+        ],
+        "note": "MorphoSeg's single Base label is a segmentation-depth difference, not evidence that dependent lacks a suffix."
+      }
     },
     {
       "word": "different",
@@ -425,7 +432,14 @@
       ],
       "rationale": "Fixie splits a suffix; MorphoSeg records the full form as one Base.",
       "review_status": "needs_review",
-      "production_approved": false
+      "production_approved": false,
+      "independent_evidence": {
+        "assessment": "The Fixie base-plus-suffix analysis is supported: the -ent suffix is productive and references explicitly use differ → different.",
+        "independent_sources": [
+          "https://education.nsw.gov.au/content/dam/main-education/en/home/teaching-and-learning/curriculum/literacy-and-numeracy/professional-learning/myplfile/morphemes-suggested-sequence.pdf"
+        ],
+        "note": "MorphoSeg's single Base label is a segmentation-depth difference."
+      }
     },
     {
       "word": "impossible",
@@ -440,7 +454,15 @@
       ],
       "rationale": "Fixie analyzes a negative prefix; MorphoSeg records the full form as one Base.",
       "review_status": "needs_review",
-      "production_approved": false
+      "production_approved": false,
+      "independent_evidence": {
+        "assessment": "Fixie's underlying in- + possible analysis is supported by etymology; the surface prefix is im- by assimilation before p.",
+        "independent_sources": [
+          "https://www.etymonline.com/word/impossible",
+          "https://en.wiktionary.org/wiki/in-"
+        ],
+        "note": "The source disagreement is about whether to show the underlying prefix or treat the surface word as one base. Preserve the underlying in- and surface im- distinction."
+      }
     },
     {
       "word": "known",
@@ -455,7 +477,15 @@
       ],
       "rationale": "Fixie splits a participial suffix; MorphoSeg records the full form as one Base.",
       "review_status": "needs_review",
-      "production_approved": false
+      "production_approved": false,
+      "independent_evidence": {
+        "assessment": "Known is the irregular past participle of know, not a regular -ed formation. Treat it as an inflectional form; do not treat -n as a productive derivational suffix.",
+        "independent_sources": [
+          "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/irregular-verbs",
+          "https://www.govinfo.gov/content/pkg/GOVPUB-D301-PURL-gpo58255/pdf/GOVPUB-D301-PURL-gpo58255.pdf"
+        ],
+        "note": "Fixie's know + -n is a segmentation convention for an irregular inflection. MorphoSeg's whole-base treatment avoids a productive suffix claim; retain the inflectional relation separately."
+      }
     },
     {
       "word": "possibility",
@@ -470,7 +500,15 @@
       ],
       "rationale": "Fixie splits a derivational suffix; MorphoSeg records the full form as one Base.",
       "review_status": "needs_review",
-      "production_approved": false
+      "production_approved": false,
+      "independent_evidence": {
+        "assessment": "The Fixie possible + -ity analysis is directly supported by Cambridge's suffix examples.",
+        "independent_sources": [
+          "https://dictionary.cambridge.org/grammar/british-grammar/suffixes",
+          "https://www.etymonline.com/word/-ity"
+        ],
+        "note": "MorphoSeg's single Base label is a segmentation-depth difference, not evidence against the -ity derivation."
+      }
     },
     {
       "word": "training",
@@ -485,7 +523,14 @@
       ],
       "rationale": "Fixie splits -ing; MorphoSeg records the full form as one Base.",
       "review_status": "needs_review",
-      "production_approved": false
+      "production_approved": false,
+      "independent_evidence": {
+        "assessment": "Training is historically a verbal noun from train; the Fixie train + -ing analysis is supported as an English word-formation relationship.",
+        "independent_sources": [
+          "https://www.etymonline.com/word/training"
+        ],
+        "note": "MorphoSeg's whole-base analysis may reflect a lexicalized or unsegmented record; preserve the inflectional/nominalized distinction."
+      }
     },
     {
       "word": "usage",
@@ -500,7 +545,15 @@
       ],
       "rationale": "Fixie splits -age; MorphoSeg records the full form as one Base.",
       "review_status": "needs_review",
-      "production_approved": false
+      "production_approved": false,
+      "independent_evidence": {
+        "assessment": "The historical source traces usage through Anglo-French/Old French usage from us and Latin usus. This confirms a relationship to use but does not independently establish a productive English use + -age derivation.",
+        "independent_sources": [
+          "https://www.etymonline.com/word/usage",
+          "https://www.etymonline.com/word/use"
+        ],
+        "note": "Keep the immediate-base relation unresolved. Do not automatically add use → usage as a direct derivational edge."
+      }
     },
     {
       "word": "variation",
@@ -515,7 +568,15 @@
       ],
       "rationale": "Fixie splits -ation; MorphoSeg records the full form as one Base.",
       "review_status": "needs_review",
-      "production_approved": false
+      "production_approved": false,
+      "independent_evidence": {
+        "assessment": "Fixie's vary + -ation is a plausible surface analysis, but the historical record traces variation through Old French variacion and Latin variationem from variare. The etymology does not by itself prove a direct modern English vary + -ation derivation.",
+        "independent_sources": [
+          "https://www.etymonline.com/word/variation",
+          "https://www.etymonline.com/word/vary"
+        ],
+        "note": "Keep the immediate base and suffix boundary under review; do not conflate historical lineage with a modern derivational edge."
+      }
     },
     {
       "word": "varied",
@@ -530,7 +591,15 @@
       ],
       "rationale": "Fixie splits -ed; MorphoSeg records the full form as one Base.",
       "review_status": "needs_review",
-      "production_approved": false
+      "production_approved": false,
+      "independent_evidence": {
+        "assessment": "Varied is a past-tense/past-participle form of vary; Cambridge's consonant + y spelling rule explains y → i before -ed.",
+        "independent_sources": [
+          "https://dictionary.cambridge.org/grammar/british-grammar/plurals",
+          "https://www.etymonline.com/word/vary"
+        ],
+        "note": "This is an inflectional relationship, not a derivational family edge. Preserve the spelling alternation vary → varied."
+      }
     },
     {
       "word": "information",
@@ -547,7 +616,15 @@
       ],
       "rationale": "MorphoSeg introduces an in- prefix and a different root boundary.",
       "review_status": "needs_review",
-      "production_approved": false
+      "production_approved": false,
+      "independent_evidence": {
+        "assessment": "Etymonline traces information to Latin informationem, a noun of action from informare; inform itself comes from in- + formare. Fixie's inform + -ation is the immediate English formation, while MorphoSeg's in- + form + -ation is a deeper historical decomposition.",
+        "independent_sources": [
+          "https://www.etymonline.com/word/information",
+          "https://www.etymonline.com/word/inform"
+        ],
+        "note": "These analyses may be compatible at different levels. For a modern English word family, inform is the immediate base candidate; keep the deeper etymological structure as source context."
+      }
     },
     {
       "word": "informed",
@@ -564,7 +641,14 @@
       ],
       "rationale": "MorphoSeg introduces an in- prefix and a different root boundary.",
       "review_status": "needs_review",
-      "production_approved": false
+      "production_approved": false,
+      "independent_evidence": {
+        "assessment": "The same inform history supports inform as the immediate English base; the in- + form decomposition is deeper etymological structure.",
+        "independent_sources": [
+          "https://www.etymonline.com/word/inform"
+        ],
+        "note": "Do not treat the two analyses as a simple contradiction; preserve both levels and classify informed as an inflectional form of inform."
+      }
     },
     {
       "word": "irresponsible",
@@ -581,7 +665,15 @@
       ],
       "rationale": "Both recognize a negative prefix; the internal root/suffix analysis differs.",
       "review_status": "needs_review",
-      "production_approved": false
+      "production_approved": false,
+      "independent_evidence": {
+        "assessment": "Etymonline explicitly derives irresponsible from the assimilated negative prefix in- + responsible. MorphoSeg's response + -ible decomposition expands the internal structure of responsible.",
+        "independent_sources": [
+          "https://www.etymonline.com/word/irresponsible",
+          "https://www.etymonline.com/word/responsible"
+        ],
+        "note": "The immediate English base responsible is supported; preserve response + -ible as a deeper surface analysis only if separately evidenced."
+      }
     },
     {
       "word": "responsibility",
@@ -598,7 +690,15 @@
       ],
       "rationale": "MorphoSeg inserts an additional -ible boundary and uses response as the base.",
       "review_status": "needs_review",
-      "production_approved": false
+      "production_approved": false,
+      "independent_evidence": {
+        "assessment": "Etymonline and the OED derive responsibility from responsible + -ity. MorphoSeg's response + -ible + -ity is a deeper decomposition of responsible, not a reason to replace the immediate base.",
+        "independent_sources": [
+          "https://www.etymonline.com/word/responsibility",
+          "https://www.ca1.uscourts.gov/sites/ca1/files/citations/OED_responsibility.pdf"
+        ],
+        "note": "For the immediate English derivational edge, responsible is supported as the base; the internal response + -ible structure remains a separate analysis layer."
+      }
     }
   ]
 }

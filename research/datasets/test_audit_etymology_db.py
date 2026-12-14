@@ -29,7 +29,7 @@ class EtymologyDBAuditTests(unittest.TestCase):
             families = root / "families.json"
             families.write_text(json.dumps({"groups": []}), encoding="utf-8")
             codes = root / "codes.csv"
-            codes.write_text("en,English\\n", encoding="utf-8")
+            codes.write_text("en,English\n", encoding="utf-8")
             summary = audit_etymology_db(source, vocabulary, families, codes, root / "out")
             self.assertEqual(summary["english_term_rows"], 1)
             self.assertEqual(summary["english_to_english_relation_rows"], 1)

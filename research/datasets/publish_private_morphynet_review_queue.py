@@ -28,6 +28,8 @@ FILES = [
     "dataset-audit/family-review-priority-shortlist-with-definitions.csv",
     "dataset-audit/family-review-priority-shortlist-definitions-summary.json",
     "research/datasets/family_review_decision_schema.json",
+    "dataset-audit/oewn-sense-pos-private-review-queue.csv",
+    "research/datasets/oewn_sense_pos_review_decision_schema.json",
 ]
 
 def build_private_zip(root: Path) -> bytes:

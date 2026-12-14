@@ -60,6 +60,7 @@
     {
       "id": "morphoseg_english",
       "name": "MorphoSeg English",
+      "revision": "b09130939d0e3fa453e50e80617f9383a0e6fd29",
       "license": "CC BY-SA 3.0",
       "immediate_source": "Prazak et al. (2021) Wiktionary morphology segmentation dataset",
       "doi": "10.5281/zenodo.5172856",

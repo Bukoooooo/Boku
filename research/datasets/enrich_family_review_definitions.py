@@ -243,7 +243,7 @@ def enrich_shortlist(
         ),
         "candidate_pos_selection_policy": "MorphyNet candidate POS codes are mapped to OEWN POS (N→n, V→v, J→a/s, R→r). Candidate glosses are filtered to those expected OEWN POS values when available. If no exact POS gloss exists, all available POS glosses may be shown as an explicitly labelled fallback; this is context for human review, not a match or approval.",
         "definition_limit_per_anchor": 2,
-        "definition_truncation_policy": "The private reviewer packet keeps the configured small gloss limits but records available, selected, and truncated counts for each candidate, matched anchor, and family base so omitted senses are visible. The aggregate summary reports truncation totals; it does not expose lexical forms or glosses."
+        "definition_truncation_policy": "The private reviewer packet keeps the configured small gloss limits but records available, selected, and truncated counts for each candidate, matched anchor, and family base so omitted senses are visible. The aggregate summary reports truncation totals; it does not expose lexical forms or glosses.",
         "automatic_import": False,
         "production_files_modified": False,
         "ordering": "Linguabase publisher familiarity rank ascending, then family base and candidate word; this is a weak prioritization signal, not a frequency or CEFR label.",

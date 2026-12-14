@@ -93,3 +93,10 @@ The latest source-only audit classifies hyphenated forms separately from ordinar
 The current model-assisted review notes are in [docs/SOURCE_ONLY_FAMILY_TOP32_TRIAGE_2026-12-14.md](../../docs/SOURCE_ONLY_FAMILY_TOP32_TRIAGE_2026-12-14.md). They include the 11 candidates promoted after the adjective/satellite-adjective POS correction. The older top-21 note is retained as a historical pre-correction snapshot.
 
 The one remaining partial-POS headword-only row is `believing`: MorphyNet supplies `N;V` with a possible-inflection/gerund flag, while OEWN attests only `N` and has no direct derivation-pair match. It is already in Boku and is excluded from the top-32 pack; treat it as a gerund/inflection review, not an automatic family addition.
+
+
+## Focused 32-row review file
+
+The latest audit artifact also contains `top-oewn-family-review-pack.csv`, a focused 32-row template. It includes only direct OEWN relation evidence to either the known anchor or curated family base, plus a full POS match. It retains synset context and all blank human-decision fields. In the verified run, the pack contains 13 anchor-pair priority rows and 19 family-base priority rows, covering 23 curated family bases. No decisions are filled.
+
+Use this file for the first review pass; use the 221-row file when broader lower-priority review is needed. The focused pack is still not an approved patch and must not be imported automatically. See [workflow #49210450269](https://github.com/Bukoooooo/Boku/actions/runs/49210450269).

@@ -131,6 +131,9 @@ def main():
     (out / "upstream-pin-gap-audit.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(json.dumps({
         "fixie_doi": zenodo.get("doi"),
+        "fixie_record_id": zenodo.get("record_id"),
+        "fixie_title": zenodo.get("title"),
+        "fixie_publication_date": zenodo.get("publication_date"),
         "fixie_version": zenodo.get("version"),
         "fixie_license": zenodo.get("license_id"),
         "fixie_file_count": zenodo["file_count"],

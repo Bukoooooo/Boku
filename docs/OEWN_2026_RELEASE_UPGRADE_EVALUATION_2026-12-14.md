@@ -91,3 +91,40 @@ Pinned official archive integrity values checked by the workflow:
 The parallel 2025 baseline comparison also completed successfully in [run 49230279857](https://github.com/Bukoooooo/Boku/actions/runs/49230279857), using the pinned 2025 archive (9,986,555 bytes; SHA-256 `7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51`). Its aggregate-only artifact is ID `16724788057`, 9,022 bytes, SHA-256 `a4e5db180499f025d3d42fc533615675c26f1e28038059df513f6e6a1bb2cbe7`.
 
 These successful runs establish that both official archives passed the exact size/SHA gates and that the comparison programs completed. The detailed aggregate JSON artifacts still need substantive interpretation before the 2026 graph diff, entry-count discrepancy, or upgrade decision can be closed. The 2025 baseline remains authoritative for the current research snapshot; no source replacement, licence upgrade, or production change is implied.
+
+
+## Superseding exact release-comparison results (2026-12-14)
+
+The two aggregate-only artifacts from runs [49230279857](https://github.com/Bukoooooo/Boku/actions/runs/49230279857) (2025) and [49230271456](https://github.com/Bukoooooo/Boku/actions/runs/49230271456) (2026) have now been downloaded and inspected.
+
+### 2025 identity: exact match
+
+The private snapshot at `7251b0194967b607fb8126efce2d09b7c068e7ca` is an exact byte-for-byte match to the official 2025-edition archive:
+- 73/73 JSON files have matching basenames and exact SHA-256 hashes.
+- All 128,009 entry keys match; all 128,009 shared entry payloads are identical.
+- All 107,519 synset keys match; all 107,519 shared synset payloads are identical.
+- No official-only/private-only keys and no duplicate entry or synset keys across files.
+
+This resolves the private mirror's annual release identity: it is OEWN 2025, not an unidentified release. The documented README word count of 135,969 still differs from the exact archive's 128,009 entry keys; do not conflate these metrics. The archive identity is resolved, but the meaning of that published count discrepancy remains open.
+
+### 2026 delta: not a drop-in replacement
+
+The official 2026 archive has 81 JSON files, while the private 2025 snapshot has 73:
+- 72 official basenames match private basenames, but none of the 72 matched files has an exact file hash match.
+- The private-only file is `adv.all.json`; the official 2026 archive replaces this layout with nine adverb-category files: `adv.contrast.json`, `adv.degree.json`, `adv.domain.json`, `adv.focus.json`, `adv.frequency.json`, `adv.manner.json`, `adv.spatial.json`, `adv.speaker_oriented.json`, and `adv.temporal.json`.
+- Official entry keys: 128,063; private entry keys: 128,009. There are 56 official-only keys, 2 private-only keys, 124,878 identical shared entry payloads, and 3,129 differing shared entry payloads.
+- Official synset keys: 107,535; private synset keys: 107,519. There are 55 official-only keys, 39 private-only keys, 102,808 identical shared synset payloads, and 4,672 differing shared synset payloads.
+- Neither archive contains duplicate entry or synset keys across its shards.
+
+The nine new adverb shards contain 3,615 official synset records in total. The 2026 official synset count is 107,535 overall; the 2025 private snapshot has 107,519. These comparisons use canonical JSON record payloads and aggregate identifiers only; no lexical forms or synset IDs were exported.
+
+### Decision
+
+Keep the private 2025 snapshot unchanged as the reproducible baseline. The 2026 edition is a substantive data and schema/layout migration, not a simple patch. Before any future adoption:
+1. Reconcile the 56 new / 2 removed entry keys and 55 new / 39 removed synset keys.
+2. Explain the 3,129 entry and 4,672 synset payload changes at an aggregate relation/field level without exposing source records.
+3. Update the parser for the new adverb shard structure and WN-LMF 1.5.
+4. Measure effects on Boku's vocabulary, candidate family graph and sense evidence.
+5. Update exact archive pins and notices only after explicit source-version and distribution approval.
+
+This comparison resolves exact 2025 mirror identity but does not approve OEWN redistribution or authorize a 2026 upgrade.

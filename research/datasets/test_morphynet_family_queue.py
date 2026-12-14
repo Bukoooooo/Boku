@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from morphynet_family_queue import build_candidate_index, build_family_group_index, build_queue, load_family_map, load_families, load_words
+from morphynet_family_queue import build_candidate_index, build_family_group_index, build_queue, classify_morphology, load_family_map, load_families, load_words
 
 
 class MorphyNetQueueTests(unittest.TestCase):
@@ -40,6 +40,16 @@ class MorphyNetQueueTests(unittest.TestCase):
                 index_rows = list(csv.DictReader(handle))
             self.assertEqual(index_summary["unique_candidate_words"], 2)
             self.assertEqual(len(index_rows), 2)
+
+    def test_inflectional_looking_patterns_are_flagged_not_removed(self):
+        flag, note = classify_morphology("V", "V", "ed", "suffix")
+        self.assertEqual(flag, "possible_inflection")
+        self.assertIn("past-tense", note)
+        flag, note = classify_morphology("V", "N", "ing", "suffix")
+        self.assertEqual(flag, "possible_inflection_or_gerund")
+        flag, _ = classify_morphology("J", "N", "ness", "suffix")
+        self.assertEqual(flag, "no_common_inflection_pattern_flag")
+
 
     def test_family_group_index_expands_candidate_memberships(self):
         with tempfile.TemporaryDirectory() as tmp:

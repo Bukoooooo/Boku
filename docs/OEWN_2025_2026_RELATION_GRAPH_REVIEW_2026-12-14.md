@@ -91,13 +91,14 @@ A hash-only Boku edge review queue was generated:
 - Every row is marked `needs_review`.
 - The public GitHub artifact contains relation type, change direction, hashed edge/source/target locators and hashed affected Boku-term locators only. No raw words or record IDs are included.
 - A separate human-readable review packet was successfully written to the private Hugging Face dataset repository, on branch `research-oewn-relation-review-2026-12-14`, at `review-queues/oewn-relation-review-2026-12-14.json`.
+- Private queue workflow: https://github.com/Bukoooooo/Boku/actions/runs/49242417409
 - Private queue commit: https://huggingface.co/datasets/Gwizdo/Boku-Datasets/commit/3036f671b9d82e7b4020e419a1cd3a7633b35552
 - Private queue SHA-256: `63f1fa376f165d824a24048ebb32d60df87672baf819cfe03f7d9ce00b86f134`.
 - The private packet includes record IDs, affected Boku terms, POS, synset/member context and definitions for review. It was not printed in logs or uploaded as a public artifact.
 
 ## Safety and validation
 
-- Eleven unit tests cover separate sense/synset edges, inverse expansion, sense-to-synset `exemplifies`, duplicate targets, non-relation metadata and malformed targets.
+- Twelve unit tests cover separate sense/synset edges, inverse expansion, sense-to-synset `exemplifies`, duplicate targets, non-relation metadata and malformed targets.
 - The final comparison workflow passed, including tests and the release-total assertions.
 - The output artifact contains aggregate counts and SHA-256 edge locators only. It does not publish lexical forms or raw record identifiers.
 - No raw dataset files were added to the public repository.
@@ -105,8 +106,8 @@ A hash-only Boku edge review queue was generated:
 
 ## Workflow and artifact
 
-- Successful final run: https://github.com/Bukoooooo/Boku/actions/runs/49241960701
-- Aggregate-only artifact: https://github.com/Bukoooooo/Boku/actions/runs/49241265365/artifacts/16728983052
+- Successful final run: https://github.com/Bukoooooo/Boku/actions/runs/49242417421
+- Aggregate-only artifact: https://github.com/Bukoooooo/Boku/actions/runs/49241265365/artifacts/16730086584
 
 ## Next review tasks
 

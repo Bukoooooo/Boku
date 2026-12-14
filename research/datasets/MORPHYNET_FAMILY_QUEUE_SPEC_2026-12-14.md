@@ -54,6 +54,16 @@ The script `morphynet_family_queue.py` accepts vocabulary and family sets separa
 
 The output is research-only. Raw review rows must be published only to the private Hugging Face review branch; the public GitHub Actions artifact is aggregate-only. The current workflow uses `publish_private_morphynet_review_queue.py` for the private packet and uploads only summary JSON files publicly. The script does not touch production files.
 
+The first private publication succeeded:
+- Private packet: [MorphyNet family review queue ZIP](https://huggingface.co/datasets/Gwizdo/Boku-Datasets/blob/research-morphynet-family-review-2026-12-14/review-queues/morphynet-family-review-queue-2026-12-14.zip)
+- Private commit: [9748cbc036b6ad03add8cb6641d3cc685407a7b5](https://huggingface.co/datasets/Gwizdo/Boku-Datasets/commit/9748cbc036b6ad03add8cb6641d3cc685407a7b5)
+- Archive SHA-256: `34c493a492e2b004e0cfb1e21cf4cf9dfa9d6af8363e3e234f317b53cc957d59`
+- Contents: 14 review materials, 6,311,294 bytes.
+- Successful workflow: [49263026334](https://github.com/Bukoooooo/Boku/actions/runs/49263026334)
+- Public aggregate-only artifact: [16739760474](https://github.com/Bukoooooo/Boku/actions/runs/49263026334/artifacts/16739760474)
+
+The private archive is deterministic and the publisher refuses to overwrite a different existing packet at the same path.
+
 **Legacy artifact notice (2026-12-14):** workflow run [49262401368](https://github.com/Bukoooooo/Boku/actions/runs/49262401368) created a prior public raw review-queue artifact (ID `16739560191`) before this safeguard was added. GitHub lists its expiry as 2026-12-28. It remains available until manually deleted or expired; the connected GitHub actions in this session cannot delete that artifact. If removal is desired sooner, delete it from the run's Artifacts section in GitHub.
 
 ## Next research stages

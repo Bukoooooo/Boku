@@ -460,7 +460,7 @@ The comparison uses normalized **undirected lexical pairs**. It deliberately ign
 
 The high lexeme-derivation overlap confirms substantial redundancy between the two Wiktionary-derived sources. It must not be counted as two independent votes. The 16,419 Etymology-DB-only pairs and 27,359 MorphyNet-only pairs are discovery/reconciliation targets, not evidence that either source is correct. The 63,966 word-formation pairs must remain separate from ordinary derivational family links.
 
-The acquisition and comparison passed in [workflow #25](https://github.com/Bukoooooo/Boku/actions/runs/49203685061). The attributed review artifact is ID `16713307326`, SHA-256 `1d6a0bc7e181ae6c9247f8dee8d79eff6c92ae883ce88a03d40dde8d8c3e5f2e`, expiring 2026-12-28. It contains the metadata-only audit, candidate review queue, pinned language map, source checksum, and pair-comparison summary. The raw 143 MB source file is not committed or uploaded.
+The acquisition and comparison passed in [workflow #27](https://github.com/Bukoooooo/Boku/actions/runs/49203942683). The attributed review artifact is ID `16713477323`, SHA-256 `d7edb8294cc0e433073fbf24f1939f6ae541a74d85df03c6ec20813c37b6c1bc`, expiring 2026-12-28. It contains the metadata-only audit, candidate review queue, pinned language map, source checksum, and pair-comparison summary. The raw 143 MB source file is not committed or uploaded.
 
 No automatic import is enabled. No production vocabulary, family data, website, or `main` changes were made.
 

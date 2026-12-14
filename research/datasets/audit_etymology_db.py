@@ -70,10 +70,12 @@ def term_shape(term: str) -> str:
     value = (term or "").strip()
     if not value:
         return "empty"
-    if " " in value:
-        return "multiword"
     if value.startswith("-") or value.endswith("-"):
         return "affix_or_bound_form"
+    if any(character.isspace() for character in value):
+        return "multiword"
+    if any(character in value for character in "-‐‑‒–—"):
+        return "hyphenated_compound"
     return "single_token"
 
 

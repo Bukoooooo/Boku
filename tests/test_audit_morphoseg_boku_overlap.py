@@ -112,6 +112,32 @@ class MorphoSegAuditTests(unittest.TestCase):
         self.assertEqual(assertion["segmentation"]["analysis_type"], "unresolved")
         self.assertEqual(assertion["segmentation"]["segments"][0]["underlying"], "un-")
 
+
+    def test_fixie_morphoseg_comparison_separates_morpheme_and_role_agreement(self):
+        from audit_morphoseg_boku_overlap import audit_fixie_morphoseg
+        rows = {
+            "train": [{
+                "word": "unhappy",
+                "segments": ["un", "hap", "y"],
+                "original_segments": ["un-", "hap", "-y"],
+                "segment_pos": ["Prefix", "Base", "Suffix"],
+            }],
+            "validation": [],
+            "test": [],
+        }
+        fixie = [{
+            "word": "unhappy",
+            "segmentation": "un+hap+y",
+            "morphemes": "un- + hap + -y",
+            "structure": "prefix+root+suffix",
+            "n_morphemes": "3",
+        }]
+        summary, comparisons = audit_fixie_morphoseg(rows, fixie, {"unhappy"})
+        self.assertEqual(summary["word_overlap"], 1)
+        self.assertEqual(summary["boku_words_in_all_three_sources"], 1)
+        self.assertEqual(comparisons[0]["comparison_status"], "underlying_and_role_agreement")
+        self.assertFalse(summary["lineage"]["independent_confirmation"])
+
     def test_non_boku_words_are_not_exported_as_matched(self):
         rows = {
             "train": [{"word": "unlisted", "segments": ["un", "listed"],

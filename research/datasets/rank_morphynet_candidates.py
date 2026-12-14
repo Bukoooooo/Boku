@@ -324,6 +324,7 @@ def build_family_group_index_from_relations(
                     "source_pos": set(),
                     "target_pos": set(),
                     "candidate_pos": set(),
+                    "oewn_matched_candidate_pos": set(),
                     "affix_types": set(),
                     "morphemes": set(),
                     "relation_directions": set(),
@@ -342,6 +343,8 @@ def build_family_group_index_from_relations(
                 item["target_pos"].update(x for x in row.get("target_pos", "").split(";") if x)
                 if row.get("candidate_pos"):
                     item["candidate_pos"].add(row["candidate_pos"])
+                    if pair_match:
+                        item["oewn_matched_candidate_pos"].add(row["candidate_pos"])
                 if row.get("affix_type"):
                     item["affix_types"].add(row["affix_type"])
                 if row.get("morpheme"):
@@ -385,6 +388,9 @@ def build_family_group_index_from_relations(
         pos_status = compare_candidate_pos_to_oewn(
             item["candidate_pos"], oewn_pos, candidate in oewn_pos_map
         )
+        matched_pos_status = compare_candidate_pos_to_oewn(
+            item["oewn_matched_candidate_pos"], oewn_pos, candidate in oewn_pos_map
+        ) if item["oewn_matched_candidate_pos"] else "no_matched_relation_pos"
         morphology_flags = item["morphology_flags"] or {"unknown_morphology_status"}
         base = item["family_base"]
         status_counts = group_counts.setdefault(base, Counter())
@@ -410,6 +416,8 @@ def build_family_group_index_from_relations(
             "oewn_headword_match": "yes" if candidate in oewn_pos_map else "no",
             "oewn_pos_values": ";".join(sorted(oewn_pos)),
             "oewn_pos_status": pos_status,
+            "oewn_derivation_matched_pos_values": ";".join(sorted(item["oewn_matched_candidate_pos"])),
+            "oewn_derivation_matched_pos_status": matched_pos_status,
             "oewn_derivation_curated_family_match": "yes" if item["oewn_derivation_match_relation_count"] else "no",
             "oewn_derivation_matched_family_bases": base if item["oewn_derivation_match_relation_count"] else "",
             "oewn_derivation_matched_anchor_words": ";".join(sorted(item["oewn_matched_anchor_words"])),
@@ -454,7 +462,7 @@ def build_family_group_index_from_relations(
         "strict_pos_matches": sum(row["oewn_pos_status"] == "match" for row in rows),
         "strict_shortlist_eligible": sum(
             row["oewn_derivation_curated_family_match"] == "yes"
-            and row["oewn_pos_status"] == "match"
+            and row["oewn_derivation_matched_pos_status"] == "match"
             and row["morphology_review_flags"] == "no_common_inflection_pattern_flag"
             for row in rows
         ),

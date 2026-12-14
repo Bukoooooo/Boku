@@ -32,7 +32,7 @@ def count_delimited_rows(first_row, reader, header_present):
     remaining = sum(1 for _ in reader)
     return remaining if header_present or not first_row else remaining + 1
 
- 
+
 def summarize_categorical_values(values, max_unique=20, max_label_chars=80):
     """Return counts for low-cardinality string labels, never raw data rows.
 

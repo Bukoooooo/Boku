@@ -139,7 +139,11 @@ class CandidateGraphAggregateTests(unittest.TestCase):
         d["source"]["source_record_hash"]=a["source"]["source_record_hash"]
         result=self.run_fixture([a,b,c,d])
         self.assertEqual(result["duplicate_source_payload_record_count"],1)
-        self.assertEqual(result["duplicate_payload_records_by_dataset"]["dataset-a"]["source_record_count"],2)
+        self.assertEqual(result["duplicate_payload_records_by_dataset"]["dataset-a"]["source_record_count"],3)
+        self.assertEqual(result["duplicate_payload_records_by_dataset"]["dataset-a"]["distinct_edge_payload_count"],2)
+        self.assertEqual(result["duplicate_payload_records_by_dataset"]["dataset-a"]["duplicate_payload_record_excess"],1)
+        self.assertEqual(result["duplicate_payload_records_by_source_file"]["dataset-a|source.jsonl"]["source_record_count"],3)
+        self.assertEqual(result["duplicate_payload_records_by_source_file"]["dataset-a|source.jsonl"]["distinct_payload_count"],2)
         self.assertEqual(result["duplicate_payload_records_by_source_file"]["dataset-a|source.jsonl"]["duplicate_payload_record_excess"],1)
         self.assertEqual(result["duplicate_payload_records_by_edge_source_file"]["dataset-a|source.jsonl"]["affected_edges"],1)
 

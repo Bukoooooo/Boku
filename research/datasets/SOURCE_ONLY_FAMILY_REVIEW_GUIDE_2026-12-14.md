@@ -78,3 +78,7 @@ In the latest successful run:
 - No examples were available in the selected records.
 
 Use the definition packet to inspect possible sense differences, not to infer that two words share a sense or that a derivation is valid. The 21 highest-priority relation-plus-full-POS rows remain the first review leads, but every row requires human linguistic review. Preserve OEWN and Princeton WordNet attribution.
+
+## Preliminary triage notes
+
+A separate model-assisted, non-binding triage of the 21 strongest relation-plus-full-POS leads is documented in [docs/SOURCE_ONLY_FAMILY_TOP21_TRIAGE_2026-12-14.md](../../docs/SOURCE_ONLY_FAMILY_TOP21_TRIAGE_2026-12-14.md). It distinguishes 17 new-headword candidates from 4 existing Boku words that need family-link review. It does not fill or replace the human decision CSV.

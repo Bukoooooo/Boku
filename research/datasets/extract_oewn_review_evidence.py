@@ -147,6 +147,7 @@ def extract_evidence(template_path: Path, oewn_dir: Path, output_path: Path, sum
         "oewn_family_base_senses_json", "oewn_candidate_sense_count",
         "oewn_anchor_sense_count", "oewn_family_base_sense_count",
         "oewn_source", "oewn_license", "oewn_url",
+        "oewn_dataset_mirror", "oewn_dataset_revision", "oewn_upstream_release_version",
     ]
     output_rows = []
     found_candidates = set()

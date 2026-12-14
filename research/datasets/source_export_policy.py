@@ -41,6 +41,11 @@ def aggregate_fingerprint_block_reason(dataset_id, assertion_kind):
     # private until source-to-table rights are confirmed.
     if (dataset_id, assertion_kind) == ("linguabase", "family_candidate"):
         return "linguabase_family_upstream_rights_unresolved"
+    # OEWN is publisher-declared CC BY 4.0 with underlying Princeton WordNet
+    # terms, but the source register keeps source-derived distribution on hold
+    # pending qualified review. Do not publish guessable relation fingerprints.
+    if (dataset_id, assertion_kind) == ("open_english_wordnet", "semantic_relation"):
+        return "oewn_redistribution_review_required"
     return None
 
 

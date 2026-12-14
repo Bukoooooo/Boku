@@ -71,7 +71,11 @@ jobs:
                 ...Object.entries(counts).map(([k,v]) => '- ' + k + ': ' + v)
               ]),
               '',
-              '## Counts by relation',
+              '## Symmetric relation pair consistency',
+              '',
+              ...Object.entries(report.inverse_pair_consistency.symmetric_relations).map(([k,v]) => '- ' + k + ': ' + v),
+              '',
+                            '## Counts by relation',
               '',
               ...Object.entries(dims.by_relation).map(([k,v]) => '- ' + k + ': ' + v),
               '',

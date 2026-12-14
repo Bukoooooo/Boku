@@ -38,6 +38,23 @@ class OEWNReviewEvidenceTests(unittest.TestCase):
                 }
             }
             (oewn / "entries-a.json").write_text(json.dumps(entries), encoding="utf-8")
+            (oewn / "adj.01.json").write_text(json.dumps({
+                "active.a.01": {
+                    "definition": ["Being in a state of action."],
+                    "examples": ["An active role."],
+                    "members": ["active"],
+                    "partOfSpeech": "a",
+                    "ili": "i12345",
+                }
+            }), encoding="utf-8")
+            (oewn / "noun.01.json").write_text(json.dumps({
+                "act.n.01": {
+                    "definition": ["Something done."],
+                    "examples": [],
+                    "members": ["act"],
+                    "partOfSpeech": "n",
+                }
+            }), encoding="utf-8")
             template = root / "template.csv"
             with template.open("w", encoding="utf-8", newline="") as handle:
                 writer = csv.DictWriter(handle, fieldnames=[
@@ -60,10 +77,14 @@ class OEWNReviewEvidenceTests(unittest.TestCase):
             self.assertEqual(summary["review_rows_enriched"], 1)
             self.assertEqual(summary["unique_candidate_terms_with_oewn_entries"], 1)
             self.assertEqual(summary["candidate_sense_records"], 1)
+            self.assertEqual(summary["sense_records_with_definitions"], 3)
             self.assertEqual(candidate[0]["definition"], "Being in a state of action.")
             self.assertEqual(anchor[0]["sense_id"], "act%1:04:00::")
             self.assertEqual(family[0]["synset"], "act.n.01")
             self.assertEqual(candidate[0]["derivation_targets"], ["act"])
+            self.assertEqual(candidate[0]["examples"], ["An active role."])
+            self.assertEqual(candidate[0]["synset_part_of_speech"], "a")
+            self.assertEqual(candidate[0]["ili"], "i12345")
             self.assertFalse(summary["automatic_import"])
 
 

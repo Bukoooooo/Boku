@@ -34,5 +34,25 @@
       "factual",
       "reflection"
     ]
+  },
+  "segmentation_depth_breakdown": {
+    "total_344_structural_cases": 344,
+    "underscore_encoding": 7,
+    "same_segment_count_structural_difference": 29,
+    "segment_count_difference": 308,
+    "fixie_multi_morpheme_morphoseg_single_base": 163,
+    "morphoseg_more_segments_than_fixie": 91,
+    "morphoseg_fewer_segments_but_not_single_base": 54,
+    "exact_length_pairs": {
+      "2_vs_1": 160,
+      "3_vs_1": 3,
+      "2_vs_3": 81,
+      "3_vs_4": 7,
+      "2_vs_4": 3,
+      "3_vs_2": 48,
+      "4_vs_3": 4,
+      "5_vs_4": 1,
+      "4_vs_2": 1
+    }
   }
 }

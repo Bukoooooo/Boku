@@ -13,6 +13,11 @@ Generated from the private Hugging Face review packet. This public report contai
 | Synset-level | 246 |
 | All pending review | true |
 
+## Relation schema review flags
+
+- similar|unexpected_pos_pair|v->v: 4
+Rules are conservative review heuristics based on common OEWN relation signatures; flagged rows require source-level inspection and are not declared invalid.
+
 ## Derivation links vs curated families
 
 - added_pairs: 8

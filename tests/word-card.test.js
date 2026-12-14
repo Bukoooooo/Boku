@@ -274,8 +274,9 @@ test('WordCard offers a direct action to add a word to a custom collection', () 
 });
 test('custom collections are persisted and selectable from Browse', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const browse = fs.readFileSync(path.join(root, 'desktop-browse.js'), 'utf8');
   assert.match(html, /customCollections/);
-  assert.match(html, /data-collection-select=/);
+  assert.match(browse, /data-collection-select=/);
   assert.match(html, /function openCollectionPicker\(/);
   assert.match(html, /function showCollections\(/);
 });

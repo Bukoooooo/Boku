@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from research.datasets.publish_private_morphynet_review_queue import FILES, build_private_zip
+from research.datasets.publish_private_morphynet_review_queue import FILES, PRIVATE_PATH, build_private_zip
 import zipfile
 import io
 
@@ -30,7 +30,7 @@ class PrivateMorphyNetQueuePublicationTests(unittest.TestCase):
                 path.write_text("same:" + relative, encoding="utf-8")
             self.assertEqual(build_private_zip(root), build_private_zip(root))
 
-    def test_public_artifact_is_aggregate_only(self):
+    def test_private_archive_path_is_revision_versioned(self):\n        self.assertRegex(PRIVATE_PATH, r"^review-queues/morphynet-family-review-queue-2026-12-14-[a-zA-Z0-9_-]+\\.zip$")\n\n    def test_public_artifact_is_aggregate_only(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         marker = "      - name: Upload aggregate-only review summary"
         self.assertIn(marker, workflow)

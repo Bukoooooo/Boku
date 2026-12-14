@@ -191,6 +191,8 @@ jobs:
               f"- Candidate definitions requiring POS fallback: {definition_context.get('candidate_pos_fallback_rows', 0):,}",
               f"- Candidates with no OEWN definition: {definition_context.get('candidate_no_definition_rows', 0):,}",
               f"- Candidate rows with truncated OEWN gloss context: {definition_context.get('candidate_rows_with_truncated_definition_context', 0):,}",
+              f"- Rows with truncated matched-anchor list: {definition_context.get('rows_with_truncated_matched_anchor_list', 0):,}",
+              f"- Matched-anchor words available / given definition context: {definition_context.get('matched_anchor_words_available_total', 0):,} / {definition_context.get('matched_anchor_words_with_definition_context_total', 0):,}",
               f"- Anchor rows with truncated OEWN gloss context: {definition_context.get('anchor_rows_with_any_truncated_definition_context', 0):,}",
               f"- Family-base rows with truncated OEWN gloss context: {definition_context.get('family_base_rows_with_truncated_definition_context', 0):,}",
               f"- Priority rows with OEWN anchor definitions: {definition_context['rows_with_matched_anchor_definitions']:,}",

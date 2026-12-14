@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-12-14",
+  "status": "research_only_segmentation_depth_triage",
+  "boku_substantive_structural_cases": 344,
+  "breakdown": {
+    "underscore_encoding": 7,
+    "same_segment_count_structural_difference": 29,
+    "segment_count_difference": 308
+  },
+  "segment_count_difference": {
+    "fixie_multi_morpheme_morphoseg_single_base": 163,
+    "morphoseg_more_segments_than_fixie": 91,
+    "morphoseg_fewer_segments_but_not_single_base": 54,
+    "exact_length_pairs": {
+      "2_vs_1": 160,
+      "3_vs_1": 3,
+      "2_vs_3": 81,
+      "3_vs_4": 7,
+      "2_vs_4": 3,
+      "3_vs_2": 48,
+      "4_vs_3": 4,
+      "5_vs_4": 1,
+      "4_vs_2": 1
+    },
+    "examples": {
+      "fixie_multi_morpheme_morphoseg_single_base": [
+        "actual",
+        "admirable",
+        "affection",
+        "artist",
+        "baggage",
+        "balanced",
+        "banking",
+        "blown",
+        "dependent",
+        "different",
+        "impossible",
+        "known",
+        "possibility",
+        "training",
+        "usage",
+        "variation",
+        "varied"
+      ],
+      "morphoseg_more_segments_than_fixie": [
+        "abused",
+        "abusive",
+        "accountability",
+        "advisory",
+        "aggressively",
+        "amazing",
+        "aroused",
+        "arrival",
+        "atmospheric",
+        "authentication",
+        "activation",
+        "environmentally"
+      ],
+      "morphoseg_fewer_segments_but_not_single_base": [
+        "affectionate",
+        "artistic",
+        "brutality",
+        "classical",
+        "classification",
+        "classified",
+        "commentator",
+        "disproportionate",
+        "homosexuality",
+        "operational",
+        "operations",
+        "industrialization"
+      ]
+    }
+  },
+  "same_segment_count_structural_difference": {
+    "count": 29,
+    "examples": [
+      "accused",
+      "archaeological",
+      "backbone",
+      "backpack",
+      "backyard",
+      "batman",
+      "biological",
+      "biotechnology",
+      "crossroads",
+      "democracy",
+      "download",
+      "downtown",
+      "freshman",
+      "gentleman",
+      "monarchy",
+      "outfit",
+      "outline",
+      "output",
+      "outside",
+      "overnight",
+      "photography",
+      "psychological",
+      "technological",
+      "technology",
+      "theological",
+      "transform",
+      "transformation",
+      "transformed",
+      "underground"
+    ],
+    "note": "These often differ in boundary hyphenation or whether a compound/prefix-like element is labeled Base versus Prefix. Treat role labels and hyphen markers as source-specific, not automatic truth."
+  },
+  "interpretation": {
+    "no_correctness_ranking": true,
+    "segmentation_depth_is_not_derivation": true,
+    "historical_or_etymological_analysis_possible": true,
+    "source_lineage_warning": "All records in the Boku queue are wiki_morph with no subcategory override; source disagreements are not explained by synthetic-boundary or compound-override labels."
+  },
+  "policy": "This file is a review-routing summary only. Preserve both source analyses and do not infer lexical parentage or approve graph edges."
+}

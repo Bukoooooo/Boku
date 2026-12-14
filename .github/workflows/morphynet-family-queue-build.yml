@@ -14,7 +14,7 @@ on:
       - "research/datasets/family_review_decision_schema.json"
       - "research/datasets/MORPHYNET_FAMILY_QUEUE_SPEC_2026-12-14.md"
       - "research/datasets/publish_private_morphynet_review_queue.py"
-      - "research/datasets/test_publish_private_morphynet_review_queue.py"
+      - "research/datasets/test_publish_private_morphynet_review_queue.py"\n      - "research/datasets/audit_oewn_derivation_sense_pos.py"\n      - "research/datasets/test_audit_oewn_derivation_sense_pos.py"
       - "vocabulary.json"
       - "word-families.json"
       - ".github/workflows/morphynet-family-queue-build.yml"
@@ -119,7 +119,7 @@ jobs:
             --output dataset-audit/family-review-priority-shortlist.csv \
             --summary dataset-audit/family-review-priority-shortlist-summary.json
           python research/datasets/enrich_family_review_definitions.py --oewn-dir dataset-audit/oewn
-      - name: Publish raw review materials to private Hugging Face repository
+      - name: Audit exact OEWN derivation sense POS for MorphyNet candidates\n        run: |\n          python -m unittest research.datasets.test_audit_oewn_derivation_sense_pos -v\n          python research/datasets/audit_oewn_derivation_sense_pos.py \\\n            --queue dataset-audit/morphynet-family-review-queue.csv \\\n            --oewn-dir dataset-audit/oewn \\\n            --summary dataset-audit/oewn-derivation-sense-pos-summary.json\n      - name: Publish raw review materials to private Hugging Face repository
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python research/datasets/publish_private_morphynet_review_queue.py
@@ -183,7 +183,7 @@ jobs:
             dataset-audit/morphynet-priority-summary.json
             dataset-audit/family-review-template-summary.json
             dataset-audit/family-review-priority-shortlist-summary.json
-            dataset-audit/family-review-priority-shortlist-definitions-summary.json
+            dataset-audit/family-review-priority-shortlist-definitions-summary.json\n            dataset-audit/oewn-derivation-sense-pos-summary.json
             research/datasets/family_review_decision_schema.json
           retention-days: 30
           if-no-files-found: error

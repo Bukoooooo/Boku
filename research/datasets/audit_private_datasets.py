@@ -195,6 +195,86 @@ def linguabase_upstream_audit():
         "raw_lexical_data_included": False,
     }
 
+def fixie_upstream_audit():
+    upstream_repo = "rodrigolmirco/english-morpheme-segmentation"
+    upstream_info = HfApi().dataset_info(
+        repo_id=upstream_repo, revision="main", files_metadata=True
+    )
+    upstream_files = {}
+    ambiguous_names = set()
+    for item in (upstream_info.siblings or []):
+        name = Path(item.rfilename).name
+        if name in upstream_files:
+            ambiguous_names.add(name)
+        else:
+            upstream_files[name] = item
+    private_files = [
+        item for item in files
+        if item["folder"] == "English-Morpheme-Segmentation" and item.get("size") is not None
+    ]
+    results = []
+    for item in private_files:
+        name = Path(item["path"]).name
+        if name in ambiguous_names:
+            results.append({"path": item["path"], "status": "ambiguous_upstream_basename",
+                            "matches": None})
+            continue
+        upstream_item = upstream_files.get(name)
+        if upstream_item is None:
+            results.append({"path": item["path"], "status": "private_extra_or_derived_file",
+                            "matches": None})
+            continue
+        lfs = getattr(upstream_item, "lfs", None)
+        if isinstance(lfs, dict):
+            lfs_sha256 = lfs.get("sha256") or lfs.get("oid")
+        else:
+            lfs_sha256 = getattr(lfs, "sha256", None) or getattr(lfs, "oid", None)
+        blob_id = getattr(upstream_item, "blob_id", None)
+        local_path = getfile(item["path"])
+        actual = compute_file_digests(local_path)
+        if lfs_sha256:
+            expected = str(lfs_sha256).removeprefix("sha256:").lower()
+            actual_digest = actual["sha256"]
+            method = "git-lfs-sha256"
+        elif blob_id:
+            expected = str(blob_id).lower()
+            actual_digest = actual["git_blob_sha1"]
+            method = "git-blob-sha1"
+        else:
+            results.append({"path": item["path"], "status": "missing_upstream_digest",
+                            "matches": None})
+            continue
+        matches = expected == actual_digest
+        upstream_size = getattr(upstream_item, "size", None)
+        results.append({
+            "path": item["path"],
+            "upstream_path": upstream_item.rfilename,
+            "size_bytes": actual["size_bytes"],
+            "upstream_size_bytes": upstream_size,
+            "size_matches": upstream_size == actual["size_bytes"] if upstream_size is not None else None,
+            "private_mirror_digest": actual_digest,
+            "upstream_digest": expected,
+            "digest_method": method,
+            "status": "match" if matches else "mismatch",
+            "matches": matches,
+        })
+    comparable = [x for x in results if x.get("matches") is not None]
+    return {
+        "upstream_repository": upstream_repo,
+        "upstream_commit": upstream_info.sha,
+        "private_repository": REPO,
+        "private_revision": revision,
+        "upstream_files_at_revision": len(upstream_files),
+        "private_files_found": len(private_files),
+        "files_compared": len(comparable),
+        "files_matched": sum(x["matches"] is True for x in comparable),
+        "files_mismatched": sum(x["matches"] is False for x in comparable),
+        "private_extra_or_derived_files": sum(x.get("status") == "private_extra_or_derived_file" for x in results),
+        "ambiguous_upstream_basenames": len(ambiguous_names),
+        "file_results": results,
+        "raw_lexical_data_included": False,
+    }
+
 def doc_audit(path):
     local = getfile(path)
     text = Path(local).read_text(encoding="utf-8", errors="replace")
@@ -335,6 +415,7 @@ for f in files:
         inspections.append({"path": p, "error": f"{type(e).__name__}: {e}"})
 
 linguabase_verification = linguabase_upstream_audit()
+fixie_verification = fixie_upstream_audit()
 
 summary = []
 for folder in folders:
@@ -355,6 +436,7 @@ report = {"repository": REPO, "revision": revision,
           "upstream_source_license_register": license_register,
           "data_file_inspections": inspections,
           "linguabase_upstream_file_verification": linguabase_verification,
+          "fixie_upstream_file_verification": fixie_verification,
           "raw_payloads_committed": False, "raw_payloads_artifacted": False}
 (OUT / "audit.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 lines = ["# Boku private dataset structural audit", "",
@@ -375,6 +457,16 @@ for r in inspections:
         if k in r:
             lines.append(f"- {k}: {json.dumps(r[k], ensure_ascii=False)}")
     lines.append("")
+lines += ["## Fixie upstream byte-identity audit", "",
+          f"- Upstream repository: {fixie_verification['upstream_repository']}",
+          f"- Upstream commit: {fixie_verification['upstream_commit']}",
+          f"- Upstream files: {fixie_verification['upstream_files_at_revision']}",
+          f"- Private files: {fixie_verification['private_files_found']}",
+          f"- Files compared: {fixie_verification['files_compared']}",
+          f"- Exact matches: {fixie_verification['files_matched']}",
+          f"- Mismatches: {fixie_verification['files_mismatched']}",
+          f"- Private extra/derived files: {fixie_verification['private_extra_or_derived_files']}",
+          "- Raw lexical payloads are not included.", ""]
 lines += ["## Linguabase upstream byte-identity audit", "",
           f"- v1.0 commit: {linguabase_verification['upstream_commits']['v1.0']}",
           f"- v1.1 commit: {linguabase_verification['upstream_commits']['v1.1']}",

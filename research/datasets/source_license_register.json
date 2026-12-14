@@ -53,26 +53,39 @@
           {
             "key": "fixie-morpheme-segmentations.csv",
             "size_bytes": 434767,
-            "md5": "1dd013695c252a271b922484c2fd3eb1"
+            "md5": "1dd013695c252a271b922484c2fd3eb1",
+            "sha256": "b2f0f6213cd735e0472e6fb97d6bd9c89cd3d6a56ba6ab407437775a0fbdf29f"
           },
           {
             "key": "fixie-morpheme-affixes.csv",
             "size_bytes": 11164,
-            "md5": "d98ab2ab918beee32d2604007f121ce8"
+            "md5": "d98ab2ab918beee32d2604007f121ce8",
+            "sha256": "13ead6131452556e07eaa5babfd61625a623354d5cf87e0643efcc22007c7d31"
           },
           {
             "key": "morphology-lexicon.json",
             "size_bytes": 706547,
-            "md5": "3dad8b302c21becba4d0f39bf6c74db4"
+            "md5": "3dad8b302c21becba4d0f39bf6c74db4",
+            "sha256": "5666b87c2f35d8a484a5fb3b0277c2e8922a212bb3593fc643c457201790d682"
           },
           {
             "key": "README.md",
             "size_bytes": 3453,
-            "md5": "f34103b15a19f90cf85b194a4e5e759d"
+            "md5": "f34103b15a19f90cf85b194a4e5e759d",
+            "sha256": "4d9f2a6df5042f6157a6166f4656092693ca53df9bcbf4c020f9344551d724c0"
           }
         ],
-        "verification_note": "All four Zenodo files expose publisher MD5 checksums and sizes. Three source data files in the pinned Hugging Face release and private mirror were already byte-verified; a direct Zenodo-to-Hugging-Face byte comparison is being run separately."
-      }
+        "verification_note": "All four Zenodo files expose publisher MD5 checksums and sizes. Three source data files in the pinned Hugging Face release and private mirror were already byte-verified; a direct Zenodo-to-Hugging-Face byte comparison is being run separately.",
+        "verification": {
+          "workflow_run_id": 49261258861,
+          "zenodo_files_downloaded": 4,
+          "zenodo_sizes_and_md5_verified": 4,
+          "pinned_huggingface_files_byte_identical": 4,
+          "private_mirror_data_files_byte_identical": 3,
+          "private_mirror_verification_workflow_run_id": 49258928524
+        }
+      },
+      "verification_note": "All four Zenodo files were downloaded and verified against Zenodo's file sizes and MD5 checksums, then byte-compared with the pinned Hugging Face commit fd619a80317b66db947ca4a2b86b62dcb657c1ea; all four matched. Their SHA-256 values are recorded. The three dataset files in the private mirror were independently byte-verified against the same Hugging Face commit."
     },
     "Etymology-DB": {
       "data_license": "CC BY-SA 3.0",

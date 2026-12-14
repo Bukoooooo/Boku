@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-14  
 **Research branch:** `research/word-family-expansion-2026-12-09`  
-**Overall progress:** **65%**  
+**Overall progress:** **66%**  
 **Mode:** Dataset integration; manual word-family expansion is paused.
 
 ## Direction change and preservation
@@ -182,3 +182,14 @@ Review the 8 allomorph/spelling cases and 8 base-versus-affix cases against inde
 - Persistent summary: `data/research/fixie_morphoseg_boku_conflict_cause_summary_2026-12-14.json`.
 - CI run `49217572874` passed tests, source hash verification and full audit; artifact ID `16719776476`.
 - Overall dataset-integration progress: 65%.
+
+
+## 2026-12-14: Evidence-based disposition of 34 curated-family conflicts
+
+- Added per-word provisional dispositions for all 34 curated-family records, combining source comparison with external spelling and etymological references.
+- 10 are source-coverage gaps; 4 are likely surface/allomorph conventions; 2 likely MorphoSeg source-form anomalies (`employment`, `unemployment`); 4 remain unresolved underscore encodings; 14 involve segmentation depth, prefix/root decomposition, or inflection/nominalization boundaries.
+- Examples resolved at the analysis level: `activation` has compatible decomposition depths; `information` and `responsibility` have immediate English bases plus deeper historical analyses; `known` and `varied` are inflectional, not derivational.
+- `usage` and `variation` remain unresolved as direct modern English derivations.
+- Persistent file: `data/research/fixie_morphoseg_curated_family_review_dispositions_2026-12-14.json`.
+- All records remain `needs_review`; no automatic family or graph edge approval.
+- Overall dataset-integration progress: 66%.

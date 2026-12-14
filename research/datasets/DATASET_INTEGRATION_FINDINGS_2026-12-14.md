@@ -180,3 +180,32 @@ The prioritization uses four transparent bands, not a predictive score. Existing
 **Interpretation guardrail:** Linguabase core is a weak discovery/familiarity signal only. It is not a frequency measure, learner-level guarantee, correctness label, or proof of derivation. Its publisher cautions that Linguabase is not end-to-end hand-verified. CC0 1.0 applies to Linguabase; MorphyNet candidate rows remain attributed CC BY-SA 3.0 source-derived data. No candidate was automatically accepted or imported.
 
 The latest ranked artifact is from workflow [#6](https://github.com/Bukoooooo/Boku/actions/runs/49193932952), artifact ID `16709378462`, SHA-256 `f7b436fb867f3fd27e033fa36ea4f28a34bc8e329179c4e196e936f6581c355a`, expiring 2026-12-28. It contains the relation-level queue, unique-candidate index, prioritized candidate CSV, and both JSON summaries.
+
+
+## Curated-family anchor audit and refined priority bands
+
+A further audit distinguished a relation anchored by one of Boku's 40 curated family groups from a relation anchored only by a word in the general Boku vocabulary. This distinction is essential: being connected to any existing Boku word does not automatically mean the relation extends an established family.
+
+Across the 91,580 unique candidate surfaces:
+- 1,751 have at least one curated-family anchor.
+- 89,852 have at least one vocabulary-only anchor.
+- 23 candidate surfaces have both anchor types, so these counts overlap and should not be added.
+- Among the 4,823 candidates already present in Boku vocabulary but not in a curated family, 49 have direct curated-family anchor evidence; 4,774 have vocabulary-only anchor evidence.
+- Among the 86,734 new-to-Boku candidate words, 1,702 are directly linked to a curated-family anchor; the remaining candidates require a new-family root/group decision or lower-priority review.
+
+The ranking now uses six evidence-aware bands:
+
+| Priority band | Unique candidates | Review meaning |
+|---|---:|---|
+| Existing word, curated-family link | 49 | Already in Boku; directly linked to a curated family anchor |
+| New word, curated-family extension | 1,702 | New-to-Boku candidate directly linked to a curated family anchor |
+| Existing word, vocabulary-only relation | 4,774 | Already in Boku, but its anchor is not in a curated family |
+| Linguabase-core discovery | 21,658 | New candidate found in core, without direct curated-family anchor |
+| Outside-core discovery | 63,374 | New candidate outside core and without direct curated-family anchor |
+| Multiword manual review | 23 | Separate manual handling |
+
+This refined ranking supersedes the earlier broad four-band summary. The earlier 4,823 existing-vocabulary bucket is now split into 49 direct family links and 4,774 vocabulary-only relation cases. The earlier core-discovery bucket is also reduced because 456 candidates that match Linguabase core are now correctly assigned to the higher direct-family-extension band.
+
+The 1,702 new direct family-extension candidates are mostly single-relation evidence (1,667 have one MorphyNet relation row, 30 have two, and 5 have three). Their source POS tags include N, V, J, and R; 571 show a possible source/target POS change in the retained POS sets. These are useful review signals, not proof of validity. The 49 existing-word direct family links include 39 candidates with a possible POS change. Every one of those 49 matched Linguabase core in this snapshot, but this remains only a familiarity signal.
+
+Latest refined artifact: workflow [#10](https://github.com/Bukoooooo/Boku/actions/runs/49194288074), artifact ID `16709576708`, SHA-256 `8b6b2ea115c8ed2ca528b31878032480c3b7fdc1a5b1563a50cf109da3f7763e`, expires 2026-12-28. Unit tests passed in [CI run #13](https://github.com/Bukoooooo/Boku/actions/runs/49194288016). The artifact includes both anchor classifications in the relation-level queue and unique-candidate index, plus the refined priority CSV and summaries.

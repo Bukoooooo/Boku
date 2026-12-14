@@ -74,8 +74,8 @@
   selectPage.classList.toggle('hidden',visibleWords.length===0);
  }
  function reset(){page=0;activeLetter='';render();}
- search.addEventListener('input',reset);
- filter.addEventListener('change',reset);
+ search.addEventListener('input',()=>{if(panel.classList.contains('hidden')&&search.value.trim())bridge.showBrowse();reset()});
+ filter.addEventListener('change',()=>{if(panel.classList.contains('hidden')&&filter.value!=='all')bridge.showBrowse();reset()});
  alphabet.addEventListener('click',event=>{
   const button=event.target.closest('[data-browse-letter]');
   if(!button||button.disabled)return;

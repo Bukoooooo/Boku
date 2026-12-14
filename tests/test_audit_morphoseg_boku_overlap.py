@@ -186,6 +186,31 @@ class MorphoSegAuditTests(unittest.TestCase):
         self.assertEqual(summary["boku_three_source_true_conflict_rows"], 0)
         self.assertEqual(len(review_queue), 1)
 
+
+    def test_conflict_classifier_separates_suffix_allomorphs_and_underscores(self):
+        from audit_morphoseg_boku_overlap import classify_fixie_morphoseg_comparison
+        suffix_case = {
+            "comparison_status": "role_agreement_underlying_disagreement",
+            "fixie_morphemes": ["move", "-ed"],
+            "morphoseg_original_segment_sequences": [["move", "-d"]],
+            "fixie_roles": ["root", "suffix"],
+        }
+        underscore_case = {
+            "comparison_status": "role_agreement_underlying_disagreement",
+            "fixie_morphemes": ["adopt", "-ed"],
+            "morphoseg_original_segment_sequences": [["ad_opt", "-ed"]],
+            "fixie_roles": ["root", "suffix"],
+        }
+        depth_case = {
+            "comparison_status": "underlying_and_role_disagreement",
+            "fixie_morphemes": ["possible", "-ity"],
+            "morphoseg_original_segment_sequences": [["possibility"]],
+            "fixie_roles": ["root", "suffix"],
+        }
+        self.assertEqual(classify_fixie_morphoseg_comparison(suffix_case), "suffix_form_or_allomorph")
+        self.assertEqual(classify_fixie_morphoseg_comparison(underscore_case), "underscore_encoding")
+        self.assertEqual(classify_fixie_morphoseg_comparison(depth_case), "segmentation_depth_difference")
+
     def test_non_boku_words_are_not_exported_as_matched(self):
         rows = {
             "train": [{"word": "unlisted", "segments": ["un", "listed"],

@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from flatten_relation_review_queue import flatten_relation_queue, write_jsonl_exclusive
+from research.datasets.flatten_relation_review_queue import flatten_relation_queue, write_jsonl_exclusive
 
 
 REVISION = "a" * 40
@@ -160,7 +160,7 @@ class FlattenRelationQueueTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "duplicate.json"
             path.write_text('{"source_revision":"a","source_revision":"b"}', encoding="utf-8")
-            from flatten_relation_review_queue import load_json
+            from research.datasets.flatten_relation_review_queue import load_json
             with self.assertRaisesRegex(ValueError, "duplicate JSON key"):
                 load_json(path)
 

@@ -132,7 +132,20 @@
         "files_matching_both": 8,
         "v1_1_only": 12,
         "neither_release_or_modified": 40
-      }
+      },
+      "private_mirror_file_level_status": {
+        "vocabulary/vocabulary.core.parquet": "neither_release_or_modified",
+        "vocabulary/vocabulary.core.tsv.gz": "neither_release_or_modified",
+        "vocabulary/vocabulary.full.parquet": "neither_release_or_modified",
+        "vocabulary/vocabulary.full.tsv.gz": "neither_release_or_modified",
+        "vocabulary/README.md": "neither_release_or_modified",
+        "word_families/word_families.core.parquet": "neither_release_or_modified",
+        "word_families/word_families.core.tsv.gz": "neither_release_or_modified",
+        "word_families/word_families.full.parquet": "v1.1_only",
+        "word_families/word_families.full.tsv.gz": "v1.1_only",
+        "word_families/README.md": "v1.1_only"
+      },
+      "private_mirror_verification_note": "The private mirror is mixed/modified, not a byte-identical v1.0 or v1.1 snapshot. Specifically, both vocabulary.core and vocabulary.full Parquet/TSV files and word_families.core Parquet/TSV are classified neither_release_or_modified. word_families.full Parquet/TSV and its README match v1.1 only. The CC0 declaration remains the upstream publisher's stated licence, but file-level lineage for the private mirror's modified vocabulary/core-family files is unresolved; do not treat the private mirror as a clean release snapshot or infer that its changes are cleared."
     },
     "MorphoSeg-English": {
       "license": "CC BY-SA 3.0",

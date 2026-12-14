@@ -9,6 +9,10 @@ on:
       - "research/datasets/test_morphynet_family_queue.py"
       - "research/datasets/rank_morphynet_candidates.py"
       - "research/datasets/test_rank_morphynet_candidates.py"
+      - "research/datasets/prepare_family_review_template.py"
+      - "research/datasets/validate_family_review_decisions.py"
+      - "research/datasets/test_validate_family_review_decisions.py"
+      - "research/datasets/family_review_decision_schema.json"
       - ".github/workflows/morphynet-family-queue-tests.yml"
   pull_request:
     branches:
@@ -33,5 +37,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run candidate queue unit tests
-        run: python -m unittest discover -s research/datasets -p "test_*morphynet*.py" -v
+      - name: Run candidate queue and review decision tests
+        run: |
+          python -m unittest discover -s research/datasets -p "test_*morphynet*.py" -v
+          python -m unittest discover -s research/datasets -p "test_validate_family_review_decisions.py" -v

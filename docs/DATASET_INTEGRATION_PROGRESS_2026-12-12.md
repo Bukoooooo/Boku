@@ -229,3 +229,10 @@ Review the 8 allomorph/spelling cases and 8 base-versus-affix cases against inde
 - Preserved exact segment-count pair distributions and representative examples in `data/research/fixie_morphoseg_boku_segmentation_depth_review_2026-12-14.json`.
 - These patterns identify different analysis granularity; they do not establish which source is correct or create a derivational relation.
 - Overall dataset-integration progress: 69%.
+
+
+## 2026-12-14: Review-queue terminology refinement
+
+- Renamed the 563 non-metadata review items as **review cases**, not "true conflicts". The queue includes orthographic/allomorphic differences and compatible segmentation-depth differences, so the stronger term would overstate the evidence.
+- 15 records are pure role-metadata gaps; two additional records (`accused`, `democracy`) have partial role labels plus sequence/boundary differences and remain review items.
+- Updated the audit output field names and tests accordingly.

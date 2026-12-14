@@ -22,14 +22,15 @@
       "conditions": [
         "Credit Fixie Tools and MorphyNet.",
         "Share adapted versions under CC BY-SA 3.0.",
-        "Do not treat as independent evidence from MorphyNet."
+        "Do not treat as independent evidence from MorphyNet.",
+        "The upstream dataset excludes MorphoLex analyses because MorphoLex is under a non-commercial license."
       ],
       "integration_status": "review_required"
     },
     "Etymology-DB": {
       "data_license": "CC BY-SA 3.0",
       "code_license": "Apache License 2.0",
-      "upstream": "https://github.com/linguistic-interpretation/etymology-db",
+      "upstream": "https://github.com/droher/etymology-db",
       "evidence": "Mirrored README separates data and code licenses.",
       "conditions": [
         "Data requires share-alike compliance and attribution.",
@@ -81,7 +82,8 @@
       "evidence": "Official project states CC BY 4.0 development and derivation from Princeton WordNet.",
       "conditions": [
         "Attribute both Princeton WordNet and the Open English WordNet team.",
-        "Preserve applicable underlying WordNet license notice."
+        "Preserve applicable underlying WordNet license notice.",
+        "Confirm the mirrored snapshot's release year before publishing derived content; the upstream project publishes versioned releases."
       ],
       "integration_status": "review_required",
       "mirror_limitation": "The mirrored snapshot's exact upstream release/version is not yet pinned in its audit metadata."

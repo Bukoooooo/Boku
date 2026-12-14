@@ -90,3 +90,8 @@ Workflow [49290982273](https://github.com/Bukoooooo/Boku/actions/runs/4929098227
 The audit summary now separates clean concordance from mixed-sense matches and adds non-lexical workload breakdowns. In artifact `16753048087` from workflow [49291758458](https://github.com/Bukoooooo/Boku/actions/runs/49291758458): 6,882 rows are clean POS-concordant; 32 are mixed (compatible and conflicting candidate senses); 877 are pure POS conflicts; 13 have unmapped candidate POS. The 922 private review rows cover 805 unique candidates and 784 unique relation pairs. All 922 are suffix cases; 418 have source-to-target relation direction and 504 target-to-source. Candidate POS counts are N 459, J 223, V 203, R 24, U 13.
 
 These category counts are prioritization aids only. They do not establish correctness, sense equivalence, or rights clearance. The public artifact remains aggregate-only and the private queue remains unpublished to the public repository.
+
+
+## Superseded first-pass sense-POS counts clarified
+
+The first sense-POS diagnostic (run `49288310789`) counted 7,791 candidate-POS-comparable rows and 1,067 multi-POS rows. The later queue-building implementation in run [49291758458](https://github.com/Bukoooooo/Boku/actions/runs/49291758458) is authoritative for the current review packet: 7,804 exact-edge rows have target sense-key POS and candidate locators, 1,068 have multiple candidate-side POS values, and 13 have unmapped MorphyNet POS. The 7,791 comparable subset remains 6,914 at-least-one-compatible and 877 conflict rows. Use the later artifact for current totals.

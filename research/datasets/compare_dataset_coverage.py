@@ -286,8 +286,8 @@ report = {
     "morphoseg_split_integrity": morphoseg_split_integrity,
     "source_license_and_lineage_controls": license_summary,
     "catvar_cluster_counts": cluster_counts,
-    "unavailable": {
-        "etymology_db": "The private mirror contains only wiktionary_codes.csv, not the actual etymology.csv.gz or Parquet relation export. The upstream project lists CSV and Parquet exports, but this run has not pinned or acquired that relation snapshot; no Etymology-DB relation coverage is claimed."
+    "coverage_scope_note": {
+        "etymology_db": "The pinned private mirror contains only wiktionary_codes.csv, so Etymology-DB is intentionally absent from this mirror-coverage comparison. Its official 2023-12 relation export was separately acquired, checksummed, normalized, and audited in the Etymology-DB release workflow; see research/datasets/ETYMOLOGY_DB_INTEGRATION_PLAN_2026-12-14.md. Do not interpret omission from this coverage table as a missing or unacquired source."
     },
     "safety": "Only aggregate counts are written. No source records, word lists, or raw data are emitted."
 }
@@ -319,7 +319,7 @@ for x in morphoseg_split_annotation_overlaps:
 lines += ["", json.dumps(morphoseg_split_integrity, indent=2), "",
           "## Source licensing and lineage controls", "",
           json.dumps(license_summary, indent=2, ensure_ascii=False),
-          "", "## Known data gap", "", report["unavailable"]["etymology_db"], "",
+          "", "## Coverage scope note", "", report["coverage_scope_note"]["etymology_db"], "",
           "This report measures lexical overlap, not semantic equivalence or relation correctness. Dataset lineage and relation types must be reviewed before merging."]
 (OUT / "coverage.md").write_text("\n".join(lines), encoding="utf-8")
 print(f"Compared {len(source_sets)} dataset word sets against {len(boku_words)} Boku vocabulary words.")

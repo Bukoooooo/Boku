@@ -76,6 +76,51 @@ class CandidateRankingTests(unittest.TestCase):
             self.assertIn('"morpheme": "re"', rows["act"]["morphynet_relation_evidence"])
 
 
+    def test_matched_edge_pos_is_recorded_separately_from_group_pos(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            queue = root / "queue.csv"
+            fields = [
+                "source_word", "target_word", "candidate_word", "candidate_pos",
+                "anchor_family_bases", "review_status", "source_pos", "target_pos",
+                "affix_type", "morpheme", "relation_direction", "anchor_status",
+                "known_anchor", "morphology_review_flag", "morphology_review_note",
+            ]
+            with queue.open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=fields)
+                writer.writeheader()
+                writer.writerow({
+                    "source_word": "act", "target_word": "react", "candidate_word": "react",
+                    "candidate_pos": "N", "anchor_family_bases": "act",
+                    "review_status": "new_vocabulary_candidate_review",
+                    "source_pos": "V", "target_pos": "N", "affix_type": "prefix",
+                    "morpheme": "re", "relation_direction": "source_to_target",
+                    "anchor_status": "curated_family_anchor", "known_anchor": "act",
+                    "morphology_review_flag": "no_common_inflection_pattern_flag",
+                    "morphology_review_note": "No common pattern detected",
+                })
+                writer.writerow({
+                    "source_word": "science", "target_word": "react", "candidate_word": "react",
+                    "candidate_pos": "J", "anchor_family_bases": "act",
+                    "review_status": "new_vocabulary_candidate_review",
+                    "source_pos": "N", "target_pos": "J", "affix_type": "suffix",
+                    "morpheme": "ive", "relation_direction": "source_to_target",
+                    "anchor_status": "curated_family_anchor", "known_anchor": "science",
+                    "morphology_review_flag": "no_common_inflection_pattern_flag",
+                    "morphology_review_note": "No common pattern detected",
+                })
+            output = root / "group-index.csv"
+            summary = build_family_group_index_from_relations(
+                queue, {"react": {"n"}}, {("act", "react")}, output
+            )
+            with output.open(encoding="utf-8", newline="") as handle:
+                row = next(csv.DictReader(handle))
+            self.assertEqual(row["candidate_pos_values"], "J;N")
+            self.assertEqual(row["oewn_pos_status"], "partial_match")
+            self.assertEqual(row["oewn_derivation_matched_pos_values"], "N")
+            self.assertEqual(row["oewn_derivation_matched_pos_status"], "match")
+            self.assertEqual(summary["strict_shortlist_eligible"], 0)
+
     def test_family_group_index_accepts_single_adjective_label(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

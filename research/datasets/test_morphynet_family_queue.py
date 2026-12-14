@@ -20,7 +20,7 @@ class MorphyNetQueueTests(unittest.TestCase):
                 encoding="utf-8",
             )
             output = root / "queue.csv"
-            counts = build_queue(source, {"teach", "care"}, set(), output)
+            counts = build_queue(source, {"teach", "care"}, {"care"}, output)
             with output.open(encoding="utf-8", newline="") as handle:
                 rows = list(csv.DictReader(handle))
             self.assertEqual(len(rows), 2)
@@ -29,6 +29,8 @@ class MorphyNetQueueTests(unittest.TestCase):
             self.assertEqual(rows[0]["target_pos"], "N")
             self.assertEqual(rows[0]["relation_direction"], "source_to_target")
             self.assertEqual(rows[0]["source_license"], "CC BY-SA 3.0")
+            self.assertEqual(rows[0]["anchor_status"], "vocabulary_only_anchor")
+            self.assertEqual(rows[1]["anchor_status"], "curated_family_anchor")
             self.assertEqual(counts["malformed_rows"], 1)
             self.assertEqual(counts["candidate_rows"], 2)
             index = root / "index.csv"

@@ -39,7 +39,7 @@ test('Vocabulary Topics explicitly renders when its tab is selected', () => {
 });
 
 test('Browse selection styling is driven by the persistent selection Set', () => {
-  assert.match(browseTopics, /const selected=window\.BokuBrowseBridge\.collectionSelection\.has\(button\.dataset\.collectionSelect\);[\s\S]*?row\.classList\.toggle\('is-selected',selected\)/);
+  assert.match(browseTopics, /const selected=window\.BokuBrowseBridge\.collectionSelection\.has\(input\.dataset\.collectionSelect\);[\s\S]*?row\.classList\.toggle\('is-selected',selected\)/);
 });
 
 
@@ -52,14 +52,21 @@ test('Mobile Browse never substitutes WordCards for the compact word list', () =
 
 
 test('Browse tab opens the Browse view instead of rendering into a hidden panel', () => {
-  assert.match(browseTopics, /setTimeout\(\(\)=>showWordBrowse\(\),0\)/);
+  assert.match(browseTopics, /setTimeout\(\(\)=>\{[\s\S]*?showWordBrowse\(\);[\s\S]*?renderAlphabeticalBrowse\(\);[\s\S]*?\},0\)/);
   assert.match(html, /function showWordBrowse\(\)[\s\S]*?wordBrowsePanel'\)\.classList\.remove\('hidden'\)/);
 });
 
-test('Browse uses compact word rows with independent multi-select buttons, never WordCards', () => {
-  assert.match(browseTopics, /class="browse-word-select-button[\s\S]*?data-collection-select=/);
-  assert.match(browseTopics, /selected\.has\(key\)\)selected\.delete\(key\);else selected\.add\(key\)/);
-  assert.match(browseTopics, /row\.classList\.toggle\('is-selected',selected\)/);
-  assert.match(html, /#wordBrowsePanel #wordList \.browse-word-select-button/);
-  assert.match(html, /collectionSelectPage'\)\.addEventListener\('click',\(\)=>\{document\.querySelectorAll\('#wordList \[data-collection-select\]'\)\.forEach\(button=>collectionSelection\.add\(button\.dataset\.collectionSelect\)\)/);
+test('Browse uses compact checkbox rows with multi-select, never WordCards', () => {
+  assert.ok(browseTopics.includes('type="checkbox" data-collection-select='));
+  assert.ok(browseTopics.includes('input.checked=selected;'));
+  assert.ok(browseTopics.includes("row.classList.toggle('is-selected',selected)"));
+  assert.ok(html.includes('#wordBrowsePanel #wordList .browse-word-checkbox input'));
+  assert.ok(html.includes("collectionSelectPage').addEventListener('click'"));
+});
+
+test('Browse uses native multi-select checkboxes and a single-column word list', () => {
+  assert.ok(browseTopics.includes('type="checkbox" data-collection-select='));
+  assert.ok(browseTopics.includes('collectionSelection.has(input.dataset.collectionSelect)'));
+  assert.ok(html.includes('#wordBrowsePanel #wordList{display:grid!important;grid-template-columns:1fr!important'));
+  assert.ok(html.includes('#wordBrowsePanel #wordList .browse-word-checkbox input'));
 });

@@ -103,7 +103,7 @@
    const checked=window.BokuBrowseBridge.collectionSelection.has(key);
    const safeKey=window.BokuBrowseBridge.esc(key);
    const safeWord=window.BokuBrowseBridge.esc(w.word);
-   return '<article class="browse-selectable-word '+(checked?'is-selected':'')+'"><button type="button" class="browse-word-select-button '+(checked?'selected':'')+'" data-collection-select="'+safeKey+'" aria-pressed="'+checked+'" aria-label="'+(checked?'Deselect ':'Select ')+safeWord+'"><span class="select-mark" aria-hidden="true">'+(checked?'✓':'+')+'</span><span>'+(checked?'Selected':'Select')+'</span></button><button type="button" class="browse-word-tile" data-browse-word="'+safeWord+'">'+window.BokuBrowseBridge.esc(displayWord(w.word))+'</button></article>';
+   return '<article class="browse-selectable-word '+(checked?'is-selected':'')+'"><label class="browse-word-checkbox"><input type="checkbox" data-collection-select="'+safeKey+'" '+(checked?'checked':'')+' aria-label="Select '+safeWord+'"><span>Select</span></label><button type="button" class="browse-word-tile" data-browse-word="'+safeWord+'">'+window.BokuBrowseBridge.esc(displayWord(w.word))+'</button></article>';
   }).join('')||'<p class="muted browse-empty">No words match this search or letter.</p>';
   root.querySelectorAll('[data-browse-word]').forEach(button=>button.onclick=()=>openWordCard(button.dataset.browseWord,true));
 
@@ -121,24 +121,13 @@
  updateCollectionSelection=function(){
   originalUpdateCollectionSelection();
   document.querySelectorAll('#wordList .browse-selectable-word').forEach(row=>{
-   const button=row.querySelector('[data-collection-select]');
-   if(!button)return;
-   const selected=window.BokuBrowseBridge.collectionSelection.has(button.dataset.collectionSelect);
-   button.classList.toggle('selected',selected);
-   button.setAttribute('aria-pressed',String(selected));
-   button.setAttribute('aria-label',(selected?'Deselect ':'Select ')+row.querySelector('[data-browse-word]')?.textContent.trim());
-   button.innerHTML='<span class="select-mark" aria-hidden="true">'+(selected?'✓':'+')+'</span><span>'+(selected?'Selected':'Select')+'</span>';
+   const input=row.querySelector('input[data-collection-select]');
+   if(!input)return;
+   const selected=window.BokuBrowseBridge.collectionSelection.has(input.dataset.collectionSelect);
+   input.checked=selected;
    row.classList.toggle('is-selected',selected);
   });
  };
- document.getElementById('wordList').addEventListener('click',event=>{
-  const button=event.target.closest('[data-collection-select]');
-  if(!button)return;
-  const key=button.dataset.collectionSelect;
-  const selected=window.BokuBrowseBridge.collectionSelection;
-  if(selected.has(key))selected.delete(key);else selected.add(key);
-  updateCollectionSelection();
- });
  const originalRender=render;
  render=function(){
   originalRender();
@@ -194,7 +183,13 @@
   document.body.classList.add('mobile-browse-active');
   // The Browse tab must open the actual Browse view, not merely call render().
   // render() deliberately skips a hidden Browse panel, which caused the blank list.
-  setTimeout(()=>showWordBrowse(),0);
+  setTimeout(()=>{
+   showWordBrowse();
+   const panel=document.getElementById('wordBrowsePanel');
+   panel?.classList.remove('hidden');
+   if(panel)panel.style.display='block';
+   renderAlphabeticalBrowse();
+  },0);
  });
  document.getElementById('tabBrowse').addEventListener('click',()=>document.getElementById('topicsSection').classList.add('hidden'));
  document.getElementById('tabWords').addEventListener('click',()=>{

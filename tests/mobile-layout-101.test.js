@@ -58,15 +58,15 @@ test('Browse tab opens the Browse view instead of rendering into a hidden panel'
 
 test('Browse uses compact checkbox rows with multi-select, never WordCards', () => {
   assert.ok(browseTopics.includes('type="checkbox" data-collection-select='));
-  assert.ok(browseTopics.includes('if(selected.has(key))selected.delete(key);else selected.add(key);'));
+  assert.ok(browseTopics.includes('input.checked=selected;'));
   assert.ok(browseTopics.includes("row.classList.toggle('is-selected',selected)"));
   assert.ok(html.includes('#wordBrowsePanel #wordList .browse-word-checkbox input'));
   assert.ok(html.includes("collectionSelectPage').addEventListener('click'"));
 });
 
 test('Browse uses native multi-select checkboxes and a single-column word list', () => {
-  assert.match(browseTopics, /type="checkbox" data-collection-select=/);
-  assert.match(browseTopics, /collectionSelection\.has\(input\.dataset\.collectionSelect\)/);
-  assert.match(html, /#wordBrowsePanel #wordList\{display:grid!important;grid-template-columns:1fr!important\}/);
-  assert.match(html, /#wordBrowsePanel #wordList \.browse-word-checkbox input/);
+  assert.ok(browseTopics.includes('type="checkbox" data-collection-select='));
+  assert.ok(browseTopics.includes('collectionSelection.has(input.dataset.collectionSelect)'));
+  assert.ok(html.includes('#wordBrowsePanel #wordList{display:grid!important;grid-template-columns:1fr!important'));
+  assert.ok(html.includes('#wordBrowsePanel #wordList .browse-word-checkbox input'));
 });

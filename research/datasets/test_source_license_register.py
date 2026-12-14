@@ -62,6 +62,8 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         record = self.data["datasets"]["MorphoSeg-English"]
         self.assertEqual(record["upstream"], "https://huggingface.co/datasets/browndw/morphoseg-en")
         self.assertIn("10.5281/zenodo.5172856", record["evidence"])
+        self.assertEqual(record["upstream_commit"], "b09130939d0e3fa453e50e80617f9383a0e6fd29")
+        self.assertEqual(len(record["upstream_file_sha256"]), 3)
         self.assertIn("historical val", " ".join(record["conditions"]))
 
     def test_restricted_or_missing_sources_are_not_marked_approved(self):

@@ -26,6 +26,10 @@ def digest(value):
 def split_plus(value):
     return tuple(norm(x) for x in str(value or "").split("+") if norm(x))
 
+def source_row_number(batch_offset, row_index):
+    """Return a one-based row number stable across Arrow record batches."""
+    return batch_offset + row_index + 1
+
 def role_fixie(value):
     value = norm(value)
     return {"root": "root", "base": "root", "prefix": "prefix",
@@ -103,6 +107,7 @@ for split, path in morpho_paths.items():
                             revision=REVISION, token=TOKEN)
     pf = pq.ParquetFile(local)
     morpho_files[split] = {"path": path, "rows": pf.metadata.num_rows}
+    row_offset = 0
     for batch in pf.iter_batches(batch_size=5000, columns=[
         "word", "segments", "segment_pos", "original_segments", "source", "subcategory"
     ]):
@@ -136,9 +141,10 @@ for split, path in morpho_paths.items():
                 "source": data["source"][i], "subcategory": data["subcategory"][i]
             }
             morpho_by_word[word].append({
-                "split": split, "row": i + 1, "hash": digest(raw_record),
+                "split": split, "row": source_row_number(row_offset, i), "hash": digest(raw_record),
                 "segments": segments, "roles": roles
             })
+        row_offset += batch.num_rows
 
 fixie_words = set(fixie_by_word)
 morpho_words = set(morpho_by_word)

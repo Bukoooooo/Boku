@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-12-14",
+  "status": "research_only_cross_source_comparison",
+  "fixie": {
+    "dataset": "rodrigolmirco/english-morpheme-segmentation",
+    "revision": "fd619a80317b66db947ca4a2b86b62dcb657c1ea",
+    "file": "data/fixie-morpheme-segmentations.csv",
+    "rows": 8740,
+    "unique_forms": 8740,
+    "sha256": "b2f0f6213cd735e0472e6fb97d6bd9c89cd3d6a56ba6ab407437775a0fbdf29f",
+    "sha256_matches_uploaded_manifest": true,
+    "license": "CC BY-SA 3.0",
+    "lineage": "MorphyNet-derived; MorphyNet was extracted from English Wiktionary."
+  },
+  "morphoseg": {
+    "dataset": "browndw/morphoseg-en",
+    "revision": "b09130939d0e3fa453e50e80617f9383a0e6fd29",
+    "unique_forms": 360492,
+    "license": "CC BY-SA 3.0",
+    "lineage": "Wiktionary-derived morphology segmentation corpus."
+  },
+  "comparison": {
+    "word_overlap_unique_forms": 7566,
+    "fixie_forms_without_morphoseg_match": 1174,
+    "morphoseg_rows_for_overlapping_words": 7589,
+    "statuses": {
+      "both_underlying_and_role_agree": 5832,
+      "role_agrees_underlying_differs": 796,
+      "underlying_agrees_role_differs_or_unknown": 36,
+      "neither_underlying_nor_role_agrees": 900,
+      "incomplete_morphoseg_underlying_alignment": 2,
+      "no_morphoseg_word_match": 1174
+    },
+    "method": "Compare normalized Fixie morphemes against MorphoSeg original_segments, and Fixie structure against MorphoSeg segment_pos role labels.",
+    "independent_corroboration": false
+  },
+  "boku": {
+    "fixie_words_in_boku_vocabulary": 2840,
+    "words_present_in_all_three_sources": 2412,
+    "underlying_sequence_agreement": 1849,
+    "role_sequence_agreement": 2053,
+    "both_underlying_and_role_agreement": 1834,
+    "review_queue_rows": 578,
+    "status_counts": {
+      "both_agree": 1834,
+      "role_agrees_underlying_differs": 219,
+      "underlying_agrees_role_differs_or_unknown": 15,
+      "neither_agrees": 344
+    }
+  },
+  "curated_families": {
+    "active_forms_in_fixie": 107,
+    "both_sources_agree": 73,
+    "conflict_queue": 34,
+    "conflict_status_counts": {
+      "no_morphoseg_word_match": 10,
+      "role_agrees_underlying_differs": 8,
+      "neither_agrees": 16
+    },
+    "conflicts": [
+      {
+        "word": "action",
+        "curated_family_base": "act",
+        "comparison_status": "underlying_and_role_disagreement",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "activated",
+        "curated_family_base": "act",
+        "comparison_status": "role_agreement_underlying_disagreement",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "activation",
+        "curated_family_base": "act",
+        "comparison_status": "underlying_and_role_disagreement",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "decision",
+        "curated_family_base": "decide",
+        "comparison_status": "role_agreement_underlying_disagreement",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "dependent",
+        "curated_family_base": "depend",
+        "comparison_status": "underlying_and_role_disagreement",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "different",
+        "curated_family_base": "differ",
+        "comparison_status": "underlying_and_role_disagreement",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "differentiation",
+        "curated_family_base": "differ",
+        "comparison_status": "no_morphoseg_word_match",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "differently",
+        "curated_family_base": "differ",
+        "comparison_status": "no_morphoseg_word_match",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "educated",
+        "curated_family_base": "educate",
+        "comparison_status": "role_agreement_underlying_disagreement",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "employment",
+        "curated_family_base": "employ",
+        "comparison_status": "role_agreement_underlying_disagreement",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "explanation",
+        "curated_family_base": "explain",
+        "comparison_status": "no_morphoseg_word_match",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "impossible",
+        "curated_family_base": "possible",
+        "comparison_status": "underlying_and_role_disagreement",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "independence",
+        "curated_family_base": "depend",
+        "comparison_status": "no_morphoseg_word_match",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "independent",
+        "curated_family_base": "depend",
+        "comparison_status": "no_morphoseg_word_match",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "independently",
+        "curated_family_base": "depend",
+        "comparison_status": "no_morphoseg_word_match",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "information",
+        "curated_family_base": "inform",
+        "comparison_status": "underlying_and_role_disagreement",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "informed",
+        "curated_family_base": "inform",
+        "comparison_status": "underlying_and_role_disagreement",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "irresponsible",
+        "curated_family_base": "responsible",
+        "comparison_status": "underlying_and_role_disagreement",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "known",
+        "curated_family_base": "know",
+        "comparison_status": "underlying_and_role_disagreement",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "moved",
+        "curated_family_base": "move",
+        "comparison_status": "role_agreement_underlying_disagreement",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "possibility",
+        "curated_family_base": "possible",
+        "comparison_status": "underlying_and_role_disagreement",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "reaction",
+        "curated_family_base": "act",
+        "comparison_status": "underlying_and_role_disagreement",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "responsibility",
+        "curated_family_base": "responsible",
+        "comparison_status": "underlying_and_role_disagreement",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "separated",
+        "curated_family_base": "separate",
+        "comparison_status": "no_morphoseg_word_match",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "separates",
+        "curated_family_base": "separate",
+        "comparison_status": "no_morphoseg_word_match",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "separating",
+        "curated_family_base": "separate",
+        "comparison_status": "no_morphoseg_word_match",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "strengthen",
+        "curated_family_base": "strong",
+        "comparison_status": "role_agreement_underlying_disagreement",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "strengthening",
+        "curated_family_base": "strong",
+        "comparison_status": "role_agreement_underlying_disagreement",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "training",
+        "curated_family_base": "train",
+        "comparison_status": "underlying_and_role_disagreement",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "unemployment",
+        "curated_family_base": "employ",
+        "comparison_status": "role_agreement_underlying_disagreement",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "usage",
+        "curated_family_base": "use",
+        "comparison_status": "underlying_and_role_disagreement",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "variable",
+        "curated_family_base": "vary",
+        "comparison_status": "no_morphoseg_word_match",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "variation",
+        "curated_family_base": "vary",
+        "comparison_status": "underlying_and_role_disagreement",
+        "review_status": "needs_review"
+      },
+      {
+        "word": "varied",
+        "curated_family_base": "vary",
+        "comparison_status": "underlying_and_role_disagreement",
+        "review_status": "needs_review"
+      }
+    ]
+  },
+  "policy": {
+    "all_cross_source_conflicts_unreviewed": true,
+    "segmentation_is_not_derivation": true,
+    "automatic_edge_approval": false,
+    "production_approved": false,
+    "main_branch_modified": false
+  },
+  "workflow_run_id": 49216074065,
+  "artifact_id": 16718417662
+}

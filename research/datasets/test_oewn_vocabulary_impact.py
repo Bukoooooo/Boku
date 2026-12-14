@@ -19,6 +19,15 @@ class OewnVocabularyImpactTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     load_boku_vocabulary_words(value)
 
+    def test_normalizes_oewn_multiword_lemma_underscores(self):
+        result = compare_boku_entries(
+            {"two words"},
+            {"two_words": {"lemma": "two_words"}},
+            {"two_words": {"lemma": "two_words"}},
+        )
+        self.assertEqual(result["boku_terms_with_entries_in_both"], 1)
+        self.assertEqual(result["boku_shared_entry_payload_matches"], 1)
+
     def test_counts_only_boku_lemma_entry_changes(self):
         words = {"alpha", "beta", "gamma", "missing"}
         official = {

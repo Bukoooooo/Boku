@@ -43,6 +43,9 @@ class SourceOnlyOEWNTests(unittest.TestCase):
             self.assertEqual(result["oewn_headword_match_rows"], 2)
             self.assertEqual(result["oewn_direct_pair_match_rows"], 2)
             self.assertEqual(result["oewn_curated_family_base_match_rows"], 2)
+            self.assertEqual(result["evidence_counts_by_source"]["etymology_db"]["headword_match_rows"], 1)
+            self.assertEqual(result["evidence_counts_by_source"]["morphynet"]["direct_pair_match_rows"], 1)
+
             by_source = {row["candidate_words"]: row for row in rows}
             self.assertEqual(by_source["active"]["oewn_pos_status"], "not_comparable")
             self.assertEqual(by_source["active"]["oewn_derivation_pair_match"], "yes")

@@ -35,6 +35,78 @@ def _entry_lemma(entry_key: str) -> str:
     return " ".join(entry_key.split("%", 1)[0].replace("_", " ").casefold().split())
 
 
+
+def _linked_synsets(boku_words: set[str], entries: dict[str, Any]) -> dict[str, set[str]]:
+    linked: dict[str, set[str]] = defaultdict(set)
+    for raw_lemma, buckets in entries.items():
+        lemma = " ".join(str(raw_lemma).replace("_", " ").casefold().split())
+        if lemma not in boku_words or not isinstance(buckets, dict):
+            continue
+        for entry in buckets.values():
+            if not isinstance(entry, dict):
+                continue
+            for sense in entry.get("sense", []) or []:
+                if not isinstance(sense, dict):
+                    continue
+                synset_id = sense.get("synset")
+                if isinstance(synset_id, str) and synset_id:
+                    linked[lemma].add(synset_id)
+    return linked
+
+
+def compare_boku_synsets(
+    boku_words: set[str],
+    official_entries: dict[str, Any],
+    private_entries: dict[str, Any],
+    official_synsets: dict[str, Any],
+    private_synsets: dict[str, Any],
+) -> dict[str, int]:
+    """Compare synset payloads reachable from Boku terms, without exporting IDs."""
+    official_links = _linked_synsets(boku_words, official_entries)
+    private_links = _linked_synsets(boku_words, private_entries)
+    official_ids = set().union(*official_links.values()) if official_links else set()
+    private_ids = set().union(*private_links.values()) if private_links else set()
+    shared_ids = official_ids & private_ids
+    official_only_ids = official_ids - private_ids
+    private_only_ids = private_ids - official_ids
+    payload_matches = sum(
+        canonical_hash(official_synsets[sid]) == canonical_hash(private_synsets[sid])
+        for sid in shared_ids if sid in official_synsets and sid in private_synsets
+    )
+    comparable_shared = sum(
+        sid in official_synsets and sid in private_synsets for sid in shared_ids
+    )
+    payload_differences = comparable_shared - payload_matches
+    terms_official = set(official_links)
+    terms_private = set(private_links)
+    terms_shared = terms_official & terms_private
+    terms_with_link_changes = sum(
+        official_links[word] != private_links[word] for word in terms_shared
+    )
+    terms_with_payload_changes = set()
+    for word in terms_shared:
+        for sid in official_links[word] & private_links[word]:
+            if sid in official_synsets and sid in private_synsets:
+                if canonical_hash(official_synsets[sid]) != canonical_hash(private_synsets[sid]):
+                    terms_with_payload_changes.add(word)
+                    break
+    return {
+        "boku_terms_with_official_synset_links": len(terms_official),
+        "boku_terms_with_private_synset_links": len(terms_private),
+        "boku_terms_with_synset_links_in_both": len(terms_shared),
+        "boku_terms_with_synset_link_set_changes": terms_with_link_changes,
+        "boku_terms_with_linked_synset_payload_changes": len(terms_with_payload_changes),
+        "boku_official_unique_linked_synsets": len(official_ids),
+        "boku_private_unique_linked_synsets": len(private_ids),
+        "boku_shared_linked_synsets": len(shared_ids),
+        "boku_official_only_linked_synsets": len(official_only_ids),
+        "boku_private_only_linked_synsets": len(private_only_ids),
+        "boku_shared_linked_synset_payload_matches": payload_matches,
+        "boku_shared_linked_synset_payload_differences": payload_differences,
+        "boku_shared_linked_synsets_missing_from_either_payload_map": len(shared_ids) - comparable_shared,
+    }
+
+
 def compare_boku_entries(
     boku_words: set[str],
     official_entries: dict[str, Any],

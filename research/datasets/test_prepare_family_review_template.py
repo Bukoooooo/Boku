@@ -25,6 +25,7 @@ class FamilyReviewTemplateTests(unittest.TestCase):
                 "known_anchor_words", "source_words", "target_words", "morphynet_relation_evidence",
                 "morphology_review_flags", "morphology_review_notes",
                 "oewn_headword_match", "oewn_pos_values", "oewn_pos_status",
+                "oewn_derivation_matched_pos_values", "oewn_derivation_matched_pos_status",
                 "oewn_derivation_curated_family_match", "oewn_derivation_matched_family_bases",
                 "oewn_derivation_matched_anchor_words", "oewn_derivation_match_relation_count",
                 "source_name", "source_license", "source_url", "source_citation",
@@ -49,6 +50,8 @@ class FamilyReviewTemplateTests(unittest.TestCase):
                 "oewn_headword_match": "yes",
                 "oewn_pos_values": "n",
                 "oewn_pos_status": "match",
+                "oewn_derivation_matched_pos_values": "N",
+                "oewn_derivation_matched_pos_status": "match",
                 "oewn_derivation_curated_family_match": "yes",
                 "oewn_derivation_matched_family_bases": "act",
                 "oewn_derivation_matched_anchor_words": "act",
@@ -58,7 +61,7 @@ class FamilyReviewTemplateTests(unittest.TestCase):
                 "source_url": "https://example.test",
                 "source_citation": "citation",
             }
-            science_row = {**base_row, "oewn_derivation_curated_family_match": "no", "oewn_pos_status": "mismatch"}
+            science_row = {**base_row, "oewn_derivation_curated_family_match": "no", "oewn_pos_status": "mismatch", "oewn_derivation_matched_pos_values": "", "oewn_derivation_matched_pos_status": "no_matched_relation_pos"}
             self.write_csv(group, group_fields, [
                 {"family_base": "act", **base_row},
                 {"family_base": "science", **science_row},

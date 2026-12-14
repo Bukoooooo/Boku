@@ -215,3 +215,8 @@ A complete exact-line comparison of the English MorphyNet derivation TSV at its 
 The 2021 paper's Table 3 count of 200,365 is not equal to either repository snapshot. This file diff does not identify the reason for any row addition/removal and does not isolate CogNet-inferred derivations. It is therefore not valid to label the 50,286 additions, net increase, or any subset as CogNet enrichment.
 
 **Required evidence:** obtain a reproducible explanation of the paper-to-repository count difference and the August 5 to August 25 row delta, including extraction snapshot, enrichment stage, deduplication/correction rules, and row-level lineage. Keep LIC-07 open and do not upgrade rights or production eligibility.
+
+
+## English TSV revision delta: prefix/suffix breakdown (2026-12-14)
+
+The exact-line additions/removals were further grouped by the released TSV's own final type column, using unique complete rows only. Of 50,286 added rows, 35,893 are labelled suffix and 14,393 prefix. Of 11,244 removed rows, 7,099 are labelled suffix and 4,145 prefix. These are descriptive counts of the file's existing type field only. They do not explain why a row changed, validate its morphology, or identify CogNet-derived entries. No lexical payload was included in the report. LIC-07 remains open; do not attribute these changes to any upstream source or enrichment stage without reproducible provenance.

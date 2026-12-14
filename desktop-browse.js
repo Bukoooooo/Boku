@@ -90,6 +90,7 @@
   const row=input.closest('.desktop-browse-result');
   if(row)row.classList.toggle('is-selected',input.checked);
  });
+ selectPage.addEventListener('click',render);
  window.addEventListener('boku:desktop-browse-open',()=>{page=0;activeLetter='';render()});
  window.addEventListener('boku:app-render',render);
  window.addEventListener('boku:word-home',()=>{visibleWords=[]});

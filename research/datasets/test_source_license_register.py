@@ -74,6 +74,14 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         self.assertEqual(record["upstream_commit"], "fd619a80317b66db947ca4a2b86b62dcb657c1ea")
         self.assertEqual(record["private_mirror_verification"]["files_matched"], 3)
 
+    def test_unimorph_derivation_is_not_a_clean_cognet_distribution_workaround(self):
+        record = self.data["datasets"]["UniMorph"]
+        gate = record["derivation_distribution_gate"]
+        self.assertIn("not an independent clean substitute", gate)
+        self.assertIn("222,638", gate)
+        self.assertIn("local-only", gate)
+        self.assertIn("Inflection and segmentation", gate)
+
     def test_fixie_zenodo_record_files_are_fully_byte_verified(self):
         record = self.data["datasets"]["English-Morpheme-Segmentation"]
         zenodo = record["zenodo_record"]

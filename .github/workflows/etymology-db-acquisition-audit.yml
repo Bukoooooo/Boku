@@ -15,6 +15,9 @@ on:
       - "research/datasets/test_build_etymology_morphynet_reconciliation.py"
       - "research/datasets/prioritize_source_only_pair_queues.py"
       - "research/datasets/test_prioritize_source_only_pair_queues.py"
+      - "research/datasets/prepare_source_only_family_review.py"
+      - "research/datasets/validate_source_only_family_review.py"
+      - "research/datasets/test_source_only_family_review.py"
       - "research/datasets/ETYMOLOGY_DB_INTEGRATION_PLAN_2026-12-14.md"
 
 permissions:
@@ -37,6 +40,7 @@ jobs:
           python -m unittest discover -s research/datasets -p "test_compare_etymology_morphynet_pairs.py" -v
           python -m unittest discover -s research/datasets -p "test_build_etymology_morphynet_reconciliation.py" -v
           python -m unittest discover -s research/datasets -p "test_prioritize_source_only_pair_queues.py" -v
+          python -m unittest discover -s research/datasets -p "test_source_only_family_review.py" -v
       - name: Install private dataset download client
         run: python -m pip install --disable-pip-version-check huggingface_hub
       - name: Download pinned official GitHub release CSV snapshot
@@ -192,6 +196,27 @@ jobs:
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
               out.write("\n".join(lines) + "\n")
           PY
+      - name: Prepare compact curated-family human-review template
+        run: |
+          python research/datasets/prepare_source_only_family_review.py \
+            --etymology-db dataset-audit/etymology-db/etymology-db-only-pair-priority.csv \
+            --morphynet dataset-audit/etymology-db/morphynet-only-pair-priority.csv \
+            --output dataset-audit/etymology-db/source-only-family-review-template.csv \
+            --summary dataset-audit/etymology-db/source-only-family-review-template-summary.json
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          s = json.loads(Path("dataset-audit/etymology-db/source-only-family-review-template-summary.json").read_text(encoding="utf-8"))
+          lines = [
+              "## Compact curated-family human-review template",
+              f"- Total single-token review rows: {s['template_rows']:,}",
+              f"- Rows by source: {s['rows_by_source']}",
+              "- Bound forms, multiword candidates, and vocabulary-only anchors are excluded from this compact shortlist; they remain in the full priority queues.",
+              "- Decisions are blank; no candidate is accepted automatically.",
+          ]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+              out.write("\n".join(lines) + "\n")
+          PY
       - name: Upload attributed metadata and review queue
         uses: actions/upload-artifact@v4
         with:
@@ -208,5 +233,7 @@ jobs:
             dataset-audit/etymology-db/source-only-priority-summary.json
             dataset-audit/etymology-db/etymology-db-only-pair-priority.csv
             dataset-audit/etymology-db/morphynet-only-pair-priority.csv
+            dataset-audit/etymology-db/source-only-family-review-template.csv
+            dataset-audit/etymology-db/source-only-family-review-template-summary.json
           retention-days: 14
           if-no-files-found: error

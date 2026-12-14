@@ -169,3 +169,10 @@ Direct inspection of the public MorphyNet repository shows that its current tree
 The MorphyNet paper specifies that derivational enrichment uses CogNet cognate predicates to transfer a derivational relation across languages when the source words, derived words and affixes are cognate. This is inferential enrichment, not proof that every MorphyNet row is copied from CogNet. The paper reports a 3% English derivation increase, but that subset cannot be isolated from the public release.
 
 **Required author evidence:** exact CogNet version/archive hash used for each English release; the enrichment script and build configuration; whether the 25.6% / 3% increase figures refer to the same release snapshot; and row-level IDs or reproducible source-only/enriched partitions. LIC-07 remains open. No licence state is upgraded.
+
+
+## LIC-07 follow-up: paper-cited Wiktary extractor source (2026-12-14)
+
+The 2021 MorphyNet paper explicitly identifies the accompanying Wiktionary extractor source as `kbatsuren/WiktConv` (Section 4, footnote 5). The paper's pipeline separates Wiktionary filtering/extraction from enrichment and final resource generation. The WiktConv URL returned 404 from GitHub's public repository and contents endpoints when checked on 2026-12-14. This does not prove deletion or explain the cause; it means the paper-cited repository could not be retrieved publicly at the cited address during this review.
+
+**Action:** Seek an archived source snapshot or author-provided copy of WiktConv, plus separate evidence for the CogNet-based derivation-enrichment code and the complete build configuration. Do not claim the extractor was never released. Do not assume WiktConv contains the CogNet enrichment stage merely because it is the named Wiktionary extractor. LIC-07 remains open; no rights status changes.

@@ -13,24 +13,28 @@ LINGUABASE_SOURCE = "Linguabase vocabulary core v1.1 (November 2026)"
 LINGUABASE_LICENSE = "CC0 1.0 Universal"
 LINGUABASE_URL = "https://huggingface.co/datasets/linguabase/linguabase"
 LINGUABASE_DOI = "https://doi.org/10.5281/zenodo.20788427"
+OEWN_SOURCE = "Open English WordNet mirrored headword index"
+OEWN_LICENSE = "CC BY 4.0 plus underlying Princeton WordNet terms"
+OEWN_URL = "https://github.com/globalwordnet/english-wordnet"
 
 
 def norm(value: str | None) -> str:
     return re.sub(r"\s+", " ", (value or "").strip().casefold())
 
 
-def rank_candidates(index_path: Path, core_metadata: dict[str, dict], output_path: Path) -> dict:
+def rank_candidates(index_path: Path, core_metadata: dict[str, dict], oewn_words: set[str], output_path: Path) -> dict:
     rows = []
     with index_path.open(encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
             word = norm(row.get("candidate_word"))
             metadata = core_metadata.get(word)
             in_core = metadata is not None
+            in_oewn = word in oewn_words
             status = row["review_status"]
             anchor_types = {x for x in row.get("anchor_statuses", "").split(";") if x}
             has_curated_family_anchor = "curated_family_anchor" in anchor_types
             if status == "manual_review_multiword":
-                band, rank = "manual_multiword_review", 6
+                band, rank = "manual_multiword_review", 7
             elif status == "already_in_vocabulary_family_review" and has_curated_family_anchor:
                 band, rank = "existing_word_curated_family_link", 1
             elif status == "new_vocabulary_candidate_review" and has_curated_family_anchor:
@@ -39,12 +43,18 @@ def rank_candidates(index_path: Path, core_metadata: dict[str, dict], output_pat
                 band, rank = "existing_word_vocabulary_relation_review", 3
             elif in_core:
                 band, rank = "linguabase_core_discovery", 4
+            elif in_oewn:
+                band, rank = "oewn_attested_outside_core", 5
             else:
-                band, rank = "outside_core_discovery", 5
+                band, rank = "no_oewn_headword_match", 6
             source_pos = {x for x in row.get("source_pos_values", "").split(";") if x}
             target_pos = {x for x in row.get("target_pos_values", "").split(";") if x}
             row.update({
                 "linguabase_core_match": "yes" if in_core else "no",
+                "oewn_headword_match": "yes" if in_oewn else "no",
+                "oewn_source": OEWN_SOURCE,
+                "oewn_license": OEWN_LICENSE,
+                "oewn_url": OEWN_URL,
                 "linguabase_familiarity_score": str(metadata.get("familiarity_score", "")) if metadata else "",
                 "linguabase_familiarity_rank": str(metadata.get("familiarity_rank", "")) if metadata else "",
                 "linguabase_is_mwe": str(metadata.get("is_mwe", "")) if metadata else "",
@@ -61,13 +71,14 @@ def rank_candidates(index_path: Path, core_metadata: dict[str, dict], output_pat
 
     def sort_key(row):
         band = int(row["priority_rank"])
-        if band == 2:
+        if band == 4:
             familiarity_rank = row.get("linguabase_familiarity_rank", "")
             try:
                 familiar_order = int(float(familiarity_rank))
             except (TypeError, ValueError):
                 familiar_order = 2**63 - 1
-            return (band, familiar_order, -int(row["relation_count"]), norm(row["candidate_word"]))
+            oewn_order = 0 if row.get("oewn_headword_match") == "yes" else 1
+            return (band, familiar_order, oewn_order, -int(row["relation_count"]), norm(row["candidate_word"]))
         return (band, 0, -int(row["relation_count"]), norm(row["candidate_word"]))
 
     rows.sort(key=sort_key)
@@ -85,23 +96,31 @@ def rank_candidates(index_path: Path, core_metadata: dict[str, dict], output_pat
         writer.writerows(rows)
     bands = Counter(row["priority_band"] for row in rows)
     core_matches = sum(row["linguabase_core_match"] == "yes" for row in rows)
+    oewn_matches = sum(row["oewn_headword_match"] == "yes" for row in rows)
+    oewn_by_band = Counter(row["priority_band"] for row in rows if row["oewn_headword_match"] == "yes")
     return {
         "unique_candidates_ranked": len(rows),
         "linguabase_core_matches": core_matches,
         "linguabase_core_match_pct": round(100 * core_matches / len(rows), 2) if rows else 0,
+        "oewn_headword_matches": oewn_matches,
+        "oewn_headword_match_pct": round(100 * oewn_matches / len(rows), 2) if rows else 0,
+        "oewn_matches_by_priority_band": dict(sorted(oewn_by_band.items())),
         "priority_band_counts": dict(sorted(bands.items())),
         "priority_policy": {
             "1": "Existing Boku word directly linked to a curated family anchor.",
             "2": "New single-word candidate directly linked to a curated family anchor.",
             "3": "Existing Boku word linked only to a vocabulary-only anchor; family root/group needs review.",
-            "4": "New single-word candidate found in Linguabase core; sort by publisher familiarity rank, then relation count.",
-            "5": "New single-word candidate outside Linguabase core.",
-            "6": "Multiword candidate requiring manual review.",
+            "4": "New single-word candidate found in Linguabase core; sort by publisher familiarity rank, then Open English WordNet headword match.",
+            "5": "New single-word candidate outside core but present as an Open English WordNet headword.",
+            "6": "New single-word candidate outside core with no Open English WordNet headword match.",
+            "7": "Multiword candidate requiring manual review.",
         },
         "warning": (
             "Linguabase familiarity score/rank is a weak publisher-provided signal, not "
-            "a correctness, frequency, CEFR, or derivational-validity label. Relation "
-            "counts are within-source evidence counts, not independent corroboration."
+            "a correctness, frequency, CEFR, or derivational-validity label. Open English "
+            "WordNet headword presence is lexical attestation only, not proof of derivation "
+            "or sense match. Relation counts are within-source evidence counts, not "
+            "independent corroboration."
         ),
         "automatic_import": False,
         "production_files_modified": False,
@@ -109,13 +128,30 @@ def rank_candidates(index_path: Path, core_metadata: dict[str, dict], output_pat
         "linguabase_license": LINGUABASE_LICENSE,
         "linguabase_url": LINGUABASE_URL,
         "linguabase_doi": LINGUABASE_DOI,
+        "oewn_source": OEWN_SOURCE,
+        "oewn_license": OEWN_LICENSE,
+        "oewn_url": OEWN_URL,
     }
+
+
+def load_oewn_words(directory: Path) -> set[str]:
+    words = set()
+    files = sorted(directory.glob("entries-*.json"))
+    if not files:
+        raise SystemExit(f"No Open English WordNet entries-*.json files found in {directory}")
+    for path in files:
+        with path.open(encoding="utf-8") as handle:
+            data = json.load(handle)
+        if isinstance(data, dict):
+            words.update(norm(word) for word in data if norm(word))
+    return words
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--index", type=Path, default=Path("dataset-audit/morphynet-unique-candidate-index.csv"))
     parser.add_argument("--core-parquet", type=Path, required=True)
+    parser.add_argument("--oewn-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=Path("dataset-audit/morphynet-prioritized-candidates.csv"))
     parser.add_argument("--summary", type=Path, default=Path("dataset-audit/morphynet-priority-summary.json"))
     args = parser.parse_args()
@@ -140,8 +176,10 @@ def main() -> None:
                 "is_mwe": is_mwe,
                 "n_words": n_words,
             }
-    summary = rank_candidates(args.index, core_metadata, args.output)
+    oewn_words = load_oewn_words(args.oewn_dir)
+    summary = rank_candidates(args.index, core_metadata, oewn_words, args.output)
     summary["linguabase_core_unique_words"] = len(core_metadata)
+    summary["oewn_unique_headwords"] = len(oewn_words)
     args.summary.parent.mkdir(parents=True, exist_ok=True)
     args.summary.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({"output": str(args.output), "summary": str(args.summary), **summary}, indent=2))

@@ -80,7 +80,7 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         self.assertIn("not an independent clean substitute", gate)
         self.assertIn("222,638", gate)
         self.assertIn("local-only", gate)
-        self.assertIn("Inflection and segmentation", gate)
+        self.assertIn("inflection and segmentation", gate)
 
     def test_fixie_zenodo_record_files_are_fully_byte_verified(self):
         record = self.data["datasets"]["English-Morpheme-Segmentation"]

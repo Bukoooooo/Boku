@@ -31,6 +31,14 @@ Caution: the presence of an MIT licence in both repositories is evidence about t
 
 Documentation action completed on the research branch: both repository attributions, both MIT notices and the repackaging chain are now described in `THIRD_PARTY_NOTICES.md`. The remaining task is rights confirmation for the underlying Dropbox-origin corpus. Do not attribute the dictionary corpus solely to nightblade9.
 
+## Simple English Dictionary WordNet dependency refinement (2026-12-15)
+
+The pinned Tushar Dictionary generator directly queries `nltk.corpus.wordnet` and writes synset definitions, examples, POS, lemma names, antonyms and hypernym-derived context into JSON records. NLTK's standard `wordnet` package is Princeton WordNet 3.0, but the exact historical NLTK runtime/corpus archive and the Dropbox output archive are not pinned. The MIT repository notices therefore do not independently settle the extracted corpus rights or Princeton notice obligations.
+
+Tushar repository issue #2, opened 2023-05-16, asks whether the data source is compatible with the repository MIT licence. It remained open with no public comments when checked on 2026-12-15. This is not a legal answer. Keep both dictionary sources at `data_chain_rights_confirmation_required`.
+
+Detailed evidence and safeguards: `docs/SIMPLE_ENGLISH_DICTIONARY_WORDNET_DEPENDENCY_AUDIT_2026-12-15.md`.
+
 ## Repository-level gap
 
 - The research branch has no root `LICENSE` file at the inspected ref.

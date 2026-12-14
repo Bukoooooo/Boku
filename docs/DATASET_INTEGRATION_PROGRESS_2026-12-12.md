@@ -1270,3 +1270,20 @@ The queue contains only deterministic hashes, changed structural field paths, so
 
 
 The Boku OEWN review-queue artifact was independently rechecked after download: all 6,004 locator/record-hash fields are valid 64-character SHA-256 values, every row is still `needs_review`, and every entry/synset record row has a nonempty changed-field-path list. No raw lexical forms or synset IDs were found in the queue. The full dataset source/license audit [49231713393](https://github.com/Bukoooooo/Boku/actions/runs/49231713393) is also rerunning against the updated source register; its coverage and source/license tests have passed so far, with the final coverage comparison still in progress.
+
+
+## OEWN derivation sense-POS audit completed (2026-12-14)
+
+The MorphyNet-to-OEWN cross-check now goes beyond lemma-pair matching and candidate headword POS. A tested aggregate-only audit resolves OEWN's exact derivation source sense and target sense key, identifies the candidate endpoint, and compares its candidate-side sense POS with the MorphyNet candidate POS. It checks both edge orientations without losing endpoint identity.
+
+Successful private-source workflow [49288310789](https://github.com/Bukoooooo/Boku/actions/runs/49288310789) passed the test suite, completed private review-material publication, and uploaded aggregate-only artifact `16751895846`. The artifact was downloaded and inspected:
+- 95,024 MorphyNet queue rows audited.
+- 7,804 rows have an exact OEWN derivation edge for the same normalized lemma pair.
+- 6,914 rows have at least one candidate-side sense POS compatible with MorphyNet.
+- 877 rows have a candidate-side POS conflict.
+- 13 matched rows have an unmapped MorphyNet candidate POS.
+- 1,067 matched rows have multiple candidate-side sense POS values.
+
+The 6,914 concordant rows are not approvals. The counts are relation rows, not unique words or independent corroborations; matching POS does not establish semantic sense equivalence or learner-facing family suitability. OEWN and MorphyNet lineage and licensing restrictions remain. The diagnostic did not alter the 97-row human-review shortlist, make decisions, or import words. The public artifact contains aggregate counts only; raw review materials remain private.
+
+This completes the bounded sense-level POS diagnostic milestone. The next priority is to turn the 877 POS conflicts and 13 unmapped rows into a private, evidence-bearing human review queue, while keeping the existing shortlist unchanged; continue rights-chain review separately. No production files, website, or `main` branch were modified.

@@ -2,6 +2,7 @@ import unittest
 
 from research.datasets.oewn_vocabulary_impact import (
     compare_boku_entries,
+    compare_boku_synsets,
     load_boku_vocabulary_words,
 )
 
@@ -27,6 +28,30 @@ class OewnVocabularyImpactTests(unittest.TestCase):
         )
         self.assertEqual(result["boku_terms_with_entries_in_both"], 1)
         self.assertEqual(result["boku_shared_entry_payload_matches"], 1)
+
+    def test_compares_only_synsets_linked_from_boku_entries(self):
+        words = {"alpha", "beta"}
+        official_entries = {
+            "alpha": {"n": {"sense": [{"synset": "s1"}]}},
+            "beta": {"n": {"sense": [{"synset": "s2"}]}},
+            "outside": {"n": {"sense": [{"synset": "s3"}]}},
+        }
+        private_entries = {
+            "alpha": {"n": {"sense": [{"synset": "s1"}]}},
+            "beta": {"n": {"sense": [{"synset": "s2"}]}},
+        }
+        official_synsets = {"s1": {"definition": "new"}, "s2": {"definition": "same"}}
+        private_synsets = {"s1": {"definition": "old"}, "s2": {"definition": "same"}}
+        result = compare_boku_synsets(
+            words, official_entries, private_entries, official_synsets, private_synsets
+        )
+        self.assertEqual(result["boku_terms_with_synset_links_in_both"], 2)
+        self.assertEqual(result["boku_terms_with_synset_link_set_changes"], 0)
+        self.assertEqual(result["boku_terms_with_linked_synset_payload_changes"], 1)
+        self.assertEqual(result["boku_shared_linked_synsets"], 2)
+        self.assertEqual(result["boku_shared_linked_synset_payload_matches"], 1)
+        self.assertEqual(result["boku_shared_linked_synset_payload_differences"], 1)
+        self.assertEqual(result["boku_shared_linked_synsets_missing_from_either_payload_map"], 0)
 
     def test_counts_only_boku_lemma_entry_changes(self):
         words = {"alpha", "beta", "gamma", "missing"}

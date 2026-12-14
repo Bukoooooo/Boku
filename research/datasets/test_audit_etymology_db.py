@@ -16,6 +16,25 @@ FIELDS = [
 
 
 class EtymologyDBAuditTests(unittest.TestCase):
+    def test_english_language_name_alias_is_recognized(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "etymology.csv.gz"
+            with gzip.open(source, "wt", encoding="utf-8", newline="") as handle:
+                writer = csv.writer(handle)
+                writer.writerow(FIELDS)
+                writer.writerow(["1", "English", "color", "derived_from", "2", "English", "colour", "0", "", "", ""])
+            vocabulary = root / "vocabulary.json"
+            vocabulary.write_text(json.dumps([["color"]]), encoding="utf-8")
+            families = root / "families.json"
+            families.write_text(json.dumps({"groups": []}), encoding="utf-8")
+            codes = root / "codes.csv"
+            codes.write_text("en,English\\n", encoding="utf-8")
+            summary = audit_etymology_db(source, vocabulary, families, codes, root / "out")
+            self.assertEqual(summary["english_term_rows"], 1)
+            self.assertEqual(summary["english_to_english_relation_rows"], 1)
+            self.assertEqual(summary["candidate_relation_rows"], 1)
+
     def test_english_crosswalk_preserves_relation_types_and_lineage(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

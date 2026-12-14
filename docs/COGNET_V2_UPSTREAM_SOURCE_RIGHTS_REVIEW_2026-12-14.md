@@ -287,3 +287,14 @@ Consequences for Boku:
 - Keep the CogNet enrichment implementation and full MorphyNet build pipeline as separately unresolved items.
 - Do not treat the paper's methodological equations as a substitute for source code, version pins, or row-level provenance.
 - Keep LIC-07 and LIC-15 open; no licence or production eligibility status changes.
+
+
+## Paper citation cross-check: scope of the released code (2026-12-14)
+
+The full SIGMORPHON 2021 paper has now been checked at the exact MorphyNet section and footnotes. It states that the resource was made available both as per-language text files and as source code of the Wiktionary extractor, with footnote 5 naming `https://github.com/kbatsuren/WiktConv`. Figure 1 and Section 3 explicitly separate Wiktionary filtering/extraction, enrichment (including the CogNet-based derivation method and chained-inflection method), and final resource generation. Footnote 4 separately points to `kbatsuren/CogNet` as the cognate database. The paper does not cite a separate code repository for the enrichment stage in these passages.
+
+This refines the earlier negative repository finding: the MorphyNet data repository itself is not the complete reproducible build repository, but the paper did identify a companion extractor repository. That companion URL currently returns 404 in the public GitHub checks described above. The paper's claim that the extraction tool is freely accessible is historical evidence of publication intent, not proof that its current source contents are retrievable. It is not yet known whether the enrichment implementation was inside WiktConv, another repository, or only in an unpublished/local pipeline. The distinction must remain explicit.
+
+The paper's own English derivational count in Table 3 is 200,365 entries for its 2021 paper snapshot, whereas the current Boku-inspected MorphyNet English file snapshot has 225,131 data rows. These are different snapshots/counting contexts and must not be treated as a contradiction or as a direct row-count reconciliation without release-version and schema analysis. The paper reports a 3% derivation increase for English due to enrichment, but does not provide a row-level marker or exact English enriched-row list in the published TSV inspected by Boku.
+
+No licence conclusion follows from this source-availability clarification. LIC-07 and LIC-15 remain open; no production eligibility or rights state changes.

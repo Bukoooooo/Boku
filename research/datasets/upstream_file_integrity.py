@@ -53,3 +53,21 @@ def compare_upstream_file(path, *, lfs_sha256: str | None = None,
     return {"method": method, "expected": expected, "actual": actual,
             "matches": expected == actual,
             "status": "match" if expected == actual else "mismatch"}
+
+def compute_file_digests(path, *, chunk_size: int = 8 * 1024 * 1024) -> dict:
+    """Compute both LFS SHA-256 and Git blob SHA-1 in one streaming pass."""
+    from pathlib import Path
+    file_path = Path(path)
+    size = file_path.stat().st_size
+    sha256 = hashlib.sha256()
+    git_sha1 = hashlib.sha1()
+    git_sha1.update(b"blob " + str(size).encode("ascii") + b"\\0")
+    with file_path.open("rb") as handle:
+        while True:
+            chunk = handle.read(chunk_size)
+            if not chunk:
+                break
+            sha256.update(chunk)
+            git_sha1.update(chunk)
+    return {"size_bytes": size, "sha256": sha256.hexdigest(),
+            "git_blob_sha1": git_sha1.hexdigest()}

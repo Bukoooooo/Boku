@@ -22,6 +22,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: boku-morphynet-family-review-queue
+  cancel-in-progress: true
+
 jobs:
   build-review-queue:
     runs-on: ubuntu-latest

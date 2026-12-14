@@ -54,7 +54,7 @@
     "Linguabase": {
       "license": "CC0 1.0 Universal",
       "upstream": "https://huggingface.co/datasets/linguabase/linguabase",
-      "evidence": "Mirrored LICENSE and README identify CC0 1.0. README states copyrighted literary usage quotes are kept private.",
+      "evidence": "CC0 1.0; Linguabase v1.1 (November 2026), exact Hugging Face dataset commit 5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e, and versioned Zenodo concept DOI. The publisher explicitly withholds copyrighted literary usage quotes and third-party dictionary entries.",
       "conditions": [
         "Retain source and provenance metadata as a project quality practice.",
         "Do not attempt to reconstruct or import the private literary-quote material.",
@@ -64,7 +64,8 @@
       ],
       "integration_status": "candidate_subject_to_data_validation",
       "source": "Linguabase v1.1 (November 2026), IDEA.org",
-      "doi": "https://doi.org/10.5281/zenodo.20788427"
+      "doi": "https://doi.org/10.5281/zenodo.20788427",
+      "upstream_commit": "5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e"
     },
     "MorphoSeg-English": {
       "license": "CC BY-SA 3.0",

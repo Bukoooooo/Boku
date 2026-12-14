@@ -16,6 +16,10 @@ LINGUABASE_URL = "https://huggingface.co/datasets/linguabase/linguabase"
 LINGUABASE_DOI = "https://doi.org/10.5281/zenodo.20788427"
 
 
+def format_value(value) -> str:
+    return "" if value is None else str(value)
+
+
 def enrich_with_linguabase(
     evidence_path: Path, core_metadata: dict[str, dict],
     output_path: Path, summary_path: Path,
@@ -46,16 +50,16 @@ def enrich_with_linguabase(
             "linguabase_core_match": "yes" if matches else "no",
             "linguabase_core_candidate_words": ";".join(word for word, _ in ordered),
             "linguabase_familiarity_scores": ";".join(
-                str(meta.get("familiarity_score", "")) for _, meta in ordered
+                format_value(meta.get("familiarity_score")) for _, meta in ordered
             ),
             "linguabase_familiarity_ranks": ";".join(
-                str(meta.get("familiarity_rank", "")) for _, meta in ordered
+                format_value(meta.get("familiarity_rank")) for _, meta in ordered
             ),
             "linguabase_is_mwe_values": ";".join(
-                str(meta.get("is_mwe", "")) for _, meta in ordered
+                format_value(meta.get("is_mwe")) for _, meta in ordered
             ),
             "linguabase_n_words_values": ";".join(
-                str(meta.get("n_words", "")) for _, meta in ordered
+                format_value(meta.get("n_words")) for _, meta in ordered
             ),
             "linguabase_source": LINGUABASE_SOURCE,
             "linguabase_license": LINGUABASE_LICENSE,

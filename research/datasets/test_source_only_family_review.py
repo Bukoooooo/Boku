@@ -40,6 +40,7 @@ class SourceOnlyFamilyReviewTests(unittest.TestCase):
                 {"left_word": "help", "right_word": "unhelp", "candidate_words": "unhelp", "known_anchors": "help", "anchor_statuses": "curated_family_anchor", "curated_family_bases": "help", "relation_types": "prefix", "morphology_review_flags": "no_common_inflection_pattern_flag", "review_statuses": "new_vocabulary_candidate_review", "priority_band": "curated_family_anchor_no_common_inflection_flag", "priority_rank": "1"},
                 {"left_word": "teach", "right_word": "teacher", "candidate_words": "teacher", "known_anchors": "teach", "anchor_statuses": "curated_family_anchor", "curated_family_bases": "teach", "relation_types": "suffix", "morphology_review_flags": "possible_inflection_or_derivation", "review_statuses": "new_vocabulary_candidate_review", "priority_band": "curated_family_anchor_morphology_review", "priority_rank": "2"},
                 {"left_word": "word", "right_word": "word group", "candidate_words": "word group", "known_anchors": "word", "anchor_statuses": "curated_family_anchor", "curated_family_bases": "word", "relation_types": "suffix", "review_statuses": "manual_review_multiword", "priority_band": "manual_multiword_review", "priority_rank": "5"},
+                {"left_word": "know", "right_word": "know-it-all", "candidate_words": "know-it-all", "known_anchors": "know", "anchor_statuses": "curated_family_anchor", "curated_family_bases": "know", "relation_types": "suffix", "review_statuses": "manual_review_hyphenated_compound", "priority_band": "manual_hyphenated_compound_review", "priority_rank": "5"},
             ])
             output, summary = root / "template.csv", root / "summary.json"
             result = prepare_template(edb, morphynet, output, summary)
@@ -51,6 +52,7 @@ class SourceOnlyFamilyReviewTests(unittest.TestCase):
             self.assertNotIn("know-it-all", {r["candidate_words"] for r in rows})
             self.assertNotIn("scientist", {r["candidate_words"] for r in rows})
             self.assertNotIn("word group", {r["candidate_words"] for r in rows})
+            self.assertNotIn("know-it-all", {r["candidate_words"] for r in rows})
             self.assertTrue(all(r["review_decision"] == "" for r in rows))
 
     def test_validator_requires_evidence_and_inflection_override(self):

@@ -69,13 +69,15 @@
     "MorphoSeg-English": {
       "license": "CC BY-SA 3.0",
       "source": "Wiktionary-derived corpus",
-      "upstream": "https://huggingface.co/datasets/rodrigolmirco/morphoseg-en",
+      "upstream": "https://huggingface.co/datasets/browndw/morphoseg-en",
       "doi": "https://doi.org/10.5281/zenodo.5172856",
-      "evidence": "Mirrored README specifies the Zenodo source, CC BY-SA 3.0, and attribution to both the Zenodo release and downstream repository.",
+      "evidence": "The processed dataset is published as browndw/morphoseg-en, with the original Wiktionary-derived source cited as Zenodo DOI 10.5281/zenodo.5172856. Its exact processed-dataset commit and Parquet LFS SHA-256 values are recorded in the source manifest; the historical val file is an older, separately pinned artifact.",
       "conditions": [
-        "Credit the original Zenodo release and processed repository.",
+        "Credit the original Zenodo release and processed browndw/morphoseg-en repository.",
         "Share adapted versions under CC BY-SA 3.0.",
-        "MorphoSeg and MorphyNet both trace to Wiktionary-derived material; treat them as related provenance, not independent validation, until record-level source overlap is assessed."
+        "The processed dataset is derived from Wiktionary entries; some records retain historical or etymological segmentation and surface forms lose sense context.",
+        "MorphoSeg and MorphyNet share Wiktionary-derived lineage; treat them as related provenance, not independent validation.",
+        "Keep the historical val-00000-of-00001.parquet file separate from current train/validation/test splits; its upstream identity is separately verified and it is not a configured split."
       ],
       "integration_status": "review_required"
     },

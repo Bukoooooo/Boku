@@ -2116,3 +2116,7 @@ Added external spelling/lexical references to 8 priority curated-family differen
 ## 2026-12-14: External evidence for remaining curated-family conflicts
 
 Added external evidence for dependent/different (-ent), impossible (assimilated in-/im-), possibility (-ity), training (verbal noun from train), known (irregular participle), varied (regular -ed inflection with y→i), information/informed (immediate inform base vs deeper in- + form analysis), and irresponsible/responsibility (immediate responsible base vs deeper response + -ible analysis). Usage and variation remain unresolved as direct English derivations. No source rows or edges were changed; all review records remain unapproved.
+
+## 2026-12-14: MorphoSeg underscore-encoding audit
+
+Added a source-wide audit of underscore-bearing `original_segments` and a regression test ensuring they remain opaque. 7,448 source rows contain such tokens; 209 Boku-matched forms are affected. Common tokens include `gen_ese_is`, `act_ion`, `see_th`, `strong_th`, `ad_opt`, `ad_rest`, and `grow_th`. The public dataset card does not define underscore semantics. All source tokens are preserved; no hidden sub-boundary is inferred. CI run 49216691217 passed with artifact 16718827931.

@@ -568,6 +568,13 @@ def main() -> None:
         args.relation_queue, oewn_pos_map, derivation_pairs, args.family_group_index
     )
     summary["curated_family_group_index"] = family_group_summary
+    queue_summary_path = args.relation_queue.with_name("morphynet-family-review-summary.json")
+    if queue_summary_path.exists():
+        queue_summary = json.loads(queue_summary_path.read_text(encoding="utf-8"))
+        queue_summary["curated_family_group_index"] = family_group_summary
+        queue_summary_path.write_text(
+            json.dumps(queue_summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
     summary["oewn_derivation_source_counts"] = derivation_source_counts
     summary["oewn_derivation_crosscheck"] = derivation_crosscheck
     summary["linguabase_core_unique_words"] = len(core_metadata)

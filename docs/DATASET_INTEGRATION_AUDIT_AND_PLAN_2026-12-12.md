@@ -321,9 +321,10 @@ A draft JSON Schema is now stored at `schemas/dataset-morphology-source-assertio
 
 - **Completed 2026-12-14:** Parsed all 364,153 declared MorphoSeg rows at pinned v7 revision; verified all split hashes and counts; excluded the unlisted val file.
 - **Completed 2026-12-14:** Joined MorphoSeg to Boku vocabulary and 40 curated family groups; stored 9,440 schema-valid, source-attributed segmentation assertions and 33 active family coverage gaps.
-- **Next:** Compare Fixie and MorphoSeg word/segment records and group matches by upstream lineage; do not count shared MorphyNet/Wiktionary-derived data as independent confirmation.
-- **Next:** Review the 33 missing curated-family forms and the 20 segment-role / 969 original-segment alignment mismatches; preserve raw values and do not auto-correct.
-- **Next:** Build cross-source conflict queues for competing segmentation, affix allomorphy, derivation/inflection boundaries, and historical versus synchronic analyses.
+- **Completed 2026-12-14:** Compared all 8,740 pinned Fixie segmentation rows against MorphoSeg. 7,566 word forms overlap; the cross-source comparison and Boku-specific review queues are persisted.
+- **Completed 2026-12-14:** Built 578 Boku three-source conflict rows and a 34-item curated-family conflict queue. Shared Wiktionary/MorphyNet lineage is explicitly recorded; agreement is not treated as independent confirmation.
+- **Next:** Review the 34 curated-family conflicts first, then triage the remaining 578 Boku conflicts by cause (allomorphy, spelling, segmentation depth, historical/synchronic analysis, role-label mismatch, or coverage gap).
+- **Next:** Review the 33 MorphoSeg family coverage gaps and the 20 segment-role / 969 original-segment alignment mismatches; preserve raw values and do not auto-correct.
 - **Completed:** Source-specific attribution and licensing manifest now records the pinned MorphoSeg revision, verified hashes, row counts and audit outputs.
 - Add tests for derivation/inflection separation, surface/underlying spelling, layered derivation, duplicate pair alternatives, and unresolved analyses.
 

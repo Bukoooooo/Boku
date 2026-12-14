@@ -243,3 +243,7 @@ The MorphyNet paper points to `kbatsuren/WiktConv` for its Wiktionary extractor,
 ## Conditional CC BY-NC-SA compatibility consequence (2026-12-14)
 
 The official CC BY-NC-SA 4.0 code requires adaptations to use BY-NC-SA 4.0 or a designated compatible licence; the CC compatibility list does not list CC BY-SA 3.0 as compatible. Section 4 addresses extraction/reuse of all or a substantial portion of a database for NonCommercial purposes and ShareAlike treatment of a new database. If MorphyNet's CogNet-based derivation enrichment meets the adaptation or database-right threshold, its CC BY-SA 3.0 declaration would not satisfy the BY-NC-SA 4.0 share-alike options. This remains a conditional legal question; the reported 3% English output increase does not measure the portion of CogNet extracted. LIC-14 remains open. No legal clearance or production authorization is granted.
+
+## MorphyNet version-specific enrichment statistic (2026-12-14)
+
+The 3% English CogNet enrichment figure belongs to the paper's evaluated version (Table 3 reports 200,365 English derivation entries). Boku's 225,131-row candidate matches a later 2021-08-25 coverage-upgrade file. The paper's 3% figure cannot be applied to this later snapshot, and the extra rows have no row-level provenance. LIC-14 remains open; the affected subset cannot currently be quantified.

@@ -58,6 +58,7 @@ def generate_template(group_index_path: Path, ranked_path: Path, output_path: Pa
             if oewn_confirmed_only:
                 if (
                     group_row.get("oewn_derivation_curated_family_match") != "yes"
+                    or group_row.get("oewn_pos_status") != "match"
                     or group_row.get("oewn_derivation_matched_pos_status") != "match"
                     or group_row.get("morphology_review_flags") != "no_common_inflection_pattern_flag"
                 ):

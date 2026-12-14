@@ -13,10 +13,26 @@ from huggingface_hub import hf_hub_download
 REPO = "Gwizdo/Boku-Datasets"
 # Use the exact immutable snapshot inspected by audit_private_datasets.py.
 AUDIT_PATH = Path("dataset-audit/audit.json")
+LICENSE_REGISTER_PATH = Path("research/datasets/source_license_register.json")
 if not AUDIT_PATH.is_file():
     raise SystemExit("dataset-audit/audit.json is missing; run audit_private_datasets.py first.")
+if not LICENSE_REGISTER_PATH.is_file():
+    raise SystemExit("The upstream source/license register is missing.")
 with AUDIT_PATH.open(encoding="utf-8") as audit_handle:
     audit_metadata = json.load(audit_handle)
+with LICENSE_REGISTER_PATH.open(encoding="utf-8") as license_handle:
+    license_metadata = json.load(license_handle)
+if license_metadata.get("schema_version") != 1:
+    raise SystemExit("The upstream source/license register has an unsupported schema.")
+license_summary = {
+    name: {
+        "license": item.get("license", item.get("data_license")),
+        "integration_status": item.get("integration_status"),
+        "redundancy_warning": item.get("redundancy_warning"),
+        "mirror_limitation": item.get("mirror_limitation"),
+    }
+    for name, item in sorted(license_metadata.get("datasets", {}).items())
+}
 if audit_metadata.get("repository") != REPO:
     raise SystemExit("The structural audit belongs to a different Hugging Face repository.")
 REVISION = audit_metadata.get("revision")
@@ -223,6 +239,7 @@ report = {
     "top_pairwise_word_overlaps": pairwise[:30],
     "relation_comparison": relation_comparison,
     "morphoseg_split_pairwise_overlaps": morphoseg_split_overlaps,
+    "source_license_and_lineage_controls": license_summary,
     "catvar_cluster_counts": cluster_counts,
     "unavailable": {
         "etymology_db": "The actual Etymology-DB relationship Parquet is not mirrored in the private HF folder; it is handled by the separate upstream-verified Etymology-DB audit and normalization workflow."
@@ -249,7 +266,9 @@ lines += ["", "## Relation-pair comparison", "", json.dumps(relation_comparison,
           "|---|---|---:|---:|"]
 for x in morphoseg_split_overlaps:
     lines.append(f"| {x['set_a']} | {x['set_b']} | {x['intersection']:,} | {x['jaccard_pct']}% |")
-lines += ["", "## Known data gap", "", report["unavailable"]["etymology_db"], "",
+lines += ["", "## Source licensing and lineage controls", "",
+          json.dumps(license_summary, indent=2, ensure_ascii=False),
+          "", "## Known data gap", "", report["unavailable"]["etymology_db"], "",
           "This report measures lexical overlap, not semantic equivalence or relation correctness. Dataset lineage and relation types must be reviewed before merging."]
 (OUT / "coverage.md").write_text("\n".join(lines), encoding="utf-8")
 print(f"Compared {len(source_sets)} dataset word sets against {len(boku_words)} Boku vocabulary words.")

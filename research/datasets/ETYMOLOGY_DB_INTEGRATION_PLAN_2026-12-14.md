@@ -124,3 +124,20 @@ The 238-row compact source-only family review list contains 21 strongest direct-
 The source-only comparison yields 16,419 Etymology-DB-only lexeme-derivation pairs and 27,359 MorphyNet-only pairs within the compared lexeme-derivation category. Both are Wiktionary-derived. "Source-only" means absent from the other normalized source pair set, not independently verified or automatically suitable for Boku.
 
 No raw source archive is committed or uploaded. Candidate queues and artifacts remain research-only; automatic import is disabled, and no production vocabulary, family data, website, or `main` changes were made.
+
+
+## OEWN synset-gloss evidence enrichment — 2026-12-14
+
+The source-only family-review pipeline now downloads both OEWN entry shards and the companion noun/verb/adjective/adverb synset shards. The evidence extractor joins entry-sense `synset` IDs to synset gloss records, preserving POS, sense ID, synset ID, derivation targets, and up to three definitions per sense. It falls back to inline entry glosses when present. The workflow verifies that synset shards exist before extraction.
+
+Verified in [workflow #49207843911](https://github.com/Bukoooooo/Boku/actions/runs/49207843911), successful:
+- 45 synset files inspected.
+- 107,519 synsets with gloss or example metadata available in the pinned mirror.
+- 3,473 candidate/anchor/family-base sense records with definitions in the 238-row review packet.
+- 91 review rows with candidate-side definitions.
+- All 238 review rows have at least one definition among candidate, matched anchor, or curated family base.
+- No examples were present in the selected sense/synset records.
+
+This corrects a limitation in the earlier evidence packet, which had 0 definitions because only entry shards were downloaded. The new packet is still contextual evidence, not sense identity proof or derivational approval. OEWN and Princeton WordNet attribution remains required.
+
+Latest artifact: ID `16715572121`, 19.1 MB, SHA-256 `62a364d2d42557314eef61bbc6f8e4804f0fbfc27978d94d8679a5fb01e5da71`, expires 2026-12-28. It includes the full attributed review queues and the enriched `source-only-family-review-evidence-packet.csv`. No raw Etymology-DB archive is included.

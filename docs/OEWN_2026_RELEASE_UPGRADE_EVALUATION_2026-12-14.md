@@ -128,3 +128,31 @@ Keep the private 2025 snapshot unchanged as the reproducible baseline. The 2026 
 5. Update exact archive pins and notices only after explicit source-version and distribution approval.
 
 This comparison resolves exact 2025 mirror identity but does not approve OEWN redistribution or authorize a 2026 upgrade.
+
+
+## Boku vocabulary impact measured against the 2026 release (2026-12-14)
+
+The comparison was extended to the current research-branch `vocabulary.json` (10,927 unique terms). The workflow normalizes OEWN entry lemmas, compares only aggregate counts for Boku terms, and emits no lexical forms or synset identifiers. The tested helper is `research/datasets/oewn_vocabulary_impact.py`; the successful workflow is [49231164832](https://github.com/Bukoooooo/Boku/actions/runs/49231164832), artifact ID `16724549873`.
+
+### Entry-level impact
+
+- 10,204 / 10,927 Boku terms have OEWN entries in both 2025 and 2026.
+- 723 Boku terms have no OEWN entry in either release.
+- No Boku term gained or lost entry-key coverage between the two releases.
+- Across 10,450 shared Boku entry keys, 10,199 record payloads are identical and 251 differ.
+- 250 Boku terms have at least one changed entry payload.
+
+### Synset-level impact reachable from Boku terms
+
+- All 10,204 OEWN-covered Boku terms have synset links in both releases.
+- 32 Boku terms have a changed set of linked synset IDs.
+- 1,158 Boku terms link to at least one synset whose payload changed.
+- The official 2026 release has 31,489 unique synsets linked from Boku terms; the private 2025 snapshot has 31,492.
+- 31,476 linked synsets are shared; 13 are official-2026-only and 16 are private-2025-only.
+- Among shared linked synsets, 30,424 payloads match and 1,052 differ.
+
+These are aggregate comparisons of entry and synset payloads, not a linguistic evaluation of the changed content. A changed synset payload may affect definitions, examples, membership, POS or relations; the aggregate audit does not classify which fields changed. The 1,158 affected-term count is not additive to the 250 entry-payload count because the sets overlap.
+
+### Consequence
+
+The 2026 upgrade would affect content connected to a substantial portion of Boku's existing vocabulary even though entry-key coverage is unchanged. Keep 2025 as the authoritative baseline. A 2026 migration would require a Boku-scoped review of the 32 link-set changes and the 1,158 terms with changed linked synset payloads, followed by field-level classification and graph-impact review. No automatic vocabulary or family changes are authorized.

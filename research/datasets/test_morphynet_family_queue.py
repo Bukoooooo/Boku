@@ -46,7 +46,7 @@ class MorphyNetQueueTests(unittest.TestCase):
             root = Path(tmp)
             source = root / "source.tsv"
             source.write_text(
-                "know\\tknow-it-all\\tV\\tN\\tit-all\\tsuffix\\n",
+                "know\tknow-it-all\tV\tN\tit-all\tsuffix\n",
                 encoding="utf-8",
             )
             output = root / "queue.csv"

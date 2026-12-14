@@ -118,3 +118,7 @@ Every accepted or rejected decision must remain traceable to the original source
 ## Cross-source relation grouping key (2026-12-14)
 
 For relation-pair review queues flattened into source-row records, `review_group_hash` is an optional private linkage key. It allows reviewers to associate the MorphyNet, UniMorph and Fixie source rows belonging to the same pair without copying word forms into the queue. The key is a hash of normalized lexical endpoints and may be guessable; it is not anonymization. Keep it only in private review queues/batch files, never in public reports or manifests. Reviewers must still inspect the original source rows and record decisions separately; the hash is not evidence of linguistic correctness.
+
+## Verified derivation queue readiness (2026-12-14)
+
+The MorphyNet/UniMorph/Fixie relation review queue has passed actual-artifact flattening, batching and integrity verification in [run 49184143915](https://github.com/Bukoooooo/Boku/actions/runs/49184143915). It yields 11,378 unique source-row records across 233 batches, preserving cross-source group linkage. This means the review queue is structurally ready for a qualified reviewer. It does not mean review has started or that any relation has been accepted. The runner deleted its temporary batch files; an authorized reviewer must regenerate and retain them privately for actual review.

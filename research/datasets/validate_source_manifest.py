@@ -93,8 +93,8 @@ EXPECTED_UPSTREAM_IDENTITIES={
    "repository":"Gwizdo/Boku-Datasets",
    "revision":"7251b0194967b607fb8126efce2d09b7c068e7ca",
    "workflow_run_id":49254299079,
-   "canonical_current_splits_byte_identical":true,
-   "separately_pinned_historical_val_byte_identical":true,
+   "canonical_current_splits_byte_identical":True,
+   "separately_pinned_historical_val_byte_identical":True,
    "verified_files":4,
    "verification_scope":"SHA-256 comparison of private mirror Parquet bytes against upstream Hugging Face LFS identities; historical val uses its separately pinned older source commit."
   },

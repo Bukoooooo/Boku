@@ -89,6 +89,18 @@ class OEWNSensePosDecisionValidatorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "strict UTC timestamp"):
             validate(self.queue, self.decisions)
 
+    def test_impossible_utc_date_is_rejected(self):
+        row = self.base.copy()
+        row.update({
+            "review_decision": "defer",
+            "reviewer_id": "reviewer-01",
+            "reviewed_at_utc": "2026-99-99T12:00:00Z",
+            "evidence_or_rationale": "Need further review.",
+        })
+        self.write_csv(self.decisions, [row])
+        with self.assertRaisesRegex(ValueError, "not a valid UTC date-time"):
+            validate(self.queue, self.decisions)
+
     def test_decision_without_rationale_is_rejected(self):
         row = self.base.copy()
         row.update({

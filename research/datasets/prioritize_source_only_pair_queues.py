@@ -111,6 +111,8 @@ def aggregate_queue(
         else:
             if "manual_review_multiword" in review_statuses:
                 rank, band = 5, "manual_multiword_review"
+            elif "manual_review_hyphenated_compound" in review_statuses:
+                rank, band = 5, "manual_hyphenated_compound_review"
             elif has_curated and not flags:
                 rank, band = 1, "curated_family_anchor_no_common_inflection_flag"
             elif has_curated:
@@ -205,7 +207,7 @@ def build_priorities(etymology_crosscheck: Path, morphynet_crosscheck: Path, out
         "morphynet_only": morphynet,
         "priority_policy": {
             "Etymology-DB": "Single-token candidates anchored to curated families first; bound forms, whitespace-separated multiword forms, and hyphenated compounds are demoted to manual review. POS and inflection evidence are not supplied by this source.",
-            "MorphyNet": "Curated-family anchors first; within each anchor tier, rows without common inflection-pattern flags precede flagged rows. Flags are heuristics, not decisions.",
+            "MorphyNet": "Curated-family anchors first; whitespace-separated multiword and hyphenated compounds are demoted to manual review; within other anchor tiers, rows without common inflection-pattern flags precede flagged rows. Flags are heuristics, not decisions.",
         },
         "pair_policy": "One row per undirected normalized candidate/anchor pair; original source direction and relation records are retained in aggregated fields.",
         "lineage_warning": "Both sources are Wiktionary-derived; source-only means absent from the compared source, not independently verified.",

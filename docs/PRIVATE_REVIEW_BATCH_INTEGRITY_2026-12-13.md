@@ -39,3 +39,7 @@ A follow-up adversarial-input review found that JSON values of the wrong type fo
 ## Cross-source review group hash (2026-12-14)
 
 The private batch schema now optionally preserves `review_group_hash`, a SHA-256 pair identifier that links source-row records from different datasets back to the same relation-pair audit item. It is retained in private batch JSONL records and deliberately omitted from the aggregate manifest. The verifier validates its format and, when the original source queue is supplied, requires an exact match. This value is potentially guessable and is not anonymization; private batch files must remain in the controlled review environment. It contains no lexical forms.
+
+## Actual relation artifact verification (2026-12-14)
+
+The private batch integrity workflow was exercised against the actual relation audit artifact in [run 49184143915](https://github.com/Bukoooooo/Boku/actions/runs/49184143915). The original source queue matched the prepared batches exactly. The runner confirmed 11,378 source-row records across 233 batches (maximum 50), with no raw lexical fields exported and no automatic decisions. The private queue and batch directory were deleted after verification; no row locators or hashes were uploaded. This confirms the flatten/batch/verify path end to end for the pinned audit artifact.

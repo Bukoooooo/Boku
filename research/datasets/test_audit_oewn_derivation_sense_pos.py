@@ -40,12 +40,20 @@ class OEWNDerivationSensePosTests(unittest.TestCase):
                 writer.writerow({"source_word": "act", "target_word": "action", "candidate_word": "act", "candidate_pos": "V"})
                 writer.writerow({"source_word": "act", "target_word": "action", "candidate_word": "action", "candidate_pos": "V"})
                 writer.writerow({"source_word": "affix", "target_word": "unknown", "candidate_word": "unknown", "candidate_pos": "N"})
-            result = audit(queue, oewn)
+            review_queue = root / "private-review.csv"
+            result = audit(queue, oewn, review_queue)
             self.assertEqual(result["counts"]["morphynet_rows_with_oewn_derivation_edge"], 4)
             self.assertEqual(result["counts"]["candidate_pos_concordant_rows"], 2)
             self.assertEqual(result["counts"]["candidate_pos_conflict_rows"], 1)
             self.assertEqual(result["counts"]["matched_rows_with_target_sense_key_pos"], 3)
             self.assertEqual(result["counts"]["matched_rows_without_candidate_sense_pos"], 1)
+            self.assertEqual(result["private_human_review_queue_rows"], 2)
+            with review_queue.open(encoding="utf-8", newline="") as handle:
+                review_rows = list(csv.DictReader(handle))
+            self.assertEqual({row["review_reason"] for row in review_rows}, {
+                "candidate_sense_pos_conflict", "unmapped_morphynet_candidate_pos"
+            })
+            self.assertTrue(all(not row["review_decision"] for row in review_rows))
             self.assertFalse(result["automatic_import"])
             self.assertFalse(result["raw_lexical_forms_or_sense_identifiers_exported"])
 

@@ -2628,6 +2628,8 @@ body.blue-graphite .header-nav{border-color:rgba(203,213,225,.16)!important}
 #wordBrowsePanel .browse-pagination{display:flex!important;align-items:center;justify-content:space-between;gap:8px;margin:9px 0;padding:7px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 #wordBrowsePanel .browse-pagination button{min-height:36px;padding:6px 12px;font-size:13px}
 #wordBrowsePanel .browse-word-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 28px}
+#wordBrowsePanel #wordList{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 28px}
+#wordBrowsePanel #wordList .browse-empty{grid-column:1/-1}
 #wordBrowsePanel .browse-word-entry{display:flex;align-items:center;gap:6px;min-width:0;min-height:46px;padding:6px 8px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 #wordBrowsePanel .browse-word-entry.is-selected{border-color:var(--accent);background:var(--panel2);box-shadow:inset 0 0 0 1px var(--accent)}
 #wordBrowsePanel .browse-word-entry input{flex:0 0 18px;width:18px;height:18px;min-height:18px;margin:0;padding:0;accent-color:var(--accent);appearance:auto;-webkit-appearance:auto}
@@ -2646,6 +2648,7 @@ body.browse-view-active .header-search-row{display:none!important}
  #wordBrowsePanel .browse-alphabet{gap:4px}
  #wordBrowsePanel .browse-alphabet button{min-width:31px;padding:4px 7px}
  #wordBrowsePanel .browse-word-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #wordBrowsePanel #wordList{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
  #wordBrowsePanel .browse-word-entry{min-height:43px;padding:5px 6px;gap:5px}
  #wordBrowsePanel .browse-word-entry button{font-size:13px}
 }

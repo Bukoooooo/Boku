@@ -58,8 +58,10 @@ Do not automatically prefer one dataset. Preserve both analyses and route the di
 | Role sequence agreement | 2,053 |
 | Both underlying and role agreement | 1,834 |
 | Boku three-source review queue | 578 |
+| Substantive cross-source conflicts | 563 |
+| Incomplete role metadata, not linguistic conflict | 15 |
 
-Among the 2,412 words present in all three sources, 1,834 (76.04%) have both underlying-sequence and role agreement. The remaining 578 are retained in `fixie_morphoseg_boku_review_queue.jsonl.gz`.
+Among the 2,412 words present in all three sources, 1,834 (76.04%) have both underlying-sequence and role agreement. The remaining 578 are retained in `fixie_morphoseg_boku_review_queue.jsonl.gz`. A follow-up metadata audit separates them into **563 substantive cross-source conflicts** and **15 role-metadata gaps** (14 partial role-label records and one with no usable role labels).
 
 ## Curated-family review
 
@@ -120,6 +122,12 @@ Per-word source URLs and the evidence assessment are attached in the triage JSON
 ## Underscore-bearing source tokens
 
 The two `act_ion` cases and the `strong_th` cases contain underscore-bearing MorphoSeg source tokens. The public dataset card describes ordered segment arrays and warns that affix notation can be inconsistent, but it does not define underscore semantics. Other viewer examples include `gen_ese_is` and `wag_le`. The audit now counts these tokens and preserves them literally in source assertions; it does not split on underscores or infer hidden morphemes.
+
+## Role-metadata gap audit
+
+The 15 underlying-sequence matches that could not receive a complete role comparison are metadata gaps, not proven linguistic disagreements: 14 MorphoSeg rows have some null `segment_pos` elements and one (`interface`) has no usable role labels. The full MorphoSeg source contains 5,560 null `segment_pos` elements across 4,554 rows; among Boku-matched MorphoSeg rows, 91 null elements occur across 78 rows. The 578-row Fixie/MorphoSeg Boku queue therefore contains 563 substantive conflicts and 15 role-metadata gaps. The 563 substantive conflicts split into 219 role-agreement/underlying-form differences and 344 cases where neither sequence nor roles agree.
+
+All 578 queue records use the `wiki_morph` source label and have no `subcategory` override. The disagreements are not explained by the synthetic-boundary or compound-override subcategories.
 
 ## Interpretation and next steps
 

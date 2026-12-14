@@ -54,7 +54,7 @@ def load_families(path: Path) -> set[str]:
     }
 
 
-def build_queue(source: Path, known_words: set[str], output: Path) -> dict:
+def build_queue(source: Path, known_words: set[str], family_words: set[str], output: Path) -> dict:
     counts: Counter[str] = Counter()
     seen = set()
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -87,9 +87,9 @@ def build_queue(source: Path, known_words: set[str], output: Path) -> dict:
                 counts["unknown_affix_type"] += 1
                 continue
             anchors = []
-            if a in known_words and b not in known_words:
+            if a in known_words and b not in family_words:
                 anchors.append((target_word, source_word, "source_to_target"))
-            if b in known_words and a not in known_words:
+            if b in known_words and a not in family_words:
                 anchors.append((source_word, target_word, "target_to_source"))
             if not anchors:
                 counts["no_known_anchor_or_already_covered"] += 1
@@ -102,7 +102,12 @@ def build_queue(source: Path, known_words: set[str], output: Path) -> dict:
                     continue
                 seen.add(key)
                 multiword = bool(re.search(r"\s", candidate_norm))
-                status = "manual_review_multiword" if multiword else "candidate_review_required"
+                if multiword:
+                    status = "manual_review_multiword"
+                elif candidate_norm in known_words:
+                    status = "already_in_vocabulary_family_review"
+                else:
+                    status = "new_vocabulary_candidate_review"
                 writer.writerow({
                     "source_word": source_word,
                     "target_word": target_word,
@@ -137,15 +142,19 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path("dataset-audit/morphynet-family-review-queue.csv"))
     parser.add_argument("--summary", type=Path, default=Path("dataset-audit/morphynet-family-review-summary.json"))
     args = parser.parse_args()
-    known = load_words(args.vocabulary) | load_families(args.families)
-    counts = build_queue(args.source, known, args.output)
+    vocabulary_words = load_words(args.vocabulary)
+    family_words = load_families(args.families)
+    known = vocabulary_words | family_words
+    counts = build_queue(args.source, known, family_words, args.output)
     summary = {
         "source": SOURCE_NAME,
         "source_license": SOURCE_LICENSE,
         "source_url": SOURCE_URL,
         "source_citation": SOURCE_CITATION,
         "known_anchor_words": len(known),
-        "candidate_selection": "One endpoint is already in Boku vocabulary or curated families; the other endpoint is absent from that combined set.",
+        "existing_vocabulary_words": len(vocabulary_words),
+        "curated_family_words": len(family_words),
+        "candidate_selection": "An endpoint is already in Boku vocabulary or curated families; the other endpoint is not yet in any curated family. Existing vocabulary entries are retained as family-link candidates, not mislabeled as new words.",
         "automatic_import": False,
         "production_files_modified": False,
         "counts": counts,

@@ -3,6 +3,7 @@
 from __future__ import annotations
 import json
 import os
+import io
 from collections import Counter
 from pathlib import Path
 from huggingface_hub import HfApi, hf_hub_download
@@ -219,7 +220,6 @@ def audit_relation_schema_consistency(rows):
     }
 
 def build_priority_review_packet(rows, family_data):
-    migration = compare_exemplifies_target_synsets(rows)
     old_sources, new_sources = {}, {}
     for row in rows:
         if row.get("relation_type") != "exemplifies" or row.get("graph_level") != "sense":
@@ -428,7 +428,7 @@ def main():
     import hashlib
     digest = hashlib.sha256(payload).hexdigest()
     upload = api.upload_file(
-        path_or_fileobj=payload,
+        path_or_fileobj=io.BytesIO(payload),
         path_in_repo=private_path,
         repo_id=REPO,
         repo_type="dataset",

@@ -168,3 +168,7 @@ MorphyNet reports using CogNet as evidence for derivation enrichment, including 
 ## Conditional CC BY-NC-SA compatibility consequence (2026-12-14)
 
 Creative Commons' official CC BY-NC-SA 4.0 code requires adaptations to be shared under BY-NC-SA 4.0 or a designated compatible licence. Its database-rights section restricts extraction/reuse of all or a substantial portion to NonCommercial purposes and can make a new database Adapted Material. CC BY-SA 3.0 is not listed by Creative Commons as compatible with BY-NC-SA 4.0. If MorphyNet's CogNet-based enrichment qualifies as adaptation or protected database extraction, the MorphyNet CC BY-SA 3.0 declaration would not satisfy the BY-NC-SA 4.0 ShareAlike options. This is conditional; the paper's 3% English output increase is not a measure of the portion of CogNet extracted. LIC-14 remains open, and unrestricted commercial distribution of the affected derivation lineage is not cleared.
+
+## MorphyNet version-count limitation (2026-12-14)
+
+The paper's 3% English CogNet enrichment statistic describes its evaluated version with 200,365 English derivation entries. Boku's 225,131-row candidate matches a later 2021-08-25 coverage-upgrade file. Do not apply the 3% figure to the later snapshot or estimate an affected row count from it. The exact CogNet-influenced subset remains unknown under LIC-14.

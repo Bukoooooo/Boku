@@ -111,3 +111,12 @@ The source register now records these per-file classifications and a regression 
 
 
 The file-level status assertions were added to `research/datasets/test_source_license_register.py` and passed in workflow [49292362407](https://github.com/Bukoooooo/Boku/actions/runs/49292362407). The register preserves the exact classification of the Boku-used `vocabulary.core` and `word_families.core` files as neither byte-identical v1.0 nor v1.1.
+
+
+## Public aggregate-fingerprint gate tightened (2026-12-15)
+
+A review of `research/datasets/source_export_policy.py` found that the public aggregate-fingerprint policy blocked CogNet-tainted MorphyNet/UniMorph derivations and unreviewed source/kind combinations, but still allowed Linguabase `family_candidate` fingerprints. This was inconsistent with the unresolved table-level provenance recorded above: the `word_families` table has no row-level source/licence lineage, and the CC0 declaration does not independently resolve its named third-party inputs.
+
+The policy now withholds Linguabase family-candidate relation hashes and normalized-form hashes from public aggregate fingerprint artifacts under the stable reason `linguabase_family_upstream_rights_unresolved`. This is stricter than merely withholding raw JSONL: SHA-256 hashes of common or guessable words/relations are not treated as anonymization. The local research assertion JSONL gate remains separate and unchanged. Regression tests now require Linguabase family fingerprints to be blocked while preserving the existing allowlist for other reviewed dataset/kind pairs.
+
+This is a technical distribution safeguard, not a conclusion that Linguabase's CC0 declaration is invalid. LIC-10/11/12 remain open; no source rows, rights status, or production approvals changed. CI has not yet confirmed this latest edit.

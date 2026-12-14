@@ -40,6 +40,7 @@ def generate_template(group_index_path: Path, ranked_path: Path, output_path: Pa
     ]
     output_path.parent.mkdir(parents=True, exist_ok=True)
     seen = set()
+    included_bases = set()
     rows_written = 0
     with output_path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
@@ -98,10 +99,11 @@ def generate_template(group_index_path: Path, ranked_path: Path, output_path: Pa
                 "reviewed_at": "",
             }
             writer.writerow(row)
+            included_bases.add(base)
             rows_written += 1
     summary = {
         "template_rows": rows_written,
-        "family_group_count": len({row["family_base"] for row in source_rows}),
+        "family_group_count": len(included_bases),
         "oewn_confirmed_only": oewn_confirmed_only,
         "filter_policy": (
             "Requires a direct OEWN derivation match on this curated family base, an OEWN POS match, "

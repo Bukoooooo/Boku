@@ -58,6 +58,11 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         self.assertIn("2026 Copyright 2026", notice["notice_2026"])
         self.assertIn("WordNet 3.1 / Copyright 2011", notice["difference"])
 
+    def test_linguabase_exact_upstream_release_is_pinned(self):
+        record = self.data["datasets"]["Linguabase"]
+        self.assertEqual(record["upstream_commit"], "5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e")
+        self.assertIn("10.5281/zenodo.20788427", record["doi"])
+
     def test_morphoseg_processed_source_identity_is_correct(self):
         record = self.data["datasets"]["MorphoSeg-English"]
         self.assertEqual(record["upstream"], "https://huggingface.co/datasets/browndw/morphoseg-en")

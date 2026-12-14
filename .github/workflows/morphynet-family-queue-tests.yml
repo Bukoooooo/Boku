@@ -24,6 +24,7 @@ on:
       - "research/datasets/rank_morphynet_candidates.py"
       - "research/datasets/test_rank_morphynet_candidates.py"
       - "research/datasets/prepare_family_review_template.py"
+      - "research/datasets/test_prepare_family_review_template.py"
       - "research/datasets/validate_family_review_decisions.py"
       - "research/datasets/test_validate_family_review_decisions.py"
       - "research/datasets/family_review_decision_schema.json"

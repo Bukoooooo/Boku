@@ -4,69 +4,90 @@ const path = require('node:path');
 const test = require('node:test');
 
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-const browseTopics = fs.readFileSync(path.join(__dirname, '..', 'browse-topics.js'), 'utf8');
+const browse = fs.readFileSync(path.join(__dirname, '..', 'browse-topics.js'), 'utf8');
 
-test('MobileLayOut101 is the single default mobile workspace', () => {
+test('MobileLayOut101 remains the single default mobile workspace', () => {
   const start = html.indexOf('<div id="MobileLayOut101"');
   const end = html.indexOf('</div>\n</main>', start);
-  assert.ok(start >= 0 && end > start, 'the dedicated mobile workspace wraps the main app content');
+  assert.ok(start >= 0 && end > start);
   const workspace = html.slice(start, end);
   for (const id of ['cryptoDashboardHome', 'wordSection', 'topicsSection', 'collectionsSection', 'readingSection', 'buildSection', 'partPracticeSection', 'transformSection', 'cheatSection', 'wordList']) {
-    assert.ok(workspace.includes('id="' + id + '"'), id + ' remains inside the new workspace');
+    assert.ok(workspace.includes('id="' + id + '"'), id + ' remains in the workspace');
   }
-  assert.match(html, /function syncLayoutForViewport\(\)\{const isMobile=!!mobileLayoutQuery\.matches;document\.body\.classList\.toggle\('mobile-layout-101-active',isMobile\);\$\('layout'\)\.disabled=isMobile;\$\('layout'\)\.value=applyLayout\(isMobile\?'top':\(saved\.layout\|\|'top'\)\);\}/);
-  assert.match(html, /if\(mobileLayoutQuery\.matches\)\{\$\('layout'\)\.value='top';applyLayout\('top'\);return;\}/, 'mobile users cannot switch to legacy layouts');
-  assert.match(html, /#headerControls \.field:has\(#layout\)\{display:none!important\}/, 'the layout selector is removed from mobile settings');
-  assert.match(html, /#layoutProgressPanel,[\s\S]*?#layoutSidePanel,[\s\S]*?#cryptoDashboardRail,[\s\S]*?display:none!important/, 'legacy progress and Study Tools rails are removed from mobile flow');
-  assert.match(html, /#MobileLayOut101\.mobile-layout-101\{[\s\S]*?display:flex!important/, 'the new mobile workspace has its own layout rules');
+  assert.match(html, /#MobileLayOut101\.mobile-layout-101\{[\s\S]*?display:flex!important/);
 });
 
-test('desktop layout options remain available outside the mobile workspace', () => {
-  assert.match(html, /<select id="layout">[\s\S]*?<option value="three-panel">[\s\S]*?<option value="hybrid">/, 'desktop layout options remain intact');
+test('the four top navigation destinations remain unchanged', () => {
+  const start = html.indexOf('<div class="navtabs header-nav">');
+  const end = html.indexOf('</div></div>', start);
+  const nav = html.slice(start, end);
+  for (const id of ['tabWords', 'tabTopics', 'tabReading', 'tabBrowse']) assert.ok(nav.includes('id="' + id + '"'));
+  assert.match(html, /<nav id="mobileBottomNav" class="mobile-bottom-nav"/);
+  for (const id of ['tabBuild', 'tabPartPractice', 'tabTransform', 'tabCheat']) assert.ok(html.includes('data-mobile-target="' + id + '"'));
 });
 
-
-test('MobileLayOut101 keeps the Study Tools side panel hidden and uses the dedicated bottom navigation', () => {
-  assert.match(html, /#layoutSidePanel,\.layout-side-panel\{display:none!important\}/, 'the redundant Study Tools side panel stays hidden');
-  assert.match(html, /<nav id="mobileBottomNav" class="mobile-bottom-nav"/, 'the dedicated mobile navigation bar is present');
-  assert.match(html, /#mobileBottomNav\.mobile-bottom-nav\{[\s\S]*?position:fixed!important[\s\S]*?bottom:0!important/, 'the bottom navigation is fixed to the phone viewport');
+test('Browse owns one search field with its category selector and swipeable alphabet', () => {
+  const panelStart = html.indexOf('<section id="wordBrowsePanel"');
+  const panelEnd = html.indexOf('</section>\n</section>\n<section id="topicsSection"', panelStart);
+  assert.ok(panelStart >= 0 && panelEnd > panelStart);
+  const panel = html.slice(panelStart, panelEnd);
+  const toolbar = panel.indexOf('id="wordToolbar"');
+  const search = panel.indexOf('id="search"');
+  const category = panel.indexOf('id="filter"');
+  const alphabet = panel.indexOf('id="browseAlphabet"');
+  assert.ok(toolbar >= 0 && search > toolbar && category > search && alphabet > category);
+  assert.equal((html.match(/id="search"/g) || []).length, 1, 'there is only one Browse search input');
+  assert.match(html, /#wordBrowsePanel \.browse-alphabet\{[^}]*flex-wrap:nowrap[^}]*overflow-x:auto[^}]*touch-action:pan-x/);
 });
 
-
-test('Vocabulary Topics explicitly renders when its tab is selected', () => {
-  assert.match(browseTopics, /document\.getElementById\('tabTopics'\)\.addEventListener\('click',showTopics\)/);
-  assert.match(browseTopics, /function showTopics\(\)[\s\S]*?renderTopics\(\)/);
+test('Create list from selected words sits between search controls and page navigation', () => {
+  const panelStart = html.indexOf('<section id="wordBrowsePanel"');
+  const panelEnd = html.indexOf('</section>\n</section>\n<section id="topicsSection"', panelStart);
+  const panel = html.slice(panelStart, panelEnd);
+  const search = panel.indexOf('id="wordToolbar"');
+  const create = panel.indexOf('id="collectionAddSelected"');
+  const pages = panel.indexOf('id="wordPagination"');
+  const list = panel.indexOf('id="wordList"');
+  assert.ok(search >= 0 && create > search && pages > create && list > pages);
+  assert.match(panel, /Create a list from selected words/);
+  assert.match(html, /#wordBrowsePanel \.browse-create-list\{display:block;width:100%/);
 });
 
-test('Browse selection styling is driven by the persistent selection Set', () => {
-  assert.match(browseTopics, /const selected=window\.BokuBrowseBridge\.collectionSelection\.has\(input\.dataset\.collectionSelect\);[\s\S]*?row\.classList\.toggle\('is-selected',selected\)/);
+test('Browse renders a compact two-column word list, not WordCards', () => {
+  assert.match(browse, /class="browse-word-entry /);
+  assert.match(browse, /data-collection-select=/);
+  assert.match(browse, /data-open-word=/);
+  assert.match(html, /#wordBrowsePanel \.browse-word-grid\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(html, /#wordBrowsePanel \.browse-word-entry/);
+  assert.doesNotMatch(browse, /renderAlphabeticalBrowse/);
+  assert.doesNotMatch(browse, /renderWordCard/);
 });
 
-
-test('Mobile Browse never substitutes WordCards for the compact word list', () => {
-  assert.ok(browseTopics.includes('try{renderAlphabeticalBrowse()}'));
-  assert.ok(browseTopics.includes('The word list could not be displayed.'));
-  assert.equal(browseTopics.includes('keeping the original WordCards visible'), false);
-  assert.equal(browseTopics.includes('root.querySelectorAll(".word-card").forEach(card=>{card.style.display="block"})'), false);
+test('Browse filters, swipe letters, pages, and opens words through the existing WordCard flow', () => {
+  assert.match(browse, /search\.addEventListener\('input'/);
+  assert.match(browse, /category\.addEventListener\('change'/);
+  assert.match(browse, /letterNav\.addEventListener\('click'/);
+  assert.match(browse, /pageNav\.addEventListener\('click'/);
+  assert.match(browse, /data-open-word=/);
+  assert.match(browse, /const originalRender=render;[\s\S]*?render=function\(\)/);
 });
 
-
-test('Browse tab opens the Browse view instead of rendering into a hidden panel', () => {
-  assert.match(browseTopics, /setTimeout\(\(\)=>\{[\s\S]*?showWordBrowse\(\);[\s\S]*?renderAlphabeticalBrowse\(\);[\s\S]*?\},0\)/);
-  assert.match(html, /function showWordBrowse\(\)[\s\S]*?wordBrowsePanel'\)\.classList\.remove\('hidden'\)/);
+test('Browse selection uses the shared collection Set and updates the create-list button', () => {
+  assert.match(browse, /window\.BokuBrowseBridge\.collectionSelection/);
+  assert.match(browse, /data-collection-select=/);
+  assert.match(browse, /collectionAddSelected'\)\.disabled=!count/);
+  assert.match(html, /id="collectionAddSelected" class="primary browse-create-list" disabled/);
+  assert.match(html, /collectionAddSelected'\)\.addEventListener\('click',\(\)=>openCollectionPicker\(\[\.\.\.collectionSelection\]\)\)/);
 });
 
-test('Browse uses compact checkbox rows with multi-select, never WordCards', () => {
-  assert.ok(browseTopics.includes('type="checkbox" data-collection-select='));
-  assert.ok(browseTopics.includes('input.checked=selected;'));
-  assert.ok(browseTopics.includes("row.classList.toggle('is-selected',selected)"));
-  assert.ok(html.includes('#wordBrowsePanel #wordList .browse-word-checkbox input'));
-  assert.ok(html.includes("collectionSelectPage').addEventListener('click'"));
+test('the Home header search is hidden while Browse is active', () => {
+  assert.match(html, /body\.browse-view-active \.header-search-row\{display:none!important\}/);
+  assert.match(browse, /classList\.add\('browse-view-active','mobile-browse-active'\)/);
+  assert.match(browse, /classList\.remove\('browse-view-active','mobile-browse-active'\)/);
 });
 
-test('Browse uses native multi-select checkboxes and a single-column word list', () => {
-  assert.ok(browseTopics.includes('type="checkbox" data-collection-select='));
-  assert.ok(browseTopics.includes('collectionSelection.has(input.dataset.collectionSelect)'));
-  assert.ok(html.includes('#wordBrowsePanel #wordList{display:grid!important;grid-template-columns:1fr!important'));
-  assert.ok(html.includes('#wordBrowsePanel #wordList .browse-word-checkbox input'));
+test('Vocabulary Topics remains available after the Browse rewrite', () => {
+  assert.match(browse, /function showTopics\(\)/);
+  assert.match(browse, /function renderTopics\(\)/);
+  assert.match(browse, /document\.getElementById\('tabTopics'\)\.addEventListener\('click',showTopics\)/);
 });

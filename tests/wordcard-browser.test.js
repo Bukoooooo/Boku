@@ -228,13 +228,14 @@ test('every listed WordCard word directly opens the active card and history stay
   reopened.dom.window.close();
 });
 
-test('Browse keeps compact word entries and a swipeable alphabet filter inside the search field', () => {
+test('Browse uses a dedicated search section with a swipeable alphabet and compact word entries', () => {
   const browse = fs.readFileSync(path.join(__dirname, '..', 'browse-topics.js'), 'utf8');
-  assert.match(browse, /searchField\.appendChild\(alphabetNav\)/, 'the alphabet navigation stays inside the search field');
-  assert.match(browse, /if\(!browsePanel\|\|browsePanel\.classList\.contains\('hidden'\)\)return/, 'the compact renderer follows Browse panel visibility');
-  assert.match(browse, /const list=activeLetter\?base\.filter\(w=>w\.word\.toLocaleUpperCase\(\)\.startsWith\(activeLetter\)\):base/, 'the selected letter filters the displayed word list');
-  assert.match(browse, /class="browse-word-tile" data-browse-word=/, 'Browse renders compact clickable word tiles instead of WordCards');
-  assert.match(browse, /root\.innerHTML=pageItems\.map\(w=>\{[\s\S]*?browse-word-tile/, 'the compact renderer replaces the full WordCard list');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  assert.match(html, /<section id="wordSearchField" class="browse-search-section"[\s\S]*?<nav id="browseAlphabet"/, 'the alphabet is inside the Browse search section');
+  assert.match(browse, /if\(!panel\|\|panel\.classList\.contains\('hidden'\)\)return/, 'the renderer follows Browse panel visibility');
+  assert.match(browse, /const filtered=activeLetter\?base\.filter\(word=>word\.word\.toLocaleUpperCase\(\)\.startsWith\(activeLetter\)\):base/, 'the selected letter filters the displayed word list');
+  assert.match(browse, /class="browse-word-tile" data-open-word=/, 'Browse renders compact clickable word entries instead of WordCards');
+  assert.match(browse, /listRoot\.innerHTML=visible\.map\(word=>\{[\s\S]*?browse-word-entry/, 'the compact renderer replaces the full WordCard list');
 });
 
 test('mobile Browse renders words and keeps the alphabet inside the search field', async () => {

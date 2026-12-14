@@ -115,10 +115,12 @@ def audit_fixie_morphoseg(
                 )
 
     comparisons = []
+    boku_review_queue = []
     overlap_forms = set()
     fixie_words = set()
     duplicate_fixie_words = collections.Counter()
     counts = collections.Counter()
+    boku_status_counts = collections.Counter()
     for fixie_row_index, fixie_row in enumerate(fixie_rows):
         word = fixie_row.get("word", "")
         key = normalize_form(word) if word else ""
@@ -193,10 +195,15 @@ def audit_fixie_morphoseg(
             counts["fixie_words_in_boku_vocabulary"] += 1
             if source_rows:
                 counts["boku_words_in_all_three_sources"] += 1
+                boku_status_counts[status] += 1
                 if underlying_match:
                     counts["boku_three_source_underlying_agreements"] += 1
+                if role_match:
+                    counts["boku_three_source_role_agreements"] += 1
+                if underlying_match and role_match:
+                    counts["boku_three_source_both_agreements"] += 1
 
-        comparisons.append({
+        comparison = {
             "fixie_source_record_id": f"data/{FIXIE_FILE}:{fixie_row_index + 2}",
             "fixie_source_revision": FIXIE_REVISION,
             "fixie_source_sha256": FIXIE_SHA256,
@@ -220,7 +227,10 @@ def audit_fixie_morphoseg(
                 "These sources share Wiktionary-derived lineage; agreement is not "
                 "independent corroboration."
             ),
-        })
+        }
+        comparisons.append(comparison)
+        if key in boku_words and source_rows and status != "underlying_and_role_agreement":
+            boku_review_queue.append(comparison)
 
     duplicate_forms = sum(1 for count in duplicate_fixie_words.values() if count > 1)
     summary = {
@@ -243,11 +253,16 @@ def audit_fixie_morphoseg(
         "fixie_words_in_boku_vocabulary": counts["fixie_words_in_boku_vocabulary"],
         "boku_words_in_all_three_sources": counts["boku_words_in_all_three_sources"],
         "boku_three_source_underlying_agreements": counts["boku_three_source_underlying_agreements"],
+        "boku_three_source_role_agreements": counts["boku_three_source_role_agreements"],
+        "boku_three_source_both_agreements": counts["boku_three_source_both_agreements"],
+        "boku_three_source_review_queue_rows": len(boku_review_queue),
+        "boku_three_source_status_counts": dict(sorted(boku_status_counts.items())),
         "comparison_status_counts": {
             key: value for key, value in sorted(counts.items())
             if key not in {"word_overlap", "morphoseg_rows_for_overlapping_words",
                            "fixie_words_in_boku_vocabulary", "boku_words_in_all_three_sources",
-                           "boku_three_source_underlying_agreements"}
+                           "boku_three_source_underlying_agreements", "boku_three_source_role_agreements",
+                           "boku_three_source_both_agreements"}
         },
         "method": (
             "Compare normalized Fixie morphemes with MorphoSeg original_segments, "
@@ -265,7 +280,7 @@ def audit_fixie_morphoseg(
             "raw_rows_preserved": True,
         },
     }
-    return summary, comparisons
+    return summary, comparisons, boku_review_queue
 
 
 def make_segmentation_assertion(split: str, row_index: int, row: dict, file_hash: str) -> dict:
@@ -649,10 +664,38 @@ def main() -> None:
     if len(fixie_rows) != FIXIE_ROWS:
         raise ValueError(f"Fixie row count mismatch: expected {FIXIE_ROWS}, got {len(fixie_rows)}")
     verify_sha256(fixie_path, FIXIE_SHA256)
-    fixie_summary, fixie_comparisons = audit_fixie_morphoseg(
+    fixie_summary, fixie_comparisons, fixie_boku_review_queue = audit_fixie_morphoseg(
         rows_by_split, fixie_rows, vocabulary
     )
     family_map, all_family_forms, family_groups = load_curated_family_map(args.families, vocabulary)
+    for record in fixie_comparisons:
+        bases = family_map.get(record["normalized_word"])
+        if bases:
+            record["curated_family_bases"] = bases
+    for record in fixie_boku_review_queue:
+        bases = family_map.get(record["normalized_word"])
+        if bases:
+            record["curated_family_bases"] = bases
+    curated_family_comparisons = [
+        record for record in fixie_comparisons
+        if record.get("curated_family_bases")
+    ]
+    curated_family_conflicts = [
+        record for record in curated_family_comparisons
+        if record["comparison_status"] != "underlying_and_role_agreement"
+    ]
+    fixie_words = {record["normalized_word"] for record in fixie_comparisons}
+    family_three_source = set(family_map) & fixie_words
+    family_both_agree = {
+        record["normalized_word"] for record in curated_family_comparisons
+        if record["comparison_status"] == "underlying_and_role_agreement"
+    }
+    fixie_summary["curated_family_forms_in_fixie"] = len(family_three_source)
+    fixie_summary["curated_family_forms_with_both_source_agreement"] = len(family_both_agree)
+    fixie_summary["curated_family_forms_in_conflict_queue"] = len(curated_family_conflicts)
+    fixie_summary["curated_family_status_counts"] = dict(sorted(
+        collections.Counter(record["comparison_status"] for record in curated_family_comparisons).items()
+    ))
     matched_forms = {normalize_form(record["segmentation"]["word"]) for record in matched}
     active_family_forms = set(family_map)
     found_family_forms = active_family_forms & matched_forms
@@ -689,6 +732,8 @@ def main() -> None:
         json.dumps(fixie_summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     write_jsonl_gz(args.output_dir / "fixie_morphoseg_word_comparisons.jsonl.gz", fixie_comparisons)
+    write_jsonl_gz(args.output_dir / "fixie_morphoseg_boku_review_queue.jsonl.gz", fixie_boku_review_queue)
+    write_jsonl_gz(args.output_dir / "fixie_morphoseg_curated_family_conflicts.jsonl.gz", curated_family_conflicts)
     (args.output_dir / "morphoseg_boku_curated_family_missing_forms.json").write_text(
         json.dumps(sorted(missing_family_forms), ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8"
@@ -706,6 +751,8 @@ def main() -> None:
         "curated_family_forms_missing": summary["curated_family_forms_missing_from_morphoseg"],
         "fixie_morphoseg_word_overlap": fixie_summary["word_overlap_unique_forms"],
         "fixie_underlying_role_agreements": fixie_summary["comparison_status_counts"].get("underlying_and_role_agreement", 0),
+        "boku_three_source_review_queue": fixie_summary["boku_three_source_review_queue_rows"],
+        "curated_family_fixie_conflicts": fixie_summary["curated_family_forms_in_conflict_queue"],
         "output_dir": str(args.output_dir),
     }, indent=2))
 

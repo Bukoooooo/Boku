@@ -53,17 +53,16 @@ test('Create list from selected words sits between search controls and page navi
   assert.match(html, /#wordBrowsePanel \.browse-create-list\{display:block;width:100%/);
 });
 
-test('Browse renders a compact two-column word list, not WordCards', () => {
-  assert.match(browse, /class="browse-word-entry /);
+test('Desktop Browse restores the pre-rebuild alphabetical selectable-word renderer', () => {
+  assert.match(browse, /if\(mobileBrowseQuery\.matches\)[\s\S]*?renderBrowse\(\)[\s\S]*?\}else\{[\s\S]*?renderAlphabeticalBrowse\(\)/);
   assert.match(browse, /data-collection-select=/);
-  assert.match(browse, /data-open-word=/);
-  assert.match(html, /#wordBrowsePanel \.browse-word-grid\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
-  assert.match(html, /#wordBrowsePanel \.browse-word-entry/);
-  assert.doesNotMatch(browse, /renderAlphabeticalBrowse/);
-  assert.doesNotMatch(browse, /renderWordCard/);
+  assert.match(browse, /class="browse-selectable-word /);
+  assert.match(browse, /const BROWSE_PAGE_SIZE=30/);
+  assert.match(browse, /function renderAlphabeticalBrowse\(\)/);
+  assert.match(browse, /renderAlphabeticalBrowse/);
 });
 
-test('Browse filters, swipe letters, pages, and opens words through the existing WordCard flow', () => {
+test('Mobile Browse retains its independent compact renderer and interactions', () => {
   assert.match(browse, /search\.addEventListener\('input'/);
   assert.match(browse, /category\.addEventListener\('change'/);
   assert.match(browse, /letterNav\.addEventListener\('click'/);

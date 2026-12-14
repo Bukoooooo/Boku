@@ -1,0 +1,120 @@
+"""Pure, testable OEWN synset/sense relation graph extraction and comparison."""
+from __future__ import annotations
+import hashlib
+from collections import Counter, defaultdict
+
+SYNSET_RELATIONS={
+ "also","attribute","causes","domain_region","domain_topic","entails","exemplifies",
+ "hypernym","mero_member","mero_part","mero_substance","similar",
+}
+SENSE_RELATIONS={
+ "agent","also","antonym","body_part","by_means_of","derivation","destination","event",
+ "exemplifies","instrument","location","material","participle","pertainym","property",
+ "result","sent","similar","state","subcat","undergoer","uses","vehicle",
+}
+
+def _edges(records, fields, level):
+    edges=set(); malformed=Counter(); per_type=Counter(); sources=0
+    for source,record in records.items():
+        if not isinstance(record,dict): malformed["non_object_record"]+=1; continue
+        sources+=1
+        for rel in fields:
+            if rel not in record: continue
+            targets=record[rel]
+            if not isinstance(targets,list):
+                malformed[level+":"+rel+":not_list"]+=1; continue
+            for target in targets:
+                if not isinstance(target,str) or not target:
+                    malformed[level+":"+rel+":invalid_target"]+=1; continue
+                edges.add((str(source),rel,target))
+                per_type[rel]+=1
+    return {"edges":edges,"per_type":per_type,"malformed":malformed,"sources":sources}
+
+def _sense_records(entries):
+    result={}
+    for lemma_key,buckets in entries.items():
+        if not isinstance(buckets,dict): continue
+        for entry in buckets.values():
+            if not isinstance(entry,dict): continue
+            for sense in entry.get("sense",[]) or []:
+                if not isinstance(sense,dict): continue
+                sid=sense.get("id")
+                if isinstance(sid,str) and sid:
+                    if sid in result: raise ValueError("Duplicate sense identifier")
+                    result[sid]=sense
+    return result
+
+def extract_graphs(entries,synsets):
+    return {
+      "synset":_edges(synsets,SYNSET_RELATIONS,"synset"),
+      "sense":_edges(_sense_records(entries),SENSE_RELATIONS,"sense"),
+    }
+
+def _hash(value):
+    return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+def _diff_level(before,after):
+    old,new=before["edges"],after["edges"]
+    removed=old-new; added=new-old
+    def counts(edges):
+        c=Counter(rel for _,rel,_ in edges)
+        return dict(sorted(c.items()))
+    return {
+      "before_edge_count":len(old),"after_edge_count":len(new),
+      "removed_edge_count":len(removed),"added_edge_count":len(added),
+      "net_change":len(new)-len(old),
+      "before_edge_count_by_relation":dict(sorted(before["per_type"].items())),
+      "after_edge_count_by_relation":dict(sorted(after["per_type"].items())),
+      "removed_edge_count_by_relation":counts(removed),
+      "added_edge_count_by_relation":counts(added),
+      "malformed_before":dict(sorted(before["malformed"].items())),
+      "malformed_after":dict(sorted(after["malformed"].items())),
+      "source_records_before":before["sources"],"source_records_after":after["sources"],
+      "sample_removed_edge_hashes":[_hash("|".join(e)) for e in sorted(removed)[:20]],
+      "sample_added_edge_hashes":[_hash("|".join(e)) for e in sorted(added)[:20]],
+    }
+
+def compare_graphs(before,after):
+    return {
+      "levels":{level:_diff_level(before[level],after[level]) for level in ("synset","sense")},
+      "combined_before_edge_count":sum(len(before[x]["edges"]) for x in ("synset","sense")),
+      "combined_after_edge_count":sum(len(after[x]["edges"]) for x in ("synset","sense")),
+      "combined_removed_edge_count":sum(len(before[x]["edges"]-after[x]["edges"]) for x in ("synset","sense")),
+      "combined_added_edge_count":sum(len(after[x]["edges"]-before[x]["edges"]) for x in ("synset","sense")),
+      "combined_net_change":sum(len(after[x]["edges"])-len(before[x]["edges"]) for x in ("synset","sense")),
+    }
+
+def summarize_boku_scope(words, before_entries, after_entries, before_graph, after_graph):
+    def linked(entries):
+        result=set()
+        for lemma,buckets in entries.items():
+            normalized=" ".join(str(lemma).replace("_"," ").casefold().split())
+            if normalized not in words or not isinstance(buckets,dict): continue
+            for entry in buckets.values():
+                if isinstance(entry,dict):
+                    for sense in entry.get("sense",[]) or []:
+                        if isinstance(sense,dict) and isinstance(sense.get("synset"),str):
+                            result.add(sense["synset"])
+        return result
+    syn_before=linked(before_entries); syn_after=linked(after_entries)
+    sense_before=set(); sense_after=set()
+    def sense_ids(entries, target):
+        for lemma,buckets in entries.items():
+            if " ".join(str(lemma).replace("_"," ").casefold().split()) not in words or not isinstance(buckets,dict): continue
+            for entry in buckets.values():
+                if isinstance(entry,dict):
+                    for sense in entry.get("sense",[]) or []:
+                        if isinstance(sense,dict) and isinstance(sense.get("id"),str): target.add(sense["id"])
+    sense_ids(before_entries,sense_before); sense_ids(after_entries,sense_after)
+    result={}
+    for level,src_before,src_after in (("synset",syn_before,syn_after),("sense",sense_before,sense_after)):
+        old=before_graph[level]["edges"]; new=after_graph[level]["edges"]
+        old_scope={e for e in old if e[0] in src_before or e[2] in (syn_before if level=="synset" else sense_before)}
+        new_scope={e for e in new if e[0] in src_after or e[2] in (syn_after if level=="synset" else sense_after)}
+        result[level]={
+          "boku_source_record_count_before":len(src_before),"boku_source_record_count_after":len(src_after),
+          "before_edges_touching_boku_records":len(old_scope),"after_edges_touching_boku_records":len(new_scope),
+          "removed_edges_touching_boku_records":len(old_scope-new_scope),
+          "added_edges_touching_boku_records":len(new_scope-old_scope),
+        }
+    return result

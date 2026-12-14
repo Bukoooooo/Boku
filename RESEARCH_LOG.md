@@ -2132,3 +2132,7 @@ Automated provisional routing of the 578-row Boku queue: 163 suffix-form/allomor
 ## 2026-12-14: Evidence-based dispositions for curated-family conflicts
 
 Added per-word provisional dispositions for all 34 curated-family conflicts. The categories are 10 coverage gaps, 4 likely surface/allomorph conventions, 2 likely source-form anomalies (employment/unemployment), 4 unresolved underscore encodings, and 14 segmentation-depth/prefix/inflection cases. External references support multiple compatible analysis levels; known and varied are inflectional, while usage and variation remain uncertain as immediate English derivations. Persistent file: data/research/fixie_morphoseg_curated_family_review_dispositions_2026-12-14.json. All records remain unreviewed and no edges are approved.
+
+## 2026-12-14: Independent evidence for root and mixed-token conflicts
+
+Reviewed 21 root/mixed Boku disagreements. Seven analyses were better supported by MorphoSeg, seven by Fixie, two (broker/brokerage) were suspect in both sources, four were compatible prefix allomorphs, and one (designation) remained unresolved. Independent sources identify broker as a borrowing from Anglo-French brocour and brokerage as broker + -age; they also support employ + -ment, bureau + -cracy, handle + -ing, and wrestle + -ing. Full review notes and sources: data/research/fixie_morphoseg_boku_root_mixed_review_2026-12-14.json. No production decisions made.

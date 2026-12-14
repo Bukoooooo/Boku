@@ -183,7 +183,7 @@ class MorphoSegAuditTests(unittest.TestCase):
         self.assertEqual(comparisons[0]["comparison_status"], "underlying_agreement_role_metadata_incomplete")
         self.assertTrue(comparisons[0]["partial_role_agreement"])
         self.assertEqual(summary["boku_three_source_role_metadata_incomplete_rows"], 1)
-        self.assertEqual(summary["boku_three_source_true_conflict_rows"], 0)
+        self.assertEqual(summary["boku_three_source_non_metadata_review_rows"], 0)
         self.assertEqual(len(review_queue), 1)
 
 

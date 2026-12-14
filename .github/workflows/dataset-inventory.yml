@@ -25,7 +25,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: boku-private-dataset-audit-linguabase-v1-1
+  group: boku-private-dataset-audit-v1-0-v1-1-compare
   cancel-in-progress: false
 
 jobs:

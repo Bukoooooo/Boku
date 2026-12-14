@@ -59,6 +59,7 @@ class CandidateRankingTests(unittest.TestCase):
             with output.open(encoding="utf-8", newline="") as handle:
                 rows = {r["family_base"]: r for r in csv.DictReader(handle)}
             self.assertEqual(summary["candidate_family_memberships"], 2)
+            self.assertEqual(summary["strict_shortlist_eligible"], 1)
             self.assertEqual(rows["act"]["candidate_pos_values"], "N")
             self.assertEqual(rows["act"]["oewn_pos_status"], "match")
             self.assertEqual(rows["act"]["oewn_derivation_curated_family_match"], "yes")

@@ -75,3 +75,7 @@ Replaced the prior summary's suggestion that Princeton's published WordNet 3.0 l
 ## MorphyNet / CogNet dependency register note (2026-12-14)
 
 MorphyNet English remains `rights_review_pending`. The paper documents CogNet-based derivation enrichment; CogNet v2 declares CC BY-NC-SA 4.0 while MorphyNet declares CC BY-SA 3.0. The exact CogNet snapshot and affected rows are not identified, and the English TSV has no row-level provenance. UniMorph's derivation reformat shares the MorphyNet lineage; Fixie may inherit dependent segmentation material. This is an open rights issue, not a source-status upgrade or legal finding. Keep all three source partitions distinct and maintain LIC-14.
+
+## CogNet v2 upstream source-chain note (2026-12-14)
+
+CogNet v2's source chain includes UKC, PanLex, Etymological WordNet and Wiktionary. The paper states that about 500,000 words were retrieved from PanLex; PanLex's official database licence is CC BY-NC-SA 4.0 and requires written permission for commercial use. UKC aggregates many wordnets and Wiktionary-derived resources. The historical UKC/PanLex snapshots and per-record provenance are not pinned. LIC-15 is open; do not treat CogNet's aggregate licence declaration as proof that every upstream component is independently cleared.

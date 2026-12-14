@@ -67,7 +67,7 @@ def build_reconciliation(
     )
     morphynet_pairs = set()
     with morphynet_source.open(encoding="utf-8-sig", newline="") as handle:
-        for row in csv.reader(handle, delimiter="\\t"):
+        for row in csv.reader(handle, delimiter="\t"):
             if len(row) == 6:
                 key = pair_key(row[0], row[1])
                 if key:
@@ -156,7 +156,7 @@ def build_reconciliation(
         "outputs": [etymology_output.name, morphynet_output.name],
     }
     (output_dir / "etymology-morphynet-boku-reconciliation-summary.json").write_text(
-        json.dumps(summary, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8"
+        json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     return summary
 

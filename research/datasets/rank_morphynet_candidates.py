@@ -462,6 +462,7 @@ def build_family_group_index_from_relations(
         "strict_pos_matches": sum(row["oewn_pos_status"] == "match" for row in rows),
         "strict_shortlist_eligible": sum(
             row["oewn_derivation_curated_family_match"] == "yes"
+            and row["oewn_pos_status"] == "match"
             and row["oewn_derivation_matched_pos_status"] == "match"
             and row["morphology_review_flags"] == "no_common_inflection_pattern_flag"
             for row in rows

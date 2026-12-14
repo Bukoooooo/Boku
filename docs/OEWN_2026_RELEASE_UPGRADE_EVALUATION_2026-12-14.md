@@ -197,3 +197,12 @@ These path counts overlap because one synset can change in multiple fields. The 
 4. Separately review the 32 terms with changed synset link sets and the 5 whole POS-bucket entry changes.
 
 The 2025 snapshot remains the baseline. This audit does not promote the 2026 edition or alter production content.
+
+
+## Upstream notice-file comparison (2026-12-14)
+
+The official repository's `WNDB_License.txt` was compared at the exact 2025 and 2026 release commits. Both files contain 31 lines and are identical except line 5:
+- 2025 tag: `Open English Wordnet 2023 Copyright 2023 by the Open English Wordnet team.`
+- 2026 tag: `Open English Wordnet 2026 Copyright 2026 by the Open English Wordnet team.`
+
+Both versions retain the CC BY 4.0 declaration and the Princeton WordNet 3.1 / Copyright 2011 notice and disclaimer. This is a source-notice comparison, not a legal conclusion. The pinned 2025 mirror's attribution package must preserve the exact 2025-era notice; do not silently rewrite its copyright year to 2025. The source-license register and regression test now record this exact notice evidence. OEWN remains `review_required`.

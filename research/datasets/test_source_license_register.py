@@ -58,6 +58,13 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         self.assertIn("2026 Copyright 2026", notice["notice_2026"])
         self.assertIn("WordNet 3.1 / Copyright 2011", notice["difference"])
 
+    def test_morphynet_cognet_noncommercial_dependency_is_flagged(self):
+        record = self.data["datasets"]["MorphyNet"]
+        cognet = record["upstream_dependencies"]["CogNet"]
+        self.assertEqual(cognet["license"], "CC BY-NC-SA 4.0")
+        self.assertFalse(cognet["row_level_source_flag_available"])
+        self.assertIn("Do not include", record["public_distribution_gate"])
+
     def test_fixie_version_and_published_schema_are_pinned(self):
         record = self.data["datasets"]["English-Morpheme-Segmentation"]
         self.assertEqual(record["upstream_version"], "1.0")

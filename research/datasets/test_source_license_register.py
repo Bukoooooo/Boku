@@ -43,6 +43,15 @@ class SourceLicenseRegisterTests(unittest.TestCase):
                 self.assertIsInstance(record.get("evidence"), str)
                 self.assertGreater(len(record["evidence"].strip()), 20)
 
+    def test_oewn_private_mirror_is_pinned_to_exact_2025_release(self):
+        record = self.data["datasets"]["Open-English-WordNet"]
+        snapshot = record["verified_upstream_snapshot"]
+        self.assertEqual(snapshot["release_tag"], "2025-edition")
+        self.assertEqual(snapshot["exact_json_files_matched"], 73)
+        self.assertEqual(snapshot["total_json_files"], 73)
+        self.assertEqual(snapshot["sha256"], "7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51")
+        self.assertIn("not the 2026 edition", record["mirror_limitation"])
+
     def test_restricted_or_missing_sources_are_not_marked_approved(self):
         for name in ("CatVar", "MorphoSeg-English", "MorphyNet", "UniMorph", "Open-English-WordNet"):
             self.assertEqual(self.data["datasets"][name]["integration_status"], "review_required")

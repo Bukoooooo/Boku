@@ -24,3 +24,32 @@ def compare_upstream_digest(data: bytes, *, lfs_sha256: str | None = None,
     return {"method": method, "expected": expected, "actual": actual,
             "matches": expected == actual,
             "status": "match" if expected == actual else "mismatch"}
+
+def compare_upstream_file(path, *, lfs_sha256: str | None = None,
+                          blob_id: str | None = None, chunk_size: int = 8 * 1024 * 1024) -> dict:
+    """Stream a local file and compare it to an upstream LFS SHA-256 or Git blob ID."""
+    from pathlib import Path
+    file_path = Path(path)
+    size = file_path.stat().st_size
+    if lfs_sha256:
+        expected = str(lfs_sha256).removeprefix("sha256:").lower()
+        digest = hashlib.sha256()
+        method = "git-lfs-sha256"
+    elif blob_id:
+        expected = str(blob_id).lower()
+        digest = hashlib.sha1()
+        digest.update(b"blob " + str(size).encode("ascii") + b"\\0")
+        method = "git-blob-sha1"
+    else:
+        return {"method": None, "expected": None, "actual": None,
+                "matches": None, "status": "missing_upstream_digest"}
+    with file_path.open("rb") as handle:
+        while True:
+            chunk = handle.read(chunk_size)
+            if not chunk:
+                break
+            digest.update(chunk)
+    actual = digest.hexdigest()
+    return {"method": method, "expected": expected, "actual": actual,
+            "matches": expected == actual,
+            "status": "match" if expected == actual else "mismatch"}

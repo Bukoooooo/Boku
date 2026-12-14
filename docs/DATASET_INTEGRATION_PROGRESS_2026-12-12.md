@@ -1408,3 +1408,13 @@ The downloaded public aggregate artifact `16761138143` was inspected. It contain
 A further audit of the enricher found that although every matched-anchor name was retained, only the first three anchors received gloss context, without an explicit count showing when the anchor list itself was longer. The enricher now records available/selected/truncated counts for the matched-anchor list, and the regression fixture covers a four-anchor case. The workflow job summary now reports these totals. These latest anchor-list metadata changes are committed but await their own CI run; they must not be treated as verified until that run passes.
 
 The passing build did not approve any proposals, import words, or modify production files. MorphyNet/CogNet rights questions and all human linguistic decisions remain open.
+
+## Anchor-list truncation regression and full build verified (2026-12-14)
+
+The follow-up anchor-list truncation change passed the dedicated test workflow and the full end-to-end workflow [run 49307715736](https://github.com/Bukoooooo/Boku/actions/runs/49307715736). The fixture deliberately supplies four matched anchors and verifies that the reviewer context reports four available, three selected, and `truncated=true`; the production shortlist currently has one matched anchor per row, so the latest aggregate correctly reports zero rows with a truncated anchor list and 97/97 matched-anchor words receiving context.
+
+The run 127 public artifact (ID `16761778547`) was downloaded and inspected. It contains eight aggregate JSON summaries and the family-review decision schema only. It contains no private row-level lexical forms, definitions, or sense locators. Definition-context totals remain: 148 candidate gloss records available, 141 selected; 69 rows with at least one anchor gloss list truncated; 82 family-base rows with truncated gloss context; 97/97 candidate definitions exact preferred-POS matches, with no fallback or missing definitions.
+
+Run 127 completed all steps successfully, including private review packet publication and aggregate-only artifact upload. The 922-row OEWN sense-POS review queue still has 0 completed decisions; the 97-row strict shortlist still has four candidate-sense POS conflict flags. Neither a no-conflict flag nor a definition is an approval.
+
+Safety check: comparing `main` with `research/dataset-integration-2026-12-12` shows 2,696 commits ahead and 57 behind, with 283 changed files in the comparison response. The changed top-level areas are `.github`, `THIRD_PARTY_NOTICES.md`, `data/research`, `docs`, `research`, and `schemas`; no `src`, `public`, `assets`, root application entry, package manifest, or non-research `data` paths were changed. No merge, rebase, or production edit was performed.

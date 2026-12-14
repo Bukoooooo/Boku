@@ -1,0 +1,43 @@
+import json
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+from research.datasets.publish_private_morphoseg_role_review import (
+    FILES, PRIVATE_PATH, build_private_zip,
+)
+
+
+class PrivateMorphoSegRoleReviewPublisherTests(unittest.TestCase):
+    def test_archive_path_is_revision_versioned(self):
+        self.assertRegex(
+            PRIVATE_PATH,
+            r"^review-queues/morphoseg-fixie-role-review-2026-12-14-[A-Za-z0-9_-]+\.zip$",
+        )
+
+    def test_archive_contains_only_private_review_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for relative in FILES:
+                path = root / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("private test payload", encoding="utf-8")
+            payload = build_private_zip(root)
+            archive_path = root / "packet.zip"
+            archive_path.write_bytes(payload)
+            with zipfile.ZipFile(archive_path) as archive:
+                self.assertEqual(set(archive.namelist()), set(FILES))
+                self.assertEqual(
+                    archive.read("morphoseg-fixie-private-review/role-review.json"),
+                    b"private test payload",
+                )
+
+    def test_missing_private_payload_fails_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(FileNotFoundError):
+                build_private_zip(Path(tmp))
+
+
+if __name__ == "__main__":
+    unittest.main()

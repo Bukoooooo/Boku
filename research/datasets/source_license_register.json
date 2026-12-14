@@ -123,7 +123,7 @@
         "Share adapted MorphyNet material under CC BY-SA 3.0 where that is the applicable source licence.",
         "MorphyNet derivation enrichment uses CogNet cognate pairs. CogNet v2.0 declares CC BY-NC-SA 4.0; this creates a potential non-commercial restriction on enriched derivation rows.",
         "The exact CogNet release used by the MorphyNet build is not proven; the pinned v2.0 archive is a strong historical candidate, not a definitive build input.",
-        "The English derivation file has no documented per-row enrichment/source marker. Do not treat the whole file as cleared for public/commercial redistribution until the licensing scope is clarified or affected rows can be isolated.",
+        "The English derivation file has no documented per-row enrichment/source marker. Do not include it in Boku until the licensing scope and the app's non-commercial status are clarified; commercial use is not cleared.",
         "The MorphyNet inflection file uses a separate inflection-enrichment method; the CogNet dependency described in the paper concerns derivation enrichment."
       ],
       "integration_status": "review_required",
@@ -143,7 +143,7 @@
           "exact_historical_release_used_by_morphynet": "not proven; v2.0 is a strong historical candidate because its 8.1 million-pair scale matches the paper"
         }
       },
-      "public_distribution_gate": "Do not include the English derivation file in public or commercial Boku vocabulary until the CogNet CC BY-NC-SA 4.0 compatibility issue is resolved. The six-column MorphyNet derivation file has no documented per-row enrichment/source marker, so affected rows cannot currently be isolated."
+      "public_distribution_gate": "Do not import the English derivation file into Boku until the CogNet CC BY-NC-SA 4.0 compatibility and Boku's non-commercial status are reviewed. Non-commercial use may be possible under CogNet terms; commercial use is not cleared. The six-column derivation file has no documented per-row enrichment/source marker, so affected rows cannot currently be isolated."
     },
     "Open-English-WordNet": {
       "license": "CC BY 4.0, with underlying Princeton WordNet license terms",

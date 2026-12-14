@@ -1205,3 +1205,12 @@ Both release-comparison workflows completed successfully after a small fail-clos
 - 2025 baseline comparison: [run 49230279857](https://github.com/Bukoooooo/Boku/actions/runs/49230279857), artifact ID `16724788057`.
 
 The workflows verified the exact pinned official archive sizes and SHA-256 digests, compared the archives against the pinned private snapshot, and uploaded aggregate-only artifacts. Detailed artifact interpretation remains open; do not infer the 2026 upgrade decision from successful execution alone. Keep the 2025 snapshot unchanged pending review of record/graph differences, parser compatibility and notices. No production files, website, or `main` branch were modified.
+
+
+## OEWN 2025 mirror identity resolved; 2026 migration diff quantified (2026-12-14)
+
+The aggregate-only release comparison artifacts were downloaded and independently inspected after successful workflows:
+- 2025 official release: exact byte-for-byte match across all 73/73 private JSON files. All 128,009 entry keys and 107,519 synset keys match with zero payload differences, additions or removals. The private mirror is definitively OEWN 2025.
+- 2026 official release: 81 files, 72 matching basenames, zero exact file hashes. Its new adverb layout replaces the private `adv.all.json` with nine adverb-category shards. The official 2026 archive has 56 entry keys absent from the private snapshot and 2 private-only entry keys; shared entries have 3,129 payload differences. It has 55 official-only synset keys and 39 private-only synset keys; shared synsets have 4,672 payload differences.
+
+The source/license register now pins the verified 2025 tag, commit, archive size/hash, and exact file/key counts. A regression test asserts this identity and keeps OEWN at `review_required`; a dedicated lightweight GitHub Actions workflow was added to run that test. The 2026 evaluation now records the measured differences and keeps the 2025 baseline unchanged pending schema, graph-impact, notice and distribution review. No source replacement, rights clearance, production import, website change or `main` modification occurred.

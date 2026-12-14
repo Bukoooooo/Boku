@@ -321,6 +321,13 @@ else:
     )
     private_status = "published"
     private_commit_url = getattr(uploaded, "commit_url", None)
+published_path = hf_hub_download(
+    repo_id=REPO, repo_type="dataset", filename=PRIVATE_PATH,
+    revision=PRIVATE_BRANCH, token=TOKEN, force_download=True,
+)
+published_packet = json.loads(Path(published_path).read_text(encoding="utf-8"))
+if published_packet.get("summary", {}).get("total_items") != private_packet["summary"]["total_items"]:
+    raise RuntimeError("Published private lineage packet failed count verification.")
 
 print(json.dumps({
     "status": "relation_lineage_audit_complete",
@@ -329,6 +336,7 @@ print(json.dumps({
     "unimorph_only_directed_pairs": len(u_only),
     "private_review_items": private_packet["summary"]["total_items"],
     "private_packet_status": private_status,
+    "private_packet_json_valid": True,
     "private_packet_sha256": private_digest,
     "private_packet_commit_url": private_commit_url,
     "raw_forms_printed": False,

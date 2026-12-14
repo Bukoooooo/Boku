@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'index.html'
+      - 'desktop-browse.js'
       - 'word-card.js'
       - 'novel-library.js'
       - 'novel-glossaries.json'
@@ -17,6 +18,7 @@ on:
       - 'feat/universal-wordcard-foundation-2026-12-11'
     paths:
       - 'index.html'
+      - 'desktop-browse.js'
       - 'word-card.js'
       - 'novel-library.js'
       - 'novel-glossaries.json'

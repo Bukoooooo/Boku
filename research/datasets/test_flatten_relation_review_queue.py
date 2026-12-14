@@ -150,5 +150,36 @@ class FlattenRelationQueueTests(unittest.TestCase):
             flatten_relation_queue(lineage, queue)
 
 
+    def test_rejects_unexpected_top_level_queue_fields(self):
+        lineage, queue = fixtures()
+        queue["private_word_list"] = ["not-exported"]
+        with self.assertRaisesRegex(ValueError, "unexpected top-level fields"):
+            flatten_relation_queue(lineage, queue)
+
+    def test_load_json_rejects_duplicate_keys(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "duplicate.json"
+            path.write_text('{"source_revision":"a","source_revision":"b"}', encoding="utf-8")
+            from flatten_relation_review_queue import load_json
+            with self.assertRaisesRegex(ValueError, "duplicate JSON key"):
+                load_json(path)
+
+    def test_output_symlink_is_rejected(self):
+        lineage, queue = fixtures()
+        records, _ = flatten_relation_queue(lineage, queue)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / "target.jsonl"
+            target.write_text("keep", encoding="utf-8")
+            link = root / "link.jsonl"
+            try:
+                link.symlink_to(target)
+            except (OSError, NotImplementedError):
+                self.skipTest("Symlinks are unavailable on this filesystem")
+            with self.assertRaisesRegex(ValueError, "symlink output path"):
+                write_jsonl_exclusive(link, records, [])
+            self.assertEqual(target.read_text(encoding="utf-8"), "keep")
+
+
 if __name__ == "__main__":
     unittest.main()

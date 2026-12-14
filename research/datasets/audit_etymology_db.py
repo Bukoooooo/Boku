@@ -128,7 +128,7 @@ def audit_etymology_db(
         "reltype", "relation_category", "position", "group_tag", "parent_tag",
         "parent_position", "candidate_term", "candidate_term_shape", "known_anchor",
         "anchor_status", "anchor_family_bases", "relation_direction", "review_status",
-        "source_name", "source_license", "source_url", "source_commit",
+        "source_name", "source_license", "source_url", "source_asset_url", "source_commit",
         "source_version", "source_citation", "lineage_warning",
     ]
 

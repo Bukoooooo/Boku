@@ -281,3 +281,18 @@ On the 91,580 unique candidate surfaces:
 The new signal is useful because OEWN and MorphyNet have different primary lexical lineages, but it is not independent derivational confirmation. OEWN is derived from Princeton WordNet; CatVar also includes WordNet 1.6-derived material, so WordNet lineage overlaps must still be respected. The exact upstream OEWN release year/version remains unpinned in the source register, even though the private mirror revision used for this run is fixed.
 
 The latest lexical-attestation build passed in [workflow #16](https://github.com/Bukoooooo/Boku/actions/runs/49194918397), and the updated tests passed in [CI run #23](https://github.com/Bukoooooo/Boku/actions/runs/49194905740). Artifact ID `16710365588`, SHA-256 `759329fbb01a9d300ee7a4fe983f88d17b5da35dd1bfbe86f38ba607d899603e`, expires 2026-12-28. It includes the group-specific family review index, morphology flags, Linguabase metadata, and OEWN headword-match indicator. No OEWN raw files are included in the artifact.
+
+
+## OEWN part-of-speech cross-check
+
+The OEWN JSON schema inspection showed that each headword is grouped by POS buckets (`n`, `v`, `a`, `s`, `r`). The pipeline now preserves the candidate endpoint's own MorphyNet POS separately from the relation's source/target POS sets and compares it with OEWN's available POS buckets.
+
+For 91,580 candidate surfaces:
+- 18,698 have an OEWN headword and at least one matching POS.
+- 764 have an OEWN headword but no matching POS bucket; these are explicit manual-review mismatches, not automatic rejections.
+- 72,099 have no OEWN headword match, which does not mean the word is invalid.
+- 19 have an OEWN headword but the MorphyNet candidate POS cannot be compared with the available OEWN POS mapping.
+
+The mismatch sample includes cases such as participial adjectives where MorphyNet's source POS and OEWN's headword POS may differ, so POS disagreement is a review signal rather than proof of error. The relation direction and candidate endpoint POS are now preserved separately to avoid comparing the wrong side of an edge.
+
+The updated POS-aware build passed in [workflow #21](https://github.com/Bukoooooo/Boku/actions/runs/49195315170), with tests passing in [CI run #29](https://github.com/Bukoooooo/Boku/actions/runs/49195315176). Artifact ID `16710515310`, SHA-256 `48452def5d52029686dbf72693e0b67553fb085849395f95e3c150398c81297d`, expires 2026-12-28.

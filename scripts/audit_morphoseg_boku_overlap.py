@@ -115,10 +115,11 @@ def audit_fixie_morphoseg(
                 )
 
     comparisons = []
+    overlap_forms = set()
     fixie_words = set()
     duplicate_fixie_words = collections.Counter()
     counts = collections.Counter()
-    for fixie_row in fixie_rows:
+    for fixie_row_index, fixie_row in enumerate(fixie_rows):
         word = fixie_row.get("word", "")
         key = normalize_form(word) if word else ""
         if not key:
@@ -186,6 +187,7 @@ def audit_fixie_morphoseg(
 
         if source_rows:
             counts["word_overlap"] += 1
+            overlap_forms.add(key)
             counts["morphoseg_rows_for_overlapping_words"] += len(source_rows)
         if key in boku_words:
             counts["fixie_words_in_boku_vocabulary"] += 1
@@ -195,7 +197,13 @@ def audit_fixie_morphoseg(
                     counts["boku_three_source_underlying_agreements"] += 1
 
         comparisons.append({
+            "fixie_source_record_id": f"data/{FIXIE_FILE}:{fixie_row_index + 2}",
+            "fixie_source_revision": FIXIE_REVISION,
+            "fixie_source_sha256": FIXIE_SHA256,
+            "fixie_license": LICENSE,
+            "morphoseg_source_revision": DATASET_REVISION,
             "word": word,
+            "raw_fixie_record": fixie_row,
             "normalized_word": key,
             "is_boku_vocabulary_word": key in boku_words,
             "morphoseg_source_record_ids": source_ids,
@@ -220,6 +228,7 @@ def audit_fixie_morphoseg(
         "status": "research_only_cross_source_comparison",
         "fixie_dataset": "rodrigolmirco/english-morpheme-segmentation",
         "fixie_revision": FIXIE_REVISION,
+        "fixie_license": LICENSE,
         "fixie_file": FIXIE_FILE,
         "fixie_sha256": FIXIE_SHA256,
         "fixie_rows": len(fixie_rows),
@@ -227,7 +236,8 @@ def audit_fixie_morphoseg(
         "fixie_duplicate_normalized_forms": duplicate_forms,
         "morphoseg_revision": DATASET_REVISION,
         "morphoseg_unique_forms": len(morphoseg_by_word),
-        "word_overlap": counts["word_overlap"],
+        "word_overlap_rows": counts["word_overlap"],
+        "word_overlap_unique_forms": len(overlap_forms),
         "fixie_forms_without_morphoseg_match": len(fixie_words - set(morphoseg_by_word)),
         "morphoseg_rows_for_overlapping_words": counts["morphoseg_rows_for_overlapping_words"],
         "fixie_words_in_boku_vocabulary": counts["fixie_words_in_boku_vocabulary"],
@@ -694,7 +704,7 @@ def main() -> None:
         "case_only_variant_forms": summary["matched_forms_with_case_only_segmentation_variants"],
         "curated_family_forms_found": summary["curated_family_forms_found_in_morphoseg"],
         "curated_family_forms_missing": summary["curated_family_forms_missing_from_morphoseg"],
-        "fixie_morphoseg_word_overlap": fixie_summary["word_overlap"],
+        "fixie_morphoseg_word_overlap": fixie_summary["word_overlap_unique_forms"],
         "fixie_underlying_role_agreements": fixie_summary["comparison_status_counts"].get("underlying_and_role_agreement", 0),
         "output_dir": str(args.output_dir),
     }, indent=2))

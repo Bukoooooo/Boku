@@ -134,7 +134,7 @@ def extract_evidence(template_path: Path, oewn_dir: Path, output_path: Path, sum
         "output_file": output_path.name,
     }
     summary_path.parent.mkdir(parents=True, exist_ok=True)
-    summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return summary
 
 

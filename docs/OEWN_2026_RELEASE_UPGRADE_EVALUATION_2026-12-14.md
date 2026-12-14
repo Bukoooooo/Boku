@@ -75,3 +75,19 @@ The 2026 edition does not appear to change the dual-license structure, but the e
 ## Conclusion
 
 The 2026 core is newer and contains 49 additional words and 16 additional synsets, but it also removes 6,547 relations. It may be a quality improvement, but the graph-level impact and parser compatibility have not yet been tested. Preserve the exact 2025 source until the comparison is complete.
+
+
+## Exact private-mirror comparison executed (2026-12-14)
+
+The comparison script was run against the pinned private mirror and the official 2026 core archive in successful GitHub Actions run [49230271456](https://github.com/Bukoooooo/Boku/actions/runs/49230271456). The workflow completed all six steps, including the official archive download/checksum gate, private snapshot comparison, and aggregate-only artifact upload.
+
+Pinned official archive integrity values checked by the workflow:
+- Release: `2026-edition`
+- Upstream commit: `31eff7383c1e4e23e795047ee6ffa5299cc21155`
+- Archive size: 9,392,609 bytes
+- SHA-256: `126d271824ccfb57a991bbdfdf4d73b2662bda54b461a010b1aed83eb2a04597`
+- Artifact ID: `16724870960`, 12,953 bytes, SHA-256 `e8876849855c17d0249f84dc89902bba637253bf97e4b924f517a056235d28eb`
+
+The parallel 2025 baseline comparison also completed successfully in [run 49230279857](https://github.com/Bukoooooo/Boku/actions/runs/49230279857), using the pinned 2025 archive (9,986,555 bytes; SHA-256 `7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51`). Its aggregate-only artifact is ID `16724788057`, 9,022 bytes, SHA-256 `a4e5db180499f025d3d42fc533615675c26f1e28038059df513f6e6a1bb2cbe7`.
+
+These successful runs establish that both official archives passed the exact size/SHA gates and that the comparison programs completed. The detailed aggregate JSON artifacts still need substantive interpretation before the 2026 graph diff, entry-count discrepancy, or upgrade decision can be closed. The 2025 baseline remains authoritative for the current research snapshot; no source replacement, licence upgrade, or production change is implied.

@@ -7,6 +7,7 @@ from research.datasets.source_export_policy import (
     GRAPH_ASSERTION_KINDS,
     jsonl_export_allowed,
     aggregate_fingerprint_allowed,
+    aggregate_fingerprint_block_reason,
 )
 
 
@@ -59,6 +60,18 @@ class JsonlExportPolicyTests(unittest.TestCase):
         self.assertTrue(aggregate_fingerprint_allowed("unimorph", "inflection"))
         self.assertTrue(aggregate_fingerprint_allowed("linguabase", "family_candidate"))
         self.assertTrue(aggregate_fingerprint_allowed("open_english_wordnet", "semantic_relation"))
+
+    def test_cognet_fingerprint_block_has_stable_aggregate_reason(self):
+        for dataset_id in ("morphynet", "unimorph"):
+            self.assertEqual(
+                aggregate_fingerprint_block_reason(dataset_id, "derivation"),
+                "cognet_noncommercial_lineage_unresolved",
+            )
+        self.assertIsNone(aggregate_fingerprint_block_reason("unimorph", "inflection"))
+        self.assertEqual(
+            aggregate_fingerprint_block_reason("unknown_dataset", "derivation"),
+            "source_or_assertion_kind_not_allowlisted",
+        )
 
     def test_cognet_tainted_derivations_are_local_research_only(self):
         for dataset_id in ("morphynet", "unimorph"):

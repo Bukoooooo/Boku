@@ -18,7 +18,7 @@ OEWN_URL = "https://github.com/globalwordnet/english-wordnet"
 def _member_details(member) -> tuple[str, str]:
     if isinstance(member, str):
         parts = member.split("%", 1)
-        return norm(parts[0].replace("_", " ")), parts[1] if len(parts) > 1 else ""
+        return norm(parts[0].replace("_", " ")), member if len(parts) > 1 else ""
     if isinstance(member, dict):
         value = member.get("lemma") or member.get("word") or member.get("member") or ""
         sense_key = member.get("sense_key") or member.get("senseKey") or member.get("id") or ""

@@ -529,6 +529,7 @@ def main() -> None:
     parser.add_argument("--oewn-dir", type=Path, required=True)
     parser.add_argument("--relation-queue", type=Path, default=Path("dataset-audit/morphynet-family-review-queue.csv"))
     parser.add_argument("--derivation-crosscheck", type=Path, default=Path("dataset-audit/morphynet-oewn-derivation-crosscheck.csv"))
+    parser.add_argument("--family-group-index", type=Path, default=Path("dataset-audit/morphynet-curated-family-review-index.csv"))
     parser.add_argument("--output", type=Path, default=Path("dataset-audit/morphynet-prioritized-candidates.csv"))
     parser.add_argument("--summary", type=Path, default=Path("dataset-audit/morphynet-priority-summary.json"))
     args = parser.parse_args()
@@ -563,6 +564,10 @@ def main() -> None:
         _matched_candidate_details(args.relation_queue, derivation_pairs),
         args.output,
     )
+    family_group_summary = build_family_group_index_from_relations(
+        args.relation_queue, oewn_pos_map, derivation_pairs, args.family_group_index
+    )
+    summary["curated_family_group_index"] = family_group_summary
     summary["oewn_derivation_source_counts"] = derivation_source_counts
     summary["oewn_derivation_crosscheck"] = derivation_crosscheck
     summary["linguabase_core_unique_words"] = len(core_metadata)

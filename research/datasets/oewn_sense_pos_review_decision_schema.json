@@ -11,7 +11,7 @@
   ],
   "required_fields": {
     "morphynet_queue_row": "integer locator from the private packet",
-    "review_reason": "candidate_sense_pos_conflict, unmapped_morphynet_candidate_pos, or missing_candidate_sense_pos",
+    "review_reason": "candidate_sense_pos_conflict, candidate_sense_pos_mixed, unmapped_morphynet_candidate_pos, or missing_candidate_sense_pos",
     "review_decision": "one allowed decision",
     "reviewer_id": "pseudonymous reviewer identifier",
     "reviewed_at_utc": "ISO-8601 UTC timestamp ending in Z",

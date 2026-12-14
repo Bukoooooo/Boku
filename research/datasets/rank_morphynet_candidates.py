@@ -42,8 +42,10 @@ def rank_candidates(index_path: Path, core_metadata: dict[str, dict], oewn_pos_m
                 oewn_pos_status = "no_oewn_headword"
             elif not expected_oewn_pos:
                 oewn_pos_status = "not_comparable"
-            elif expected_oewn_pos.intersection(oewn_pos):
+            elif expected_oewn_pos.issubset(oewn_pos):
                 oewn_pos_status = "match"
+            elif expected_oewn_pos.intersection(oewn_pos):
+                oewn_pos_status = "partial_match"
             else:
                 oewn_pos_status = "mismatch"
             status = row["review_status"]

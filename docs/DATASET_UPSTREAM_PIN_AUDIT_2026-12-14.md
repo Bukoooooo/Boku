@@ -71,14 +71,14 @@ This improves the dependency pin from an unspecified CogNet reference to a stron
 
 The public Zenodo API confirms record `24264741`, version `1.0`, publication date `2026-11-15`, and CC BY-SA 3.0. Four record files expose publisher MD5 checksums and exact sizes:
 
-| File | Bytes | Zenodo MD5 |
-|---|---:|---|
-| `fixie-morpheme-segmentations.csv` | 434,767 | `1dd013695c252a271b922484c2fd3eb1` |
-| `fixie-morpheme-affixes.csv` | 11,164 | `d98ab2ab918beee32d2604007f121ce8` |
-| `morphology-lexicon.json` | 706,547 | `3dad8b302c21becba4d0f39bf6c74db4` |
-| `README.md` | 3,453 | `f34103b15a19f90cf85b194a4e5e759d` |
+| File | Bytes | Zenodo MD5 | SHA-256 (downloaded) |
+|---|---:|---|---|
+| `fixie-morpheme-segmentations.csv` | 434,767 | `1dd013695c252a271b922484c2fd3eb1` | `b2f0f6213cd735e0472e6fb97d6bd9c89cd3d6a56ba6ab407437775a0fbdf29f` |
+| `fixie-morpheme-affixes.csv` | 11,164 | `d98ab2ab918beee32d2604007f121ce8` | `13ead6131452556e07eaa5babfd61625a623354d5cf87e0643efcc22007c7d31` |
+| `morphology-lexicon.json` | 706,547 | `3dad8b302c21becba4d0f39bf6c74db4` | `5666b87c2f35d8a484a5fb3b0277c2e8922a212bb3593fc643c457201790d682` |
+| `README.md` | 3,453 | `f34103b15a19f90cf85b194a4e5e759d` | `4d9f2a6df5042f6157a6166f4656092693ca53df9bcbf4c020f9344551d724c0` |
 
-The existing immutable Hugging Face commit and private-mirror checks remain valid. The new workflow also attempts a direct download-and-byte comparison of the Zenodo files against the pinned Hugging Face files; its result is recorded separately. Zenodo's MD5 values are retained as publisher-provided checksums, not treated as cryptographic signatures.
+The direct download-and-byte comparison is complete: all four Zenodo files passed publisher MD5 and byte-size checks, and all four matched the pinned Hugging Face files byte-for-byte. The computed SHA-256 values above are recorded alongside the publisher MD5 values. The private mirror's three data files were separately byte-verified against that same immutable Hugging Face commit.
 
 - Public metadata/checksum audit: [workflow 49260902210](https://github.com/Bukoooooo/Boku/actions/runs/49260902210)
-- Direct file-integrity workflow: [latest run](https://github.com/Bukoooooo/Boku/actions/workflows/upstream-pin-gap-audit.yml)
+- Direct Zenodo-to-Hugging-Face file-integrity workflow: [run 49261258861](https://github.com/Bukoooooo/Boku/actions/runs/49261258861); [aggregate-only artifact](https://github.com/Bukoooooo/Boku/actions/runs/49261258861/artifacts/16739015446). All 4/4 files matched.

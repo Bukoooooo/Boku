@@ -204,7 +204,7 @@ def build_priorities(etymology_crosscheck: Path, morphynet_crosscheck: Path, out
         "etymology_db_only": edb,
         "morphynet_only": morphynet,
         "priority_policy": {
-            "Etymology-DB": "Single-token candidates anchored to curated families first; bound forms and multiword candidates are demoted to manual review. POS and inflection evidence are not supplied by this source.",
+            "Etymology-DB": "Single-token candidates anchored to curated families first; bound forms, whitespace-separated multiword forms, and hyphenated compounds are demoted to manual review. POS and inflection evidence are not supplied by this source.",
             "MorphyNet": "Curated-family anchors first; within each anchor tier, rows without common inflection-pattern flags precede flagged rows. Flags are heuristics, not decisions.",
         },
         "pair_policy": "One row per undirected normalized candidate/anchor pair; original source direction and relation records are retained in aggregated fields.",

@@ -24,7 +24,7 @@ def eligible(row: dict[str, str], source_kind: str) -> bool:
         return False
     shapes = {x for x in (row.get("candidate_shapes") or "").split(";") if x}
     statuses = {x for x in (row.get("review_statuses") or "").split(";") if x}
-    if shapes.intersection({"affix_or_bound_form", "multiword"}):
+    if shapes.intersection({"affix_or_bound_form", "multiword", "hyphenated_compound"}):
         return False
     if "manual_review_multiword" in statuses:
         return False
@@ -81,7 +81,7 @@ def prepare_template(
         "rows_by_source": dict(sorted(source_counts.items())),
         "priority_band_counts": dict(sorted(priority_counts.items())),
         "allowed_decisions": DECISIONS,
-        "scope": "Only single-token source-only candidate/anchor pairs connected to an existing curated Boku family base. Bound forms and multiword candidates are excluded from this compact shortlist and remain in the full queues for manual review.",
+        "scope": "Only single-token source-only candidate/anchor pairs connected to an existing curated Boku family base. Bound forms, whitespace-separated multiword candidates, and hyphenated compounds are excluded from this compact shortlist and remain in the full queues for manual review.",
         "review_requirements": [
             "Confirm the candidate is a valid standalone English lexical item.",
             "Confirm synchronic derivational relationship, spelling, direction, POS, and sense.",

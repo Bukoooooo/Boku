@@ -62,6 +62,8 @@ def load_synset_glosses(oewn_dir: Path) -> tuple[dict[str, dict], int]:
                     "pos": str(synset.get("partOfSpeech", "")).casefold(),
                     "definitions": definitions,
                     "examples": examples,
+                    "members": [str(x) for x in (synset.get("members", []) or [])[:12]],
+                    "ili": synset.get("ili", ""),
                 }
     return glosses, len(set(files))
 
@@ -92,6 +94,9 @@ def sense_record(pos: str, sense: dict, synset_glosses: dict[str, dict]) -> dict
         "definition": definition,
         "definitions": definitions[:3],
         "examples": [str(x) for x in examples[:3]],
+        "synset_members": synset.get("members", []),
+        "synset_part_of_speech": synset.get("pos", ""),
+        "ili": synset.get("ili", ""),
         "derivation_targets": sorted(set(derivations)),
     }
 
@@ -120,43 +125,6 @@ def load_requested_entries(
                     if isinstance(sense, dict):
                         senses.append(sense_record(str(pos), sense, synset_glosses))
     return found
-
-
-def load_requested_synsets(oewn_dir: Path, requested: set[str]) -> dict[str, dict]:
-    found = {}
-    patterns = ("noun.*.json", "verb.*.json", "adj.*.json", "adv.*.json")
-    files = [path for pattern in patterns for path in sorted(oewn_dir.glob(pattern))]
-    if not files:
-        raise SystemExit(f"No OEWN noun/verb/adj/adv synset shards found in {oewn_dir}")
-    for path in files:
-        with path.open(encoding="utf-8") as handle:
-            data = json.load(handle)
-        if not isinstance(data, dict):
-            continue
-        for synset_id in requested.intersection(data):
-            value = data[synset_id]
-            if isinstance(value, dict):
-                found[synset_id] = value
-    return found
-
-
-def attach_synset_definitions(records: list[dict], synsets: dict[str, dict]) -> None:
-    for record in records:
-        synset = synsets.get(record.get("synset", ""), {})
-        definition = synset.get("definition", synset.get("gloss", [])) or []
-        if isinstance(definition, str):
-            definition = [definition]
-        examples = synset.get("examples", synset.get("example", [])) or []
-        if isinstance(examples, str):
-            examples = [examples]
-        members = synset.get("members", []) or []
-        if isinstance(members, str):
-            members = [members]
-        record["definition"] = " | ".join(str(x) for x in definition)
-        record["examples"] = [str(x) for x in examples[:3]]
-        record["synset_members"] = [str(x) for x in members[:12]]
-        record["synset_part_of_speech"] = synset.get("partOfSpeech", "")
-        record["ili"] = synset.get("ili", "")
 
 
 def extract_evidence(template_path: Path, oewn_dir: Path, output_path: Path, summary_path: Path) -> dict:

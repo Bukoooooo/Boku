@@ -15,13 +15,19 @@ OEWN_LICENSE = "CC BY 4.0 plus underlying Princeton WordNet terms"
 OEWN_URL = "https://github.com/globalwordnet/english-wordnet"
 
 
-def _member_lemma(member) -> str:
+def _member_details(member) -> tuple[str, str]:
     if isinstance(member, str):
-        return norm(member.split("%", 1)[0].replace("_", " "))
+        parts = member.split("%", 1)
+        return norm(parts[0].replace("_", " ")), parts[1] if len(parts) > 1 else ""
     if isinstance(member, dict):
         value = member.get("lemma") or member.get("word") or member.get("member") or ""
-        return norm(str(value).replace("_", " "))
-    return ""
+        sense_key = member.get("sense_key") or member.get("senseKey") or member.get("id") or ""
+        return norm(str(value).replace("_", " ")), str(sense_key)
+    return "", ""
+
+
+def _member_lemma(member) -> str:
+    return _member_details(member)[0]
 
 
 def load_oewn_definitions(directory: Path) -> dict[str, list[dict[str, str]]]:
@@ -34,7 +40,7 @@ def load_oewn_definitions(directory: Path) -> dict[str, list[dict[str, str]]]:
             data = json.load(handle)
         if not isinstance(data, dict):
             continue
-        for synset in data.values():
+        for synset_id, synset in data.items():
             if not isinstance(synset, dict):
                 continue
             pos = str(synset.get("partOfSpeech", "")).casefold()
@@ -50,11 +56,17 @@ def load_oewn_definitions(directory: Path) -> dict[str, list[dict[str, str]]]:
                 if gloss and gloss not in glosses:
                     glosses.append(gloss)
             for member in synset.get("members", []) or []:
-                lemma = _member_lemma(member)
+                lemma, sense_key = _member_details(member)
                 if not lemma:
                     continue
                 for gloss in glosses:
-                    item = {"pos": pos, "definition": gloss}
+                    item = {
+                        "synset_id": str(synset_id),
+                        "sense_key": sense_key,
+                        "lemma": lemma,
+                        "pos": pos,
+                        "definition": gloss,
+                    }
                     if item not in definitions[lemma]:
                         definitions[lemma].append(item)
     return dict(definitions)
@@ -149,7 +161,8 @@ def enrich_shortlist(
         "automatic_import": False,
         "production_files_modified": False,
         "ordering": "Linguabase publisher familiarity rank ascending, then family base and candidate word; this is a weak prioritization signal, not a frequency or CEFR label.",
-        "warning": "OEWN definitions provide sense context only; they do not validate a derivational relation or replace human review.",
+        "warning": "OEWN definitions provide synset-linked sense context only; the selected glosses are not proof of semantic equivalence or a derivational relation and do not replace human review.",
+        "sense_locator_policy": "Each exported gloss retains its OEWN synset ID and member sense key when supplied by the source, so reviewers can trace the exact synset. Lemma-level lookup still returns multiple senses and does not select the semantically correct sense automatically.",
         "source_name": OEWN_SOURCE,
         "source_license": OEWN_LICENSE,
         "source_url": OEWN_URL,

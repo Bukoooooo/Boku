@@ -60,6 +60,10 @@ def flatten_relation_queue(lineage: dict[str, Any], queue: dict[str, Any]) -> tu
     """Return source-row queue records and a privacy-safe aggregate summary."""
     if not isinstance(lineage, dict) or not isinstance(queue, dict):
         raise ValueError("lineage and queue must be JSON objects")
+    if set(queue) - {"items", "note", "source_revision"}:
+        raise ValueError("queue contains unexpected top-level fields")
+    if "note" in queue and not isinstance(queue["note"], str):
+        raise ValueError("queue note must be text")
 
     revision = lineage.get("source_revision")
     if not isinstance(revision, str) or not _SHA1.fullmatch(revision):
@@ -119,7 +123,7 @@ def flatten_relation_queue(lineage: dict[str, Any], queue: dict[str, Any]) -> tu
                 raise ValueError(f"queue item {index} has mismatched {source_key} locator/hash counts")
 
             source_file = source_paths[source_key]
-            for row_index, (locator, source_hash) in enumerate(zip(locators, hashes)):
+            for locator, source_hash in zip(locators, hashes):
                 if not isinstance(locator, str) or not _ROW_LOCATOR.fullmatch(locator):
                     raise ValueError(f"queue item {index} has an invalid {source_key} row locator")
                 if not isinstance(source_hash, str) or not _SHA256.fullmatch(source_hash):
@@ -156,7 +160,10 @@ def flatten_relation_queue(lineage: dict[str, Any], queue: dict[str, Any]) -> tu
 
 
 def write_jsonl_exclusive(output: str | Path, records: list[dict[str, Any]], protected: list[str | Path]) -> Path:
-    output_path = ensure_distinct_output_path(output, protected)
+    raw_output_path = Path(output)
+    if raw_output_path.is_symlink():
+        raise ValueError("refusing to write through a symlink output path")
+    output_path = ensure_distinct_output_path(raw_output_path, protected)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     if output_path.exists() or output_path.is_symlink():
         raise FileExistsError(f"refusing to overwrite existing output: {output_path}")

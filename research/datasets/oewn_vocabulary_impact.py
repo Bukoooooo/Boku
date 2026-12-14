@@ -76,7 +76,7 @@ def compare_boku_synsets(
     private_entries: dict[str, Any],
     official_synsets: dict[str, Any],
     private_synsets: dict[str, Any],
-) -> dict[str, int]:
+) -> dict[str, Any]:
     """Compare synset payloads reachable from Boku terms, without exporting IDs."""
     official_links = _linked_synsets(boku_words, official_entries)
     private_links = _linked_synsets(boku_words, private_entries)
@@ -133,7 +133,7 @@ def compare_boku_entries(
     boku_words: set[str],
     official_entries: dict[str, Any],
     private_entries: dict[str, Any],
-) -> dict[str, int]:
+) -> dict[str, Any]:
     """Compare entry-key and payload changes only for Boku vocabulary lemmas."""
     official_by_word: dict[str, dict[str, Any]] = defaultdict(dict)
     private_by_word: dict[str, dict[str, Any]] = defaultdict(dict)

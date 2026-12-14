@@ -206,6 +206,7 @@ for word in shared_words:
                 role_unresolved_pairs += 1
                 queue_word(word, "role_alignment_unresolved_on_exact_surface_match")
                 role_review_pairs.append({
+                    "pair_id": digest(f"{word}\\0{frow['hash']}\\0{mrow['hash']}"),
                     "word": word,
                     "reason_code": "role_alignment_unresolved_on_exact_surface_match",
                     "fixie": {"row": frow["row"], "surface_segments": list(frow["surface"]),
@@ -223,6 +224,7 @@ for word in shared_words:
                     role_conflict_counts[f"{a}->{b}"] += 1
                 queue_word(word, "role_conflict_on_exact_surface_segmentation")
                 role_review_pairs.append({
+                    "pair_id": digest(f"{word}\\0{frow['hash']}\\0{mrow['hash']}"),
                     "word": word,
                     "reason_code": "role_conflict_on_exact_surface_segmentation",
                     "conflicting_positions": [

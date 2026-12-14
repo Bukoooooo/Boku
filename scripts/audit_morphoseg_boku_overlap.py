@@ -47,6 +47,90 @@ EXPECTED_COLUMNS = {
     "word", "segments", "segment_roles", "segment_pos",
     "original_segments", "source", "subcategory",
 }
+SEGMENT_ROLE_MAP = {
+    "Base": "base",
+    "Prefix": "prefix",
+    "Suffix": "suffix",
+    "Infix": "infix",
+    "Interfix": "interfix",
+    "Interifix": "unknown",
+    "None": "unknown",
+}
+ATTRIBUTION = (
+    "Brown, David West (2025), browndw/morphoseg-en; "
+    "Prazak et al. (2021), Wiktionary morphology segmentation dataset, "
+    "Zenodo DOI 10.5281/zenodo.5172856."
+}
+
+
+def make_segmentation_assertion(split: str, row_index: int, row: dict, file_hash: str) -> dict:
+    segments = row["segments"]
+    originals = row.get("original_segments")
+    positions = row.get("segment_pos")
+    if not isinstance(originals, list):
+        originals = []
+    if not isinstance(positions, list):
+        positions = []
+    normalized_segments = []
+    for index, surface in enumerate(segments):
+        source_role = positions[index] if index < len(positions) else None
+        role = SEGMENT_ROLE_MAP.get(source_role, "unknown")
+        underlying = originals[index] if index < len(originals) and isinstance(originals[index], str) and originals[index] else surface
+        normalized_segments.append({
+            "surface": surface,
+            "underlying": underlying,
+            "role": role,
+            "morphology_class": "unknown",
+        })
+    record_id = f"{split}:{row_index}"
+    return {
+        "schema_version": 1,
+        "assertion_id": f"morphoseg_english:{record_id}",
+        "source": {
+            "dataset_id": "morphoseg_english",
+            "dataset_version": "v7",
+            "revision": DATASET_REVISION,
+            "file_path": f"data/{SPLITS[split]['file']}",
+            "file_sha256": file_hash,
+            "record_id": record_id,
+            "license": LICENSE,
+            "attribution": ATTRIBUTION,
+            "upstream_lineage": UPSTREAM_LINEAGE,
+        },
+        "assertion_kind": "segmentation",
+        "review_status": "unreviewed",
+        "raw_record": row,
+        "segmentation": {
+            "word": row["word"],
+            "segments": normalized_segments,
+            "analysis_type": "unresolved",
+            "alternatives": [],
+        },
+        "independence_group": "wiktionary-derived-morphoseg-en",
+        "review_notes": [
+            "Segmentation assertion only; it does not establish a directed lexical derivation or immediate base.",
+            "Sense context is not supplied by this dataset; retain the analysis as unresolved.",
+            "Original segment labels and source values are preserved in raw_record.",
+        ],
+    }
+
+
+def validate_assertions(records: list[dict], schema_path: pathlib.Path) -> None:
+    try:
+        import jsonschema
+    except ImportError as exc:
+        raise SystemExit("jsonschema is required to validate source assertions.") from exc
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    validator = jsonschema.Draft202012Validator(schema)
+    errors = []
+    for index, record in enumerate(records):
+        error = next(validator.iter_errors(record), None)
+        if error is not None:
+            errors.append(f"record {index}: {error.message}")
+            if len(errors) >= 10:
+                break
+    if errors:
+        raise ValueError("MorphoSeg assertion schema validation failed: " + "; ".join(errors))
 
 
 def normalize_form(value: str) -> str:
@@ -149,6 +233,8 @@ def audit_rows(
     missing_segment_roles = 0
     missing_segment_pos = 0
     malformed_rows = 0
+    segment_pos_length_mismatches = 0
+    original_segments_length_mismatches = 0
     exact_duplicate_rows = 0
     seen_exact = set()
     total_rows = 0
@@ -186,6 +272,11 @@ def audit_rows(
             segment_count_distribution[str(len(segments))] += 1
             roles = row.get("segment_roles")
             positions = row.get("segment_pos")
+            original_segments = row.get("original_segments")
+            if isinstance(positions, list) and len(positions) != len(segments):
+                segment_pos_length_mismatches += 1
+            if isinstance(original_segments, list) and len(original_segments) != len(segments):
+                original_segments_length_mismatches += 1
             if roles is None:
                 missing_segment_roles += 1
             elif isinstance(roles, list):
@@ -203,20 +294,12 @@ def audit_rows(
 
             if key in boku_words:
                 matched_forms.add(key)
-                matched_records.append({
-                    "source_record_id": f"{split}:{row_index}",
-                    "split": split,
-                    "row_index": row_index,
-                    "word": word,
-                    "normalized_word": key,
-                    "raw_record": row,
-                    "review_status": "unreviewed",
-                    "assertion_kind": "segmentation",
-                    "warning": (
-                        "Segmentation is not proof of a directed lexical derivation "
-                        "or immediate-base relationship."
-                    ),
-                })
+                matched_records.append(
+                    make_segmentation_assertion(
+                        split, row_index, row,
+                        source_hashes.get(split, SPLITS[split]["sha256"])
+                    )
+                )
 
     ambiguous = []
     case_variants = []
@@ -269,6 +352,8 @@ def audit_rows(
         "matched_forms_with_case_only_segmentation_variants": len(case_variants),
         "exact_duplicate_word_segmentation_rows": exact_duplicate_rows,
         "malformed_rows": malformed_rows,
+        "segment_pos_length_mismatches": segment_pos_length_mismatches,
+        "original_segments_length_mismatches": original_segments_length_mismatches,
         "segment_count_distribution": dict(sorted(segment_count_distribution.items())),
         "segment_pos_label_counts": dict(sorted(segment_pos_counts.items())),
         "segment_role_label_counts": dict(sorted(segment_role_counts.items())),
@@ -309,6 +394,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--vocabulary", type=pathlib.Path, required=True)
     parser.add_argument("--families", type=pathlib.Path, default=pathlib.Path("word-families.json"))
+    parser.add_argument("--schema", type=pathlib.Path, default=pathlib.Path("schemas/dataset-morphology-source-assertion.schema.json"))
     parser.add_argument("--data-dir", type=pathlib.Path, default=pathlib.Path("build/morphoseg-input"))
     parser.add_argument("--output-dir", type=pathlib.Path, default=pathlib.Path("build/morphoseg-boku"))
     parser.add_argument("--download", action="store_true")
@@ -345,8 +431,9 @@ def main() -> None:
 
     vocabulary = load_boku_vocabulary(args.vocabulary)
     summary, matched, ambiguous, case_variants = audit_rows(rows_by_split, vocabulary, hashes)
+    validate_assertions(matched, args.schema)
     family_map, all_family_forms, family_groups = load_curated_family_map(args.families, vocabulary)
-    matched_forms = {record["normalized_word"] for record in matched}
+    matched_forms = {normalize_form(record["segmentation"]["word"]) for record in matched}
     active_family_forms = set(family_map)
     found_family_forms = active_family_forms & matched_forms
     missing_family_forms = active_family_forms - found_family_forms
@@ -359,8 +446,8 @@ def main() -> None:
         group_detail["forms_in_morphoseg"] = len(group_forms & matched_forms)
         group_detail["forms_missing_from_morphoseg"] = len(group_forms - matched_forms)
     family_matched_records = [
-        {**record, "curated_family_bases": family_map[record["normalized_word"]]}
-        for record in matched if record["normalized_word"] in family_map
+        {"assertion": record, "curated_family_bases": family_map[normalize_form(record["segmentation"]["word"])]}
+        for record in matched if normalize_form(record["segmentation"]["word"]) in family_map
     ]
     summary["curated_family_group_count"] = len(family_groups)
     summary["curated_family_unique_forms_total"] = len(all_family_forms)

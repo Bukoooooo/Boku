@@ -70,6 +70,24 @@ class MorphoSegAuditTests(unittest.TestCase):
         self.assertEqual(summary["matched_forms_with_multiple_segmentations"], 0)
         self.assertEqual(summary["matched_forms_with_case_only_segmentation_variants"], 1)
 
+
+    def test_curated_family_map_is_limited_to_active_boku_forms(self):
+        import json
+        import tempfile
+        from audit_morphoseg_boku_overlap import load_curated_family_map
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "families.json"
+            path.write_text(json.dumps({"groups": [
+                {"base": "beauty", "words": ["beauty", "beautiful", "beautifully"]},
+                {"base": "care", "words": ["care", "careful"]},
+            ]}), encoding="utf-8")
+            family_map, all_forms, groups = load_curated_family_map(
+                path, {"beauty", "beautiful", "care"}
+            )
+        self.assertEqual(set(family_map), {"beauty", "beautiful", "care"})
+        self.assertEqual(len(all_forms), 5)
+        self.assertEqual(groups[0]["forms_in_boku_vocabulary"], 2)
+
     def test_non_boku_words_are_not_exported_as_matched(self):
         rows = {
             "train": [{"word": "unlisted", "segments": ["un", "listed"],

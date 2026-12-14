@@ -96,3 +96,8 @@ The audit now distinguishes clean concordance from mixed-sense cases and reports
 - All 922 review rows are suffix relations; 418 are source-to-target and 504 target-to-source.
 
 The 6,914 "at least one compatible sense" total equals 6,882 clean + 32 mixed. The mixed 32 remain in the private review queue. The category breakdown contains no words or sense locators and is included in the aggregate-only public summary. Decision validation remains valid with 922 pending and zero decisions entered.
+
+
+## Count reconciliation after review-queue refinement
+
+The first diagnostic artifact (run `49288310789`) reported 7,791 target-sense-key rows and 1,067 multi-POS rows. The later queue-building implementation (run [49291758458](https://github.com/Bukoooooo/Boku/actions/runs/49291758458)) is the current authoritative snapshot: it retains all 7,804 exact-edge rows with target sense-key POS and candidate locators, and reports 1,068 rows with multiple candidate-side sense POS values. The 7,791 figure was the earlier mapped-POS subset (6,914 compatible + 877 conflict); the 13 unmapped MorphyNet POS rows are now counted separately while retaining their OEWN sense-key evidence. Use the later run's summary for all current counts.

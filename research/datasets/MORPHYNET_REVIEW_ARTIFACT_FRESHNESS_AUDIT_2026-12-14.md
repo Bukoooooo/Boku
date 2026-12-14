@@ -95,3 +95,12 @@ These category counts are prioritization aids only. They do not establish correc
 ## Superseded first-pass sense-POS counts clarified
 
 The first sense-POS diagnostic (run `49288310789`) counted 7,791 candidate-POS-comparable rows and 1,067 multi-POS rows. The later queue-building implementation in run [49291758458](https://github.com/Bukoooooo/Boku/actions/runs/49291758458) is authoritative for the current review packet: 7,804 exact-edge rows have target sense-key POS and candidate locators, 1,068 have multiple candidate-side POS values, and 13 have unmapped MorphyNet POS. The 7,791 comparable subset remains 6,914 at-least-one-compatible and 877 conflict rows. Use the later artifact for current totals.
+
+
+## Strict shortlist sense-POS impact split published privately (2026-12-14)
+
+A tested exact-edge join compared each of the 97 strict shortlist rows' OEWN-matched MorphyNet relation evidence against the private sense-POS queue. All 97 rows had a matched relation edge; 4 rows across 4 unique candidates had a candidate-side POS conflict, while 93 had no conflict flag. No mixed or unmapped cases occurred in this subset.
+
+The successful workflow [49293167243](https://github.com/Bukoooooo/Boku/actions/runs/49293167243) generated an annotated 97-row private copy, a 93-row no-conflict view, and a 4-row hold view. These three CSVs are included only in the versioned private packet `review-queues/morphynet-family-review-queue-2026-12-14-b070941bb9e2.zip` (19 files; 6,347,892 bytes; SHA-256 `1945beffd20ce326cc86ae5bc406ea5770c5b821058cee57c21e43f02ecf7f46`; publication commit `6bc3e40eea0c7ee5b26e934d99f4b3936253da7a`). Public artifact `16752099463` contains aggregate summaries only and was inspected.
+
+The original 97-row shortlist is unchanged. The 93-row no-conflict view is not an approval list; it still requires linguistic and rights review. No candidate decisions or production imports were made.

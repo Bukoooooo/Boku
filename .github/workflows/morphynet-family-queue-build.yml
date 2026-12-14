@@ -17,6 +17,8 @@ on:
       - "research/datasets/test_publish_private_morphynet_review_queue.py"
       - "research/datasets/audit_oewn_derivation_sense_pos.py"
       - "research/datasets/test_audit_oewn_derivation_sense_pos.py"
+      - "research/datasets/validate_oewn_sense_pos_review_decisions.py"
+      - "research/datasets/test_validate_oewn_sense_pos_review_decisions.py"
       - "vocabulary.json"
       - "word-families.json"
       - ".github/workflows/morphynet-family-queue-build.yml"
@@ -125,6 +127,8 @@ jobs:
         run: |
           python -m unittest discover -s research/datasets -p 'test_audit_oewn_derivation_sense_pos.py' -v
           python research/datasets/audit_oewn_derivation_sense_pos.py --queue dataset-audit/morphynet-family-review-queue.csv --oewn-dir dataset-audit/oewn --summary dataset-audit/oewn-derivation-sense-pos-summary.json --review-queue dataset-audit/oewn-sense-pos-private-review-queue.csv
+          python -m unittest discover -s research/datasets -p 'test_validate_oewn_sense_pos_review_decisions.py' -v
+          python research/datasets/validate_oewn_sense_pos_review_decisions.py --queue dataset-audit/oewn-sense-pos-private-review-queue.csv --decisions dataset-audit/oewn-sense-pos-private-review-queue.csv --summary dataset-audit/oewn-sense-pos-review-validation-summary.json
       - name: Publish raw review materials to private Hugging Face repository
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
@@ -191,6 +195,7 @@ jobs:
             dataset-audit/family-review-priority-shortlist-summary.json
             dataset-audit/family-review-priority-shortlist-definitions-summary.json
             dataset-audit/oewn-derivation-sense-pos-summary.json
+            dataset-audit/oewn-sense-pos-review-validation-summary.json
             research/datasets/family_review_decision_schema.json
           retention-days: 30
           if-no-files-found: error

@@ -118,6 +118,12 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         self.assertEqual(record["private_mirror_version_status"], "modified_or_mixed_not_byte_identical_to_v1_0_or_v1_1")
         self.assertEqual(record["private_mirror_verification"]["files_compared"], 60)
         self.assertEqual(record["private_mirror_verification"]["neither_release_or_modified"], 40)
+        file_status = record["private_mirror_file_level_status"]
+        self.assertEqual(file_status["vocabulary/vocabulary.core.parquet"], "neither_release_or_modified")
+        self.assertEqual(file_status["vocabulary/vocabulary.full.parquet"], "neither_release_or_modified")
+        self.assertEqual(file_status["word_families/word_families.core.parquet"], "neither_release_or_modified")
+        self.assertEqual(file_status["word_families/word_families.full.parquet"], "v1.1_only")
+        self.assertIn("not a clean release snapshot", record["private_mirror_verification_note"])
 
     def test_morphoseg_processed_source_identity_is_correct(self):
         record = self.data["datasets"]["MorphoSeg-English"]

@@ -55,7 +55,7 @@ class FamilyReviewDefinitionEnrichmentTests(unittest.TestCase):
                 writer.writeheader()
                 writer.writerow({
                     "family_base": "act", "candidate_word": "acceptability",
-                    "oewn_pos_values": "n", "linguabase_familiarity_rank": "20",
+                    "oewn_pos_values": "v", "linguabase_familiarity_rank": "20",
                 })
                 writer.writerow({
                     "family_base": "act", "candidate_word": "activeness",
@@ -83,6 +83,15 @@ class FamilyReviewDefinitionEnrichmentTests(unittest.TestCase):
             self.assertEqual(rows[0]["candidate_word"], "activeness")
             self.assertEqual(rows[0]["review_priority_order"], "1")
             self.assertEqual(rows[1]["candidate_word"], "acceptability")
+            self.assertEqual(rows[1]["oewn_candidate_definition_selection_status"], "pos_fallback_no_exact_match")
+            self.assertEqual(rows[1]["oewn_candidate_available_pos_values"], "n")
+            fallback_context = json.loads(rows[1]["oewn_candidate_definitions"])
+            self.assertEqual(fallback_context[0]["selection_status"], "pos_fallback_no_exact_match")
+            self.assertEqual(fallback_context[0]["preferred_pos_values"], ["v"])
+            self.assertEqual(fallback_context[0]["available_lemma_pos_values"], ["n"])
+            self.assertEqual(summary["candidate_pos_fallback_rows"], 1)
+            self.assertEqual(summary["candidate_no_definition_rows"], 0)
+            self.assertIn("explicitly labelled fallback", summary["candidate_pos_selection_policy"])
             self.assertEqual(rows[0]["oewn_matched_anchor_words"], "act")
             candidate_context = json.loads(rows[0]["oewn_candidate_definitions"])
             anchor_context = json.loads(rows[0]["oewn_matched_anchor_definitions"])

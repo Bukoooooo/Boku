@@ -129,3 +129,21 @@ Sources:
 - PanLex assimilation principles: https://dev.panlex.org/assimilation-principle/
 - PanLex source registration and per-source permission metadata: https://dev.panlex.org/source-registration/
 - Long Now Foundation's 2017 PanLex overview: https://longnow.org/ideas/panlex/
+
+
+## CogNet v2 direct-evidence lineage and output-field limits (2026-12-14)
+
+A closer reading of the published CogNet paper adds an important distinction to the source-chain review:
+
+- The paper says Etymological WordNet (EWN) supplied 94,832 cross-lingual etymological relations. It describes EWN as automatically mined from the 2013 English Wiktionary version.
+- CogNet also separately reused Wiktionary etymological entries and expanded the etymological evidence set from about 95,000 EWN relations to about 673,000 total relations, described as a six-fold increase. EWN and the additional Wiktionary evidence therefore share an underlying source family; they are not two independent confirmations.
+- The paper's output tuple is (meaningID, word1, language1, word2, language2, evidence). Its evidence field classifies a pair as direct etymological, direct with transitivity, or indirect. The field does not identify whether the direct evidence came from EWN or the separately harvested Wiktionary material, nor does it preserve the underlying Wiktionary page/revision, UKC component, PanLex source ID or individual evidence record.
+- The paper reports that 29.3% of CogNet v2 pairs use direct etymological evidence alone and 50.1% belong to the transitive closure of that strict subset. The remaining indirect-evidence pairs can include borrowings and other pairs that are not historically related. These are dataset-level proportions, not a way to identify which individual records are in each upstream source partition.
+
+**Boku interpretation:** CogNet's evidence label is a method/evidence-class field, not a source-provenance field. It cannot support row-level rights partitioning or isolate EWN-derived records from Wiktionary-derived records. Because EWN itself is Wiktionary-derived and CogNet separately uses additional Wiktionary etymology, agreement between those evidence routes is not independent corroboration. Keep the full CogNet-influenced MorphyNet lineage rights-review pending until the original build materials or author clarification provide a reliable source map.
+
+The archived Etymological Wordnet 2013 package is commonly identified by secondary catalogue/README records as CC BY-SA 3.0, but the exact archive's own licence/readme was not directly verified in this review. Treat that version-specific licence attribution as a provisional lead, not a confirmed licence conclusion. The paper's source description and Wiktionary lineage are established; the exact archive and licence notice remain to be recovered.
+
+Primary research evidence: Batsuren et al., *A large and evolving cognate database*, especially Sections 6 and 10, https://link.springer.com/article/10.1007/s10579-021-09544-6. EWN's own paper describes its source as Wiktionary: de Melo, *Etymological Wordnet: Tracing the History of Words*, https://aclanthology.org/L14-1063/. The candidate 2013 archive is https://archive.org/download/etymwn-20130208/etymwn-20130208.zip.
+
+No licence status changed. No source partition was cleared, and no production data changed.

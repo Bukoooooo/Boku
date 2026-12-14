@@ -272,6 +272,17 @@ jobs:
           print(f"Downloaded OEWN synset shards: {counts}")
           if total == 0:
               raise SystemExit("No OEWN synset shards were downloaded; sense-gloss evidence would be incomplete.")
+          import json
+          sample = next((p for pattern in patterns for p in sorted(output.glob(pattern))), None)
+          if sample:
+              data = json.loads(sample.read_text(encoding="utf-8"))
+              if data:
+                  key = next(iter(data))
+                  value = data[key]
+                  print(f"Synset sample: file={sample.name}; id={key}; fields={list(value) if isinstance(value, dict) else type(value).__name__}")
+                  if isinstance(value, dict):
+                      print(f"Synset definition sample: {value.get('definition', value.get('gloss', ''))}")
+                      print(f"Synset examples sample: {value.get('examples', [])[:2] if isinstance(value.get('examples', []), list) else value.get('examples', [])}")
           PY
       - name: Cross-check compact review shortlist against OEWN
         run: |

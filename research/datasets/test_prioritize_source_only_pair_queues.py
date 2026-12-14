@@ -18,14 +18,16 @@ class SourceOnlyPriorityQueueTests(unittest.TestCase):
             root = Path(tmp)
             edb = root / "edb.csv"
             self.write_csv(edb, [
-                "candidate_term", "known_anchor", "morphynet_pair_status",
+                "candidate_term", "candidate_term_shape", "known_anchor", "morphynet_pair_status",
                 "anchor_status", "anchor_family_bases", "reltype",
                 "term_id", "related_term_id", "source_license", "source_url", "source_citation",
                 "relation_direction",
             ], [
-                {"candidate_term": "active", "known_anchor": "act", "morphynet_pair_status": "etymology_db_only_vs_morphynet", "anchor_status": "curated_family_anchor", "anchor_family_bases": "act", "reltype": "has_prefix_with_root", "term_id": "1", "related_term_id": "2", "source_license": "CC BY-SA 3.0", "source_url": "edb", "source_citation": "cite", "relation_direction": "term_to_related"},
+                {"candidate_term": "active", "candidate_term_shape": "single_token", "known_anchor": "act", "morphynet_pair_status": "etymology_db_only_vs_morphynet", "anchor_status": "curated_family_anchor", "anchor_family_bases": "act", "reltype": "has_prefix_with_root", "term_id": "1", "related_term_id": "2", "source_license": "CC BY-SA 3.0", "source_url": "edb", "source_citation": "cite", "relation_direction": "term_to_related"},
                 {"candidate_term": "active", "known_anchor": "act", "morphynet_pair_status": "etymology_db_only_vs_morphynet", "anchor_status": "curated_family_anchor", "anchor_family_bases": "act", "reltype": "has_prefix_with_root", "term_id": "3", "related_term_id": "4", "source_license": "CC BY-SA 3.0", "source_url": "edb", "source_citation": "cite", "relation_direction": "related_to_term"},
-                {"candidate_term": "scientist", "known_anchor": "science", "morphynet_pair_status": "etymology_db_only_vs_morphynet", "anchor_status": "vocabulary_only_anchor", "anchor_family_bases": "", "reltype": "has_suffix_with_root", "term_id": "5", "related_term_id": "6", "source_license": "CC BY-SA 3.0", "source_url": "edb", "source_citation": "cite", "relation_direction": "term_to_related"},
+                {"candidate_term": "scientist", "candidate_term_shape": "single_token", "known_anchor": "science", "morphynet_pair_status": "etymology_db_only_vs_morphynet", "anchor_status": "vocabulary_only_anchor", "anchor_family_bases": "", "reltype": "has_suffix_with_root", "term_id": "5", "related_term_id": "6", "source_license": "CC BY-SA 3.0", "source_url": "edb", "source_citation": "cite", "relation_direction": "term_to_related"},
+                {"candidate_term": "-preneur", "candidate_term_shape": "affix_or_bound_form", "known_anchor": "entrepreneur", "morphynet_pair_status": "etymology_db_only_vs_morphynet", "anchor_status": "curated_family_anchor", "anchor_family_bases": "entrepreneur", "reltype": "back-formation_from", "term_id": "7", "related_term_id": "8", "source_license": "CC BY-SA 3.0", "source_url": "edb", "source_citation": "cite", "relation_direction": "related_to_term"},
+                {"candidate_term": "act of", "candidate_term_shape": "multiword", "known_anchor": "act", "morphynet_pair_status": "etymology_db_only_vs_morphynet", "anchor_status": "curated_family_anchor", "anchor_family_bases": "act", "reltype": "compound_of", "term_id": "9", "related_term_id": "10", "source_license": "CC BY-SA 3.0", "source_url": "edb", "source_citation": "cite", "relation_direction": "term_to_related"},
             ])
 
             morphynet = root / "morphynet.csv"
@@ -49,11 +51,16 @@ class SourceOnlyPriorityQueueTests(unittest.TestCase):
             with (out / "morphynet-only-pair-priority.csv").open(encoding="utf-8", newline="") as handle:
                 morphynet_rows = list(csv.DictReader(handle))
 
-            self.assertEqual(summary["etymology_db_only"]["unique_source_only_candidate_anchor_pairs"], 2)
-            self.assertEqual(summary["etymology_db_only"]["input_relation_rows_for_status"], 3)
+            self.assertEqual(summary["etymology_db_only"]["unique_source_only_candidate_anchor_pairs"], 4)
+            self.assertEqual(summary["etymology_db_only"]["input_relation_rows_for_status"], 5)
             self.assertEqual(edb_rows[0]["priority_rank"], "1")
             self.assertEqual(edb_rows[0]["source_record_count"], "2")
             self.assertEqual(edb_rows[1]["priority_rank"], "2")
+            bound = next(row for row in edb_rows if row["candidate_words"] == "-preneur")
+            self.assertEqual(bound["priority_rank"], "3")
+            self.assertEqual(bound["priority_band"], "curated_family_bound_form_review")
+            multiword = next(row for row in edb_rows if row["candidate_words"] == "act of")
+            self.assertEqual(multiword["priority_rank"], "5")
             self.assertEqual(summary["morphynet_only"]["unique_source_only_candidate_anchor_pairs"], 3)
             self.assertEqual(morphynet_rows[0]["priority_rank"], "2")
             self.assertEqual(morphynet_rows[0]["morphology_status"], "flagged_for_review")

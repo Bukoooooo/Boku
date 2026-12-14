@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from rank_morphynet_candidates import crosscheck_morphynet_relations, inspect_oewn_schema, load_oewn_derivation_pairs, load_oewn_pos_map, load_oewn_words, rank_candidates
+from rank_morphynet_candidates import build_family_group_index_from_relations, crosscheck_morphynet_relations, inspect_oewn_schema, load_oewn_derivation_pairs, load_oewn_pos_map, load_oewn_words, rank_candidates
 
 
 class CandidateRankingTests(unittest.TestCase):
@@ -18,6 +18,55 @@ class CandidateRankingTests(unittest.TestCase):
             self.assertEqual(summary["files_inspected"], 1)
             self.assertEqual(summary["possible_pos_field_names"], {})
             self.assertFalse(summary["raw_lexical_values_emitted"])
+
+    def test_family_group_index_keeps_relation_evidence_scoped_to_each_group(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            queue = root / "queue.csv"
+            fields = [
+                "source_word", "target_word", "candidate_word", "candidate_pos",
+                "anchor_family_bases", "review_status", "source_pos", "target_pos",
+                "affix_type", "morpheme", "relation_direction", "anchor_status",
+                "known_anchor", "morphology_review_flag", "morphology_review_note",
+            ]
+            with queue.open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=fields)
+                writer.writeheader()
+                writer.writerow({
+                    "source_word": "act", "target_word": "react", "candidate_word": "react",
+                    "candidate_pos": "N", "anchor_family_bases": "act",
+                    "review_status": "new_vocabulary_candidate_review",
+                    "source_pos": "V", "target_pos": "N", "affix_type": "prefix",
+                    "morpheme": "re", "relation_direction": "source_to_target",
+                    "anchor_status": "curated_family_anchor", "known_anchor": "act",
+                    "morphology_review_flag": "no_common_inflection_pattern_flag",
+                    "morphology_review_note": "No common pattern detected",
+                })
+                writer.writerow({
+                    "source_word": "science", "target_word": "react", "candidate_word": "react",
+                    "candidate_pos": "V", "anchor_family_bases": "science",
+                    "review_status": "new_vocabulary_candidate_review",
+                    "source_pos": "V", "target_pos": "V", "affix_type": "prefix",
+                    "morpheme": "re", "relation_direction": "source_to_target",
+                    "anchor_status": "curated_family_anchor", "known_anchor": "science",
+                    "morphology_review_flag": "possible_inflection",
+                    "morphology_review_note": "Potential grammatical form",
+                })
+            output = root / "group-index.csv"
+            summary = build_family_group_index_from_relations(
+                queue, {"react": {"n"}}, {("act", "react")}, output
+            )
+            with output.open(encoding="utf-8", newline="") as handle:
+                rows = {r["family_base"]: r for r in csv.DictReader(handle)}
+            self.assertEqual(summary["candidate_family_memberships"], 2)
+            self.assertEqual(rows["act"]["candidate_pos_values"], "N")
+            self.assertEqual(rows["act"]["oewn_pos_status"], "match")
+            self.assertEqual(rows["act"]["oewn_derivation_curated_family_match"], "yes")
+            self.assertEqual(rows["science"]["candidate_pos_values"], "V")
+            self.assertEqual(rows["science"]["oewn_pos_status"], "mismatch")
+            self.assertEqual(rows["science"]["oewn_derivation_curated_family_match"], "no")
+            self.assertIn('"morpheme": "re"', rows["act"]["morphynet_relation_evidence"])
+
 
     def test_oewn_derivation_crosscheck_marks_same_and_reverse_edges(self):
         with tempfile.TemporaryDirectory() as tmp:

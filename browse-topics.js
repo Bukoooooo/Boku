@@ -166,6 +166,7 @@
  document.getElementById('tabReading').addEventListener('click',()=>document.body.classList.remove('browse-view-active','mobile-browse-active'));
 
  }else{
+ const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
  let currentBrowsePage=0;
  let activeLetter='';
  const BROWSE_PAGE_SIZE=30;

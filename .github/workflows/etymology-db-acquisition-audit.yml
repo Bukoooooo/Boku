@@ -124,10 +124,13 @@ jobs:
           lines = [
               "## Etymology-DB / MorphyNet pair overlap",
               f"- MorphyNet unique undirected pairs: {s['morphynet_unique_undirected_pairs']:,}",
-              f"- Etymology-DB affixal pairs: {s['affixal_morphology']['etymology_db_unique_pairs']:,}; shared: {s['affixal_morphology']['shared_undirected_pairs_with_morphynet']:,}",
-              f"- Etymology-DB word-formation pairs: {s['word_formation']['etymology_db_unique_pairs']:,}; shared: {s['word_formation']['shared_undirected_pairs_with_morphynet']:,}",
+              f"- Etymology-DB affix-component edges (not lexical base pairs): {s['affix_component_relations']['unique_component_edges']:,}",
+              f"- Etymology-DB lexeme-derivation pairs: {s['lexeme_derivation_pairs']['etymology_db_unique_pairs']:,}; shared with MorphyNet: {s['lexeme_derivation_pairs']['shared_undirected_pairs_with_morphynet']:,}",
+              f"- Etymology-DB word-formation pairs: {s['word_formation']['etymology_db_unique_pairs']:,}; shared with MorphyNet: {s['word_formation']['shared_undirected_pairs_with_morphynet']:,}",
               f"- Etymology-DB ambiguous derived_from pairs: {s['derived_from_requires_review']['etymology_db_unique_pairs']:,}; shared: {s['derived_from_requires_review']['shared_undirected_pairs_with_morphynet']:,}",
-              "- Pair overlap is redundancy/coverage, not independent corroboration.",
+              f"- Ambiguous derived_from pairs: {s['derived_from_requires_review']['etymology_db_unique_pairs']:,}",
+              f"- All comparable lexical pairs: {s['all_comparable_lexical_pairs']['etymology_db_unique_pairs']:,}; shared: {s['all_comparable_lexical_pairs']['shared_undirected_pairs_with_morphynet']:,}",
+              "- Pair overlap is redundancy/coverage, not independent corroboration."
           ]
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
               out.write("\n".join(lines) + "\n")

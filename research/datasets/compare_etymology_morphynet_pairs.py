@@ -30,7 +30,7 @@ def compare_pairs(etymology_path: Path, morphynet_path: Path, codes_path: Path) 
 
     morphynet_pairs = set()
     with morphynet_path.open(encoding="utf-8-sig", newline="") as handle:
-        reader = csv.reader(handle, delimiter="\\t")
+        reader = csv.reader(handle, delimiter="\t")
         for row in reader:
             if len(row) != 6:
                 continue

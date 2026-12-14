@@ -135,6 +135,7 @@ def main():
         "fixie_license": zenodo.get("license_id"),
         "fixie_file_count": zenodo["file_count"],
         "fixie_files_with_checksums": sum(bool(x.get("checksum")) for x in zenodo["files"]),
+        "fixie_files": zenodo["files"],
         "cognet_archive_commit": cognet["archive_commit"],
         "cognet_archive_blob_sha": cognet["archive_blob_sha"],
         "cognet_archive_size_bytes": cognet["archive_size_bytes"],

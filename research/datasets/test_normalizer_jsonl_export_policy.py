@@ -54,10 +54,16 @@ class JsonlExportPolicyTests(unittest.TestCase):
     def test_unreviewed_sources_do_not_emit_aggregate_fingerprints(self):
         self.assertFalse(aggregate_fingerprint_allowed("catvar", "family_candidate"))
         self.assertFalse(aggregate_fingerprint_allowed("unknown_dataset", "derivation"))
-        self.assertTrue(aggregate_fingerprint_allowed("morphynet", "derivation"))
+        self.assertFalse(aggregate_fingerprint_allowed("morphynet", "derivation"))
+        self.assertFalse(aggregate_fingerprint_allowed("unimorph", "derivation"))
         self.assertTrue(aggregate_fingerprint_allowed("unimorph", "inflection"))
         self.assertTrue(aggregate_fingerprint_allowed("linguabase", "family_candidate"))
         self.assertTrue(aggregate_fingerprint_allowed("open_english_wordnet", "semantic_relation"))
+
+    def test_cognet_tainted_derivations_are_local_research_only(self):
+        for dataset_id in ("morphynet", "unimorph"):
+            self.assertTrue(jsonl_export_allowed(dataset_id, "derivation"))
+            self.assertFalse(aggregate_fingerprint_allowed(dataset_id, "derivation"))
 
     def test_malformed_inputs_are_rejected_without_exceptions(self):
         for dataset_id, assertion_kind in (

@@ -236,6 +236,17 @@ test('desktop Browse keeps the original full WordCards and Previous/Next paginat
   assert.ok(document.querySelector('#prevPage') && document.querySelector('#nextPage'), 'original Previous/Next controls should remain');
   assert.ok(document.querySelector('#pageInfo').textContent.startsWith('Page '), 'original page indicator should remain');
   assert.equal(document.querySelector('#wordList .browse-selectable-word'), null, 'desktop Browse should not be replaced with compact rows');
+  const alphabet = document.querySelector('#browseAlphabet');
+  assert.equal(alphabet.querySelectorAll('[data-browse-letter]').length, 27, 'desktop Browse should show All and A–Z navigation');
+  const letter = [...alphabet.querySelectorAll('[data-browse-letter]')].find(button => button.dataset.browseLetter && !button.disabled);
+  assert.ok(letter, 'at least one letter should be available');
+  const selectedLetter = letter.dataset.browseLetter;
+  letter.click();
+  const visibleWords = [...document.querySelectorAll('#wordList .word-card .word')].map(node => node.textContent.trim().toLocaleUpperCase());
+  assert.ok(visibleWords.length > 0 && visibleWords.every(word => word.startsWith(selectedLetter)), 'letter filter should only show matching WordCards');
+  assert.ok(alphabet.querySelector('[data-browse-letter="'+selectedLetter+'"]').classList.contains('active'), 'selected letter should be visibly active');
+  alphabet.querySelector('[data-browse-letter=""]').click();
+  assert.ok([...document.querySelectorAll('#wordList .word-card')].length > 0, 'All should restore the unfiltered WordCards');
   dom.window.close();
 });
 

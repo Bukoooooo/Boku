@@ -2091,3 +2091,8 @@ The active priority has changed from manual word-family investigations to system
 
 - Completed per-dataset attribution strings and CC BY-SA 3.0 licence URIs in `data/research/dataset_source_manifest_2026-12-12.json`.
 - Overall dataset-integration progress is now 50%. MorphoSeg row-level parsing and complete Fixie/MorphoSeg-to-Boku joins remain outstanding.
+
+
+## 2026-12-14: MorphoSeg pinned Parquet audit pipeline
+
+Prepared the first executable MorphoSeg-to-Boku row-level audit. Pinned the dataset to Hugging Face commit `b09130939d0e3fa453e50e80617f9383a0e6fd29`; schema and three declared split hashes are checked before parsing. Added a research-only script, unit tests, and a separate GitHub Actions workflow. The audit preserves original segmentation records and exports Boku-matched rows plus competing analyses without inferring derivational parentage. The extra unlisted `val` split is excluded. CI execution and generated metrics are pending; no production data or `main` changes.

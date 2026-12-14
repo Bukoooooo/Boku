@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import requests
 from huggingface_hub import HfApi, hf_hub_download
-from oewn_vocabulary_impact import compare_boku_entries, load_boku_vocabulary_words
+from oewn_vocabulary_impact import (compare_boku_entries, compare_boku_synsets, load_boku_vocabulary_words)
 
 HF_REPO="Gwizdo/Boku-Datasets"
 HF_REVISION="7251b0194967b607fb8126efce2d09b7c068e7ca"
@@ -135,6 +135,7 @@ def main():
     vocabulary_data=json.loads(Path("vocabulary.json").read_text(encoding="utf-8"))
     boku_words=load_boku_vocabulary_words(vocabulary_data)
     boku_vocabulary_impact=compare_boku_entries(boku_words,official_entries,private_entries)
+    boku_synset_impact=compare_boku_synsets(boku_words,official_entries,private_entries,official_synsets,private_synsets)
     matched=sum(x["private_match_found"] for x in report_files)
     official_names={Path(n).name for n in official_paths}
     private_names=set(private_by_name)
@@ -157,6 +158,7 @@ def main():
       "global_entry_comparison":global_entry_comparison,
       "global_synset_comparison":global_synset_comparison,
       "boku_vocabulary_entry_impact":boku_vocabulary_impact,
+      "boku_vocabulary_synset_impact":boku_synset_impact,
       "file_comparisons":report_files,
       "raw_lexical_forms_or_synset_identifiers_exported":False,
       "interpretation":"Exact file hashes and in-memory top-level key/canonical record comparisons are used to assess release identity. No lexical forms or synset identifiers are emitted."
@@ -173,7 +175,8 @@ def main():
       f"- Official/private synset keys: {official_synset_keys:,} / {len(private_synsets):,}",
       f"- Global entry comparison: {json.dumps(global_entry_comparison,sort_keys=True)}",
       f"- Global synset comparison: {json.dumps(global_synset_comparison,sort_keys=True)}",
-      f"- Boku vocabulary entry impact: {json.dumps(boku_vocabulary_impact,sort_keys=True)}","","## Per-file comparison","",
+      f"- Boku vocabulary entry impact: {json.dumps(boku_vocabulary_impact,sort_keys=True)}",
+      f"- Boku vocabulary synset impact: {json.dumps(boku_synset_impact,sort_keys=True)}","","## Per-file comparison","",
       "| File | Type | Exact hash | Official keys | Private keys | Shared keys | Payload matches | Payload differences |",
       "|---|---|---:|---:|---:|---:|---:|---:|"]
     for x in report_files:

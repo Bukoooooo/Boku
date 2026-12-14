@@ -20,7 +20,7 @@ class MorphyNetQueueTests(unittest.TestCase):
                 encoding="utf-8",
             )
             output = root / "queue.csv"
-            counts = build_queue(source, {"teach", "care"}, output)
+            counts = build_queue(source, {"teach", "care"}, set(), output)
             with output.open(encoding="utf-8", newline="") as handle:
                 rows = list(csv.DictReader(handle))
             self.assertEqual(len(rows), 2)

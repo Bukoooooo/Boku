@@ -180,15 +180,24 @@ with open(getfile(path), encoding="utf-8", errors="replace", newline="") as h:
                 sets["morphynet"].update((a, b))
                 relations["morphynet"].add((a, b))
 
-# Open English WordNet: entries-* JSON keys are headwords; synset JSON is not used as word forms.
-for letter in "0abcdefghijklmnopqrstuvwxyz":
-    path = f"Open-English-WordNet/entries-{letter}.json"
-    try:
-        obj = read_json(path)
-    except Exception:
-        continue
-    if isinstance(obj, dict):
-        sets["open_english_wordnet"].update(norm(x) for x in obj if norm(x))
+# Open English WordNet: use the exact entries-* files recorded by the
+# immutable structural audit. Do not guess shard names or silently suppress
+# missing/corrupt files, which would make coverage look smaller than it is.
+wordnet_entry_paths = sorted(
+    item["path"] for item in audit_metadata.get("data_file_inspections", [])
+    if item.get("path", "").startswith("Open-English-WordNet/entries-")
+    and item.get("path", "").endswith(".json")
+)
+if not wordnet_entry_paths:
+    raise SystemExit(
+        "The structural audit lists no Open English WordNet entries-* JSON files; "
+        "refusing to report a misleading zero-coverage result."
+    )
+for path in wordnet_entry_paths:
+    obj = read_json(path)
+    if not isinstance(obj, dict):
+        raise SystemExit(f"Expected an entries-* JSON object in {path}.")
+    sets["open_english_wordnet"].update(norm(x) for x in obj if norm(x))
 
 # UniMorph: eng (lemma, form, feature bundle), derivations and segmentation exports.
 path = "UniMorph/eng-master/eng"

@@ -76,7 +76,7 @@ class SourceManifestTests(unittest.TestCase):
 
     def test_morphynet_cognet_enrichment_dependency_is_recorded(self):
         source=next(x for x in self.data["sources"] if x["id"]=="morphynet")
-        dependency="CogNet (derivation-enrichment evidence; exact release used by MorphyNet is not pinned)"
+        dependency="CogNet v2.0 (strong historical candidate for MorphyNet derivation enrichment; exact build-input release not proven)"
         self.assertIn(dependency,source["upstream_data_dependencies"])
         source["upstream_data_dependencies"].remove(dependency)
         self.assertTrue(any("CogNet derivation-enrichment dependency" in x for x in validate_manifest(self.data)))

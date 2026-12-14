@@ -122,28 +122,35 @@ def aggregate(db, counters, excluded_sources, excluded_assertion_kinds):
         GROUP BY r.edge_id HAVING record_count>payload_count
     )""").fetchone()[0])
     duplicate_payload_by_dataset={}
-    for dataset_id,record_count,payload_count,edge_count in db.execute("""
-        SELECT dataset_id,COUNT(*),COUNT(DISTINCT source_file || '|' || source_record_hash),
-               COUNT(DISTINCT edge_id)
-        FROM edge_records GROUP BY dataset_id ORDER BY dataset_id
+    for dataset_id,record_count,payload_count,duplicate_excess,edge_count in db.execute("""
+        SELECT dataset_id,SUM(record_count),SUM(payload_count),
+               SUM(record_count-payload_count),COUNT(*)
+        FROM (
+            SELECT dataset_id,edge_id,COUNT(*) AS record_count,
+                   COUNT(DISTINCT source_file || '|' || source_record_hash) AS payload_count
+            FROM edge_records GROUP BY dataset_id,edge_id
+        ) GROUP BY dataset_id ORDER BY dataset_id
     """):
-        # The grouping above is an overview of row/payload diversity. Exact
-        # duplicate counts are calculated within edge + dataset + source file.
         duplicate_payload_by_dataset[dataset_id]={
             "source_record_count":int(record_count),
-            "distinct_file_payload_count":int(payload_count),
+            "distinct_edge_payload_count":int(payload_count),
+            "duplicate_payload_record_excess":int(duplicate_excess),
             "edges_with_records":int(edge_count),
         }
     duplicate_payload_by_source_file={}
-    for dataset_id,source_file,record_count,payload_count,edge_count in db.execute("""
-        SELECT dataset_id,source_file,COUNT(*),COUNT(DISTINCT source_record_hash),
-               COUNT(DISTINCT edge_id)
-        FROM edge_records GROUP BY dataset_id,source_file ORDER BY dataset_id,source_file
+    for dataset_id,source_file,record_count,payload_count,duplicate_excess,edge_count in db.execute("""
+        SELECT dataset_id,source_file,SUM(record_count),SUM(payload_count),
+               SUM(record_count-payload_count),COUNT(*)
+        FROM (
+            SELECT dataset_id,source_file,edge_id,COUNT(*) AS record_count,
+                   COUNT(DISTINCT source_record_hash) AS payload_count
+            FROM edge_records GROUP BY dataset_id,source_file,edge_id
+        ) GROUP BY dataset_id,source_file ORDER BY dataset_id,source_file
     """):
         duplicate_payload_by_source_file[dataset_id+"|"+source_file]={
             "source_record_count":int(record_count),
             "distinct_payload_count":int(payload_count),
-            "duplicate_payload_record_excess":int(record_count-payload_count),
+            "duplicate_payload_record_excess":int(duplicate_excess),
             "edges_with_records":int(edge_count),
         }
     duplicate_payload_by_edge_source={}

@@ -63,7 +63,7 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         cognet = record["upstream_dependencies"]["CogNet"]
         self.assertEqual(cognet["license"], "CC BY-NC-SA 4.0")
         self.assertFalse(cognet["row_level_source_flag_available"])
-        self.assertIn("Do not include", record["public_distribution_gate"])
+        self.assertIn("Do not import", record["public_distribution_gate"])
 
     def test_fixie_version_and_published_schema_are_pinned(self):
         record = self.data["datasets"]["English-Morpheme-Segmentation"]

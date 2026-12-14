@@ -39,7 +39,7 @@ test('Vocabulary Topics explicitly renders when its tab is selected', () => {
 });
 
 test('Browse selection styling is driven by the persistent selection Set', () => {
-  assert.match(browseTopics, /const selected=window\.BokuBrowseBridge\.collectionSelection\.has\(button\.dataset\.collectionSelect\);[\s\S]*?row\.classList\.toggle\('is-selected',selected\)/);
+  assert.match(browseTopics, /const selected=window\.BokuBrowseBridge\.collectionSelection\.has\(input\.dataset\.collectionSelect\);[\s\S]*?row\.classList\.toggle\('is-selected',selected\)/);
 });
 
 

@@ -52,8 +52,8 @@ The manifest now validates the exact repository commits and file identities that
 
 ## Validation
 
-- Manifest validation after Linguabase modified/mixed status and exact release pins: [GitHub Actions run 49258685008](https://github.com/Bukoooooo/Boku/actions/runs/49258685008)
+- Manifest validation after Fixie exact commit and byte-match pins: [GitHub Actions run 49259767832](https://github.com/Bukoooooo/Boku/actions/runs/49259767832)
 - MorphoSeg private mirror byte verification: [GitHub Actions run 49254299079](https://github.com/Bukoooooo/Boku/actions/runs/49254299079)
-- Source-license register tests after Fixie and Linguabase provenance updates: [GitHub Actions run 49258734404](https://github.com/Bukoooooo/Boku/actions/runs/49258734404)
+- Source-license register tests after Fixie and Linguabase provenance updates: [GitHub Actions run 49259802920](https://github.com/Bukoooooo/Boku/actions/runs/49259802920)
 - Result: manifest and rights gates passed; all 27 manifest regression tests and all 8 source-license register tests passed.
 - Branch: `research/dataset-integration-2026-12-12`

@@ -106,7 +106,7 @@ def audit_rows(
     all_forms = set()
     matched_forms = set()
     matched_records = []
-    per_word_analyses = collections.defaultdict(set)
+    per_word_analyses = collections.defaultdict(lambda: collections.defaultdict(set))
     segment_count_distribution = collections.Counter()
     segment_pos_counts = collections.Counter()
     segment_role_counts = collections.Counter()
@@ -138,7 +138,11 @@ def audit_rows(
             key = normalize_form(word)
             all_forms.add(key)
             analysis_key = json.dumps(segments, ensure_ascii=False, separators=(",", ":"))
-            per_word_analyses[key].add(analysis_key)
+            normalized_analysis_key = json.dumps(
+                [normalize_form(segment) for segment in segments],
+                ensure_ascii=False, separators=(",", ":")
+            )
+            per_word_analyses[key][normalized_analysis_key].add(analysis_key)
             exact_key = (key, analysis_key)
             if exact_key in seen_exact:
                 exact_duplicate_rows += 1
@@ -181,14 +185,30 @@ def audit_rows(
                 })
 
     ambiguous = []
+    case_variants = []
     for key, analyses in sorted(per_word_analyses.items()):
-        if len(analyses) > 1 and key in boku_words:
+        if key not in boku_words:
+            continue
+        if len(analyses) > 1:
             ambiguous.append({
                 "normalized_word": key,
-                "analyses": [json.loads(value) for value in sorted(analyses)],
+                "analyses": [
+                    [json.loads(raw) for raw in sorted(raw_variants)]
+                    for _, raw_variants in sorted(analyses.items())
+                ],
                 "analysis_count": len(analyses),
                 "review_status": "needs_review",
-                "warning": "Sense context is not available to resolve competing analyses.",
+                "warning": "Structurally distinct segmentations remain unresolved without sense context.",
+            })
+        elif len(next(iter(analyses.values()))) > 1:
+            case_variants.append({
+                "normalized_word": key,
+                "raw_variants": [
+                    json.loads(raw) for raw in sorted(next(iter(analyses.values())))
+                ],
+                "normalized_segmentation": json.loads(next(iter(analyses))),
+                "review_status": "case_variant_not_structural_ambiguity",
+                "warning": "Only capitalization differs; these rows are not distinct morphological analyses.",
             })
 
     summary = {
@@ -212,6 +232,7 @@ def audit_rows(
         "matched_source_rows": len(matched_records),
         "matched_distinct_word_forms": len(matched_forms),
         "matched_forms_with_multiple_segmentations": len(ambiguous),
+        "matched_forms_with_case_only_segmentation_variants": len(case_variants),
         "exact_duplicate_word_segmentation_rows": exact_duplicate_rows,
         "malformed_rows": malformed_rows,
         "segment_count_distribution": dict(sorted(segment_count_distribution.items())),
@@ -241,7 +262,7 @@ def audit_rows(
             "main_branch_modified": False,
         },
     }
-    return summary, matched_records, ambiguous
+    return summary, matched_records, ambiguous, case_variants
 
 
 def write_jsonl_gz(path: pathlib.Path, records: list[dict]) -> None:
@@ -288,13 +309,14 @@ def main() -> None:
         rows_by_split[split] = table.to_pylist()
 
     vocabulary = load_boku_vocabulary(args.vocabulary)
-    summary, matched, ambiguous = audit_rows(rows_by_split, vocabulary, hashes)
+    summary, matched, ambiguous, case_variants = audit_rows(rows_by_split, vocabulary, hashes)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     (args.output_dir / "morphoseg_boku_overlap_summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     write_jsonl_gz(args.output_dir / "morphoseg_boku_matched_segmentations.jsonl.gz", matched)
     write_jsonl_gz(args.output_dir / "morphoseg_boku_ambiguous_segmentations.jsonl.gz", ambiguous)
+    write_jsonl_gz(args.output_dir / "morphoseg_boku_case_variants.jsonl.gz", case_variants)
     print(json.dumps({
         "status": summary["status"],
         "total_source_rows": summary["total_source_rows"],
@@ -303,6 +325,7 @@ def main() -> None:
         "boku_forms_not_found": summary["boku_forms_not_found"],
         "matched_source_rows": summary["matched_source_rows"],
         "ambiguous_matched_forms": summary["matched_forms_with_multiple_segmentations"],
+        "case_only_variant_forms": summary["matched_forms_with_case_only_segmentation_variants"],
         "output_dir": str(args.output_dir),
     }, indent=2))
 

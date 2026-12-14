@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import pyarrow.parquet as pq
 from huggingface_hub import HfApi, hf_hub_download
+from morphoseg_split_policy import CURRENT_SPLITS, HISTORICAL_SPLITS, split_partition
 
 REPO = "Gwizdo/Boku-Datasets"
 REVISION = "7251b0194967b607fb8126efce2d09b7c068e7ca"
@@ -71,12 +72,12 @@ files = api.list_repo_files(repo_id=REPO, repo_type="dataset",
                             revision=REVISION, token=TOKEN)
 morpho = [path for path in files if "morphoseg" in path.casefold()]
 val_paths = [path for path in morpho
-             if re.search(r"(^|[/_-])val([._-]|$)", path.casefold())
-             and path.casefold().endswith(".parquet")]
+             if Path(path).name in HISTORICAL_SPLITS]
+split_names = ("train", "validation", "test")
 split_paths = {
     name: next((path for path in morpho
-                if re.search(rf"/{name}-[^/]+\.parquet$", path.casefold())), None)
-    for name in ("train", "validation", "test")
+                if Path(path).name == filename), None)
+    for name, filename in zip(split_names, CURRENT_SPLITS)
 }
 readme_path = next((path for path in morpho if Path(path).name.casefold()=="readme.md"),None)
 tracked_paths = [p for p in [*split_paths.values(),*val_paths,readme_path] if p]
@@ -214,6 +215,8 @@ report = {
     "generated_at_utc": datetime.now(timezone.utc).isoformat(),
     "source_revision": REVISION, "morphoseg_files": sorted(morpho),
     "official_splits": split_paths, "extra_val_candidates": len(val_paths),
+    "split_policy": {"current_splits": list(CURRENT_SPLITS), "historical_splits": list(HISTORICAL_SPLITS),
+                     "historical_val_in_current_union": False},
     "file_history": file_history, "readme_mentions": readme_mentions,
     "file_results": results, "raw_lexical_rows_exported": False,
     "interpretation": "File metadata, hashes, schemas and exact row-hash overlap counts only. "

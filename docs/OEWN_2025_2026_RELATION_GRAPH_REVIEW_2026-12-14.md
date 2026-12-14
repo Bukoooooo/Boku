@@ -53,7 +53,14 @@ The sense-level target-resolution audit found:
 
 In 2025, the loader therefore adds 6,625 inverse `is_exemplified_by` sense edges. In 2026, these targets are synsets, and the OEWN loader explicitly does not add a backlink from a synset to a sense. The 2026 source also contains 53 more forward `exemplifies` edges.
 
-This explains the major shift: the 2025 expanded graph includes 6,625 generated inverse edges that the 2026 representation no longer generates. It is not accurate to describe the headline -6,547 as 6,547 deleted lexical relations. The relation endpoint changed from sense-level to synset-level, and that change alters inverse-edge expansion. The 6,625 affected links still require semantic review to confirm that the target-level change preserves the intended meaning.
+This explains the major shift: the 2025 expanded graph includes 6,625 generated inverse edges that the 2026 representation no longer generates. It is not accurate to describe the headline -6,547 as 6,547 deleted lexical relations. The relation endpoint changed from sense-level to synset-level, and that change alters inverse-edge expansion.
+
+A source-sense overlap audit strengthens this conclusion:
+- All 4,329 2025 source senses carrying `exemplifies` remain present in 2026; there are 53 additional 2026 source senses.
+- Every one of the 4,329 shared source senses has a changed `exemplifies` target set; none retains an identical target set.
+- Within Boku vocabulary, all 512 shared source senses remain present, with 10 additional 2026 source senses. All 512 shared source senses have changed target sets. The Boku source-sense target count changes from 613 to 623.
+
+Together with the target-resolution audit, this is strong evidence of a systematic endpoint migration, not random record churn. The 6,625 affected links still require semantic review to confirm that the target-level change preserves the intended meaning.
 
 Other stored sense relation changes are comparatively small: `derivation` -22, `agent` -2, `also` -6, `event` -3, `pertainym` -1, and `result` -1; `exemplifies` increases by 53. Synset source edges increase by 24.
 
@@ -78,7 +85,7 @@ These are impact counts for relations touching synsets or senses linked to Boku 
 
 ## Safety and validation
 
-- Eight unit tests cover separate sense/synset edges, inverse expansion, sense-to-synset `exemplifies`, duplicate targets, non-relation metadata and malformed targets.
+- Nine unit tests cover separate sense/synset edges, inverse expansion, sense-to-synset `exemplifies`, duplicate targets, non-relation metadata and malformed targets.
 - The final comparison workflow passed, including tests and the release-total assertions.
 - The output artifact contains aggregate counts and SHA-256 edge locators only. It does not publish lexical forms or raw record identifiers.
 - No raw dataset files were added to the public repository.
@@ -86,12 +93,11 @@ These are impact counts for relations touching synsets or senses linked to Boku 
 
 ## Workflow and artifact
 
-- Successful final run: https://github.com/Bukoooooo/Boku/actions/runs/49241265365
-- Aggregate-only artifact: https://github.com/Bukoooooo/Boku/actions/runs/49241265365/artifacts/16728528687
+- Successful final run: https://github.com/Bukoooooo/Boku/actions/runs/49241486582
+- Aggregate-only artifact: https://github.com/Bukoooooo/Boku/actions/runs/49241265365/artifacts/16729691137
 
 ## Next review tasks
 
 1. Create a private, hash-locator-only queue for the 6,625 sense-to-synset `exemplifies` endpoint changes, including Boku-linked examples.
-2. Compare source-sense overlap and target resolution to distinguish endpoint migration from genuinely changed relation coverage.
-3. Review the Boku-linked hypernym and similar-edge changes, prioritizing POS consistency and relation validity.
-4. Keep 2025 as the reference until semantic review and licensing/attribution checks are complete.
+2. Review the Boku-linked hypernym and similar-edge changes, prioritizing POS consistency and relation validity.
+3. Keep 2025 as the reference until semantic review and licensing/attribution checks are complete.

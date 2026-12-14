@@ -30,7 +30,7 @@ FIXIE_WARNING = "Fixie segmentation is derived from MorphyNet; not independent c
 
 
 def norm(value: str | None) -> str:
-    return re.sub(r"\\s+", " ", (value or "").strip().casefold())
+    return re.sub(r"\s+", " ", (value or "").strip().casefold())
 
 
 def load_words(path: Path) -> set[str]:
@@ -101,7 +101,7 @@ def build_queue(source: Path, known_words: set[str], output: Path) -> dict:
                     counts["duplicate_candidate_rows"] += 1
                     continue
                 seen.add(key)
-                multiword = bool(re.search(r"\\s", candidate_norm))
+                multiword = bool(re.search(r"\s", candidate_norm))
                 status = "manual_review_multiword" if multiword else "candidate_review_required"
                 writer.writerow({
                     "source_word": source_word,

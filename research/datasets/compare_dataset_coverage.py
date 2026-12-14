@@ -139,6 +139,22 @@ for split in HISTORICAL_SPLITS:
     sets["morphoseg_historical_val"].update(historical_words)
 
 morphoseg_split_overlaps = pairwise_set_overlaps(morphoseg_split_sets)
+historical_val_name = HISTORICAL_SPLITS[0]
+current_train_name = CURRENT_SPLITS[0]
+historical_train_overlap = len(
+    morphoseg_split_sets.get(historical_val_name, set())
+    & morphoseg_split_sets.get(current_train_name, set())
+)
+morphoseg_split_integrity = {
+    "canonical_splits": list(CURRENT_SPLITS),
+    "historical_split": historical_val_name,
+    "historical_val_train_shared_unique_words": historical_train_overlap,
+    "warning": (
+        "Historical val is not interchangeable with the current validation split. "
+        "Keep it in its own bucket; its word overlap with current train is measured "
+        "separately and must not be used as a clean holdout."
+    ),
+}
 
 # MorphyNet: headerless base/derived/POS/affix/type rows.
 path = "MorphyNet/MorphyNet/eng.derivational.v1.tsv"
@@ -220,11 +236,19 @@ relation_comparison = compare_relation_sets(
     relations.get("unimorph_derivation", set()),
 )
 relation_comparison["dataset_pair"] = "MorphyNet vs UniMorph English derivations"
-relation_comparison["lineage_warning"] = (
-    "The near-total pair overlap and identical unique-word cardinality indicate strong "
-    "redundancy. Treat these as non-independent evidence until upstream provenance is "
-    "verified; do not add their counts together."
-)
+if (relation_comparison["right_only_directed_pairs"] == 0
+        and relation_comparison["shared_directed_pairs"] == relation_comparison["right_unique_directed_pairs"]):
+    relation_comparison["lineage_warning"] = (
+        f"Every UniMorph directed pair is present in MorphyNet; MorphyNet has "
+        f"{relation_comparison['left_only_directed_pairs']:,} additional unique directed "
+        "pair(s). Treat these exports as non-independent evidence and never add their "
+        "counts together."
+    )
+else:
+    relation_comparison["lineage_warning"] = (
+        "The derivation exports overlap strongly but are not identical. Keep them "
+        "non-independent until upstream provenance and the differing pairs are reviewed."
+    )
 relation_comparison["linguabase_note"] = (
     "Linguabase relatives include broad etymological kin; lexical coverage is measured "
     "separately and relation-pair matching remains deferred to a streaming validator."
@@ -239,6 +263,7 @@ report = {
     "top_pairwise_word_overlaps": pairwise[:30],
     "relation_comparison": relation_comparison,
     "morphoseg_split_pairwise_overlaps": morphoseg_split_overlaps,
+    "morphoseg_split_integrity": morphoseg_split_integrity,
     "source_license_and_lineage_controls": license_summary,
     "catvar_cluster_counts": cluster_counts,
     "unavailable": {
@@ -266,7 +291,8 @@ lines += ["", "## Relation-pair comparison", "", json.dumps(relation_comparison,
           "|---|---|---:|---:|"]
 for x in morphoseg_split_overlaps:
     lines.append(f"| {x['set_a']} | {x['set_b']} | {x['intersection']:,} | {x['jaccard_pct']}% |")
-lines += ["", "## Source licensing and lineage controls", "",
+lines += ["", json.dumps(morphoseg_split_integrity, indent=2), "",
+          "## Source licensing and lineage controls", "",
           json.dumps(license_summary, indent=2, ensure_ascii=False),
           "", "## Known data gap", "", report["unavailable"]["etymology_db"], "",
           "This report measures lexical overlap, not semantic equivalence or relation correctness. Dataset lineage and relation types must be reviewed before merging."]

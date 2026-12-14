@@ -13,10 +13,10 @@ class MorphyNetQueueTests(unittest.TestCase):
             root = Path(tmp)
             source = root / "source.tsv"
             source.write_text(
-                "teach\\tteacher\\tV\\tN\\ter\\tsuffix\\n"
-                "teacher\\tteachers\\tN\\tN\\ts\\tsuffix\\n"
-                "bad\\trow\\tV\\n"
-                "care\\tcareful\\tN\\tJ\\tful\\tsuffix\\n",
+                "teach\tteacher\tV\tN\ter\tsuffix\n"
+                "teacher\tteachers\tN\tN\ts\tsuffix\n"
+                "bad\trow\tV\n"
+                "care\tcareful\tN\tJ\tful\tsuffix\n",
                 encoding="utf-8",
             )
             output = root / "queue.csv"

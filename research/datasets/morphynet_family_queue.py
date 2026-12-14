@@ -54,7 +54,22 @@ def load_families(path: Path) -> set[str]:
     }
 
 
-def build_queue(source: Path, known_words: set[str], family_words: set[str], output: Path) -> dict:
+def load_family_map(path: Path) -> dict[str, list[str]]:
+    with path.open(encoding="utf-8") as handle:
+        data = json.load(handle)
+    mapping = {}
+    for group in data.get("groups", []):
+        base = norm(group.get("base"))
+        if not base:
+            continue
+        for word in group.get("words", []):
+            key = norm(word)
+            if key:
+                mapping.setdefault(key, set()).add(base)
+    return {word: sorted(bases) for word, bases in mapping.items()}
+
+
+def build_queue(source: Path, known_words: set[str], family_words: set[str], family_map: dict[str, list[str]], output: Path) -> dict:
     counts: Counter[str] = Counter()
     seen = set()
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -67,7 +82,7 @@ def build_queue(source: Path, known_words: set[str], family_words: set[str], out
             "morpheme", "affix_type", "candidate_word", "known_anchor",
             "relation_direction", "review_status", "source_name",
             "source_license", "source_url", "source_citation",
-            "anchor_status", "lineage_warning",
+            "anchor_status", "anchor_family_bases", "lineage_warning",
         ]
         writer = csv.DictWriter(dst, fieldnames=fields)
         writer.writeheader()
@@ -118,6 +133,7 @@ def build_queue(source: Path, known_words: set[str], family_words: set[str], out
                     "candidate_word": candidate,
                     "known_anchor": anchor,
                     "anchor_status": "curated_family_anchor" if norm(anchor) in family_words else "vocabulary_only_anchor",
+                    "anchor_family_bases": ";".join(family_map.get(norm(anchor), [])),
                     "relation_direction": direction,
                     "review_status": status,
                     "source_name": SOURCE_NAME,
@@ -152,6 +168,7 @@ def build_candidate_index(queue_path: Path, index_path: Path) -> dict:
                 "directions": set(),
                 "anchors": set(),
                 "anchor_statuses": set(),
+                "family_bases": set(),
                 "relation_count": 0,
             })
             item["statuses"].add(row["review_status"])
@@ -161,11 +178,12 @@ def build_candidate_index(queue_path: Path, index_path: Path) -> dict:
             item["directions"].add(row["relation_direction"])
             item["anchors"].add(row["known_anchor"])
             item["anchor_statuses"].add(row.get("anchor_status", "unknown_anchor_status"))
+            item["family_bases"].update(x for x in row.get("anchor_family_bases", "").split(";") if x)
             item["relation_count"] += 1
     fields = [
         "candidate_word", "review_status", "relation_count", "known_anchor_count",
         "source_pos_values", "target_pos_values", "affix_types", "relation_directions",
-        "anchor_statuses", "source_name", "source_license", "source_url", "source_citation",
+        "anchor_statuses", "curated_family_bases", "source_name", "source_license", "source_url", "source_citation",
     ]
     index_path.parent.mkdir(parents=True, exist_ok=True)
     with index_path.open("w", encoding="utf-8", newline="") as handle:
@@ -189,6 +207,7 @@ def build_candidate_index(queue_path: Path, index_path: Path) -> dict:
                 "affix_types": ";".join(sorted(item["affix_types"])),
                 "relation_directions": ";".join(sorted(item["directions"])),
                 "anchor_statuses": ";".join(sorted(item["anchor_statuses"])),
+                "curated_family_bases": ";".join(sorted(item["family_bases"])),
                 "source_name": SOURCE_NAME,
                 "source_license": SOURCE_LICENSE,
                 "source_url": SOURCE_URL,
@@ -204,13 +223,17 @@ def build_candidate_index(queue_path: Path, index_path: Path) -> dict:
             status = "new_vocabulary_candidate_review"
         unique_counts[status] += 1
     anchor_type_counts = Counter()
+    family_group_counts = Counter()
     for item in grouped.values():
         for anchor_status in item["anchor_statuses"]:
             anchor_type_counts[anchor_status] += 1
+        for base in item["family_bases"]:
+            family_group_counts[base] += 1
     return {
         "unique_candidate_words": len(grouped),
         "unique_candidates_by_status": dict(sorted(unique_counts.items())),
         "unique_candidates_by_anchor_type": dict(sorted(anchor_type_counts.items())),
+        "curated_family_group_candidate_counts": dict(sorted(family_group_counts.items())),
     }
 
 
@@ -225,9 +248,10 @@ def main() -> None:
     parser.add_argument("--index", type=Path, default=Path("dataset-audit/morphynet-unique-candidate-index.csv"))
     args = parser.parse_args()
     vocabulary_words = load_words(args.vocabulary)
-    family_words = load_families(args.families)
+    family_map = load_family_map(args.families)
+    family_words = set(family_map)
     known = vocabulary_words | family_words
-    counts = build_queue(args.source, known, family_words, args.output)
+    counts = build_queue(args.source, known, family_words, family_map, args.output)
     index_summary = build_candidate_index(args.output, args.index)
     summary = {
         "source": SOURCE_NAME,

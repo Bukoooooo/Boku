@@ -1156,3 +1156,12 @@ This establishes a historically available CMU-bearing package candidate that pre
 Evidence: [syllpos pinned generator](https://github.com/mewo2/syllpos/blob/768ded57432b8f1724fa42f7b851b73bcfbf7456/generate.py), [syllpos pinned commit metadata](https://api.github.com/repos/mewo2/syllpos/commits/768ded57432b8f1724fa42f7b851b73bcfbf7456), [PyPI pronouncing 0.1.2](https://pypi.org/project/pronouncing/0.1.2/), and [pronouncing release history](https://pronouncing.readthedocs.io/en/latest/history.html).
 
 No rights status changed. No raw corpus payload, private lexical record, production vocabulary, main branch, merge, rebase or deployment changed.
+
+
+## CogNet historical Wiktionary licence-version and evidence-granularity milestone (2026-12-14)
+
+The CogNet v2 rights chain was refined using the published paper and official Wikimedia/Creative Commons transition materials. The paper attributes 94,832 cross-lingual etymological relations to Etymological WordNet, mined from 2013 English Wiktionary, and says additional Wiktionary etymological evidence expands the pool to about 673,000. Its output evidence field is a class label (direct, transitive-direct, indirect), not row-level source provenance. EWN and the additional Wiktionary route are therefore not independent evidence streams, and CogNet output cannot partition rights by EWN/Wiktionary page or PanLex source ID.
+
+Wikimedia's transition took effect 2023-06-29 for new edits, while older revisions remain CC BY-SA 3.0. The 2013 EWN and 2021 CogNet source dates predate the transition; today's CC BY-SA 4.0 Wiktionary policy must not be applied retroactively. Exact page revisions, external material, EWN archive notice and historical UKC/PanLex source mapping remain open. Updated the CogNet report, compatibility review, LIC-15, feature map, final gate audit, root notices and this progress log. No rights state changed and no production data changed.
+
+Latest verified branch isolation at this update: main was 690b40e196b734f2d7d7e34cca622d4a6ea731f6 and remained unchanged by these documentation commits. The research branch remains divergent; no merge, rebase, deployment or production import occurred. Overall progress remains 80%; the ten automated research gates remain passed, while human review, rights/distribution clearance and owner decisions remain open.

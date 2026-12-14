@@ -12,7 +12,7 @@ from pathlib import Path
 from audit_etymology_db import LEXEME_DERIVATION_RELATIONS, load_codes
 from morphynet_family_queue import build_queue, load_families, load_family_map, load_words, norm
 
-ETYMLOGY_COMMIT = "35bf42b83b5911e7778e3ed0d0837dc9d12537f9"
+ETYMOLOGY_COMMIT = "35bf42b83b5911e7778e3ed0d0837dc9d12537f9"
 MORPHYNET_REVISION = "7251b0194967b607fb8126efce2d09b7c068e7ca"
 
 

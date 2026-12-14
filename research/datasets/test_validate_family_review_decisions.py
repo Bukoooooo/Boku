@@ -59,6 +59,41 @@ class FamilyDecisionValidationTests(unittest.TestCase):
             summary = validate_decisions(decisions, group)
             self.assertGreater(summary["error_count"], 0)
 
+    def test_candidate_must_belong_to_the_selected_family(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            group = root / "groups.csv"
+            self.write_csv(group, [{"family_base": "act", "candidate_word": "action"}])
+            decisions = root / "decisions.csv"
+            self.write_csv(decisions, [{
+                "family_base": "act", "candidate_word": "react",
+                "review_decision": "accept_derivational", "accepted_family_base": "act",
+                "decision_evidence": "Derivative relation", "reviewer_notes": "",
+                "override_inflection_flag": "false", "morphology_review_flags": "",
+                "oewn_pos_status": "match", "reviewed_by": "tester",
+                "reviewed_at": "2026-12-14T02:00:00Z",
+            }])
+            summary = validate_decisions(decisions, group)
+            self.assertGreater(summary["error_count"], 0)
+
+    def test_multiword_candidate_cannot_be_accepted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            group = root / "groups.csv"
+            self.write_csv(group, [{"family_base": "act", "candidate_word": "act of"}])
+            decisions = root / "decisions.csv"
+            self.write_csv(decisions, [{
+                "family_base": "act", "candidate_word": "act of",
+                "review_decision": "accept_derivational", "accepted_family_base": "act",
+                "decision_evidence": "Claimed derivation", "reviewer_notes": "",
+                "override_inflection_flag": "false", "morphology_review_flags": "",
+                "oewn_pos_status": "match", "reviewed_by": "tester",
+                "reviewed_at": "2026-12-14T02:00:00Z",
+            }])
+            summary = validate_decisions(decisions, group)
+            self.assertGreater(summary["error_count"], 0)
+
+
     def test_unknown_family_and_missing_decision_are_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

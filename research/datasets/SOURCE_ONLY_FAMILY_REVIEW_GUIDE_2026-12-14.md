@@ -100,3 +100,15 @@ The one remaining partial-POS headword-only row is `believing`: MorphyNet suppli
 The latest audit artifact also contains `top-oewn-family-review-pack.csv`, a focused 32-row template. It includes only direct OEWN relation evidence to either the known anchor or curated family base, plus a full POS match. It retains synset context and all blank human-decision fields. In the verified run, the pack contains 13 anchor-pair priority rows and 19 family-base priority rows, covering 23 curated family bases. No decisions are filled.
 
 Use this file for the first review pass; use the 221-row file when broader lower-priority review is needed. The focused pack is still not an approved patch and must not be imported automatically. See [workflow #49210450269](https://github.com/Bukoooooo/Boku/actions/runs/49210450269).
+
+
+## Linguabase core familiarity signal
+
+The latest artifact adds Linguabase core v1.1 metadata to the 221-row evidence packet. It matches 96 of 216 unique candidate words and 100 review rows:
+- Etymology-DB: 7 of 65 rows have a core match.
+- MorphyNet: 93 of 156 rows have a core match.
+- The focused top-32 pack has 30 core matches; `acceptation` and `informatory` are the two without a core match.
+
+This is a weak editorial/familiarity signal, not a correctness or learner-level label. A core match does not prove a word is common, standard, derivational, or suitable; absence from core does not prove a word is invalid. Preserve the CC0 1.0 source attribution and version metadata.
+
+The enriched 221-row file is `source-only-family-review-evidence-with-linguabase.csv`; the focused 32-row pack also carries the same metadata.

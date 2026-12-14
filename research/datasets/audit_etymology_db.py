@@ -15,8 +15,9 @@ from morphynet_family_queue import load_family_map, load_words, norm
 SOURCE_NAME = "Etymology-DB"
 SOURCE_LICENSE = "CC BY-SA 3.0"
 SOURCE_URL = "https://github.com/droher/etymology-db"
-SOURCE_COMMIT = "35bf42b"
-SOURCE_VERSION = "generated 2023-12-05"
+SOURCE_ASSET_URL = "https://github.com/droher/etymology-db/releases/download/2023-12/etymology.csv.gz"
+SOURCE_COMMIT = "35bf42b83b5911e7778e3ed0d0837dc9d12537f9"
+SOURCE_VERSION = "generated 2023-12-05; GitHub release tag 2023-12"
 SOURCE_CITATION = "Droher, etymology-db (2023-12-05 snapshot); multilingual etymology relations parsed from Wiktionary."
 LINEAGE_WARNING = (
     "Wiktionary-derived source. MorphyNet also derives from English Wiktionary, "
@@ -221,6 +222,7 @@ def audit_etymology_db(
                     "source_name": SOURCE_NAME,
                     "source_license": SOURCE_LICENSE,
                     "source_url": SOURCE_URL,
+                    "source_asset_url": SOURCE_ASSET_URL,
                     "source_commit": SOURCE_COMMIT,
                     "source_version": SOURCE_VERSION,
                     "source_citation": SOURCE_CITATION,
@@ -231,6 +233,7 @@ def audit_etymology_db(
         "source_name": SOURCE_NAME,
         "source_license": SOURCE_LICENSE,
         "source_url": SOURCE_URL,
+        "source_asset_url": SOURCE_ASSET_URL,
         "source_commit": SOURCE_COMMIT,
         "source_version": SOURCE_VERSION,
         "source_sha256": sha256_file(source),

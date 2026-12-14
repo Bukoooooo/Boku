@@ -177,5 +177,46 @@ class VerifyPrivateBatchesTests(unittest.TestCase):
                 verify_batch_directory(directory)
 
 
+    def test_review_group_hash_is_preserved_and_matches_source_queue(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            records = [item(1), item(2)]
+            records[0]["review_group_hash"] = "a" * 64
+            records[1]["review_group_hash"] = "a" * 64
+            directory = self.make_directory(root, records)
+            queue = root / "queue.json"
+            queue.write_text(json.dumps(records), encoding="utf-8")
+            report = verify_batch_directory(directory, queue)
+            self.assertTrue(report["verified"])
+            self.assertTrue(report["source_queue_exact_match"])
+
+    def test_tampered_review_group_hash_is_rejected_against_source_queue(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            records = [item(1)]
+            records[0]["review_group_hash"] = "a" * 64
+            directory = self.make_directory(root, records)
+            queue = root / "queue.json"
+            queue.write_text(json.dumps(records), encoding="utf-8")
+            path = directory / "batch-0001.jsonl"
+            record = json.loads(path.read_text().splitlines()[0])
+            record["review_group_hash"] = "b" * 64
+            path.write_text(json.dumps(record) + "\\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "exactly match original"):
+                verify_batch_directory(directory, queue)
+
+    def test_invalid_review_group_hash_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            records = [item(1)]
+            records[0]["review_group_hash"] = "a" * 64
+            directory = self.make_directory(Path(tmp), records)
+            path = directory / "batch-0001.jsonl"
+            record = json.loads(path.read_text().splitlines()[0])
+            record["review_group_hash"] = "not-a-hash"
+            path.write_text(json.dumps(record) + "\\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "review-group digest"):
+                verify_batch_directory(directory)
+
+
 if __name__ == "__main__":
     unittest.main()

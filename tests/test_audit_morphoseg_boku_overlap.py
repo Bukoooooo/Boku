@@ -140,6 +140,23 @@ class MorphoSegAuditTests(unittest.TestCase):
         self.assertEqual(review_queue, [])
         self.assertFalse(summary["lineage"]["independent_confirmation"])
 
+
+    def test_underscore_tokens_are_preserved_without_inferred_subboundaries(self):
+        from audit_morphoseg_boku_overlap import make_segmentation_assertion
+        row = {
+            "word": "action",
+            "segments": ["act_ion"],
+            "segment_roles": None,
+            "segment_pos": ["Base"],
+            "original_segments": ["act_ion"],
+            "source": "wiki_morph",
+            "subcategory": None,
+        }
+        assertion = make_segmentation_assertion("train", 99, row, "b" * 64)
+        self.assertEqual(len(assertion["segmentation"]["segments"]), 1)
+        self.assertEqual(assertion["segmentation"]["segments"][0]["surface"], "act_ion")
+        self.assertTrue(any("Underscore-bearing" in note for note in assertion["review_notes"]))
+
     def test_non_boku_words_are_not_exported_as_matched(self):
         rows = {
             "train": [{"word": "unlisted", "segments": ["un", "listed"],

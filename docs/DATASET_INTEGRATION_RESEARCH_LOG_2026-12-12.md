@@ -1074,3 +1074,7 @@ The LiveLanguage catalogue's English UKC Lexicon record created/updated 2023-04-
 ## CogNet v2 PanLex count discrepancy (2026-12-14)
 
 The CogNet v2 paper gives about 500,000 additional PanLex words in Section 5 but about 800,000 in Section 10, without explaining the difference. This may reflect different processing stages or an editorial inconsistency; the exact PanLex contribution cannot be stated from the paper alone. Updated LIC-15, the CogNet v2 rights report and the root notices to preserve this discrepancy.
+
+## PanLex licence-layer reconciliation (2026-12-14)
+
+PanLex's current database-level page says CC BY-NC-SA 4.0 and requires written permission for commercial use. The 2014 paper says snapshots were offered under CC0 1.0 but warns source-level rights may limit reuse; current assimilation principles also describe CC0 for assimilated facts; the source registry records per-source permissions. These may be distinct layers. The exact CogNet v2 PanLex snapshot/source IDs are not pinned, so LIC-15 must resolve the applicable terms rather than assuming one licence for all facts.

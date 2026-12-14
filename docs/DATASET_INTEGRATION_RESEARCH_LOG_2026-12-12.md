@@ -1066,3 +1066,7 @@ The paper's Table 3 reports 200,365 English derivation entries and its text repo
 ## CogNet v2 upstream source-chain review (2026-12-14)
 
 The CogNet v2 paper identifies UKC and PanLex as input lexical databases and states that about 500,000 additional words were retrieved from PanLex. It also uses Etymological WordNet and Wiktionary as direct etymological evidence. PanLex's official database licence is CC BY-NC-SA 4.0 and commercial use requires written permission. UKC is built from human-curated wordnets and Wiktionary-derived wordnets; the current UKC acknowledgement page lists many component resources. CogNet output evidence labels do not identify per-record source resources. Exact historical UKC/PanLex snapshots and source-to-record mapping remain unknown. Added `docs/COGNET_V2_UPSTREAM_SOURCE_RIGHTS_REVIEW_2026-12-14.md` and open action LIC-15.
+
+## UKC 2023 licence/provenance cross-check (2026-12-14)
+
+The LiveLanguage catalogue's English UKC Lexicon record created/updated 2023-04-17 declares CC BY-NC-SA and lists Wiktionary 2022.01, CogNet 2.1, MorphyNet 2.0, Princeton WordNet 2.1, KinDiv and UniMet as provenance. The UKC homepage says fine-grained provenance for words, concepts and relations began in October 2023. This later release is not the historical UKC snapshot used by CogNet v2 and must not be used as a proxy. The 2021 UKC source version, licence and source mapping remain unknown under LIC-15.

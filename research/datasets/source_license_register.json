@@ -58,7 +58,8 @@
       "evidence": "Mirrored README specifies the Zenodo source, CC BY-SA 3.0, and attribution to both the Zenodo release and downstream repository.",
       "conditions": [
         "Credit the original Zenodo release and processed repository.",
-        "Share adapted versions under CC BY-SA 3.0."
+        "Share adapted versions under CC BY-SA 3.0.",
+        "MorphoSeg and MorphyNet both trace to Wiktionary-derived material; treat them as related provenance, not independent validation, until record-level source overlap is assessed."
       ],
       "integration_status": "review_required"
     },
@@ -73,7 +74,8 @@
         "Credit the underlying Wiktionary source as required.",
         "Share adapted versions under CC BY-SA 3.0."
       ],
-      "integration_status": "review_required"
+      "integration_status": "review_required",
+      "redundancy_warning": "In the 2026-12-14 private snapshot audit, all 222,638 unique directed pairs in UniMorph's English derivations export were present in MorphyNet; MorphyNet had one additional unique directed pair. Treat as non-independent exports and never add their counts together."
     },
     "Open-English-WordNet": {
       "license": "CC BY 4.0, with underlying Princeton WordNet license terms",
@@ -99,7 +101,7 @@
         "Verify provenance of the derivations export separately from the standard inflection file."
       ],
       "integration_status": "review_required",
-      "redundancy_warning": "The mirrored English derivations file has 225,130 rows and shows near-total relation-pair overlap with MorphyNet. Do not count it as an independent source or add its counts to MorphyNet."
+      "redundancy_warning": "In the 2026-12-14 private snapshot audit, all 222,638 unique directed pairs were present in MorphyNet; MorphyNet had one additional unique directed pair. Treat as non-independent exports and never add their counts together."
     }
   }
 }

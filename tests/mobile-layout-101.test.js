@@ -91,3 +91,17 @@ test('Vocabulary Topics remains available after the Browse rewrite', () => {
   assert.match(browse, /function renderTopics\(\)/);
   assert.match(browse, /document\.getElementById\('tabTopics'\)\.addEventListener\('click',showTopics\)/);
 });
+
+
+test('mobile Browse alphabet stays a compact horizontally swipeable strip', () => {
+  assert.match(html, /#wordToolbar\.toolbar\.separated:not\(\.hidden\)\{[\s\S]*?display:block!important;width:100%/);
+  assert.match(html, /#wordBrowsePanel \.browse-alphabet\{[\s\S]*?flex-flow:row nowrap!important/);
+  assert.match(html, /#wordBrowsePanel \.browse-alphabet\{[\s\S]*?overflow-x:auto!important/);
+  assert.match(html, /#wordBrowsePanel \.browse-alphabet button\{[\s\S]*?flex:0 0 32px!important/);
+  assert.match(html, /#wordBrowsePanel \.browse-alphabet\{[\s\S]*?max-width:100%/);
+});
+
+test('mobile Browse and the full page keep the active theme background while scrolling', () => {
+  assert.match(html, /html,body\.mobile-layout-101-active\{[\s\S]*?background-color:var\(--bg\)!important/);
+  assert.match(html, /body\.mobile-layout-101-active main,[\s\S]*?#wordBrowsePanel\{[\s\S]*?background-color:var\(--bg\)!important/);
+});

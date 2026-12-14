@@ -1,0 +1,38 @@
+name: Audit remaining dataset upstream pin gaps
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/audit_upstream_pin_gaps.py"
+      - ".github/workflows/upstream-pin-gap-audit.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: boku-upstream-pin-gap-audit
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/dataset-integration-2026-12-12
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit public upstream metadata and archive identities
+        run: python research/datasets/audit_upstream_pin_gaps.py
+      - name: Upload aggregate-only pin audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-upstream-pin-gap-audit
+          path: upstream-pin-gap-audit/
+          if-no-files-found: error
+          retention-days: 30

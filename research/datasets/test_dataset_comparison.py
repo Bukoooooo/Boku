@@ -1,7 +1,9 @@
 """Tests for aggregate relation comparison helpers."""
 import unittest
 
-from research.datasets.dataset_comparison import compare_relation_sets, pairwise_set_overlaps
+from research.datasets.dataset_comparison import (
+    compare_annotated_splits, compare_relation_sets, pairwise_set_overlaps,
+)
 
 
 class RelationComparisonTests(unittest.TestCase):
@@ -23,6 +25,24 @@ class RelationComparisonTests(unittest.TestCase):
         self.assertEqual(result["left_unique_directed_pairs"], 1)
         self.assertEqual(result["right_unique_directed_pairs"], 1)
         self.assertEqual(result["shared_directed_pairs"], 1)
+
+    def test_annotation_overlap_distinguishes_same_word_from_same_segmentation(self):
+        left = {
+            "happy": {("hap", "py")},
+            "runner": {("run", "ner")},
+        }
+        right = {
+            "happy": {("hap", "py")},
+            "runner": {("run", "n", "er")},
+            "sad": {("sad",)},
+        }
+        result = compare_annotated_splits("train", left, "validation", right)
+        self.assertEqual(result["shared_words"], 2)
+        self.assertEqual(result["words_with_identical_annotation_sets"], 1)
+        self.assertEqual(result["words_with_different_annotation_sets"], 1)
+        self.assertEqual(result["identical_word_segmentation_pairs"], 1)
+        self.assertEqual(result["annotations_only_in_a"], 1)
+        self.assertEqual(result["annotations_only_in_b"], 2)
 
     def test_pairwise_set_overlaps_are_sorted_and_aggregate_only(self):
         result = pairwise_set_overlaps({

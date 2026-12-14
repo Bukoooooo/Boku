@@ -11,7 +11,8 @@ from huggingface_hub import HfApi, hf_hub_download
 
 REPO = "Gwizdo/Boku-Datasets"
 BRANCH = "research-morphynet-family-review-2026-12-14"
-REVISION_TAG = os.environ.get("GITHUB_SHA", "local")[:12]\nPRIVATE_PATH = f"review-queues/morphynet-family-review-queue-2026-12-14-{REVISION_TAG}.zip"
+REVISION_TAG = os.environ.get("GITHUB_SHA", "local")[:12]
+PRIVATE_PATH = f"review-queues/morphynet-family-review-queue-2026-12-14-{REVISION_TAG}.zip"
 FILES = [
     "dataset-audit/morphynet-family-review-queue.csv",
     "dataset-audit/morphynet-family-review-summary.json",

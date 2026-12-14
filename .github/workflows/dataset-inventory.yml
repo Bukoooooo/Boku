@@ -14,6 +14,7 @@ on:
       - "research/datasets/dataset_audit_summary.py"
       - "research/datasets/dataset_comparison.py"
       - "research/datasets/test_dataset_comparison.py"
+      - "research/datasets/source_license_register.json"
       - "research/datasets/test_dataset_audit_summary.py"
       - ".github/workflows/dataset-inventory.yml"
 

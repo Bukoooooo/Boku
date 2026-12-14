@@ -586,3 +586,20 @@ The initial sense-evidence packet joined the pinned entry shards to 45 companion
 The evidence-ranked queue, sense packet, and tests passed in [workflow #64](https://github.com/Bukoooooo/Boku/actions/runs/49208448174). Artifact ID `16716070696`, SHA-256 `00181a0c8bee4a845a49064fb6f866f36f5ff10b6f889ef91b6f41b56cb3eed5`, contains the ranked 233-row CSV, sense evidence packet, OEWN cross-check, review template, source-only priority queues, and underlying audit metadata. The raw Etymology-DB and OEWN source payloads are not included.
 
 No human decisions have been entered. No automatic import or production change has occurred.
+
+
+## OEWN exact release identity and Boku-scoped 2026 impact (2026-12-14)
+
+The pinned private OEWN mirror is now verified as the exact official 2025-edition JSON archive: 73/73 file hashes match, with 128,009 entry keys and 107,519 synset keys identical. The exact release pin is recorded in `source_license_register.json`; OEWN remains research-only and `review_required`.
+
+The official 2026 edition is a migration candidate, not a drop-in replacement. Its layout has 81 JSON files versus 73 in the 2025 mirror; 72 basenames match but zero file hashes do. Global comparisons find 3,129 changed shared entry payloads and 4,672 changed shared synset payloads, alongside entry/synset additions and removals. The nine new adverb shards replace the former single `adv.all.json` shard.
+
+A Boku-scoped comparison of the 10,927-word vocabulary finds:
+- 10,204 terms with OEWN entries in both releases and 723 with none in either.
+- No entry-key coverage gains or losses for Boku terms.
+- 250 Boku terms with changed entry payloads (251 changed shared entry records).
+- 32 Boku terms with changed linked-synset sets.
+- 1,158 Boku terms linked to at least one changed synset payload.
+- Among shared synsets linked from Boku terms, 1,052 payloads differ; 13 linked synsets are 2026-only and 16 are 2025-only.
+
+These figures are aggregate-only. They do not identify affected words or synsets and do not classify changed fields. The 2025 release remains the verified baseline. A future 2026 upgrade requires Boku-scoped field-level and graph-impact review, plus schema and notice migration. No automatic data changes or production approval follow from this audit.

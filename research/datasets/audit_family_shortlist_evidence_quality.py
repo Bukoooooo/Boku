@@ -47,6 +47,7 @@ def audit(shortlist_path: Path, sense_pos_clean_path: Path) -> dict:
     rows_with_missing_affix_type = 0
     rows_with_missing_pos = 0
     rows_not_in_sense_pos_clean_view = 0
+    candidate_pos_selection_statuses = Counter()
 
     for number, row in enumerate(rows, 2):
         candidate_defs = parse_json_list(row.get("oewn_candidate_definitions", "[]"), "oewn_candidate_definitions", number)
@@ -58,6 +59,9 @@ def audit(shortlist_path: Path, sense_pos_clean_path: Path) -> dict:
             rows_not_in_sense_pos_clean_view += 1
         if candidate_defs:
             rows_with_oewn_candidate_defs += 1
+        candidate_pos_selection_statuses.update([
+            row.get("oewn_candidate_definition_selection_status", "status_not_recorded") or "status_not_recorded"
+        ])
         if any(isinstance(a, dict) and a.get("definitions") for a in anchor_defs):
             rows_with_oewn_anchor_defs += 1
         if base_defs:
@@ -95,6 +99,9 @@ def audit(shortlist_path: Path, sense_pos_clean_path: Path) -> dict:
         "shortlist_rows_not_in_sense_pos_clean_view": rows_not_in_sense_pos_clean_view,
         "oewn_candidate_definition_rows": rows_with_oewn_candidate_defs,
         "oewn_candidate_definition_coverage_pct": pct(rows_with_oewn_candidate_defs),
+        "candidate_definition_pos_selection_status_counts": dict(sorted(candidate_pos_selection_statuses.items())),
+        "candidate_pos_fallback_rows": candidate_pos_selection_statuses.get("pos_fallback_no_exact_match", 0),
+        "candidate_no_definition_rows": candidate_pos_selection_statuses.get("no_definition_found", 0),
         "oewn_matched_anchor_definition_rows": rows_with_oewn_anchor_defs,
         "oewn_matched_anchor_definition_coverage_pct": pct(rows_with_oewn_anchor_defs),
         "oewn_family_base_definition_rows": rows_with_base_defs,

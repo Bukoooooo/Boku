@@ -22,7 +22,7 @@ def norm(value: str | None) -> str:
     return re.sub(r"\s+", " ", (value or "").strip().casefold())
 
 
-def rank_candidates(index_path: Path, core_metadata: dict[str, dict], oewn_pos_map: dict[str, set[str]], oewn_derivation_candidates: set[str], output_path: Path) -> dict:
+def rank_candidates(index_path: Path, core_metadata: dict[str, dict], oewn_pos_map: dict[str, set[str]], oewn_derivation_candidates: dict[str, dict], output_path: Path) -> dict:
     rows = []
     with index_path.open(encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
@@ -31,6 +31,10 @@ def rank_candidates(index_path: Path, core_metadata: dict[str, dict], oewn_pos_m
             in_core = metadata is not None
             oewn_pos = oewn_pos_map.get(word, set())
             in_oewn = word in oewn_pos_map
+            derivation_detail = oewn_derivation_candidates.get(word, {})
+            derivation_anchor_types = set(derivation_detail.get("anchor_types", set()))
+            derivation_family_bases = set(derivation_detail.get("family_bases", set()))
+            derivation_relation_count = int(derivation_detail.get("relation_count", 0))
             candidate_pos = {x for x in row.get("candidate_pos_values", "").split(";") if x}
             pos_map = {"N": {"n"}, "V": {"v"}, "J": {"a", "s"}, "R": {"r"}}
             expected_oewn_pos = set().union(*(pos_map.get(pos, set()) for pos in candidate_pos)) if candidate_pos else set()
@@ -63,7 +67,11 @@ def rank_candidates(index_path: Path, core_metadata: dict[str, dict], oewn_pos_m
             target_pos = {x for x in row.get("target_pos_values", "").split(";") if x}
             row.update({
                 "linguabase_core_match": "yes" if in_core else "no",
-                "oewn_derivation_pair_match": "yes" if word in oewn_derivation_candidates else "no",
+                "oewn_derivation_pair_match": "yes" if derivation_detail else "no",
+                "oewn_derivation_matched_anchor_types": ";".join(sorted(derivation_anchor_types)),
+                "oewn_derivation_matched_family_bases": ";".join(sorted(derivation_family_bases)),
+                "oewn_derivation_matched_relation_count": str(derivation_relation_count),
+                "oewn_derivation_curated_family_match": "yes" if "curated_family_anchor" in derivation_anchor_types else "no",
                 "oewn_headword_match": "yes" if in_oewn else "no",
                 "oewn_pos_values": ";".join(sorted(oewn_pos)),
                 "oewn_pos_status": oewn_pos_status,
@@ -115,6 +123,8 @@ def rank_candidates(index_path: Path, core_metadata: dict[str, dict], oewn_pos_m
     oewn_by_band = Counter(row["priority_band"] for row in rows if row["oewn_headword_match"] == "yes")
     oewn_derivation_matches = sum(row["oewn_derivation_pair_match"] == "yes" for row in rows)
     derivation_matches_by_band = Counter(row["priority_band"] for row in rows if row["oewn_derivation_pair_match"] == "yes")
+    curated_derivation_matches = sum(row["oewn_derivation_curated_family_match"] == "yes" for row in rows)
+    curated_derivation_matches_by_band = Counter(row["priority_band"] for row in rows if row["oewn_derivation_curated_family_match"] == "yes")
     return {
         "unique_candidates_ranked": len(rows),
         "linguabase_core_matches": core_matches,
@@ -124,6 +134,8 @@ def rank_candidates(index_path: Path, core_metadata: dict[str, dict], oewn_pos_m
         "oewn_pos_status_counts": dict(sorted(Counter(row["oewn_pos_status"] for row in rows).items())),
         "oewn_derivation_candidate_matches": oewn_derivation_matches,
         "oewn_derivation_candidate_matches_by_priority_band": dict(sorted(derivation_matches_by_band.items())),
+        "oewn_derivation_curated_family_candidate_matches": curated_derivation_matches,
+        "oewn_derivation_curated_family_matches_by_priority_band": dict(sorted(curated_derivation_matches_by_band.items())),
         "oewn_matches_by_priority_band": dict(sorted(oewn_by_band.items())),
         "priority_band_counts": dict(sorted(bands.items())),
         "priority_policy": {
@@ -310,17 +322,28 @@ def inspect_oewn_schema(directory: Path) -> dict:
 
 
 
-def _matched_candidate_words(queue_path: Path, derivation_pairs: set[tuple[str, str]]) -> set[str]:
-    candidates = set()
+def _matched_candidate_details(queue_path: Path, derivation_pairs: set[tuple[str, str]]) -> dict[str, dict]:
+    details = {}
     with queue_path.open(encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
             source = norm(row.get("source_word", "").replace("_", " "))
             target = norm(row.get("target_word", "").replace("_", " "))
-            if (source, target) in derivation_pairs or (target, source) in derivation_pairs:
-                candidate = norm(row.get("candidate_word", ""))
-                if candidate:
-                    candidates.add(candidate)
-    return candidates
+            if (source, target) not in derivation_pairs and (target, source) not in derivation_pairs:
+                continue
+            candidate = norm(row.get("candidate_word", ""))
+            if not candidate:
+                continue
+            item = details.setdefault(candidate, {
+                "anchor_types": set(),
+                "family_bases": set(),
+                "relation_count": 0,
+            })
+            item["anchor_types"].add(row.get("anchor_status", ""))
+            item["family_bases"].update(
+                base for base in row.get("anchor_family_bases", "").split(";") if base
+            )
+            item["relation_count"] += 1
+    return details
 
 
 def main() -> None:
@@ -361,7 +384,7 @@ def main() -> None:
     )
     summary = rank_candidates(
         args.index, core_metadata, oewn_pos_map,
-        _matched_candidate_words(args.relation_queue, derivation_pairs),
+        _matched_candidate_details(args.relation_queue, derivation_pairs),
         args.output,
     )
     summary["oewn_derivation_source_counts"] = derivation_source_counts

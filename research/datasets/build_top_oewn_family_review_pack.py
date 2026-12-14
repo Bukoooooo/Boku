@@ -12,12 +12,6 @@ QUALIFYING_BANDS = {
     "anchor_pair_relation_and_pos_match",
     "family_base_relation_and_pos_match",
 }
-REVIEW_FIELDS = [
-    "review_decision", "accepted_family_base", "decision_evidence",
-    "reviewer_notes", "override_inflection_flag", "reviewed_by", "reviewed_at",
-]
-
-
 def build_pack(evidence_path: Path, output_path: Path, summary_path: Path) -> dict:
     with evidence_path.open(encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle))

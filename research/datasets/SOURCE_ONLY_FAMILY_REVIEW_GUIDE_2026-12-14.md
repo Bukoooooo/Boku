@@ -2,16 +2,16 @@
 
 ## What to review
 
-Use `source-only-family-review-oewn-priority.csv` from the latest Etymology-DB audit artifact. It contains 238 single-token candidate/anchor pairs linked to an existing curated Boku family base, ordered by OEWN evidence.
+Use `source-only-family-review-oewn-priority.csv` from the latest Etymology-DB audit artifact. It contains 233 single-token candidate/anchor pairs linked to an existing curated Boku family base, ordered by OEWN evidence.
 
 The first 21 rows are the strongest relation-plus-POS review leads:
 - Priority 1: direct OEWN derivation relation to a curated family base and a full POS match.
 - Priority 2: direct OEWN derivation relation to the Boku anchor and a full POS match.
 
 The remaining rows are still available for review but have weaker or incomplete lexical/relation evidence. In particular:
-- Etymology-DB contributes 70 rows, but only 4 candidates have OEWN headwords, none with comparable POS or direct OEWN derivation-pair evidence.
+- Etymology-DB contributes 65 rows, but only 3 candidates have OEWN headwords, none with comparable POS or direct OEWN derivation-pair evidence.
 - MorphyNet contributes 168 rows, with OEWN headword/POS and relation evidence varying by row.
-- Bound forms and multiword candidates are excluded from this compact shortlist and remain in the full source-only queues.
+- Bound forms, multiword candidates, and hyphenated compounds are excluded from this compact shortlist and remain in the full source-only queues.
 
 ## Decision values
 

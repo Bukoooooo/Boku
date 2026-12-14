@@ -119,3 +119,19 @@ Official references:
 **Important limit:** the paper's reported 3% increase in English derivations is a measure of output enrichment, not a measure of the amount or substantiality of CogNet database contents extracted. It cannot be used to conclude that only 3% of CogNet was used, nor to decide whether the database-right threshold is met. The method may also be characterized as inference from evidence rather than an adaptation or extraction of protected database contents. That legal characterization is unresolved.
 
 The legal-code review therefore strengthens the need for qualified review but does not resolve the factual/legal threshold. Do not state that MorphyNet is definitely incompatible or that a violation occurred. LIC-14 remains open.
+
+
+## MorphyNet English version-count reconciliation (2026-12-14)
+
+The 3% English enrichment statistic must not be applied directly to Boku's 225,131-row candidate file. The MorphyNet paper's Table 3 reports 200,365 English derivational entries for the paper's evaluated version. The public GitHub file history shows:
+
+| Snapshot | Date | English derivation data rows |
+|---|---|---:|
+| MorphyNet paper Table 3 version | Published 2021-08-05 | 200,365 |
+| GitHub commit `b4293fb68c540644e3963f03a9f122d00bd00012` | 2021-08-05 | 186,279 |
+| GitHub commit `f6cecb96a8bda785542f1c620462f0f4ca45ba86` ("coverage upgrade on English derivations") | 2021-08-25 | 225,131 |
+| Boku private snapshot inventory | Pinned HF snapshot `7251b0194967b607fb8126efce2d09b7c068e7ca` | 225,131 |
+
+The three public counts are not identical. The later August 25 file matches Boku's row count and remains the strongest upstream candidate, but the paper's 3% figure describes the paper's evaluated version, not necessarily the later coverage-upgraded file. The 38,852-row increase between the August 5 and August 25 GitHub files cannot be attributed to CogNet; the commit message says "coverage upgrade" but does not provide row-level source provenance. The paper's 200,365 count also differs from the August 5 GitHub file's 186,279 rows, so the paper's exact data snapshot is not pinned by that GitHub commit.
+
+Accordingly, the evidence supports only this statement: the paper documents non-zero CogNet-based enrichment for its English MorphyNet version; the later 225,131-row Boku candidate file has no per-row provenance, and its exact CogNet-derived share is unknown. Do not calculate a CogNet-enriched row count from the 3% statistic, and do not assume that only 3% of the later Boku file is affected.

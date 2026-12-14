@@ -34,7 +34,15 @@
       "huggingface_repository": "https://huggingface.co/datasets/rodrigolmirco/english-morpheme-segmentation",
       "upstream_version": "1.0",
       "segmentation_rows": 8740,
-      "affix_sense_rows": 171
+      "affix_sense_rows": 171,
+      "upstream_commit": "fd619a80317b66db947ca4a2b86b62dcb657c1ea",
+      "private_mirror_verification": {
+        "private_revision": "7251b0194967b607fb8126efce2d09b7c068e7ca",
+        "workflow_run_id": 49258928524,
+        "files_compared": 3,
+        "files_matched": 3,
+        "files_mismatched": 0
+      }
     },
     "Etymology-DB": {
       "data_license": "CC BY-SA 3.0",

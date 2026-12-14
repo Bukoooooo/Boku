@@ -1,5 +1,5 @@
 import unittest
-from research.datasets.oewn_private_review_triage import build_triage, endpoint_kind, endpoint_pos
+from research.datasets.oewn_private_review_triage import build_triage, endpoint_kind, endpoint_pos, compare_exemplifies_target_synsets
 
 class PrivateReviewTriageTests(unittest.TestCase):
     def test_endpoint_classification(self):
@@ -27,6 +27,26 @@ class PrivateReviewTriageTests(unittest.TestCase):
         self.assertEqual(result["coverage"]["affected_term_memberships"], 3)
         self.assertFalse(result["privacy"]["contains_lexical_forms"])
         self.assertFalse(result["privacy"]["contains_record_ids"])
+
+    def test_exemplifies_migration_compares_old_sense_synset_to_new_synset(self):
+        rows = [
+            {"relation_type":"exemplifies","graph_level":"sense","change":"removed",
+             "source":{"record_id":"source-1"},
+             "target":{"record_type":"sense","associated_synset":{"record_id":"synset-A"}}},
+            {"relation_type":"exemplifies","graph_level":"sense","change":"added",
+             "source":{"record_id":"source-1"},
+             "target":{"record_type":"synset","record_id":"synset-A"}},
+            {"relation_type":"exemplifies","graph_level":"sense","change":"removed",
+             "source":{"record_id":"source-2"},
+             "target":{"record_type":"sense","associated_synset":{"record_id":"synset-B"}}},
+            {"relation_type":"exemplifies","graph_level":"sense","change":"added",
+             "source":{"record_id":"source-2"},
+             "target":{"record_type":"synset","record_id":"synset-C"}},
+        ]
+        result = compare_exemplifies_target_synsets(rows)
+        self.assertEqual(result["source_senses_with_old_and_new_targets"], 2)
+        self.assertEqual(result["identical_target_synset_sets"], 1)
+        self.assertEqual(result["disjoint_target_synset_sets"], 1)
 
     def test_non_pending_status_is_flagged(self):
         result = build_triage({"review_rows":[

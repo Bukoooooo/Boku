@@ -55,7 +55,16 @@
       "url": "https://ling.fixie.tools/morphology/data",
       "lineage_parent": "morphynet_en_derivational_v1",
       "license_uri": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "attribution": "Fixie Tools (2026), Fixie English Morpheme Segmentation Lexicon v1.0, DOI 10.5281/zenodo.24264741; derived from MorphyNet, Batsuren et al. (2021)."
+      "attribution": "Fixie Tools (2026), Fixie English Morpheme Segmentation Lexicon v1.0, DOI 10.5281/zenodo.24264741; derived from MorphyNet, Batsuren et al. (2021).",
+      "public_dataset_id": "rodrigolmirco/english-morpheme-segmentation",
+      "public_revision": "fd619a80317b66db947ca4a2b86b62dcb657c1ea",
+      "public_revision_file_hash_verified": true,
+      "public_revision_row_count_verified": true,
+      "segmentation_file_sha256_verified_against_uploaded_manifest": true,
+      "segmentation_file_sha256": "b2f0f6213cd735e0472e6fb97d6bd9c89cd3d6a56ba6ab407437775a0fbdf29f",
+      "segmentation_file_rows": 8740,
+      "cross_source_audit_workflow_run_id": 49216074065,
+      "cross_source_overlap_unique_forms": 7566
     },
     {
       "id": "morphoseg_english",
@@ -94,7 +103,11 @@
       ],
       "declared_total_rows": 364153,
       "verified_revision": "b09130939d0e3fa453e50e80617f9383a0e6fd29",
-      "verified_row_counts": {"train": 291315, "validation": 36417, "test": 36421},
+      "verified_row_counts": {
+        "train": 291315,
+        "validation": 36417,
+        "test": 36421
+      },
       "boku_rows_parsed_in_ci": 364153,
       "readme_prose_total_rows": 275836,
       "parquet_rows_locally_verified": true,

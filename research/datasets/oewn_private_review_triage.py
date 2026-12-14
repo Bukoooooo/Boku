@@ -182,6 +182,42 @@ def audit_derivation_against_curated_families(rows, family_data):
         "method": "Deduplicates reciprocal derivation edges by unordered sense-ID pair; checks synset member forms against existing word-families.json groups, anchored by Boku terms. Aggregate only; not an approval decision.",
     }
 
+def audit_relation_schema_consistency(rows):
+    expected = {
+        "hypernym": {"levels": {"synset->synset"}, "pos": {"n->n", "v->v"}},
+        "hyponym": {"levels": {"synset->synset"}, "pos": {"n->n", "v->v"}},
+        "similar": {"levels": {"synset->synset"}, "pos": {"a->a", "a->s", "s->a", "s->s"}},
+        "entails": {"levels": {"synset->synset"}, "pos": {"v->v"}},
+        "is_entailed_by": {"levels": {"synset->synset"}, "pos": {"v->v"}},
+        "agent": {"levels": {"sense->sense"}, "pos": {"v->n"}},
+        "event": {"levels": {"sense->sense"}, "pos": {"v->n"}},
+        "undergoer": {"levels": {"sense->sense"}, "pos": {"v->n"}},
+        "result": {"levels": {"sense->sense"}, "pos": {"v->n"}},
+        "pertainym": {"levels": {"sense->sense"}, "pos": {"a->n", "s->n"}},
+        "domain_topic": {"levels": {"synset->synset"}, "pos": {"n->n", "r->n"}},
+        "has_domain_topic": {"levels": {"synset->synset"}, "pos": {"n->n", "n->r"}},
+    }
+    counts = Counter()
+    flags = Counter()
+    for row in rows:
+        relation = row.get("relation_type", "unknown")
+        level = row.get("graph_level", "unknown")
+        source, target = row.get("source"), row.get("target")
+        pair = f"{endpoint_kind(source)}->{endpoint_kind(target)}"
+        pos_pair = f"{endpoint_pos(source)}->{endpoint_pos(target)}"
+        counts[f"{relation}|{level}|{pair}|{pos_pair}"] += 1
+        rule = expected.get(relation)
+        if rule:
+            if pair not in rule["levels"]:
+                flags[f"{relation}|unexpected_endpoint_types|{pair}"] += 1
+            if pos_pair not in rule["pos"]:
+                flags[f"{relation}|unexpected_pos_pair|{pos_pair}"] += 1
+    return {
+        "observed_relation_endpoint_pos_counts": dict(sorted(counts.items())),
+        "review_flags": dict(sorted(flags.items())),
+        "note": "Rules are conservative review heuristics based on common OEWN relation signatures; flagged rows require source-level inspection and are not declared invalid.",
+    }
+
 def build_triage(queue):
     rows = queue.get("review_rows", [])
     dimensions = {
@@ -246,6 +282,7 @@ def build_triage(queue):
         "coverage": dict(coverage),
         "exemplifies_target_migration": compare_exemplifies_target_synsets(rows),
         "inverse_pair_consistency": audit_inverse_pair_consistency(rows),
+        "relation_schema_audit": audit_relation_schema_consistency(rows),
         "dimensions": {name: dict(sorted(counter.items())) for name, counter in dimensions.items()},
         "data_quality_flags": dict(sorted(invalid.items())),
         "privacy": {
@@ -291,6 +328,8 @@ def main():
     ]
     for key, value in report["dimensions"]["by_relation"].items():
         lines.append(f"- {key}: {value}")
+    lines += ["", "## Relation schema review flags", ""]
+    lines += [f"- {key}: {value}" for key, value in report["relation_schema_audit"]["review_flags"].items()] or ["- None"]
     lines += ["", "## Derivation links vs curated families", ""]
     lines += [f"- {key}: {value}" for key, value in report["derivation_family_crosscheck"]["counts"].items()]
     lines += ["", report["derivation_family_crosscheck"]["method"], ""]

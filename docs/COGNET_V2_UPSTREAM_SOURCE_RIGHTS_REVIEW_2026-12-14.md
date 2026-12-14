@@ -83,3 +83,17 @@ No source-level mapping currently identifies which Boku edges depend on which Co
 ## Result
 
 CogNet v2's own CC BY-NC-SA 4.0 declaration is reinforced by a named upstream PanLex source that carries the same licence and requires written permission for commercial use. The CogNet v2 paper also identifies a multi-source UKC/EWN/Wiktionary chain without row-level source mapping. This is a documented provenance and rights-review gate, not a finding of invalid licensing or infringement. No Boku rights status is upgraded and no production data is changed.
+
+
+## UKC 2023 catalogue cross-check (not a substitute for the 2021 snapshot)
+
+The LiveLanguage catalogue provides a versioned English UKC Lexicon record created and last updated 2023-04-17. It declares **Creative Commons Attribution NonCommercial ShareAlike** and lists the following provenance: Wiktionary 2022.01, CogNet 2.1, KinDiv 1.0, UniMet 1.0, MorphyNet 2.0 and Princeton WordNet 2.1. The record is an open-access 6.9 MB English lexicon.
+
+The UKC homepage also says fine-grained provenance for words, concepts and relations began in October 2023. The current UKC acknowledgement page lists many additional wordnet and lexical-resource projects used entirely or in part.
+
+This is a useful cross-check that a later UKC English release is itself declared CC BY-NC-SA and is explicitly multi-source. It is **not** the historical UKC snapshot used by CogNet v2 in 2021. The 2023 record includes CogNet 2.1 and MorphyNet 2.0 as provenance sources, so it must not be used as a proxy for the 2021 UKC input without careful chronology. The 2021 snapshot, its licence declaration, and the source-to-record mapping remain unresolved.
+
+Sources:
+- LiveLanguage English UKC Lexicon (2023-04-17): https://datascientiafoundation.github.io/LiveLanguage/datasets/eng-ukc-lexicon-/
+- UKC current About page and source acknowledgements: https://ukc.datascientia.eu/about
+- UKC homepage notice about fine-grained provenance from October 2023: https://ukc.datascientia.eu/

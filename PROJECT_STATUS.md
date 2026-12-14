@@ -1115,3 +1115,10 @@ Next work continues with evidence-backed review of the remaining high-signal aff
 - Seven analyses better supported by MorphoSeg, seven by Fixie, two both-source errors (broker/brokerage), four compatible prefix allomorphs, and one unresolved designation analysis.
 - Review details: `data/research/fixie_morphoseg_boku_root_mixed_review_2026-12-14.json`.
 - No production import or edge approval. Overall dataset-integration progress: 67%.
+
+
+## 2026-12-14: Same-count structural review checkpoint
+
+- All 29 same-count structural cases have provisional routing labels: 12 compound/prefix, 10 Greek combining-form/deeper analysis, 3 -man compound/suffix, 3 trans- prefix role, and 1 partial metadata/allomorph case.
+- Review file: `data/research/fixie_morphoseg_boku_same_count_review_2026-12-14.json`.
+- No automatic import or edge approval. Overall dataset-integration progress: 70%.

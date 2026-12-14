@@ -100,7 +100,7 @@ The pinned MorphyNet comparison uses normalized undirected lexical pairs:
 
 Both sources derive from Wiktionary. Their overlap measures redundancy and coverage, not independent corroboration or proof of a valid derivational family. The high overlap is a warning not to count Etymology-DB and MorphyNet as two independent votes. The 16,419 source-only lexeme-derivation pairs remain research leads, not approved additions.
 
-The full audit and comparison passed in [workflow #25](https://github.com/Bukoooooo/Boku/actions/runs/49203685061). The artifact (ID `16713307326`, SHA-256 `1d6a0bc7e181ae6c9247f8dee8d79eff6c92ae883ce88a03d40dde8d8c3e5f2e`) contains the metadata-only candidate queue, summary, language-code map, checksum, and MorphyNet comparison. The raw release asset is not committed or uploaded.
+The full audit and comparison passed in [workflow #27](https://github.com/Bukoooooo/Boku/actions/runs/49203942683). The artifact (ID `16713477323`, SHA-256 `d7edb8294cc0e433073fbf24f1939f6ae541a74d85df03c6ec20813c37b6c1bc`) contains the metadata-only candidate queue, summary, language-code map, checksum, and MorphyNet comparison. The raw release asset is not committed or uploaded.
 
 ## Remaining work and safety boundary
 

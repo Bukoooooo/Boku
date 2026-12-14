@@ -99,7 +99,7 @@ def build_queue(source: Path, known_words: set[str], family_words: set[str], fam
         reader = csv.reader(src, delimiter="\t")
         fields = [
             "source_word", "target_word", "source_pos", "target_pos",
-            "morpheme", "affix_type", "candidate_word", "known_anchor",
+            "morpheme", "affix_type", "candidate_word", "candidate_pos", "known_anchor",
             "relation_direction", "review_status", "source_name",
             "source_license", "source_url", "source_citation",
             "anchor_status", "anchor_family_bases", "morphology_review_flag",

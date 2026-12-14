@@ -190,7 +190,15 @@ def build_candidate_index(queue_path: Path, index_path: Path) -> dict:
                 "source_url": SOURCE_URL,
                 "source_citation": SOURCE_CITATION,
             })
-    unique_counts = Counter(row["review_status"] for row in grouped.values())
+    unique_counts = Counter()
+    for item in grouped.values():
+        if "manual_review_multiword" in item["statuses"]:
+            status = "manual_review_multiword"
+        elif "already_in_vocabulary_family_review" in item["statuses"]:
+            status = "already_in_vocabulary_family_review"
+        else:
+            status = "new_vocabulary_candidate_review"
+        unique_counts[status] += 1
     return {
         "unique_candidate_words": len(grouped),
         "unique_candidates_by_status": dict(sorted(unique_counts.items())),

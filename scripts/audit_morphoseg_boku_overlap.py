@@ -328,6 +328,16 @@ def audit_fixie_morphoseg(
         if key in boku_words and source_rows and status != "underlying_and_role_agreement":
             boku_review_queue.append(comparison)
 
+    boku_review_pos_counts = collections.Counter()
+    boku_review_pos_by_category = collections.defaultdict(collections.Counter)
+    boku_review_pos_missing = 0
+    for record in boku_review_queue:
+        if not record.get("boku_parts_of_speech"):
+            boku_review_pos_missing += 1
+        for pos in record.get("boku_parts_of_speech", []):
+            boku_review_pos_counts[pos] += 1
+            boku_review_pos_by_category[record["provisional_review_category"]][pos] += 1
+
     duplicate_forms = sum(1 for count in duplicate_fixie_words.values() if count > 1)
     summary = {
         "schema_version": 1,

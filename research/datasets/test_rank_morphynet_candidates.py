@@ -3,10 +3,17 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from rank_morphynet_candidates import build_family_group_index_from_relations, crosscheck_morphynet_relations, inspect_oewn_schema, load_oewn_derivation_pairs, load_oewn_pos_map, load_oewn_words, rank_candidates
+from rank_morphynet_candidates import build_family_group_index_from_relations, compare_candidate_pos_to_oewn, crosscheck_morphynet_relations, inspect_oewn_schema, load_oewn_derivation_pairs, load_oewn_pos_map, load_oewn_words, rank_candidates
 
 
 class CandidateRankingTests(unittest.TestCase):
+    def test_adjective_pos_accepts_either_oewn_adjective_label(self):
+        self.assertEqual(compare_candidate_pos_to_oewn({"J"}, {"a"}), "match")
+        self.assertEqual(compare_candidate_pos_to_oewn({"J"}, {"s"}), "match")
+        self.assertEqual(compare_candidate_pos_to_oewn({"J", "N"}, {"a", "n"}), "match")
+        self.assertEqual(compare_candidate_pos_to_oewn({"J", "N"}, {"a"}), "partial_match")
+        self.assertEqual(compare_candidate_pos_to_oewn({"J"}, {"n"}), "mismatch")
+
     def test_oewn_schema_inspection_reports_field_names_only(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -47,7 +47,7 @@ A candidate may not enter a Boku family automatically. Reviewers must check:
 
 ## Outputs
 
-The script `morphynet_family_queue.py` writes:
+The script `morphynet_family_queue.py` accepts vocabulary and family sets separately and writes:
 - a CSV review queue with original six source fields, candidate endpoint, known anchor, direction, review status, source name, license, URL, citation, and lineage warning;
 - a JSON summary with aggregate counts and safety limitations.
 

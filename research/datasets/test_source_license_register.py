@@ -58,6 +58,13 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         self.assertIn("2026 Copyright 2026", notice["notice_2026"])
         self.assertIn("WordNet 3.1 / Copyright 2011", notice["difference"])
 
+    def test_fixie_version_and_published_schema_are_pinned(self):
+        record = self.data["datasets"]["English-Morpheme-Segmentation"]
+        self.assertEqual(record["upstream_version"], "1.0")
+        self.assertEqual(record["segmentation_rows"], 8740)
+        self.assertEqual(record["affix_sense_rows"], 171)
+        self.assertIn("rodrigolmirco/english-morpheme-segmentation", record["huggingface_repository"])
+
     def test_linguabase_exact_upstream_release_is_pinned(self):
         record = self.data["datasets"]["Linguabase"]
         self.assertEqual(record["upstream_commit"], "5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e")

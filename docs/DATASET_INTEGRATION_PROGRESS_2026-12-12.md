@@ -1385,3 +1385,10 @@ The run's aggregate evidence-quality summary reports:
 The uploaded public artifact `boku-morphynet-family-review-aggregate-summary` (artifact ID `16760252447`) was downloaded and inspected. It contains aggregate JSON summaries and the decision schema only; it contains no row-level lexical forms or sense locators. Raw review materials were published to the private Hugging Face repository. No vocabulary imports or family approvals were made, and no production files were modified.
 
 This is a verified pipeline milestone, not completion of linguistic or rights review. Next work remains human review of the 93 unflagged proposals and 4 held proposals, sense-level semantic checking, and source-rights clearance before any Boku content promotion.
+
+
+## OEWN sense-context truncation is now visible (2026-12-14)
+
+The reviewer packet previously capped candidate glosses at three and anchor/family-base glosses at two without recording how many senses were omitted. The enricher now records, for each candidate, matched anchor, and family base, the number of available gloss records, number selected, and whether the context was truncated. The aggregate evidence-quality summary reports candidate, anchor, and family-base truncation counts. This does not remove the limits, but prevents a short displayed gloss list from being mistaken for a complete sense inventory.
+
+Regression fixtures now include a candidate with four eligible gloss records and an anchor with three, asserting the selected/available counts and truncation flags. The workflow summary also reports truncation totals. The end-to-end build triggered by these changes is queued as [run 49302772548](https://github.com/Bukoooooo/Boku/actions/runs/49302772548); the test and aggregate results are pending. No production paths or Boku vocabulary/family data were modified.

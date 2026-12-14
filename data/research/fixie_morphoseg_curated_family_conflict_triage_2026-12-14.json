@@ -397,7 +397,16 @@
       ],
       "rationale": "Both sources mark suffixes, but disagree on the suffix decomposition.",
       "review_status": "needs_review",
-      "production_approved": false
+      "production_approved": false,
+      "independent_evidence": {
+        "assessment": "The two segmentations are compatible at different levels: activation is a noun of action from activate; activate is formed from active + -ate. MorphoSeg separates act + -ive + -ate + -ion, while Fixie groups -ate + -ion as -ation.",
+        "independent_sources": [
+          "https://www.etymonline.com/word/activation",
+          "https://www.etymonline.com/word/activate",
+          "https://www.etymonline.com/word/-ation"
+        ],
+        "note": "Do not treat this as a contradictory family edge. Preserve both segmentations as different decomposition depths; immediate English base is activate."
+      }
     },
     {
       "word": "dependent",

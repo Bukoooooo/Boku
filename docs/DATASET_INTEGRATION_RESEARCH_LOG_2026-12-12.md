@@ -1058,3 +1058,7 @@ The official DataScientia LiveLanguage catalogue lists English UKC Lexicon v1.0 
 ## MorphyNet extractor source availability gap (2026-12-14)
 
 The MorphyNet paper's footnote 5 points to `kbatsuren/WiktConv` as the Wiktionary extractor. The public GitHub repository lookup currently returns not found and repository search returns no public result. The MorphyNet data repository at the reviewed English commit contains only its README and language data files, not the extractor code. This is an access/provenance gap, not proof that the source never existed. Recovering the exact WiktConv code and historical Wiktionary dump/revision is necessary to reconstruct a matching Wiktionary-only baseline and isolate CogNet-enriched rows. LIC-14 now explicitly requests this evidence.
+
+## MorphyNet English version-count reconciliation (2026-12-14)
+
+The paper's Table 3 reports 200,365 English derivation entries and its text reports a 3% CogNet-based English enrichment for that evaluated version. The public GitHub file at the 2021-08-05 commit has 186,279 rows; the 2021-08-25 coverage-upgrade commit has 225,131 rows, matching Boku's private snapshot count. The paper's 3% figure cannot be applied directly to the later 225,131-row file. The 38,852-row increase between the two GitHub files has no row-level provenance and cannot be attributed to CogNet. The exact affected subset remains unknown; do not estimate it from the 3% statistic.

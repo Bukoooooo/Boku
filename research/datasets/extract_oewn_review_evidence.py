@@ -12,6 +12,9 @@ from morphynet_family_queue import norm
 OEWN_SOURCE = "Open English WordNet"
 OEWN_LICENSE = "CC BY 4.0 plus underlying Princeton WordNet terms"
 OEWN_URL = "https://github.com/globalwordnet/english-wordnet"
+OEWN_DATASET_MIRROR = "Gwizdo/Boku-Datasets"
+OEWN_DATASET_REVISION = "7251b0194967b607fb8126efce2d09b7c068e7ca"
+OEWN_UPSTREAM_RELEASE_VERSION = "not identified in pinned mirror metadata"
 
 
 def split_words(value: str) -> list[str]:
@@ -176,6 +179,9 @@ def extract_evidence(template_path: Path, oewn_dir: Path, output_path: Path, sum
             "oewn_source": OEWN_SOURCE,
             "oewn_license": OEWN_LICENSE,
             "oewn_url": OEWN_URL,
+        "oewn_dataset_mirror": OEWN_DATASET_MIRROR,
+        "oewn_dataset_revision": OEWN_DATASET_REVISION,
+        "oewn_upstream_release_version": OEWN_UPSTREAM_RELEASE_VERSION,
         })
         output_rows.append(row)
 

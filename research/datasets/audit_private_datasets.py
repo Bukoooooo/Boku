@@ -32,8 +32,15 @@ morphoseg_upstream_hashes = morphoseg_source.get("upstream_file_sha256", {})
 if not morphoseg_upstream_hashes:
     raise SystemExit("MorphoSeg upstream file SHA-256 pins are missing from the source manifest.")
 api = HfApi(token=TOKEN)
-info = api.dataset_info(REPO, files_metadata=True)
-revision = info.sha
+snapshot = source_manifest.get("snapshot", {})
+if snapshot.get("private_huggingface_repository") != REPO:
+    raise SystemExit("The source manifest pins a different private Hugging Face repository.")
+revision = snapshot.get("revision")
+if not isinstance(revision, str) or not re.fullmatch(r"[0-9a-f]{40}", revision):
+    raise SystemExit("The source manifest does not contain a full immutable private snapshot revision.")
+info = api.dataset_info(REPO, revision=revision, files_metadata=True)
+if info.sha != revision:
+    raise SystemExit("Hugging Face resolved a different revision than the pinned private snapshot.")
 tree = list(api.list_repo_tree(repo_id=REPO, repo_type="dataset", revision=revision,
                                recursive=True, expand=True))
 files = []

@@ -82,6 +82,13 @@ EXPECTED_UPSTREAM_IDENTITIES={
  "morphoseg":{
   "upstream_doi":"10.5281/zenodo.5172856",
   "processed_dataset_repository":"https://huggingface.co/datasets/browndw/morphoseg-en",
+  "upstream_repository":"https://huggingface.co/datasets/browndw/morphoseg-en",
+  "upstream_commit":"b09130939d0e3fa453e50e80617f9383a0e6fd29",
+  "upstream_file_sha256":{
+   "data/train-00000-of-00001.parquet":"71da0f94b1844029f2214b364eea6294280193849076f14001fec007670e0d6f",
+   "data/validation-00000-of-00001.parquet":"d6f6b8fca7f3d4e37a60dd79c50b58a224a6a99145471e2c15426406130bafc0",
+   "data/test-00000-of-00001.parquet":"6268a6db402741ee8cef0c1e71fa29135d62eed4f827e2a424870ca0b196bf60",
+  },
  },
  "etymology_db":{
   "upstream_repository":"https://github.com/droher/etymology-db",

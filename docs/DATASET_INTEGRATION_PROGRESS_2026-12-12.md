@@ -14,7 +14,7 @@ This percentage measures research and pipeline readiness, not the percentage of 
 
 ## Completed
 
-- Integrated eight-collection structural and coverage audit completed successfully (workflow `49279278350`): 8 private collections, 190 files, about 5.63 GiB inventoried, 96 data-file inspections and zero structural inspection errors. The aggregate report is `docs/DATASET_COVERAGE_AND_LINEAGE_AUDIT_2026-12-14.md`; the public artifact is metadata/count-only. It found all 222,638 UniMorph derivation pairs inside MorphyNet (plus one MorphyNet-only pair), so the exports are non-independent. Important baseline caveat: this coverage run used 10,927 Boku words from the audited checkout, while the separate MorphoSeg/Fixie role audit used 10,993; coverage percentages are historical until the target vocabulary revision/count is reconciled and rerun.
+- Integrated eight-collection structural and coverage audit completed successfully (workflow `49279278350`): 8 private collections, 190 files, about 5.63 GiB inventoried, 96 data-file inspections and zero structural inspection errors. The aggregate report is `docs/DATASET_COVERAGE_AND_LINEAGE_AUDIT_2026-12-14.md`; the public artifact is metadata/count-only. It found all 222,638 UniMorph derivation pairs inside MorphyNet (plus one MorphyNet-only pair), so the exports are non-independent. Scope note: the 10,927 coverage denominator is vocabulary.json only; the 10,993 MorphoSeg/Fixie target set intentionally unions vocabulary.json with curated family words, adding 66 family-only targets. These are distinct, valid scopes rather than a count discrepancy.
 
 
 - Inventory and first-pass structural inspection of all eight private dataset collections.

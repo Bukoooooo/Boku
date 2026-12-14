@@ -110,6 +110,14 @@ EXPECTED_UPSTREAM_IDENTITIES={
  },
  "fixie":{
   "upstream_version":"1.0",
+  "upstream_zenodo_record_id":24264741,
+  "upstream_zenodo_publication_date":"2026-11-15",
+  "upstream_zenodo_file_metadata":[
+   {"key":"fixie-morpheme-segmentations.csv","size_bytes":434767,"zenodo_md5":"md5:1dd013695c252a271b922484c2fd3eb1"},
+   {"key":"fixie-morpheme-affixes.csv","size_bytes":11164,"zenodo_md5":"md5:d98ab2ab918beee32d2604007f121ce8"},
+   {"key":"morphology-lexicon.json","size_bytes":706547,"zenodo_md5":"md5:3dad8b302c21becba4d0f39bf6c74db4"},
+   {"key":"README.md","size_bytes":3453,"zenodo_md5":"md5:f34103b15a19f90cf85b194a4e5e759d"}
+  ],
   "upstream_doi":"10.5281/zenodo.24264741",
   "upstream_repository":"https://huggingface.co/datasets/rodrigolmirco/english-morpheme-segmentation",
   "publisher_dataset_page":"https://ling.fixie.tools/morphology/data",
@@ -167,7 +175,7 @@ UNIMORPH_FEATURE_LINEAGES={
     "inflection_paradigms":"unimorph-english-inflection",
     "segmentation":"unimorph-english-segmentation",
 }
-EXPECTED_MORPHYNET_COGNET_DEPENDENCY="CogNet (derivation-enrichment evidence; exact release used by MorphyNet is not pinned)"
+EXPECTED_MORPHYNET_COGNET_DEPENDENCY="CogNet v2.0 (strong historical candidate for MorphyNet derivation enrichment; exact build-input release not proven)"
 EXPECTED_SOURCE_STATUSES={
  "catvar":"blocked_pending_osl_external_deployment_and_embedded_source_rights_review",
  "fixie":"available",

@@ -24,14 +24,16 @@ LINEAGE_WARNING = (
     "so Etymology-DB and MorphyNet are not independent validation sources."
 )
 
-AFFIXAL_RELATIONS = {
-    "has_prefix", "has_prefix_with_root", "has_suffix", "has_suffix_with_root",
-    "has_confix", "has_affix",
+AFFIX_COMPONENT_RELATIONS = {
+    "has_prefix", "has_suffix", "has_confix", "has_affix",
+}
+LEXEME_DERIVATION_RELATIONS = {
+    "has_prefix_with_root", "has_suffix_with_root", "back-formation_from",
 }
 WORD_FORMATION_RELATIONS = {
-    "compound_of", "back-formation_from", "blend_of",
-    "clipping_of", "abbreviation_of", "initialism_of",
+    "compound_of", "blend_of", "clipping_of", "abbreviation_of", "initialism_of",
 }
+AFFIXAL_RELATIONS = AFFIX_COMPONENT_RELATIONS | LEXEME_DERIVATION_RELATIONS
 MORPHOLOGICAL_RELATIONS = AFFIXAL_RELATIONS | WORD_FORMATION_RELATIONS
 HISTORICAL_RELATIONS = {
     "inherited_from", "borrowed_from", "learned_borrowing_from",
@@ -47,8 +49,10 @@ STRUCTURAL_RELATIONS = {
 
 def classify_reltype(reltype: str) -> str:
     value = (reltype or "").strip()
-    if value in AFFIXAL_RELATIONS:
-        return "affixal_morphology"
+    if value in AFFIX_COMPONENT_RELATIONS:
+        return "affix_component_relation"
+    if value in LEXEME_DERIVATION_RELATIONS:
+        return "lexeme_derivation_relation"
     if value in WORD_FORMATION_RELATIONS:
         return "word_formation"
     if value == "derived_from":

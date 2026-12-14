@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rank MorphyNet review candidates using Linguabase core as a weak signal only."""
+"""Rank MorphyNet review candidates using Linguabase familiarity metadata as a weak signal."""
 from __future__ import annotations
 
 import argparse
@@ -19,12 +19,13 @@ def norm(value: str | None) -> str:
     return re.sub(r"\s+", " ", (value or "").strip().casefold())
 
 
-def rank_candidates(index_path: Path, core_words: set[str], output_path: Path) -> dict:
+def rank_candidates(index_path: Path, core_metadata: dict[str, dict], output_path: Path) -> dict:
     rows = []
     with index_path.open(encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
             word = norm(row.get("candidate_word"))
-            in_core = word in core_words
+            metadata = core_metadata.get(word)
+            in_core = metadata is not None
             status = row["review_status"]
             if status == "manual_review_multiword":
                 band, rank = "manual_multiword_review", 4
@@ -38,6 +39,10 @@ def rank_candidates(index_path: Path, core_words: set[str], output_path: Path) -
             target_pos = {x for x in row.get("target_pos_values", "").split(";") if x}
             row.update({
                 "linguabase_core_match": "yes" if in_core else "no",
+                "linguabase_familiarity_score": str(metadata.get("familiarity_score", "")) if metadata else "",
+                "linguabase_familiarity_rank": str(metadata.get("familiarity_rank", "")) if metadata else "",
+                "linguabase_is_mwe": str(metadata.get("is_mwe", "")) if metadata else "",
+                "linguabase_n_words": str(metadata.get("n_words", "")) if metadata else "",
                 "priority_band": band,
                 "priority_rank": str(rank),
                 "possible_pos_change": "yes" if source_pos != target_pos else "no",
@@ -47,15 +52,25 @@ def rank_candidates(index_path: Path, core_words: set[str], output_path: Path) -
                 "linguabase_doi": LINGUABASE_DOI,
             })
             rows.append(row)
-    rows.sort(key=lambda r: (
-        int(r["priority_rank"]),
-        -int(r["relation_count"]),
-        norm(r["candidate_word"]),
-    ))
+
+    def sort_key(row):
+        band = int(row["priority_rank"])
+        if band == 2:
+            familiarity_rank = row.get("linguabase_familiarity_rank", "")
+            try:
+                familiar_order = int(float(familiarity_rank))
+            except (TypeError, ValueError):
+                familiar_order = 2**63 - 1
+            return (band, familiar_order, -int(row["relation_count"]), norm(row["candidate_word"]))
+        return (band, 0, -int(row["relation_count"]), norm(row["candidate_word"]))
+
+    rows.sort(key=sort_key)
     fields = list(rows[0].keys()) if rows else [
         "candidate_word", "review_status", "relation_count", "priority_band",
-        "priority_rank", "linguabase_core_match", "possible_pos_change",
-        "linguabase_source", "linguabase_license", "linguabase_url", "linguabase_doi",
+        "priority_rank", "linguabase_core_match", "linguabase_familiarity_score",
+        "linguabase_familiarity_rank", "linguabase_is_mwe", "linguabase_n_words",
+        "possible_pos_change", "linguabase_source", "linguabase_license",
+        "linguabase_url", "linguabase_doi",
     ]
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with output_path.open("w", encoding="utf-8", newline="") as handle:
@@ -63,23 +78,22 @@ def rank_candidates(index_path: Path, core_words: set[str], output_path: Path) -
         writer.writeheader()
         writer.writerows(rows)
     bands = Counter(row["priority_band"] for row in rows)
+    core_matches = sum(row["linguabase_core_match"] == "yes" for row in rows)
     return {
         "unique_candidates_ranked": len(rows),
-        "linguabase_core_matches": sum(row["linguabase_core_match"] == "yes" for row in rows),
-        "linguabase_core_match_pct": round(
-            100 * sum(row["linguabase_core_match"] == "yes" for row in rows) / len(rows), 2
-        ) if rows else 0,
+        "linguabase_core_matches": core_matches,
+        "linguabase_core_match_pct": round(100 * core_matches / len(rows), 2) if rows else 0,
         "priority_band_counts": dict(sorted(bands.items())),
         "priority_policy": {
             "1": "Existing Boku vocabulary word not yet represented in a curated family.",
-            "2": "New single-word candidate found in Linguabase core; weak familiarity signal only.",
+            "2": "New single-word candidate found in Linguabase core; sort by publisher familiarity rank, then relation count.",
             "3": "New single-word candidate outside Linguabase core.",
             "4": "Multiword candidate requiring manual review.",
         },
         "warning": (
-            "Linguabase core membership is not a correctness, frequency, learner-level, "
-            "or derivational-validity label. Relation counts are within-source evidence "
-            "counts, not independent corroboration."
+            "Linguabase familiarity score/rank is a weak publisher-provided signal, not "
+            "a correctness, frequency, CEFR, or derivational-validity label. Relation "
+            "counts are within-source evidence counts, not independent corroboration."
         ),
         "automatic_import": False,
         "production_files_modified": False,
@@ -98,10 +112,28 @@ def main() -> None:
     parser.add_argument("--summary", type=Path, default=Path("dataset-audit/morphynet-priority-summary.json"))
     args = parser.parse_args()
     import pyarrow.parquet as pq
-    table = pq.read_table(args.core_parquet, columns=["word"])
-    core_words = {norm(word) for word in table.column("word").to_pylist() if norm(word)}
-    summary = rank_candidates(args.index, core_words, args.output)
-    summary["linguabase_core_unique_words"] = len(core_words)
+    table = pq.read_table(
+        args.core_parquet,
+        columns=["word", "familiarity_score", "familiarity_rank", "is_mwe", "n_words"],
+    )
+    core_metadata = {}
+    for word, score, rank, is_mwe, n_words in zip(
+        table.column("word").to_pylist(),
+        table.column("familiarity_score").to_pylist(),
+        table.column("familiarity_rank").to_pylist(),
+        table.column("is_mwe").to_pylist(),
+        table.column("n_words").to_pylist(),
+    ):
+        key = norm(word)
+        if key:
+            core_metadata[key] = {
+                "familiarity_score": score,
+                "familiarity_rank": rank,
+                "is_mwe": is_mwe,
+                "n_words": n_words,
+            }
+    summary = rank_candidates(args.index, core_metadata, args.output)
+    summary["linguabase_core_unique_words"] = len(core_metadata)
     args.summary.parent.mkdir(parents=True, exist_ok=True)
     args.summary.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({"output": str(args.output), "summary": str(args.summary), **summary}, indent=2))

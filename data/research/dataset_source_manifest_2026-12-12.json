@@ -417,11 +417,24 @@
         "related-words-400k.txt.gz": "sha256:587589807691a40c682951b28efe30800970e23e8380fa488350530878a59152",
         "related-words-deep.txt.gz": "sha256:1f012d72523aefce9610f04225a2318cb6c397fcae0c9c39f812db1f023f5cca"
       },
-      "upstream_pin_scope": "Exact v1.1 Hugging Face repository commit is pinned. The private mirror's 73 files are scheduled for file-by-file SHA-256 comparison against upstream LFS identities.",
+      "upstream_pin_scope": "Exact v1.1 and previous v1.0 upstream commits are pinned. The private mirror is a modified/mixed snapshot, not byte-identical to either release; per-file content and serialization differences remain under investigation.",
       "upstream_commit": "5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e",
       "previous_release": "v1.0 (June 2026)",
       "previous_release_commit": "7530924830447516554bc9643d7b7b90ef6d3dd3",
-      "private_mirror_version_status": "v1.0_or_mixed_pending_file_identity_comparison"
+      "private_mirror_version_status": "modified_or_mixed_not_byte_identical_to_v1_0_or_v1_1",
+      "private_mirror_verification": {
+        "repository": "Gwizdo/Boku-Datasets",
+        "revision": "7251b0194967b607fb8126efce2d09b7c068e7ca",
+        "workflow_run_id": 49257969714,
+        "private_files_compared": 60,
+        "v1_0_files_byte_identical": 8,
+        "v1_1_files_byte_identical": 20,
+        "identical_in_both_releases": 8,
+        "v1_0_only": 0,
+        "v1_1_only": 12,
+        "neither_release_or_modified": 40,
+        "verification_scope": "File-level SHA-256 for Git LFS objects and Git blob SHA-1 for ordinary files. The private snapshot is not a byte-identical copy of either pinned release."
+      }
     },
     {
       "id": "morphoseg",

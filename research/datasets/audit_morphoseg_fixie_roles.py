@@ -155,6 +155,7 @@ role_agreement_pairs = 0
 role_conflict_pairs = 0
 role_unresolved_pairs = 0
 role_conflict_counts = Counter()
+role_review_pairs = []
 queue_by_word = {}
 
 def queue_word(word, reason):
@@ -204,6 +205,16 @@ for word in shared_words:
                     or "missing" in mrow["roles"]):
                 role_unresolved_pairs += 1
                 queue_word(word, "role_alignment_unresolved_on_exact_surface_match")
+                role_review_pairs.append({
+                    "word": word,
+                    "reason_code": "role_alignment_unresolved_on_exact_surface_match",
+                    "fixie": {"row": frow["row"], "surface_segments": list(frow["surface"]),
+                              "underlying_morphemes": list(frow["underlying"]), "roles": list(frow["roles"]),
+                              "source_record_sha256": frow["hash"]},
+                    "morphoseg": {"split": mrow["split"], "row": mrow["row"],
+                                  "segments": list(mrow["segments"]), "roles": list(mrow["roles"]),
+                                  "source_record_sha256": mrow["hash"]}
+                })
                 continue
             mismatches = [(a, b) for a, b in zip(frow["roles"], mrow["roles"]) if a != b]
             if mismatches:
@@ -211,6 +222,21 @@ for word in shared_words:
                 for a, b in mismatches:
                     role_conflict_counts[f"{a}->{b}"] += 1
                 queue_word(word, "role_conflict_on_exact_surface_segmentation")
+                role_review_pairs.append({
+                    "word": word,
+                    "reason_code": "role_conflict_on_exact_surface_segmentation",
+                    "conflicting_positions": [
+                        {"index_zero_based": index, "fixie_role": left, "morphoseg_role": right}
+                        for index, (left, right) in enumerate(zip(frow["roles"], mrow["roles"]))
+                        if left != right
+                    ],
+                    "fixie": {"row": frow["row"], "surface_segments": list(frow["surface"]),
+                              "underlying_morphemes": list(frow["underlying"]), "roles": list(frow["roles"]),
+                              "source_record_sha256": frow["hash"]},
+                    "morphoseg": {"split": mrow["split"], "row": mrow["row"],
+                                  "segments": list(mrow["segments"]), "roles": list(mrow["roles"]),
+                                  "source_record_sha256": mrow["hash"]}
+                })
             else:
                 role_agreement_pairs += 1
     if not matched_pairs:
@@ -279,6 +305,30 @@ out.mkdir(exist_ok=True)
     "source_revision": REVISION, "items": review_items,
     "note": "Resolve source locators against the private HF files. No lexical forms or segmentation strings are included."
 }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+private_out = Path("morphoseg-fixie-private-review")
+private_out.mkdir(exist_ok=True)
+private_packet = {
+    "source_revision": REVISION,
+    "attribution": [
+        {"source": "Fixie English Morpheme Segmentation Lexicon", "license": "CC BY-SA 3.0",
+         "doi": "10.5281/zenodo.24264741", "lineage_note": "Derived from MorphyNet."},
+        {"source": "MorphoSeg English", "license": "CC BY-SA 3.0",
+         "doi": "10.5281/zenodo.5172856", "lineage_note": "Wiktionary-derived; not independent of MorphyNet/Fixie lineage."}
+    ],
+    "decision_status": "needs_human_review",
+    "automatic_role_resolution": False,
+    "items": role_review_pairs
+}
+(private_out / "role-review.json").write_text(
+    json.dumps(private_packet, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+(private_out / "README.md").write_text(
+    "# Private Fixie and MorphoSeg role-review packet\n\n"
+    "This packet contains source lexical forms and segmentation analyses for human review only. "
+    "Keep it in the private Boku dataset repository; never publish it as a public GitHub artifact.\n\n"
+    "Attribution and licence notices are included in role-review.json. Fixie derives from MorphyNet; "
+    "MorphoSeg and MorphyNet have Wiktionary lineage, so agreement is not independent corroboration. "
+    "No role decisions are prefilled and no automatic role resolution is authorized.\n",
+    encoding="utf-8")
 lines = [
     "# Fixie and MorphoSeg role reconciliation audit", "",
     f"- Source revision: {REVISION}",

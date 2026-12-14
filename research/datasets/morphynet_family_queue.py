@@ -238,6 +238,60 @@ def build_candidate_index(queue_path: Path, index_path: Path) -> dict:
 
 
 
+def build_family_group_index(index_path: Path, output_path: Path) -> dict:
+    """Create one review row per candidate-to-curated-family membership."""
+    rows = []
+    group_counts = {}
+    with index_path.open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            for base in (x for x in row.get("curated_family_bases", "").split(";") if x):
+                item = {
+                    "family_base": base,
+                    "candidate_word": row["candidate_word"],
+                    "review_status": row["review_status"],
+                    "relation_count": row["relation_count"],
+                    "known_anchor_count": row["known_anchor_count"],
+                    "anchor_statuses": row.get("anchor_statuses", ""),
+                    "source_pos_values": row["source_pos_values"],
+                    "target_pos_values": row["target_pos_values"],
+                    "affix_types": row["affix_types"],
+                    "relation_directions": row["relation_directions"],
+                    "source_name": row["source_name"],
+                    "source_license": row["source_license"],
+                    "source_url": row["source_url"],
+                    "source_citation": row["source_citation"],
+                }
+                rows.append(item)
+                counts = group_counts.setdefault(base, Counter())
+                counts[row["review_status"]] += 1
+    rows.sort(key=lambda row: (
+        row["family_base"],
+        0 if row["review_status"] == "already_in_vocabulary_family_review" else 1,
+        -int(row["relation_count"]),
+        norm(row["candidate_word"]),
+    ))
+    fields = list(rows[0].keys()) if rows else [
+        "family_base", "candidate_word", "review_status", "relation_count",
+        "known_anchor_count", "anchor_statuses", "source_pos_values",
+        "target_pos_values", "affix_types", "relation_directions",
+        "source_name", "source_license", "source_url", "source_citation",
+    ]
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+    return {
+        "family_group_count": len(group_counts),
+        "candidate_family_memberships": len(rows),
+        "candidate_memberships_by_family": {
+            base: dict(sorted(counts.items()))
+            for base, counts in sorted(group_counts.items())
+        },
+    }
+
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, required=True, help="MorphyNet six-column TSV")
@@ -246,6 +300,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path("dataset-audit/morphynet-family-review-queue.csv"))
     parser.add_argument("--summary", type=Path, default=Path("dataset-audit/morphynet-family-review-summary.json"))
     parser.add_argument("--index", type=Path, default=Path("dataset-audit/morphynet-unique-candidate-index.csv"))
+    parser.add_argument("--group-index", type=Path, default=Path("dataset-audit/morphynet-curated-family-review-index.csv"))
     args = parser.parse_args()
     vocabulary_words = load_words(args.vocabulary)
     family_map = load_family_map(args.families)
@@ -253,6 +308,7 @@ def main() -> None:
     known = vocabulary_words | family_words
     counts = build_queue(args.source, known, family_words, family_map, args.output)
     index_summary = build_candidate_index(args.output, args.index)
+    group_index_summary = build_family_group_index(args.index, args.group_index)
     summary = {
         "source": SOURCE_NAME,
         "source_license": SOURCE_LICENSE,
@@ -266,6 +322,7 @@ def main() -> None:
         "production_files_modified": False,
         "counts": counts,
         "candidate_index": index_summary,
+        "curated_family_group_index": group_index_summary,
         "limitations": [
             "Candidate rows are not verified family membership or spelling recommendations.",
             "Original POS labels and relation direction are retained; POS is not normalized.",
@@ -277,7 +334,7 @@ def main() -> None:
     }
     args.summary.parent.mkdir(parents=True, exist_ok=True)
     args.summary.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(json.dumps({"summary": str(args.summary), "queue": str(args.output), "index": str(args.index), "counts": counts, "candidate_index": index_summary}, indent=2))
+    print(json.dumps({"summary": str(args.summary), "queue": str(args.output), "index": str(args.index), "group_index": str(args.group_index), "counts": counts, "candidate_index": index_summary, "curated_family_group_index": group_index_summary}, indent=2))
 
 
 if __name__ == "__main__":

@@ -46,7 +46,19 @@
       "Interifix": 2,
       "None": 5560
     },
-    "interpretation": "segment_pos contains segment-role labels, not lexical parts of speech; original segment_roles is null for every row. Unknown or inconsistent labels remain unknown and raw fields are preserved."
+    "interpretation": "segment_pos contains segment-role labels, not lexical parts of speech; original segment_roles is null for every row. Unknown or inconsistent labels remain unknown and raw fields are preserved.",
+    "original_segments_underscore_rows": 7448,
+    "boku_matched_original_segments_underscore_rows": 209,
+    "boku_matched_forms_with_underscore_tokens": 209,
+    "common_original_segment_underscore_tokens": {
+      "gen_ese_is": 211,
+      "act_ion": 136,
+      "see_th": 111,
+      "strong_th": 45,
+      "ad_opt": 45,
+      "ad_rest": 42,
+      "grow_th": 41
+    }
   },
   "curated_families": {
     "group_count": 40,

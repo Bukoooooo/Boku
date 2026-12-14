@@ -36,6 +36,10 @@ for item in tree:
                   "folder": path.split("/", 1)[0] if "/" in path else "[root]"})
 files.sort(key=lambda x: x["path"].lower())
 folders = sorted({f["folder"] for f in files if f["folder"] != "[root]"})
+if set(folders) != set(license_register["datasets"]):
+    missing = sorted(set(folders) - set(license_register["datasets"]))
+    extra = sorted(set(license_register["datasets"]) - set(folders))
+    raise SystemExit(f"Source/license register does not match mirrored collections; missing={missing}, extra={extra}.")
 
 def getfile(path):
     return hf_hub_download(repo_id=REPO, repo_type="dataset", filename=path,

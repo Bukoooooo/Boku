@@ -2690,6 +2690,42 @@ body.browse-view-active .header-search-row{display:none!important}
  }
 }
 
+
+/* Final Browse layout override: show multiple vocabulary entries per row on mobile. */
+@media(max-width:600px){
+ body.mobile-layout-101-active #wordBrowsePanel #wordList.browse-word-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;align-items:stretch!important;gap:8px!important;
+  width:100%!important;min-width:0!important
+ }
+ body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-word-entry{
+  display:flex!important;min-width:0!important;width:100%!important;
+  min-height:44px!important;margin:0!important;padding:5px 6px!important;
+  gap:5px!important;align-items:center!important
+ }
+ body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-word-entry input{
+  flex:0 0 16px!important;width:16px!important;height:16px!important
+ }
+ body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-word-entry .browse-word-tile{
+  flex:1 1 auto!important;min-width:0!important;width:auto!important;
+  min-height:34px!important;padding:4px 2px!important;font-size:13px!important;
+  line-height:1.2!important;text-align:left!important;overflow-wrap:anywhere!important
+ }
+}
+@media(min-width:480px) and (max-width:600px){
+ body.mobile-layout-101-active #wordBrowsePanel #wordList.browse-word-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important
+ }
+ body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-word-entry{
+  padding:5px 5px!important;gap:4px!important
+ }
+ body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-word-entry input{
+  flex-basis:14px!important;width:14px!important;height:14px!important
+ }
+ body.mobile-layout-101-active #wordBrowsePanel #wordList .browse-word-entry .browse-word-tile{
+  font-size:12px!important
+ }
+}
 </style></head>
 <body>
 <header><div class="header-inner"><div class="mobile-header-top"><a href="./" class="brand-home" id="homeLogo" aria-label="Boku home: Vocabulary Practice"><div class="brand"><img src="Bokupng.png" alt="Boku logo"><h1>Boku Dictionary</h1></div></a></div><p>Learn and practise English spelling, vocabulary, word roots, prefixes, and suffixes.</p>

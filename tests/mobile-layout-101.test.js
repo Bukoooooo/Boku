@@ -105,3 +105,11 @@ test('mobile Browse and the full page keep the active theme background while scr
   assert.match(html, /html,body\.mobile-layout-101-active\{[\s\S]*?background-color:var\(--bg\)!important/);
   assert.match(html, /body\.mobile-layout-101-active main,[\s\S]*?#wordBrowsePanel\{[\s\S]*?background-color:var\(--bg\)!important/);
 });
+
+
+test('mobile Browse forces two columns, with three columns on wider phones', () => {
+  assert.match(html, /Final Browse layout override: show multiple vocabulary entries per row on mobile/);
+  assert.match(html, /#wordList\.browse-word-grid\{[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)!important/);
+  assert.match(html, /@media\(min-width:480px\) and \(max-width:600px\)[\s\S]*?grid-template-columns:repeat\(3,minmax\(0,1fr\)\)!important/);
+  assert.match(html, /#wordList \.browse-word-entry \.browse-word-tile\{[\s\S]*?min-width:0!important/);
+});

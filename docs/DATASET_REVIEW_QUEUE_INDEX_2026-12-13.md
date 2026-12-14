@@ -106,3 +106,8 @@ The locator/hash-only artifact from [dataset relation audit run 49040927886](htt
 New local-only utility research/datasets/flatten_relation_review_queue.py converts the pair-level queue plus lineage metadata into a flat private JSONL queue. It carries a review_group_hash so source rows from different datasets can be associated with the same relation pair. The private batcher and verifier now preserve and validate this optional group hash; the aggregate manifest omits it. The hash is a linkage key, not anonymization.
 
 A local grouping preflight predicts 233 homogeneous batches with a 50-record maximum. This is not a claim that the committed batcher/verifier has been run against the actual artifact. The private artifact still needs to be flattened, batched and verified in the controlled review environment. Generated queue/batch files must not be committed or published. No linguistic decisions were made and every item remains needs_review.
+
+
+## Superseding actual-artifact review handoff verification (2026-12-14)
+
+The relation review queue is now end-to-end verified against the actual artifact in [run 49184143915](https://github.com/Bukoooooo/Boku/actions/runs/49184143915). It produced 11,378 source-row records from 4,606 pair-level items, prepared 233 batches at a 50-record maximum, and passed exact source-queue reconciliation. Source counts: MorphyNet 4,512; UniMorph derivations 4,507; Fixie 2,359. The verifier confirmed no raw lexical fields exported and no automatic decisions. The temporary queue/batch files were deleted from the runner; no private review artifact was uploaded. All records remain needs_review. This supersedes the earlier estimate-only status above.

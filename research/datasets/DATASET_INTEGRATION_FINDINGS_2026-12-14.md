@@ -296,3 +296,45 @@ For 91,580 candidate surfaces:
 The mismatch sample includes cases such as participial adjectives where MorphyNet's source POS and OEWN's headword POS may differ, so POS disagreement is a review signal rather than proof of error. The relation direction and candidate endpoint POS are now preserved separately to avoid comparing the wrong side of an edge.
 
 The updated POS-aware build passed in [workflow #21](https://github.com/Bukoooooo/Boku/actions/runs/49195315170), with tests passing in [CI run #29](https://github.com/Bukoooooo/Boku/actions/runs/49195315176). Artifact ID `16710515310`, SHA-256 `48452def5d52029686dbf72693e0b67553fb085849395f95e3c150398c81297d`, expires 2026-12-28.
+
+
+## OEWN derivational-link cross-check
+
+The OEWN entry JSON contains sense-level \`derivation\` links. These were parsed into 36,405 unique directed lemma pairs and compared against the 95,024 MorphyNet relation-review rows.
+
+- 7,804 relation rows match an OEWN derivation pair in the same direction.
+- 7,158 unique candidate words have at least one such matching relation.
+- No reverse-direction-only matches occurred in this snapshot.
+- 99 unique candidates have an OEWN derivation match specifically on a relation anchored by one of Boku's curated family words: 13 existing Boku words and 86 new-word candidates.
+- Those 99 direct curated-family corroborated candidates map to 33 of the 40 existing family groups.
+
+Most direct curated-family corroboration is concentrated in these groups:
+
+| Family base | Candidates with direct OEWN derivation match |
+|---|---:|
+| act | 8 |
+| accept | 7 |
+| know | 5 |
+| move | 5 |
+| use | 5 |
+| apply | 4 |
+| depend | 4 |
+| rely | 4 |
+| comfort | 3 |
+| create | 3 |
+| educate | 3 |
+| help | 3 |
+| hope | 3 |
+| inform | 3 |
+| manage | 3 |
+| possible | 3 |
+| predict | 3 |
+| responsible | 3 |
+| vary | 3 |
+| wonder | 3 |
+
+**Important correction to interpretation:** the earlier broad candidate-level count of 113 in the two curated-family priority bands included some words whose OEWN-matching relation was actually anchored only to a vocabulary-only word. The new fields \`oewn_derivation_curated_family_match\` and \`oewn_derivation_matched_family_bases\` now identify matches tied to the actual curated-family edge. The reliable direct curated-family corroboration count is 99, not 113.
+
+Of the 7,804 matched relation rows, 7,474 had no common inflection-pattern flag, 311 were flagged as possible inflection/gerund, 15 as possible inflection/derivation, and 4 as possible inflection. Therefore, even an OEWN derivation match does not waive the inflection review gate. OEWN links are useful independent relation evidence, not an automatic acceptance rule.
+
+The anchor-specific cross-check passed in [workflow #26](https://github.com/Bukoooooo/Boku/actions/runs/49195765052), with unit tests passing in [CI run #35](https://github.com/Bukoooooo/Boku/actions/runs/49195765074). Artifact ID \`16710307606\`, SHA-256 \`2dfb9c83e01cbcce1109e3fc86722a6ed8eb7666c8bc6cba47a993ffac8ada96\`, expires 2026-12-28.

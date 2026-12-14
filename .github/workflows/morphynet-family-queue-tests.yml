@@ -34,6 +34,8 @@ on:
       - "research/datasets/family_review_decision_schema.json"
       - "research/datasets/audit_etymology_db.py"
       - "research/datasets/test_audit_etymology_db.py"
+      - "research/datasets/enrich_family_review_definitions.py"
+      - "research/datasets/test_enrich_family_review_definitions.py"
       - ".github/workflows/morphynet-family-queue-tests.yml"
 
 permissions:

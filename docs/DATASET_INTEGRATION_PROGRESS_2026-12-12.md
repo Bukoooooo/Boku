@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-14  
 **Research branch:** `research/word-family-expansion-2026-12-09`  
-**Overall progress:** **68%**  
+**Overall progress:** **69%**  
 **Mode:** Dataset integration; manual word-family expansion is paused.
 
 ## Direction change and preservation
@@ -217,3 +217,15 @@ Review the 8 allomorph/spelling cases and 8 base-versus-affix cases against inde
 - Persistent evidence file: `data/research/fixie_morphoseg_suffix_difference_review_2026-12-14.json`.
 - No source rows or production data changed; all candidates remain review-only.
 - Overall dataset-integration progress: 68%.
+
+
+## 2026-12-14: Segmentation-depth review checkpoint
+
+- Analyzed the 344 structural Boku cases:
+  - 7 contain underscore-bearing source tokens;
+  - 29 have the same segment count but different boundaries/roles;
+  - 308 have different segment counts.
+- Of the 308 count differences: 163 are Fixie multi-morpheme versus MorphoSeg single Base; 91 have more MorphoSeg segments; 54 have fewer MorphoSeg segments but more than one.
+- Preserved exact segment-count pair distributions and representative examples in `data/research/fixie_morphoseg_boku_segmentation_depth_review_2026-12-14.json`.
+- These patterns identify different analysis granularity; they do not establish which source is correct or create a derivational relation.
+- Overall dataset-integration progress: 69%.

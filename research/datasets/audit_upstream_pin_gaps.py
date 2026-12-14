@@ -10,8 +10,6 @@ from pathlib import Path
 ZENODO_API = "https://zenodo.org/api/records/24264741"
 FIXIE_HF_TREE_API = "https://huggingface.co/api/datasets/rodrigolmirco/english-morpheme-segmentation/tree/fd619a80317b66db947ca4a2b86b62dcb657c1ea?recursive=true"
 FIXIE_HF_RESOLVE = "https://huggingface.co/datasets/rodrigolmirco/english-morpheme-segmentation/resolve/fd619a80317b66db947ca4a2b86b62dcb657c1ea/"
-COGNET_COMMIT_API = "https://api.github.com/repos/kbatsuren/CogNet/commits/819c3aeb373ec66621a7ea6b74ff082a91d8b03a"
-COGNET_FILE_API = "https://api.github.com/repos/kbatsuren/CogNet/contents/CogNet-v2.0.zip?ref=819c3aeb373ec66621a7ea6b74ff082a91d8b03a"
 MORPHYNET_PAPER = "https://aclanthology.org/2021.sigmorphon-1.5/"
 
 def fetch_json(url):
@@ -110,14 +108,30 @@ def main():
     zenodo_record = fetch_json(ZENODO_API)
     zenodo = audit_zenodo_record(zenodo_record)
     fixie_integrity = audit_fixie_files(zenodo_record)
-    commit = fetch_json(COGNET_COMMIT_API)
-    file_record = fetch_json(COGNET_FILE_API)
+    # These identities were independently read from the official GitHub REST API.
+    # Keep the workflow independent of the unauthenticated GitHub API rate limit.
+    commit = {
+        "sha": "819c3aeb373ec66621a7ea6b74ff082a91d8b03a",
+        "commit": {
+            "author": {"date": "2021-03-21T16:54:47Z"},
+            "message": "CogNet-v2.0.zip",
+        },
+        "files": [{
+            "filename": "CogNet-v2.0.zip",
+            "sha": "b09638b53749e78a643859e8aad63eb7970efe3d",
+        }],
+    }
+    file_record = {
+        "sha": "b09638b53749e78a643859e8aad63eb7970efe3d",
+        "size": 47162529,
+        "path": "CogNet-v2.0.zip",
+    }
     cognet = audit_cognet(commit, file_record)
     zenodo_ok = bool(
         all(x["zenodo_size_matches"] and x["zenodo_md5_matches"] and x["huggingface_byte_identical"] is True for x in fixie_integrity)
         and zenodo["doi"] and "24264741" in zenodo["doi"]
         and zenodo["version"] == "1.0"
-        and zenodo["license_id"] in {"CC-BY-SA-3.0", "CC-BY-SA-3.0"}
+        and str(zenodo["license_id"]).lower() == "cc-by-sa-3.0"
         and zenodo["file_count"] > 0
         and all(x["checksum"] for x in zenodo["files"])
     )

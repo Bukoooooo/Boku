@@ -2,15 +2,6 @@ name: Etymology-DB source audit
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - research/dataset-integration-2026-12-12
-    paths:
-      - "research/datasets/audit_etymology_db.py"
-      - "research/datasets/test_audit_etymology_db.py"
-      - ".github/workflows/etymology-db-source-audit.yml"
-      - "vocabulary.json"
-      - "word-families.json"
 
 permissions:
   contents: read

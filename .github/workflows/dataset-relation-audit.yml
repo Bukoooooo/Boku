@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: boku-derivation-relation-audit
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   relation-audit:

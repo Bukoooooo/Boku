@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Boku family review decision row",
+  "type": "object",
+  "required": [
+    "family_base",
+    "candidate_word",
+    "review_decision",
+    "decision_evidence"
+  ],
+  "properties": {
+    "review_decision": {
+      "enum": [
+        "accept_derivational",
+        "reject_inflection",
+        "reject_non_derivational",
+        "reject_lexical",
+        "ambiguous",
+        "defer"
+      ]
+    },
+    "accepted_family_base": {
+      "type": "string"
+    },
+    "decision_evidence": {
+      "type": "string"
+    },
+    "reviewer_notes": {
+      "type": "string"
+    },
+    "override_inflection_flag": {
+      "enum": [
+        "true",
+        "false"
+      ]
+    },
+    "reviewed_by": {
+      "type": "string"
+    },
+    "reviewed_at": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

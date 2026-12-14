@@ -209,7 +209,14 @@ class MorphoSegAuditTests(unittest.TestCase):
         }
         self.assertEqual(classify_fixie_morphoseg_comparison(suffix_case), "suffix_form_or_allomorph")
         self.assertEqual(classify_fixie_morphoseg_comparison(underscore_case), "underscore_encoding")
+        underscore_depth_case = {
+            "comparison_status": "underlying_and_role_disagreement",
+            "fixie_morphemes": ["act", "-ion"],
+            "morphoseg_original_segment_sequences": [["act_ion"]],
+            "fixie_roles": ["root", "suffix"],
+        }
         self.assertEqual(classify_fixie_morphoseg_comparison(depth_case), "segmentation_depth_difference")
+        self.assertEqual(classify_fixie_morphoseg_comparison(underscore_depth_case), "underscore_encoding")
 
     def test_non_boku_words_are_not_exported_as_matched(self):
         rows = {

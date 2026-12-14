@@ -44,6 +44,7 @@ def crosscheck(template_path: Path, oewn_dir: Path, output_path: Path, summary_p
     family_base_matches = 0
     direction_counts = Counter()
     unique_candidates = set()
+    source_metrics: dict[str, Counter] = {}
 
     with template_path.open(encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
@@ -82,6 +83,12 @@ def crosscheck(template_path: Path, oewn_dir: Path, output_path: Path, summary_p
             pos_counts[status] += 1
             source_kind = row.get("source_kind", "unknown")
             source_counts[source_kind] += 1
+            metrics = source_metrics.setdefault(source_kind, Counter())
+            metrics["rows"] += 1
+            metrics["headword_match_rows"] += int(all_candidates_present)
+            metrics["direct_pair_match_rows"] += int(pair_match)
+            metrics["curated_family_base_match_rows"] += int(family_match)
+            metrics["pos_status:" + status] += 1
             row.update({
                 "oewn_headword_match": "yes" if all_candidates_present else "no",
                 "oewn_pos_values": ";".join(sorted(observed_pos)),
@@ -108,6 +115,9 @@ def crosscheck(template_path: Path, oewn_dir: Path, output_path: Path, summary_p
         "template_rows_checked": len(rows),
         "unique_candidate_words": len(unique_candidates),
         "rows_by_source": dict(sorted(source_counts.items())),
+        "evidence_counts_by_source": {
+            source: dict(sorted(metrics.items())) for source, metrics in sorted(source_metrics.items())
+        },
         "oewn_headword_match_rows": headword_matches,
         "oewn_direct_pair_match_rows": direct_pair_matches,
         "oewn_curated_family_base_match_rows": family_base_matches,

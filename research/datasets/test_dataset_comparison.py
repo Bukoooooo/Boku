@@ -62,6 +62,8 @@ class RelationComparisonTests(unittest.TestCase):
     def test_wordnet_path_selection_returns_empty_for_missing_audit_inventory(self):
         self.assertEqual(wordnet_entry_paths({}), [])
         self.assertEqual(wordnet_entry_paths({"data_file_inspections": None}), [])
+        self.assertEqual(wordnet_entry_paths(None), [])
+        self.assertEqual(wordnet_entry_paths([]), [])
 
     def test_pairwise_set_overlaps_are_sorted_and_aggregate_only(self):
         result = pairwise_set_overlaps({

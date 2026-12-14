@@ -117,6 +117,10 @@ The following external references refine, but do not automatically settle, the p
 
 Per-word source URLs and the evidence assessment are attached in the triage JSON. These findings refine the queue but do not auto-approve any family edge.
 
+## Underscore-bearing source tokens
+
+The two `act_ion` cases and the `strong_th` cases contain underscore-bearing MorphoSeg source tokens. The public dataset card describes ordered segment arrays and warns that affix notation can be inconsistent, but it does not define underscore semantics. Other viewer examples include `gen_ese_is` and `wag_le`. The audit now counts these tokens and preserves them literally in source assertions; it does not split on underscores or infer hidden morphemes.
+
 ## Interpretation and next steps
 
 - The 796 role-agreement / underlying-difference cases are often allomorph or spelling-form differences; review the underlying forms before deciding whether they are true conflicts.

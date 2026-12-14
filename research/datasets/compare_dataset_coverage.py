@@ -6,7 +6,7 @@ from collections import defaultdict
 from itertools import combinations
 from pathlib import Path
 from morphoseg_split_policy import CURRENT_SPLITS, HISTORICAL_SPLITS
-from dataset_comparison import compare_relation_sets, pairwise_set_overlaps
+from dataset_comparison import compare_annotated_splits, compare_relation_sets, pairwise_set_overlaps
 import pyarrow.parquet as pq
 from huggingface_hub import hf_hub_download
 
@@ -124,31 +124,45 @@ for word, relatives in zip(table.column("word").to_pylist(), table.column("relat
 # MorphoSeg: use the tested policy to keep current splits and historical val separate.
 morphoseg_root = "MorphoSeg-English/MorphoSeg English/"
 morphoseg_split_sets = {}
-for split in CURRENT_SPLITS:
+morphoseg_split_annotations = {}
+for split in (*CURRENT_SPLITS, *HISTORICAL_SPLITS):
     path = morphoseg_root + split
-    table = read_parquet(path, ["word"])
-    split_words = {norm(x) for x in table.column("word").to_pylist() if norm(x)}
+    table = read_parquet(path, ["word", "segments"])
+    annotations = defaultdict(set)
+    for word, segments in zip(table.column("word").to_pylist(), table.column("segments").to_pylist()):
+        w = norm(word)
+        if w:
+            normalized_segments = tuple(norm(x) for x in (segments or []) if norm(x))
+            annotations[w].add(normalized_segments)
+    morphoseg_split_annotations[split] = dict(annotations)
+    split_words = set(annotations)
     morphoseg_split_sets[split] = split_words
-    sets["morphoseg_current"].update(split_words)
-
-for split in HISTORICAL_SPLITS:
-    path = morphoseg_root + split
-    table = read_parquet(path, ["word"])
-    historical_words = {norm(x) for x in table.column("word").to_pylist() if norm(x)}
-    morphoseg_split_sets[split] = historical_words
-    sets["morphoseg_historical_val"].update(historical_words)
+    if split in CURRENT_SPLITS:
+        sets["morphoseg_current"].update(split_words)
+    else:
+        sets["morphoseg_historical_val"].update(split_words)
 
 morphoseg_split_overlaps = pairwise_set_overlaps(morphoseg_split_sets)
+morphoseg_split_annotation_overlaps = [
+    compare_annotated_splits(left_name, morphoseg_split_annotations[left_name],
+                             right_name, morphoseg_split_annotations[right_name])
+    for left_name, right_name in combinations(sorted(morphoseg_split_annotations), 2)
+]
 historical_val_name = HISTORICAL_SPLITS[0]
 current_train_name = CURRENT_SPLITS[0]
 historical_train_overlap = len(
     morphoseg_split_sets.get(historical_val_name, set())
     & morphoseg_split_sets.get(current_train_name, set())
 )
+historical_train_annotation = compare_annotated_splits(
+    historical_val_name, morphoseg_split_annotations[historical_val_name],
+    current_train_name, morphoseg_split_annotations[current_train_name],
+)
 morphoseg_split_integrity = {
     "canonical_splits": list(CURRENT_SPLITS),
     "historical_split": historical_val_name,
     "historical_val_train_shared_unique_words": historical_train_overlap,
+    "historical_val_train_annotation_comparison": historical_train_annotation,
     "warning": (
         "Historical val is not interchangeable with the current validation split. "
         "Keep it in its own bucket; its word overlap with current train is measured "
@@ -263,6 +277,7 @@ report = {
     "top_pairwise_word_overlaps": pairwise[:30],
     "relation_comparison": relation_comparison,
     "morphoseg_split_pairwise_overlaps": morphoseg_split_overlaps,
+    "morphoseg_split_annotation_overlaps": morphoseg_split_annotation_overlaps,
     "morphoseg_split_integrity": morphoseg_split_integrity,
     "source_license_and_lineage_controls": license_summary,
     "catvar_cluster_counts": cluster_counts,
@@ -291,6 +306,11 @@ lines += ["", "## Relation-pair comparison", "", json.dumps(relation_comparison,
           "|---|---|---:|---:|"]
 for x in morphoseg_split_overlaps:
     lines.append(f"| {x['set_a']} | {x['set_b']} | {x['intersection']:,} | {x['jaccard_pct']}% |")
+lines += ["", "## MorphoSeg annotation-level overlap", "",
+          "| Split A | Split B | Shared words | Same annotation sets | Different annotation sets | Identical word-segmentation pairs |",
+          "|---|---:|---:|---:|---:|---:|"]
+for x in morphoseg_split_annotation_overlaps:
+    lines.append(f"| {x['split_a']} | {x['split_b']} | {x['shared_words']:,} | {x['words_with_identical_annotation_sets']:,} | {x['words_with_different_annotation_sets']:,} | {x['identical_word_segmentation_pairs']:,} |")
 lines += ["", json.dumps(morphoseg_split_integrity, indent=2), "",
           "## Source licensing and lineage controls", "",
           json.dumps(license_summary, indent=2, ensure_ascii=False),

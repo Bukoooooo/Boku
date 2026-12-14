@@ -142,7 +142,7 @@ def enrich_shortlist(
             candidate_available_pos = sorted({
                 item["pos"] for item in definitions.get(norm(candidate), []) if item.get("pos")
             })
-            candidate_has_exact_pos = any(pos in candidate_pos for pos in candidate_available_pos)
+            candidate_has_exact_pos = any(pos in preferred_oewn_pos for pos in candidate_available_pos)
             row["oewn_candidate_definition_selection_status"] = (
                 "exact_preferred_pos_match" if candidate_has_exact_pos
                 else "pos_fallback_no_exact_match" if candidate_available_pos
@@ -206,7 +206,7 @@ def enrich_shortlist(
             row.get("oewn_candidate_definition_selection_status") == "no_definition_found"
             for row in rows
         ),
-        "candidate_pos_selection_policy": "MorphyNet candidate POS codes are mapped to OEWN POS (N→n, V→v, J→a/s, R→r). Candidate glosses are filtered to those expected OEWN POS values when available. If no exact POS gloss exists, all available POS glosses may be shown as an explicitly labelled fallback; this is context for human review, not a match or approval."
+        "candidate_pos_selection_policy": "MorphyNet candidate POS codes are mapped to OEWN POS (N→n, V→v, J→a/s, R→r). Candidate glosses are filtered to those expected OEWN POS values when available. If no exact POS gloss exists, all available POS glosses may be shown as an explicitly labelled fallback; this is context for human review, not a match or approval.",
         "definition_limit_per_anchor": 2,
         "automatic_import": False,
         "production_files_modified": False,

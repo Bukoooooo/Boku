@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-14  
 **Research branch:** `research/word-family-expansion-2026-12-09`  
-**Overall progress:** **56%**  
+**Overall progress:** **59%**  
 **Mode:** Dataset integration; manual word-family expansion is paused.
 
 ## Direction change and preservation
@@ -21,12 +21,12 @@
 | 2. Inspect all three datasets and documentation | MorphyNet, Fixie and all 364,153 declared MorphoSeg rows inspected; v7 revision and split manifest verified | 95% |
 | 3. Audit licensing and attribution | Declared licences and attribution requirements recorded; combined-release compatibility review remains | 70% |
 | 4. Analyse formats, coverage, quality and limitations | MorphyNet, Fixie and MorphoSeg profiled; Parquet quality, label and alignment anomalies quantified | 80% |
-| 5. Compare with Boku vocabulary, families and morphology data | MorphyNet exact join complete; MorphoSeg exact vocabulary and curated-family joins complete; full Fixie/MorphoSeg relation comparison remains | 80% |
-| 6. Identify overlap, missing data, conflicts and unsupported relations | MorphoSeg coverage gaps, capitalization-only variants, role-label and alignment anomalies quantified; cross-source conflict review pending | 75% |
-| 7. Design safe combination and deduplication | MorphoSeg source assertions are schema-valid and preserve raw rows, lineage and unresolved segmentation; cross-source merge rules pending | 55% |
-| 8. Preserve attribution and evidence per relationship | MorphoSeg assertions include source IDs, revision, hashes, CC BY-SA attribution and upstream lineage; Fixie row-level join pending | 80% |
+| 5. Compare with Boku vocabulary, families and morphology data | MorphyNet exact join complete; MorphoSeg exact vocabulary and curated-family joins complete; Fixie/MorphoSeg cross-source comparison and Boku joins complete | 90% |
+| 6. Identify overlap, missing data, conflicts and unsupported relations | Fixie/MorphoSeg overlap and conflict classes quantified; 578 Boku three-source rows and 34 curated-family conflicts queued for review | 82% |
+| 7. Design safe combination and deduplication | MorphoSeg assertions and Fixie/MorphoSeg comparison sidecars preserve raw rows and shared lineage; conflict resolution rules remain pending | 65% |
+| 8. Preserve attribution and evidence per relationship | Both sources pinned to revisions and verified hashes; Fixie/MorphoSeg comparisons retain row IDs, licensing and lineage | 90% |
 | 9. Produce integration plan and validation pipeline | Research-only MorphoSeg Parquet validator, Boku overlap audit, unit tests and isolated Actions workflow added; execution pending | 50% |
-| 10. Keep uncertain relationships in review queue | 3,441 MorphyNet rows and 9,440 MorphoSeg segmentation assertions remain unreviewed; no production edges approved | 55% |
+| 10. Keep uncertain relationships in review queue | 3,441 MorphyNet rows, 9,440 MorphoSeg assertions and 578 Fixie/MorphoSeg Boku conflicts remain unreviewed; no production edges approved | 65% |
 
 ## Completed findings
 
@@ -84,3 +84,20 @@ Complete MorphoSeg row-level parsing and cross-dataset overlap analysis before a
 ## Updated next checkpoint
 
 Compare MorphoSeg against Fixie at word and segmentation level, retaining the declared upstream lineage and avoiding double-counting correlated evidence. Then review the 33 curated-family coverage gaps and the source alignment anomalies. No production import is authorized.
+
+
+## 2026-12-14: Fixie–MorphoSeg cross-source comparison milestone
+
+- Pinned the public Fixie segmentation CSV to revision `fd619a80317b66db947ca4a2b86b62dcb657c1ea`. Its SHA-256 exactly matches the uploaded file hash in the source manifest; 8,740 rows and 8,740 unique forms verified.
+- Compared 8,740 Fixie forms against MorphoSeg: 7,566 unique word overlaps (86.57%), 1,174 Fixie forms with no MorphoSeg match.
+- Underlying morpheme sequence and segment-role comparisons: 5,832 both agree; 796 roles agree but underlying sequence differs; 36 underlying agree but roles differ/unknown; 900 neither agree; 2 incomplete MorphoSeg alignments.
+- Boku-specific: 2,840 Fixie forms in Boku vocabulary; 2,412 present in all three sources; 1,834 have both underlying and role agreement; 578 remain in a Boku-specific review queue.
+- Curated families: 107 active forms occur in Fixie; 73 agree with MorphoSeg on both dimensions; 34 are in a curated-family conflict queue (10 no MorphoSeg match, 8 role-only agreement, 16 neither).
+- Source lineage is correlated: Fixie is MorphyNet-derived and MorphyNet was extracted from English Wiktionary; MorphoSeg is also Wiktionary-derived. Do not count agreement as independent corroboration.
+- Persistent outputs: `data/research/fixie_morphoseg_overlap_summary_2026-12-14.json`, `data/research/fixie_morphoseg_curated_family_conflicts_2026-12-14.json`, and `docs/FIXIE_MORPHOSEG_CROSS_SOURCE_AUDIT_2026-12-14.md`.
+- CI run `49216074065` passed unit tests, pinned source downloads, exact Fixie hash validation, full comparisons and artifact upload. Artifact ID `16718417662`.
+- Overall dataset-integration progress: 59%.
+
+## Updated next checkpoint
+
+Review the 34 curated-family conflicts first, then triage the remaining 578 Boku three-source records by disagreement cause. Distinguish spelling/allomorph differences, segmentation depth, historical analyses, and missing source coverage. No production import or graph-edge approval.

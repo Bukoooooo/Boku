@@ -96,16 +96,27 @@
       "source": "Open English WordNet, derived from Princeton WordNet",
       "upstream": "https://github.com/globalwordnet/english-wordnet",
       "license_url": "https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/LICENSE.md",
-      "evidence": "Official project states CC BY 4.0 development and derivation from Princeton WordNet.",
+      "evidence": "The official 2025-edition archive was compared against the pinned private mirror at revision 7251b0194967b607fb8126efce2d09b7c068e7ca. All 73/73 JSON files match byte-for-byte, with 128,009 entry keys and 107,519 synset keys; no duplicate keys occur across files. The official archive is 9,986,555 bytes with SHA-256 7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51, tag 2025-edition, commit dc343f2683279ecbb13fab4e2fd778d7b162d287. The separate 2026-edition comparison found a changed file layout and record payloads; it is not the pinned mirror version.",
       "conditions": [
         "Attribute both Princeton WordNet and the Open English WordNet team.",
-        "Preserve applicable underlying WordNet license notice.",
-        "Confirm the mirrored snapshot's release year before publishing derived content; the upstream project publishes versioned releases.",
-        "CatVar also contains a WordNet 1.6-derived component; treat CatVar/Open English WordNet overlap as shared WordNet lineage, not independent confirmation."
+        "Preserve the applicable underlying WordNet license notice and the exact OEWN 2025-edition notice for the pinned snapshot.",
+        "Do not describe the pinned private mirror as OEWN 2026; a 2026 upgrade requires a separate schema, graph-impact, and notice migration review.",
+        "Keep source-derived content research-only until qualified review confirms redistribution treatment."
       ],
       "integration_status": "review_required",
       "mirror_revision": "7251b0194967b607fb8126efce2d09b7c068e7ca",
-      "mirror_limitation": "The private mirror revision is pinned for reproducibility, but its metadata does not identify the exact upstream OEWN annual release/version."
+      "mirror_limitation": "The pinned private mirror is now verified as an exact file-for-file copy of the official OEWN 2025-edition JSON archive (73/73 files). It is not the 2026 edition; see the release-comparison evaluation for the 2026 differences.",
+      "verified_upstream_snapshot": {
+        "release_tag": "2025-edition",
+        "upstream_commit": "dc343f2683279ecbb13fab4e2fd778d7b162d287",
+        "archive_url": "https://github.com/globalwordnet/english-wordnet/releases/download/2025-edition/english-wordnet-2025-json.zip",
+        "size_bytes": 9986555,
+        "sha256": "7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51",
+        "exact_json_files_matched": 73,
+        "total_json_files": 73,
+        "entry_keys": 128009,
+        "synset_keys": 107519
+      }
     },
     "UniMorph": {
       "license": "CC BY-SA 3.0",

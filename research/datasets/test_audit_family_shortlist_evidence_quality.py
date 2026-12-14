@@ -22,6 +22,7 @@ class EvidenceQualityAuditTests(unittest.TestCase):
             row = {
                 "family_base": "base", "candidate_word": "candidate",
                 "oewn_candidate_definitions": json.dumps([{"pos": "n", "definition": "test"}]),
+                "oewn_candidate_definition_selection_status": "pos_fallback_no_exact_match",
                 "oewn_matched_anchor_definitions": json.dumps([{"word": "anchor", "definitions": [{"pos": "v", "definition": "test"}]}]),
                 "oewn_family_base_definitions": json.dumps([{"pos": "n", "definition": "test"}]),
                 "oewn_matched_anchor_words": "anchor",
@@ -36,6 +37,9 @@ class EvidenceQualityAuditTests(unittest.TestCase):
             result = audit(shortlist, clean)
             self.assertEqual(result["strict_shortlist_rows"], 1)
             self.assertEqual(result["oewn_candidate_definition_rows"], 1)
+            self.assertEqual(result["candidate_pos_fallback_rows"], 1)
+            self.assertEqual(result["candidate_no_definition_rows"], 0)
+            self.assertEqual(result["candidate_definition_pos_selection_status_counts"], {"pos_fallback_no_exact_match": 1})
             self.assertEqual(result["oewn_matched_anchor_definition_rows"], 1)
             self.assertEqual(result["rows_with_morphynet_relation_evidence"], 1)
             self.assertEqual(result["affix_type_occurrences"], {"suffix": 1})

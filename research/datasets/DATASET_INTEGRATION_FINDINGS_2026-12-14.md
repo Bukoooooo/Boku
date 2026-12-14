@@ -536,3 +536,17 @@ A missing common inflection-pattern flag is not proof of derivation. POS and mor
 The bound-form correction was prompted by an Etymology-DB-only `-preneur` candidate linked to `entrepreneur`. Because `-preneur` is a bound form rather than a standalone lexical word, the priority generator now places it in a manual bound-form review band instead of treating it as a top single-word family extension.
 
 The complete priority build and tests passed in [workflow #38](https://github.com/Bukoooooo/Boku/actions/runs/49205432044). Artifact ID `16714691188`, SHA-256 `e86f5fed312f62cd09498b816f2cda00c531446e3d4a716ace7c484fae1cf094`, contains the Etymology-DB audit, both Boku-anchored crosschecks, both deduplicated source-only priority queues, and their summaries. No automatic import or production change was made.
+
+
+## Compact curated-family human-review shortlist — 2026-12-14
+
+A decision template now contains **238 single-token source-only pairs linked to existing curated Boku families**:
+- 70 Etymology-DB-only pairs.
+- 168 MorphyNet-only pairs.
+- Bound forms, multiword candidates, and vocabulary-only anchors are excluded from this compact shortlist; they remain in the full priority queues.
+
+The template leaves every decision blank. The allowed decisions are `accept_derivational`, `reject_inflection`, `reject_non_derivational`, `reject_lexical`, `ambiguous`, and `defer`. A validator checks that each source/pair belongs to the current shortlist, that an accepted family base is one of the pair's existing curated family bases, and that acceptance includes evidence, reviewer identity, timestamp, and any required inflection override. A validated decision is still only a proposal and never edits production files.
+
+The generator, validator, and regression tests passed in [workflow #39](https://github.com/Bukoooooo/Boku/actions/runs/49205832827). Artifact ID `16714875593`, SHA-256 `e6be5f17e8a01ddd70e9bf42ea104a69e50195cb238310c0f77074d244efe929`, contains the 238-row template and all supporting audit/reconciliation queues. The template is included as `source-only-family-review-template.csv`.
+
+No candidate has been accepted. No automatic import, production vocabulary/family change, website change, or `main` modification occurred.

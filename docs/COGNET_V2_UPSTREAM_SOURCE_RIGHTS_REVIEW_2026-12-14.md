@@ -215,3 +215,41 @@ PanLex's own public development documentation adds an important distinction to t
 - PanLex's source-registration documentation states that each fact can be traced to a source record, including a permission category and rights text. The CogNet v2 TSV schema described in the paper does not retain those source IDs. The main practical question is whether the exact PanLex-to-CogNet mapping can be recovered from the authors' build inputs or archived UKC/PanLex provenance.
 
 This does not establish that CogNet v2 is restricted by all underlying PanLex source licences, nor does it establish that CC0 clears every downstream rights issue. It means the chain must be assessed at the PanLex standardized-fact layer and at any copied source-material layer separately. Keep LIC-07/LIC-15 open pending exact build identity, source mapping and qualified review. No rights state changes.
+## Direct CogNet repository licence and archive identity (2026-12-14)
+
+The upstream author repository, kbatsuren/CogNet, was inspected directly rather than relying only on secondary catalogue records.
+
+- The repository README expressly states that the CogNet resource is available under **CC BY-NC-SA 4.0**. The GitHub repository API currently reports no machine-detected repository licence object, but that metadata absence does not override the explicit README licence declaration.
+- The repository contains CogNet-v2.0.zip (47,162,529 bytes in the current GitHub tree). GitHub history records the archive addition in commit 819c3aeb373ec66621a7ea6b74ff082a91d8b03a, dated 2021-03-21. The Git blob identifier is b09638b53749e78a643859e8aad63eb7970efe3d; this is a Git object ID, **not** a separately computed SHA-256 checksum of the ZIP bytes.
+- This pins a strong public historical CogNet v2.0 archive candidate and its repository history. It does not prove that this exact archive was the byte-for-byte input fetched by the MorphyNet build, nor does the ZIP commit itself expose the upstream UKC/PanLex row-level source mapping.
+- The repository README's table schema contains concept, language, word and transliteration fields; the 2021 paper describes evidence-labelled cognate pairs. Neither published schema provides PanLex source IDs, UKC component IDs, Wiktionary revision IDs or EWN record IDs per pair.
+
+Primary references:
+- CogNet repository and README: https://github.com/kbatsuren/CogNet
+- CogNet v2.0 archive history: https://github.com/kbatsuren/CogNet/commit/819c3aeb373ec66621a7ea6b74ff082a91d8b03a
+- CogNet v2.0 archive path: https://github.com/kbatsuren/CogNet/blob/master/CogNet-v2.0.zip
+
+## Direct MorphyNet paper confirmation of CogNet-derived enrichment (2026-12-14)
+
+The 2021 MorphyNet paper gives a direct methodological connection that materially changes the lineage assessment:
+
+- MorphyNet first extracts derivational relations from Wiktionary, then performs **derivation enrichment** using cognate pairs from CogNet.
+- The paper formalizes this as cross-lingual inference: where a derivation is explicitly present for a word in one language, cognate links between source words, target words and affixes can support inference of a corresponding derivation in another language.
+- The paper reports that this enrichment increased the total number of derivations by 25.6%; the English increase was 3%.
+- The paper identifies CogNet by author and year and links to the CogNet repository. The MorphyNet repository README itself describes Wiktionary as the source and declares CC BY-SA 3.0, but does not mention CogNet in its short source list. The paper's method is the stronger evidence that CogNet was an actual input to the released derivation dataset.
+- The public MorphyNet English derivation file contains 225,131 data rows in Boku's inspected snapshot. The MorphyNet file schema has no per-row marker identifying direct Wiktionary extraction versus CogNet-inferred enrichment. Consequently, the 3% English increase cannot be isolated by filtering the released TSV, and the exact affected row set is not established.
+- CogNet v2.0 is a strong historical version candidate: its archive was added to the author repository on 2021-03-21, before the MorphyNet 2021 paper/release. However, no MorphyNet build manifest, dependency pin or source archive hash has been found that proves which CogNet snapshot was actually used.
+
+The MorphyNet repository README's CC BY-SA 3.0 declaration must be recorded alongside CogNet's CC BY-NC-SA 4.0 declaration. The relationship between those declarations requires qualified review. Do **not** assume that every MorphyNet row automatically inherits CC BY-NC-SA, and do **not** assume that CogNet's use as inferential evidence has no licensing consequences. The relevant questions include whether protected CogNet database material was extracted or adapted, whether the enrichment output is a protected database extraction or adaptation in the applicable jurisdiction, and whether the downstream share-alike terms can be reconciled with the non-commercial condition.
+
+This has a direct Boku impact: the MorphyNet-derived English derivation partition, its near-identical UniMorph derivation reformat, and dependent Fixie segmentation must remain separately traceable and withheld from public/commercial distribution pending qualified review. The existing inability to identify enriched rows means a clean source-only subset cannot currently be produced from the released MorphyNet TSV.
+
+Sources:
+- MorphyNet paper: https://aclanthology.org/2021.sigmorphon-1.5/
+- MorphyNet paper PDF: https://aclanthology.org/2021.sigmorphon-1.5.pdf
+- MorphyNet repository and README: https://github.com/kbatsuren/MorphyNet
+- CogNet repository and README: https://github.com/kbatsuren/CogNet
+
+## Result and disposition update
+
+CogNet's own explicit CC BY-NC-SA 4.0 declaration is now directly confirmed from the author's repository, and the MorphyNet paper directly confirms that CogNet was used to infer additional derivations. This is stronger than a merely possible upstream connection. The exact CogNet version used by the MorphyNet build and the row-level enriched subset remain unpinned. The effect of CogNet's non-commercial/share-alike terms on MorphyNet's CC BY-SA 3.0 release and Boku's downstream partitions remains a qualified-review question, not a legal conclusion. Keep LIC-07 and LIC-15 open. No rights state is upgraded and no production data is changed.

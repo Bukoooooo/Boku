@@ -66,10 +66,13 @@ SENSE_INVERSES={
 
 def _expand_inverse(graph, inverse_map, valid_targets):
     edges=set(graph["edges"])
+    stored_count=len(edges)
     for source,rel,target in tuple(edges):
         inverse=inverse_map.get(rel)
         if inverse and target in valid_targets:
             edges.add((target,inverse,source))
+    graph["stored_edge_count"]=stored_count
+    graph["inverse_edges_added_count"]=len(edges)-stored_count
     graph["edges"]=edges
     graph["per_type"]=Counter(rel for _,rel,_ in edges)
 
@@ -105,6 +108,10 @@ def _diff_level(before,after):
         return dict(sorted(c.items()))
     return {
       "before_edge_count":len(old),"after_edge_count":len(new),
+      "stored_source_edges_before":before["stored_edge_count"],
+      "stored_source_edges_after":after["stored_edge_count"],
+      "inverse_edges_added_before":before["inverse_edges_added_count"],
+      "inverse_edges_added_after":after["inverse_edges_added_count"],
       "removed_edge_count":len(removed),"added_edge_count":len(added),
       "net_change":len(new)-len(old),
       "before_edge_count_by_relation":dict(sorted(before["per_type"].items())),

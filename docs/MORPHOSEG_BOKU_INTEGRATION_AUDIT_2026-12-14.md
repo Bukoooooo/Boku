@@ -50,8 +50,10 @@ The missing forms are recorded in `data/research/morphoseg_boku_curated_family_m
 - The dataset's `segment_roles` field is null in all 364,153 rows.
 - The field named `segment_pos` contains segment-role labels such as `Base`, `Prefix`, `Suffix`, `Infix`, and `Interfix`; it is not a lexical part-of-speech field. The raw label is preserved, and the audit maps only recognized labels into the schema's segment-role enum. `Interifix` and `None` are kept as unknown.
 - 20 rows have a `segment_pos` length mismatch against `segments`; 969 rows have an `original_segments` length mismatch. The raw values are preserved, and missing aligned values are not guessed.
+- 7,448 rows contain underscore-bearing `original_segments` tokens; 209 of the 8,687 Boku-matched forms have such a token. Common examples include `gen_ese_is` (211 rows), `act_ion` (136), `see_th` (111), and `strong_th` (45). The public dataset card does not define underscore semantics, so these tokens are retained literally and never split automatically.
 - Within Boku-matched rows, one record (`fickle`) has a segment-role-label length mismatch and one (`mother`) has an original-segment length mismatch.
 - The first pass identified 683 apparent alternative groups. Inspection showed all 683 differed only by capitalization. After case-normalizing the segment sequences, there are zero structurally distinct competing segmentation groups among Boku-matched forms. Capitalization variants are retained in their own sidecar, not misclassified as morphological ambiguity.
+- Underscore-bearing `original_segments` are a separate source-encoding issue, not capitalization ambiguity. The dataset card gives no definition for the underscore; the audit preserves it as opaque source text.
 
 ## Assertion model and safeguards
 

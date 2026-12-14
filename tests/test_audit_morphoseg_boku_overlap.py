@@ -157,6 +157,35 @@ class MorphoSegAuditTests(unittest.TestCase):
         self.assertEqual(assertion["segmentation"]["segments"][0]["surface"], "act_ion")
         self.assertTrue(any("Underscore-bearing" in note for note in assertion["review_notes"]))
 
+
+    def test_partial_morphoseg_roles_are_metadata_gaps_not_role_conflicts(self):
+        from audit_morphoseg_boku_overlap import audit_fixie_morphoseg
+        rows = {
+            "train": [{
+                "word": "unhappy",
+                "segments": ["un", "hap", "y"],
+                "original_segments": ["un-", "hap", "-y"],
+                "segment_pos": ["Prefix", None, "Suffix"],
+                "source": "wiki_morph",
+                "subcategory": None,
+            }],
+            "validation": [],
+            "test": [],
+        }
+        fixie = [{
+            "word": "unhappy",
+            "segmentation": "un+hap+y",
+            "morphemes": "un- + hap + -y",
+            "structure": "prefix+root+suffix",
+            "n_morphemes": "3",
+        }]
+        summary, comparisons, review_queue = audit_fixie_morphoseg(rows, fixie, {"unhappy"})
+        self.assertEqual(comparisons[0]["comparison_status"], "underlying_agreement_role_metadata_incomplete")
+        self.assertTrue(comparisons[0]["partial_role_agreement"])
+        self.assertEqual(summary["boku_three_source_role_metadata_incomplete_rows"], 1)
+        self.assertEqual(summary["boku_three_source_true_conflict_rows"], 0)
+        self.assertEqual(len(review_queue), 1)
+
     def test_non_boku_words_are_not_exported_as_matched(self):
         rows = {
             "train": [{"word": "unlisted", "segments": ["un", "listed"],

@@ -25,12 +25,17 @@ class FamilyReviewDefinitionEnrichmentTests(unittest.TestCase):
                         "definition": ["the quality of being acceptable"],
                         "members": ["acceptability%1:07:00::"],
                     },
+                    "synset3": {
+                        "partOfSpeech": "n",
+                        "definition": ["the trait of being active"],
+                        "members": ["activeness%1:07:00::"],
+                    },
                 }),
                 encoding="utf-8",
             )
             (oewn / "verb.act.json").write_text(
                 json.dumps({
-                    "synset3": {
+                    "synset4": {
                         "partOfSpeech": "v",
                         "definition": ["perform an action"],
                         "members": ["act%2:36:00::"],
@@ -43,9 +48,19 @@ class FamilyReviewDefinitionEnrichmentTests(unittest.TestCase):
 
             shortlist = root / "shortlist.csv"
             with shortlist.open("w", encoding="utf-8", newline="") as handle:
-                writer = csv.DictWriter(handle, fieldnames=["family_base", "candidate_word", "oewn_pos_values"])
+                writer = csv.DictWriter(handle, fieldnames=[
+                    "family_base", "candidate_word", "oewn_pos_values",
+                    "linguabase_familiarity_rank",
+                ])
                 writer.writeheader()
-                writer.writerow({"family_base": "act", "candidate_word": "acceptability", "oewn_pos_values": "n"})
+                writer.writerow({
+                    "family_base": "act", "candidate_word": "acceptability",
+                    "oewn_pos_values": "n", "linguabase_familiarity_rank": "20",
+                })
+                writer.writerow({
+                    "family_base": "act", "candidate_word": "activeness",
+                    "oewn_pos_values": "n", "linguabase_familiarity_rank": "10",
+                })
             crosscheck = root / "crosscheck.csv"
             with crosscheck.open("w", encoding="utf-8", newline="") as handle:
                 writer = csv.DictWriter(handle, fieldnames=[
@@ -53,19 +68,23 @@ class FamilyReviewDefinitionEnrichmentTests(unittest.TestCase):
                     "anchor_family_bases", "oewn_derivation_pair_match",
                 ])
                 writer.writeheader()
-                writer.writerow({
-                    "candidate_word": "acceptability", "known_anchor": "act",
-                    "anchor_status": "curated_family_anchor",
-                    "anchor_family_bases": "act",
-                    "oewn_derivation_pair_match": "same_direction",
-                })
+                for candidate in ["acceptability", "activeness"]:
+                    writer.writerow({
+                        "candidate_word": candidate, "known_anchor": "act",
+                        "anchor_status": "curated_family_anchor",
+                        "anchor_family_bases": "act",
+                        "oewn_derivation_pair_match": "same_direction",
+                    })
             output, summary_path = root / "enriched.csv", root / "summary.json"
             summary = enrich_shortlist(shortlist, crosscheck, oewn, output, summary_path)
             with output.open(encoding="utf-8", newline="") as handle:
                 rows = list(csv.DictReader(handle))
-            self.assertEqual(summary["shortlist_rows_enriched"], 1)
+            self.assertEqual(summary["shortlist_rows_enriched"], 2)
+            self.assertEqual(rows[0]["candidate_word"], "activeness")
+            self.assertEqual(rows[0]["review_priority_order"], "1")
+            self.assertEqual(rows[1]["candidate_word"], "acceptability")
             self.assertEqual(rows[0]["oewn_matched_anchor_words"], "act")
-            self.assertIn("quality of being acceptable", rows[0]["oewn_candidate_definitions"])
+            self.assertIn("the trait of being active", rows[0]["oewn_candidate_definitions"])
             self.assertIn("a deed or action", rows[0]["oewn_matched_anchor_definitions"])
             self.assertFalse(summary["automatic_import"])
 

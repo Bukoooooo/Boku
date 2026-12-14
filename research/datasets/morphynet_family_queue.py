@@ -33,6 +33,26 @@ def norm(value: str | None) -> str:
     return re.sub(r"\s+", " ", (value or "").strip().casefold())
 
 
+def classify_morphology(source_pos: str, target_pos: str, morpheme: str, affix_type: str) -> tuple[str, str]:
+    """Flag common inflectional-looking patterns without deleting or relabeling them."""
+    morph = norm(morpheme).strip("-")
+    same_pos = bool(source_pos and target_pos and source_pos == target_pos)
+    if affix_type == "suffix" and morph in {"s", "es"} and same_pos and source_pos in {"N", "V"}:
+        return "possible_inflection", "s/es with unchanged noun or verb POS may be plural or third-person singular inflection"
+    if affix_type == "suffix" and morph == "ed" and source_pos == "V" and target_pos == "V":
+        return "possible_inflection", "verb-to-verb -ed may be past-tense or participial inflection"
+    if affix_type == "suffix" and morph == "ing" and source_pos == "V":
+        return "possible_inflection_or_gerund", "verb -ing may be participial, gerundive, or lexicalized derivation"
+    if affix_type == "suffix" and morph == "est" and source_pos == "J" and target_pos == "J":
+        return "possible_inflection", "adjective-to-adjective -est may be superlative inflection"
+    if affix_type == "suffix" and morph == "er" and source_pos == "J" and target_pos == "J":
+        return "possible_inflection_or_derivation", "adjective-to-adjective -er may be comparative inflection or a lexicalized derivative"
+    if not source_pos or not target_pos:
+        return "missing_pos_review", "source or target POS is missing"
+    return "no_common_inflection_pattern_flag", "no common inflectional suffix pattern detected; derivational validity still requires review"
+
+
+
 def load_words(path: Path) -> set[str]:
     with path.open(encoding="utf-8") as handle:
         data = json.load(handle)
@@ -82,7 +102,8 @@ def build_queue(source: Path, known_words: set[str], family_words: set[str], fam
             "morpheme", "affix_type", "candidate_word", "known_anchor",
             "relation_direction", "review_status", "source_name",
             "source_license", "source_url", "source_citation",
-            "anchor_status", "anchor_family_bases", "lineage_warning",
+            "anchor_status", "anchor_family_bases", "morphology_review_flag",
+            "morphology_review_note", "lineage_warning",
         ]
         writer = csv.DictWriter(dst, fieldnames=fields)
         writer.writeheader()
@@ -109,6 +130,9 @@ def build_queue(source: Path, known_words: set[str], family_words: set[str], fam
             if not anchors:
                 counts["no_known_anchor_or_already_covered"] += 1
                 continue
+            morphology_flag, morphology_note = classify_morphology(
+                source_pos, target_pos, morpheme, norm(affix_type)
+            )
             for candidate, anchor, direction in anchors:
                 candidate_norm = norm(candidate)
                 key = (a, b, source_pos, target_pos, morpheme, affix_type, candidate_norm)
@@ -134,6 +158,8 @@ def build_queue(source: Path, known_words: set[str], family_words: set[str], fam
                     "known_anchor": anchor,
                     "anchor_status": "curated_family_anchor" if norm(anchor) in family_words else "vocabulary_only_anchor",
                     "anchor_family_bases": ";".join(family_map.get(norm(anchor), [])),
+                    "morphology_review_flag": morphology_flag,
+                    "morphology_review_note": morphology_note,
                     "relation_direction": direction,
                     "review_status": status,
                     "source_name": SOURCE_NAME,
@@ -144,6 +170,7 @@ def build_queue(source: Path, known_words: set[str], family_words: set[str], fam
                 })
                 counts["candidate_rows"] += 1
                 counts[status] += 1
+                counts["morphology_flag:" + morphology_flag] += 1
                 if multiword:
                     counts["multiword_candidates"] += 1
                 if not source_pos or not target_pos:
@@ -169,6 +196,8 @@ def build_candidate_index(queue_path: Path, index_path: Path) -> dict:
                 "anchors": set(),
                 "anchor_statuses": set(),
                 "family_bases": set(),
+                "morphology_flags": set(),
+                "morphology_notes": set(),
                 "relation_count": 0,
             })
             item["statuses"].add(row["review_status"])
@@ -179,11 +208,14 @@ def build_candidate_index(queue_path: Path, index_path: Path) -> dict:
             item["anchors"].add(row["known_anchor"])
             item["anchor_statuses"].add(row.get("anchor_status", "unknown_anchor_status"))
             item["family_bases"].update(x for x in row.get("anchor_family_bases", "").split(";") if x)
+            item["morphology_flags"].add(row.get("morphology_review_flag", "unknown"))
+            item["morphology_notes"].add(row.get("morphology_review_note", ""))
             item["relation_count"] += 1
     fields = [
         "candidate_word", "review_status", "relation_count", "known_anchor_count",
         "source_pos_values", "target_pos_values", "affix_types", "relation_directions",
-        "anchor_statuses", "curated_family_bases", "source_name", "source_license", "source_url", "source_citation",
+        "anchor_statuses", "curated_family_bases", "morphology_review_flags",
+        "morphology_review_notes", "source_name", "source_license", "source_url", "source_citation",
     ]
     index_path.parent.mkdir(parents=True, exist_ok=True)
     with index_path.open("w", encoding="utf-8", newline="") as handle:
@@ -208,6 +240,8 @@ def build_candidate_index(queue_path: Path, index_path: Path) -> dict:
                 "relation_directions": ";".join(sorted(item["directions"])),
                 "anchor_statuses": ";".join(sorted(item["anchor_statuses"])),
                 "curated_family_bases": ";".join(sorted(item["family_bases"])),
+                "morphology_review_flags": ";".join(sorted(item["morphology_flags"])),
+                "morphology_review_notes": " | ".join(sorted(x for x in item["morphology_notes"] if x)),
                 "source_name": SOURCE_NAME,
                 "source_license": SOURCE_LICENSE,
                 "source_url": SOURCE_URL,

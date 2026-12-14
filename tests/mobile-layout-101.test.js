@@ -54,11 +54,11 @@ test('Create list from selected words sits between search controls and page navi
   assert.match(html, /#wordBrowsePanel \.browse-create-list\{display:block;width:100%/);
 });
 
-test('Desktop Browse keeps the original WordCard renderer while mobile uses its own compact renderer', () => {
+test('Desktop Browse is a word-only index while mobile keeps its independent compact renderer', () => {
   assert.match(browse, /if\(mobileBrowseQuery\.matches\)[\s\S]*?renderBrowse\(\)/);
   assert.doesNotMatch(browse, /renderAlphabeticalBrowse|browse-selectable-word/);
-  assert.match(desktopBrowse, /bridge\.renderCard\(word\)/, 'the fresh desktop renderer should use universal WordCards');
-  assert.match(desktopBrowse, /bridge\.bindCardActions\(list\)/, 'full WordCard interactions should remain active');
+  assert.match(desktopBrowse, /class="browse-word-tile desktop-browse-word"/, 'desktop Browse should render word-only tiles');
+  assert.doesNotMatch(desktopBrowse, /bridge\.renderCard\(/, 'desktop Browse must not embed WordCards');
   assert.match(html, /id="pageInfo"/, 'the page indicator should remain');
   assert.match(html, /id="prevPage"/, 'the Previous control should remain');
   assert.match(browse, /data-open-word=/, 'the independent mobile compact renderer remains available');
@@ -76,8 +76,7 @@ test('Mobile Browse retains its independent compact renderer and interactions', 
 test('Browse selection uses the shared collection Set and updates the create-list button', () => {
   assert.match(browse, /window\.BokuBrowseBridge\.collectionSelection/);
   assert.match(browse, /data-collection-select=/);
-  assert.match(desktopBrowse, /data-collection-select=/);
-  assert.match(desktopBrowse, /bridge\.collectionSelection/);
+  
   assert.match(html, /id="collectionAddSelected" class="primary browse-create-list" disabled/);
   assert.match(html, /collectionAddSelected'\)\.addEventListener\('click',\(\)=>openCollectionPicker\(\[\.\.\.collectionSelection\]\)\)/);
 });

@@ -65,6 +65,12 @@ def main():
     private=extract_graphs(private_entries,private_synsets)
     official=extract_graphs(official_entries,official_synsets)
     diff=compare_graphs(private,official)
+    expected_before,expected_after=355064,348517
+    if diff["combined_before_edge_count"]!=expected_before or diff["combined_after_edge_count"]!=expected_after:
+        raise RuntimeError(
+          "Expanded relation totals do not reconcile with OEWN release metadata: "
+          f"{diff['combined_before_edge_count']} / {diff['combined_after_edge_count']}"
+        )
     vocab=json.loads(Path("vocabulary.json").read_text(encoding="utf-8"))
     words={" ".join(row[0].casefold().replace("_"," ").split()) for row in vocab}
     scope=summarize_boku_scope(words,private_entries,official_entries,private,official)
@@ -72,6 +78,7 @@ def main():
       "policy":"aggregate_counts_and_sha256_locators_only_no_words_or_raw_record_ids",
       "private_release":{"revision":HF_REVISION,"entry_records":len(private_entries),"synset_records":len(private_synsets)},
       "official_release":{"tag":"2026-edition","commit":"31eff7383c1e4e23e795047ee6ffa5299cc21155","archive_sha256":EXPECTED_SHA256,"entry_records":len(official_entries),"synset_records":len(official_synsets)},
+      "official_metadata_relation_totals":{"2025":expected_before,"2026":expected_after},
       "relation_graph_diff":diff,
       "boku_scoped_relation_impact":scope,
       "raw_lexical_forms_or_record_identifiers_exported":False,

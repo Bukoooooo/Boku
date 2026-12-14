@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-14  
 **Research branch:** `research/word-family-expansion-2026-12-09`  
-**Overall progress:** **66%**  
+**Overall progress:** **67%**  
 **Mode:** Dataset integration; manual word-family expansion is paused.
 
 ## Direction change and preservation
@@ -193,3 +193,13 @@ Review the 8 allomorph/spelling cases and 8 base-versus-affix cases against inde
 - Persistent file: `data/research/fixie_morphoseg_curated_family_review_dispositions_2026-12-14.json`.
 - All records remain `needs_review`; no automatic family or graph edge approval.
 - Overall dataset-integration progress: 66%.
+
+
+## 2026-12-14: Independent evidence for root and mixed-token conflicts
+
+- Reviewed 21 Boku root-form and mixed-token disagreements against external etymological references.
+- Seven analyses are better supported by MorphoSeg, seven by Fixie, two (broker/brokerage) are suspect in both sources, four are compatible prefix allomorphs, and one (designation) remains unresolved.
+- Key findings: broker is borrowed from Anglo-French brocour, so neither broke nor brook is an acceptable root; brokerage is broker + -age. Employment is employ + -ment. Bureaucracy is bureau + -cracy. Handling and wrestling derive from handle and wrestle, respectively.
+- Persistent review file: `data/research/fixie_morphoseg_boku_root_mixed_review_2026-12-14.json`.
+- All records remain review-only; no production import or edge approval.
+- Overall dataset-integration progress: 67%.

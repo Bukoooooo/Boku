@@ -47,7 +47,7 @@ class MorphyNetQueueTests(unittest.TestCase):
             vocabulary = root / "vocab.json"
             vocabulary.write_text(json.dumps([["Teach", "verb"], ["care", "noun"]]), encoding="utf-8")
             families = root / "families.json"
-            families.write_text(json.dumps({"groups": [{"words": ["teacher", "careful"]}]}), encoding="utf-8")
+            families.write_text(json.dumps({"groups": [{"base": "care", "words": ["teacher", "careful"]}]}), encoding="utf-8")
             self.assertEqual(load_words(vocabulary), {"teach", "care"})
             self.assertEqual(load_families(families), {"teacher", "careful"})
             self.assertEqual(load_family_map(families), {"teacher": ["care"], "careful": ["care"]})

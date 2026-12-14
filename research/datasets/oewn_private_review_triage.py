@@ -31,6 +31,54 @@ def endpoint_pos(endpoint):
         pos = endpoint["associated_synset"].get("part_of_speech")
     return pos if pos in {"n", "v", "a", "s", "r"} else "unknown"
 
+def compare_exemplifies_target_synsets(rows):
+    before_by_source = {}
+    after_by_source = {}
+    for row in rows:
+        if row.get("relation_type") != "exemplifies" or row.get("graph_level") != "sense":
+            continue
+        source = row.get("source") or {}
+        source_id = source.get("record_id")
+        if not isinstance(source_id, str):
+            continue
+        target = row.get("target") or {}
+        if row.get("change") == "removed":
+            associated = target.get("associated_synset")
+            target_synset = associated.get("record_id") if isinstance(associated, dict) else None
+            if isinstance(target_synset, str):
+                before_by_source.setdefault(source_id, set()).add(target_synset)
+        elif row.get("change") == "added":
+            target_synset = target.get("record_id") if endpoint_kind(target) == "synset" else None
+            if isinstance(target_synset, str):
+                after_by_source.setdefault(source_id, set()).add(target_synset)
+    shared = set(before_by_source) & set(after_by_source)
+    identical = 0
+    overlap = 0
+    disjoint = 0
+    before_only = 0
+    after_only = 0
+    for source_id in shared:
+        old, new = before_by_source[source_id], after_by_source[source_id]
+        if old == new:
+            identical += 1
+        elif old & new:
+            overlap += 1
+        else:
+            disjoint += 1
+    before_only = len(set(before_by_source) - set(after_by_source))
+    after_only = len(set(after_by_source) - set(before_by_source))
+    return {
+        "source_senses_with_old_and_new_targets": len(shared),
+        "identical_target_synset_sets": identical,
+        "partially_overlapping_target_synset_sets": overlap,
+        "disjoint_target_synset_sets": disjoint,
+        "old_only_source_senses": before_only,
+        "new_only_source_senses": after_only,
+        "old_source_sense_count": len(before_by_source),
+        "new_source_sense_count": len(after_by_source),
+        "interpretation": "Matching uses the 2025 removed target sense's associated synset ID against the 2026 added target synset ID; counts are source-sense-level, not a judgment that a relation is semantically correct.",
+    }
+
 def build_triage(queue):
     rows = queue.get("review_rows", [])
     dimensions = {
@@ -93,6 +141,7 @@ def build_triage(queue):
             "synset_rows": sum(r.get("graph_level") == "synset" for r in rows),
         },
         "coverage": dict(coverage),
+        "exemplifies_target_migration": compare_exemplifies_target_synsets(rows),
         "dimensions": {name: dict(sorted(counter.items())) for name, counter in dimensions.items()},
         "data_quality_flags": dict(sorted(invalid.items())),
         "privacy": {
@@ -136,6 +185,8 @@ def main():
     ]
     for key, value in report["dimensions"]["by_relation"].items():
         lines.append(f"- {key}: {value}")
+    lines += ["", "## Exemplifies target migration", ""]
+    lines += [f"- {key}: {value}" for key, value in report["exemplifies_target_migration"].items()]
     lines += ["", "## By relation and change"]
     for key, value in report["dimensions"]["by_relation_change"].items():
         lines.append(f"- {key}: {value}")

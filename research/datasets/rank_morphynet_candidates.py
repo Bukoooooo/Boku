@@ -147,6 +147,45 @@ def load_oewn_words(directory: Path) -> set[str]:
     return words
 
 
+def inspect_oewn_schema(directory: Path) -> dict:
+    """Summarize JSON structure without exposing raw lexical entries in logs."""
+    top_level_types = Counter()
+    nested_key_counts = Counter()
+    pos_key_counts = Counter()
+    sampled_entries = 0
+
+    def walk(value, depth=0):
+        if depth > 6:
+            return
+        if isinstance(value, dict):
+            for key, child in value.items():
+                nested_key_counts[str(key)] += 1
+                if str(key).casefold() in {"pos", "partofspeech", "poskey", "part_of_speech"}:
+                    pos_key_counts[str(key)] += 1
+                walk(child, depth + 1)
+        elif isinstance(value, list):
+            for child in value[:8]:
+                walk(child, depth + 1)
+
+    for path in sorted(directory.glob("entries-*.json")):
+        with path.open(encoding="utf-8") as handle:
+            data = json.load(handle)
+        top_level_types[type(data).__name__] += 1
+        if isinstance(data, dict):
+            for _, value in list(data.items())[:100]:
+                sampled_entries += 1
+                walk(value)
+    return {
+        "files_inspected": sum(top_level_types.values()),
+        "top_level_container_types": dict(sorted(top_level_types.items())),
+        "sampled_lexical_entries": sampled_entries,
+        "common_nested_keys": dict(nested_key_counts.most_common(30)),
+        "possible_pos_field_names": dict(sorted(pos_key_counts.items())),
+        "raw_lexical_values_emitted": False,
+    }
+
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--index", type=Path, default=Path("dataset-audit/morphynet-unique-candidate-index.csv"))
@@ -180,6 +219,7 @@ def main() -> None:
     summary = rank_candidates(args.index, core_metadata, oewn_words, args.output)
     summary["linguabase_core_unique_words"] = len(core_metadata)
     summary["oewn_unique_headwords"] = len(oewn_words)
+    summary["oewn_schema_inspection"] = inspect_oewn_schema(args.oewn_dir)
     args.summary.parent.mkdir(parents=True, exist_ok=True)
     args.summary.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({"output": str(args.output), "summary": str(args.summary), **summary}, indent=2))

@@ -49,10 +49,11 @@ test('Blue Graphite uses the Multiverse dark slate background and header with bl
   assert.match(html, /body\.blue-graphite header\{[\s\S]*?background:linear-gradient\(105deg,rgba\(0,0,0,\.96\),rgba\(18,29,46,\.96\) 72%,rgba\(30,41,59,\.96\)\)!important/, 'Blue Graphite uses the Multiverse dark header gradient');
 });
 
-test('Browse alphabetical navigation is laid out as a tappable grid and has a compact word-only renderer', () => {
+test('Browse uses a swipeable alphabet and compact two-column word list', () => {
   const browse = fs.readFileSync(path.join(__dirname, '..', 'browse-topics.js'), 'utf8');
-  assert.match(html, /\.browse-alphabet\{[\s\S]*?grid-template-columns:repeat\(7,minmax\(0,1fr\)\)!important/, 'the alphabet fits in a visible seven-column grid');
-  assert.match(browse, /alphabetNav\.addEventListener\('click',[\s\S]*?activeLetter=button\.dataset\.letter/, 'tapping a letter changes the active Browse filter');
-  assert.match(browse, /class="browse-word-tile" data-browse-word=/, 'Browse renders compact clickable word tiles');
-  assert.match(browse, /root\.innerHTML=pageItems\.map\(w=>\{[\s\S]*?browse-word-tile/, 'the compact renderer replaces the full WordCard list');
+  assert.match(html, /#wordBrowsePanel \.browse-alphabet\{[^}]*flex-wrap:nowrap[^}]*overflow-x:auto/);
+  assert.match(html, /#wordBrowsePanel \.browse-word-grid\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(browse, /renderLetterNav\(base\)/);
+  assert.match(browse, /activeLetter=button\.dataset\.letter/);
+  assert.match(browse, /class="browse-word-entry /);
 });

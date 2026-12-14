@@ -1,4 +1,5 @@
 name: Build MorphyNet family review queue
+# Regenerate the full and OEWN-confirmed decision templates on every research build.
 
 on:
   workflow_dispatch:

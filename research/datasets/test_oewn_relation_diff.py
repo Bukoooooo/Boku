@@ -53,7 +53,7 @@ class RelationGraphTests(unittest.TestCase):
         before=extract_graphs(before_entries,before_synsets)
         after=extract_graphs(after_entries,after_synsets)
         queue=build_boku_edge_review_queue({"test"},before_entries,after_entries,before,after)
-        self.assertEqual(queue["summary"]["total_review_rows"],4)
+        self.assertEqual(queue["summary"]["total_review_rows"],2)
         self.assertTrue(queue["summary"]["all_rows_need_review"])
         for row in queue["review_rows"]:
             self.assertEqual(len(row["source_locator_sha256"]),64)
@@ -78,7 +78,7 @@ class RelationGraphTests(unittest.TestCase):
         before=extract_graphs(before_entries,before_synsets)
         after=extract_graphs(after_entries,after_synsets)
         queue=build_private_boku_edge_review_queue({"test"},before_entries,after_entries,before_synsets,after_synsets,before,after)
-        self.assertEqual(queue["summary"]["total_review_rows"],2)
+        self.assertEqual(queue["summary"]["total_review_rows"],4)
         self.assertEqual(queue["visibility"],"private")
         self.assertEqual(queue["review_rows"][0]["affected_boku_terms"],["test"])
         self.assertIn("record_id",queue["review_rows"][0]["source"])

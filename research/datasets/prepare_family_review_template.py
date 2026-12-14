@@ -22,7 +22,7 @@ def read_csv(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
-def generate_template(group_index_path: Path, ranked_path: Path, output_path: Path, summary_path: Path) -> dict:
+def generate_template(group_index_path: Path, ranked_path: Path, output_path: Path, summary_path: Path, oewn_confirmed_only: bool = False) -> dict:
     ranked = {row["candidate_word"].casefold(): row for row in read_csv(ranked_path)}
     source_rows = read_csv(group_index_path)
     fields = [
@@ -52,6 +52,17 @@ def generate_template(group_index_path: Path, ranked_path: Path, output_path: Pa
                 continue
             seen.add(key)
             ranked_row = ranked.get(word.casefold(), {})
+            if oewn_confirmed_only:
+                matched_bases = {
+                    x for x in ranked_row.get("oewn_derivation_matched_family_bases", "").split(";") if x
+                }
+                if (
+                    ranked_row.get("oewn_derivation_curated_family_match") != "yes"
+                    or ranked_row.get("oewn_pos_status") != "match"
+                    or ranked_row.get("morphology_review_flags") != "no_common_inflection_pattern_flag"
+                    or base not in matched_bases
+                ):
+                    continue
             row = {
                 "family_base": base,
                 "candidate_word": word,
@@ -91,6 +102,12 @@ def generate_template(group_index_path: Path, ranked_path: Path, output_path: Pa
     summary = {
         "template_rows": rows_written,
         "family_group_count": len({row["family_base"] for row in source_rows}),
+        "oewn_confirmed_only": oewn_confirmed_only,
+        "filter_policy": (
+            "Requires a direct OEWN derivation match on this curated family base, an OEWN POS match, "
+            "and no common inflection-pattern flag. Still requires human review."
+            if oewn_confirmed_only else "All candidate-to-curated-family memberships."
+        ),
         "allowed_decisions": DECISIONS,
         "automatic_import": False,
         "production_files_modified": False,
@@ -110,8 +127,11 @@ def main() -> None:
     parser.add_argument("--ranked", type=Path, default=Path("dataset-audit/morphynet-prioritized-candidates.csv"))
     parser.add_argument("--output", type=Path, default=Path("dataset-audit/family-review-decisions-template.csv"))
     parser.add_argument("--summary", type=Path, default=Path("dataset-audit/family-review-template-summary.json"))
+    parser.add_argument("--oewn-confirmed-only", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(generate_template(args.group_index, args.ranked, args.output, args.summary), indent=2))
+    print(json.dumps(generate_template(
+        args.group_index, args.ranked, args.output, args.summary, args.oewn_confirmed_only
+    ), indent=2))
 
 
 if __name__ == "__main__":

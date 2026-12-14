@@ -116,6 +116,14 @@
         "total_json_files": 73,
         "entry_keys": 128009,
         "synset_keys": 107519
+      },
+      "verified_notice_evidence": {
+        "notice_file": "https://github.com/globalwordnet/english-wordnet/blob/dc343f2683279ecbb13fab4e2fd778d7b162d287/WNDB_License.txt",
+        "comparison_file": "https://github.com/globalwordnet/english-wordnet/blob/31eff7383c1e4e23e795047ee6ffa5299cc21155/WNDB_License.txt",
+        "notice_2025": "Open English Wordnet 2023 Copyright 2023 by the Open English Wordnet team.",
+        "notice_2026": "Open English Wordnet 2026 Copyright 2026 by the Open English Wordnet team.",
+        "difference": "The 31-line WNDB_License.txt files are identical except line 5, which changes the Open English Wordnet copyright year from 2023 to 2026. Both retain the CC BY 4.0 declaration and the WordNet 3.1 / Copyright 2011 Princeton notice.",
+        "interpretation": "Preserve the exact 2025 notice associated with the pinned 2025 source. Do not rewrite its 2023 copyright line to 2025. The notice comparison does not itself provide legal clearance."
       }
     },
     "UniMorph": {

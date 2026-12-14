@@ -217,3 +217,22 @@ Deduplicates reciprocal derivation edges by unordered sense-ID pair; checks syns
 - exemplifies_rows: 1245
 
 All individual review decisions remain unchanged. This report does not approve, reject, or import any relation.
+
+## Private reviewer materials and validation
+
+The prioritized packet is stored only in the private Hugging Face dataset repository:
+
+- [Private prioritized review packet](https://huggingface.co/datasets/Gwizdo/Boku-Datasets/blob/research-oewn-relation-review-2026-12-14/review-queues/oewn-priority-review-2026-12-14-v2.json)
+- [Private reviewer decision guide](https://huggingface.co/datasets/Gwizdo/Boku-Datasets/blob/research-oewn-relation-review-2026-12-14/review-guides/oewn-relation-review-guide-2026-12-14.md)
+
+The packet contains 81 items: 58 derivation rows, 4 relation-schema exceptions, and 19 unmatched exemplifies source-sense items. All decisions are blank and pending. The previous unversioned priority file is superseded; use the v2 packet linked above.
+
+A decision validator now checks allowed outcomes, rationale, and evidence requirements for accepted items. Current validation: 81 pending, 0 issues. It publishes aggregate-only results and never prints raw rows or reviewer names.
+
+- Validator workflow: https://github.com/Bukoooooo/Boku/actions/runs/49249425165
+- Validator artifact: https://github.com/Bukoooooo/Boku/actions/runs/49249425165/artifacts/16733187100
+- Latest triage workflow: https://github.com/Bukoooooo/Boku/actions/runs/49249341116
+- Latest triage artifact: https://github.com/Bukoooooo/Boku/actions/runs/49249341116/artifacts/16733180213
+- Unit tests: 11 passed in the latest triage run.
+
+The private packet is not included in public GitHub artifacts. The validator workflow can be run again after private reviewer decisions are entered.

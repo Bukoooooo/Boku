@@ -181,3 +181,24 @@ Verified in successful [workflow #49209382437](https://github.com/Bukoooooo/Boku
 - The source-only POS status counts are 77 full matches, 1 partial, 5 mismatches, 135 no OEWN headwords, and 3 not-comparable Etymology-DB rows.
 
 The remaining partial row is `believing`; it is not promoted into the 32 relation/full-POS set. The correction changes evidence classification only, not source relation records or production vocabulary.
+
+
+## Focused top-32 human-review pack — 2026-12-14
+
+A separate builder now extracts only rows in the two strongest OEWN evidence bands:
+- `anchor_pair_relation_and_pos_match`
+- `family_base_relation_and_pos_match`
+
+The builder validates that each row has a direct OEWN relation either to its known anchor or to its curated family base, and a full POS match. This distinction matters: `succession` and `successive` have direct family-base relation evidence even though the OEWN candidate/anchor pair field is not set. The summary reports the two priority bands separately from overlapping relation-evidence counts.
+
+The latest successful [workflow #49210450269](https://github.com/Bukoooooo/Boku/actions/runs/49210450269) produced:
+- 32 focused review rows, all MorphyNet-derived.
+- 13 anchor-pair priority rows and 19 family-base priority rows.
+- 30 rows also have a direct candidate/anchor relation; 19 have direct family-base relation evidence.
+- 23 unique curated family bases represented.
+- 32/32 have full POS matches and direct OEWN relation evidence.
+- 0 review decisions filled; automatic import remains disabled.
+
+The CSV retains candidate, anchor, family base, POS, relation, source attribution, OEWN synset gloss context, and blank human decision fields. It is a review template, not an accepted family patch.
+
+Artifact ID `16716077739`, 19.2 MB, SHA-256 `e2b3f7164a7a27c47365a807eed51496e854a577f0d863f68656b66a7d595323`, expires 2026-12-28. The focused file is `top-oewn-family-review-pack.csv`.

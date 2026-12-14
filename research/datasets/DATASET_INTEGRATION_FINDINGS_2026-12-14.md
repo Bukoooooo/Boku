@@ -643,3 +643,43 @@ The workflow is now corrected:
 - Private commit: [9748cbc036b6ad03add8cb6641d3cc685407a7b5](https://huggingface.co/datasets/Gwizdo/Boku-Datasets/commit/9748cbc036b6ad03add8cb6641d3cc685407a7b5); SHA-256: `34c493a492e2b004e0cfb1e21cf4cf9dfa9d6af8363e3e234f317b53cc957d59`.
 - Public GitHub artifact is aggregate-only: [run 49263052906, artifact 16738482304](https://github.com/Bukoooooo/Boku/actions/runs/49263052906/artifacts/16738482304).
 - The workflow tests ensure the public artifact excludes raw CSVs and that raw review materials are sent to the private repository.
+
+## Private mirror inventory and Boku coverage refresh (2026-12-14)
+
+The latest metadata-only audit inspected the pinned private Hugging Face snapshot `7251b0194967b607fb8126efce2d09b7c068e7ca`:
+
+- 8 collections and 190 files inventoried.
+- 6,042,845,469 known bytes across the mirror.
+- 133 data files inspected and 21 documentation/licence files inspected.
+- No inspection errors.
+- 13 dataset word sets compared against 10,927 Boku vocabulary words and 254 unique curated-family words.
+
+| Dataset word set | Unique words | Boku overlap | Boku coverage | Curated-family overlap |
+|---|---:|---:|---:|---:|
+| CatVar | 74,097 | 10,514 | 96.22% | 233 |
+| CatVar prep/verb | 261 | 137 | 1.25% | 0 |
+| Fixie | 8,740 | 2,844 | 26.03% | 134 |
+| Linguabase family | 1,414,313 | 10,927 | 100.00% | 254 |
+| Linguabase vocabulary core | 395,225 | 10,829 | 99.10% | 244 |
+| Linguabase vocabulary full | 1,927,707 | 10,927 | 100.00% | 254 |
+| MorphoSeg current | 360,498 | 8,733 | 79.92% | 217 |
+| MorphoSeg historical `val` | 28,388 | 426 | 3.90% | 12 |
+| MorphyNet | 258,466 | 10,342 | 94.65% | 244 |
+| Open English WordNet | 127,311 | 10,204 | 93.38% | 236 |
+| UniMorph derivation | 258,466 | 10,342 | 94.65% | 244 |
+| UniMorph inflection | 578,293 | 9,986 | 91.39% | 209 |
+| UniMorph segmentation | 575,485 | 9,984 | 91.37% | 209 |
+
+Key interpretation:
+- MorphyNet and UniMorph derivation exports have identical unique word sets in this snapshot, and the relation audit shows 222,638 shared directed pairs plus one MorphyNet-only pair. They are not independent evidence.
+- Linguabase family and full vocabulary cover all current Boku vocabulary and all 254 curated family words, but that is lexical coverage only; Linguabase family links include broad etymological relatives and are not derivational proof.
+- Fixie covers 134 of 254 curated-family words; it is a segmentation resource, not independent derivational evidence.
+- MorphoSeg's historical `val` split remains a separate, non-clean holdout and must not be mixed with the canonical train/validation/test splits.
+- Etymology-DB is intentionally absent from this private-mirror coverage table because the mirror contains only `wiktionary_codes.csv`; its official 2023-12 relation export was acquired and audited separately.
+
+Audit outputs:
+- Workflow: [49261598887](https://github.com/Bukoooooo/Boku/actions/runs/49261598887)
+- Aggregate-only artifact: [16739412657](https://github.com/Bukoooooo/Boku/actions/runs/49261598887/artifacts/16739412657)
+- Artifact SHA-256: `d0721f04d14e2c1c7fc3dbbc3e65dda57aeb7e57c7332091c2e91dccdf2675a5`
+
+These counts describe source coverage and overlap, not safe additions. No source-derived word or family relationship is approved by this audit.

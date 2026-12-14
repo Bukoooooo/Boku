@@ -28,6 +28,17 @@ def download():
             raise RuntimeError("Official OEWN archive pin verification failed")
         return f.name
 
+def add_senses(profile, obj):
+    if isinstance(obj,dict):
+        senses=obj.get("sense")
+        if isinstance(senses,list):
+            for sense in senses: add_profile(profile,sense)
+        for value in obj.values():
+            if isinstance(value,dict): add_senses(profile,value)
+            elif isinstance(value,list):
+                for item in value:
+                    if isinstance(item,dict): add_senses(profile,item)
+
 def add_profile(profile, obj):
     if not isinstance(obj,dict): return
     profile["records"]+=1
@@ -62,33 +73,26 @@ def main():
     private_paths=[x.path for x in tree if getattr(x,"path","").startswith(HF_ROOT) and x.path.lower().endswith(".json")]
     private_syn=profile_new(); private_sense=profile_new()
     for path in private_paths:
-        if Path(path).name.startswith(("entries-","frames","metadata")): continue
+        base=Path(path).name
+        if base.startswith(("frames","metadata")): continue
         local=hf_hub_download(repo_id=HF_REPO,repo_type="dataset",filename=path,revision=HF_REVISION,token=TOKEN)
         data=json.loads(Path(local).read_text(encoding="utf-8"))
         if not isinstance(data,dict): continue
-        for rec in data.values():
-            add_profile(private_syn,rec)
-            if isinstance(rec,dict):
-                for entry in rec.values():
-                    if isinstance(entry,dict):
-                        senses=entry.get("sense",[])
-                        if isinstance(senses,list):
-                            for sense in senses: add_profile(private_sense,sense)
+        if base.startswith("entries-"):
+            for rec in data.values(): add_senses(private_sense,rec)
+        else:
+            for rec in data.values(): add_profile(private_syn,rec)
     official_syn=profile_new(); official_sense=profile_new()
     archive=download()
     with zipfile.ZipFile(archive) as zf:
         for name in zf.namelist():
-            if not name.lower().endswith(".json") or name.endswith("/") or Path(name).name.startswith(("entries-","frames","metadata")): continue
+            if not name.lower().endswith(".json") or name.endswith("/") or Path(name).name.startswith(("frames","metadata")): continue
             data=json.loads(zf.read(name).decode("utf-8"))
             if not isinstance(data,dict): continue
-            for rec in data.values():
-                add_profile(official_syn,rec)
-                if isinstance(rec,dict):
-                    for entry in rec.values():
-                        if isinstance(entry,dict):
-                            senses=entry.get("sense",[])
-                            if isinstance(senses,list):
-                                for sense in senses: add_profile(official_sense,sense)
+            if Path(name).name.startswith("entries-"):
+                for rec in data.values(): add_senses(official_sense,rec)
+            else:
+                for rec in data.values(): add_profile(official_syn,rec)
     report={
       "policy":"aggregate_schema_only_no_lexical_forms_or_identifiers_or_relation_values",
       "private_snapshot":{"revision":HF_REVISION,"synset_record_schema":serial(private_syn),"sense_record_schema":serial(private_sense)},

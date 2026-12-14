@@ -107,7 +107,7 @@ jobs:
               "- Production files modified: no.",
           ]
           with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
-              out.write("\\n".join(lines) + "\\n")
+              out.write("\n".join(lines) + "\n")
           PY
       - name: Compare Etymology-DB and MorphyNet lexical pairs
         run: |
@@ -130,7 +130,7 @@ jobs:
               "- Pair overlap is redundancy/coverage, not independent corroboration.",
           ]
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
-              out.write("\\n".join(lines) + "\\n")
+              out.write("\n".join(lines) + "\n")
           PY
       - name: Upload attributed metadata and review queue
         uses: actions/upload-artifact@v4

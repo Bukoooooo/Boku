@@ -113,6 +113,7 @@ class SourceManifestTests(unittest.TestCase):
             for field,expected in fields.items():
                 original=source[field]
                 source[field]=({"tampered": True} if isinstance(expected,dict) else
+                               expected+["tampered"] if isinstance(expected,list) else
                                "0"*64 if "sha256" in field else
                                "0"*40 if "commit" in field else
                                "changed" if isinstance(expected,str) else expected+1)

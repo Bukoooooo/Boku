@@ -7,6 +7,10 @@ on:
     paths:
       - "research/datasets/morphynet_family_queue.py"
       - "research/datasets/test_morphynet_family_queue.py"
+      - "research/datasets/rank_morphynet_candidates.py"
+      - "research/datasets/test_rank_morphynet_candidates.py"
+      - "research/datasets/rank_morphynet_candidates.py"
+      - "research/datasets/test_rank_morphynet_candidates.py"
       - ".github/workflows/morphynet-family-queue-tests.yml"
   pull_request:
     branches:
@@ -30,4 +34,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run candidate queue unit tests
-        run: python -m unittest discover -s research/datasets -p "test_morphynet_family_queue.py" -v
+        run: python -m unittest discover -s research/datasets -p "test_*morphynet*.py" -v

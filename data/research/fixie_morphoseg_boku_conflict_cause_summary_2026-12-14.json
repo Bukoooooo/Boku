@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-12-14",
+  "status": "provisional_review_routing_only",
+  "boku_three_source_review_queue_rows": 578,
+  "boku_three_source_true_conflict_rows": 563,
+  "boku_three_source_role_metadata_incomplete_rows": 15,
+  "cause_counts": {
+    "hyphen_marker_only": 1,
+    "mixed_token_difference": 9,
+    "role_metadata_gap": 15,
+    "root_form_or_allomorph": 12,
+    "same_segment_count_structural_difference": 29,
+    "segmentation_depth_difference": 308,
+    "suffix_form_or_allomorph": 163,
+    "underscore_encoding": 41
+  },
+  "curated_family_conflict_count": 34,
+  "curated_family_cause_counts": {
+    "coverage_gap": 10,
+    "root_form_or_allomorph": 2,
+    "segmentation_depth_difference": 14,
+    "suffix_form_or_allomorph": 4,
+    "underscore_encoding": 4
+  },
+  "note": "Categories are generated from source sequence/role comparisons and are review-routing labels, not linguistic decisions. All records remain unreviewed."
+}

@@ -30,6 +30,7 @@ class SourceOnlyFamilyReviewTests(unittest.TestCase):
             ]
             self.write_csv(edb, fields, [
                 {"left_word": "act", "right_word": "active", "candidate_words": "active", "known_anchors": "act", "anchor_statuses": "curated_family_anchor", "curated_family_bases": "act", "relation_types": "has_suffix_with_root", "candidate_shapes": "single_token", "priority_band": "curated_family_anchor", "priority_rank": "1"},
+                {"left_word": "know", "right_word": "know-it-all", "candidate_words": "know-it-all", "known_anchors": "know", "anchor_statuses": "curated_family_anchor", "curated_family_bases": "know", "relation_types": "has_prefix_with_root", "candidate_shapes": "hyphenated_compound", "priority_band": "curated_family_anchor", "priority_rank": "1"},
                 {"left_word": "entrepreneur", "right_word": "-preneur", "candidate_words": "-preneur", "known_anchors": "entrepreneur", "anchor_statuses": "curated_family_anchor", "curated_family_bases": "entrepreneur", "relation_types": "back-formation_from", "candidate_shapes": "affix_or_bound_form", "priority_band": "curated_family_bound_form_review", "priority_rank": "3"},
                 {"left_word": "science", "right_word": "scientist", "candidate_words": "scientist", "known_anchors": "science", "anchor_statuses": "vocabulary_only_anchor", "curated_family_bases": "", "relation_types": "has_suffix_with_root", "candidate_shapes": "single_token", "priority_band": "vocabulary_only_anchor", "priority_rank": "2"},
             ])
@@ -47,6 +48,7 @@ class SourceOnlyFamilyReviewTests(unittest.TestCase):
             self.assertEqual(result["template_rows"], 3)
             self.assertEqual(result["rows_by_source"], {"etymology_db": 1, "morphynet": 2})
             self.assertNotIn("-preneur", {r["candidate_words"] for r in rows})
+            self.assertNotIn("know-it-all", {r["candidate_words"] for r in rows})
             self.assertNotIn("scientist", {r["candidate_words"] for r in rows})
             self.assertNotIn("word group", {r["candidate_words"] for r in rows})
             self.assertTrue(all(r["review_decision"] == "" for r in rows))

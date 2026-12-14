@@ -11,6 +11,7 @@ on:
       - ".github/workflows/morphoseg-dataset-integration.yml"
       - "vocabulary.json"
       - "word-families.json"
+      - "word-metadata.json"
 
 permissions:
   contents: read
@@ -37,6 +38,7 @@ jobs:
           python scripts/audit_morphoseg_boku_overlap.py
           --download
           --vocabulary vocabulary.json
+          --word-metadata word-metadata.json
           --output-dir build/morphoseg-boku
       - name: Upload research-only audit outputs
         uses: actions/upload-artifact@v4

@@ -68,6 +68,8 @@ def compare_annotated_splits(left_name: str, left: dict, right_name: str, right:
 
 def wordnet_entry_paths(audit: dict) -> list[str]:
     """Return audited Open English WordNet entries shards, never guessed filenames."""
+    if not isinstance(audit, dict):
+        return []
     inspections = audit.get("data_file_inspections", [])
     if not isinstance(inspections, list):
         return []

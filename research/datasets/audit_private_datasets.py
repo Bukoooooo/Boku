@@ -114,9 +114,12 @@ def linguabase_upstream_audit():
             lfs = getattr(upstream_item, "lfs", None)
             if isinstance(lfs, dict):
                 lfs_sha256 = lfs.get("sha256") or lfs.get("oid")
+                lfs_size = lfs.get("size")
             else:
                 lfs_sha256 = getattr(lfs, "sha256", None) or getattr(lfs, "oid", None)
+                lfs_size = getattr(lfs, "size", None)
             blob_id = getattr(upstream_item, "blob_id", None)
+            upstream_size = lfs_size if lfs_size is not None else getattr(upstream_item, "size", None)
             if lfs_sha256:
                 expected = str(lfs_sha256).removeprefix("sha256:").lower()
                 actual_digest = actual["sha256"]
@@ -129,6 +132,8 @@ def linguabase_upstream_audit():
                 version_results[version] = {
                     "status": "missing_upstream_digest", "matches": None,
                     "expected_digest": None, "digest_method": None,
+                    "expected_size_bytes": upstream_size,
+                    "size_matches": upstream_size == actual["size_bytes"] if upstream_size is not None else None,
                 }
                 continue
             matches = expected == actual_digest
@@ -137,6 +142,8 @@ def linguabase_upstream_audit():
                 "matches": matches,
                 "expected_digest": expected,
                 "digest_method": method,
+                "expected_size_bytes": upstream_size,
+                "size_matches": upstream_size == actual["size_bytes"] if upstream_size is not None else None,
             }
         m0 = version_results["v1.0"]["matches"]
         m1 = version_results["v1.1"]["matches"]
@@ -171,6 +178,8 @@ def linguabase_upstream_audit():
             "files_mismatched": sum(x["matches"] is False for x in comparable),
             "files_without_upstream_digest": sum(x.get("status") == "missing_upstream_digest" for x in rows),
             "missing_upstream_files": sum(x.get("status") == "missing_upstream_file" for x in rows),
+            "file_sizes_matched": sum(x.get("size_matches") is True for x in rows),
+            "file_sizes_mismatched": sum(x.get("size_matches") is False for x in rows),
         }
     return {
         "upstream_repository": upstream_repo,

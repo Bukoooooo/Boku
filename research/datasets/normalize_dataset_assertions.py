@@ -23,9 +23,9 @@ except ModuleNotFoundError:
     from audit_relation_pair_hashes import pair_record
     from linguabase_definition_policy import classify_definition_group
 try:
-    from research.datasets.source_export_policy import GRAPH_ASSERTION_KINDS, jsonl_export_allowed, aggregate_fingerprint_allowed
+    from research.datasets.source_export_policy import GRAPH_ASSERTION_KINDS, jsonl_export_allowed, aggregate_fingerprint_allowed, aggregate_fingerprint_block_reason
 except ModuleNotFoundError:
-    from source_export_policy import GRAPH_ASSERTION_KINDS, jsonl_export_allowed, aggregate_fingerprint_allowed
+    from source_export_policy import GRAPH_ASSERTION_KINDS, jsonl_export_allowed, aggregate_fingerprint_allowed, aggregate_fingerprint_block_reason
 
 REPO = "Gwizdo/Boku-Datasets"
 TOKEN = os.environ.get("HF_TOKEN")
@@ -261,6 +261,9 @@ def emit(assertion):
     # Keep source counts for research accounting, but do not emit potentially
     # guessable lexical/relationship fingerprints for sources not cleared by
     # the explicit export policy (notably CatVar pending OSL-1.1 review).
+    fingerprint_block_reason = aggregate_fingerprint_block_reason(dataset_id, assertion_kind)
+    if fingerprint_block_reason:
+        issues["aggregate_fingerprints_withheld_" + fingerprint_block_reason] += 1
     if aggregate_fingerprint_allowed(dataset_id, assertion_kind):
         pair = pair_record(assertion)
         if pair is not None:

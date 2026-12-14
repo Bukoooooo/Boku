@@ -1,0 +1,543 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-12-14",
+  "status": "provisional_triage_not_linguistic_decisions",
+  "total_conflicts": 34,
+  "categories": {
+    "coverage_gap": 10,
+    "orthographic_or_allomorphic_form": 8,
+    "boundary_encoding_or_atomic_base": 2,
+    "suffix_decomposition_difference": 1,
+    "base_vs_affix_boundary": 7,
+    "prefix_vs_atomic_base": 1,
+    "prefix_root_reanalysis": 4
+  },
+  "decision_policy": "All 34 records remain needs_review. These are triage labels to route human investigation, not approvals or claims that either source is wrong.",
+  "conflicts": [
+    {
+      "word": "differentiation",
+      "curated_family_base": "differ",
+      "provisional_category": "coverage_gap",
+      "fixie_underlying_morphemes": [
+        "differentiate",
+        "-ion"
+      ],
+      "morphoseg_original_segments": [],
+      "rationale": "No MorphoSeg row; coverage absence only.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "differently",
+      "curated_family_base": "differ",
+      "provisional_category": "coverage_gap",
+      "fixie_underlying_morphemes": [
+        "differ",
+        "-ent",
+        "-ly"
+      ],
+      "morphoseg_original_segments": [],
+      "rationale": "No MorphoSeg row; coverage absence only.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "explanation",
+      "curated_family_base": "explain",
+      "provisional_category": "coverage_gap",
+      "fixie_underlying_morphemes": [
+        "explain",
+        "-ation"
+      ],
+      "morphoseg_original_segments": [],
+      "rationale": "No MorphoSeg row; coverage absence only.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "independence",
+      "curated_family_base": "depend",
+      "provisional_category": "coverage_gap",
+      "fixie_underlying_morphemes": [
+        "in-",
+        "depend",
+        "-ence"
+      ],
+      "morphoseg_original_segments": [],
+      "rationale": "No MorphoSeg row; coverage absence only.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "independent",
+      "curated_family_base": "depend",
+      "provisional_category": "coverage_gap",
+      "fixie_underlying_morphemes": [
+        "in-",
+        "depend",
+        "-ent"
+      ],
+      "morphoseg_original_segments": [],
+      "rationale": "No MorphoSeg row; coverage absence only.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "independently",
+      "curated_family_base": "depend",
+      "provisional_category": "coverage_gap",
+      "fixie_underlying_morphemes": [
+        "in-",
+        "depend",
+        "-ent",
+        "-ly"
+      ],
+      "morphoseg_original_segments": [],
+      "rationale": "No MorphoSeg row; coverage absence only.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "separated",
+      "curated_family_base": "separate",
+      "provisional_category": "coverage_gap",
+      "fixie_underlying_morphemes": [
+        "separate",
+        "-ed"
+      ],
+      "morphoseg_original_segments": [],
+      "rationale": "No MorphoSeg row; coverage absence only.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "separates",
+      "curated_family_base": "separate",
+      "provisional_category": "coverage_gap",
+      "fixie_underlying_morphemes": [
+        "separate",
+        "-s"
+      ],
+      "morphoseg_original_segments": [],
+      "rationale": "No MorphoSeg row; coverage absence only.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "separating",
+      "curated_family_base": "separate",
+      "provisional_category": "coverage_gap",
+      "fixie_underlying_morphemes": [
+        "separate",
+        "-ing"
+      ],
+      "morphoseg_original_segments": [],
+      "rationale": "No MorphoSeg row; coverage absence only.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "variable",
+      "curated_family_base": "vary",
+      "provisional_category": "coverage_gap",
+      "fixie_underlying_morphemes": [
+        "vary",
+        "-able"
+      ],
+      "morphoseg_original_segments": [],
+      "rationale": "No MorphoSeg row; coverage absence only.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "activated",
+      "curated_family_base": "act",
+      "provisional_category": "orthographic_or_allomorphic_form",
+      "fixie_underlying_morphemes": [
+        "act",
+        "-ive",
+        "-ate",
+        "-ed"
+      ],
+      "morphoseg_original_segments": [
+        "act",
+        "-ive",
+        "-ate",
+        "-d"
+      ],
+      "rationale": "Roles agree; suffix spelling differs (-ed versus -d).",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "decision",
+      "curated_family_base": "decide",
+      "provisional_category": "orthographic_or_allomorphic_form",
+      "fixie_underlying_morphemes": [
+        "decide",
+        "-ion"
+      ],
+      "morphoseg_original_segments": [
+        "decide",
+        "-sion"
+      ],
+      "rationale": "Roles agree; suffix boundary/form differs (-ion versus -sion).",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "educated",
+      "curated_family_base": "educate",
+      "provisional_category": "orthographic_or_allomorphic_form",
+      "fixie_underlying_morphemes": [
+        "educate",
+        "-ed"
+      ],
+      "morphoseg_original_segments": [
+        "educate",
+        "-d"
+      ],
+      "rationale": "Roles agree; suffix spelling differs (-ed versus -d).",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "employment",
+      "curated_family_base": "employ",
+      "provisional_category": "orthographic_or_allomorphic_form",
+      "fixie_underlying_morphemes": [
+        "employ",
+        "-ment"
+      ],
+      "morphoseg_original_segments": [
+        "employe",
+        "-ment"
+      ],
+      "rationale": "Roles agree; root form differs (employ versus employe).",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "moved",
+      "curated_family_base": "move",
+      "provisional_category": "orthographic_or_allomorphic_form",
+      "fixie_underlying_morphemes": [
+        "move",
+        "-ed"
+      ],
+      "morphoseg_original_segments": [
+        "move",
+        "-d"
+      ],
+      "rationale": "Roles agree; suffix spelling differs (-ed versus -d).",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "strengthen",
+      "curated_family_base": "strong",
+      "provisional_category": "orthographic_or_allomorphic_form",
+      "fixie_underlying_morphemes": [
+        "strength",
+        "-en"
+      ],
+      "morphoseg_original_segments": [
+        "strong_th",
+        "-en"
+      ],
+      "rationale": "Roles agree; MorphoSeg root contains underscore encoding and a different surface/underlying form.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "strengthening",
+      "curated_family_base": "strong",
+      "provisional_category": "orthographic_or_allomorphic_form",
+      "fixie_underlying_morphemes": [
+        "strength",
+        "-en",
+        "-ing"
+      ],
+      "morphoseg_original_segments": [
+        "strong_th",
+        "-en",
+        "-ing"
+      ],
+      "rationale": "Roles agree; same root encoding issue as strengthen.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "unemployment",
+      "curated_family_base": "employ",
+      "provisional_category": "orthographic_or_allomorphic_form",
+      "fixie_underlying_morphemes": [
+        "un-",
+        "employ",
+        "-ment"
+      ],
+      "morphoseg_original_segments": [
+        "un-",
+        "employe",
+        "-ment"
+      ],
+      "rationale": "Roles agree; root form differs (employ versus employe).",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "action",
+      "curated_family_base": "act",
+      "provisional_category": "boundary_encoding_or_atomic_base",
+      "fixie_underlying_morphemes": [
+        "act",
+        "-ion"
+      ],
+      "morphoseg_original_segments": [
+        "act_ion"
+      ],
+      "rationale": "MorphoSeg stores the sequence as one Base token containing an underscore.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "reaction",
+      "curated_family_base": "act",
+      "provisional_category": "boundary_encoding_or_atomic_base",
+      "fixie_underlying_morphemes": [
+        "re-",
+        "act",
+        "-ion"
+      ],
+      "morphoseg_original_segments": [
+        "re-",
+        "act_ion"
+      ],
+      "rationale": "MorphoSeg stores act_ion as one Base token; prefix role agrees.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "activation",
+      "curated_family_base": "act",
+      "provisional_category": "suffix_decomposition_difference",
+      "fixie_underlying_morphemes": [
+        "act",
+        "-ive",
+        "-ation"
+      ],
+      "morphoseg_original_segments": [
+        "act",
+        "-ive",
+        "-ate",
+        "-ion"
+      ],
+      "rationale": "Both sources mark suffixes, but disagree on the suffix decomposition.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "dependent",
+      "curated_family_base": "depend",
+      "provisional_category": "base_vs_affix_boundary",
+      "fixie_underlying_morphemes": [
+        "depend",
+        "-ent"
+      ],
+      "morphoseg_original_segments": [
+        "dependent"
+      ],
+      "rationale": "Fixie splits a suffix; MorphoSeg records the full form as one Base.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "different",
+      "curated_family_base": "differ",
+      "provisional_category": "base_vs_affix_boundary",
+      "fixie_underlying_morphemes": [
+        "differ",
+        "-ent"
+      ],
+      "morphoseg_original_segments": [
+        "different"
+      ],
+      "rationale": "Fixie splits a suffix; MorphoSeg records the full form as one Base.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "impossible",
+      "curated_family_base": "possible",
+      "provisional_category": "prefix_vs_atomic_base",
+      "fixie_underlying_morphemes": [
+        "in-",
+        "possible"
+      ],
+      "morphoseg_original_segments": [
+        "impossible"
+      ],
+      "rationale": "Fixie analyzes a negative prefix; MorphoSeg records the full form as one Base.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "known",
+      "curated_family_base": "know",
+      "provisional_category": "base_vs_affix_boundary",
+      "fixie_underlying_morphemes": [
+        "know",
+        "-n"
+      ],
+      "morphoseg_original_segments": [
+        "known"
+      ],
+      "rationale": "Fixie splits a participial suffix; MorphoSeg records the full form as one Base.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "possibility",
+      "curated_family_base": "possible",
+      "provisional_category": "base_vs_affix_boundary",
+      "fixie_underlying_morphemes": [
+        "possible",
+        "-ity"
+      ],
+      "morphoseg_original_segments": [
+        "possibility"
+      ],
+      "rationale": "Fixie splits a derivational suffix; MorphoSeg records the full form as one Base.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "training",
+      "curated_family_base": "train",
+      "provisional_category": "base_vs_affix_boundary",
+      "fixie_underlying_morphemes": [
+        "train",
+        "-ing"
+      ],
+      "morphoseg_original_segments": [
+        "training"
+      ],
+      "rationale": "Fixie splits -ing; MorphoSeg records the full form as one Base.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "usage",
+      "curated_family_base": "use",
+      "provisional_category": "base_vs_affix_boundary",
+      "fixie_underlying_morphemes": [
+        "use",
+        "-age"
+      ],
+      "morphoseg_original_segments": [
+        "usage"
+      ],
+      "rationale": "Fixie splits -age; MorphoSeg records the full form as one Base.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "variation",
+      "curated_family_base": "vary",
+      "provisional_category": "base_vs_affix_boundary",
+      "fixie_underlying_morphemes": [
+        "vary",
+        "-ation"
+      ],
+      "morphoseg_original_segments": [
+        "variation"
+      ],
+      "rationale": "Fixie splits -ation; MorphoSeg records the full form as one Base.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "varied",
+      "curated_family_base": "vary",
+      "provisional_category": "base_vs_affix_boundary",
+      "fixie_underlying_morphemes": [
+        "vary",
+        "-ed"
+      ],
+      "morphoseg_original_segments": [
+        "varied"
+      ],
+      "rationale": "Fixie splits -ed; MorphoSeg records the full form as one Base.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "information",
+      "curated_family_base": "inform",
+      "provisional_category": "prefix_root_reanalysis",
+      "fixie_underlying_morphemes": [
+        "inform",
+        "-ation"
+      ],
+      "morphoseg_original_segments": [
+        "in-",
+        "form",
+        "-ation"
+      ],
+      "rationale": "MorphoSeg introduces an in- prefix and a different root boundary.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "informed",
+      "curated_family_base": "inform",
+      "provisional_category": "prefix_root_reanalysis",
+      "fixie_underlying_morphemes": [
+        "inform",
+        "-ed"
+      ],
+      "morphoseg_original_segments": [
+        "in-",
+        "form",
+        "-ed"
+      ],
+      "rationale": "MorphoSeg introduces an in- prefix and a different root boundary.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "irresponsible",
+      "curated_family_base": "responsible",
+      "provisional_category": "prefix_root_reanalysis",
+      "fixie_underlying_morphemes": [
+        "in-",
+        "responsible"
+      ],
+      "morphoseg_original_segments": [
+        "in-",
+        "response",
+        "-ible"
+      ],
+      "rationale": "Both recognize a negative prefix; the internal root/suffix analysis differs.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "responsibility",
+      "curated_family_base": "responsible",
+      "provisional_category": "prefix_root_reanalysis",
+      "fixie_underlying_morphemes": [
+        "responsible",
+        "-ity"
+      ],
+      "morphoseg_original_segments": [
+        "response",
+        "-ible",
+        "-ity"
+      ],
+      "rationale": "MorphoSeg inserts an additional -ible boundary and uses response as the base.",
+      "review_status": "needs_review",
+      "production_approved": false
+    }
+  ]
+}

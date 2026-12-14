@@ -4,7 +4,7 @@
 
 Use `source-only-family-review-oewn-priority.csv` from the latest Etymology-DB audit artifact. It contains 221 single-token candidate/anchor pairs linked to an existing curated Boku family base, ordered by OEWN evidence.
 
-The first 21 rows are the strongest relation-plus-POS review leads:
+The first 32 rows are the strongest direct-relation/full-POS review leads (19 direct family-base matches and 13 direct anchor-pair matches):
 - Priority 1: direct OEWN derivation relation to a curated family base and a full POS match.
 - Priority 2: direct OEWN derivation relation to the Boku anchor and a full POS match.
 
@@ -40,7 +40,7 @@ For rejection decisions, provide evidence or reviewer notes. For `ambiguous` and
 
 - OEWN headword presence is lexical attestation, not proof of the candidate's relation to the Boku family base.
 - OEWN derivation edges are useful separate relation evidence, but can connect different senses or lexicalized forms.
-- A full POS match means the source candidate POS is represented in OEWN; it does not prove sense identity.
+- A full POS match means every source candidate POS category is represented in OEWN; it does not prove sense identity. For MorphyNet adjective POS `J`, either OEWN `a` (adjective) or `s` (satellite adjective) satisfies the category; both are not required. Extra OEWN POS values do not invalidate a match.
 - A partial POS match means only some candidate POS values are represented; explain the mismatch before accepting.
 - A POS mismatch requires explicit explanation and should normally be rejected, deferred, or marked ambiguous unless strong evidence resolves it.
 - Etymology-DB does not provide candidate POS. Its three OEWN-attested rows therefore remain POS-not-comparable.
@@ -77,7 +77,7 @@ In the latest successful run:
 - 3,183 candidate/anchor/family-base sense records carried definitions.
 - No examples were available in the selected records.
 
-Use the definition packet to inspect possible sense differences, not to infer that two words share a sense or that a derivation is valid. The 21 highest-priority relation-plus-full-POS rows remain the first review leads, but every row requires human linguistic review. Preserve OEWN and Princeton WordNet attribution.
+Use the definition packet to inspect possible sense differences, not to infer that two words share a sense or that a derivation is valid. The 32 highest-priority direct-relation/full-POS rows remain the first review leads, but every row requires human linguistic review. Preserve OEWN and Princeton WordNet attribution.
 
 ## Preliminary triage notes
 
@@ -87,3 +87,7 @@ A separate model-assisted, non-binding triage of the 21 strongest relation-plus-
 ## Hyphenated compound safeguard
 
 The latest source-only audit classifies hyphenated forms separately from ordinary single-token words. They remain in the full review queues but are demoted to `manual_hyphenated_compound_review` and excluded from the compact single-word shortlist. In the current source-only pair queues this affects 201 Etymology-DB pairs and 427 MorphyNet pairs. The correction removed 5 Etymology-DB and 12 MorphyNet rows from the compact shortlist; none of the 21 strongest relation-plus-full-POS leads were removed.
+
+## Expanded 32-lead triage
+
+The current model-assisted review notes are in [docs/SOURCE_ONLY_FAMILY_TOP32_TRIAGE_2026-12-14.md](../../docs/SOURCE_ONLY_FAMILY_TOP32_TRIAGE_2026-12-14.md). They include the 11 candidates promoted after the adjective/satellite-adjective POS correction. The older top-21 note is retained as a historical pre-correction snapshot.

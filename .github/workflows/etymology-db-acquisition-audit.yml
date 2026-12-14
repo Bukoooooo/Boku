@@ -22,6 +22,8 @@ on:
       - "research/datasets/test_crosscheck_source_only_review_with_oewn.py"
       - "research/datasets/rank_morphynet_candidates.py"
       - "research/datasets/test_rank_morphynet_candidates.py"
+      - "research/datasets/build_top_oewn_family_review_pack.py"
+      - "research/datasets/test_build_top_oewn_family_review_pack.py"
       - "research/datasets/rank_source_only_family_review_oewn.py"
       - "research/datasets/test_rank_source_only_family_review_oewn.py"
       - "research/datasets/extract_oewn_review_evidence.py"
@@ -354,6 +356,28 @@ jobs:
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
               out.write("\n".join(lines) + "\n")
           PY
+      - name: Build focused top-32 OEWN family review pack
+        run: |
+          python research/datasets/build_top_oewn_family_review_pack.py \
+            --evidence dataset-audit/etymology-db/source-only-family-review-evidence-packet.csv \
+            --output dataset-audit/etymology-db/top-oewn-family-review-pack.csv \
+            --summary dataset-audit/etymology-db/top-oewn-family-review-pack-summary.json
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          s = json.loads(Path("dataset-audit/etymology-db/top-oewn-family-review-pack-summary.json").read_text(encoding="utf-8"))
+          lines = [
+              "## Focused top-32 OEWN family review pack",
+              f"- Review rows: {s['template_rows']:,}",
+              f"- Source counts: {s['source_counts']}",
+              f"- All direct relation matches: {s['all_rows_have_direct_oewn_derivation_pair']}",
+              f"- All full POS matches: {s['all_rows_have_full_oewn_pos_match']}",
+              f"- Decisions already filled: {s['review_decisions_filled']}",
+              "- Human review remains required; no automatic import.",
+          ]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+              out.write("\n".join(lines) + "\n")
+          PY
       - name: Upload attributed metadata and review queue
         uses: actions/upload-artifact@v4
         with:
@@ -378,5 +402,7 @@ jobs:
             dataset-audit/etymology-db/source-only-family-review-oewn-priority-summary.json
             dataset-audit/etymology-db/source-only-family-review-evidence-packet.csv
             dataset-audit/etymology-db/source-only-family-review-evidence-summary.json
+            dataset-audit/etymology-db/top-oewn-family-review-pack.csv
+            dataset-audit/etymology-db/top-oewn-family-review-pack-summary.json
           retention-days: 14
           if-no-files-found: error

@@ -9,11 +9,13 @@
       "evidence": "Upstream repository and mirrored README identify Open Software License version 1.1, cite Habash and Dorr (2003), and list embedded source resources including WordNet 1.6, Brown Corpus, ENGLEX, NOMLEX, LDOCE, and LCS lexicon.",
       "conditions": [
         "Preserve notices and attribution.",
-        "Review reciprocal licensing and distribution requirements before incorporating records into Boku.",
-        "The database incorporates multiple upstream resources; review their source-specific provenance and redistribution terms, not only CatVar's top-level OSL notice.",
-        "CatVar includes a WordNet 1.6-derived component, so overlap with Open English WordNet has shared WordNet lineage and is not independent validation."
+        "OSL 1.1 section 1(c) requires distributed copies and derivative works to remain under OSL 1.1.",
+        "OSL 1.1 section 5 treats external network deployment of a derivative work as distribution, which may be relevant to a deployed Boku application; obtain qualified legal review before any such use.",
+        "The CatVar README identifies embedded material from WordNet 1.6, Brown Corpus, ENGLEX, NOMLEX, LCS Verb Lexicon, and LDOCE. Their source-specific rights and compatibility with OSL 1.1 are not resolved by CatVar's top-level licence notice.",
+        "CatVar includes WordNet 1.6-derived components, so overlap with Open English WordNet has shared WordNet lineage and is not independent validation.",
+        "Keep CatVar excluded from Boku imports and public deployment until both the OSL external-deployment issue and embedded-source rights are resolved."
       ],
-      "integration_status": "review_required"
+      "integration_status": "blocked_pending_osl_external_deployment_and_embedded_source_rights_review"
     },
     "English-Morpheme-Segmentation": {
       "license": "CC BY-SA 3.0",

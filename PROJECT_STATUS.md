@@ -1107,3 +1107,11 @@ Next work continues with evidence-backed review of the remaining high-signal aff
 - Immediate English bases are distinguished from deeper historical analyses. Known and varied are treated as inflectional, not derivational; usage and variation remain unresolved as direct English derivations.
 - Persistent file: `data/research/fixie_morphoseg_curated_family_review_dispositions_2026-12-14.json`.
 - No production import or graph-edge approval. Overall dataset-integration progress: 66%.
+
+
+## 2026-12-14: Root and mixed-token conflict evidence checkpoint
+
+- Independent evidence reviewed 21 Boku root/mixed-token conflicts.
+- Seven analyses better supported by MorphoSeg, seven by Fixie, two both-source errors (broker/brokerage), four compatible prefix allomorphs, and one unresolved designation analysis.
+- Review details: `data/research/fixie_morphoseg_boku_root_mixed_review_2026-12-14.json`.
+- No production import or edge approval. Overall dataset-integration progress: 67%.

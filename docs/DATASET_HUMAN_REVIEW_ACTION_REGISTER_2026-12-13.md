@@ -192,3 +192,10 @@ The paper's English derivation count is 200,365 in its 2021 Table 3. Boku's curr
 MorphyNet issue #8 (“WiktConv deleted”) was opened on 2024-09-20, explicitly reporting deletion of the paper-cited extractor repository. The issue was closed by repository owner Khuyagbaatar Batsuren on 2024-09-30. The owner's only comment says that some of the code can be shared privately by email. This confirms the WiktConv repository was no longer publicly available by that date and provides a maintainer-confirmed private-sharing route. It does not establish the reason for deletion, the scope of code available, or whether it includes the CogNet enrichment/build implementation. Private sharing is not a public licence or redistribution grant.
 
 **Action:** prepare, but do not send without owner authorization, a request for (1) the exact WiktConv snapshot/version and licence/redistribution terms, (2) separate derivation-enrichment code using CogNet, (3) full generation/build scripts and dependency pins, (4) the exact CogNet snapshot/hash used, and (5) a reproducible source-only versus enriched row partition for English. No contact has been made. LIC-07 and LIC-15 remain open; no rights status changes.
+
+
+## LIC-07 recovery discovery checkpoint (2026-12-14)
+
+The public recovery search did not identify a current WiktConv repository or a MorphyNet GitHub release asset. The MorphyNet issue #8 confirms the author offered a private copy of some code in September 2024, but the scope and current availability are unknown. This is not a permission to contact the author or redistribute any privately supplied code.
+
+**Action remains:** if the project owner later authorizes contact, request the exact WiktConv snapshot/version, separate CogNet-based derivation-enrichment code, complete build scripts and dependency pins, exact CogNet archive/hash, a reproducible English source-only/enriched partition, and written licence/redistribution terms for each component. Until then, no contact. Keep LIC-07 and LIC-15 open and keep affected derivation inputs out of public/commercial release pending qualified rights review.

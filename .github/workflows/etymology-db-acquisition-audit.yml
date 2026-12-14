@@ -9,6 +9,8 @@ on:
       - ".github/workflows/etymology-db-acquisition-audit.yml"
       - "research/datasets/audit_etymology_db.py"
       - "research/datasets/test_audit_etymology_db.py"
+      - "research/datasets/compare_etymology_morphynet_pairs.py"
+      - "research/datasets/test_compare_etymology_morphynet_pairs.py"
       - "research/datasets/ETYMOLOGY_DB_INTEGRATION_PLAN_2026-12-14.md"
 
 permissions:
@@ -27,6 +29,12 @@ jobs:
           python-version: "3.12"
       - name: Run Etymology-DB parser tests
         run: python -m unittest discover -s research/datasets -p "test_audit_etymology_db.py" -v
+      - name: Run Etymology-DB and source-overlap tests
+        run: |
+          python -m unittest discover -s research/datasets -p "test_audit_etymology_db.py" -v
+          python -m unittest discover -s research/datasets -p "test_compare_etymology_morphynet_pairs.py" -v
+      - name: Install private dataset download client
+        run: python -m pip install --disable-pip-version-check huggingface_hub
       - name: Download pinned official GitHub release CSV snapshot
         run: |
           set -euo pipefail
@@ -52,6 +60,21 @@ jobs:
           curl --fail --location --retry 4 --retry-all-errors \
             "https://raw.githubusercontent.com/droher/etymology-db/35bf42b83b5911e7778e3ed0d0837dc9d12537f9/wiktionary_codes.csv" \
             --output dataset-audit/etymology-db/wiktionary_codes.csv
+      - name: Download pinned MorphyNet derivation source
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os
+          from huggingface_hub import hf_hub_download
+          print(hf_hub_download(
+              repo_id="Gwizdo/Boku-Datasets",
+              repo_type="dataset",
+              filename="MorphyNet/MorphyNet/eng.derivational.v1.tsv",
+              revision="7251b0194967b607fb8126efce2d09b7c068e7ca",
+              token=os.environ["HF_TOKEN"],
+          ), file=open("/tmp/morphynet-path", "w"))
+          PY
       - name: Audit English relations and Boku overlap
         run: |
           python research/datasets/audit_etymology_db.py \
@@ -86,6 +109,29 @@ jobs:
           with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
               out.write("\\n".join(lines) + "\\n")
           PY
+      - name: Compare Etymology-DB and MorphyNet lexical pairs
+        run: |
+          MORPHYNET_SOURCE=$(cat /tmp/morphynet-path)
+          python research/datasets/compare_etymology_morphynet_pairs.py \
+            --etymology-db /tmp/etymology.csv.gz \
+            --morphynet "$MORPHYNET_SOURCE" \
+            --codes dataset-audit/etymology-db/wiktionary_codes.csv \
+            --output dataset-audit/etymology-db/morphynet-pair-comparison.json
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          s = json.loads(Path("dataset-audit/etymology-db/morphynet-pair-comparison.json").read_text(encoding="utf-8"))
+          lines = [
+              "## Etymology-DB / MorphyNet pair overlap",
+              f"- MorphyNet unique undirected pairs: {s['morphynet_unique_undirected_pairs']:,}",
+              f"- Etymology-DB affixal pairs: {s['affixal_morphology']['etymology_db_unique_pairs']:,}; shared: {s['affixal_morphology']['shared_undirected_pairs_with_morphynet']:,}",
+              f"- Etymology-DB word-formation pairs: {s['word_formation']['etymology_db_unique_pairs']:,}; shared: {s['word_formation']['shared_undirected_pairs_with_morphynet']:,}",
+              f"- Etymology-DB ambiguous derived_from pairs: {s['derived_from_requires_review']['etymology_db_unique_pairs']:,}; shared: {s['derived_from_requires_review']['shared_undirected_pairs_with_morphynet']:,}",
+              "- Pair overlap is redundancy/coverage, not independent corroboration.",
+          ]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+              out.write("\\n".join(lines) + "\\n")
+          PY
       - name: Upload attributed metadata and review queue
         uses: actions/upload-artifact@v4
         with:
@@ -95,5 +141,6 @@ jobs:
             dataset-audit/etymology-db/etymology-db-english-candidate-review-queue.csv
             dataset-audit/etymology-db/wiktionary_codes.csv
             dataset-audit/etymology-db/source-sha256.txt
+            dataset-audit/etymology-db/morphynet-pair-comparison.json
           retention-days: 14
           if-no-files-found: error

@@ -251,3 +251,7 @@ The 3% English CogNet enrichment figure belongs to the paper's evaluated version
 ## CogNet v2 upstream source-rights gate (2026-12-14)
 
 CogNet v2 uses UKC and PanLex, including about 500,000 words from PanLex, and uses Etymological WordNet/Wiktionary as direct etymological evidence. PanLex's official database licence is CC BY-NC-SA 4.0 and requires written permission for commercial use; UKC aggregates multiple wordnets and Wiktionary-derived resources. Exact historical snapshots and per-row provenance are not pinned. LIC-15 remains open. No source rights status or automated gate result changes.
+
+## CogNet v2 PanLex count uncertainty (2026-12-14)
+
+The CogNet v2 paper gives two approximate PanLex counts: 500,000 in Section 5 and 800,000 in Section 10. The exact amount and source mapping are unresolved. LIC-15 remains open; neither count is used as a verified quantity.

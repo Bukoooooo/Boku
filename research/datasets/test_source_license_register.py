@@ -58,6 +58,12 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         self.assertIn("2026 Copyright 2026", notice["notice_2026"])
         self.assertIn("WordNet 3.1 / Copyright 2011", notice["difference"])
 
+    def test_morphoseg_processed_source_identity_is_correct(self):
+        record = self.data["datasets"]["MorphoSeg-English"]
+        self.assertEqual(record["upstream"], "https://huggingface.co/datasets/browndw/morphoseg-en")
+        self.assertIn("10.5281/zenodo.5172856", record["evidence"])
+        self.assertIn("historical val", " ".join(record["conditions"]))
+
     def test_restricted_or_missing_sources_are_not_marked_approved(self):
         for name in ("CatVar", "MorphoSeg-English", "MorphyNet", "UniMorph", "Open-English-WordNet"):
             self.assertEqual(self.data["datasets"][name]["integration_status"],

@@ -78,7 +78,7 @@ These are impact counts for relations touching synsets or senses linked to Boku 
 
 ## Safety and validation
 
-- Seven unit tests cover separate sense/synset edges, inverse expansion, sense-to-synset `exemplifies`, duplicate targets, non-relation metadata and malformed targets.
+- Eight unit tests cover separate sense/synset edges, inverse expansion, sense-to-synset `exemplifies`, duplicate targets, non-relation metadata and malformed targets.
 - The final comparison workflow passed, including tests and the release-total assertions.
 - The output artifact contains aggregate counts and SHA-256 edge locators only. It does not publish lexical forms or raw record identifiers.
 - No raw dataset files were added to the public repository.

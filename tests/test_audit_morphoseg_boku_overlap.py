@@ -1,0 +1,68 @@
+import pathlib
+import sys
+import unittest
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
+from audit_morphoseg_boku_overlap import audit_rows, normalize_form
+
+
+class MorphoSegAuditTests(unittest.TestCase):
+    def test_normalization_is_unicode_and_case_insensitive(self):
+        self.assertEqual(normalize_form("CAFÉ"), normalize_form("cafe\u0301"))
+
+    def test_segmentation_rows_are_preserved_without_derivation_claims(self):
+        rows = {
+            "train": [{
+                "word": "Beautifully",
+                "segments": ["beauti", "ful", "ly"],
+                "segment_roles": None,
+                "segment_pos": ["root", "suffix", "suffix"],
+                "original_segments": ["beauty", "-ful", "-ly"],
+                "source": "wiktionary",
+                "subcategory": "example",
+            }],
+            "validation": [],
+            "test": [],
+        }
+        summary, matched, ambiguous = audit_rows(rows, {"beautifully"})
+        self.assertEqual(summary["unique_boku_forms_found"], 1)
+        self.assertEqual(len(matched), 1)
+        self.assertEqual(matched[0]["raw_record"]["segments"], ["beauti", "ful", "ly"])
+        self.assertEqual(matched[0]["assertion_kind"], "segmentation")
+        self.assertIn("not proof", matched[0]["warning"])
+        self.assertEqual(ambiguous, [])
+        self.assertFalse(summary["policy"]["production_approved"])
+
+    def test_multiple_analyses_are_quarantined_not_collapsed(self):
+        rows = {
+            "train": [
+                {"word": "reform", "segments": ["re", "form"], "segment_roles": None,
+                 "segment_pos": [], "original_segments": [], "source": "a", "subcategory": "x"},
+                {"word": "Reform", "segments": ["reform"], "segment_roles": None,
+                 "segment_pos": [], "original_segments": [], "source": "b", "subcategory": "y"},
+            ],
+            "validation": [],
+            "test": [],
+        }
+        summary, matched, ambiguous = audit_rows(rows, {"reform"})
+        self.assertEqual(summary["matched_source_rows"], 2)
+        self.assertEqual(len(ambiguous), 1)
+        self.assertEqual(ambiguous[0]["analysis_count"], 2)
+        self.assertEqual(ambiguous[0]["review_status"], "needs_review")
+
+    def test_non_boku_words_are_not_exported_as_matched(self):
+        rows = {
+            "train": [{"word": "unlisted", "segments": ["un", "listed"],
+                       "segment_roles": None, "segment_pos": None,
+                       "original_segments": [], "source": "x", "subcategory": "y"}],
+            "validation": [],
+            "test": [],
+        }
+        summary, matched, ambiguous = audit_rows(rows, {"known"})
+        self.assertEqual(matched, [])
+        self.assertEqual(summary["boku_forms_not_found"], 1)
+        self.assertEqual(ambiguous, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

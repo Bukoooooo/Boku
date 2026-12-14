@@ -24,6 +24,8 @@ on:
       - "research/datasets/test_rank_morphynet_candidates.py"
       - "research/datasets/build_top_oewn_family_review_pack.py"
       - "research/datasets/test_build_top_oewn_family_review_pack.py"
+      - "research/datasets/enrich_source_only_review_with_linguabase.py"
+      - "research/datasets/test_enrich_source_only_review_with_linguabase.py"
       - "research/datasets/rank_source_only_family_review_oewn.py"
       - "research/datasets/test_rank_source_only_family_review_oewn.py"
       - "research/datasets/extract_oewn_review_evidence.py"
@@ -56,8 +58,9 @@ jobs:
           python -m unittest discover -s research/datasets -p "test_rank_source_only_family_review_oewn.py" -v
           python -m unittest discover -s research/datasets -p "test_extract_oewn_review_evidence.py" -v
           python -m unittest discover -s research/datasets -p "test_build_top_oewn_family_review_pack.py" -v
+          python -m unittest discover -s research/datasets -p "test_enrich_source_only_review_with_linguabase.py" -v
       - name: Install private dataset download client
-        run: python -m pip install --disable-pip-version-check huggingface_hub
+        run: python -m pip install --disable-pip-version-check huggingface_hub pyarrow
       - name: Download pinned official GitHub release CSV snapshot
         run: |
           set -euo pipefail
@@ -357,10 +360,47 @@ jobs:
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
               out.write("\n".join(lines) + "\n")
           PY
+      - name: Download Linguabase core and enrich source-only review evidence
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          LINGUABASE_CORE=$(python - <<'PY'
+          import os
+          from huggingface_hub import hf_hub_download
+          print(hf_hub_download(
+              repo_id="Gwizdo/Boku-Datasets",
+              repo_type="dataset",
+              filename="Linguabase/vocabulary/vocabulary.core.parquet",
+              revision="7251b0194967b607fb8126efce2d09b7c068e7ca",
+              token=os.environ["HF_TOKEN"],
+          ))
+          PY
+          )
+          python research/datasets/enrich_source_only_review_with_linguabase.py \
+            --evidence dataset-audit/etymology-db/source-only-family-review-evidence-packet.csv \
+            --core-parquet "$LINGUABASE_CORE" \
+            --output dataset-audit/etymology-db/source-only-family-review-evidence-with-linguabase.csv \
+            --summary dataset-audit/etymology-db/source-only-family-review-linguabase-summary.json
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          s = json.loads(Path("dataset-audit/etymology-db/source-only-family-review-linguabase-summary.json").read_text(encoding="utf-8"))
+          lines = [
+              "## Linguabase familiarity evidence",
+              f"- Review rows enriched: {s['review_rows_enriched']:,}",
+              f"- Unique candidate words: {s['unique_candidate_words']:,}",
+              f"- Unique candidates in core: {s['unique_candidate_words_in_linguabase_core']:,}",
+              f"- Rows with any core match: {s['rows_with_any_core_match']:,}",
+              f"- Core matches by source: {s['rows_with_core_match_by_source']}",
+              "- Familiarity is a weak editorial signal, not correctness evidence.",
+          ]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+              out.write("\n".join(lines) + "\n")
+          PY
       - name: Build focused top-32 OEWN family review pack
         run: |
           python research/datasets/build_top_oewn_family_review_pack.py \
-            --evidence dataset-audit/etymology-db/source-only-family-review-evidence-packet.csv \
+            --evidence dataset-audit/etymology-db/source-only-family-review-evidence-with-linguabase.csv \
             --output dataset-audit/etymology-db/top-oewn-family-review-pack.csv \
             --summary dataset-audit/etymology-db/top-oewn-family-review-pack-summary.json
           python - <<'PY'
@@ -405,6 +445,8 @@ jobs:
             dataset-audit/etymology-db/source-only-family-review-oewn-priority-summary.json
             dataset-audit/etymology-db/source-only-family-review-evidence-packet.csv
             dataset-audit/etymology-db/source-only-family-review-evidence-summary.json
+            dataset-audit/etymology-db/source-only-family-review-evidence-with-linguabase.csv
+            dataset-audit/etymology-db/source-only-family-review-linguabase-summary.json
             dataset-audit/etymology-db/top-oewn-family-review-pack.csv
             dataset-audit/etymology-db/top-oewn-family-review-pack-summary.json
           retention-days: 14

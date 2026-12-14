@@ -5,14 +5,12 @@
   "total_conflicts": 34,
   "categories": {
     "coverage_gap": 10,
-    "orthographic_or_allomorphic_form": 8,
-    "boundary_encoding_or_atomic_base": 2,
-    "suffix_decomposition_difference": 1,
-    "base_vs_affix_boundary": 8,
-    "prefix_vs_atomic_base": 1,
-    "prefix_root_reanalysis": 4
+    "segmentation_depth_difference": 14,
+    "suffix_form_or_allomorph": 4,
+    "root_form_or_allomorph": 2,
+    "underscore_encoding": 4
   },
-  "decision_policy": "All 34 records remain needs_review. These are triage labels to route human investigation, not approvals or claims that either source is wrong.",
+  "decision_policy": "Categories are provisional review routing labels produced from source sequence and role comparisons. They are not linguistic decisions or approvals; all records remain needs_review.",
   "conflicts": [
     {
       "word": "differentiation",
@@ -152,7 +150,7 @@
     {
       "word": "activated",
       "curated_family_base": "act",
-      "provisional_category": "orthographic_or_allomorphic_form",
+      "provisional_category": "suffix_form_or_allomorph",
       "fixie_underlying_morphemes": [
         "act",
         "-ive",
@@ -179,7 +177,7 @@
     {
       "word": "decision",
       "curated_family_base": "decide",
-      "provisional_category": "orthographic_or_allomorphic_form",
+      "provisional_category": "suffix_form_or_allomorph",
       "fixie_underlying_morphemes": [
         "decide",
         "-ion"
@@ -203,7 +201,7 @@
     {
       "word": "educated",
       "curated_family_base": "educate",
-      "provisional_category": "orthographic_or_allomorphic_form",
+      "provisional_category": "suffix_form_or_allomorph",
       "fixie_underlying_morphemes": [
         "educate",
         "-ed"
@@ -226,7 +224,7 @@
     {
       "word": "employment",
       "curated_family_base": "employ",
-      "provisional_category": "orthographic_or_allomorphic_form",
+      "provisional_category": "root_form_or_allomorph",
       "fixie_underlying_morphemes": [
         "employ",
         "-ment"
@@ -250,7 +248,7 @@
     {
       "word": "moved",
       "curated_family_base": "move",
-      "provisional_category": "orthographic_or_allomorphic_form",
+      "provisional_category": "suffix_form_or_allomorph",
       "fixie_underlying_morphemes": [
         "move",
         "-ed"
@@ -273,7 +271,7 @@
     {
       "word": "strengthen",
       "curated_family_base": "strong",
-      "provisional_category": "orthographic_or_allomorphic_form",
+      "provisional_category": "underscore_encoding",
       "fixie_underlying_morphemes": [
         "strength",
         "-en"
@@ -298,7 +296,7 @@
     {
       "word": "strengthening",
       "curated_family_base": "strong",
-      "provisional_category": "orthographic_or_allomorphic_form",
+      "provisional_category": "underscore_encoding",
       "fixie_underlying_morphemes": [
         "strength",
         "-en",
@@ -325,7 +323,7 @@
     {
       "word": "unemployment",
       "curated_family_base": "employ",
-      "provisional_category": "orthographic_or_allomorphic_form",
+      "provisional_category": "root_form_or_allomorph",
       "fixie_underlying_morphemes": [
         "un-",
         "employ",
@@ -351,7 +349,7 @@
     {
       "word": "action",
       "curated_family_base": "act",
-      "provisional_category": "boundary_encoding_or_atomic_base",
+      "provisional_category": "underscore_encoding",
       "fixie_underlying_morphemes": [
         "act",
         "-ion"
@@ -367,7 +365,7 @@
     {
       "word": "reaction",
       "curated_family_base": "act",
-      "provisional_category": "boundary_encoding_or_atomic_base",
+      "provisional_category": "underscore_encoding",
       "fixie_underlying_morphemes": [
         "re-",
         "act",
@@ -385,7 +383,7 @@
     {
       "word": "activation",
       "curated_family_base": "act",
-      "provisional_category": "suffix_decomposition_difference",
+      "provisional_category": "segmentation_depth_difference",
       "fixie_underlying_morphemes": [
         "act",
         "-ive",
@@ -404,7 +402,7 @@
     {
       "word": "dependent",
       "curated_family_base": "depend",
-      "provisional_category": "base_vs_affix_boundary",
+      "provisional_category": "segmentation_depth_difference",
       "fixie_underlying_morphemes": [
         "depend",
         "-ent"
@@ -426,7 +424,7 @@
     {
       "word": "different",
       "curated_family_base": "differ",
-      "provisional_category": "base_vs_affix_boundary",
+      "provisional_category": "segmentation_depth_difference",
       "fixie_underlying_morphemes": [
         "differ",
         "-ent"
@@ -448,7 +446,7 @@
     {
       "word": "impossible",
       "curated_family_base": "possible",
-      "provisional_category": "prefix_vs_atomic_base",
+      "provisional_category": "segmentation_depth_difference",
       "fixie_underlying_morphemes": [
         "in-",
         "possible"
@@ -471,7 +469,7 @@
     {
       "word": "known",
       "curated_family_base": "know",
-      "provisional_category": "base_vs_affix_boundary",
+      "provisional_category": "segmentation_depth_difference",
       "fixie_underlying_morphemes": [
         "know",
         "-n"
@@ -494,7 +492,7 @@
     {
       "word": "possibility",
       "curated_family_base": "possible",
-      "provisional_category": "base_vs_affix_boundary",
+      "provisional_category": "segmentation_depth_difference",
       "fixie_underlying_morphemes": [
         "possible",
         "-ity"
@@ -517,7 +515,7 @@
     {
       "word": "training",
       "curated_family_base": "train",
-      "provisional_category": "base_vs_affix_boundary",
+      "provisional_category": "segmentation_depth_difference",
       "fixie_underlying_morphemes": [
         "train",
         "-ing"
@@ -539,7 +537,7 @@
     {
       "word": "usage",
       "curated_family_base": "use",
-      "provisional_category": "base_vs_affix_boundary",
+      "provisional_category": "segmentation_depth_difference",
       "fixie_underlying_morphemes": [
         "use",
         "-age"
@@ -562,7 +560,7 @@
     {
       "word": "variation",
       "curated_family_base": "vary",
-      "provisional_category": "base_vs_affix_boundary",
+      "provisional_category": "segmentation_depth_difference",
       "fixie_underlying_morphemes": [
         "vary",
         "-ation"
@@ -585,7 +583,7 @@
     {
       "word": "varied",
       "curated_family_base": "vary",
-      "provisional_category": "base_vs_affix_boundary",
+      "provisional_category": "segmentation_depth_difference",
       "fixie_underlying_morphemes": [
         "vary",
         "-ed"
@@ -608,7 +606,7 @@
     {
       "word": "information",
       "curated_family_base": "inform",
-      "provisional_category": "prefix_root_reanalysis",
+      "provisional_category": "segmentation_depth_difference",
       "fixie_underlying_morphemes": [
         "inform",
         "-ation"
@@ -633,7 +631,7 @@
     {
       "word": "informed",
       "curated_family_base": "inform",
-      "provisional_category": "prefix_root_reanalysis",
+      "provisional_category": "segmentation_depth_difference",
       "fixie_underlying_morphemes": [
         "inform",
         "-ed"
@@ -657,7 +655,7 @@
     {
       "word": "irresponsible",
       "curated_family_base": "responsible",
-      "provisional_category": "prefix_root_reanalysis",
+      "provisional_category": "segmentation_depth_difference",
       "fixie_underlying_morphemes": [
         "in-",
         "responsible"
@@ -682,7 +680,7 @@
     {
       "word": "responsibility",
       "curated_family_base": "responsible",
-      "provisional_category": "prefix_root_reanalysis",
+      "provisional_category": "segmentation_depth_difference",
       "fixie_underlying_morphemes": [
         "responsible",
         "-ity"

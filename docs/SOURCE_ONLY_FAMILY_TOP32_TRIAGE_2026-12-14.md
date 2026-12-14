@@ -49,3 +49,8 @@ These are model-assisted notes, not human decisions. Do not copy them into `revi
 ## Excluded borderline case: `believing`
 
 `believing` is deliberately not in the 32-row pack. MorphyNet supplies candidate POS `N;V` with the `-ing` suffix and flags `possible_inflection_or_gerund`; OEWN attests only the noun POS, and no direct OEWN derivation pair is present. It is already in Boku. Treat this as an existing-word family-link question, likely gerund/participle or lexicalized noun, not a new derivational family addition. Any acceptance would require explicit human explanation and the documented inflection override; the current evidence does not justify promotion.
+
+
+## Linguabase core cross-check
+
+The latest enriched packet finds 30 of these 32 candidates in Linguabase core v1.1. The two absent candidates are `acceptation` and `informatory`. This is only a weak familiarity/editorial signal; it does not validate a derivation or guarantee learner suitability. Core presence also includes uncommon or specialized words, so inspect the actual familiarity score/rank and sense evidence rather than treating a core hit as approval.

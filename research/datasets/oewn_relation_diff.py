@@ -209,6 +209,99 @@ def build_boku_edge_review_queue(words,before_entries,after_entries,before_graph
       }
     }
 
+def build_private_boku_edge_review_queue(words,before_entries,after_entries,before_synsets,after_synsets,before_graph,after_graph):
+    def indexes(entries,synsets):
+        senses={}; term_senses=defaultdict(set); term_synsets=defaultdict(set)
+        for lemma,buckets in entries.items():
+            normalized=" ".join(str(lemma).replace("_"," ").casefold().split())
+            if not isinstance(buckets,dict): continue
+            for pos,entry in buckets.items():
+                if not isinstance(entry,dict): continue
+                for sense in entry.get("sense",[]) or []:
+                    if not isinstance(sense,dict): continue
+                    sid=sense.get("id")
+                    if isinstance(sid,str):
+                        senses[sid]={
+                          "record_type":"sense","record_id":sid,"lemma":normalized,
+                          "part_of_speech":str(pos)[:1],"synset_id":sense.get("synset"),
+                          "adjective_position":sense.get("adjposition"),
+                        }
+                        if normalized in words:
+                            term_senses[normalized].add(sid)
+                            if isinstance(sense.get("synset"),str):
+                                term_synsets[normalized].add(sense["synset"])
+        return senses,synsets,term_senses,term_synsets
+
+    before_senses,before_synsets,_,_=indexes(before_entries,before_synsets)
+    after_senses,after_synsets,_,_=indexes(after_entries,after_synsets)
+    _,_,before_term_senses,before_term_synsets=indexes(before_entries,before_synsets)
+    _,_,after_term_senses,after_term_synsets=indexes(after_entries,after_synsets)
+    term_sense_map=defaultdict(set); term_synset_map=defaultdict(set)
+    for term_map in (before_term_senses,after_term_senses):
+        for term,ids in term_map.items():
+            for sid in ids: term_sense_map[sid].add(term)
+    for term_map in (before_term_synsets,after_term_synsets):
+        for term,ids in term_map.items():
+            for sid in ids: term_synset_map[sid].add(term)
+
+    def summary(record_id,level,senses,synsets):
+        if level=="sense":
+            info=senses.get(record_id)
+            if not info: return {"record_type":"unresolved","record_id":record_id}
+            synset=synsets.get(info.get("synset_id"),{})
+            return {
+              **info,
+              "associated_synset":{
+                "record_id":info.get("synset_id"),
+                "part_of_speech":synset.get("partOfSpeech"),
+                "members":synset.get("members",[]),
+                "definitions":synset.get("definition",[]),
+              } if synset else None,
+            }
+        info=synsets.get(record_id)
+        if not info: return {"record_type":"unresolved","record_id":record_id}
+        return {
+          "record_type":"synset","record_id":record_id,
+          "part_of_speech":info.get("partOfSpeech"),
+          "members":info.get("members",[]),
+          "definitions":info.get("definition",[]),
+        }
+
+    rows=[]
+    for level in ("synset","sense"):
+        before=before_graph[level]["edges"]; after=after_graph[level]["edges"]
+        for change,edges,entries,senses,synsets,term_map in (
+          ("removed",before-after,before_entries,before_senses,before_synsets,term_synset_map if level=="synset" else term_sense_map),
+          ("added",after-before,after_entries,after_senses,after_synsets,term_synset_map if level=="synset" else term_sense_map),
+        ):
+            for source,relation,target in edges:
+                affected=term_map.get(source,set())|term_map.get(target,set())
+                if not affected: continue
+                rows.append({
+                  "graph_level":level,"change":change,"relation_type":relation,
+                  "source":summary(source,level,senses,synsets),
+                  "target":summary(target,("synset" if level=="sense" and target in synsets else ("sense" if level=="sense" else "synset")),senses,synsets),
+                  "affected_boku_terms":sorted(affected),
+                  "review_status":"needs_review",
+                })
+    rows.sort(key=lambda r:(r["graph_level"],r["change"],r["relation_type"],r["source"].get("record_id",""),r["target"].get("record_id","")))
+    return {
+      "schema_version":1,
+      "visibility":"private",
+      "purpose":"Human review of Boku-linked OEWN 2025-to-2026 relation graph changes",
+      "source_releases":{"before":"OEWN 2025 pinned private snapshot","after":"OEWN 2026-edition official release"},
+      "policy":"private review data; includes raw OEWN record IDs and lexical forms; do not publish or import automatically",
+      "review_rows":rows,
+      "summary":{
+        "total_review_rows":len(rows),
+        "removed_rows":sum(r["change"]=="removed" for r in rows),
+        "added_rows":sum(r["change"]=="added" for r in rows),
+        "synset_rows":sum(r["graph_level"]=="synset" for r in rows),
+        "sense_rows":sum(r["graph_level"]=="sense" for r in rows),
+        "all_rows_need_review":all(r["review_status"]=="needs_review" for r in rows),
+      }
+    }
+
 def summarize_boku_scope(words, before_entries, after_entries, before_graph, after_graph):
     def linked(entries):
         result=set()

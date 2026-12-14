@@ -36,10 +36,10 @@ class OEWNDerivationSensePosTests(unittest.TestCase):
             with queue.open("w", encoding="utf-8", newline="") as handle:
                 writer = csv.DictWriter(handle, fieldnames=fields)
                 writer.writeheader()
-                writer.writerow({"source_word": "act", "target_word": "action", "candidate_word": "action", "candidate_pos": "X"})
+                writer.writerow({"source_word": "act", "target_word": "action", "candidate_word": "action", "candidate_pos": "N"})
                 writer.writerow({"source_word": "act", "target_word": "action", "candidate_word": "act", "candidate_pos": "V"})
                 writer.writerow({"source_word": "act", "target_word": "action", "candidate_word": "action", "candidate_pos": "V"})
-                writer.writerow({"source_word": "affix", "target_word": "unknown", "candidate_word": "unknown", "candidate_pos": "N"})
+                writer.writerow({"source_word": "affix", "target_word": "unknown", "candidate_word": "unknown", "candidate_pos": "X"})
             review_queue = root / "private-review.csv"
             result = audit(queue, oewn, review_queue)
             self.assertEqual(result["counts"]["morphynet_rows_with_oewn_derivation_edge"], 4)

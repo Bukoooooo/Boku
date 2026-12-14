@@ -6,8 +6,8 @@
   "summary": {
     "root_form_or_allomorph": 12,
     "mixed_token_difference": 9,
-    "likely_morphoseg_root_or_analysis_supported": 8,
-    "likely_fixie_root_or_analysis_supported": 6,
+    "likely_morphoseg_root_or_analysis_supported": 7,
+    "likely_fixie_root_or_analysis_supported": 7,
     "both_source_segmentations_suspect": 2,
     "prefix_allomorph_or_surface_form": 4,
     "historical_immediate_base_unresolved": 1

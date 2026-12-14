@@ -59,7 +59,7 @@ The first private publication succeeded:
 - Private commit: [9748cbc036b6ad03add8cb6641d3cc685407a7b5](https://huggingface.co/datasets/Gwizdo/Boku-Datasets/commit/9748cbc036b6ad03add8cb6641d3cc685407a7b5)
 - Archive SHA-256: `34c493a492e2b004e0cfb1e21cf4cf9dfa9d6af8363e3e234f317b53cc957d59`
 - Contents: 14 review materials, 6,311,294 bytes.
-- Successful workflow with 5 privacy/publisher tests: [49263052906](https://github.com/Bukoooooo/Boku/actions/runs/49263052906); [aggregate-only artifact](https://github.com/Bukoooooo/Boku/actions/runs/49263052906/artifacts/16738482304).
+- Latest successful workflow with concurrency protection and 5 privacy/publisher tests: [49263440940](https://github.com/Bukoooooo/Boku/actions/runs/49263440940); [aggregate-only artifact](https://github.com/Bukoooooo/Boku/actions/runs/49263440940/artifacts/16739172874).
 - Public aggregate-only artifact: [16739760474](https://github.com/Bukoooooo/Boku/actions/runs/49263026334/artifacts/16739760474)
 
 The private archive is deterministic and the publisher refuses to overwrite a different existing packet at the same path.

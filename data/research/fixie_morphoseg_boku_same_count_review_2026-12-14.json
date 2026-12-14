@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-12-14",
+  "status": "provisional_same_count_structural_review",
+  "total_records": 29,
+  "categories": {
+    "compound_vs_prefix_boundary": 12,
+    "greek_combining_form_or_deeper_analysis": 10,
+    "compound_component_vs_suffix": 3,
+    "trans_prefix_vs_base_role": 3,
+    "metadata_gap_with_inflectional_allomorph": 1
+  },
+  "policy": "These are structural review labels only. Compound versus prefix status depends on lexical meaning and part of speech; Greek combining-form depth may be hierarchical; partial role labels are not treated as reliable evidence. No edges approved.",
+  "records": [
+    {
+      "word": "accused",
+      "provisional_category": "metadata_gap_with_inflectional_allomorph",
+      "rationale": "Fixie has accuse + -ed; MorphoSeg has accuse + -d but its root role is null. This is a role metadata gap plus a familiar final-e spelling difference.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "archaeological",
+      "provisional_category": "greek_combining_form_or_deeper_analysis",
+      "rationale": "Fixie starts from archaeology and adds -ic/-al; MorphoSeg decomposes archaeo- + -logy + -ical.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "backbone",
+      "provisional_category": "compound_vs_prefix_boundary",
+      "rationale": "Fixie labels back- as a prefix; MorphoSeg labels back and bone as separate Base components.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "backpack",
+      "provisional_category": "compound_vs_prefix_boundary",
+      "rationale": "Prefix-versus-compound-component analysis: back- + pack versus back + pack.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "backyard",
+      "provisional_category": "compound_vs_prefix_boundary",
+      "rationale": "Prefix-versus-compound-component analysis: back- + yard versus back + yard.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "batman",
+      "provisional_category": "compound_component_vs_suffix",
+      "rationale": "Fixie treats -man as a suffix; MorphoSeg treats bat and man as two Base components.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "biological",
+      "provisional_category": "greek_combining_form_or_deeper_analysis",
+      "rationale": "Fixie starts from biology + -ic + -al; MorphoSeg decomposes bio- + -logy + -ical.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "biotechnology",
+      "provisional_category": "greek_combining_form_or_deeper_analysis",
+      "rationale": "Fixie uses bio- + techno + -logy; MorphoSeg marks techno- as a combining prefix.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "crossroads",
+      "provisional_category": "compound_vs_prefix_boundary",
+      "rationale": "Fixie labels cross- as a prefix; MorphoSeg treats cross and road as Base components.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "democracy",
+      "provisional_category": "greek_combining_form_or_deeper_analysis",
+      "rationale": "Fixie uses democrat + -cy; MorphoSeg uses demo- + -cracy, with the latter role label missing.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "download",
+      "provisional_category": "compound_vs_prefix_boundary",
+      "rationale": "Fixie labels down- as a prefix; MorphoSeg treats down and load as Base components.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "downtown",
+      "provisional_category": "compound_vs_prefix_boundary",
+      "rationale": "Fixie labels down- as a prefix; MorphoSeg treats down and town as Base components.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "freshman",
+      "provisional_category": "compound_component_vs_suffix",
+      "rationale": "Fixie treats -man as a suffix; MorphoSeg treats fresh and man as two Base components.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "gentleman",
+      "provisional_category": "compound_component_vs_suffix",
+      "rationale": "Fixie treats -man as a suffix; MorphoSeg treats gentle and man as two Base components.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "monarchy",
+      "provisional_category": "greek_combining_form_or_deeper_analysis",
+      "rationale": "Fixie treats monarch + -y as the analysis; MorphoSeg decomposes mon- + -archy but has no usable role labels.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "outfit",
+      "provisional_category": "compound_vs_prefix_boundary",
+      "rationale": "Fixie labels out- as a prefix; MorphoSeg treats out and fit as Base components.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "outline",
+      "provisional_category": "compound_vs_prefix_boundary",
+      "rationale": "Fixie labels out- as a prefix; MorphoSeg treats out and line as Base components.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "output",
+      "provisional_category": "compound_vs_prefix_boundary",
+      "rationale": "Fixie labels out- as a prefix; MorphoSeg treats out and put as Base components.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "outside",
+      "provisional_category": "compound_vs_prefix_boundary",
+      "rationale": "Fixie labels out- as a prefix; MorphoSeg treats out and side as Base components.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "overnight",
+      "provisional_category": "compound_vs_prefix_boundary",
+      "rationale": "Fixie labels over- as a prefix; MorphoSeg treats over and night as Base components.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "photography",
+      "provisional_category": "greek_combining_form_or_deeper_analysis",
+      "rationale": "Fixie starts from photograph + -y; MorphoSeg decomposes photo- + -graphy.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "psychological",
+      "provisional_category": "greek_combining_form_or_deeper_analysis",
+      "rationale": "Fixie starts from psychology + -ic + -al; MorphoSeg decomposes psycho- + -logy + -ical.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "technological",
+      "provisional_category": "greek_combining_form_or_deeper_analysis",
+      "rationale": "Fixie starts from technology + -ic + -al; MorphoSeg decomposes techno- + -logy + -ical.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "technology",
+      "provisional_category": "greek_combining_form_or_deeper_analysis",
+      "rationale": "Fixie labels techno as a root; MorphoSeg labels techno- as a combining prefix.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "theological",
+      "provisional_category": "greek_combining_form_or_deeper_analysis",
+      "rationale": "Fixie starts from theology + -ic + -al; MorphoSeg decomposes theo- + -logy + -ical.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "transform",
+      "provisional_category": "trans_prefix_vs_base_role",
+      "rationale": "Fixie labels trans- as a prefix; MorphoSeg labels trans as Base and -form as Suffix.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "transformation",
+      "provisional_category": "trans_prefix_vs_base_role",
+      "rationale": "Fixie uses trans- + form + -ation; MorphoSeg labels trans as Base and -form as Suffix.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "transformed",
+      "provisional_category": "trans_prefix_vs_base_role",
+      "rationale": "Fixie uses trans- + form + -ed; MorphoSeg labels trans as Base and -form as Suffix.",
+      "review_status": "needs_review",
+      "production_approved": false
+    },
+    {
+      "word": "underground",
+      "provisional_category": "compound_vs_prefix_boundary",
+      "rationale": "Fixie labels under- as a prefix; MorphoSeg treats under and ground as Base components.",
+      "review_status": "needs_review",
+      "production_approved": false
+    }
+  ]
+}

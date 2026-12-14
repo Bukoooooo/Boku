@@ -272,3 +272,18 @@ Disposition remains unchanged:
 - Do not infer that the CogNet dependency is irrelevant because the release README names Wiktionary as the source.
 - Keep the English derivation partition and downstream UniMorph/Fixie lineage withheld pending qualified review.
 - Ask the MorphyNet authors for the exact CogNet archive/version, enrichment script/build log, and either the enriched-row IDs or a reproducible way to regenerate that partition.
+
+
+## Original MorphyNet extractor citation and availability check (2026-12-14)
+
+A closer reading of the 2021 SIGMORPHON paper resolves the identity of the separately published extraction-code repository. Section 4 explicitly says the released resource is accompanied by the source code of the Wiktionary extractor and footnote 5 points to `https://github.com/kbatsuren/WiktConv`. The paper's generation diagram and Sections 3.1–3.3 distinguish four stages: Wiktionary filtering, extraction, enrichment, and resource generation. The cited WiktConv repository is therefore explicitly the Wiktionary extractor; the paper does not, by that citation alone, establish that WiktConv contains the separate CogNet-based derivation-enrichment implementation or the complete final build pipeline.
+
+The cited WiktConv URL was checked against GitHub's public repository and contents endpoints on 2026-12-14. Both returned HTTP 404 / Not Found. This establishes only that the repository was not retrievable at that URL through the public GitHub endpoints at the time of checking. It does not establish whether it was deleted, renamed, made private, or temporarily unavailable. No source archive or historical commit was recovered in this check.
+
+The paper itself provides reproducible methodological detail for the CogNet-based derivation rule: source-word cognacy, target-word cognacy, and affix cognacy, together with an attested derivation in a second language, imply the corresponding derivation in the target language. The paper separately describes inflection enrichment as composition of two attested inflection edges, combining their feature sets. These descriptions explain the algorithms, but do not supply a build manifest, exact CogNet snapshot, extraction-rule files, or row-level provenance for the released English TSV.
+
+Consequences for Boku:
+- Record WiktConv as the paper-cited extractor source, with source availability currently unresolved, rather than claiming that no extractor was ever published.
+- Keep the CogNet enrichment implementation and full MorphyNet build pipeline as separately unresolved items.
+- Do not treat the paper's methodological equations as a substitute for source code, version pins, or row-level provenance.
+- Keep LIC-07 and LIC-15 open; no licence or production eligibility status changes.

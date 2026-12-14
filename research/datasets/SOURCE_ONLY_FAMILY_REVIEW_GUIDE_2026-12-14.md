@@ -45,6 +45,7 @@ For rejection decisions, provide evidence or reviewer notes. For `ambiguous` and
 - A POS mismatch requires explicit explanation and should normally be rejected, deferred, or marked ambiguous unless strong evidence resolves it.
 - Etymology-DB does not provide candidate POS. Its three OEWN-attested rows therefore remain POS-not-comparable.
 - MorphyNet and Etymology-DB share Wiktionary lineage. Their overlap is not independent corroboration.
+- MorphyNet English derivations have a possible CogNet v2.0 enrichment dependency under CC BY-NC-SA 4.0. The exact affected rows are not identified; this guide supports local review only and does not authorize public redistribution. The near-identical UniMorph derivation export is not a clean independent substitute.
 - No common inflection-pattern flag is only a heuristic result, not proof of derivation.
 
 ## Validation

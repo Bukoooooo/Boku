@@ -9,9 +9,9 @@ import pyarrow.parquet as pq
 from huggingface_hub import HfApi, hf_hub_download
 from dataset_audit_summary import count_delimited_rows, has_record_count, summarize_categorical_values
 try:
-    from research.datasets.upstream_file_integrity import compare_upstream_digest
+    from research.datasets.upstream_file_integrity import compare_upstream_file
 except ModuleNotFoundError:
-    from upstream_file_integrity import compare_upstream_digest
+    from upstream_file_integrity import compare_upstream_file
 
 REPO = "Gwizdo/Boku-Datasets"
 OUT = Path("dataset-audit")
@@ -93,9 +93,8 @@ def linguabase_upstream_audit():
             lfs_sha256 = getattr(lfs, "sha256", None) or getattr(lfs, "oid", None)
         blob_id = getattr(upstream_item, "blob_id", None)
         local_path = getfile(item["path"])
-        payload = Path(local_path).read_bytes()
-        comparison = compare_upstream_digest(
-            payload, lfs_sha256=lfs_sha256, blob_id=blob_id
+        comparison = compare_upstream_file(
+            local_path, lfs_sha256=lfs_sha256, blob_id=blob_id
         )
         results.append({
             "path": relative_path,

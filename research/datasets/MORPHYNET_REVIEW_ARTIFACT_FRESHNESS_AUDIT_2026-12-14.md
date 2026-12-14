@@ -4,7 +4,7 @@
 
 The public aggregate-only artifact from workflow run [49264042371](https://github.com/Bukoooooo/Boku/actions/runs/49264042371) reports **97** strict-shortlist rows. The current review-policy document reports a superseding strict all-POS snapshot of **76** rows across 33 groups (69 new-to-Boku candidates and 7 existing Boku words).
 
-This is a material discrepancy. Until a fresh run or reproducible local reconciliation resolves it, neither count should be treated as a verified current worksheet total.
+This was a material discrepancy. A fresh pinned-source build (run 49275532208, head SHA `4ed5d0949728e4c4538ed37be2002ce4feed5abd`) regenerated the family index and strict worksheet and again produced **97 rows across 33 family groups**, with candidate and matched-anchor definitions on all 97 rows. The build failed only at the private publication step because the fixed archive path already held different content. The earlier 76-row note is therefore superseded; 97 is the latest regenerated worksheet count, pending successful versioned private publication and aggregate artifact upload.
 
 ## Verified artifact metadata
 
@@ -37,6 +37,6 @@ However, the family-index builder aggregates candidate POS values across the can
 
 ## Execution status and safety
 
-The canonical workflow supports both `workflow_dispatch` and push triggers for changes to its source scripts. The GitHub integration available in this session supports repository file operations and workflow-run inspection, but does not expose a workflow-dispatch action. The pipeline now records matched-edge POS evidence explicitly; the pinned-source refresh is being run by the normal push trigger. No workflow was manually dispatched.
+The canonical workflow supports both `workflow_dispatch` and push triggers for changes to its source scripts. The GitHub integration available in this session supports repository file operations and workflow-run inspection, but does not expose a workflow-dispatch action. The pipeline now records matched-edge POS evidence explicitly. A subsequent run using the new versioned archive path is in progress (run `49275933779`, head SHA `a7db31a28590c35db009a085aa413e4ec623900a`). No workflow was manually dispatched.
 
 No candidate decision was entered. No vocabulary, family data, website, or `main` branch changes were made.

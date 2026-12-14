@@ -107,7 +107,7 @@
    const checked=selected.has(key);
    return '<article class="browse-word-entry '+(checked?'is-selected':'')+'">'+
     '<input type="checkbox" data-collection-select="'+esc(key)+'" '+(checked?'checked':'')+' aria-label="Select '+esc(word.word)+'">'+
-    '<button type="button" data-open-word="'+esc(word.word)+'">'+esc(displayWord(word.word))+'</button></article>';
+    '<button type="button" class="browse-word-tile" data-open-word="'+esc(word.word)+'">'+esc(displayWord(word.word))+'</button></article>';
   }).join('')||'<p class="browse-empty" role="status">No words found. Try another search, category, or letter.</p>';
   document.getElementById('wireframeCategory').value=category.value;
   updateCollectionSelection();

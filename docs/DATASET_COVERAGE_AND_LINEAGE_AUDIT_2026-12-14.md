@@ -15,7 +15,7 @@
 
 ## Vocabulary and curated-family coverage
 
-This run reads `vocabulary.json` and `word-families.json` from the audited research-branch commit. Its Boku vocabulary baseline is **10,927 words**, and the curated family baseline is **254 unique words across 40 groups**. This is a pinned historical comparison, not the latest 10,993-word target count used in the separate MorphoSeg/Fixie role audit. The difference must be reconciled before these percentages are reused as current Boku coverage.
+This coverage run intentionally defines the Boku vocabulary baseline from `vocabulary.json` only: **10,927 words**. It reports curated families separately as **254 unique words across 40 groups**. The separate MorphoSeg/Fixie role audit defines its target set as the union of vocabulary words **plus** all curated-family words from `word-families.json`, yielding **10,993 targets**. The 66-word difference is therefore a scope difference, not evidence of missing vocabulary or a stale count. Keep the denominators distinct: coverage percentages below refer to the 10,927 vocabulary-only set; the role audit includes family-only targets as well.
 
 | Dataset view | Unique words | Boku overlap | Coverage of 10,927 | Curated-family overlap |
 |---|---:|---:|---:|---:|
@@ -65,7 +65,7 @@ No data was imported, no relation was accepted, and no production file was chang
 
 ## Next required work
 
-1. Reconcile the 10,927-word baseline in this coverage run with the 10,993-word baseline used by the MorphoSeg/Fixie role audit, then rerun coverage against one explicitly pinned Boku vocabulary revision.
+1. Preserve the denominator distinction in future reports: 10,927 vocabulary-only words for coverage; 10,993 combined vocabulary-plus-family targets for the MorphoSeg/Fixie role audit.
 2. Keep MorphyNet and UniMorph as a single lineage family for evidence weighting; do not count their shared relation rows as independent support.
 3. Continue rights and human review gates before any candidate is approved for Boku.
 4. Keep all source-bearing review payloads private and public reports aggregate-only.

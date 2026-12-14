@@ -402,9 +402,67 @@ The build now downloads the pinned mirror's OEWN synset files and attaches sense
 These glosses help reviewers compare senses, but they do not prove the MorphyNet relation is derivational. The generated artifact contains the enriched 76-row worksheet and aggregate coverage summary, not the raw OEWN files. OEWN definitions are CC BY 4.0 with underlying Princeton WordNet terms; preserve attribution if adapting or redistributing this context.
 
 
-## Etymology-DB acquisition blocker
+## Etymology-DB official snapshot acquisition and cross-source audit
 
-The streaming parser, synthetic tests, and manual GitHub Actions workflow are ready, but the official Etymology-DB export could not be downloaded from the upstream README share link: the OneDrive API returned HTTP 401 and the short-link fallback returned HTTP 403 from the GitHub Actions runner. The workflow is now manual-only to avoid repeated failing runs. The real Etymology-DB dataset has not been acquired or audited, so its English relation counts and overlap with Boku remain unknown. See \`ETYMOLOGY_DB_INTEGRATION_PLAN_2026-12-14.md\` for the acquisition status and safeguards. No third-party mirror was substituted.
+The official Etymology-DB release was successfully acquired from the publisher's pinned GitHub release asset:
+- Release: [2023-12](https://github.com/droher/etymology-db/releases/tag/2023-12)
+- Upstream commit: `35bf42b83b5911e7778e3ed0d0837dc9d12537f9`
+- Snapshot date: 2023-12-05
+- Data license: CC BY-SA 3.0
+- Asset: `etymology.csv.gz`, 143,436,769 bytes
+- SHA-256: `e36eba331b73075fd74c8281b96eb3b31bebc510dad091ddeb815453a49d594d`
+- The pinned `wiktionary_codes.csv` was downloaded from the same commit. The source data stores language names (for example, `English`), not the ISO codes in that map; the audit explicitly recognizes both code and mapped language-name forms.
+
+### Snapshot inventory and Boku overlap
+
+- Total relation rows: **4,222,599**
+- Malformed rows: **0**
+- Relation types present in the actual export: **30** (the README describes 31; the observed export count is retained as the measured result)
+- Unique language values in the term column: **2,212**
+- English term rows: **926,694**
+- Unique English term surfaces: **360,838**
+- English term surfaces overlapping Boku vocabulary or curated family words: **9,691**
+- English-to-English relation rows: **615,503**
+- English cross-language relation rows: **311,123**
+- English rows with a Boku vocabulary/family endpoint: **216,036**
+- English rows with a curated-family endpoint: **2,770**
+
+The review-only crosswalk contains **221,558 candidate relation rows** and **161,604 unique candidate term surfaces**. These are not 161,604 verified additions. The rows are split by what the upstream relation actually describes:
+
+| Relation category | Candidate rows | Unique candidate surfaces |
+|---|---:|---:|
+| Lexeme derivation relation | 86,115 | 84,843 |
+| Affix-component relation | 67,103 | 62,079 |
+| Word formation | 46,156 | 28,105 |
+| Historical or semantic etymology | 22,107 | 14,854 |
+| `derived_from`, ambiguous | 77 | 77 |
+
+The lexeme-derivation category has 1,665 family-candidate memberships across 40 existing Boku family bases. Word-formation relations have 362 memberships across 33 bases. Affix-component relations have 311 memberships across 40 bases. These are review memberships, not approvals. Etymology-DB does not supply the POS and sense evidence needed to accept these rows into Boku's derivational families.
+
+Affix-component relations such as `has_prefix`, `has_suffix`, `has_confix`, and `has_affix` often connect a word to a bound morpheme rather than to a lexical base. They are deliberately kept out of the direct lexical-pair comparison. `has_prefix_with_root`, `has_suffix_with_root`, and `back-formation_from` are handled as lexeme-level derivation relations. Compounds, blends, clippings, abbreviations, and initialisms remain a separate word-formation category. Borrowing, inheritance, cognates, and other historical/semantic relations are never silently converted into word-family edges.
+
+### Etymology-DB versus MorphyNet pair comparison
+
+The comparison uses normalized **undirected lexical pairs**. It deliberately ignores relation direction for pair matching and does not assert that source/target semantics are identical. The sources share Wiktionary lineage, so overlap measures redundancy and coverage, not independent corroboration or derivational correctness.
+
+- MorphyNet unique undirected pairs: **222,603**
+- Etymology-DB lexeme-derivation pairs: **211,663**
+  - Shared with MorphyNet: **195,244** (92.24% of Etymology-DB pairs)
+  - Etymology-DB-only: **16,419**
+  - MorphyNet-only: **27,359**
+- Etymology-DB word-formation pairs: **63,966**
+  - Shared with MorphyNet: **1,091** (1.71%)
+- Etymology-DB ambiguous `derived_from` pairs: **129**
+  - Shared with MorphyNet: **0**
+- All comparable Etymology-DB lexical pairs: **275,573**
+  - Shared with MorphyNet: **196,194** (71.19%)
+- Distinct affix-component edges: **280,558**, not comparable as lexical base/derivative pairs.
+
+The high lexeme-derivation overlap confirms substantial redundancy between the two Wiktionary-derived sources. It must not be counted as two independent votes. The 16,419 Etymology-DB-only pairs and 27,359 MorphyNet-only pairs are discovery/reconciliation targets, not evidence that either source is correct. The 63,966 word-formation pairs must remain separate from ordinary derivational family links.
+
+The acquisition and comparison passed in [workflow #25](https://github.com/Bukoooooo/Boku/actions/runs/49203685061). The attributed review artifact is ID `16713307326`, SHA-256 `1d6a0bc7e181ae6c9247f8dee8d79eff6c92ae883ce88a03d40dde8d8c3e5f2e`, expiring 2026-12-28. It contains the metadata-only audit, candidate review queue, pinned language map, source checksum, and pair-comparison summary. The raw 143 MB source file is not committed or uploaded.
+
+No automatic import is enabled. No production vocabulary, family data, website, or `main` changes were made.
 
 
 ## Family-scoped relation evidence correction

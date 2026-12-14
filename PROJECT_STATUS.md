@@ -1070,3 +1070,13 @@ Next work continues with evidence-backed review of the remaining high-signal aff
 - Of the 16 current generic literal-`prefix` source records, 4 exact rows predate the upgrade (`asweat`, `dioxin`, `preformative`, `befezzed`); 12 first appear in the revised file (including both `forehold` POS rows).
 - Target-specific comparison also exposed material POS/source shifts for `between`, `atween`, `anent`, `antielectron`, `forehold`, `telenursing`, `unforget`, `amain`, `palaeoheterodont`, and `aroundness`. Preserve as a separate POS-history review; do not auto-normalize.
 - The commit establishes release-level appearance only. It does not prove cross-lingual enrichment for any particular row. No raw MorphyNet/Boku rows, POS, decisions, family edges, app files, or `main` changed. Approvals/rejections remain 0/0; all 188 proposals remain pending.
+
+
+## 2026-12-14: Dataset integration / MorphoSeg checkpoint
+
+- The active priority remains dataset integration, not manual individual-family expansion.
+- MorphoSeg v7 is pinned to `b09130939d0e3fa453e50e80617f9383a0e6fd29`. All three declared splits (364,153 rows total) passed hash and row-count checks.
+- Boku vocabulary overlap: 8,687/10,865 forms; 2,178 absent. Curated-family overlap: 155/188 active forms across 40 groups; 33 absent.
+- 9,440 Boku-matched MorphoSeg source rows are preserved as schema-valid, unreviewed segmentation assertions. No lexical derivation is inferred.
+- The MorphoSeg audit found zero structurally distinct segmentation alternatives among Boku-matched forms after case normalization; 683 groups were capitalization-only.
+- All findings and next steps are recorded in `docs/MORPHOSEG_BOKU_INTEGRATION_AUDIT_2026-12-14.md`. CI run `49215357358` passed. Main and production data remain unchanged.

@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from rank_morphynet_candidates import inspect_oewn_schema, load_oewn_derivation_pairs, load_oewn_pos_map, load_oewn_words, rank_candidates
+from rank_morphynet_candidates import crosscheck_morphynet_relations, inspect_oewn_schema, load_oewn_derivation_pairs, load_oewn_pos_map, load_oewn_words, rank_candidates
 
 
 class CandidateRankingTests(unittest.TestCase):
@@ -18,6 +18,28 @@ class CandidateRankingTests(unittest.TestCase):
             self.assertEqual(summary["files_inspected"], 1)
             self.assertEqual(summary["possible_pos_field_names"], {})
             self.assertFalse(summary["raw_lexical_values_emitted"])
+
+    def test_oewn_derivation_crosscheck_marks_same_and_reverse_edges(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            queue = root / "queue.csv"
+            queue.write_text(
+                "source_word,target_word,candidate_word\n"
+                "teacher,teach,teacher\n"
+                "teach,teacher,teacher\n"
+                "teach,teaching,teaching\n",
+                encoding="utf-8",
+            )
+            output = root / "crosscheck.csv"
+            summary = crosscheck_morphynet_relations(
+                queue, {("teacher", "teach")}, output
+            )
+            with output.open(encoding="utf-8", newline="") as handle:
+                rows = list(csv.DictReader(handle))
+            self.assertEqual(rows[0]["oewn_derivation_pair_match"], "same_direction")
+            self.assertEqual(rows[1]["oewn_derivation_pair_match"], "reverse_direction")
+            self.assertEqual(rows[2]["oewn_derivation_pair_match"], "no_oewn_derivation_match")
+            self.assertEqual(summary["matched_relation_rows"], 2)
 
     def test_oewn_derivation_pairs_are_extracted_from_sense_links(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -52,7 +52,9 @@ The script `morphynet_family_queue.py` accepts vocabulary and family sets separa
 - a CSV review queue with original six source fields, candidate endpoint, known anchor, direction, review status, source name, license, URL, citation, and lineage warning;
 - a JSON summary with aggregate counts and safety limitations.
 
-The output is research-only. Do not upload raw queue rows to public artifacts until the repository's redistribution and attribution treatment has been explicitly checked. The script does not touch production files.
+The output is research-only. Raw review rows must be published only to the private Hugging Face review branch; the public GitHub Actions artifact is aggregate-only. The current workflow uses `publish_private_morphynet_review_queue.py` for the private packet and uploads only summary JSON files publicly. The script does not touch production files.
+
+**Legacy artifact notice (2026-12-14):** workflow run [49262401368](https://github.com/Bukoooooo/Boku/actions/runs/49262401368) created a prior public raw review-queue artifact (ID `16739560191`) before this safeguard was added. GitHub lists its expiry as 2026-12-28. It remains available until manually deleted or expired; the connected GitHub actions in this session cannot delete that artifact. If removal is desired sooner, delete it from the run's Artifacts section in GitHub.
 
 ## Next research stages
 

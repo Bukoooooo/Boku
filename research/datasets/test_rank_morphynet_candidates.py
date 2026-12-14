@@ -83,7 +83,7 @@ class CandidateRankingTests(unittest.TestCase):
                 "teacher": {"familiarity_score": 0.9, "familiarity_rank": 10, "is_mwe": False, "n_words": 1},
                 "friendly": {"familiarity_score": 0.7, "familiarity_rank": 20, "is_mwe": False, "n_words": 1},
             }
-            summary = rank_candidates(source, metadata, {"teacher": {"n"}, "friendly": {"a"}, "artistry": {"n"}}, {"teacher", "artistry"}, output)
+            summary = rank_candidates(source, metadata, {"teacher": {"n"}, "friendly": {"a"}, "artistry": {"n"}}, {"teacher": {"anchor_types": {"curated_family_anchor"}, "family_bases": {"teach"}, "relation_count": 1}, "artistry": {"anchor_types": {"vocabulary_only_anchor"}, "family_bases": set(), "relation_count": 1}}, output)
             with output.open(encoding="utf-8", newline="") as handle:
                 rows = list(csv.DictReader(handle))
             self.assertEqual(rows[0]["candidate_word"], "careful")
@@ -100,6 +100,9 @@ class CandidateRankingTests(unittest.TestCase):
             self.assertEqual(summary["linguabase_core_matches"], 2)
             self.assertEqual(summary["oewn_headword_matches"], 3)
             self.assertEqual(summary["oewn_derivation_candidate_matches"], 2)
+            self.assertEqual(summary["oewn_derivation_curated_family_candidate_matches"], 1)
+            self.assertEqual(rows[2]["oewn_derivation_curated_family_match"], "yes")
+            self.assertEqual(rows[4]["oewn_derivation_curated_family_match"], "no")
             self.assertEqual(rows[2]["oewn_derivation_pair_match"], "yes")
             self.assertEqual(rows[2]["oewn_pos_status"], "match")
             self.assertEqual(rows[3]["oewn_pos_status"], "mismatch")

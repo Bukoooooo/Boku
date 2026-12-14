@@ -29,9 +29,19 @@ jobs:
       - name: Download official Etymology-DB snapshot
         run: |
           mkdir -p dataset-audit/etymology-db
-          curl --location --fail --retry 3 --retry-all-errors --connect-timeout 30 \
-            "https://1drv.ms/u/s%21AtpEocFNRNBWhAe7co0JFvac-OfA?e=wnJe4r" \
-            --output dataset-audit/etymology-db/etymology.csv.gz
+          SHARE_URL="https://1drv.ms/u/s!AtpEocFNRNBWhAe7co0JFvac-OfA?e=wnJe4r"
+          export SHARE_URL
+          SHARE_ID=$(python -c 'import base64,os; print("u!" + base64.urlsafe_b64encode(os.environ["SHARE_URL"].encode()).decode().rstrip("="))')
+          if ! curl --location --fail --retry 2 --retry-all-errors --connect-timeout 30 \
+            "https://api.onedrive.com/v1.0/shares/${SHARE_ID}/root/content" \
+            --output dataset-audit/etymology-db/etymology.csv.gz.tmp; then
+            rm -f dataset-audit/etymology-db/etymology.csv.gz.tmp
+            curl --location --fail --retry 2 --retry-all-errors --connect-timeout 30 \
+              --user-agent "Mozilla/5.0" \
+              "${SHARE_URL}&download=1" \
+              --output dataset-audit/etymology-db/etymology.csv.gz.tmp
+          fi
+          mv dataset-audit/etymology-db/etymology.csv.gz.tmp dataset-audit/etymology-db/etymology.csv.gz
           gzip --test dataset-audit/etymology-db/etymology.csv.gz
           curl --location --fail --retry 3 \
             "https://raw.githubusercontent.com/droher/etymology-db/35bf42b/wiktionary_codes.csv" \

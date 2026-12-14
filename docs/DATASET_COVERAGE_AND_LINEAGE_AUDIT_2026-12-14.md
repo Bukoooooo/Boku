@@ -69,3 +69,10 @@ No data was imported, no relation was accepted, and no production file was chang
 2. Keep MorphyNet and UniMorph as a single lineage family for evidence weighting; do not count their shared relation rows as independent support.
 3. Continue rights and human review gates before any candidate is approved for Boku.
 4. Keep all source-bearing review payloads private and public reports aggregate-only.
+
+
+## Source-register and mirror-status rerun (2026-12-14)
+
+The complete private dataset inventory and coverage workflow was rerun after the file-level Linguabase mirror statuses and MorphyNet–CogNet provenance caveat were added to the source-license register. Workflow [49292362528](https://github.com/Bukoooooo/Boku/actions/runs/49292362528) completed successfully; all coverage, inventory, relation/split, source-license and upstream-integrity tests passed. Updated metadata-only artifact `16753957997` (52,182 bytes; SHA-256 `fe0ff9af465478edd45b49c7be9de843aa0c458a85848f5ae1d170414b0f579d`) was downloaded and inspected.
+
+The rerun preserves the 10,927-word vocabulary-only baseline and confirms the exact Linguabase file classifications: `vocabulary.core.parquet` and `word_families.core.parquet` remain `neither_release_or_modified`; `word_families.full.parquet` remains `v1.1_only`. The audit confirms `raw_payloads_committed=false` and `raw_payloads_artifacted=false`. No private raw lexical payloads were included.

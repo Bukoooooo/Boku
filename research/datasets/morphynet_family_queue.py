@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""Build a review-only candidate queue from MorphyNet English derivations.
+
+The source file is headerless TSV with six columns:
+source, target, source POS, target POS, morpheme, affix type.
+This tool never edits Boku vocabulary or family data.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+SOURCE_NAME = "MorphyNet English derivational v1"
+SOURCE_LICENSE = "CC BY-SA 3.0"
+SOURCE_CITATION = (
+    "Batsuren, K., Bella, G., & Giunchiglia, F. (2021). MorphyNet: "
+    "A Large Multilingual Database of Derivational and Inflectional Morphology. "
+    "SIGMORPHON 2021. https://aclanthology.org/2021.sigmorphon-1.5/"
+)
+SOURCE_URL = "https://github.com/kbatsuren/MorphyNet"
+UNIMORPH_WARNING = (
+    "UniMorph English derivations are a near-identical export in the audited snapshot; "
+    "do not count as independent corroboration."
+)
+FIXIE_WARNING = "Fixie segmentation is derived from MorphyNet; not independent corroboration."
+
+
+def norm(value: str | None) -> str:
+    return re.sub(r"\\s+", " ", (value or "").strip().casefold())
+
+
+def load_words(path: Path) -> set[str]:
+    with path.open(encoding="utf-8") as handle:
+        data = json.load(handle)
+    words = set()
+    for row in data:
+        if isinstance(row, list) and row and norm(str(row[0])):
+            words.add(norm(str(row[0])))
+    return words
+
+
+def load_families(path: Path) -> set[str]:
+    with path.open(encoding="utf-8") as handle:
+        data = json.load(handle)
+    return {
+        norm(word)
+        for group in data.get("groups", [])
+        for word in group.get("words", [])
+        if norm(word)
+    }
+
+
+def build_queue(source: Path, known_words: set[str], output: Path) -> dict:
+    counts: Counter[str] = Counter()
+    seen = set()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with source.open(encoding="utf-8-sig", newline="") as src, output.open(
+        "w", encoding="utf-8", newline=""
+    ) as dst:
+        reader = csv.reader(src, delimiter="\\t")
+        fields = [
+            "source_word", "target_word", "source_pos", "target_pos",
+            "morpheme", "affix_type", "candidate_word", "known_anchor",
+            "relation_direction", "review_status", "source_name",
+            "source_license", "source_url", "source_citation",
+            "lineage_warning",
+        ]
+        writer = csv.DictWriter(dst, fieldnames=fields)
+        writer.writeheader()
+        for line_number, row in enumerate(reader, 1):
+            counts["source_rows"] += 1
+            if len(row) != 6:
+                counts["malformed_rows"] += 1
+                continue
+            source_word, target_word, source_pos, target_pos, morpheme, affix_type = (
+                value.strip() for value in row
+            )
+            a, b = norm(source_word), norm(target_word)
+            if not a or not b or a == b:
+                counts["invalid_or_self_relations"] += 1
+                continue
+            if norm(affix_type) not in {"prefix", "suffix"}:
+                counts["unknown_affix_type"] += 1
+                continue
+            anchors = []
+            if a in known_words and b not in known_words:
+                anchors.append((target_word, source_word, "source_to_target"))
+            if b in known_words and a not in known_words:
+                anchors.append((source_word, target_word, "target_to_source"))
+            if not anchors:
+                counts["no_known_anchor_or_already_covered"] += 1
+                continue
+            for candidate, anchor, direction in anchors:
+                candidate_norm = norm(candidate)
+                key = (a, b, source_pos, target_pos, morpheme, affix_type, candidate_norm)
+                if key in seen:
+                    counts["duplicate_candidate_rows"] += 1
+                    continue
+                seen.add(key)
+                multiword = bool(re.search(r"\\s", candidate_norm))
+                status = "manual_review_multiword" if multiword else "candidate_review_required"
+                writer.writerow({
+                    "source_word": source_word,
+                    "target_word": target_word,
+                    "source_pos": source_pos,
+                    "target_pos": target_pos,
+                    "morpheme": morpheme,
+                    "affix_type": affix_type,
+                    "candidate_word": candidate,
+                    "known_anchor": anchor,
+                    "relation_direction": direction,
+                    "review_status": status,
+                    "source_name": SOURCE_NAME,
+                    "source_license": SOURCE_LICENSE,
+                    "source_url": SOURCE_URL,
+                    "source_citation": SOURCE_CITATION,
+                    "lineage_warning": UNIMORPH_WARNING + " " + FIXIE_WARNING,
+                })
+                counts["candidate_rows"] += 1
+                counts[status] += 1
+                if multiword:
+                    counts["multiword_candidates"] += 1
+                if not source_pos or not target_pos:
+                    counts["missing_pos_candidates"] += 1
+    return dict(sorted(counts.items()))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--source", type=Path, required=True, help="MorphyNet six-column TSV")
+    parser.add_argument("--vocabulary", type=Path, default=Path("vocabulary.json"))
+    parser.add_argument("--families", type=Path, default=Path("word-families.json"))
+    parser.add_argument("--output", type=Path, default=Path("dataset-audit/morphynet-family-review-queue.csv"))
+    parser.add_argument("--summary", type=Path, default=Path("dataset-audit/morphynet-family-review-summary.json"))
+    args = parser.parse_args()
+    known = load_words(args.vocabulary) | load_families(args.families)
+    counts = build_queue(args.source, known, args.output)
+    summary = {
+        "source": SOURCE_NAME,
+        "source_license": SOURCE_LICENSE,
+        "source_url": SOURCE_URL,
+        "source_citation": SOURCE_CITATION,
+        "known_anchor_words": len(known),
+        "candidate_selection": "One endpoint is already in Boku vocabulary or curated families; the other endpoint is absent from that combined set.",
+        "automatic_import": False,
+        "production_files_modified": False,
+        "counts": counts,
+        "limitations": [
+            "Candidate rows are not verified family membership or spelling recommendations.",
+            "Original POS labels and relation direction are retained; POS is not normalized.",
+            "Inflectional forms are not imported from the inflection file.",
+            "UniMorph derivations and Fixie are related provenance, not independent votes.",
+            "CC BY-SA 3.0 attribution and share-alike obligations apply to adapted source data.",
+            "Sense, register, frequency, and audience suitability require further review.",
+        ],
+    }
+    args.summary.parent.mkdir(parents=True, exist_ok=True)
+    args.summary.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    print(json.dumps({"summary": str(args.summary), "queue": str(args.output), "counts": counts}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

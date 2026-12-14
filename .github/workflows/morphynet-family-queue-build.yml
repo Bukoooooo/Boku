@@ -191,6 +191,6 @@ jobs:
             dataset-audit/family-review-priority-shortlist-summary.json
             dataset-audit/family-review-priority-shortlist-definitions-summary.json
             dataset-audit/oewn-derivation-sense-pos-summary.json
-            research/datasets/family_review_decision_schema.json\n            dataset-audit/oewn-sense-pos-private-review-queue.csv\n            research/datasets/oewn_sense_pos_review_decision_schema.json
+            research/datasets/family_review_decision_schema.json
           retention-days: 30
           if-no-files-found: error

@@ -32,13 +32,13 @@ class EtymologyMorphyNetComparisonTests(unittest.TestCase):
 
             morphynet = root / "morphynet.tsv"
             morphynet.write_text(
-                "act\\treact\\tN\\tV\\t re- \\tprefix\\n"
-                "teach\\tteacher\\tV\\tN\\t-er\\tsuffix\\n"
-                "color\\tcolorful\\tN\\tJ\\t-ful\\tsuffix\\n",
+                "act\treact\tN\tV\t re- \tprefix\n"
+                "teach\tteacher\tV\tN\t-er\tsuffix\n"
+                "color\tcolorful\tN\tJ\t-ful\tsuffix\n",
                 encoding="utf-8",
             )
             codes = root / "codes.csv"
-            codes.write_text("en,English\\nfr,French\\n", encoding="utf-8")
+            codes.write_text("en,English\nfr,French\n", encoding="utf-8")
 
             result = compare_pairs(etymology, morphynet, codes)
             self.assertEqual(result["morphynet_unique_undirected_pairs"], 3)

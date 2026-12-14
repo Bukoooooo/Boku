@@ -46,3 +46,27 @@ Linguabase core is CC0 1.0, but its use here does not remove MorphyNet's separat
 ## Automation boundary
 
 The ranking script writes a research-only CSV and summary. It does not edit production vocabulary, family groups, website code, or the main branch. No automatic import is enabled.
+
+
+## Refined anchor-aware policy
+
+The earlier four-band grouping has been superseded by a six-band policy that distinguishes a direct link to one of Boku's curated family words from a link only to a vocabulary entry.
+
+1. \`existing_word_curated_family_link\`: existing Boku word directly linked to a curated family anchor.
+2. \`new_word_curated_family_extension\`: new-to-Boku candidate directly linked to a curated family anchor.
+3. \`existing_word_vocabulary_relation_review\`: existing Boku word linked only to a vocabulary-only anchor; decide whether a new family root/group is warranted.
+4. \`linguabase_core_discovery\`: new candidate found in Linguabase core without a direct curated-family anchor.
+5. \`outside_core_discovery\`: new candidate outside core without a direct curated-family anchor.
+6. \`manual_multiword_review\`: multiword candidate requiring separate treatment.
+
+Latest snapshot:
+- 49 existing Boku words have direct curated-family anchor evidence.
+- 1,702 new candidate words directly extend at least one curated family anchor.
+- 4,774 existing Boku words are linked only to vocabulary-only anchors.
+- 21,658 new candidates are in Linguabase core without a curated-family anchor.
+- 63,374 new candidates are outside core without a curated-family anchor.
+- 23 multiword candidates remain in manual review.
+
+A candidate may have both curated-family and vocabulary-only anchor types; counts by anchor type can therefore overlap. The six priority-band counts are mutually exclusive and sum to the 91,580 unique candidate surfaces.
+
+The full details and provenance are in \`DATASET_INTEGRATION_FINDINGS_2026-12-14.md\`. No candidate is automatically accepted.

@@ -10,6 +10,7 @@ on:
       - "research/datasets/morphynet_family_queue.py"
       - "research/datasets/rank_morphynet_candidates.py"
       - "research/datasets/prepare_family_review_template.py"
+      - "research/datasets/enrich_family_review_definitions.py"
       - "research/datasets/family_review_decision_schema.json"
       - "research/datasets/MORPHYNET_FAMILY_QUEUE_SPEC_2026-12-14.md"
       - "vocabulary.json"
@@ -82,6 +83,26 @@ jobs:
               shutil.copyfile(source, output / f"entries-{letter}.json")
           PY
           python research/datasets/rank_morphynet_candidates.py --core-parquet "$LINGUABASE_CORE" --oewn-dir dataset-audit/oewn
+          python - <<'PY'
+          import os
+          import re
+          import shutil
+          from pathlib import Path
+          from huggingface_hub import HfApi, hf_hub_download
+          repo_id = "Gwizdo/Boku-Datasets"
+          revision = "7251b0194967b607fb8126efce2d09b7c068e7ca"
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          output = Path("dataset-audit/oewn")
+          files = api.list_repo_files(repo_id=repo_id, repo_type="dataset", revision=revision)
+          for filename in files:
+              name = Path(filename).name
+              if re.match(r"(noun|verb|adj|adv)\..+\.json$", name):
+                  source = hf_hub_download(
+                      repo_id=repo_id, repo_type="dataset", filename=filename,
+                      revision=revision, token=os.environ["HF_TOKEN"],
+                  )
+                  shutil.copyfile(source, output / name)
+          PY
       - name: Generate human family review decision template
         run: |
           python research/datasets/prepare_family_review_template.py
@@ -89,6 +110,7 @@ jobs:
             --oewn-confirmed-only \
             --output dataset-audit/family-review-priority-shortlist.csv \
             --summary dataset-audit/family-review-priority-shortlist-summary.json
+          python research/datasets/enrich_family_review_definitions.py --oewn-dir dataset-audit/oewn
       - name: Publish aggregate summary to job log
         run: |
           python - <<'PY'
@@ -114,6 +136,7 @@ jobs:
           group_index = summary["curated_family_group_index"]
           review_template = json.loads(Path("dataset-audit/family-review-template-summary.json").read_text(encoding="utf-8"))
           priority_template = json.loads(Path("dataset-audit/family-review-priority-shortlist-summary.json").read_text(encoding="utf-8"))
+          definition_context = json.loads(Path("dataset-audit/family-review-priority-shortlist-definitions-summary.json").read_text(encoding="utf-8"))
           lines.extend([
               f"- Linguabase core matches (weak familiarity signal): {priority['linguabase_core_matches']:,} ({priority['linguabase_core_match_pct']}%)",
               f"- Open English WordNet headword matches (lexical attestation only): {priority['oewn_headword_matches']:,} ({priority['oewn_headword_match_pct']}%)",
@@ -131,6 +154,8 @@ jobs:
               f"- Candidate-to-family memberships: {group_index['candidate_family_memberships']:,}",
               f"- Human review template rows: {review_template['template_rows']:,}",
               f"- Strict OEWN-confirmed family shortlist rows: {priority_template['template_rows']:,}",
+              f"- Priority rows with OEWN candidate definitions: {definition_context['rows_with_candidate_definitions']:,}",
+              f"- Priority rows with OEWN anchor definitions: {definition_context['rows_with_matched_anchor_definitions']:,}",
               "- Human decisions are required before any family proposal; no automatic import.",
           ])
           with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
@@ -152,6 +177,8 @@ jobs:
             dataset-audit/family-review-template-summary.json
             dataset-audit/family-review-priority-shortlist.csv
             dataset-audit/family-review-priority-shortlist-summary.json
+            dataset-audit/family-review-priority-shortlist-with-definitions.csv
+            dataset-audit/family-review-priority-shortlist-definitions-summary.json
             research/datasets/family_review_decision_schema.json
           retention-days: 14
           if-no-files-found: error

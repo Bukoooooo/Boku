@@ -1452,3 +1452,10 @@ The graph audit reports 4,628,037 unique edges: 3,973,513 candidate, 654,524 rev
 The Etymology-DB comparison contains 204,796 candidate typed pairs. Against the only general-source pair set admitted by the current aggregate-fingerprint policy (UniMorph inflection), exact typed-pair overlap is zero; ordered endpoint-pair overlap is 61 and unordered overlap is 1,390. The endpoint-form comparison found 745 shared normalized-form hashes between 11,220 UniMorph endpoint forms and 155,998 Etymology-DB English endpoint forms. These form/pair overlaps are manual review leads only and do not prove relation equivalence, direction or sense identity.
 
 The detailed report is docs/RELATION_PAIR_RECONCILIATION_RESULTS_2026-12-15.md. No candidate was approved or imported, no rights status changed, and no production files, website or main branch were modified. Overall completion remains 82%; automated research gates are complete, while human linguistic review, rights clearance, audience/content review and product-owner decisions remain open.
+
+
+## Public review-queue fingerprint minimization (2026-12-15)
+
+A further audit found that the Linguabase definition-duplicate public artifact contained word-key and definition fingerprint hashes in its review queue. Although plaintext was absent, these hashes are not anonymization and word-key hashes can be tested against known vocabulary. The queue output has been reduced to row locators, duplicate classifications and counts only; fingerprint values remain internal to the analysis and are not serialized to the public artifact. Regression coverage now rejects hash-bearing public queue fields. CI verification is pending.
+
+The authoritative integrated graph count is 4,628,037 unique edges (not 4,623,037). The latter figure appeared in an assistant progress message and was a reporting error; the downloaded workflow artifact and detailed reconciliation report agree on 4,628,037.

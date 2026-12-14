@@ -111,6 +111,20 @@ def enrich_shortlist(
             row["oewn_definition_url"] = OEWN_URL
             rows.append(row)
 
+    def familiarity_order(row):
+        try:
+            return float(row.get("linguabase_familiarity_rank") or float("inf"))
+        except (TypeError, ValueError):
+            return float("inf")
+
+    rows.sort(key=lambda row: (
+        familiarity_order(row),
+        row.get("family_base", "").casefold(),
+        row.get("candidate_word", "").casefold(),
+    ))
+    for index, row in enumerate(rows, 1):
+        row["review_priority_order"] = str(index)
+
     fields = list(rows[0].keys()) if rows else [
         "family_base", "candidate_word", "oewn_candidate_definitions",
         "oewn_matched_anchor_words", "oewn_matched_anchor_definitions",
@@ -134,6 +148,7 @@ def enrich_shortlist(
         "definition_limit_per_anchor": 2,
         "automatic_import": False,
         "production_files_modified": False,
+        "ordering": "Linguabase publisher familiarity rank ascending, then family base and candidate word; this is a weak prioritization signal, not a frequency or CEFR label.",
         "warning": "OEWN definitions provide sense context only; they do not validate a derivational relation or replace human review.",
         "source_name": OEWN_SOURCE,
         "source_license": OEWN_LICENSE,

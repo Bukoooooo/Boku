@@ -95,6 +95,7 @@
   if(row)row.classList.toggle('is-selected',input.checked);
  });
  selectPage.addEventListener('click',render);
+ $('collectionClearSelection').addEventListener('click',()=>{bridge.collectionSelection.clear();render()});
  window.addEventListener('boku:desktop-browse-open',()=>{page=0;activeLetter='';render()});
  window.addEventListener('boku:app-render',render);
  window.addEventListener('boku:word-home',()=>{visibleWords=[]});

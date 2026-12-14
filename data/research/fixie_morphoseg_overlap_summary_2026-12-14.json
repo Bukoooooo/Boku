@@ -45,9 +45,11 @@
     "status_counts": {
       "both_agree": 1834,
       "role_agrees_underlying_differs": 219,
-      "underlying_agrees_role_differs_or_unknown": 15,
+      "underlying_agrees_role_metadata_incomplete": 15,
       "neither_agrees": 344
-    }
+    },
+    "true_cross_source_conflicts": 563,
+    "role_metadata_incomplete_rows": 15
   },
   "curated_families": {
     "active_forms_in_fixie": 107,
@@ -272,6 +274,6 @@
     "production_approved": false,
     "main_branch_modified": false
   },
-  "workflow_run_id": 49216074065,
-  "artifact_id": 16718417662
+  "workflow_run_id": 49217081582,
+  "artifact_id": 16718439448
 }

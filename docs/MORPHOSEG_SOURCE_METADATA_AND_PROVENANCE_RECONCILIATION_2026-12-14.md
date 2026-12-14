@@ -6,7 +6,7 @@ Status: source metadata reconciliation; no licence clearance or production appro
 
 ## Executive finding
 
-The Boku private dataset snapshot's official MorphoSeg split row counts match the current public browndw/morphoseg-en dataset viewer, but the upstream README's stated counts are stale. The public viewer also exposes source and subcategory fields with six and five distinct values respectively, while the README describes a pipeline extracting only from wiki_morph.json and does not enumerate those categories. The exact source values and their meaning need to be inspected in the pinned Boku snapshot before source-level lineage can be considered complete.
+The Boku private dataset snapshot's three official MorphoSeg Parquet files are now confirmed byte-identical to the pinned public v7 split files in browndw/morphoseg-en. The upstream README's stated counts are stale. The public viewer also exposes source and subcategory fields with six and five distinct values respectively, while the README describes a pipeline extracting only from wiki_morph.json and does not enumerate those categories. The exact source values and their meaning need to be inspected in the pinned Boku snapshot before source-level lineage can be considered complete.
 
 A separate browndw/morphoseg-en-source-assets repository published on 2026-03-20 exports morph_candidates and wiki_morph assets from a repository named morph-parser and carries MIT dataset metadata. A later-published public code repository, browndw/morph_parser (created 2026-03-20; inspected at main commit a1924c2da6e54ec4b5df0ab355162411efcf47e4, 2026-03-23), documents a build pipeline for the same Hub dataset and matching v7 split sizes. Its build_training_data.py requires morph_candidates.json as the primary segmentation candidate input and wiki_morph.json separately for evidence enrichment; CandidateLoader preserves source and subcategory fields. This is strong evidence that morph_candidates is an input in the documented post-v7 pipeline. However, the code repository post-dates the v7 dataset commit shown as March 16, and no build manifest ties that exact code/input snapshot to the v7 files Boku ingested. Thus exact v7 input identity remains unconfirmed. The main dataset card still describes only wiki_morph.json, so the documentation and later pipeline disagree. Neither the MIT code licence nor the source-assets dataset metadata independently clears the raw candidate data.
 
@@ -23,7 +23,7 @@ The Boku audit artifact for private dataset revision 7251b0194967b607fb8126efce2
 
 The current official split total is 364,153 rows. The separate historical val file is already pinned by exact byte identity to upstream commit 91d52022c47ffb61509ff7e1868bb9a05dd1ab4d and SHA-256 83324245b4bd2ff75a322132a7b2cc0a9b1de7f7ae365528827d0c5f0a71ffdb; it remains excluded from current train/validation/test.
 
-The audit artifact records row counts and schemas, not Parquet hashes for the current official splits. Thus matching row counts strongly suggest the same public release family but do not prove exact byte identity or upstream commit identity.
+The 2026-12-14 metadata-only provenance rerun computed SHA-256 for all three current official Parquet files and matched each exactly to the immutable upstream file hashes recorded for commit `b09130939d0e3fa453e50e80617f9383a0e6fd29`: train `71da0f94b1844029f2214b364eea6294280193849076f14001fec007670e0d6f`, validation `d6f6b8fca7f3d4e37a60dd79c50b58a224a6a99145471e2c15426406130bafc0`, and test `6268a6db402741ee8cef0c1e71fa29135d62eed4f827e2a424870ca0b196bf60`. This establishes byte identity of the three official files to that pinned v7 release. It does not establish the exact raw source inputs or build process used to generate v7.
 
 ## Public MorphoSeg metadata discrepancy
 
@@ -147,3 +147,16 @@ The public commit histories sharpen the missing-generator finding:
 The source-assets README's statement that the assets were exported from the `morph-parser` repository is a provenance assertion, but the public repository's initial tree does not substantiate how the raw inputs were generated or obtained. A private or local pre-publication script may have existed, but no such artifact, log or build manifest was located. Do not infer that the raw candidate file was generated from `wiki_morph.json` merely because both assets were published together or because the later pipeline consumes them together.
 
 This further strengthens the unresolved status of `morph_candidates.json`: its exact generator, original upstream sources, input revision and rights chain are unknown. LIC-09 remains open. The later code is not evidence of the March 16 v7 build, and the source-assets MIT metadata remains insufficient to establish raw-data rights.
+
+
+## Exact current official split identity confirmed (2026-12-14)
+
+The successful private-snapshot re-audit (workflow [49277597291](https://github.com/Bukoooooo/Boku/actions/runs/49277597291), artifact `16748405037`) independently computed SHA-256 for the three official Parquet files. All three hashes match the upstream v7 hashes pinned in the source manifest for commit `b09130939d0e3fa453e50e80617f9383a0e6fd29` byte-for-byte:
+
+| Split | Rows | SHA-256 match |
+|---|---:|---|
+| train | 291,315 | `71da0f94b1844029f2214b364eea6294280193849076f14001fec007670e0d6f` |
+| validation | 36,417 | `d6f6b8fca7f3d4e37a60dd79c50b58a224a6a99145471e2c15426406130bafc0` |
+| test | 36,421 | `6268a6db402741ee8cef0c1e71fa29135d62eed4f827e2a424870ca0b196bf60` |
+
+Therefore the three current official splits in the Boku private mirror are byte-identical to those upstream v7 files. The historical `val` file remains a separate earlier artifact and is not part of the current official split union. This resolves the official-split file identity question, but not the remaining raw `morph_candidates` input provenance and per-source rights questions.

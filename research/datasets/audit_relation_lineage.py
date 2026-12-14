@@ -297,7 +297,7 @@ PRIVATE_PATH = "review-queues/morphynet-unimorph-difference-review-2026-12-14.js
 private_packet = build_difference_packet(
     m_only, u_only, ma, ua, mr, mh, ur, uh, revision
 )
-private_payload = (json.dumps(private_packet, ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
+private_payload = (json.dumps(private_packet, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 private_digest = hashlib.sha256(private_payload).hexdigest()
 api = HfApi(token=TOKEN)
 api.create_branch(repo_id=REPO, repo_type="dataset", branch=PRIVATE_BRANCH,

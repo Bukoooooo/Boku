@@ -167,7 +167,7 @@ def audit_etymology_db(
                         english_terms_in_boku.add(term_norm)
             if is_english and related_is_english:
                 english_english_rows += 1
-            elif is_english or related_is_english:
+            elif (is_english and related_lang) or (related_is_english and lang):
                 english_cross_language_rows += 1
 
             if not (is_english and related_is_english and term_norm and related_norm):

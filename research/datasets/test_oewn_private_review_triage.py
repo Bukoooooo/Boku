@@ -1,5 +1,5 @@
 import unittest
-from research.datasets.oewn_private_review_triage import build_triage, endpoint_kind, endpoint_pos, compare_exemplifies_target_synsets, audit_inverse_pair_consistency, audit_derivation_against_curated_families
+from research.datasets.oewn_private_review_triage import build_triage, endpoint_kind, endpoint_pos, compare_exemplifies_target_synsets, audit_inverse_pair_consistency, audit_derivation_against_curated_families, audit_relation_schema_consistency
 
 class PrivateReviewTriageTests(unittest.TestCase):
     def test_endpoint_classification(self):
@@ -89,6 +89,15 @@ class PrivateReviewTriageTests(unittest.TestCase):
         self.assertEqual(result["counts"]["unique_derivation_pairs"], 1)
         self.assertEqual(result["counts"]["pairs_matching_existing_curated_family"], 1)
 
+    def test_relation_schema_audit_flags_unusual_pos_without_calling_it_invalid(self):
+        rows = [
+            {"relation_type":"similar","graph_level":"synset","source":{"record_type":"synset","part_of_speech":"v"},"target":{"record_type":"synset","part_of_speech":"v"}},
+            {"relation_type":"hypernym","graph_level":"synset","source":{"record_type":"synset","part_of_speech":"n"},"target":{"record_type":"synset","part_of_speech":"n"}},
+        ]
+        result = audit_relation_schema_consistency(rows)
+        self.assertEqual(result["review_flags"]["similar|unexpected_pos_pair|v->v"], 1)
+        self.assertEqual(result["review_flags"], {"similar|unexpected_pos_pair|v->v": 1})
+        self.assertIn("not declared invalid", result["note"])
     def test_non_pending_status_is_flagged(self):
         result = build_triage({"review_rows":[
             {"relation_type":"similar","change":"added","graph_level":"sense",

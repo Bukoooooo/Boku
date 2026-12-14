@@ -42,6 +42,7 @@ class PrivateMorphyNetQueuePublicationTests(unittest.TestCase):
         self.assertNotIn("unique-candidate-index.csv", public_step)
         self.assertNotIn("prioritized-candidates.csv", public_step)
         self.assertNotIn("family-review-decisions-template.csv", public_step)
+        self.assertNotIn("oewn-sense-pos-private-review-queue.csv", public_step)
         self.assertIn("morphynet-family-review-summary.json", public_step)
 
     def test_raw_review_packet_is_published_to_private_huggingface(self):
@@ -50,6 +51,10 @@ class PrivateMorphyNetQueuePublicationTests(unittest.TestCase):
         self.assertIn("HF_TOKEN: ${{ secrets.HF_TOKEN }}", workflow)
         self.assertIn("publish_private_morphynet_review_queue.py", workflow)
         self.assertIn("private Hugging Face review packet", workflow)
+
+    def test_sense_pos_review_queue_is_private_packet_material(self):
+        self.assertIn("dataset-audit/oewn-sense-pos-private-review-queue.csv", FILES)
+        self.assertIn("research/datasets/oewn_sense_pos_review_decision_schema.json", FILES)
 
     def test_missing_review_material_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:

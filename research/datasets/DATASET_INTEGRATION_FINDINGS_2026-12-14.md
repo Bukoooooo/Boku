@@ -61,7 +61,20 @@ The canonical split files are train, validation, and test. The legacy `val` file
 | Historical val / current validation | 2,757 | 4.45% |
 | Historical val / current test | 2,849 | 4.60% |
 
-The historical validation set has substantial word overlap with current training and must not be used as a clean holdout. The canonical splits also have small non-zero overlap that should be reviewed before evaluation. Shared surface forms may represent duplicate records, homographs, or differing analyses; aggregate overlap alone cannot distinguish these cases.
+The historical validation set has substantial word overlap with current training and must not be used as a clean holdout. Annotation-level comparison now distinguishes shared words from shared word-plus-segmentation pairs:
+
+| Split comparison | Shared words | Same annotation sets | Different annotation sets | Identical word+segments pairs |
+|---|---:|---:|---:|---:|
+| Current train / current validation | 546 | 546 | 0 | 546 |
+| Current train / current test | 588 | 588 | 0 | 588 |
+| Current validation / current test | 76 | 76 | 0 | 76 |
+| Historical val / current train | 21,828 | 1,713 | 20,115 | 1,714 |
+| Historical val / current validation | 2,757 | 217 | 2,540 | 217 |
+| Historical val / current test | 2,849 | 242 | 2,607 | 242 |
+
+Every shared word in the three canonical split pairs has the same segmentation annotation set. This is a small but real cross-split duplicate-leakage signal for word-segmentation evaluation. The historical `val` split is more problematic: most shared words have different segmentation annotation sets, so it is not interchangeable with the current validation split.
+
+These comparisons use normalized `word` and `segments` only; they do not claim that every other metadata column is identical. Do not alter upstream data. Before using these splits for evaluation, create a separate clean evaluation view that groups by normalized word and prevents identical word+segmentation pairs from crossing train/validation/test.
 
 ## Source licensing and provenance controls
 

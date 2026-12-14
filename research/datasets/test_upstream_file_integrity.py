@@ -1,7 +1,8 @@
 import unittest
 import tempfile
+import gzip
 from pathlib import Path
-from research.datasets.upstream_file_integrity import compare_upstream_digest, compare_upstream_file, compute_file_digests, git_blob_sha1
+from research.datasets.upstream_file_integrity import compare_upstream_digest, compare_upstream_file, compute_file_digests, gzip_content_sha256, git_blob_sha1
 
 class UpstreamFileIntegrityTests(unittest.TestCase):
     def test_lfs_sha256_match_and_mismatch(self):
@@ -38,6 +39,17 @@ class UpstreamFileIntegrityTests(unittest.TestCase):
         self.assertEqual(result["size_bytes"],len(data))
         self.assertEqual(result["sha256"],hashlib.sha256(data).hexdigest())
         self.assertEqual(result["git_blob_sha1"],git_blob_sha1(data))
+
+    def test_gzip_content_hash_ignores_container_compression(self):
+        data=b"canonical tabular rows\nrow two\n"
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/"sample.tsv.gz"
+            with gzip.open(path,"wb") as handle:
+                handle.write(data)
+            result=gzip_content_sha256(path,chunk_size=5)
+        import hashlib
+        self.assertEqual(result["uncompressed_size_bytes"],len(data))
+        self.assertEqual(result["uncompressed_sha256"],hashlib.sha256(data).hexdigest())
 
     def test_missing_digest_is_not_reported_as_a_match(self):
         result=compare_upstream_digest(b"data")

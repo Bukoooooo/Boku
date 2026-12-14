@@ -64,3 +64,8 @@ The earlier HD-11 narrative that the apparent mismatch had been removed is super
 ## Brown-derived POS data clarification (2026-12-14)
 
 HD-01's rights review must explicitly include the `syllpos` Brown-derived POS wordlists. The pinned generator calls `brown.tagged_words()`; the Brown Manual identifies tagged Form C as copyrighted in its entirety and states that permission is required before any part is reproduced. NLTK's registry also labels its Brown package for non-commercial use. These facts do not determine the legal status of the transformed inventory or prove whether a separate permission applies. Keep `syllpos` at `data_chain_rights_confirmation_required` until qualified review resolves the scope. The CMU-derived syllable-count lineage is separate.
+
+
+## CogNet/PanLex source-layer clarification (2026-12-14)
+
+HD-01's rights-chain analysis must distinguish PanLex's stated CC0 release of its standardized database facts from its underlying source resources. PanLex's official documentation says source records carry source-specific rights metadata, its assimilated database is published under CC0, and its restricted resource archive contains many copyright-protected source copies that are not publicly redistributable. CogNet v2's published TSV does not expose the PanLex source IDs or UKC component IDs needed to recover row-level source provenance. This does not automatically invalidate PanLex's CC0 database release, but it also does not establish rights in any copied source text or solve the missing mapping in CogNet. LIC-07/LIC-15 remain open pending exact build/source provenance and qualified review.

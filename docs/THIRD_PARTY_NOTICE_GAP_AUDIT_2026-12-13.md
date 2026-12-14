@@ -429,3 +429,7 @@ The source-assets dataset's first public commit (2026-03-20 13:24 UTC) predates 
 ## MorphyNet / CogNet licence caveat added (2026-12-14)
 
 The MorphyNet notice now identifies the CogNet v2 CC BY-NC-SA 4.0 declaration, MorphyNet's separate CC BY-SA 3.0 declaration, the version-specific 3% English enrichment statistic, the lack of row-level provenance, and the conditional compatibility concern. This closes the notice-documentation gap for the known dependency but does not resolve whether the enrichment is Adapted Material or protected database extraction. LIC-14 remains open.
+
+## CogNet v2 upstream-source notices (2026-12-14)
+
+The root MorphyNet notice now identifies CogNet v2's UKC/PanLex/EWN/Wiktionary source chain, PanLex's current database-level CC BY-NC-SA 4.0 declaration and commercial permission requirement, the 2014 CC0 snapshot statement and source-level caveat, and the later 2023 UKC CC BY-NC-SA catalogue record. The exact 2021 snapshots and source-to-record mapping remain unresolved under LIC-15. Notice coverage is improved; this does not establish that any specific PanLex or UKC source record is present in Boku's MorphyNet-derived data.

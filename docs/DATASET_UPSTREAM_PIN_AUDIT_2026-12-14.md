@@ -25,6 +25,17 @@ The private mirror revision pins the reviewed collection as a whole. It does not
 | Etymology-DB | `droher/etymology-db`, release commit `35bf42b83b5911e7778e3ed0d0837dc9d12537f9`. | Official release Parquet SHA-256 `8328d0308f04456b2fc82ec36b49af0abd8067b72af19ec7339422645c4837e1`, 140,335,454 bytes, 4,222,599 rows. Separate official CSV release integrity is also documented in the Etymology-DB plan. | Data is CC BY-SA 3.0; code is Apache 2.0. Data rights remain review-gated. |
 | Open English WordNet | Official `2025-edition`, commit `dc343f2683279ecbb13fab4e2fd778d7b162d287`. | Official archive SHA-256 `7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51`; all 73 JSON files matched the pinned private mirror byte-for-byte. | CC BY 4.0 and underlying Princeton WordNet notice obligations must be preserved. The 2026 release remains a separate migration review, not an automatic replacement. |
 
+### MorphoSeg release-count clarification
+
+The pinned processed dataset commit `b09130939d0e3fa453e50e80617f9383a0e6fd29` updates the canonical splits to:
+
+- Train: 291,315 rows
+- Validation: 36,417 rows
+- Test: 36,421 rows
+- Total: 364,153 rows
+
+The dataset card text still contains an older 275,836-example split description. Use the exact pinned commit, split checksums, and inspected Parquet metadata above rather than that stale card count. The upstream commit message identifies the update as the v7 augmented-all-splits recipe. See the [exact Hugging Face commit diff](https://huggingface.co/datasets/browndw/morphoseg-en/commit/b09130939d0e3fa453e50e80617f9383a0e6fd29).
+
 ## Licence and redistribution gates
 
 - CatVar remains blocked pending OSL 1.1 external-deployment and component-level provenance/legal review. Section 5 treats external network deployment of derivative works as distribution. Its embedded-source list includes WordNet 1.6, Brown Corpus, ENGLEX, NOMLEX, LCS Verb Lexicon, and LDOCE. Its WordNet-derived material must not be counted as independent WordNet evidence.

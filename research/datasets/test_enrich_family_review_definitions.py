@@ -30,6 +30,26 @@ class FamilyReviewDefinitionEnrichmentTests(unittest.TestCase):
                         "definition": ["the trait of being active"],
                         "members": ["activeness%1:07:00::"],
                     },
+                    "synset5": {
+                        "partOfSpeech": "n",
+                        "definition": ["one act or deed"],
+                        "members": ["act%1:04:01::"],
+                    },
+                    "synset6": {
+                        "partOfSpeech": "n",
+                        "definition": ["suitable for acceptance"],
+                        "members": ["acceptability%1:07:01::"],
+                    },
+                    "synset7": {
+                        "partOfSpeech": "n",
+                        "definition": ["capable of being accepted"],
+                        "members": ["acceptability%1:07:02::"],
+                    },
+                    "synset8": {
+                        "partOfSpeech": "n",
+                        "definition": ["the quality of being admitted"],
+                        "members": ["acceptability%1:07:03::"],
+                    },
                 }),
                 encoding="utf-8",
             )
@@ -94,6 +114,14 @@ class FamilyReviewDefinitionEnrichmentTests(unittest.TestCase):
             self.assertEqual(fallback_context[0]["available_lemma_pos_values"], ["n"])
             self.assertEqual(summary["candidate_pos_fallback_rows"], 1)
             self.assertEqual(summary["candidate_no_definition_rows"], 0)
+            fallback_counts = json.loads(rows[1]["oewn_candidate_definition_counts"])
+            self.assertEqual(fallback_counts, {"available": 4, "selected": 3, "truncated": True})
+            self.assertEqual(summary["candidate_rows_with_truncated_definition_context"], 1)
+            self.assertEqual(summary["candidate_total_available_definitions"], 5)
+            self.assertEqual(summary["candidate_total_selected_definitions"], 4)
+            self.assertEqual(summary["anchor_rows_with_any_truncated_definition_context"], 2)
+            self.assertEqual(summary["family_base_rows_with_truncated_definition_context"], 2)
+            self.assertIn("truncation totals", summary["definition_truncation_policy"])
             self.assertIn("explicitly labelled fallback", summary["candidate_pos_selection_policy"])
             self.assertEqual(rows[0]["oewn_matched_anchor_words"], "act")
             candidate_context = json.loads(rows[0]["oewn_candidate_definitions"])
@@ -104,6 +132,7 @@ class FamilyReviewDefinitionEnrichmentTests(unittest.TestCase):
             self.assertEqual(candidate_context[0]["sense_key"], "activeness%1:07:00::")
             self.assertEqual(candidate_context[0]["lemma"], "activeness")
             self.assertEqual(anchor_context[0]["definitions"][0]["synset_id"], "synset1")
+            self.assertEqual(anchor_context[0]["definition_counts"], {"available": 3, "selected": 2, "truncated": True})
             self.assertIn("synset-linked sense context", summary["warning"])
             self.assertIn("sense_locator_policy", summary)
             self.assertFalse(summary["automatic_import"])

@@ -839,6 +839,11 @@ def main() -> None:
         rows_by_split, fixie_rows, vocabulary, boku_pos_metadata
     )
     fixie_summary["boku_pos_metadata_source"] = boku_pos_source_notes.get("partsOfSpeech")
+    fixie_summary["boku_pos_metadata_word_count"] = len(boku_pos_metadata)
+    fixie_summary["boku_vocabulary_words_with_pos"] = len(vocabulary & set(boku_pos_metadata))
+    fixie_summary["boku_vocabulary_pos_coverage"] = round(
+        len(vocabulary & set(boku_pos_metadata)) / len(vocabulary), 6
+    ) if vocabulary else 0.0
     family_map, all_family_forms, family_groups = load_curated_family_map(args.families, vocabulary)
     for record in fixie_comparisons:
         bases = family_map.get(record["normalized_word"])

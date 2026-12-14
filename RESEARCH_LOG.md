@@ -2128,3 +2128,7 @@ Refined the 578-row Fixie/MorphoSeg Boku queue into 563 substantive conflicts an
 ## 2026-12-14: Automated Boku conflict-cause classification
 
 Automated provisional routing of the 578-row Boku queue: 163 suffix-form/allomorph, 41 underscore encoding, 12 root-form/allomorph, 9 mixed token, 1 hyphen-marker-only, 308 segmentation-depth, 29 same-count structural, and 15 role-metadata gaps. The 34 curated-family conflicts classify as 10 coverage gaps, 14 segmentation-depth, 4 suffix-form/allomorph, 2 root-form/allomorph, and 4 underscore-encoding. All queue records are wiki_morph with no subcategory override. CI run 49217572874 passed; artifact 16719776476.
+
+## 2026-12-14: Evidence-based dispositions for curated-family conflicts
+
+Added per-word provisional dispositions for all 34 curated-family conflicts. The categories are 10 coverage gaps, 4 likely surface/allomorph conventions, 2 likely source-form anomalies (employment/unemployment), 4 unresolved underscore encodings, and 14 segmentation-depth/prefix/inflection cases. External references support multiple compatible analysis levels; known and varied are inflectional, while usage and variation remain uncertain as immediate English derivations. Persistent file: data/research/fixie_morphoseg_curated_family_review_dispositions_2026-12-14.json. All records remain unreviewed and no edges are approved.

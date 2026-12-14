@@ -106,6 +106,10 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         self.assertFalse(cognet["row_level_source_flag_available"])
         self.assertIn("not proven", cognet["exact_historical_release_used_by_morphynet"])
         self.assertIn("CC BY-NC-SA 4.0", record["public_distribution_gate"])
+        self.assertFalse(cognet["row_level_provenance_marker_available"])
+        self.assertFalse(cognet["affected_english_rows_isolatable"])
+        self.assertIn("not a row count", cognet["paper_reported_english_enrichment"])
+        self.assertIn("225,131", cognet["version_scope_caveat"])
 
     def test_linguabase_exact_upstream_release_is_pinned(self):
         record = self.data["datasets"]["Linguabase"]

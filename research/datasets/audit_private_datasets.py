@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Audit private Boku dataset schemas and counts without retaining source payloads."""
 from __future__ import annotations
-import csv, gzip, json, os, re
+import csv, gzip, json, os, re, hashlib
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -22,6 +22,15 @@ with LICENSE_REGISTER_PATH.open(encoding="utf-8") as register_handle:
     license_register = json.load(register_handle)
 if license_register.get("schema_version") != 1 or not isinstance(license_register.get("datasets"), dict):
     raise SystemExit("The upstream source/license register has an unsupported schema.")
+SOURCE_MANIFEST_PATH = Path("data/research/dataset_source_manifest_2026-12-12.json")
+if not SOURCE_MANIFEST_PATH.is_file():
+    raise SystemExit("The pinned dataset source manifest is missing.")
+with SOURCE_MANIFEST_PATH.open(encoding="utf-8") as manifest_handle:
+    source_manifest = json.load(manifest_handle)
+morphoseg_source = next((x for x in source_manifest.get("sources", []) if x.get("id") == "morphoseg"), {})
+morphoseg_upstream_hashes = morphoseg_source.get("upstream_file_sha256", {})
+if not morphoseg_upstream_hashes:
+    raise SystemExit("MorphoSeg upstream file SHA-256 pins are missing from the source manifest.")
 api = HfApi(token=TOKEN)
 info = api.dataset_info(REPO, files_metadata=True)
 revision = info.sha
@@ -72,6 +81,17 @@ def parquet_audit(path):
     # Only inspect bounded categorical metadata for MorphoSeg. Never read or
     # publish word, segment, or original-segmentation payload columns.
     if path.startswith("MorphoSeg-English/"):
+        relative_upstream_path = "data/" + Path(path).name
+        expected_sha256 = morphoseg_upstream_hashes.get(relative_upstream_path)
+        actual_sha256 = hashlib.sha256(Path(local).read_bytes()).hexdigest()
+        result["upstream_source_identity"] = {
+            "upstream_repository": morphoseg_source.get("upstream_repository"),
+            "upstream_commit": morphoseg_source.get("upstream_commit"),
+            "upstream_path": relative_upstream_path,
+            "expected_sha256": expected_sha256,
+            "private_mirror_sha256": actual_sha256,
+            "byte_identical_to_pinned_upstream": expected_sha256 == actual_sha256 if expected_sha256 else False,
+        }
         columns = [name for name in ("source", "subcategory") if name in pf.schema_arrow.names]
         if columns:
             category_table = pq.read_table(local, columns=columns)

@@ -37,6 +37,6 @@ However, the family-index builder aggregates candidate POS values across the can
 
 ## Execution status and safety
 
-The canonical workflow supports both `workflow_dispatch` and push triggers for changes to its source scripts. The GitHub integration available in this session supports repository file operations and workflow-run inspection, but does not expose a workflow-dispatch action. I have not changed pipeline code merely to force a run, and I have not claimed that a refresh is running.
+The canonical workflow supports both `workflow_dispatch` and push triggers for changes to its source scripts. The GitHub integration available in this session supports repository file operations and workflow-run inspection, but does not expose a workflow-dispatch action. The pipeline now records matched-edge POS evidence explicitly; the pinned-source refresh is being run by the normal push trigger. No workflow was manually dispatched.
 
 No candidate decision was entered. No vocabulary, family data, website, or `main` branch changes were made.

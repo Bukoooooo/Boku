@@ -84,12 +84,15 @@ jobs:
               "The full attributed review queue is retained in the workflow artifact, not printed in logs.",
           ]
           priority = json.loads(Path("dataset-audit/morphynet-priority-summary.json").read_text(encoding="utf-8"))
+          group_index = summary["curated_family_group_index"]
           lines.extend([
               f"- Linguabase core matches (weak familiarity signal): {priority['linguabase_core_matches']:,} ({priority['linguabase_core_match_pct']}%)",
               f"- Existing Boku family-link priority: {priority['priority_band_counts'].get('existing_boku_family_link', 0):,}",
               f"- Linguabase-core discovery priority: {priority['priority_band_counts'].get('linguabase_core_discovery', 0):,}",
               f"- Outside-core discovery priority: {priority['priority_band_counts'].get('outside_core_discovery', 0):,}",
               "- Linguabase core is a weak discovery signal, not a correctness label.",
+              f"- Curated family groups with candidate links: {group_index['family_group_count']:,}",
+              f"- Candidate-to-family memberships: {group_index['candidate_family_memberships']:,}",
           ])
           with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
               out.write("\n".join(lines) + "\n")
@@ -102,6 +105,7 @@ jobs:
             dataset-audit/morphynet-family-review-queue.csv
             dataset-audit/morphynet-family-review-summary.json
             dataset-audit/morphynet-unique-candidate-index.csv
+            dataset-audit/morphynet-curated-family-review-index.csv
             dataset-audit/morphynet-prioritized-candidates.csv
             dataset-audit/morphynet-priority-summary.json
           retention-days: 14

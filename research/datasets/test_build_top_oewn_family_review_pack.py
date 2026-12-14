@@ -15,7 +15,7 @@ class TopOEWNFamilyReviewPackTests(unittest.TestCase):
             fields = [
                 "source_kind", "candidate_words", "known_anchors", "curated_family_bases",
                 "oewn_evidence_priority_band", "oewn_derivation_pair_match",
-                "oewn_pos_status", "oewn_derivation_curated_family_match", "review_decision", "accepted_family_base",
+                "oewn_pos_status", "oewn_derivation_curated_family_match", "linguabase_core_match", "review_decision", "accepted_family_base",
                 "decision_evidence", "reviewer_notes", "override_inflection_flag",
                 "reviewed_by", "reviewed_at",
             ]
@@ -27,7 +27,7 @@ class TopOEWNFamilyReviewPackTests(unittest.TestCase):
                         "source_kind": "morphynet", "candidate_words": "educative",
                         "known_anchors": "educate", "curated_family_bases": "educate",
                         "oewn_evidence_priority_band": "family_base_relation_and_pos_match",
-                        "oewn_derivation_pair_match": "no", "oewn_derivation_curated_family_match": "yes", "oewn_pos_status": "match",
+                        "oewn_derivation_pair_match": "no", "oewn_derivation_curated_family_match": "yes", "oewn_pos_status": "match", "linguabase_core_match": "yes",
                         "review_decision": "", "accepted_family_base": "",
                         "decision_evidence": "", "reviewer_notes": "",
                         "override_inflection_flag": "false", "reviewed_by": "", "reviewed_at": "",
@@ -36,7 +36,7 @@ class TopOEWNFamilyReviewPackTests(unittest.TestCase):
                         "source_kind": "morphynet", "candidate_words": "reactionary",
                         "known_anchors": "reaction", "curated_family_bases": "act",
                         "oewn_evidence_priority_band": "anchor_pair_relation_and_pos_match",
-                        "oewn_derivation_pair_match": "yes", "oewn_derivation_curated_family_match": "no", "oewn_pos_status": "match",
+                        "oewn_derivation_pair_match": "yes", "oewn_derivation_curated_family_match": "no", "oewn_pos_status": "match", "linguabase_core_match": "no",
                         "review_decision": "", "accepted_family_base": "",
                         "decision_evidence": "", "reviewer_notes": "",
                         "override_inflection_flag": "false", "reviewed_by": "", "reviewed_at": "",
@@ -45,7 +45,7 @@ class TopOEWNFamilyReviewPackTests(unittest.TestCase):
                         "source_kind": "morphynet", "candidate_words": "believing",
                         "known_anchors": "believe", "curated_family_bases": "believe",
                         "oewn_evidence_priority_band": "headword_partial_pos_only",
-                        "oewn_derivation_pair_match": "no", "oewn_pos_status": "partial_match",
+                        "oewn_derivation_pair_match": "no", "oewn_pos_status": "partial_match", "linguabase_core_match": "no",
                         "review_decision": "", "accepted_family_base": "",
                         "decision_evidence": "", "reviewer_notes": "",
                         "override_inflection_flag": "false", "reviewed_by": "", "reviewed_at": "",
@@ -60,6 +60,7 @@ class TopOEWNFamilyReviewPackTests(unittest.TestCase):
             self.assertEqual(summary["priority_band_counts"]["anchor_pair_relation_and_pos_match"], 1)
             self.assertEqual(summary["anchor_pair_priority_rows"], 1)
             self.assertEqual(summary["family_base_priority_rows"], 1)
+            self.assertEqual(summary["rows_with_linguabase_core_match"], 1)
             self.assertTrue(summary["all_rows_have_direct_oewn_relation_evidence"])
             self.assertEqual({row["candidate_words"] for row in rows}, {"educative", "reactionary"})
             self.assertTrue(all(not row["review_decision"] for row in rows))

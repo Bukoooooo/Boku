@@ -30,6 +30,8 @@ on:
       - "research/datasets/validate_family_review_decisions.py"
       - "research/datasets/test_validate_family_review_decisions.py"
       - "research/datasets/family_review_decision_schema.json"
+      - "research/datasets/audit_etymology_db.py"
+      - "research/datasets/test_audit_etymology_db.py"
       - ".github/workflows/morphynet-family-queue-tests.yml"
 
 permissions:

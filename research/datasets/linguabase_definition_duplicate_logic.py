@@ -65,14 +65,14 @@ def analyze_definition_rows(rows, tier, source_file):
             "tier":tier,
             "reason":reason,
             "source_file":source_file,
-            "word_key_sha256":sha256_text(json.dumps({"key_columns":["word"],"key":(key,)},ensure_ascii=False,sort_keys=True,default=str,separators=(",",":"))),
             "row_count":len(items),
             "distinct_exact_definition_count":exact_n,
             "distinct_normalized_definition_count":normalized_n,
             "exact_duplicate_row_excess":sum(n-1 for n in exact_counts.values() if n>1),
             "normalized_duplicate_row_excess":len(items)-normalized_n,
-            "definition_hashes":sorted(normalized_counts),
-            "rows":sorted(items,key=lambda x:x["row_locator"]),
+            # Public review queue: locators and aggregate classifications only.
+            # Word-key and definition fingerprints remain internal to this pass.
+            "rows":[{"row_locator":x["row_locator"]} for x in sorted(items,key=lambda x:x["row_locator"])],
         })
     summary={
         "tier":tier,

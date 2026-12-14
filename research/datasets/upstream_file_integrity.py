@@ -71,3 +71,18 @@ def compute_file_digests(path, *, chunk_size: int = 8 * 1024 * 1024) -> dict:
             git_sha1.update(chunk)
     return {"size_bytes": size, "sha256": sha256.hexdigest(),
             "git_blob_sha1": git_sha1.hexdigest()}
+
+def gzip_content_sha256(path, *, chunk_size: int = 8 * 1024 * 1024) -> dict:
+    """Hash decompressed gzip content, independent of gzip container metadata/compression."""
+    import gzip
+    from pathlib import Path
+    digest = hashlib.sha256()
+    total = 0
+    with gzip.open(Path(path), "rb") as handle:
+        while True:
+            chunk = handle.read(chunk_size)
+            if not chunk:
+                break
+            total += len(chunk)
+            digest.update(chunk)
+    return {"uncompressed_size_bytes": total, "uncompressed_sha256": digest.hexdigest()}

@@ -50,10 +50,18 @@ def build_pack(evidence_path: Path, output_path: Path, summary_path: Path) -> di
         "priority_band_counts": dict(sorted(Counter(
             row.get("oewn_evidence_priority_band", "") for row in selected
         ).items())),
-        "anchor_pair_relation_rows": sum(
+        "anchor_pair_priority_rows": sum(
+            row.get("oewn_evidence_priority_band") == "anchor_pair_relation_and_pos_match"
+            for row in selected
+        ),
+        "family_base_priority_rows": sum(
+            row.get("oewn_evidence_priority_band") == "family_base_relation_and_pos_match"
+            for row in selected
+        ),
+        "direct_candidate_anchor_pair_evidence_rows": sum(
             row.get("oewn_derivation_pair_match") == "yes" for row in selected
         ),
-        "family_base_relation_rows": sum(
+        "direct_curated_family_base_evidence_rows": sum(
             row.get("oewn_derivation_curated_family_match") == "yes" for row in selected
         ),
         "all_rows_have_direct_oewn_relation_evidence": all(

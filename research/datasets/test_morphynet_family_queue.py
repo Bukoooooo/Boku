@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from morphynet_family_queue import build_candidate_index, build_queue, load_families, load_words
+from morphynet_family_queue import build_candidate_index, build_queue, load_family_map, load_families, load_words
 
 
 class MorphyNetQueueTests(unittest.TestCase):
@@ -20,7 +20,7 @@ class MorphyNetQueueTests(unittest.TestCase):
                 encoding="utf-8",
             )
             output = root / "queue.csv"
-            counts = build_queue(source, {"teach", "care"}, {"care"}, output)
+            counts = build_queue(source, {"teach", "care"}, {"care"}, {"care": ["care"]}, output)
             with output.open(encoding="utf-8", newline="") as handle:
                 rows = list(csv.DictReader(handle))
             self.assertEqual(len(rows), 2)
@@ -31,6 +31,7 @@ class MorphyNetQueueTests(unittest.TestCase):
             self.assertEqual(rows[0]["source_license"], "CC BY-SA 3.0")
             self.assertEqual(rows[0]["anchor_status"], "vocabulary_only_anchor")
             self.assertEqual(rows[1]["anchor_status"], "curated_family_anchor")
+            self.assertEqual(rows[1]["anchor_family_bases"], "care")
             self.assertEqual(counts["malformed_rows"], 1)
             self.assertEqual(counts["candidate_rows"], 2)
             index = root / "index.csv"
@@ -49,6 +50,7 @@ class MorphyNetQueueTests(unittest.TestCase):
             families.write_text(json.dumps({"groups": [{"words": ["teacher", "careful"]}]}), encoding="utf-8")
             self.assertEqual(load_words(vocabulary), {"teach", "care"})
             self.assertEqual(load_families(families), {"teacher", "careful"})
+            self.assertEqual(load_family_map(families), {"teacher": ["care"], "careful": ["care"]})
 
 
 if __name__ == "__main__":

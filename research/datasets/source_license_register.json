@@ -247,7 +247,8 @@
         "Verify provenance of the derivations export separately from the standard inflection file."
       ],
       "integration_status": "review_required",
-      "redundancy_warning": "In the 2026-12-14 private snapshot audit, all 222,638 unique directed pairs were present in MorphyNet; MorphyNet had one additional unique directed pair. Treat as non-independent exports and never add their counts together."
+      "redundancy_warning": "In the 2026-12-14 private snapshot audit, all 222,638 unique directed pairs were present in MorphyNet; MorphyNet had one additional unique directed pair. Treat as non-independent exports and never add their counts together.",
+      "derivation_distribution_gate": "Do not use the English derivation reformat as a public redistribution or fingerprinting workaround for MorphyNet's unresolved CogNet CC BY-NC-SA 4.0 enrichment. All 222,638 directed UniMorph derivation pairs in the audited snapshot are present in MorphyNet; UniMorph is not an independent clean substitute. Keep derivation rows local-only until the shared lineage is resolved. UniMorph inflection and segmentation features have separate lineage groups and require their own review."
     }
   }
 }

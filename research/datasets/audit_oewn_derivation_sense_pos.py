@@ -191,7 +191,12 @@ def audit(queue_path: Path, oewn_dir: Path, review_queue_path: Path | None = Non
         "counts": dict(sorted(counts.items())),
         "pos_comparison": dict(sorted(comparable_counts.items())),
         "private_human_review_queue_rows": len(review_rows),
+        "private_human_review_queue_unique_candidates": len({norm(r["candidate_word"]) for r in review_rows}),
+        "private_human_review_queue_unique_relation_pairs": len({(norm(r["source_word"]), norm(r["target_word"])) for r in review_rows}),
         "private_human_review_queue_reason_counts": dict(sorted(Counter(r["review_reason"] for r in review_rows).items())),
+        "private_human_review_queue_candidate_pos_counts": dict(sorted(Counter(r["candidate_pos"] for r in review_rows).items())),
+        "private_human_review_queue_affix_type_counts": dict(sorted(Counter(r["affix_type"] for r in review_rows).items())),
+        "private_human_review_queue_relation_direction_counts": dict(sorted(Counter(r["relation_direction"] for r in review_rows).items())),
         "interpretation": (
             "A concordant row means at least one exact OEWN derivation edge for the same "
             "normalized lemma pair has a candidate-side sense POS compatible with the "

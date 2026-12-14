@@ -55,6 +55,7 @@ jobs:
               "## MorphyNet family review queue",
               "",
               f"- Candidate review rows: {counts.get('candidate_rows', 0):,}",
+              f"- Unique candidate words: {summary.get('candidate_index', {}).get('unique_candidate_words', 0):,}",
               f"- New vocabulary candidates: {counts.get('new_vocabulary_candidate_review', 0):,}",
               f"- Existing vocabulary family-link candidates: {counts.get('already_in_vocabulary_family_review', 0):,}",
               f"- Multiword manual-review candidates: {counts.get('manual_review_multiword', 0):,}",
@@ -74,5 +75,6 @@ jobs:
           path: |
             dataset-audit/morphynet-family-review-queue.csv
             dataset-audit/morphynet-family-review-summary.json
+            dataset-audit/morphynet-unique-candidate-index.csv
           retention-days: 14
           if-no-files-found: error

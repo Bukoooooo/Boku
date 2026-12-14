@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-14  
 **Research branch:** `research/word-family-expansion-2026-12-09`  
-**Overall progress:** **64%**  
+**Overall progress:** **65%**  
 **Mode:** Dataset integration; manual word-family expansion is paused.
 
 ## Direction change and preservation
@@ -164,3 +164,21 @@ Review the 8 allomorph/spelling cases and 8 base-versus-affix cases against inde
 - Added automated tests for partial role metadata and corrected the true-conflict count.
 - CI run `49217081582` passed; artifact ID `16718439448`.
 - Overall dataset-integration progress: 64%.
+
+
+## 2026-12-14: Automated Boku conflict-cause classification
+
+- Added reproducible cause labels for the 578-row Boku three-source review queue:
+  - 163 suffix-form/allomorph differences;
+  - 41 underscore-encoding cases;
+  - 12 root-form/allomorph differences;
+  - 9 mixed token differences;
+  - 1 hyphen-marker-only difference;
+  - 308 segmentation-depth differences;
+  - 29 same-segment-count structural differences;
+  - 15 role-metadata gaps (not linguistic conflicts).
+- The 34 curated-family conflicts classify as 10 coverage gaps, 14 segmentation-depth differences, 4 suffix-form/allomorph differences, 2 root-form/allomorph differences, and 4 underscore-encoding cases.
+- All 578 queue records originate from `wiki_morph` with no `subcategory` override.
+- Persistent summary: `data/research/fixie_morphoseg_boku_conflict_cause_summary_2026-12-14.json`.
+- CI run `49217572874` passed tests, source hash verification and full audit; artifact ID `16719776476`.
+- Overall dataset-integration progress: 65%.

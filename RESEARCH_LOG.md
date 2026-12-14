@@ -2148,3 +2148,7 @@ Analyzed the 344 structural Boku cross-source cases: 7 underscore-encoding, 29 s
 ## 2026-12-14: Review-queue terminology refinement
 
 Changed the 563 non-metadata items from "true conflicts" to "non-metadata review cases" because the set includes spelling/allomorph conventions and compatible analysis-depth differences. 15 records are pure role-metadata gaps; accused and democracy have partial role labels alongside sequence/boundary differences. Updated summary field names and tests.
+
+## 2026-12-14: Same-count structural review checkpoint
+
+Triaged all 29 same-count structural differences into 12 compound/prefix boundary cases, 10 Greek combining-form/deeper-analysis cases, 3 -man compound/suffix cases, 3 trans- prefix role cases, and one partial-role metadata plus -ed/-d allomorph case (accused). Details: data/research/fixie_morphoseg_boku_same_count_review_2026-12-14.json. No source annotation or edge approved.

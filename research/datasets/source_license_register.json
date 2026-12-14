@@ -5,11 +5,12 @@
     "CatVar": {
       "license": "Open Software License 1.1",
       "source": "Categorial Variation Database",
-      "upstream": "https://www.cs.cmu.edu/~ark/QA-data/",
-      "evidence": "Mirrored README and LICENSE identify Open Software License version 1.1.",
+      "upstream": "https://github.com/nizarhabash1/catvar",
+      "evidence": "Upstream repository and mirrored README identify Open Software License version 1.1, cite Habash and Dorr (2003), and list embedded source resources including WordNet 1.6, Brown Corpus, ENGLEX, NOMLEX, LDOCE, and LCS lexicon.",
       "conditions": [
         "Preserve notices and attribution.",
-        "Review reciprocal licensing and distribution requirements before incorporating records into Boku."
+        "Review reciprocal licensing and distribution requirements before incorporating records into Boku.",
+        "The database incorporates multiple upstream resources; review their source-specific provenance and redistribution terms, not only CatVar's top-level OSL notice."
       ],
       "integration_status": "review_required"
     },

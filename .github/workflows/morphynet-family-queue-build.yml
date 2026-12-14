@@ -105,6 +105,7 @@ jobs:
           lines.extend([
               f"- Linguabase core matches (weak familiarity signal): {priority['linguabase_core_matches']:,} ({priority['linguabase_core_match_pct']}%)",
               f"- Open English WordNet headword matches (lexical attestation only): {priority['oewn_headword_matches']:,} ({priority['oewn_headword_match_pct']}%)",
+              f"- OEWN POS comparisons: {priority['oewn_pos_status_counts']}",
               f"- OEWN-attested outside-core candidates: {priority['priority_band_counts'].get('oewn_attested_outside_core', 0):,}",
               f"- No OEWN headword match: {priority['priority_band_counts'].get('no_oewn_headword_match', 0):,}",
               f"- Existing Boku family-link priority: {priority['priority_band_counts'].get('existing_boku_family_link', 0):,}",

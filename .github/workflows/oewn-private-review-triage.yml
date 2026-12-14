@@ -11,7 +11,7 @@ on:
       - ".github/workflows/oewn-private-review-triage.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: boku-oewn-private-review-triage

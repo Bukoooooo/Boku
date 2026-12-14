@@ -141,3 +141,27 @@ Verified in [workflow #49207843911](https://github.com/Bukoooooo/Boku/actions/ru
 This corrects a limitation in the earlier evidence packet, which had 0 definitions because only entry shards were downloaded. The new packet is still contextual evidence, not sense identity proof or derivational approval. OEWN and Princeton WordNet attribution remains required.
 
 Latest artifact: ID `16715572121`, 19.1 MB, SHA-256 `62a364d2d42557314eef61bbc6f8e4804f0fbfc27978d94d8679a5fb01e5da71`, expires 2026-12-28. It includes the full attributed review queues and the enriched `source-only-family-review-evidence-packet.csv`. No raw Etymology-DB archive is included.
+
+
+## Hyphenated-compound queue correction — 2026-12-14
+
+A review of the first 238-row compact shortlist found that hyphenated expressions such as `know-it-all`, `co-responsibility`, and `write-off` had been treated as ordinary single-token candidates. This was unsafe for a shortlist explicitly intended for single-word derivational family links.
+
+The source adapters now distinguish:
+- `single_token`
+- `multiword` (whitespace-separated)
+- `hyphenated_compound` (internal hyphen or common Unicode hyphen/dash)
+- `affix_or_bound_form`
+
+Both Etymology-DB and MorphyNet hyphenated candidates are preserved in their full queues but assigned `manual_hyphenated_compound_review` priority and excluded from the compact single-token family-review template. Leading/trailing bound forms remain separately classified.
+
+Verified by successful [workflow #49208625835](https://github.com/Bukoooooo/Boku/actions/runs/49208625835):
+- Etymology-DB-only pair queue: 4,529 pairs, including 201 hyphenated pairs in manual review.
+- MorphyNet-only pair queue: 11,058 pairs, including 427 hyphenated pairs in manual review.
+- Compact shortlist reduced from 238 to 221 rows: 65 Etymology-DB and 156 MorphyNet.
+- 5 Etymology-DB and 12 MorphyNet hyphenated rows were removed from the compact list; none of the 21 strongest direct-relation/full-POS leads were affected.
+- The OEWN-ranked evidence packet now covers 221 rows; 86 rows have candidate-side definitions, all 221 have at least one candidate/anchor/family-base definition, and 3,183 sense records carry definitions.
+
+The full test suite for the Etymology-DB pipeline passed, and the separate MorphyNet family-queue tests passed. The workflow artifact is ID `16715058662`, SHA-256 `cebddc0561bd749ba10fea23d7a0a95fa87879a7d52f155a1bc59a56ec228cb8`, expires 2026-12-28.
+
+This is a review-quality safeguard, not a linguistic rejection. Hyphenated forms may be legitimate lexical items, but they need separate compound/orthographic review before they can be linked as ordinary derivational family members.

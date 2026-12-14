@@ -1,0 +1,115 @@
+name: Etymology-DB official snapshot acquisition and audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - ".github/workflows/etymology-db-acquisition-audit.yml"
+      - "research/datasets/audit_etymology_db.py"
+      - "research/datasets/test_audit_etymology_db.py"
+      - "research/datasets/ETYMOLOGY_DB_INTEGRATION_PLAN_2026-12-14.md"
+
+permissions:
+  contents: read
+
+jobs:
+  acquire-and-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/dataset-integration-2026-12-12
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Etymology-DB parser tests
+        run: python -m unittest discover -s research/datasets -p "test_audit_etymology_db.py" -v
+      - name: Download publisher-linked official CSV snapshot
+        run: |
+          set -euo pipefail
+          mkdir -p dataset-audit/etymology-db
+          curl --fail --location --retry 4 --retry-all-errors \
+            --user-agent "Boku-Research-Audit/1.0" \
+            "https://1drv.ms/u/s!AtpEocFNRNBWhAe7co0JFvac-OfA?e=wnJe4r" \
+            --output /tmp/etymology.csv.gz
+          python - <<'PY'
+          import gzip
+          from pathlib import Path
+          p = Path("/tmp/etymology.csv.gz")
+          with p.open("rb") as f:
+              magic = f.read(2)
+          if magic != b"\\x1f\\x8b":
+              raise SystemExit(
+                  "Official OneDrive link did not return a gzip payload. "
+                  "No HTML/interstitial response will be treated as source data."
+              )
+          with gzip.open(p, "rb") as f:
+              f.read(1)
+          print(f"Validated gzip stream; bytes={p.stat().st_size}")
+          PY
+      - name: Download pinned language-code mapping
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os
+          from huggingface_hub import hf_hub_download
+          from pathlib import Path
+          source = hf_hub_download(
+              repo_id="Gwizdo/Boku-Datasets",
+              repo_type="dataset",
+              filename="Etymology-DB/wiktionary_codes.csv",
+              revision="7251b0194967b607fb8126efce2d09b7c068e7ca",
+              token=os.environ["HF_TOKEN"],
+          )
+          Path("dataset-audit/etymology-db").mkdir(parents=True, exist_ok=True)
+          Path("dataset-audit/etymology-db/wiktionary_codes.csv").write_bytes(Path(source).read_bytes())
+          PY
+      - name: Audit English relations and Boku overlap
+        run: |
+          python research/datasets/audit_etymology_db.py \
+            --source /tmp/etymology.csv.gz \
+            --codes dataset-audit/etymology-db/wiktionary_codes.csv \
+            --output-dir dataset-audit/etymology-db
+          sha256sum /tmp/etymology.csv.gz > dataset-audit/etymology-db/source-sha256.txt
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("dataset-audit/etymology-db/etymology-db-audit-summary.json")
+          s = json.loads(p.read_text(encoding="utf-8"))
+          lines = [
+              "## Etymology-DB official snapshot audit",
+              "",
+              f"- Pinned upstream commit: {s['source_commit']}",
+              f"- Snapshot: {s['source_version']}",
+              f"- Download bytes: {s['source_size_bytes']:,}",
+              f"- SHA-256: {s['source_sha256']}",
+              f"- Total relation rows: {s['total_relation_rows']:,}",
+              f"- English term rows: {s['english_term_rows']:,}",
+              f"- Unique English term surfaces: {s['unique_english_term_surfaces']:,}",
+              f"- English-English relation rows: {s['english_to_english_relation_rows']:,}",
+              f"- English cross-language relation rows: {s['english_cross_language_relation_rows']:,}",
+              f"- Candidate relation rows: {s['candidate_relation_rows']:,}",
+              f"- Unique candidate surfaces: {s['unique_candidate_term_surfaces']:,}",
+              f"- Relation categories: {s['candidate_relation_category_counts']}",
+              "- Raw source data is not committed or uploaded as an artifact.",
+              "- Candidate queue is review-only; automatic import is disabled.",
+              "- Production files modified: no.",
+          ]
+          with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+              out.write("\\n".join(lines) + "\\n")
+          PY
+      - name: Upload attributed metadata and review queue
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-etymology-db-english-review-audit
+          path: |
+            dataset-audit/etymology-db/etymology-db-audit-summary.json
+            dataset-audit/etymology-db/etymology-db-english-candidate-review-queue.csv
+            dataset-audit/etymology-db/wiktionary_codes.csv
+            dataset-audit/etymology-db/source-sha256.txt
+          retention-days: 14
+          if-no-files-found: error

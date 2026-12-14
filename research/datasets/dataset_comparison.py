@@ -64,3 +64,17 @@ def compare_annotated_splits(left_name: str, left: dict, right_name: str, right:
         "annotations_only_in_a": len(left_pairs - right_pairs),
         "annotations_only_in_b": len(right_pairs - left_pairs),
     }
+
+
+def wordnet_entry_paths(audit: dict) -> list[str]:
+    """Return audited Open English WordNet entries shards, never guessed filenames."""
+    inspections = audit.get("data_file_inspections", [])
+    if not isinstance(inspections, list):
+        return []
+    return sorted({
+        item["path"] for item in inspections
+        if isinstance(item, dict)
+        and isinstance(item.get("path"), str)
+        and item["path"].startswith("Open-English-WordNet/entries-")
+        and item["path"].endswith(".json")
+    })

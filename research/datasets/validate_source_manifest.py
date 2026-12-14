@@ -89,6 +89,15 @@ EXPECTED_UPSTREAM_IDENTITIES={
    "data/validation-00000-of-00001.parquet":"d6f6b8fca7f3d4e37a60dd79c50b58a224a6a99145471e2c15426406130bafc0",
    "data/test-00000-of-00001.parquet":"6268a6db402741ee8cef0c1e71fa29135d62eed4f827e2a424870ca0b196bf60",
   },
+  "private_mirror_verification":{
+   "repository":"Gwizdo/Boku-Datasets",
+   "revision":"7251b0194967b607fb8126efce2d09b7c068e7ca",
+   "workflow_run_id":49254299079,
+   "canonical_current_splits_byte_identical":true,
+   "separately_pinned_historical_val_byte_identical":true,
+   "verified_files":4,
+   "verification_scope":"SHA-256 comparison of private mirror Parquet bytes against upstream Hugging Face LFS identities; historical val uses its separately pinned older source commit."
+  },
  },
  "etymology_db":{
   "upstream_repository":"https://github.com/droher/etymology-db",

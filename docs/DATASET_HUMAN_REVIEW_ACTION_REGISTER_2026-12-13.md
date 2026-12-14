@@ -199,3 +199,19 @@ MorphyNet issue #8 (“WiktConv deleted”) was opened on 2024-09-20, explicitly
 The public recovery search did not identify a current WiktConv repository or a MorphyNet GitHub release asset. The MorphyNet issue #8 confirms the author offered a private copy of some code in September 2024, but the scope and current availability are unknown. This is not a permission to contact the author or redistribute any privately supplied code.
 
 **Action remains:** if the project owner later authorizes contact, request the exact WiktConv snapshot/version, separate CogNet-based derivation-enrichment code, complete build scripts and dependency pins, exact CogNet archive/hash, a reproducible English source-only/enriched partition, and written licence/redistribution terms for each component. Until then, no contact. Keep LIC-07 and LIC-15 open and keep affected derivation inputs out of public/commercial release pending qualified rights review.
+
+
+## LIC-07: exact historical English TSV delta (2026-12-14)
+
+A complete exact-line comparison of the English MorphyNet derivation TSV at its two public file commits found:
+
+- 2021-08-05 initial commit: 186,279 rows, 190 exact duplicate rows.
+- 2021-08-25 coverage-upgrade commit: 225,131 rows, zero exact duplicate rows.
+- Exact rows added: 50,286.
+- Exact rows removed: 11,244.
+- Exact rows retained: 174,982.
+- Net row increase: 38,852.
+
+The 2021 paper's Table 3 count of 200,365 is not equal to either repository snapshot. This file diff does not identify the reason for any row addition/removal and does not isolate CogNet-inferred derivations. It is therefore not valid to label the 50,286 additions, net increase, or any subset as CogNet enrichment.
+
+**Required evidence:** obtain a reproducible explanation of the paper-to-repository count difference and the August 5 to August 25 row delta, including extraction snapshot, enrichment stage, deduplication/correction rules, and row-level lineage. Keep LIC-07 open and do not upgrade rights or production eligibility.

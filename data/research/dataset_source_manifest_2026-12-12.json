@@ -19,10 +19,13 @@
         "pos_changing_family_candidates",
         "lexical_family_candidates"
       ],
-      "status": "research_only_licence_review_pending",
+      "status": "blocked_pending_osl_external_deployment_and_embedded_source_rights_review",
       "cautions": [
         "Clusters are candidate lexical families, not guaranteed derivational edges.",
-        "Do not include CatVar-derived assertions in public Boku exports until OSL-1.1 applicability and compatibility with other source partitions are reviewed."
+        "Do not include CatVar-derived assertions in public Boku exports until OSL-1.1 applicability and compatibility with other source partitions are reviewed.",
+        "OSL 1.1 section 5 treats external network deployment of derivative works as distribution; Boku deployment implications require qualified legal review.",
+        "CatVar README lists WordNet 1.6, Brown Corpus, ENGLEX, NOMLEX, LCS Verb Lexicon, and LDOCE source components; their independent rights and compatibility are unresolved.",
+        "Do not import or deploy CatVar-derived family links until both OSL external-deployment and embedded-source rights reviews are complete."
       ],
       "upstream_repository": "https://github.com/nizarhabash1/catvar",
       "upstream_default_branch": "master",

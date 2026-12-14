@@ -228,18 +228,21 @@ test('every listed WordCard word directly opens the active card and history stay
   reopened.dom.window.close();
 });
 
-test('Browse uses a dedicated search section with a swipeable alphabet and compact word entries', () => {
-  const browse = fs.readFileSync(path.join(__dirname, '..', 'browse-topics.js'), 'utf8');
-  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  assert.match(html, /<section id="wordSearchField" class="browse-search-section"[\s\S]*?<nav id="browseAlphabet"/, 'the alphabet is inside the Browse search section');
-  assert.match(browse, /if\(!panel\|\|panel\.classList\.contains\('hidden'\)\)return/, 'the renderer follows Browse panel visibility');
-  assert.match(browse, /const filtered=activeLetter\?base\.filter\(word=>word\.word\.toLocaleUpperCase\(\)\.startsWith\(activeLetter\)\):base/, 'the selected letter filters the displayed word list');
-  assert.match(browse, /class="browse-word-tile" data-open-word=/, 'Browse renders compact clickable word entries instead of WordCards');
-  assert.match(browse, /listRoot\.innerHTML=visible\.map\(word=>\{[\s\S]*?browse-word-entry/, 'the compact renderer replaces the full WordCard list');
+test('desktop Browse keeps the original full WordCards and Previous/Next pagination', async () => {
+  const { dom, document } = await createApp();
+  document.querySelector('#tabBrowse').click();
+  assert.ok(!document.querySelector('#wordBrowsePanel').classList.contains('hidden'), 'Browse panel should be visible');
+  assert.ok(document.querySelector('#wordList .word-card'), 'desktop Browse should render full WordCards');
+  assert.ok(document.querySelector('#prevPage') && document.querySelector('#nextPage'), 'original Previous/Next controls should remain');
+  assert.ok(document.querySelector('#pageInfo').textContent.startsWith('Page '), 'original page indicator should remain');
+  assert.equal(document.querySelector('#wordList .browse-selectable-word'), null, 'desktop Browse should not be replaced with compact rows');
+  dom.window.close();
 });
 
 test('mobile Browse renders words and keeps the alphabet inside the search field', async () => {
   const { dom, window, document } = await createApp();
+  Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 });
+  window.matchMedia = query => ({ matches: query.includes('max-width:600px'), media: query, addListener() {}, removeListener() {} });
   const browseSource = fs.readFileSync(path.join(root, 'browse-topics.js'), 'utf8');
   window.eval(browseSource);
   document.querySelector('#tabBrowse').click();

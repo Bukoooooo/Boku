@@ -24,7 +24,7 @@ REASONS = {
     "unmapped_morphynet_candidate_pos",
     "missing_candidate_sense_pos",
 }
-UTC_PATTERN = re.compile(r"^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$")
+UTC_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 
 
 def read_rows(path: Path) -> list[dict[str, str]]:
@@ -106,7 +106,7 @@ def main() -> None:
     args = parser.parse_args()
     result = validate(args.queue, args.decisions)
     args.summary.parent.mkdir(parents=True, exist_ok=True)
-    args.summary.write_text(json.dumps(result, indent=2) + "\\n", encoding="utf-8")
+    args.summary.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
 
 

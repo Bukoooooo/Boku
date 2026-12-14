@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-12  
 **Research branch:** `research/word-family-expansion-2026-12-09`  
-**Overall progress:** **50%**  
+**Overall progress:** **52%**  
 **Mode:** Dataset integration; manual word-family expansion is paused.
 
 ## Direction change and preservation
@@ -18,14 +18,14 @@
 | Task | Status | Progress |
 |---|---|---:|
 | 1. Pause manual family investigations and preserve findings | Automatic push trigger paused; one pre-existing run remains in progress | 90% |
-| 2. Inspect all three datasets and documentation | MorphyNet and Fixie inspected; MorphoSeg current split hashes/schema and viewer samples inspected; Parquet row parsing pending | 80% |
+| 2. Inspect all three datasets and documentation | MorphyNet and Fixie inspected; MorphoSeg pinned revision, split schema and row-level audit pipeline prepared; full Parquet execution pending | 85% |
 | 3. Audit licensing and attribution | Declared licences and attribution requirements recorded; combined-release compatibility review remains | 70% |
-| 4. Analyse formats, coverage, quality and limitations | MorphyNet and Fixie profiled; MorphoSeg version, schema, viewer samples and known limitations reviewed; full row-level content pending | 65% |
-| 5. Compare with Boku vocabulary, families and morphology data | MorphyNet exact join complete; Fixie-to-MorphyNet row-level overlap and Boku family slice complete; full Fixie/MorphoSeg Boku joins pending | 70% |
+| 4. Analyse formats, coverage, quality and limitations | MorphyNet and Fixie profiled; MorphoSeg pinned schema and reproducible Parquet audit implemented; row-level results pending | 68% |
+| 5. Compare with Boku vocabulary, families and morphology data | MorphyNet exact join complete; Fixie comparison complete in part; MorphoSeg-to-Boku audit code and export pipeline prepared, execution pending | 72% |
 | 6. Identify overlap, missing data, conflicts and unsupported relations | MorphyNet anomalies and Fixie/MorphyNet class conflicts recorded; MorphoSeg source-quality flags recorded, row-level cross-source comparisons pending | 60% |
 | 7. Design safe combination and deduplication | Initial normalized model and merge rules drafted; row-preserving candidate sidecar generated | 45% |
 | 8. Preserve attribution and evidence per relationship | Source manifest and row-level source provenance committed; Fixie/MorphoSeg row IDs pending | 60% |
-| 9. Produce integration plan and validation pipeline | Initial plan and validation stages drafted; automated validators not yet implemented | 40% |
+| 9. Produce integration plan and validation pipeline | Research-only MorphoSeg Parquet validator, Boku overlap audit, unit tests and isolated Actions workflow added; execution pending | 50% |
 | 10. Keep uncertain relationships in review queue | 3,441 MorphyNet candidate rows stored as unreviewed; 571 Boku coverage gaps stored separately | 35% |
 
 ## Completed findings
@@ -56,3 +56,15 @@
 ## Next checkpoint
 
 Complete MorphoSeg row-level parsing and cross-dataset overlap analysis before any candidate edge export. No production import is authorized by this progress report.
+
+
+## 2026-12-14: MorphoSeg row-level audit pipeline prepared
+
+- Pinned the public MorphoSeg English v7 dataset revision to `b09130939d0e3fa453e50e80617f9383a0e6fd29`, matching the three declared train/validation/test Parquet file hashes already recorded in the source manifest.
+- Confirmed the seven-column row schema: `word`, `segments`, `segment_roles`, `segment_pos`, `original_segments`, `source`, and `subcategory`. The dataset card states that sense context is stripped and historical/etymological analyses may occur; therefore segmentations cannot be treated as direct derivational edges without separate evidence.
+- Added `scripts/audit_morphoseg_boku_overlap.py`. It verifies exact SHA-256 hashes and expected row counts, parses only the declared train/validation/test splits, joins normalized word forms to Boku's `vocabulary.json`, preserves raw matched records, and isolates competing analyses for review.
+- Added unit tests for Unicode/case normalization, raw segmentation preservation, competing-analysis quarantine, and exclusion of non-Boku forms.
+- Added a separate `.github/workflows/morphoseg-dataset-integration.yml` that installs pinned `pyarrow==19.0.1`, runs the tests, downloads the exact pinned Parquet files, performs the audit, and uploads research-only outputs. It does not invoke or alter the legacy word-family workflow.
+- The unlisted `val-00000-of-00001.parquet` remains excluded. No segmentations are converted into derivation edges; no vocabulary, metadata, family membership, learner-facing data, production graph, or `main` content is changed.
+- The workflow is enabled. A new run has not yet been observed in the available Actions run listing, so Parquet row-level metrics and CI test results remain pending. Do not mark this task complete until a successful artifact is inspected.
+- Overall dataset-integration progress: 52%.

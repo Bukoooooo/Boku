@@ -379,7 +379,7 @@ def main() -> None:
     write_jsonl_gz(args.output_dir / "morphoseg_boku_case_variants.jsonl.gz", case_variants)
     write_jsonl_gz(args.output_dir / "morphoseg_boku_curated_family_segmentations.jsonl.gz", family_matched_records)
     (args.output_dir / "morphoseg_boku_curated_family_missing_forms.json").write_text(
-        json.dumps(sorted(missing_family_forms), ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(sorted(missing_family_forms), ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8"
     )
     print(json.dumps({

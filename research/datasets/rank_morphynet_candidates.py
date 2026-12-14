@@ -449,6 +449,12 @@ def build_family_group_index_from_relations(
             row["oewn_derivation_curated_family_match"] == "yes" for row in rows
         ),
         "strict_pos_matches": sum(row["oewn_pos_status"] == "match" for row in rows),
+        "strict_shortlist_eligible": sum(
+            row["oewn_derivation_curated_family_match"] == "yes"
+            and row["oewn_pos_status"] == "match"
+            and row["morphology_review_flags"] == "no_common_inflection_pattern_flag"
+            for row in rows
+        ),
         "morphology_flags_by_family_membership": dict(sorted(Counter(
             flag for row in rows for flag in row["morphology_review_flags"].split(";") if flag
         ).items())),

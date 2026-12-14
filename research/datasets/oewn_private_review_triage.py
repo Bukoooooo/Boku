@@ -397,8 +397,8 @@ def main():
     for key, value in report["dimensions"]["by_relation"].items():
         lines.append(f"- {key}: {value}")
     lines += ["", "## Prioritized private reviewer packet", ""]
-    lines += [f"- Total items: {report["priority_review_summary"]["total_items"]}"]
-    lines += [f"- {key}: {value}" for key, value in report["priority_review_summary"]["by_category"].items()]
+    lines += ["- Total items: {}".format(report["priority_review_summary"]["total_items"])]
+    lines += ["- {}: {}".format(key, value) for key, value in report["priority_review_summary"]["by_category"].items()]
     lines += ["- All decisions blank and pending: " + str(report["priority_review_summary"]["all_pending"]), ""]
     lines += ["", "## Relation schema review flags", ""]
     lines += [f"- {key}: {value}" for key, value in report["relation_schema_audit"]["review_flags"].items()] or ["- None"]

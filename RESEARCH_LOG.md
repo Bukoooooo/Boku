@@ -2144,3 +2144,7 @@ Reviewed all 163 suffix-form differences: 148 -ed/-d final-e spellings, 9 -ion/-
 ## 2026-12-14: Segmentation-depth review checkpoint
 
 Analyzed the 344 structural Boku cross-source cases: 7 underscore-encoding, 29 same-segment-count boundary/role differences, and 308 segment-count differences. Of the 308, 163 are Fixie multi-morpheme vs MorphoSeg single Base, 91 have more MorphoSeg segments, and 54 have fewer MorphoSeg segments but more than one. Detailed count pairs and examples: data/research/fixie_morphoseg_boku_segmentation_depth_review_2026-12-14.json. These are review-routing patterns, not correctness judgments.
+
+## 2026-12-14: Review-queue terminology refinement
+
+Changed the 563 non-metadata items from "true conflicts" to "non-metadata review cases" because the set includes spelling/allomorph conventions and compatible analysis-depth differences. 15 records are pure role-metadata gaps; accused and democracy have partial role labels alongside sequence/boundary differences. Updated summary field names and tests.

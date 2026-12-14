@@ -1070,3 +1070,7 @@ The CogNet v2 paper identifies UKC and PanLex as input lexical databases and sta
 ## UKC 2023 licence/provenance cross-check (2026-12-14)
 
 The LiveLanguage catalogue's English UKC Lexicon record created/updated 2023-04-17 declares CC BY-NC-SA and lists Wiktionary 2022.01, CogNet 2.1, MorphyNet 2.0, Princeton WordNet 2.1, KinDiv and UniMet as provenance. The UKC homepage says fine-grained provenance for words, concepts and relations began in October 2023. This later release is not the historical UKC snapshot used by CogNet v2 and must not be used as a proxy. The 2021 UKC source version, licence and source mapping remain unknown under LIC-15.
+
+## CogNet v2 PanLex count discrepancy (2026-12-14)
+
+The CogNet v2 paper gives about 500,000 additional PanLex words in Section 5 but about 800,000 in Section 10, without explaining the difference. This may reflect different processing stages or an editorial inconsistency; the exact PanLex contribution cannot be stated from the paper alone. Updated LIC-15, the CogNet v2 rights report and the root notices to preserve this discrepancy.

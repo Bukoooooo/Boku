@@ -44,166 +44,120 @@
   root.innerHTML='<div class="topic-grid">'+visible.map(t=>'<button type="button" class="topic-card" data-topic-id="'+t.id+'"><strong>'+window.BokuBrowseBridge.esc(t.name)+'</strong><span>'+window.BokuBrowseBridge.esc(t.description)+'</span><small>'+topicMatches(t).length+' words in dictionary · Explore →</small></button>').join('')+'</div>';
   root.querySelectorAll('[data-topic-id]').forEach(button=>button.onclick=()=>{activeTopic=button.dataset.topicId;document.getElementById('topicSearch').value='';renderTopics()});
  }
- let currentBrowsePage=0;
- let activeLetter='';
- const BROWSE_PAGE_SIZE=30;
- const alphabetNav=document.createElement('nav');
- alphabetNav.id='browseAlphabet';
- alphabetNav.className='browse-alphabet';
- alphabetNav.setAttribute('aria-label','Filter words by first letter');
- const browsePanel=document.getElementById('wordBrowsePanel');
- const searchField=document.getElementById('wordSearchField');
- // Keep the alphabet directly inside the search field, beneath its input.
- searchField.appendChild(alphabetNav);
- function browseBaseWords(){
-  const query=document.getElementById('search').value.trim().toLocaleLowerCase();
-  const filter=document.getElementById('filter').value;
-  const favs=window.BokuBrowseBridge?.favorites||new Set();
-  return allWords().filter(w=>
-   (!query||w.word.toLocaleLowerCase().includes(query))&&
-   (filter==='all'||(filter==='favorites'?favs.has(BokuWordCard.favoriteKey(w.word)):
-    (filter==='custom'?w.custom:!w.custom&&w.group===Number(filter))))
-  ).sort((a,b)=>a.word.localeCompare(b.word,'en',{sensitivity:'base'}));
- }
- function pageButtons(pageCount){
-  const pages=new Set([0,pageCount-1]);
-  for(let n=Math.max(0,currentBrowsePage-2);n<=Math.min(pageCount-1,currentBrowsePage+2);n++)pages.add(n);
-  const ordered=[...pages].sort((a,b)=>a-b);
-  let previous=-1;
-  return ordered.map(n=>{
-   const gap=n-previous>1?'<span class="page-ellipsis" aria-hidden="true">…</span>':'';
-   previous=n;
-   return gap+'<button type="button" class="page-number '+(n===currentBrowsePage?'active':'')+'" data-page="'+n+'" '+(n===currentBrowsePage?'aria-current="page"':'')+'>'+ (n+1)+'</button>';
-  }).join('');
- }
- function renderAlphabeticalBrowse(){
-  if(!browsePanel||browsePanel.classList.contains('hidden'))return;
-  const base=browseBaseWords();
-  const letterCounts=new Map();
-  base.forEach(w=>{const letter=w.word.charAt(0).toLocaleUpperCase();letterCounts.set(letter,(letterCounts.get(letter)||0)+1)});
-  if(activeLetter&&!letterCounts.has(activeLetter))activeLetter='';
-  const list=activeLetter?base.filter(w=>w.word.toLocaleUpperCase().startsWith(activeLetter)):base;
-  const pageCount=Math.max(1,Math.ceil(list.length/BROWSE_PAGE_SIZE));
-  currentBrowsePage=Math.min(Math.max(0,currentBrowsePage),pageCount-1);
-  const start=currentBrowsePage*BROWSE_PAGE_SIZE;
-  const pageItems=list.slice(start,start+BROWSE_PAGE_SIZE);
-  const query=document.getElementById('search').value.trim();
-  const filter=document.getElementById('filter').value;
-  const categoryNames={all:'All vocabulary',favorites:'Favorites',custom:'My added words',1:'Foundations',2:'Everyday',3:'Challenging',4:'Advanced',5:'Expert'};
-  document.getElementById('browseTitle').textContent=query?'Search results':(filter==='all'?'Browse all words':'Browse · '+(categoryNames[filter]||'Words'));
-  document.getElementById('wireframeCategory').value=filter;
-  alphabetNav.innerHTML='<button type="button" class="alphabet-all '+(!activeLetter?'active':'')+'" data-letter="" aria-pressed="'+(!activeLetter)+'">All</button>'+
-   alphabet.map(letter=>'<button type="button" data-letter="'+letter+'" class="'+(activeLetter===letter?'active':'')+'" '+(letterCounts.has(letter)?'':'disabled')+' aria-pressed="'+(activeLetter===letter)+'" aria-label="'+letter+', '+(letterCounts.get(letter)||0)+' words">'+letter+'</button>').join('');
-  document.getElementById('summary').textContent=list.length
-   ?'Showing '+(start+1)+'–'+Math.min(start+BROWSE_PAGE_SIZE,list.length)+' of '+list.length.toLocaleString()+' words'+(activeLetter?' beginning with '+activeLetter:'')+' · '+base.length.toLocaleString()+' match your search and filters'
-   :'No matching words found. Try another search or letter.';
-  const root=document.getElementById('wordList');
-  root.innerHTML=pageItems.map(w=>{
-   const key=normalizeWordKey(w.word);
-   const checked=window.BokuBrowseBridge.collectionSelection.has(key);
-   const safeKey=window.BokuBrowseBridge.esc(key);
-   const safeWord=window.BokuBrowseBridge.esc(w.word);
-   return '<article class="browse-selectable-word '+(checked?'is-selected':'')+'"><label class="browse-word-checkbox"><input type="checkbox" data-collection-select="'+safeKey+'" '+(checked?'checked':'')+' aria-label="Select '+safeWord+'"><span>Select</span></label><button type="button" class="browse-word-tile" data-browse-word="'+safeWord+'">'+window.BokuBrowseBridge.esc(displayWord(w.word))+'</button></article>';
-  }).join('')||'<p class="muted browse-empty">No words match this search or letter.</p>';
-  root.querySelectorAll('[data-browse-word]').forEach(button=>button.onclick=()=>openWordCard(button.dataset.browseWord,true));
 
-  const pagination=document.getElementById('wordPagination');
-  pagination.style.display='flex';
-  pagination.innerHTML='<button type="button" class="page-edge" data-page-action="first" '+(currentBrowsePage===0?'disabled':'')+' aria-label="First page">«</button>'+
-   '<button type="button" class="page-edge" data-page-action="prev" '+(currentBrowsePage===0?'disabled':'')+' aria-label="Previous page">‹</button>'+
-   '<div class="page-number-list">'+pageButtons(pageCount)+'</div>'+
-   '<label class="page-jump">Go to <input id="pageNumberInput" type="number" min="1" max="'+pageCount+'" value="'+(currentBrowsePage+1)+'" inputmode="numeric" aria-label="Go to page number"><span>of '+pageCount+'</span></label>'+
-   '<button type="button" class="page-edge" data-page-action="next" '+(currentBrowsePage>=pageCount-1?'disabled':'')+' aria-label="Next page">›</button>'+
-   '<button type="button" class="page-edge" data-page-action="last" '+(currentBrowsePage>=pageCount-1?'disabled':'')+' aria-label="Last page">»</button>';
-  updateCollectionSelection();
+ // Independent Browse renderer. It consumes the app's shared vocabulary and
+ // collection state, but owns its own DOM, filtering, paging, and compact rows.
+ let browsePage=0;
+ let activeLetter='';
+ const pageSize=50;
+ const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+ const panel=document.getElementById('wordBrowsePanel');
+ const search=document.getElementById('search');
+ const category=document.getElementById('filter');
+ const letterNav=document.getElementById('browseAlphabet');
+ const listRoot=document.getElementById('wordList');
+ const pageNav=document.getElementById('wordPagination');
+ const esc=value=>window.BokuBrowseBridge.esc(String(value??''));
+ function baseWords(){
+  const query=search.value.trim().toLocaleLowerCase();
+  const selectedCategory=category.value;
+  const favorites=window.BokuBrowseBridge.favorites||new Set();
+  return allWords().filter(word=>{
+   const spelling=String(word.word||'');
+   const matchesQuery=!query||spelling.toLocaleLowerCase().includes(query);
+   const matchesCategory=selectedCategory==='all'||
+    (selectedCategory==='favorites'?favorites.has(BokuWordCard.favoriteKey(spelling)):
+     selectedCategory==='custom'?Boolean(word.custom):!word.custom&&Number(word.group)===Number(selectedCategory));
+   return matchesQuery&&matchesCategory;
+  }).sort((a,b)=>a.word.localeCompare(b.word,'en',{sensitivity:'base'}));
  }
- const originalUpdateCollectionSelection=updateCollectionSelection;
- updateCollectionSelection=function(){
-  originalUpdateCollectionSelection();
-  document.querySelectorAll('#wordList .browse-selectable-word').forEach(row=>{
-   const input=row.querySelector('input[data-collection-select]');
-   if(!input)return;
-   const selected=window.BokuBrowseBridge.collectionSelection.has(input.dataset.collectionSelect);
-   input.checked=selected;
-   row.classList.toggle('is-selected',selected);
-  });
- };
+ function renderLetterNav(words){
+  const counts=new Map();
+  words.forEach(word=>{const letter=word.word.charAt(0).toLocaleUpperCase();counts.set(letter,(counts.get(letter)||0)+1)});
+  if(activeLetter&&!counts.has(activeLetter))activeLetter='';
+  letterNav.innerHTML='<button type="button" data-letter="" class="'+(!activeLetter?'active':'')+'" aria-pressed="'+(!activeLetter)+'">All</button>'+
+   alphabet.map(letter=>'<button type="button" data-letter="'+letter+'" '+(counts.has(letter)?'':'disabled')+' class="'+(activeLetter===letter?'active':'')+'" aria-label="'+letter+', '+(counts.get(letter)||0)+' words" aria-pressed="'+(activeLetter===letter)+'">'+letter+'</button>').join('');
+ }
+ function renderPageNavigation(pageCount){
+  const buttons=[];
+  const start=Math.max(0,Math.min(pageCount-1,browsePage)-2);
+  const end=Math.min(pageCount-1,start+4);
+  if(browsePage>0)buttons.push('<button type="button" data-browse-page="'+(browsePage-1)+'" aria-label="Previous page">‹</button>');
+  for(let page=start;page<=end;page++)buttons.push('<button type="button" data-browse-page="'+page+'" class="'+(page===browsePage?'active':'')+'" '+(page===browsePage?'aria-current="page"':'')+'>'+(page+1)+'</button>');
+  if(browsePage<pageCount-1)buttons.push('<button type="button" data-browse-page="'+(browsePage+1)+'" aria-label="Next page">›</button>');
+  pageNav.innerHTML=buttons.join('');
+  pageNav.style.display='flex';
+ }
+ function renderBrowse(){
+  if(!panel||panel.classList.contains('hidden'))return;
+  const base=baseWords();
+  renderLetterNav(base);
+  const filtered=activeLetter?base.filter(word=>word.word.toLocaleUpperCase().startsWith(activeLetter)):base;
+  const pageCount=Math.max(1,Math.ceil(filtered.length/pageSize));
+  browsePage=Math.max(0,Math.min(browsePage,pageCount-1));
+  const start=browsePage*pageSize;
+  const visible=filtered.slice(start,start+pageSize);
+  const title=search.value.trim()?'Search results':(category.value==='all'?'Browse all words':'Browse '+category.options[category.selectedIndex].text);
+  document.getElementById('browseTitle').textContent=title;
+  document.getElementById('summary').textContent=filtered.length
+   ?'Showing '+(start+1)+'–'+Math.min(start+pageSize,filtered.length)+' of '+filtered.length.toLocaleString()+' words'+(activeLetter?' beginning with '+activeLetter:'')+' · '+base.length.toLocaleString()+' match your filters'
+   :'No words match this search or filter.';
+  const selected=window.BokuBrowseBridge.collectionSelection;
+  listRoot.innerHTML=visible.map(word=>{
+   const key=normalizeWordKey(word.word);
+   const checked=selected.has(key);
+   return '<article class="browse-word-entry '+(checked?'is-selected':'')+'">'+
+    '<input type="checkbox" data-collection-select="'+esc(key)+'" '+(checked?'checked':'')+' aria-label="Select '+esc(word.word)+'">'+
+    '<button type="button" data-open-word="'+esc(word.word)+'">'+esc(displayWord(word.word))+'</button></article>';
+  }).join('')||'<p class="browse-empty" role="status">No words found. Try another search, category, or letter.</p>';
+  document.getElementById('wireframeCategory').value=category.value;
+  updateCollectionSelection();
+  renderPageNavigation(pageCount);
+ }
  const originalRender=render;
  render=function(){
   originalRender();
-  try{renderAlphabeticalBrowse()}
-  catch(error){
-   console.error("Boku compact Browse list failed to render.",error);
-   const root=document.getElementById("wordList");
-   if(root)root.innerHTML='<p class="muted browse-empty" role="status">The word list could not be displayed. Please try Browse again.</p>';
-  }
+  try{renderBrowse()}catch(error){console.error('Browse rendering error:',error);listRoot.innerHTML='<p class="browse-empty" role="status">Browse could not load the word list. Please reload Boku.</p>';}
  };
- alphabetNav.addEventListener('click',event=>{
+ letterNav.addEventListener('click',event=>{
   const button=event.target.closest('[data-letter]');
   if(!button||button.disabled)return;
   activeLetter=button.dataset.letter;
-  currentBrowsePage=0;
-  render();
+  browsePage=0;
+  renderBrowse();
  });
- document.getElementById('wordPagination').addEventListener('click',event=>{
-  const page=event.target.closest('[data-page]');
-  if(page){currentBrowsePage=Number(page.dataset.page);render();return}
-  const action=event.target.closest('[data-page-action]')?.dataset.pageAction;
-  const pageCount=Math.max(1,Math.ceil((activeLetter?browseBaseWords().filter(w=>w.word.toLocaleUpperCase().startsWith(activeLetter)):browseBaseWords()).length/BROWSE_PAGE_SIZE));
-  if(action==='first')currentBrowsePage=0;
-  if(action==='prev')currentBrowsePage=Math.max(0,currentBrowsePage-1);
-  if(action==='next')currentBrowsePage=Math.min(pageCount-1,currentBrowsePage+1);
-  if(action==='last')currentBrowsePage=pageCount-1;
-  if(action)render();
+ search.addEventListener('input',()=>{browsePage=0;activeLetter='';renderBrowse()});
+ category.addEventListener('change',()=>{browsePage=0;activeLetter='';renderBrowse()});
+ pageNav.addEventListener('click',event=>{
+  const button=event.target.closest('[data-browse-page]');
+  if(!button)return;
+  browsePage=Number(button.dataset.browsePage)||0;
+  renderBrowse();
  });
- document.getElementById('wordPagination').addEventListener('change',event=>{
-  if(event.target.id!=='pageNumberInput')return;
-  const value=Number.parseInt(event.target.value,10);
-  const pageCount=Math.max(1,Math.ceil((activeLetter?browseBaseWords().filter(w=>w.word.toLocaleUpperCase().startsWith(activeLetter)):browseBaseWords()).length/BROWSE_PAGE_SIZE));
-  currentBrowsePage=Math.min(pageCount-1,Math.max(0,(Number.isFinite(value)?value:1)-1));
-  render();
+ listRoot.addEventListener('change',event=>{
+  const checkbox=event.target.closest('[data-collection-select]');
+  if(!checkbox)return;
+  const row=checkbox.closest('.browse-word-entry');
+  if(row)row.classList.toggle('is-selected',checkbox.checked);
+  const count=window.BokuBrowseBridge.collectionSelection.size;
+  document.getElementById('collectionSelectionCount').textContent=count;
+  document.getElementById('collectionAddSelected').disabled=!count;
  });
- document.getElementById('wordPagination').addEventListener('keydown',event=>{
-  if(event.target.id==='pageNumberInput'&&event.key==='Enter'){event.preventDefault();event.target.dispatchEvent(new Event('change',{bubbles:true}))}
- });
- document.getElementById('wireframeCategory').addEventListener('change',event=>{
-  document.getElementById('filter').value=event.target.value;
-  activeLetter='';currentBrowsePage=0;render();
- });
- document.getElementById('search').addEventListener('input',()=>{currentBrowsePage=0;activeLetter=''},true);
- document.getElementById('filter').addEventListener('change',()=>{currentBrowsePage=0;activeLetter=''},true);
- document.getElementById('tabTopics').addEventListener('click',()=>document.body.classList.remove('mobile-browse-active'));
- document.getElementById('topicSearch').addEventListener('input',renderTopics);
- // The main tab handler only changes visibility; explicitly render the topic explorer.
- document.getElementById('tabTopics').addEventListener('click',showTopics);
  document.getElementById('tabBrowse').addEventListener('click',()=>{
-  currentBrowsePage=0;activeLetter='';
-  document.getElementById('search').value='';
-  document.getElementById('wireframeCategory').value=document.getElementById('filter').value;
-  document.body.classList.add('mobile-browse-active');
-  // The Browse tab must open the actual Browse view, not merely call render().
-  // render() deliberately skips a hidden Browse panel, which caused the blank list.
-  setTimeout(()=>{
-   showWordBrowse();
-   const panel=document.getElementById('wordBrowsePanel');
-   panel?.classList.remove('hidden');
-   if(panel)panel.style.display='block';
-   renderAlphabeticalBrowse();
-  },0);
+  document.body.classList.add('browse-view-active','mobile-browse-active');
+  document.getElementById('topicsSection').classList.add('hidden');
+  browsePage=0;activeLetter='';
+  requestAnimationFrame(()=>renderBrowse());
  });
- document.getElementById('tabBrowse').addEventListener('click',()=>document.getElementById('topicsSection').classList.add('hidden'));
  document.getElementById('tabWords').addEventListener('click',()=>{
-  document.body.classList.remove('mobile-browse-active');
+  document.body.classList.remove('browse-view-active','mobile-browse-active');
   document.getElementById('topicsSection').classList.add('hidden');
  });
- const originalShowMainTab=showMainTab;
- showMainTab=function(which){
-  if(which!=='words')document.body.classList.remove('mobile-browse-active');
-  return originalShowMainTab(which);
- };
  const originalShowWordHome=showWordHome;
  showWordHome=function(){
-  document.body.classList.remove('mobile-browse-active');
+  document.body.classList.remove('browse-view-active','mobile-browse-active');
   return originalShowWordHome();
  };
+ document.getElementById('tabTopics').addEventListener('click',()=>document.body.classList.remove('browse-view-active','mobile-browse-active'));
+ document.getElementById('tabReading').addEventListener('click',()=>document.body.classList.remove('browse-view-active','mobile-browse-active'));
 })();

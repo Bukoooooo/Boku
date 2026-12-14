@@ -9,6 +9,8 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from morphynet_family_queue import SOURCE_CITATION, SOURCE_LICENSE, SOURCE_NAME, SOURCE_URL
+
 LINGUABASE_SOURCE = "Linguabase vocabulary core v1.1 (November 2026)"
 LINGUABASE_LICENSE = "CC0 1.0 Universal"
 LINGUABASE_URL = "https://huggingface.co/datasets/linguabase/linguabase"

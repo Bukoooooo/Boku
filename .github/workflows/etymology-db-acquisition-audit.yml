@@ -11,6 +11,8 @@ on:
       - "research/datasets/test_audit_etymology_db.py"
       - "research/datasets/compare_etymology_morphynet_pairs.py"
       - "research/datasets/test_compare_etymology_morphynet_pairs.py"
+      - "research/datasets/build_etymology_morphynet_reconciliation.py"
+      - "research/datasets/test_build_etymology_morphynet_reconciliation.py"
       - "research/datasets/ETYMOLOGY_DB_INTEGRATION_PLAN_2026-12-14.md"
 
 permissions:
@@ -31,6 +33,7 @@ jobs:
         run: |
           python -m unittest discover -s research/datasets -p "test_audit_etymology_db.py" -v
           python -m unittest discover -s research/datasets -p "test_compare_etymology_morphynet_pairs.py" -v
+          python -m unittest discover -s research/datasets -p "test_build_etymology_morphynet_reconciliation.py" -v
       - name: Install private dataset download client
         run: python -m pip install --disable-pip-version-check huggingface_hub
       - name: Download pinned official GitHub release CSV snapshot
@@ -135,6 +138,34 @@ jobs:
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
               out.write("\n".join(lines) + "\n")
           PY
+      - name: Build Boku-anchored source reconciliation queues
+        run: |
+          MORPHYNET_SOURCE=$(cat /tmp/morphynet-path)
+          python research/datasets/build_etymology_morphynet_reconciliation.py \
+            --etymology-source /tmp/etymology.csv.gz \
+            --etymology-queue dataset-audit/etymology-db/etymology-db-english-candidate-review-queue.csv \
+            --morphynet-source "$MORPHYNET_SOURCE" \
+            --codes dataset-audit/etymology-db/wiktionary_codes.csv \
+            --output-dir dataset-audit/etymology-db
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          s = json.loads(Path("dataset-audit/etymology-db/etymology-morphynet-boku-reconciliation-summary.json").read_text(encoding="utf-8"))
+          lines = [
+              "## Boku-anchored Etymology-DB / MorphyNet reconciliation",
+              f"- Etymology-DB lexeme candidate rows: {s['etymology_db_boku_candidate_rows']:,}",
+              f"- Etymology-DB unique candidate/anchor pairs: {s['etymology_db_boku_unique_candidate_anchor_pairs']:,}",
+              f"- Etymology-DB family-candidate memberships: {s['etymology_db_boku_family_candidate_memberships']:,}",
+              f"- Etymology-DB pair status: {s['etymology_db_boku_pair_status_counts']}",
+              f"- MorphyNet Boku candidate rows: {s['morphynet_boku_candidate_rows']:,}",
+              f"- MorphyNet unique candidate/anchor pairs: {s['morphynet_boku_unique_candidate_anchor_pairs']:,}",
+              f"- MorphyNet family-candidate memberships: {s['morphynet_boku_family_candidate_memberships']:,}",
+              f"- MorphyNet pair status: {s['morphynet_boku_pair_status_counts']}",
+              "- All candidate rows remain review-only; no automatic import.",
+          ]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+              out.write("\n".join(lines) + "\n")
+          PY
       - name: Upload attributed metadata and review queue
         uses: actions/upload-artifact@v4
         with:
@@ -145,5 +176,8 @@ jobs:
             dataset-audit/etymology-db/wiktionary_codes.csv
             dataset-audit/etymology-db/source-sha256.txt
             dataset-audit/etymology-db/morphynet-pair-comparison.json
+            dataset-audit/etymology-db/etymology-morphynet-boku-reconciliation-summary.json
+            dataset-audit/etymology-db/etymology-db-lexeme-derivation-boku-crosscheck.csv
+            dataset-audit/etymology-db/morphynet-boku-lexeme-pair-crosscheck.csv
           retention-days: 14
           if-no-files-found: error

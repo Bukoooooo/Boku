@@ -189,7 +189,7 @@ if not audited_wordnet_entry_paths:
         "The structural audit lists no Open English WordNet entries-* JSON files; "
         "refusing to report a misleading zero-coverage result."
     )
-for path in wordnet_entry_paths:
+for path in audited_wordnet_entry_paths:
     obj = read_json(path)
     if not isinstance(obj, dict):
         raise SystemExit(f"Expected an entries-* JSON object in {path}.")

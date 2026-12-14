@@ -1,0 +1,63 @@
+# MorphyNet family candidate queue — research specification
+
+## Purpose
+
+Create a reproducible, review-only queue of derivational relations that may extend Boku's existing vocabulary or curated word families. This is not an import pipeline and must never modify `vocabulary.json`, `word-families.json`, or the deployed site.
+
+## Source format
+
+The official English MorphyNet derivational file is headerless six-column TSV:
+
+1. source word
+2. target word
+3. source part of speech
+4. target part of speech
+5. morpheme
+6. affix type (`prefix` or `suffix`)
+
+The source-to-target direction and original POS labels must be preserved exactly. Do not infer POS or silently map the source tags.
+
+## Candidate rule
+
+For each source relation, compare both endpoints against the union of Boku's existing vocabulary and curated family words. If exactly one endpoint is known, the other endpoint becomes a review candidate. Keep the source relation intact and record which endpoint anchored the candidate. Relations with neither endpoint known do not enter this focused expansion queue. Existing pairs are not duplicated.
+
+Multiword candidates remain visible but are explicitly marked for manual review. Malformed rows, self-relations, and unknown affix types are counted and excluded. No stemming, spelling repair, POS conversion, sense inference, or relation transitive closure is performed.
+
+## Required review gates
+
+A candidate may not enter a Boku family automatically. Reviewers must check:
+
+- Is the target a valid English lexical item and suitable for the intended learner audience?
+- Is the source-target relation genuinely derivational, rather than inflectional, merely etymological, or a spelling coincidence?
+- Are source and target POS labels plausible and preserved?
+- Does the affix analysis fit the actual spelling, including orthographic alternations?
+- Does the candidate belong to the same useful synchronic word family for Boku's learning goals?
+- Is it already present under capitalization, spelling variant, or another family?
+- Are sense, register, frequency, and learner suitability acceptable?
+- Are CC BY-SA 3.0 attribution and share-alike requirements satisfied for any redistributed adapted records?
+
+## Provenance and non-independence
+
+- Primary relation source: MorphyNet English derivational v1, extracted from English Wiktionary, CC BY-SA 3.0.
+- Cite Batsuren, Bella, and Giunchiglia (2021), SIGMORPHON: https://aclanthology.org/2021.sigmorphon-1.5/
+- UniMorph English derivations are nearly identical to MorphyNet in the audited mirror: 222,638 shared directed pairs, one MorphyNet-only pair, and zero UniMorph-only pairs. Never count them as independent corroboration.
+- Fixie's segmentation lexicon is derived from MorphyNet. It may help inspect segmentation, but it is not an independent vote.
+- MorphoSeg is also Wiktionary-derived and is not an independent confirmation without record-level provenance review.
+- Linguabase relatives include broad etymological kin and are discovery-only until relation type and POS are verified.
+
+## Outputs
+
+The script `morphynet_family_queue.py` writes:
+- a CSV review queue with original six source fields, candidate endpoint, known anchor, direction, review status, source name, license, URL, citation, and lineage warning;
+- a JSON summary with aggregate counts and safety limitations.
+
+The output is research-only. Do not upload raw queue rows to public artifacts until the repository's redistribution and attribution treatment has been explicitly checked. The script does not touch production files.
+
+## Next research stages
+
+1. Run the queue generator against the pinned private-mirror MorphyNet TSV.
+2. Report aggregate candidate counts by POS transition, affix type, and status without exposing raw source rows in public logs.
+3. Deduplicate exact relation records while retaining alternative analyses and source line IDs.
+4. Add an explicit human-review schema for accepted, rejected, ambiguous, and deferred candidates.
+5. Compare accepted candidates against Linguabase only as a discovery signal, and against OEWN only for sense/POS context, not as derivational proof.
+6. Only after review and licensing approval, prepare a separate proposed Boku family patch for human approval.

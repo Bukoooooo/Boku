@@ -22,14 +22,26 @@ def norm(value: str | None) -> str:
     return re.sub(r"\s+", " ", (value or "").strip().casefold())
 
 
-def rank_candidates(index_path: Path, core_metadata: dict[str, dict], oewn_words: set[str], output_path: Path) -> dict:
+def rank_candidates(index_path: Path, core_metadata: dict[str, dict], oewn_pos_map: dict[str, set[str]], output_path: Path) -> dict:
     rows = []
     with index_path.open(encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
             word = norm(row.get("candidate_word"))
             metadata = core_metadata.get(word)
             in_core = metadata is not None
-            in_oewn = word in oewn_words
+            oewn_pos = oewn_pos_map.get(word, set())
+            in_oewn = word in oewn_pos_map
+            candidate_pos = {x for x in row.get("candidate_pos_values", "").split(";") if x}
+            pos_map = {"N": {"n"}, "V": {"v"}, "J": {"a", "s"}, "R": {"r"}}
+            expected_oewn_pos = set().union(*(pos_map.get(pos, set()) for pos in candidate_pos)) if candidate_pos else set()
+            if not in_oewn:
+                oewn_pos_status = "no_oewn_headword"
+            elif not expected_oewn_pos:
+                oewn_pos_status = "not_comparable"
+            elif expected_oewn_pos.intersection(oewn_pos):
+                oewn_pos_status = "match"
+            else:
+                oewn_pos_status = "mismatch"
             status = row["review_status"]
             anchor_types = {x for x in row.get("anchor_statuses", "").split(";") if x}
             has_curated_family_anchor = "curated_family_anchor" in anchor_types
@@ -52,6 +64,8 @@ def rank_candidates(index_path: Path, core_metadata: dict[str, dict], oewn_words
             row.update({
                 "linguabase_core_match": "yes" if in_core else "no",
                 "oewn_headword_match": "yes" if in_oewn else "no",
+                "oewn_pos_values": ";".join(sorted(oewn_pos)),
+                "oewn_pos_status": oewn_pos_status,
                 "oewn_source": OEWN_SOURCE,
                 "oewn_license": OEWN_LICENSE,
                 "oewn_url": OEWN_URL,
@@ -104,6 +118,7 @@ def rank_candidates(index_path: Path, core_metadata: dict[str, dict], oewn_words
         "linguabase_core_match_pct": round(100 * core_matches / len(rows), 2) if rows else 0,
         "oewn_headword_matches": oewn_matches,
         "oewn_headword_match_pct": round(100 * oewn_matches / len(rows), 2) if rows else 0,
+        "oewn_pos_status_counts": dict(sorted(Counter(row["oewn_pos_status"] for row in rows).items())),
         "oewn_matches_by_priority_band": dict(sorted(oewn_by_band.items())),
         "priority_band_counts": dict(sorted(bands.items())),
         "priority_policy": {
@@ -134,17 +149,30 @@ def rank_candidates(index_path: Path, core_metadata: dict[str, dict], oewn_words
     }
 
 
-def load_oewn_words(directory: Path) -> set[str]:
-    words = set()
+def load_oewn_pos_map(directory: Path) -> dict[str, set[str]]:
+    pos_map: dict[str, set[str]] = {}
     files = sorted(directory.glob("entries-*.json"))
     if not files:
         raise SystemExit(f"No Open English WordNet entries-*.json files found in {directory}")
+    valid_pos = {"n", "v", "a", "s", "r"}
     for path in files:
         with path.open(encoding="utf-8") as handle:
             data = json.load(handle)
-        if isinstance(data, dict):
-            words.update(norm(word) for word in data if norm(word))
-    return words
+        if not isinstance(data, dict):
+            continue
+        for lemma, buckets in data.items():
+            word = norm(lemma)
+            if not word or not isinstance(buckets, dict):
+                continue
+            for pos in buckets:
+                pos_key = str(pos).casefold()
+                if pos_key in valid_pos:
+                    pos_map.setdefault(word, set()).add(pos_key)
+    return pos_map
+
+
+def load_oewn_words(directory: Path) -> set[str]:
+    return set(load_oewn_pos_map(directory))
 
 
 def inspect_oewn_schema(directory: Path) -> dict:
@@ -215,10 +243,10 @@ def main() -> None:
                 "is_mwe": is_mwe,
                 "n_words": n_words,
             }
-    oewn_words = load_oewn_words(args.oewn_dir)
-    summary = rank_candidates(args.index, core_metadata, oewn_words, args.output)
+    oewn_pos_map = load_oewn_pos_map(args.oewn_dir)
+    summary = rank_candidates(args.index, core_metadata, oewn_pos_map, args.output)
     summary["linguabase_core_unique_words"] = len(core_metadata)
-    summary["oewn_unique_headwords"] = len(oewn_words)
+    summary["oewn_unique_headwords"] = len(oewn_pos_map)
     summary["oewn_schema_inspection"] = inspect_oewn_schema(args.oewn_dir)
     args.summary.parent.mkdir(parents=True, exist_ok=True)
     args.summary.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

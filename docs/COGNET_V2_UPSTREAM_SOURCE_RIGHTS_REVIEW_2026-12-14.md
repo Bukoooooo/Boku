@@ -147,3 +147,26 @@ The archived Etymological Wordnet 2013 package is commonly identified by seconda
 Primary research evidence: Batsuren et al., *A large and evolving cognate database*, especially Sections 6 and 10, https://link.springer.com/article/10.1007/s10579-021-09544-6. EWN's own paper describes its source as Wiktionary: de Melo, *Etymological Wordnet: Tracing the History of Words*, https://aclanthology.org/L14-1063/. The candidate 2013 archive is https://archive.org/download/etymwn-20130208/etymwn-20130208.zip.
 
 No licence status changed. No source partition was cleared, and no production data changed.
+
+
+## Version-specific Wikimedia licence history for CogNet's Wiktionary inputs (2026-12-14)
+
+The current Wiktionary copyright page displays CC BY-SA 4.0, but this must not be projected backwards onto the historical inputs described by the 2021 CogNet paper or the 2013 Etymological Wordnet source. The official Wikimedia and Creative Commons transition announcements establish the relevant timeline:
+
+- Wikimedia projects moved from CC BY-SA 3.0 to CC BY-SA 4.0 effective 29 June 2023 for newly submitted/edited material.
+- The transition guidance says older revisions remain available under CC BY-SA 3.0; new edits after the transition use CC BY-SA 4.0. Wikimedia's legal note explains that the 3.0 licence permits adaptations to be distributed under a later version with the same licence elements.
+- The CogNet v2 paper was published in 2021, and it describes EWN as mined from the 2013 English Wiktionary version. Those source dates predate the 2023 transition. The default Wikimedia text licence applicable at those times was CC BY-SA 3.0 Unported (with the historical GFDL dual-licensing framework), not today's blanket display of CC BY-SA 4.0.
+
+**What this changes:** the version-specific source analysis should not label CogNet's 2013/2021 Wiktionary inputs as CC BY-SA 4.0 solely because the current Wiktionary policy page displays 4.0. For historical revisions, CC BY-SA 3.0 is the stronger baseline hypothesis. This is not a verified licence for every individual page or source item: external material, per-entry notices, exact dump dates, and exact revision histories still need checking. The 2013 EWN archive's own licence/readme also remains unverified directly.
+
+The distinction matters because CC BY-SA 3.0's adaptation rule permits the same licence, a later version with the same licence elements, or a jurisdiction licence with the same elements. CC BY-NC-SA 4.0 adds a NonCommercial element and is not simply the later version of BY-SA with the same elements. Whether CogNet's use is an adaptation, a collection, protected database extraction, or only use of underlying facts remains a qualified legal question. Do not infer incompatibility or clearance from this timeline alone.
+
+Sources:
+- Creative Commons announcement of the Wikimedia transition, 29 June 2023: https://creativecommons.org/2023/06/29/wikipedia-moves-to-cc-4-0-licenses/
+- Wikimedia Foundation announcement and transition explanation: https://diff.wikimedia.org/2023/06/29/stepping-into-the-future-wikimedia-projects-transition-to-creative-commons-4-0-license/
+- Wikimedia FAQ explaining old revisions remain under 3.0 and new additions use 4.0: https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/FAQ/en
+- Wikimedia legal note describing the 2009 move to CC BY-SA 3.0 and the 2023 proposed transition: https://meta.wikimedia.org/wiki/Terms_of_use/Creative_Commons_4.0/Legal_note/en
+- CC BY-SA 3.0 legal code, section 4(b): https://creativecommons.org/licenses/by-sa/3.0/legalcode.en
+- CogNet v2 paper: https://link.springer.com/article/10.1007/s10579-021-09544-6
+
+No source licence has been upgraded or downgraded in Boku's manifest. The CogNet/PanLex NC-SA and source-chain questions remain open.

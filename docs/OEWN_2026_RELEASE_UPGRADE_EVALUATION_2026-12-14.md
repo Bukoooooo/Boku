@@ -206,3 +206,16 @@ The official repository's `WNDB_License.txt` was compared at the exact 2025 and 
 - 2026 tag: `Open English Wordnet 2026 Copyright 2026 by the Open English Wordnet team.`
 
 Both versions retain the CC BY 4.0 declaration and the Princeton WordNet 3.1 / Copyright 2011 notice and disclaimer. This is a source-notice comparison, not a legal conclusion. The pinned 2025 mirror's attribution package must preserve the exact 2025-era notice; do not silently rewrite its copyright year to 2025. The source-license register and regression test now record this exact notice evidence. OEWN remains `review_required`.
+
+
+## Hash-only Boku migration review queue prepared (2026-12-14)
+
+The comparison workflow now emits a separate review queue with only deterministic locator hashes, record hashes, structural changed-field paths, source release pins and blank review statuses. It contains no lexical forms, raw synset IDs or source payloads.
+
+Successful build: [workflow 49231867561](https://github.com/Bukoooooo/Boku/actions/runs/49231867561), artifact ID `16725766471`:
+- 251 entry-record review rows.
+- 1,081 Boku-linked synset-record review rows (including records present in only one release).
+- 32 synset-link-set review rows.
+- Every row remains `needs_review`.
+
+The artifact contains `boku-2026-impact-review-queue.json` plus the aggregate comparison report. The locator hashes are stable cross-reference keys, not anonymization or approval. This completes technical handoff preparation for a future human comparison; it does not decide whether the 2026 changes are better, suitable, or safe to import. Keep the 2025 baseline and do not change production.

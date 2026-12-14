@@ -10,6 +10,7 @@ on:
       - "tests/test_audit_morphoseg_boku_overlap.py"
       - ".github/workflows/morphoseg-dataset-integration.yml"
       - "vocabulary.json"
+      - "word-families.json"
 
 permissions:
   contents: read

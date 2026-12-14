@@ -67,7 +67,7 @@ def build_queue(source: Path, known_words: set[str], family_words: set[str], out
             "morpheme", "affix_type", "candidate_word", "known_anchor",
             "relation_direction", "review_status", "source_name",
             "source_license", "source_url", "source_citation",
-            "lineage_warning",
+            "anchor_status", "lineage_warning",
         ]
         writer = csv.DictWriter(dst, fieldnames=fields)
         writer.writeheader()
@@ -117,6 +117,7 @@ def build_queue(source: Path, known_words: set[str], family_words: set[str], out
                     "affix_type": affix_type,
                     "candidate_word": candidate,
                     "known_anchor": anchor,
+                    "anchor_status": "curated_family_anchor" if norm(anchor) in family_words else "vocabulary_only_anchor",
                     "relation_direction": direction,
                     "review_status": status,
                     "source_name": SOURCE_NAME,
@@ -150,6 +151,7 @@ def build_candidate_index(queue_path: Path, index_path: Path) -> dict:
                 "affix_types": set(),
                 "directions": set(),
                 "anchors": set(),
+                "anchor_statuses": set(),
                 "relation_count": 0,
             })
             item["statuses"].add(row["review_status"])
@@ -158,11 +160,12 @@ def build_candidate_index(queue_path: Path, index_path: Path) -> dict:
             item["affix_types"].add(row["affix_type"])
             item["directions"].add(row["relation_direction"])
             item["anchors"].add(row["known_anchor"])
+            item["anchor_statuses"].add(row.get("anchor_status", "unknown_anchor_status"))
             item["relation_count"] += 1
     fields = [
         "candidate_word", "review_status", "relation_count", "known_anchor_count",
         "source_pos_values", "target_pos_values", "affix_types", "relation_directions",
-        "source_name", "source_license", "source_url", "source_citation",
+        "anchor_statuses", "source_name", "source_license", "source_url", "source_citation",
     ]
     index_path.parent.mkdir(parents=True, exist_ok=True)
     with index_path.open("w", encoding="utf-8", newline="") as handle:
@@ -185,6 +188,7 @@ def build_candidate_index(queue_path: Path, index_path: Path) -> dict:
                 "target_pos_values": ";".join(sorted(item["target_pos"])),
                 "affix_types": ";".join(sorted(item["affix_types"])),
                 "relation_directions": ";".join(sorted(item["directions"])),
+                "anchor_statuses": ";".join(sorted(item["anchor_statuses"])),
                 "source_name": SOURCE_NAME,
                 "source_license": SOURCE_LICENSE,
                 "source_url": SOURCE_URL,
@@ -199,9 +203,14 @@ def build_candidate_index(queue_path: Path, index_path: Path) -> dict:
         else:
             status = "new_vocabulary_candidate_review"
         unique_counts[status] += 1
+    anchor_type_counts = Counter()
+    for item in grouped.values():
+        for anchor_status in item["anchor_statuses"]:
+            anchor_type_counts[anchor_status] += 1
     return {
         "unique_candidate_words": len(grouped),
         "unique_candidates_by_status": dict(sorted(unique_counts.items())),
+        "unique_candidates_by_anchor_type": dict(sorted(anchor_type_counts.items())),
     }
 
 

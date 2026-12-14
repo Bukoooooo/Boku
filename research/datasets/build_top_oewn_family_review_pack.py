@@ -47,6 +47,9 @@ def build_pack(evidence_path: Path, output_path: Path, summary_path: Path) -> di
         "template_rows": len(selected),
         "source_counts": dict(sorted(source_counts.items())),
         "unique_curated_family_bases": len(family_bases),
+        "rows_with_linguabase_core_match": sum(
+            row.get("linguabase_core_match") == "yes" for row in selected
+        ),
         "priority_band_counts": dict(sorted(Counter(
             row.get("oewn_evidence_priority_band", "") for row in selected
         ).items())),

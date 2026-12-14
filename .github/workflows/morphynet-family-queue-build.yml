@@ -1,0 +1,79 @@
+name: Build MorphyNet family review queue
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/morphynet_family_queue.py"
+      - "research/datasets/MORPHYNET_FAMILY_QUEUE_SPEC_2026-12-14.md"
+      - "vocabulary.json"
+      - "word-families.json"
+      - ".github/workflows/morphynet-family-queue-build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-review-queue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/dataset-integration-2026-12-12
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install private dataset download client
+        run: python -m pip install --disable-pip-version-check huggingface_hub
+      - name: Download pinned MorphyNet source and build review queue
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os
+          from huggingface_hub import hf_hub_download
+          source = hf_hub_download(
+              repo_id="Gwizdo/Boku-Datasets",
+              repo_type="dataset",
+              filename="MorphyNet/MorphyNet/eng.derivational.v1.tsv",
+              revision="7251b0194967b607fb8126efce2d09b7c068e7ca",
+              token=os.environ["HF_TOKEN"],
+          )
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+              env.write(f"MORPHYNET_SOURCE={source}\n")
+          PY
+          python research/datasets/morphynet_family_queue.py --source "$MORPHYNET_SOURCE"
+      - name: Publish aggregate summary to job log
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          summary = json.loads(Path("dataset-audit/morphynet-family-review-summary.json").read_text(encoding="utf-8"))
+          counts = summary["counts"]
+          lines = [
+              "## MorphyNet family review queue",
+              "",
+              f"- Candidate review rows: {counts.get('candidate_rows', 0):,}",
+              f"- New vocabulary candidates: {counts.get('new_vocabulary_candidate_review', 0):,}",
+              f"- Existing vocabulary family-link candidates: {counts.get('already_in_vocabulary_family_review', 0):,}",
+              f"- Multiword manual-review candidates: {counts.get('manual_review_multiword', 0):,}",
+              f"- Malformed source rows: {counts.get('malformed_rows', 0):,}",
+              "- Automatic import: disabled",
+              "- Production files modified: no",
+              "",
+              "The full attributed review queue is retained in the workflow artifact, not printed in logs.",
+          ]
+          with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+              out.write("\n".join(lines) + "\n")
+          PY
+      - name: Upload attributed review queue
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-morphynet-family-review-queue
+          path: |
+            dataset-audit/morphynet-family-review-queue.csv
+            dataset-audit/morphynet-family-review-summary.json
+          retention-days: 14
+          if-no-files-found: error

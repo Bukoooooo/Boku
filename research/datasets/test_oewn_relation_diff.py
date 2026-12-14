@@ -27,7 +27,7 @@ class RelationGraphTests(unittest.TestCase):
         graph=extract_graphs({},{"a":{"hypernym":["b","b"]}})
         self.assertEqual(len(graph["synset"]["edges"]),1)
     def test_non_relation_fields_are_excluded(self):
-        graph=extract_graphs({},{"a":{"members":["b"],"definition":["gloss"],"wikidata":["Q1"],"hypernym":["b"]}})
+        graph=extract_graphs({},{"a":{"members":["b"],"definition":["gloss"],"wikidata":["Q1"],"sent":["template"],"subcat":["frame"],"hypernym":["b"]}})
         self.assertEqual(len(graph["synset"]["edges"]),1)
     def test_invalid_relation_target_is_reported(self):
         graph=extract_graphs({},{"a":{"hypernym":["b",None]}})

@@ -31,19 +31,18 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
-          python - <<'PY'
+          MORPHYNET_SOURCE=$(python - <<'PY'
           import os
           from huggingface_hub import hf_hub_download
-          source = hf_hub_download(
+          print(hf_hub_download(
               repo_id="Gwizdo/Boku-Datasets",
               repo_type="dataset",
               filename="MorphyNet/MorphyNet/eng.derivational.v1.tsv",
               revision="7251b0194967b607fb8126efce2d09b7c068e7ca",
               token=os.environ["HF_TOKEN"],
-          )
-          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
-              env.write(f"MORPHYNET_SOURCE={source}\n")
+          ))
           PY
+          )
           python research/datasets/morphynet_family_queue.py --source "$MORPHYNET_SOURCE"
       - name: Publish aggregate summary to job log
         run: |

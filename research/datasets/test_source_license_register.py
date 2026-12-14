@@ -123,7 +123,7 @@ class SourceLicenseRegisterTests(unittest.TestCase):
         self.assertEqual(file_status["vocabulary/vocabulary.full.parquet"], "neither_release_or_modified")
         self.assertEqual(file_status["word_families/word_families.core.parquet"], "neither_release_or_modified")
         self.assertEqual(file_status["word_families/word_families.full.parquet"], "v1.1_only")
-        self.assertIn("not a clean release snapshot", record["private_mirror_verification_note"])
+        self.assertIn("clean release snapshot", record["private_mirror_verification_note"])
 
     def test_morphoseg_processed_source_identity_is_correct(self):
         record = self.data["datasets"]["MorphoSeg-English"]

@@ -361,7 +361,7 @@ def main() -> None:
     )
     summary = rank_candidates(
         args.index, core_metadata, oewn_pos_map,
-        {word for word in []} | _matched_candidate_words(args.relation_queue, derivation_pairs),
+        _matched_candidate_words(args.relation_queue, derivation_pairs),
         args.output,
     )
     summary["oewn_derivation_source_counts"] = derivation_source_counts

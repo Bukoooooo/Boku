@@ -79,6 +79,40 @@ def compare_exemplifies_target_synsets(rows):
         "interpretation": "Matching uses the 2025 removed target sense's associated synset ID against the 2026 added target synset ID; counts are source-sense-level, not a judgment that a relation is semantically correct.",
     }
 
+def audit_inverse_pair_consistency(rows):
+    specs = {
+        "hypernym_hyponym": {"hypernym", "hyponym"},
+        "entails_inverse": {"entails", "is_entailed_by"},
+        "exemplifies_inverse": {"exemplifies", "is_exemplified_by"},
+        "domain_topic_inverse": {"domain_topic", "has_domain_topic"},
+    }
+    result = {}
+    for label, relations in specs.items():
+        grouped = {}
+        for row in rows:
+            relation = row.get("relation_type")
+            if relation not in relations:
+                continue
+            source = (row.get("source") or {}).get("record_id")
+            target = (row.get("target") or {}).get("record_id")
+            if not isinstance(source, str) or not isinstance(target, str):
+                continue
+            if relation in {"hyponym", "is_entailed_by", "is_exemplified_by", "has_domain_topic"}:
+                pair = (target, source)
+            else:
+                pair = (source, target)
+            key = (row.get("change"), pair)
+            grouped.setdefault(key, set()).add(relation)
+        counts = Counter()
+        for (change, _pair), seen in grouped.items():
+            counts[change + "|unique_semantic_pairs"] += 1
+            if len(seen) == 2:
+                counts[change + "|both_inverse_directions_present"] += 1
+            else:
+                counts[change + "|one_direction_only"] += 1
+        result[label] = dict(sorted(counts.items()))
+    return result
+
 def build_triage(queue):
     rows = queue.get("review_rows", [])
     dimensions = {
@@ -142,6 +176,7 @@ def build_triage(queue):
         },
         "coverage": dict(coverage),
         "exemplifies_target_migration": compare_exemplifies_target_synsets(rows),
+        "inverse_pair_consistency": audit_inverse_pair_consistency(rows),
         "dimensions": {name: dict(sorted(counter.items())) for name, counter in dimensions.items()},
         "data_quality_flags": dict(sorted(invalid.items())),
         "privacy": {
@@ -187,6 +222,10 @@ def main():
         lines.append(f"- {key}: {value}")
     lines += ["", "## Exemplifies target migration", ""]
     lines += [f"- {key}: {value}" for key, value in report["exemplifies_target_migration"].items()]
+    lines += ["", "## Inverse-pair consistency", ""]
+    for relation, values in report["inverse_pair_consistency"].items():
+        lines.append(f"- {relation}")
+        lines.extend(f"  - {key}: {value}" for key, value in values.items())
     lines += ["", "## By relation and change"]
     for key, value in report["dimensions"]["by_relation_change"].items():
         lines.append(f"- {key}: {value}")

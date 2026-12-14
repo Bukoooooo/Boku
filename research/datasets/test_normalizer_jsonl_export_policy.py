@@ -59,7 +59,7 @@ class JsonlExportPolicyTests(unittest.TestCase):
         self.assertFalse(aggregate_fingerprint_allowed("unimorph", "derivation"))
         self.assertTrue(aggregate_fingerprint_allowed("unimorph", "inflection"))
         self.assertFalse(aggregate_fingerprint_allowed("linguabase", "family_candidate"))
-        self.assertTrue(aggregate_fingerprint_allowed("open_english_wordnet", "semantic_relation"))
+        self.assertFalse(aggregate_fingerprint_allowed("open_english_wordnet", "semantic_relation"))
 
     def test_cognet_fingerprint_block_has_stable_aggregate_reason(self):
         for dataset_id in ("morphynet", "unimorph"):
@@ -75,6 +75,10 @@ class JsonlExportPolicyTests(unittest.TestCase):
         self.assertEqual(
             aggregate_fingerprint_block_reason("unknown_dataset", "derivation"),
             "source_or_assertion_kind_not_allowlisted",
+        )
+        self.assertEqual(
+            aggregate_fingerprint_block_reason("open_english_wordnet", "semantic_relation"),
+            "oewn_redistribution_review_required",
         )
 
     def test_cognet_tainted_derivations_are_local_research_only(self):

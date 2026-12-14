@@ -64,7 +64,7 @@ class FamilyReviewDefinitionEnrichmentTests(unittest.TestCase):
                 encoding="utf-8",
             )
             definitions = load_oewn_definitions(oewn)
-            self.assertEqual(len(definitions["act"]), 2)
+            self.assertEqual(len(definitions["act"]), 3)
 
             shortlist = root / "shortlist.csv"
             with shortlist.open("w", encoding="utf-8", newline="") as handle:

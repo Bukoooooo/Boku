@@ -185,3 +185,10 @@ The full paper says that MorphyNet's data and source code of the Wiktionary extr
 The paper's English derivation count is 200,365 in its 2021 Table 3. Boku's current inspected file snapshot has 225,131 data rows. These counts refer to different snapshots/contexts and are not reconciled by this evidence. The paper reports a 3% English derivation increase from enrichment, but no row-level enriched partition has been recovered.
 
 **Action:** retain separate evidence requests for WiktConv source recovery, the CogNet enrichment implementation, exact CogNet snapshot/build inputs, and row-level source/enriched partition. Do not conflate the paper's 2021 count with the later Boku-inspected file. LIC-07 remains open; no rights status changes.
+
+
+## LIC-07 decisive public-source availability evidence: WiktConv deletion issue (2026-12-14)
+
+MorphyNet issue #8 (“WiktConv deleted”) was opened on 2024-09-20, explicitly reporting deletion of the paper-cited extractor repository. The issue was closed by repository owner Khuyagbaatar Batsuren on 2024-09-30. The owner's only comment says that some of the code can be shared privately by email. This confirms the WiktConv repository was no longer publicly available by that date and provides a maintainer-confirmed private-sharing route. It does not establish the reason for deletion, the scope of code available, or whether it includes the CogNet enrichment/build implementation. Private sharing is not a public licence or redistribution grant.
+
+**Action:** prepare, but do not send without owner authorization, a request for (1) the exact WiktConv snapshot/version and licence/redistribution terms, (2) separate derivation-enrichment code using CogNet, (3) full generation/build scripts and dependency pins, (4) the exact CogNet snapshot/hash used, and (5) a reproducible source-only versus enriched row partition for English. No contact has been made. LIC-07 and LIC-15 remain open; no rights status changes.

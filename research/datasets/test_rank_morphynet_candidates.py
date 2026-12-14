@@ -63,6 +63,25 @@ class CandidateRankingTests(unittest.TestCase):
             self.assertEqual(mapping, {"apple": {"n", "a"}})
             self.assertEqual(load_oewn_words(root), {"apple"})
 
+    def test_oewn_pos_partial_match_is_not_reported_as_full_match(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "index.csv"
+            source.write_text(
+                "candidate_word,review_status,relation_count,source_pos_values,target_pos_values,candidate_pos_values,anchor_statuses\\n"
+                "adaptable,new_vocabulary_candidate_review,1,J,N,N;J,vocabulary_only_anchor\\n",
+                encoding="utf-8",
+            )
+            output = root / "ranked.csv"
+            summary = rank_candidates(
+                source, {}, {"adaptable": {"n"}},
+                {}, output,
+            )
+            with output.open(encoding="utf-8", newline="") as handle:
+                rows = list(csv.DictReader(handle))
+            self.assertEqual(rows[0]["oewn_pos_status"], "partial_match")
+            self.assertEqual(summary["oewn_pos_status_counts"]["partial_match"], 1)
+
     def test_family_anchor_evidence_precedes_broad_discovery_signals(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

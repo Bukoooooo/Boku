@@ -165,6 +165,50 @@ def relation_source_overlap(before_entries,after_entries,relation,words=None):
       "sample_changed_source_locator_hashes":[_hash(x) for x in sorted(changed)[:20]],
     }
 
+def build_boku_edge_review_queue(words,before_entries,after_entries,before_graph,after_graph):
+    sense_terms=defaultdict(set); synset_terms=defaultdict(set)
+    for entries in (before_entries,after_entries):
+        for lemma,buckets in entries.items():
+            normalized=" ".join(str(lemma).replace("_"," ").casefold().split())
+            if normalized not in words or not isinstance(buckets,dict): continue
+            term_hash=_hash(normalized)
+            for entry in buckets.values():
+                if not isinstance(entry,dict): continue
+                for sense in entry.get("sense",[]) or []:
+                    if not isinstance(sense,dict): continue
+                    sid=sense.get("id"); synset=sense.get("synset")
+                    if isinstance(sid,str): sense_terms[sid].add(term_hash)
+                    if isinstance(synset,str): synset_terms[synset].add(term_hash)
+    rows=[]
+    for level,term_map in (("synset",synset_terms),("sense",sense_terms)):
+        before=before_graph[level]["edges"]; after=after_graph[level]["edges"]
+        for status,edges in (("removed",before-after),("added",after-before)):
+            for source,relation,target in edges:
+                affected=term_map.get(source,set())|term_map.get(target,set())
+                if not affected: continue
+                edge_payload="|".join((level,source,relation,target))
+                rows.append({
+                  "graph_level":level,"change":status,"relation_type":relation,
+                  "edge_locator_sha256":_hash(edge_payload),
+                  "source_locator_sha256":_hash(source),
+                  "target_locator_sha256":_hash(target),
+                  "affected_boku_term_locator_sha256s":sorted(affected),
+                  "review_status":"needs_review",
+                })
+    rows.sort(key=lambda row:(row["graph_level"],row["change"],row["relation_type"],row["edge_locator_sha256"]))
+    return {
+      "policy":"hash_only_no_words_or_raw_record_identifiers",
+      "review_rows":rows,
+      "summary":{
+        "total_review_rows":len(rows),
+        "removed_rows":sum(r["change"]=="removed" for r in rows),
+        "added_rows":sum(r["change"]=="added" for r in rows),
+        "synset_rows":sum(r["graph_level"]=="synset" for r in rows),
+        "sense_rows":sum(r["graph_level"]=="sense" for r in rows),
+        "all_rows_need_review":all(r["review_status"]=="needs_review" for r in rows),
+      }
+    }
+
 def summarize_boku_scope(words, before_entries, after_entries, before_graph, after_graph):
     def linked(entries):
         result=set()

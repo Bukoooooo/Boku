@@ -112,3 +112,5 @@ The latest artifact adds Linguabase core v1.1 metadata to the 221-row evidence p
 This is a weak editorial/familiarity signal, not a correctness or learner-level label. A core match does not prove a word is common, standard, derivational, or suitable; absence from core does not prove a word is invalid. Preserve the CC0 1.0 source attribution and version metadata.
 
 The enriched 221-row file is `source-only-family-review-evidence-with-linguabase.csv`; the focused 32-row pack also carries the same metadata.
+
+The 65 Etymology-DB-only curated-family leads are analyzed separately in [docs/ETYMOLOGY_DB_ONLY_FAMILY_LEADS_TRIAGE_2026-12-14.md](../../docs/ETYMOLOGY_DB_ONLY_FAMILY_LEADS_TRIAGE_2026-12-14.md). Only 7 match Linguabase core, 3 have OEWN headwords, and none have a direct OEWN derivation-pair match; keep them deferred pending POS and lexical verification.

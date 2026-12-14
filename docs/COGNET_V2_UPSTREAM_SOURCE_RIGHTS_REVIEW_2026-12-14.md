@@ -314,3 +314,12 @@ A public issue in the MorphyNet repository resolves the uncertainty around the u
 This is stronger than the prior 404-only observation. Do not describe the cause of deletion as known. Do not contact the maintainer or request private code without the user's explicit authorization. The appropriate next action is to prepare a precise, limited request for the exact WiktConv source snapshot/version and separate CogNet enrichment/build scripts, asking for licence and redistribution conditions, but leave sending it to the user.
 
 The issue response does not change the upstream licence assessment or prove that private code can be redistributed. LIC-07 and LIC-15 remain open; no rights status changes.
+
+
+## WiktConv recovery-path verification (2026-12-14)
+
+Follow-up checks were made against the MorphyNet issue record and public GitHub discovery endpoints. The maintainer's response on issue #8 is dated 2024-09-30 and offers to share "some of the codes privately" by email. The issue itself was opened on 2024-09-20 and explicitly says the project source repository had been deleted. The public WiktConv repository endpoint currently returns 404; a GitHub repository search for WiktConv returned no current public repository result. No recovered fork, archive, or replacement repository was identified in this pass. The MorphyNet repository's public releases endpoint returned an empty list, so there is no GitHub release asset there to recover as an alternate build package.
+
+These negative discovery results are bounded to the public GitHub search and endpoints checked on 2026-12-14. They do not rule out forks not indexed by search, Internet Archive snapshots, private copies, local author archives, or code shared privately. The maintainer's offer is historical and not proof that code is still available or that it may be redistributed. No contact was made.
+
+Recovery request should remain separated into (a) WiktConv's exact source snapshot and version, (b) derivation/inflection enrichment implementation, (c) end-to-end build scripts and dependency pins, (d) exact CogNet input snapshot, and (e) row-level or reproducible source/enriched partition. Ask separately for licence and redistribution conditions for each component. LIC-07 and LIC-15 remain open; no rights state changes.

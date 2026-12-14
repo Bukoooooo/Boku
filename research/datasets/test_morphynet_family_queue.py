@@ -1,0 +1,47 @@
+import csv
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from morphynet_family_queue import build_queue, load_families, load_words
+
+
+class MorphyNetQueueTests(unittest.TestCase):
+    def test_queue_keeps_pos_direction_and_attribution(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "source.tsv"
+            source.write_text(
+                "teach\\tteacher\\tV\\tN\\ter\\tsuffix\\n"
+                "teacher\\tteachers\\tN\\tN\\ts\\tsuffix\\n"
+                "bad\\trow\\tV\\n"
+                "care\\tcareful\\tN\\tJ\\tful\\tsuffix\\n",
+                encoding="utf-8",
+            )
+            output = root / "queue.csv"
+            counts = build_queue(source, {"teach", "care"}, output)
+            with output.open(encoding="utf-8", newline="") as handle:
+                rows = list(csv.DictReader(handle))
+            self.assertEqual(len(rows), 2)
+            self.assertEqual(rows[0]["candidate_word"], "teacher")
+            self.assertEqual(rows[0]["source_pos"], "V")
+            self.assertEqual(rows[0]["target_pos"], "N")
+            self.assertEqual(rows[0]["relation_direction"], "source_to_target")
+            self.assertEqual(rows[0]["source_license"], "CC BY-SA 3.0")
+            self.assertEqual(counts["malformed_rows"], 1)
+            self.assertEqual(counts["candidate_rows"], 2)
+
+    def test_loaders_read_existing_boku_shapes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            vocabulary = root / "vocab.json"
+            vocabulary.write_text(json.dumps([["Teach", "verb"], ["care", "noun"]]), encoding="utf-8")
+            families = root / "families.json"
+            families.write_text(json.dumps({"groups": [{"words": ["teacher", "careful"]}]}), encoding="utf-8")
+            self.assertEqual(load_words(vocabulary), {"teach", "care"})
+            self.assertEqual(load_families(families), {"teacher", "careful"})
+
+
+if __name__ == "__main__":
+    unittest.main()

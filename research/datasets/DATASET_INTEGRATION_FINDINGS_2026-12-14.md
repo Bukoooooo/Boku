@@ -72,13 +72,17 @@ The machine-readable register is `research/datasets/source_license_register.json
 | CatVar | Open Software License 1.1; review required | Also incorporates several named lexical/corpus resources. Review source-specific rights and attribution. |
 | Fixie | CC BY-SA 3.0; review required | Credit Fixie and MorphyNet; share adapted versions alike; derived from MorphyNet. |
 | Etymology-DB | Data CC BY-SA 3.0; code Apache 2.0 | Relationship data is absent from the private mirror; only language-code mappings are present. |
-| Linguabase | CC0 1.0; candidate subject to validation | Preserve provenance as a project practice; do not reconstruct private literary-quote material. |
+| Linguabase | CC0 1.0; candidate subject to validation | Preserve provenance; do not reconstruct private literary-quote material; filter the noisy full-tier tail and sensitive content. |
 | MorphoSeg-English | CC BY-SA 3.0; review required | Attribute both Zenodo source and processed release; share-alike applies. |
 | MorphyNet | CC BY-SA 3.0; review required | Credit MorphyNet, its paper, and underlying Wiktionary source. |
 | Open English WordNet | CC BY 4.0 plus underlying Princeton WordNet terms; review required | Attribute both Princeton WordNet and Open English WordNet; pin exact mirrored release. |
 | UniMorph | CC BY-SA 3.0; review required | Preserve attribution/share-alike; separately verify derivations-export provenance. |
 
 No source is automatically approved for integration by this audit. License compatibility, attribution display, and share-alike obligations must be resolved before redistributing adapted material.
+
+Linguabase's publisher explicitly describes the release as a rich map rather than ground truth. The full tier includes a deliberately noisy low-familiarity tail, capitalization variants, multi-word expressions, and sensitive terms. Its word-family table contains morphological and etymological kin, so it cannot be imported wholesale as verified derivational families. Filter by familiarity and audience suitability, then review relationship types and POS.
+
+MorphoSeg annotation-level overlap is now being added to the audit. The current report measures shared surface words; the next run will distinguish identical word/segmentation pairs from cases where the same word has different segmentation analyses across splits.
 
 ## Unresolved work
 

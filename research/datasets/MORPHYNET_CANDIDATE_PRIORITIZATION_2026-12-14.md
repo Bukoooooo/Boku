@@ -75,3 +75,10 @@ The full details and provenance are in \`DATASET_INTEGRATION_FINDINGS_2026-12-14
 ## Possible-inflection flags
 
 The relation-level queue and unique candidate index also carry conservative morphology-review flags for common potentially inflectional patterns (\`-s/-es\`, \`-ed\`, \`-ing\`, adjective \`-er/-est\`). These are flags only: no source row is removed or relabeled. A flagged row needs review before family inclusion, and an unflagged row is not thereby proven derivational. This heuristic is not a comprehensive inflection detector.
+
+
+## Open English WordNet headword signal
+
+The latest ranking pass also records whether a candidate surface occurs as an Open English WordNet headword. This is lexical attestation only. It does not prove that the MorphyNet edge is derivational, that the sense matches, or that the candidate belongs in the same learner-facing family. OEWN is licensed CC BY 4.0 with underlying Princeton WordNet terms; the private mirror snapshot is pinned for reproducibility, but the upstream OEWN release year/version remains to be pinned.
+
+Current snapshot: 19,489 of 91,580 candidate surfaces match an OEWN headword (21.28%). Of these, 2,476 are outside Linguabase core but are present in OEWN. The remaining 60,898 candidates match neither Linguabase core nor OEWN headwords. These signals must not be treated as independent derivational votes.

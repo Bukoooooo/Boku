@@ -67,3 +67,17 @@ The successful run records `morphoseg_row_locator_scheme: one_based_global_parqu
 3. Resolve the 685 multi-analysis cases without assuming one analysis is canonical.
 4. Complete the separate historical `val` provenance run and keep that file excluded from current train/validation/test.
 5. Continue source-class licensing and attribution review. No licence state is upgraded by this audit.
+
+
+## Focused source-bearing review packet published privately (2026-12-14)
+
+A follow-up successful run [49278224688](https://github.com/Bukoooooo/Boku/actions/runs/49278224688) generated a focused packet containing the 20 exact-surface role-conflict pairs and 15 unresolved role-alignment pairs (35 review records total). Unlike the public aggregate queue, this private packet contains the word forms, segment arrays, role arrays, source row locators and record hashes needed for human comparison.
+
+- Private repository: `Gwizdo/Boku-Datasets`
+- Private branch: `research-morphoseg-fixie-role-review-2026-12-14`
+- Immutable archive: `review-queues/morphoseg-fixie-role-review-2026-12-14-bd50175e168f.zip`
+- Archive size: 5,609 bytes
+- SHA-256: `c7efa416d38d52f1f83290192797cb457a4a4d79689bd6d955ae920703895d48`
+- [Private Hugging Face publication commit](https://huggingface.co/datasets/Gwizdo/Boku-Datasets/commit/e9b0accdb7f875cee0cb2753f19280a539f6d5f2)
+
+The public GitHub artifact remains aggregate-only and does not contain these source-bearing rows. The packet includes attribution and licence notices for Fixie (CC BY-SA 3.0, DOI 10.5281/zenodo.24264741) and MorphoSeg (CC BY-SA 3.0, DOI 10.5281/zenodo.5172856). No role decisions are prefilled; all 35 remain `needs_human_review`. The 1,786-item hash/locator-only aggregate queue remains separate and is not itself a 1,786-row source-bearing public export.

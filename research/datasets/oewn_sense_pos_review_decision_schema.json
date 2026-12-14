@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "purpose": "Human review of MorphyNet candidate POS conflicts or unmapped POS against exact OEWN derivation sense POS. Private research packet only; not an import approval.",
+  "allowed_decisions": [
+    "accept_morphynet_pos",
+    "accept_oewn_sense_pos",
+    "accept_both_as_alternatives",
+    "reject_morphynet_relation",
+    "ambiguous",
+    "defer"
+  ],
+  "required_fields": {
+    "morphynet_queue_row": "integer locator from the private packet",
+    "review_reason": "candidate_sense_pos_conflict, unmapped_morphynet_candidate_pos, or missing_candidate_sense_pos",
+    "review_decision": "one allowed decision",
+    "reviewer_id": "pseudonymous reviewer identifier",
+    "reviewed_at_utc": "ISO-8601 UTC timestamp ending in Z",
+    "evidence_or_rationale": "short explanation tied to the displayed evidence"
+  },
+  "controls": {
+    "one_decision_per_queue_row": true,
+    "no_automatic_import": true,
+    "production_files_modified": false,
+    "public_exports_must_exclude_words_and_sense_locators": true
+  }
+}

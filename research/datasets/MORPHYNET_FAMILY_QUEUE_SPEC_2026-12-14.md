@@ -38,7 +38,8 @@ A candidate may not enter a Boku family automatically. Reviewers must check:
 
 ## Provenance and non-independence
 
-- Primary relation source: MorphyNet English derivational v1, extracted from English Wiktionary, CC BY-SA 3.0.
+- MorphyNet's 2021 paper reports that CogNet cognate evidence enriched English derivations by 3%. CogNet v2.0 is pinned as a strong historical candidate, but the exact build-input release and affected row IDs are not proven. CogNet is CC BY-NC-SA 4.0; therefore the full English derivation export remains distribution-gated until the affected rows are isolated or compatible permission is obtained. Local research and human review may continue.
+- The public export policy withholds endpoint/pair fingerprints for both MorphyNet and the near-identical UniMorph derivation export; UniMorph derivations must not be treated as a clean independent substitute.
 - Cite Batsuren, Bella, and Giunchiglia (2021), SIGMORPHON: https://aclanthology.org/2021.sigmorphon-1.5/
 - UniMorph English derivations are nearly identical to MorphyNet in the audited mirror: 222,638 shared directed pairs, one MorphyNet-only pair, and zero UniMorph-only pairs. Never count them as independent corroboration.
 - Fixie's segmentation lexicon is derived from MorphyNet. It may help inspect segmentation, but it is not an independent vote.

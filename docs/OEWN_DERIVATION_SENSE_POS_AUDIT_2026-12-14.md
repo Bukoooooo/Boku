@@ -75,3 +75,10 @@ The updated workflow [49290020214](https://github.com/Bukoooooo/Boku/actions/run
 The 6,914 concordant count includes the 32 mixed rows; those 32 are explicitly held for human review rather than treated as clean concordance. The review CSV and decision schema are included only in the private Hugging Face packet at `review-queues/morphynet-family-review-queue-2026-12-14-9d48573e391d.zip` (16 files; 6,336,011 bytes; SHA-256 `9ee2e9624d87da76f4e508d0ba46f5e93a911efb619b2e6396389cf35f28846c`). Private publication commit: `da3cf1490dc7f5192337fbf4f3327bb17d6eb025`.
 
 The public artifact was independently opened and checked: it contains only aggregate JSON summaries and the general family-review schema; it contains no private sense-POS review CSV. No decisions were prefilled and no automatic import is enabled.
+
+
+## Review-decision validation gate tested (2026-12-14)
+
+A separate validator and regression suite now check any future decisions against the private queue. It rejects duplicate or out-of-queue row locators, unsupported dispositions/reasons, incomplete reviewer metadata, non-UTC or impossible timestamps, and missing rationale. It allows a partially completed queue while reporting remaining pending rows. It never makes or applies decisions.
+
+Workflow [49290982273](https://github.com/Bukoooooo/Boku/actions/runs/49290982273) passed the validator tests and ran the validator against the current private queue. Public aggregate validation artifact `oewn-sense-pos-review-validation-summary.json` reports: 922 queue rows, 922 decision records, 0 completed decisions, 922 pending, 0 rows missing a decision record, and `validation_status: valid`. The public artifact `16753517912` (8,034 bytes; SHA-256 `32e5ce3c0000098a5e50ae731a9e6194a709425732181aa836146fa098ff24d9`) was inspected and contains aggregate summaries only. The decision validator and test are `research/datasets/validate_oewn_sense_pos_review_decisions.py` and `research/datasets/test_validate_oewn_sense_pos_review_decisions.py`.

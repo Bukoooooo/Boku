@@ -55,6 +55,7 @@ jobs:
           python -m unittest discover -s research/datasets -p "test_rank_morphynet_candidates.py" -v
           python -m unittest discover -s research/datasets -p "test_rank_source_only_family_review_oewn.py" -v
           python -m unittest discover -s research/datasets -p "test_extract_oewn_review_evidence.py" -v
+          python -m unittest discover -s research/datasets -p "test_build_top_oewn_family_review_pack.py" -v
       - name: Install private dataset download client
         run: python -m pip install --disable-pip-version-check huggingface_hub
       - name: Download pinned official GitHub release CSV snapshot

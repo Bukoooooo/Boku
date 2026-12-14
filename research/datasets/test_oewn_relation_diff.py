@@ -1,5 +1,5 @@
 import unittest
-from research.datasets.oewn_relation_diff import build_boku_edge_review_queue, extract_graphs, compare_graphs, relation_source_overlap, sense_target_resolution, summarize_boku_scope
+from research.datasets.oewn_relation_diff import build_boku_edge_review_queue, build_private_boku_edge_review_queue, extract_graphs, compare_graphs, relation_source_overlap, sense_target_resolution, summarize_boku_scope
 
 class RelationGraphTests(unittest.TestCase):
     def test_synset_and_sense_edges_are_separate(self):
@@ -69,6 +69,19 @@ class RelationGraphTests(unittest.TestCase):
         summary=summarize_boku_scope({"test"},before_entries,after_entries,before,after)
         self.assertEqual(summary["synset"]["removed_edges_touching_boku_records"],2)
         self.assertEqual(summary["synset"]["added_edges_touching_boku_records"],2)
+
+    def test_private_queue_contains_context_for_manual_review(self):
+        before_entries={"test":{"n":{"sense":[{"id":"s1","synset":"y","antonym":["s2"]},{"id":"s2","synset":"z"}]}}}
+        after_entries={"test":{"n":{"sense":[{"id":"s1","synset":"y","antonym":["s3"]},{"id":"s3","synset":"z"}]}}}
+        before_synsets={"y":{"partOfSpeech":"n","members":["test"],"definition":["sample concept"]},"z":{"partOfSpeech":"n","members":["other"],"definition":["other concept"]}}
+        after_synsets=before_synsets
+        before=extract_graphs(before_entries,before_synsets)
+        after=extract_graphs(after_entries,after_synsets)
+        queue=build_private_boku_edge_review_queue({"test"},before_entries,after_entries,before_synsets,after_synsets,before,after)
+        self.assertEqual(queue["summary"]["total_review_rows"],2)
+        self.assertEqual(queue["visibility"],"private")
+        self.assertEqual(queue["review_rows"][0]["affected_boku_terms"],["test"])
+        self.assertIn("record_id",queue["review_rows"][0]["source"])
     def test_invalid_relation_target_is_reported(self):
         graph=extract_graphs({},{"a":{"hypernym":["b",None]}})
         self.assertEqual(graph["synset"]["malformed"]["synset:hypernym:invalid_target"],1)

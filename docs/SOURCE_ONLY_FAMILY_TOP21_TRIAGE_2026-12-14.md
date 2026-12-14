@@ -6,6 +6,9 @@ Evidence checkpoint: [Etymology-DB acquisition and audit run 49207843911](https:
 
 ## Scope and decision boundary
 
+> **Historical ranking note:** This document records the first 21 leads before the OEWN adjective-label correction. All 21 candidates remain within the expanded 32-lead set, but the current ranking and expanded review set are in [SOURCE_ONLY_FAMILY_TOP32_TRIAGE_2026-12-14.md](SOURCE_ONLY_FAMILY_TOP32_TRIAGE_2026-12-14.md).
+
+
 This is a model-assisted linguistic triage of the first 21 rows in `source-only-family-review-oewn-priority.csv`. Each row has a direct Open English WordNet derivation relation plus a full POS match, either to the curated family base (10 rows) or to a known Boku family anchor (11 rows).
 
 All 21 are MorphyNet-derived candidate/family links. They are not 21 Etymology-DB confirmations. Etymology-DB and MorphyNet share Wiktionary lineage, and OEWN is a separate WordNet-lineage source.

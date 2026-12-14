@@ -383,17 +383,9 @@ def build_family_group_index_from_relations(
     group_counts = {}
     for (_, candidate), item in grouped.items():
         oewn_pos = oewn_pos_map.get(candidate, set())
-        expected = set().union(*(pos_map.get(pos, set()) for pos in item["candidate_pos"])) if item["candidate_pos"] else set()
-        if candidate not in oewn_pos_map:
-            pos_status = "no_oewn_headword"
-        elif not expected:
-            pos_status = "not_comparable"
-        elif expected.issubset(oewn_pos):
-            pos_status = "match"
-        elif expected.intersection(oewn_pos):
-            pos_status = "partial_match"
-        else:
-            pos_status = "mismatch"
+        pos_status = compare_candidate_pos_to_oewn(
+            item["candidate_pos"], oewn_pos, candidate in oewn_pos_map
+        )
         morphology_flags = item["morphology_flags"] or {"unknown_morphology_status"}
         base = item["family_base"]
         status_counts = group_counts.setdefault(base, Counter())

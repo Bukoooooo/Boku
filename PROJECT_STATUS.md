@@ -1098,3 +1098,12 @@ Next work continues with evidence-backed review of the remaining high-signal aff
 - 14 records have partial role labels; one has no usable labels. These are not counted as linguistic conflicts.
 - The remaining conflicts are 219 underlying-form differences despite role agreement, and 344 structural/role disagreements.
 - The distinction is enforced by tests in the MorphoSeg/Fixie integration workflow. CI run `49217081582` passed.
+
+
+## 2026-12-14: Curated-family conflict disposition checkpoint
+
+- All 34 curated-family Fixie/MorphoSeg conflicts now have per-word provisional dispositions and evidence notes.
+- 10 are source coverage gaps, 4 likely surface/allomorph conventions, 2 likely MorphoSeg source-form anomalies, 4 unresolved underscore encodings, and 14 segmentation-depth/prefix/inflection cases.
+- Immediate English bases are distinguished from deeper historical analyses. Known and varied are treated as inflectional, not derivational; usage and variation remain unresolved as direct English derivations.
+- Persistent file: `data/research/fixie_morphoseg_curated_family_review_dispositions_2026-12-14.json`.
+- No production import or graph-edge approval. Overall dataset-integration progress: 66%.

@@ -418,7 +418,10 @@
         "related-words-deep.txt.gz": "sha256:1f012d72523aefce9610f04225a2318cb6c397fcae0c9c39f812db1f023f5cca"
       },
       "upstream_pin_scope": "Exact v1.1 Hugging Face repository commit is pinned. The private mirror's 73 files are scheduled for file-by-file SHA-256 comparison against upstream LFS identities.",
-      "upstream_commit": "5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e"
+      "upstream_commit": "5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e",
+      "previous_release": "v1.0 (June 2026)",
+      "previous_release_commit": "7530924830447516554bc9643d7b7b90ef6d3dd3",
+      "private_mirror_version_status": "v1.0_or_mixed_pending_file_identity_comparison"
     },
     {
       "id": "morphoseg",

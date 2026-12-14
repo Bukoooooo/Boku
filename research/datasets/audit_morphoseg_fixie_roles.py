@@ -329,7 +329,13 @@ private_packet = {
     "Keep it in the private Boku dataset repository; never publish it as a public GitHub artifact.\n\n"
     "Attribution and licence notices are included in role-review.json. Fixie derives from MorphyNet; "
     "MorphoSeg and MorphyNet have Wiktionary lineage, so agreement is not independent corroboration. "
-    "No role decisions are prefilled and no automatic role resolution is authorized.\n",
+    "No role decisions are prefilled and no automatic role resolution is authorized.\n\n"
+    "Record one private JSONL decision per pair using the included schema. Required fields are pair_id, "
+    "review_decision, reviewed_by (pseudonymous), and reviewed_at_utc (UTC Z timestamp). Accepted/rejected "
+    "decisions need decision_evidence; ambiguous/deferred decisions need reviewer_notes. Validate with "
+    "python research/datasets/validate_morphoseg_role_review_decisions.py --decisions PRIVATE.jsonl "
+    "--packet role-review.json --summary aggregate-summary.json. Keep packet and decisions private; "
+    "publish only the aggregate summary.\n",
     encoding="utf-8")
 lines = [
     "# Fixie and MorphoSeg role reconciliation audit", "",

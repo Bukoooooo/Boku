@@ -76,6 +76,37 @@ class CandidateRankingTests(unittest.TestCase):
             self.assertIn('"morpheme": "re"', rows["act"]["morphynet_relation_evidence"])
 
 
+    def test_family_group_index_accepts_single_adjective_label(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            queue = root / "queue.csv"
+            fields = [
+                "source_word", "target_word", "candidate_word", "candidate_pos",
+                "anchor_family_bases", "review_status", "source_pos", "target_pos",
+                "affix_type", "morpheme", "relation_direction", "anchor_status",
+                "known_anchor", "morphology_review_flag", "morphology_review_note",
+            ]
+            with queue.open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=fields)
+                writer.writeheader()
+                writer.writerow({
+                    "source_word": "act", "target_word": "active", "candidate_word": "active",
+                    "candidate_pos": "J", "anchor_family_bases": "act",
+                    "review_status": "new_vocabulary_candidate_review",
+                    "source_pos": "N", "target_pos": "J", "affix_type": "suffix",
+                    "morpheme": "ive", "relation_direction": "source_to_target",
+                    "anchor_status": "curated_family_anchor", "known_anchor": "act",
+                    "morphology_review_flag": "no_common_inflection_pattern_flag",
+                    "morphology_review_note": "No common pattern detected",
+                })
+            output = root / "group-index.csv"
+            build_family_group_index_from_relations(
+                queue, {"active": {"a"}}, {("act", "active")}, output
+            )
+            with output.open(encoding="utf-8", newline="") as handle:
+                row = next(csv.DictReader(handle))
+            self.assertEqual(row["oewn_pos_status"], "match")
+
     def test_oewn_derivation_crosscheck_marks_same_and_reverse_edges(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

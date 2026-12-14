@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from rank_morphynet_candidates import inspect_oewn_schema, load_oewn_words, rank_candidates
+from rank_morphynet_candidates import inspect_oewn_schema, load_oewn_pos_map, load_oewn_words, rank_candidates
 
 
 class CandidateRankingTests(unittest.TestCase):
@@ -11,27 +11,38 @@ class CandidateRankingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "entries-a.json").write_text(
-                '{"apple":[{"pos":"n","senses":[{"id":"sense1"}]}],"run":[{"poskey":"v"}]}',
+                '{"apple":{"n":{"sense":[{"id":"sense1"}]}},"run":{"v":{"sense":[{"id":"sense2"}]}}}',
                 encoding="utf-8",
             )
             summary = inspect_oewn_schema(root)
             self.assertEqual(summary["files_inspected"], 1)
-            self.assertEqual(summary["possible_pos_field_names"], {"pos": 1, "poskey": 1})
+            self.assertEqual(summary["possible_pos_field_names"], {})
             self.assertFalse(summary["raw_lexical_values_emitted"])
+
+    def test_oewn_pos_map_reads_pos_buckets(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "entries-a.json").write_text(
+                '{"apple":{"n":{"sense":[{"id":"s1"}]},"a":{"sense":[{"id":"s2"}]}}}',
+                encoding="utf-8",
+            )
+            mapping = load_oewn_pos_map(root)
+            self.assertEqual(mapping, {"apple": {"n", "a"}})
+            self.assertEqual(load_oewn_words(root), {"apple"})
 
     def test_family_anchor_evidence_precedes_broad_discovery_signals(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             source = root / "index.csv"
             source.write_text(
-                "candidate_word,review_status,relation_count,source_pos_values,target_pos_values,anchor_statuses\n"
-                "teacher,new_vocabulary_candidate_review,2,V,N,vocabulary_only_anchor\n"
-                "teach,already_in_vocabulary_family_review,1,V,V,vocabulary_only_anchor\n"
-                "multi word,manual_review_multiword,1,N,N,vocabulary_only_anchor\n"
-                "zoology,new_vocabulary_candidate_review,4,N,N,vocabulary_only_anchor\n"
-                "artistry,new_vocabulary_candidate_review,1,N,N,vocabulary_only_anchor\n"
-                "friendly,new_vocabulary_candidate_review,1,J,R,vocabulary_only_anchor\n"
-                "careful,new_vocabulary_candidate_review,1,N,J,curated_family_anchor\n",
+                "candidate_word,review_status,relation_count,source_pos_values,target_pos_values,candidate_pos_values,anchor_statuses\n"
+                "teacher,new_vocabulary_candidate_review,2,V,N,N,vocabulary_only_anchor\n"
+                "teach,already_in_vocabulary_family_review,1,V,V,V,vocabulary_only_anchor\n"
+                "multi word,manual_review_multiword,1,N,N,N,vocabulary_only_anchor\n"
+                "zoology,new_vocabulary_candidate_review,4,N,N,N,vocabulary_only_anchor\n"
+                "artistry,new_vocabulary_candidate_review,1,N,N,N,vocabulary_only_anchor\n"
+                "friendly,new_vocabulary_candidate_review,1,J,R,R,vocabulary_only_anchor\n"
+                "careful,new_vocabulary_candidate_review,1,N,J,J,curated_family_anchor\n",
                 encoding="utf-8",
             )
             output = root / "ranked.csv"
@@ -39,7 +50,7 @@ class CandidateRankingTests(unittest.TestCase):
                 "teacher": {"familiarity_score": 0.9, "familiarity_rank": 10, "is_mwe": False, "n_words": 1},
                 "friendly": {"familiarity_score": 0.7, "familiarity_rank": 20, "is_mwe": False, "n_words": 1},
             }
-            summary = rank_candidates(source, metadata, {"artistry"}, output)
+            summary = rank_candidates(source, metadata, {"teacher": {"n"}, "friendly": {"a"}, "artistry": {"n"}}, output)
             with output.open(encoding="utf-8", newline="") as handle:
                 rows = list(csv.DictReader(handle))
             self.assertEqual(rows[0]["candidate_word"], "careful")
@@ -54,7 +65,9 @@ class CandidateRankingTests(unittest.TestCase):
             self.assertEqual(rows[-1]["candidate_word"], "multi word")
             self.assertEqual(summary["unique_candidates_ranked"], 7)
             self.assertEqual(summary["linguabase_core_matches"], 2)
-            self.assertEqual(summary["oewn_headword_matches"], 1)
+            self.assertEqual(summary["oewn_headword_matches"], 3)
+            self.assertEqual(rows[2]["oewn_pos_status"], "match")
+            self.assertEqual(rows[3]["oewn_pos_status"], "mismatch")
             self.assertFalse(summary["automatic_import"])
 
 

@@ -4,9 +4,12 @@ from __future__ import annotations
 import hashlib
 import json
 import urllib.request
+from urllib.parse import quote
 from pathlib import Path
 
 ZENODO_API = "https://zenodo.org/api/records/24264741"
+FIXIE_HF_TREE_API = "https://huggingface.co/api/datasets/rodrigolmirco/english-morpheme-segmentation/tree/fd619a80317b66db947ca4a2b86b62dcb657c1ea?recursive=true"
+FIXIE_HF_RESOLVE = "https://huggingface.co/datasets/rodrigolmirco/english-morpheme-segmentation/resolve/fd619a80317b66db947ca4a2b86b62dcb657c1ea/"
 COGNET_COMMIT_API = "https://api.github.com/repos/kbatsuren/CogNet/commits/819c3aeb373ec66621a7ea6b74ff082a91d8b03a"
 COGNET_FILE_API = "https://api.github.com/repos/kbatsuren/CogNet/contents/CogNet-v2.0.zip?ref=819c3aeb373ec66621a7ea6b74ff082a91d8b03a"
 MORPHYNET_PAPER = "https://aclanthology.org/2021.sigmorphon-1.5/"
@@ -15,6 +18,45 @@ def fetch_json(url):
     request = urllib.request.Request(url, headers={"User-Agent": "Boku-Dataset-Provenance-Audit/1.0"})
     with urllib.request.urlopen(request, timeout=45) as response:
         return json.loads(response.read().decode("utf-8"))
+
+def fetch_bytes(url):
+    request = urllib.request.Request(url, headers={"User-Agent": "Boku-Dataset-Provenance-Audit/1.0"})
+    with urllib.request.urlopen(request, timeout=60) as response:
+        return response.read()
+
+def audit_fixie_files(record):
+    tree = fetch_json(FIXIE_HF_TREE_API)
+    hf_by_name = {item.get("path", "").rsplit("/", 1)[-1]: item.get("path") for item in tree if item.get("type") == "file"}
+    results = []
+    for item in record.get("files", []):
+        key = item.get("key")
+        links = item.get("links") or {}
+        download_url = links.get("content") or links.get("self")
+        if not download_url:
+            download_url = "https://zenodo.org/api/records/24264741/files/" + quote(key) + "/content"
+        data = fetch_bytes(download_url)
+        md5 = hashlib.md5(data).hexdigest()
+        hf_path = hf_by_name.get(key)
+        hf_match = None
+        hf_sha256 = None
+        if hf_path:
+            hf_data = fetch_bytes(FIXIE_HF_RESOLVE + quote(hf_path, safe="/"))
+            hf_sha256 = hashlib.sha256(hf_data).hexdigest()
+            hf_match = hf_data == data
+        results.append({
+            "key": key,
+            "size_bytes": len(data),
+            "zenodo_metadata_size_bytes": item.get("size"),
+            "zenodo_md5": item.get("checksum"),
+            "downloaded_md5": "md5:" + md5,
+            "sha256": hashlib.sha256(data).hexdigest(),
+            "zenodo_size_matches": len(data) == item.get("size"),
+            "zenodo_md5_matches": (item.get("checksum") or "").lower() == ("md5:" + md5).lower(),
+            "huggingface_path": hf_path,
+            "huggingface_sha256": hf_sha256,
+            "huggingface_byte_identical": hf_match,
+        })
+    return results
 
 def audit_zenodo_record(record):
     metadata = record.get("metadata", {})
@@ -65,12 +107,15 @@ def audit_cognet(commit, file_record):
     }
 
 def main():
-    zenodo = audit_zenodo_record(fetch_json(ZENODO_API))
+    zenodo_record = fetch_json(ZENODO_API)
+    zenodo = audit_zenodo_record(zenodo_record)
+    fixie_integrity = audit_fixie_files(zenodo_record)
     commit = fetch_json(COGNET_COMMIT_API)
     file_record = fetch_json(COGNET_FILE_API)
     cognet = audit_cognet(commit, file_record)
     zenodo_ok = bool(
-        zenodo["doi"] and "24264741" in zenodo["doi"]
+        all(x["zenodo_size_matches"] and x["zenodo_md5_matches"] and x["huggingface_byte_identical"] is True for x in fixie_integrity)
+        and zenodo["doi"] and "24264741" in zenodo["doi"]
         and zenodo["version"] == "1.0"
         and zenodo["license_id"] in {"CC-BY-SA-3.0", "CC-BY-SA-3.0"}
         and zenodo["file_count"] > 0
@@ -86,6 +131,7 @@ def main():
         "schema_version": 1,
         "audited_at": "2026-12-14",
         "zenodo_fixie": zenodo,
+        "fixie_file_integrity": fixie_integrity,
         "cognet_morphynet_dependency": cognet,
         "checks": {
             "fixie_zenodo_version_license_and_file_checksums_present": zenodo_ok,
@@ -107,6 +153,7 @@ def main():
         f"- Published: {zenodo.get('publication_date')}",
         f"- Licence identifier: {zenodo.get('license_id')}",
         f"- Files with checksums: {sum(bool(x.get('checksum')) for x in zenodo['files'])}/{zenodo['file_count']}",
+        f"- Downloaded files passing Zenodo size/MD5 and pinned Hugging Face byte-identity checks: {sum(x['zenodo_size_matches'] and x['zenodo_md5_matches'] and x['huggingface_byte_identical'] is True for x in fixie_integrity)}/{len(fixie_integrity)}",
         "",
         "## MorphyNet CogNet enrichment dependency",
         f"- CogNet v2.0 archive commit: {cognet['archive_commit']}",
@@ -138,7 +185,8 @@ def main():
         "fixie_license": zenodo.get("license_id"),
         "fixie_file_count": zenodo["file_count"],
         "fixie_files_with_checksums": sum(bool(x.get("checksum")) for x in zenodo["files"]),
-        "fixie_files": zenodo["files"],
+        "fixie_files_byte_verified_against_hf": sum(x["huggingface_byte_identical"] is True for x in fixie_integrity),
+        "fixie_files": fixie_integrity,
         "cognet_archive_commit": cognet["archive_commit"],
         "cognet_archive_blob_sha": cognet["archive_blob_sha"],
         "cognet_archive_size_bytes": cognet["archive_size_bytes"],

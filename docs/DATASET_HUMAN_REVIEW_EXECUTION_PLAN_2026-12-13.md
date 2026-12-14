@@ -98,3 +98,10 @@ Research automation remains complete. Rights-cleared, editorially approved and p
 ## Relation review queue readiness milestone (2026-12-14)
 
 The MorphyNet/UniMorph/Fixie derivation relation queue is structurally ready for human review. Actual-artifact workflow [49184143915](https://github.com/Bukoooooo/Boku/actions/runs/49184143915) flattened 4,606 pair-level items into 11,378 unique source-row records, prepared 233 batches (maximum 50), and verified an exact match to the source queue. The temporary batches were deleted after verification, so a qualified reviewer must regenerate and retain them privately when beginning review. No review decisions have been made; all records remain needs_review. The next human step is to select a reviewer and carry out linguistic/content review batch by batch, using the original pair queue to correlate cross-source rows and the source snapshot pinned in the lineage metadata.
+
+
+## Private relation-review batch handoff preparation completed (2026-12-14)
+
+The relation-audit artifact from run 49040927886 has now been flattened, batched and independently verified locally. The 4,606 pair-level items became 11,378 source-row records across MorphyNet (4,512), UniMorph derivations (4,507) and Fixie (2,359). The private set contains 233 homogeneous batches of at most 50 records, with exact source-queue reconciliation and no lexical payloads in the exported queue or manifest. The private files remain outside the repository.
+
+This completes the preparation/integrity phase for this queue, not the linguistic review itself. The next step is for an appropriately qualified reviewer to inspect the original private source rows and context, record a disposition for each item using the required schema, and keep unresolved items at needs_more_evidence. No row has been accepted or rejected, and the queue remains needs_review. The reviewer must have authorized access to the original source snapshot; the locator/hash-only batch files are not sufficient by themselves.

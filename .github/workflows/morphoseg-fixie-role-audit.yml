@@ -7,6 +7,8 @@ on:
       - research/dataset-integration-2026-12-12
     paths:
       - "research/datasets/audit_morphoseg_fixie_roles.py"
+      - "research/datasets/morphoseg_audit_utils.py"
+      - "research/datasets/test_morphoseg_source_row_number.py"
       - ".github/workflows/morphoseg-fixie-role-audit.yml"
 
 permissions:
@@ -29,6 +31,8 @@ jobs:
           python-version: "3.12"
       - name: Install audit dependencies
         run: python -m pip install --disable-pip-version-check "huggingface_hub>=0.30" "pyarrow>=18"
+      - name: Test global Parquet source row locators
+        run: python -m unittest research.datasets.test_morphoseg_source_row_number -v
       - name: Compare Fixie and official MorphoSeg splits
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}

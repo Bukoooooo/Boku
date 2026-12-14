@@ -413,7 +413,8 @@
         "related-words-400k.txt.gz": "sha256:587589807691a40c682951b28efe30800970e23e8380fa488350530878a59152",
         "related-words-deep.txt.gz": "sha256:1f012d72523aefce9610f04225a2318cb6c397fcae0c9c39f812db1f023f5cca"
       },
-      "upstream_pin_scope": "The Linguabase dataset is identified by its v1.1 release and concept DOI; the linked related-words GitHub assets are pinned separately and are not a substitute for checksums of every Hugging Face table."
+      "upstream_pin_scope": "Exact v1.1 Hugging Face repository commit is pinned. The private mirror's 73 files are scheduled for file-by-file SHA-256 comparison against upstream LFS identities.",
+      "upstream_commit": "5ac8e33ce0fb8ee2f1d10d1475214470f37c6a1e"
     },
     {
       "id": "morphoseg",

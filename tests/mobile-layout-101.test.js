@@ -53,13 +53,13 @@ test('Create list from selected words sits between search controls and page navi
   assert.match(html, /#wordBrowsePanel \.browse-create-list\{display:block;width:100%/);
 });
 
-test('Desktop Browse restores the pre-rebuild alphabetical selectable-word renderer', () => {
-  assert.match(browse, /if\(mobileBrowseQuery\.matches\)[\s\S]*?renderBrowse\(\)[\s\S]*?\}else\{[\s\S]*?renderAlphabeticalBrowse\(\)/);
-  assert.match(browse, /data-collection-select=/);
-  assert.match(browse, /class="browse-selectable-word /);
-  assert.match(browse, /const BROWSE_PAGE_SIZE=30/);
-  assert.match(browse, /function renderAlphabeticalBrowse\(\)/);
-  assert.match(browse, /renderAlphabeticalBrowse/);
+test('Desktop Browse keeps the original WordCard renderer while mobile uses its own compact renderer', () => {
+  assert.match(browse, /if\(mobileBrowseQuery\.matches\)[\s\S]*?renderBrowse\(\)/);
+  assert.doesNotMatch(browse, /renderAlphabeticalBrowse|browse-selectable-word/);
+  assert.match(html, /const card=renderWordCard\(w\)/, 'the original desktop Browse renderer should keep full WordCards');
+  assert.match(html, /id="pageInfo"/, 'the original page indicator should remain');
+  assert.match(html, /id="prevPage"/, 'the original Previous control should remain');
+  assert.match(browse, /data-open-word=/, 'the independent mobile compact renderer remains available');
 });
 
 test('Mobile Browse retains its independent compact renderer and interactions', () => {

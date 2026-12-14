@@ -1,5 +1,5 @@
 import unittest
-from research.datasets.oewn_relation_diff import build_boku_edge_review_queue, extract_graphs, compare_graphs, relation_source_overlap, sense_target_resolution
+from research.datasets.oewn_relation_diff import build_boku_edge_review_queue, extract_graphs, compare_graphs, relation_source_overlap, sense_target_resolution, summarize_boku_scope
 
 class RelationGraphTests(unittest.TestCase):
     def test_synset_and_sense_edges_are_separate(self):
@@ -60,6 +60,15 @@ class RelationGraphTests(unittest.TestCase):
             self.assertEqual(len(row["target_locator_sha256"]),64)
             self.assertEqual(len(row["edge_locator_sha256"]),64)
             self.assertNotIn("test",str(row))
+
+    def test_boku_scope_counts_actual_edge_changes_not_linkage_only(self):
+        before_entries={"test":{"n":{"sense":[{"id":"s1","synset":"y"}]}}}
+        after_entries={"test":{"n":{"sense":[{"id":"s1","synset":"y"}]}}}
+        before=extract_graphs(before_entries,{"y":{"hypernym":["z"]},"z":{}})
+        after=extract_graphs(after_entries,{"y":{"hypernym":["q"]},"z":{},"q":{}})
+        summary=summarize_boku_scope({"test"},before_entries,after_entries,before,after)
+        self.assertEqual(summary["synset"]["removed_edges_touching_boku_records"],2)
+        self.assertEqual(summary["synset"]["added_edges_touching_boku_records"],2)
     def test_invalid_relation_target_is_reported(self):
         graph=extract_graphs({},{"a":{"hypernym":["b",None]}})
         self.assertEqual(graph["synset"]["malformed"]["synset:hypernym:invalid_target"],1)

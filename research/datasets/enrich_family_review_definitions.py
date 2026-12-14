@@ -30,6 +30,20 @@ def _member_lemma(member) -> str:
     return _member_details(member)[0]
 
 
+def _oewn_preferred_pos(candidate_pos_values: set[str]) -> set[str]:
+    mapping = {
+        "N": {"n"},
+        "V": {"v"},
+        "J": {"a", "s"},
+        "R": {"r"},
+    }
+    return {
+        pos
+        for value in candidate_pos_values
+        for pos in mapping.get(str(value).strip().upper(), set())
+    }
+
+
 def load_oewn_definitions(directory: Path) -> dict[str, list[dict[str, str]]]:
     definitions = defaultdict(list)
     files = []
@@ -115,7 +129,8 @@ def enrich_shortlist(
         for row in csv.DictReader(handle):
             candidate = row["candidate_word"]
             base = row["family_base"]
-            candidate_pos = {x for x in row.get("oewn_pos_values", "").split(";") if x}
+            candidate_pos = {x for x in row.get("candidate_pos_values", "").split(";") if x}
+            preferred_oewn_pos = _oewn_preferred_pos(candidate_pos)
             anchors = sorted(x for x in matched_anchors.get((norm(candidate), base.casefold()), set()) if x)
             anchor_context = []
             for anchor in anchors[:3]:
@@ -123,7 +138,7 @@ def enrich_shortlist(
                     "word": anchor,
                     "definitions": _select_definitions(definitions, anchor, set(), limit=2),
                 })
-            candidate_definitions = _select_definitions(definitions, candidate, candidate_pos, limit=3)
+            candidate_definitions = _select_definitions(definitions, candidate, preferred_oewn_pos, limit=3)
             candidate_available_pos = sorted({
                 item["pos"] for item in definitions.get(norm(candidate), []) if item.get("pos")
             })
@@ -134,6 +149,7 @@ def enrich_shortlist(
                 else "no_definition_found"
             )
             row["oewn_candidate_available_pos_values"] = ";".join(candidate_available_pos)
+            row["oewn_candidate_expected_pos_values"] = ";".join(sorted(preferred_oewn_pos))
             row["oewn_candidate_definitions"] = json.dumps(
                 candidate_definitions, ensure_ascii=False,
             )
@@ -190,7 +206,7 @@ def enrich_shortlist(
             row.get("oewn_candidate_definition_selection_status") == "no_definition_found"
             for row in rows
         ),
-        "candidate_pos_selection_policy": "Candidate glosses are filtered to preferred OEWN POS when available. If no exact POS gloss exists, all available POS glosses may be shown as an explicitly labelled fallback; this is context for human review, not a match or approval."
+        "candidate_pos_selection_policy": "MorphyNet candidate POS codes are mapped to OEWN POS (N→n, V→v, J→a/s, R→r). Candidate glosses are filtered to those expected OEWN POS values when available. If no exact POS gloss exists, all available POS glosses may be shown as an explicitly labelled fallback; this is context for human review, not a match or approval."
         "definition_limit_per_anchor": 2,
         "automatic_import": False,
         "production_files_modified": False,

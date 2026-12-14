@@ -33,7 +33,7 @@ class LinguabaseDefinitionDuplicateLogicTests(unittest.TestCase):
         self.assertEqual(queue[0]["reason"],"multiple_distinct_definitions")
         self.assertEqual(queue[0]["distinct_normalized_definition_count"],2)
 
-    def test_review_queue_contains_no_plaintext_words_or_definitions(self):
+    def test_public_review_queue_contains_only_locators_and_non_sensitive_counts(self):
         _,queue=analyze_definition_rows([
             (1,"privateword","Private definition one."),
             (2,"privateword","Private definition two."),
@@ -41,24 +41,22 @@ class LinguabaseDefinitionDuplicateLogicTests(unittest.TestCase):
         text=str(queue)
         self.assertNotIn("privateword",text)
         self.assertNotIn("Private definition",text)
-        self.assertIn("word_key_sha256",text)
-        self.assertIn("normalized_definition_hash",text)
+        self.assertNotIn("sha256",text)
+        self.assertNotIn("hash",text)
+        self.assertEqual(queue[0]["rows"],[
+            {"row_locator":"row:1"},{"row_locator":"row:2"}
+        ])
+        self.assertEqual(queue[0]["distinct_normalized_definition_count"],2)
 
-    def test_word_key_hash_matches_duplicate_payload_audit_key_contract(self):
+    def test_public_review_queue_does_not_export_word_or_definition_fingerprints(self):
         _,queue=analyze_definition_rows([
             (1,"Bank","first definition"),
             (2,"BANK","second definition"),
         ],"core","definitions.core.parquet")
-        normalized_key="bank"
-        expected=hashlib.sha256(json.dumps({"key_columns":["word"],"key":(normalized_key,)},ensure_ascii=False,
-            sort_keys=True,default=str,separators=(",",":")).encode("utf-8")).hexdigest()
-        self.assertEqual(queue[0]["word_key_sha256"],expected)
-
-    def test_source_record_hash_matches_general_normalizer_contract(self):
-        word="bank"; definition="A financial institution."
-        _,queue=analyze_definition_rows([(17,word,definition),(18,word,definition)],"core","definitions.core.parquet")
-        expected=hashlib.sha256(json.dumps([word,definition],ensure_ascii=False).encode("utf-8")).hexdigest()
-        self.assertEqual(queue[0]["rows"][0]["source_record_hash"],expected)
+        serialized=json.dumps(queue)
+        for forbidden in ("word_key_sha256","definition_hashes","source_record_hash",
+                          "exact_definition_hash","normalized_definition_hash"):
+            self.assertNotIn(forbidden,serialized)
 
     def test_multiple_distinct_definition_rows_are_preserved_as_candidates(self):
         decision=definition_row_decision("bank","A financial institution.",2)

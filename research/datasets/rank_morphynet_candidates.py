@@ -72,6 +72,7 @@ def rank_candidates(index_path: Path, core_metadata: dict[str, dict], oewn_pos_m
                 "oewn_derivation_pair_match": "yes" if derivation_detail else "no",
                 "oewn_derivation_matched_anchor_types": ";".join(sorted(derivation_anchor_types)),
                 "oewn_derivation_matched_family_bases": ";".join(sorted(derivation_family_bases)),
+                "oewn_derivation_matched_anchor_words": ";".join(sorted(derivation_detail.get("anchor_words", set()))),
                 "oewn_derivation_matched_relation_count": str(derivation_relation_count),
                 "oewn_derivation_curated_family_match": "yes" if "curated_family_anchor" in derivation_anchor_types else "no",
                 "oewn_headword_match": "yes" if in_oewn else "no",
@@ -338,12 +339,15 @@ def _matched_candidate_details(queue_path: Path, derivation_pairs: set[tuple[str
             item = details.setdefault(candidate, {
                 "anchor_types": set(),
                 "family_bases": set(),
+                "anchor_words": set(),
                 "relation_count": 0,
             })
             item["anchor_types"].add(row.get("anchor_status", ""))
             item["family_bases"].update(
                 base for base in row.get("anchor_family_bases", "").split(";") if base
             )
+            if row.get("known_anchor"):
+                item["anchor_words"].add(row["known_anchor"])
             item["relation_count"] += 1
     return details
 

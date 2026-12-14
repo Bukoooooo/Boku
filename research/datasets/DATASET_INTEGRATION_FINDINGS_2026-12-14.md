@@ -112,7 +112,9 @@ Linguabase's publisher explicitly describes the release as a rich map rather tha
 
 ## Remaining work (status reconciled 2026-12-14)
 
-1. **Upstream pinning:** complete for Etymology-DB 2023-12 and OEWN 2025/2026; exact upstream revision/release pins are still required for other mirrored collections where not already recorded.
+See [Dataset Upstream Pin Audit 2026-12-14](../docs/DATASET_UPSTREAM_PIN_AUDIT_2026-12-14.md) for exact commit IDs, file blob IDs, checksums, and remaining pinning gaps.
+
+1. **Upstream pinning:** strengthened on 2026-12-14. CatVar, MorphyNet, and UniMorph now have exact upstream repository commits and source-file Git blob IDs; Linguabase v1.1 and its related-words v1.1.0 release assets are pinned; Fixie v1.0 and MorphoSeg's original Zenodo DOI are recorded. Remaining byte-level gaps: full Linguabase table checksums/version-specific archive identity, Fixie Zenodo archive checksum/version-record ID, and processed MorphoSeg Hugging Face revision/file checksums. MorphyNet's CogNet enrichment release is also still unidentified. Etymology-DB and OEWN 2025 remain fully pinned as documented.
 2. **Etymology-DB relation export:** complete. The official 2023-12 release was acquired, checksummed, parsed, classified, and compared with MorphyNet; raw data remains outside the public repository.
 3. **MorphyNet/UniMorph residual:** one unique directed pair differs between the exports. Investigate its source record and label semantics before treating it as meaningful.
 4. **MorphoSeg split integrity:** complete at normalized word and word-plus-segmentation annotation-set level. Preserve the historical validation split as non-clean and do not use it as a holdout.

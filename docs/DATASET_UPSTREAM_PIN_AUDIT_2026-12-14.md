@@ -1,0 +1,46 @@
+# Dataset upstream pin audit — 2026-12-14
+
+## Purpose and scope
+
+This audit strengthens reproducibility for the eight sources declared in `data/research/dataset_source_manifest_2026-12-12.json`. It records exact upstream repository commits and file-level Git blob IDs where verified, and distinguishes those from DOI/version citations and the pinned private mirror snapshot.
+
+The private mirror remains pinned at:
+
+- Repository: `Gwizdo/Boku-Datasets`
+- Revision: `7251b0194967b607fb8126efce2d09b7c068e7ca`
+- Audit date recorded in the manifest: `2026-12-12`
+
+The private mirror revision pins the reviewed collection as a whole. It does not, by itself, prove that every mirrored file is byte-identical to a current upstream file. Raw source payloads remain outside the public Boku repository.
+
+## Verified source identities
+
+| Source | Verified upstream identity | File-level identity | Remaining limitation |
+|---|---|---|---|
+| CatVar 2.1 | `nizarhabash1/catvar`, `master`, commit `849925e11458ee59c77175759a21d023698d2255` | `catvar21.signed`: `7d3c11b6e71425a35a1fba555595931ff334eedc`; `catvar2.prep.signed`: `9e51f3d3699d8c7f2666d13c98fec0e913f4f29f`; `English-Morph.txt`: `42412416fce41d6bc5e26c395e2c7c9e992334f5` | Repository snapshot is pinned, but OSL 1.1 compatibility and embedded upstream component rights remain unresolved. |
+| MorphyNet English | `kbatsuren/MorphyNet`, `main`, commit `378144f64df58c78db5245af19d16a511ccecf3a` | Derivational TSV: `fb0955d1a7b02f03e3e289555137d692ad972127`; inflectional TSV: `e6554a86035c5a68935236e650dabf97c3611054` | The exact CogNet release used for derivation enrichment is still not identified. |
+| UniMorph English | `unimorph/eng`, `master`, commit `66e0e9e8e2dcd196da081a25a48e5c1fe3d8b49b` | `eng`: `8eae5ed242e87e50f6bd182133277f50fe93cef3`; `eng.args`: `aa1f9e975d810038d7611e8eccf3c6145fbb3838`; `eng.derivations.tsv`: `16f721ea85638b32cde27b20ead61365df38d078`; `eng.segmentations`: `b1db231a4427de06992cbf590abc6326188dfc5b` | UniMorph's English derivation export is not independent confirmation of MorphyNet; the audited directed-pair overlap is documented separately. |
+| Linguabase | Dataset card identifies v1.1 (November 2026), concept DOI `10.5281/zenodo.20788427`. Related-words repository release `v1.1.0`, tag commit `348785ea6e388c186eadf2b25fbd4c16131efad0`. | Release asset SHA-256: `related-words.txt` = `1c6ee05c2384c845f8b5a57dc215df8bcbdc82aa7ee43a89df2b19948c956dbb`; `related-words-400k.txt.gz` = `587589807691a40c682951b28efe30800970e23e8380fa488350530878a59152`; `related-words-deep.txt.gz` = `1f012d72523aefce9610f04225a2318cb6c397fcae0c9c39f812db1f023f5cca`. | These release assets are not the complete Hugging Face multi-table dataset. Per-file checksums or an immutable version-specific record for every table remain outstanding. |
+| Fixie English Morpheme Segmentation Lexicon | Version 1.0, Zenodo DOI `10.5281/zenodo.24264741`; publisher identifies CC BY-SA 3.0 and MorphyNet derivation. | DOI/version citation pinned in the manifest. | Exact Zenodo version-record identifier and archive checksum still need to be captured. |
+| MorphoSeg English | Original Wiktionary-derived release DOI `10.5281/zenodo.5172856`; processed dataset repository `browndw/morphoseg-en`. Historical validation-file identity is separately pinned in the manifest by SHA-256 and upstream commit. | Original DOI and private mirror snapshot are recorded. | Processed Hugging Face dataset revision and checksums for all configured train/validation/test files still need independent verification. The historical validation file remains excluded from the configured split pending role review. |
+| Etymology-DB | `droher/etymology-db`, release commit `35bf42b83b5911e7778e3ed0d0837dc9d12537f9`. | Official release Parquet SHA-256 `8328d0308f04456b2fc82ec36b49af0abd8067b72af19ec7339422645c4837e1`, 140,335,454 bytes, 4,222,599 rows. Separate official CSV release integrity is also documented in the Etymology-DB plan. | Data is CC BY-SA 3.0; code is Apache 2.0. Data rights remain review-gated. |
+| Open English WordNet | Official `2025-edition`, commit `dc343f2683279ecbb13fab4e2fd778d7b162d287`. | Official archive SHA-256 `7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51`; all 73 JSON files matched the pinned private mirror byte-for-byte. | CC BY 4.0 and underlying Princeton WordNet notice obligations must be preserved. The 2026 release remains a separate migration review, not an automatic replacement. |
+
+## Licence and redistribution gates
+
+- CatVar remains blocked pending OSL 1.1 review and component-level provenance analysis. Its WordNet-derived material must not be counted as independent WordNet evidence.
+- MorphyNet, UniMorph English derivation, Fixie, and MorphoSeg share overlapping Wiktionary/MorphyNet lineage. They must not be treated as independent votes. CC BY-SA 3.0 attribution and share-alike obligations require a deliberate integration decision.
+- Etymology-DB data and code licences remain explicitly separate. CC BY-SA 3.0 data obligations apply to data-derived outputs where required.
+- Linguabase is CC0 1.0, but its own documentation warns that the data is not ground truth and includes noisy, sensitive, multi-word, and low-familiarity material. Audience and quality filters remain required.
+- OEWN 2025 is CC BY 4.0 with underlying Princeton WordNet notice terms. OEWN 2026 remains under separate schema and semantic review.
+
+## Current disposition
+
+The manifest now validates the exact repository commits and file identities that were independently verified. It also records the exact DOI/version references for Fixie and MorphoSeg and the release-level assets verified for Linguabase.
+
+**This does not mean all eight upstream distributions are fully byte-pinned or cleared for redistribution.** The outstanding gaps are explicitly listed above. All sources remain research-only unless their source-specific status and review gates say otherwise. No automatic vocabulary or family import is enabled.
+
+## Validation
+
+- Manifest validation: [GitHub Actions run 49252852668](https://github.com/Bukoooooo/Boku/actions/runs/49252852668)
+- Result: manifest and rights gates passed; 27 regression tests passed.
+- Branch: `research/dataset-integration-2026-12-12`

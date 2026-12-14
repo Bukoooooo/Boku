@@ -104,6 +104,7 @@ These references strengthen the triage but do not automatically approve any anno
 
 The following external references refine, but do not automatically settle, the provisional classifications:
 
+- **activation:** Etymonline traces `activation` to `activate` and `activate` to `active + -ate`. MorphoSeg's `act + -ive + -ate + -ion` and Fixie's `act + -ive + -ation` are compatible decomposition depths; the immediate English base is `activate`.
 - **dependent / different:** the NSW morphology sequence explicitly uses `depend → dependent` and `differ → different` under the `-ent` suffix. This supports Fixie's suffix segmentation; MorphoSeg's whole-word Base label is a difference in segmentation depth.
 - **impossible:** etymological sources support underlying `in- + possible`, with the prefix surfacing as `im-` before `p`. Fixie's underlying prefix notation and the surface spelling are compatible.
 - **possibility:** Cambridge explicitly gives `possible + -ity → possibility`; MorphoSeg's whole-word Base label is not evidence against the suffix.

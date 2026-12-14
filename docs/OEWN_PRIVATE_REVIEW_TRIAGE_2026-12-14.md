@@ -1,1 +1,206 @@
-# OEWN private review queue: aggregate triage\n\nGenerated from the private Hugging Face review packet. This public report contains aggregate counts only, with no lexical forms, record IDs, definitions, or row samples.\n\n## Queue summary\n\n| Measure | Count |\n|---|---:|\n| Total rows | 2201 |\n| Removed | 1407 |\n| Added | 794 |\n| Sense-level | 1955 |\n| Synset-level | 246 |\n| All pending review | true |\n\n## Derivation links vs curated families\n\n- added_pairs: 8\n- pairs_matching_existing_curated_family: 0\n- pairs_not_matching_existing_curated_family: 29\n- pairs_with_boku_anchor: 29\n- removed_pairs: 21\n- unique_derivation_pairs: 29\n\nDeduplicates reciprocal derivation edges by unordered sense-ID pair; checks synset member forms against existing word-families.json groups, anchored by Boku terms. Aggregate only; not an approval decision.\n\n## Exemplifies target migration audit\n\n- source_senses_with_old_and_new_targets: 512\n- identical_target_synset_sets: 512\n- partially_overlapping_target_synset_sets: 0\n- disjoint_target_synset_sets: 0\n- old_only_source_senses: 9\n- new_only_source_senses: 10\n- old_source_sense_count: 521\n- new_source_sense_count: 522\n- interpretation: Matching uses the 2025 removed target sense's associated synset ID against the 2026 added target synset ID; counts are source-sense-level, not a judgment that a relation is semantically correct.\n\n## Inverse-pair consistency\n\n**hypernym_hyponym**\n- added|both_inverse_directions_present: 58\n- added|unique_semantic_pairs: 58\n- removed|both_inverse_directions_present: 35\n- removed|unique_semantic_pairs: 35\n**entails_inverse**\n- added|both_inverse_directions_present: 1\n- added|unique_semantic_pairs: 1\n- removed|both_inverse_directions_present: 1\n- removed|unique_semantic_pairs: 1\n**exemplifies_inverse**\n- added|one_direction_only: 623\n- added|unique_semantic_pairs: 623\n- removed|both_inverse_directions_present: 622\n- removed|unique_semantic_pairs: 622\n**domain_topic_inverse**\n- added|both_inverse_directions_present: 5\n- added|unique_semantic_pairs: 5\n**symmetric_relations**\n- also|added|both_directions_present: 7\n- also|added|unique_pairs: 7\n- also|removed|both_directions_present: 3\n- also|removed|unique_pairs: 3\n- derivation|added|both_directions_present: 8\n- derivation|added|unique_pairs: 8\n- derivation|removed|both_directions_present: 21\n- derivation|removed|unique_pairs: 21\n- similar|added|both_directions_present: 2\n- similar|added|unique_pairs: 2\n- similar|removed|both_directions_present: 14\n- similar|removed|unique_pairs: 14\n\n## Symmetric relation pair consistency\n\n- also|added|both_directions_present: 7\n- also|added|unique_pairs: 7\n- also|removed|both_directions_present: 3\n- also|removed|unique_pairs: 3\n- derivation|added|both_directions_present: 8\n- derivation|added|unique_pairs: 8\n- derivation|removed|both_directions_present: 21\n- derivation|removed|unique_pairs: 21\n- similar|added|both_directions_present: 2\n- similar|added|unique_pairs: 2\n- similar|removed|both_directions_present: 14\n- similar|removed|unique_pairs: 14\n\n## Counts by relation\n\n- agent: 4\n- also: 20\n- derivation: 58\n- domain_topic: 5\n- entails: 2\n- event: 11\n- exemplifies: 1245\n- has_domain_topic: 5\n- hypernym: 93\n- hyponym: 93\n- is_entailed_by: 2\n- is_exemplified_by: 622\n- pertainym: 4\n- result: 1\n- similar: 32\n- undergoer: 4\n\n## Relation and change direction\n\n- agent|added: 1\n- agent|removed: 3\n- also|added: 14\n- also|removed: 6\n- derivation|added: 16\n- derivation|removed: 42\n- domain_topic|added: 5\n- entails|added: 1\n- entails|removed: 1\n- event|added: 4\n- event|removed: 7\n- exemplifies|added: 623\n- exemplifies|removed: 622\n- has_domain_topic|added: 5\n- hypernym|added: 58\n- hypernym|removed: 35\n- hyponym|added: 58\n- hyponym|removed: 35\n- is_entailed_by|added: 1\n- is_entailed_by|removed: 1\n- is_exemplified_by|removed: 622\n- pertainym|added: 2\n- pertainym|removed: 2\n- result|removed: 1\n- similar|added: 4\n- similar|removed: 28\n- undergoer|added: 2\n- undergoer|removed: 2\n\n## Relation and POS pair\n\n- agent|v->n: 4\n- also|a->a: 14\n- also|v->v: 6\n- derivation|a->n: 1\n- derivation|a->v: 1\n- derivation|n->a: 1\n- derivation|n->v: 27\n- derivation|v->a: 1\n- derivation|v->n: 27\n- domain_topic|n->n: 4\n- domain_topic|r->n: 1\n- entails|v->v: 2\n- event|v->n: 11\n- exemplifies|a->n: 122\n- exemplifies|n->n: 812\n- exemplifies|r->n: 10\n- exemplifies|s->n: 3\n- exemplifies|v->n: 298\n- has_domain_topic|n->n: 4\n- has_domain_topic|n->r: 1\n- hypernym|n->n: 78\n- hypernym|v->v: 15\n- hyponym|n->n: 78\n- hyponym|v->v: 15\n- is_entailed_by|v->v: 2\n- is_exemplified_by|n->a: 59\n- is_exemplified_by|n->n: 406\n- is_exemplified_by|n->r: 5\n- is_exemplified_by|n->s: 3\n- is_exemplified_by|n->v: 149\n- pertainym|a->n: 4\n- result|v->n: 1\n- similar|a->a: 14\n- similar|a->s: 7\n- similar|s->a: 7\n- similar|v->v: 4\n- undergoer|v->n: 4\n\n## Relation and endpoint-type pair\n\n- agent|sense->sense: 4\n- also|sense->sense: 6\n- also|synset->synset: 14\n- derivation|sense->sense: 58\n- domain_topic|synset->synset: 5\n- entails|synset->synset: 2\n- event|sense->sense: 11\n- exemplifies|sense->sense: 622\n- exemplifies|sense->synset: 623\n- has_domain_topic|synset->synset: 5\n- hypernym|synset->synset: 93\n- hyponym|synset->synset: 93\n- is_entailed_by|synset->synset: 2\n- is_exemplified_by|sense->sense: 622\n- pertainym|sense->sense: 4\n- result|sense->sense: 1\n- similar|synset->synset: 32\n- undergoer|sense->sense: 4\n\n## Coverage and data quality\n\n- rows_with_boku_term: 2201\n- affected_term_memberships: 2393\n- rows_with_multiple_boku_terms: 146\n- exemplifies_rows: 1245\n\nAll individual review decisions remain unchanged. This report does not approve, reject, or import any relation.\n
+# OEWN private review queue: aggregate triage
+
+Generated from the private Hugging Face review packet. This public report contains aggregate counts only, with no lexical forms, record IDs, definitions, or row samples.
+
+## Queue summary
+
+| Measure | Count |
+|---|---:|
+| Total rows | 2201 |
+| Removed | 1407 |
+| Added | 794 |
+| Sense-level | 1955 |
+| Synset-level | 246 |
+| All pending review | true |
+
+## Derivation links vs curated families
+
+- added_pairs: 8
+- pairs_matching_existing_curated_family: 0
+- pairs_not_matching_existing_curated_family: 29
+- pairs_with_boku_anchor: 29
+- removed_pairs: 21
+- unique_derivation_pairs: 29
+
+Deduplicates reciprocal derivation edges by unordered sense-ID pair; checks synset member forms against existing word-families.json groups, anchored by Boku terms. Aggregate only; not an approval decision.
+
+## Exemplifies target migration audit
+
+- source_senses_with_old_and_new_targets: 512
+- identical_target_synset_sets: 512
+- partially_overlapping_target_synset_sets: 0
+- disjoint_target_synset_sets: 0
+- old_only_source_senses: 9
+- new_only_source_senses: 10
+- old_source_sense_count: 521
+- new_source_sense_count: 522
+- interpretation: Matching uses the 2025 removed target sense's associated synset ID against the 2026 added target synset ID; counts are source-sense-level, not a judgment that a relation is semantically correct.
+
+## Inverse-pair consistency
+
+**hypernym_hyponym**
+- added|both_inverse_directions_present: 58
+- added|unique_semantic_pairs: 58
+- removed|both_inverse_directions_present: 35
+- removed|unique_semantic_pairs: 35
+**entails_inverse**
+- added|both_inverse_directions_present: 1
+- added|unique_semantic_pairs: 1
+- removed|both_inverse_directions_present: 1
+- removed|unique_semantic_pairs: 1
+**exemplifies_inverse**
+- added|one_direction_only: 623
+- added|unique_semantic_pairs: 623
+- removed|both_inverse_directions_present: 622
+- removed|unique_semantic_pairs: 622
+**domain_topic_inverse**
+- added|both_inverse_directions_present: 5
+- added|unique_semantic_pairs: 5
+**symmetric_relations**
+- also|added|both_directions_present: 7
+- also|added|unique_pairs: 7
+- also|removed|both_directions_present: 3
+- also|removed|unique_pairs: 3
+- derivation|added|both_directions_present: 8
+- derivation|added|unique_pairs: 8
+- derivation|removed|both_directions_present: 21
+- derivation|removed|unique_pairs: 21
+- similar|added|both_directions_present: 2
+- similar|added|unique_pairs: 2
+- similar|removed|both_directions_present: 14
+- similar|removed|unique_pairs: 14
+
+## Symmetric relation pair consistency
+
+- also|added|both_directions_present: 7
+- also|added|unique_pairs: 7
+- also|removed|both_directions_present: 3
+- also|removed|unique_pairs: 3
+- derivation|added|both_directions_present: 8
+- derivation|added|unique_pairs: 8
+- derivation|removed|both_directions_present: 21
+- derivation|removed|unique_pairs: 21
+- similar|added|both_directions_present: 2
+- similar|added|unique_pairs: 2
+- similar|removed|both_directions_present: 14
+- similar|removed|unique_pairs: 14
+
+## Counts by relation
+
+- agent: 4
+- also: 20
+- derivation: 58
+- domain_topic: 5
+- entails: 2
+- event: 11
+- exemplifies: 1245
+- has_domain_topic: 5
+- hypernym: 93
+- hyponym: 93
+- is_entailed_by: 2
+- is_exemplified_by: 622
+- pertainym: 4
+- result: 1
+- similar: 32
+- undergoer: 4
+
+## Relation and change direction
+
+- agent|added: 1
+- agent|removed: 3
+- also|added: 14
+- also|removed: 6
+- derivation|added: 16
+- derivation|removed: 42
+- domain_topic|added: 5
+- entails|added: 1
+- entails|removed: 1
+- event|added: 4
+- event|removed: 7
+- exemplifies|added: 623
+- exemplifies|removed: 622
+- has_domain_topic|added: 5
+- hypernym|added: 58
+- hypernym|removed: 35
+- hyponym|added: 58
+- hyponym|removed: 35
+- is_entailed_by|added: 1
+- is_entailed_by|removed: 1
+- is_exemplified_by|removed: 622
+- pertainym|added: 2
+- pertainym|removed: 2
+- result|removed: 1
+- similar|added: 4
+- similar|removed: 28
+- undergoer|added: 2
+- undergoer|removed: 2
+
+## Relation and POS pair
+
+- agent|v->n: 4
+- also|a->a: 14
+- also|v->v: 6
+- derivation|a->n: 1
+- derivation|a->v: 1
+- derivation|n->a: 1
+- derivation|n->v: 27
+- derivation|v->a: 1
+- derivation|v->n: 27
+- domain_topic|n->n: 4
+- domain_topic|r->n: 1
+- entails|v->v: 2
+- event|v->n: 11
+- exemplifies|a->n: 122
+- exemplifies|n->n: 812
+- exemplifies|r->n: 10
+- exemplifies|s->n: 3
+- exemplifies|v->n: 298
+- has_domain_topic|n->n: 4
+- has_domain_topic|n->r: 1
+- hypernym|n->n: 78
+- hypernym|v->v: 15
+- hyponym|n->n: 78
+- hyponym|v->v: 15
+- is_entailed_by|v->v: 2
+- is_exemplified_by|n->a: 59
+- is_exemplified_by|n->n: 406
+- is_exemplified_by|n->r: 5
+- is_exemplified_by|n->s: 3
+- is_exemplified_by|n->v: 149
+- pertainym|a->n: 4
+- result|v->n: 1
+- similar|a->a: 14
+- similar|a->s: 7
+- similar|s->a: 7
+- similar|v->v: 4
+- undergoer|v->n: 4
+
+## Relation and endpoint-type pair
+
+- agent|sense->sense: 4
+- also|sense->sense: 6
+- also|synset->synset: 14
+- derivation|sense->sense: 58
+- domain_topic|synset->synset: 5
+- entails|synset->synset: 2
+- event|sense->sense: 11
+- exemplifies|sense->sense: 622
+- exemplifies|sense->synset: 623
+- has_domain_topic|synset->synset: 5
+- hypernym|synset->synset: 93
+- hyponym|synset->synset: 93
+- is_entailed_by|synset->synset: 2
+- is_exemplified_by|sense->sense: 622
+- pertainym|sense->sense: 4
+- result|sense->sense: 1
+- similar|synset->synset: 32
+- undergoer|sense->sense: 4
+
+## Coverage and data quality
+
+- rows_with_boku_term: 2201
+- affected_term_memberships: 2393
+- rows_with_multiple_boku_terms: 146
+- exemplifies_rows: 1245
+
+All individual review decisions remain unchanged. This report does not approve, reject, or import any relation.

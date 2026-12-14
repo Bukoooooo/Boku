@@ -133,3 +133,28 @@ Every queued row carries MorphyNet source identity, CC BY-SA 3.0, upstream URL, 
 CI initially caught an escaped-tab delimiter bug in the new parser. The parser and fixture were corrected, then the failed job was rerun against the updated research branch. GitHub Actions run [#1](https://github.com/Bukoooooo/Boku/actions/runs/49193431327) passed on its rerun; both unit tests succeeded. This is a useful guardrail: the first CI failure was fixed before proceeding.
 
 **Important status:** the parser and tests are implemented, but the full private-mirror candidate queue has not yet been generated. No candidate count or word additions are claimed at this stage. The next step is a controlled, attribution-preserving workflow run against the pinned private-mirror snapshot, with the candidate CSV retained as a review artifact and aggregate counts in the job summary. No production vocabulary, family JSON, main branch, or deployed website has been modified.
+
+
+### Executed MorphyNet extraction results
+
+The pinned-snapshot build completed successfully in GitHub Actions run [#5](https://github.com/Bukoooooo/Boku/actions/runs/49193783236). The queue and deduplicated index were uploaded as artifact `boku-morphynet-family-review-queue` (artifact ID `16708663614`, SHA-256 `f9ba1eadf90adf231c6a54f457ed18f9c154272633e323b19ce23370d1d59912`, expires 2026-12-28).
+
+| Measure | Result |
+|---|---:|
+| MorphyNet source rows scanned | 225,131 |
+| Relation review rows emitted | 95,024 |
+| Unique candidate word surfaces | 91,580 |
+| Unique new-vocabulary candidate words | 86,734 |
+| Unique existing-vocabulary family-link candidates | 4,823 |
+| Unique multiword manual-review candidates | 23 |
+| Exact duplicate candidate rows skipped | 146 |
+| Invalid/self-relations skipped | 4 |
+| Relations with no known anchor or already covered by a curated family | 133,228 |
+
+The 95,024 review rows are not 95,024 new words. They represent relation evidence. The deduplicated index collapses those rows to 91,580 distinct candidate surfaces while retaining relation counts, POS-tag sets, affix types, direction sets, and source attribution. Most unique candidates have one relation row (88,721); 2,859 candidate surfaces have two or more relation rows.
+
+The 86,734 new-vocabulary candidate count is a broad discovery pool, not an approved addition list. It includes low-frequency, technical, archaic, inflected-looking, multi-sense, and potentially unsuitable forms until reviewed. Candidate rows preserve source POS tags and affix labels, but these are not proof of learner suitability or correct family grouping. The 4,823 existing vocabulary candidates are useful for connecting words already in Boku to a family, rather than expanding the vocabulary count.
+
+The parser unit-test workflow also passed after the candidate-index change: [CI run #6](https://github.com/Bukoooooo/Boku/actions/runs/49193783179). The extraction workflow run #5 passed all steps and uploaded all three outputs: relation-level CSV, unique-candidate index CSV, and JSON summary.
+
+**Next milestone:** reduce the 86,734-word discovery pool into a ranked, learner-suitable review queue. Linguabase core membership may be used as one weak familiarity signal only, alongside POS transitions, affix type, relation evidence count, and existing Boku vocabulary. It must not be treated as a correctness label or automatic acceptance criterion.

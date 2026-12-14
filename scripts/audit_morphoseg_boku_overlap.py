@@ -303,6 +303,15 @@ def make_segmentation_assertion(split: str, row_index: int, row: dict, file_hash
             "morphology_class": "unknown",
         })
     record_id = f"{split}:{row_index}"
+    review_notes = [
+        "Segmentation assertion only; it does not establish a directed lexical derivation or immediate base.",
+        "Sense context is not supplied by this dataset; retain the analysis as unresolved.",
+        "Original segment labels and source values are preserved in raw_record.",
+    ]
+    if any("_" in value for value in segments + originals if isinstance(value, str)):
+        review_notes.append(
+            "Underscore-bearing source token preserved literally; no sub-boundary is inferred."
+        )
     return {
         "schema_version": 1,
         "assertion_id": f"morphoseg_english:{record_id}",
@@ -327,11 +336,7 @@ def make_segmentation_assertion(split: str, row_index: int, row: dict, file_hash
             "alternatives": [],
         },
         "independence_group": "wiktionary-derived-morphoseg-en",
-        "review_notes": [
-            "Segmentation assertion only; it does not establish a directed lexical derivation or immediate base.",
-            "Sense context is not supplied by this dataset; retain the analysis as unresolved.",
-            "Original segment labels and source values are preserved in raw_record.",
-        ],
+        "review_notes": review_notes,
     }
 
 
@@ -455,6 +460,9 @@ def audit_rows(
     malformed_rows = 0
     segment_pos_length_mismatches = 0
     original_segments_length_mismatches = 0
+    underscore_original_rows = 0
+    matched_underscore_original_rows = 0
+    underscore_original_tokens = collections.Counter()
     exact_duplicate_rows = 0
     seen_exact = set()
     total_rows = 0
@@ -497,6 +505,16 @@ def audit_rows(
                 segment_pos_length_mismatches += 1
             if isinstance(original_segments, list) and len(original_segments) != len(segments):
                 original_segments_length_mismatches += 1
+            if isinstance(original_segments, list):
+                underscore_tokens = [
+                    value for value in original_segments
+                    if isinstance(value, str) and "_" in value
+                ]
+                if underscore_tokens:
+                    underscore_original_rows += 1
+                    underscore_original_tokens.update(underscore_tokens)
+                    if key in boku_words:
+                        matched_underscore_original_rows += 1
             if roles is None:
                 missing_segment_roles += 1
             elif isinstance(roles, list):
@@ -574,6 +592,9 @@ def audit_rows(
         "malformed_rows": malformed_rows,
         "segment_pos_length_mismatches": segment_pos_length_mismatches,
         "original_segments_length_mismatches": original_segments_length_mismatches,
+        "original_segments_underscore_rows": underscore_original_rows,
+        "boku_matched_original_segments_underscore_rows": matched_underscore_original_rows,
+        "common_original_segment_underscore_tokens": dict(underscore_original_tokens.most_common(50)),
         "segment_count_distribution": dict(sorted(segment_count_distribution.items())),
         "segment_pos_label_counts": dict(sorted(segment_pos_counts.items())),
         "segment_role_label_counts": dict(sorted(segment_role_counts.items())),

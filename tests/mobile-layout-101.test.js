@@ -107,3 +107,10 @@ test('mobile Browse and the full page keep the active theme background while scr
   assert.match(html, /html,body\.mobile-layout-101-active\{[\s\S]*?background-color:var\(--bg\)!important/);
   assert.match(html, /body\.mobile-layout-101-active main,[\s\S]*?#wordBrowsePanel\{[\s\S]*?background-color:var\(--bg\)!important/);
 });
+
+
+test('Mobile Browse displays a compact three-column word list while desktop WordCards stay unchanged', () => {
+  assert.match(html, /@media\(max-width:600px\)\{[\s\S]*?body\.mobile-layout-101-active #wordBrowsePanel #wordList\{[\s\S]*?grid-template-columns:repeat\(3,minmax\(0,1fr\)\)!important/);
+  assert.match(html, /body\.mobile-layout-101-active #wordBrowsePanel #wordList \.browse-word-entry button\{[\s\S]*?font-size:12px!important/);
+  assert.match(desktopBrowse, /bridge\.renderCard\(word\)/);
+});

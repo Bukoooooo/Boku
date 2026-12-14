@@ -1392,3 +1392,19 @@ This is a verified pipeline milestone, not completion of linguistic or rights re
 The reviewer packet previously capped candidate glosses at three and anchor/family-base glosses at two without recording how many senses were omitted. The enricher now records, for each candidate, matched anchor, and family base, the number of available gloss records, number selected, and whether the context was truncated. The aggregate evidence-quality summary reports candidate, anchor, and family-base truncation counts. This does not remove the limits, but prevents a short displayed gloss list from being mistaken for a complete sense inventory.
 
 Regression fixtures now include a candidate with four eligible gloss records and an anchor with three, asserting the selected/available counts and truncation flags. The workflow summary also reports truncation totals. The end-to-end build triggered by these changes is queued as [run 49302772548](https://github.com/Bukoooooo/Boku/actions/runs/49302772548); the test and aggregate results are pending. No production paths or Boku vocabulary/family data were modified.
+
+
+## Definition-context regression build passed; anchor-list truncation gap addressed (2026-12-14)
+
+The corrected end-to-end review build completed successfully in [workflow run 49306984361](https://github.com/Bukoooooo/Boku/actions/runs/49306984361), and the dedicated test workflow [49306984338](https://github.com/Bukoooooo/Boku/actions/runs/49306984338) passed. The earlier failed attempt exposed two real issues (a missing comma in summary metadata and an incorrect multi-POS fixture expectation); both were corrected, and the passing run exercised the complete workflow.
+
+The downloaded public aggregate artifact `16761138143` was inspected. It contains aggregate JSON and the decision schema only, not private row-level lexical forms or sense locators. Its definition summary reports:
+- 97/97 candidate rows with definitions, all exact preferred-POS matches; zero fallback and zero missing definitions.
+- Candidate gloss context: 148 eligible records available across rows, 141 selected; 4 rows have more than the three-gloss limit.
+- Matched-anchor gloss context: 69 rows have at least one anchor whose gloss list exceeds the two-gloss limit.
+- Family-base gloss context: 82 rows have more than the two-gloss limit.
+- The strict shortlist remains 97 rows across 33 curated families; 4 rows have candidate-sense POS conflicts and 93 have no such flag. No decisions were recorded for the 922-row broader sense-POS queue.
+
+A further audit of the enricher found that although every matched-anchor name was retained, only the first three anchors received gloss context, without an explicit count showing when the anchor list itself was longer. The enricher now records available/selected/truncated counts for the matched-anchor list, and the regression fixture covers a four-anchor case. The workflow job summary now reports these totals. These latest anchor-list metadata changes are committed but await their own CI run; they must not be treated as verified until that run passes.
+
+The passing build did not approve any proposals, import words, or modify production files. MorphyNet/CogNet rights questions and all human linguistic decisions remain open.

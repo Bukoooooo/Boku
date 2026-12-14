@@ -71,6 +71,8 @@ class EtymologyDBAuditTests(unittest.TestCase):
             self.assertEqual(summary["candidate_relation_rows"], 4)
             self.assertEqual(summary["unique_candidate_term_surfaces"], 4)
             self.assertEqual(summary["candidate_relation_category_counts"]["derived_from_requires_review"], 1)
+            self.assertEqual(summary["candidate_relation_category_counts"]["affixal_morphology"], 2)
+            self.assertEqual(summary["candidate_relation_category_counts"]["word_formation"], 1)
             self.assertEqual(summary["automatic_import"], False)
             by_word = {row["candidate_term"]: row for row in candidates}
             self.assertEqual(by_word["react"]["anchor_status"], "curated_family_anchor")

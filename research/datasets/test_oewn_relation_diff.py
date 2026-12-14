@@ -1,0 +1,27 @@
+import unittest
+from research.datasets.oewn_relation_diff import extract_graphs, compare_graphs
+
+class RelationGraphTests(unittest.TestCase):
+    def test_synset_and_sense_edges_are_separate(self):
+        entries={"test":{"n":{"sense":[{"id":"s1","synset":"y","antonym":["s2"],"derivation":["s3"]}]}}}
+        synsets={"y":{"hypernym":["z"],"members":["test"],"definition":["gloss"]}}
+        graph=extract_graphs(entries,synsets)
+        self.assertEqual(graph["synset"]["edges"],{("y","hypernym","z")})
+        self.assertEqual(graph["sense"]["edges"],{("s1","antonym","s2"),("s1","derivation","s3")})
+    def test_directed_inverse_edges_are_not_collapsed(self):
+        before=extract_graphs({},{"a":{"hypernym":["b"]},"b":{"hypernym":[]}})
+        after=extract_graphs({},{"a":{"hypernym":[]},"b":{"hypernym":["a"]}})
+        diff=compare_graphs(before,after)
+        self.assertEqual(diff["levels"]["synset"]["removed_edge_count"],1)
+        self.assertEqual(diff["levels"]["synset"]["added_edge_count"],1)
+    def test_duplicate_targets_are_set_deduplicated(self):
+        graph=extract_graphs({},{"a":{"hypernym":["b","b"]}})
+        self.assertEqual(len(graph["synset"]["edges"]),1)
+    def test_non_relation_fields_are_excluded(self):
+        graph=extract_graphs({},{"a":{"members":["b"],"definition":["gloss"],"wikidata":["Q1"],"hypernym":["b"]}})
+        self.assertEqual(len(graph["synset"]["edges"]),1)
+    def test_invalid_relation_target_is_reported(self):
+        graph=extract_graphs({},{"a":{"hypernym":["b",None]}})
+        self.assertEqual(graph["synset"]["malformed"]["synset:hypernym:invalid_target"],1)
+
+if __name__=="__main__": unittest.main()

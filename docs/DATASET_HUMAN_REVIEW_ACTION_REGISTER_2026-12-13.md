@@ -220,3 +220,8 @@ The 2021 paper's Table 3 count of 200,365 is not equal to either repository snap
 ## English TSV revision delta: prefix/suffix breakdown (2026-12-14)
 
 The exact-line additions/removals were further grouped by the released TSV's own final type column, using unique complete rows only. Of 50,286 added rows, 35,893 are labelled suffix and 14,393 prefix. Of 11,244 removed rows, 7,099 are labelled suffix and 4,145 prefix. These are descriptive counts of the file's existing type field only. They do not explain why a row changed, validate its morphology, or identify CogNet-derived entries. No lexical payload was included in the report. LIC-07 remains open; do not attribute these changes to any upstream source or enrichment stage without reproducible provenance.
+
+
+## Upstream pin-gap audit verified (2026-12-14)
+
+Workflow [49311805552](https://github.com/Bukoooooo/Boku/actions/runs/49311805552) passed the new upstream-pin audit regression tests and live metadata/file checks. All four Fixie Zenodo 1.0 files passed record size/MD5 checks and matched the pinned Hugging Face copies byte-for-byte. The release is identified as CC BY-SA 3.0. The CogNet v2.0 archive's historical Git commit/blob identity was verified, but this is not proof that it was the exact MorphyNet build input. MorphyNet still lacks row-level enrichment provenance. LIC-07 and LIC-15 remain open; no rights status changes, no author contact, no production import, and no private source payload access occurred. The aggregate artifact (ID `16763787175`) contains metadata/checksums only.

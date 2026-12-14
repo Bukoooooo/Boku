@@ -1240,3 +1240,8 @@ The Boku-scoped comparison now classifies changed record paths while exporting o
 Among 251 changed Boku entry records, the most frequent paths are noun senses (175), verb senses (65), adjective senses (38), and adverb senses (9), plus five whole POS-bucket differences (two `a`, three `s`). Among 1,052 changed Boku-linked synset records, 947 have a changed `wikidata` field; smaller counts include `example` (44), `members` (27), `definition` (19), `hypernym` (19), `similar` (16), `also` (8), `ili` (6), and `entails` (1). Field counts overlap when a record changes in multiple places.
 
 This narrows the review priority: external-identifier changes dominate, but definitions, examples, membership and relation changes are present and need separate review. It does not mean all 1,158 affected Boku terms have learner-visible changes. The 2025 baseline remains authoritative; no automatic update is made.
+
+
+## OEWN upstream copyright notice chain checked (2026-12-14)
+
+Compared the official `WNDB_License.txt` at the exact 2025 and 2026 release commits. The files are identical except the OEWN copyright line: the 2025 tag still says `Open English Wordnet 2023 Copyright 2023`, while the 2026 tag says `Open English Wordnet 2026 Copyright 2026`. Both retain CC BY 4.0 and the underlying Princeton WordNet 3.1 / Copyright 2011 notice. The source-license register now records the exact notice and a regression assertion preserves it. OEWN remains research-only and `review_required`; this comparison is not legal clearance.

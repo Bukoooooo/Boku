@@ -252,7 +252,7 @@ jobs:
           api = HfApi(token=token)
           for filename in api.list_repo_files(repo_id=repo_id, repo_type="dataset", revision=revision):
               name = Path(filename).name
-              if re.match(r"(noun|verb|adj|adv)\\..+\\.json$", name):
+              if re.match(r"(noun|verb|adj|adv)\..+\.json$", name):
                   source = hf_hub_download(
                       repo_id=repo_id, repo_type="dataset", filename=filename,
                       revision=revision, token=token,

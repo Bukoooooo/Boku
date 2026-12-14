@@ -410,6 +410,7 @@ jobs:
           lines = [
               "## Focused top-32 OEWN family review pack",
               f"- Review rows: {s['template_rows']:,}",
+              f"- Rows with Linguabase core match: {s['rows_with_linguabase_core_match']:,}",
               f"- Source counts: {s['source_counts']}",
               f"- Direct anchor-pair relations: {s['anchor_pair_priority_rows']:,}",
               f"- Direct family-base relations: {s['family_base_priority_rows']:,}",

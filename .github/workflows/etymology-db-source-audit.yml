@@ -1,0 +1,78 @@
+name: Etymology-DB source audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/audit_etymology_db.py"
+      - "research/datasets/test_audit_etymology_db.py"
+      - ".github/workflows/etymology-db-source-audit.yml"
+      - "vocabulary.json"
+      - "word-families.json"
+
+permissions:
+  contents: read
+
+jobs:
+  audit-etymology-db:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/dataset-integration-2026-12-12
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download official Etymology-DB snapshot
+        run: |
+          mkdir -p dataset-audit/etymology-db
+          curl --location --fail --retry 3 --retry-all-errors --connect-timeout 30 \
+            "https://1drv.ms/u/s%21AtpEocFNRNBWhAe7co0JFvac-OfA?e=wnJe4r" \
+            --output dataset-audit/etymology-db/etymology.csv.gz
+          gzip --test dataset-audit/etymology-db/etymology.csv.gz
+          curl --location --fail --retry 3 \
+            "https://raw.githubusercontent.com/droher/etymology-db/35bf42b/wiktionary_codes.csv" \
+            --output dataset-audit/etymology-db/wiktionary_codes.csv
+          sha256sum dataset-audit/etymology-db/etymology.csv.gz
+          ls -lh dataset-audit/etymology-db/etymology.csv.gz
+      - name: Audit source and build English/Boku review crosswalk
+        run: |
+          python research/datasets/audit_etymology_db.py \
+            --source dataset-audit/etymology-db/etymology.csv.gz \
+            --codes dataset-audit/etymology-db/wiktionary_codes.csv \
+            --output-dir dataset-audit/etymology-db
+      - name: Publish metadata-only summary
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          summary = json.loads(Path("dataset-audit/etymology-db/etymology-db-audit-summary.json").read_text(encoding="utf-8"))
+          lines = [
+              "## Etymology-DB audit",
+              f"- Source rows: {summary['total_relation_rows']:,}",
+              f"- Unique relation types: {summary['unique_relation_types']:,}",
+              f"- English term rows: {summary['english_term_rows']:,}",
+              f"- English-to-English relations: {summary['english_to_english_relation_rows']:,}",
+              f"- Boku-anchored candidate rows: {summary['candidate_relation_rows']:,}",
+              f"- Unique candidate terms: {summary['unique_candidate_term_surfaces']:,}",
+              f"- Candidate categories: {summary['candidate_relation_category_counts']}",
+              f"- Source SHA-256: {summary['source_sha256']}",
+              "- Automatic import: disabled",
+              "- Production files modified: no",
+              "- Etymology-DB and MorphyNet share Wiktionary lineage; do not count them as independent corroboration.",
+          ]
+          with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+              out.write("\n".join(lines) + "\n")
+          PY
+      - name: Upload attributed English relation review queue
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-etymology-db-english-review-queue
+          path: |
+            dataset-audit/etymology-db/etymology-db-audit-summary.json
+            dataset-audit/etymology-db/etymology-db-english-candidate-review-queue.csv
+          retention-days: 14
+          if-no-files-found: error

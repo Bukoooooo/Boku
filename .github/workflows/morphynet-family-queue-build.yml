@@ -133,7 +133,7 @@ jobs:
               "The full attributed review queue is retained in the workflow artifact, not printed in logs.",
           ]
           priority = json.loads(Path("dataset-audit/morphynet-priority-summary.json").read_text(encoding="utf-8"))
-          group_index = summary["curated_family_group_index"]
+          group_index = priority["curated_family_group_index"]
           review_template = json.loads(Path("dataset-audit/family-review-template-summary.json").read_text(encoding="utf-8"))
           priority_template = json.loads(Path("dataset-audit/family-review-priority-shortlist-summary.json").read_text(encoding="utf-8"))
           definition_context = json.loads(Path("dataset-audit/family-review-priority-shortlist-definitions-summary.json").read_text(encoding="utf-8"))

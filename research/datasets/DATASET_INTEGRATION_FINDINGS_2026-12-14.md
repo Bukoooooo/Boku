@@ -641,5 +641,5 @@ A previous public workflow run uploaded raw lexical review CSVs before the CogNe
 The workflow is now corrected:
 - Full raw MorphyNet review materials are stored only in the private Hugging Face repository: [private review ZIP](https://huggingface.co/datasets/Gwizdo/Boku-Datasets/blob/research-morphynet-family-review-2026-12-14/review-queues/morphynet-family-review-queue-2026-12-14.zip).
 - Private commit: [9748cbc036b6ad03add8cb6641d3cc685407a7b5](https://huggingface.co/datasets/Gwizdo/Boku-Datasets/commit/9748cbc036b6ad03add8cb6641d3cc685407a7b5); SHA-256: `34c493a492e2b004e0cfb1e21cf4cf9dfa9d6af8363e3e234f317b53cc957d59`.
-- Public GitHub artifact is aggregate-only: [run 49263026334, artifact 16739760474](https://github.com/Bukoooooo/Boku/actions/runs/49263026334/artifacts/16739760474).
+- Public GitHub artifact is aggregate-only: [run 49263052906, artifact 16738482304](https://github.com/Bukoooooo/Boku/actions/runs/49263052906/artifacts/16738482304).
 - The workflow tests ensure the public artifact excludes raw CSVs and that raw review materials are sent to the private repository.

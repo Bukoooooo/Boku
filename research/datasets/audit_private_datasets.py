@@ -9,9 +9,9 @@ import pyarrow.parquet as pq
 from huggingface_hub import HfApi, hf_hub_download
 from dataset_audit_summary import count_delimited_rows, has_record_count, summarize_categorical_values
 try:
-    from research.datasets.upstream_file_integrity import compare_upstream_file
+    from research.datasets.upstream_file_integrity import compute_file_digests
 except ModuleNotFoundError:
-    from upstream_file_integrity import compare_upstream_file
+    from upstream_file_integrity import compute_file_digests
 
 REPO = "Gwizdo/Boku-Datasets"
 OUT = Path("dataset-audit")
@@ -37,8 +37,11 @@ if not morphoseg_upstream_hashes:
     raise SystemExit("MorphoSeg upstream file SHA-256 pins are missing from the source manifest.")
 linguabase_source = next((x for x in source_manifest.get("sources", []) if x.get("id") == "linguabase"), {})
 linguabase_upstream_commit = linguabase_source.get("upstream_commit")
+linguabase_previous_commit = linguabase_source.get("previous_release_commit")
 if not isinstance(linguabase_upstream_commit, str) or not re.fullmatch(r"[0-9a-f]{40}", linguabase_upstream_commit):
-    raise SystemExit("Linguabase exact upstream commit pin is missing from the source manifest.")
+    raise SystemExit("Linguabase v1.1 upstream commit pin is missing from the source manifest.")
+if not isinstance(linguabase_previous_commit, str) or not re.fullmatch(r"[0-9a-f]{40}", linguabase_previous_commit):
+    raise SystemExit("Linguabase v1.0 comparison commit pin is missing from the source manifest.")
 api = HfApi(token=TOKEN)
 snapshot = source_manifest.get("snapshot", {})
 if snapshot.get("private_huggingface_repository") != REPO:
@@ -71,54 +74,114 @@ def getfile(path):
 
 def linguabase_upstream_audit():
     upstream_repo = "linguabase/linguabase"
-    upstream_info = HfApi().dataset_info(
-        repo_id=upstream_repo, revision=linguabase_upstream_commit, files_metadata=True
-    )
-    if upstream_info.sha != linguabase_upstream_commit:
-        raise SystemExit("Linguabase upstream commit did not resolve to the pinned immutable revision.")
-    upstream_files = {item.rfilename: item for item in (upstream_info.siblings or [])}
+    public_api = HfApi()
+    commits = {
+        "v1.0": linguabase_previous_commit,
+        "v1.1": linguabase_upstream_commit,
+    }
+    upstream_maps = {}
+    upstream_counts = {}
+    for version, commit in commits.items():
+        upstream_info = public_api.dataset_info(
+            repo_id=upstream_repo, revision=commit, files_metadata=True
+        )
+        if upstream_info.sha != commit:
+            raise SystemExit(f"Linguabase {version} commit did not resolve to its pinned immutable revision.")
+        upstream_maps[version] = {
+            item.rfilename: item for item in (upstream_info.siblings or [])
+        }
+        upstream_counts[version] = len(upstream_maps[version])
+
+    # The Hub tree includes directory entries. Only files with a known size are compared.
+    private_files = [
+        item for item in files
+        if item["folder"] == "Linguabase" and item.get("size") is not None
+    ]
     results = []
-    private_files = [item for item in files if item["folder"] == "Linguabase"]
     for item in private_files:
         relative_path = item["path"].split("/", 1)[1]
-        upstream_item = upstream_files.get(relative_path)
-        if upstream_item is None:
-            results.append({"path": relative_path, "status": "missing_upstream_file",
-                            "matches": False})
-            continue
-        lfs = getattr(upstream_item, "lfs", None)
-        if isinstance(lfs, dict):
-            lfs_sha256 = lfs.get("sha256") or lfs.get("oid")
-        else:
-            lfs_sha256 = getattr(lfs, "sha256", None) or getattr(lfs, "oid", None)
-        blob_id = getattr(upstream_item, "blob_id", None)
         local_path = getfile(item["path"])
-        comparison = compare_upstream_file(
-            local_path, lfs_sha256=lfs_sha256, blob_id=blob_id
-        )
+        actual = compute_file_digests(local_path)
+        version_results = {}
+        for version, upstream_map in upstream_maps.items():
+            upstream_item = upstream_map.get(relative_path)
+            if upstream_item is None:
+                version_results[version] = {
+                    "status": "missing_upstream_file", "matches": False,
+                    "expected_digest": None, "digest_method": None,
+                }
+                continue
+            lfs = getattr(upstream_item, "lfs", None)
+            if isinstance(lfs, dict):
+                lfs_sha256 = lfs.get("sha256") or lfs.get("oid")
+            else:
+                lfs_sha256 = getattr(lfs, "sha256", None) or getattr(lfs, "oid", None)
+            blob_id = getattr(upstream_item, "blob_id", None)
+            if lfs_sha256:
+                expected = str(lfs_sha256).removeprefix("sha256:").lower()
+                actual_digest = actual["sha256"]
+                method = "git-lfs-sha256"
+            elif blob_id:
+                expected = str(blob_id).lower()
+                actual_digest = actual["git_blob_sha1"]
+                method = "git-blob-sha1"
+            else:
+                version_results[version] = {
+                    "status": "missing_upstream_digest", "matches": None,
+                    "expected_digest": None, "digest_method": None,
+                }
+                continue
+            matches = expected == actual_digest
+            version_results[version] = {
+                "status": "match" if matches else "mismatch",
+                "matches": matches,
+                "expected_digest": expected,
+                "digest_method": method,
+            }
+        m0 = version_results["v1.0"]["matches"]
+        m1 = version_results["v1.1"]["matches"]
+        if m0 is True and m1 is True:
+            classification = "identical_in_both_releases"
+        elif m0 is True:
+            classification = "v1.0_only"
+        elif m1 is True:
+            classification = "v1.1_only"
+        elif m0 is None or m1 is None:
+            classification = "insufficient_upstream_digest"
+        else:
+            classification = "neither_release_or_modified"
         results.append({
             "path": relative_path,
-            "size_bytes": Path(local_path).stat().st_size,
-            "upstream_lfs_sha256": comparison["expected"] if comparison["method"] == "git-lfs-sha256" else None,
-            "upstream_git_blob_id": comparison["expected"] if comparison["method"] == "git-blob-sha1" else None,
-            "private_mirror_digest": comparison["actual"],
-            "digest_method": comparison["method"],
-            "status": comparison["status"],
-            "matches": comparison["matches"],
+            "size_bytes": actual["size_bytes"],
+            "private_mirror_sha256": actual["sha256"],
+            "private_mirror_git_blob_sha1": actual["git_blob_sha1"],
+            "v1_0": version_results["v1.0"],
+            "v1_1": version_results["v1.1"],
+            "version_classification": classification,
         })
-    comparable = [x for x in results if x.get("matches") is not None]
+
+    from collections import Counter
+    classes = Counter(x["version_classification"] for x in results)
+    def version_summary(version):
+        rows = [x[version] for x in results]
+        comparable = [x for x in rows if x.get("matches") is not None]
+        return {
+            "files_compared": len(comparable),
+            "files_matched": sum(x["matches"] is True for x in comparable),
+            "files_mismatched": sum(x["matches"] is False for x in comparable),
+            "files_without_upstream_digest": sum(x.get("status") == "missing_upstream_digest" for x in rows),
+            "missing_upstream_files": sum(x.get("status") == "missing_upstream_file" for x in rows),
+        }
     return {
         "upstream_repository": upstream_repo,
-        "upstream_commit": linguabase_upstream_commit,
+        "upstream_commits": commits,
         "private_repository": REPO,
         "private_revision": revision,
         "private_files_found": len(private_files),
-        "upstream_files_at_revision": len(upstream_files),
-        "files_compared": len(comparable),
-        "files_matched": sum(x["matches"] is True for x in comparable),
-        "files_mismatched": sum(x["matches"] is False for x in comparable),
-        "files_without_upstream_digest": sum(x.get("status") == "missing_upstream_digest" for x in results),
-        "missing_upstream_files": sum(x.get("status") == "missing_upstream_file" for x in results),
+        "upstream_file_counts": upstream_counts,
+        "v1_0": version_summary("v1.0"),
+        "v1_1": version_summary("v1.1"),
+        "version_classification_counts": dict(sorted(classes.items())),
         "file_results": results,
         "raw_lexical_data_included": False,
     }
@@ -304,13 +367,12 @@ for r in inspections:
             lines.append(f"- {k}: {json.dumps(r[k], ensure_ascii=False)}")
     lines.append("")
 lines += ["## Linguabase upstream byte-identity audit", "",
-          f"- Upstream commit: {linguabase_verification['upstream_commit']}",
-          f"- Private files: {linguabase_verification['private_files_found']}",
-          f"- Files compared: {linguabase_verification['files_compared']}",
-          f"- Exact matches: {linguabase_verification['files_matched']}",
-          f"- Mismatches: {linguabase_verification['files_mismatched']}",
-          f"- Missing upstream files: {linguabase_verification['missing_upstream_files']}",
-          f"- Files without upstream digest: {linguabase_verification['files_without_upstream_digest']}",
+          f"- v1.0 commit: {linguabase_verification['upstream_commits']['v1.0']}",
+          f"- v1.1 commit: {linguabase_verification['upstream_commits']['v1.1']}",
+          f"- Private files compared: {linguabase_verification['private_files_found']}",
+          f"- v1.0 exact matches: {linguabase_verification['v1_0']['files_matched']} / {linguabase_verification['v1_0']['files_compared']}",
+          f"- v1.1 exact matches: {linguabase_verification['v1_1']['files_matched']} / {linguabase_verification['v1_1']['files_compared']}",
+          f"- Version classification: {json.dumps(linguabase_verification['version_classification_counts'], sort_keys=True)}",
           "- Raw lexical payloads are not included.", "",
           "## Upstream source and licence register", "",
           json.dumps(license_register, indent=2, ensure_ascii=False), "",

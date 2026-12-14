@@ -6,7 +6,10 @@ import os
 from collections import Counter
 from pathlib import Path
 from huggingface_hub import hf_hub_download
-from oewn_private_review_triage import validate_review_decisions
+try:
+    from research.datasets.oewn_private_review_triage import validate_review_decisions
+except ModuleNotFoundError:
+    from oewn_private_review_triage import validate_review_decisions
 
 REPO = "Gwizdo/Boku-Datasets"
 REVISION = "research-oewn-relation-review-2026-12-14"

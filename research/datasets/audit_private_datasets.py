@@ -89,15 +89,26 @@ def parquet_audit(path):
     # publish word, segment, or original-segmentation payload columns.
     if path.startswith("MorphoSeg-English/"):
         relative_upstream_path = "data/" + Path(path).name
-        expected_sha256 = morphoseg_upstream_hashes.get(relative_upstream_path)
+        historical_identity = ((morphoseg_source.get("normalization_coverage") or {})
+                               .get("extra_val") or {}).get("upstream_identity") or {}
+        is_historical_val = Path(path).name == "val-00000-of-00001.parquet"
+        if is_historical_val:
+            expected_sha256 = historical_identity.get("sha256")
+            expected_commit = historical_identity.get("revision")
+            identity_kind = "separately_pinned_historical_val"
+        else:
+            expected_sha256 = morphoseg_upstream_hashes.get(relative_upstream_path)
+            expected_commit = morphoseg_source.get("upstream_commit")
+            identity_kind = "canonical_current_split"
         actual_sha256 = hashlib.sha256(Path(local).read_bytes()).hexdigest()
         result["upstream_source_identity"] = {
+            "identity_kind": identity_kind,
             "upstream_repository": morphoseg_source.get("upstream_repository"),
-            "upstream_commit": morphoseg_source.get("upstream_commit"),
+            "upstream_commit": expected_commit,
             "upstream_path": relative_upstream_path,
             "expected_sha256": expected_sha256,
             "private_mirror_sha256": actual_sha256,
-            "byte_identical_to_pinned_upstream": expected_sha256 == actual_sha256 if expected_sha256 else False,
+            "byte_identical_to_pinned_upstream": expected_sha256 == actual_sha256 if expected_sha256 else None,
         }
         columns = [name for name in ("source", "subcategory") if name in pf.schema_arrow.names]
         if columns:

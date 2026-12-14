@@ -19,8 +19,12 @@ def build_pack(evidence_path: Path, output_path: Path, summary_path: Path) -> di
     for row in rows:
         if row.get("oewn_evidence_priority_band") not in QUALIFYING_BANDS:
             continue
-        if row.get("oewn_derivation_pair_match") != "yes":
-            raise ValueError("A qualifying priority row is missing a direct OEWN derivation pair.")
+        has_relation_evidence = (
+            row.get("oewn_derivation_pair_match") == "yes"
+            or row.get("oewn_derivation_curated_family_match") == "yes"
+        )
+        if not has_relation_evidence:
+            raise ValueError("A qualifying priority row is missing direct OEWN relation evidence to its anchor or family base.")
         if row.get("oewn_pos_status") != "match":
             raise ValueError("A qualifying priority row does not have a full POS match.")
         selected.append(row)
@@ -46,8 +50,16 @@ def build_pack(evidence_path: Path, output_path: Path, summary_path: Path) -> di
         "priority_band_counts": dict(sorted(Counter(
             row.get("oewn_evidence_priority_band", "") for row in selected
         ).items())),
-        "all_rows_have_direct_oewn_derivation_pair": all(
+        "anchor_pair_relation_rows": sum(
             row.get("oewn_derivation_pair_match") == "yes" for row in selected
+        ),
+        "family_base_relation_rows": sum(
+            row.get("oewn_derivation_curated_family_match") == "yes" for row in selected
+        ),
+        "all_rows_have_direct_oewn_relation_evidence": all(
+            row.get("oewn_derivation_pair_match") == "yes"
+            or row.get("oewn_derivation_curated_family_match") == "yes"
+            for row in selected
         ),
         "all_rows_have_full_oewn_pos_match": all(
             row.get("oewn_pos_status") == "match" for row in selected

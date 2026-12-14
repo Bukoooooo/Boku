@@ -57,7 +57,8 @@ test('Browse renders a compact two-column word list, not WordCards', () => {
   assert.match(browse, /class="browse-word-entry /);
   assert.match(browse, /data-collection-select=/);
   assert.match(browse, /data-open-word=/);
-  assert.match(html, /#wordBrowsePanel \.browse-word-grid\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(html, /#wordBrowsePanel #wordList\{display:grid!important;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(html, /#wordBrowsePanel #wordList\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:7px/);
   assert.match(html, /#wordBrowsePanel \.browse-word-entry/);
   assert.doesNotMatch(browse, /renderAlphabeticalBrowse/);
   assert.doesNotMatch(browse, /renderWordCard/);

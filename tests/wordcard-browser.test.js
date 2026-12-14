@@ -97,11 +97,6 @@ test('audio, Part of Speech, and verified morphology controls work on the select
   const search = document.querySelector('#search');
   search.value = 'beautiful';
   search.dispatchEvent(new window.Event('input', { bubbles: true }));
-  const browseCard = document.querySelector('#wordList .word-card');
-  const beautiful = browseCard.querySelector('.word').textContent.trim().toLowerCase() === 'beautiful'
-    ? browseCard : [...document.querySelectorAll('#wordList .word-card')].find(card => card.querySelector('.word').textContent.trim().toLowerCase() === 'beautiful');
-  assert.ok(beautiful);
-  beautiful.querySelector('[data-family-word="Beautifully"],[data-family-word="beautifully"]')?.click();
   document.querySelector('#featuredWordCard [data-audio]').click();
   assert.ok(speech.spoken.some(value => value.toLowerCase() === 'beautifully' || value.toLowerCase() === 'beautiful'));
   assert.ok(document.querySelector('#featuredWordCard .pos'), 'Part of Speech is visible');

@@ -17,7 +17,8 @@ except ModuleNotFoundError:
 HEX64 = re.compile(r"^[a-f0-9]{64}$")
 ALLOWED_STATUSES = {"needs_review", "pending", "unreviewed"}
 ITEM_FIELDS = {"dataset_id", "dataset_version", "source_file", "source_record_locator",
-               "source_record_hash", "reason_bucket", "status", "tier", "batch_id"}
+               "source_record_hash", "reason_bucket", "status", "tier", "batch_id",
+               "review_group_hash"}
 MANIFEST_FIELDS = {"schema_version", "input_queue_items", "distinct_source_rows", "batch_count",
                    "batch_size_limit", "reason_bucket_count", "dataset_file_reason_groups",
                    "batches", "raw_source_payloads_exported",
@@ -118,7 +119,7 @@ def verify_batch_directory(directory: Path, source_queue: Path | None = None,
                 item = json.loads(line, object_pairs_hook=lambda pairs: _unique_pairs(pairs))
             except (json.JSONDecodeError, ValueError) as exc:
                 raise ValueError(f"invalid JSON in batch file {index}, line {line_no}") from exc
-            if not isinstance(item, dict) or set(item) - ITEM_FIELDS or not ITEM_FIELDS - {"tier"} <= set(item):
+            if not isinstance(item, dict) or set(item) - ITEM_FIELDS or not ITEM_FIELDS - {"tier", "review_group_hash"} <= set(item):
                 fail("batch item contains unknown or missing fields")
             for field in ("dataset_id", "dataset_version", "source_file", "source_record_locator",
                           "reason_bucket", "batch_id"):
@@ -128,6 +129,11 @@ def verify_batch_directory(directory: Path, source_queue: Path | None = None,
                     or not HEX64.fullmatch(item["source_record_hash"])
                     or not HEX64.fullmatch(item["reason_bucket"])):
                 fail("invalid batch item digest")
+            if "review_group_hash" in item and (
+                not isinstance(item["review_group_hash"], str)
+                or not HEX64.fullmatch(item["review_group_hash"])
+            ):
+                fail("invalid batch item review-group digest")
             if not isinstance(item["status"], str) or item["status"] not in ALLOWED_STATUSES:
                 fail("invalid batch item status")
             if "tier" in item and (not isinstance(item["tier"], str) or not item["tier"]):

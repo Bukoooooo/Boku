@@ -236,11 +236,10 @@ def summarize_boku_scope(words, before_entries, after_entries, before_graph, aft
         old=before_graph[level]["edges"]; new=after_graph[level]["edges"]
         old_scope={e for e in old if e[0] in src_before or e[2] in (syn_before if level=="synset" else sense_before)}
         new_scope={e for e in new if e[0] in src_after or e[2] in (syn_after if level=="synset" else sense_after)}
-        removed_actual={e for e in old-new if e[0] in (src_before|src_after) or e[2] in (syn_before|syn_after) if level=="synset"}
-        added_actual={e for e in new-old if e[0] in (src_before|src_after) or e[2] in (syn_before|syn_after) if level=="synset"}
-        if level=="sense":
-            removed_actual={e for e in old-new if e[0] in (src_before|src_after) or e[2] in (sense_before|sense_after)}
-            added_actual={e for e in new-old if e[0] in (src_before|src_after) or e[2] in (sense_before|sense_after)}
+        target_records=(syn_before|syn_after) if level=="synset" else (sense_before|sense_after)
+        source_records=src_before|src_after
+        removed_actual={e for e in old-new if e[0] in source_records or e[2] in target_records}
+        added_actual={e for e in new-old if e[0] in source_records or e[2] in target_records}
         retained_losing=(old_scope-new_scope)&old&new
         retained_gaining=(new_scope-old_scope)&old&new
         result[level]={

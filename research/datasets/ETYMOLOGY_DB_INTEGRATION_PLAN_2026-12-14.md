@@ -202,3 +202,20 @@ The latest successful [workflow #49210450269](https://github.com/Bukoooooo/Boku/
 The CSV retains candidate, anchor, family base, POS, relation, source attribution, OEWN synset gloss context, and blank human decision fields. It is a review template, not an accepted family patch.
 
 Artifact ID `16716077739`, 19.2 MB, SHA-256 `e2b3f7164a7a27c47365a807eed51496e854a577f0d863f68656b66a7d595323`, expires 2026-12-28. The focused file is `top-oewn-family-review-pack.csv`.
+
+
+## Linguabase familiarity enrichment — 2026-12-14
+
+The full 221-row OEWN sense-evidence packet is now enriched with Linguabase vocabulary-core v1.1 metadata from the pinned mirror revision. The enrichment preserves candidate spelling and adds core presence, familiarity score/rank, MWE flag, word count, and CC0 attribution. It does not change relation priority or any review decision.
+
+Verified by successful [workflow #49211000818](https://github.com/Bukoooooo/Boku/actions/runs/49211000818):
+- 221 review rows enriched, 216 unique candidate words.
+- 96 unique candidate words present in Linguabase core.
+- 100 review rows have at least one candidate core match; 121 do not.
+- Etymology-DB: 7/65 rows match core.
+- MorphyNet: 93/156 rows match core.
+- Focused top-32 pack: 30/32 rows match core; `acceptation` and `informatory` do not.
+
+The Etymology-DB core matches include `counteractive`, `inactivate`, `differential`, `interactivity`, `comfortability`, `diff`, and `macromanagement`. This illustrates why the signal is weak: a core hit can be an abbreviation or a rare/specialized form. Core presence is not proof of standardness, derivation, POS, sense, or learner suitability; non-match is not rejection.
+
+The latest artifact is ID `16716786465`, 19.3 MB, SHA-256 `8f12ad6d54563f6c69d081ef251df51d01e077a97f0247c78d52588ae8f4be6f`, expires 2026-12-28. It includes `source-only-family-review-evidence-with-linguabase.csv` and the focused `top-oewn-family-review-pack.csv`. All review decisions remain blank; automatic import is disabled.

@@ -1,5 +1,5 @@
 import unittest
-from research.datasets.oewn_relation_diff import extract_graphs, compare_graphs
+from research.datasets.oewn_relation_diff import extract_graphs, compare_graphs, sense_target_resolution
 
 class RelationGraphTests(unittest.TestCase):
     def test_synset_and_sense_edges_are_separate(self):
@@ -29,6 +29,12 @@ class RelationGraphTests(unittest.TestCase):
     def test_non_relation_fields_are_excluded(self):
         graph=extract_graphs({},{"a":{"members":["b"],"definition":["gloss"],"wikidata":["Q1"],"sent":["template"],"subcat":["frame"],"hypernym":["b"]}})
         self.assertEqual(len(graph["synset"]["edges"]),1)
+
+    def test_sense_target_resolution_distinguishes_sense_and_synset(self):
+        entries={"test":{"n":{"sense":[{"id":"s1","synset":"y","antonym":["s2"],"exemplifies":["z"]},{"id":"s2","synset":"z"}]}}}
+        result=sense_target_resolution(entries,{"y":{},"z":{}})
+        self.assertEqual(result["antonym"],{"sense":1})
+        self.assertEqual(result["exemplifies"],{"synset":1})
     def test_invalid_relation_target_is_reported(self):
         graph=extract_graphs({},{"a":{"hypernym":["b",None]}})
         self.assertEqual(graph["synset"]["malformed"]["synset:hypernym:invalid_target"],1)

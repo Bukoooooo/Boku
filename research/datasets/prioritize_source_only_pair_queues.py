@@ -61,6 +61,8 @@ def aggregate_queue(
         source_urls = set()
         source_citations = set()
         source_ids = set()
+        candidate_shapes = set()
+        review_statuses = set()
         for row in rows:
             candidate = row.get("candidate_term") if source_kind == "etymology_db" else row.get("candidate_word")
             if candidate:
@@ -71,12 +73,15 @@ def aggregate_queue(
             family_bases.update(split_values(row.get("anchor_family_bases", "")))
             if source_kind == "etymology_db":
                 relation_types.add(row.get("reltype", ""))
+                candidate_shapes.add(row.get("candidate_term_shape", ""))
+                review_statuses.add(row.get("review_status", ""))
                 if row.get("term_id"):
                     source_ids.add(row["term_id"])
                 if row.get("related_term_id"):
                     source_ids.add(row["related_term_id"])
             else:
                 relation_types.add(row.get("affix_type", ""))
+                review_statuses.add(row.get("review_status", ""))
                 source_pos.add(row.get("source_pos", ""))
                 target_pos.add(row.get("target_pos", ""))
                 candidate_pos.add(row.get("candidate_pos", ""))
@@ -93,11 +98,18 @@ def aggregate_queue(
         has_curated = "curated_family_anchor" in anchor_statuses
         flags = {x for x in morphology_flags if x and x != "no_common_inflection_pattern_flag"}
         if source_kind == "etymology_db":
-            rank = 1 if has_curated else 2
-            band = "curated_family_anchor" if has_curated else "vocabulary_only_anchor"
+            if "multiword" in candidate_shapes:
+                rank, band = 5, "manual_multiword_review"
+            elif "affix_or_bound_form" in candidate_shapes:
+                rank, band = (3, "curated_family_bound_form_review") if has_curated else (4, "vocabulary_only_bound_form_review")
+            else:
+                rank = 1 if has_curated else 2
+                band = "curated_family_anchor" if has_curated else "vocabulary_only_anchor"
             morphology_status = "not_supplied_by_source"
         else:
-            if has_curated and not flags:
+            if "manual_review_multiword" in review_statuses:
+                rank, band = 5, "manual_multiword_review"
+            elif has_curated and not flags:
                 rank, band = 1, "curated_family_anchor_no_common_inflection_flag"
             elif has_curated:
                 rank, band = 2, "curated_family_anchor_morphology_review"
@@ -115,6 +127,8 @@ def aggregate_queue(
             "anchor_statuses": ";".join(sorted(anchor_statuses)),
             "curated_family_bases": ";".join(sorted(family_bases, key=norm)),
             "relation_types": ";".join(sorted(x for x in relation_types if x)),
+            "candidate_shapes": ";".join(sorted(x for x in candidate_shapes if x)),
+            "review_statuses": ";".join(sorted(x for x in review_statuses if x)),
             "source_pos_values": ";".join(sorted(x for x in source_pos if x)),
             "target_pos_values": ";".join(sorted(x for x in target_pos if x)),
             "candidate_pos_values": ";".join(sorted(x for x in candidate_pos if x)),
@@ -147,7 +161,7 @@ def aggregate_queue(
         "left_word", "right_word", "candidate_words", "known_anchors",
         "anchor_statuses", "curated_family_bases", "relation_types",
         "source_pos_values", "target_pos_values", "candidate_pos_values",
-        "affix_types", "morphemes", "relation_directions",
+        "candidate_shapes", "review_statuses", "affix_types", "morphemes", "relation_directions",
         "morphology_review_flags", "morphology_review_notes", "morphology_status",
         "source_record_count", "source_term_ids", "source_license", "source_url",
         "source_citation", "priority_band", "priority_rank",
@@ -188,7 +202,7 @@ def build_priorities(etymology_crosscheck: Path, morphynet_crosscheck: Path, out
         "etymology_db_only": edb,
         "morphynet_only": morphynet,
         "priority_policy": {
-            "Etymology-DB": "Curated-family anchors first, then vocabulary-only anchors. POS and inflection evidence are not supplied by this source.",
+            "Etymology-DB": "Single-token candidates anchored to curated families first; bound forms and multiword candidates are demoted to manual review. POS and inflection evidence are not supplied by this source.",
             "MorphyNet": "Curated-family anchors first; within each anchor tier, rows without common inflection-pattern flags precede flagged rows. Flags are heuristics, not decisions.",
         },
         "pair_policy": "One row per undirected normalized candidate/anchor pair; original source direction and relation records are retained in aggregated fields.",

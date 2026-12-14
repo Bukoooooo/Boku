@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Attach OEWN sense gloss context to the strict human-review shortlist."""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+from collections import defaultdict
+from pathlib import Path
+
+from morphynet_family_queue import norm
+
+OEWN_SOURCE = "Open English WordNet mirrored synset files"
+OEWN_LICENSE = "CC BY 4.0 plus underlying Princeton WordNet terms"
+OEWN_URL = "https://github.com/globalwordnet/english-wordnet"
+
+
+def _member_lemma(member) -> str:
+    if isinstance(member, str):
+        return norm(member.split("%", 1)[0].replace("_", " "))
+    if isinstance(member, dict):
+        value = member.get("lemma") or member.get("word") or member.get("member") or ""
+        return norm(str(value).replace("_", " "))
+    return ""
+
+
+def load_oewn_definitions(directory: Path) -> dict[str, list[dict[str, str]]]:
+    definitions = defaultdict(list)
+    files = []
+    for pattern in ("noun.*.json", "verb.*.json", "adj.*.json", "adv.*.json"):
+        files.extend(directory.glob(pattern))
+    for path in sorted(set(files)):
+        with path.open(encoding="utf-8") as handle:
+            data = json.load(handle)
+        if not isinstance(data, dict):
+            continue
+        for synset in data.values():
+            if not isinstance(synset, dict):
+                continue
+            pos = str(synset.get("partOfSpeech", "")).casefold()
+            raw_definitions = synset.get("definition", []) or []
+            glosses = []
+            for item in raw_definitions:
+                if isinstance(item, str):
+                    gloss = item.strip()
+                elif isinstance(item, dict):
+                    gloss = str(item.get("text") or item.get("definition") or "").strip()
+                else:
+                    gloss = ""
+                if gloss and gloss not in glosses:
+                    glosses.append(gloss)
+            for member in synset.get("members", []) or []:
+                lemma = _member_lemma(member)
+                if not lemma:
+                    continue
+                for gloss in glosses:
+                    item = {"pos": pos, "definition": gloss}
+                    if item not in definitions[lemma]:
+                        definitions[lemma].append(item)
+    return dict(definitions)
+
+
+def _select_definitions(definitions, word: str, preferred_pos: set[str], limit: int = 3) -> list[dict[str, str]]:
+    found = definitions.get(norm(word), [])
+    matching = [item for item in found if not preferred_pos or item["pos"] in preferred_pos]
+    selected = matching or found
+    return selected[:limit]
+
+
+def enrich_shortlist(
+    shortlist_path: Path, crosscheck_path: Path, oewn_dir: Path,
+    output_path: Path, summary_path: Path
+) -> dict:
+    definitions = load_oewn_definitions(oewn_dir)
+    matched_anchors = defaultdict(set)
+    with crosscheck_path.open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            if row.get("oewn_derivation_pair_match") == "no_oewn_derivation_match":
+                continue
+            if row.get("anchor_status") != "curated_family_anchor":
+                continue
+            candidate = norm(row.get("candidate_word", ""))
+            for base in (x for x in row.get("anchor_family_bases", "").split(";") if x):
+                matched_anchors[(candidate, base.casefold())].add(row.get("known_anchor", ""))
+
+    rows = []
+    with shortlist_path.open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            candidate = row["candidate_word"]
+            base = row["family_base"]
+            candidate_pos = {x for x in row.get("oewn_pos_values", "").split(";") if x}
+            anchors = sorted(x for x in matched_anchors.get((norm(candidate), base.casefold()), set()) if x)
+            anchor_context = []
+            for anchor in anchors[:3]:
+                anchor_context.append({
+                    "word": anchor,
+                    "definitions": _select_definitions(definitions, anchor, set(), limit=2),
+                })
+            row["oewn_candidate_definitions"] = json.dumps(
+                _select_definitions(definitions, candidate, candidate_pos, limit=3),
+                ensure_ascii=False,
+            )
+            row["oewn_matched_anchor_words"] = ";".join(anchors)
+            row["oewn_matched_anchor_definitions"] = json.dumps(anchor_context, ensure_ascii=False)
+            row["oewn_family_base_definitions"] = json.dumps(
+                _select_definitions(definitions, base, set(), limit=2),
+                ensure_ascii=False,
+            )
+            row["oewn_definition_source"] = OEWN_SOURCE
+            row["oewn_definition_license"] = OEWN_LICENSE
+            row["oewn_definition_url"] = OEWN_URL
+            rows.append(row)
+
+    fields = list(rows[0].keys()) if rows else [
+        "family_base", "candidate_word", "oewn_candidate_definitions",
+        "oewn_matched_anchor_words", "oewn_matched_anchor_definitions",
+        "oewn_family_base_definitions", "oewn_definition_source",
+        "oewn_definition_license", "oewn_definition_url",
+    ]
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+    summary = {
+        "shortlist_rows_enriched": len(rows),
+        "rows_with_candidate_definitions": sum(bool(row["oewn_candidate_definitions"] not in {"[]", ""}) for row in rows),
+        "rows_with_matched_anchor_definitions": sum(bool(row["oewn_matched_anchor_definitions"] not in {"[]", ""}) for row in rows),
+        "unique_oe wn_headwords_with_definitions": len(definitions),
+        "definition_limit_per_candidate": 3,
+        "definition_limit_per_anchor": 2,
+        "automatic_import": False,
+        "production_files_modified": False,
+        "warning": "OEWN definitions provide sense context only; they do not validate a derivational relation or replace human review.",
+        "source_name": OEWN_SOURCE,
+        "source_license": OEWN_LICENSE,
+        "source_url": OEWN_URL,
+    }
+    summary_path.parent.mkdir(parents=True, exist_ok=True)
+    summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return summary
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--shortlist", type=Path, default=Path("dataset-audit/family-review-priority-shortlist.csv"))
+    parser.add_argument("--crosscheck", type=Path, default=Path("dataset-audit/morphynet-oewn-derivation-crosscheck.csv"))
+    parser.add_argument("--oewn-dir", type=Path, required=True)
+    parser.add_argument("--output", type=Path, default=Path("dataset-audit/family-review-priority-shortlist-with-definitions.csv"))
+    parser.add_argument("--summary", type=Path, default=Path("dataset-audit/family-review-priority-shortlist-definitions-summary.json"))
+    args = parser.parse_args()
+    print(json.dumps(enrich_shortlist(
+        args.shortlist, args.crosscheck, args.oewn_dir, args.output, args.summary
+    ), indent=2))
+
+
+if __name__ == "__main__":
+    main()

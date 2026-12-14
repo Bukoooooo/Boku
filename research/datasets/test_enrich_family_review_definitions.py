@@ -55,7 +55,7 @@ class FamilyReviewDefinitionEnrichmentTests(unittest.TestCase):
                 writer.writeheader()
                 writer.writerow({
                     "family_base": "act", "candidate_word": "acceptability",
-                    "oewn_pos_values": "v", "linguabase_familiarity_rank": "20",
+                    "candidate_pos_values": "V", "oewn_pos_values": "n", "linguabase_familiarity_rank": "20",
                 })
                 writer.writerow({
                     "family_base": "act", "candidate_word": "activeness",

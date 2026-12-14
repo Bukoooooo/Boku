@@ -27,8 +27,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run Etymology-DB parser tests
-        run: python -m unittest discover -s research/datasets -p "test_audit_etymology_db.py" -v
       - name: Run Etymology-DB and source-overlap tests
         run: |
           python -m unittest discover -s research/datasets -p "test_audit_etymology_db.py" -v
@@ -67,13 +65,15 @@ jobs:
           python - <<'PY'
           import os
           from huggingface_hub import hf_hub_download
-          print(hf_hub_download(
+          source = hf_hub_download(
               repo_id="Gwizdo/Boku-Datasets",
               repo_type="dataset",
               filename="MorphyNet/MorphyNet/eng.derivational.v1.tsv",
               revision="7251b0194967b607fb8126efce2d09b7c068e7ca",
               token=os.environ["HF_TOKEN"],
-          ), file=open("/tmp/morphynet-path", "w"))
+          )
+          from pathlib import Path
+          Path("/tmp/morphynet-path").write_text(source, encoding="utf-8")
           PY
       - name: Audit English relations and Boku overlap
         run: |

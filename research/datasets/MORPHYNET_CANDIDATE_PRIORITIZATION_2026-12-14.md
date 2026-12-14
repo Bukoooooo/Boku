@@ -1,0 +1,48 @@
+# MorphyNet candidate prioritization — 2026-12-14
+
+## Purpose
+
+Provide a transparent review order for the MorphyNet candidate discovery pool. This is a queue-management aid, not an automated lexical-quality classifier and not an import decision.
+
+## Signals
+
+- **Existing Boku family-link status:** prioritize a word already in Boku vocabulary but not yet in a curated family. These entries may improve the family graph without increasing the vocabulary size.
+- **Linguabase core match:** a weak discovery/familiarity signal only. The publisher describes Linguabase as a rich map rather than ground truth; core membership does not establish frequency, learner level, correctness, or derivational validity.
+- **Outside-core:** retain for later review rather than discard. Absence from core is not evidence that a word is invalid.
+- **Multiword:** separate for manual review because the current word-family UI and lexical candidate model are primarily single-word oriented.
+- **Relation count:** retain as an evidence-navigation aid. Multiple rows from MorphyNet are not independent source confirmations.
+
+## Priority bands
+
+1. \`existing_boku_family_link\`: existing vocabulary entries not yet represented in a curated family.
+2. \`linguabase_core_discovery\`: new single-word candidates also present in Linguabase core.
+3. \`outside_core_discovery\`: new single-word candidates absent from Linguabase core.
+4. \`manual_multiword_review\`: multiword candidates needing separate handling.
+
+Within each band, the current implementation sorts by relation-row count descending, then normalized candidate spelling. This is deterministic and transparent, but not a claim that repeated MorphyNet relations are independent or that more relations mean a better learner word.
+
+## Current snapshot results
+
+- 91,580 unique candidate surfaces.
+- 4,823 existing Boku vocabulary words awaiting family-link review.
+- 22,114 new single-word candidates also in Linguabase core.
+- 64,620 new single-word candidates outside Linguabase core.
+- 23 multiword candidates for manual review.
+- 26,940 total Linguabase-core matches (29.42%), including existing Boku words.
+
+## Review requirements before any import
+
+Every candidate still requires:
+- valid English spelling and lexical status;
+- learner suitability, register, frequency, and audience screening;
+- POS and relation-direction review;
+- genuine synchronic derivational relationship rather than inflection, etymological kinship, or accidental string similarity;
+- affix/orthographic analysis;
+- family coherence and duplicate checks;
+- source attribution and CC BY-SA 3.0 share-alike compliance for MorphyNet-derived records.
+
+Linguabase core is CC0 1.0, but its use here does not remove MorphyNet's separate CC BY-SA 3.0 obligations.
+
+## Automation boundary
+
+The ranking script writes a research-only CSV and summary. It does not edit production vocabulary, family groups, website code, or the main branch. No automatic import is enabled.

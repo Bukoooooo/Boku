@@ -67,6 +67,40 @@ def load_boku_vocabulary(path: pathlib.Path) -> set[str]:
     return words
 
 
+
+def load_curated_family_map(path: pathlib.Path, boku_words: set[str]):
+    data = json.loads(path.read_text(encoding="utf-8"))
+    groups = data.get("groups") if isinstance(data, dict) else None
+    if not isinstance(groups, list):
+        raise ValueError("Curated family file must contain a groups array.")
+    family_map = collections.defaultdict(list)
+    all_family_forms = set()
+    group_details = []
+    for group in groups:
+        if not isinstance(group, dict) or not isinstance(group.get("words"), list):
+            raise ValueError("Invalid curated family group.")
+        base = group.get("base")
+        if not isinstance(base, str) or not base.strip():
+            raise ValueError("Curated family group is missing its base.")
+        group_forms = {
+            normalize_form(word) for word in group["words"]
+            if isinstance(word, str) and word.strip()
+        }
+        all_family_forms.update(group_forms)
+        active_forms = sorted(group_forms & boku_words)
+        for word in active_forms:
+            if base not in family_map[word]:
+                family_map[word].append(base)
+        group_details.append({
+            "base": base,
+            "unique_forms": len(group_forms),
+            "forms_in_boku_vocabulary": len(active_forms),
+            "forms_in_morphoseg": 0,
+            "forms_missing_from_morphoseg": 0,
+        })
+    return dict(family_map), all_family_forms, group_details
+
+
 def verify_sha256(path: pathlib.Path, expected: str) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as stream:
@@ -274,6 +308,7 @@ def write_jsonl_gz(path: pathlib.Path, records: list[dict]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--vocabulary", type=pathlib.Path, required=True)
+    parser.add_argument("--families", type=pathlib.Path, default=pathlib.Path("word-families.json"))
     parser.add_argument("--data-dir", type=pathlib.Path, default=pathlib.Path("build/morphoseg-input"))
     parser.add_argument("--output-dir", type=pathlib.Path, default=pathlib.Path("build/morphoseg-boku"))
     parser.add_argument("--download", action="store_true")
@@ -310,6 +345,30 @@ def main() -> None:
 
     vocabulary = load_boku_vocabulary(args.vocabulary)
     summary, matched, ambiguous, case_variants = audit_rows(rows_by_split, vocabulary, hashes)
+    family_map, all_family_forms, family_groups = load_curated_family_map(args.families, vocabulary)
+    matched_forms = {record["normalized_word"] for record in matched}
+    active_family_forms = set(family_map)
+    found_family_forms = active_family_forms & matched_forms
+    missing_family_forms = active_family_forms - found_family_forms
+    family_data = json.loads(args.families.read_text(encoding="utf-8"))
+    for group_detail, source_group in zip(family_groups, family_data["groups"]):
+        group_forms = {
+            normalize_form(word) for word in source_group["words"]
+            if isinstance(word, str) and word.strip()
+        } & vocabulary
+        group_detail["forms_in_morphoseg"] = len(group_forms & matched_forms)
+        group_detail["forms_missing_from_morphoseg"] = len(group_forms - matched_forms)
+    family_matched_records = [
+        {**record, "curated_family_bases": family_map[record["normalized_word"]]}
+        for record in matched if record["normalized_word"] in family_map
+    ]
+    summary["curated_family_group_count"] = len(family_groups)
+    summary["curated_family_unique_forms_total"] = len(all_family_forms)
+    summary["curated_family_forms_in_boku_vocabulary"] = len(active_family_forms)
+    summary["curated_family_forms_found_in_morphoseg"] = len(found_family_forms)
+    summary["curated_family_forms_missing_from_morphoseg"] = len(missing_family_forms)
+    summary["curated_family_source_rows"] = len(family_matched_records)
+    summary["curated_family_group_coverage"] = family_groups
     args.output_dir.mkdir(parents=True, exist_ok=True)
     (args.output_dir / "morphoseg_boku_overlap_summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -317,6 +376,7 @@ def main() -> None:
     write_jsonl_gz(args.output_dir / "morphoseg_boku_matched_segmentations.jsonl.gz", matched)
     write_jsonl_gz(args.output_dir / "morphoseg_boku_ambiguous_segmentations.jsonl.gz", ambiguous)
     write_jsonl_gz(args.output_dir / "morphoseg_boku_case_variants.jsonl.gz", case_variants)
+    write_jsonl_gz(args.output_dir / "morphoseg_boku_curated_family_segmentations.jsonl.gz", family_matched_records)
     print(json.dumps({
         "status": summary["status"],
         "total_source_rows": summary["total_source_rows"],
@@ -326,6 +386,8 @@ def main() -> None:
         "matched_source_rows": summary["matched_source_rows"],
         "ambiguous_matched_forms": summary["matched_forms_with_multiple_segmentations"],
         "case_only_variant_forms": summary["matched_forms_with_case_only_segmentation_variants"],
+        "curated_family_forms_found": summary["curated_family_forms_found_in_morphoseg"],
+        "curated_family_forms_missing": summary["curated_family_forms_missing_from_morphoseg"],
         "output_dir": str(args.output_dir),
     }, indent=2))
 

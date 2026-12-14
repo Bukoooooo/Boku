@@ -1,0 +1,46 @@
+name: MorphoSeg dataset integration audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/word-family-expansion-2026-12-09
+    paths:
+      - "scripts/audit_morphoseg_boku_overlap.py"
+      - "tests/test_audit_morphoseg_boku_overlap.py"
+      - ".github/workflows/morphoseg-dataset-integration.yml"
+      - "vocabulary.json"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned Parquet reader
+        run: python -m pip install pyarrow==19.0.1
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -p "test_audit_morphoseg_boku_overlap.py" -v
+      - name: Download pinned MorphoSeg splits and audit Boku overlap
+        run: >-
+          python scripts/audit_morphoseg_boku_overlap.py
+          --download
+          --vocabulary vocabulary.json
+          --output-dir build/morphoseg-boku
+      - name: Upload research-only audit outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: boku-morphoseg-integration-audit
+          path: build/morphoseg-boku/
+          if-no-files-found: error
+          retention-days: 30

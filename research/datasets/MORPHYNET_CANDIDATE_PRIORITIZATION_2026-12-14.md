@@ -82,3 +82,8 @@ The relation-level queue and unique candidate index also carry conservative morp
 The latest ranking pass also records whether a candidate surface occurs as an Open English WordNet headword. This is lexical attestation only. It does not prove that the MorphyNet edge is derivational, that the sense matches, or that the candidate belongs in the same learner-facing family. OEWN is licensed CC BY 4.0 with underlying Princeton WordNet terms; the private mirror snapshot is pinned for reproducibility, but the upstream OEWN release year/version remains to be pinned.
 
 Current snapshot: 19,489 of 91,580 candidate surfaces match an OEWN headword (21.28%). Of these, 2,476 are outside Linguabase core but are present in OEWN. The remaining 60,898 candidates match neither Linguabase core nor OEWN headwords. These signals must not be treated as independent derivational votes.
+
+
+## OEWN part-of-speech comparison
+
+The pipeline now records the candidate endpoint POS separately from the relation's source and target POS, then compares it with OEWN's POS buckets. The current snapshot yields 18,698 matches, 764 mismatches, 72,099 candidates with no OEWN headword, and 19 not-comparable cases. A mismatch is a manual-review signal, not an automatic rejection; an absent OEWN headword is not proof that a word is invalid.

@@ -97,16 +97,19 @@ Source overlaps must also be interpreted through lineage: CatVar includes WordNe
 
 Linguabase's publisher explicitly describes the release as a rich map rather than ground truth. The full tier includes a deliberately noisy low-familiarity tail, capitalization variants, multi-word expressions, and sensitive terms. Its word-family table contains morphological and etymological kin, so it cannot be imported wholesale as verified derivational families. Filter by familiarity and audience suitability, then review relationship types and POS.
 
-MorphoSeg annotation-level overlap is now being added to the audit. The current report measures shared surface words; the next run will distinguish identical word/segmentation pairs from cases where the same word has different segmentation analyses across splits.
+**Status update:** MorphoSeg annotation-level overlap is complete. The canonical train/validation/test splits share a small number of identical word-plus-segmentation pairs, while the historical validation split has substantial overlap and many conflicting annotation sets. The detailed results are recorded above; the historical validation split is not a clean holdout.
 
-## Unresolved work
+## Remaining work (status reconciled 2026-12-14)
 
-1. Pin the exact upstream revision/release for each mirrored collection, especially Open English WordNet.
-2. Obtain the actual Etymology-DB relation export and run its separate normalization/quality audit.
-3. Investigate the single MorphyNet-only derivation pair and the source/label differences hidden by lexical pair matching.
-4. Review MorphoSeg split overlaps at row/analysis level without exporting word lists.
-5. Build a source-aware, POS-aware family candidate queue; keep inflectional forms separate from derivational families.
-6. Validate candidate additions against existing Boku entries, provenance, licensing, and human review requirements.
+1. **Upstream pinning:** complete for Etymology-DB 2023-12 and OEWN 2025/2026; exact upstream revision/release pins are still required for other mirrored collections where not already recorded.
+2. **Etymology-DB relation export:** complete. The official 2023-12 release was acquired, checksummed, parsed, classified, and compared with MorphyNet; raw data remains outside the public repository.
+3. **MorphyNet/UniMorph residual:** one unique directed pair differs between the exports. Investigate its source record and label semantics before treating it as meaningful.
+4. **MorphoSeg split integrity:** complete at normalized word and word-plus-segmentation annotation-set level. Preserve the historical validation split as non-clean and do not use it as a holdout.
+5. **Source-aware candidate queues:** implemented and executed for MorphyNet and Etymology-DB, including POS, morphology, family-anchor, OEWN, and familiarity signals. All queues remain review-only.
+6. **Human decisions and redistribution clearance:** pending. Candidate spelling, POS, sense, derivational status, learner suitability, source attribution, license compatibility, and share-alike obligations still require review before any proposed integration.
+7. **OEWN 2026 migration:** pending separate field-level and graph-level semantic review; the verified 2025 snapshot remains the baseline.
+
+No automatic import is enabled. No production vocabulary, family JSON, main branch, or live website changes are authorized by these research results.
 
 ## CI
 
@@ -132,7 +135,7 @@ Every queued row carries MorphyNet source identity, CC BY-SA 3.0, upstream URL, 
 
 CI initially caught an escaped-tab delimiter bug in the new parser. The parser and fixture were corrected, then the failed job was rerun against the updated research branch. GitHub Actions run [#1](https://github.com/Bukoooooo/Boku/actions/runs/49193431327) passed on its rerun; both unit tests succeeded. This is a useful guardrail: the first CI failure was fixed before proceeding.
 
-**Important status:** the parser and tests are implemented, but the full private-mirror candidate queue has not yet been generated. No candidate count or word additions are claimed at this stage. The next step is a controlled, attribution-preserving workflow run against the pinned private-mirror snapshot, with the candidate CSV retained as a review artifact and aggregate counts in the job summary. No production vocabulary, family JSON, main branch, or deployed website has been modified.
+**Status update:** the full pinned-snapshot queue was subsequently generated and ranked. The executed results, artifact hashes, refined family-anchor bands, morphology flags, OEWN lexical/POS/derivation checks, and strict human-review shortlists are documented in the sections that follow. This implementation remains research-only; no candidate count is an approved addition, and no production vocabulary, family JSON, main branch, or deployed website has been modified.
 
 
 ### Executed MorphyNet extraction results

@@ -1,0 +1,33 @@
+name: MorphyNet family queue tests
+
+on:
+  push:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/morphynet_family_queue.py"
+      - "research/datasets/test_morphynet_family_queue.py"
+      - ".github/workflows/morphynet-family-queue-tests.yml"
+  pull_request:
+    branches:
+      - research/dataset-integration-2026-12-12
+    paths:
+      - "research/datasets/morphynet_family_queue.py"
+      - "research/datasets/test_morphynet_family_queue.py"
+      - ".github/workflows/morphynet-family-queue-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/dataset-integration-2026-12-12
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run candidate queue unit tests
+        run: python -m unittest discover -s research/datasets -p "test_morphynet_family_queue.py" -v

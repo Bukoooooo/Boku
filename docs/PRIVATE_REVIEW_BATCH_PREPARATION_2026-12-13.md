@@ -57,3 +57,5 @@ python -m research.datasets.verify_private_review_batches private-review-batches
 ```
 
 A local preflight using the current grouping rules predicts 233 homogeneous batches at a 50-record maximum. This is an aggregate estimate, not a claim that the committed batcher/verifier has been run against this artifact. The workflow tests cover synthetic inputs; the private artifact still needs to be flattened, batched and verified in the controlled review environment. No linguistic decisions are made by this process.
+
+The first actual-artifact preflight found one pair item with an optional UniMorph source entry whose locator/hash arrays were both empty. This is a valid absent-source case, not a malformed row. The flattener now ignores empty optional source entries, counts a pair as multi-source only when more than one source has actual row locators, and rejects pair items with no source rows at all. A regression test covers both cases. The actual-artifact preflight must be rerun after this correction.

@@ -43,3 +43,10 @@ The private batch schema now optionally preserves `review_group_hash`, a SHA-256
 ## Actual relation artifact verification (2026-12-14)
 
 The private batch integrity workflow was exercised against the actual relation audit artifact in [run 49184143915](https://github.com/Bukoooooo/Boku/actions/runs/49184143915). The original source queue matched the prepared batches exactly. The runner confirmed 11,378 source-row records across 233 batches (maximum 50), with no raw lexical fields exported and no automatic decisions. The private queue and batch directory were deleted after verification; no row locators or hashes were uploaded. This confirms the flatten/batch/verify path end to end for the pinned audit artifact.
+
+
+## Actual artifact verification result (2026-12-14)
+
+The 4,606-item relation-pair artifact from run 49040927886 was flattened into 11,378 source-row records and prepared as 233 homogeneous batches (maximum 50 records). The independent verifier checked exact batch-file inventory, manifest schema and strict count typing, privacy flags, batch descriptor structure, deterministic batch IDs and offsets, canonical group and row ordering, homogeneous dataset/file/reason/tier membership, unique source-row identities, and exact equality with the original private queue.
+
+Result: verified=true; batch_count=233; record_count=11,378; reason_bucket_count=7; source_queue_compared=true; source_queue_exact_match=true. No raw source payloads, lexical forms or definitions were read. No automatic decisions were made. The batch files and private source-row queue were kept outside the repository and were not committed. Every item remains needs_review pending a qualified human reviewer.

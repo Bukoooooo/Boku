@@ -80,6 +80,8 @@ The machine-readable register is `research/datasets/source_license_register.json
 
 No source is automatically approved for integration by this audit. License compatibility, attribution display, and share-alike obligations must be resolved before redistributing adapted material.
 
+Source overlaps must also be interpreted through lineage: CatVar includes WordNet 1.6-derived material, while Open English WordNet descends from Princeton WordNet. Their overlap is therefore not independent confirmation. MorphyNet, UniMorph derivations, and Fixie also share Wiktionary/MorphyNet lineage.
+
 Linguabase's publisher explicitly describes the release as a rich map rather than ground truth. The full tier includes a deliberately noisy low-familiarity tail, capitalization variants, multi-word expressions, and sensitive terms. Its word-family table contains morphological and etymological kin, so it cannot be imported wholesale as verified derivational families. Filter by familiarity and audience suitability, then review relationship types and POS.
 
 MorphoSeg annotation-level overlap is now being added to the audit. The current report measures shared surface words; the next run will distinguish identical word/segmentation pairs from cases where the same word has different segmentation analyses across splits.

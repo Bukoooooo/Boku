@@ -28,12 +28,14 @@ def generate_template(group_index_path: Path, ranked_path: Path, output_path: Pa
     fields = [
         "family_base", "candidate_word", "review_status", "relation_count",
         "candidate_pos_values", "source_pos_values", "target_pos_values",
-        "affix_types", "relation_directions", "anchor_statuses",
+        "affix_types", "morphemes", "relation_directions", "anchor_statuses",
+        "known_anchor_words", "source_words", "target_words", "morphynet_relation_evidence",
         "morphology_review_flags", "morphology_review_notes",
         "linguabase_core_match", "linguabase_familiarity_score",
         "linguabase_familiarity_rank", "oewn_headword_match", "oewn_pos_values",
         "oewn_pos_status", "oewn_derivation_pair_match",
         "oewn_derivation_curated_family_match", "oewn_derivation_matched_family_bases",
+        "oewn_derivation_matched_anchor_words", "oewn_derivation_match_relation_count",
         "source_name", "source_license", "source_url", "source_citation",
         "review_decision", "accepted_family_base", "decision_evidence",
         "reviewer_notes", "override_inflection_flag", "reviewed_by", "reviewed_at",
@@ -54,14 +56,10 @@ def generate_template(group_index_path: Path, ranked_path: Path, output_path: Pa
             seen.add(key)
             ranked_row = ranked.get(word.casefold(), {})
             if oewn_confirmed_only:
-                matched_bases = {
-                    x for x in ranked_row.get("oewn_derivation_matched_family_bases", "").split(";") if x
-                }
                 if (
-                    ranked_row.get("oewn_derivation_curated_family_match") != "yes"
-                    or ranked_row.get("oewn_pos_status") != "match"
-                    or ranked_row.get("morphology_review_flags") != "no_common_inflection_pattern_flag"
-                    or base not in matched_bases
+                    group_row.get("oewn_derivation_curated_family_match") != "yes"
+                    or group_row.get("oewn_pos_status") != "match"
+                    or group_row.get("morphology_review_flags") != "no_common_inflection_pattern_flag"
                 ):
                     continue
             row = {
@@ -69,23 +67,30 @@ def generate_template(group_index_path: Path, ranked_path: Path, output_path: Pa
                 "candidate_word": word,
                 "review_status": group_row["review_status"],
                 "relation_count": group_row["relation_count"],
-                "candidate_pos_values": ranked_row.get("candidate_pos_values", group_row.get("candidate_pos_values", "")),
+                "candidate_pos_values": group_row.get("candidate_pos_values", ""),
                 "source_pos_values": group_row.get("source_pos_values", ""),
                 "target_pos_values": group_row.get("target_pos_values", ""),
                 "affix_types": group_row.get("affix_types", ""),
+                "morphemes": group_row.get("morphemes", ""),
                 "relation_directions": group_row.get("relation_directions", ""),
                 "anchor_statuses": group_row.get("anchor_statuses", ""),
-                "morphology_review_flags": ranked_row.get("morphology_review_flags", ""),
-                "morphology_review_notes": ranked_row.get("morphology_review_notes", ""),
+                "known_anchor_words": group_row.get("known_anchor_words", ""),
+                "source_words": group_row.get("source_words", ""),
+                "target_words": group_row.get("target_words", ""),
+                "morphynet_relation_evidence": group_row.get("morphynet_relation_evidence", ""),
+                "morphology_review_flags": group_row.get("morphology_review_flags", ""),
+                "morphology_review_notes": group_row.get("morphology_review_notes", ""),
                 "linguabase_core_match": ranked_row.get("linguabase_core_match", ""),
                 "linguabase_familiarity_score": ranked_row.get("linguabase_familiarity_score", ""),
                 "linguabase_familiarity_rank": ranked_row.get("linguabase_familiarity_rank", ""),
-                "oewn_headword_match": ranked_row.get("oewn_headword_match", ""),
-                "oewn_pos_values": ranked_row.get("oewn_pos_values", ""),
-                "oewn_pos_status": ranked_row.get("oewn_pos_status", ""),
-                "oewn_derivation_pair_match": ranked_row.get("oewn_derivation_pair_match", ""),
-                "oewn_derivation_curated_family_match": ranked_row.get("oewn_derivation_curated_family_match", ""),
-                "oewn_derivation_matched_family_bases": ranked_row.get("oewn_derivation_matched_family_bases", ""),
+                "oewn_headword_match": group_row.get("oewn_headword_match", ranked_row.get("oewn_headword_match", "")),
+                "oewn_pos_values": group_row.get("oewn_pos_values", ranked_row.get("oewn_pos_values", "")),
+                "oewn_pos_status": group_row.get("oewn_pos_status", ""),
+                "oewn_derivation_pair_match": group_row.get("oewn_derivation_curated_family_match", ""),
+                "oewn_derivation_curated_family_match": group_row.get("oewn_derivation_curated_family_match", ""),
+                "oewn_derivation_matched_family_bases": group_row.get("oewn_derivation_matched_family_bases", ""),
+                "oewn_derivation_matched_anchor_words": group_row.get("oewn_derivation_matched_anchor_words", ""),
+                "oewn_derivation_match_relation_count": group_row.get("oewn_derivation_match_relation_count", ""),
                 "source_name": group_row.get("source_name", ""),
                 "source_license": group_row.get("source_license", ""),
                 "source_url": group_row.get("source_url", ""),

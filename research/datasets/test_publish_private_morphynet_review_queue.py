@@ -4,6 +4,7 @@ from pathlib import Path
 from research.datasets.publish_private_morphynet_review_queue import FILES, PRIVATE_PATH, build_private_zip
 import zipfile
 import io
+import json
 
 WORKFLOW = Path('.github/workflows/morphynet-family-queue-build.yml')
 
@@ -55,6 +56,14 @@ class PrivateMorphyNetQueuePublicationTests(unittest.TestCase):
     def test_sense_pos_review_queue_is_private_packet_material(self):
         self.assertIn("dataset-audit/oewn-sense-pos-private-review-queue.csv", FILES)
         self.assertIn("research/datasets/oewn_sense_pos_review_decision_schema.json", FILES)
+
+    def test_sense_pos_schema_documents_all_review_reasons(self):
+        schema_path = Path("research/datasets/oewn_sense_pos_review_decision_schema.json")
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        reason_text = schema["required_fields"]["review_reason"]
+        self.assertIn("candidate_sense_pos_mixed", reason_text)
+        self.assertIn("candidate_sense_pos_conflict", reason_text)
+        self.assertIn("unmapped_morphynet_candidate_pos", reason_text)
 
     def test_missing_review_material_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:

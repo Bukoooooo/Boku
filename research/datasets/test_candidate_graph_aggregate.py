@@ -134,7 +134,10 @@ class CandidateGraphAggregateTests(unittest.TestCase):
         b["source"]["source_record_locator"]="row:2"
         b["source"]["source_record_hash"]=a["source"]["source_record_hash"]
         c=assertion("c1","dataset-b")
-        result=self.run_fixture([a,b,c])
+        d=assertion("d1","dataset-a",obj="different-endpoint")
+        d["source"]["source_record_locator"]="row:3"
+        d["source"]["source_record_hash"]=a["source"]["source_record_hash"]
+        result=self.run_fixture([a,b,c,d])
         self.assertEqual(result["duplicate_source_payload_record_count"],1)
         self.assertEqual(result["duplicate_payload_records_by_dataset"]["dataset-a"]["source_record_count"],2)
         self.assertEqual(result["duplicate_payload_records_by_source_file"]["dataset-a|source.jsonl"]["duplicate_payload_record_excess"],1)

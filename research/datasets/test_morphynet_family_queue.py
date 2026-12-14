@@ -41,6 +41,24 @@ class MorphyNetQueueTests(unittest.TestCase):
             self.assertEqual(index_summary["unique_candidate_words"], 2)
             self.assertEqual(len(index_rows), 2)
 
+    def test_hyphenated_candidate_is_routed_to_manual_compound_review(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "source.tsv"
+            source.write_text(
+                "know\\tknow-it-all\\tV\\tN\\tit-all\\tsuffix\\n",
+                encoding="utf-8",
+            )
+            output = root / "queue.csv"
+            counts = build_queue(
+                source, {"know"}, {"know"}, {"know": ["know"]}, output
+            )
+            with output.open(encoding="utf-8", newline="") as handle:
+                rows = list(csv.DictReader(handle))
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["review_status"], "manual_review_hyphenated_compound")
+            self.assertEqual(counts["hyphenated_compound_candidates"], 1)
+
     def test_inflectional_looking_patterns_are_flagged_not_removed(self):
         flag, note = classify_morphology("V", "V", "ed", "suffix")
         self.assertEqual(flag, "possible_inflection")

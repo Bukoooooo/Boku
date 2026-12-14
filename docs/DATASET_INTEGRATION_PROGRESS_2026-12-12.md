@@ -1231,3 +1231,12 @@ The release comparison now measures how the 2026 changes affect Boku's existing 
 - Across synsets linked from Boku terms, 1,052 shared synset payloads differ; 13 synsets are official-2026-only and 16 are private-2025-only.
 
 This establishes that the 2026 release is not a drop-in upgrade for Boku even though its entry coverage is unchanged. Keep the verified 2025 snapshot as baseline. The next work is a field-level, Boku-scoped classification of changed records and an impact review; no vocabulary or family data is automatically updated. No production or `main` change occurred.
+
+
+## OEWN 2026 Boku-impact field classification completed (2026-12-14)
+
+The Boku-scoped comparison now classifies changed record paths while exporting only field names and aggregate counts. The tested workflow [49231403880](https://github.com/Bukoooooo/Boku/actions/runs/49231403880) passed; artifact `16724328258`.
+
+Among 251 changed Boku entry records, the most frequent paths are noun senses (175), verb senses (65), adjective senses (38), and adverb senses (9), plus five whole POS-bucket differences (two `a`, three `s`). Among 1,052 changed Boku-linked synset records, 947 have a changed `wikidata` field; smaller counts include `example` (44), `members` (27), `definition` (19), `hypernym` (19), `similar` (16), `also` (8), `ili` (6), and `entails` (1). Field counts overlap when a record changes in multiple places.
+
+This narrows the review priority: external-identifier changes dominate, but definitions, examples, membership and relation changes are present and need separate review. It does not mean all 1,158 affected Boku terms have learner-visible changes. The 2025 baseline remains authoritative; no automatic update is made.

@@ -106,7 +106,7 @@ jobs:
               ''
             ];
             const path = 'docs/OEWN_PRIVATE_REVIEW_TRIAGE_2026-12-14.md';
-            const body = lines.join('\\n');
+            const body = lines.join('\n');
             let sha;
             try {
               const existing = await github.rest.repos.getContent({

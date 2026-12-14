@@ -89,12 +89,12 @@ def audit(queue_path: Path, oewn_dir: Path) -> dict:
         for item in by_pair.get((source, target), []):
             candidate_sense_pos = item["source_pos"] if candidate == source else item["target_pos"] if candidate == target else None
             candidate_sense_id = item["source_sense_id"] if candidate == source else "target_sense_key" if candidate == target and item["target_kind"] == "sense_key" else ""
-            if candidate_sense_pos:
+            if candidate == source or candidate == target:
                 records.append((candidate_sense_pos, candidate_sense_id, item["target_kind"]))
         for item in by_pair.get((target, source), []):
             candidate_sense_pos = item["source_pos"] if candidate == target else item["target_pos"] if candidate == source else None
             candidate_sense_id = item["source_sense_id"] if candidate == target else "target_sense_key" if candidate == source and item["target_kind"] == "sense_key" else ""
-            if candidate_sense_pos:
+            if candidate == target or candidate == source:
                 records.append((candidate_sense_pos, candidate_sense_id, item["target_kind"]))
         if not records:
             counts["morphynet_rows_without_oewn_derivation_edge"] += 1
@@ -104,7 +104,10 @@ def audit(queue_path: Path, oewn_dir: Path) -> dict:
         if not expected:
             counts["matched_rows_with_unmapped_morphynet_candidate_pos"] += 1
             continue
-        observed = {pos for pos, _, _ in records}
+        observed = {pos for pos, _, _ in records if pos}
+        if not observed:
+            counts["matched_rows_without_candidate_sense_pos"] += 1
+            continue
         if observed & expected:
             counts["candidate_pos_concordant_rows"] += 1
             matched_pos_pairs["concordant"] += 1

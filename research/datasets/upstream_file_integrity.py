@@ -38,7 +38,7 @@ def compare_upstream_file(path, *, lfs_sha256: str | None = None,
     elif blob_id:
         expected = str(blob_id).lower()
         digest = hashlib.sha1()
-        digest.update(b"blob " + str(size).encode("ascii") + b"\\0")
+        digest.update(b"blob " + str(size).encode("ascii") + b"\0")
         method = "git-blob-sha1"
     else:
         return {"method": None, "expected": None, "actual": None,

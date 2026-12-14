@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-12-14",
+  "status": "research_only_suffix_difference_review",
+  "total_role_agreement_underlying_difference_rows": 163,
+  "breakdown": {
+    "final_e_past_tense_ed_vs_d": {
+      "count": 148,
+      "percent": 90.7975,
+      "interpretation": "Same regular past-tense/past-participle suffix; surface spelling uses -d after a silent final e while the morphological suffix is -ed.",
+      "external_reference": "https://dictionary.cambridge.org/grammar/british-grammar/plurals"
+    },
+    "nominalizer_ion_vs_sion": {
+      "count": 9,
+      "words": [
+        "conclusion",
+        "corrosion",
+        "decision",
+        "evasion",
+        "exclusion",
+        "explosion",
+        "inclusion",
+        "invasion",
+        "persuasion"
+      ],
+      "interpretation": "Related nominalizing suffix forms; preserve the source's surface/underlying convention rather than treating them as separate derivational relationships.",
+      "external_references": [
+        "https://education.nsw.gov.au/content/dam/main-education/en/home/teaching-and-learning/curriculum/literacy-and-numeracy/professional-learning/myplfile/morphemes-suggested-sequence.pdf",
+        "https://ocr-live-prd95.cambridgeassessment.org.uk/Images/579482-guide-to-spelling-punctuation-and-grammar-spag-.pdf"
+      ]
+    },
+    "plural_s_vs_ies": {
+      "count": 3,
+      "words": [
+        "allies",
+        "flies",
+        "liabilities"
+      ],
+      "interpretation": "Same plural inflection with y-to-ies spelling change; not a derivational difference.",
+      "external_reference": "https://dictionary.cambridge.org/grammar/british-grammar/plurals"
+    },
+    "other_suffix_or_boundary_differences": {
+      "count": 3,
+      "records": [
+        {
+          "word": "consumption",
+          "fixie": [
+            "consume",
+            "-ion"
+          ],
+          "morphoseg": [
+            "consume",
+            "-tion"
+          ],
+          "assessment": "MorphoSeg -tion is supported by the historical formation from consume + -tion.",
+          "source": "https://www.etymonline.com/word/consumption"
+        },
+        {
+          "word": "factual",
+          "fixie": [
+            "fact",
+            "-ual"
+          ],
+          "morphoseg": [
+            "fact",
+            "-al"
+          ],
+          "assessment": "Fixie -ual is supported: factual is formed from fact on the model of actual.",
+          "source": "https://www.etymonline.com/word/factual"
+        },
+        {
+          "word": "reflection",
+          "fixie": [
+            "reflect",
+            "-tion"
+          ],
+          "morphoseg": [
+            "reflect",
+            "-ion"
+          ],
+          "assessment": "MorphoSeg -ion is supported by the noun of action from Latin reflectere; Fixie's -tion boundary is less consistent with the stem.",
+          "source": "https://www.etymonline.com/word/reflection"
+        }
+      ]
+    }
+  },
+  "decision_policy": "These differences are orthographic or suffix-form comparisons, not automatic lexical edge approvals. The -ed and plural -s cases are inflectional; -ion/-sion is a derivational suffix allomorph family. Keep source strings unchanged."
+}

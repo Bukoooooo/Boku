@@ -49,7 +49,6 @@
       "underlying_agrees_role_metadata_missing": 1,
       "neither_agrees": 344
     },
-    "true_cross_source_conflicts": 563,
     "role_metadata_incomplete_rows": 15,
     "cause_counts": {
       "hyphen_marker_only": 1,
@@ -60,7 +59,9 @@
       "segmentation_depth_difference": 308,
       "suffix_form_or_allomorph": 163,
       "underscore_encoding": 41
-    }
+    },
+    "non_metadata_review_rows": 563,
+    "partial_role_in_non_metadata_cases": 2
   },
   "curated_families": {
     "active_forms_in_fixie": 107,

@@ -425,3 +425,7 @@ The root notice now records the Taboo Wordnet citation and CC BY 4.0 resource-le
 ## MorphoSeg raw candidate provenance gap strengthened (2026-12-14)
 
 The source-assets dataset's first public commit (2026-03-20 13:24 UTC) predates the public `morph_parser` repository's initial commit (2026-03-20 14:16 UTC), whose tree contains only `.gitignore` and `LICENSE`. The candidate-consuming/publishing scripts appear publicly on 2026-03-23. Thus the source-assets repository's provenance statement is not backed by a publicly visible generator or source manifest at the time of publication. The raw candidate generator and original upstream source chain remain unknown; no source-assets MIT data clearance is inferred. See `docs/MORPHOSEG_SOURCE_METADATA_AND_PROVENANCE_RECONCILIATION_2026-12-14.md`.
+
+## MorphyNet / CogNet licence caveat added (2026-12-14)
+
+The MorphyNet notice now identifies the CogNet v2 CC BY-NC-SA 4.0 declaration, MorphyNet's separate CC BY-SA 3.0 declaration, the version-specific 3% English enrichment statistic, the lack of row-level provenance, and the conditional compatibility concern. This closes the notice-documentation gap for the known dependency but does not resolve whether the enrichment is Adapted Material or protected database extraction. LIC-14 remains open.

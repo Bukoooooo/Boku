@@ -109,18 +109,18 @@ def flatten_relation_queue(lineage: dict[str, Any], queue: dict[str, Any]) -> tu
         unknown_sources = set(sources) - set(source_paths)
         if unknown_sources:
             raise ValueError(f"queue item {index} has unknown sources")
-        if len(sources) > 1:
-            multi_source_pairs += 1
-
+        pair_nonempty_sources = 0
         for source_key, source_meta in sources.items():
             if not isinstance(source_meta, dict) or set(source_meta) != _ALLOWED_SOURCE_KEYS:
                 raise ValueError(f"queue item {index} has invalid {source_key} metadata")
             locators = source_meta.get("row_locators")
             hashes = source_meta.get("source_record_hashes")
-            if not isinstance(locators, list) or not isinstance(hashes, list) or not locators:
-                raise ValueError(f"queue item {index} has empty or invalid {source_key} row metadata")
+            if not isinstance(locators, list) or not isinstance(hashes, list):
+                raise ValueError(f"queue item {index} has invalid {source_key} row metadata")
             if len(locators) != len(hashes):
                 raise ValueError(f"queue item {index} has mismatched {source_key} locator/hash counts")
+            if locators:
+                pair_nonempty_sources += 1
 
             source_file = source_paths[source_key]
             for locator, source_hash in zip(locators, hashes):
@@ -144,6 +144,10 @@ def flatten_relation_queue(lineage: dict[str, Any], queue: dict[str, Any]) -> tu
                 })
                 source_counts[source_key] += 1
                 source_files.add(source_file)
+        if pair_nonempty_sources == 0:
+            raise ValueError(f"queue item {index} has no source-row locators")
+        if pair_nonempty_sources > 1:
+            multi_source_pairs += 1
 
     summary = {
         "pair_review_items": len(items),

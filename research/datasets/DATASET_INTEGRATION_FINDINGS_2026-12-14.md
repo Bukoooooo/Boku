@@ -87,17 +87,20 @@ Every shared word in the three canonical split pairs has the same segmentation a
 
 These comparisons use normalized `word` and `segments` only; they do not claim that every other metadata column is identical. Do not alter upstream data. Before using these splits for evaluation, create a separate clean evaluation view that groups by normalized word and prevents identical word+segmentation pairs from crossing train/validation/test.
 
+**Exact upstream identity and mirror verification:** the current processed dataset is pinned to `browndw/morphoseg-en` commit `b09130939d0e3fa453e50e80617f9383a0e6fd29`. The private mirror at revision `7251b0194967b607fb8126efce2d09b7c068e7ca` was checked by SHA-256: all three canonical split Parquet files match their upstream LFS hashes byte-for-byte. The historical `val` file also matches its separate older upstream pin `91d52022c47ffb61509ff7e1868bb9a05dd1ab4d`. Four files verified, zero mismatches. [Verification workflow](https://github.com/Bukoooooo/Boku/actions/runs/49254299079).
+
+
 ## Source licensing and provenance controls
 
 The machine-readable register is `research/datasets/source_license_register.json`.
 
 | Collection | License / status | Main control |
 |---|---|---|
-| CatVar | Open Software License 1.1; review required | Also incorporates several named lexical/corpus resources. Review source-specific rights and attribution. |
+| CatVar | Open Software License 1.1; blocked | OSL 1.1 section 5 external-network distribution clause plus unresolved embedded WordNet 1.6, Brown Corpus, ENGLEX, NOMLEX, LCS Lexicon and LDOCE rights. No import or deployment. |
 | Fixie | CC BY-SA 3.0; review required | Credit Fixie and MorphyNet; share adapted versions alike; derived from MorphyNet. |
-| Etymology-DB | Data CC BY-SA 3.0; code Apache 2.0 | Relationship data is absent from the private mirror; only language-code mappings are present. |
+| Etymology-DB | Data CC BY-SA 3.0; code Apache 2.0 | Relationship data is absent from the private mirror, but the official 2023-12 upstream relation export was separately acquired, checksummed and audited; raw archive is not committed. |
 | Linguabase | CC0 1.0; candidate subject to validation | Preserve provenance; do not reconstruct private literary-quote material; filter the noisy full-tier tail and sensitive content. |
-| MorphoSeg-English | CC BY-SA 3.0; review required | Attribute both Zenodo source and processed release; share-alike applies. |
+| MorphoSeg-English | CC BY-SA 3.0; review required | Attribute Zenodo and browndw processed release; exact commit and all four mirrored split files byte-verified; share-alike applies. |
 | MorphyNet | CC BY-SA 3.0; review required | Credit MorphyNet, its paper, and underlying Wiktionary source. |
 | Open English WordNet | CC BY 4.0 plus underlying Princeton WordNet terms; review required | Attribute both Princeton WordNet and Open English WordNet; pin exact mirrored release. |
 | UniMorph | CC BY-SA 3.0; review required | Preserve attribution/share-alike; separately verify derivations-export provenance. |

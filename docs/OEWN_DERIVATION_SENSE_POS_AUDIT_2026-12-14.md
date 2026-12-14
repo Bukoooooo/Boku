@@ -57,3 +57,21 @@ The test fixture covers noun/verb sense-key decoding, candidate-at-source and ca
 The 7,804 exact lemma-pair matches therefore separate into 7,791 rows with a comparable candidate-side sense POS (6,914 concordant; 877 conflicting) and 13 with an unmapped MorphyNet POS. The counts are queue-row counts, not unique words or independent confirmations. The aggregate output contains no lexical forms or sense identifiers.
 
 The run also passed the focused test suite and completed private review-material publication. The 97-row family shortlist is unchanged; this diagnostic is not a shortlist filter or an approval rule. Semantic sense equivalence, derivational direction suitability, lineage dependence, licensing, and human review remain unresolved.
+
+
+## Mixed-sense review refinement and private queue publication (2026-12-14)
+
+The first aggregate pass showed that some candidate words have multiple linked OEWN senses. A row with both a POS-compatible sense and a POS-conflicting sense must not be treated as a clean concordance. The audit now flags such rows separately as `candidate_sense_pos_mixed` and includes them in the private human-review queue.
+
+The updated workflow [49290020214](https://github.com/Bukoooooo/Boku/actions/runs/49290020214) passed all tests and published the revised private packet. The inspected aggregate-only artifact is `16751897194` (7,655 bytes; SHA-256 `6d98978fd9f596a58daae769927ca793b68ed992ace4fd0dd236877ea640dc6b`). Final row counts:
+- 95,024 MorphyNet queue rows.
+- 7,804 exact OEWN derivation-pair matches.
+- 6,914 rows with at least one POS-compatible candidate sense.
+- 877 rows with no POS-compatible candidate sense (conflict).
+- 32 rows with both compatible and conflicting candidate sense POS values (mixed).
+- 13 rows with an unmapped MorphyNet candidate POS.
+- 922 private human-review rows total: 877 conflict, 32 mixed, 13 unmapped.
+
+The 6,914 concordant count includes the 32 mixed rows; those 32 are explicitly held for human review rather than treated as clean concordance. The review CSV and decision schema are included only in the private Hugging Face packet at `review-queues/morphynet-family-review-queue-2026-12-14-9d48573e391d.zip` (16 files; 6,336,011 bytes; SHA-256 `9ee2e9624d87da76f4e508d0ba46f5e93a911efb619b2e6396389cf35f28846c`). Private publication commit: `da3cf1490dc7f5192337fbf4f3327bb17d6eb025`.
+
+The public artifact was independently opened and checked: it contains only aggregate JSON summaries and the general family-review schema; it contains no private sense-POS review CSV. No decisions were prefilled and no automatic import is enabled.

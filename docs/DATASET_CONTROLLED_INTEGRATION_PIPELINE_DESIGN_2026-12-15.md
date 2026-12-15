@@ -288,3 +288,12 @@ The recommended implementation sequence is:
 10. Obtain separate owner approvals for merge, production data import and deployment.
 
 Until these prerequisites are satisfied, keep the research branch in its current research-only state.
+
+
+## Implementation status update (2026-12-15)
+
+The designed control chain has now been implemented as research-branch tooling and synthetic CI: exact-scope rights decisions; assertion mapping to separate accepted linguistic, audience and rights decisions; manifest-derived dependency requirements and scoped lineage coverage; project-owner allowlisting; private candidate packaging with source notices; package structural inspection; public privacy scanning; sanitized public export drafts; and explicit production authorization validation. The public export builder creates only a non-publishable draft. It does not constitute a release process or authorization.
+
+**Automated control implementation: 11/11 planned components complete.** Remaining work is not another generic pipeline step: qualified reviewers must make real source/lineage, linguistic, audience and rights decisions; the project owner must approve exact assertion revisions; source notices must be reviewed; an independent privacy reviewer must inspect the exact sanitized artifact; and a clean integration branch must be prepared from the current `main`. No real decisions or package have been supplied, and no production action is authorized.
+
+The implementation details and successful CI links are maintained in `DATASET_IMPLEMENTATION_READINESS_AUDIT_2026-12-15.md`, `DATASET_RESEARCH_HANDOFF_2026-12-15.md` and `DATASET_INTEGRATION_PROGRESS_2026-12-12.md`.

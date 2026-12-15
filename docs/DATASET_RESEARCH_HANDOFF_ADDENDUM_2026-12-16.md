@@ -128,3 +128,26 @@ Evidence:
 - BAWF project data/download page: https://cgg-projects.github.io/BAWF_V1/
 - MorphoLex paper and source repository: https://pubmed.ncbi.nlm.nih.gov/29124719/ and https://github.com/hugomailhot/MorphoLex-en
 - OSF data/code link supplied by the paper: https://tinyurl.com/43e3te39
+
+
+
+## MorphoLex training-source licence and BAWF V2 follow-up (2026-12-16)
+
+The official MorphoLex-en repository's current `LICENSE.md` was fetched directly from its `master` branch. It identifies the dataset/repository material as **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)**. The README identifies the repository as the lexical database for approximately 70,000 English words and cites Sánchez-Gutiérrez et al. (2017/2018). The licence is therefore a material restriction for BAWF's stated training pipeline, which fine-tuned GPT-4.1 on approximately 6,000 MorphoLex examples.
+
+This does not by itself settle whether, or to what extent, BAWF model outputs are legally adapted material, nor does it determine whether the MorphoLex repository licence covers every underlying component in the same way. Those are questions for qualified rights review. It does mean the MorphoLex training dependency cannot be treated as a routine permissive or commercial-use-cleared input. The BAWF output's own licence statement does not answer the upstream question.
+
+A further version check found a live **BAWF V2** project page in addition to the V1 page discussed in the paper. V2 describes downloadable compressed CSVs for a curated word-family list, full word-family database, compound database, and compound statistics. It continues to describe the project only as “Creative Commons” without naming a specific licence on the page inspected. V2 may represent an evolving/newer dataset release, so the 2026 paper's V1 methodology and counts should not automatically be assigned to V2 without a versioned release note or file manifest. No downloadable file was ingested in this check, and no V2 data schema, checksum, exact licence, or upstream source manifest was verified.
+
+Updated disposition:
+- Keep BAWF V1 and V2 out of the import/release path pending exact file/version identification, file-level licence, source/component provenance, and qualified review of the MorphoLex CC BY-NC-SA 4.0 training dependency.
+- BAWF remains useful for research-only coverage benchmarking and candidate prioritization, provided any analysis does not redistribute restricted dataset material and is separately reviewed.
+- Do not assume that a V2 page or “Creative Commons” label changes the upstream MorphoLex issue or grants commercial redistribution rights.
+- Continue to treat BAWF-generated parses as fallible predictions, not verified family edges or independent corroboration.
+
+Evidence:
+- MorphoLex official licence file: https://github.com/hugomailhot/MorphoLex-en/blob/master/LICENSE.md
+- MorphoLex official repository README: https://github.com/hugomailhot/MorphoLex-en/blob/master/README.md
+- BAWF V2 project/download page: https://cgg-projects.github.io/BAWF_V2/
+- BAWF V1 project page: https://cgg-projects.github.io/BAWF_V1/
+- 2026 BAWF paper and stated MorphoLex fine-tuning method: https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1985734/full

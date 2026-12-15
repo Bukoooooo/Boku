@@ -102,6 +102,16 @@ class LineageDependencyRequirementTests(unittest.TestCase):
                             for row in result["review_conditions"]))
 
 
+
+    def test_duplicate_manifest_dataset_ids_fail_closed(self):
+        manifest = {"sources": [{"id": "morphynet"}, {"id": "morphynet"}]}
+        with self.assertRaisesRegex(ValueError, "duplicate dataset IDs"):
+            build_requirements(manifest, self.license_register)
+
+    def test_malformed_manifest_source_entry_fails_closed(self):
+        with self.assertRaisesRegex(ValueError, "objects with dataset IDs"):
+            build_requirements({"sources": [None]}, self.license_register)
+
     def test_missing_source_register_mapping_fails_closed(self):
         manifest = {"sources": [{"id": "unmapped-dataset"}]}
         with self.assertRaisesRegex(ValueError, "no source-license-register mapping"):

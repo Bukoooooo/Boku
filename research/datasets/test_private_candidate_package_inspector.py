@@ -7,7 +7,9 @@ from pathlib import Path
 
 from research.datasets.inspect_private_candidate_package import inspect_package
 from research.datasets.build_private_candidate_package import load_schema
-from research.datasets.test_private_candidate_package import build, LINEAGE_REQUIREMENTS
+from research.datasets.test_private_candidate_package import (
+    build, LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSERTION_SCHEMA = load_schema(ROOT / "schemas/dataset-assertion.schema.json")
@@ -24,7 +26,7 @@ class PrivateCandidateInspectorTests(unittest.TestCase):
     def test_valid_private_candidate_passes_inspection(self):
         tmp, package = candidate()
         self.addCleanup(tmp.cleanup)
-        summary = inspect_package(package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS)
+        summary = inspect_package(package, ASSERTION_SCHEMA, LINEAGE_REQUIREMENTS, PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
         self.assertTrue(summary["private_candidate_package_valid"])
         self.assertFalse(summary["production_authorized"])
 

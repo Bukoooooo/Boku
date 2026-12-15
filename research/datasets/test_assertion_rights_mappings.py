@@ -227,6 +227,20 @@ class AssertionRightsMappingTests(unittest.TestCase):
         summary = run(mappings=[mapping(row, rights, ling, aud)], human_decisions=[ling, aud])
         self.assertEqual(summary["error_categories"]["linguistic_and_audience_reviewers_not_independent"], 1)
 
+
+    def test_conflicting_same_role_human_decisions_are_rejected(self):
+        row = assertion()
+        rights = decision()
+        ling = human_decision(row, role="linguistic_reviewer")
+        conflicting = copy.deepcopy(ling)
+        conflicting["rationale"] = "Conflicting second decision for the same row and role."
+        aud = human_decision(row, role="audience_reviewer")
+        summary = run(
+            mappings=[mapping(row, rights, ling, aud)],
+            human_decisions=[ling, conflicting, aud],
+        )
+        self.assertEqual(summary["error_categories"]["human_ledger_duplicate_decision_identity"], 1)
+
     def test_human_decision_must_match_exact_source_row(self):
         row = assertion()
         rights = decision()

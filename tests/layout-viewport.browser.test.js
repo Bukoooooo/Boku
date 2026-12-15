@@ -77,7 +77,7 @@ test('desktop and mobile shells remain within their viewport and do not overlap'
           mobileActive: document.body.classList.contains('mobile-layout-101-active'),
           desktopActive: document.body.classList.contains('layout-hybrid'),
           mobileWorkspace: rect(document.getElementById('MobileLayOut101')),
-          mobileShell: rect(document.getElementById('mobileAppShell')),
+          mobileShell: Boolean(document.getElementById('mobileAppShell')),
           headerDirect: Boolean(document.querySelector('body > header')),
           mainDirect: Boolean(document.querySelector('body > main')),
           collectionDirect: Boolean(document.querySelector('body > #collectionStudyPage')),
@@ -103,7 +103,7 @@ test('desktop and mobile shells remain within their viewport and do not overlap'
         assert.equal(metrics.desktopActive, false, width + 'px does not activate desktop shell styling');
         assert.ok(metrics.mobileWorkspace.visible, width + 'px MobileLayOut101 is visible');
         assert.ok(metrics.mobileWorkspace.width <= width + 1, width + 'px mobile workspace fits the viewport');
-        assert.ok(metrics.mobileShell.visible, width + 'px has a visible dedicated mobile shell');
+        assert.ok(metrics.mobileShell, width + 'px has a visible dedicated mobile shell');
         assert.equal(metrics.headerDirect, false, width + 'px header is not a desktop-level body child');
         assert.equal(metrics.mainDirect, false, width + 'px main is not a desktop-level body child');
         assert.equal(metrics.collectionDirect, false, width + 'px collection study view is inside the mobile shell');

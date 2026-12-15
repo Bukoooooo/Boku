@@ -37,6 +37,11 @@ api = HfApi(token=TOKEN)
 PINNED_DATASET_REVISION = "7251b0194967b607fb8126efce2d09b7c068e7ca"
 revision = os.environ.get("HF_DATASET_REVISION",PINNED_DATASET_REVISION).strip()
 resolved_revision = api.dataset_info(REPO,revision=revision).sha
+try:
+    from research.datasets.source_snapshot_identity import load_snapshot_digest_index
+except ModuleNotFoundError:
+    from source_snapshot_identity import load_snapshot_digest_index
+SOURCE_SNAPSHOT_DIGESTS = load_snapshot_digest_index()
 if resolved_revision != revision:
     raise SystemExit(f"HF dataset revision mismatch: requested {revision}, resolved {resolved_revision}.")
 schema_obj=json.loads(Path("schemas/dataset-assertion.schema.json").read_text(encoding="utf-8"))
@@ -121,6 +126,9 @@ def source_meta(dataset, path, row_no, raw, licence_key, lineage_group=None):
         "source_file": path,
         "source_record_locator": f"row:{row_no}",
         "source_record_hash": stable_hash(raw),
+        "source_snapshot_sha256": SOURCE_SNAPSHOT_DIGESTS[
+            "open_english_wordnet" if dataset in {"oewn", "open_english_wordnet"} else dataset
+        ],
         "licence_id": LICENCES[licence_key],
         "attribution_id": ATTRIBUTION[licence_key],
         "lineage_group": lineage_group or LINEAGE.get(licence_key, dataset)

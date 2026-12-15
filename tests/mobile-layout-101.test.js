@@ -6,6 +6,7 @@ const test = require('node:test');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const browse = fs.readFileSync(path.join(__dirname, '..', 'browse-topics.js'), 'utf8');
 const desktopBrowse = fs.readFileSync(path.join(__dirname, '..', 'desktop-browse.js'), 'utf8');
+const mobileBrowseStyles = (html.match(/<style id="desktop-browse-layout-compatibility">([\s\S]*?)<\/style>/) || [])[1] || '';
 
 test('MobileLayOut101 remains the single default mobile workspace', () => {
   const start = html.indexOf('<div id="MobileLayOut101"');
@@ -109,17 +110,10 @@ test('mobile Browse and the full page keep the active theme background while scr
 
 
 // Mobile remains compact; desktop Browse stays a word-only index.
-test('Mobile Browse displays a compact three-column word list while desktop Browse stays word-only', () => {
-  assert.match(html, /@media\(max-width:600px\)\{[\s\S]*?body\.mobile-layout-101-active #wordBrowsePanel #wordList\{[\s\S]*?grid-template-columns:repeat\(3,minmax\(0,1fr\)!important/);
-  assert.match(html, /body\.mobile-layout-101-active #wordBrowsePanel #wordList \.browse-word-entry button\{[\s\S]*?font-size:12px!important/);
-  assert.match(desktopBrowse, /class="browse-word-tile desktop-browse-word"/);
-  assert.doesNotMatch(desktopBrowse, /bridge\.renderCard\(/);
-});
-
-
-test('Mobile Browse retains its compact three-column list with desktop Browse word-only', () => {
-  assert.match(html, /@media\(max-width:600px\)\{[\s\S]*?body\.mobile-layout-101-active #wordBrowsePanel #wordList\{[\s\S]*?grid-template-columns:repeat\(3,minmax\(0,1fr\)!important/);
-  assert.match(html, /body\.mobile-layout-101-active #wordBrowsePanel #wordList \.browse-word-entry button\{[\s\S]*?font-size:12px!important/);
+test('Mobile Browse keeps its three-column compact list while desktop Browse stays word-only', () => {
+  assert.ok(mobileBrowseStyles, 'the mobile Browse compatibility stylesheet remains present');
+  assert.match(mobileBrowseStyles, /body\.mobile-layout-101-active #wordBrowsePanel #wordList\{[\s\S]*?grid-template-columns:repeat\(3,minmax\(0,1fr\)!important/);
+  assert.match(mobileBrowseStyles, /body\.mobile-layout-101-active #wordBrowsePanel #wordList \.browse-word-entry button\{[\s\S]*?font-size:12px!important/);
   assert.match(desktopBrowse, /class="browse-word-tile desktop-browse-word"/);
   assert.doesNotMatch(desktopBrowse, /bridge\.renderCard\(/);
 });

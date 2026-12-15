@@ -187,3 +187,25 @@ Evidence:
 - BAWF_V1 README and licence declaration: https://github.com/CGG-PROJECTS/BAWF_V1/blob/main/README.md
 - BAWF_V1 index and download links: https://github.com/CGG-PROJECTS/BAWF_V1/blob/main/index.html
 - MorphoLex CC BY-NC-SA 4.0 licence: https://github.com/hugomailhot/MorphoLex-en/blob/master/LICENSE.md
+
+
+
+### BAWF V1 field-level documentation and binary inspection limitation (2026-12-16)
+
+A direct source inspection of the official BAWF_V1 `index.html` confirms four data endpoints and the website's CSV parsing contract. The browser code loads each `.csv.gz` file, decompresses it, and parses it with Papa Parse using a header row, greedy empty-line skipping, and string-valued fields (`dynamicTyping: false`). It cleans BOM/zero-width characters and whitespace from headers. The website's field guide documents these groups:
+
+- **Wordform/lemma:** `Word`, `FLemma`, wordform Zipf frequency and recomputed frequency, and `GPT_Coded_Word_Parts`.
+- **Family/baseword:** `Baseword`, family Zipf frequency, `Baseword_Family_Size`, and alternative baseword fields attributed to Nation (2017), Brysbaert et al. (2016), and Batsuren et al. (2021).
+- **Morphology:** `GPT_Root`, `Prefix_1` through `Prefix_3`, and `Suffix_1` through `Suffix_6`, explicitly described as GPT/LLM-assisted or estimated.
+- **Classical etymological roots:** `Greek_Latin_Root_1` and Greek/Latin Wiktionary meaning/etymology fields, described as a separate extraction/LLM-reading path.
+- **Educational/frequency measures:** morpheme-count estimates with and without inflections, reading age of acquisition, vocabulary grade level, and GPT-estimated familiarity.
+
+The source page distinguishes the curated familiar-family dataset from the full corpus-attested word-family database. It describes the curated list as frequent/familiar families, and the full database as broader. The README says the focused view is trimmed to families with familiarity ratings above approximately 3.5. This is a useful selection distinction for a learner dictionary, but familiarity and educational estimates remain estimates, not lexical correctness labels.
+
+A direct attempt to retrieve the four `.csv.gz` payloads through the connected GitHub fetch interface was rejected because it only accepts UTF-8 text and does not support binary downloads. Therefore this pass has **not** verified actual CSV headers, row counts, compressed sizes, checksums, duplicate keys, or record-level Boku overlap. The field list above is the website's published data dictionary, not a substitute for inspecting the files themselves.
+
+Research consequence: the most promising next comparison, if the compressed files can be acquired through an authorized binary-capable route, is the curated familiar-family CSV first, then the full database. Keep the four files separate; do not flatten compound statistics into word-family edges. Retain all alternative baseword columns as competing proposals rather than selecting one automatically. Keep GPT/LLM parses, classical-root extraction, and corpus frequency/familiarity measures in distinct evidence namespaces. No BAWF record is approved or imported by this documentation step.
+
+Evidence:
+- BAWF_V1 website implementation and field guide: https://github.com/CGG-PROJECTS/BAWF_V1/blob/main/index.html
+- BAWF_V1 README and declared CC BY 4.0 project licence: https://github.com/CGG-PROJECTS/BAWF_V1/blob/main/README.md

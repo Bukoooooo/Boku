@@ -58,8 +58,8 @@
         },
         "transformation_id": {
           "type": "string",
-          "minLength": 1,
-          "maxLength": 256
+          "const": "boku-dataset-assertion-normalization-v1",
+          "description": "Exact normalization transformation identity attached to the assertion."
         },
         "output_channel": {
           "type": "string",

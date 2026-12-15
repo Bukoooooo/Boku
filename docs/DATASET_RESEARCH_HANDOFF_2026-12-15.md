@@ -329,3 +329,6 @@ The intake workflow was further hardened to restrict branch and file paths with 
 
 
 The intake workflow's embedded downloader is now parsed as Python by its static CI test, in addition to YAML parsing and path/privacy assertions. The consolidated suite passed **358 tests across 27 modules** at [run 49560341666](https://github.com/Bukoooooo/Boku/actions/runs/49560341666), in 2.543 seconds. The workflow remains manual-only and no real decision ledger has been processed.
+
+
+The decision-intake downloader now also verifies that the Hugging Face repository is still private and that each resolved revision is a full immutable 40-character commit SHA before fetching any file. The expanded suite passed **358 tests in 2.910 seconds** at [run 49560618224](https://github.com/Bukoooooo/Boku/actions/runs/49560618224). The workflow remains read-only and manual-only; no real decision ledger was processed.

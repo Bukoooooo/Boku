@@ -46,9 +46,9 @@ def csv_data_rows(path: Path) -> int:
         return sum(1 for _ in reader)
 
 
-def build_manifest(output_dir: Path = OUTPUT_DIR) -> dict:
+def build_manifest(output_dir: Path = OUTPUT_DIR, filenames: tuple[str, ...] = SOURCE_FILES) -> dict:
     files = []
-    for name in SOURCE_FILES:
+    for name in filenames:
         path = output_dir / name
         if not path.is_file():
             raise FileNotFoundError(f"Required private review file is missing: {path}")
@@ -106,15 +106,21 @@ def upload_immutable(api: HfApi, token: str, path: Path, remote_path: str, paylo
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--files", nargs="*", default=list(SOURCE_FILES))
+    parser.add_argument("--private-root", default=PRIVATE_ROOT)
     args = parser.parse_args()
+    filenames = tuple(args.files)
+    if not filenames or any(name not in SOURCE_FILES for name in filenames):
+        raise SystemExit("--files must be a non-empty subset of the reviewed Etymology-DB CSV list.")
     if args.self_test:
-        manifest = build_manifest()
+        manifest = build_manifest(filenames=filenames)
         print(json.dumps({"self_test": "passed", "file_count": manifest["summary"]["file_count"]}))
         return
     token = os.environ.get("HF_TOKEN")
     if not token:
         raise SystemExit("HF_TOKEN is not configured.")
-    manifest = build_manifest()
+    manifest = build_manifest(filenames=filenames)
+    private_root = args.private_root.strip('/')
     api = HfApi(token=token)
     api.create_branch(
         repo_id=REPO, repo_type="dataset",
@@ -123,7 +129,7 @@ def main() -> None:
     statuses = {}
     for item in manifest["files"]:
         name = item["filename"]
-        statuses[name] = upload_immutable(api, token, OUTPUT_DIR / name, f"{PRIVATE_ROOT}/{name}")
+        statuses[name] = upload_immutable(api, token, OUTPUT_DIR / name, f"{private_root}/{name}")
     readme = (
         "# Private Etymology-DB source review materials\n\n"
         "**Visibility:** private Hugging Face dataset repository only.\n\n"
@@ -136,17 +142,17 @@ def main() -> None:
     ).encode("utf-8")
     statuses["README.md"] = upload_immutable(
         api, token, OUTPUT_DIR / SOURCE_FILES[0],
-        f"{PRIVATE_ROOT}/README.md", payload=readme,
+        f"{private_root}/README.md", payload=readme,
     )
     manifest_bytes = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     statuses["manifest.json"] = upload_immutable(
         api, token, OUTPUT_DIR / SOURCE_FILES[0],
-        f"{PRIVATE_ROOT}/manifest.json", payload=manifest_bytes,
+        f"{private_root}/manifest.json", payload=manifest_bytes,
     )
     print(json.dumps({
         "status": "private_etymology_review_materials_published",
         "private_branch": PRIVATE_BRANCH,
-        "private_path": PRIVATE_ROOT,
+        "private_path": private_root,
         "file_count": manifest["summary"]["file_count"],
         "total_bytes": manifest["summary"]["total_bytes"],
         "total_data_rows": manifest["summary"]["total_data_rows"],

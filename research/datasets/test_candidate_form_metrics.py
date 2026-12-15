@@ -53,7 +53,6 @@ class CandidateFormMetricsTests(unittest.TestCase):
             'relation-pair-reconciliation.json',
         ):
             self.assertIn(safe_path, upload_section)
-        self.assertIn('rm -rf "$HOME/.cache/huggingface"', cleanup)
         for private_path in (
             'normalization-review-queue.json',
             'candidate-form-hashes.json',
@@ -63,6 +62,7 @@ class CandidateFormMetricsTests(unittest.TestCase):
         ):
             self.assertNotIn(private_path, upload_section)
         cleanup = workflow.split('name: Remove private review queues, fingerprints and row-level staging', 1)[1].split('name: Upload aggregate-only reconciliation result', 1)[0]
+        self.assertIn('rm -rf "$HOME/.cache/huggingface"', cleanup)
         for private_path in (
             'normalization-review-queue.json',
             'candidate-form-hashes.json',

@@ -1874,3 +1874,20 @@ A fresh paginated artifact listing returns zero artifacts associated with the le
 Added `research/datasets/inspect_repeated_payload_rows.py` and regression tests. The sampler groups normalized assertions using the same canonical graph edge identity as the aggregate graph audit, selects a deterministic multiplicity-stratified sample (20 groups per source), resolves the original Etymology-DB Parquet and UniMorph inflection TSV rows, and verifies every selected row against the exact source-record hash used by the normalizer. The selected raw rows, locators and hashes are published only to private Hugging Face storage on branch `research-repeated-payload-review-2026-12-15`; the public workflow artifact is restricted to aggregate summary JSON/Markdown. All selected groups remain `needs_review`, with blank decisions. No records are deduplicated, accepted, rejected or imported.
 
 The integrated workflow's initial fixture/test step passed in run [49471104854](https://github.com/Bukoooooo/Boku/actions/runs/49471104854). Full normalization, private packet upload/byte verification and public artifact inspection are still pending. The summary field that distinguishes a full Etymology-DB archive checksum from UniMorph's pinned revision and selected-row hash checks will be finalized after the run is inspected.
+
+
+## Historical public Actions artifact exposure review (2026-12-15)
+
+A targeted inspection of older retained ZIP artifacts found two historical artifacts that contain plaintext lexical review material. These are distinct from the current corrected workflows, which now publish detailed review material privately and upload aggregate summaries only.
+
+1. MorphyNet family review artifact ID `16739560191`: eight CSV files, approximately 376,904 CSV data rows in total. The files contain candidate/source/target words, POS and morphology fields, and one 97-row shortlist with OEWN candidate and anchor definitions and source/license metadata. This is research review material, not an approved Boku import. The current `.github/workflows/morphynet-family-queue-build.yml` uploads aggregate summary JSON/Markdown and explicitly publishes the raw review packet to private Hugging Face storage.
+2. Etymology-DB comparison artifact ID `16744957235`: twelve CSV files, approximately 428,072 CSV data rows in total. These include term/related-term/candidate lexical forms, pair cross-checks, priority tables, and OEWN/Linguabase evidence fields. The current `.github/workflows/etymology-db-release-audit.yml` uploads only aggregate JSON/Markdown and sends the locator/hash graph queue to private Hugging Face storage.
+
+Two additional historical artifacts were inspected and contain no plaintext lexical forms, definitions, or source payloads, but do contain SHA-256 pair fingerprints and review metadata:
+- MorphoSeg role review artifact `16747055641`: 1,786 rows with pair hashes, reason codes, source labels, and status.
+- Relation-lineage artifact `16734120504`: 4,606 rows with pair hashes, reason codes, source labels, and status.
+These fingerprints are not anonymization and should remain treated as sensitive review identifiers; the corrected workflows no longer upload their detailed queues publicly.
+
+The two plaintext historical artifacts remain a cleanup item. The connected GitHub capability available in this session can read and download Actions artifacts but does not expose an artifact-delete operation, so these historical ZIPs could not be removed here. A repository administrator should delete artifact IDs `16739560191` and `16744957235` from the repository's Actions artifact storage. Until deletion, treat their contents as publicly accessible. Their existence does not change any import decision: zero candidates were approved or imported, and no production files were changed.
+
+This was a targeted historical check of the artifacts available for download, not a guarantee that every historical artifact or every repository artifact page has been exhaustively inspected. Current workflow safeguards have been verified for the named MorphyNet, Etymology-DB, Linguabase, and relation-audit pipelines.

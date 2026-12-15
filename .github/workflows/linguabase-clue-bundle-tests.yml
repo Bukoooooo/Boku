@@ -6,6 +6,8 @@ on:
       - research/dataset-integration-2026-12-12
     paths:
       - "research/datasets/normalize_linguabase_clue_bundles.py"
+      - "research/datasets/source_snapshot_identity.py"
+      - "data/research/dataset_source_manifest_2026-12-12.json"
       - "research/datasets/test_linguabase_clue_bundles.py"
       - ".github/workflows/linguabase-clue-bundle-tests.yml"
 

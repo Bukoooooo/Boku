@@ -79,3 +79,8 @@ Added an initial exact-scope rights-decision schema and validator: `schemas/righ
 ## Rights-decision CI verification update (2026-12-15)
 
 The dedicated `rights-decision-tests.yml` workflow now runs on relevant changes to the research branch. Its first run exposed an over-escaped UTC timestamp pattern in the schema; that pattern was corrected, and the follow-up run passed. Tests load the canonical schema file directly. Successful run: https://github.com/Bukoooooo/Boku/actions/runs/49511167147 (commit `de6459c701fcfb8c830776878ba2e4b32367acda`). This is synthetic engineering verification only. The validator still lacks assertion-level decision mapping and upstream-lineage dependency enforcement. No source is cleared and no production release is authorized.
+
+
+## Assertion-to-rights mapping milestone (2026-12-15)
+
+An initial private mapping contract is now implemented and CI-verified: `schemas/assertion-rights-mapping.schema.json` plus `research/datasets/validate_assertion_rights_mappings.py`. It requires exact assertion/source-row identity and an exact match to a qualified, cleared rights decision's full nine-field scope. Assertions and rights decisions are checked against their canonical schemas; duplicate IDs, duplicate mappings, stale/mismatched source identity, un-cleared decisions and scope mismatches fail closed. Synthetic tests passed: https://github.com/Bukoooooo/Boku/actions/runs/49511627309 (commit `274b81862458c00d470973a4a5b2130f445af37b`). This validates only synthetic fixtures. No real private mapping ledger was generated, no source or assertion was approved, and upstream lineage dependencies and owner allowlisting remain open.

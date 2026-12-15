@@ -8,8 +8,12 @@ from collections import Counter
 from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 
-from research.datasets.validate_assertion_rights_mappings import validate as validate_mappings
-from research.datasets.validate_rights_dependency_closure import validate as validate_dependency_closure
+try:
+    from research.datasets.validate_assertion_rights_mappings import validate as validate_mappings
+    from research.datasets.validate_rights_dependency_closure import validate as validate_dependency_closure
+except ModuleNotFoundError:
+    from validate_assertion_rights_mappings import validate as validate_mappings
+    from validate_rights_dependency_closure import validate as validate_dependency_closure
 
 
 def reject_duplicate_keys(pairs):

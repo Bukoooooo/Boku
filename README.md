@@ -19,3 +19,9 @@ The vocabulary file is bundled locally as `vocabulary.json` so the dictionary wo
 - `sw.js`: service worker and offline cache
 - `manifest.webmanifest`: installable app metadata
 - `Bokupng.png`: Boku logo
+
+## Browse layout
+
+- Mobile Browse uses a compact three-column word list with 12px word labels.
+- Desktop Browse keeps its separate paginated word index; selecting a word opens the universal WordCard.
+- Layout regression checks cover phone, tablet, and desktop viewport widths.

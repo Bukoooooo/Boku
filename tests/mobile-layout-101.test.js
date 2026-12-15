@@ -6,7 +6,7 @@ const test = require('node:test');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const browse = fs.readFileSync(path.join(__dirname, '..', 'browse-topics.js'), 'utf8');
 const desktopBrowse = fs.readFileSync(path.join(__dirname, '..', 'desktop-browse.js'), 'utf8');
-const mobileBrowseStyles = (html.match(/<style id="desktop-browse-layout-compatibility">([\s\S]*?)<\/style>/) || [])[1] || '';
+const mobileBrowseStyles = fs.readFileSync(path.join(__dirname, '..', 'styles', 'mobile-browse.css'), 'utf8');
 
 test('MobileLayOut101 remains the single default mobile workspace', () => {
   const start = html.indexOf('<div id="MobileLayOut101"');

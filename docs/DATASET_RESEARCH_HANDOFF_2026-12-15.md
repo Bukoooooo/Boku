@@ -74,3 +74,8 @@ A static audit of the research branch verified existing assertion schemas, priva
 ## Scoped rights-decision validator (2026-12-15)
 
 Added an initial exact-scope rights-decision schema and validator: `schemas/rights-decision.schema.json`, `research/datasets/validate_rights_decisions.py`, with synthetic tests in `research/datasets/test_validate_rights_decisions.py`. Each decision is bound to dataset/version, source snapshot digest, source partition, transformation, output channel, distribution model, commercial-use assumption and jurisdiction. The validator fails closed on scope mismatch, duplicate IDs, unqualified clearance, undecided distribution or unknown commercial use; conditional decisions require conditions. This does not clear any source, map decisions to assertion IDs, or authorize production. Synthetic tests are committed but not runtime-executed yet.
+
+
+## Rights-decision CI verification update (2026-12-15)
+
+The dedicated `rights-decision-tests.yml` workflow now runs on relevant changes to the research branch. Its first run exposed an over-escaped UTC timestamp pattern in the schema; that pattern was corrected, and the follow-up run passed. Tests load the canonical schema file directly. Successful run: https://github.com/Bukoooooo/Boku/actions/runs/49511167147 (commit `de6459c701fcfb8c830776878ba2e4b32367acda`). This is synthetic engineering verification only. The validator still lacks assertion-level decision mapping and upstream-lineage dependency enforcement. No source is cleared and no production release is authorized.

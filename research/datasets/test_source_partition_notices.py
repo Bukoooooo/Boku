@@ -30,6 +30,7 @@ LICENSE_REGISTER = {
     "datasets": {
         "MorphyNet": {
             "license": "CC BY-SA 3.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
             "conditions": ["Preserve attribution.", "Share adaptations alike."],
             "integration_status": "review_required",
         }
@@ -49,7 +50,6 @@ def assertion(source_file="english.tsv"):
             "source_record_locator": "row:17",
             "source_record_hash": "a" * 64,
             "source_snapshot_sha256": SNAPSHOT_DIGEST,
-            "transformation_id": TRANSFORMATION_ID,
             "transformation_id": TRANSFORMATION_ID,
             "licence_id": "CC-BY-SA-3.0",
             "attribution_id": "Synthetic attribution",
@@ -109,10 +109,35 @@ class SourcePartitionNoticeTests(unittest.TestCase):
         self.assertEqual(len(notice["licence_conditions"]), 2)
         self.assertEqual(notice["upstream_dependency_notes"], ["Wiktionary", "CogNet"])
         self.assertEqual(len(notice["source_references"]), 2)
+        self.assertEqual(notice["licence_url"], "https://creativecommons.org/licenses/by-sa/3.0/")
+        self.assertIsNone(notice["source_notice_url"])
+        self.assertEqual(notice["upstream_dependency_references"], [])
         self.assertEqual(notice["review_condition_ids"], ["cond:morphynet:001", "cond:morphynet:002"])
         self.assertFalse(notice["rights_cleared"])
         self.assertFalse(notice["production_authorized"])
 
+    def test_pinned_morphynet_notice_preserves_cognet_license_reference(self):
+        versions = build_dataset_version_index(PINNED_MANIFEST)
+        digests = build_snapshot_digest_index(PINNED_MANIFEST)
+        source_meta = next(row for row in PINNED_MANIFEST['sources'] if row['id'] == 'morphynet')
+        row = {'source': {
+            'dataset_id': 'morphynet',
+            'dataset_version': versions['morphynet'],
+            'source_file': 'english/eng.derivational.v1.tsv',
+            'source_snapshot_sha256': digests['morphynet'],
+            'transformation_id': TRANSFORMATION_ID,
+            'licence_id': source_meta['licence_id'],
+            'attribution_id': source_meta['attribution'],
+        }}
+        requirements = build_requirements(PINNED_MANIFEST, PINNED_REGISTER)
+        notice = build_notices([row], PINNED_MANIFEST, PINNED_REGISTER, requirements)[0]
+        self.assertEqual(notice['licence_url'], 'https://creativecommons.org/licenses/by-sa/3.0/')
+        self.assertEqual(len(notice['upstream_dependency_references']), 1)
+        cognet = notice['upstream_dependency_references'][0]
+        self.assertEqual(cognet['name'], 'CogNet')
+        self.assertEqual(cognet['license_display'], 'CC BY-NC-SA 4.0')
+        self.assertEqual(cognet['licence_url'], 'https://creativecommons.org/licenses/by-nc-sa/4.0/')
+        self.assertIn('not proven', cognet['exact_release_status'])
     def test_row_locators_and_hashes_are_not_exported(self):
         notice = build_notices([assertion()], MANIFEST, LICENSE_REGISTER, REQUIREMENTS)[0]
         serialized = str(notice)

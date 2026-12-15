@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from research.datasets.build_private_candidate_package import build_package, load_schema
+from research.datasets.build_lineage_dependency_requirements import build_requirements
 from research.datasets.test_assertion_rights_mappings import assertion, decision, mapping, human_decision
 from research.datasets.test_rights_dependency_closure import attestation
 from research.datasets.test_owner_allowlist import owner_decision
@@ -23,17 +24,7 @@ PACKAGE_MANIFEST = {
     }]
 }
 PACKAGE_LICENSE_REGISTER = {"datasets": {"MorphyNet": {"conditions": [], "integration_status": "review_required"}}}
-LINEAGE_REQUIREMENTS = {
-    "requirements": [],
-    "sources": [{
-        "dataset_id": "morphynet",
-        "requirement_ids": [],
-        "no_dependencies_declared_in_registers": True,
-        "human_no_dependency_confirmation_still_required": True,
-    }],
-    "requirements_are_clearance": False,
-    "production_authorized": False,
-}
+LINEAGE_REQUIREMENTS = build_requirements(PACKAGE_MANIFEST, PACKAGE_LICENSE_REGISTER)
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMAS = [

@@ -76,3 +76,11 @@ The research branch is still **diverged** from `main`: **3,476 commits ahead and
 ## Final compare refresh for this checkpoint (2026-12-15)
 
 At this checkpoint, `main...research/dataset-integration-2026-12-12` remains `diverged`: **3,479 commits ahead and 64 behind**. GitHub still returns only 300 changed-file entries, so the full path inventory is unavailable from this comparison. The research branch is not suitable for direct merge. No history rewrite or production action was taken.
+
+## Comparison refresh after 2026-12-16 research updates
+
+A fresh GitHub compare on 2026-12-16 reports the branch remains **diverged** from `main`: **3,506 commits ahead and 64 behind**. The compare endpoint again returns a capped sample of 300 changed-file entries, not a complete path inventory. The base SHA is `3603799ea09ee2fbfeb7f9893a9637586e3761c4`; the merge base remains `0f0f96d01d38cfa806ff9b3550865b77b8f26e63`. The research branch is not a merge candidate and no blanket merge or rebase is appropriate.
+
+The latest successful full reconciliation remains run `49650778759`. A redundant run `49651403215` has completed private Linguabase semantic normalization but remains in its aggregate candidate-graph audit step; downstream repeated-payload publication, cleanup, comparisons and aggregate upload are still pending. Its completion is not needed to rely on the successful run. The latest source-register update is commit `f1c4101409f0ef6cc0d8e293fa823e70706ca9a5`; it records a possible MorphyNet extractor-recovery route without contacting the maintainer or changing the source's review-required status.
+
+No merge, rebase, reset, force-push, production import or deployment was attempted. Future integration still requires a full path inventory beyond the compare endpoint cap, dependency-aware selective porting to a clean branch from current `main`, relevant CI, and separate explicit owner authorization.

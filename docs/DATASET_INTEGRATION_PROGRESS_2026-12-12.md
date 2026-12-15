@@ -1,6 +1,6 @@
 # Dataset Integration Progress
 
-Last updated: 2026-12-15  
+Last updated: 2026-12-16  
 Branch: `research/dataset-integration-2026-12-12`  
 Private source revision: `7251b0194967b607fb8126efce2d09b7c068e7ca`
 
@@ -32,6 +32,7 @@ All 11 planned automated release-control components are now implemented and CI-t
 - CatVar source-partition audit refined (2026-12-15): verified from the official CatVar 2.1 README and original paper that source signatures are provenance hints and that the LCS-only prep-verb supplement is intentionally separate because verb-preposition clusters are not typically morphological relations. The source register now explicitly prevents prep-verb rows from becoming word-family/prefix/suffix evidence and keeps source signatures/count scopes distinct. CatVar remains blocked from public export and production; no rights issue was cleared. See `docs/CATVAR_UPSTREAM_COMPONENT_AND_OSL_REVIEW_2026-12-14.md`.
 - Simple English Dictionary lineage audit refined (2026-12-15): verified the pinned Tushar generator directly extracts WordNet synset definitions, examples, POS, lemma names, antonyms and hypernym context through NLTK. The standard NLTK corpus is likely Princeton WordNet 3.0, but the historical generation archive and Dropbox output bytes are not pinned. Tushar issue #2 asking about source/MIT compatibility remains open without a public response. Updated LIC-04 and the legacy source manifest; rights remain gated. See `docs/SIMPLE_ENGLISH_DICTIONARY_WORDNET_DEPENDENCY_AUDIT_2026-12-15.md`.
 - The Simple English Dictionary WordNet dependency finding was cross-linked into `docs/THIRD_PARTY_NOTICE_GAP_AUDIT_2026-12-13.md` and LIC-04. The legacy manifest's existing pinned WordNet 3.0 registry evidence, Dropbox archive uncertainty, and Moby wordlist lineage were retained; neither dictionary source's rights state was upgraded.
+- Supplemental WordNet lineage check (2026-12-16): inspected the original generator and current NLTK data index. NLTK lists separate `wordnet` 3.0 and `wordnet31` 3.1 packages; the generator uses the generic `wordnet` alias but pins neither NLTK nor the corpus package. This supports the existing 3.0 working hypothesis but does not identify the historical corpus bytes used to create the Dropbox output. The downstream MIT notice therefore remains insufficient to clear generated data. See `docs/SIMPLE_ENGLISH_DICTIONARY_WORDNET_LINEAGE_AUDIT_2026-12-16.md`.
 - Parquet/JSON/CSV/TSV schema and record-count audit, including corrected UniMorph header handling.
 - Boku vocabulary and curated-family lexical coverage comparison across the datasets.
 

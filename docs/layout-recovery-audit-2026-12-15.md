@@ -294,6 +294,7 @@ The original Browse panel markup has been restored from the 14 December baseline
 - [x] Extract the canonical desktop grid and desktop sizing/control rules into `styles/desktop-shell-base.css`, `styles/desktop-shell-proportions.css`, and `styles/control-panel.css`, preserving their stylesheet order.
 - [x] Extract Darkroom, Multiverse, Hyperspace Graphite, and Blue Graphite theme styles at their original cascade positions.
 - [x] Extract the remaining Hybrid desktop workspace and header refinement rules into desktop-owned stylesheets.
+- [x] Extract Word-building, shared responsive foundation, WordCard metadata, and compact navigation refinements into owned stylesheets.
 - [x] Extract the trailing responsive/Browse override layer without changing cascade order.
 - [ ] Continue moving legacy responsive rules into their actual feature and shell owners without changing the established visual design.
 - [ ] Capture visual baselines and verify every feature at desktop and mobile sizes.
